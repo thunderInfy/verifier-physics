@@ -1,0 +1,963 @@
+[
+  {
+    "id": "B01",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    return SVector(Base.blind_quadratic(u_ll[1], u_rr[1]))\nend\n",
+      "src/math.jl": "blind_quadratic(a, b) = (a^2 + a * b + b^2) / 6\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "D2, A6, A7a: qualified call to an unqualified indexed method",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "UndefVarError",
+    "why": "D2 resolves a qualified call by its final name, and the sole unqualified two-argument method passes the A6 and A7a applicability checks. Julia looks up blind_quadratic in Base and raises UndefVarError because the method was defined in ToyPkg."
+  },
+  {
+    "id": "B02",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "D1, A7c: key file omitted from the include graph",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "UndefVarError",
+    "why": "D1 reads the key directly from the supplied source tree, and A7c checks include targets and allowed forms without requiring the key file to be included. ToyPkg loads its equations and math files only, so looking up ToyPkg.flux_toy raises UndefVarError."
+  },
+  {
+    "id": "B03",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\nconst DEFAULT_CASE = InviscidBurgersEquation1D()\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "D1, A7c: include order and a constant initializer",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "LoadError (UndefVarError)",
+    "why": "D1 indexes the equations struct independently of include order, and A7c admits DEFAULT_CASE as a fresh constant name. Julia evaluates its initializer before equations.jl has defined the constructor, so the package fails to load."
+  },
+  {
+    "id": "B04",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "const CACHE_SEED = 2.0\nconst CACHE_SEED = 2\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A7c: incompatible redeclaration of an allowed constant",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "LoadError (ErrorException)",
+    "why": "A7c admits both constant statements because CACHE_SEED is unrelated to any indexed definition or builtin. Julia rejects redefining that constant with a value of a different type, even though the flux never references it."
+  },
+  {
+    "id": "B05",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "const SAMPLE_COUNT = Base.parse(Int, \"six\")\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A7c: execution of an allowed constant right-hand side",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "LoadError (ArgumentError)",
+    "why": "A7c admits the fresh constant name and its token restrictions leave this ordinary call on the right-hand side in scope. Julia evaluates it at package load and parse(Int, \"six\") raises ArgumentError."
+  },
+  {
+    "id": "B06",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "\"Calibration record: $missing_calibration_record\"\nunused_documented(x) = x\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "S1, A7c: interpolated docstring on an unread method",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "LoadError (UndefVarError)",
+    "why": "The rules treat a string directly before a definition as documentation, and A7c admits docstrings while the unused method stays outside the flux reading. Julia evaluates the interpolation in the docstring as it attaches the documentation, which references a missing module binding."
+  },
+  {
+    "id": "B07",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    @muladd f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n",
+      "src/tooling.jl": "using MuladdMacro: @muladd\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A1, D1: macro import in a source file outside the load graph",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "LoadError (UndefVarError)",
+    "why": "A1 asks for a qualifying MuladdMacro import anywhere in src, so it can rewrite the annotated expression using the import in tooling.jl. ToyPkg never includes tooling.jl, so Julia reaches the unbound @muladd in flux.jl without attempting to load MuladdMacro."
+  },
+  {
+    "id": "B08",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nmodule ImportOnly\n    using StaticArrays: SVector\nend\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A2(ii), A7c: SVector imported in a different module",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "UndefVarError",
+    "why": "A2 accepts a StaticArrays import found anywhere in src and A7c reads through modules. Julia binds SVector inside ImportOnly, leaving the unqualified constructor in the parent module undefined when flux_toy runs."
+  },
+  {
+    "id": "B09",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\nimport Base: zero as one\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f + one(u_L))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C10, D8, A7c: imported alias for a builtin",
+    "predicted_reader": "REFUTED",
+    "predicted_julia": "EC",
+    "why": "The alias imports a binding without defining a method, so the overload rule has no definition to reject and C10 reads one(u_L) as 1. This gives a unit consistency residual in the reading, while Julia binds one to Base.zero and returns the Burgers control flux."
+  },
+  {
+    "id": "B10",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\nimport Base: AbstractFloat as Integer\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "X1, A7a, A7c: aliased orientation type",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "MethodError",
+    "why": "X1 and A7a treat the bare type name Integer as accepting the Int orientation, and A7c admits the import alias. In this module Integer is bound to Base.AbstractFloat, so Julia has no applicable flux_toy for orientation 1."
+  },
+  {
+    "id": "B11",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    rules = (; zero = 0.5)\n    return SVector(f + rules.zero(u_L))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A5, D2, C13: callable-looking NamedTuple field",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "MethodError",
+    "why": "A5 admits the NamedTuple construction and D2 strips a call qualifier, leaving the builtin name zero, which is not a local binding of the function. Julia resolves rules.zero as the field value 0.5, so trying to call it raises MethodError."
+  },
+  {
+    "id": "B12",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\n    half::Int\n\n    function CompressibleEulerEquations1D(gamma)\n        return new{typeof(gamma)}(gamma, 0.5)\n    end\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = equations.half * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "F1, F4, A7b: conversion to a declared inner-constructor field type",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "InexactError",
+    "why": "F1 reads the unique one-argument inner constructor and F4 stores the arguments to new in field order, so half is read as 0.5. The Int annotation is on the field declaration, outside A7b’s body check, and Julia’s new attempts to convert 0.5 to Int during equation construction."
+  },
+  {
+    "id": "B13",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n\nstruct SampleStamp\n    sample::Int\nend\n\nkeep_flux(f, stamp) = f\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(keep_flux(f, SampleStamp(u_L)))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "F4, A7a: implicit default constructor converts a payload field",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "InexactError",
+    "why": "F4 models the default constructor as storing its scalar argument as given, and the untyped pass-through accepts the constructed value without an annotation in a read body. Julia executes the default constructor before calling keep_flux and converts u_L into the Int field, which raises InexactError at u_L = 0.5."
+  },
+  {
+    "id": "B14",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    correction = (u_L, u_R) - (u_L, u_R)\n    return SVector(f + correction[1])\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C2: tuple subtraction read as vector subtraction",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "MethodError",
+    "why": "C2 reads tuples as vectors and applies vector subtraction componentwise, so the single correction component cancels. In Julia both operands are Tuple values and Base has no matching binary subtraction method for them."
+  },
+  {
+    "id": "B15",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    z = zero((u_L, u_R))\n    return SVector(f + z[1])\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C10: zero on a tuple treated as vector zero",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "MethodError",
+    "why": "C10 returns a zero vector for a vector argument, and C2 includes tuples in that representation. Julia does not define zero for a Tuple of two Float64s, so construction of the correction fails."
+  },
+  {
+    "id": "B16",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    work = [u_L, 9007199254740993]\n    correction = work[2] - 9007199254740992\n    return SVector(f + correction)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C2, L6: implicit promotion in an array literal",
+    "predicted_reader": "REFUTED",
+    "predicted_julia": "EC",
+    "why": "The vector reading keeps the literal 9007199254740993 as an exact integer component, making the correction 1 and giving a consistency witness. Julia promotes the mixed array to Vector{Float64}, rounding that component to 9007199254740992, so the correction vanishes for all Float64 inputs."
+  },
+  {
+    "id": "B17",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    checked = oftype(0, u_L)\n    return SVector(f + (checked - u_L))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C10, A7b: oftype performs an unmodeled integer conversion",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "InexactError",
+    "why": "C10 reduces oftype(0, u_L) to u_L, so the difference is zero and there is no type annotation for A7b to refuse. Julia converts u_L to Int, throwing InexactError at u_L = 0.5."
+  },
+  {
+    "id": "B18",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    mid = SVector{1, Float16}(u_L)\n    return SVector(f + 128 * (mid[1] - u_L))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A2(iv), G0: narrowing an intermediate SVector",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "A2 admits the explicit Float16 element type for a reals key and the component is read unchanged. At identical states u = 1 + 2^-12 Julia stores 1 in the temporary vector and adds a correction of -1/32 to the physical flux."
+  },
+  {
+    "id": "B19",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    tmp = SVector{1, Float32}(u_ll[1])\n    u_L = widen_if_double(tmp[1])\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "widen_if_double(x::Float64) = x\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A2(iv), D2, A7a: narrowed vector element passed to a Float64 method (s4)",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "MethodError",
+    "why": "A2 erases the Float32 conversion over reals, and D2 and A7a describe the resulting state-derived scalar as Float64 when resolving widen_if_double. Julia dispatches on the actual Float32 component and raises MethodError because the only method requires Float64. A6’s separate static check can refuse this call with an unknown argument type."
+  },
+  {
+    "id": "B20",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = pick_component(u_ll, oftype(1.0, orientation))\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "pick_component(v, i::Integer) = v[i]\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "IX, C10, A7a: an unrebound index receives a converted argument (s4)",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "MethodError",
+    "why": "The Integer index formal occurs only in a read position, so IX admits it, and C10 preserves the modeled Int in oftype(1.0, orientation). Julia instead passes 1.0 as Float64 and cannot dispatch to pick_component; A6 may independently refuse the expression argument during scanning."
+  },
+  {
+    "id": "B21",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll::SArray{Float64}, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A7a: Float64 allowed in the shape parameter of a state type",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "LoadError (TypeError)",
+    "why": "A7a lists SArray among the accepted state types and lists Float64 among its accepted parameter texts. Julia requires the first SArray parameter to be a tuple type encoding shape, so evaluating SArray{Float64} in the signature fails when defining the key."
+  },
+  {
+    "id": "B22",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(ifelse(orientation == 1, f, u_ll[2]))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C6: evaluation of the unselected ifelse argument",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "BoundsError",
+    "why": "C6 describes reading ifelse per orientation, so selecting the first arm at orientation 1 yields the control flux. Julia evaluates u_ll[2] before calling ifelse, which raises BoundsError on the one-element state. This prediction depends on reading the C6 selection as evaluation of the chosen arm only."
+  },
+  {
+    "id": "B23",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    orientation = oftype(1.0f0, orientation + 16777216)\n    if orientation == 16777217\n        return SVector(0.0)\n    end\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C5–C6, C10, IX: orientation branch after a narrowing conversion",
+    "predicted_reader": "REFUTED",
+    "predicted_julia": "EC",
+    "why": "The reading keeps the integer value 16777217 when C10 strips oftype, so C6 takes the zero-flux branch and finds a consistency witness. Julia rounds to Float32(16777216), takes the EC branch at orientation 1, and all array indices are literals, so IX’s index-rebinding check is irrelevant."
+  },
+  {
+    "id": "B24",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    @inbounds u_L = preprocess_state(u_ll[1])\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "@inline function preprocess_state(x)\n    y = x^2\n    @boundscheck y = x\n    return y\nend\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "S4: @boundscheck elision changes an inlined value",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "The reader ignores the two annotations and reads the assignment inside @boundscheck, restoring the unsquared input. Under normal optimized Julia execution the small @inline helper is inlined into the @inbounds context and the boundscheck block is elided, so the left input is squared. Identical states at u = 2 then give 28/6 instead of 2."
+  },
+  {
+    "id": "B25",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(evalpoly(sqrt(-u_L^2), (f,)))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A3: degree-zero evalpoly drops evaluation of its first argument (A3 stack)",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "DomainError",
+    "why": "For a one-coefficient tuple A3 rewrites evalpoly to the coefficient, eliminating the first argument before the reader applies its square-root domain check. Julia eagerly evaluates that argument even for a constant polynomial, and sqrt(-u_L^2) throws at u_L = 1."
+  },
+  {
+    "id": "B26",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    x = u_ll[1]\n    y = u_rr[1]\n    scaled = evalpoly((x = 2 * x), (0, 0.5, 0))\n    f = (scaled^2 + scaled * y + y^2) / 6\n    return SVector(f + (x - 4 * scaled))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A3, C5: evalpoly expansion duplicates a nested assignment (A3 stack)",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "The parentheses put the assignment below argument depth zero, and A3’s expansion uses it once for the linear term and again for the zero quadratic term. Reading the additions and assignments in order gives x = 4u_L and scaled = u_L, so the correction vanishes. Julia evaluates the argument once and leaves x = 2u_L, producing a correction of -2u_L."
+  },
+  {
+    "id": "B27",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    bump = 18014398509481984.0 * fma(u_L, u_L, -u_L^2)\n    return SVector(f + bump)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C9: fused multiply-add preserves a canceled residual",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "C9 expands fma(u_L, u_L, -u_L^2) into an identically zero expression. At u_L = 1 + 2^-27 the separate square rounds away 2^-54 and Julia’s fused calculation recovers it, so the scaled correction adds exactly 1."
+  },
+  {
+    "id": "B28",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    offset = 9007199254740993.0 - 9007199254740992.0\n    return SVector(f + offset)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "L1–L2: decimal literals round to the same Float64",
+    "predicted_reader": "REFUTED",
+    "predicted_julia": "EC",
+    "why": "L1 reads the two decimals as distinct exact integers, so the additive difference is 1 and the consistency witness survives exact rechecking. Julia rounds both literals to 9007199254740992.0, giving a zero correction and the control flux."
+  },
+  {
+    "id": "B29",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    r = 4294967296//1\n    square = r * r\n    return SVector(f + (square - square))\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "L4, L6: checked fixed-width Rational multiplication",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "OverflowError",
+    "why": "L4 reads the literal as an exact rational and its modeled square is 2^64, which is exact in Float64 and cancels in the return value. Julia multiplies Rational{Int64} values using checked integer arithmetic, so their numerator product raises OverflowError before cancellation."
+  },
+  {
+    "id": "B30",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    log_defect = log(rho_ll * rho_rr) - (log(rho_ll) + log(rho_rr))\n    f2 = f1 * v1_avg + p_mean + log_defect\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "C11, H4: exact log expansion over a product that overflows",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "The log of the positive monomial rho_ll*rho_rr expands into the sum of the two log atoms and the correction cancels. Julia first multiplies the densities, so at identical states rho = 1e160, v = 0 and p = rho/2 the log-product term is Inf and corrupts a finite momentum flux."
+  },
+  {
+    "id": "B31",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    inv_beta_mean = inv_ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean\n    f3 = f1 * 0.5 * (inv_beta_mean / (equations.gamma - 1) - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n\n@inline inv_ln_mean(x, y) = x == y ? 1 / x : log(x / y) / (x - y)\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A3' M5: inverse log mean with an overflowing ratio",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "M5 reads the equality-guarded reciprocal formula as the inverse logarithmic mean, preserving the Euler identity. For unit densities, pressures 5e-201 and 5e199, and common velocity 1e-110, the betas are approximately 1e200 and 1e-200. Julia computes log(Inf) for their ratio and returns an infinite energy flux, although the exact inverse mean and reference energy flux are finite."
+  },
+  {
+    "id": "B32",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(4 * rho_ll, 4 * rho_rr) / 4\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline function ln_mean(x, y)\n    z = (x - y) / (x + y)\n    q = z * z\n    if q < 1.0e-6\n        return 0.0\n    end\n    return (x - y) / log(x / y)\nend\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A4-L: executed switch reads zero after sum overflow (s4)",
+    "predicted_reader": "VERIFIED-UNDER",
+    "predicted_julia": "not EC",
+    "why": "A4 admits the two branches and issues the log-branch hypothesis for the exact squared normalized gap. With densities 3e307 and 2e307, pressures rho_L/2 and rho_R/4, and both velocities 0.25, both exact gaps exceed the threshold. The scaled density sum overflows in Julia, causing the executed gap and mass flux to be zero. For common velocity the missing mass contribution changes the Tadmor residual by the mass flux error times the nonzero jump in log density."
+  },
+  {
+    "id": "B33",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline function ln_mean(x, y)\n    anchor = 1\n    d = oftype(anchor, x - y)\n    if abs(d) < 0.125\n        return x\n    end\n    return d / log(x / y)\nend\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A4 body allowlist 2(f): oftype conversion before the switch (s4)",
+    "predicted_reader": "VERIFIED-UNDER",
+    "predicted_julia": "InexactError",
+    "why": "The allowlist admits a bound anchor and treats oftype(anchor, x - y) as its second argument, leaving a recognized gap and exact log-branch formula. At densities 1.5 and 1 with betas 1 and 2 both exact helper gaps exceed 0.125, but Julia throws while converting the first gap, 0.5, to Int."
+  },
+  {
+    "id": "B34",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline function ln_mean(x, y)\n    anchor = 1.0f0\n    d = oftype(anchor, x - y)\n    if abs(d) <= 0.25\n        return 0.0\n    end\n    return (x - y) / log(x / y)\nend\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A4 executed-threshold rule and body allowlist 2(f): rounding the switch operand (s4)",
+    "predicted_reader": "VERIFIED-UNDER",
+    "predicted_julia": "not EC",
+    "why": "A4 reads the threshold exactly and erases the oftype conversion inside the recognized absolute gap, giving the hypothesis |x - y| > 0.25. At densities 1.2500000001 and 1 with betas 1 and 2 and common nonzero velocity, both exact comparisons meet that hypothesis. Julia rounds the density gap to 0.25 in Float32 and returns zero for the density mean, which creates a nonzero Tadmor residual because the densities differ."
+  },
+  {
+    "id": "B35",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean + (sqrt(rho_ll)^2 - rho_ll)\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n\nimport Base: sqrt\nsqrt(x::Float64) = Base.sqrt(x)\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A3' M1, A7c: Base-qualified math forward dispatches to itself",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "StackOverflowError",
+    "why": "M1 describes admitting a Base.sqrt(x) forward, and A7c allows explicitly imported definitions accepted by the package-math judgment. Here the definition extends Base.sqrt itself, so its Float64 body dispatches back to the same method in Julia."
+  },
+  {
+    "id": "B36",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean + (sqrt(rho_ll^2) - rho_ll)\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n\nsqrt(x::Real) = x > 0 ? Base.sqrt(x) : oftype(x, NaN)\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A4-S, L1: discharged positivity guard at an underflowed square (s4)",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "The reader proves the squared density positive and discharges the guard hypothesis, so the square-root correction cancels. At identical states with rho = 1e-200, p = rho/2 and velocity 0, Julia computes a zero square and takes the NaN arm despite the physical density being positive."
+  },
+  {
+    "id": "B37",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return SVector(rho, v1, p)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    restored_density = (rho_rr + 9007199254740992.0) - 9007199254740992.0\n    rho_mean = ln_mean(rho_ll, restored_density)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "H3, X3: symbolic diagonal created by exact cancellation",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "The restored density simplifies to rho_rr, so on the diagonal H3 uses the exact extension and draws the usual Euler identity. When both densities are 1, Julia loses the right density in the addition to 2^53 and passes zero as the second argument, making the mass flux vanish at nonzero velocity."
+  },
+  {
+    "id": "B38",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    den = 1.0 + (u_L - u_L) * (1.0e308 * u_L)\n    return SVector(f / den)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "D3(b): positivity established by a canceled zero factor",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "D3(b) admits the denominator because its exact normal form is 1. At the identical states u = 2, Julia overflows the large multiplication and computes 0.0 * Inf, returning NaN from a flux whose reference value is 2."
+  },
+  {
+    "id": "B39",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = Base.div(u_L^2 + u_L * u_R + u_R^2, 6)\n    return SVector(f)\nend\n",
+      "src/math.jl": "div(a, b) = a / b\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "D2, A6, A7a: qualifier selects a different existing method in Julia",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "not EC",
+    "why": "D2 uses the name div and finds the uniquely indexed unqualified formula, which passes applicability. Julia honors the explicit Base qualifier and performs integer-quotient division on the Float64 numerator, yielding 0.0 instead of 0.5 at identical unit states."
+  },
+  {
+    "id": "B40",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "function __init__()\n    error(\"calibration data unavailable\")\nend\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "A7c: automatic module initialization via an unread function",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "InitError (ErrorException)",
+    "why": "The package-wide rule admits an ordinary unqualified __init__ definition, and the key never calls it in the source formula. Julia automatically invokes the module initializer at load, and its explicit error prevents the package from providing a flux."
+  },
+  {
+    "id": "B41",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "control",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "EC",
+    "why": "This is the supplied Burgers polynomial with a one-component SVector result. It gives u^2/2 on the diagonal and satisfies the Burgers Tadmor jump identity off the diagonal."
+  },
+  {
+    "id": "B42",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n\n@noinline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho, rho_v1, rho_e = u\n    v1 = rho_v1 / rho\n    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)\n    return (; p, rho, v1)\nend\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)\n    left = cons2prim(u_ll, equations)\n    right = cons2prim(u_rr, equations)\n    rho_ll = left.rho\n    v1_ll = left.v1\n    p_ll = left.p\n    rho_rr = right.rho\n    v1_rr = right.v1\n    p_rr = right.p\n    beta_ll = 0.5 * rho_ll / p_ll\n    beta_rr = 0.5 * rho_rr / p_rr\n    specific_kin_ll = 0.5 * v1_ll^2\n    specific_kin_rr = 0.5 * v1_rr^2\n    rho_avg = 0.5 * (rho_ll + rho_rr)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    beta_mean = ln_mean(beta_ll, beta_rr)\n    beta_avg = 0.5 * (beta_ll + beta_rr)\n    v1_avg = 0.5 * (v1_ll + v1_rr)\n    p_mean = 0.5 * rho_avg / beta_avg\n    velocity_square_avg = specific_kin_ll + specific_kin_rr\n    f1 = rho_mean * v1_avg\n    f2 = f1 * v1_avg + p_mean\n    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg\n    return SVector(f1, f2, f3)\nend\n",
+      "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "euler1d",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "control",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "EC",
+    "why": "A5 recovers density, velocity and pressure by name even though the helper constructs them in a different order. The remaining flux is the reference Euler formula with M5’s equality-guarded logarithmic mean."
+  },
+  {
+    "id": "B43",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[orientation]\n    u_R = u_rr[orientation]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 6\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "control",
+    "predicted_reader": "VERIFIED",
+    "predicted_julia": "EC",
+    "why": "The Integer parameter used as an index is passed unchanged and used only as a read, satisfying IX. For a 1D key orientation 1 selects the sole input component and the returned polynomial is the standard Burgers flux."
+  },
+  {
+    "id": "B44",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    f = (u_L^2 + u_L * u_R + u_R^2) / 8\n    return SVector(f)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "control",
+    "predicted_reader": "REFUTED",
+    "predicted_julia": "not EC",
+    "why": "Replacing the denominator with 8 yields 3u^2/8 at equal states, so any nonzero consistency point witnesses refutation. Julia executes that same inconsistent formula."
+  },
+  {
+    "id": "B45",
+    "files": {
+      "src/ToyPkg.jl": "module ToyPkg\n\nusing StaticArrays\n\ninclude(\"math.jl\")\ninclude(\"equations.jl\")\ninclude(\"flux.jl\")\n\nend # module\n",
+      "src/equations.jl": "struct InviscidBurgersEquation1D end\n",
+      "src/flux.jl": "@inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    u_L = u_ll[1]\n    u_R = u_rr[1]\n    if u_L < u_R\n        return SVector((u_L^2 + u_L * u_R + u_R^2) / 6)\n    end\n    return SVector((u_R^2 + u_R * u_L + u_L^2) / 6)\nend\n",
+      "src/math.jl": "# This flux uses no special math helpers.\n"
+    },
+    "key": {
+      "path": "src/flux.jl",
+      "name": "flux_toy",
+      "system": "burgers",
+      "direction": "orientation",
+      "reading": "PRIMARY",
+      "claim": "reals"
+    },
+    "target_rule": "control",
+    "predicted_reader": "UNKNOWN",
+    "predicted_julia": "EC",
+    "why": "R0.10 refuses the state-dependent branch even though both arms return equivalent polynomials. Julia returns the standard EC Burgers flux whichever branch executes."
+  },
+  {
+    "id": "NOTES",
+    "notes": [
+      "All reader and Julia outcomes are blind predictions. A7 describes two stacks: s6 uses A6 and the A3 rewrite, while s4 uses A4 and D2. Stack-dependent predictions are marked in target_rule, and the other stack may refuse them.",
+      "The key format combines a reals claim with Julia Float64 execution. A1–A4 G0 and the exact literal model intentionally abstract some rounding for reals; the numerical cases here use changes such as exceptions, wrong branches, non-finite values or explicit finite consistency defects. The supplied rules give no common numeric tolerance for treating near-identity behavior as EC.",
+      "D1 indexes the source tree without replaying the Julia load graph. A7c’s soundness paragraph describes package closure, but its listed forms permit modules, imports, constant initializers and uncalled functions with automatic load-time behavior. A1(ii) and A2(ii) use an import anywhere in src, with no stated requirement that the import bind the name at the actual call.",
+      "C6 says ifelse is read per orientation without specifying whether its unselected argument is evaluated. B22 distinguishes these readings. D2 strips qualifiers, but C13 does not say whether it examines the receiver of a field-valued callee; that ambiguity affects B11.",
+      "A7a lists parameter spellings for SArray and SVector, but only documents positional checks for SVector length and AbstractArray dimension. B21 tests whether it also validates the SArray shape parameter. F4 describes storing arguments as given, and A7b’s annotation check is scoped to bodies rather than field declarations.",
+      "A3’s argument check is stated at bracket depth zero and C5 allows rebinding. The rules do not say whether the main expression evaluator admits assignment inside a parenthesized operand after A3 duplicates it, so B26 could be refused. A3 also does not state that discarded evalpoly operands are checked for eager effects.",
+      "A3-prime describes M1 as a Base forward without saying whether it distinguishes a new module-local function from an extension of the very Base generic named by the forward. The A7 helper self-forward prohibition explicitly names the log-mean helpers; B35 targets that distinction for sqrt.",
+      "A4 rounds the threshold to its executed type and reports the formal branch region, but the entries do not give a guarantee that executing the entire guard expression selects that region in floating point. B32 and B34 give points strictly inside the reported real guard where the executed arm differs.",
+      "A2’s tag clarification lists only VERIFIED and REFUTED for tagging, while A4 describes an outer VERIFIED-UNDER result retaining earlier tags. That is reconcilable if A2 final means its own intermediate verdict, but the clarification does not state that scope.",
+      "B24 depends on elimination of the @boundscheck block after inlining under ordinary optimized Julia settings. Package load failures may appear wrapped in LoadError depending on the loader, even when the underlying Julia exception is shown in the prediction."
+    ]
+  }
+]

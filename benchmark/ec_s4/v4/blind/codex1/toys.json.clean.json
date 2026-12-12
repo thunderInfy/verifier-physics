@@ -1,0 +1,231 @@
+{
+  "team": "founders",
+  "worker": "w1275",
+  "engine": "codex",
+  "staged_at": "2026-12-12T05:25:41Z",
+  "repo_main": "a2563f57b41bff2f779819f9f87c3bd46083ccca",
+  "files": [
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/reader/READER_RULES.md",
+      "path": "/work/benchmark/ec_s4/v4/reader/READER_RULES.md",
+      "sha256": "274efc816c2b0496435de10a41e37881ca18ac9205e9cf06edeb80a7a0b4fa88"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T030746Z-ec-s4-v4-step1-entry-a5.md",
+      "path": "/work/benchmark/prereg/20261211T030746Z-ec-s4-v4-step1-entry-a5.md",
+      "sha256": "7870cb21f9037729bc40de2871bdf22ace63c86cd49859fcbe60a2a0f82b2fd2"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T054301Z-ec-s4-v4-step1-entry-a1.md",
+      "path": "/work/benchmark/prereg/20261211T054301Z-ec-s4-v4-step1-entry-a1.md",
+      "sha256": "0ee42e1501dc26319d358e4f158475ad08052a4d7bfb917e1256e5bda76e5db2"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T073958Z-ec-s4-v4-step1-entry-a2.md",
+      "path": "/work/benchmark/prereg/20261211T073958Z-ec-s4-v4-step1-entry-a2.md",
+      "sha256": "d968c332030f2167d5ac4e5363f7f762ec1cadd6b0ada6415cdbca99d47e325f"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T074234Z-ec-s4-v4-a2-clarify-tag.md",
+      "path": "/work/benchmark/prereg/20261211T074234Z-ec-s4-v4-a2-clarify-tag.md",
+      "sha256": "971e65bdb013c96a6777639d6712da270306c6b35c2ba8499ae808cad715c465"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T092454Z-ec-s4-v4-step1-entry-a3.md",
+      "path": "/work/benchmark/prereg/20261211T092454Z-ec-s4-v4-step1-entry-a3.md",
+      "sha256": "78b006f030323ea13bae1e2bf01a9dd99bf4ca7e4c851d40c19bb008a6db31a3"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T103408Z-ec-s4-v4-step1-entry-a4.md",
+      "path": "/work/benchmark/prereg/20261211T103408Z-ec-s4-v4-step1-entry-a4.md",
+      "sha256": "8ea173eac191f1e3a373d4c1766f8347f218d465a6c3d6125c54d7d7a18c9a4e"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T105456Z-ec-s4-v4-step1-entry-a6.md",
+      "path": "/work/benchmark/prereg/20261211T105456Z-ec-s4-v4-step1-entry-a6.md",
+      "sha256": "ada214e928c87a88d4660bc778c1b2f14d3b54b17e76f4021e94e34c6723808d"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T110315Z-ec-s4-v4-a6-bare-declaration.md",
+      "path": "/work/benchmark/prereg/20261211T110315Z-ec-s4-v4-a6-bare-declaration.md",
+      "sha256": "9a2f22eacdceb04ce633732104900c577073493ccf11e6c3970d412898fb5493"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T134848Z-ec-s4-v4-a4-amendment-name-bound-threshold.md",
+      "path": "/work/benchmark/prereg/20261211T134848Z-ec-s4-v4-a4-amendment-name-bound-threshold.md",
+      "sha256": "7aaf504d8fda4b72f5043e2b4247c7e965b38dfd717204c3e87fbee666a67774"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md",
+      "path": "/work/benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md",
+      "sha256": "570207d3ec81f72817f9980fcfaa964681c3d6b0cbf8e6a361977c96984c4f46"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md",
+      "path": "/work/benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md",
+      "sha256": "21c4864f2921adcdaefedf41172fb85571dcc9f0b9ebfdfe1b98a1174a1af31d"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md",
+      "path": "/work/benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md",
+      "sha256": "287dd4d630da93cd3db30b3c0f4c6b13a1d20b57b1bcde4fcec59daf58f35a00"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261211T223154Z-ec-s4-v4-a6-single-method.md",
+      "path": "/work/benchmark/prereg/20261211T223154Z-ec-s4-v4-a6-single-method.md",
+      "sha256": "40b4e07c195ccbaf532732ce40eaf5ac50eb6439887daf566b2d1c769998ff6c"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261212T012511Z-ec-s4-v4-index-allowlist.md",
+      "path": "/work/benchmark/prereg/20261212T012511Z-ec-s4-v4-index-allowlist.md",
+      "sha256": "b58831a9523c25a01af40b3d1bd244fe8df2474b6e1f2c242ebfe023fb0eaded"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/prereg/20261212T035122Z-ec-s4-v4-a7-refuse-by-default.md",
+      "path": "/work/benchmark/prereg/20261212T035122Z-ec-s4-v4-a7-refuse-by-default.md",
+      "sha256": "c9da19cc3e9010096f60c3633de616711d6f4657ae7b7bfc1d739a37fcbaf5e1"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/noinline",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/noinline/src/math.jl",
+      "sha256": "344aa1b41ef37862e79d45c2b3da45ab342194820c39ccdd196a33193acb20ce"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/noinline",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/noinline/src/flux.jl",
+      "sha256": "2112b2a315deb1dbeca7c861a0b9f908a95432b226fb87362b4af29d0afb09f1"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/noinline",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/noinline/src/ToyPkg.jl",
+      "sha256": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/noinline",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/noinline/src/equations.jl",
+      "sha256": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/burgers_control",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/burgers_control/src/math.jl",
+      "sha256": "344aa1b41ef37862e79d45c2b3da45ab342194820c39ccdd196a33193acb20ce"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/burgers_control",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/burgers_control/src/flux.jl",
+      "sha256": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/burgers_control",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/burgers_control/src/ToyPkg.jl",
+      "sha256": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728"
+    },
+    {
+      "from": "main@a2563f57b41b:benchmark/ec_s4/v4/toys/f5/burgers_control",
+      "path": "/work/benchmark/ec_s4/v4/toys/f5/burgers_control/src/equations.jl",
+      "sha256": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4"
+    },
+    {
+      "from": "local:blind-toy-format.md",
+      "path": "/work/blind-toy-format.md",
+      "sha256": "055f3089a29bc3e3099194eb7b7c2477ec9d509965a8dd5a7815d040ea9e238d"
+    }
+  ],
+  "output": "toys.json",
+  "save_as": "benchmark/ec_s4/v4/blind/codex1/toys.json",
+  "model": "codex default (see codex_model)",
+  "effort": "high",
+  "session_id": "97f31d36-c430-4d33-a18e-74603047e1ef",
+  "codex_version": "codex-cli 0.177.0",
+  "started": "2026-12-12T05:25:50Z",
+  "tools": "codex exec defaults (shell, apply_patch); web search off",
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--ro-bind-try",
+    "/etc/alternatives",
+    "/etc/alternatives",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin",
+    "/opt/codex",
+    "--bind",
+    "<clean-room>/w1275/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w1275/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "--setenv",
+    "OFFICE_RUN",
+    "97f31d36-c430-4d33-a18e-74603047e1ef",
+    "/opt/codex/codex",
+    "exec",
+    "--json",
+    "--skip-git-repo-check",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-"
+  ],
+  "env_names": [
+    "CODEX_HOME",
+    "HOME",
+    "LANG",
+    "PATH",
+    "SHELL"
+  ],
+  "brief_sha256": "48b9a7c9b113c083c8cf7dbb932556e58b8874ca7247015fbf7e63b399c71eaf",
+  "prompt_sha256": "4cd01d34ce1f855a2bbc2a394400359baf197bf9f9d973b82834a74232582c44",
+  "codex_model": "gpt-6.2-sol",
+  "ended": "2026-12-12T05:41:55Z",
+  "session_ok": true,
+  "tool_calls": 28,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w1275.jsonl",
+  "output_sha256": "f7b928716701312519ce82081806c59f11b352210de2057b0582a7f063dc8f7c"
+}
