@@ -1683,8 +1683,8 @@ def test_related_fault_is_described_as_the_checker_answers_now():
 
     # the three clauses elsewhere agree with the paragraph: fixed by a rule that is tested, not proven; nothing open
     # of faults 1 to 3 (pass 8b; fault 6 was fixed in the key-path batch, and the clause and the conclusions say so)
-    assert ("Known: faults 1 to 3 below, each now \\U{} (tested, not proven), fault 6, fixed in the key-path batch (now "
-            "ill-posed), and fault 7, latent and fixed.") in body
+    assert ("Known: faults 1 to 3 below, each fixed to \\U{} (tested, not proven), fault 6, fixed in the key-path batch "
+            "(answered as ill-posed), and fault 7, latent and fixed.") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
     assert ("nine fixed (one of them latent, four in a reader under development), one closed by a deny-list for the "
             "forms we tried, one padded and not proven.") in body
@@ -2819,11 +2819,11 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
                  "We know of no verdict reported in this paper that any of them changes; the verdicts of the blind "
                  "sets were not run again",
-                 "The replay caught it when it was wired to that check; the answer is now \\U.",
+                 "The replay caught it when it was wired to that check; fixed: the answer is \\U.",
                  # pass 8b: faults 4 and 5 are one line each in the body, to pay for fault 6
                  "\\emph{Fault 4 (2026-11-30):} a proof text could make Lean accept a later, false statement; a "
                  "deny-list refuses the forms we tried (Appendix~\\ref{app:trust}).",
-                 "exp and log could round the wrong way and are now padded outward, which is tested, not proven",
+                 "exp and log could round the wrong way; fixed: they are padded outward, which is tested, not proven",
                  "a false positive verdict for a formula that divides by zero (fixed), a true identity that was "
                  "refuted (now undecided) and a claim verified over an empty set (fixed: the "
                  "\\rn{emptyset.wrong.main} such verdicts are now answered as ill-posed input).",        # the abstract
@@ -3458,7 +3458,7 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                  "\\rn{emptyset.wrong.main} on main before the fix, in \\rn{emptyset.spellings} spellings, "
                  "\\rn{emptyset.spellings.sweep} found only by the sweep.",
                  "the other \\rn{emptyset.spellings.open}, whose code keys the stored Lean measurement, were fixed in "
-                 "the key-path batch: such inputs are now answered as ill-posed, and a test holds each of the "
+                 "the key-path batch: such inputs are answered as ill-posed, and a test holds each of the "
                  "\\rn{emptyset.wrong.main} to that answer.",
                  "The pin is not changed, and the scorer of the later readings refuses all \\rn{emptyset.refused.wrong}.",
                  "None of the \\rn{emptyset.scan.files} committed JSON files we scanned has such an input; outside set 3 "
@@ -3509,7 +3509,7 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     for said in ("faults we know of in the checking itself (Section~\\ref{sec:trust})",
                  "one padded and not proven.",
                  "and a claim verified over an empty set (fixed: the \\rn{emptyset.wrong.main} such verdicts",
-                 "(tested, not proven), fault 6, fixed in the key-path batch (now ill-posed), and fault 7, latent and fixed.",
+                 "(tested, not proven), fault 6, fixed in the key-path batch (answered as ill-posed), and fault 7, latent and fixed.",
                  # rev2: the abstract's clause, compressed; the count flagged is in sec:differential's generated sentence
                  "the solvers share the checker's wrong \\V{}; the checker now answers such input as ill-posed.",
                  # 2026-12-11: the blind spot counts only the spellings with an empty domain; uR/uR stand apart
@@ -4934,7 +4934,7 @@ def test_fault_11_rests_on_its_records():
                                                         "toys K1, S1 (K1's copy), S2 (3)"]:
         assert said in row, said
     workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
-    assert ("(8)--(11)~Four faults of one shape. The Julia-source reader certified code it had not read, or code "
+    assert ("(8)--(11)~Four faults of one shape. A reader of Julia source that we develop outside this paper certified code it had not read, or code "
             "Julia would not run: a rebound argument, silently skipped statements, a rebound index name, and a method "
             "Julia would not dispatch to. All four showed up on toys. Rerunning the evaluated rounds changed no claim. "
             "Each fix moved the reader to refuse-by-default for that construct.") in workshop

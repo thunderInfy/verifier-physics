@@ -1010,7 +1010,7 @@ Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (
   \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
   exact checks & \rn{trust.size.percent}\% of the package (\rn{trust.size.trusted} of \rn{trust.size.lines} lines)
   is trusted by the count in \code{docs/TRUST.md}. Mutation run: of \rn{mutation.run} sampled faults the tests
-  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each now \U{} (tested, not proven), fault 6, fixed in the key-path batch (now ill-posed), and fault 7, latent and fixed. \\ \addlinespace
+  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each fixed to \U{} (tested, not proven), fault 6, fixed in the key-path batch (answered as ill-posed), and fault 7, latent and fixed. \\ \addlinespace
 Relation table (which check bears on which claim) and the judge of scheme claims & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
   The mutation run put \rn{judge.mutants.table} of its faults into the table and \rn{judge.mutants} into the judge;
   the tests caught \rn{judge.mutants.table.caught} and \rn{judge.mutants.caught}. In the sabotage experiment an
@@ -1050,7 +1050,7 @@ were not run again (what was checked: Appendix~\ref{app:trust}).
 \item \emph{What the checker said.} \V{} for the check of Harten's form, and so for the claim
   \code{tvd\_under\_cfl}. One routine read $x/0^{-1}$ as $x\cdot 0 = 0$ and saw the plain upwind flux.
 \item \emph{How it was found, and whether it is fixed.} A session reading survivors of the mutation run found it,
-  in code that no mutant had touched. It is fixed: the answer is now \U, with the message ``division by
+  in code that no mutant had touched. It is fixed: the answer is \U, with the message ``division by
   0''.\repro{tests/test_harten_form.py::test_flux_dividing_by_a_negative_power_of_zero_is_not_verified}
 \end{enumerate}
 It was one of a family: other spellings of a zero denominator gave the same fault at other entry points. All are
@@ -1073,13 +1073,13 @@ proven, and it sees divisions only; its other limits are listed there.
 compares a printed amplification factor (the factor $g$ of Section~\ref{sec:certs}) with the scheme's, answered \R, label ``exact'', for the upwind
 scheme's factor written
 $|1 - \nu| + \nu z^{-1}$ on $0 < \nu \le 1$, which is true: the search on the normal form read the square-root
-atom, by which the normal form writes $|1 - \nu|$, as $\nu$. The replay caught it when it was wired to that check; the answer is now \U.\repro{tests/test_replay.py::test_stated_amplification}
+atom, by which the normal form writes $|1 - \nu|$, as $\nu$. The replay caught it when it was wired to that check; fixed: the answer is \U.\repro{tests/test_replay.py::test_stated_amplification}
 
 \emph{Fault 4 (2026-11-30):} a proof text could make Lean accept a later, false statement; a
 deny-list refuses the forms we tried (Appendix~\ref{app:trust}).\repro{tests/test_fast.py::test_sanitizer_blocks_a_proof_text_that_goes_on_with_commands}
 
 \emph{Fault 5} is in another tool of the verifier, which encloses trajectories in intervals: exp and log could
-round the wrong way and are now padded
+round the wrong way; fixed: they are padded
 outward, which is tested, not proven (Appendix~\ref{app:trust}).\repro{tests/test_iv_rounding.py::test_raw_exp_and_log_fault_is_still_in_mpmath}
 
 \emph{Fault 6, fixed (found 2026-11-30): a claim about an empty set was verified.} A spec can leave empty the set a
@@ -1090,7 +1090,7 @@ checker asked for no member: upwind with \code{positive\_cfl} $[1, 0]$ got \V, l
 \rn{emptyset.wrong.main} on main before the fix, in \rn{emptyset.spellings} spellings, \rn{emptyset.spellings.sweep} found only
 by the sweep.\repro{tests/test_paper_numbers.py::test_the_fault_of_the_empty_set_is_counted_from_the_sweep}
 One spelling was fixed at once; the other \rn{emptyset.spellings.open}, whose code keys the stored Lean measurement,
-were fixed in the key-path batch: such inputs are now answered as ill-posed, and a test holds each of the
+were fixed in the key-path batch: such inputs are answered as ill-posed, and a test holds each of the
 \rn{emptyset.wrong.main} to that answer.\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified}
 The pin is not changed, and the scorer of the later readings refuses all \rn{emptyset.refused.wrong}. None of the
 \rn{emptyset.scan.files} committed JSON files we scanned has such an input; outside set 3 and the fourth set
@@ -1123,9 +1123,9 @@ the amendment below was being written; none was found on an evaluation-set targe
 verdict, reason, tag or label head changed. Each is fixed by refusing, in amendment entry
 \code{benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md} (commit \code{9b781ce3}; its
 code in \code{42e9caca} and \code{47ffca02}): a body that rebinds an argument and an argument type whose promotion
-the reader cannot read are now \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
+the reader cannot read are \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
 leaves out the point. The \rn{eca4.merged.wrong} toys that A4 as merged answered \textsf{VERIFIED-UNDER} are all
-\U{} now.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_sliver_point_is_outside_the_label_and_inside_the_decimal_reading}
+\U.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_sliver_point_is_outside_the_label_and_inside_the_decimal_reading}
 
 \emph{Fault 9 (2026-12-11): a second false \textsf{VERIFIED-UNDER} in the same reader.} A4 (since
 \code{64d9d4df}) read the statements of a helper before the switch one by one, skipped any it could not read and
@@ -3067,7 +3067,7 @@ Another part of the verifier: the format of physical theories and of evidence, t
   \code{judge.py} & Unit tests only; not in the mutation run. No fault known. \\ \addlinespace
 Interval replay checker for trajectories & validated numerics, on a printed assumption &
   \code{physverify/\allowbreak tools/\allowbreak enclosure.py} & Last-bit tests against exact rationals. The assumption printed until
-  2026-11-29 was false for exp and log (fault 5); their results are now padded outward: tested, not proven. \\ \addlinespace
+  2026-11-29 was false for exp and log (fault 5); fixed: their results are padded outward, tested, not proven. \\ \addlinespace
 Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{physverify/\allowbreak planner.py} & Their output
   counts only if a checker accepts it. Known, fixed: a search that decided nothing printed no line at all. \\
 \bottomrule
@@ -3194,7 +3194,7 @@ is given up as \U.
 \item \emph{How it was found, and whether it is fixed.} The second step of the replay (2026-11-30) hands the point
   to \code{schemes/replay.py}, which evaluates the stated factor as written in pairs of rationals and has no
   value for a square root. The fault was found when the witness was first replayed in this way: the first wrong
-  verdict the replay caught, and a wrong \R{} where fault 1 is a wrong \V. The answer is now \U{}
+  verdict the replay caught, and a wrong \R{} where fault 1 is a wrong \V. Fixed: the answer is \U{}
   with the reason ``witness not confirmed by replay''.\repro{tests/test_replay.py::test_stated_amplification} That
   is a withheld verdict, not a decision: a true identity written with an absolute value is not verified either.
   The \rn{faults.amp.specs} committed specs with this form are
