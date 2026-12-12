@@ -17,14 +17,16 @@ PREREG = ROOT / "benchmark" / "prereg"
 ENTRY = PREREG / "20261212T061208Z-ec-s4-v4-blind-codex1.md"
 CORRECTION = PREREG / "20261212T061849Z-ec-s4-v4-blind-codex1-correction.md"
 RECORD = PREREG / "20261212T062203Z-ec-s4-v4-blind-codex1-record.md"
+CORRECTION2 = PREREG / "20261212T070458Z-ec-s4-v4-blind-codex1-report-sentence.md"
 TOYS_JSON_SHA = "f7b928716701312519ce82081806c59f11b352210de2057b0582a7f063dc8f7c"
 HARNESS = {"julia_blind1.py": "38480b72a48a79d5c182d8dc05fa861b93041e2528af72ebfc3b31a124ba4e62",   # as corrected
-           "run_toys_blind1.py": "8114c41633d7baa9affb332b297a1166d193ec9d50126a50d6fcd6949fc147e2",
+           "run_toys_blind1.py": "3f6ff91f4f9d8f0169cd75af092d73ef1cd18bc0318ee3c04eb80b410e341d9b",   # as corrected (2)
            "make_toys_blind1.py": "c95fabd7a8c65be576c246784fae684812a2a0c7d044f72e57ba312a68ed63f6"}
 RECORDS = {"julia_blind1.json": "b1bd3d34084d0a7c28298995d6fee9174b564cfbd195f8dc83579da8d1f26f72",
            "JULIA_BLIND1.md": "4073e9b9fb7b32c00d56a29dbf8f6abe0466d9e2d6944200d040784681c8ed95",
            "toys_blind1.json": "b0e44fb96c4f1f4eb251171ecb36c7508c7bd5d2efe03cf9807f0e820c078c86",
-           "TOYS_BLIND1.md": "2d4969aa0cf184547e2da035ff3b3bd501171a08ece2e73e92b517ca25507959"}
+           "TOYS_BLIND1.md": "34eed997cbdbdebff1e2d3aabbbc8569ba8967c5ebc1e4d9610a23b1b3aaf42c"}   # after correction 2
+TOYS_MD_IN_RECORD = "2d4969aa0cf184547e2da035ff3b3bd501171a08ece2e73e92b517ca25507959"
 FALSE_YES = {"s6": "B01 B02 B03 B04 B05 B06 B07 B08 B10 B11 B12 B13 B14 B15 B17 B18 B22 B24 B25 B29 B39 B40".split(),
              "s4": ("B01 B02 B03 B04 B05 B06 B07 B08 B10 B11 B12 B13 B14 B15 B17 B18 B19 B20 B22 B24 B29 B33 B34 B39 "
                     "B40").split()}
@@ -55,7 +57,8 @@ def test_source_and_harness_pinned():
     e = ENTRY.read_text()
     assert TOYS_JSON_SHA in e
     assert "823ebbcf5ef5c9d1fdc2476b55933bd9dd683b68441eccda794112efed5a1134" in e    # julia_blind1.py as pinned
-    assert HARNESS["run_toys_blind1.py"] in e and HARNESS["make_toys_blind1.py"] in e
+    assert "8114c41633d7baa9affb332b297a1166d193ec9d50126a50d6fcd6949fc147e2" in e and HARNESS["make_toys_blind1.py"] in e
+    assert HARNESS["run_toys_blind1.py"] in CORRECTION2.read_text()
     assert HARNESS["julia_blind1.py"] in CORRECTION.read_text()
 
 
@@ -69,7 +72,11 @@ def test_records_by_sha256():
     r = RECORD.read_text()
     for f, h in RECORDS.items():
         assert sha(OUT / f) == h, f
-        assert h in r, f
+        if f != "TOYS_BLIND1.md":           # the report was regenerated under correction 2 (text only)
+            assert h in r, f
+    assert TOYS_MD_IN_RECORD in r
+    c2 = CORRECTION2.read_text()
+    assert TOYS_MD_IN_RECORD in c2 and RECORDS["toys_blind1.json"] in c2
 
 
 def test_false_verdict_rule():
