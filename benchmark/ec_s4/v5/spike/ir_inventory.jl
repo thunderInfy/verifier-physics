@@ -409,6 +409,11 @@ if get(out, "construct", "") == "ok"
         out["depth_cap_hit"] = CAP_HIT
         out["walk"] = "ok"
         haskey(ENV, "IR_DUMP") && write(ENV["IR_DUMP"], canon)
+        if haskey(ENV, "IR_EXPORT")
+            # v5 S2: the same IR as data (ir_export.jl), plus the equations constructor's IR; nothing above changes
+            Base.include(Main, joinpath(@__DIR__, "..", "ir_export.jl"))
+            Base.invokelatest(Main.export_key, ENV["IR_EXPORT"], ci, sig, eq, local_mod, SYS, out)
+        end
     catch e
         out["walk"] = "error"
         out["error"] = errmsg(e)

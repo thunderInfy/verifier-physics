@@ -1,0 +1,3099 @@
+{
+ "rows": [
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "kw_callee",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "default_overwrites_explicit",
+   "ir_sha256": "bfdc65555863a0bffee90ea08f93fbb0323e3ad94544fc9b54ec5f3d45d6d1bf",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "kw_single_cons2prim",
+   "ir_sha256": "ff0b63e2b1a04fce109dad587f20b2c41c45e23e409ef6aa3e628ed405b33ab9",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "noinline",
+   "ir_sha256": "1fcd9696617e25e8d17e1c9be974ca2c70e8eabe6cafe2f5a81a2b51583364d1",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "propagate_inbounds_qualified",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "generated_body",
+   "ir_sha256": "d2bf09022d7e901960e811d9ffcfce5985b3428cb04181b5cba62e232d6f9b48",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin getfield(Any, 1)",
+    "ROOT: builtin getfield(Any, 2)",
+    "ROOT: dynamic call *(0.5, Any)",
+    "ROOT: dynamic call *(Any, 0.5)",
+    "ROOT: dynamic call *(Any, Any)",
+    "ROOT: dynamic call +(Any, Any)",
+    "ROOT: dynamic call -(Any, Any)",
+    "ROOT: dynamic call /(Any, Any)",
+    "ROOT: dynamic call /(Float64, Any)",
+    "ROOT: dynamic call SVector(Any, Any, Any)",
+    "ROOT: dynamic call indexed_iterate(Any, 1)",
+    "ROOT: dynamic call indexed_iterate(Any, 2, Any)",
+    "ROOT: dynamic call indexed_iterate(Any, 3, Any)",
+    "ROOT: dynamic call literal_pow(typeof(^), Any, Val{2}())",
+    "ROOT: dynamic call ln_mean(Any, Any)",
+    "ROOT: non-concrete stmt 1 :: Any",
+    "ROOT: non-concrete stmt 2 :: Any",
+    "ROOT: non-concrete stmt 3 :: Any",
+    "ROOT: non-concrete stmt 4 :: Any",
+    "ROOT: non-concrete stmt 5 :: Any",
+    "ROOT: non-concrete stmt 6 :: Any",
+    "ROOT: non-concrete stmt 7 :: Any",
+    "ROOT: non-concrete stmt 8 :: Any",
+    "ROOT: non-concrete stmt 9 :: Any",
+    "ROOT: non-concrete stmt 10 :: Any",
+    "ROOT: non-concrete stmt 11 :: Any",
+    "ROOT: non-concrete stmt 12 :: Any",
+    "ROOT: non-concrete stmt 13 :: Any",
+    "ROOT: non-concrete stmt 14 :: Any",
+    "ROOT: non-concrete stmt 15 :: Any",
+    "ROOT: non-concrete stmt 16 :: Any",
+    "ROOT: non-concrete stmt 17 :: Any",
+    "ROOT: non-concrete stmt 18 :: Any",
+    "ROOT: non-concrete stmt 19 :: Any",
+    "ROOT: non-concrete stmt 20 :: Any",
+    "ROOT: non-concrete stmt 21 :: Any",
+    "ROOT: non-concrete stmt 22 :: Any",
+    "ROOT: non-concrete stmt 23 :: Any",
+    "ROOT: non-concrete stmt 24 :: Any",
+    "ROOT: non-concrete stmt 25 :: Any",
+    "ROOT: non-concrete stmt 26 :: Any",
+    "ROOT: non-concrete stmt 27 :: Any",
+    "ROOT: non-concrete stmt 28 :: Any",
+    "ROOT: non-concrete stmt 29 :: Any",
+    "ROOT: non-concrete stmt 30 :: Any",
+    "ROOT: non-concrete stmt 31 :: Any",
+    "ROOT: non-concrete stmt 32 :: Any",
+    "ROOT: non-concrete stmt 33 :: Any",
+    "ROOT: non-concrete stmt 34 :: Any",
+    "ROOT: non-concrete stmt 35 :: Any",
+    "ROOT: non-concrete stmt 36 :: Any",
+    "ROOT: non-concrete stmt 37 :: Any",
+    "ROOT: non-concrete stmt 38 :: Any",
+    "ROOT: non-concrete stmt 39 :: Any",
+    "ROOT: non-concrete stmt 40 :: Any",
+    "ROOT: non-concrete stmt 44 :: Any",
+    "ROOT: non-concrete stmt 45 :: Any",
+    "ROOT: non-concrete stmt 46 :: Any",
+    "ROOT: non-concrete stmt 47 :: Any",
+    "ROOT: non-concrete stmt 48 :: Any",
+    "ROOT: non-concrete stmt 49 :: Any",
+    "ROOT: non-concrete stmt 50 :: Any",
+    "Main.ToyPkg.cons2prim: non-concrete code_typed gave 1 results"
+   ],
+   "respelled": [],
+   "rettype": "Any",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "eval_plain",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "eval_loop_function_overwrite",
+   "ir_sha256": "37c8b45a2810e70d4e2feeae15a7bb4e337f1d2d979f58e629262e8958ee719b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "eval_loop_oneline_overwrite",
+   "ir_sha256": "2a1886a8f206d72761bf6a90a08ceb590cbdbcf4132a8ee976623ff55b2a1400",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 8"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "eval_interpolated_name",
+   "ir_sha256": "2a1886a8f206d72761bf6a90a08ceb590cbdbcf4132a8ee976623ff55b2a1400",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 8"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "eval_meta_parse",
+   "ir_sha256": "2a1886a8f206d72761bf6a90a08ceb590cbdbcf4132a8ee976623ff55b2a1400",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 8"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "include_non_jl",
+   "ir_sha256": "2a1886a8f206d72761bf6a90a08ceb590cbdbcf4132a8ee976623ff55b2a1400",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 8"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "inbounds_in_range",
+   "ir_sha256": "19811116118c16dd96792a039619164fc6fb03a81ca2e0a7112abe4be1e01183",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "inbounds_out_of_range",
+   "ir_sha256": "893a1cc292b41f5fda2c7bcc19df059fc730777faa6fbdd1a01beb77850ff10f",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin getfield(Tuple{Float64, Float64, Float64}, 4, true)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 1"
+   ],
+   "rettype": "Union{}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered but throw paths",
+   "coverage_minimal": "covered but throw paths",
+   "error": null,
+   "id": "destructure_too_many",
+   "ir_sha256": "e071e895a017a2438cb0b24dd37c9cbf16120d7e6565f6b05e1975c487f6231a",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": "Union{}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.BoundsError Tuple{Type{BoundsError}, Any, Int64}",
+    "ROOT: throw",
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "where_integer_helper",
+   "ir_sha256": "eea5113ab9a9100193c62b20e0a4e18fa1006e1eb78b409d5a3e85b713a7f39e",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.half), Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "ln_mean_float32",
+   "ir_sha256": "56872fbc7e8e90b8e139ce6f82d0f3ad5ebf1b67d1d2fe38b97ebd63965b57a6",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.ln_mean), Float64, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "ln_mean_where_abstractfloat",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "ErrorException: Calling invoke(f, t, args...) would throw: MethodError: no method matching invoke flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64}) The function `flux_toy` exists, but no method is defined for this combination of argument types. Clo",
+   "id": "key_float32_equations",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "error"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "ErrorException: Calling invoke(f, t, args...) would throw: MethodError: no method matching invoke flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64}) The function `flux_toy` exists, but no method is defined for this combination of argument types. Clo",
+   "id": "key_int32_orientation",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "error"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "inner_ctor_derived",
+   "ir_sha256": "838ba972a531482e56d681dfcb6f89643c14e32e023e5cdc257047198c078ad5",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "error",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "MethodError: MethodError: no method matching Main.ToyPkg.CompressibleEulerEquations1D(::Float64) The type `Main.ToyPkg.CompressibleEulerEquations1D` exists, but no method is defined for this combination of argument types when trying to construct it. Closest candidates are: Main.ToyPkg.CompressibleEulerEquatio",
+   "id": "outer_ctor_float32_only",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "two_one_arg_ctors",
+   "ir_sha256": "838ba972a531482e56d681dfcb6f89643c14e32e023e5cdc257047198c078ad5",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "parametric_inner_ctor",
+   "ir_sha256": "838ba972a531482e56d681dfcb6f89643c14e32e023e5cdc257047198c078ad5",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "int_times_float_control",
+   "ir_sha256": "7c16500da08b09bc2c403303bd4045269a90102fb9e0d2c7ea9bceed000df85f",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "int_times_float_extra",
+   "ir_sha256": "32e4b324aa44ac18feb354d0e1858be8b79f4feabaf09ef903da3a73e67e448b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "int_times_float_read_file",
+   "ir_sha256": "32e4b324aa44ac18feb354d0e1858be8b79f4feabaf09ef903da3a73e67e448b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "integer_times_abstractfloat_extra",
+   "ir_sha256": "32e4b324aa44ac18feb354d0e1858be8b79f4feabaf09ef903da3a73e67e448b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "unqualified_times_extra",
+   "ir_sha256": "32e4b324aa44ac18feb354d0e1858be8b79f4feabaf09ef903da3a73e67e448b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "literal_pow_extra",
+   "ir_sha256": "6c577ec7774d66a2d575be5af6188d19b3e88ad339b6b864bc6b1fb290b32e85",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "literal_pow_read_file",
+   "ir_sha256": "6c577ec7774d66a2d575be5af6188d19b3e88ad339b6b864bc6b1fb290b32e85",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "ifelse_control",
+   "ir_sha256": "3ba28e37f06903daf4d99568f31c06fabc4dd53213be047c94109e474e5dc446",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin ifelse(Bool, Float64, 0.0)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "ifelse_extra",
+   "ir_sha256": "17f0bd83fc0f17d19fd34324d3670abae64710e772f944002205ecf485672555",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "StackOverflowError: StackOverflowError:",
+   "id": "promote_rule_extra",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "error"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "convert_extra",
+   "ir_sha256": "4a925744618453809bccf77b38c634624b24aa908fe3f19d9a9a553c2de9c1f5",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "getindex_extra",
+   "ir_sha256": "2dc8a5e359dd063ac74377f192a5ebca37c28f6c116bdfe2a3d2dc25ec832484",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "const_global_in_body",
+   "ir_sha256": "4d17896f7f4cfe84287e8a38f510d8237b984930609df40c7e895ddb99653c2e",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "const_shadows_function",
+   "ir_sha256": "eea5113ab9a9100193c62b20e0a4e18fa1006e1eb78b409d5a3e85b713a7f39e",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(Float64, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "LoadError: LoadError: invalid assignment to constant ToyPkg.half. This redefinition may be permitted using the `const` keyword. in expression starting at <repo>/benchmark/ec_s4/v4/toys/f5/global_assign_function/src/extra.jl:1",
+   "id": "global_assign_function",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "const_rebound_via_global",
+   "ir_sha256": "4d17896f7f4cfe84287e8a38f510d8237b984930609df40c7e895ddb99653c2e",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "closure_in_flux",
+   "ir_sha256": "e701532695b7a07a1182dba994942cb16785ef38a9d1caae89b37cf13ec93ad1",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin setfield!(Core.Box, :contents, 0.25)",
+    "ROOT: builtin setfield!(Core.Box, :contents, 0.5)",
+    "ROOT: dynamic call *(0.5, Any)",
+    "ROOT: dynamic call *(Any, Float64)",
+    "ROOT: dynamic call +(Float64, Any)",
+    "ROOT: dynamic call /(Any, Float64)",
+    "ROOT: new Core.Box (mutable)()",
+    "ROOT: new Main.ToyPkg.var\"#flux_toy##0#flux_toy##1\"(Core.Box)",
+    "ROOT: non-concrete stmt 100 :: Any",
+    "ROOT: non-concrete stmt 149 :: Any",
+    "ROOT: non-concrete stmt 150 :: Any",
+    "ROOT: non-concrete stmt 154 :: Any",
+    "ROOT: non-concrete stmt 162 :: Any",
+    "ROOT: non-concrete stmt 163 :: Any",
+    "ROOT: non-concrete stmt 164 :: Any",
+    "StaticArrays.StaticArray: dynamic call %2(Tuple{Float64, Vararg{Any}})",
+    "StaticArrays.StaticArray: dynamic call StaticArrays.Args(Tuple{Float64, Vararg{Any}})",
+    "StaticArrays.StaticArray: dynamic call construct_type(SVector, StaticArrays.Args{T} where T<:Tuple{Float64, Vararg{Any}})",
+    "StaticArrays.StaticArray: non-concrete stmt 1 :: StaticArrays.Args{T} where T<:Tuple{Float64, Vararg{Any}}",
+    "StaticArrays.StaticArray: non-concrete stmt 2 :: Any",
+    "StaticArrays.StaticArray: non-concrete stmt 3 :: Any",
+    "StaticArrays.StaticArray: non-concrete slot 2 :: Tuple{Float64, Vararg{Any}}",
+    "Main.ToyPkg.#flux_toy##0: builtin getfield(Core.Box, :contents)",
+    "Main.ToyPkg.#flux_toy##0: builtin getfield(Main.ToyPkg.var\"#flux_toy##0#flux_toy##1\", :scale)",
+    "Main.ToyPkg.#flux_toy##0: builtin isdefined(Core.Box, :contents)",
+    "Main.ToyPkg.#flux_toy##0: dynamic call *(Any, Float64)",
+    "Main.ToyPkg.#flux_toy##0: statement Expr:throw_undef_if_not",
+    "Main.ToyPkg.#flux_toy##0: non-concrete stmt 5 :: Any",
+    "Main.ToyPkg.#flux_toy##0: non-concrete stmt 6 :: Any",
+    "Main.ToyPkg.#flux_toy##0: non-concrete stmt 8 :: Any"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "Any",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "Main.ToyPkg.#flux_toy##0: 1 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "closure_in_ln_mean",
+   "ir_sha256": "0a7f97f222df8928c5ce62aed59b5d792d39f4a8ec130e77639df9911798d82c",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin setfield!(Core.Box, :contents, 1.0)",
+    "ROOT: builtin setfield!(Core.Box, :contents, 2.0)",
+    "ROOT: dynamic call *(Any, 0.5)",
+    "ROOT: dynamic call *(Any, Any)",
+    "ROOT: dynamic call *(Any, Float64)",
+    "ROOT: dynamic call +(Any, Any)",
+    "ROOT: dynamic call +(Any, Float64)",
+    "ROOT: dynamic call -(Any, Float64)",
+    "ROOT: dynamic call /(Float64, Any)",
+    "ROOT: dynamic call SVector(Any, Any, Any)",
+    "ROOT: new Core.Box (mutable)()",
+    "ROOT: new Main.ToyPkg.var\"#ln_mean##0#ln_mean##1\"(Core.Box)",
+    "ROOT: non-concrete stmt 121 :: Any",
+    "ROOT: non-concrete stmt 123 :: Any",
+    "ROOT: non-concrete stmt 148 :: Any",
+    "ROOT: non-concrete stmt 150 :: Any",
+    "ROOT: non-concrete stmt 158 :: Any",
+    "ROOT: non-concrete stmt 159 :: Any",
+    "ROOT: non-concrete stmt 160 :: Any",
+    "ROOT: non-concrete stmt 164 :: Any",
+    "ROOT: non-concrete stmt 165 :: Any",
+    "ROOT: non-concrete stmt 166 :: Any",
+    "ROOT: non-concrete stmt 167 :: Any",
+    "ROOT: non-concrete stmt 168 :: Any",
+    "ROOT: non-concrete stmt 169 :: Any",
+    "ROOT: non-concrete stmt 170 :: Any",
+    "Main.ToyPkg.#ln_mean##0: builtin getfield(Core.Box, :contents)",
+    "Main.ToyPkg.#ln_mean##0: builtin getfield(Main.ToyPkg.var\"#ln_mean##0#ln_mean##1\", :c)",
+    "Main.ToyPkg.#ln_mean##0: builtin isdefined(Core.Box, :contents)",
+    "Main.ToyPkg.#ln_mean##0: dynamic call *(Any, Float64)",
+    "Main.ToyPkg.#ln_mean##0: statement Expr:throw_undef_if_not",
+    "Main.ToyPkg.#ln_mean##0: non-concrete stmt 5 :: Any",
+    "Main.ToyPkg.#ln_mean##0: non-concrete stmt 6 :: Any",
+    "Main.ToyPkg.#ln_mean##0: non-concrete stmt 8 :: Any"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "Any",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "Main.ToyPkg.#ln_mean##0: 1 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "try_finally_flux",
+   "ir_sha256": "79177e596c5fb5aef46b2bf0efa739ff67e62502f18ad78a6c74a1581bc47491",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "try_finally_ln_mean",
+   "ir_sha256": "2f31112b293c034f16453d29b4023ec92408ce40ff159ab35d0085ba09d8582c",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: statement Expr:leave",
+    "ROOT: statement Expr:pop_exception",
+    "ROOT: statement PhiCNode",
+    "ROOT: statement UpsilonNode",
+    "ROOT: statement literal:Core.EnterNode",
+    "ROOT: non-concrete stmt 115 :: Any",
+    "ROOT: non-concrete stmt 147 :: Any"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "broadcast_user_type",
+   "ir_sha256": "c4e97626a612cf399dc5bc0f3069c3e58b59b1d05c78177063e1c033b47b653d",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "dot_broadcast_pirated",
+   "ir_sha256": "57245a7d05b016ba49a59bad52bc6b4e78c1e9543bc1a7625f2693f27c3bfdff",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "return_type_callee",
+   "ir_sha256": "a1118229e0d9d38bd6025f16b7e8779009066b9a31865999b10ec41d62c43789",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic add_int(Int64, Int64)",
+    "ROOT: intrinsic fptosi(Int64, Float64)",
+    "ROOT: intrinsic mul_int(Int64, Int64)",
+    "ROOT: intrinsic sitofp(Float64, Int64)",
+    "ROOT: intrinsic sub_int(Int64, Int64)",
+    "ROOT: intrinsic trunc_llvm(Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.InexactError Tuple{Type{InexactError}, Symbol, Any, Vararg{Any}}",
+    "ROOT: throw",
+    "ROOT: 6 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "return_type_ln_mean",
+   "ir_sha256": "69a294d90902b9771cac1dd9bc8d5174ab2ea6e6a80a886ecde81c47623e1e16",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic fptosi(Int64, Float64)",
+    "ROOT: intrinsic sitofp(Float64, Int64)",
+    "ROOT: intrinsic trunc_llvm(Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.InexactError Tuple{Type{InexactError}, Symbol, Any, Vararg{Any}}",
+    "ROOT: throw",
+    "ROOT: 4 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "typed_local",
+   "ir_sha256": "64f40ff62665190f9f0c8b73272d686e0076c8abd77b640c530256f7f8b33303",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic fptosi(Int64, Float64)",
+    "ROOT: intrinsic sitofp(Float64, Int64)",
+    "ROOT: intrinsic trunc_llvm(Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.InexactError Tuple{Type{InexactError}, Symbol, Any, Vararg{Any}}",
+    "ROOT: throw",
+    "ROOT: 1 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "type_assert",
+   "ir_sha256": "e3bc8fac82caea6e57da52ea38e6989e4961504d48ba7d3a8b3ccbd9a288b0cb",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin typeassert(Float64, DataType)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "burgers_control",
+   "ir_sha256": "184acdef9e56bfa6ebef2fedf711e69312f81d9a79e9dac451ab24fe8f0f8cee",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "burgers_div_int_extra",
+   "ir_sha256": "f62d558b6792537774396c91495a23e98b1c6f2867446c1d831629fd14ade191",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "burgers_literal_pow_extra",
+   "ir_sha256": "90285512651fd09b4e542f280d5e22d71433ef919f5a9aa7de8c713bd760bbf3",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "f5",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "helper_real_typed",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "helper_forward_pair",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "helper_float32_and_real",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "helper_integer_only",
+   "ir_sha256": "56872fbc7e8e90b8e139ce6f82d0f3ad5ebf1b67d1d2fe38b97ebd63965b57a6",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.ln_mean), Float64, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered but throw paths",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "helper_forward_most_specific",
+   "ir_sha256": "1ccf9555906bf95f1f2d6898b3018e2adbee8f61100a420471cc4d027c09df3c",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: invoke Main.ToyPkg.ln_mean Tuple{typeof(Main.ToyPkg.ln_mean), Float64, Float64}",
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "callee_svector_int_param",
+   "ir_sha256": "119321a81800af6ef573e55bbb7c372c7766098dd2c421e1d1e55538429d90a8",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.cons2prim), SVector{3, Float64}, Main.ToyPkg.CompressibleEulerEquations1D{Float64})"
+   ],
+   "respelled": [],
+   "rettype": "Union{}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "callee_abstractvector_state",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "callee_abstractvector_tuple_arg",
+   "ir_sha256": "793c85c99835621bc250d1373e27679cb931056c868398df0e3e755e49db7e2b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.unpack3), Tuple{Float64, Float64, Float64})"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 3"
+   ],
+   "rettype": "Union{}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "key_equations_float64",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "ErrorException: Calling invoke(f, t, args...) would throw: MethodError: no method matching invoke flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64}) The function `flux_toy` exists, but no method is defined for this combination of argument types. Clo",
+   "id": "key_equations_real",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "error"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "key_equations_subtype",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "ctor_outer_real",
+   "ir_sha256": "838ba972a531482e56d681dfcb6f89643c14e32e023e5cdc257047198c078ad5",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "error",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "MethodError: MethodError: no method matching Main.ToyPkg.CompressibleEulerEquations1D(::Float64) The type `Main.ToyPkg.CompressibleEulerEquations1D` exists, but no method is defined for this combination of argument types when trying to construct it. Closest candidates are: Main.ToyPkg.CompressibleEulerEquatio",
+   "id": "ctor_outer_integer",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "callee_two_ordered",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "callee_float_literal_arg",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "helper_where_integer",
+   "ir_sha256": "56872fbc7e8e90b8e139ce6f82d0f3ad5ebf1b67d1d2fe38b97ebd63965b57a6",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.ln_mean), Float64, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "ErrorException: Calling invoke(f, t, args...) would throw: MethodError: no method matching invoke flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64}) The function `flux_toy` exists, but no method is defined for this combination of argument types. Clo",
+   "id": "key_equations_real_wrong",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "error"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "ret_float64_callee",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "typed_local_float64",
+   "ir_sha256": "ae30329ba22f3da9f5a04583c957aa4412bbf2d07b8e41c7ab50f135e911ba3b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "assert_float64",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "key_return_int",
+   "ir_sha256": "77f0821f0e6454478178318dca168f0a103fe2357be872abb6f230ac0a33eb00",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic fptosi(Int64, Float64)",
+    "ROOT: intrinsic trunc_llvm(Float64)",
+    "ROOT: builtin tuple(Int64, Int64, Int64)",
+    "ROOT: new SVector{3, Int64}(Tuple{Int64, Int64, Int64})"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Int64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.InexactError Tuple{Type{InexactError}, Symbol, Any, Vararg{Any}}",
+    "ROOT: throw",
+    "ROOT: 3 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "error",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "InexactError: InexactError: Int64(2.5000000000000004)",
+   "id": "ctor_typed_local_int",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "annotation_unread_function",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_allowlisted_extra",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_include_subdir",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_eval_unused",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_base_show_own_type",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_macro_definition_unused",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_indexed_iterate_piracy",
+   "ir_sha256": "7342585b684d534ec53e278e1a808eb4abf963ccd77edbbca52634f0ef54319c",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_getproperty_piracy",
+   "ir_sha256": "744ae7cf81400c03cd6245417635d101ffe2db859e60f6599e56e9d60a2f66bc",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_global_unrelated",
+   "ir_sha256": "f76966766e7cc3a42a4fb3ca3e85180dc858f788bd69f1f3d9d52dfd27f8d390",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_import_getindex",
+   "ir_sha256": "2dc8a5e359dd063ac74377f192a5ebca37c28f6c116bdfe2a3d2dc25ec832484",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 6"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "pkg_callable_typeof",
+   "ir_sha256": "2a1886a8f206d72761bf6a90a08ceb590cbdbcf4132a8ee976623ff55b2a1400",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 8"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "burgers_allowlisted_extra",
+   "ir_sha256": "184acdef9e56bfa6ebef2fedf711e69312f81d9a79e9dac451ab24fe8f0f8cee",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered but throw paths",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "burgers_unqualified_div",
+   "ir_sha256": "0efb5d89fe08401843842e5acce4b32fb8788c215a0c8a79848ccadf1b19d0b7",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "a7",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: invoke Main.ToyPkg./ Tuple{typeof(Main.ToyPkg.:/), Float64, Int64}",
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B01",
+   "ir_sha256": "ffda78d62a07b46fe0304182563319e106fd6d8aa3ee4964c9dc6980be224dc9",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin getglobal(Module, :blind_quadratic)",
+    "ROOT: dynamic call %1(Float64, Float64)",
+    "ROOT: dynamic call SVector(Any)",
+    "ROOT: non-concrete stmt 1 :: Any",
+    "ROOT: non-concrete stmt 8 :: Any",
+    "ROOT: non-concrete stmt 9 :: Any"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Any",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "UndefVarError: UndefVarError: `flux_toy` not defined in `Main.ToyPkg` Suggestion: check for spelling errors or missing imports.",
+   "id": "B02",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "UndefVarError: UndefVarError: `InviscidBurgersEquation1D` not defined in `Main.ToyPkg` Suggestion: check for spelling errors or missing imports.",
+   "id": "B03",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B04",
+   "ir_sha256": "184acdef9e56bfa6ebef2fedf711e69312f81d9a79e9dac451ab24fe8f0f8cee",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "LoadError: LoadError: ArgumentError: invalid base 10 digit 's' in \"six\" in expression starting at <raw>/codex1/B05/src/math.jl:1",
+   "id": "B05",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "LoadError: LoadError: UndefVarError: `missing_calibration_record` not defined in `Main.ToyPkg` Suggestion: check for spelling errors or missing imports. in expression starting at <raw>/codex1/B06/src/math.jl:1",
+   "id": "B06",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "LoadError: LoadError: UndefVarError: `@muladd` not defined in `Main.ToyPkg` Suggestion: check for spelling errors or missing imports. in expression starting at <raw>/codex1/B07/src/flux.jl:4 in expression starting at <raw>/codex1/B07/src/flux.jl:1",
+   "id": "B07",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B08",
+   "ir_sha256": "44edaee1b0e0cf739a1919a4d47ebcc2e3c8998be321906abede911f895d91d6",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: dynamic call %13(Float64)",
+    "ROOT: statement GlobalRef",
+    "ROOT: non-concrete stmt 13 :: Any",
+    "ROOT: non-concrete stmt 14 :: Any"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Any",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B09",
+   "ir_sha256": "f3999db64faf9219c20d775772cc897a30f5a45d1f42253e101d03f6c20c0c2c",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "ErrorException: Calling invoke(f, t, args...) would throw: MethodError: no method matching invoke flux_toy(::SVector{1, Float64}, ::SVector{1, Float64}, ::Int64, ::Main.ToyPkg.InviscidBurgersEquation1D) The function `flux_toy` exists, but no method is defined for this combination of argument types. Closest candida",
+   "id": "B10",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "error"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B11",
+   "ir_sha256": "9822d67a6dce4d556747ecee029c8cfd6fa6017d39167250b563a02f73c61c19",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(0.5, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 1"
+   ],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "error",
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "InexactError: InexactError: Int64(0.5)",
+   "id": "B12",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B13",
+   "ir_sha256": "847485bdda8ff53af96a4aa401f7c566b71db0fc85a9ead07fd0c32cab9e4912",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic trunc_llvm(Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.InexactError Tuple{Type{InexactError}, Symbol, Any, Vararg{Any}}",
+    "ROOT: throw",
+    "ROOT: 1 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B14",
+   "ir_sha256": "c7132a6f95baafeb4efe7dc71d643b92c5454bef008a12882b946b2f2be7f77e",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(-), Tuple{Float64, Float64}, Tuple{Float64, Float64})"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B15",
+   "ir_sha256": "6d17af6bac29aaa226d9dd9e1b6c3a84ccac228168bc2e062093337fae7061ac",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(zero), Tuple{Float64, Float64})"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B16",
+   "ir_sha256": "1059557c3501bba53e063919547fc09e396dcf3ec8543b2c66b1d1221e570bc6",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic bitcast(DataType, Int64)",
+    "ROOT: intrinsic sitofp(Float64, 9007199254740993)",
+    "ROOT: intrinsic sub_int(1, 1)",
+    "ROOT: intrinsic sub_int(2, 1)",
+    "ROOT: intrinsic ult_int(UInt64, UInt64)",
+    "ROOT: builtin getfield(Tuple{Float64}, 1, Bool)",
+    "ROOT: builtin getfield(Tuple{Int64}, 1)",
+    "ROOT: builtin getfield(Vector{Float64}, :ref)",
+    "ROOT: builtin getfield(Vector{Float64}, :size)",
+    "ROOT: builtin memorynew(Memory{Float64}, 2)",
+    "ROOT: builtin memoryrefget(MemoryRef{Float64}, :not_atomic, false)",
+    "ROOT: builtin memoryrefnew(MemoryRef{Float64}, 1, false)",
+    "ROOT: builtin memoryrefnew(MemoryRef{Float64}, 2, false)",
+    "ROOT: builtin memoryrefnew(Memory{Float64})",
+    "ROOT: builtin memoryrefset!(MemoryRef{Float64}, Float64, :not_atomic, false)",
+    "ROOT: builtin tuple(1)",
+    "ROOT: builtin tuple(2)",
+    "ROOT: new Vector{Float64} (mutable)(MemoryRef{Float64}, (2,))",
+    "ROOT: statement Expr:boundscheck",
+    "ROOT: 5 :boundscheck"
+   ],
+   "respelled": [],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: invoke Base.throw_boundserror Tuple{typeof(Base.throw_boundserror), Vector{Float64}, Tuple{Int64}}",
+    "ROOT: 3 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B17",
+   "ir_sha256": "eff95b4246f09fffbddda7abdc9fdaca8c08bc8cdf4b7cadb036431f88dcdb8c",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic fptosi(Int64, Float64)",
+    "ROOT: intrinsic sitofp(Float64, Int64)",
+    "ROOT: intrinsic trunc_llvm(Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.InexactError Tuple{Type{InexactError}, Symbol, Any, Vararg{Any}}",
+    "ROOT: throw",
+    "ROOT: 1 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B18",
+   "ir_sha256": "87733680e53bbeeae3e9dbbbc596af605015464067e57c095521434b9c604f04",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic fpext(DataType, Float16)",
+    "ROOT: intrinsic fptrunc(DataType, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B19",
+   "ir_sha256": "f956edcc709e5c3d6f02c3279a7d4862094b1de893d433fad17a6d0ed847e2a0",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic fptrunc(DataType, Float64)",
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.widen_if_double), Float32)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 1"
+   ],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B20",
+   "ir_sha256": "35f4410bc6783aeda73da25ec2fd01086c15cc7160647b786a45308635290a00",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic sitofp(Float64, Int64)",
+    "ROOT: builtin throw_methoderror(typeof(Main.ToyPkg.pick_component), SVector{1, Float64}, Float64)"
+   ],
+   "respelled": [],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "LoadError: LoadError: TypeError: in SArray, in S, expected S<:Tuple, got Type{Float64} in expression starting at <raw>/codex1/B21/src/flux.jl:1",
+   "id": "B21",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B22",
+   "ir_sha256": "d91e2b82166873563d3be5278048efbe3d9f3d2ac99a57b601d559e1c74d7fb1",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin getfield(Tuple{Float64}, 2, true)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 1"
+   ],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B23",
+   "ir_sha256": "184acdef9e56bfa6ebef2fedf711e69312f81d9a79e9dac451ab24fe8f0f8cee",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B24",
+   "ir_sha256": "176876186f3d8270a54f5b800c5cc6178b3f7c931bd195268b2f706a1d570c51",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin getfield(Tuple{Float64}, 1, Bool)",
+    "ROOT: statement Expr:boundscheck",
+    "ROOT: 3 :boundscheck"
+   ],
+   "respelled": [],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered but throw paths",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B25",
+   "ir_sha256": "cc907a40a37324ecd08b3a594be9fae1829b1d360ec4745231d01da9728683a1",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: invoke Base.Math.throw_complex_domainerror Tuple{typeof(Base.Math.throw_complex_domainerror), Symbol, Float64}",
+    "ROOT: 1 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B26",
+   "ir_sha256": "f61295a3a5d8bc8d4ccbc1fb18471ef96ad22df7a5ff0e4f9f855d41b7fce6f8",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin throw_methoderror(typeof(Core.kwcall), @NamedTuple{x::Float64}, typeof(evalpoly), (0, 0.5, 0))",
+    "ROOT: new @NamedTuple{x::Float64}(Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 1"
+   ],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B27",
+   "ir_sha256": "617d6372d9ad1f62c4542ed6646465011bc8291a4294e420cd0ad5f2deb0934b",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic have_fma(Float64)",
+    "Base.fma_emulated: intrinsic abs_float(Float64)",
+    "Base.fma_emulated: intrinsic add_int(Int64, 53)",
+    "Base.fma_emulated: intrinsic add_int(Int64, Int64)",
+    "Base.fma_emulated: intrinsic add_int(UInt64, UInt64)",
+    "Base.fma_emulated: intrinsic and_int(Bool, Bool)",
+    "Base.fma_emulated: intrinsic and_int(Bool, true)",
+    "Base.fma_emulated: intrinsic and_int(Int64, 9223372036854775807)",
+    "Base.fma_emulated: intrinsic and_int(UInt64, 0x0000000000000001)",
+    "Base.fma_emulated: intrinsic and_int(UInt64, 0x000fffffffffffff)",
+    "Base.fma_emulated: intrinsic and_int(UInt64, 0x7ff0000000000000)",
+    "Base.fma_emulated: intrinsic and_int(UInt64, 0x7fffffffffffffff)",
+    "Base.fma_emulated: intrinsic and_int(UInt64, 0x8000000000000000)",
+    "Base.fma_emulated: intrinsic and_int(UInt64, 0x800fffffffffffff)",
+    "Base.fma_emulated: intrinsic and_int(UInt64, 0xfffffffff8000000)",
+    "Base.fma_emulated: intrinsic and_int(true, Bool)",
+    "Base.fma_emulated: intrinsic bitcast(DataType, Float64)",
+    "Base.fma_emulated: intrinsic bitcast(DataType, UInt64)",
+    "Base.fma_emulated: intrinsic bitcast(Float64, UInt64)",
+    "Base.fma_emulated: intrinsic bitcast(Int64, Float64)",
+    "Base.fma_emulated: intrinsic bitcast(Int64, UInt64)",
+    "Base.fma_emulated: intrinsic bitcast(UInt64, Float64)",
+    "Base.fma_emulated: intrinsic bitcast(UInt64, Int64)",
+    "Base.fma_emulated: intrinsic checked_urem_int(UInt64, 0x0000000000000002)",
+    "Base.fma_emulated: intrinsic copysign_float(2.2250738585072014e-308, Float64)",
+    "Base.fma_emulated: intrinsic ctlz_int(UInt64)",
+    "Base.fma_emulated: intrinsic flipsign_int(Int64, Int64)",
+    "Base.fma_emulated: intrinsic lshr_int(UInt64, 0x0000000000000034)",
+    "Base.fma_emulated: intrinsic neg_int(Int64)",
+    "Base.fma_emulated: intrinsic not_int(Bool)",
+    "Base.fma_emulated: intrinsic or_int(Bool, Bool)",
+    "Base.fma_emulated: intrinsic or_int(Bool, false)",
+    "Base.fma_emulated: intrinsic or_int(UInt64, 0x3ff0000000000000)",
+    "Base.fma_emulated: intrinsic or_int(UInt64, 0x8000000000000000)",
+    "Base.fma_emulated: intrinsic or_int(UInt64, UInt64)",
+    "Base.fma_emulated: intrinsic or_int(false, Bool)",
+    "Base.fma_emulated: intrinsic shl_int(UInt64, 0x0000000000000034)",
+    "Base.fma_emulated: intrinsic shl_int(UInt64, UInt64)",
+    "Base.fma_emulated: intrinsic sle_int(2047, Int64)",
+    "Base.fma_emulated: intrinsic sle_int(Int64, -53)",
+    "Base.fma_emulated: intrinsic slt_int(0, Int64)",
+    "Base.fma_emulated: intrinsic slt_int(50000, Int64)",
+    "Base.fma_emulated: intrinsic slt_int(9223372036854775807, Int64)",
+    "Base.fma_emulated: intrinsic slt_int(Int64, -50000)",
+    "Base.fma_emulated: intrinsic slt_int(Int64, -9223372036854775808)",
+    "Base.fma_emulated: intrinsic slt_int(Int64, 0)",
+    "Base.fma_emulated: intrinsic slt_int(Int64, 243194379878006784)",
+    "Base.fma_emulated: intrinsic slt_int(Int64, 243194379878006785)",
+    "Base.fma_emulated: intrinsic sub_int(0x7ff0000000000000, UInt64)",
+    "Base.fma_emulated: intrinsic sub_int(1, Int64)",
+    "Base.fma_emulated: intrinsic sub_int(Int64, 1022)",
+    "Base.fma_emulated: intrinsic sub_int(Int64, 1023)",
+    "Base.fma_emulated: intrinsic sub_int(Int64, 11)",
+    "Base.fma_emulated: intrinsic sub_int(Int64, Int64)",
+    "Base.fma_emulated: intrinsic sub_int(UInt64, UInt64)",
+    "Base.fma_emulated: intrinsic ule_int(0x7ff0000000000000, UInt64)",
+    "Base.fma_emulated: intrinsic ult_int(0xffffffffffffffff, UInt64)",
+    "Base.fma_emulated: intrinsic ult_int(UInt64, 0x7ff0000000000000)",
+    "Base.fma_emulated: intrinsic ult_int(UInt64, UInt64)",
+    "Base.fma_emulated: intrinsic xor_int(0x0000000000000000, UInt64)",
+    "Base.fma_emulated: intrinsic xor_int(0x7ff0000000000000, UInt64)",
+    "Base.fma_emulated: intrinsic xor_int(Int64, 9223372036854775807)",
+    "Base.fma_emulated: builtin ===(Bool, Bool)",
+    "Base.fma_emulated: builtin ===(Float64, Inf)",
+    "Base.fma_emulated: builtin ===(UInt64, 0x0000000000000000)",
+    "Base.fma_emulated: builtin ===(UInt64, 0x0000000000000001)",
+    "Base.fma_emulated: builtin ifelse(Bool, 1, 0)",
+    "Base.fma_emulated: builtin ifelse(Bool, Int64, Int64)",
+    "Base.fma_emulated: builtin ifelse(Bool, UInt64, 0x7ff0000000000000)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B28",
+   "ir_sha256": "f3999db64faf9219c20d775772cc897a30f5a45d1f42253e101d03f6c20c0c2c",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered but throw paths",
+   "coverage_minimal": "covered but throw paths",
+   "error": null,
+   "id": "B29",
+   "ir_sha256": "93d0405f2adf433d6258837ad860abed7a8f182de4af7849d50050b97e4dc1eb",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: invoke Base.* Tuple{typeof(*), Rational{Int64}, Rational{Int64}}",
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B30",
+   "ir_sha256": "ce3c5d6955db22920a354340262d5287ea5cdbf42f90db13d6054d94ce2b78db",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B31",
+   "ir_sha256": "1c8c259583a4ef4e19870ce7fa206544eb12640f240d4d0e5b8386a72e830e28",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B32",
+   "ir_sha256": "855b63550e6de5e504800c64fa71b0c087229aad55316521be6bf28931cae687",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B33",
+   "ir_sha256": "92e85326772b1bf85916d2b1177a7bae82c5f1d2e528218b8d696b2a40ecae69",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic and_int(Bool, Bool)",
+    "ROOT: intrinsic flipsign_int(Int64, Int64)",
+    "ROOT: intrinsic fptosi(Int64, Float64)",
+    "ROOT: intrinsic or_int(Bool, Bool)",
+    "ROOT: intrinsic sitofp(Float64, Int64)",
+    "ROOT: intrinsic slt_int(Int64, Int64)",
+    "ROOT: intrinsic trunc_llvm(Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "exception object Core.InexactError Tuple{Type{InexactError}, Symbol, Any, Vararg{Any}}",
+    "ROOT: throw",
+    "ROOT: 2 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B34",
+   "ir_sha256": "540270542ffb3a59add8e5a98f317c9309144af619e1a3d820c28b595211d474",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic abs_float(Float32)",
+    "ROOT: intrinsic fpext(DataType, Float32)",
+    "ROOT: intrinsic fptrunc(DataType, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered but throw paths",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B35",
+   "ir_sha256": "b86e1db669a219d8e88c38c5415c4ff44e7666d4ed18ee760ece1821822cb109",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 7"
+   ],
+   "rettype": "Union{}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: invoke Main.ToyPkg.sqrt Tuple{typeof(sqrt), Float64}",
+    "ROOT: 1 unreachable",
+    "the flux never returns (inferred Union{})"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B36",
+   "ir_sha256": "eb368827d131fae9b9ce30dfc06216444dc27611f990466bc7648af1579d1043",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic or_int(Bool, false)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [
+    "ROOT: invoke Base.Math.throw_complex_domainerror Tuple{typeof(Base.Math.throw_complex_domainerror), Symbol, Float64}",
+    "ROOT: 1 unreachable"
+   ],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B37",
+   "ir_sha256": "af4f11d42433b39a9bff3d9f3e9aa7c3116f7e03d12421b0d0c4d859ad7cbd26",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 9"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B38",
+   "ir_sha256": "4077632d45690503d298735e20b99d3910a56e1afb6fa9be1ab7f93dc67c59db",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B39",
+   "ir_sha256": "0e96dedc84d7b9be01a1f575f68fc2d9906d55a084bebaadcbb98e8bcc7f68ea",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: intrinsic abs_float(Float64)",
+    "ROOT: intrinsic copysign_float(Float64, Float64)",
+    "ROOT: intrinsic not_int(Bool)",
+    "ROOT: intrinsic rint_llvm(Float64)",
+    "ROOT: builtin ===(Float64, Inf)",
+    "Base.rem_internal: intrinsic add_int(Int64, 1)",
+    "Base.rem_internal: intrinsic add_int(UInt64, UInt64)",
+    "Base.rem_internal: intrinsic and_int(Bool, Bool)",
+    "Base.rem_internal: intrinsic and_int(UInt64, 0x000fffffffffffff)",
+    "Base.rem_internal: intrinsic and_int(UInt64, 0x7ff0000000000000)",
+    "Base.rem_internal: intrinsic and_int(true, Bool)",
+    "Base.rem_internal: intrinsic bitcast(Float64, UInt64)",
+    "Base.rem_internal: intrinsic bitcast(Int64, UInt64)",
+    "Base.rem_internal: intrinsic bitcast(UInt64, Float64)",
+    "Base.rem_internal: intrinsic bitcast(UInt64, Int64)",
+    "Base.rem_internal: intrinsic ctlz_int(UInt64)",
+    "Base.rem_internal: intrinsic cttz_int(UInt64)",
+    "Base.rem_internal: intrinsic lshr_int(UInt64, 0x0000000000000034)",
+    "Base.rem_internal: intrinsic lshr_int(UInt64, UInt64)",
+    "Base.rem_internal: intrinsic neg_int(Int64)",
+    "Base.rem_internal: intrinsic not_int(Bool)",
+    "Base.rem_internal: intrinsic or_int(UInt64, 0x0010000000000000)",
+    "Base.rem_internal: intrinsic or_int(UInt64, UInt64)",
+    "Base.rem_internal: intrinsic or_int(false, Bool)",
+    "Base.rem_internal: intrinsic shl_int(Int64, 0x0000000000000034)",
+    "Base.rem_internal: intrinsic shl_int(UInt64, UInt64)",
+    "Base.rem_internal: intrinsic sle_int(0, Int64)",
+    "Base.rem_internal: intrinsic sub_int(Int64, Int64)",
+    "Base.rem_internal: intrinsic sub_int(UInt64, 0x0000000000000001)",
+    "Base.rem_internal: intrinsic sub_int(UInt64, 0x000000000000000b)",
+    "Base.rem_internal: intrinsic sub_int(UInt64, UInt64)",
+    "Base.rem_internal: intrinsic ule_int(UInt64, 0x000000000000000b)",
+    "Base.rem_internal: intrinsic ule_int(UInt64, UInt64)",
+    "Base.rem_internal: intrinsic ult_int(0x0000000000000000, UInt64)",
+    "Base.rem_internal: intrinsic ult_int(0x000000000000000b, UInt64)",
+    "Base.rem_internal: intrinsic ult_int(0x0000000000000034, UInt64)",
+    "Base.rem_internal: intrinsic ult_int(UInt64, UInt64)",
+    "Base.rem_internal: intrinsic urem_int(UInt64, UInt64)",
+    "Base.rem_internal: builtin ===(UInt64, 0x0000000000000000)",
+    "Base.rem_internal: builtin ifelse(Bool, 0x000000000000000b, UInt64)",
+    "Base.rem_internal: builtin ifelse(Bool, UInt64, UInt64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": null,
+   "coverage_113_spellings": "no IR",
+   "coverage_minimal": "no IR",
+   "error": "InitError: InitError: calibration data unavailable during initialization of module ToyPkg",
+   "id": "B40",
+   "ir_sha256": null,
+   "julia": "1.13.4",
+   "load": "error",
+   "method": null,
+   "reasons_113_spellings": [],
+   "respelled": [],
+   "rettype": null,
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": null
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B41",
+   "ir_sha256": "184acdef9e56bfa6ebef2fedf711e69312f81d9a79e9dac451ab24fe8f0f8cee",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B42",
+   "ir_sha256": "6037f5b44dcc1fa8c53eacdc3127c2d72b9b49613ba7d3eff55b326c296d5d1a",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin getfield(@NamedTuple{p::Float64, rho::Float64, v1::Float64}, :p)",
+    "ROOT: builtin getfield(@NamedTuple{p::Float64, rho::Float64, v1::Float64}, :rho)",
+    "ROOT: builtin getfield(@NamedTuple{p::Float64, rho::Float64, v1::Float64}, :v1)",
+    "Main.ToyPkg.cons2prim: new @NamedTuple{p::Float64, rho::Float64, v1::Float64}(Float64, Float64, Float64)"
+   ],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 3"
+   ],
+   "rettype": "SVector{3, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "refused",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B43",
+   "ir_sha256": "0ae89cdfd70313fc3ac18ae534d41805ddbc68748d1ce6dd797faf5e141139ba",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [
+    "ROOT: builtin getfield(Tuple{Float64}, Int64, Bool)",
+    "ROOT: statement Expr:boundscheck",
+    "ROOT: 2 :boundscheck"
+   ],
+   "respelled": [],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B44",
+   "ir_sha256": "33c09530e328a40908223880bd9eae8667a398c1eb7736c136fcdeaa75129763",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  },
+  {
+   "construct": "ok",
+   "coverage_113_spellings": "covered",
+   "coverage_minimal": "refused",
+   "error": null,
+   "id": "B45",
+   "ir_sha256": "75792a333aaccfc315e4ab66e07ee8d9837bc68bcb44cdea22df8d1443fddd4e",
+   "julia": "1.13.4",
+   "load": "ok",
+   "method": "<pkg>/src/flux.jl:1",
+   "reasons_113_spellings": [],
+   "respelled": [
+    "getfield(tuple, i, %boundscheck) -> getfield(tuple, i, true): 2"
+   ],
+   "rettype": "SVector{1, Float64}",
+   "set": "codex1",
+   "staticarrays": "1.9.26",
+   "throw_paths_113_spellings": [],
+   "walk": "ok"
+  }
+ ],
+ "what": "v5 S2 step 1: the spike's IR inventory rerun on the dev toys (f5, a7, codex1) on Julia 1.13.4 (the pin, REAL_VS_SLICE.md), classified by the spike's minimal list as written and with the two 1.13 spellings (real_vs_slice.respell_113). Inventory only, no verdict. Generated by benchmark/ec_s4/v5/export_ir.py collect; do not edit by hand."
+}
