@@ -83,8 +83,8 @@ assistant checks; our searches could have missed one. Many such claims concern o
 update: conservation is an identity, monotonicity or TVD under a CFL condition an inequality, and classical
 theorems carry these to the limit of fine grids \cite{laxwendroff1960,crandallmajda1980}. We describe an exact
 checker for them (Section~\ref{sec:method}), test it (Section~\ref{sec:results}), and say what failed and what is
-not shown (Section~\ref{sec:limits}). Every number is generated from the records; our long manuscript names each
-source.
+not shown (Section~\ref{sec:limits}). Every number is generated from the records; Appendix~\ref{app:sources}
+lists the record and script behind every number.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -289,5 +289,52 @@ into claims, with specialist review.\label{body:end}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
+
+\clearpage
+\appendix
+\section{Where each number comes from}\label{app:sources}
+
+Every number this paper prints is a generated value, printed through a key of \code{numbers.tex}. That file is
+copied line by line from the long manuscript's (\code{sync\_numbers.py}), which
+\code{papers/\allowbreak{}scheme-claims/\allowbreak{}paper\_numbers.py} writes. Each key is produced by a function
+of that file, which reads the record named below; \code{tests/\allowbreak{}test\_paper\_numbers.py} runs every
+function again and compares its value with the printed one. Paths are relative to the repository's root.
+
+\medskip
+{\footnotesize\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+numbers (keys) & record read & function (\code{paper\_numbers.py}) and script or test \\ \midrule
+Rusanov at $c = 1$ and $c = 1/3$: \code{rusanov.c1.state}, \code{.before}, \code{.after}, \code{rusanov.third.cells},
+\code{.partials} & \code{schemes/\allowbreak{}burgers-rusanov.json}, run by the monotonicity check at each bound &
+\code{rusanov\_bounds} \\
+\code{rusanov.c1.raised}; the Farkas identity of Section~\ref{sec:rusanov} & the same spec's update, evaluated
+exactly & \code{rusanov\_c1\_mechanism}; \code{farkas\_identity} (writes \code{farkas\_identity.tex}) \\
+\code{sharp.facts}, \code{sharp.theorems}, \code{sharp.tested} &
+\code{parametric/\allowbreak{}burgers-rusanov-monotone-sharp.record.json} (written by
+\code{tools/\allowbreak{}parametric\_record.py}); the values of $c$ listed in
+\code{tests/\allowbreak{}test\_monotone\_sharp.py} & \code{rusanov\_monotone\_sharp} \\
+\code{families.kinds} & \code{physverify/\allowbreak{}claimkinds.py} (the claim-kind registry) &
+\code{claim\_families} \\
+\code{table.claims}, \code{table.rows}, \code{judge.lines}, \code{judge.functions} &
+\code{physverify/\allowbreak{}schemes/\allowbreak{}claims.py}; the judge's functions as
+\code{docs/\allowbreak{}TRUST.md} lists them & \code{table\_size}, \code{judge\_size} \\
+\code{cert.superbee.cells} & \code{schemes/\allowbreak{}limiters/\allowbreak{}advection-superbee.json}, run by the
+TVD check & \code{certificate\_examples} \\
+\code{replay.lines}, \code{trust.size.percent} & \code{physverify/\allowbreak{}schemes/\allowbreak{}replay.py};
+the Size table of \code{docs/\allowbreak{}TRUST.md} & \code{replay\_module}, \code{trust\_size} \\
+every \code{diff.*} key (Table~\ref{tab:diff}) & \code{benchmark/\allowbreak{}differential/\allowbreak{}results\_full.json},
+\code{full\_rows.jsonl}, \code{unknown\_classes.json}, \code{RESULTS\_FULL.md} (written by the run,
+\code{benchmark/\allowbreak{}differential/\allowbreak{}full.py}) & \code{differential} \\
+every \code{lean.pin.*} and \code{lean.fixed.*} key, \code{lean.all.limit} &
+\code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json} (the pinned run),
+\code{lean\_measured\_fee9d14.json} (the run after the planner fixes), written by \code{measure\_lean.py} &
+\code{lean\_current}, \code{lean\_replay\_all} \\
+\code{faults.rows}, \code{faults.told} & the table of \code{docs/\allowbreak{}FAULTS.md} &
+\code{known\_faults} \\
+\code{emptyset.wrong.main} & \code{benchmark/\allowbreak{}later\_readings/\allowbreak{}empty\_set\_sweep.json} &
+\code{empty\_set\_fault} \\
+\bottomrule
+\end{tabularx}}
 
 \end{document}
