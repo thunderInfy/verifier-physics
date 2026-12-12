@@ -723,6 +723,13 @@ Parsing and statement text:
 
 ### Known failures of the checking outside the package
 
+"No evaluated claim affected at the text level" below means: round 2's verdicts did not change, and round 2 was
+checked against Julia only by a text-level differential (the printed text evaluated at 20 points, `ln_mean` replaced
+by the exact log mean, the package not loaded); no end-to-end recheck has been run. On 40 adversarial toys written
+blind by another model family, where Julia loaded and ran each package, the reader with A7 gave a false yes on 22
+(v4+A6) and 25 (v4+A4) and a false `REFUTED` on 4 in each stack
+(`benchmark/prereg/20261212T062203Z-ec-s4-v4-blind-codex1-record.md`, `benchmark/ec_s4/v4/out/blind1/`).
+
 - 2026-12-11, the Julia source reader under development (`benchmark/ec_s4/v4/overload_a4.py`, A4 as merged in
   `64d9d4df`): a false `VERIFIED-UNDER` on toys W7 and W8 (a helper that rebinds its own argument, `y = 2 * y`, read
   as the log mean of the call's (x, y)), and labels not true over their whole region on W1 (a literal that rounds to
@@ -736,7 +743,7 @@ Parsing and statement text:
   (a closure or a `let` block that rebinds a local, an anonymous function that rebinds the argument `y`), did not
   look at the signature (a return type `::Int`) and read a package's own `abs` (the identity) as Base's. Found by
   our own toys, on no eval-set target (STEP 2: no verdict, reason, tag or label change on any set; no evaluated
-  claim affected); fixed by refusing: the helper body is read by an allowlist, under amendment entry
+  claim affected at the text level); fixed by refusing: the helper body is read by an allowlist, under amendment entry
   `benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md` (`109ffd64`, code `0c1a5a29`).
   A fault in the checking itself: its second row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 9
   of the paper.
@@ -746,7 +753,7 @@ Parsing and statement text:
   or named-tuple targets, `let`, `local`, `orientation = orientation / 1` in the key) was evaluated as the Float64
   1.0 and read as index 1, where Julia throws ArgumentError or does not load the method. Found on scratch sources
   and then on the toys of amendment entry `benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md`,
-  on no eval-set target (STEP 2: the new condition fires on no existing set; no evaluated claim affected); fixed by
+  on no eval-set target (STEP 2: the new condition fires on no existing set; no evaluated claim affected at the text level); fixed by
   refusing: A2 condition (viii) refuses a rebound index name (`cd787d45`, code `2d29c2fe`). That first fix was a
   denylist inside A2 and left the same hole open outside it: with no SVector in the source A2 is inactive and
   (viii) never runs. The toys of amendment entry `benchmark/prereg/20261212T012511Z-ec-s4-v4-index-allowlist.md`
@@ -757,7 +764,7 @@ Parsing and statement text:
   rule IX (`benchmark/ec_s4/v4/index_allowlist.py`, `16d5fda4`, code `3881ea14`) admits a non-literal index only
   if its name is a parameter declared Integer and every occurrence of the name is a read in a listed position; it
   replaces the denylist as A2's (viii) and runs when A2 is inactive (STEP 2: no verdict change on any existing set, round
-  2 A/B/C unchanged; no evaluated claim affected). All 27 toys are UNKNOWN on the fixed code. A fault in the checking itself: its
+  2 A/B/C unchanged; no evaluated claim affected at the text level). All 27 toys are UNKNOWN on the fixed code. A fault in the checking itself: its
   third row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 10 of the paper.
 - 2026-12-11, the same reader's method resolution (the frozen reader's `resolve`, since `22424c2b`, carried into
   v4; A6 in `benchmark/ec_s4/v4/dispatch_unique.py` acted only on functions with two or more methods): a false
@@ -767,7 +774,7 @@ Parsing and statement text:
   where Julia has no method. K1 was a known gap of the A6 entry; found to be false, with S2, in RECORD entry
   `benchmark/prereg/20261211T224058Z-ec-s4-v4-a6-single-method-main-record.md` after the toys of amendment entry
   `benchmark/prereg/20261211T223154Z-ec-s4-v4-a6-single-method.md` ran on main, on no eval-set target (STEP 2: no
-  false verdict on any set, round 2 A/B/C unchanged; no evaluated claim affected); fixed by refusing: A6 judges a
+  false verdict on any set, round 2 A/B/C unchanged; no evaluated claim affected at the text level); fixed by refusing: A6 judges a
   function's only method by its yes / no / maybe rule, and a no or maybe is UNKNOWN (`3cf14112`, code `a06fb83e`).
   A fault in the checking itself: its fourth row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault
   11 of the paper.
@@ -788,7 +795,7 @@ Parsing and statement text:
   `benchmark/prereg/20261212T035122Z-ec-s4-v4-a7-refuse-by-default.md` (`e4b5a4b4`, code `7238732f`): A7a, one
   dispatch check at every method resolution; A7b, no type annotation in an evaluated body; A7c, every package file
   holds only allowlisted top-level forms. On the sweep rerun under A7 (with IX) no false verdict is left in either
-  stack; STEP 2: round 2 A/B/C unchanged, no evaluated claim affected, 3 over-refusals with one cause (an undefined
+  stack; STEP 2: round 2 A/B/C unchanged, no evaluated claim affected at the text level, 3 over-refusals with one cause (an undefined
   type name in an `ln_mean` signature). A fault in the checking itself: its row of 2026-12-12 in the first table of
   [FAULTS.md](FAULTS.md), fault 12 of the paper.
 

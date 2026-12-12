@@ -5115,8 +5115,8 @@ def test_fault_12_rests_on_its_records():
     assert ("(8)--(12)~Five faults of one shape in a prototype Julia-source reader (outside this paper; under active "
             "fault-finding) that certified code it had not read or Julia would not run (a rebound argument, skipped "
             "statements, a rebound index name, a method Julia would not dispatch to; types and package code it never "
-            "read). Found 2026-12-11/12, four by our toy sweeps; no evaluated claim changed. Each was closed by a "
-            "refuse-by-default rule.") in workshop
+            "read). Found 2026-12-11/12, four by our toy sweeps; each closed by default refusal; at the text level (no "
+            "package load) no evaluated claim changed.") in workshop
     assert "Each fix moved the reader" not in workshop
     reader = body[body.index("\\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).}"):]
     assert ("This reader is a prototype under active fault-finding. In two days we found five fault families in it, "

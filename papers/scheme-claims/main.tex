@@ -83,7 +83,7 @@ rational counterexample. Against the SMT solvers z3 and cvc5, on \rn{diff.cases}
 \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker sentence, and \rn{diff.notcompared} could not
 be compared. This tests only the logic of a sentence already stated: on \rn{diff.empty.domain.agree} of
 \rn{diff.empty.domain} claims over an empty domain the solvers share the checker's wrong \V{}; the checker now answers such input as
-ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and in a reader under development two false \textsf{VERIFIED-UNDER} verdicts and three false \V{} verdicts (all six fixed). Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
+ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and five in a reader under development, which were fixed by refusing. On our own toys those five gave false yes verdicts (\V{} or \textsf{VERIFIED-UNDER}; for the fifth, 17 of 53 sweep toys in each of the reader's two stacks) and two false \R{}, each in both stacks it ran in: R16 of the 40 index-allowlist toys and D17 of A7's own 35 toys. On 40 adversarial toys written blind by another model family, the reader with these fixes gives a false yes on 22 and 25 and a false \R{} on 4 and 4 in its two stacks. Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
 each only in part or as a special case; most often the sentence speaks of every scheme of some kind, and a
 verified special case leaves it open, so none is decided as printed. The readers, the checker's authors and the
 generator were automated sessions of one model family; no specialist read any reading.
@@ -1124,7 +1124,10 @@ number type, read as a float; and on V1 the label held at the BigFloat point $x 
 takes the series branch, \rn{eca4.sliver} (relative) from the log mean, because a threshold literal was read at
 its decimal value and not at the value Julia's comparison executes with. Our own toys found all of them, while
 the amendment below was being written; none was found on an evaluation-set target, and on rerunning every set no
-verdict, reason, tag or label head changed. Each is fixed by refusing, in amendment entry
+verdict, reason, tag or label head changed. Whether round 2's unchanged verdicts are right was checked only by a
+text-level differential against Julia: Julia evaluated each case's printed text at 20 points, with \code{ln\_mean}
+replaced by the exact log mean, without loading the package. No end-to-end recheck, which loads and runs the
+package, has been run on them. Each is fixed by refusing, in amendment entry
 \code{benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md} (commit \code{9b781ce3}; its
 code in \code{42e9caca} and \code{47ffca02}): a body that rebinds an argument and an argument type whose promotion
 the reader cannot read are \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
@@ -1141,8 +1144,8 @@ return type \code{::Int} makes the call throw at every non-integer value; on Z7 
 identity, so every $x < y$ takes the series branch. Before the fix A4 gave \textsf{VERIFIED-UNDER} on 11 of the
 12 toys Z1--Z12 written for it. Our own toys found it, while amendment entry
 \code{benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md} was being written; on rerunning every
-set no verdict, reason, tag or label changed, so no evaluated claim was affected. It is fixed by refusing (the
-entry's commit \code{109ffd64}; its code in \code{0c1a5a29}): the helper's body is read by an allowlist, and any
+set no verdict, reason, tag or label changed, so no evaluated claim was affected under round 2's text-level
+check (fault 8). It is fixed by refusing (the entry's commit \code{109ffd64}; its code in \code{0c1a5a29}): the helper's body is read by an allowlist, and any
 definition, statement, expression or call the reading does not model is
 \U.\repro{tests/test_ec_s4_v4_a4l.py::test_julia_on_the_toys_main_read_wrongly}\repro{tests/test_ec_s4_v4_a4l.py::test_step2_record_against_main}
 
@@ -1167,7 +1170,8 @@ exist. That makes 27 toys in all. The second fix refuses across the whole reader
 \code{16d5fda4}; its code in \code{3881ea14}): an index name is admitted only if it is a parameter declared an
 integer and every occurrence of it in the function is a read in a listed position. This allowlist replaces (viii)
 inside A2 and also runs where A2 does not. On rerunning every set after each fix, no verdict on an existing set
-changed and round 2 has no false verdict, so no evaluated claim was affected; all 27 toys are
+changed and round 2 has no false verdict under its text-level check (fault 8), so no evaluated claim was affected at
+that level; all 27 toys are
 \U.\repro{tests/test_ec_s4_v4_a2x.py::test_main_record_shows_the_false_verified}\repro{tests/test_ec_s4_v4_ix.py::test_main_record_shows_the_false_verdicts}\repro{tests/test_ec_s4_v4_ix.py::test_step2_changes_only_where_explained}
 
 \emph{Fault 11 (2026-12-11): a false \V{} on a method Julia would not dispatch to.} When a called function has
@@ -1179,8 +1183,9 @@ the reading models with Float64 numbers; Julia (1.10.14) has no method for those
 \code{MethodError}. So three of our toys came out \V{}: K1, its copy S1, and S2, which narrows the type through
 \code{where \{RealT <: Float32\}}. K1 was a gap the A6 entry disclosed; S2 showed up among the toys of amendment
 entry \code{benchmark/prereg/20261211T223154Z-ec-s4-v4-a6-single-method.md}, and the record written after main ran
-on them calls all three false. On rerunning every set, round 2 is unchanged and no set has a false verdict, so no
-evaluated claim was affected. It is fixed by refusing (the entry's commit \code{3cf14112}; its code in
+on them calls all three false. On rerunning every set, round 2 is unchanged and no set has a false verdict under
+the checks on record (for round 2, the text-level check of fault 8), so no
+evaluated claim was affected at that level. It is fixed by refusing (the entry's commit \code{3cf14112}; its code in
 \code{a06fb83e}): A6 judges a function's only method by the rule it applies to several, and a method it cannot
 show Julia calls is \U. Four of the new toys, whose method Julia does call, are refused too: a cost of the
 rule.\repro{tests/test_ec_s4_v4_a6s.py::test_main_record}\repro{tests/test_ec_s4_v4_a6s.py::test_step2_record}
@@ -1213,7 +1218,7 @@ more: on the toys V1, V4 and V5 of the A4 amendment, main's \textsf{VERIFIED-UND
 \code{ln\_mean} takes BigFloat or Float32 arguments, and Julia throws a \code{MethodError}. Every earlier rerun had
 counted them as right, because Julia had never run their claims and they were scored against their own
 expectation (\code{benchmark/ec\_s4/v4/out/a7/A4V\_SCORING.md} lists the toy sets scored that way). Round 2 is
-unchanged under A7, so no evaluated claim was affected; three verdicts on evaluated sets became \U, all for one cause
+unchanged under A7, so no evaluated claim was affected under round 2's text-level check (fault 8); three verdicts on evaluated sets became \U, all for one cause
 (a method signature naming a type defined nowhere), a cost of the rule. Faults 8 to 12 have one shape: each time
 the reader certified code it had not read, or code Julia would not run (a rebound argument, skipped statements, a
 rebound index, a method Julia would not dispatch to, and in fault 12 dispatch types, type annotations and package
@@ -1315,7 +1320,14 @@ develop a reader that reads an entropy-conservative flux from Julia source code 
 (\code{benchmark/ec\_s4/}). This reader is a prototype under active fault-finding. In two days we found five
 fault families in it, faults 8 to 12 of Section~\ref{sec:trust}: faults 8 to 11 on 2026-12-11 (fault 10 widened on
 2026-12-12) and fault 12 on 2026-12-12. Four of them first showed on toy sets we wrote to find faults, and fault 10
-on scratch sources; none changed an evaluated claim. Where a called function has several methods, the reader must
+on scratch sources; none changed an evaluated claim under round 2's text-level check (Julia evaluated each case's
+printed text at 20 points, with \code{ln\_mean} replaced by the exact log mean, without loading the package), and
+no end-to-end recheck has been run. Checks that do not load and run the package miss whole families of faults: on
+40 adversarial toys written blind by another model family, the reader with A7 (main at \code{f8817824}) gave a false yes on 22 in the
+full reader and 25 in the reader with A4, and a false \R{} on 4 in each, where Julia loaded and ran each package;
+of 5 control toys, 4 were right and one refused in both
+(\code{benchmark/prereg/20261212T062203Z-ec-s4-v4-blind-codex1-record.md}, \code{benchmark/ec\_s4/v4/out/blind1/};
+nothing is fixed there). Where a called function has several methods, the reader must
 pick the one Julia runs. The frozen reader's most-specific rule ignores default-argument, vararg and keyword methods and
 \code{\{\ldots\}} type parameters, and can read a method Julia never dispatches to: on our toy M6, where a method
 with a default argument replaces the one the frozen reader reads, the frozen reader says \V{} of a method Julia
