@@ -2719,7 +2719,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 41
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 42
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("4", "1", "1")
@@ -2771,10 +2771,12 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     # the later readings (a refutation recorded without its witness) is of our own benchmark code too: same class;
     # so is the row of 2026-12-02 (the scorer checked a frozen pin against the layer-B table of main), and the row of
     # 2026-12-02 on soundness end to end (the later-readings pipeline, not one check), and the row of 2026-12-08 (the
-    # round 6 environment comparison checked packages, not interpreters)
+    # round 6 environment comparison checked packages, not interpreters), and the row of 2026-12-12 (the false-verdict
+    # rule of the Julia reader's toy sweeps left a toy whose Julia driver died unscored; no count moved)
     assert [start for _, start, c in pn.FAULT_ROWS if c == "test harness"] == [
         "Our test harness, not the checker", "Our scorer, not the checker", "Our scorer, not the checker",
-        "Soundness end to end, not of one check", "Our environment comparison, not the checker"] and t["test harness"] == "5"
+        "Soundness end to end, not of one check", "Our environment comparison, not the checker",
+        "Our scorer, not the checker"] and t["test harness"] == "6"
     # the row of 2026-12-02 on a binary float for a printed decimal is a fault of the exact scheme checks, latent (no
     # recorded verdict went through it): fault 7 of the trust section, the fourth row of class "told: scheme checks"
     assert [start for _, start, c in pn.FAULT_ROWS if c == "told: scheme checks"][-1] == (
@@ -2793,7 +2795,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 12 + 3 + 14 + 2 + 3 + 5 == 39                                              # the classes sum to the rows
+    assert 12 + 3 + 14 + 2 + 3 + 6 == 40                                              # the classes sum to the rows
     assert "And \\rn{faults.harness} rows are faults of our own test and scoring code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)

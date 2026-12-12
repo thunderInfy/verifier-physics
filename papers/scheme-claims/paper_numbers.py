@@ -3654,6 +3654,10 @@ FAULT_ROWS = (
     # never read), found by our fifth-fault sweep (17 of 53 toys in each stack) and by A7's STEP 2 on three a4v
     # toys, fixed by refusing by default (amendment A7, entry 20261212T035122Z): fault 12 of the trust section
     ("2026-12-12", "A fifth fault of the Julia source reader under development", "told: Julia reader"),
+    # our benchmark code again: the false-verdict rule of the reader's toy sweeps (run_toys_f5 / run_toys_ix) left a
+    # toy whose Julia driver died or timed out unscored; no record held such a label, no count moved (correction
+    # 20261212T083000Z)
+    ("2026-12-12", "Our scorer, not the checker", "test harness"),
 )
 
 
