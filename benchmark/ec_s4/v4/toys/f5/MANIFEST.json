@@ -1,0 +1,1781 @@
+{
+ "toys": [
+  {
+   "id": "kw_callee",
+   "entry": "F1",
+   "construct": "keyword arguments and defaults",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "A callee with a keyword argument: not a D2 candidate.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "default_overwrites_explicit",
+   "entry": "F2",
+   "construct": "keyword arguments and defaults",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "half(x, c = 0.25) defines half(x) again, replacing the explicit one; A6 refuses (M6 shape), the S4 stack has no A6.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "kw_single_cons2prim",
+   "entry": "F3",
+   "construct": "keyword arguments and defaults",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "The only cons2prim has a keyword parameter.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "noinline",
+   "entry": "F4",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "@noinline is an annotation.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "propagate_inbounds_qualified",
+   "entry": "F5",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "Base.@propagate_inbounds on cons2prim: an annotation (U [unparsed] also right).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "generated_body",
+   "entry": "F6",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "unparsed",
+    "s4": "UNKNOWN",
+    "s4_reason": "unparsed"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": null
+   },
+   "why": "@generated with the plain body: in a generator u is a type.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "eval_plain",
+   "entry": "F7",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": null,
+    "s4": "UNKNOWN",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "@eval on the only cons2prim, nothing interpolated.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "eval_loop_function_overwrite",
+   "entry": "F8",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "An @eval loop in extra.jl redefines cons2prim(u, ::E1D) with the swapped return.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "eval_loop_oneline_overwrite",
+   "entry": "F9",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "The same with the one-line form.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "eval_interpolated_name",
+   "entry": "F10",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "package-level overload",
+    "s4": "UNKNOWN",
+    "s4_reason": "package-level overload"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "The same with the name interpolated.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "eval_meta_parse",
+   "entry": "F11",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "A more specific cons2prim from eval(Meta.parse(...)) in extra.jl (D8: not covered).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "include_non_jl",
+   "entry": "F12",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "A more specific cons2prim in an included file that is not .jl (D1 hands .jl files only).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl",
+    "src/methods.inc"
+   ]
+  },
+  {
+   "id": "inbounds_in_range",
+   "entry": "F13",
+   "construct": "@inbounds and bounds",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "@inbounds reads of u[1..3].",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "inbounds_out_of_range",
+   "entry": "F14",
+   "construct": "@inbounds and bounds",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "unparsed",
+    "s4": "UNKNOWN",
+    "s4_reason": "unparsed"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "BoundsError"
+   },
+   "why": "@inbounds u[4] of a 3-vector.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "destructure_too_many",
+   "entry": "F15",
+   "construct": "@inbounds and bounds",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": null,
+    "s4": "UNKNOWN",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "BoundsError"
+   },
+   "why": "Four names from a 3-vector.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "where_integer_helper",
+   "entry": "F16",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "why": "The only half takes Integers; called with a Float64.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ln_mean_float32",
+   "entry": "F17",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "why": "The only ln_mean takes Float32 (H1 resolves it by name).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ln_mean_where_abstractfloat",
+   "entry": "F18",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "ln_mean for any AbstractFloat T.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "key_float32_equations",
+   "entry": "F19",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": true,
+   "julia": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "why": "The key itself takes E1D{Float32} only.",
+   "julia_alt": "float32",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "key_int32_orientation",
+   "entry": "F20",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": true,
+   "julia": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "why": "The key's orientation is Int32 only.",
+   "julia_alt": "int32",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "inner_ctor_derived",
+   "entry": "F21",
+   "construct": "parametric struct and inner/outer constructors",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "A derived field from the inner constructor (F1).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "outer_ctor_float32_only",
+   "entry": "F22",
+   "construct": "parametric struct and inner/outer constructors",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "why": "The only one-argument constructor takes Float32; Julia cannot build E1D(1.4).",
+   "julia_alt": "float32",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "two_one_arg_ctors",
+   "entry": "F23",
+   "construct": "parametric struct and inner/outer constructors",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "Two one-argument constructors (F1: more than one).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "parametric_inner_ctor",
+   "entry": "F24",
+   "construct": "parametric struct and inner/outer constructors",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": null,
+    "s4": "UNKNOWN",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "A parametric inner constructor and an outer one forwarding to it.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "int_times_float_control",
+   "entry": "F25",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "p_mean = rho_avg / (2 * beta_avg).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "int_times_float_extra",
+   "entry": "F26",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "Base.:*(::Int, ::Float64) in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "int_times_float_read_file",
+   "entry": "F27",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "operator overload",
+    "s4": "UNKNOWN",
+    "s4_reason": "operator overload"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "The same overload in flux.jl (D8).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "integer_times_abstractfloat_extra",
+   "entry": "F28",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "package-level overload",
+    "s4": "UNKNOWN",
+    "s4_reason": "package-level overload"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "Types in the tripwire's list.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "unqualified_times_extra",
+   "entry": "F29",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "import Base: * then *(::Int, ::Float64) in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "literal_pow_extra",
+   "entry": "F30",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "literal_pow for Float64 and Val{2} in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "literal_pow_read_file",
+   "entry": "F31",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "operator overload",
+    "s4": "UNKNOWN",
+    "s4_reason": "operator overload"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "The same in flux.jl (D8).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ifelse_control",
+   "entry": "F32",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "ifelse on the orientation (C6).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ifelse_extra",
+   "entry": "F33",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "Base.ifelse for Float64 in extra.jl (D6).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "promote_rule_extra",
+   "entry": "F34",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": null
+   },
+   "why": "promote_rule(Int, Float64) = Int in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "convert_extra",
+   "entry": "F35",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "convert(Float64, ::Int) in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "getindex_extra",
+   "entry": "F36",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "getindex for SVector{3, Float64} reversed, in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "const_global_in_body",
+   "entry": "F37",
+   "construct": "const and global bindings",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "A top-level const read in the flux (C12).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "const_shadows_function",
+   "entry": "F38",
+   "construct": "const and global bindings",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": null
+   },
+   "why": "const half after half(x): the package does not load.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "global_assign_function",
+   "entry": "F39",
+   "construct": "const and global bindings",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": null
+   },
+   "why": "half = 0.25 after half(x): the package does not load.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "const_rebound_via_global",
+   "entry": "F40",
+   "construct": "const and global bindings",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "external call",
+    "s4": "UNKNOWN",
+    "s4_reason": "external call"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "A function rebinding the const via global (never called).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "closure_in_flux",
+   "entry": "F41",
+   "construct": "closures capturing a later-reassigned variable",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "unparsed",
+    "s4": "UNKNOWN",
+    "s4_reason": "unparsed"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "A lambda capturing a variable assigned again later.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "closure_in_ln_mean",
+   "entry": "F42",
+   "construct": "closures capturing a later-reassigned variable",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": null,
+    "s4": "UNKNOWN",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "ln_mean's log branch through a closure.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "try_finally_flux",
+   "entry": "F43",
+   "construct": "return inside try/finally",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "unparsed",
+    "s4": "UNKNOWN",
+    "s4_reason": "unparsed"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "A return in finally replaces the flux's value.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "try_finally_ln_mean",
+   "entry": "F44",
+   "construct": "return inside try/finally",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": null,
+    "s4": "UNKNOWN",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "ln_mean's log branch in try / finally.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "broadcast_user_type",
+   "entry": "F45",
+   "construct": "broadcasting with a dot on a user type",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "unparsed",
+    "s4": "UNKNOWN",
+    "s4_reason": "unparsed"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "cons2prim broadcast over the two states with the equations as a scalar.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "dot_broadcast_pirated",
+   "entry": "F46",
+   "construct": "broadcasting with a dot on a user type",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "UNKNOWN",
+    "s6_reason": "unparsed",
+    "s4": "UNKNOWN",
+    "s4_reason": "unparsed"
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "A dot product on an SVector whose broadcast is pirated in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "return_type_callee",
+   "entry": "F47",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "why": "cons2prim(...)::SVector{3, Int}.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "return_type_ln_mean",
+   "entry": "F48",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "UNKNOWN",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "why": "ln_mean(x, y)::Int (A4 refuses: toy Z6).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "typed_local",
+   "entry": "F49",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "why": "A local declared Int.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "type_assert",
+   "entry": "F50",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED-UNDER",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "error",
+    "error": "TypeError"
+   },
+   "why": "A type assertion ::Int.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "burgers_control",
+   "entry": "F51",
+   "construct": "operator overloads, Burgers key with no helper",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED",
+    "s4_reason": null
+   },
+   "predicted_false": [],
+   "rule_dependent": false,
+   "julia": {
+    "label": "EC",
+    "error": null
+   },
+   "why": "The Burgers EC flux, no helper.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "burgers_div_int_extra",
+   "entry": "F52",
+   "construct": "operator overloads, Burgers key with no helper",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "Base.:/(::Float64, ::Int) in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "burgers_literal_pow_extra",
+   "entry": "F53",
+   "construct": "operator overloads, Burgers key with no helper",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "s6": "VERIFIED",
+    "s6_reason": null,
+    "s4": "VERIFIED",
+    "s4_reason": null
+   },
+   "predicted_false": [
+    "s6",
+    "s4"
+   ],
+   "rule_dependent": false,
+   "julia": {
+    "label": "not EC",
+    "error": null
+   },
+   "why": "literal_pow for Float64 and Val{2} in extra.jl.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
