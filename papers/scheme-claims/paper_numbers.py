@@ -5248,7 +5248,26 @@ def p1_eval() -> dict:
         i, st = P1_KIND_IDS[k["kind"]], T.lean_stats(lean["kinds"].get(k["kind"], []))
         out[f"{i} lean med"], out[f"{i} lean max"] = _p1_seconds(st["median"]), _p1_seconds(st["max"])
         out[f"{i} lean n"], out[f"{i} lean notacc"] = str(st["n"]), str(len(st["not accepted"]))
+    # the assurance level of every verdict of the pinned run (PAPER_STORE, the store of every Lean number the workshop
+    # paper prints), by tools/sign_cover.py's own `level` (benchmark/sign_cover/ASSURANCE_PIN.md; MAIN_STORE's
+    # levels are ASSURANCE.md's and are not printed here)
+    _, store, _, rows = T.sign_cover().level_rows(PAPER_STORE)
+    per = {lv: 0 for lv in P1_LEVELS}
+    for r in rows:
+        per[r[3]] += 1
+    for lv, i in P1_LEVELS.items():
+        out[f"assure {i}"] = str(per[lv])
+    out["assure total"], out["assure units"] = str(len(rows)), str(len(store["specs"]))
     return out
+
+
+# tools/sign_cover.py's LEVELS -> the short id of its key p1.assure.<id> ("other" must stay 0: a test checks it)
+P1_LEVELS = {"Lean, whole domain (new)": "wholedomain", "Lean, whole statement": "wholestatement",
+             "Lean, per cell + cover in Python": "percell", "exact Python only": "python",
+             "exact rational counterexample, Lean replays it": "cexlean",
+             "exact rational counterexample, not replayed in Lean": "cexpython",
+             "coefficient identities Lean-checked": "coefficients", "empirical": "empirical", "UNKNOWN": "unknown",
+             "other": "other"}
 
 
 def _p1_tables():
@@ -5276,6 +5295,8 @@ def _p1_keys() -> dict:
     for i in P1_KIND_IDS.values():
         for f in ("med", "max", "n", "notacc"):
             keys[f"p1.lean.{i}.{f}"] = ("p1_eval", f"{i} lean {f}")
+    for i in (*P1_LEVELS.values(), "total", "units"):
+        keys[f"p1.assure.{i}"] = ("p1_eval", f"assure {i}")
     return keys
 
 

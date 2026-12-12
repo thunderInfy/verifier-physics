@@ -58,6 +58,17 @@ def _fmt(s: dict) -> str:
 
 
 _LEAN: dict = {}
+_S: list = []
+
+
+def sign_cover():
+    """tools/sign_cover.py, loaded once per process."""
+    if not _S:
+        spec = importlib.util.spec_from_file_location("sign_cover_p1", SIGN_COVER)
+        S = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(S)
+        _S.append(S)
+    return _S[0]
 
 
 def lean_cover() -> dict:
@@ -65,9 +76,7 @@ def lean_cover() -> dict:
     whole_by_kind over the paper's store and lean_results.json, each entry its whole_theorems record plus "unit" and
     "verdicts". Computed once per process."""
     if not _LEAN:
-        spec = importlib.util.spec_from_file_location("sign_cover_p1", SIGN_COVER)
-        S = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(S)
+        S = sign_cover()
         _, store = S.main_store()
         results = json.loads(S.RESULTS.read_text())
         kinds = {k: [{"unit": u, **e} for u, e in us.items()] for k, us in S.whole_by_kind(store, results).items()}

@@ -175,6 +175,39 @@ def test_assurance_table_is_generated():
     assert out.returncode == 0, out.stdout + out.stderr
 
 
+def test_assurance_table_of_the_pinned_run_is_generated():
+    """ASSURANCE_PIN.md: the same levels for the verdicts of the pinned run (PAPER_STORE), whose Lean numbers the
+    workshop paper prints; its per-level counts are numbers.tex's p1.assure.* keys (paper_numbers.p1_eval)."""
+    out = subprocess.run([sys.executable, str(ROOT / "tools" / "sign_cover.py"), "table", "--check", "--store",
+                          "papers/scheme-claims/lean_measured_b2cafbe.json"], cwd=ROOT, capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout + out.stderr
+    text = S.PIN_TABLE.read_text()
+    assert "lean_measured_b2cafbe.json` (the paper's pinned run, PAPER_STORE: 107 units, 278 verdicts)" in text
+    numbers = dict(re.findall(r"^\\pnset\{p1\.assure\.(\w+)\}\{(\d+)\}", (ROOT / "papers" / "scheme-claims" /
+                                                                          "numbers.tex").read_text(), re.M))
+    per = dict(re.findall(r"^\| ([^|]+) \| (\d+) \|$", text.split("## Counts per level", 1)[1].split("##", 1)[0], re.M))
+    pn = S._paper_numbers()
+    for lv, i in pn.P1_LEVELS.items():
+        assert numbers[i] == per.get(lv, "0"), (lv, numbers[i], per.get(lv))
+    assert numbers["other"] == "0" and numbers["total"] == per["total"] == "278"
+
+
+def test_pinned_runs_per_cell_units_have_the_specs_of_the_pin():
+    """The whole-domain theorems are stated from each unit's spec as it is now; for the pinned run's verdicts they are
+    about the same update formula only because the spec files are byte for byte those of the pin commit."""
+    pn = S._paper_numbers()
+    store = json.loads(pn.PAPER_STORE.read_text())
+    assert S.cell_units(store) == S.cell_units(_store())
+    files = {"benchmark/scheme-claims/claims.json"} | {u for u in S.cell_units(store) if u.startswith("schemes/")}
+    files |= {"schemes/" + Path(json.loads(u.split(" ", 1)[1])[0]).name for u in S.cell_units(store)
+              if u.startswith("benchmark/scheme-claims ")}
+    for rev in (store["commit"], store["file_commit"]):           # collected at, ingested last at
+        for f in sorted(files):
+            old = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True)
+            assert old.returncode == 0, old.stderr
+            assert old.stdout == (ROOT / f).read_bytes(), (rev, f)
+
+
 def test_levels_of_the_store():
     """Every stored verdict gets one level; the per-cell label is split by the whole-domain result only."""
     store = _store()
