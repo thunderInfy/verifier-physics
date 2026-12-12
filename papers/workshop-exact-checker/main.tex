@@ -269,10 +269,11 @@ at every state); (3)~a true amplification factor got \R, caught by the replay (n
 Lean accept a later, false statement (a deny-list refuses forms we tried); (5)~another tool's interval exp/log could
 round the wrong way (now padded outward; tested, not proven); (6)~claims over an empty set were vacuously \V{} (a
 separate sweep, of our keys only, found \rn{emptyset.wrong.main} such inputs on main before the fix; now
-ill-posed); (7)~latent: a JSON decimal read as a binary float (no recorded verdict used it); (8)--(10)~in a
-reader of Julia source outside this paper, three faults of one shape: it certified code it had not read (a
-rebound argument, skipped statements, a rebound index). All three were found on our toys, and no evaluated claim
-was affected; that reader refuses such code at commit \code{@FIX@}. Beyond the wrong
+ill-posed); (7)~latent: a JSON decimal read as a binary float (no recorded verdict used it); (8)--(11)~Four
+faults of one shape. The Julia-source reader certified code it had not read, or code Julia would not run: a
+rebound argument, silently skipped statements, a rebound index name, and a method Julia would not dispatch to. All
+four showed up on toys. Rerunning the evaluated rounds changed no claim. Each fix moved the reader to
+refuse-by-default for that construct. Beyond the wrong
 empty-domain \V{}s above, we know of no verdict in this paper that they change.
 
 \paragraph{Scope.} One space dimension; scalar laws (plus $2\times2$ systems for a few kinds); three-point stencils

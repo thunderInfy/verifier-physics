@@ -747,8 +747,20 @@ Parsing and statement text:
   1.0 and read as index 1, where Julia throws ArgumentError or does not load the method. Found on scratch sources
   and then on the toys of amendment entry `benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md`,
   on no eval-set target (STEP 2: the new condition fires on no existing set; no evaluated claim affected); fixed by
-  refusing: A2 condition (viii) refuses a rebound index name (`@ENTRY@`, code `@FIX@`). A fault in the checking
+  refusing: A2 condition (viii) refuses a rebound index name (`cd787d45`, code `2d29c2fe`). A fault in the checking
   itself: its third row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 10 of the paper.
+- 2026-12-11, the same reader's method resolution (the frozen reader's `resolve`, since `22424c2b`, carried into
+  v4; A6 in `benchmark/ec_s4/v4/dispatch_unique.py` acted only on functions with two or more methods): a false
+  `VERIFIED` on 3 toys (K1, its copy S1, and S2, checked in Julia 1.10.14): a function's only method was read
+  whenever its bare declared types matched, so `cons2prim(u, equations::CompressibleEulerEquations1D{Float32})`
+  (and the same type narrowed by `where {RealT <: Float32}`) was read for the Float64 equations the reading models,
+  where Julia has no method. K1 was a known gap of the A6 entry; found to be false, with S2, in RECORD entry
+  `benchmark/prereg/20261211T224058Z-ec-s4-v4-a6-single-method-main-record.md` after the toys of amendment entry
+  `benchmark/prereg/20261211T223154Z-ec-s4-v4-a6-single-method.md` ran on main, on no eval-set target (STEP 2: no
+  false verdict on any set, round 2 A/B/C unchanged; no evaluated claim affected); fixed by refusing: A6 judges a
+  function's only method by its yes / no / maybe rule, and a no or maybe is UNKNOWN (`3cf14112`, code `a06fb83e`).
+  A fault in the checking itself: its fourth row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault
+  11 of the paper.
 
 ## Move list for phase 2
 

@@ -3643,6 +3643,10 @@ FAULT_ROWS = (
     # (toys B1-B6, B9-B11, B13-B15), found by our own toys, fixed by refusing (A2 condition (viii), amendment
     # 20261211T212426Z): fault 10 of the trust section
     ("2026-12-11", "A third fault of the Julia source reader under development", "told: Julia reader"),
+    # a false VERIFIED of the same reader's method resolution: a function's only method was read where Julia has no
+    # method for the claim's types (toys K1, S1, S2), found by our own toys, fixed by refusing (A6 single_method,
+    # amendment 20261211T223154Z): fault 11 of the trust section
+    ("2026-12-11", "A fourth fault of the Julia source reader under development", "told: Julia reader"),
 )
 
 
