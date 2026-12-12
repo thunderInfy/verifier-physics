@@ -53,6 +53,32 @@ def test_tables_are_what_p1_tables_makes():
     assert TABLES.TEX.read_text() == TABLES.tex(res)
 
 
+def test_tree_ids_are_the_physverify_trees_of_the_main_commits_the_record_names():
+    """p1.rerun.tree and the original trees are git tree ids, not commits (test_paper_numbers' ancestry rule skips
+    them); here they are tied to the history: the rerun's tree is physverify/ of the main commit the prereg names,
+    each set's original tree is physverify/ of the commit its record names (feasibility's names none), and those
+    commits are ancestors of HEAD. The work-branch commit of meta.json is never printed as the code's id."""
+    res = json.loads((OUT / "rerun.json").read_text())
+    tree = res["meta"]["physverify_tree"]
+    assert f"main at {TABLES.MAIN_COMMIT} (physverify/ tree {tree})" in (ROOT / PREREG).read_text()
+    assert P1.MAIN_COMMIT == TABLES.MAIN_COMMIT
+    for commit, want in [(TABLES.MAIN_COMMIT, tree)] + [
+            (meta["orig_commit"], res["sets"][n]["orig_tree"]) for n, meta in P1.SETS.items() if meta["orig_commit"]]:
+        assert _git("cat-file", "-t", want) == "tree", want
+        assert _git("rev-parse", f"{commit}:physverify").startswith(want), (commit, want)
+        assert subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT).returncode == 0, commit
+    numbers = (ROOT / "papers" / "scheme-claims" / "numbers.tex").read_text()
+    assert f"\\pnset{{p1.rerun.tree}}{{{tree}}}" in numbers
+    assert f"\\pnset{{p1.full.orig.tree}}{{{res['sets']['full']['orig_tree']}}}" in numbers
+    branch = res["meta"]["commit"]
+    for p in (ROOT / "papers").rglob("*.tex"):
+        assert branch not in p.read_text(), p
+    for text in ((OUT / "TABLES.md").read_text(), (OUT / "RERUN.md").read_text()):
+        assert f"{branch} in rerun.json is the work-branch commit" in text or \
+            f"{branch}, is the work-branch commit the run started from" in text
+        assert f"on commit {branch}" not in text
+
+
 def test_kind_ids_agree():
     assert TABLES.KIND_IDS == PN.P1_KIND_IDS
 

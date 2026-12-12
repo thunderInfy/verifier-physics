@@ -1842,7 +1842,10 @@ OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of o
 
 def test_every_commit_the_paper_names_is_an_ancestor_of_head():
     """Every commit id that numbers.tex gives as a value, or that main.tex prints in a code span, is an ancestor
-    of HEAD, except the one of OFF_HISTORY, which was never on main and is named as what it is.
+    of HEAD, except the one of OFF_HISTORY, which was never on main and is named as what it is. A value that git
+    reads as a tree object (`git cat-file -t` says "tree": a physverify/ tree id such as p1.rerun.tree) is not a
+    commit: it must exist as a tree, and no ancestry is asked of it (tests/test_p1_rerun.py ties those ids to the
+    main commits they come from).
 
     The rule behind it, which no test can ask (main is not known where CI runs): a file committed on a branch
     names NO commit of that branch. The merge gate rebases the branch onto main, and after that the ids of its
@@ -1860,8 +1863,11 @@ def test_every_commit_the_paper_names_is_an_ancestor_of_head():
     named = {v: k for k, v in numbers.items() if hashlike(v)}
     named.update({h: "main.tex" for h in re.findall(r"\\code\{([0-9a-f]{7,40})\}", _tex_sources()["main.tex"]) if hashlike(h)})
     assert {numbers[k] for k in ("partial.line.commit", "heldout.pin")} <= set(named) and len(named) > 20
+    trees = {h for h in named if _git("cat-file", "-t", h).stdout.strip() == "tree"}
     for commit, where in sorted(named.items()):
-        if commit not in OFF_HISTORY:
+        if commit in trees:     # a git tree id (e.g. p1.rerun.tree): it exists and is a tree; no ancestry to ask
+            assert _git("rev-parse", "--verify", "--quiet", f"{commit}^{{tree}}").returncode == 0, (where, commit)
+        elif commit not in OFF_HISTORY:
             assert _git("merge-base", "--is-ancestor", commit, "HEAD").returncode == 0, (where, commit)
     assert set(OFF_HISTORY) <= set(named), "an exception that is no longer needed"
     assert "lean.main.commit" not in numbers and "partial.rule.commit" not in numbers

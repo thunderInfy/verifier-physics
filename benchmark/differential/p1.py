@@ -40,13 +40,15 @@ import gen as G  # noqa: E402
 import run as R  # noqa: E402
 
 PREREG = "benchmark/prereg/20261212T170451Z-p1-rerun-on-head.md"
+from p1_tables import MAIN_COMMIT  # noqa: E402  (the main commit whose physverify/ tree the rerun ran)
+# orig_commit: the main commit the record names for the set's original tree (None: the record names none)
 SETS = {
-    "feasibility": {"prereg": "benchmark/differential/PREREG.md", "orig_tree": "8c5a3dd",
+    "feasibility": {"prereg": "benchmark/differential/PREREG.md", "orig_tree": "8c5a3dd", "orig_commit": None,
                     "orig_label": "main column of cases.json (physverify/ tree 8c5a3dd)"},
-    "full": {"prereg": "benchmark/differential/PREREG_FULL.md", "orig_tree": "8c5a3dd",
+    "full": {"prereg": "benchmark/differential/PREREG_FULL.md", "orig_tree": "8c5a3dd", "orig_commit": "dda51a7",
              "orig_label": "full_rows.jsonl (dda51a7, physverify/ tree 8c5a3dd)"},
     "fix1": {"prereg": "benchmark/differential/fix1/PREREG_FIX1.md", "orig_tree": "8cb0129a:physverify",
-             "orig_label": "after_fix1.jsonl (8cb0129a, physverify/ tree b277795d)"},
+             "orig_commit": "8cb0129a", "orig_label": "after_fix1.jsonl (8cb0129a, physverify/ tree b277795d)"},
 }
 # a verdict as counted in the tables: V / R / U, or "other" (MALFORMED, NOT_APPLICABLE, an exception)
 VRU = {"VERIFIED": "V", "REFUTED": "R", "UNKNOWN": "U"}
@@ -434,8 +436,9 @@ def report(res: dict, out: Path) -> str:
          "The original preregistered results are the primary result and are not edited; this is a separate, dated "
          "record. The causes of changed verdicts are in CAUSES.json (written by reading the reasons and the commits).",
          "",
-         f"- Checker: physverify/ tree {m['physverify_tree']}, the tree of main at 87ee4735 (the run was started from "
-         f"the branch commit {m['commit']}, which changes no file under physverify/).",
+         f"- Checker: physverify/ tree {m['physverify_tree']}, the tree of main at {MAIN_COMMIT}. The `commit` field "
+         f"of meta.json and rerun.json, {m['commit']}, is the work-branch commit the run started from (it changes no "
+         "file under physverify/), not on main after the merge's rebase.",
          f"- Machine: {m['machine']['cpu']}, {m['machine']['cpus']} CPUs, {m['machine']['memory']}; Python "
          f"{m['machine']['python']}; kernel {m['machine']['kernel']}.",
          f"- Solvers: z3 {m['versions']['z3']}, cvc5 {m['versions']['cvc5']}; {m['limits']['seconds']} s wall clock and "

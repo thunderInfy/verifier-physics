@@ -85,6 +85,10 @@ OFF_HISTORY = {
                 "the rebased work branch; the entry names TOYS_A6S.md and JULIA_A6S.md by sha256 too"),
     "eb74240": ("benchmark/prereg/20261211T224058Z (RECORD, A6 single-method): the harness commit on the rebased work "
                 "branch (run_toys_a6s.py, julia_a6s.py); the scripts are in main's tree unchanged"),
+    "7cdfd90": ("benchmark/differential/rerun_20261212T170849Z (P1 rerun): meta.json's \"commit\", the work-branch "
+                "commit the run started from (it changes no file under physverify/); RERUN.md and TABLES.md name the "
+                "code by physverify/ tree 7d0ca010 of main at 87ee4735 and mention this id only as that branch "
+                "commit (tests/test_p1_rerun.py ties the tree to 87ee4735)"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
