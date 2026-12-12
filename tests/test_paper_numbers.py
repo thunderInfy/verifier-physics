@@ -5143,17 +5143,23 @@ def test_j0_counts_cases_and_round_two_is_stored():
     """The Julia gate J0, counted in CASES (a set and a key id; benchmark/ec_s4/v4/j0_cases.py): the paper says it
     is a precondition and not a proof and names its Julia version, prints its counts from ec_j0 (rows only in
     brackets: every \\rn{ecj0.*.rows} sits inside parentheses), and prints the team's round-2 sentence (verbatim,
-    numbers through \\rn) wherever round 2's J0 result is used: fault 8, the J0 paragraph and the harness rows. No
+    numbers through \\rn) once, in the J0 paragraph; fault 8 and the harness rows point to that paragraph. No
     round-2 number is in either abstract; the old hedges ("no end-to-end recheck has been run", "not stored, so J0
     could not run them") are gone."""
     o = _out("ec_j0")
     assert (o["yes"], o["rest"], o["rest kept"], o["r2"]) == ("1302", "339", "259", "963")
     assert (o["false"], o["false after"], o["cited"], o["cited refused"], o["over refusals"]) == (
-        "57", "0", "79", "77", "0")
+        "57", "0", "79", "77", "5")
     assert (o["r2s yes"], o["r2s kept"], o["r2s untested"], o["r2s no points"], o["r2s normal direction"],
             o["r2s false checked"], o["r2s series checked"]) == ("963", "162", "801", "768", "33", "0", "0")
     tex = " ".join(_tex_sources()["main.tex"].split())
-    assert tex.count(ROUND2_STORED) == 3
+    # said once, in the J0 paragraph; fault 8 and the harness rows point to it
+    assert tex.count(ROUND2_STORED) == 1
+    assert ("put every yes through J0, which kept every case it checked end to end and left the rest untested "
+            "(paragraph ``A Julia gate on every yes'' below).") in tex
+    assert ("which does not re-label the first; J0 kept every case of it that it checked end to end and left the "
+            "rest untested, paragraph ``A Julia gate on every yes'' of Section~\\ref{sec:trust}); J0's") in tex
+    assert ".);" not in tex and ": Round 2" not in tex
     for gone in ("no end-to-end recheck has been run", "No end-to-end recheck", "so J0 could not run them",
                  "nothing loads and runs them", "whose cases are stored", "yes verdicts whose"):
         assert gone not in tex, gone
@@ -5170,7 +5176,22 @@ def test_j0_counts_cases_and_round_two_is_stored():
                  "the region a \\textsf{VERIFIED-UNDER} excludes", "whose bytes are not on record",
                  "the A4 toys Z8 and Z9"):
         assert said in para, said
-    assert "over-refusal" not in para.replace("(over-refusals: \\rn{ecj0.over})", "")
+    # over-refusal is defined once, untested kept apart, and the count is generated (no "refused none" sentence)
+    assert ("We call a yes that J0 refuses although Julia's run (J0's own, or an earlier Julia record) says entropy "
+            "conservative an over-refusal; a yes on which J0 ran no Julia at all (no point builder for its equations, "
+            "a signature its driver does not call, bytes not on record) is untested, and an untested yes is not "
+            "counted as an over-refusal. Over every population this paragraph reports there are \\rn{ecj0.over} "
+            "over-refusals (\\rn{ecj0.over.rows} rows)") in para
+    assert "refused none" not in para and tex.count("an over-refusal;") == 1
+    assert (o["over refusals"], o["over refusals rows"], o["over no exact"], o["over retro"], o["over r2s"],
+            o["untested"], o["untested rows"]) == ("5", "5", "5", "0", "0", "969", "1951")
+    # the kept-but-not-EC cases: none is a false yes (BigFloat and exact residuals at the covered points)
+    assert "None of them is a false yes" in para and "the blind toys B27 and B37" in para
+    assert (o["kept not ec bigfloat not ec"], o["kept not ec rounding"], o["kept not ec rounding rows"],
+            o["kept not ec hyp"], o["kept not ec hyp rows"], o["kept not ec hyp points"]) == (
+        "0", "2", "4", "2", "2", "24")
+    assert (o["kept not ec float64"], o["kept not ec ratio"], o["kept not ec under"], o["kept not ec bigfloat exp"],
+            o["ec tolerance exp"]) == ("2.6", "2.6e+10", "9.6e-17", "-74", "-10")
     # the series-branch loss: stored now, and J0 checked none of it (it gates yes verdicts only)
     assert ("but J0 gates only yes verdicts, so it checked \\rn{ecj0.rtwos.series.checked} of them: the text-level "
             "check is still their only one.") in tex

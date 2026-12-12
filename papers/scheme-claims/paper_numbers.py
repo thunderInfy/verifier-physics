@@ -7,8 +7,10 @@ prints what the checker returns, and the paper copies the output.
 """
 from __future__ import annotations
 
+import collections
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -2406,6 +2408,50 @@ def ec_j0() -> dict:
             out[f"r2s {k}"], out[f"r2s {k} rows"] = str(v[0]), str(v[1])
         else:
             out[f"r2s {k}"] = str(v)
+    # over-refusals (a yes J0 refuses although Julia says EC) and untested yeses (J0 ran no Julia), per population
+    f = J.refusals()
+    pops = ("retroactive", "cited", "r2 stored")
+    assert set(f) >= set(pops)
+    over = collections.Counter()
+    for p in pops:
+        for why, n in f[p]["over"].items():
+            over[why] += n[0]
+    assert sum(over.values()) == f["over cases"]            # no case is an over-refusal in two populations
+    assert set(over) <= {"no exact value"}, over               # the paper names this reason alone
+    out["over refusals"], out["over refusals rows"] = str(f["over cases"]), str(f["over rows"])
+    out["over no exact"] = str(over["no exact value"])
+    out["over retro"] = str(sum(n[0] for n in f["retroactive"]["over"].values()))
+    out["over r2s"] = str(sum(n[0] for n in f["r2 stored"]["over"].values()))
+    assert out["over no exact"] == out["cited ec refused"]
+    u = f["retroactive"]["untested"]
+    out["untested"] = str(sum(n[0] for n in u.values()))
+    out["untested rows"] = str(sum(n[1] for n in u.values()))
+    assert (u["bytes not on record"][0], u["no point builder"][0]) == (c["r2"][0], c["reason no points"][0])
+    r2u = f["r2 stored"]["untested"]
+    assert sum(n[0] for n in r2u.values()) == r2["untested"][0]
+    # the yeses J0 keeps although its own Float64 run is not EC, re-read from its Float64 and BigFloat values
+    k = J.kept_not_ec()
+    by = k["by kind"]
+    assert set(by) <= {"rounding", "outside the hypothesis"}, by   # a kind 'not EC in BigFloat' is a false yes
+    assert sum(n[0] for n in by.values()) == c["kept not ec"][0] and sum(n[1] for n in by.values()) == c[
+        "kept not ec"][1]
+    assert k["names"]["rounding"] == ["blind1 B27", "blind1 B37"]
+    assert k["names"]["outside the hypothesis"] == ["blind1 B32", "c3 lm_bad_21"]
+    assert all(x["verdict"] == "VERIFIED-UNDER" for x in k["rows"] if x["kind"] == "outside the hypothesis")
+    assert k["max float64 outside"] < 2.0 ** -52
+    big = max(k["max bigfloat"], k["max exact"])
+    out["kept not ec bigfloat exp"] = str(math.floor(math.log10(big)) + 1)
+    out["kept not ec bigfloat not ec"] = str(by.get("not EC in BigFloat", (0, 0))[0])
+    out["kept not ec rounding"], out["kept not ec rounding rows"] = map(str, by["rounding"])
+    out["kept not ec hyp"], out["kept not ec hyp rows"] = map(str, by["outside the hypothesis"])
+    pts = {x["points"] for x in k["rows"] if x["kind"] == "outside the hypothesis"}
+    assert len(pts) == 1
+    out["kept not ec hyp points"] = str(pts.pop())
+    out["kept not ec float64"] = f"{k['max float64 rounding']:.1f}"
+    out["kept not ec ratio"] = f"{k['max float64 rounding'] / k['tolerance']:.1e}"
+    out["kept not ec under"] = f"{k['max float64 outside']:.1e}"
+    assert k["tolerance"] == 1e-10
+    out["ec tolerance exp"] = str(round(math.log10(k["tolerance"])))
     return out
 
 
@@ -4981,11 +5027,21 @@ NUMBERS = {
         ("cited.refused", "cited refused"), ("cited.kept", "cited kept"), ("cited.ecrefused", "cited ec refused"),
         ("over", "over refusals"), ("noload", "no load"), ("noload.rows", "no load rows"), ("depot", "depot"),
         ("keptnotec", "kept not ec"), ("keptnotec.rows", "kept not ec rows"),
+        ("over.rows", "over refusals rows"), ("over.noexact", "over no exact"), ("over.retro", "over retro"),
+        ("over.rtwos", "over r2s"), ("untested", "untested"), ("untested.rows", "untested rows"),
+        ("keptnotec.bignotec", "kept not ec bigfloat not ec"), ("keptnotec.round", "kept not ec rounding"),
+        ("keptnotec.round.rows", "kept not ec rounding rows"), ("keptnotec.hyp", "kept not ec hyp"),
+        ("keptnotec.hyp.rows", "kept not ec hyp rows"), ("keptnotec.hyp.points", "kept not ec hyp points"),
+        ("keptnotec.f64", "kept not ec float64"),
         # round 2, stored (benchmark/ec_s4/v4/out/r2_stored/): J0 on every yes of the regenerated, stored cases
         ("rtwos.yes", "r2s yes"), ("rtwos.kept", "r2s kept"), ("rtwos.untested", "r2s untested"),
         ("rtwos.nopoints", "r2s no points"), ("rtwos.normal", "r2s normal direction"),
         ("rtwos.false", "r2s false checked"), ("rtwos.series.checked", "r2s series checked"))},
     "ecj0.rtwo.rows": ("ec_j0", "r2 rows", lambda v: _thousands(v)),
+    "ecj0.keptnotec.big": ("ec_j0", "kept not ec bigfloat exp", lambda v: f"$10^{{{v}}}$"),
+    "ecj0.ectol": ("ec_j0", "ec tolerance exp", lambda v: f"$10^{{{v}}}$"),
+    "ecj0.keptnotec.ratio": ("ec_j0", "kept not ec ratio", lambda v: _sci(v)),
+    "ecj0.keptnotec.under": ("ec_j0", "kept not ec under", lambda v: _sci(v)),
     # the cross-family reader of the second paper (benchmark/crossfamily/out/REPORT_STEP5.md, c2/)
     **{f"xfam.{k}.{f}": ("crossfamily_p2", f"{k} {g}") for k in ("s4r1", "s4r2", "s3r1", "s3r2")
        for f, g in (("same", "same"), ("n", "n"), ("none", "none"), ("b", "b n"))},

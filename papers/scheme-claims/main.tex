@@ -1128,7 +1128,8 @@ verdict, reason, tag or label head changed. Whether round 2's unchanged verdicts
 text-level differential against Julia: Julia evaluated each case's printed text at 20 points, with \code{ln\_mean}
 replaced by the exact log mean, without loading the package. Round 2's cases were first generated in memory and not stored; we
 have since rerun it on regenerated, stored cases (\code{benchmark/ec\_s4/v4/out/r2\_stored/}, a new dated run that
-does not re-label the first) and put every yes through J0 (paragraph ``A Julia gate on every yes'' below). Round 2 gave a yes on \rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 checked \rn{ecj0.rtwos.kept} of them end to end and kept all \rn{ecj0.rtwos.kept}; the other \rn{ecj0.rtwos.untested} are untested, not failed: \rn{ecj0.rtwos.nopoints} are on equations J0 has no point builder for (2D/3D Euler, shallow water), \rn{ecj0.rtwos.normal} use the normal-direction signature J0's driver does not call (harness fault, FAULTS row). \rn{ecj0.rtwos.false} false yes among those checked. Each is fixed by refusing, in amendment entry
+does not re-label the first) and put every yes through J0, which kept every case it checked end to end and left
+the rest untested (paragraph ``A Julia gate on every yes'' below). Each is fixed by refusing, in amendment entry
 \code{benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md} (commit \code{9b781ce3}; its
 code in \code{42e9caca} and \code{47ffca02}): a body that rebinds an argument and an argument type whose promotion
 the reader cannot read are \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
@@ -1393,8 +1394,15 @@ yes among the toys that faults 8 to 12 cite (in the stack each was cited in; \rn
 not call false (it names Z2 and Z4--Z7): Julia's run of each is entropy conservative at the points and agrees with
 the reading. Among those it refuses, \rn{ecj0.cited.ecrefused} are also toys the paper does not call false (W2 of
 fault 8; Z1, Z3, Z11 and Z12 of fault 9), on which Julia's run is entropy conservative but J0 found no exact value
-for the reading: a refusal, not a check. Among the recorded yes cases in scope, J0 refused none on which its own
-Julia run, or an earlier Julia record, says entropy conservative (over-refusals: \rn{ecj0.over}). Among the
+for the reading. We call a yes that J0 refuses although Julia's run (J0's own, or an earlier Julia record) says
+entropy conservative an over-refusal; a yes on which J0 ran no Julia at all (no point builder for its equations, a
+signature its driver does not call, bytes not on record) is untested, and an untested yes is not counted as an
+over-refusal. Over every population this paragraph reports there are \rn{ecj0.over} over-refusals
+(\rn{ecj0.over.rows} rows), all \rn{ecj0.over.noexact} of them these cited toys, refused for want of an exact value
+for the reading; none is refused because Julia threw, because its value differs from the reading's, or for too few
+points. Among the retroactive yes cases there are \rn{ecj0.over.retro}, and \rn{ecj0.untested} are untested
+(\rn{ecj0.untested.rows} rows: round 2's first run and the \rn{ecj0.nopoints} without a point builder); round 2,
+stored has \rn{ecj0.over.rtwos}, its \rn{ecj0.rtwos.untested} refusals all being untested. Among the
 refusals, \rn{ecj0.noload} cases (\rn{ecj0.noload.rows} rows) are the reader saying yes to code that cannot load: the fragment uses a macro it never imports (\code{@load\_preference}, or \code{@muladd} imported only in a
 file nothing includes) or a type no file defines; we label them ``refused: fragment does not load as written''. A
 further \rn{ecj0.depot} cases were refused in J0's first run only because our Julia depot lacked
@@ -1404,8 +1412,18 @@ flux's own method is compared); code under \code{ext/}; the region a \textsf{VER
 states, the series branch); anything Julia computes identically wrong in Float64 and BigFloat within its loose bound;
 any case whose bytes are not on record, which J0 refuses and does not check; and an equation it has no point
 builder for or a signature its driver does not call, which it leaves untested. It also compares values with the
-reading, not entropy conservation: on \rn{ecj0.keptnotec} kept cases (\rn{ecj0.keptnotec.rows} rows) J0's own Float64 run at the points is not
-entropy conservative. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
+reading, not entropy conservation: on \rn{ecj0.keptnotec} kept cases (\rn{ecj0.keptnotec.rows} rows) J0's own
+Float64 run at the points is not entropy conservative. None of them is a false yes: in Julia's BigFloat (256-bit)
+run of the same method at the same points, and in the reader's exact values, the entropy residual is below
+\rn{ecj0.keptnotec.big} at every point the claim covers (\rn{ecj0.keptnotec.bignotec} cases not entropy conservative
+there). \rn{ecj0.keptnotec.round} of them (\rn{ecj0.keptnotec.round.rows} rows), the blind toys B27 and B37, amplify
+a Float64 rounding error on purpose (one adds $2^{54}$ times the rounding error of $u^2$, the other passes $\rho$
+through $(\rho+2^{53})-2^{53}$): the flux is entropy conservative in the reals, as the reader says, while its
+Float64 code is not, with relative residual up to \rn{ecj0.keptnotec.f64}, \rn{ecj0.keptnotec.ratio} times our
+Float64 bound of \rn{ecj0.ectol}. The other \rn{ecj0.keptnotec.hyp} (\rn{ecj0.keptnotec.hyp.rows} rows; B32 of the
+blind set and lm\_bad\_21 of C3, both \textsf{VERIFIED-UNDER}) give NaN only at the equal states their hypothesis
+excludes; at the \rn{ecj0.keptnotec.hyp.points} points it covers the Float64 residual is at most
+\rn{ecj0.keptnotec.under}, below Float64's machine epsilon. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
 measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
 
 % ====================================================================================================
@@ -3221,12 +3239,9 @@ on every claim. Last, the false-verdict rule of the Julia source reader's toy sw
 Julia driver died or timed out; no record held such a case, so no count moved, and the rule now counts it as a
 throw. Three rows of the same family, on the reader's runs and not the checker: round 2's generated cases were not
 stored, so its first run cannot be audited after the fact (fixed by a new dated run on regenerated, stored cases,
-\code{benchmark/ec\_s4/v4/out/r2\_stored/}, which does not re-label the first: Round 2 gave a yes on
-\rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 checked \rn{ecj0.rtwos.kept} of them end to
-end and kept all \rn{ecj0.rtwos.kept}; the other \rn{ecj0.rtwos.untested} are untested, not failed:
-\rn{ecj0.rtwos.nopoints} are on equations J0 has no point builder for (2D/3D Euler, shallow water),
-\rn{ecj0.rtwos.normal} use the normal-direction signature J0's driver does not call (harness fault, FAULTS row).
-\rn{ecj0.rtwos.false} false yes among those checked.); J0's first Julia depot lacked MuladdMacro, so
+\code{benchmark/ec\_s4/v4/out/r2\_stored/}, which does not re-label the first; J0 kept every case of it that it
+checked end to end and left the rest untested, paragraph ``A Julia gate on every yes'' of Section~\ref{sec:trust});
+J0's first Julia depot lacked MuladdMacro, so
 \rn{ecj0.depot} cases were refused for the environment alone (fixed; all pass, and none is counted as a J0
 refusal); and J0's driver calls the flux with orientation 1, so the \rn{ecj0.rtwos.normal} round-2 cases with the
 normal-direction signature are untested by J0 (recorded, not fixed).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
