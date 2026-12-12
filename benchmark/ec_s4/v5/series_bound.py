@@ -449,6 +449,16 @@ def crossover(K: int, coef: list, V: Fraction):
 
 # ------------------------------------------------------------------------------------------------ evaluation (illustration)
 def evaluate(ctx: T.Ctx, rec: dict, pt: dict, prec: int = 300):
+    """See _evaluate; mpmath's global interval precision is restored afterwards."""
+    import mpmath as mp  # noqa: PLC0415
+    before = mp.iv.prec
+    try:
+        return _evaluate(ctx, rec, pt, prec)
+    finally:
+        mp.iv.prec = before
+
+
+def _evaluate(ctx: T.Ctx, rec: dict, pt: dict, prec: int):
     """Outward-rounded interval enclosure [lo, hi] of B at the point pt (exact rationals) and of its two terms, or
     None when pt is not in the path's region. Illustration of a proved formula only; never a verdict input."""
     import mpmath as mp  # noqa: PLC0415

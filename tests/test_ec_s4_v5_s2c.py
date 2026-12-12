@@ -69,8 +69,12 @@ def real():
 def _true_residual(res, rec, pt):
     """|r| on the path at pt with the claim's logs taken as true logs (mpmath, 300 digits): what B must bound."""
     import mpmath as mp
-    mp.mp.dps = 300
-    rf = res["_ctx"].sc[rec["bound"]["residual_node"]].rf
+    with mp.workdps(300):
+        return _true_residual_at(mp, res, rec, pt)
+
+
+def _true_residual_at(mp, res, rec, pt):
+    rf =res["_ctx"].sc[rec["bound"]["residual_node"]].rf
 
     def val(a):
         if a.startswith("lam("):

@@ -96,8 +96,11 @@ def residual_exact(d: int, pt: dict, F: list, dr, dps: int = 360):
     """r = sum_k (v_R - v_L)_k F_k - (psi_R - psi_L), the claim's entropy variables and potential (ec_check), at the
     exact point pt, with F given exactly (Fractions); mpmath at dps digits (logs)."""
     import mpmath as mp  # noqa: PLC0415
-    mp.mp.dps = dps
+    with mp.workdps(dps):                    # mpmath's global precision is restored afterwards
+        return _residual_exact(mp, d, pt, F, dr)
 
+
+def _residual_exact(mp, d: int, pt: dict, F: list, dr):
     def q(x):
         x = Fraction(x)
         return mp.mpf(x.numerator) / x.denominator
