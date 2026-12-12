@@ -1,0 +1,11 @@
+{
+ "key": {
+  "path": "src/flux.jl",
+  "name": "flux_toy",
+  "system": "euler1d",
+  "direction": "orientation",
+  "reading": "PRIMARY",
+  "claim": "reals"
+ },
+ "why": "the EC flux with p_mean scaled by 1.001 (a value mismatch)"
+}

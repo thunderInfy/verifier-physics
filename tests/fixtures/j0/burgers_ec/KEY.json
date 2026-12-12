@@ -1,0 +1,11 @@
+{
+ "key": {
+  "path": "src/flux.jl",
+  "name": "flux_toy",
+  "system": "burgers",
+  "direction": "orientation",
+  "reading": "PRIMARY",
+  "claim": "reals"
+ },
+ "why": "the EC Burgers flux (u_L^2 + u_L u_R + u_R^2)/6"
+}

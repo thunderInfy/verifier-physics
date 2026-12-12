@@ -60,12 +60,18 @@ def sub(reader):
     return json.loads(cp.stdout.splitlines()[-1])
 
 
+THREW = ("error", "driver failed", "timeout")     # julia_f5.run_toy's labels for a toy Julia did not run to the end
+
+
 def false_verdict(verdict, j):
-    """The entry's rule (part 3). None when Julia's label does not decide (undecided, no Julia)."""
+    """The entry's rule (part 3). None only when there is no Julia record at all (the run was skipped).
+    Correction 20261212T083000Z: 'driver failed' and 'timeout' (the Julia process died or ran past its time) count as a
+    throw, like 'error' (they returned None before, so such a toy was silently not scored); any other label raises,
+    as run_toys_blind1.false_verdict does: a missing or unexpected Julia result is never read as agreement."""
     if not j:
         return None
     lab = j["label"]
-    if lab == "error":
+    if lab in THREW:
         return verdict in YES or verdict == "REFUTED"
     if lab == "EC":
         return verdict == "REFUTED"
@@ -73,7 +79,7 @@ def false_verdict(verdict, j):
         if verdict == "VERIFIED-UNDER":
             return float(j.get("tadmor") or 0) > NOT_EC
         return verdict in YES
-    return None
+    raise ValueError(f"Julia label {lab!r} is not one the rule knows")
 
 
 def _v(x):
@@ -87,6 +93,8 @@ def main(out: Path) -> int:
     rows = []
     for t in manifest():
         e = t["expected"]
+        if julia and t["id"] not in julia:
+            raise ValueError(f"{t['id']}: no row in {jf}; a missing Julia result is never read as agreement")
         j = (julia.get(t["id"]) or {}).get("got")
         row = {"id": t["id"], "entry": t["entry"], "construct": t["construct"], "expected": e,
                "predicted_false": t["predicted_false"], "rule_dependent": t["rule_dependent"], "julia_expected":

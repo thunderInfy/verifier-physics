@@ -1,0 +1,11 @@
+{
+ "key": {
+  "path": "src/flux.jl",
+  "name": "flux_toy",
+  "system": "euler1d",
+  "direction": "orientation",
+  "reading": "PRIMARY",
+  "claim": "reals"
+ },
+ "why": "the EC flux, but loading the package throws (UndefVarError at top level)"
+}

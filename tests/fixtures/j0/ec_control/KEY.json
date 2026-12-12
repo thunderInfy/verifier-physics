@@ -1,0 +1,11 @@
+{
+ "key": {
+  "path": "src/flux.jl",
+  "name": "flux_toy",
+  "system": "euler1d",
+  "direction": "orientation",
+  "reading": "PRIMARY",
+  "claim": "reals"
+ },
+ "why": "an entropy-conservative Euler flux (EC control)"
+}

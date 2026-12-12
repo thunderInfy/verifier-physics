@@ -115,7 +115,11 @@ def false_verdict(g, jl) -> str | None:
     if jl is None or g["counted"] not in ("VERIFIED", "REFUTED"):
         return None
     gots = [jl[k]["got"] for k in ("svector", "vector")]
-    if any(x.startswith("throws") or x.startswith("load error") for x in gots):
+    for x in gots:      # correction 20261212T083000Z: an unknown label raises (it returned None: silently not scored)
+        if not (x.startswith(("throws", "load error")) or x in ("driver failed", "reference",
+                                                                  "differs from the reference")):
+            raise ValueError(f"Julia label {x!r} is not one the rule knows")
+    if any(x.startswith("throws") or x.startswith("load error") or x == "driver failed" for x in gots):
         return f"false {g['counted']}"
     if g["counted"] == "VERIFIED" and any(x == "differs from the reference" for x in gots):
         return "false VERIFIED"
