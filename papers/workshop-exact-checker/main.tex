@@ -243,11 +243,11 @@ coverage loss of the checker; in \rn{diff.nc.unknown.pair} our encoding counts a
 
 In the pinned run (commit \code{\rn{lean.pin.keycommit}}, \rn{lean.pin.date}; every theorem the judge states for
 \rn{lean.pin.specs} specs, \rn{lean.all.limit} each), Lean accepted \rn{lean.pin.accepted} of \rn{lean.pin.theorems}
-theorems. The planner failed on the other \rn{lean.pin.notaccepted} (\rn{lean.pin.tactic} tactic error,
-\rn{lean.pin.heartbeat} heartbeat cap); no verdict changed. After two planner fixes, the run at commit \code{\rn{lean.fixed.commit}} accepted
+theorems. The planner failed on \rn{lean.pin.notaccepted} (\rn{lean.pin.tactic} tactic error,
+\rn{lean.pin.heartbeat} heartbeat cap); no verdict changed. After two planner fixes, the run at \code{\rn{lean.fixed.commit}} accepted
 \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the pin's specs, and \rn{lean.fixed.accepted} of
-\rn{lean.fixed.theorems} over all \rn{lean.fixed.specs} specs. \emph{Acceptance guarantees} that the statement our
-Python wrote type-checks in Lean and is proved from the standard axioms alone. \emph{It does not guarantee} that
+\rn{lean.fixed.theorems} over all \rn{lean.fixed.specs} specs. \emph{Acceptance guarantees} that Lean proves our
+Python's statement from the standard axioms alone. \emph{It does not guarantee} that
 the statement is the right reading of the claim (no independent reader checked our readings), that the cells cover
 every state, or anything about float64 code: empirical checks are never replayed.
 
@@ -272,7 +272,7 @@ separate sweep, of our keys only, found \rn{emptyset.wrong.main} such inputs on 
 faults of one shape in a prototype Julia-source reader (outside this paper; under active fault-finding) that
 certified code it had not read or Julia would not run (a rebound argument, skipped statements, a rebound index name,
 a method Julia would not dispatch to; types and package code it never read). Found 2026-12-11/12, four by our toy
-sweeps; each closed by default refusal; at the text level (no package load) no evaluated claim changed. Beyond the wrong
+sweeps; each closed by default refusal; at the text level (no package load) no evaluated claim changed; a blind adversarial set found more (see the long paper). Beyond the wrong
 empty-domain \V{}s above, we know of no verdict in this paper that they change.
 
 \paragraph{Scope.} One space dimension; scalar laws (plus $2\times2$ systems for a few kinds); three-point stencils
