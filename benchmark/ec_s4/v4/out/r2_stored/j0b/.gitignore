@@ -1,0 +1,2 @@
+# 36 MB; committed packed as julia.jsonl.xz (same bytes). Unpack before r2_stored_j0b.py report: xz -dk julia.jsonl.xz
+julia.jsonl
