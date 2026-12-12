@@ -93,3 +93,16 @@ Every verdict, reason or tag change, by set:
 
 VERIFIED-UNDER is A4's hypothesis-limited verdict, and its reporting rule applies here:
 the hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
+
+## Addendum 2026-12-12: three a4v toys were false yeses
+
+This report counts the a4v toys V1 thr_lit_bigfloat_sliver, V4 thr_lit_all_float32 and V5 thr_lit_f64_float32_args
+as not false. They were false. On each, main's VERIFIED-UNDER (v4+A4) certifies a flux whose only `ln_mean` method
+takes BigFloat or Float32 arguments, and Julia 1.10.14 throws `MethodError: no method matching
+ln_mean(::Float64, ::Float64)` on all three (out/a7/julia_existing.json, run in A7's STEP 2). Julia had never run
+these toys' claims before: the a4v toys were scored against their own entry's expectation (VERIFIED-UNDER), so the
+verdict matched by construction, and later STEP 2s compared verdicts with main's without scoring unchanged ones
+again. Same cause as fault 12 of the long paper (dispatch types ignored at helper resolution; docs/FAULTS.md, the
+row of 2026-12-12); fixed by A7a (entry 20261212T035122Z, code 7238732f), under which all three are UNKNOWN
+(out/a7/STEP2_A7.md). Toys only; round 2 and C3 are unchanged. The evidence, file by file, and the other toy sets
+scored the same way: out/a7/A4V_SCORING.md. This file above is unchanged.
