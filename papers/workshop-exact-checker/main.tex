@@ -90,15 +90,19 @@ lists the record and script behind every number.
 \section{Related work}\label{sec:related}
 
 Computer algebra automates stability analysis of schemes \cite{wirth1980,ganzha1999,martin2012};
-quantifier elimination \cite{hongliskasteinberg1997} decides our inequality claims and can return the sharp bound;
-we only check a given bound. SMT solvers \cite{z3,cvc5,dreal2013} decide the same sentences once written: two of
-them decided \rn{diff.nc.unknown.coverage} cases our checker left at \U{} (\ref{sec:differential}), so we add no
-decision power. In proof assistants, Coq proofs cover one scheme \cite{boldo2010} and the Lax equivalence theorem
-\cite{tekriwal2021}, and nonlinear real inequalities have been proved from certificates a prover checks
-\cite{harrison2007,solovyev2013}. What we add for scheme claims is the combination: a named claim
-with a fixed formal statement, not a sentence written in a solver's logic; a three-valued answer, \U{} instead of a
-guess, with premises printed; an exact counterexample for each \R{} and, for many \V{}s, certificates Lean replays.
-Our results support this only on the cases tested.
+quantifier elimination \cite{hongliskasteinberg1997} decides our inequality claims and can return the sharp bound,
+where our checker takes the bound as given. In proof assistants, Coq proofs cover one scheme \cite{boldo2010} and
+the Lax equivalence theorem \cite{tekriwal2021}, and nonlinear real inequalities have been proved from certificates
+a prover checks \cite{harrison2007,solovyev2013}. SMT solvers \cite{dreal2013,z3,cvc5} and quantifier elimination decide the same sentences as
+our checker once they are written, and two SMT solvers \cite{z3,cvc5} decided \rn{diff.nc.unknown.coverage} cases
+our checker left at \U{} (Section~\ref{sec:differential}). We contribute no new decision procedure. The paper
+contributes four things. (a)~A library of claim kinds whose formal statements are written once, in one place a
+reviewer can read: a user names a property (``monotone under CFL $\le c$'') and writes no logic, and a
+formalisation error lives in that one place. (b)~An answer that is \V, \R{} or \U, printed with the premises it
+used. (c)~Evidence a third party can check without trusting us: an exact rational counterexample for each \R{} and,
+for many \V{}s, a Farkas certificate that Lean replays. (d)~An evaluation against z3 and cvc5 that found a blind
+spot all three shared, claims over an empty domain read as \V{} (Section~\ref{sec:limits}); a differential test of
+the logic alone cannot catch it. These are supported on the cases tested.
 
 % ====================================================================================================
 \section{The checker}\label{sec:method}
@@ -171,23 +175,18 @@ constraint is the CFL box)
 \input{farkas_identity.tex}
 At $c = 334/1000$ and $c = 1/2$ it returns \R, each with its own pair.
 
-\paragraph{Every bound above $1/3$ fails.} The checks above decide one bound each. That \emph{no} bound $c > 1/3$
-keeps $H$ monotone is one statement about all of them, and a parametric check, \code{monotonicity\_sharp}, decides
-it; the claim kinds are a preregistered list, and this check is outside it. One family serves every $c$: with
-$\lambda = 1$ and $a = (3c + 1)/6$, the states $(-a, a, -a) \le (-a, c, -a)$ lie in the CFL box of $c$, and $H$
-drops by $(c - 1/3)^2$ between them. With $t = c - 1/3$ the check decides \rn{sharp.facts} facts exactly as
-polynomials in $t$, each for every $t > 0$: $\lambda > 0$, the order, the six box conditions, and
-$H(\text{after}) - H(\text{before}) = -t^2 < 0$. Lean accepts the theorem
-\[
-  \forall c \in \mathbb{R},\ 1/3 < c \;\to\; \neg\,\bigl(\forall \lambda > 0,\ \code{MonotoneOn3}\
-  (\lambda|u| \le c)\ H\bigr),
-\]
-with $H$ the spec's own update and $\code{MonotoneOn3}\ C\ H$ saying that $H$ is ordered on every ordered pair of
-states with values in $C$ (\rn{sharp.theorems} theorems with a side condition, standard axioms only). This is the
-negated claim at every real bound above $1/3$, with no upper end, so the label is ``proven (Lean)''; with the \V{}
-at $c = 1/3$, $1/3$ is the largest bound under our reading. The family is ours (it comes from the partial $1 - 3c$
-at $w_i = c$, $w_{i\pm1} = -c$), and neither the check nor Lean trusts it. Tests evaluate it at
-\rn{sharp.tested} rational values of $c$ in the spec's $H$ and in an independent one; those are tests only.
+\paragraph{Every bound above $1/3$ fails.} The checks above decide one bound each. A parametric check,
+\code{monotonicity\_sharp}, decides that no bound $c > 1/3$ keeps $H$ monotone; the claim kinds are a preregistered
+list, and this check is outside it. With $\lambda = 1$ and $a = (3c + 1)/6$, the states $(-a, a, -a) \le (-a, c,
+-a)$ lie in the CFL box of $c$, and $H$ drops by $(c - 1/3)^2$ between them; with $t = c - 1/3$ the check decides
+the \rn{sharp.facts} facts this needs ($\lambda > 0$, the order, six box conditions, $H(\text{after}) -
+H(\text{before}) = -t^2 < 0$) exactly as polynomials in $t$, for every $t > 0$. Lean accepts the theorem that for
+every real $c > 1/3$, $\code{MonotoneOn3}\ (\lambda|u| \le c)\ H$ fails for some $\lambda > 0$, with $H$ the spec's
+update and $\code{MonotoneOn3}\ C\ H$ saying that $H$ is ordered on every ordered pair of states with values in $C$
+(\rn{sharp.theorems} theorems with a side condition, standard axioms only). The label is ``proven (Lean)'', with no
+upper end on $c$; with the \V{} at $c = 1/3$, $1/3$ is the largest bound under our reading. The family is ours
+(from the partial $1 - 3c$ at $w_i = c$, $w_{i\pm1} = -c$), and neither the check nor Lean trusts it. Tests at
+\rn{sharp.tested} rational values of $c$, in the spec's $H$ and in an independent one, are tests only.
 
 \subsection{Differential test against z3 and cvc5}\label{sec:differential}
 
