@@ -5,8 +5,11 @@ The v4 reader already reads SVector (READER_RULES C2: a vector of its arguments;
 check. A2 does not change that reading: it runs after the A1 pre-pass and the v4 reader (muladd_prepass.check_key,
 unchanged; the reader tree benchmark/ec_s4/v4/reader is not edited) and
 
-* inactive: no function the reading read applies SVector -> the result unchanged;
-* refused: some condition (i)-(viii) of the entries fails ((viii): amendment 20261211T212426Z, a rebound index name) -> a VERIFIED / REFUTED becomes UNKNOWN with the code of the
+* inactive: no function the reading read applies SVector -> the result unchanged, except for the reader-wide index
+  rule IX (entry 20261212T012511Z, index_allowlist.py): a failure turns a VERIFIED / REFUTED into UNKNOWN "unparsed",
+  recorded in certificate["ix"];
+* refused: some condition (i)-(viii) of the entries fails ((viii): the rule IX, which replaced amendment
+  20261211T212426Z's rebound-index denylist) -> a VERIFIED / REFUTED becomes UNKNOWN with the code of the
   first failure ("external call" or "unparsed"); an UNKNOWN keeps the reader's verdict and reason;
 * admitted: every condition holds -> [ctor:SVector] (and [ctor:SVector:fragment] under the fragment rule) on a
   VERIFIED / REFUTED verdict; with claim "float" and an element type T in {Float32, Float16, BigFloat}, UNKNOWN "G0".
@@ -25,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import muladd_prepass as P  # noqa: E402  (A1 pre-pass + the v4 reader)
+import index_allowlist as IX  # noqa: E402  (the index rule IX: A2's (viii) and reader-wide)
 
 C, J = P.C, P.J
 assert Path(J.__file__).resolve().parent == HERE / "reader", J.__file__
@@ -186,40 +190,11 @@ def is_app(nd):
     return nd.kind == "call" and ctor_form(nd.args[0]) is not None
 
 
-def _targets(lhs):
-    """The names an assignment target binds: a name, also inside a tuple, parenthesised, typeassert or named-tuple
-    target (an index or field target binds no name)."""
-    if lhs.kind == "id":
-        return [lhs.args[0]]
-    if lhs.kind in ("paren", "typeassert"):
-        return _targets(lhs.args[0])
-    if lhs.kind == "tuple":
-        return [n for x in lhs.args[0] for n in _targets(x)]
-    if lhs.kind == "ntuple":
-        return [n for n, _ in lhs.args[0] if n is not None]
-    return []
-
-
-def rebound_indexes(fd, nodes):
-    """(viii): a name used as a non-literal index `x[n]` (any x) that the body binds anywhere: an assignment or
-    op-assignment target (a `let` binding and `local n = ...` are assignments too), or a bare `local` / `global` /
-    `const` declaration. The reader admits a non-literal index only as an Integer-typed parameter (C3), which holds
-    an Int at entry; a rebinding is the one way it can hold anything else (a Float64 index: Julia throws)."""
-    index_names = {ix.args[0] for nd in nodes if nd.kind == "index" for ix in nd.args[1] if ix.kind == "id"}
-    bound = {}
-    for nd in nodes:
-        names = []
-        if nd.kind == "assign":
-            names = _targets(nd.args[0])
-        elif nd.kind == "opassign":
-            names = _targets(nd.args[1])
-        elif nd.kind in ("local", "global", "const") and nd.args[0].kind == "id":
-            names = [nd.args[0].args[0]]
-        for n in names:
-            if n in index_names and n not in bound:
-                bound[n] = (nd.kind, f"{fd.file}:{nd.line or fd.line}")
-    return [_fail(REBOUND, f"index name {n} rebound in the body ({what} at {where})", where)
-            for n, (what, where) in sorted(bound.items())]
+def rebound_indexes(fd, body):
+    """(viii), since entry 20261212T012511Z the reader-wide index allowlist IX (index_allowlist.py): every
+    non-literal index name only read in the body, in the positions the rule lists. Replaces the denylist of binding
+    forms of amendment 20261211T212426Z; same code ("unparsed") and place in ORDER."""
+    return [dict(_fail(REBOUND, f["why"], f["where"]), cls=f["cls"]) for f in IX.failures(J, fd, body)]
 
 
 def analyse(fd):
@@ -275,7 +250,7 @@ def analyse(fd):
             continue
         if (nd.kind == "id" and nd.args[0] == NAME) or (nd.kind == "field" and nd.args[1] == NAME):
             fails.append(_fail(VALUE, "SVector named other than as a constructor call", f"{fd.file}:{nd.line}"))
-    fails += rebound_indexes(fd, nodes)
+    fails += rebound_indexes(fd, body)
     return apps, fails
 
 
@@ -327,9 +302,9 @@ def check_key(files: dict, path: str, system: str, claim: str = "reals", ext: di
     pp = P.prepass(files, ext)
     read = pp["files"] if pp["state"] == "rewritten" else files
     rec = a2_record(read, ext, r["certificate"])
-    if rec["state"] == "inactive":
-        return r | {"a2": {"state": "inactive"}}
     decided = r["verdict"] in ("VERIFIED", "REFUTED")
+    if rec["state"] == "inactive":
+        return index_rule(r | {"a2": {"state": "inactive"}}, read, decided)
     if rec["state"] == "refused":
         if decided:
             f = rec["failures"][0]
@@ -342,6 +317,29 @@ def check_key(files: dict, path: str, system: str, claim: str = "reals", ext: di
         tags = {TAG} | ({FRAGMENT_TAG} if rec["fragment"] else set())
         return _with(r, rec, tags=sorted(set(r["tags"]) | tags))
     return _with(r, rec)
+
+
+def index_rule(r, files: dict, decided: bool) -> dict:
+    """The index rule IX reader-wide (entry 20261212T012511Z), where A2 is inactive (where A2 is active it is A2's
+    (viii)): over the read functions, any failure turns a VERIFIED / REFUTED into UNKNOWN "unparsed"; an UNKNOWN keeps
+    the reader's verdict and reason. The record certificate["ix"] is added only when there is a failure, so a clean
+    result is returned unchanged."""
+    fails = []
+    for fd in read_functions(files, r["certificate"]):
+        fails += IX.failures(J, fd)
+    if not fails:
+        return r
+    cert = dict(r["certificate"])
+    cert["ix"] = {"state": "refused", "failures": fails, "incoming_sha256": r["sha256"]}
+    out = dict(r)
+    if decided:
+        f = fails[0]
+        reason = f"unparsed: index (IX: {f['why']})"
+        cert["reason"], cert["reason_code"] = reason, "unparsed"
+        out["verdict"], out["reason"], out["recheck"] = "UNKNOWN", reason, None
+    out["certificate"] = cert
+    out["sha256"] = C.sha256(cert)
+    return out
 
 
 def _with(r, rec, tags=None, verdict=None, reason=None, code=None):
