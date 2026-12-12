@@ -1,0 +1,15 @@
+{
+ "name": "MFA notes (4.33) engquist-osher flux, Burgers: monotone for lam*max|f'(u)| <= 1/2",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"
+ },
+ "named_claims": [
+  "monotone_under_cfl"
+ ],
+ "claims": {
+  "monotone_cfl": "1/2"
+ }
+}

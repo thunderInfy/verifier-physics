@@ -1,0 +1,14 @@
+{
+ "name": "MFA notes (4.32) rusanov flux, Burgers: consistency and conservation",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
+ },
+ "named_claims": [
+  "consistent",
+  "conservative"
+ ],
+ "claims": {}
+}

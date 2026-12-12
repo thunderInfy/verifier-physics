@@ -1,0 +1,9 @@
+{
+ "name": "MFA notes Theorem 4.5, the 'if' direction: every scheme in finite volume form (4.14) is conservative (4.40)",
+ "named_claims": [
+  "conservation_class"
+ ],
+ "claims": {
+  "conservation_class": {}
+ }
+}

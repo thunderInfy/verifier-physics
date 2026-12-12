@@ -1,0 +1,13 @@
+{
+ "name": "MFA notes (4.23) Roe flux, Burgers: entropy-solution selection",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - abs(uL + uR)*(uR - uL)/4"
+ },
+ "named_claims": [
+  "selects_entropy_solution"
+ ],
+ "claims": {}
+}

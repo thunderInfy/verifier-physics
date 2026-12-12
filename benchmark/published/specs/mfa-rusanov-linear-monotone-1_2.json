@@ -1,0 +1,18 @@
+{
+ "name": "MFA notes (4.32) Rusanov flux, linear advection a = 1 (instance): monotone for lam*|a| <= 1/2",
+ "pde": {
+  "flux": "a*u"
+ },
+ "params": {
+  "a": "1"
+ },
+ "scheme": {
+  "numerical_flux": "a*(uL + uR)/2 - abs(a)*(uR - uL)/2"
+ },
+ "named_claims": [
+  "monotone_under_cfl"
+ ],
+ "claims": {
+  "monotone_cfl": "1/2"
+ }
+}

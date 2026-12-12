@@ -1,0 +1,18 @@
+{
+ "name": "GS98 (2.3): forward Euler, minmod MUSCL, Godunov flux, Burgers: TVD for dt <= dx/(2 max|u|)",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "max(max((uL + minmod(uR - uL, uL - uLL)/2), 0)^2/2, min((uR - minmod(uRR - uR, uR - uL)/2), 0)^2/2)"
+ },
+ "named_claims": [
+  "tvd_under_cfl"
+ ],
+ "claims": {
+  "tvd_cfl": [
+   "0",
+   "1/2"
+  ]
+ }
+}

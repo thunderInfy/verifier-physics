@@ -1,0 +1,14 @@
+{
+ "name": "MFA notes (4.15) godunov flux, Burgers: consistency and conservation",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "max(max(uL, 0)^2/2, min(uR, 0)^2/2)"
+ },
+ "named_claims": [
+  "consistent",
+  "conservative"
+ ],
+ "claims": {}
+}

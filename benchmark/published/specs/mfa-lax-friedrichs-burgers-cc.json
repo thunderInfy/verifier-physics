@@ -1,0 +1,14 @@
+{
+ "name": "MFA notes (4.30) lax-friedrichs flux, Burgers: consistency and conservation",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+ },
+ "named_claims": [
+  "consistent",
+  "conservative"
+ ],
+ "claims": {}
+}

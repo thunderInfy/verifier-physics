@@ -1,0 +1,15 @@
+{
+ "name": "MFA notes (4.32) rusanov flux, Burgers: monotone for lam*max|f'(u)| <= 1/2",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
+ },
+ "named_claims": [
+  "monotone_under_cfl"
+ ],
+ "claims": {
+  "monotone_cfl": "1/2"
+ }
+}

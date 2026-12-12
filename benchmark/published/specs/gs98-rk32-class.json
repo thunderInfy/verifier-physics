@@ -1,0 +1,20 @@
+{
+ "name": "GS98 Proposition 3.1 with Lemma 1.1: (3.2) is TVD under dt <= 1*dt_FE",
+ "named_claims": [
+  "ssp_class_preserves"
+ ],
+ "claims": {
+  "ssp_class": {
+   "stages": 2,
+   "c": "1",
+   "conditions": [
+    "alpha_10 = 1",
+    "beta_10 = 1",
+    "alpha_20 = 1/2",
+    "alpha_21 = 1/2",
+    "beta_20 = 0",
+    "beta_21 = 1/2"
+   ]
+  }
+ }
+}

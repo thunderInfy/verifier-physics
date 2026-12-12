@@ -1,0 +1,15 @@
+{
+ "name": "MFA notes (4.30) lax-friedrichs flux, Burgers: monotone for lam*max|f'(u)| <= 1",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+ },
+ "named_claims": [
+  "monotone_under_cfl"
+ ],
+ "claims": {
+  "monotone_cfl": "1"
+ }
+}

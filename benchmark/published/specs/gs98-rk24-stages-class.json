@@ -1,0 +1,20 @@
+{
+ "name": "GS98 p. 77: every stage of (2.4) keeps what forward Euler keeps, dt <= dt_FE",
+ "named_claims": [
+  "ssp_class_preserves"
+ ],
+ "claims": {
+  "ssp_class": {
+   "stages": 2,
+   "c": "1",
+   "conditions": [
+    "alpha_10 = 1",
+    "beta_10 = 1",
+    "alpha_20 = 1/2",
+    "alpha_21 = 1/2",
+    "beta_20 = 0",
+    "beta_21 = 1/2"
+   ]
+  }
+ }
+}

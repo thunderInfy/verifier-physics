@@ -1,0 +1,17 @@
+{
+ "name": "Tadmor 1984 Lemma 2.2: lam|df/dv| <= Q <= 1/2 gives a maximum principle",
+ "named_claims": [
+  "max_principle_incremental_form"
+ ],
+ "claims": {
+  "max_principle_incremental_form": {
+   "Q": "Q",
+   "nu": "nu",
+   "conditions": [
+    "nu <= Q",
+    "-nu <= Q",
+    "Q <= 1/2"
+   ]
+  }
+ }
+}

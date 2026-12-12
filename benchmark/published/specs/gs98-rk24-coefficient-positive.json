@@ -1,0 +1,34 @@
+{
+ "name": "GS98 (2.4): a TVD Runge-Kutta method (SSP coefficient > 0)",
+ "named_claims": [
+  "ssp_coefficient"
+ ],
+ "claims": {
+  "ssp_coefficient": {
+   "method": {
+    "shu_osher": {
+     "alpha": [
+      [
+       "1"
+      ],
+      [
+       "1/2",
+       "1/2"
+      ]
+     ],
+     "beta": [
+      [
+       "1"
+      ],
+      [
+       "0",
+       "1/2"
+      ]
+     ]
+    }
+   },
+   "relation": ">",
+   "value": "0"
+  }
+ }
+}

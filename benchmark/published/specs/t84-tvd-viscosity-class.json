@@ -1,0 +1,17 @@
+{
+ "name": "Tadmor 1984 Lemma 2.1: lam|df/dv| <= Q <= 1 gives TVD",
+ "named_claims": [
+  "tvd_incremental_form"
+ ],
+ "claims": {
+  "tvd_incremental_form": {
+   "Q": "Q",
+   "nu": "nu",
+   "conditions": [
+    "nu <= Q",
+    "-nu <= Q",
+    "Q <= 1"
+   ]
+  }
+ }
+}
