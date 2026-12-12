@@ -21,7 +21,6 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "v4"))
 
 DIFF_BOUND = 1e-6      # julia_blind1.NOT_EC_F64: the J0 rule's loose (not-EC) Float64 bound, fixed here
 
@@ -75,6 +74,8 @@ def differential(jl: str, env: dict, toy_dir: Path, system: str) -> dict:
     """J0's Float64 run of one toy (julia_blind1.run_process, point set P, the same Julia and environment as the IR),
     residuals per point (julia_blind1.residuals), the worst point kept. Toys only (J0's driver calls
     ToyPkg.flux_toy, orientation 1, Burgers or Euler 1D)."""
+    if str(HERE.parent / "v4") not in sys.path:
+        sys.path.insert(0, str(HERE.parent / "v4"))
     import julia_blind1 as JB  # noqa: PLC0415
     sets = JB.point_sets(system)
     pairs, nd = sets["P"]
