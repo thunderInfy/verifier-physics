@@ -49,7 +49,7 @@ PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's se
 
 A4REC = "benchmark/ec_s4/v4/out/STEP2_A4.md"
 PAPER_ITEMS = [
-    dict(file=SC, anchor=r"in a reader under development two false \\textsf\{VERIFIED-UNDER\} verdicts", kind="yes-false",
+    dict(file=SC, anchor=r"and five in a reader under development, which were fixed by refusing", kind="yes-false",
          section="Abstract",
          text="We know of \\rn{faults.told} faults ..., and in a reader under development two false VERIFIED-UNDER "
               "verdicts and three false V verdicts (all six fixed).",
@@ -87,7 +87,7 @@ PAPER_ITEMS = [
          note="Literals: 'five', '11 of the 12'. The six VERIFIED-UNDER on Z1, Z3, Z8, Z9, Z11, Z12 at that time "
               "(Z10 was UNKNOWN) are yes-true by implication (not called false); none had a live end-to-end Julia label (Julia ran the "
               "helper only, on Z2/Z4-Z7)."),
-    dict(file=SC, anchor=r"set no verdict, reason, tag or label changed, so no evaluated claim was affected\. It is fixed by refusing \(the",
+    dict(file=SC, anchor=r"set no verdict, reason, tag or label changed, so no evaluated claim was affected under round 2's text-level",
          kind="yes-true", section="Trust: fault 9",
          text="on rerunning every set no verdict, reason, tag or label changed, so no evaluated claim was affected.",
          macros=[], rests=["sets@a4-allowlist"], records=["benchmark/ec_s4/v4/out/a4/al/RESULTS_AL.md"]),
@@ -99,7 +99,7 @@ PAPER_ITEMS = [
          records=["benchmark/ec_s4/v4/out/a2x/toys_a2x_main.json", "benchmark/ec_s4/v4/out/a2x/julia_a2x.json",
                   "benchmark/ec_s4/v4/out/ix/toys_ix_main.json", "benchmark/ec_s4/v4/out/ix/julia_ix.json"],
          note="Literals: 'twelve', '15 of its 40', '14', 'R16', '27'. R16 (false REFUTED) is the one no-only item."),
-    dict(file=SC, anchor=r"changed and round 2 has no false verdict, so no evaluated claim was affected; all 27 toys are",
+    dict(file=SC, anchor=r"changed and round 2 has no false verdict under its text-level check \(fault 8\), so no evaluated claim was affected at",
          kind="yes-true", section="Trust: fault 10",
          text="On rerunning every set after each fix, no verdict on an existing set changed and round 2 has no false "
               "verdict, so no evaluated claim was affected; all 27 toys are U.",
@@ -113,7 +113,7 @@ PAPER_ITEMS = [
          records=["benchmark/ec_s4/v4/out/a6/s/main/toys_a6s.json",
                   "benchmark/ec_s4/v4/out/a6/s/main/julia_a6s.json"],
          note="Literal: 'three'."),
-    dict(file=SC, anchor=r"evaluated claim was affected\. It is fixed by refusing \(the entry's commit \\code\{3cf14112\}",
+    dict(file=SC, anchor=r"evaluated claim was affected at that level\. It is fixed by refusing \(the entry's commit \\code\{3cf14112\}",
          kind="yes-true", section="Trust: fault 11",
          text="On rerunning every set, round 2 is unchanged and no set has a false verdict, so no evaluated claim was "
               "affected. ... Four of the new toys, whose method Julia does call, are refused too.",
@@ -219,7 +219,7 @@ PAPER_ITEMS = [
               "not read or Julia would not run ... Found 2026-12-11/12, four by our toy sweeps.",
          macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
-    dict(file=WS, anchor=r"sweeps; no evaluated claim changed\. Each was closed by a refuse-by-default rule",
+    dict(file=WS, anchor=r"sweeps; each closed by default refusal; at the text level \(no package load\) no evaluated claim changed",
          kind="yes-true", section="Known faults",
          text="no evaluated claim changed. Each was closed by a refuse-by-default rule.",
          macros=[], rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
