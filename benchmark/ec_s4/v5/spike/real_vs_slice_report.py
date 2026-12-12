@@ -1,6 +1,10 @@
 """Renders REAL_VS_SLICE.md from real_vs_slice.json (pure; the test checks the committed MD equals this)."""
 from __future__ import annotations
 
+import re
+
+GETFIELD_TUPLE = re.compile(r"^getfield\((?:NTuple\{\d+, Float64\}|Tuple\{Float64(?:, Float64)*\}), \d+, (\w+)\)$")
+
 
 def _h(x):
     return x[:12] if x else "-"
@@ -85,20 +89,25 @@ def render(d: dict) -> str:
         L += [f"### {title}", ""]
         agg = {}
         for r in rows:
+            seen = set()
             for f, dd in r[pair]["count_diff"].items():
-                if isinstance(dd, dict):
-                    for e, (a, b) in dd.items():
-                        x = agg.setdefault((f, e), [0, 0, 0])
+                items = dd.items() if isinstance(dd, dict) else [("(value)", dd)]
+                for e, (a, b) in items:
+                    e = GETFIELD_TUPLE.sub(r"getfield(<Float64 tuple>, <i>, \1)", e)
+                    x = agg.setdefault((f, e), [0, 0, 0])
+                    if (f, e) not in seen:
                         x[0] += 1
+                        seen.add((f, e))
+                    if isinstance(a, int) and isinstance(b, int) and not isinstance(a, bool):
                         x[1] += a
                         x[2] += b
-                else:
-                    x = agg.setdefault((f, "(value)"), [0, 0, 0])
-                    x[0] += 1
+                    else:
+                        x[1], x[2] = "-", "-"
         if not agg:
             L += ["No difference in any count, in the coverage, the method, or the return type, on any key.", ""]
         else:
-            L += ["| field | entry | keys | total (first) | total (second) |", "|---|---|---:|---:|---:|"]
+            L += ["Counts over the boundary walk (tuple `getfield`s grouped over tuple type and index):", "",
+                  "| field | entry | keys | total (first) | total (second) |", "|---|---|---:|---:|---:|"]
             for (f, e), (k, a, b) in sorted(agg.items()):
                 L.append(f"| {f} | `{e}` | {k} | {a} | {b} |")
             L.append("")

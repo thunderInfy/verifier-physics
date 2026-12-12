@@ -123,6 +123,14 @@ because the IR already contains what Julia runs: f5 `int_times_float_extra`'s pi
    trace in the IR at all, so they are no harder than the control.
 5. The `@generated` toy's IR has non-concrete types (`Any`) and dynamic calls: refused, as it should be.
 
+## Addendum 2026-12-12 (S1b, `REAL_VS_SLICE.md`)
+
+The h3 install is not a later Trixi.jl: it is the same upstream id as KEYS.md (byte-identical `src/`). On Julia
+1.13.4 the slice and the real package (`using Trixi`) give byte-identical canonical IR for all 13 keys. Julia 1.10.14
+vs 1.13.4 changes only spellings (a `:boundscheck` flag on tuple reads; the llvmcall name as a 1-tuple) and the
+control-flow skeleton; the dataflow is identical. The minimal list above covers 13/13 on 1.10.14 and 0/13 on 1.13.4
+as written, 13/13 once those two spellings are added. The `:boundscheck` count in "Other questions" is a 1.10 fact.
+
 ## Next
 
 S2: a translator for exactly the minimal list (plus the orientation index), refusing everything else and every
