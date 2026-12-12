@@ -16,6 +16,10 @@ unchanged; the reader tree benchmark/ec_s4/v4/reader is not edited) and
 
 So A2 can add tags or turn a decided verdict into UNKNOWN; it never decides anything. Its record is certificate["a2"].
 
+Amendment A7 (entry 20261212T035122Z, a7_allowlist.py) runs around all of it: the evaluator's method calls and helper
+calls are recorded while the reader runs, then A7a (dispatch), A7b (annotations) and A7c (package closure) judge them;
+a failure turns a VERIFIED / REFUTED into UNKNOWN, recorded in certificate["a7"].
+
   check_key(files, path, system, claim="reals", ext=None, out_dir=None, **kw)   -> the reader's result shape
 """
 from __future__ import annotations
@@ -29,6 +33,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import muladd_prepass as P  # noqa: E402  (A1 pre-pass + the v4 reader)
 import index_allowlist as IX  # noqa: E402  (the index rule IX: A2's (viii) and reader-wide)
+import a7_allowlist as A7  # noqa: E402  (A7: dispatch, annotations, package closure; entry 20261212T035122Z)
 
 C, J = P.C, P.J
 assert Path(J.__file__).resolve().parent == HERE / "reader", J.__file__
@@ -296,8 +301,19 @@ def a2_record(files: dict, ext: dict, cert: dict) -> dict:
 
 def check_key(files: dict, path: str, system: str, claim: str = "reals", ext: dict | None = None,
               out_dir=None, **kw) -> dict:
-    """v4 with A2: the A1 pre-pass and the v4 reader (muladd_prepass.check_key), then A2 on its result."""
+    """v4 with A2 and A7: the A1 pre-pass and the v4 reader (muladd_prepass.check_key), then A2 and IX on its result,
+    then A7 (entry 20261212T035122Z, a7_allowlist.py) on theirs, from the evaluation records taken while it ran."""
     ext = ext or {}
+    rec = A7.install()
+    try:
+        r = _check_key_a2(files, path, system, claim=claim, ext=ext, out_dir=out_dir, **kw)
+    finally:
+        A7.uninstall(rec)
+    return A7.apply(r, files, ext, rec, C)
+
+
+def _check_key_a2(files: dict, path: str, system: str, claim: str = "reals", ext: dict | None = None,
+                  out_dir=None, **kw) -> dict:
     r = P.check_key(files, path, system, claim=claim, ext=ext, out_dir=out_dir, **kw)
     pp = P.prepass(files, ext)
     read = pp["files"] if pp["state"] == "rewritten" else files
