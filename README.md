@@ -253,6 +253,7 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,449 of 24,809 c
 | [docs/class-theorems.md](docs/class-theorems.md) | Harten's lemma and SSP time stepping in Lean, and which verdicts use them |
 | [docs/lean-certificates.md](docs/lean-certificates.md) | what `--lean` replays, what stays trusted after a replay, the stored measurement and `carry`, costs |
 | [docs/claim-kinds.md](docs/claim-kinds.md) | every claim kind in full (generated) |
+| [docs/claim-kind-counts.md](docs/claim-kind-counts.md) | why the papers say 27, 36 and 47 claim kinds: what each number counts, and when each kind was added |
 | [docs/kind-exclusions.md](docs/kind-exclusions.md) | which kinds exclude part of their class (the audit of amendment (a)); only the order barrier does |
 | [docs/benchmarks.md](docs/benchmarks.md) | the benchmark sets, who read what, the canonical tally, the mutation run |
 | [docs/FAULTS.md](docs/FAULTS.md) | faults found, one row each with its status (not all are fixed) |
