@@ -1430,7 +1430,8 @@ exactly along the family, finds \rn{rusanov.family.third} at $c = 1/3$ and
 $c$ tried, and finds that the checker's pair at $c = 334/1000$ lies in this cell, where the partial is
 \rn{rusanov.pair334.partial}.\repro{tests/test_paper_numbers.py::test_rusanov_family_partial_is_one_minus_three_c}
 
-The parametric check \code{monotonicity\_sharp} (\code{parametric/burgers-rusanov-monotone-sharp.json}) turns
+The parametric check \code{monotonicity\_sharp} (in
+\code{parametric/\allowbreak{}burgers-\allowbreak{}rusanov-\allowbreak{}monotone-\allowbreak{}sharp.json}) turns
 this into one family of pairs for every $c$ at once: with $\lambda = 1$ and $a = (3c + 1)/6$, the states
 $(-a, a, -a) \le (-a, c, -a)$ lie in the CFL box of $c$, and $H$ drops by $(c - 1/3)^2$ between them. With
 $c = 1/3 + t$, the check decides \rn{sharp.facts} facts exactly as polynomials in $t$, each for every $t > 0$:
