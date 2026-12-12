@@ -28,7 +28,7 @@ DEV_MD = E.DEV113 / "S2_DEV.md"
 
 
 def exports(set_name: str) -> list[Path]:
-    return sorted((E.IR113 / set_name).glob("*.json.gz"))
+    return sorted(p for p in (E.IR113 / set_name).glob("*.json.gz") if not p.name.endswith(".lines.json.gz"))
 
 
 def short(res: dict) -> str:

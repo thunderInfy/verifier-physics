@@ -18,9 +18,12 @@ The allowlist (fixed by the team, version-pinned to Julia 1.13.4; see ALLOW belo
   - `===` of an Int64 value against an Int64 literal (the orientation tests).
   - GotoIfNot / GotoNode / PhiNode / return / `nothing`; no backward jump (no loop).
   - libm log, read as the exact real log of an argument shown positive: the llvmcall foreigncall `llvm.log.f64`
-    (name a string or the 1.13 1-tuple) and an `:invoke` of `Base.Math._log`. With `base_log_113=True` (off by
-    default; not on the team's list) also an `:invoke` of `Base.Math.log(::Float64)`, the 1.13 spelling of Base's
-    log (1.13 has no `_log` split: the DomainError check is inside that method).
+    (name a string or the 1.13 1-tuple) and an `:invoke` of `Base.Math._log`. With `base_log_113=True` (the
+    default since S2b, prereg 20261212T120849Z part 1) also an `:invoke` of `Base.Math.log(::Float64)`, the 1.13
+    spelling of Base's log (1.13 has no `_log` split: the DomainError check is inside that method), read as the
+    real log ONLY when its argument is shown positive by the prover's positivity (the claim's hypotheses rho, p,
+    G > 0), i.e. its DomainError guard is proved unreachable; otherwise refused. base_log_113=False refuses it
+    always (S2's default, kept to reproduce S2's table).
   - an `:invoke` of anything else is translated only if its own exported IR translates (same rules).
   - Literals: the IR's Float64 constant as its exact binary value.
 Refused (each gives the statement): any other intrinsic (incl. fma_float, *_fast, every Int/Float16/Float32
@@ -67,7 +70,8 @@ ALLOW = {
                  "=== (Int64 value, Int64 literal)"],
     "new": ["SVector{N,Float64}(Float64 tuple)", "the immutable equations struct (constructor IR only)"],
     "libm": [f"foreigncall {LOG_FOREIGN} [llvmcall] (name a string or a 1-tuple)", "invoke Base.Math._log",
-             "invoke Base.Math.log(::Float64) only with base_log_113 (off by default)"],
+             "invoke Base.Math.log(::Float64) with base_log_113 (on by default), only on an argument shown "
+             "positive (DomainError guard proved unreachable)"],
     "statements": ["GotoIfNot", "GotoNode", "PhiNode", "return", "nothing", ":boundscheck (as a tuple-read flag)"],
 }
 
@@ -85,14 +89,15 @@ class Ctx:
     """One translation: the algebra, the IR, the options, and what was met on the way."""
     A: Alg
     ir: dict
-    base_log_113: bool = False
+    base_log_113: bool = True
     sc: dict = field(default_factory=dict)        # trace node -> Sc (the prover walks denominators through it)
     limits: list = field(default_factory=list)    # the prover's own limits met (ln / sqrt of a non-monomial, ...)
     pruned: list = field(default_factory=list)    # statically decided branches whose dead side throws
+    targets: dict = field(default_factory=dict)   # name used in `where` -> the exported method key (call sites)
     stats: dict = field(default_factory=dict)     # allowlist entry -> count (what the translation used)
 
 
-def new_ctx(ir: dict, base_log_113=False) -> Ctx:
+def new_ctx(ir: dict, base_log_113=True) -> Ctx:
     tr = Trace()
     lim = []
     A = Alg(tr, lambda code, detail, loc: lim.append(f"{code}: {detail} ({loc})" if detail else f"{code} ({loc})"))
@@ -145,6 +150,35 @@ def operand(ctx: Ctx, env: dict, a, where: str):
     if tag == "global":
         raise Refuse("global", f"read of the global {a[1]}", where)
     raise Refuse("operand", json.dumps(a)[:120], where)
+
+
+def operand_text(a) -> str:
+    """An IR operand as the IR prints it: %i, _n, a Float64 literal as its exact decimal value and hex bits."""
+    if a[0] == "ssa":
+        return f"%{a[1]}"
+    if a[0] == "arg":
+        return f"_{a[1]}"
+    if a[0] == "f64":
+        v = f64_exact(a[1])
+        return f"{exact_decimal(v)} [{a[1]}]"
+    return json.dumps(a)
+
+
+def exact_decimal(v: Fraction) -> str:
+    """The exact decimal expansion of a dyadic rational (every Float64 value is one)."""
+    s = "-" if v < 0 else ""
+    v = abs(v)
+    k = 0
+    while (v * 10 ** k).denominator != 1:
+        k += 1
+        if k > 1100:
+            return s + str(v)
+    n = str(int(v * 10 ** k)).rjust(k + 1, "0")
+    return s + (n[:-k] + "." + n[-k:] if k else n)
+
+
+def ir_text(name: str, args: list) -> str:
+    return f"{name}({', '.join(operand_text(a) for a in args)})"
 
 
 def is_f(x) -> bool:
@@ -275,7 +309,7 @@ def call(ctx: Ctx, env: dict, st: dict, where: str, ctor_type: str | None):
             if len(xs) != 2 or not all(is_f(x) for x in xs):
                 raise Refuse("operand", f"{name} on {[st_type_of(x) for x in xs]}", where)
             count(ctx, name)
-            return ("cond", name, xs[0], xs[1])
+            return ("cond", name, xs[0], xs[1], {"cmp": where, "ir": ir_text(name, st["args"])})
         # sqrt_llvm
         if len(xs) != 1 or not is_f(xs[0]) or st["type"] != "Float64":
             raise Refuse("operand", f"{name} on {[st_type_of(x) for x in xs]}", where)
@@ -325,11 +359,11 @@ def invoke(ctx: Ctx, env: dict, st: dict, where: str, depth: int):
     if is_log_113:
         if len(xs) != 1 or not is_f(xs[0]):
             raise Refuse("invoke", f"{mod}.{name} with arguments {[st_type_of(x) for x in xs]}", where)
-        count(ctx, "invoke Base.Math.log(::Float64) [base_log_113]")
         if not ctx.A.positive(xs[0]):
-            # its DomainError check (x < 0 throws) is inside the method: not shown unreachable
-            return [("throw", f"invoke {mod}.{name}: DomainError check not shown unreachable "
-                              f"(argument not shown positive)")]
+            # its DomainError check (x < 0 throws) is inside the method: read only when it is proved unreachable
+            raise Refuse("invoke", f"{mod}.{name}(::Float64): DomainError guard not proved unreachable (argument "
+                                   "not shown positive from the claim's hypotheses)", where)
+        count(ctx, "invoke Base.Math.log(::Float64) [base_log_113]")
         return [("value", f_ln(ctx, xs[0], where), [])]
     m = ctx.ir["methods"].get(st["target"])
     if m is None or "code" not in m:
@@ -338,6 +372,7 @@ def invoke(ctx: Ctx, env: dict, st: dict, where: str, depth: int):
     if depth + 1 > MAX_DEPTH:
         raise Refuse("invoke", f"{mod}.{name}: depth cap {MAX_DEPTH}", where)
     count(ctx, "invoke (translated body)")
+    ctx.targets[f"{mod}.{name}"] = st["target"]
     args = {("arg", 1): ("self",)}
     for k, x in enumerate(xs, 2):
         args[("arg", k)] = x
@@ -444,8 +479,9 @@ def run(ctx: Ctx, ci: dict, args: dict, name: str, depth: int, ctor_type: str | 
                     prev, pc = pc, (pc + 1 if truth else st["dest"])
                     continue
                 count(ctx, "GotoIfNot (both sides)")
-                stack.append((st["dest"], dict(env), pc, conds + [(c[1], c[2], c[3], False)]))
-                prev, pc, conds = pc, pc + 1, conds + [(c[1], c[2], c[3], True)]
+                loc = dict(c[4], branch=where, method=name)
+                stack.append((st["dest"], dict(env), pc, conds + [(c[1], c[2], c[3], False, loc)]))
+                prev, pc, conds = pc, pc + 1, conds + [(c[1], c[2], c[3], True, loc)]
                 continue
             if op == "return":
                 out.append(("value", operand(ctx, env, st["val"], where), conds))

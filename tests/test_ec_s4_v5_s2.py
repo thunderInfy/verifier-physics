@@ -310,22 +310,25 @@ def test_base_math__log_invoke():
     assert rf_equal(one_value(out).rf, RF.atom("lam(p_L)"))
 
 
-def test_base_math_log_113_spelling_off_by_default():
+def test_base_math_log_113_spelling_on_by_default_since_s2b():
+    """S2 had base_log_113 off by default (refused) and, when on, a throw path for an argument not shown positive.
+    Since S2b (prereg 20261212T120849Z part 1) it is on by default and such an argument is refused."""
     target = "Base.Math.log Tuple{typeof(log), Float64}"
     code = [_invoke("Base.Math", "log", target, A_(2)), ret(S(1))]
-    c = ctx()
+    c = ctx(base_log_113=False)
     (x,) = atoms(c, "p_L")
     with pytest.raises(T.Refuse) as e:
         run(code, x, c=c)
     assert e.value.cat == "invoke"
-    c = ctx(base_log_113=True)
+    c = ctx()
     (x,) = atoms(c, "p_L")
     c, out = run(code, x, c=c)
     assert rf_equal(one_value(out).rf, RF.atom("lam(p_L)"))
-    c = ctx(base_log_113=True)
+    c = ctx()
     (w,) = atoms(c, "w1_L")
-    c, out = run(code, w, c=c)
-    assert out[0][0] == "throw"            # its DomainError check is not shown unreachable
+    with pytest.raises(T.Refuse) as e:
+        run(code, w, c=c)                  # its DomainError guard is not proved unreachable
+    assert "DomainError guard not proved unreachable" in e.value.detail
 
 
 def test_invoke_of_a_translatable_body():
@@ -433,7 +436,7 @@ def test_unreachable_and_throw_builtin_are_throw_paths():
 
 # ------------------------------------------------------------------------------------------------ the 13 Trixi keys
 def _trixi():
-    return sorted((E.IR113 / "trixi").glob("*.json.gz"))
+    return S2.exports("trixi")
 
 
 def _rvs_r113():
@@ -513,7 +516,8 @@ def test_dev_table_renders_and_counts():
     assert S2.DEV_MD.read_text() == SR.render(want)
     assert want["refusal_counts"] == S2.refusal_counts(want["rows"], "")
     assert want["refusal_counts_base_log_113"] == S2.refusal_counts(want["rows"], "_base_log_113")
-    assert len(want["rows"]) == 133 and want["allowlist"] == json.loads(json.dumps(T.ALLOW))
+    # S2's allowlist text is S2's record; the current one (S2b's base_log_113 rule) is pinned by s2b_dev.json
+    assert len(want["rows"]) == 133 and set(want["allowlist"]) == set(T.ALLOW)
 
 
 def test_dev_table_rows_regenerate():
@@ -529,7 +533,13 @@ def test_dev_table_rows_regenerate():
             budget = budget or is_budget
         seen.add(kind)
     got = json.loads(json.dumps(S2.dev_rows(only=pick), sort_keys=True, default=str))
-    assert got == [r for r in want if (r["set"], r["id"]) in pick]
+
+    def default_column(r):
+        """S2's default column (base_log_113 off) still regenerates; the base_log_113 column was S2's draft of the
+        option, changed by S2b's rule (prereg 20261212T120849Z part 1: refused, not a throw path, when the guard
+        is not proved), so it is S2's record only (s2b_dev.json has the current one)."""
+        return {k: v for k, v in r.items() if not k.endswith("_base_log_113")}
+    assert [default_column(r) for r in got] == [default_column(r) for r in want if (r["set"], r["id"]) in pick]
 
 
 def test_dev_toys_against_julia():
@@ -558,18 +568,23 @@ def _proof(**kw):
     return base
 
 
+def _diff(*residuals):
+    pts = [{"direction": 1, "check": "tadmor", "index": i, "atoms": {"u_L": "1", "u_R": "2"}, "in_domain": True,
+            "residual": r} for i, r in enumerate(residuals)]
+    return {"outcome": "ran", "error": None, "points": pts, "bound": V.DIFF_BOUND}
+
+
 def test_verdict_rule():
-    ok = {"within": True, "worst": None}
-    bad = {"within": False, "worst": {"index": 3}}
+    """S2's rule as S2b keeps it (VERIFIED-UNDER and REFUTED's Julia confirmation: tests/test_ec_s4_v5_s2b.py)."""
+    ok = _diff(0.0, 1e-12)
+    bad = _diff(0.0, 1e-3)
     v = V.verdict(_proof(), ok)
     assert v["verdict"] == "VERIFIED" and v["meta"]["julia"] == "1.13.4" and v["meta"]["ir_sha256"] == "a" * 64
     v = V.verdict(_proof(), bad)
     assert v["verdict"] == "UNKNOWN" and v["reason"] == "[float diverges from the proved real scheme]"
-    assert v["worst_point"] == {"index": 3} and v["proof"]["proof_holds"]
+    assert v["worst_point"]["residual"] == 1e-3 and v["proof"]["proof_holds"]
     assert V.verdict(_proof(), None)["reason"] == "[no differential]"
     nf = _proof(proof_holds=False, paths_proved=0)
-    assert V.verdict(nf, ok, witness={"p": 1}, julia_confirms=True)["verdict"] == "REFUTED"
-    assert V.verdict(nf, ok, witness={"p": 1}, julia_confirms=False)["verdict"] == "UNKNOWN"
     assert V.verdict(nf, ok)["reason"] == "[real claim not proved]"
     r = V.verdict(_proof(status="refused", refusal={"cat": "intrinsic", "detail": "fma_float", "where": "ROOT stmt 3"}))
     assert r["reason"] == "[refused] intrinsic: fma_float (ROOT stmt 3)"

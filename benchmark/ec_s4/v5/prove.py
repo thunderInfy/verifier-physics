@@ -85,7 +85,7 @@ def denominators(ctx: T.Ctx, roots: list) -> list:
 def cond_nonzero_values(conds: list) -> list:
     """(g, why) for every value g the path's conditions keep away from zero."""
     out = []
-    for op, a, b, truth in conds:
+    for op, a, b, truth, *_ in conds:
         ca, cb = a.rf.const_value(), b.rf.const_value()
         if op == "lt_float" and not truth and cb is not None and cb > 0:
             out.append((a, f"not (g < {cb}) with {cb} > 0"))
@@ -149,8 +149,11 @@ def nonzero(ctx: T.Ctx, node: int, conds: list, depth=0):
 
 # ------------------------------------------------------------------------------------------------ the claim
 def fmt_cond(c) -> dict:
-    op, a, b, truth = c
-    return {"op": LOWER[op], "a": a.node, "b": b.node, "truth": truth}
+    """A path's branch literal: the real comparison a op b, its truth on the path, and where the IR makes it (loc:
+    the comparison's and the GotoIfNot's statements, the method, the comparison as the IR writes it)."""
+    op, a, b, truth = c[:4]
+    return {"op": LOWER[op], "ir_op": op, "a": a.node, "b": b.node, "truth": truth,
+            "loc": c[4] if len(c) > 4 else None}
 
 
 def judge_path(ctx: T.Ctx, check: str, outs: list, conds: list, f: list, vL, vR, dpsi) -> dict:
@@ -197,7 +200,7 @@ def step_budget(n: int, used: list):
         EP.tick = orig
 
 
-def prove_key(exp: dict, base_log_113: bool = False, keep_ctx: bool = False, budget: int = STEP_BUDGET) -> dict:
+def prove_key(exp: dict, base_log_113: bool = True, keep_ctx: bool = False, budget: int = STEP_BUDGET) -> dict:
     """Translate one exported key and check v4's claim on every path, within `budget` polynomial steps. Pure."""
     used = [0]
     with step_budget(budget, used):
@@ -253,6 +256,7 @@ def _prove_key(exp: dict, base_log_113: bool, keep_ctx: bool) -> dict:
         out["refusal"] = {"cat": e.cat, "detail": e.detail, "where": e.where}
     out["limits"] = sorted(set(ctx.limits))
     out["pruned_guards"] = sorted(set(ctx.pruned))
+    out["method_targets"] = dict(sorted(ctx.targets.items()))
     out["used"] = dict(sorted(ctx.stats.items()))
     out["status"] = ("refused" if out["refusal"] else "throw path" if out["throws"] else "translated")
     paths = [p for r in out["readings"] for p in r["paths"]]

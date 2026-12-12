@@ -1,38 +1,111 @@
-"""v5 S2: the verdict rule, as plumbing for S3. Nothing here is run on a held-out or blind set, and no verdict on a
-run-14 key is recorded by S2.
+"""v5 verdict rule, S2b (prereg 20261212T120849Z part 5; S2's rule plus VERIFIED-UNDER). Dev sets only.
 
-  VERIFIED  = the exact real proof holds (prove.py) AND J0's Float64 differential (julia_blind1.py's driver and
-              residuals, its counted point set P, bound DIFF_BOUND) is within the bound;
-  UNKNOWN [float diverges from the proved real scheme] = the proof holds, the differential does not (the proof and
-              the worst point are kept);
-  REFUTED   = the real claim is false at a witness (prove.search_witness: some path's residual interval excludes 0
-              with every condition of that path certainly true) AND Julia evaluates the witness and confirms it;
-  UNKNOWN otherwise, with the reason: [no IR], [refused] <statement>, [throw path], [prover limit], [real claim not
-              proved], [no differential].
-Every verdict carries the Julia version, the IR sha256 (the spike's canonical text), the export sha256, the log /
-sqrt preferences and the translator's options.
+In this order:
+  UNKNOWN   [no IR] / [refused] <statement> / [throw path] / [prover limit] (incl. the step budget), as in S2;
+  VERIFIED  = the exact real proof holds on every path (prove.py) AND the Float64 differential (differential.py) is
+              within DIFF_BOUND at every point in the claim's domain; else UNKNOWN [float diverges from the proved
+              real scheme] (or [differential threw], [no differential]);
+  VERIFIED-UNDER H = some paths proved, some failing, and the hypothesis H extracted from the IR (hyp.extract: the
+              failing paths' branch conditions negated, exact on the inputs, shown nonempty) AND the differential is
+              within the bound at every point where H holds exactly (counted points), with at least MIN_UNDER counted
+              Tadmor points per direction; else UNKNOWN [float diverges from the proved real scheme under H] /
+              [too few points under H]. If the extraction is refused, the key goes on as an unproved claim (below)
+              and keeps the extraction's reason;
+  REFUTED   = no hypothesis: search_witness gave a witness (the real claim is false there) AND Julia confirms: a
+              point of the differential lying certainly in the region of a failing path whose residual is not the
+              zero function, with a Float64 residual above the bound;
+  UNKNOWN   [real claim not proved] otherwise.
+VERIFIED-UNDER is never VERIFIED: its record prints H verbatim, its call sites and hyp.VU_SENTENCE.
+
+verdict() takes the proof (prove.prove_key(..., keep_ctx=True)), the differential and the witness; the hypothesis is
+extracted inside it from the proof alone (decision a2: no table, argument or file can set or edit a hypothesis).
+`lines` (export_lines.py) only adds source stacks to the printed call sites. Every verdict carries the Julia version,
+the IR sha256, the export sha256, the log / sqrt preferences and the translator's options.
 """
 from __future__ import annotations
 
 import contextlib
 import os
 import sys
-import tempfile
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import hyp as H  # noqa: E402
+import prove as P  # noqa: E402
+
+import ec_interval as I  # noqa: E402
 
 DIFF_BOUND = 1e-6      # julia_blind1.NOT_EC_F64: the J0 rule's loose (not-EC) Float64 bound, fixed here
+MIN_UNDER = 12         # J0's N: counted Tadmor points a VERIFIED-UNDER needs, per direction
 
 
 def meta(proof: dict) -> dict:
     return {k: proof.get(k) for k in ("key", "julia", "ir_sha256", "export_sha256", "preferences", "options")}
 
 
-def verdict(proof: dict | None, diff: dict | None = None, witness: dict | None = None,
-            julia_confirms: bool | None = None, no_ir: str | None = None) -> dict:
-    """Combine a proof (prove.prove_key), a differential (differential() below) and, for a false real claim, a
-    witness and Julia's confirmation of it. Pure."""
+def _pt(rec: dict) -> dict:
+    return {a: Fraction(v) for a, v in rec["atoms"].items()}
+
+
+def _summary(points: list[dict]) -> dict:
+    worst = max(points, key=lambda r: r["residual"], default=None)
+    return {"points": len(points), "max_residual": worst["residual"] if worst else None,
+            "worst": {k: worst[k] for k in ("direction", "check", "residual") if k in worst} | (
+                {"states": worst["states"]} if "states" in worst else {"index": worst.get("index")}) if worst else None}
+
+
+def under(h: dict, ctx, diff: dict) -> dict:
+    """Split the differential's points by H (exactly): counted (in the domain, H of its reading holds), excluded,
+    undecided (H cannot be evaluated there), outside the domain."""
+    by = {(rh["direction"], rh["check"]): rh for rh in h["readings"]} if h else {}
+    out = {"counted": [], "excluded": [], "undecided": [], "outside_domain": []}
+    for rec in diff["points"]:
+        if not rec["in_domain"]:
+            out["outside_domain"].append(rec)
+            continue
+        rh = by.get((rec["direction"], rec["check"]))
+        r = True if rh is None else H.reading_holds(rh, _pt(rec), ctx)
+        out["counted" if r else "undecided" if r is None else "excluded"].append(rec)
+    return out
+
+
+def _confirms(proof: dict, diff: dict | None) -> dict | None:
+    """A differential point that lies certainly in the region of a failing path whose residual is not zero, with a
+    Float64 residual above the bound; None if there is none."""
+    if not diff or diff.get("outcome") != "ran":
+        return None
+    ctx = proof["_ctx"]
+    nodes = ctx.A.t.nodes
+    for rd in proof["readings"]:
+        bad = [p for p in rd["paths"] if not p["proved"] and not all(p["residuals_zero"])]
+        for rec in diff["points"]:
+            if (rec["direction"], rec["check"]) != (rd["direction"], rd["check"]) or not rec["in_domain"]:
+                continue
+            if not rec["residual"] > DIFF_BOUND:
+                continue
+            for p in bad:
+                want = [c["a"] for c in p["conds"]] + [c["b"] for c in p["conds"]]
+                vals = I.eval_trace(nodes, _pt(rec), want) if want else []
+                nc = len(p["conds"])
+                if all(P.iv_truth(c["op"], vals[j], vals[nc + j]) == c["truth"] for j, c in enumerate(p["conds"])):
+                    return {k: rec[k] for k in ("direction", "check", "residual", "atoms")}
+    return None
+
+
+def _unproved(out: dict, proof: dict, diff, witness) -> dict:
+    conf = _confirms(proof, diff) if witness is not None else None
+    if witness is not None and conf is not None:
+        return dict(out, verdict="REFUTED", reason=None, witness=witness, julia_confirms=conf)
+    out["witness_unconfirmed"] = witness
+    return dict(out, verdict="UNKNOWN", reason="[real claim not proved]")
+
+
+def verdict(proof: dict | None, diff: dict | None = None, witness: dict | None = None, no_ir: str | None = None,
+            lines: dict | None = None) -> dict:
+    """Combine a proof (prove.prove_key, keep_ctx=True when some path fails), a differential (differential.py) and,
+    for a false real claim, a witness (prove.search_witness). Pure apart from reading the proof's context."""
     if proof is None:
         return {"verdict": "UNKNOWN", "reason": f"[no IR] {no_ir or ''}".strip(), "meta": None}
     out = {"meta": meta(proof), "proof": {k: proof.get(k) for k in ("status", "paths", "paths_proved",
@@ -42,20 +115,46 @@ def verdict(proof: dict | None, diff: dict | None = None, witness: dict | None =
         return dict(out, verdict="UNKNOWN", reason=f"[refused] {r['cat']}: {r['detail']} ({r['where']})")
     if proof["status"] == "throw path":
         return dict(out, verdict="UNKNOWN", reason=f"[throw path] {proof['throws'][0]['why']}")
+    if proof["limits"]:
+        return dict(out, verdict="UNKNOWN", reason=f"[prover limit] {proof['limits'][0]}")
+    if diff is not None:
+        out["differential"] = {k: diff.get(k) for k in ("outcome", "error", "bound", "point_set", "versions",
+                                                         "method_loc")}
     if proof["proof_holds"]:
         if diff is None:
             return dict(out, verdict="UNKNOWN", reason="[no differential]")
-        out["differential"] = diff
-        if diff["within"]:
+        if diff["outcome"] != "ran":
+            return dict(out, verdict="UNKNOWN", reason=f"[differential threw] {diff.get('error')}")
+        sp = under(None, None, diff)
+        out["differential"].update(counted=_summary(sp["counted"]), outside_domain=len(sp["outside_domain"]))
+        if all(r["residual"] <= DIFF_BOUND for r in sp["counted"]):
             return dict(out, verdict="VERIFIED", reason=None)
         return dict(out, verdict="UNKNOWN", reason="[float diverges from the proved real scheme]",
-                    worst_point=diff.get("worst"))
-    if proof["limits"]:
-        return dict(out, verdict="UNKNOWN", reason=f"[prover limit] {proof['limits'][0]}")
-    if witness is not None and julia_confirms:
-        return dict(out, verdict="REFUTED", reason=None, witness=witness)
-    out["witness_unconfirmed"] = witness
-    return dict(out, verdict="UNKNOWN", reason="[real claim not proved]")
+                    worst_point=out["differential"]["counted"]["worst"])
+    if proof["paths_proved"] == 0:
+        return _unproved(out, proof, diff, witness)
+    try:
+        h = H.extract(proof, lines)
+    except H.NoHypothesis as e:
+        out["extraction"] = f"{e.reason} {e.detail}"
+        return _unproved(out, proof, diff, witness)
+    out["hypothesis"] = {"readings": h["readings"], "text": H.text(h), "log_mean_series": h["log_mean_series"]}
+    if diff is None:
+        return dict(out, verdict="UNKNOWN", reason="[no differential]")
+    if diff["outcome"] != "ran":
+        return dict(out, verdict="UNKNOWN", reason=f"[differential threw] {diff.get('error')}")
+    sp = under(h, proof["_ctx"], diff)
+    out["differential"].update(counted=_summary(sp["counted"]), excluded=_summary(sp["excluded"]),
+                               undecided=len(sp["undecided"]), outside_domain=len(sp["outside_domain"]))
+    dirs = sorted({r["direction"] for r in diff["points"] if r["check"] == "tadmor"}, key=str)
+    few = [d for d in dirs if sum(1 for r in sp["counted"] if r["check"] == "tadmor" and r["direction"] == d)
+           < MIN_UNDER]
+    if few:
+        return dict(out, verdict="UNKNOWN", reason=f"[too few points under H] directions {few}")
+    if all(r["residual"] <= DIFF_BOUND for r in sp["counted"]):
+        return dict(out, verdict="VERIFIED-UNDER", reason=None)
+    return dict(out, verdict="UNKNOWN", reason="[float diverges from the proved real scheme under H]",
+                worst_point=out["differential"]["counted"]["worst"])
 
 
 @contextlib.contextmanager
@@ -68,29 +167,3 @@ def _environ(env: dict):
     finally:
         os.environ.clear()
         os.environ.update(old)
-
-
-def differential(jl: str, env: dict, toy_dir: Path, system: str) -> dict:
-    """J0's Float64 run of one toy (julia_blind1.run_process, point set P, the same Julia and environment as the IR),
-    residuals per point (julia_blind1.residuals), the worst point kept. Toys only (J0's driver calls
-    ToyPkg.flux_toy, orientation 1, Burgers or Euler 1D)."""
-    if str(HERE.parent / "v4") not in sys.path:
-        sys.path.insert(0, str(HERE.parent / "v4"))
-    import julia_blind1 as JB  # noqa: PLC0415
-    sets = JB.point_sets(system)
-    pairs, nd = sets["P"]
-    with tempfile.TemporaryDirectory() as td, _environ(env):
-        r = JB.run_process(jl, toy_dir, "float64", system, {"P": sets["P"]}, Path(td))
-    if "sets" not in r or r["sets"]["P"]["outcome"] != "ok":
-        err = r.get("error") or r["sets"]["P"].get("error")
-        return {"within": False, "outcome": "threw", "error": err, "bound": DIFF_BOUND, "worst": None}
-    vals = [[JB._num(x, "float64") for x in f] for f in r["sets"]["P"]["values"]]
-    worst, wv = None, -1.0
-    for i, (pr, f) in enumerate(zip(pairs, vals)):
-        t, c = JB.residuals(system, [pr], [f], 1 if i < nd else 0, 50)
-        v = t if i < nd else c
-        if v > wv:
-            worst, wv = {"index": i, "pair": pr, "residual": v, "check": "tadmor" if i < nd else "consistency"}, v
-    tad, con = JB.residuals(system, pairs, vals, nd, 50)
-    return {"within": max(tad, con) <= DIFF_BOUND, "outcome": "ran", "tadmor": tad, "consistency": con,
-            "bound": DIFF_BOUND, "points": "P", "worst": worst}

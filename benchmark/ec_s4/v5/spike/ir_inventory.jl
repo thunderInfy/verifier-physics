@@ -414,6 +414,11 @@ if get(out, "construct", "") == "ok"
             Base.include(Main, joinpath(@__DIR__, "..", "ir_export.jl"))
             Base.invokelatest(Main.export_key, ENV["IR_EXPORT"], ci, sig, eq, local_mod, SYS, out)
         end
+        if haskey(ENV, "IR_LINES")
+            # v5 S2b: the source stack of each statement (lines_export.jl); nothing above changes
+            Base.include(Main, joinpath(@__DIR__, "..", "lines_export.jl"))
+            Base.invokelatest(Main.export_lines, ENV["IR_LINES"], ci, sig, eq, local_mod, SYS, out)
+        end
     catch e
         out["walk"] = "error"
         out["error"] = errmsg(e)
