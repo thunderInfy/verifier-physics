@@ -1,0 +1,1 @@
+{"julia_version":"1.10.14 StaticArrays 1.9.26","julia":{"outcome":"failed to load","error":"ArgumentError: ArgumentError: invalid base 10 digit 's' in \"six\""}}
