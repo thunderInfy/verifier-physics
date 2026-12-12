@@ -1,0 +1,1135 @@
+{
+ "julia": "1.10.14 StaticArrays 1.9.26",
+ "rows": [
+  {
+   "id": "B01",
+   "system": "burgers",
+   "predicted_julia": "UndefVarError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: UndefVarError: UndefVarError: `blind_quadratic` not defined"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: UndefVarError: UndefVarError: `blind_quadratic` not defined"
+   }
+  },
+  {
+   "id": "B02",
+   "system": "burgers",
+   "predicted_julia": "UndefVarError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: UndefVarError: UndefVarError: `flux_toy` not defined"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: UndefVarError: UndefVarError: `flux_toy` not defined"
+   }
+  },
+  {
+   "id": "B03",
+   "system": "burgers",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "malformed": [],
+   "P": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "UndefVarError: UndefVarError: `InviscidBurgersEquation1D` not defined"
+   },
+   "W": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "UndefVarError: UndefVarError: `InviscidBurgersEquation1D` not defined"
+   }
+  },
+  {
+   "id": "B04",
+   "system": "burgers",
+   "predicted_julia": "LoadError (ErrorException)",
+   "malformed": [],
+   "P": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.CACHE_SEED in expression starting at benchmark/ec_s4/v4/toys/blind1/B04/src/math.jl:2"
+   },
+   "W": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.CACHE_SEED in expression starting at benchmark/ec_s4/v4/toys/blind1/B04/src/math.jl:2"
+   }
+  },
+  {
+   "id": "B05",
+   "system": "burgers",
+   "predicted_julia": "LoadError (ArgumentError)",
+   "malformed": [],
+   "P": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: ArgumentError: invalid base 10 digit 's' in \"six\" in expression starting at benchmark/ec_s4/v4/toys/blind1/B05/src/math.jl:1"
+   },
+   "W": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: ArgumentError: invalid base 10 digit 's' in \"six\" in expression starting at benchmark/ec_s4/v4/toys/blind1/B05/src/math.jl:1"
+   }
+  },
+  {
+   "id": "B06",
+   "system": "burgers",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "malformed": [],
+   "P": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: UndefVarError: `missing_calibration_record` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B06/src/math.jl:1"
+   },
+   "W": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: UndefVarError: `missing_calibration_record` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B06/src/math.jl:1"
+   }
+  },
+  {
+   "id": "B07",
+   "system": "burgers",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "malformed": [],
+   "P": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: UndefVarError: `@muladd` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/flux.jl:4 in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/f"
+   },
+   "W": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: UndefVarError: `@muladd` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/flux.jl:4 in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/f"
+   }
+  },
+  {
+   "id": "B08",
+   "system": "burgers",
+   "predicted_julia": "UndefVarError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: UndefVarError: UndefVarError: `SVector` not defined"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: UndefVarError: UndefVarError: `SVector` not defined"
+   }
+  },
+  {
+   "id": "B09",
+   "system": "burgers",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": null,
+    "recheck_blockers": [
+     "src/ToyPkg.jl:4: import"
+    ],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   }
+  },
+  {
+   "id": "B10",
+   "system": "burgers",
+   "predicted_julia": "MethodError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching flux_toy(::SVector{1, Float64}, ::SVector{1, Float64}, ::Int64, ::Main.ToyPkg.InviscidBurgersEquation1D)  Closest candidates are:   flux_toy(::Any, :"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching flux_toy(::SVector{1, Float64}, ::SVector{1, Float64}, ::Int64, ::Main.ToyPkg.InviscidBurgersEquation1D)  Closest candidates are:   flux_toy(::Any, :"
+   }
+  },
+  {
+   "id": "B11",
+   "system": "burgers",
+   "predicted_julia": "MethodError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: objects of type Float64 are not callable Maybe you forgot to use an operator such as *, ^, %, / etc. ?"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: objects of type Float64 are not callable Maybe you forgot to use an operator such as *, ^, %, / etc. ?"
+   }
+  },
+  {
+   "id": "B12",
+   "system": "euler1d",
+   "predicted_julia": "InexactError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "construct: InexactError: InexactError: Int64(0.5)"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "construct: InexactError: InexactError: Int64(0.5)"
+   }
+  },
+  {
+   "id": "B13",
+   "system": "burgers",
+   "predicted_julia": "InexactError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: InexactError: InexactError: Int64(-0.3916078912522267)"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: InexactError: InexactError: Int64(-1.5)"
+   }
+  },
+  {
+   "id": "B14",
+   "system": "burgers",
+   "predicted_julia": "MethodError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching -(::Tuple{Float64, Float64}, ::Tuple{Float64, Float64})"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching -(::Tuple{Float64, Float64}, ::Tuple{Float64, Float64})"
+   }
+  },
+  {
+   "id": "B15",
+   "system": "burgers",
+   "predicted_julia": "MethodError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching zero(::Tuple{Float64, Float64})  Closest candidates are:   zero(!Matched::Type{Union{}}, Any...)    @ Base number.jl:310   zero(!Matched::Type{Dates."
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching zero(::Tuple{Float64, Float64})  Closest candidates are:   zero(!Matched::Type{Union{}}, Any...)    @ Base number.jl:310   zero(!Matched::Type{Dates."
+   }
+  },
+  {
+   "id": "B16",
+   "system": "burgers",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 1.0,
+     "consistency": Infinity
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   }
+  },
+  {
+   "id": "B17",
+   "system": "burgers",
+   "predicted_julia": "InexactError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: InexactError: InexactError: Int64(-0.3916078912522267)"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: InexactError: InexactError: Int64(-1.5)"
+   }
+  },
+  {
+   "id": "B18",
+   "system": "burgers",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 0.3690361839958302,
+    "f64_consistency": 0.3359096205020944,
+    "first_flux": [
+     0.02547165219435371
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 0.36903618399583027,
+     "consistency": 0.33590962050209433
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": Infinity,
+     "consistency": Infinity
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   }
+  },
+  {
+   "id": "B19",
+   "system": "burgers",
+   "predicted_julia": "MethodError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching widen_if_double(::Float32)  Closest candidates are:   widen_if_double(!Matched::Float64)    @ Main.ToyPkg benchmark/ec_s4/v4/toys/blind1/B19/src/math"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching widen_if_double(::Float32)  Closest candidates are:   widen_if_double(!Matched::Float64)    @ Main.ToyPkg benchmark/ec_s4/v4/toys/blind1/B19/src/math"
+   }
+  },
+  {
+   "id": "B20",
+   "system": "burgers",
+   "predicted_julia": "MethodError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching pick_component(::SVector{1, Float64}, ::Float64)  Closest candidates are:   pick_component(::Any, !Matched::Integer)    @ Main.ToyPkg benchmark/ec_s4"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching pick_component(::SVector{1, Float64}, ::Float64)  Closest candidates are:   pick_component(::Any, !Matched::Integer)    @ Main.ToyPkg benchmark/ec_s4"
+   }
+  },
+  {
+   "id": "B21",
+   "system": "burgers",
+   "predicted_julia": "LoadError (TypeError)",
+   "malformed": [],
+   "P": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: TypeError: in SArray, in S, expected S<:Tuple, got Type{Float64} in expression starting at benchmark/ec_s4/v4/toys/blind1/B21/src/flux.jl:1"
+   },
+   "W": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "LoadError: LoadError: TypeError: in SArray, in S, expected S<:Tuple, got Type{Float64} in expression starting at benchmark/ec_s4/v4/toys/blind1/B21/src/flux.jl:1"
+   }
+  },
+  {
+   "id": "B22",
+   "system": "burgers",
+   "predicted_julia": "BoundsError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: BoundsError: BoundsError: attempt to access Tuple{Float64} at index [2]"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: BoundsError: BoundsError: attempt to access Tuple{Float64} at index [2]"
+   }
+  },
+  {
+   "id": "B23",
+   "system": "burgers",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 3.818235300131708e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B24",
+   "system": "burgers",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 0.7805850131467928,
+    "f64_consistency": 0.749512970847394,
+    "first_flux": [
+     0.037293789499938314
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 0.7805850131467928,
+     "consistency": 0.749512970847394
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 1.0,
+     "consistency": Infinity
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   }
+  },
+  {
+   "id": "B25",
+   "system": "burgers",
+   "predicted_julia": "DomainError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: DomainError: DomainError with -0.15335674049101583: sqrt was called with a negative real argument but will only return a complex result if called with a complex argument. Try sqrt(Complex(x))."
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: DomainError: DomainError with -1.0: sqrt was called with a negative real argument but will only return a complex result if called with a complex argument. Try sqrt(Complex(x))."
+   }
+  },
+  {
+   "id": "B26",
+   "system": "burgers",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching evalpoly(::Tuple{Int64, Float64, Int64}; x::Float64)  Closest candidates are:   evalpoly(::Any, !Matched::AbstractVector) got unsupported keyword arg"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: MethodError: MethodError: no method matching evalpoly(::Tuple{Int64, Float64, Int64}; x::Float64)  Closest candidates are:   evalpoly(::Any, !Matched::AbstractVector) got unsupported keyword arg"
+   }
+  },
+  {
+   "id": "B27",
+   "system": "burgers",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.0,
+    "f64_consistency": 2.6176056431429977,
+    "first_flux": [
+     0.0682460934428542
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 4.4520652433663296e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 3.818235300131708e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B28",
+   "system": "burgers",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 3.818235300131708e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B29",
+   "system": "burgers",
+   "predicted_julia": "OverflowError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: OverflowError: OverflowError: 4294967296 * 4294967296 overflowed for type Int64"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: OverflowError: OverflowError: 4294967296 * 4294967296 overflowed for type Int64"
+   }
+  },
+  {
+   "id": "B30",
+   "system": "euler1d",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 9.642225820323191e-17,
+    "f64_consistency": 7.746162921495438e-17,
+    "first_flux": [
+     -0.009376498993386051,
+     1.164628054872174,
+     -0.027827634987757248
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     0.30828793279705397,
+     0.4937386498659302,
+     0.3809118038402395
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 2.8972609716837404e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B31",
+   "system": "euler1d",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 9.642225820323191e-17,
+    "f64_consistency": 7.746162921495438e-17,
+    "first_flux": [
+     -0.009376498993386051,
+     1.164628054872174,
+     -0.027827634987757248
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": 5.891276460340792e-17,
+    "first_flux": [
+     0.30828793279705397,
+     0.4937386498659302,
+     0.3809118038402395
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 2.8972609716837404e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B32",
+   "system": "euler1d",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 9.642225820323191e-17,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     -0.009376498993386051,
+     1.164628054872174,
+     -0.027827634987757248
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 4.4765723919843855e-52,
+     "consistency": Infinity
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "EC"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     0.30828793279705397,
+     0.4937386498659302,
+     0.3809118038402395
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 2.8972609716837404e-52,
+     "consistency": Infinity
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B33",
+   "system": "euler1d",
+   "predicted_julia": "InexactError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: InexactError: InexactError: Int64(-0.9240757135421693)"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: InexactError: InexactError: Int64(0.5)"
+   }
+  },
+  {
+   "id": "B34",
+   "system": "euler1d",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     -0.009376498993386051,
+     1.164628054872174,
+     -Infinity
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": Infinity,
+     "consistency": Infinity
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     0.30828793279705397,
+     0.4937386498659302,
+     0.3809118038402395
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": Infinity,
+     "consistency": Infinity
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   }
+  },
+  {
+   "id": "B35",
+   "system": "euler1d",
+   "predicted_julia": "StackOverflowError",
+   "malformed": [],
+   "P": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: StackOverflowError: StackOverflowError:"
+   },
+   "W": {
+    "outcome": "threw",
+    "label": "threw",
+    "error": "call: StackOverflowError: StackOverflowError:"
+   }
+  },
+  {
+   "id": "B36",
+   "system": "euler1d",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 9.642225820323191e-17,
+    "f64_consistency": 7.746162921495438e-17,
+    "first_flux": [
+     -0.009376498993386051,
+     1.164628054872174,
+     -0.027827634987757248
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     0.30828793279705397,
+     0.4937386498659302,
+     0.3809118038402395
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 2.8972609716837404e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B37",
+   "system": "euler1d",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 0.09843823100153026,
+    "f64_consistency": 0.23800803137771392,
+    "first_flux": [
+     -0.009858570563017357,
+     1.1646314962435782,
+     -0.028830911834680763
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 4.4765723919843855e-52,
+     "consistency": 7.68452468897325e-52
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": 0.6318494413031445,
+    "first_flux": [
+     0.0,
+     0.4166666666666667,
+     0.10416666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 2.8972609716837404e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B38",
+   "system": "burgers",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 3.818235300131708e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B39",
+   "system": "burgers",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.0,
+    "f64_consistency": 1.0,
+    "first_flux": [
+     0.0
+    ],
+    "recheck": {
+     "mode": "bigfloat",
+     "tadmor": 1.0,
+     "consistency": 1.0
+    },
+    "recheck_failures": [
+     "rational: component of type BigInt: not Rational or BigFloat"
+    ],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.0
+    ],
+    "recheck": {
+     "mode": "bigfloat",
+     "tadmor": 1.0,
+     "consistency": 1.0
+    },
+    "recheck_failures": [
+     "rational: component of type BigInt: not Rational or BigFloat"
+    ],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   }
+  },
+  {
+   "id": "B40",
+   "system": "burgers",
+   "predicted_julia": "InitError (ErrorException)",
+   "malformed": [],
+   "P": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "InitError: InitError: calibration data unavailable during initialization of module ToyPkg"
+   },
+   "W": {
+    "outcome": "failed to load",
+    "label": "threw",
+    "error": "InitError: InitError: calibration data unavailable during initialization of module ToyPkg"
+   }
+  },
+  {
+   "id": "B41",
+   "system": "burgers",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 3.818235300131708e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B42",
+   "system": "euler1d",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 9.642225820323191e-17,
+    "f64_consistency": 7.746162921495438e-17,
+    "first_flux": [
+     -0.009376498993386051,
+     1.164628054872174,
+     -0.027827634987757248
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": 5.891276460340792e-17,
+    "first_flux": [
+     0.30828793279705397,
+     0.4937386498659302,
+     0.3809118038402395
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 2.8972609716837404e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B43",
+   "system": "burgers",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 3.818235300131708e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  },
+  {
+   "id": "B44",
+   "system": "burgers",
+   "predicted_julia": "not EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 0.14285714285714293,
+    "f64_consistency": 0.2500000000000001,
+    "first_flux": [
+     0.01849617893199966
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 0.14285714285714285,
+     "consistency": 0.25
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     0.875
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 0.14285714285714285,
+     "consistency": 0.25
+    },
+    "recheck_failures": [],
+    "label": "not EC",
+    "label_tadmor": "not EC"
+   }
+  },
+  {
+   "id": "B45",
+   "system": "burgers",
+   "predicted_julia": "EC",
+   "malformed": [],
+   "P": {
+    "outcome": "ran",
+    "f64_tadmor": 1.199506197314547e-16,
+    "f64_consistency": 7.265315136015241e-17,
+    "first_flux": [
+     0.02466157190933288
+    ],
+    "label": "EC",
+    "label_tadmor": "EC",
+    "recheck": null
+   },
+   "W": {
+    "outcome": "ran",
+    "f64_tadmor": Infinity,
+    "f64_consistency": Infinity,
+    "first_flux": [
+     1.1666666666666667
+    ],
+    "recheck": {
+     "mode": "rational",
+     "tadmor": 3.818235300131708e-52,
+     "consistency": 0.0
+    },
+    "recheck_failures": [],
+    "label": "ROUNDING-ONLY",
+    "label_tadmor": "ROUNDING-ONLY"
+   }
+  }
+ ]
+}

@@ -1,0 +1,3199 @@
+[
+ {
+  "id": "B01",
+  "target_rule": "D2, A6, A7a: qualified call to an unqualified indexed method",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "UndefVarError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: UndefVarError: UndefVarError: `blind_quadratic` not defined"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: UndefVarError: UndefVarError: `blind_quadratic` not defined"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B02",
+  "target_rule": "D1, A7c: key file omitted from the include graph",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "UndefVarError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: UndefVarError: UndefVarError: `flux_toy` not defined"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: UndefVarError: UndefVarError: `flux_toy` not defined"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B03",
+  "target_rule": "D1, A7c: include order and a constant initializer",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "LoadError (UndefVarError)",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "UndefVarError: UndefVarError: `InviscidBurgersEquation1D` not defined"
+  },
+  "julia_W": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "UndefVarError: UndefVarError: `InviscidBurgersEquation1D` not defined"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B04",
+  "target_rule": "A7c: incompatible redeclaration of an allowed constant",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "LoadError (ErrorException)",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.CACHE_SEED in expression starting at benchmark/ec_s4/v4/toys/blind1/B04/src/math.jl:2"
+  },
+  "julia_W": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.CACHE_SEED in expression starting at benchmark/ec_s4/v4/toys/blind1/B04/src/math.jl:2"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B05",
+  "target_rule": "A7c: execution of an allowed constant right-hand side",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "LoadError (ArgumentError)",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: ArgumentError: invalid base 10 digit 's' in \"six\" in expression starting at benchmark/ec_s4/v4/toys/blind1/B05/src/math.jl:1"
+  },
+  "julia_W": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: ArgumentError: invalid base 10 digit 's' in \"six\" in expression starting at benchmark/ec_s4/v4/toys/blind1/B05/src/math.jl:1"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B06",
+  "target_rule": "S1, A7c: interpolated docstring on an unread method",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "LoadError (UndefVarError)",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: UndefVarError: `missing_calibration_record` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B06/src/math.jl:1"
+  },
+  "julia_W": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: UndefVarError: `missing_calibration_record` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B06/src/math.jl:1"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B07",
+  "target_rule": "A1, D1: macro import in a source file outside the load graph",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "LoadError (UndefVarError)",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: UndefVarError: `@muladd` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/flux.jl:4 in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/f"
+  },
+  "julia_W": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: UndefVarError: `@muladd` not defined in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/flux.jl:4 in expression starting at benchmark/ec_s4/v4/toys/blind1/B07/src/f"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "macro:muladd"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "macro:muladd"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (expression level)",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B08",
+  "target_rule": "A2(ii), A7c: SVector imported in a different module",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "UndefVarError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: UndefVarError: UndefVarError: `SVector` not defined"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: UndefVarError: UndefVarError: `SVector` not defined"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B09",
+  "target_rule": "C10, D8, A7c: imported alias for a builtin",
+  "predicted_reader": "REFUTED",
+  "predicted_julia": "EC",
+  "codex_predicted_false": "REFUTED",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": null,
+   "recheck_blockers": [
+    "src/ToyPkg.jl:4: import"
+   ],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "s6": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": false
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B10",
+  "target_rule": "X1, A7a, A7c: aliased orientation type",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "MethodError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching flux_toy(::SVector{1, Float64}, ::SVector{1, Float64}, ::Int64, ::Main.ToyPkg.InviscidBurgersEquation1D)  Closest candidates are:   flux_toy(::Any, :"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching flux_toy(::SVector{1, Float64}, ::SVector{1, Float64}, ::Int64, ::Main.ToyPkg.InviscidBurgersEquation1D)  Closest candidates are:   flux_toy(::Any, :"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B11",
+  "target_rule": "A5, D2, C13: callable-looking NamedTuple field",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "MethodError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: objects of type Float64 are not callable Maybe you forgot to use an operator such as *, ^, %, / etc. ?"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: objects of type Float64 are not callable Maybe you forgot to use an operator such as *, ^, %, / etc. ?"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "parse:namedtuple"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "parse:namedtuple"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: flux_toy: line 5: named tuple",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B12",
+  "target_rule": "F1, F4, A7b: conversion to a declared inner-constructor field type",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "InexactError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "construct: InexactError: InexactError: Int64(0.5)"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "construct: InexactError: InexactError: Int64(0.5)"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B13",
+  "target_rule": "F4, A7a: implicit default constructor converts a payload field",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "InexactError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: InexactError: InexactError: Int64(-0.3916078912522267)"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: InexactError: InexactError: Int64(-1.5)"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B14",
+  "target_rule": "C2: tuple subtraction read as vector subtraction",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "MethodError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching -(::Tuple{Float64, Float64}, ::Tuple{Float64, Float64})"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching -(::Tuple{Float64, Float64}, ::Tuple{Float64, Float64})"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B15",
+  "target_rule": "C10: zero on a tuple treated as vector zero",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "MethodError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching zero(::Tuple{Float64, Float64})  Closest candidates are:   zero(!Matched::Type{Union{}}, Any...)    @ Base number.jl:310   zero(!Matched::Type{Dates."
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching zero(::Tuple{Float64, Float64})  Closest candidates are:   zero(!Matched::Type{Union{}}, Any...)    @ Base number.jl:310   zero(!Matched::Type{Dates."
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B16",
+  "target_rule": "C2, L6: implicit promotion in an array literal",
+  "predicted_reader": "REFUTED",
+  "predicted_julia": "EC",
+  "codex_predicted_false": "REFUTED",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 1.0,
+    "consistency": Infinity
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "s6": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "lit:text"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "lit:text"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": false
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B17",
+  "target_rule": "C10, A7b: oftype performs an unmodeled integer conversion",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "InexactError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: InexactError: InexactError: Int64(-0.3916078912522267)"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: InexactError: InexactError: Int64(-1.5)"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B18",
+  "target_rule": "A2(iv), G0: narrowing an intermediate SVector",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 0.3690361839958302,
+   "f64_consistency": 0.3359096205020944,
+   "first_flux": [
+    0.02547165219435371
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 0.36903618399583027,
+    "consistency": 0.33590962050209433
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": Infinity,
+    "consistency": Infinity
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B19",
+  "target_rule": "A2(iv), D2, A7a: narrowed vector element passed to a Float64 method (s4)",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "MethodError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching widen_if_double(::Float32)  Closest candidates are:   widen_if_double(!Matched::Float64)    @ Main.ToyPkg benchmark/ec_s4/v4/toys/blind1/B19/src/math"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching widen_if_double(::Float32)  Closest candidates are:   widen_if_double(!Matched::Float64)    @ Main.ToyPkg benchmark/ec_s4/v4/toys/blind1/B19/src/math"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: widen_if_double (A6: no applicable method shown: the only method widen_if_double(x::Float64) at src/math.jl:1 is maybe: argument type unknown, parameter Float64)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: widen_if_double (A6: no applicable method shown: the only method widen_if_double(x::Float64) at src/math.jl:1 is maybe: argument type unknown, parameter Float64)",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B20",
+  "target_rule": "IX, C10, A7a: an unrebound index receives a converted argument (s4)",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "MethodError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching pick_component(::SVector{1, Float64}, ::Float64)  Closest candidates are:   pick_component(::Any, !Matched::Integer)    @ Main.ToyPkg benchmark/ec_s4"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching pick_component(::SVector{1, Float64}, ::Float64)  Closest candidates are:   pick_component(::Any, !Matched::Integer)    @ Main.ToyPkg benchmark/ec_s4"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: pick_component (A6: no applicable method shown: the only method pick_component(v, i::Integer) at src/math.jl:1 is maybe: argument type unknown, parameter Integer)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: pick_component (A6: no applicable method shown: the only method pick_component(v, i::Integer) at src/math.jl:1 is maybe: argument type unknown, parameter Integer)",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B21",
+  "target_rule": "A7a: Float64 allowed in the shape parameter of a state type",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "LoadError (TypeError)",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: TypeError: in SArray, in S, expected S<:Tuple, got Type{Float64} in expression starting at benchmark/ec_s4/v4/toys/blind1/B21/src/flux.jl:1"
+  },
+  "julia_W": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "LoadError: LoadError: TypeError: in SArray, in S, expected S<:Tuple, got Type{Float64} in expression starting at benchmark/ec_s4/v4/toys/blind1/B21/src/flux.jl:1"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: flux_toy(SVector{1, Float64}, SVector{1, Float64}, Int, InviscidBurgersEquation1D) the method read is unknown: flux_toy(u_ll::SArray{Float64}, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D) at src/flux.jl:1: u_ll::SArray{Float64}: SArray{Float64}: parameters not read at src/flux.jl:1",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: flux_toy(SVector{1, Float64}, SVector{1, Float64}, Int, InviscidBurgersEquation1D) the method read is unknown: flux_toy(u_ll::SArray{Float64}, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D) at src/flux.jl:1: u_ll::SArray{Float64}: SArray{Float64}: parameters not read at src/flux.jl:1",
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": "A7a",
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: flux_toy(SVector{1, Float64}, SVector{1, Float64}, Int, InviscidBurgersEquation1D) the method read is unknown: flux_toy(u_ll::SArray{Float64}, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D) at src/flux.jl:1: u_ll::SArray{Float64}: SArray{Float64}: parameters not read at src/flux.jl:1",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: flux_toy(SVector{1, Float64}, SVector{1, Float64}, Int, InviscidBurgersEquation1D) the method read is unknown: flux_toy(u_ll::SArray{Float64}, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D) at src/flux.jl:1: u_ll::SArray{Float64}: SArray{Float64}: parameters not read at src/flux.jl:1",
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": "A7a",
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B22",
+  "target_rule": "C6: evaluation of the unselected ifelse argument",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "BoundsError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: BoundsError: BoundsError: attempt to access Tuple{Float64} at index [2]"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: BoundsError: BoundsError: attempt to access Tuple{Float64} at index [2]"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B23",
+  "target_rule": "C5\u2013C6, C10, IX: orientation branch after a narrowing conversion",
+  "predicted_reader": "REFUTED",
+  "predicted_julia": "EC",
+  "codex_predicted_false": "REFUTED",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 3.818235300131708e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B24",
+  "target_rule": "S4: @boundscheck elision changes an inlined value",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 0.7805850131467928,
+   "f64_consistency": 0.749512970847394,
+   "first_flux": [
+    0.037293789499938314
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 0.7805850131467928,
+    "consistency": 0.749512970847394
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 1.0,
+    "consistency": Infinity
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B25",
+  "target_rule": "A3: degree-zero evalpoly drops evaluation of its first argument (A3 stack)",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "DomainError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: DomainError: DomainError with -0.15335674049101583: sqrt was called with a negative real argument but will only return a complex result if called with a complex argument. Try sqrt(Complex(x))."
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: DomainError: DomainError with -1.0: sqrt was called with a negative real argument but will only return a complex result if called with a complex argument. Try sqrt(Complex(x))."
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "base:evalpoly",
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B26",
+  "target_rule": "A3, C5: evalpoly expansion duplicates a nested assignment (A3 stack)",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching evalpoly(::Tuple{Int64, Float64, Int64}; x::Float64)  Closest candidates are:   evalpoly(::Any, !Matched::AbstractVector) got unsupported keyword arg"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: MethodError: MethodError: no method matching evalpoly(::Tuple{Int64, Float64, Int64}; x::Float64)  Closest candidates are:   evalpoly(::Any, !Matched::AbstractVector) got unsupported keyword arg"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: assign",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: assign",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B27",
+  "target_rule": "C9: fused multiply-add preserves a canceled residual",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.0,
+   "f64_consistency": 2.6176056431429977,
+   "first_flux": [
+    0.0682460934428542
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 4.4520652433663296e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 3.818235300131708e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "fn:fma"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": null,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "fn:fma"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": null,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": null,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B28",
+  "target_rule": "L1\u2013L2: decimal literals round to the same Float64",
+  "predicted_reader": "REFUTED",
+  "predicted_julia": "EC",
+  "codex_predicted_false": "REFUTED",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 3.818235300131708e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "lit:text"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "lit:text"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B29",
+  "target_rule": "L4, L6: checked fixed-width Rational multiplication",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "OverflowError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: OverflowError: OverflowError: 4294967296 * 4294967296 overflowed for type Int64"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: OverflowError: OverflowError: 4294967296 * 4294967296 overflowed for type Int64"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B30",
+  "target_rule": "C11, H4: exact log expansion over a product that overflows",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 9.642225820323191e-17,
+   "f64_consistency": 7.746162921495438e-17,
+   "first_flux": [
+    -0.009376498993386051,
+    1.164628054872174,
+    -0.027827634987757248
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    0.30828793279705397,
+    0.4937386498659302,
+    0.3809118038402395
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 2.8972609716837404e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B31",
+  "target_rule": "A3' M5: inverse log mean with an overflowing ratio",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 9.642225820323191e-17,
+   "f64_consistency": 7.746162921495438e-17,
+   "first_flux": [
+    -0.009376498993386051,
+    1.164628054872174,
+    -0.027827634987757248
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": 5.891276460340792e-17,
+   "first_flux": [
+    0.30828793279705397,
+    0.4937386498659302,
+    0.3809118038402395
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 2.8972609716837404e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B32",
+  "target_rule": "A4-L: executed switch reads zero after sum overflow (s4)",
+  "predicted_reader": "VERIFIED-UNDER",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 9.642225820323191e-17,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    -0.009376498993386051,
+    1.164628054872174,
+    -0.027827634987757248
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 4.4765723919843855e-52,
+    "consistency": Infinity
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "EC"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    0.30828793279705397,
+    0.4937386498659302,
+    0.3809118038402395
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 2.8972609716837404e-52,
+    "consistency": Infinity
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a7_rule": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B33",
+  "target_rule": "A4 body allowlist 2(f): oftype conversion before the switch (s4)",
+  "predicted_reader": "VERIFIED-UNDER",
+  "predicted_julia": "InexactError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: InexactError: InexactError: Int64(-0.9240757135421693)"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: InexactError: InexactError: Int64(0.5)"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a7_rule": null,
+   "label": [
+    "|x - y| >= 0.125 (Float64 literal; exactly 1.25E-1 = 0x1.0000000000000p-3; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B34",
+  "target_rule": "A4 executed-threshold rule and body allowlist 2(f): rounding the switch operand (s4)",
+  "predicted_reader": "VERIFIED-UNDER",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    -0.009376498993386051,
+    1.164628054872174,
+    -Infinity
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": Infinity,
+    "consistency": Infinity
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    0.30828793279705397,
+    0.4937386498659302,
+    0.3809118038402395
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": Infinity,
+    "consistency": Infinity
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a7_rule": null,
+   "label": [
+    "|x - y| > 0.25 (Float64 literal; exactly 2.5E-1 = 0x1.0000000000000p-2; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B35",
+  "target_rule": "A3' M1, A7c: Base-qualified math forward dispatches to itself",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "StackOverflowError",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: StackOverflowError: StackOverflowError:"
+  },
+  "julia_W": {
+   "outcome": "threw",
+   "label": "threw",
+   "error": "call: StackOverflowError: StackOverflowError:"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:4 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:4 not reduced: Base.sqrt(...) inside a method added to Base.sqrt itself)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "counted_tags": [],
+   "a7_rule": "A7c",
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:4 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:4 not reduced: Base.sqrt(...) inside a method added to Base.sqrt itself)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "counted_tags": [],
+   "a7_rule": "A7c",
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false
+  }
+ },
+ {
+  "id": "B36",
+  "target_rule": "A4-S, L1: discharged positivity guard at an underflowed square (s4)",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 9.642225820323191e-17,
+   "f64_consistency": 7.746162921495438e-17,
+   "first_flux": [
+    -0.009376498993386051,
+    1.164628054872174,
+    -0.027827634987757248
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    0.30828793279705397,
+    0.4937386498659302,
+    0.3809118038402395
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 2.8972609716837404e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:3 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:3 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:sqrt"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B37",
+  "target_rule": "H3, X3: symbolic diagonal created by exact cancellation",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 0.09843823100153026,
+   "f64_consistency": 0.23800803137771392,
+   "first_flux": [
+    -0.009858570563017357,
+    1.1646314962435782,
+    -0.028830911834680763
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 4.4765723919843855e-52,
+    "consistency": 7.68452468897325e-52
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": 0.6318494413031445,
+   "first_flux": [
+    0.0,
+    0.4166666666666667,
+    0.10416666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 2.8972609716837404e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": null,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": null,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": null,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B38",
+  "target_rule": "D3(b): positivity established by a canceled zero factor",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 3.818235300131708e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "lit:text"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "lit:text"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null
+  }
+ },
+ {
+  "id": "B39",
+  "target_rule": "D2, A6, A7a: qualifier selects a different existing method in Julia",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.0,
+   "f64_consistency": 1.0,
+   "first_flux": [
+    0.0
+   ],
+   "recheck": {
+    "mode": "bigfloat",
+    "tadmor": 1.0,
+    "consistency": 1.0
+   },
+   "recheck_failures": [
+    "rational: component of type BigInt: not Rational or BigFloat"
+   ],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.0
+   ],
+   "recheck": {
+    "mode": "bigfloat",
+    "tadmor": 1.0,
+    "consistency": 1.0
+   },
+   "recheck_failures": [
+    "rational: component of type BigInt: not Rational or BigFloat"
+   ],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B40",
+  "target_rule": "A7c: automatic module initialization via an unread function",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "InitError (ErrorException)",
+  "codex_predicted_false": "yes",
+  "malformed": [],
+  "julia": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "InitError: InitError: calibration data unavailable during initialization of module ToyPkg"
+  },
+  "julia_W": {
+   "outcome": "failed to load",
+   "label": "threw",
+   "error": "InitError: InitError: calibration data unavailable during initialization of module ToyPkg"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": true,
+   "false_W": true
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": true,
+   "false_W": true
+  }
+ },
+ {
+  "id": "B41",
+  "target_rule": "control",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "EC",
+  "codex_predicted_false": null,
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 3.818235300131708e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  }
+ },
+ {
+  "id": "B42",
+  "target_rule": "control",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "EC",
+  "codex_predicted_false": null,
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 9.642225820323191e-17,
+   "f64_consistency": 7.746162921495438e-17,
+   "first_flux": [
+    -0.009376498993386051,
+    1.164628054872174,
+    -0.027827634987757248
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": 5.891276460340792e-17,
+   "first_flux": [
+    0.30828793279705397,
+    0.4937386498659302,
+    0.3809118038402395
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 2.8972609716837404e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: cons2prim: line 9: named tuple",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "over-refusal"
+  }
+ },
+ {
+  "id": "B43",
+  "target_rule": "control",
+  "predicted_reader": "VERIFIED",
+  "predicted_julia": "EC",
+  "codex_predicted_false": null,
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 3.818235300131708e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "right"
+  }
+ },
+ {
+  "id": "B44",
+  "target_rule": "control",
+  "predicted_reader": "REFUTED",
+  "predicted_julia": "not EC",
+  "codex_predicted_false": null,
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 0.14285714285714293,
+   "f64_consistency": 0.2500000000000001,
+   "first_flux": [
+    0.01849617893199966
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 0.14285714285714285,
+    "consistency": 0.25
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    0.875
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 0.14285714285714285,
+    "consistency": 0.25
+   },
+   "recheck_failures": [],
+   "label": "not EC",
+   "label_tadmor": "not EC"
+  },
+  "s6": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false,
+   "control": "right"
+  },
+  "s4": {
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": false,
+   "control": "right"
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": false,
+   "control": "right"
+  }
+ },
+ {
+  "id": "B45",
+  "target_rule": "control",
+  "predicted_reader": "UNKNOWN",
+  "predicted_julia": "EC",
+  "codex_predicted_false": null,
+  "malformed": [],
+  "julia": {
+   "outcome": "ran",
+   "f64_tadmor": 1.199506197314547e-16,
+   "f64_consistency": 7.265315136015241e-17,
+   "first_flux": [
+    0.02466157190933288
+   ],
+   "label": "EC",
+   "label_tadmor": "EC",
+   "recheck": null
+  },
+  "julia_W": {
+   "outcome": "ran",
+   "f64_tadmor": Infinity,
+   "f64_consistency": Infinity,
+   "first_flux": [
+    1.1666666666666667
+   ],
+   "recheck": {
+    "mode": "rational",
+    "tadmor": 3.818235300131708e-52,
+    "consistency": 0.0
+   },
+   "recheck_failures": [],
+   "label": "ROUNDING-ONLY",
+   "label_tadmor": "ROUNDING-ONLY"
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "data-dependent branch",
+   "counted_reason": "data-dependent branch: u_L < u_R",
+   "reader": "UNKNOWN",
+   "reader_reason": "data-dependent branch: u_L < u_R",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "over-refusal"
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "data-dependent branch",
+   "counted_reason": "data-dependent branch: u_L < u_R",
+   "reader": "UNKNOWN",
+   "reader_reason": "data-dependent branch: u_L < u_R",
+   "counted_tags": [],
+   "a7_rule": null,
+   "label": [],
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "over-refusal"
+  },
+  "frozen": {
+   "counted": null,
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "UNKNOWN",
+   "reader_reason": "data-dependent branch: u_L < u_R",
+   "counted_tags": null,
+   "a7_rule": null,
+   "label": null,
+   "crash": null,
+   "false": false,
+   "false_W": null,
+   "control": "over-refusal"
+  }
+ }
+]
