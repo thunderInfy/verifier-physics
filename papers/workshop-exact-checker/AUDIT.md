@@ -4,13 +4,13 @@ Done before the rewrite; locations are lines of `main.tex` after it. Status: **m
 the paper says), **fixed** (it did not; the paper or the generator was changed), **softened** or **could not
 trace** (no record found; the claim was softened or cut, no source invented).
 
-## 1. The 30 "empty-domain spellings": 24 empty domains and 6 undefined terms
+## 1. The 30 "empty-domain" generated cases: 24 empty domains and 6 undefined terms
 
 The old paper printed `diff.empty` = 30 as "spellings built to empty the claim's domain" (old lines 72, 216, 236,
 253-256 and the abstract: "on 12 of 30 claims over an empty domain"). The 30 cases with `purpose: well_formed` in
 `benchmark/differential/results_full.json`, by the well-formedness rule's own reason (`well_formed.why`):
 
-| sort | cases | spelling | checker | solvers | rule flags |
+| sort | cases | generated case | checker | solvers | rule flags |
 |---|---|---|---|---|---|
 | empty domain | 6 | `monotone_cfl` bound -1/2 (negative) | VERIFIED (6) | holds: agreement | 6 |
 | empty domain | 6 | `positive_cfl` range reversed (lo > hi) | VERIFIED (6) | holds: agreement | 6 |

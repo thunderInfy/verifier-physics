@@ -191,7 +191,8 @@ upper end on $c$; with the \V{} at $c = 1/3$, $1/3$ is the largest bound under o
 
 \subsection{Differential test against z3 and cvc5}\label{sec:differential}
 
-\paragraph{Design.} A seeded generator wrote \rn{diff.generated} cases in \rn{diff.kinds} kinds: \rn{diff.cases}
+\paragraph{Design.} A case is one claim kind applied to one generated spec and parameter set. A seeded generator
+wrote \rn{diff.generated} cases in \rn{diff.kinds} kinds: \rn{diff.cases}
 to compare and \rn{diff.empty} ill-posed ones: \rn{diff.empty.domain} empty the claim's domain (a
 reversed CFL range or a negative bound) and \rn{diff.undefined} (\code{uR/uR}) make a term undefined at $u_R = 0$.
 A preregistration, committed before the first result and unchanged since, fixed the design. An encoding written from each kind's statement, independently of the checker's checks, turns a case
@@ -244,11 +245,11 @@ every state, or anything about float64 code: empirical checks are never replayed
 % ====================================================================================================
 \section{What failed, and the limits}\label{sec:limits}
 
-\paragraph{The blind spot.} Of the \rn{diff.empty.domain} spellings with an empty domain, the checker wrongly said
+\paragraph{The blind spot.} Of the \rn{diff.empty.domain} cases with an empty domain, the checker wrongly said
 \V{} on \rn{diff.empty.domain.agree} and the solvers agreed; on the rest it said \U{} or raised an error, and no
 solver said \emph{fails}. A universal statement over an empty set is vacuously true, and no decision procedure sees
 that from the sentence; only the test's rule flagged them (all \rn{diff.empty.domain.flagged}). This was fault 6,
-fixed before the commit Section~\ref{sec:method} describes. The \rn{diff.undefined} \code{uR/uR} spellings have a non-empty domain: the checker said \U, the test
+fixed before the commit Section~\ref{sec:method} describes. The \rn{diff.undefined} \code{uR/uR} cases have a non-empty domain: the checker said \U, the test
 found the vanishing denominator and asked no solver, and its rule flagged all \rn{diff.undefined.flagged}. The test checks only a stated sentence's logic: a misformalization shared by spec and encoding passes. Class kinds,
 limits $\Delta x \to 0$ and systems were not tested, the specs are our generator's, and turning a printed sentence
 into a spec and a claim is not tested.
