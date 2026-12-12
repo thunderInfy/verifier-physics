@@ -141,10 +141,10 @@ def test_step2():
     for k, s in t.items():
         assert s["crash"] == 0 and not s["tags_only"], k
         for c in s["changed"]:
-            assert c["main"][0] in ("VERIFIED", "VERIFIED-UNDER", "REFUTED") and c["new"][0] == "UNKNOWN", (k, c)
+            assert _refusal(c), (k, c)
     c = json.loads((OUT / "step2_c3.json").read_text())
     for stack, s in c.items():
-        assert s["crash"] == 0 and not s["tags_only"], stack
+        assert s["crash"] == 0 and not s["tags_only"] and all(_refusal(x) for x in s["changed"]), stack
         assert s["false"]["false_VERIFIED_counted"] == 0 and s["false"]["false_REFUTED_counted"] == 0, stack
     f = json.loads((OUT / "step2_frozen_toys.json").read_text())
     assert f["crash"] == 0 and not f["tags_only"]
@@ -152,7 +152,19 @@ def test_step2():
     assert sorted(r) == ["A", "B", "C"]
     for b, x in r.items():
         assert all(x["outcomes"].get(k, 0) == 0 for k in ("false_verified", "false_refuted", "crash")), b
-    assert "'unexplained'" not in (OUT / "STEP2_A7.md").read_text()
+    text = (OUT / "STEP2_A7.md").read_text()
+    assert ("Changes by kind: {'over-refusal': 3, 'reader only': 12, 'false refused': 61, 'by design': 15}."
+            in text) and "UNEXPLAINED" not in text
+    assert ("3: [a6/a3prime] lnmean_promote_forward; [C3 a6] lm_ok_11; [C3 a4] lm_ok_11." in text)
+
+
+def _refusal(c):
+    """A change A7 may make: a decided counted verdict to UNKNOWN, or (counted unchanged, the tripwire's UNKNOWN) a
+    decided reader verdict to UNKNOWN."""
+    dec = ("VERIFIED", "VERIFIED-UNDER", "REFUTED")
+    if c["main"][0] in dec and c["new"][0] == "UNKNOWN":
+        return True
+    return c["main"][:2] == c["new"][:2] and c["main"][2] in dec and c["new"][2] == "UNKNOWN"
 
 
 # ------------------------------------------------------------------------------------------------ the rules
