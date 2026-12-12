@@ -255,6 +255,7 @@ DEPOT_CORRECTION = PREREG / "20261212T101500Z-ec-s4-v4-j0-depot-correction.md"
 ADDENDUM = PREREG / "20261212T101700Z-ec-s4-v4-j0-julia-version-addendum.md"
 MYVEC_CORRECTION = PREREG / "20261212T101800Z-ec-s4-v4-j0-myvec-correction.md"
 MACRO_RERUN = PREREG / "20261212T112203Z-ec-s4-v4-j0-macro-rerun.md"
+B07_RERUN = PREREG / "20261212T121854Z-ec-s4-v4-j0-b07-rerun.md"
 OUTJ = V4 / "out" / "j0"
 # the report as the RECORD saw it is kept in out/j0/record_20261212T101600Z/ (the addendum regenerated it with the
 # Julia version on every row; nothing else moved)
@@ -273,16 +274,21 @@ def test_records_by_sha256():
         assert h in r, f
     assert sha(V4 / "j0_env_rerun.py") in DEPOT_CORRECTION.read_text()
     assert len(list((OUTJ / "run" / "julia_run1").glob("*.json"))) == 31
-    a, m = ADDENDUM.read_text(), MACRO_RERUN.read_text()
+    a, m, b = ADDENDUM.read_text(), MACRO_RERUN.read_text(), B07_RERUN.read_text()
     for f in ("J0_RESULTS.md", "j0_results.json"):
         assert sha(OUTJ / "addendum_20261212T101700Z" / f) in a, f   # the addendum's report, kept
         assert sha(OUTJ / "addendum_20261212T101700Z" / f) in m, f
-        assert sha(OUTJ / f) in m, f                                 # the report after the macro rerun
+        assert sha(OUTJ / "macro_20261212T112203Z" / f) in m, f      # the report after the macro rerun, kept
+        assert sha(OUTJ / "macro_20261212T112203Z" / f) in b, f
+        assert sha(OUTJ / f) in b, f                                 # the report after the B07 rerun
     for f in ("j0_gate.py", "j0_report.py"):
         assert sha(V4 / f) in a, f
         assert sha(V4 / f) in m, f
+        assert sha(V4 / f) in b, f
     assert sha(V4 / "j0_macro_rerun.py") in m
+    assert sha(V4 / "j0_b07_rerun.py") in b
     assert len(list((OUTJ / "run" / "julia_pre14").glob("*.json"))) == 8
+    assert len(list((OUTJ / "run" / "julia_preb07").glob("*.json"))) == 1
 
 
 def test_regenerated_report_moved_only_the_version_fields():
@@ -304,8 +310,9 @@ def test_julia_version_on_every_verdict(G):
     assert {r["depot_manifest_sha256"] for r in ran} == {G.MANIFEST_RUN1, G.MANIFEST_CORRECTED}
     corrected = [r for r in ran if r["depot_manifest_sha256"] == G.MANIFEST_CORRECTED]
     assert sum("stamped" in r["julia_env_source"] for r in corrected) == 34   # the depot correction's rerun
-    assert sum(r["julia_env_source"] == "recorded by the run (env)" for r in corrected) == 14   # the macro rerun
-    assert len(corrected) == 48
+    # the macro rerun (14) and the B07 rerun (2)
+    assert sum(r["julia_env_source"] == "recorded by the run (env)" for r in corrected) == 16
+    assert len(corrected) == 50
     pinned = [r for r in rows if r not in ran]
     assert len(pinned) == 1951 and all(r["depot_manifest_sha256"] is None for r in pinned)
     assert all(r["j0_reason"] in ("J0: not materialisable", "J0: no points") for r in pinned)
@@ -417,6 +424,34 @@ def test_macro_rows_rerun_on_the_corrected_depot_fail_the_same_way(G):
     assert all(r["depot_manifest_sha256"] == G.MANIFEST_CORRECTED for r in macro)
     m = MACRO_RERUN.read_text()
     assert "refused: fragment does not load as written" in m and "J0 keeps 358" in m
+
+
+def test_b07_rerun_on_the_corrected_depot_fails_the_same_way(G):
+    """Entry 20261212T121854Z: blind1 B07 (both stacks, one package content), refused for an undefined `@muladd`,
+    rerun on the corrected depot; its run-1 result is kept in julia_preb07/, the rerun equals it and records the
+    corrected depot, and both rows stay refused. Its only `using MuladdMacro` is in a file nothing includes."""
+    M = _mod("j0_b07_rerun")
+    names = M.result_names()
+    assert len(names) == 1 and names[0].startswith("19393803")
+    run = OUTJ / "run"
+    before = json.loads((run / "julia_preb07" / f"{names[0]}.json").read_text())
+    after = json.loads((run / "julia" / f"{names[0]}.json").read_text())
+    assert "env" not in before and before["julia"] == after["julia"]
+    assert after["julia"] == {"outcome": "failed to load", "error": "UndefVarError: UndefVarError: `@muladd` not defined"}
+    assert after["env"]["depot_manifest_sha256"] == G.MANIFEST_CORRECTED
+    assert (after["env"]["julia_version"], after["env"]["staticarrays_version"]) == ("1.10.14", "1.9.26")
+    rows = [r for r in json.loads((OUTJ / "j0_results.json").read_text())["rows"]
+            if (r["set"], r["id"]) == ("blind1", "B07")]
+    assert len(rows) == 2
+    for r in rows:
+        assert (r["j0_verdict"], r["j0_reason"], r["julia_outcome"]) == (
+            "UNKNOWN", "J0: threw UndefVarError", "failed to load")
+        assert r["depot_manifest_sha256"] == G.MANIFEST_CORRECTED
+    src = V4 / "toys" / "blind1" / "B07" / "src"
+    assert "include(\"tooling.jl\")" not in (src / "ToyPkg.jl").read_text()
+    assert "using MuladdMacro" in (src / "tooling.jl").read_text() and "@muladd" in (src / "flux.jl").read_text()
+    b = B07_RERUN.read_text()
+    assert "refused: fragment does not load as written" in b and "J0 keeps 358" in b
 
 
 def test_rescoring_from_the_run_files_reproduces_the_report(G, tmp_path, monkeypatch):
