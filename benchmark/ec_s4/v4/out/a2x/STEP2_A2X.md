@@ -65,3 +65,14 @@ Round 2 outcomes with the new code: A: {'ok': 2278, 'unknown_ok': 972, 'unknown_
 - the new toys: every change is a B toy refused by (viii) (expected; the main column is the false VERIFIED of the entry, or B7/B8's true VERIFIED refused by design); none elsewhere.
 - Existing sets: no verdict, reason or tag change on any existing set; (viii) never fired there.
 
+
+## Addendum 2026-12-12
+
+Entry 20261211T212426Z (part 4) calls condition (viii) "the minimal sound change", and this report records no false
+verdict after it. Both hold only where A2 runs. (viii) was a denylist inside A2: with no SVector in the source A2 is
+inactive and (viii) never runs. The toys of entry 20261212T012511Z-ec-s4-v4-index-allowlist.md rebind the index the
+same ways over a `[...]` vector or an input, and main (85ed2f5e, with (viii)) gave a false verdict on 15 of its 40:
+a false VERIFIED on R1, R1i, R2-R6, R9-R11, R13-R15, R17 and a false REFUTED on R16, in both stacks (VERIFIED-UNDER
+on the 14 in the a4 stack). Same cause, so the same fault (fault 10 of the long paper; docs/FAULTS.md). Fixed by the
+reader-wide allowlist IX (benchmark/ec_s4/v4/index_allowlist.py, which also replaces (viii) inside A2); records in
+out/ix/ (RESULTS_IX.md, TOYS_IX_MAIN.md, STEP2_IX.md). This file above is unchanged.

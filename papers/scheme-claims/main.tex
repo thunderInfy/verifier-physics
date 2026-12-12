@@ -1010,7 +1010,7 @@ Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (
   \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
   exact checks & \rn{trust.size.percent}\% of the package (\rn{trust.size.trusted} of \rn{trust.size.lines} lines)
   is trusted by the count in \code{docs/TRUST.md}. Mutation run: of \rn{mutation.run} sampled faults the tests
-  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each fixed to \U{} (tested, not proven), fault 6, fixed in the key-path batch (answered as ill-posed), and fault 7, latent and fixed. \\ \addlinespace
+  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, fixed to answer \U{} (tested, not proven), fault 6, fixed in the key-path batch (answered as ill-posed), and fault 7, latent and fixed. \\ \addlinespace
 Relation table (which check bears on which claim) and the judge of scheme claims & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
   The mutation run put \rn{judge.mutants.table} of its faults into the table and \rn{judge.mutants} into the judge;
   the tests caught \rn{judge.mutants.table.caught} and \rn{judge.mutants.caught}. In the sabotage experiment an
@@ -1142,7 +1142,7 @@ entry's commit \code{109ffd64}; its code in \code{0c1a5a29}): the helper's body 
 definition, statement, expression or call the reading does not model is
 \U.\repro{tests/test_ec_s4_v4_a4l.py::test_julia_on_the_toys_main_read_wrongly}\repro{tests/test_ec_s4_v4_a4l.py::test_step2_record_against_main}
 
-\emph{Fault 10 (2026-12-11): a false \V{} in the same reader.} The reader's step A2 (since \code{2cb78f9f}), which
+\emph{Fault 10 (2026-12-11): a false \V{}, and once a false \R, in the same reader.} The reader's step A2 (since \code{2cb78f9f}), which
 reads Julia's \code{SVector}, admitted an index \code{v[i]} whose name is a parameter declared an integer, and did
 not check that the body leaves that name alone. A body that rebinds it (\code{i = i / 1}, \code{i /= 1}, a tuple
 or \code{let} binding, a \code{local} declaration, or \code{orientation = orientation / 1} in the flux itself)
@@ -1151,10 +1151,20 @@ makes the index the float $1.0$; the reader read it as index~1, while Julia (Sta
 toys came out \V, both with A2 alone and in the full reader, and in Julia none of their fluxes computes a value.
 Scratch sources showed it first, while amendment entry
 \code{benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md} was being written, and the entry's
-toys recorded it; on rerunning every set the new condition never fired, and round 2 has no false verdict, so no
-evaluated claim was affected. It is fixed by refusing (the entry's commit \code{cd787d45}; its code in
-\code{2d29c2fe}): A2's condition (viii) makes a rebound index name
-\U.\repro{tests/test_ec_s4_v4_a2x.py::test_main_record_shows_the_false_verified}\repro{tests/test_ec_s4_v4_a2x.py::test_step2_no_change_on_existing_sets}
+toys recorded it. The first fix (the entry's commit \code{cd787d45}; its code in \code{2d29c2fe}) made a rebound
+index name \U{} through A2's condition (viii). That condition was a denylist inside A2 and left the same hole open
+outside it: where no \code{SVector} appears A2 does not run, and neither does (viii). The toys of amendment entry
+\code{benchmark/prereg/20261212T012511Z-ec-s4-v4-index-allowlist.md} rebind the index in the same ways over a plain
+vector or an input, and main gave a wrong verdict on 15 of its 40: a false \V{} on 14, both with A2 alone and in
+the full reader (\textsf{VERIFIED-UNDER}, equally false, in the reader with A4), and a false \R{} on one, R16.
+R16 is the first wrong verdict of faults 8 to 11 that refutes: the reader printed a counterexample for a flux that
+computes no value in Julia, so a reader who takes a \R{} as a found error would look for an error that does not
+exist. That makes 27 toys in all. The second fix refuses across the whole reader (the entry's commit
+\code{16d5fda4}; its code in \code{3881ea14}): an index name is admitted only if it is a parameter declared an
+integer and every occurrence of it in the function is a read in a listed position. This allowlist replaces (viii)
+inside A2 and also runs where A2 does not. On rerunning every set after each fix, no verdict on an existing set
+changed and round 2 has no false verdict, so no evaluated claim was affected; all 27 toys are
+\U.\repro{tests/test_ec_s4_v4_a2x.py::test_main_record_shows_the_false_verified}\repro{tests/test_ec_s4_v4_ix.py::test_main_record_shows_the_false_verdicts}\repro{tests/test_ec_s4_v4_ix.py::test_step2_changes_only_where_explained}
 
 \emph{Fault 11 (2026-12-11): a false \V{} on a method Julia would not dispatch to.} When a called function has
 a single method, the reader's method resolution (since \code{22424c2b}, carried unchanged into v4) read that
@@ -1173,9 +1183,10 @@ Faults 8,
 9, 10 and 11 have one shape: each time the reader certified code it had not read, or code Julia would not run (a
 rebound argument, skipped statements, a rebound index, a method Julia would not dispatch to). The design lesson:
 four times, all on 2026-12-11, a rule that listed the bad cases let unread code through. So a reader may certify
-only the constructs on an explicit allowlist and must refuse everything else (refuse by default); a reader-wide
-allowlist for the index rule is being
-built.\repro{tests/test_ec_s4_v4_a6s.py::test_main_record}\repro{tests/test_ec_s4_v4_a6s.py::test_step2_record}
+only the constructs on an explicit allowlist and must refuse everything else (refuse by default). For the index
+rule the move from a denylist to an allowlist had to be made twice: the first denylist sat inside A2, and the second
+fix is an allowlist of read positions that runs across the whole
+reader.\repro{tests/test_ec_s4_v4_a6s.py::test_main_record}\repro{tests/test_ec_s4_v4_a6s.py::test_step2_record}
 
 \paragraph{Our copy of SSPRK(5,4).} The 15-digit table of this method printed in our sources (two secondary
 sources, 2005 and 2009; we did not see the 2002 original) is off from the optimal method by about $10^{-14}$
@@ -1287,8 +1298,8 @@ is a relabelling to \textsf{VERIFIED-UNDER}, the same reading with its hypothesi
 and are counted as one: on the not-EC cases of our second round of generated cases, \rn{eca4.loss} that were \R{}
 are now \U{} ``series branch'' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict
 among them. This step gave a false \textsf{VERIFIED-UNDER} on two of our toys in its first version (fault 8
-above) and on five more until its helper body was read by an allowlist (fault 9), and the reader's step A2 gave
-a false \V{} on twelve (fault 10), and its method resolution on three (fault 11); all four were found by our own
+above) and on five more until its helper body was read by an allowlist (fault 9), and the reader's index rule gave
+a wrong verdict on 27 (fault 10), and its method resolution on three (fault 11); all four were found by our own
 toys and fixed by
 refusing.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_step2_record_against_main}
 

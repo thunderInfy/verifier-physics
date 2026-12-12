@@ -1683,7 +1683,7 @@ def test_related_fault_is_described_as_the_checker_answers_now():
 
     # the three clauses elsewhere agree with the paragraph: fixed by a rule that is tested, not proven; nothing open
     # of faults 1 to 3 (pass 8b; fault 6 was fixed in the key-path batch, and the clause and the conclusions say so)
-    assert ("Known: faults 1 to 3 below, each fixed to \\U{} (tested, not proven), fault 6, fixed in the key-path batch "
+    assert ("Known: faults 1 to 3 below, fixed to answer \\U{} (tested, not proven), fault 6, fixed in the key-path batch "
             "(answered as ill-posed), and fault 7, latent and fixed.") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
     assert ("nine fixed (one of them latent, four in a reader under development), one closed by a deny-list for the "
@@ -2743,7 +2743,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "A fourth fault of the Julia source reader under development"] and t["told: Julia reader"] == "4"
     assert "\\emph{Fault 8 (2026-12-11): a false \\textsf{VERIFIED-UNDER} in the Julia source reader.}" in _body()
     assert "\\emph{Fault 9 (2026-12-11): a second false \\textsf{VERIFIED-UNDER} in the same reader.}" in _body()
-    assert "\\emph{Fault 10 (2026-12-11): a false \\V{} in the same reader.}" in _body()
+    assert "\\emph{Fault 10 (2026-12-11): a false \\V{}, and once a false \\R, in the same reader.}" in _body()
     assert "\\emph{Fault 11 (2026-12-11): a false \\V{} on a method Julia would not dispatch to.}" in _body()
     assert (t["told"], t["told rows"]) == ("11", "13") and 4 + 1 + 1 + 1 + 4 == 11 and 4 + 1 + 1 + 3 + 4 == 13
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
@@ -4818,12 +4818,17 @@ def test_fault_9_rests_on_its_entry():
 
 
 def test_fault_10_rests_on_its_records():
-    """Fault 10 (2026-12-11): A2's rebound index name, as the paragraph, the FAULTS.md row and the workshop item name
-    it. "twelve of our toys" is the count of a2x toys that main's svector_ctor answered VERIFIED in both stacks while
-    Julia computes no flux for them (toys_a2x_main.json against julia_a2x.json); the same twelve are UNKNOWN on the
-    fixed code (toys_a2x.json). The introducing commit added svector_ctor.py, the entry's commit added the entry
-    file, the fix commit added `rebound_indexes`; all three are on main's history. The sentence making the faults one
-    shape and the design lesson moved to the fault 11 paragraph (test_fault_11_rests_on_its_records)."""
+    """Fault 10 (2026-12-11, widened 2026-12-12): a rebound index name, as the paragraph, the FAULTS.md row, the
+    TRUST.md entry and the workshop item name it. "twelve of our toys" is the count of a2x toys that main's
+    svector_ctor answered VERIFIED in both stacks while Julia computes no flux for them (toys_a2x_main.json against
+    julia_a2x.json); the same twelve are UNKNOWN on the fixed code (toys_a2x.json). "15 of its 40" is the count of ix
+    toys that main (with A2's denylist (viii)) answered with a decided verdict in both stacks while Julia computes no
+    flux for them, SVector and Vector states alike (toys_ix_main.json against julia_ix.json): 14 VERIFIED and R16
+    REFUTED; on the a4 stack the 14 were VERIFIED-UNDER and R16 REFUTED (step2_toys.json); all 15 are UNKNOWN on the
+    fixed code (toys_ix.json). The introducing commit added svector_ctor.py; each entry's commit added its entry
+    file; the first fix commit added `rebound_indexes`, the second added index_allowlist.py; all are on main's
+    history. The sentence making the faults one shape and the design lesson are in the fault 11 paragraph
+    (test_fault_11_rests_on_its_records)."""
     body = " ".join(_body().split())
     start = body.index("\\emph{Fault 10 (2026-12-11)")
     para = body[start:body.index("\\emph{Fault 11 (2026-12-11)", start)]
@@ -4842,25 +4847,66 @@ def test_fault_10_rests_on_its_records():
     assert entry_name in para and "no evaluated claim was affected" in para
     assert "one shape" not in para and "design lesson" not in para
 
+    # the widening: the same hole outside A2, found by the ix toys on main
+    ix = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "ix"
+    jx = {t["entry"]: t for t in json.loads((ix / "julia_ix.json").read_text())["toys"]}
+    mx = json.loads((ix / "toys_ix_main.json").read_text())["rows"]["ix"]
+    assert len(mx) == len(jx) == 40
+    no_flux = {e for e, t in jx.items() if t["svector"]["got"] != "reference" and t["vector"]["got"] != "reference"}
+    wrong_ix = {t["entry"]: t["a2"]["counted"] for t in mx if t["entry"] in no_flux
+                and t["a2"]["counted"] in ("VERIFIED", "REFUTED") and t["a2"]["counted"] == t["a6"]["counted"]}
+    assert sorted(e for e, v in wrong_ix.items() if v == "REFUTED") == ["R16"]
+    false_v = sorted((e for e, v in wrong_ix.items() if v == "VERIFIED"), key=lambda e: (int(e[1:].rstrip("i")), e))
+    assert false_v == ["R1", "R1i", "R2", "R3", "R4", "R5", "R6", "R9", "R10", "R11", "R13", "R14", "R15", "R17"]
+    assert (len(wrong_ix), len(false_v)) == (15, 14) and len(false_on_main) + len(wrong_ix) == 27
+    assert all(t["a2"]["a2"] == "inactive" for t in mx if t["entry"] in wrong_ix)       # no SVector: (viii) never ran
+    a4 = {c["id"]: c["main"][0] for c in json.loads((ix / "step2_toys.json").read_text())["a4/ix"]["changed"]}
+    a4_by_entry = {e: a4[jx[e]["id"]] for e in wrong_ix}
+    assert a4_by_entry == {e: ("REFUTED" if e == "R16" else "VERIFIED-UNDER") for e in wrong_ix}
+    fixed_ix = {t["entry"]: t for t in json.loads((ix / "toys_ix.json").read_text())["rows"]["ix"]}
+    assert all(fixed_ix[e][s]["counted"] == "UNKNOWN" for e in wrong_ix for s in ("a2", "a6"))
+    ix_entry = "20261212T012511Z-ec-s4-v4-index-allowlist.md"
+    for said in (ix_entry, "main gave a wrong verdict on 15 of its 40: a false \\V{} on 14",
+                 "and a false \\R{} on one, R16.", "That makes 27 toys in all.", "all 27 toys are \\U.",
+                 "That condition was a denylist inside A2 and left the same hole open outside it",
+                 "R16 is the first wrong verdict of faults 8 to 11 that refutes: the reader printed a counterexample "
+                 "for a flux that computes no value in Julia"):
+        assert said in para, said
+
     def git(*args):
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
 
     introduced = git("log", "--diff-filter=A", "--format=%h", "--abbrev=8", "--",
                      "benchmark/ec_s4/v4/svector_ctor.py").split()
     entry = git("log", "--diff-filter=A", "--format=%h", "--abbrev=8", "--", f"benchmark/prereg/{entry_name}").split()
+    entry_ix = git("log", "--diff-filter=A", "--format=%h", "--abbrev=8", "--", f"benchmark/prereg/{ix_entry}").split()
+    fix_ix = git("log", "--diff-filter=A", "--format=%h", "--abbrev=8", "--",
+                 "benchmark/ec_s4/v4/index_allowlist.py").split()
     fix = re.findall(r"its code in \\code\{([0-9a-f]{8})\}", para)
-    assert len(introduced) == len(entry) == len(fix) == 1, (introduced, entry, fix)
-    commits = {"introduced": introduced[0], "entry": entry[0], "fix": fix[0]}
+    assert len(introduced) == len(entry) == len(entry_ix) == len(fix_ix) == 1 and len(fix) == 2, (
+        introduced, entry, entry_ix, fix_ix, fix)
+    assert fix[1] == fix_ix[0]
+    commits = {"introduced": introduced[0], "entry": entry[0], "fix": fix[0], "entry_ix": entry_ix[0],
+               "fix_ix": fix_ix[0]}
     for rev in commits.values():
         assert_on_history(rev)
         assert f"\\code{{{rev}}}" in para, rev
     assert "condition (viii)" in git("log", "-1", "--format=%s", commits["fix"])
     assert "\n+def rebound_indexes(" in git("show", commits["fix"], "--", "benchmark/ec_s4/v4/svector_ctor.py")
+    assert "entry 20261212T012511Z" in git("log", "-1", "--format=%s", commits["fix_ix"])
     row = next(l for l in (ROOT / "docs" / "FAULTS.md").read_text().splitlines()
                if l.startswith("| 2026-12-11 | A third fault of the Julia source reader"))
-    for said in [f"`{r}`" for r in commits.values()] + [entry_name, "toys only, no evaluated claim affected",
-                                                        "B1-B6, B9-B11, B13-B15 (12)"]:
+    for said in [f"`{r}`" for r in commits.values()] + [
+            entry_name, ix_entry, "toys only, no evaluated claim affected", "B1-B6, B9-B11, B13-B15 (12)",
+            "R1, R1i, R2-R6, R9-R11, R13-R17 (15)", "27 toys in all", "the 27 are UNKNOWN",
+            "was a denylist inside A2 and left the same hole open outside it",
+            "One of the 15, R16, is a false `REFUTED`"]:
         assert said in row, said
+    trust = " ".join((ROOT / "docs" / "TRUST.md").read_text().split())
+    for said in ("That first fix was a denylist inside A2 and left the same hole open outside it",
+                 "a false `REFUTED` on R16", "`16d5fda4`, code `3881ea14`", "All 27 toys are UNKNOWN on the fixed code"):
+        assert said in trust, said
+    assert "## Addendum 2026-12-12" in (ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "a2x" / "STEP2_A2X.md").read_text()
     workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
     assert "a rebound index name" in workshop and "(8)--(10)" not in workshop   # the item (8)--(11): fault 11's test
 
@@ -4909,7 +4955,9 @@ def test_fault_11_rests_on_its_records():
                  "would not dispatch to).",
                  "The design lesson: four times, all on 2026-12-11, a rule that listed the bad cases let unread code "
                  "through. So a reader may certify only the constructs on an explicit allowlist and must refuse "
-                 "everything else (refuse by default); a reader-wide allowlist for the index rule is being built."):
+                 "everything else (refuse by default). For the index rule the move from a denylist to an allowlist "
+                 "had to be made twice: the first denylist sat inside A2, and the second fix is an allowlist of read "
+                 "positions that runs across the whole reader."):
         assert said in para, said
     # the four faults' FAULTS.md rows are all dated 2026-12-11 (the lesson's date)
     assert [d for d, _, c in _paper_numbers().FAULT_ROWS if c == "told: Julia reader"] == ["2026-12-11"] * 4

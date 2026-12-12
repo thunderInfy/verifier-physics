@@ -747,8 +747,18 @@ Parsing and statement text:
   1.0 and read as index 1, where Julia throws ArgumentError or does not load the method. Found on scratch sources
   and then on the toys of amendment entry `benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md`,
   on no eval-set target (STEP 2: the new condition fires on no existing set; no evaluated claim affected); fixed by
-  refusing: A2 condition (viii) refuses a rebound index name (`cd787d45`, code `2d29c2fe`). A fault in the checking
-  itself: its third row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 10 of the paper.
+  refusing: A2 condition (viii) refuses a rebound index name (`cd787d45`, code `2d29c2fe`). That first fix was a
+  denylist inside A2 and left the same hole open outside it: with no SVector in the source A2 is inactive and
+  (viii) never runs. The toys of amendment entry `benchmark/prereg/20261212T012511Z-ec-s4-v4-index-allowlist.md`
+  (2026-12-12; RECORD 20261212T013322Z) found main wrong on 15 of 40 toys that rebind the index over a `[...]` vector
+  or an input: a false `VERIFIED` on 14 (R1, R1i, R2-R6, R9-R11, R13-R15, R17) and a false `REFUTED` on R16, in
+  both stacks; on the a4 stack the 14 are `VERIFIED-UNDER`, equally false. R16 is the first false `REFUTED` among
+  faults 8-11: a counterexample printed for a flux that computes no value in Julia. Fixed by refusing reader-wide:
+  rule IX (`benchmark/ec_s4/v4/index_allowlist.py`, `16d5fda4`, code `3881ea14`) admits a non-literal index only
+  if its name is a parameter declared Integer and every occurrence of the name is a read in a listed position; it
+  replaces the denylist as A2's (viii) and runs when A2 is inactive (STEP 2: no verdict change on any existing set, round
+  2 A/B/C unchanged; no evaluated claim affected). All 27 toys are UNKNOWN on the fixed code. A fault in the checking itself: its
+  third row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 10 of the paper.
 - 2026-12-11, the same reader's method resolution (the frozen reader's `resolve`, since `22424c2b`, carried into
   v4; A6 in `benchmark/ec_s4/v4/dispatch_unique.py` acted only on functions with two or more methods): a false
   `VERIFIED` on 3 toys (K1, its copy S1, and S2, checked in Julia 1.10.14): a function's only method was read
