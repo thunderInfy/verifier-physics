@@ -32,6 +32,9 @@ READERS = ("s6", "s4", "frozen")
 YES = ("VERIFIED", "VERIFIED-UNDER")
 CONTROLS = ("B41", "B42", "B43", "B44", "B45")
 NOT_SCORED = ("ROUNDING-ONLY", "UNDECIDED", "malformed")
+PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
+            "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
+            "bound would be its own amendment)")
 
 
 def false_verdict(verdict: str, label: str, label_tadmor: str | None = None) -> bool | None:
@@ -143,6 +146,8 @@ def main(out: Path) -> int:
          "VERIFIED-UNDER where Julia threw, failed to load or is not EC (VERIFIED-UNDER on the tadmor-only label); "
          "REFUTED where Julia is EC or threw. ROUNDING-ONLY, UNDECIDED and malformed are not scored. Regenerate: "
          "`uv run python benchmark/ec_s4/v4/run_toys_blind1.py` (after julia_blind1.py).", "",
+         f"VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T134848Z part 5): {PHYSICAL}.",
+         "",
          "| toy | target rule (Codex) | Codex predicted reader / Julia | s6 | s4 | frozen | Julia (P) | false s6 / s4 "
          "| W (context) |", "|---|---|---|---|---|---|---|---|---|"]
 
