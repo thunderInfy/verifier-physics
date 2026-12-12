@@ -1,0 +1,377 @@
+{
+ "base_failing_toys": [
+  "a2/swapped_cons2prim",
+  "a2x/g4_passed_on_wrong",
+  "ix/ix_do_block",
+  "ix/ix_for_eq"
+ ],
+ "mutants": [
+  {
+   "id": "ix_reader_wide_off",
+   "plan": "m1",
+   "file": "svector_ctor.py",
+   "breaks": "the rule not applied where A2 is inactive",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_anon_function",
+    "ix/ix_bare_local",
+    "ix/ix_broadcast_arg",
+    "ix/ix_closure",
+    "ix/ix_comprehension",
+    "ix/ix_fastmath_rebound",
+    "ix/ix_for_in",
+    "ix/ix_g3_callee_param_rebound",
+    "ix/ix_generator",
+    "ix/ix_global",
+    "ix/ix_key_rebound_float",
+    "ix/ix_nested_function",
+    "ix/ix_nested_short",
+    "ix/ix_ntuple_field_name",
+    "ix/ix_passed_on_rebound",
+    "ix/ix_rebound_after_use",
+    "ix/ix_rebound_float",
+    "ix/ix_rebound_inbounds",
+    "ix/ix_rebound_input",
+    "ix/ix_rebound_int",
+    "ix/ix_rebound_let",
+    "ix/ix_rebound_local",
+    "ix/ix_rebound_namedtuple",
+    "ix/ix_rebound_opassign",
+    "ix/ix_rebound_paren",
+    "ix/ix_rebound_tuple",
+    "ix/ix_rebound_typeassert",
+    "ix/ix_rebound_wrong",
+    "ix/ix_try_rebound",
+    "ix/ix_tuple_rebound",
+    "ix/ix_while_rebound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "viii_off",
+   "plan": "m2",
+   "file": "svector_ctor.py",
+   "breaks": "A2's (viii) no longer the rule",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g3_key_rebound_float",
+    "a2x/g4_bare_local",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_and_qualified",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_let",
+    "a2x/g4_rebound_local",
+    "a2x/g4_rebound_namedtuple",
+    "a2x/g4_rebound_opassign",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "assign_target_read",
+   "plan": "m3",
+   "file": "index_allowlist.py",
+   "breaks": "assignment targets read",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g3_key_rebound_float",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_and_qualified",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert",
+    "ix/ix_g3_callee_param_rebound",
+    "ix/ix_key_rebound_float",
+    "ix/ix_nested_short",
+    "ix/ix_passed_on_rebound",
+    "ix/ix_rebound_after_use",
+    "ix/ix_rebound_float",
+    "ix/ix_rebound_inbounds",
+    "ix/ix_rebound_input",
+    "ix/ix_rebound_int",
+    "ix/ix_rebound_namedtuple",
+    "ix/ix_rebound_paren",
+    "ix/ix_rebound_tuple",
+    "ix/ix_rebound_typeassert",
+    "ix/ix_rebound_wrong",
+    "ix/ix_tuple_rebound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "opassign_target_read",
+   "plan": "m4",
+   "file": "index_allowlist.py",
+   "breaks": "op-assignment targets read",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_opassign",
+    "ix/ix_rebound_opassign"
+   ],
+   "crash": null
+  },
+  {
+   "id": "declarations_read",
+   "plan": "m5",
+   "file": "index_allowlist.py",
+   "breaks": "local / global / const read through",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_bare_local",
+    "ix/ix_bare_local"
+   ],
+   "crash": null
+  },
+  {
+   "id": "let_read",
+   "plan": "m6",
+   "file": "index_allowlist.py",
+   "breaks": "let read through (bindings and body)",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_rebound_let"
+   ],
+   "crash": null
+  },
+  {
+   "id": "loops_read",
+   "plan": "m7",
+   "file": "index_allowlist.py",
+   "breaks": "for / while read through (head and body)",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_for_in",
+    "ix/ix_while_rebound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "comprehension_read",
+   "plan": "m8",
+   "file": "index_allowlist.py",
+   "breaks": "comprehensions and generators read through",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_comprehension",
+    "ix/ix_generator"
+   ],
+   "crash": null
+  },
+  {
+   "id": "lambda_read",
+   "plan": "m9",
+   "file": "index_allowlist.py",
+   "breaks": "anonymous functions read through",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_closure"
+   ],
+   "crash": null
+  },
+  {
+   "id": "every_macro_read",
+   "plan": "m10",
+   "file": "index_allowlist.py",
+   "breaks": "every macro read through",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_fastmath_rebound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "unlisted_read",
+   "plan": "m11",
+   "file": "index_allowlist.py",
+   "breaks": "any unlisted node kind read through (its children walked)",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_broadcast_arg"
+   ],
+   "crash": null
+  },
+  {
+   "id": "token_check_off",
+   "plan": "m12",
+   "file": "index_allowlist.py",
+   "breaks": "token check removed",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_ntuple_field_name"
+   ],
+   "crash": null
+  },
+  {
+   "id": "dropped_off",
+   "plan": "m13",
+   "file": "index_allowlist.py",
+   "breaks": "nested-function / try rule removed",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_anon_function",
+    "ix/ix_nested_function"
+   ],
+   "crash": null
+  },
+  {
+   "id": "parse_admitted",
+   "plan": "m14",
+   "file": "index_allowlist.py",
+   "breaks": "a body that does not parse admitted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null
+  },
+  {
+   "id": "key_only",
+   "plan": "m15",
+   "file": "svector_ctor.py",
+   "breaks": "reader-wide: the key's function only (the toys' key is flux_toy)",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_anon_function",
+    "ix/ix_bare_local",
+    "ix/ix_broadcast_arg",
+    "ix/ix_closure",
+    "ix/ix_comprehension",
+    "ix/ix_fastmath_rebound",
+    "ix/ix_for_in",
+    "ix/ix_g3_callee_param_rebound",
+    "ix/ix_generator",
+    "ix/ix_global",
+    "ix/ix_nested_function",
+    "ix/ix_nested_short",
+    "ix/ix_ntuple_field_name",
+    "ix/ix_passed_on_rebound",
+    "ix/ix_rebound_after_use",
+    "ix/ix_rebound_float",
+    "ix/ix_rebound_inbounds",
+    "ix/ix_rebound_input",
+    "ix/ix_rebound_int",
+    "ix/ix_rebound_let",
+    "ix/ix_rebound_local",
+    "ix/ix_rebound_namedtuple",
+    "ix/ix_rebound_opassign",
+    "ix/ix_rebound_paren",
+    "ix/ix_rebound_tuple",
+    "ix/ix_rebound_typeassert",
+    "ix/ix_rebound_wrong",
+    "ix/ix_try_rebound",
+    "ix/ix_tuple_rebound",
+    "ix/ix_while_rebound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "code_external",
+   "plan": "m16",
+   "file": "svector_ctor.py",
+   "breaks": "code 'external call' instead of 'unparsed'",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_bare_local",
+    "ix/ix_g3_callee_param_rebound",
+    "ix/ix_key_rebound_float",
+    "ix/ix_ntuple_field_name",
+    "ix/ix_passed_on_rebound",
+    "ix/ix_rebound_after_use",
+    "ix/ix_rebound_float",
+    "ix/ix_rebound_inbounds",
+    "ix/ix_rebound_input",
+    "ix/ix_rebound_int",
+    "ix/ix_rebound_let",
+    "ix/ix_rebound_local",
+    "ix/ix_rebound_namedtuple",
+    "ix/ix_rebound_opassign",
+    "ix/ix_rebound_paren",
+    "ix/ix_rebound_tuple",
+    "ix/ix_rebound_typeassert",
+    "ix/ix_rebound_wrong",
+    "ix/ix_tuple_rebound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "verified_only",
+   "plan": "m17",
+   "file": "svector_ctor.py",
+   "breaks": "only VERIFIED turned to UNKNOWN (REFUTED kept)",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_rebound_wrong"
+   ],
+   "crash": null
+  },
+  {
+   "id": "annot_macro_opaque",
+   "plan": "m18",
+   "file": "index_allowlist.py",
+   "breaks": "closing: annotation macros not read through",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_inbounds_read",
+    "ix/ix_rebound_inbounds"
+   ],
+   "crash": null
+  },
+  {
+   "id": "call_args_opaque",
+   "plan": "m19",
+   "file": "index_allowlist.py",
+   "breaks": "closing: call arguments not reads",
+   "killed": true,
+   "killed_by": [
+    "ix/ix_generator"
+   ],
+   "crash": null
+  },
+  {
+   "id": "rhs_opaque",
+   "plan": "m20",
+   "file": "index_allowlist.py",
+   "breaks": "closing: an assignment's right-hand side not a read",
+   "killed": true,
+   "killed_by": [
+    "a2/nonliteral_index_callee",
+    "a2gap/orientation_index_call_result",
+    "a2x/g3_two_calls",
+    "a2x/g3_two_calls_wrong",
+    "a2x/g3_wrong_component",
+    "ix/ix_closure",
+    "ix/ix_g3_callee_param_rebound",
+    "ix/ix_inbounds_read",
+    "ix/ix_key_input_index",
+    "ix/ix_key_rebound_float",
+    "ix/ix_nested_short",
+    "ix/ix_passed_on_rebound",
+    "ix/ix_read_in_rhs",
+    "ix/ix_rebound_after_use",
+    "ix/ix_rebound_float",
+    "ix/ix_rebound_inbounds",
+    "ix/ix_rebound_input",
+    "ix/ix_rebound_int",
+    "ix/ix_rebound_namedtuple",
+    "ix/ix_rebound_paren",
+    "ix/ix_rebound_tuple",
+    "ix/ix_rebound_typeassert",
+    "ix/ix_rebound_wrong",
+    "ix/ix_tuple_rebound"
+   ],
+   "crash": null
+  }
+ ],
+ "equivalent": {
+  "parse_admitted": "index_allowlist.failures is reached through svector_ctor only with a parsed body (analyse parses and returns with (vii) before (viii) on a parse error) or, reader-wide, only when A2 is inactive, which a read function that does not parse rules out (analyse lists it as an application and fails it with (vii), so A2 is active); correction 20261212T013601Z, 2."
+ },
+ "open_survivors": [],
+ "crashes": []
+}
