@@ -1242,3 +1242,27 @@ def test_a_proof_text_cannot_change_a_later_statement(monkeypatch, tmp_path):
     monkeypatch.setattr(lean_backend, "_DENY", before)
     got = {name: batch(p1, s2, p2)["t2"].ok for name, (p1, s2, p2, _) in BATCH_ATTACKS.items()}
     assert got == {name: accepted for name, (*_, accepted) in BATCH_ATTACKS.items()}, got
+
+
+# ---------------------------------------------------------------- the cover of the sign cells (tools/sign_cover.py)
+
+def _sign_cover():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sign_cover", ROOT / "tools" / "sign_cover.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@needs_lean
+def test_whole_domain_monotonicity_accepted_and_a_dropped_cell_rejected():
+    """The whole-domain theorem of broken-burgers-nonconservative (two cells, |u0| split) is accepted with the generic
+    split-tree lemmas in front; with cell 1 left out of the statement (the tree keeps its leaf) it is rejected."""
+    from physverify import schemes
+    S = _sign_cover()
+    spec, r = S._checked(schemes.load(ROOT / "schemes" / "broken-burgers-nonconservative.json"))
+    good = S.whole_obligation(spec, r, "live_whole")
+    bad = S.whole_obligation(spec, r, "live_dropped", drop=1)
+    out = lean_backend.check_batch([good, bad], preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS, timeout=1200)
+    assert out["live_whole"].ok, out["live_whole"].log[-3000:]
+    assert not out["live_dropped"].ok
