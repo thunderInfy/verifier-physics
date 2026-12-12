@@ -1,0 +1,20 @@
+{
+ "name": "GKS11 (2.14): the one-member class of this Shu-Osher form keeps what forward Euler keeps under dt <= dt_FE/2",
+ "named_claims": [
+  "ssp_class_preserves"
+ ],
+ "claims": {
+  "ssp_class": {
+   "stages": 2,
+   "c": "1/2",
+   "conditions": [
+    "alpha_10 = 1",
+    "beta_10 = 1",
+    "alpha_20 = 3/4",
+    "alpha_21 = 1/4",
+    "beta_20 = 1/4",
+    "beta_21 = 1/2"
+   ]
+  }
+ }
+}

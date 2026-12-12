@@ -1,0 +1,17 @@
+{
+ "name": "GKS09 Theorem 1.1 as its hypotheses read (instance s = 3, c = 1): alpha, beta >= 0, c beta <= alpha, no row-sum condition",
+ "named_claims": [
+  "ssp_class_preserves"
+ ],
+ "claims": {
+  "ssp_class": {
+   "stages": 3,
+   "c": "1",
+   "families": [
+    "alpha_nonneg",
+    "beta_nonneg",
+    "ratio_c"
+   ]
+  }
+ }
+}

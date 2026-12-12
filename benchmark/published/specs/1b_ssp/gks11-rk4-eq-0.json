@@ -1,0 +1,48 @@
+{
+ "name": "GKS11 p. 22 (and Example 3.7): the classical fourth order method has SSP coefficient 0",
+ "named_claims": [
+  "ssp_coefficient"
+ ],
+ "claims": {
+  "ssp_coefficient": {
+   "method": {
+    "butcher": {
+     "A": [
+      [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1/2",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       "0"
+      ]
+     ],
+     "b": [
+      "1/6",
+      "1/3",
+      "1/3",
+      "1/6"
+     ]
+    }
+   },
+   "relation": "=",
+   "value": "0"
+  }
+ }
+}

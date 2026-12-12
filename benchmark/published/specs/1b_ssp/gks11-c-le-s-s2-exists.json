@@ -1,0 +1,18 @@
+{
+ "name": "GKS11 p. 73, C <= s (instance s = 2, c = 21/10, first order b_1 + b_2 = 1): some 2-stage first order method keeps it under dt <= 2.1 dt_FE (the source says none)",
+ "named_claims": [
+  "ssp_class_preserves_exists"
+ ],
+ "claims": {
+  "ssp_class_preserves_exists": {
+   "stages": 2,
+   "c": "21/10",
+   "conditions": [
+    "alpha_10 = 1",
+    "alpha_20 = 1",
+    "alpha_21 = 0",
+    "beta_20 + beta_21 = 1"
+   ]
+  }
+ }
+}

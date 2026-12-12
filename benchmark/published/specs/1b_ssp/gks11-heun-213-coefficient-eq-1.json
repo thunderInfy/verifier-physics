@@ -1,0 +1,34 @@
+{
+ "name": "GKS11 Example 2.2 'the optimal value of C(alpha, beta) for this method': C of (2.13) = 1",
+ "named_claims": [
+  "ssp_coefficient"
+ ],
+ "claims": {
+  "ssp_coefficient": {
+   "method": {
+    "shu_osher": {
+     "alpha": [
+      [
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "beta": [
+      [
+       "1"
+      ],
+      [
+       "1/2",
+       "1/2"
+      ]
+     ]
+    }
+   },
+   "relation": "=",
+   "value": "1"
+  }
+ }
+}

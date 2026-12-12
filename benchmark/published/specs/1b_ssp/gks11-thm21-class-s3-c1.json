@@ -1,0 +1,18 @@
+{
+ "name": "GKS11 Theorem 2.1 (instance s = 3, c = 1): alpha, beta >= 0, rows of alpha sum to 1, c beta <= alpha",
+ "named_claims": [
+  "ssp_class_preserves"
+ ],
+ "claims": {
+  "ssp_class": {
+   "stages": 3,
+   "c": "1",
+   "families": [
+    "alpha_nonneg",
+    "beta_nonneg",
+    "alpha_row_sums_1",
+    "ratio_c"
+   ]
+  }
+ }
+}

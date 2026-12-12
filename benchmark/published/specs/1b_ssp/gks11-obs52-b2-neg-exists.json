@@ -1,0 +1,18 @@
+{
+ "name": "GKS11 Observation 5.2, b >= 0 (instance s = 2, b_2 = -1, c = 1/10): some method with b_2 = -1 keeps it (the observation says none)",
+ "named_claims": [
+  "ssp_class_preserves_exists"
+ ],
+ "claims": {
+  "ssp_class_preserves_exists": {
+   "stages": 2,
+   "c": "1/10",
+   "conditions": [
+    "alpha_10 = 1",
+    "alpha_20 = 1",
+    "alpha_21 = 0",
+    "beta_21 = -1"
+   ]
+  }
+ }
+}

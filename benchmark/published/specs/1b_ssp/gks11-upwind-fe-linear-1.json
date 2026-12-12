@@ -1,0 +1,21 @@
+{
+ "name": "GKS11 Example 2.1, (2.5): forward Euler with the backward difference, u_t + u_x = 0: von Neumann stable for dt/dx <= 1",
+ "pde": {
+  "flux": "a*u"
+ },
+ "params": {
+  "a": "1"
+ },
+ "scheme": {
+  "numerical_flux": "a*uL"
+ },
+ "named_claims": [
+  "von_neumann_stable_under_cfl"
+ ],
+ "claims": {
+  "von_neumann_cfl": [
+   "0",
+   "1"
+  ]
+ }
+}

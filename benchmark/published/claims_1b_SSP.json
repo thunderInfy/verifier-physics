@@ -1,0 +1,1222 @@
+{
+ "frozen_utc": "2026-12-12T19:08:11Z",
+ "base_commit": "2e2c6cc20073d82f683b207c950349f1f06d0416",
+ "stage": "1b",
+ "share": "SSP",
+ "note": "same schema as claims.json (stage 1) plus 'stage', 'run' and 'duplicates' per claim; predicted = the checker's verdict for the spec's named claim (the kind as stated, never its negation); polarity 'negated' means the source asserts that the kind fails, so the source agrees with REFUTED; predicted_agreement is null where the prediction is UNKNOWN or MALFORMED; specs under specs/1b_ssp/ are new, the four specs/gs98-*.json are stage-1 specs reused unchanged",
+ "sources": [
+  {
+   "id": "GKS11",
+   "cite": "S. Gottlieb, D. Ketcheson, C.-W. Shu, Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations, World Scientific, 2011.",
+   "copy": "the team's local PDF (Gottlieb-Ketcheson-Shu-2011-SSP_book.pdf, not committed), read as page images; printed page = PDF page - 13; sha256 not recorded: the session that wrote this addendum could open the file only through a page-image reader (no shell access to the folder), so it could not hash it.",
+   "sections": "Chapters 2, 3, 5, 6 (printed pp. 9-42 and 63-90, PDF pp. 22-55 and 76-103), every sentence."
+  },
+  {
+   "id": "GKS09",
+   "cite": "S. Gottlieb, D. I. Ketcheson, C.-W. Shu, High order strong stability preserving time discretizations, J. Sci. Comput. 38 (2009) 251-289; read in the preprint dated April 17, 2008 (page numbers of the preprint).",
+   "copy": "the team's local PDF (sspreview.pdf, 47 pages, not committed), read as page images; printed page = PDF page; sha256 not recorded: the session that wrote this addendum could open the file only through a page-image reader (no shell access to the folder), so it could not hash it.",
+   "sections": "Sections 1.3, 2 (introduction), 2.1, 3 (introduction), 3.1 with Tables 3.3 and 3.4, 3.1.1 (pp. 11-14, 18-19, 22-27), every sentence."
+  },
+  {
+   "id": "GST01",
+   "cite": "S. Gottlieb, C.-W. Shu, E. Tadmor, Strong stability-preserving high-order time discretization methods, SIAM Review 43 (2001) 89-112.",
+   "copy": "the team's local PDF (Gottlieb-Shu-Tadmor.SIREV-01.pdf, not committed), read as page images; journal page = PDF page + 88; sha256 not recorded: the session that wrote this addendum could open the file only through a page-image reader (no shell access to the folder), so it could not hash it.",
+   "sections": "Sections 2 and 4 (journal pp. 90-93, 100-103), every sentence."
+  },
+  {
+   "id": "KGM11",
+   "cite": "D. I. Ketcheson, S. Gottlieb, C. B. Macdonald, Strong stability preserving two-step Runge-Kutta methods, arXiv:1106.3626v1 (2011).",
+   "copy": "the team's local PDF (1106.3626v1.pdf, not committed), read as page images; printed page = PDF page; sha256 not recorded: the session that wrote this addendum could open the file only through a page-image reader (no shell access to the folder), so it could not hash it.",
+   "sections": "Section 1 (pp. 1-4), every sentence."
+  },
+  {
+   "id": "HNW87",
+   "cite": "E. Hairer, S. P. Norsett, G. Wanner, Solving Ordinary Differential Equations I: Nonstiff Problems, Springer, 1st ed. 1987.",
+   "copy": "the team's local OCR scan (not committed); table of contents read as page images (printed pp. vii-xiii = PDF pp. 11-17; printed page = PDF page - 18); sha256 not recorded: the session that wrote this addendum could open the file only through a page-image reader (no shell access to the folder), so it could not hash it.",
+   "sections": "none chosen: no section on SSP coefficients, the Shu-Osher form or absolute monotonicity (table of contents); order conditions and orders of Runge-Kutta methods are out of scope by rule (a)."
+  },
+  {
+   "id": "AM225",
+   "cite": "C. H. Rycroft, AM225: General structure of Runge-Kutta order conditions, course notes (Harvard), 6 pp.",
+   "copy": "the team's local PDF (am225_order_cond.pdf, not committed), all 6 pages read as images; sha256 not recorded: the session that wrote this addendum could open the file only through a page-image reader (no shell access to the folder), so it could not hash it.",
+   "sections": "none chosen: every page is about order conditions (out of scope by rule (a))."
+  }
+ ],
+ "claims": [
+  {
+   "id": "GKS-01",
+   "source": "GKS11",
+   "page": "10 (PDF 23)",
+   "where": "Example 2.1, after (2.5)",
+   "quote": "A standard von Neumann L^2 stability analysis of this method shows that it is stable for Dt/Dx <= 1.",
+   "assumptions": "u_t + u_x = 0 (2.3), periodic; (2.4) u_x ~ (u_j - u_j-1)/Dx; (2.5) u_j^{n+1} = u_j^n - (Dt/Dx)(u_j^n - u_j-1^n)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-01.R1",
+     "role": "alternative",
+     "kind": "von_neumann_stable_under_cfl",
+     "spec": "specs/1b_ssp/gks11-upwind-fe-linear-1.json",
+     "params": {},
+     "choices": [
+      "flux a*uL with a = 1 (upwind for a > 0) gives (2.5) exactly",
+      "range [0, 1]: the sufficient condition as stated"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "g = 1 - nu(1 - e^{-i theta}), |g|^2 = 1 - 2 nu (1 - nu)(1 - cos theta) <= 1 for 0 <= nu <= 1"
+    },
+    {
+     "id": "GKS-01.R2",
+     "role": "alternative",
+     "kind": "von_neumann_stable_under_cfl",
+     "spec": "specs/1b_ssp/gks11-upwind-fe-linear-11_10.json",
+     "params": {},
+     "choices": [
+      "the sharp reading ('stable for Dt/Dx <= 1' as THE condition, so unstable beyond 1), written as 'not stable on [0, 11/10]' (11/10 our choice of a point beyond 1); polarity negated"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "REFUTED",
+     "predicted_agreement": true,
+     "why": "for nu in (1, 11/10], theta = pi: |g| = |1 - 2 nu| > 1"
+    }
+   ],
+   "intended": "R1 (the sentence states a sufficient condition); R2 is the sharp reading the phrase is often given",
+   "agree_if": "R1 VERIFIED; R2 REFUTED",
+   "not_covered": "",
+   "duplicates": [],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-02",
+   "source": "GKS11",
+   "page": "12-13 (PDF 25-26)",
+   "where": "Theorem 2.1, (2.10), (2.11)",
+   "quote": "If the forward Euler method applied to (2.2) is strongly stable under the time step restriction Dt <= Dt_FE, i.e. (2.6) holds, and if alpha_ij, beta_ij >= 0, then the solution obtained by the Runge-Kutta method (2.10) satisfies the strong stability bound ||u^{n+1}|| <= ||u^n|| under the time step restriction Dt <= C(alpha,beta) Dt_FE, (2.11) where C(alpha,beta) = min_{i,j} alpha_ij/beta_ij, and the ratio is understood as infinite if beta_ij = 0.",
+   "assumptions": "(2.10) Shu-Osher form with 'consistency requires that sum_j alpha_ij = 1' (p. 12); ||.|| any convex functional (2.6)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-02.R1",
+     "role": "instance",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/1b_ssp/gks11-thm21-class-s3-c1.json",
+     "params": {},
+     "choices": [
+      "instance s = 3, c = 1 (the theorem is for every s and every alpha, beta; c beta <= alpha for all i, k is 'dt <= C(alpha, beta) dt_FE' at c)",
+      "the kind's conclusion is every stage, the theorem's the new step; the proof shows every stage"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "the targets are the class conditions themselves; Farkas certificates are immediate"
+    },
+    {
+     "id": "GKS-02.R2",
+     "role": "alternative",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/1b_ssp/gks09-thm11-class-s3-c1-no-rowsum.json",
+     "params": {},
+     "choices": [
+      "GKS09 Theorem 1.1 lists alpha, beta >= 0 as its hypotheses and states consistency in the sentence before (p. 12), not in the theorem: this reading drops it",
+      "instance s = 3, c = 1"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": false,
+     "why": "without sum_k alpha_ik = 1 the class contains forms whose rows do not sum to 1: F = 0 keeps S = {1} and the first such stage leaves it"
+    }
+   ],
+   "intended": "R1 (every copy states consistency next to the form); R2 is the literal hypothesis list of GKS09 and is not what the review means",
+   "agree_if": "R1 VERIFIED (R2 VERIFIED would be needed for the literal hypothesis list; we predict REFUTED)",
+   "not_covered": "the multistep parts of the GKS09 and KGM11 copies",
+   "duplicates": [
+    "GKS11 Theorem 3.1, p. 28 (PDF 41), explicit part",
+    "GKS09 Theorem 1.1, p. 12",
+    "GST01 Lemma 2.1, p. 92 (PDF 4)",
+    "KGM11 p. 3, after (1.7)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-03",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "where": "Example 2.2, (2.14)",
+   "quote": "For instance, u^{n+1} = 3/4 u^(0) + 1/4 Dt F(u^(0)) + 1/4 u^(1) + 1/2 Dt F(u^(1)) (2.14) yields C(alpha,beta) = 1/2.",
+   "assumptions": "the method of (2.13) (u^(1) = u^(0) + Dt F(u^(0))); C(alpha, beta) of Theorem 2.1",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-03.R1",
+     "role": "alternative",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/1b_ssp/gks11-heun-214-class-c1_2.json",
+     "params": {},
+     "choices": [
+      "the value of one form read as: the one-member class of that form keeps what forward Euler keeps under dt <= 1/2 dt_FE (stage 1's reading of 'c = 1 in (1.9)')"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "min alpha/beta of (2.14) is min(1/1, (3/4)/(1/4), (1/4)/(1/2)) = 1/2, the Shu-Osher lemma applies"
+    },
+    {
+     "id": "GKS-03.R2",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-heun-214-coefficient-ge-1_2.json",
+     "params": {},
+     "choices": [
+      "method-level reading: a form with ratio 1/2 shows C >= 1/2",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C of the method is 1 >= 1/2"
+    }
+   ],
+   "intended": "R1",
+   "agree_if": "both VERIFIED",
+   "not_covered": "",
+   "duplicates": [
+    "GKS11 Example 3.1, (3.2), p. 25 (PDF 38)",
+    "GKS11 Example 3.6, canonical form at r = 1/2, pp. 37-38 (PDF 50-51)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-04",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "where": "Example 2.2, (2.15)",
+   "quote": "This is still not optimal; rewriting (2.13c) as u^{n+1} = 1/2 u^(0) + 1/2 u^(1) + 1/2 Dt F(u^(1)) (2.15) yields C(alpha,beta) = 1.",
+   "assumptions": "as GKS-03; (2.15) with u^(1) = u^(0) + Dt F(u^(0)) is SSPRK(2,2), the stage-1 method (2.4) of Gottlieb-Shu 1998",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-04.c1",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-heun-213-coefficient-gt-1_2.json",
+     "params": {},
+     "choices": [
+      "'still not optimal' = C of the method exceeds the 1/2 of (2.14)",
+      "method entered in its printed form (2.13)",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C = 1 > 1/2"
+    },
+    {
+     "id": "GKS-04.c2",
+     "role": "conjunct",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/gs98-rk32-class.json",
+     "params": {},
+     "choices": [
+      "'(2.15) yields 1' read as the one-member class of (2.15), c = 1: the stage-1 spec gs98-rk32-class.json is this class (same coefficients)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "min alpha/beta of (2.15) = 1"
+    }
+   ],
+   "intended": "both conjuncts",
+   "agree_if": "both VERIFIED",
+   "not_covered": "",
+   "duplicates": [
+    "GKS11 Example 3.1, (3.3), p. 25 (PDF 38)",
+    "GKS11 Example 3.6, canonical form at r = 1, p. 38 (PDF 51)",
+    "GKS11 Example 3.1, 'to obtain a positive value of C(alpha,beta)', p. 25",
+    "GKS11 (3.4), pp. 25-26: forms with C(alpha, beta) = 2 alpha^ (none above 1)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-05",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "where": "Example 2.2, last sentence",
+   "quote": "In fact, this is the optimal value of C(alpha,beta) for this method.",
+   "assumptions": "'optimal' over the Shu-Osher forms of the one method (2.13), which is the definition of the method's SSP coefficient (p. 33), not optimality over a class",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-05.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-heun-213-coefficient-eq-1.json",
+     "params": {},
+     "choices": [
+      "method entered in its printed form (2.13) (C does not depend on the form)",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "radius of absolute monotonicity of A = [[0,0],[1,0]], b = (1/2,1/2) is 1"
+    }
+   ],
+   "intended": "R1",
+   "agree_if": "VERIFIED",
+   "not_covered": "",
+   "duplicates": [
+    "GKS11 Example 3.1, 'the largest possible value of C(alpha,beta) for this method', p. 25 (PDF 38)",
+    "GKS11 Example 3.6, 'if we take r > 1, we find that alpha_31 < 0', p. 38 (PDF 51)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-06",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "where": "after Theorem 2.3",
+   "quote": "Although both the SSPRK(2,2) and SSPRK(3,3) methods have SSP coefficient C = 1, which permits a time step of the same size as forward Euler would permit, it is clear that the computational cost is double and triple (respectively) that of the forward Euler.",
+   "assumptions": "SSPRK(2,2) (2.16) and SSPRK(3,3) (Theorem 2.3), the same coefficients as Gottlieb-Shu 1998 (2.4) and (3.3) (stage-1 GS-05, GS-06)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-06.ssprk22",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/gs98-rk32-coefficient.json",
+     "params": {},
+     "choices": [
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C(SSPRK(2,2)) = 1 (stage-1 spec, same method)"
+    },
+    {
+     "id": "GKS-06.ssprk33",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/gs98-rk33-coefficient.json",
+     "params": {},
+     "choices": [
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C(SSPRK(3,3)) = 1 (stage-1 spec, same method)"
+    },
+    {
+     "id": "GKS-06.gst-22",
+     "role": "alternative",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/gs98-rk32-class.json",
+     "params": {},
+     "choices": [
+      "GST01 Proposition 4.1 says 'CFL coefficient c = 1 in (2.10)', the ratio of the printed form: the one-member class, c = 1 (stage-1 spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "min alpha/beta of the printed form = 1"
+    },
+    {
+     "id": "GKS-06.gst-33",
+     "role": "alternative",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/gs98-rk33-class.json",
+     "params": {},
+     "choices": [
+      "as GKS-06.gst-22, for (4.2)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "min alpha/beta of the printed form = 1"
+    }
+   ],
+   "intended": "the two conjuncts; the GST01 copy also the two class readings",
+   "agree_if": "all VERIFIED",
+   "not_covered": "the cost clause; 'optimal' in the GST01 copy (a class defined by order)",
+   "duplicates": [
+    "GKS11 p. 19 'the effective SSP coefficient is C_eff = 1/2 and C_eff = 1/3'",
+    "GKS11 p. 85 'The three-stage third order method has C = 1 and C_eff = 1/3'",
+    "GKS11 Table 6.1 rows SSPRK(2,2) 0.500, SSPRK(3,3) 0.333, p. 84",
+    "GKS09 p. 22 (two sentences), Table 3.3 (m = 2, 3), Table 3.4, p. 27",
+    "GST01 Proposition 4.1, (4.1) and (4.2), p. 100 (PDF 12)",
+    "stage 1: Gottlieb-Shu 1998 Propositions 3.1, 3.2 (claims GS-05, GS-06)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-07",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "where": "(2.20)",
+   "quote": "For instance, the optimal five-stage, third order method SSPRK(5,3) [(2.20)] has C_eff ~ 0.53, larger than that of SSPRK(3,3).",
+   "assumptions": "C_eff = C/m, m the number of function evaluations (p. 19); (2.20) printed with 14-digit decimals",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-07.T2.lo",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk53-t2-ge-2_625.json",
+     "params": {},
+     "choices": [
+      "transcription T2: last term on F(u^(4)) (with it the printed decimals satisfy the third order conditions to 3e-10; as printed they are first order only)",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "the optimal SSPRK(5,3) has C ~ 2.65; the 14-digit decimals move it by far less than 0.025"
+    },
+    {
+     "id": "GKS-07.T2.hi",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk53-t2-lt-2_675.json",
+     "params": {},
+     "choices": [
+      "transcription T2",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "as T2.lo"
+    },
+    {
+     "id": "GKS-07.T2.cmp",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk53-t2-gt-5_3.json",
+     "params": {},
+     "choices": [
+      "transcription T2",
+      "C(SSPRK(3,3)) = 1 as the same page states, so C_eff comparisons with SSPRK(3,3) become comparisons with a number"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "2.65 > 5/3"
+    },
+    {
+     "id": "GKS-07.T1.lo",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk53-t1-ge-2_625.json",
+     "params": {},
+     "choices": [
+      "transcription T1: as printed in both GKS11 and GKS09 (last term on F(u^(1)), so beta_51 = 0.00001567934613 + 0.29786487010104)",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": false,
+     "why": "as printed the weight 0.2979 sits on F(u^(1)) with alpha_51 = 0.2013 and u^(4) enters without an F term: not the optimised method, and we see no reason its C stays above 2.625 (low confidence)"
+    },
+    {
+     "id": "GKS-07.T1.hi",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk53-t1-lt-2_675.json",
+     "params": {},
+     "choices": [
+      "transcription T1",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "as T1.lo: we expect C below 2.675"
+    },
+    {
+     "id": "GKS-07.T1.cmp",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk53-t1-gt-5_3.json",
+     "params": {},
+     "choices": [
+      "transcription T1",
+      "C(SSPRK(3,3)) = 1 as the same page states, so C_eff comparisons with SSPRK(3,3) become comparisons with a number"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": false,
+     "why": "the printed form's own ratio is 0.676 (alpha_51/beta_51); we expect C well below 5/3 (low confidence)"
+    }
+   ],
+   "intended": "the T2 conjuncts (the printed last superscript is almost surely a misprint: we checked the page images of GKS11 p. 19 and GKS09 p. 23, both print (1)); the T1 conjuncts are the formula as printed",
+   "agree_if": "all conjuncts of a transcription VERIFIED",
+   "not_covered": "'optimal', 'third order'",
+   "duplicates": [
+    "GKS09 p. 23, (3.3) (the same misprint)",
+    "GKS09 Table 3.3, m = 5, p = 3: 0.53"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-08",
+   "source": "GKS11",
+   "page": "22 (PDF 35)",
+   "where": "proof of Theorem 2.4, Special Case I",
+   "quote": "But beta21 = 1/2, so in the case where all beta_ij's are non-negative, the SSP coefficient (2.11) is equal to zero.",
+   "assumptions": "the classical fourth order method (Special Case I with w3 = 1/3; its tableau printed in Example 3.7, p. 41)",
+   "polarity": "asserted (C = 0, written as the positive claim, as stage-1 GS-03)",
+   "readings": [
+    {
+     "id": "GKS-08.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-rk4-eq-0.json",
+     "params": {},
+     "choices": [
+      "Butcher tableau of Example 3.7",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity",
+      "'not SSP' written as C = 0, so agreement is VERIFIED"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "b and A have zeros where K needs positive entries: the radius of absolute monotonicity of RK4 is 0"
+    }
+   ],
+   "intended": "R1",
+   "agree_if": "VERIFIED",
+   "not_covered": "",
+   "duplicates": [
+    "GKS11 Example 3.7, 'C(beta_0) = 0', p. 41 (PDF 54)",
+    "GKS11 Example 3.7, the monotonicity counterexample at Dt = Dt_FE, p. 42 (PDF 55) (C < 1)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-09",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "where": "SSPRK(5,4), after the display",
+   "quote": "This method has SSP coefficient C = 1.508, and effective SSP coefficient C_eff = 0.302, which means that this method is higher order and only slightly less efficient than the popular SSPRK(3,3).",
+   "assumptions": "SSPRK(5,4) printed with 15-digit decimals (the '+' before 0.544974750228521 missing in print, read as +); C_eff = C/5",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-09.printed",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk54-printed-ge-1_5075.json",
+     "params": {},
+     "choices": [
+      "the 15-digit decimals exactly as printed",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec) (lower end only: the form is the point of this reading)"
+     ],
+     "predicted": "MALFORMED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": null,
+     "why": "the last row of alpha as printed sums to 1 + 1e-15; the checker's Shu-Osher reader requires row sums of exactly 1"
+    },
+    {
+     "id": "GKS-09.lo",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk54-ge-1_5075.json",
+     "params": {},
+     "choices": [
+      "method: SSPRK(5,4) as printed, except that the last alpha of the last row is lowered by 1e-15 (0.386708617503269 -> ...268) so that the row sums to 1 (as printed it sums to 1 + 1e-15, which the checker's Shu-Osher reader rejects); the same adjustment physverify makes for its named method ssprk54",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C(SSPRK(5,4)) = 1.5082 in the literature"
+    },
+    {
+     "id": "GKS-09.hi",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk54-lt-1_5085.json",
+     "params": {},
+     "choices": [
+      "method: SSPRK(5,4) as printed, except that the last alpha of the last row is lowered by 1e-15 (0.386708617503269 -> ...268) so that the row sums to 1 (as printed it sums to 1 + 1e-15, which the checker's Shu-Osher reader rejects); the same adjustment physverify makes for its named method ssprk54",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "1.5082 < 1.5085"
+    },
+    {
+     "id": "GKS-09.cmp",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk54-lt-5_3.json",
+     "params": {},
+     "choices": [
+      "method: SSPRK(5,4) as printed, except that the last alpha of the last row is lowered by 1e-15 (0.386708617503269 -> ...268) so that the row sums to 1 (as printed it sums to 1 + 1e-15, which the checker's Shu-Osher reader rejects); the same adjustment physverify makes for its named method ssprk54",
+      "C(SSPRK(3,3)) = 1 as the same page states, so C_eff comparisons with SSPRK(3,3) become comparisons with a number",
+      "'slightly' not covered"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "1.508/5 = 0.302 < 1/3"
+    }
+   ],
+   "intended": "the three conjuncts (lo, hi, cmp); C_eff = 0.302 rounded gives 1.5075 <= C < 1.5125, implied by lo and hi",
+   "agree_if": "lo, hi, cmp VERIFIED",
+   "not_covered": "'higher order'; 'numerically found to be optimal' (next sentence, OUT)",
+   "duplicates": [
+    "GKS09 p. 23",
+    "GKS09 Table 3.3, m = 5, p = 4: 0.30"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-10",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "where": "after SSPRK(5,4)",
+   "quote": "If we are willing to add more stages, we can obtain a method (developed in [55]) with twice as large a value of C_eff.",
+   "assumptions": "'a method' is SSPRK(10,4), printed on p. 24; compared with SSPRK(5,4), C_eff = 0.302 (p. 23)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-10.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk104-ge-6_032.json",
+     "params": {},
+     "choices": [
+      "literal 'at least twice': C/10 >= 2 x 0.302 with C(SSPRK(5,4)) = 1.508 as the book states (p. 23); the kind compares C with a number or with another method's C, never a multiple of it"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": false,
+     "why": "C(SSPRK(10,4)) = 6 < 6.032: C_eff 0.6 is 1.99 times 0.302"
+    },
+    {
+     "id": "GKS-10.R2",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk104-gt-3_016.json",
+     "params": {},
+     "choices": [
+      "weak reading 'a larger C_eff': C/10 > 1.508/5",
+      "C(SSPRK(5,4)) = 1.508 as the book states (p. 23); the kind compares C with a number or with another method's C, never a multiple of it"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "6 > 3.016"
+    }
+   ],
+   "intended": "neither exactly: 'twice' is approximate in the book's own numbers (3/5 against 0.302) and no tolerance is stated; R1 is the literal bound, R2 the part that holds whatever the tolerance",
+   "agree_if": "R1 VERIFIED for the literal sentence; R2 VERIFIED for its weak part",
+   "not_covered": "the approximate 'twice' (no tolerance stated)",
+   "duplicates": [],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-11",
+   "source": "GKS11",
+   "page": "24 (PDF 37)",
+   "where": "SSPRK(10,4), after the display",
+   "quote": "This method has SSP coefficient C = 6, and effective SSP coefficient C_eff = 3/5.",
+   "assumptions": "SSPRK(10,4) with rational coefficients as printed",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-11.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk104-eq-6.json",
+     "params": {},
+     "choices": [
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C(SSPRK(10,4)) = 6 (Ketcheson 2008; the threshold factor R_10,4 = 6 bounds it above)"
+    }
+   ],
+   "intended": "R1",
+   "agree_if": "VERIFIED",
+   "not_covered": "",
+   "duplicates": [
+    "GKS11 p. 87 'C = R_10,4 = 6'",
+    "GKS11 Table 6.1 SSPRK(10,4) 0.600",
+    "GKS09 pp. 25-26 (3.6) 'c = 6'",
+    "GKS09 Tables 3.3 (m = 10, p = 4: 0.60) and 3.4 (0.600)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-12",
+   "source": "GKS11",
+   "page": "24 (PDF 37)",
+   "where": "after SSPRK(10,4)",
+   "quote": "As we see from the effective SSP coefficient, the cost of additional stages is more than offset by the larger SSP coefficient.",
+   "assumptions": "SSPRK(10,4) against the methods with fewer stages just discussed",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-12.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk104-gt-3_016.json",
+     "params": {},
+     "choices": [
+      "against SSPRK(5,4) (the method the paragraph adds stages to): C/10 > 1.508/5",
+      "C(SSPRK(5,4)) = 1.508 as the book states (p. 23); the kind compares C with a number or with another method's C, never a multiple of it"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "6/10 > 1.508/5"
+    },
+    {
+     "id": "GKS-12.R2",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk104-gt-10_3.json",
+     "params": {},
+     "choices": [
+      "against SSPRK(3,3) (the efficiency baseline of p. 23)",
+      "C(SSPRK(3,3)) = 1 as the same page states, so C_eff comparisons with SSPRK(3,3) become comparisons with a number"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "6/10 > 1/3"
+    }
+   ],
+   "intended": "R1",
+   "agree_if": "VERIFIED",
+   "not_covered": "",
+   "duplicates": [],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-13",
+   "source": "GKS11",
+   "page": "26 (PDF 39)",
+   "where": "Example 3.2",
+   "quote": "However, this method is reducible: (3.5b) can be rewritten as u^{n+1} = u^n + Dt F(u^n), which is just the forward Euler method, with C(alpha,beta) = 1.",
+   "assumptions": "(3.5): u^(1) = u^n - Dt F(u^n), u^{n+1} = 2 u^n - u^(1); the book defines the SSP coefficient for irreducible methods ('restricting our discussion to irreducible methods', p. 33), so a reducible method has the C of its reduced form",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-13.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ex32-eq-1.json",
+     "params": {},
+     "choices": [
+      "the method (3.5) as printed has C = 1 (the book's convention: C of the reduced method)"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": false,
+     "why": "the checker takes the radius of absolute monotonicity of the tableau as entered: K has the entry a_21 = -1, so P(r) has -r there and C = 0; the kind's meaning is every stage, and u^(1) = u^n - Dt F(u^n) is a backward step"
+    },
+    {
+     "id": "GKS-13.R2",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-forward-euler-eq-1.json",
+     "params": {},
+     "choices": [
+      "the reduced form itself, forward Euler"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C(forward Euler) = 1"
+    }
+   ],
+   "intended": "R1 under the book's convention; a REFUTED there is a convention difference (reducible methods), not an error of either side, and will be reported as such",
+   "agree_if": "R1 VERIFIED (predicted REFUTED); R2 VERIFIED",
+   "not_covered": "'reducible' (an identity between two forms)",
+   "duplicates": [],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-14",
+   "source": "GKS11",
+   "page": "65 (PDF 78)",
+   "where": "Observation 5.2, first sentence",
+   "quote": "Any Runge-Kutta method with positive SSP coefficient, C > 0, has non-negative coefficients and weights: A >= 0, b >= 0.",
+   "assumptions": "Butcher form; no consistency needed; implicit methods are outside every kind (explicit part only)",
+   "polarity": "negated (no method with a negative entry has C > 0)",
+   "readings": [
+    {
+     "id": "GKS-14.A-exists",
+     "role": "instance",
+     "kind": "ssp_class_preserves_exists",
+     "spec": "specs/1b_ssp/gks11-obs52-a21-neg-exists.json",
+     "params": {},
+     "choices": [
+      "instance s = 2, a_21 = -1 (one negative entry), c = 1/10 (one positive c)",
+      "the class written as 2-stage Shu-Osher forms with alpha_10 = alpha_20 = 1, alpha_21 = 0, whose betas are the Butcher a_21 = beta_10, b_1 = beta_20, b_2 = beta_21 (each Butcher tableau is such a form); conditions linear",
+      "the faithful form 'no member keeps it', polarity negated"
+     ],
+     "predicted": "UNKNOWN",
+     "source_verdict": "REFUTED",
+     "predicted_agreement": null,
+     "why": "the kind is VERIFIED by a member it finds and never REFUTED; the observation says there is no member to find"
+    },
+    {
+     "id": "GKS-14.A-all",
+     "role": "instance",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/1b_ssp/gks11-obs52-a21-neg-all.json",
+     "params": {},
+     "choices": [
+      "as A-exists, written as 'every member keeps it' (negated): weaker than the observation, which says no member does"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "REFUTED",
+     "predicted_agreement": true,
+     "why": "every member has beta_10 = -1, so P(c) has a negative entry: a class witness"
+    },
+    {
+     "id": "GKS-14.b-exists",
+     "role": "instance",
+     "kind": "ssp_class_preserves_exists",
+     "spec": "specs/1b_ssp/gks11-obs52-b2-neg-exists.json",
+     "params": {},
+     "choices": [
+      "instance s = 2, b_2 = -1, c = 1/10",
+      "the class written as 2-stage Shu-Osher forms with alpha_10 = alpha_20 = 1, alpha_21 = 0, whose betas are the Butcher a_21 = beta_10, b_1 = beta_20, b_2 = beta_21 (each Butcher tableau is such a form); conditions linear",
+      "polarity negated"
+     ],
+     "predicted": "UNKNOWN",
+     "source_verdict": "REFUTED",
+     "predicted_agreement": null,
+     "why": "as A-exists"
+    },
+    {
+     "id": "GKS-14.b-all",
+     "role": "instance",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/1b_ssp/gks11-obs52-b2-neg-all.json",
+     "params": {},
+     "choices": [
+      "as b-exists, 'every member keeps it' (negated)"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "REFUTED",
+     "predicted_agreement": true,
+     "why": "every member has beta_21 = -1: a class witness"
+    }
+   ],
+   "intended": "the -exists readings (faithful), which the kind cannot refute; the -all readings are the part a REFUTED can confirm",
+   "agree_if": "every reading REFUTED (the -exists ones we predict UNKNOWN: undecided)",
+   "not_covered": "implicit methods; the second sentence (b > 0 for irreducible methods: irreducibility is not a linear condition, OUT)",
+   "duplicates": [
+    "GKS11 p. 63, 'A >= 0 and b > 0, to have a non-zero SSP coefficient' (announcement; the b > 0 part needs irreducibility)"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-15",
+   "source": "GKS11",
+   "page": "73 (PDF 86)",
+   "where": "end of Remark 5.2",
+   "quote": "Since the SSP coefficient C is no larger than the threshold factor R, this implies that the SSP coefficient of any explicit Runge-Kutta or multistep methods, (or even any multistep multi-stage method) is at most equal to its number of stages.",
+   "assumptions": "Remark 5.2 (p. 72) is stated for methods 'of order p >= 1'; for an explicit Runge-Kutta method that is sum_j b_j = 1",
+   "polarity": "negated (no explicit s-stage first order method has C > s)",
+   "readings": [
+    {
+     "id": "GKS-15.exists",
+     "role": "instance",
+     "kind": "ssp_class_preserves_exists",
+     "spec": "specs/1b_ssp/gks11-c-le-s-s2-exists.json",
+     "params": {},
+     "choices": [
+      "instance s = 2, c = 21/10 (a c above s)",
+      "the class written as 2-stage Shu-Osher forms with alpha_10 = alpha_20 = 1, alpha_21 = 0, whose betas are the Butcher a_21 = beta_10, b_1 = beta_20, b_2 = beta_21 (each Butcher tableau is such a form); conditions linear",
+      "first order: beta_20 + beta_21 = 1 (b_1 + b_2 = 1), linear in this parametrisation",
+      "polarity negated"
+     ],
+     "predicted": "UNKNOWN",
+     "source_verdict": "REFUTED",
+     "predicted_agreement": null,
+     "why": "as GKS-14.A-exists: the exists kind is never refuted"
+    },
+    {
+     "id": "GKS-15.all",
+     "role": "instance",
+     "kind": "ssp_class_preserves",
+     "spec": "specs/1b_ssp/gks11-c-le-s-s2-all.json",
+     "params": {},
+     "choices": [
+      "as exists, written as 'every member keeps it' (negated)"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "REFUTED",
+     "predicted_agreement": true,
+     "why": "any member violates c beta <= alpha at c = 2.1 and, its C being <= 2, has a negative entry of v(2.1) or P(2.1): a class witness"
+    }
+   ],
+   "intended": "the exists reading (faithful); the all reading is the part a REFUTED can confirm",
+   "agree_if": "both REFUTED (exists predicted UNKNOWN: undecided)",
+   "not_covered": "multistep and multistep multi-stage methods; the threshold factor R",
+   "duplicates": [
+    "GKS11 p. 69 'For explicit methods, we will show that C_eff <= 1'",
+    "GKS11 p. 83 'any explicit Runge-Kutta method must have effective SSP coefficient C_eff <= 1'"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-16",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "where": "Table 6.1, row SSPRK(5,4)",
+   "quote": "SSPRK(5,4)  0.377  3S  (the table row: Popular Method, C_eff, Storage)",
+   "assumptions": "the table's column is C_eff = C/m (p. 19), m = 5 for SSPRK(5,4) (p. 23)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-16.lo",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk54-ge-1_8825.json",
+     "params": {},
+     "choices": [
+      "method: SSPRK(5,4) as printed, except that the last alpha of the last row is lowered by 1e-15 (0.386708617503269 -> ...268) so that the row sums to 1 (as printed it sums to 1 + 1e-15, which the checker's Shu-Osher reader rejects); the same adjustment physverify makes for its named method ssprk54",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "REFUTED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": false,
+     "why": "C = 1.508 (p. 23), so C/5 = 0.302; 0.377 is 1.508/4"
+    },
+    {
+     "id": "GKS-16.hi",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk54-lt-1_8875.json",
+     "params": {},
+     "choices": [
+      "method: SSPRK(5,4) as printed, except that the last alpha of the last row is lowered by 1e-15 (0.386708617503269 -> ...268) so that the row sums to 1 (as printed it sums to 1 + 1e-15, which the checker's Shu-Osher reader rejects); the same adjustment physverify makes for its named method ssprk54",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "1.508 < 1.8875"
+    }
+   ],
+   "intended": "both conjuncts (as printed); a REFUTED of lo would be an error of the table (we checked the entry on the page images of GKS11 p. 84 and GKS09 p. 27: both print 0.377)",
+   "agree_if": "both VERIFIED",
+   "not_covered": "the storage column",
+   "duplicates": [
+    "GKS09 Table 3.4, p. 27"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-17",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "where": "Low-storage SSPRK(m,2), (6.5)",
+   "quote": "Low-storage SSPRK(m,2): The m-stage method in this family has SSP coefficient m - 1, hence C_eff = (m-1)/m.",
+   "assumptions": "the printed non-zero entries of the low-storage form; m >= 2 (m = 1 divides by 0; no range printed)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-17.m3",
+     "role": "instance",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk-m2-m3-eq-2.json",
+     "params": {},
+     "choices": [
+      "instance m = 3 (Example 6.1's SSPRK(3,2))",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "each stage is a forward Euler step of size dt/(m-1) and the last row averages: C = m - 1 = 2"
+    },
+    {
+     "id": "GKS-17.m10",
+     "role": "instance",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk-m2-m10-eq-9.json",
+     "params": {},
+     "choices": [
+      "instance m = 10 (a larger member)",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "each stage is a forward Euler step of size dt/(m-1) and the last row averages: C = m - 1 = 9"
+    }
+   ],
+   "intended": "all instances",
+   "agree_if": "every instance VERIFIED (an instance does not verify the family)",
+   "not_covered": "other m",
+   "duplicates": [
+    "GKS11 Table 6.1 'SSPRK(m,2) 1 - 1/m'",
+    "GKS09 p. 25, (3.4) 'These methods are SSP with c = m - 1'",
+    "GKS09 Table 3.3 p = 2 column, Table 3.4"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-18",
+   "source": "GKS11",
+   "page": "85 (PDF 98)",
+   "where": "Section 6.2.2, above Program 6.3",
+   "quote": "The three-stage fourth order method has C = 2 and C_eff = 1/2.",
+   "assumptions": "a misprint for the four-stage third order method: the paragraph is on 'The three- and four-stage third order SSP Runge-Kutta methods', Program 6.3 below is 'Low-storage SSPRK(4,3)', C_eff = C/4 = 1/2, and no explicit three-stage fourth order SSP method exists",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-18.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk43-eq-2.json",
+     "params": {},
+     "choices": [
+      "the method is that of Program 6.3 (q2 = q1 + dt/2 F(q1); q2 = q2 + dt/2 F(q2); q2 = 2/3 q1 + 1/3 (q2 + dt/2 F(q2)); q2 = q2 + dt/2 F(q2))",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "SSPRK(4,3) has C = 2 (also the n = 2 member of SSPRK(n^2,3), C = n^2 - n)"
+    }
+   ],
+   "intended": "R1 (the literal 'three-stage fourth order method' names no printed method and cannot be written)",
+   "agree_if": "VERIFIED",
+   "not_covered": "",
+   "duplicates": [
+    "GKS11 Table 6.1 'SSPRK(4,3) 0.500'",
+    "GKS09 p. 25 (3.5) n = 2",
+    "GKS09 Table 3.3, m = 4, p = 3: 0.5"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-19",
+   "source": "GKS11",
+   "page": "85 (PDF 98)",
+   "where": "Section 6.2.2",
+   "quote": "Since the four-stage method is 50% more efficient and requires the same amount of memory, it seems always preferable to the three-stage method.",
+   "assumptions": "'efficient' = C_eff (the chapter's measure); SSPRK(4,3) of Program 6.3 against SSPRK(3,3)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-19.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk43-eq-2.json",
+     "params": {},
+     "choices": [
+      "exact '50%': C/4 = 1.5 x C(SSPRK(3,3))/3, i.e. C = 2, with C(SSPRK(3,3)) = 1 as the same page states, so C_eff comparisons with SSPRK(3,3) become comparisons with a number"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C(SSPRK(4,3))/4 = 1/2 = 1.5 x 1/3"
+    },
+    {
+     "id": "GKS-19.R2",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk43-gt-ssprk33.json",
+     "params": {},
+     "choices": [
+      "weak reading: C(SSPRK(4,3)) > C(SSPRK(3,3)) (method against method)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "2 > 1"
+    }
+   ],
+   "intended": "R1",
+   "agree_if": "both VERIFIED",
+   "not_covered": "'same amount of memory', 'preferable'",
+   "duplicates": [
+    "GKS09 p. 25 'The four-stage method is 50% more efficient and requires the same amount of memory as the three-stage method.'"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GKS-20",
+   "source": "GKS11",
+   "page": "85-86 (PDF 98-99)",
+   "where": "Low-storage SSPRK(n^2,3)",
+   "quote": "The m-stage method given by [the coefficients] has an SSP coefficient C = R_{m,1,3} = n^2 - n, and an effective C_eff = 1 - 1/n.",
+   "assumptions": "'Let n > 2 be an integer', m = n^2 (the printed formulas for alpha_i,i-1, alpha_{n(n+1)/2,(n-1)(n-2)/2}, beta_i,i-1 = alpha_i,i-1/(n^2 - n)); p. 86 calls the n = 2 method the 'first member'",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GKS-20.n3",
+     "role": "instance",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk-n2-3-n3-eq-6.json",
+     "params": {},
+     "choices": [
+      "instance n = 3 (the printed instance m = 9)",
+      "n = 2 (the 'first member', reading n >= 2) is the method of GKS-18, not repeated",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C = n^2 - n = 6 (Ketcheson 2008)"
+    },
+    {
+     "id": "GKS-20.n4",
+     "role": "instance",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gks11-ssprk-n2-3-n4-eq-12.json",
+     "params": {},
+     "choices": [
+      "instance n = 4",
+      "n = 2 (the 'first member', reading n >= 2) is the method of GKS-18, not repeated",
+      "C read as the method's SSP coefficient, the best min alpha/beta over all its Shu-Osher forms (GKS11 p. 33, 'the SSP coefficient of a method' as the largest C(alpha, beta)), the checker's radius of absolute monotonicity"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C = n^2 - n = 12 (Ketcheson 2008)"
+    }
+   ],
+   "intended": "all instances",
+   "agree_if": "every instance VERIFIED",
+   "not_covered": "R_{m,1,3} (threshold factor); other n",
+   "duplicates": [
+    "GKS11 Table 6.1 'SSPRK(n^2,3) 1 - 1/n'",
+    "GKS09 p. 25 (3.5) 'with SSP coefficient c = n^2 - n' and 'c_eff = 1 - 1/n'",
+    "GKS09 Tables 3.3 (m = 9: 0.67), 3.4"
+   ],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GST-01",
+   "source": "GST01",
+   "page": "101-102 (PDF 13-14)",
+   "where": "Section 4.2, after (4.4)",
+   "quote": "Following Carpenter and Kennedy [1], the best SSP third-order method found by numerical search in [6] is given by the system [z1, ..., z6, B2, B3, A2, A3] with c = 0.924574, resulting in a CFL coefficient c = 0.32 in (2.6).",
+   "assumptions": "the low-storage form (4.4) with m = 3, B_1 = c; (2.6) dt <= c dt_FE",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GST-01.lo",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gst01-low-storage-ge-0_315.json",
+     "params": {},
+     "choices": [
+      "'6c2' in A2 read as 6c^2 and 'z1' in B2, B3 as z_1 (with these the tableau is third order to 1e-46; with 12c it is not even consistent: our arithmetic, not the checker)",
+      "tableau entries computed from the printed formulas and written to 30 decimals (build_1b_ssp.py, gst_low_storage)",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "we expect the method's C near 0.32, as the paper reports (low confidence: no independent value known to us)"
+    },
+    {
+     "id": "GST-01.hi",
+     "role": "conjunct",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gst01-low-storage-lt-0_325.json",
+     "params": {},
+     "choices": [
+      "as lo",
+      "the decimal read as rounded to its last printed digit: half a unit of that digit on each side, as two conjuncts (the kind takes one relation per spec)"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "as lo"
+    },
+    {
+     "id": "GST-01.ge",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gst01-low-storage-ge-0_32.json",
+     "params": {},
+     "choices": [
+      "'CFL coefficient c = 0.32' read as a certified lower bound (the ratio of some Shu-Osher form) rather than a rounded value"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "if the paper's 0.32 is the min alpha/beta of a form, C >= 0.32 (low confidence)"
+    }
+   ],
+   "intended": "lo and hi (the number as a rounded value)",
+   "agree_if": "all VERIFIED",
+   "not_covered": "'best ... found by numerical search', 'third-order'",
+   "duplicates": [],
+   "stage": "1b",
+   "run": true
+  },
+  {
+   "id": "GST-02",
+   "source": "GST01",
+   "page": "102 (PDF 14)",
+   "where": "Section 4.2",
+   "quote": "This is of course less optimal than (4.2) in terms of CFL coefficient, but the low-storage form is useful for large-scale calculations.",
+   "assumptions": "the method of GST-01 against (4.2) = SSPRK(3,3)",
+   "polarity": "asserted",
+   "readings": [
+    {
+     "id": "GST-02.R1",
+     "role": "alternative",
+     "kind": "ssp_coefficient",
+     "spec": "specs/1b_ssp/gst01-low-storage-lt-rk33.json",
+     "params": {},
+     "choices": [
+      "'less optimal ... in terms of CFL coefficient' = smaller C",
+      "as GST-01 for the tableau"
+     ],
+     "predicted": "VERIFIED",
+     "source_verdict": "VERIFIED",
+     "predicted_agreement": true,
+     "why": "C ~ 0.32 < 1 = C(SSPRK(3,3))"
+    }
+   ],
+   "intended": "R1",
+   "agree_if": "VERIFIED",
+   "not_covered": "'useful for large-scale calculations'",
+   "duplicates": [],
+   "stage": "1b",
+   "run": true
+  }
+ ]
+}
