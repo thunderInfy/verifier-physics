@@ -186,6 +186,15 @@ not what the kind says (an invalid entropy pair). A claim with such a row is ill
 that exposed its known gaps no longer give \V{} (Section~\ref{sec:limits}): a domain it proves empty is
 \textsf{MALFORMED}, one it can show neither empty nor non-empty gives \U.
 
+\paragraph{What a kind quantifies over.} A CFL kind, as above, quantifies over states and every step ratio
+$\lambda > 0$. A kind with a range of $\nu = a\lambda$ (positivity, von Neumann, TVD, SSP) is decided for every
+$\nu$ in its closed range, on the update with its coefficients written as polynomials in $\nu$: its polynomial
+extension. A \V{} also needs an admissible step: the restrictions on $\lambda$ it rests on must share a point, and at
+a one-point range each written denominator must be non-zero there. So Lax--Friedrichs positivity, whose flux
+divides by $\lambda$, is \V{} on $\nu \in [-1, 1]$, with $\nu = 0$ decided on the extension (the average
+$(u_{i-1}+u_{i+1})/2$), but ill-posed on $[0, 0]$, whose only step leaves the written flux undefined. The solver
+encoding instead drops steps where a denominator in $\lambda$ vanishes, the Lean statements assume $\lambda > 0$
+(Section~\ref{sec:assurance}), and the pinned run predates the common-point check (Section~\ref{sec:limits}).
 
 \paragraph{The relation table and the judge.} A \emph{check} is \emph{exact} (\code{Fraction} arithmetic) or
 \emph{empirical} (float64; never verifies). For each claim the relation table (\rn{table.claims} claims,
