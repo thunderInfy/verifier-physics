@@ -1786,7 +1786,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "18\\,449", "24\\,809"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "18\\,533", "24\\,893"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
@@ -2619,8 +2619,9 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     assert lc["main: measured commit"] in OFF_HISTORY and "main: twin on main" not in lc
     # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main.
     # Since 2026-12-02 the row names the measured commit, off main; until 2026-12-11 also the twin it is carried to,
-    # an id each rebase moved: now it names no carrying commit and says what the build checks)
-    assert ("It is carried to main, not re-run: the build checks that the key the run's store file records") in appendix
+    # an id each rebase moved: now it names no carrying commit and says what the build checks; since 2026-12-13 that
+    # the store on main has HEAD's key and holds the run's theorems, paper_numbers.main_store_is_this_run)
+    assert ("It is carried to main, not re-run: the build checks that the store on main has the key") in appendix
     assert "lean.main.twin" not in appendix
     assert "is on main and has the key the run's store file records" not in appendix
     # who wrote and who checked this text
