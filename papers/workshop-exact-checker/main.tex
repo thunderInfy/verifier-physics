@@ -42,9 +42,9 @@
 \newcommand{\NEC}{\textsf{NECESSARY}}
 \newcommand{\EQV}{\textsf{EQUIVALENT}}
 % The public supplement (papers/workshop-exact-checker-supplement/) is cited at one commit, defined here once: the
-% main commit the final pass was rebased on (ec5101eadf30d679a0c877d9b6d271c63d3a1748), which holds the code,
-% records and Lean files the artifact claims refer to. The final supplement text lands in the commits on top of it.
-\newcommand{\artifactcommit}{ec5101ea}
+% main commit 1f6a45a7ca9da218beed4c4e34b74398adfbeb34, which holds the final supplement and the code, records and
+% Lean files the paper cites.
+\newcommand{\artifactcommit}{1f6a45a7}
 \newcommand{\supp}[1]{Supplement~#1}
 % Where the paper ends (build.sh reads it from main.aux to report the free space on the last page): page, x and y
 % (sp from the page's lower left corner) and the dimensions that place the text block (\voffset is 0).
@@ -262,8 +262,8 @@ tests only.
 We found no source that states this constant for the local-speed flux. That search (December 2026) was narrow: the
 lecture notes \cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a constant
 (Section~\ref{sec:published} reads that sentence; p.~51 lists the scheme among those monotone ``under a CFL
-condition like (4.10)'', and ``like'' need not commit them to the $1/2$ of (4.10)). We claim nothing about
-textbooks, which we are still examining.
+condition like (4.10)'', and ``like'' need not commit them to the $1/2$ of (4.10)). Our search for the
+constant did not cover textbooks.
 
 % ====================================================================================================
 \section{Evaluation}\label{sec:eval}

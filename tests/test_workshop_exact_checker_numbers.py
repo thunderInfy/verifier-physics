@@ -140,8 +140,8 @@ def test_the_caveats_that_must_stay_in_the_paper():
             "We found no source that states this constant for the local-speed flux. That search (December 2026) was "
             "narrow: the lecture notes \\cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a "
             "constant (Section~\\ref{sec:published} reads that sentence; p.~51 lists the scheme among those monotone "
-            "``under a CFL condition like (4.10)'', and ``like'' need not commit them to the $1/2$ of (4.10)). We claim "
-            "nothing about textbooks, which we are still examining."):
+            "``under a CFL condition like (4.10)'', and ``like'' need not commit them to the $1/2$ of (4.10)). Our search "
+            "for the constant did not cover textbooks."):
         assert said in paper, said
     # no sentence about sessions, models or how the text was written
     for gone in ("session", "model family", "Automated"):
