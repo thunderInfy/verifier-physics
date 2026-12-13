@@ -5223,9 +5223,9 @@ def test_j0_counts_cases_and_round_two_is_stored():
     wab = work[work.index("\\begin{abstract}"):work.index("\\end{abstract}")]
     assert "round" not in wab.lower() and "Julia" not in wab
     # the workshop paper cites J0b's run on round 2, stored (not J0's 162), with the EC caveat in the same sentence
-    assert ("keeps all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} yes cases and refuses "
-            "\\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of them are labelled EC, so the run measures "
-            "J0b's coverage, not its power to refuse a false yes.") in " ".join(work.split())
+    assert ("a runtime check kept all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} cases it had accepted and "
+            "refused \\rn{ecj0b.rtwos.refused}; all \\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this "
+            "set cannot show how often the check catches a false acceptance.") in " ".join(work.split())
     assert "ecj0.rtwos.kept" not in work
 
 

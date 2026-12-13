@@ -217,26 +217,29 @@ PAPER_ITEMS = [
     # The workshop paper (SCLIT draft, w1311, 2026-12-12) keeps a compact "Known faults" paragraph; its full list and
     # its number sources moved to the supplement (WSS). Re-traced by hand: the same sentence groups, the same groups
     # rested on; the end-to-end run cited is now J0b's on round 2, stored (all yes cases labelled EC).
-    dict(file=WS, anchor=r"We know of \\rn\{faults\.told\} faults in the checking itself", kind="count",
+    # Re-worded after the review of 2026-12-13 (fault families, J0b sentence in plain words); same groups rested on.
+    dict(file=WS, anchor=r"We list \\rn\{faults\.told\} fault families in the checking itself", kind="count",
          section="Known faults",
-         text="We know of \\rn{faults.told} faults in the checking itself (of \\rn{faults.rows} fault-log rows; the "
-              "full list: Supplement F). ... Faults (8)--(12) are in a prototype reader of Julia source outside this "
-              "paper.",
+         text="We list \\rn{faults.told} fault families in the checking itself, selected from \\rn{faults.rows} "
+              "fault-log rows (the list and the log: Supplement F). ... Faults (8)--(12) are in a prototype reader of "
+              "Julia source outside this paper.",
          macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
-    dict(file=WS, anchor=r"Its gate J0b, run on round~2's stored cases, keeps all", kind="yes-true",
+    dict(file=WS, anchor=r"In a separate test of that reader, a runtime check kept all", kind="yes-true",
          section="Known faults",
-         text="Its gate J0b, run on round 2's stored cases, keeps all \\rn{ecj0b.rtwos.kept} of the "
-              "\\rn{ecj0b.rtwos.yes} yes cases and refuses \\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of "
-              "them are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes. Beyond "
-              "the wrong empty-domain VERIFIEDs above, we know of no verdict in this paper that these faults change.",
+         text="In a separate test of that reader, a runtime check kept all \\rn{ecj0b.rtwos.kept} of the "
+              "\\rn{ecj0b.rtwos.yes} cases it had accepted and refused \\rn{ecj0b.rtwos.refused}; all "
+              "\\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check "
+              "catches a false acceptance. Beyond the wrong empty-domain VERIFIEDs above, we know of no other wrong "
+              "VERIFIED or REFUTED in the audited runs that these faults cause.",
          macros=["ecj0b.rtwos.kept", "ecj0b.rtwos.yes", "ecj0b.rtwos.refused", "ecj0b.rtwos.ec"],
          rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
          records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md",
                   "benchmark/ec_s4/v4/out/a7/STEP2_A7.md", "benchmark/ec_s4/v4/out/r2_stored/j0b/j0b_r2.json"]),
-    dict(file=WSS, anchor=r"We know of \\rn\{faults\.told\} faults in the checking itself", kind="count",
+    dict(file=WSS, anchor=r"We list \\rn\{faults\.told\} fault families in the checking itself", kind="count",
          section="F. Known faults",
-         text="We know of \\rn{faults.told} faults in the checking itself (of \\rn{faults.rows} fault-log rows): ... "
+         text="We list \\rn{faults.told} fault families in the checking itself, selected from the \\rn{faults.rows} "
+              "rows of the fault log: ... "
               "(8)--(12) Five faults of one shape in a prototype Julia-source reader ... that certified code it had "
               "not read or Julia would not run ... Found 2026-12-11/12, four by our toy sweeps.",
          macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],

@@ -23,18 +23,18 @@ Julia label classes: **E2E** = Julia loaded the toy package and evaluated the cl
 Top level, by paper section (details in section 1):
 
 - scheme-claims, Abstract (lines 86): yes-false; rests on fault8, fault9, fault10, fault11, fault12
-- scheme-claims, Trust: fault 8 (lines 1114, 1126, 1138): no-only; yes-false; yes-true; rests on fault8, a4v-V1, sets@a4-executed-threshold
-- scheme-claims, Trust: fault 9 (lines 1141, 1151): yes-false; yes-true; rests on fault9, sets@a4-allowlist
-- scheme-claims, Trust: fault 10 (lines 1156, 1177): yes-false; yes-true; rests on fault10, sets@ix, r2
-- scheme-claims, Trust: fault 11 (lines 1181, 1192): yes-false; yes-true; rests on fault11, sets@a6s, r2
-- scheme-claims, Trust: fault 12 (lines 1197, 1218, 1221, 1225): yes-false; yes-true; rests on fault12, sets@a7, r2
-- scheme-claims, Trust: faults 8-12 summary (lines 1226): yes-false; rests on fault8, fault9, fault10, fault11, fault12
-- scheme-claims, Development: A reader of Julia source (lines 1327, 1337, 1339, 1345, 1354, 1357): no-only; yes-false; yes-true; rests on fault8, fault9, fault10, fault11, fault12, sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2, a6-M6, which, r2-loss
-- scheme-claims, Conclusions (lines 1525): count; rests on fault8, fault9, fault10, fault11, fault12
-- scheme-claims, Appendix: the rows of docs/FAULTS.md (lines 3254): count; rests on fault8, fault9, fault10, fault11, fault12
-- workshop-exact-checker, Known faults (lines 396, 402): count; yes-true; rests on fault8, fault9, fault10, fault11, fault12, sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2
-- workshop-exact-checker-supplement, F. Known faults (lines 274, 285): count; yes-true; rests on fault8, fault9, fault10, fault11, fault12, sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2
-- workshop-exact-checker-supplement, A. Where each number comes from (lines 113): count; rests on fault8, fault9, fault10, fault11, fault12
+- scheme-claims, Trust: fault 8 (lines 1115, 1127, 1139): no-only; yes-false; yes-true; rests on fault8, a4v-V1, sets@a4-executed-threshold
+- scheme-claims, Trust: fault 9 (lines 1142, 1152): yes-false; yes-true; rests on fault9, sets@a4-allowlist
+- scheme-claims, Trust: fault 10 (lines 1157, 1178): yes-false; yes-true; rests on fault10, sets@ix, r2
+- scheme-claims, Trust: fault 11 (lines 1182, 1193): yes-false; yes-true; rests on fault11, sets@a6s, r2
+- scheme-claims, Trust: fault 12 (lines 1198, 1219, 1222, 1226): yes-false; yes-true; rests on fault12, sets@a7, r2
+- scheme-claims, Trust: faults 8-12 summary (lines 1227): yes-false; rests on fault8, fault9, fault10, fault11, fault12
+- scheme-claims, Development: A reader of Julia source (lines 1328, 1338, 1340, 1346, 1355, 1358): no-only; yes-false; yes-true; rests on fault8, fault9, fault10, fault11, fault12, sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2, a6-M6, which, r2-loss
+- scheme-claims, Conclusions (lines 1526): count; rests on fault8, fault9, fault10, fault11, fault12
+- scheme-claims, Appendix: the rows of docs/FAULTS.md (lines 3255): count; rests on fault8, fault9, fault10, fault11, fault12
+- workshop-exact-checker, Known faults (lines 412, 419): count; yes-true; rests on fault8, fault9, fault10, fault11, fault12, sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2
+- workshop-exact-checker-supplement, F. Known faults (lines 313, 327): count; yes-true; rests on fault8, fault9, fault10, fault11, fault12, sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2
+- workshop-exact-checker-supplement, A. Where each number comes from (lines 118): count; rests on fault8, fault9, fault10, fault11, fault12
 
 ## 1. The two papers (and the workshop paper's supplement)
 
@@ -47,118 +47,118 @@ Traced by hand (every occurrence of Julia, ec_s4, VERIFIED-UNDER, run 14 and the
   - rests on: fault8, fault9, fault10, fault11, fault12
   - record: `docs/FAULTS.md` sha256 `bae6313cff3250033e324182cda0dc28108607a57844015643922199caf94dbe`
   - note: The words 'two ... three ... (all six fixed)' are literals, not macros: they count fault rows, not toys (two VERIFIED-UNDER faults, 8 and 9; three VERIFIED faults, 10, 11 and 12, fault 12 being VERIFIED-UNDER in the A4 stack); 'six' adds the checker's 'one a false V' of the same sentence. The false REFUTED verdicts (fault 10's R16, the a7 toy D17 of fault 12) are not mentioned there.
-- **papers/scheme-claims/main.tex:1114** (Trust: fault 8; yes-false). Fault 8: A4 as merged gave VERIFIED-UNDER on W7, W8 (false); labels not true over their region on W1, W2 and at V1's sliver point; Julia's BigFloat point x=101/99, y=1 takes the series branch, \rn{eca4.sliver} from the log mean.
+- **papers/scheme-claims/main.tex:1115** (Trust: fault 8; yes-false). Fault 8: A4 as merged gave VERIFIED-UNDER on W7, W8 (false); labels not true over their region on W1, W2 and at V1's sliver point; Julia's BigFloat point x=101/99, y=1 takes the series branch, \rn{eca4.sliver} from the log mean.
   - macros: `eca4.sliver` = $1.43\times 10^{-13}$
   - rests on: fault8, a4v-V1
   - record: `benchmark/ec_s4/v4/out/a4/a4v_on_main.json` sha256 `6b3b97d784b17573c5135de5ad4396b5da0de6aab539e39d80f36d51f7daaad8`
   - record: `benchmark/ec_s4/v4/out/a4/julia_sliver_a4v.json` sha256 `415f47c6f9fafffc87173c6fab7c6b4b12f66b5d95fd87063ccd96c392f92308`
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
-- **papers/scheme-claims/main.tex:1126** (Trust: fault 8; yes-true). none was found on an evaluation-set target, and on rerunning every set no verdict, reason, tag or label head changed.
+- **papers/scheme-claims/main.tex:1127** (Trust: fault 8; yes-true). none was found on an evaluation-set target, and on rerunning every set no verdict, reason, tag or label head changed.
   - rests on: sets@a4-executed-threshold
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
-- **papers/scheme-claims/main.tex:1138** (Trust: fault 8; no-only). The \rn{eca4.merged.wrong} toys that A4 as merged answered VERIFIED-UNDER are all U.
+- **papers/scheme-claims/main.tex:1139** (Trust: fault 8; no-only). The \rn{eca4.merged.wrong} toys that A4 as merged answered VERIFIED-UNDER are all U.
   - macros: `eca4.merged.wrong` = 4
   - rests on: fault8
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
   - note: True as printed rests on the four toys now being UNKNOWN; that they were VERIFIED-UNDER at merge is the yes-false half (fault8).
-- **papers/scheme-claims/main.tex:1141** (Trust: fault 9; yes-false). Fault 9: A4 gave VERIFIED-UNDER on Z2, Z4, Z5, Z6, Z7, false in Julia; 'on 11 of the 12 toys Z1--Z12'.
+- **papers/scheme-claims/main.tex:1142** (Trust: fault 9; yes-false). Fault 9: A4 gave VERIFIED-UNDER on Z2, Z4, Z5, Z6, Z7, false in Julia; 'on 11 of the 12 toys Z1--Z12'.
   - rests on: fault9
   - record: `benchmark/ec_s4/v4/out/a4/al/a4l_on_main.json` sha256 `f23db678396304022d9b1846770ef9b6ae6cff36ac54782ec5a3b3fd4c950335`
   - record: `benchmark/ec_s4/v4/out/a4/al/julia_allowlist_a4l.json` sha256 `a7932397f0946469d783651e994e9195eb1cf72980736e19216ad943b41ca61f`
   - record: `benchmark/ec_s4/v4/out/a4/al/RESULTS_AL.md` sha256 `b40fb8518d68889ec060ca5108f826475b239c4abeb109c2ae3c4fd2543e72f3`
   - note: Literals: 'five', '11 of the 12'. The six VERIFIED-UNDER on Z1, Z3, Z8, Z9, Z11, Z12 at that time (Z10 was UNKNOWN) are yes-true by implication (not called false); none had a live end-to-end Julia label (Julia ran the helper only, on Z2/Z4-Z7).
-- **papers/scheme-claims/main.tex:1151** (Trust: fault 9; yes-true). on rerunning every set no verdict, reason, tag or label changed, so no evaluated claim was affected.
+- **papers/scheme-claims/main.tex:1152** (Trust: fault 9; yes-true). on rerunning every set no verdict, reason, tag or label changed, so no evaluated claim was affected.
   - rests on: sets@a4-allowlist
   - record: `benchmark/ec_s4/v4/out/a4/al/RESULTS_AL.md` sha256 `b40fb8518d68889ec060ca5108f826475b239c4abeb109c2ae3c4fd2543e72f3`
-- **papers/scheme-claims/main.tex:1156** (Trust: fault 10; yes-false). Fault 10: twelve toys V (B1-B6, B9-B11, B13-B15), false in Julia; then main wrong on 15 of the 40 index-allowlist toys: false V on 14, false R on R16; 27 toys in all.
+- **papers/scheme-claims/main.tex:1157** (Trust: fault 10; yes-false). Fault 10: twelve toys V (B1-B6, B9-B11, B13-B15), false in Julia; then main wrong on 15 of the 40 index-allowlist toys: false V on 14, false R on R16; 27 toys in all.
   - rests on: fault10
   - record: `benchmark/ec_s4/v4/out/a2x/toys_a2x_main.json` sha256 `434359dcafd166ea324fc275769244d1d8147e43f85f1c63b575b8a6072aeeae`
   - record: `benchmark/ec_s4/v4/out/a2x/julia_a2x.json` sha256 `536d73ba39079aefa85800eef249181bf8cff05cdeb82c797a71a8d93d3f91c6`
   - record: `benchmark/ec_s4/v4/out/ix/toys_ix_main.json` sha256 `82d153578f041f1ce8a311bf8c3978f91e556ffbaadbac63ca598b46f5228a4a`
   - record: `benchmark/ec_s4/v4/out/ix/julia_ix.json` sha256 `e84cdb9f52d65e509f09984c1bc692cc092da09c078e1821b31f762879aea6f4`
   - note: Literals: 'twelve', '15 of its 40', '14', 'R16', '27'. R16 (false REFUTED) is the one no-only item.
-- **papers/scheme-claims/main.tex:1177** (Trust: fault 10; yes-true). On rerunning every set after each fix, no verdict on an existing set changed and round 2 has no false verdict, so no evaluated claim was affected; all 27 toys are U.
+- **papers/scheme-claims/main.tex:1178** (Trust: fault 10; yes-true). On rerunning every set after each fix, no verdict on an existing set changed and round 2 has no false verdict, so no evaluated claim was affected; all 27 toys are U.
   - rests on: sets@ix, r2
   - record: `benchmark/ec_s4/v4/out/ix/STEP2_IX.md` sha256 `72324a9c131a7af845a554d48087e72dff28035769c0ef4a86b4cf6c4341c9e7`
   - record: `benchmark/ec_s4/v4/out/a2x/STEP2_A2X.md` sha256 `3b79a7fb6447aac300316bd7f200fcadeb6d067ab8147443c1652c9686184097`
   - note: 'all 27 toys are U' is no-only.
-- **papers/scheme-claims/main.tex:1181** (Trust: fault 11; yes-false). Fault 11: K1, S1, S2 came out V; Julia has no method (MethodError).
+- **papers/scheme-claims/main.tex:1182** (Trust: fault 11; yes-false). Fault 11: K1, S1, S2 came out V; Julia has no method (MethodError).
   - rests on: fault11
   - record: `benchmark/ec_s4/v4/out/a6/s/main/toys_a6s.json` sha256 `1b2db0e1c8dd0d2e30bbfe5cbeb054e93172550b77cc6266325c7b934e3649af`
   - record: `benchmark/ec_s4/v4/out/a6/s/main/julia_a6s.json` sha256 `6daec2fad926a3c2736226d305e413002e98d8ea5063472ef46d26f9e0d9269c`
   - note: Literal: 'three'.
-- **papers/scheme-claims/main.tex:1192** (Trust: fault 11; yes-true). On rerunning every set, round 2 is unchanged and no set has a false verdict, so no evaluated claim was affected. ... Four of the new toys, whose method Julia does call, are refused too.
+- **papers/scheme-claims/main.tex:1193** (Trust: fault 11; yes-true). On rerunning every set, round 2 is unchanged and no set has a false verdict, so no evaluated claim was affected. ... Four of the new toys, whose method Julia does call, are refused too.
   - rests on: sets@a6s, r2
   - record: `benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md` sha256 `9dab2fbec5f4b347578676e0e3eb1f954b95ed39cf4aa77e80a89f5f9effe6ea`
   - note: 'Four ... refused too' is no-only (UNKNOWN on toys whose Julia pick is the read method).
-- **papers/scheme-claims/main.tex:1197** (Trust: fault 12; yes-false). Fault 12: the fifth-fault sweep (53 toys F1-F53, on main at ce26492b): a false yes on 17 of the 53 in each stack (16 in both, F48 full stack only, F2 A4 stack only), no false R; A7's own 35 toys: main false on 12 in each stack.
+- **papers/scheme-claims/main.tex:1198** (Trust: fault 12; yes-false). Fault 12: the fifth-fault sweep (53 toys F1-F53, on main at ce26492b): a false yes on 17 of the 53 in each stack (16 in both, F48 full stack only, F2 A4 stack only), no false R; A7's own 35 toys: main false on 12 in each stack.
   - rests on: fault12
   - record: `benchmark/ec_s4/v4/out/f5/main/toys_f5.json` sha256 `1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed`
   - record: `benchmark/ec_s4/v4/out/f5/main/julia_f5.json` sha256 `0afa96e8522ab993b948ae7ab9dad5a6a2c926549689cb2b7482a402a098683b`
   - record: `benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json` sha256 `065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d`
   - record: `benchmark/ec_s4/v4/out/a7/julia_a7.json` sha256 `34e2c5744835113ea5cac13a7c5779a6b2ffdee557039c0452f1e6c98b9165f9`
   - note: Literals: '53', '17', 'Sixteen', 'F48', 'F2', '35', '12'. Of the 12 a7 toys per stack, 11 are false yeses and D17 is a false REFUTED (section 3d).
-- **papers/scheme-claims/main.tex:1218** (Trust: fault 12; yes-true). Rerun under A7, with the index allowlist of fault 10, the 53 sweep toys give no false verdict in either stack, and the seven yeses left in each are entropy conservative in Julia.
+- **papers/scheme-claims/main.tex:1219** (Trust: fault 12; yes-true). Rerun under A7, with the index allowlist of fault 10, the 53 sweep toys give no false verdict in either stack, and the seven yeses left in each are entropy conservative in Julia.
   - rests on: sets@a7
   - record: `benchmark/ec_s4/v4/out/a7/f5/toys_f5_a7.json` sha256 `91b1665ba9236cf4fd26da058870d01193efd42f6e143a73faad06c14640bf82`
   - record: `benchmark/ec_s4/v4/out/f5/main/julia_f5.json` sha256 `0afa96e8522ab993b948ae7ab9dad5a6a2c926549689cb2b7482a402a098683b`
   - note: The seven yeses per stack are the f5 keys still yes in 'main now (A7)' (section 3b).
-- **papers/scheme-claims/main.tex:1221** (Trust: fault 12; yes-false). A7's rerun of the existing sets found three more: on the toys V1, V4 and V5 of the A4 amendment, main's VERIFIED-UNDER certified a flux whose only ln_mean takes BigFloat or Float32 arguments (MethodError).
+- **papers/scheme-claims/main.tex:1222** (Trust: fault 12; yes-false). A7's rerun of the existing sets found three more: on the toys V1, V4 and V5 of the A4 amendment, main's VERIFIED-UNDER certified a flux whose only ln_mean takes BigFloat or Float32 arguments (MethodError).
   - rests on: fault12
   - record: `benchmark/ec_s4/v4/out/a7/STEP2_A7.md` sha256 `0acada7052cb249fbd2e963648cc838474835f5f88413553087e81f63578460e`
   - record: `benchmark/ec_s4/v4/out/a7/julia_existing.json` sha256 `e3334c269c60e2f560484b35484fd8badf54667c337d68e8d678ee76db07ab08`
   - record: `benchmark/ec_s4/v4/out/a7/A4V_SCORING.md` sha256 `9eb307c6afde2cc0c106cf62ea8319bee620bf026427e8dfb637cd32121ca16b`
-- **papers/scheme-claims/main.tex:1225** (Trust: fault 12; yes-true). Round 2 is unchanged under A7, so no evaluated claim was affected; three verdicts on evaluated sets became U ...
+- **papers/scheme-claims/main.tex:1226** (Trust: fault 12; yes-true). Round 2 is unchanged under A7, so no evaluated claim was affected; three verdicts on evaluated sets became U ...
   - rests on: sets@a7, r2
   - record: `benchmark/ec_s4/v4/out/a7/STEP2_A7.md` sha256 `0acada7052cb249fbd2e963648cc838474835f5f88413553087e81f63578460e`
   - note: 'three verdicts ... became U' is no-only.
-- **papers/scheme-claims/main.tex:1226** (Trust: faults 8-12 summary; yes-false). Faults 8 to 12 have one shape: each time the reader certified code it had not read, or code Julia would not run ... five times, on 2026-12-11 and 2026-12-12, a rule that listed the bad cases let unread code through.
+- **papers/scheme-claims/main.tex:1227** (Trust: faults 8-12 summary; yes-false). Faults 8 to 12 have one shape: each time the reader certified code it had not read, or code Julia would not run ... five times, on 2026-12-11 and 2026-12-12, a rule that listed the bad cases let unread code through.
   - rests on: fault8, fault9, fault10, fault11, fault12
-- **papers/scheme-claims/main.tex:1327** (Development: A reader of Julia source; yes-true). This reader is a prototype under active fault-finding. In two days we found five fault families in it, faults 8 to 12 ...; none changed an evaluated claim.
+- **papers/scheme-claims/main.tex:1328** (Development: A reader of Julia source; yes-true). This reader is a prototype under active fault-finding. In two days we found five fault families in it, faults 8 to 12 ...; none changed an evaluated claim.
   - rests on: fault8, fault9, fault10, fault11, fault12, sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
   - record: `benchmark/ec_s4/v4/out/ix/STEP2_IX.md` sha256 `72324a9c131a7af845a554d48087e72dff28035769c0ef4a86b4cf6c4341c9e7`
   - record: `benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md` sha256 `9dab2fbec5f4b347578676e0e3eb1f954b95ed39cf4aa77e80a89f5f9effe6ea`
   - record: `benchmark/ec_s4/v4/out/a7/STEP2_A7.md` sha256 `0acada7052cb249fbd2e963648cc838474835f5f88413553087e81f63578460e`
   - note: 'five fault families' counts fault rows (yes-false); 'none changed an evaluated claim' is yes-true on every set at each amendment's STEP 2.
-- **papers/scheme-claims/main.tex:1337** (Development: A reader of Julia source; yes-false). on our toy M6 ... the frozen reader says V of a method Julia never calls. The newer reader (v4 with A6) refuses that case (U).
+- **papers/scheme-claims/main.tex:1338** (Development: A reader of Julia source; yes-false). on our toy M6 ... the frozen reader says V of a method Julia never calls. The newer reader (v4 with A6) refuses that case (U).
   - rests on: a6-M6
   - record: `benchmark/ec_s4/v4/out/a6/toys_a6.json` sha256 `133298a06aa4631ddc918288784c49e9781e6a1e24392301e7e07f461554560c`
   - record: `benchmark/ec_s4/v4/out/a6/julia_a6.json` sha256 `cd24c6d433021575fd7be6d95437e1613e871aa76acd4dcd122bfc71f8bac2d0`
-- **papers/scheme-claims/main.tex:1339** (Development: A reader of Julia source; yes-true). checked against Julia's which() for the \rn{ecdispatch.n} cases whose function has more than one method, \rn{ecdispatch.k} verdicts depend on it, and \rn{ecdispatch.nc} cases could not be checked.
+- **papers/scheme-claims/main.tex:1340** (Development: A reader of Julia source; yes-true). checked against Julia's which() for the \rn{ecdispatch.n} cases whose function has more than one method, \rn{ecdispatch.k} verdicts depend on it, and \rn{ecdispatch.nc} cases could not be checked.
   - macros: `ecdispatch.n` = 99, `ecdispatch.k` = 0, `ecdispatch.nc` = 0
   - rests on: which
   - record: `benchmark/ec_s4/v4/out/a6/which.json` sha256 `1ec5f4207630e636c622e3834376182eb10da497cf55cb91e7ae0b9f806b05b7`
   - record: `benchmark/ec_s4/v4/out/a6/WHICH_A6.md` sha256 `86ea8053e3146068438e12dc4f4b0cf08c0efd7287f1c642af2e183880c8ab05`
   - note: Rests on the frozen reader's decided verdicts on 99 C3 / round-2 cases (VERIFIED and REFUTED) and on Julia's which() (load + method pick, no flux value).
-- **papers/scheme-claims/main.tex:1345** (Development: A reader of Julia source; yes-true). the drop in v4's V is a relabelling to VERIFIED-UNDER, the same reading with its hypothesis now stated, not a loss.
+- **papers/scheme-claims/main.tex:1346** (Development: A reader of Julia source; yes-true). the drop in v4's V is a relabelling to VERIFIED-UNDER, the same reading with its hypothesis now stated, not a loss.
   - rests on: r2, sets@a4-executed-threshold
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
-- **papers/scheme-claims/main.tex:1354** (Development: A reader of Julia source; no-only). on the not-EC cases of our second round ..., \rn{eca4.loss} that were R are now U 'series branch' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict among them.
+- **papers/scheme-claims/main.tex:1355** (Development: A reader of Julia source; no-only). on the not-EC cases of our second round ..., \rn{eca4.loss} that were R are now U 'series branch' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict among them.
   - macros: `eca4.loss` = 46, `eca4.loss.a` = 27, `eca4.loss.b` = 12, `eca4.loss.c` = 7
   - rests on: r2-loss
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
-- **papers/scheme-claims/main.tex:1357** (Development: A reader of Julia source; yes-false). This step gave a false VERIFIED-UNDER on two of our toys in its first version (fault 8) and on five more ... (fault 9), and the reader's index rule gave a wrong verdict on 27 (fault 10), its method resolution on three (fault 11), and its reading of dispatch types, type annotations and package code on 17 of the 53 toys of a sweep in each stack and on three of this step's own toys (fault 12); all five were found by our own toys and fixed by refusing.
+- **papers/scheme-claims/main.tex:1358** (Development: A reader of Julia source; yes-false). This step gave a false VERIFIED-UNDER on two of our toys in its first version (fault 8) and on five more ... (fault 9), and the reader's index rule gave a wrong verdict on 27 (fault 10), its method resolution on three (fault 11), and its reading of dispatch types, type annotations and package code on 17 of the 53 toys of a sweep in each stack and on three of this step's own toys (fault 12); all five were found by our own toys and fixed by refusing.
   - rests on: fault8, fault9, fault10, fault11, fault12
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
   - record: `benchmark/ec_s4/v4/out/a7/STEP2_A7.md` sha256 `0acada7052cb249fbd2e963648cc838474835f5f88413553087e81f63578460e`
-- **papers/scheme-claims/main.tex:1525** (Conclusions; count). ... the \rn{faults.told} faults we know of in the checking itself: ten fixed (one of them latent, five in a reader under development), one closed by a deny-list ...
+- **papers/scheme-claims/main.tex:1526** (Conclusions; count). ... the \rn{faults.told} faults we know of in the checking itself: ten fixed (one of them latent, five in a reader under development), one closed by a deny-list ...
   - macros: `faults.told` = 12
   - rests on: fault8, fault9, fault10, fault11, fault12
   - record: `docs/FAULTS.md` sha256 `bae6313cff3250033e324182cda0dc28108607a57844015643922199caf94dbe`
   - note: Literals: 'ten', 'five'.
-- **papers/scheme-claims/main.tex:3254** (Appendix: the rows of docs/FAULTS.md; count). The \rn{faults.told} faults ... are \rn{faults.told.rows} rows: ..., five on the Julia source reader (faults 8 to 12) ...
+- **papers/scheme-claims/main.tex:3255** (Appendix: the rows of docs/FAULTS.md; count). The \rn{faults.told} faults ... are \rn{faults.told.rows} rows: ..., five on the Julia source reader (faults 8 to 12) ...
   - macros: `faults.told` = 12, `faults.told.rows` = 14, `faults.rows` = 45
   - rests on: fault8, fault9, fault10, fault11, fault12
   - record: `docs/FAULTS.md` sha256 `bae6313cff3250033e324182cda0dc28108607a57844015643922199caf94dbe`
 
 ### papers/workshop-exact-checker/main.tex
 
-- **papers/workshop-exact-checker/main.tex:396** (Known faults; count). We know of \rn{faults.told} faults in the checking itself (of \rn{faults.rows} fault-log rows; the full list: Supplement F). ... Faults (8)--(12) are in a prototype reader of Julia source outside this paper.
+- **papers/workshop-exact-checker/main.tex:412** (Known faults; count). We list \rn{faults.told} fault families in the checking itself, selected from \rn{faults.rows} fault-log rows (the list and the log: Supplement F). ... Faults (8)--(12) are in a prototype reader of Julia source outside this paper.
   - macros: `faults.told` = 12, `faults.rows` = 45
   - rests on: fault8, fault9, fault10, fault11, fault12
   - record: `docs/FAULTS.md` sha256 `bae6313cff3250033e324182cda0dc28108607a57844015643922199caf94dbe`
-- **papers/workshop-exact-checker/main.tex:402** (Known faults; yes-true). Its gate J0b, run on round 2's stored cases, keeps all \rn{ecj0b.rtwos.kept} of the \rn{ecj0b.rtwos.yes} yes cases and refuses \rn{ecj0b.rtwos.refused}, but all \rn{ecj0b.rtwos.ec} of them are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes. Beyond the wrong empty-domain VERIFIEDs above, we know of no verdict in this paper that these faults change.
+- **papers/workshop-exact-checker/main.tex:419** (Known faults; yes-true). In a separate test of that reader, a runtime check kept all \rn{ecj0b.rtwos.kept} of the \rn{ecj0b.rtwos.yes} cases it had accepted and refused \rn{ecj0b.rtwos.refused}; all \rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check catches a false acceptance. Beyond the wrong empty-domain VERIFIEDs above, we know of no other wrong VERIFIED or REFUTED in the audited runs that these faults cause.
   - macros: `ecj0b.rtwos.kept` = 963, `ecj0b.rtwos.yes` = 963, `ecj0b.rtwos.refused` = 0, `ecj0b.rtwos.ec` = 963
   - rests on: sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
@@ -169,11 +169,11 @@ Traced by hand (every occurrence of Julia, ec_s4, VERIFIED-UNDER, run 14 and the
 
 ### papers/workshop-exact-checker-supplement/main.tex
 
-- **papers/workshop-exact-checker-supplement/main.tex:274** (F. Known faults; count). We know of \rn{faults.told} faults in the checking itself (of \rn{faults.rows} fault-log rows): ... (8)--(12) Five faults of one shape in a prototype Julia-source reader ... that certified code it had not read or Julia would not run ... Found 2026-12-11/12, four by our toy sweeps.
+- **papers/workshop-exact-checker-supplement/main.tex:313** (F. Known faults; count). We list \rn{faults.told} fault families in the checking itself, selected from the \rn{faults.rows} rows of the fault log: ... (8)--(12) Five faults of one shape in a prototype Julia-source reader ... that certified code it had not read or Julia would not run ... Found 2026-12-11/12, four by our toy sweeps.
   - macros: `faults.told` = 12, `faults.rows` = 45
   - rests on: fault8, fault9, fault10, fault11, fault12
   - record: `docs/FAULTS.md` sha256 `bae6313cff3250033e324182cda0dc28108607a57844015643922199caf94dbe`
-- **papers/workshop-exact-checker-supplement/main.tex:285** (F. Known faults; yes-true). each closed by default refusal; at the text level (no package load), no claim changed. The reader's gate J0b, run end to end on round 2's stored cases, keeps all \rn{ecj0b.rtwos.kept} of the \rn{ecj0b.rtwos.yes} yes cases and refuses \rn{ecj0b.rtwos.refused}, but all \rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes.
+- **papers/workshop-exact-checker-supplement/main.tex:327** (F. Known faults; yes-true). each closed by default refusal; at the text level (no package load), no claim changed. The reader's gate J0b, run end to end on round 2's stored cases, keeps all \rn{ecj0b.rtwos.kept} of the \rn{ecj0b.rtwos.yes} yes cases and refuses \rn{ecj0b.rtwos.refused}, but all \rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes.
   - macros: `ecj0b.rtwos.kept` = 963, `ecj0b.rtwos.yes` = 963, `ecj0b.rtwos.refused` = 0, `ecj0b.rtwos.ec` = 963
   - rests on: sets@a4-executed-threshold, sets@a4-allowlist, sets@ix, sets@a6s, sets@a7, r2
   - record: `benchmark/ec_s4/v4/out/STEP2_A4.md` sha256 `fcae31f53c04f1766b54afe648a298a73410711843d553acee8940059f020245`
@@ -181,7 +181,7 @@ Traced by hand (every occurrence of Julia, ec_s4, VERIFIED-UNDER, run 14 and the
   - record: `benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md` sha256 `9dab2fbec5f4b347578676e0e3eb1f954b95ed39cf4aa77e80a89f5f9effe6ea`
   - record: `benchmark/ec_s4/v4/out/a7/STEP2_A7.md` sha256 `0acada7052cb249fbd2e963648cc838474835f5f88413553087e81f63578460e`
   - record: `benchmark/ec_s4/v4/out/r2_stored/j0b/j0b_r2.json` sha256 `24c66362d3f847a9c350038634fa1fe8ee345b8a92ad9b0eb61d904aa78fd488`
-- **papers/workshop-exact-checker-supplement/main.tex:113** (A. Where each number comes from; count). faults.rows, faults.told: the table of docs/FAULTS.md (known_faults).
+- **papers/workshop-exact-checker-supplement/main.tex:118** (A. Where each number comes from; count). faults.rows, faults.told: the table of docs/FAULTS.md (known_faults).
   - macros: `faults.rows` = 45, `faults.told` = 12
   - rests on: fault8, fault9, fault10, fault11, fault12
   - record: `docs/FAULTS.md` sha256 `bae6313cff3250033e324182cda0dc28108607a57844015643922199caf94dbe`
@@ -454,8 +454,8 @@ Yes verdicts among them: 104 of 108. Not yes on record: Z10 (UNKNOWN), R16 (REFU
 
 ## 4. Numbers that rest on REFUTED or UNKNOWN verdicts only
 
-- papers/scheme-claims/main.tex:1138: `eca4.merged.wrong` = 4. The \rn{eca4.merged.wrong} toys that A4 as merged answered VERIFIED-UNDER are all U.
-- papers/scheme-claims/main.tex:1354: `eca4.loss` = 46, `eca4.loss.a` = 27, `eca4.loss.b` = 12, `eca4.loss.c` = 7. on the not-EC cases of our second round ..., \rn{eca4.loss} that were R are now U 'series branch' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict among them.
+- papers/scheme-claims/main.tex:1139: `eca4.merged.wrong` = 4. The \rn{eca4.merged.wrong} toys that A4 as merged answered VERIFIED-UNDER are all U.
+- papers/scheme-claims/main.tex:1355: `eca4.loss` = 46, `eca4.loss.a` = 27, `eca4.loss.b` = 12, `eca4.loss.c` = 7. on the not-EC cases of our second round ..., \rn{eca4.loss} that were R are now U 'series branch' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict among them.
 - Literal 'R16' / 'a false R on one' (scheme-claims fault 10): the frozen-and-v4 false REFUTED on ix toy R16 (`out/ix/toys_ix_main.json`).
 - Literals 'all 27 toys are U', 'all four ... fixed by refusing', 'Four of the new toys ... are refused too': UNKNOWN verdicts after the fixes (`out/ix/STEP2_IX.md`, `out/a6/s/STEP2_A6S.md`).
 - `ecdispatch.k` = 0 and `ecdispatch.nc` = 0 rest on the frozen reader's REFUTED verdicts as well as its yes verdicts on the 99 which.json cases (both kinds count as 'decided').
