@@ -5,12 +5,14 @@ scorer-hole correction (entry 20261212T083000Z) and its rescore; the J0 records 
 files; a live Julia check that skips without Julia and StaticArrays."""
 import hashlib
 import json
+import math
 import struct
 import sys
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
+from conftest import assert_moved_under_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -311,7 +313,11 @@ ADDENDUM = PREREG / "20261212T101700Z-ec-s4-v4-j0-julia-version-addendum.md"
 MYVEC_CORRECTION = PREREG / "20261212T101800Z-ec-s4-v4-j0-myvec-correction.md"
 MACRO_RERUN = PREREG / "20261212T112203Z-ec-s4-v4-j0-macro-rerun.md"
 B07_RERUN = PREREG / "20261212T121854Z-ec-s4-v4-j0-b07-rerun.md"
+OWN_EC = PREREG / "20261213T102727Z-ec-s4-v4-j0-own-ec-non-finite.md"
+OWN_EC_RECORD = PREREG / "20261213T110000Z-ec-s4-v4-j0-own-ec-record.md"
 OUTJ = V4 / "out" / "j0"
+# j0_report.py as entries 101700Z, 112203Z and 121854Z name it; amendment 20261213T102727Z changed own_ec after them
+REPORT_BEFORE_OWN_EC = "2520f43336175c1a97fa4029ab9ee5c694dc7ffdb48167effc8228cfeb54b1a0"
 # the report as the RECORD saw it is kept in out/j0/record_20261212T101600Z/ (the addendum regenerated it with the
 # Julia version on every row; nothing else moved)
 RECORDS = {"record_20261212T101600Z/J0_RESULTS.md": "53c7272c154cc07cc1c569fff3febebff409d00bfaafc1581f5e26c0b9286b6a",
@@ -335,11 +341,12 @@ def test_records_by_sha256():
         assert sha(OUTJ / "addendum_20261212T101700Z" / f) in m, f
         assert sha(OUTJ / "macro_20261212T112203Z" / f) in m, f      # the report after the macro rerun, kept
         assert sha(OUTJ / "macro_20261212T112203Z" / f) in b, f
-        assert sha(OUTJ / f) in b, f                                 # the report after the B07 rerun
-    for f in ("j0_gate.py", "j0_report.py"):
-        assert sha(V4 / f) in a, f
-        assert sha(V4 / f) in m, f
-        assert sha(V4 / f) in b, f
+        assert sha(OUTJ / "b07_20261212T121854Z" / f) in b, f       # the report after the B07 rerun, kept
+        assert sha(OUTJ / "b07_20261212T121854Z" / f) in OWN_EC.read_text(), f
+        assert sha(OUTJ / f) in OWN_EC_RECORD.read_text(), f        # the report after the own_ec amendment
+    assert sha(V4 / "j0_gate.py") in a and sha(V4 / "j0_gate.py") in m and sha(V4 / "j0_gate.py") in b
+    assert REPORT_BEFORE_OWN_EC in a and REPORT_BEFORE_OWN_EC in m and REPORT_BEFORE_OWN_EC in b
+    assert_moved_under_entry("benchmark/ec_s4/v4/j0_report.py", REPORT_BEFORE_OWN_EC, OWN_EC.name)
     assert sha(V4 / "j0_macro_rerun.py") in m
     assert sha(V4 / "j0_b07_rerun.py") in b
     assert len(list((OUTJ / "run" / "julia_pre14").glob("*.json"))) == 8
@@ -350,11 +357,30 @@ def test_regenerated_report_moved_only_the_version_fields():
     """The addendum's report equals the RECORD's row for row, apart from the four version fields (and the summary's
     julia_envs)."""
     old = json.loads((OUTJ / "record_20261212T101600Z" / "j0_results.json").read_text())
-    new = json.loads((OUTJ / "j0_results.json").read_text())
+    new = json.loads((OUTJ / "addendum_20261212T101700Z" / "j0_results.json").read_text())
     assert [{k: v for k, v in r.items() if k not in VERSION_FIELDS} for r in new["rows"]] == old["rows"]
     s = dict(new["summary"])
     s.pop("julia_envs")
     assert s == old["summary"]
+
+
+def test_own_ec_amendment_moved_only_two_labels():
+    """The report after amendment 20261213T102727Z equals the B07 rerun's (kept in b07_20261212T121854Z/) apart
+    from own_julia_ec on B32 and lm_bad_21 (not EC -> EC) and the summary's list of kept-not-EC rows; no J0 verdict,
+    reason or count moves."""
+    old = json.loads((OUTJ / "b07_20261212T121854Z" / "j0_results.json").read_text())
+    new = json.loads((OUTJ / "j0_results.json").read_text())
+    moved = {("blind1", "B32", "a4"), ("c3", "lm_bad_21", "a4")}
+    assert len(old["rows"]) == len(new["rows"])
+    for a, b in zip(old["rows"], new["rows"]):
+        if (a["set"], a["id"], a["stack"]) in moved:
+            assert (a["own_julia_ec"], b["own_julia_ec"]) == ("not EC", "EC")
+            a, b = {**a, "own_julia_ec": None}, {**b, "own_julia_ec": None}
+        assert a == b
+    so, sn = dict(old["summary"]), dict(new["summary"])
+    assert sorted(set(so.pop("kept_but_own_julia_not_ec")) - set(sn.pop("kept_but_own_julia_not_ec"))) == [
+        "blind1 B32 (a4)", "c3 lm_bad_21 (a4)"]
+    assert so == sn
 
 
 def test_julia_version_on_every_verdict(G):
@@ -534,3 +560,71 @@ def test_record_counts():
     assert all(r["j0_verdict"] == "UNKNOWN" for r in rows if r["set"].startswith("r2"))
     # REFUTED / UNKNOWN untouched
     assert all(r["j0_verdict"] == r["verdict"] for r in rows if r["verdict"] not in ("VERIFIED", "VERIFIED-UNDER"))
+
+
+# ------------------------------------------------------------------------------------------------ own_ec, non-finite
+
+def _burgers_run(G, flux, nan_at=()):
+    """A Float64 run of J0 at P for Burgers: flux(ul, ur) at each point, NaN at the indices in nan_at."""
+    pts = G.points("burgers")
+    return {"outcome": "ran", "float64": {"points": [
+        {"ok": [_hex(float("nan") if i in nan_at else flux(p[0], p[1]))]} for i, p in enumerate(pts)]}}
+
+
+def _ec_burgers(a, b):
+    return (a * a + a * b + b * b) / 6
+
+
+def test_own_ec_all_finite_unchanged(G):
+    """Amendment 20261213T102727Z: without a non-finite value the label is the residuals' label, as before."""
+    RP = _mod("j0_report")
+    assert RP.own_ec(_burgers_run(G, _ec_burgers), "burgers") == {"tadmor": "EC", "all": "EC"}
+    central = _burgers_run(G, lambda a, b: (a * a + b * b) / 4)
+    assert RP.own_ec(central, "burgers") == {"tadmor": "not EC", "all": "not EC"}
+
+
+def test_own_ec_nan_only_at_excluded_equal_pairs_is_skipped_by_the_tadmor_label(G):
+    """B32-like: NaN only at the 4 equal pairs (indices 24-27), which the tadmor label (VERIFIED-UNDER) excludes."""
+    RP = _mod("j0_report")
+    run = _burgers_run(G, _ec_burgers, nan_at=range(24, 28))
+    assert RP.own_ec(run, "burgers") == {"tadmor": "EC", "all": "not EC"}
+    assert RP.own_ec(_burgers_run(G, _ec_burgers, nan_at=(27,)), "burgers") == {"tadmor": "EC", "all": "not EC"}
+
+
+def test_own_ec_nan_at_a_covered_point_is_not_ec(G):
+    """A non-finite value at a point the label covers gives "not EC": each of the 24 distinct pairs on both labels
+    (NaN and inf), and each equal pair on the "all" label (the one a VERIFIED row is judged on)."""
+    RP = _mod("j0_report")
+    for i in range(24):
+        assert RP.own_ec(_burgers_run(G, _ec_burgers, nan_at=(i,)), "burgers") == {"tadmor": "not EC",
+                                                                                  "all": "not EC"}, i
+    for i in range(24, 28):
+        assert RP.own_ec(_burgers_run(G, _ec_burgers, nan_at=(i,)), "burgers")["all"] == "not EC", i
+    inf = _burgers_run(G, _ec_burgers)
+    inf["float64"]["points"][5]["ok"] = [_hex(float("inf"))]
+    assert RP.own_ec(inf, "burgers") == {"tadmor": "not EC", "all": "not EC"}
+
+
+def test_own_ec_exclusion_is_no_wider_than_the_equal_pairs(G, monkeypatch):
+    """The tadmor label skips only the 4 exactly equal pairs. A NaN at a distinct pair gives "not EC" however near
+    it is to an equal state: P's nearest distinct pair, and a pair one Float64 step apart put in its place."""
+    RP = _mod("j0_report")
+    pts = G.points("burgers")
+    near = min(range(24), key=lambda i: abs(pts[i][0] - pts[i][1]))
+    assert RP.own_ec(_burgers_run(G, _ec_burgers, nan_at=(near,)), "burgers")["tadmor"] == "not EC"
+    a = pts[near][0]
+    nudged = [list(p) for p in pts]
+    nudged[near] = [a, math.nextafter(a, math.inf)]
+    monkeypatch.setattr(G, "points", lambda system: nudged)
+    assert RP.own_ec(_burgers_run(G, _ec_burgers), "burgers")["tadmor"] == "EC"   # finite there: still EC
+    assert RP.own_ec(_burgers_run(G, _ec_burgers, nan_at=(near,)), "burgers")["tadmor"] == "not EC"
+
+
+def test_own_ec_labels_of_the_recorded_non_finite_rows():
+    """The three rows whose J0 Float64 run has a non-finite value (amendment 20261213T102727Z item 4): B32 and
+    lm_bad_21 (NaN only at the equal pairs) are EC on the tadmor label they are judged on; B34 stays not EC."""
+    d = json.loads((OUTJ / "j0_results.json").read_text())
+    got = {(r["set"], r["id"], r["stack"]): (r["verdict"], r["own_julia_ec"]) for r in d["rows"]}
+    assert got["blind1", "B32", "a4"] == ("VERIFIED-UNDER", "EC")
+    assert got["c3", "lm_bad_21", "a4"] == ("VERIFIED-UNDER", "EC")
+    assert got["blind1", "B34", "a4"] == ("VERIFIED-UNDER", "not EC")

@@ -92,7 +92,7 @@ Yes verdicts the papers cite as false (yes_verdicts.json 'cited_false', the yes 
 Over-refusals (J0 refused; J0's own Julia run is EC at P, or an existing Julia record says EC / reference): 0.
 
 
-Kept by J0 although J0's own Julia Float64 run at P is not EC (context: J0 compares values with the reading, not entropy conservation): c3 lm_bad_21 (a4), blind1 B27 (a6), blind1 B27 (a4), blind1 B32 (a4), blind1 B37 (a6), blind1 B37 (a4).
+Kept by J0 although J0's own Julia Float64 run at P is not EC (context: J0 compares values with the reading, not entropy conservation): blind1 B27 (a6), blind1 B27 (a4), blind1 B37 (a6), blind1 B37 (a4).
 
 ## Every verdict J0 changed
 

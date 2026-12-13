@@ -316,10 +316,8 @@
   "over_refusals": 0,
   "over_refusal_rows": [],
   "kept_but_own_julia_not_ec": [
-   "c3 lm_bad_21 (a4)",
    "blind1 B27 (a6)",
    "blind1 B27 (a4)",
-   "blind1 B32 (a4)",
    "blind1 B37 (a6)",
    "blind1 B37 (a4)"
   ],
@@ -7253,7 +7251,7 @@
    "method_loc": "src/flux.jl:12",
    "verdict_now": "VERIFIED-UNDER",
    "julia_outcome": "ran",
-   "own_julia_ec": "not EC",
+   "own_julia_ec": "EC",
    "record_julia_label": null,
    "false_yes_before": null,
    "false_yes_after": null,
@@ -79976,7 +79974,7 @@
    "method_loc": "src/flux.jl:1",
    "verdict_now": "VERIFIED-UNDER",
    "julia_outcome": "ran",
-   "own_julia_ec": "not EC",
+   "own_julia_ec": "EC",
    "record_julia_label": "not EC",
    "false_yes_before": false,
    "false_yes_after": false,

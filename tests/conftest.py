@@ -56,6 +56,25 @@ def show_on_history(rev: str, rel: str) -> bytes:
     return got.stdout
 
 
+def assert_moved_under_entry(rel: str, before: str, entry_name: str) -> None:
+    """A file that earlier entries pin by sha256 `before` was changed under the later prereg entry `entry_name`
+    (benchmark/prereg/): the entry names `before` and the file's sha256 now, and at the commit that added the entry
+    (found with git log) the file still had `before`, so the entry was committed before the change."""
+    import hashlib
+    entry = ROOT / "benchmark" / "prereg" / entry_name
+    text = entry.read_text(encoding="utf-8")
+    now = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+    assert before in text, f"{entry_name} does not name {rel}'s sha256 before ({before})"
+    assert now in text, f"{entry_name} does not name {rel}'s sha256 now ({now})"
+    added = _git("log", "--no-renames", "--diff-filter=A", "--format=%H", "--",
+                 str(entry.relative_to(ROOT))).stdout.decode().split()
+    if not added:
+        fail_unless_shallow(f"no commit adds {entry_name}")
+    assert len(added) == 1, added
+    assert hashlib.sha256(show_on_history(added[0], rel)).hexdigest() == before, \
+        f"{rel} had already changed when {entry_name} was committed"
+
+
 def prereg_index():
     """benchmark/prereg/index.py as a module: `entries()`, `lines()` and `text()` give the dated entries of the
     preregistration in order (the frozen ARTIFACT_PREREG.md's dated lines, then the files of benchmark/prereg/)."""

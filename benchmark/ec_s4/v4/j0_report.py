@@ -74,21 +74,21 @@ def false_yes(set_, verdict, lab) -> bool | None:
 
 
 def own_ec(row_julia, system) -> str | None:
-    """EC label of J0's own Float64 run at P (julia_blind1.residuals; tadmor and consistency < 1e-10), or None."""
+    """EC label of J0's own Float64 run at P (julia_blind1.residuals; tadmor and consistency < 1e-10), or None.
+    A non-finite component goes to julia_blind1.residuals as NaN, which counts it as an infinite residual of its
+    point's own residual: tadmor at the 24 distinct pairs, consistency at the 4 equal pairs. So it gives "not EC"
+    where its point counts, and the tadmor label (the one a VERIFIED-UNDER is judged on) skips the equal pairs
+    (amendment 20261213T102727Z)."""
     sys.path.insert(0, str(HERE))
     import j0_gate as G  # noqa: PLC0415
     import julia_blind1 as JB  # noqa: PLC0415
+    import mpmath as mp  # noqa: PLC0415
     if not row_julia or row_julia.get("outcome") != "ran" or system not in G.SYSTEMS:
         return None
     pts = row_julia["float64"]["points"]
     if any("ok" not in p for p in pts):
         return "threw"
-    vals = []
-    for p in pts:
-        v = [G._num_f64(s) for s in p["ok"]]
-        if any(x is None for x in v):
-            return "not EC"
-        vals.append([G._f(x) for x in v])
+    vals = [[mp.nan if x is None else G._f(x) for x in map(G._num_f64, p["ok"])] for p in pts]
     tad, con = JB.residuals(system, G.points(system), vals, 24, 50)
     return {"tadmor": "EC" if tad < JB.EC_BELOW else "not EC", "all": "EC" if max(tad, con) < JB.EC_BELOW
             else "not EC"}

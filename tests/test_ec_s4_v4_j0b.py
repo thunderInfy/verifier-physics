@@ -11,6 +11,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import pytest
+from conftest import assert_moved_under_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -72,8 +73,13 @@ def julia_from_exact(row, scale=None, which=None, form=None):
 
 def test_entry_pins_the_harness(JG):
     e = ENTRY.read_text()
-    for f in ("j0_gate.py", "j0_report.py", "julia_blind1.py", "julia_f5.py"):
+    for f in ("j0_gate.py", "julia_blind1.py", "julia_f5.py"):
         assert sha(V4 / f) in e, f
+    # j0_report.py as the amendment pins it; own_ec changed after (amendment 20261213T102727Z; J0b uses PHYSICAL only)
+    assert "2520f43336175c1a97fa4029ab9ee5c694dc7ffdb48167effc8228cfeb54b1a0" in e
+    assert_moved_under_entry("benchmark/ec_s4/v4/j0_report.py",
+                             "2520f43336175c1a97fa4029ab9ee5c694dc7ffdb48167effc8228cfeb54b1a0",
+                             "20261213T102727Z-ec-s4-v4-j0-own-ec-non-finite.md")
     # j0b_gate.py as run is pinned by the amendment; its report sentence was added after (correction, report only)
     c = CORRECTION.read_text()
     assert "6109b69c38c57d4b68e5f5a51b4759deb0fbdcdcd20dc1f62084607b9871676e" in e and sha(V4 / "j0b_gate.py") in c

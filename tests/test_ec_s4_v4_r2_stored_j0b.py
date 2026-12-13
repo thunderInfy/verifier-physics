@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from conftest import assert_moved_under_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -49,6 +50,8 @@ RUN_FILES = {   # as the RECORD lists them; julia.jsonl and the reader rows by t
     "packages.jsonl": "29e428870aa8fff14b168d24a4f80bea92cd405a3e7204278e226d54e5a5259c",
     "reader.jsonl.xz": "9b127eb608abbc0a0589254a91db28bbdcc3f3146d7cbb91a49aa095d13fb188",
 }
+# j0_report.py: own_ec only (amendment 20261213T102727Z); this run imports j0_report for its PHYSICAL sentence alone
+MOVED_AFTER = {"j0_report.py": "20261213T102727Z-ec-s4-v4-j0-own-ec-non-finite.md"}
 READER_ROWS_SHA256 = "6a535e63efd7ceaf6f66ee38a60ccb6e499ffe22c5291c887b6316f22bf7803f"
 JULIA_SHA256 = "5efe729ca09c8c2bf6a1b20a7a66c89bdc9f48e14c89a076a1a9bafc27232b3f"
 LIVE = (("r2A", "00070"), ("r2A", "00496"), ("r2A", "01442"))   # burgers_n, euler2d normal, swe2d normal
@@ -79,8 +82,11 @@ def test_driver_and_gate_files_are_the_pinned_ones():
     w = WINDOW.read_text()
     assert DRIVER_SHA256 in w
     for n, h in GATE_FILES.items():
-        assert sha((V4 / n).read_bytes()) == h, n
         assert n in w and h in w, n
+        if n in MOVED_AFTER:     # changed under a later entry, in code the run does not call
+            assert_moved_under_entry(f"benchmark/ec_s4/v4/{n}", h, MOVED_AFTER[n])
+        else:
+            assert sha((V4 / n).read_bytes()) == h, n
     assert X.window_entry() == "20261212T165145Z"
 
 
