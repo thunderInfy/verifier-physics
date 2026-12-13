@@ -602,6 +602,24 @@ def _check(spec: dict, shock_grids, rarefaction_grids, riemann_grids) -> dict:
     return {"checks": out, "claims": verdicts}
 
 
+def _half_entropy_pair(spec: dict) -> dict | None:
+    """The MALFORMED entropy_stability row when claims.entropy_stability gives eta without q or q without eta (an
+    entropy pair is both or neither), naming the missing key; else None. Decided here, before
+    checks.entropy_stability runs, because checks.py is pinned by sha256 (benchmark/claims_r5/run_r5.py PINS)."""
+    given = spec["claims"]["entropy_stability"]
+    if ("eta" in given) == ("q" in given):
+        return None
+    have, missing = ("eta", "q") if "eta" in given else ("q", "eta")
+    cfl = given.get("cfl")
+    claim = ("semi-discrete entropy stability (Tadmor): Q = -(v(uR) - v(uL))*(F(uL, uR) - F*(uL, uR)) >= 0 "
+             "for all uL, uR" + (f" with lam*|uL|, lam*|uR| <= {cfl}" if cfl else ""))
+    return checks.ill_posed("entropy_stability", claim,
+                            f"claims.entropy_stability gives {have} without {missing}: an entropy pair is (eta, q), "
+                            f"both or neither (neither: the default for Burgers' u^2/2); the missing key is "
+                            f"'{missing}', so the spec, not the scheme, is at fault",
+                            {"missing key": missing, "given": {have: given[have]}})
+
+
 def _rows(spec: dict, names, shock_grids, rarefaction_grids, riemann_grids) -> list[dict]:
     """The raw rows: every checker the spec asks for, each through `_run`."""
     if names and set(names) <= set(CLASS_ONLY):          # claims about a class (coefficients, fluxes, limiters): no scheme
@@ -620,7 +638,12 @@ def _rows(spec: dict, names, shock_grids, rarefaction_grids, riemann_grids) -> l
         run(shock.study, spec, shock_grids)
     if "entropy_stability" in params or "entropy_stability" in wanted:
         # a named claim can need Tadmor's check without the spec claiming it: run it with the defaults
-        run(checks.entropy_stability, {**spec, "claims": {"entropy_stability": {}, **params}})
+        tadmor = {**spec, "claims": {"entropy_stability": {}, **params}}
+        half = _half_entropy_pair(tadmor)
+        if half:
+            out.append(half)
+        else:
+            run(checks.entropy_stability, tadmor)
     if "monotone_cfl" in params or "monotone_under_cfl" in names:
         run(checks.monotonicity, spec)
     if "steady_nonentropy_step" in wanted:

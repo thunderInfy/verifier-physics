@@ -4,14 +4,18 @@ on (the claimed range of nu = a*lam, lam > 0 or lam != 0 where the row assumes i
 |f'|*lam <= c for a constant f', and every denominator the spec writes) have a common point; if not, the row is
 MALFORMED (ill-posed input), and so is every claim it decides. A domain of one point stays a domain."""
 
+import hashlib
 import json
+from pathlib import Path
 
 import pytest
 
 import physverify.schemes as S
+from physverify.schemes import checks
 from physverify.schemes import check, empty_domain
 
 LF = "(uL+uR)/2-(uR-uL)/(2*lam)"
+ROOT = Path(__file__).resolve().parents[1]
 RUSANOV_BURGERS = "(uL^2/2+uR^2/2)/2 - max(abs(uL),abs(uR))*(uR-uL)/2"
 
 
@@ -154,6 +158,14 @@ def test_half_an_entropy_pair_is_malformed_and_names_the_missing_key(given, miss
     assert v["verdict"] == "MALFORMED" and row["status"] == "MALFORMED", v
     assert f"the missing key is '{missing}'" in row["detail"] and row["witness"]["missing key"] == missing
     assert f"'{missing}'" in v["detail"]
+    # decided in schemes._half_entropy_pair (checks.py is pinned): the row's claim is the check's own text
+    for cfl in (None, "1/2"):
+        claimed = {"cfl": cfl} if cfl else {}
+        whole = checks.entropy_stability({**s, "claims": {"entropy_stability": claimed}})
+        half = S._half_entropy_pair({**s, "claims": {"entropy_stability": {**given, **claimed}}})
+        assert half["claim"] == whole["claim"] and half["status"] == "MALFORMED"
+    assert hashlib.sha256((ROOT / "physverify/schemes/checks.py").read_bytes()).hexdigest() == \
+        "22f61f4d252fbce891f674c04a189742d7726ce1927c390a9d672c543d9d39d8"
 
 
 def test_the_two_chen_shu_readings_get_a_verdict():

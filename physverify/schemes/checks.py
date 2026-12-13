@@ -513,13 +513,6 @@ def entropy_stability(spec: dict) -> dict:
     claim = ("semi-discrete entropy stability (Tadmor): Q = -(v(uR) - v(uL))*(F(uL, uR) - F*(uL, uR)) >= 0 "
              "for all uL, uR" + (f" with lam*|uL|, lam*|uR| <= {cfl}" if cfl else ""))
     assumptions = [SEMI_DISCRETE] + ([f"lam*|uL|, lam*|uR| <= {cfl} (a CFL-type bound on the states)"] if cfl else [])
-    given = spec["claims"]["entropy_stability"]
-    if ("eta" in given) != ("q" in given):
-        have, missing = ("eta", "q") if "eta" in given else ("q", "eta")
-        return ill_posed("entropy_stability", claim,
-                         f"claims.entropy_stability gives {have} without {missing}: an entropy pair is (eta, q), both "
-                         f"or neither (neither: the default for Burgers' u^2/2); the missing key is '{missing}', so "
-                         "the spec, not the scheme, is at fault", {"missing key": missing, "given": {have: given[have]}})
     if cfl is not None:
         try:
             c = Fraction(cfl)
