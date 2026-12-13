@@ -1,0 +1,269 @@
+{
+ "store": "papers/scheme-claims/lean_measured_key_60c39062c670.json",
+ "units": [
+  {
+   "tag": "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+   "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "uid": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "claim_index": 0,
+   "kind": "update_conserves",
+   "theorem": "cert_0",
+   "file_sha20": "9441fc8bf05f993773dd",
+   "statement_sha256": "465d035ddd5773ebf63e039d30e1200723c8ead23b695ece375694420d1ade93",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+   "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "uid": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "claim_index": 2,
+   "kind": "update_conserves_order_p",
+   "theorem": "cert_2",
+   "file_sha20": "c1a6b9ad7df3918e4164",
+   "statement_sha256": "ebb9502a59f0cf42a3162e9c7212eda22f075965dc6f77c96ea06d700cc281f5",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-central-quartic-explicit-euler-c1-ord",
+   "spec": "specs/kernels/central-quartic-explicit-euler.json",
+   "uid": "benchmark/kernels/central-quartic-explicit-euler.json",
+   "claim_index": 1,
+   "kind": "update_conserves_order_p",
+   "theorem": "cert_1",
+   "file_sha20": "8a2b94c923bad8911257",
+   "statement_sha256": "ee84fd97163a6d1679b6216fcfdfb1f8d3e5b0d1eb0a7e44b962e34f0d4a14a0",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-central-quartic-symplectic-euler-c0-upd",
+   "spec": "specs/kernels/central-quartic-symplectic-euler.json",
+   "uid": "benchmark/kernels/central-quartic-symplectic-euler.json",
+   "claim_index": 0,
+   "kind": "update_conserves",
+   "theorem": "cert_0",
+   "file_sha20": "1b33d0342ac6b2fec168",
+   "statement_sha256": "46746929d270aead30f8275567ed8c9c77f72779e1249ec0881958beb02e9001",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-central-quartic-verlet-c0-upd",
+   "spec": "specs/kernels/central-quartic-verlet.json",
+   "uid": "benchmark/kernels/central-quartic-verlet.json",
+   "claim_index": 0,
+   "kind": "update_conserves",
+   "theorem": "cert_0",
+   "file_sha20": "c619c801c1c766397bf0",
+   "statement_sha256": "b0318dcc2ace6585af62c6b6e47baf14b11121820edcf114d4a0799d9dfbfbdd",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-central-quartic-verlet-c1-ord",
+   "spec": "specs/kernels/central-quartic-verlet.json",
+   "uid": "benchmark/kernels/central-quartic-verlet.json",
+   "claim_index": 1,
+   "kind": "update_conserves_order_p",
+   "theorem": "cert_1",
+   "file_sha20": "e27b2b18c4070ab02e78",
+   "statement_sha256": "16d5b37d8e0384eb8cf050cd55e6375777e6edabed7a3aa7124de901d0dfc44d",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+   "spec": "specs/kernels/oscillator-adjoint-symplectic-euler.json",
+   "uid": "benchmark/kernels/oscillator-adjoint-symplectic-euler.json",
+   "claim_index": 1,
+   "kind": "update_conserves",
+   "theorem": "cert_1",
+   "file_sha20": "fc746c60733559b77ea9",
+   "statement_sha256": "4203b33dff48a2dd2afd56bf68ef9bcc8f547091eb8e720a297fdc862ff20998",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+   "spec": "specs/kernels/oscillator-implicit-midpoint.json",
+   "uid": "benchmark/kernels/oscillator-implicit-midpoint.json",
+   "claim_index": 0,
+   "kind": "update_conserves",
+   "theorem": "cert_0",
+   "file_sha20": "29d725d76fbbd8c72cb5",
+   "statement_sha256": "fe988d03b302fe8b937875336ef5c440c9544b19e3d1e6adc9dec7f2f18197b7",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-oscillator-symplectic-euler-c1-upd",
+   "spec": "specs/kernels/oscillator-symplectic-euler.json",
+   "uid": "benchmark/kernels/oscillator-symplectic-euler.json",
+   "claim_index": 1,
+   "kind": "update_conserves",
+   "theorem": "cert_1",
+   "file_sha20": "aec4fcefba145a81e786",
+   "statement_sha256": "28aa9e299f85ba9eb1510c08388f2254b0baa2ebdf8af5837309a611a63d94a9",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "ker-oscillator-symplectic-euler-c2-ord",
+   "spec": "specs/kernels/oscillator-symplectic-euler.json",
+   "uid": "benchmark/kernels/oscillator-symplectic-euler.json",
+   "claim_index": 2,
+   "kind": "update_conserves_order_p",
+   "theorem": "cert_2",
+   "file_sha20": "2af93aeb810129e6da47",
+   "statement_sha256": "f39c25c3190c65ee0e517e38ebb2159e003ef82201b8367fa121a457a3339cd8",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-central-quartic-explicit-euler-c1-ord",
+   "spec": "specs/variational/central-quartic-explicit-euler.json",
+   "uid": "benchmark/variational/central-quartic-explicit-euler.json",
+   "claim_index": 1,
+   "kind": "update_conserves_order_p",
+   "theorem": "cert_1",
+   "file_sha20": "9be4f8b8be5168f85037",
+   "statement_sha256": "8638a04aec06d45c7a16de9a079ff4ab8369377ad3e9f6f8473bd1b33973cd07",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-central-quartic-symplectic-euler-c0-upd",
+   "spec": "specs/variational/central-quartic-symplectic-euler.json",
+   "uid": "benchmark/variational/central-quartic-symplectic-euler.json",
+   "claim_index": 0,
+   "kind": "update_conserves",
+   "theorem": "cert_0",
+   "file_sha20": "19d9c6023449d9dcda42",
+   "statement_sha256": "9f4422b4a2095a22918cf955460aa2830465cf1d0610afe5f9ac20b1d4c59b01",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-central-quartic-trapezoid-c0-dmom",
+   "spec": "specs/variational/central-quartic-trapezoid.json",
+   "uid": "benchmark/variational/central-quartic-trapezoid.json",
+   "claim_index": 0,
+   "kind": "discrete_momentum_conserved",
+   "theorem": "cert_0",
+   "file_sha20": "bb1218e697c004d79a04",
+   "statement_sha256": "e9777c41c17b9ebccd3661f6d41e0f7a86e8c3cbdead820ae949f7481d168755",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-central-quartic-verlet-c0-upd",
+   "spec": "specs/variational/central-quartic-verlet.json",
+   "uid": "benchmark/variational/central-quartic-verlet.json",
+   "claim_index": 0,
+   "kind": "update_conserves",
+   "theorem": "cert_0",
+   "file_sha20": "568be5443b9830798dfd",
+   "statement_sha256": "76da459e196992b177747d20a335b885bef3f729c017c2157c407c21037c8bb7",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-central-quartic-verlet-c1-ord",
+   "spec": "specs/variational/central-quartic-verlet.json",
+   "uid": "benchmark/variational/central-quartic-verlet.json",
+   "claim_index": 1,
+   "kind": "update_conserves_order_p",
+   "theorem": "cert_1",
+   "file_sha20": "7ba084c22fe38bd417ce",
+   "statement_sha256": "a17a51f9e57435c8d03b2a7b063efb9ceab95b64f3a222725a2d7b76abc19ea8",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-free-particle-2d-c0-dmom",
+   "spec": "specs/variational/free-particle-2d.json",
+   "uid": "benchmark/variational/free-particle-2d.json",
+   "claim_index": 0,
+   "kind": "discrete_momentum_conserved",
+   "theorem": "cert_0",
+   "file_sha20": "cc1844c685603ae3064e",
+   "statement_sha256": "f8719c6b6ef8fe71bd2cc75f052c0e2dd246a962f419bb5f321239cb50c7e884",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-free-particle-2d-c1-dmom",
+   "spec": "specs/variational/free-particle-2d.json",
+   "uid": "benchmark/variational/free-particle-2d.json",
+   "claim_index": 1,
+   "kind": "discrete_momentum_conserved",
+   "theorem": "cert_1",
+   "file_sha20": "55fe2f6331fe2cfd6c73",
+   "statement_sha256": "2c134af54db0cbd0d3f8c548a8cffbd341dafbc3e5fba7b560f01e008b84a56f",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-kepler-trapezoid-c0-dmom",
+   "spec": "specs/variational/kepler-trapezoid.json",
+   "uid": "benchmark/variational/kepler-trapezoid.json",
+   "claim_index": 0,
+   "kind": "discrete_momentum_conserved",
+   "theorem": "cert_0",
+   "file_sha20": "ef856b263859e3c37db3",
+   "statement_sha256": "ed4f882b5c7d78a5be779214d3b5a8fbde75506359f1fe73069f252183e234a3",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-oscillator-implicit-midpoint-map-c0-upd",
+   "spec": "specs/variational/oscillator-implicit-midpoint-map.json",
+   "uid": "benchmark/variational/oscillator-implicit-midpoint-map.json",
+   "claim_index": 0,
+   "kind": "update_conserves",
+   "theorem": "cert_0",
+   "file_sha20": "6df5bc4629683b46fc3a",
+   "statement_sha256": "9053e2066004527c47a3e131e80340b9db9c8ba48f080d6fbf6a6d26deb61dab",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-oscillator-midpoint-c0-del",
+   "spec": "specs/variational/oscillator-midpoint.json",
+   "uid": "benchmark/variational/oscillator-midpoint.json",
+   "claim_index": 0,
+   "kind": "del_equations",
+   "theorem": "cert_0",
+   "file_sha20": "64b1d76c03df882b70fd",
+   "statement_sha256": "846d5794efbc5fb82ab1f4f92a50eea077255810eb4c490330b96f1e2c63afff",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-oscillator-midpoint-c2-dmom",
+   "spec": "specs/variational/oscillator-midpoint.json",
+   "uid": "benchmark/variational/oscillator-midpoint.json",
+   "claim_index": 2,
+   "kind": "discrete_momentum_conserved",
+   "theorem": "cert_2",
+   "file_sha20": "22916a73c33113962276",
+   "statement_sha256": "d22c8babec69f82250539c2571d28a133fc87a2cc79f6bad3a38d3a70766683d",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-oscillator-rectangle-rule-c0-del",
+   "spec": "specs/variational/oscillator-rectangle-rule.json",
+   "uid": "benchmark/variational/oscillator-rectangle-rule.json",
+   "claim_index": 0,
+   "kind": "del_equations",
+   "theorem": "cert_0",
+   "file_sha20": "18aaf80d7199516294ff",
+   "statement_sha256": "513a3564fc9daf133eda012690304e2381ac4f31266b2bfeafb629631f88b8f5",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+   "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+   "uid": "benchmark/variational/oscillator-symplectic-euler-map.json",
+   "claim_index": 1,
+   "kind": "update_conserves",
+   "theorem": "cert_1",
+   "file_sha20": "0b06f93644007e16162c",
+   "statement_sha256": "9e0c0bb78d0ffd06b56c0fb2e699fba376101b1c4b6fe257e8936e99ae3a0c40",
+   "unit_key_matches_head": true
+  },
+  {
+   "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+   "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+   "uid": "benchmark/variational/oscillator-symplectic-euler-map.json",
+   "claim_index": 2,
+   "kind": "update_conserves_order_p",
+   "theorem": "cert_2",
+   "file_sha20": "67ba4a219bf5fd01a963",
+   "statement_sha256": "2e3b364f08f662f14e090df0a663c0131e5006142aa527abf23bd983efea7feb",
+   "unit_key_matches_head": true
+  }
+ ]
+}
