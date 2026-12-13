@@ -314,7 +314,7 @@ MYVEC_CORRECTION = PREREG / "20261212T101800Z-ec-s4-v4-j0-myvec-correction.md"
 MACRO_RERUN = PREREG / "20261212T112203Z-ec-s4-v4-j0-macro-rerun.md"
 B07_RERUN = PREREG / "20261212T121854Z-ec-s4-v4-j0-b07-rerun.md"
 OWN_EC = PREREG / "20261213T102727Z-ec-s4-v4-j0-own-ec-non-finite.md"
-OWN_EC_RECORD = PREREG / "20261213T110000Z-ec-s4-v4-j0-own-ec-record.md"
+OWN_EC_RECORD = PREREG / "20261213T103818Z-ec-s4-v4-j0-own-ec-record.md"
 OUTJ = V4 / "out" / "j0"
 # j0_report.py as entries 101700Z, 112203Z and 121854Z name it; amendment 20261213T102727Z changed own_ec after them
 REPORT_BEFORE_OWN_EC = "2520f43336175c1a97fa4029ab9ee5c694dc7ffdb48167effc8228cfeb54b1a0"
