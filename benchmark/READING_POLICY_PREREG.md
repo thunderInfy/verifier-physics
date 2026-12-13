@@ -2171,4 +2171,23 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   No other text changes: `docs/claim-kinds.md` changes from sha256
   `fdde7f58388dc35bf96ae95bbb580627ba473d2b87003f4816fd938666ba34e4` to `docs/claim-kinds.md` (sha256
   `6ed3679235333c6b37cbb68dbf16e0e101eb01b29eb73146e3831c050bfee9b6`). The registry and the table do not change.
+- 2026-12-13, a change of bookkeeping only, written before the edit it declares. **Half an entropy pair in
+  `docs/spec-format.md`.** A behaviour change on main after the pins: since the change "entropy_stability: half an
+  entropy pair is MALFORMED" (2026-12-13), a `claims.entropy_stability` block with `eta` and no `q`, or with `q`
+  and no `eta`, gives the `entropy_stability` row `MALFORMED` ("ill-posed"), naming the missing key, and no longer
+  raises `KeyError: 'q'` (the checkers of the pins raised it on `eta` without `q` and passed over `q` without
+  `eta`). Section 4 of the document said it raised; its table "Raises" no longer lists `entropy_stability` among
+  the required keys, and its table "Does not raise" gains the row on half a pair, with the pins' answer; the key
+  table of `claims.entropy_stability.eta` / `.q` points to it. Checking every row of "Raises" against main found
+  one more untrue row, corrected in the same edit: `monotone_cfl` that is no number has given the `monotonicity`
+  row `UNKNOWN` ("is no number") since 2026-12-01, before the checker of the development rerun, and raised only
+  at dbcf669; it moves from "Raises" to "Does not raise". No other text changes: `docs/spec-format.md` changes
+  from sha256 `522f63873b29b9c9613a5ef66497ca3454e926e8d3ae613f8501ae10313d673a` to `docs/spec-format.md` (sha256
+  `a4ed3d89c5b1d826eec25d14272b4f8ad07c03b5a53f70d12d328217d4061338`). The hash of the pin of the development
+  rerun (`DEV_PIN.md`) is unchanged: that file is now read at the pin's checker commit, as `docs/claim-kinds.md`
+  is since 2026-12-11, not from the tree. No pin, verdict file, bundle, layer-B file or results page is edited,
+  no recorded hash or count changes, and no pinned run is re-scored: every run of a pin uses the pin's checker
+  commit and the writers of the pinned rounds were given the file at its pinned hash. **Tests that pin this:**
+  `tests/test_dev_pin.py` (the pinned hash at the checker commit), `tests/test_spec_writer_brief.py` (the file in
+  the tree at the hash of this line).
 <!-- later-readings-followup:end -->
