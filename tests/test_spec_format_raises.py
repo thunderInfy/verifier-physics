@@ -160,7 +160,6 @@ class Raises:
     spec: object             # a dict, or the text of the file
     item: int = 0            # which ticked item of the Exception cell
     fill: str | None = None  # the text of `<the ...>` in the documented message
-    xfail: str | None = None
 
 
 RAISES_CASES = [
@@ -171,8 +170,7 @@ RAISES_CASES = [
     Raises("scheme does not parse: |uR - uL|", "an expression of `pde` or `scheme`",
            spec(LIN, ["consistent"], scheme={"numerical_flux": "a*uL + |uR - uL|"})),
     Raises("pde does not parse: a*u +", "an expression of `pde` or `scheme`",
-           spec(LIN, ["consistent"], pde={"flux": "a*u +"}),
-           xfail="`a*u +` raises ValueError: expected None, got None, a message that is not of the list in 2.1"),
+           spec(LIN, ["consistent"], pde={"flux": "a*u +"})),
     Raises("no pde", "no `pde`, or no `scheme`", spec(LIN, ["consistent"], drop=("pde",)), item=0),
     Raises("no scheme", "no `pde`, or no `scheme`", spec(LIN, ["consistent"], drop=("scheme",)), item=1),
     Raises("scheme with neither field", "no `pde`, or no `scheme`", spec(LIN, ["consistent"], scheme={}), item=2),
@@ -223,6 +221,7 @@ RAISES_CASES = [
            spec(LIN, ["truncation_order_smooth_data"], {"smooth_truncation": {}}), fill="order"),
     Raises("smooth_truncation a number", "`smooth_truncation` given as a number",
            spec(LIN, ["truncation_order_smooth_data"], {"smooth_truncation": 2})),
+    # here both raise; at the pin the identity that holds was VERIFIED without reading the domain (the row says so)
     Raises("stated_identity domain without >, identity true", "an entry of `stated_identity.domain`",
            spec(LIN, ["stated_identity"],
                 {"stated_identity": {"form": "amplification", "g": "1 - nu*(1 - z^-1)", "domain": ["nu"]}})),
@@ -239,9 +238,7 @@ RAISES_CASES = [
 
 
 def _param(cases, table_name):
-    return [pytest.param(c, id=f"{table_name}: {c.id}",
-                         marks=[pytest.mark.xfail(strict=True, reason=c.xfail)] if c.xfail else [])
-            for c in cases]
+    return [pytest.param(c, id=f"{table_name}: {c.id}") for c in cases]
 
 
 @pytest.mark.parametrize("case", _param(RAISES_CASES, "raises"))
@@ -274,7 +271,7 @@ class Report:
     rows: dict[str, tuple[str, ...]] = field(default_factory=dict)   # check -> (status, words of its detail...)
     only_rows: tuple[str, ...] | None = None                   # the report has exactly these checks
     witness: dict | None = None                                # items of the witness of every row in `rows`
-    xfail: str | None = None
+    claim_words: dict[str, tuple[str, ...]] = field(default_factory=dict)  # claim -> words of its detail
 
 
 ANY = "*"   # in Report.rows: at least one row of the report, whatever its check, is like this
@@ -302,14 +299,25 @@ REPORT_CASES = [
                 scheme={"numerical_flux": "a*uL*(uR/uR)"}),
            {"consistent": "MALFORMED", "positive_under_cfl": "MALFORMED"},
            {"consistency": ("MALFORMED", "ill-posed", "divides by uR", "0 at uR = 0")}),
-    # uR^2 + 1 has no rational zero. Every row is UNKNOWN; the scalar checks refuse a sum in a denominator, so
-    # none establishes anything to report "where it is non-zero" (the not_decided detail needs a row that would
-    # be VERIFIED); the case asks for UNKNOWN and that no row is VERIFIED or MALFORMED.
-    Report("denominator in a state variable, no rational zero", "a denominator that involves a state variable",
+    # uR^2 + 1 has no rational zero. The scalar checks read the flux, so each refuses the sum in its denominator.
+    Report("denominator in a state variable, no rational zero, read by the check",
+           "a denominator that involves a state variable",
            spec(LIN, ["consistent", "conservative", "positive_under_cfl"], {"positive_cfl": ["0", "1"]},
                 scheme={"numerical_flux": "a*uL*(uR^2 + 1)/(uR^2 + 1)"}),
            {"consistent": "UNKNOWN", "conservative": "UNKNOWN", "positive_under_cfl": "UNKNOWN"},
-           {"consistency": ("UNKNOWN",), "conservation": ("UNKNOWN",), "positivity": ("UNKNOWN",)}),
+           {c: ("UNKNOWN", "division by a sum is outside the polynomial fragment")
+            for c in ("consistency", "conservation", "positivity")}),
+    # mL^2 + 1 in the numerical flux of a system: hyperbolicity reads only the PDE flux, so it would be VERIFIED;
+    # the row and the claim say that the claim is not decided and what holds where mL^2 + 1 is non-zero.
+    Report("denominator in a state variable, no rational zero, not read by the check",
+           "a denominator that involves a state variable",
+           spec(SW, ["consistent", "hyperbolic"],
+                scheme={"numerical_flux": ["((mL + mR)/2 - (hR - hL)/(2*lam))*(mL^2 + 1)/(mL^2 + 1)",
+                                           SW["scheme"]["numerical_flux"][1]]}),
+           {"consistent": "UNKNOWN", "hyperbolic": "UNKNOWN"},
+           {"consistency": ("UNKNOWN", "division by a sum is outside the polynomial fragment"),
+            "hyperbolicity": ("UNKNOWN", "the claim as stated is not decided", "What holds: discriminant")},
+           claim_words={"hyperbolic": ("the claim as stated is not decided", "where (mL)^(2) + 1 is non-zero")}),
     Report("named claim without its key", "a named claim without its key",
            spec(LIN, ["positive_under_cfl"], {}), {"positive_under_cfl": "UNKNOWN"},
            {"positivity": ("NOT_APPLICABLE",)}),
@@ -436,6 +444,10 @@ def test_does_not_raise_row(case: Report, tmp_path):
             assert re.fullmatch(status, r["status"]), f"{mistake}: {check} is {r['status']}: {r.get('detail')}"
             for w in words:
                 assert w in str(r.get("detail", "")), f"{mistake}: {check} detail {r.get('detail')!r} lacks {w!r}"
+    details = {v["claim"]: str(v.get("detail", "")) for v in report["claims"]}
+    for claim, words in case.claim_words.items():
+        for w in words:
+            assert w in details[claim], f"{mistake}: claim {claim} detail {details[claim]!r} lacks {w!r}"
 
 
 def _without_detail(report: dict) -> tuple:

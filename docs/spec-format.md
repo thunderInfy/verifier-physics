@@ -221,8 +221,12 @@ max(uL)            =>  max takes 2 argument(s), got 1
 minmod(a, b, c)    =>  minmod takes 2 argument(s), got 3
 sqrt               =>  expected '(', got None
 (uL + uR           =>  expected ')', got None
+a*u +              =>  expected None, got None
 uL <= uR           =>  cannot parse ' <= uR'
 ```
+
+In these messages `None` is the end of the input. `expected None, got None` is that of an expression that ends
+where an operand is expected (`a*u +`, `u^`, `-`).
 
 ### 2.2 Functions
 
@@ -258,7 +262,9 @@ touches, "assumes: every denominator the spec writes is non-zero: 2 * lam"; the 
 denominator that involves a state variable (`1/uR`, `uL/uL`) makes every claim about all states `MALFORMED`
 when it is exactly 0 at a rational state (the spec is then undefined at a state the claim quantifies over; the
 witness is that state, e.g. uR = 0), and `UNKNOWN` when no such state is found (`1/(uR^2 + 1)`; the detail
-says what holds where the denominator is non-zero); a denominator that is identically zero (`1/(uL - uL)`)
+is the reason a check that reads the denominator gives, "division by a sum is outside the polynomial fragment",
+or, from a check that would be `VERIFIED` without reading it, what holds where the denominator is non-zero:
+section 4); a denominator that is identically zero (`1/(uL - uL)`)
 makes the whole spec not judged (`MALFORMED`). Since the amendment of 2026-12-01; at the pin (section 7) both
 were `UNKNOWN`.
 
@@ -643,7 +649,7 @@ Raises (the message is the exception's text at the pin):
 | `consistent_order` that is no integer | `ValueError: invalid literal for int() with base 10: '...'` |
 | a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann`: `g`, `cfl`, `cases`; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
 | `smooth_truncation` given as a number | `TypeError: 'int' object is not subscriptable` |
-| an entry of `stated_identity.domain` without `>` or `>=` | `ValueError: not enough values to unpack (expected 2, got 1)` |
+| an entry of `stated_identity.domain` without `>` or `>=` | `ValueError: not enough values to unpack (expected 2, got 1)`; at the pin only when the identity does not hold: there the domain was not read when it holds, and the claim was `VERIFIED` |
 | a system: a constraint other than `"positive"`; lists of different lengths; a list flux without `pde.state` | `ValueError: unsupported domain constraints {...}; only "positive" (> 0) is supported`; `ValueError: state, flux and numerical flux must have the same number of components`; `KeyError: 'state'` |
 
 ```json invalid-spec
@@ -668,7 +674,7 @@ Does not raise:
 |---|---|
 | a value in `params` that is no number; an expression that divides by something identically zero | the spec is not judged: one row `defined`, `MALFORMED` ("ill-posed: ...", naming the field), and every named claim `MALFORMED` (at the pin: `UNKNOWN` and `UNKNOWN`) |
 | an expression outside the exact fragment (2.2) | the exact rows that meet it are `UNKNOWN`, with the reason |
-| a denominator that involves a state variable | every claim about all states is `MALFORMED` when the denominator is exactly 0 at a rational state (the witness: that state); `UNKNOWN` when no such state is found, and the detail says what holds where it is non-zero (at the pin: `UNKNOWN` in both cases) |
+| a denominator that involves a state variable | every claim about all states is `MALFORMED` when the denominator is exactly 0 at a rational state (the witness: that state); `UNKNOWN` when no such state is found (`uR^2 + 1`): a check that reads the denominator says "division by a sum is outside the polynomial fragment" ("division by a square root" for one), and a check that would be `VERIFIED` without reading it (hyperbolicity, with the sum in the numerical flux; consistency and conservation, with it in a stated identity) says that the claim as stated is not decided and what holds where the denominator is non-zero (at the pin: `UNKNOWN` in both cases) |
 | a named claim without its key under `claims`; a misspelt key | the check is `NOT_APPLICABLE`, the claim `UNKNOWN` |
 | an unknown `form`, `method`, `property`, family or `relation`; a class condition or piece that does not parse; `stages` or `c` missing | an `UNKNOWN` row with the reason |
 | a check outside its scope (3.5): positivity for a nonlinear flux, Tadmor's check for an update or a four-point flux | `NOT_APPLICABLE` or `UNKNOWN`, the claim `UNKNOWN` |
