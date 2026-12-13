@@ -189,7 +189,7 @@ In detail: \code{s0\_monotonicity\_sharp} (statement and proof in
 \code{parametric/\allowbreak{}burgers-\allowbreak{}rusanov-\allowbreak{}monotone-\allowbreak{}sharp.record.json};
 \code{MonotoneOn3} in \code{lean/\allowbreak{}PhysVerify/\allowbreak{}Scheme.lean}) says that for every real $c >
 1/3$, $H$ is not monotone on $B_{\lambda,c}$ for some $\lambda > 0$ (it instantiates the assumed universal claim at
-$\lambda = 1$); Lean accepts it and a second theorem that the square roots' arguments are non-negative
+$\lambda = 1$); Lean accepts it and a second theorem stating that the square roots' arguments are non-negative
 (\rn{sharp.theorems} theorems, standard axioms only). Neither states the exact drop identity. Separately, a
 parametric Python check outside the preregistered claim kinds checks \rn{sharp.facts} inequalities exactly as
 polynomials in $c - 1/3$ (the step ratio $\lambda > 0$, six box constraints, three coordinate comparisons and the
@@ -200,7 +200,7 @@ strict decrease). Tests at \rn{sharp.tested} rational $c$ are tests only.
 
 The paper's Table~2 is a column-width cut of Table~\ref{tab:p1kinds}. The rerun (physverify/ tree
 \code{\rn{p1.rerun.tree}}; preregistered in \code{benchmark/\allowbreak{}prereg/\allowbreak{}20261212T170451Z-p1-rerun-on-head.md})
-covered three sets: feasibility (\rn{p1.feasibility.cases} cases, \rn{p1.feasibility.changed} verdicts changed,
+covered three sets: feasibility (\rn{p1.feasibility.cases} cases, \rn{p1.feasibility.changed} responses changed,
 \rn{p1.feasibility.unexplained} unexplained, \rn{p1.feasibility.disagreements} disagreements on head), full
 (\rn{p1.full.cases}, \rn{p1.full.changed}, \rn{p1.full.unexplained}, \rn{p1.full.disagreements}) and the set after
 fix~1 (\rn{p1.fix1.cases}, \rn{p1.fix1.changed}, \rn{p1.fix1.unexplained}, \rn{p1.fix1.disagreements}); it took
