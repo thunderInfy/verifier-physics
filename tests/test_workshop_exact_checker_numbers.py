@@ -204,6 +204,70 @@ def test_the_nu_range_recount_in_supplement_f_is_the_committed_record():
     assert said in supp
 
 
+def _divides_by_lam(e) -> bool:
+    """True if the expression has a quotient whose denominator contains lam."""
+    from physverify.expr import variables
+    return (e.kind == "div" and "lam" in variables(e.args[1])) or any(_divides_by_lam(a) for a in e.args)
+
+
+WORDS = {3: "Three", 4: "Four", 8: "Eight", 10: "ten", 11: "eleven"}
+
+
+def test_the_whole_statement_domain_census_in_supplement_d():
+    """Supplement D's census of the positivity and TVD verdicts at "Lean, whole statement" in the pinned run, and the
+    paper's sentence on it: how many there are, which claim a range below 0 (the Lax-Friedrichs ones, where Lean's
+    0 < lam covers only the half where nu = a*lam has the sign of a), which have a flux or update that divides by lam
+    (where the exact decision at nu = 0 is about the update's continuous extension, not the identity) and which omit
+    only nu = 0. The statement writers are read as they are now; the census itself was also made at the run's commit."""
+    from fractions import Fraction
+    from physverify.schemes import checks, lean_cert
+    from physverify.schemes import poly as P
+    S = _load("sign_cover_census", ROOT / "tools" / "sign_cover.py")
+    store = S.main_store(S._paper_numbers().PAPER_STORE)[1]
+    rows = [(uid, v.get("kind") or v["claim"]) for uid, rec in store["specs"].items() for v in rec.get("claims", [])
+            if (v.get("kind") or v["claim"]) in ("positive_under_cfl", "tvd_under_cfl")
+            and S.level(v, False) == "Lean, whole statement"]
+    specs = S.unit_specs({uid for uid, _ in rows})
+    assert set(specs) == {uid for uid, _ in rows}
+    below, divides, only_zero = [], [], []
+    for uid, kind in rows:
+        spec = specs[uid]
+        key = "positive_cfl" if kind == "positive_under_cfl" else "tvd_cfl"
+        lo, hi = (Fraction(x) for x in spec["claims"][key])
+        a = Fraction(spec["params"]["a"])
+        head = (lean_cert.positivity_statement(spec, lean_cert.layout(spec))[0] if kind == "positive_under_cfl"
+                else lean_cert._tvd_head(spec))
+        assert head.startswith("∀ lam : ℝ, 0 < lam → "), (uid, head[:80])
+        F = checks.numerical_flux(spec)
+        if _divides_by_lam(F if F is not None else checks.update(spec)):
+            divides.append((uid, kind))
+            H0 = P.subst(P.from_expr(checks.update(spec)), {"lam": P.const(0)})
+            assert H0 != P.var("u0"), uid          # the continuous extension at nu = 0 is not the identity
+        if lo < 0:
+            assert kind == "positive_under_cfl" and "lax-friedrichs" in uid and (lo, hi) == (-1, 1) and a != 0
+            below.append((uid, kind))
+        else:
+            assert lo == 0 < hi
+            only_zero.append((uid, kind))
+    assert (len(rows), sum(k == "positive_under_cfl" for _, k in rows), len({u for u, _ in rows})) == (11, 8, 10)
+    assert (len(below), len(divides), len({u for u, _ in divides}), len(only_zero)) == (3, 4, 3, 8)
+    assert {Fraction(specs[u]["params"]["a"]) for u, _ in below} == {1, Fraction(-1, 2)}
+    assert sum(not _divides_by_lam(checks.numerical_flux(specs[u]) or checks.update(specs[u]))
+               for u, _ in only_zero) == 6
+    supp, paper = _flat(SUPPLEMENT / "main.tex"), _flat(PAPER / "main.tex")
+    for said in (f"at this level: {WORDS[11]}, {WORDS[8].lower()}", f"on {WORDS[10]} units",
+                 f"{WORDS[8]} verdicts claim $[0, \\nu_{{\\max}}]$, and Lean omits only $\\nu = 0$",
+                 "For the six of them whose flux or update does not divide by $\\lambda$",
+                 f"{WORDS[3]} Lax--Friedrichs positivity verdicts claim $\\nu \\in [-1, 1]$",
+                 f"{WORDS[4]} of the {WORDS[11]} verdicts, on {WORDS[3].lower()} units, have a flux that divides by",
+                 "We have not checked the domains of the other kinds at this level"):
+        assert said in supp, said
+    assert "We have not audited each translation" not in supp
+    assert (f"the {WORDS[3].lower()} Lax--Friedrichs positivity verdicts claim $\\nu \\in [-1, 1]$, and Lean covers "
+            "only the half where $\\nu = a\\lambda$ has the sign of $a$") in paper
+    assert "the decision at $\\nu = 0$ is about the update's continuous extension" in paper
+
+
 def test_build_checks_six_pages_and_the_slot():
     sh = (PAPER / "build.sh").read_text(encoding="utf-8")
     assert "pages > 6" in sh and "MIN_FREE" in sh and "/tmp/" in sh and "sync_numbers.py --check" in sh
