@@ -1,4 +1,5 @@
-"""Usage: uv run python tools/sign_cover.py emit DIR | ingest RESULTS | table [--check] [--store STORE]
+"""Usage: uv run python tools/sign_cover.py emit DIR | ingest RESULTS | emit-gluing DIR [UNIT] | ingest-gluing RESULTS
+       | emit-harten DIR | ingest-harten RESULTS | table [--check] [--store STORE]
 
 The cover of the sign cells, kernel-checked, and the assurance level of every verdict of the scheme-claims paper.
 
@@ -30,6 +31,10 @@ Here:
   workshop paper's Lean numbers are about) to ASSURANCE_PIN.md. The levels are assigned the same way for both
   (`level_rows`, `level`); the whole-domain theorem of a unit is the one of lean_results.json whose text the unit's
   current spec gives (the same texts for both stores: they have the same per-cell units).
+- `harten_obligation`: the same for the per-cell verdicts of `limiters.tvd_harten`, whose split drops lower-dimensional
+  cells: the split redone with nothing dropped (`harten_tree`), one theorem per half-cell, the whole-domain theorem
+  through `whole`, and the local maximum principle claim from it (`emit-harten` / `ingest-harten`, records in
+  lean_harten_results.json; a section of the table, no level changed).
 """
 from __future__ import annotations
 
@@ -532,21 +537,26 @@ def _disjunct(cell: dict, e, names: dict) -> str:
 
 
 def _disjunction(M: dict, names: dict) -> str:
-    return " ∨ ".join(_disjunct(M["cells"][i], M["e"], names) for i in M["listed"]) or "False"
+    disjunct = M.get("disjunct", _disjunct)
+    return " ∨ ".join(disjunct(M["cells"][i], M["e"], names) for i in M["listed"]) or "False"
 
 
+# M's optional keys "order", "point", "proj", "disjunct", "leaf" (the variables, the point type, its projections, the
+# disjunct of a cell and the leaf theorem's name) let `whole_statement`, `whole_proof` and the leaf goals serve other
+# kinds than monotonicity (`harten_parts`); the defaults are monotonicity's.
 def whole_statement(M: dict) -> str:
-    names = {x: x for x in ORDER}
+    order = M.get("order", ORDER)
+    names = {x: x for x in order}
     hyps = "".join(f"0 ≤ {poly_lean(a, names)} → " for a in M["cfl"])
-    return f"∀ {' '.join(ORDER)} : ℝ, 0 < lam → {hyps}{_disjunction(M, names)}"
+    return f"∀ {' '.join(order)} : ℝ, 0 < lam → {hyps}{_disjunction(M, names)}"
 
 
-def _tree_term(tree, names: dict) -> str:
+def _tree_term(tree, names: dict, point: str = POINT) -> str:
     if tree[0] == "leaf":
         return f"(SignCover.SplitTree.leaf {tree[1]})"
     _, x, pos, neg = tree
-    return (f"(SignCover.SplitTree.node (fun p : {POINT} => {poly_lean(x, names)}) "
-            f"{_tree_term(pos, names)} {_tree_term(neg, names)})")
+    return (f"(SignCover.SplitTree.node (fun p : {point} => {poly_lean(x, names)}) "
+            f"{_tree_term(pos, names, point)} {_tree_term(neg, names, point)})")
 
 
 def _up(k: int, h: str) -> str:
@@ -603,27 +613,7 @@ def leaf_proof(M: dict, i: int) -> str:
         lines.append("exfalso")
         lines.append("linarith [g0]")
         return "\n".join(lines)
-    # the rewrite: every square root equals its value on the cell, inner ones first
-    assign = _assign(cell["atoms"])
-    values, eqs, seen = {}, [], set()
-    for j, node in enumerate(_sqrt_nodes(M["e"], [])):
-        v = P.from_expr(node, _hook(assign))
-        values[id(node)] = poly_lean(v, names)
-        base = node.args[0]
-        lhs = f"Real.sqrt {_real_sub(base, names, values)}"
-        if lhs in seen:
-            continue
-        seen.add(lhs)
-        lines.append(f"have r{j} : {lhs} = {values[id(node)]} := by")
-        lines.append(f"  rw [show {_real_sub(base, names, values)} = {values[id(node)]} ^ (2 : ℕ) by ring]")
-        lines.append(f"  exact Real.sqrt_sq (by first | linarith [{', '.join(src.values()) or 'hlam'}] | norm_num)")
-        eqs.append(f"r{j}")
-    roots: list = []
-    H = real(M["e"], names, {"lam"}, roots)
-    lines.append(f"have heq : {H} = {poly_lean(cell['poly'], names)} := by")
-    if eqs:
-        lines.append(f"  rw [{', '.join(eqs)}]")
-    lines.append("  first | ring1 | (field_simp; ring1)")
+    lines += _heq_lines(M["e"], cell["poly"], _hook(_assign(cell["atoms"])), names, list(src.values()))
     for g, x in enumerate(checks.STENCIL):
         scaled, kk = checks._scaled(P.derivative(cell["poly"], x))
         if scaled != facts[g]:
@@ -634,19 +624,45 @@ def leaf_proof(M: dict, i: int) -> str:
     return "\n".join(lines)
 
 
+def _heq_lines(e, poly: P.Poly, hook, names: dict, hyps: list) -> list:
+    """Tactic lines proving `heq : H = poly` on a cell: every square root equals its value on the cell (`hook`, the
+    sign_cells hook of the cell's assignment), inner ones first, each >= 0 by linarith from the cell's atoms `hyps`."""
+    values, eqs, seen, lines = {}, [], set(), []
+    for j, node in enumerate(_sqrt_nodes(e, [])):
+        v = P.from_expr(node, hook)
+        values[id(node)] = poly_lean(v, names)
+        base = node.args[0]
+        lhs = f"Real.sqrt {_real_sub(base, names, values)}"
+        if lhs in seen:
+            continue
+        seen.add(lhs)
+        lines.append(f"have r{j} : {lhs} = {values[id(node)]} := by")
+        lines.append(f"  rw [show {_real_sub(base, names, values)} = {values[id(node)]} ^ (2 : ℕ) by ring]")
+        lines.append(f"  exact Real.sqrt_sq (by first | linarith [{', '.join(hyps) or 'hlam'}] | norm_num)")
+        eqs.append(f"r{j}")
+    roots: list = []
+    H = real(e, names, {"lam"}, roots)
+    lines.append(f"have heq : {H} = {poly_lean(poly, names)} := by")
+    if eqs:
+        lines.append(f"  rw [{', '.join(eqs)}]")
+    lines.append("  first | ring1 | (field_simp; ring1)")
+    return lines
+
+
 def _leaf_use(M: dict, i: int, path: list, tag: str) -> str:
     """The leaf's goal `∀ v, ctx v → Q v` of `whole`, from the leaf theorem (or, for a cell left out of the
     statement, an attempt that cannot succeed: the negative test)."""
+    order = M.get("order", ORDER)
     ctx = "⟨hlam, " + ", ".join(f"hc{j}" for j in range(len(M["cfl"]))) + "⟩" if M["cfl"] else "hlam"
     for j in range(len(path)):
         ctx = f"⟨{ctx}, ha{j}⟩"
-    lines = [f"rintro ⟨lam, um1, u0, up1⟩ {ctx}", "try dsimp only at *"]
+    lines = [f"rintro ⟨{', '.join(order)}⟩ {ctx}", "try dsimp only at *"]
     if i not in M["listed"]:
         return "\n".join(lines + ["exfalso", "linarith"])
-    args = " ".join(["lam um1 u0 up1 hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]
+    args = " ".join([f"{' '.join(order)} hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]
                     + [f"(by linarith [ha{j}])" for j in range(len(path))])
     pos, n = M["listed"].index(i), len(M["listed"])
-    term = f"({_leaf_name(tag, i)} {args})"
+    term = f"({M.get('leaf', _leaf_name)(tag, i)} {args})"
     term = term if pos == n - 1 else f"Or.inl {term}"
     for _ in range(pos):
         term = f"Or.inr ({term})"
@@ -662,14 +678,15 @@ def _under_proof(M: dict, tree, tag: str, path=()) -> str:
 
 
 def whole_proof(M: dict, tag: str) -> str:
-    pnames = {x: PROJ[x] for x in ORDER}
+    order, point, proj = M.get("order", ORDER), M.get("point", POINT), M.get("proj", PROJ)
+    pnames = {x: proj[x] for x in order}
     hs = " ".join(f"hc{j}" for j in range(len(M["cfl"])))
     ctx = " ∧ ".join(["0 < p.1"] + [f"0 ≤ {poly_lean(a, pnames)}" for a in M["cfl"]])
     pack = "⟨" + ", ".join(["hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]) + "⟩"
-    return (f"intro lam um1 u0 up1 hlam {hs}\n"
-            f"refine SignCover.whole (V := {POINT}) {_tree_term(M['tree'], pnames)}\n"
-            f"  (fun p : {POINT} => {_disjunction(M, pnames)})\n"
-            f"  (fun p : {POINT} => {ctx}) ?_ (lam, um1, u0, up1) {pack}\n"
+    return (f"intro {' '.join(order)} hlam {hs}\n"
+            f"refine SignCover.whole (V := {point}) {_tree_term(M['tree'], pnames, point)}\n"
+            f"  (fun p : {point} => {_disjunction(M, pnames)})\n"
+            f"  (fun p : {point} => {ctx}) ?_ ({', '.join(order)}) {pack}\n"
             + _under_proof(M, M["tree"], tag))
 
 
@@ -685,6 +702,175 @@ def whole_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) -> 
 def source(items: list) -> str:
     """The file `check_batch` writes for these theorems (the text that is hashed and run)."""
     return f"import {MODULE}\nopen {OPENS}\n\n{PREAMBLE}\n" + "".join(lean_backend._theorem(*it) + "\n" for it in items)
+
+
+# ---------------------------------------------------------------- the whole-domain theorem (tvd_harten)
+#
+# `limiters._tvd_cells` splits the five-point update into sign cells (`limiters.cells`) and each cell once more by the
+# sign s of the upwind difference delta; it drops (prunes) a node of the split, with everything below it, and a half,
+# when a Farkas certificate shows it lies in a hyperplane. Every atom is a homogeneous linear form, so no cell is
+# empty: a pruned cell is lower-dimensional, not void. Here the split is redone without dropping anything
+# (`harten_tree`), so the leaves are a full split tree and `SignCover.whole` applies unchanged. Each leaf is a half-cell:
+# on it H equals the cell polynomial, and Harten's two conditions (C >= 0 and C <= 1 with the upwind split) are
+# proven for every nu in the claimed range by the same planner as `lean_cert.cell_obligations`, from a Farkas
+# certificate in nu: the check's own for a retained half (the statement of its per-cell theorem), a fresh one for a
+# pruned leaf (`limiters.farkas_in_nu` on the leaf; none found -> no theorem).
+
+HORDER = ("lam", *checks.STENCIL5)
+HPOINT = "ℝ × ℝ × ℝ × ℝ × ℝ × ℝ"                    # (lam, um2, um1, u0, up1, up2)
+HPROJ = {"lam": "p.1", "um2": "p.2.1", "um1": "p.2.2.1", "u0": "p.2.2.2.1", "up1": "p.2.2.2.2.1", "up2": "p.2.2.2.2.2"}
+
+
+def harten_tree(e) -> tuple[list, tuple]:
+    """(halves, tree) for the update e: the split of `limiters.cells(e)` with nothing dropped, each sign leaf split
+    once more on the upwind difference (`delta`, set by the caller through `halves_of`). Here: the sign leaves
+    [{"poly", "atoms", "assign", "pruned"}] (pruned: at or below a node `limiters._cells` drops) and the sign tree.
+    Checked: the leaves that are not pruned are exactly `limiters.cells(e)`'s cells (same atoms, same order)."""
+    from physverify.schemes import limiters as Lm
+    e = Lm.intern(e)
+    out: list = []
+
+    def build(assign: dict, pruned: bool):
+        try:
+            p = Lm.normal(e, assign)
+        except checks._Split as s:
+            kids = []
+            for sgn in (1, -1):
+                a2 = {**assign, checks._key(s.p): (s.p, sgn)}
+                kids.append(build(a2, pruned or Lm.lower_dimensional(Lm._atoms(a2)) is not None))
+            return ("node", s.p, *kids)
+        out.append({"poly": p, "atoms": Lm._atoms(assign), "assign": assign, "pruned": pruned})
+        return ("leaf", len(out) - 1)
+
+    tree = build({}, False)
+    kept = sorted(tuple(map(checks._key, c["atoms"])) for c in out if not c["pruned"])
+    if kept != sorted(tuple(map(checks._key, c["atoms"])) for c in Lm.cells(e)["cells"]):
+        raise ValueError("the unpruned split does not keep limiters.cells' cells")
+    return out, tree
+
+
+def harten_parts(spec: dict, r: dict, drop: int | None = None) -> dict:
+    """Everything the whole-domain TVD-cell statement and proof need (the `M` of `whole_statement`/`whole_proof`):
+    one leaf per half-cell of the unpruned split, the CFL region lo <= a*lam <= hi as two atoms, and per leaf the two
+    Harten conditions with their nu-form goals (`lean_cert._tvd_goals`' formulas) and whether the check kept it."""
+    from physverify.schemes import limiters as Lm
+    lo, hi = Lm._tvd_range(spec)
+    a = Lm._advection(spec)
+    e = checks.update(spec)
+    if r["check"] != "tvd_harten" or r["status"] != checks.VERIFIED or "cells" not in r["witness"]:
+        raise Unsupported("no sign-cell certificate of tvd_harten")
+    signs, stree = harten_tree(e)
+    delta = P.add(P.var("u0"), P.var("um1"), -1) if a > 0 else P.add(P.var("up1"), P.var("u0"), -1)
+    nu_atoms = [P.add(Lm.NU, P.const(lo), -1), P.add(P.const(hi), Lm.NU, -1)]
+    halves = []
+    for c in signs:
+        N, Nl = Lm._in_nu(P.add(c["poly"], P.var("u0"), -1), a), P.add(c["poly"], P.var("u0"), -1)
+        for s in (1, -1):
+            sd = P.scale(delta, s)
+            atoms = c["atoms"] + [sd]
+            kept = not c["pruned"] and Lm.lower_dimensional(atoms) is None
+            if a > 0:
+                goals, conds = [P.scale(N, -s), P.scale(P.add(N, delta), s)], [P.scale(Nl, -s), P.scale(P.add(Nl, delta), s)]
+            else:
+                goals, conds = [P.scale(N, s), P.scale(P.add(delta, N, -1), s)], [P.scale(Nl, s), P.scale(P.add(delta, Nl, -1), s)]
+            if not kept and any(Lm.farkas_in_nu(g, atoms, lo, hi) is None for g in goals):
+                raise Unsupported(f"farkas_in_nu finds no certificate on dropped half-cell {len(halves)} of the "
+                                  f"unpruned split ({len(signs)} sign leaves, {sum(c['pruned'] for c in signs)} "
+                                  "of them dropped)")
+            halves.append({"poly": c["poly"], "atoms": atoms, "assign": c["assign"], "kept": kept, "conds": conds,
+                           "goals": [(g, atoms + nu_atoms, {"nu_interval": (lo, hi), "cell_atoms": atoms}) for g in goals]})
+
+    def with_halves(t):
+        if t[0] == "leaf":
+            return ("node", delta, ("leaf", 2 * t[1]), ("leaf", 2 * t[1] + 1))
+        return ("node", t[1], with_halves(t[2]), with_halves(t[3]))
+
+    kept_goals = [g for h in halves if h["kept"] for g in h["goals"]]
+    want = lean_cert._tvd_goals(spec, r)
+    if sorted((P.show(p), tuple(map(P.show, at))) for p, at, _ in kept_goals) != sorted(
+            (P.show(p), tuple(map(P.show, at))) for p, at, _ in want):
+        raise ValueError("the kept halves' goals are not lean_cert._tvd_goals'")
+    cfl = [P.add(P.scale(P.var("lam"), a), P.const(lo), -1), P.add(P.const(hi), P.scale(P.var("lam"), a), -1)]
+    return {"e": e, "cells": halves, "tree": with_halves(stree), "cfl": cfl, "a": a, "lo": lo, "hi": hi,
+            "listed": [i for i in range(len(halves)) if i != drop], "order": HORDER, "point": HPOINT, "proj": HPROJ,
+            "disjunct": _harten_disjunct, "leaf": _harten_leaf_name}
+
+
+def _harten_leaf_name(tag: str, i: int) -> str:
+    return f"{tag}_tvd_harten_leaf{i}"
+
+
+def _harten_disjunct(half: dict, e, names: dict) -> str:
+    roots: list = []
+    parts = [f"0 ≤ {poly_lean(x, names)}" for x in half["atoms"]]
+    parts.append(f"{real(e, names, {'lam'}, roots)} = {poly_lean(half['poly'], names)}")
+    parts += [f"0 ≤ {poly_lean(c, names)}" for c in half["conds"]]
+    return "(" + " ∧ ".join(parts) + ")"
+
+
+def harten_leaf_statement(M: dict, i: int) -> str:
+    names = {x: x for x in HORDER}
+    half = M["cells"][i]
+    hyps = "".join(f"0 ≤ {poly_lean(x, names)} → " for x in [*M["cfl"], *half["atoms"]])
+    return f"∀ {' '.join(HORDER)} : ℝ, 0 < lam → {hyps}{_harten_disjunct(half, M['e'], names)}"
+
+
+def harten_leaf_proof(M: dict, i: int) -> str:
+    """Per goal the per-cell fact (`lean_cert.cell_statement` in nu, the planner's proof) taken at nu = a*lam, then
+    the rewrite of H on the cell and the two conditions in lam."""
+    from physverify.schemes import limiters as Lm
+    names = {x: x for x in HORDER}
+    half = M["cells"][i]
+    m = len(half["atoms"])
+    lines = ["intro " + " ".join([*HORDER, "hlam", "hc0", "hc1"] + [f"b{j}" for j in range(m)])]
+    for g, (p, atoms, hint) in enumerate(half["goals"]):
+        lines.append(f"have f{g} : {lean_cert.cell_statement(p, atoms)} := by")
+        lines.append(_indent(lean_planner.cell_proof(p, atoms, hint), 2))
+        vs = sorted(P.variables(p).union(*(P.variables(x) for x in atoms)))
+        args = [f"({lean_cert.rat(M['a'])} * lam)" if v == "nu" else v for v in vs]
+        args += [f"b{j}" for j in range(m)] + ["(by linarith [hc0])", "(by linarith [hc1])"]
+        lines.append(f"have g{g} := f{g} {' '.join(args)}")
+        lines.append(f"have d{g} : 0 ≤ {poly_lean(half['conds'][g], names)} := by first | linarith [g{g}] | nlinarith [g{g}]")
+    lines += _heq_lines(M["e"], half["poly"], Lm._hook(half["assign"]), names, [f"b{j}" for j in range(m)])
+    lines.append("exact ⟨" + ", ".join([f"b{j}" for j in range(m)] + ["heq", "d0", "d1"]) + "⟩")
+    return "\n".join(lines)
+
+
+def _lmp_name(tag: str) -> str:
+    return f"{tag}_local_max_principle"
+
+
+def lmp_statement(spec: dict) -> str:
+    """The local maximum principle claim, as `lean_cert.refutation_obligations` states it (there negated)."""
+    roots: list = []
+    H = real(checks.update(spec), {"lam": "lam", **{x: f"(w {i})" for i, x in enumerate(checks.STENCIL5)}}, {"lam"}, roots)
+    return f"{lean_cert._tvd_head(spec)}PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => {H})"
+
+
+def lmp_proof(M: dict, tag: str) -> str:
+    """From the whole-domain theorem at (lam, w 0, ..., w 4): on the half-cell that holds, H = the cell polynomial
+    lies between u_i and its upwind neighbour (Harten's conditions), so between any bounds m, M of the stencil."""
+    up = "1" if M["a"] > 0 else "3"
+    lines = ["intro lam hlam hlo hhi w m M hw",
+             f"have h := {tag}_tvd_harten_whole lam (w 0) (w 1) (w 2) (w 3) (w 4) hlam (by linarith) (by linarith)",
+             "obtain ⟨hu0, hU0⟩ := hw 2", f"obtain ⟨hu1, hU1⟩ := hw {up}", "beta_reduce",
+             "rcases h with " + " | ".join(["h"] * len(M["listed"]))]
+    for i in M["listed"]:
+        pat = ", ".join(["-"] * (len(M["cells"][i]["atoms"]) - 1) + ["hs", "heq", "d0", "d1"])
+        lines += [f"· obtain ⟨{pat}⟩ := h", "  constructor <;> linarith"]
+    return "\n".join(lines)
+
+
+def harten_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) -> list:
+    """[(name, statement, proof)] for a tvd_harten VERIFIED on sign cells: one theorem per half-cell of the unpruned
+    split, the whole-domain theorem `<tag>_tvd_harten_whole` citing them, then (not with `drop`) the local maximum
+    principle claim itself from it, last. `drop`: leave half `drop` out of the whole statement (the negative test)."""
+    M = harten_parts(spec, r, drop)
+    items = [(_harten_leaf_name(tag, i), harten_leaf_statement(M, i), harten_leaf_proof(M, i)) for i in M["listed"]]
+    items.append((f"{tag}_tvd_harten_whole", whole_statement(M), whole_proof(M, tag)))
+    if drop is None:
+        items.append((_lmp_name(tag), lmp_statement(spec), lmp_proof(M, tag)))
+    return items
 
 
 # ---------------------------------------------------------------- the gluing: H non-decreasing (monotonicity)
@@ -1046,6 +1232,127 @@ def ingest(results: Path) -> None:
     print(f"wrote {RESULTS}: {sum(t['status'] == 'accepted' for t in out['theorems'].values())} accepted of {len(out['theorems'])}")
 
 
+HARTEN_RESULTS = OUT / "lean_harten_results.json"
+_HALVES: dict = {}                       # unit id -> (half-cells of the unpruned split, of them kept by the check)
+# the negative case: the whole-domain theorem with a kept half-cell left out of the statement, which Lean must reject
+# (a point inside that half, e.g. u0 > um1, is on no other listed half)
+NEGATIVE_HARTEN = (('benchmark/outside ["lax-friedrichs-global-advection.json", {}]', 0),)
+
+
+def harten_units(store: dict) -> list[str]:
+    """The units whose store has a tvd_harten-decided verdict with the per-cell label."""
+    return sorted(uid for uid, rec in store["specs"].items()
+                  if any(v["guarantee"].startswith(lean_cert.LEAN_CELLS) and v.get("lean_check") == "tvd_harten"
+                         for v in rec.get("claims", [])))
+
+
+def harten_obligations(store: dict, negative: bool = False) -> dict:
+    """{unit id: [(name, statement, proof)]} (`harten_obligation`, tags t0, t1, ...) or {unit id: "not stated: ..."};
+    with negative=True also {"<unit id> without half k": (...)} for NEGATIVE_HARTEN."""
+    from physverify import schemes
+    from physverify.schemes import limiters as Lm
+    ids = harten_units(store)
+    specs = unit_specs(set(ids) | {uid for uid, _ in NEGATIVE_HARTEN} if negative else set(ids))
+    # tags in MAIN_STORE's order, then the store's other units: a unit's text is the same for every store
+    ref = harten_units(main_store()[1])
+    order = ref + [u for u in ids if u not in ref]
+    out = {}
+    for uid in ids:
+        spec = schemes.exact_numbers(specs[uid])
+        r = Lm.tvd_harten(spec)
+        try:
+            out[uid] = harten_obligation(spec, r, f"t{order.index(uid)}")
+            halves = sum(1 for name, _, _ in out[uid] if "_leaf" in name)
+            _HALVES[uid] = (halves, len(lean_cert._tvd_goals(spec, r)) // 2)
+        except (Unsupported, P.Undecided, ValueError, KeyError) as ex:
+            out[uid] = f"not stated: {ex}"
+    if negative:
+        for n, (uid, k) in enumerate(NEGATIVE_HARTEN):
+            spec = schemes.exact_numbers(specs[uid])
+            out[f"{uid} without half {k}"] = harten_obligation(spec, Lm.tvd_harten(spec), f"tn{n}", drop=k)
+    return out
+
+
+def emit_harten(dest: Path) -> None:
+    """One .lean file per unit (`source`, the same preamble as the monotonicity files) and jobs.json."""
+    _, store = main_store()
+    dest.mkdir(parents=True, exist_ok=True)
+    jobs = {}
+    for uid, ob in harten_obligations(store, negative=True).items():
+        if isinstance(ob, str):
+            print(f"{uid}: {ob}")
+            continue
+        src = source(ob)
+        h = sha(src)
+        (dest / f"{h}.lean").write_text(src)
+        jobs[h] = {"unit": uid, "name": ob[-1][0]}
+        print(f"{uid}: {ob[-1][0]} -> {h}.lean ({len(src)} chars, {len(ob)} theorems)")
+    (dest / "jobs.json").write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
+
+
+def ingest_harten(results: Path) -> None:
+    """As `ingest_gluing`, into HARTEN_RESULTS (files of `source`, judged with the plain preamble)."""
+    _, store = main_store()
+    _ingest_into(results, harten_obligations(store, negative=True), source, HARTEN_RESULTS, gluing=False)
+
+
+def harten_status(store: dict, results: dict) -> dict:
+    """{unit id: {"status", "seconds", "name", "theorems", "halves", "kept", "statements"}} for `harten_units(store)`
+    (statements: [(name, statement)] of the whole-domain theorem and the local maximum principle)."""
+    out = {}
+    for uid, ob in harten_obligations(store).items():
+        if isinstance(ob, str):
+            out[uid] = {"status": "not stated", "seconds": None, "name": None, "theorems": None, "halves": None,
+                        "kept": None, "statements": [], "note": ob}
+            continue
+        t = results["theorems"].get(sha(source(ob)))
+        out[uid] = {"status": "not run" if t is None else t["status"], "seconds": None if t is None else t["seconds"],
+                    "name": ob[-1][0], "theorems": len(ob), "halves": _HALVES[uid][0], "kept": _HALVES[uid][1],
+                    "statements": [(n, s) for n, s, _ in ob if "_leaf" not in n]}
+    return out
+
+
+def _harten_section(store: dict) -> list:
+    """The units whose tvd_harten cells have a whole-domain theorem (`harten_obligation`) and its Lean record
+    (HARTEN_RESULTS, timed on its own host). It changes no level above."""
+    results = json.loads(HARTEN_RESULTS.read_text()) if HARTEN_RESULTS.exists() else {"theorems": {}}
+    st = harten_status(store, results)
+    out = ["", "## Lean whole-domain theorems of tvd_harten (the local maximum principle)", "",
+           f"Generated from `{HARTEN_RESULTS.relative_to(ROOT)}`. `limiters._tvd_cells` certifies Harten's two conditions "
+           "with the upwind split (C >= 0 and C <= 1, where H - u_i = -C (u_i - u_(i-1)) for a > 0) on each closed "
+           "half-cell (a sign cell split once more by the sign of the upwind difference), and drops the nodes of the split "
+           "and the halves that a Farkas certificate shows to lie in a hyperplane. Every atom is a homogeneous linear form, "
+           "so no cell is empty: the dropped ones are lower-dimensional, and the check's cover argument for them is "
+           "topological (in Python). Here the split is redone with nothing dropped (`harten_tree`), every leaf a "
+           "half-cell, so `SignCover.whole` applies unchanged. `<tag>_tvd_harten_whole`: for lam > 0 with lo <= a*lam <= "
+           "hi, at every state (u_(i-2), ..., u_(i+2)) some listed half-cell holds, H (|x| as Real.sqrt (x ^ 2)) equals "
+           "its polynomial there, and both conditions hold there. On a kept half the conditions are the statements of the "
+           "check's per-cell theorems; on a dropped one they are true as well and proven from a Farkas certificate in nu "
+           "found for that leaf (the same planner), not assumed. From it, `<tag>_local_max_principle` is the verdict's "
+           "claim itself, in the form the refutation side states negated: H lies between any bounds of its five stencil "
+           "values (`LocalMaxPrinciple` of PhysVerify.Scheme). Harten's lemma (TV non-increasing) is not part of these "
+           "theorems. The levels and counts above are not changed by this section: the pinned run's counts are "
+           "printed by a paper that is frozen.", "",
+           "| unit | half-cells (kept by the check + dropped) | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
+    for uid, w in sorted(st.items()):
+        halves = "" if w["halves"] is None else f"{w['halves']} ({w['kept']} + {w['halves'] - w['kept']})"
+        out.append(f"| {uid} | {halves} | {w['theorems'] or ''} | {w.get('note') or w['status']} | "
+                   f"{'' if w['seconds'] is None else w['seconds']} |")
+    host = results.get("host")
+    if host:
+        out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas, one theorem per half-cell, the "
+                f"whole-domain theorem and the claim), import included, on {host.get('name', '?')} "
+                f"({host.get('cpus', '?')} CPUs)."]
+    done = [(uid, w) for uid, w in sorted(st.items()) if w["status"] == "accepted"]
+    if done:
+        out += ["", "Statements of the accepted claims (`#print axioms`: propext, Classical.choice, Quot.sound only):"]
+        for uid, w in done:
+            out += ["", f"{uid}:", "", "```lean"]
+            out += [f"theorem {n} : {s}" for n, s in w["statements"] if n.endswith("_local_max_principle")]
+            out += ["```"]
+    return out
+
+
 def gluing_obligations(store: dict) -> dict:
     """{unit id: [(name, statement, proof)]} (`gluing_obligation`) or {unit id: "not stated: ..."}, for the units
     of `obligations` (same tags)."""
@@ -1087,29 +1394,32 @@ def ingest_gluing(results: Path) -> None:
     """As `ingest`, into GLUE_RESULTS (results/host.json names the machine; records of another host are not
     mixed in: a host change starts the file afresh)."""
     _, store = main_store()
+    _ingest_into(results, gluing_obligations(store), gluing_source, GLUE_RESULTS, gluing=True)
+
+
+def _ingest_into(results: Path, obs: dict, src, dest: Path, gluing: bool) -> None:
     host = json.loads((results / "host.json").read_text())
-    old = json.loads(GLUE_RESULTS.read_text()) if GLUE_RESULTS.exists() else {"theorems": {}}
-    obs = gluing_obligations(store)
-    current = {sha(gluing_source(ob)) for ob in obs.values() if not isinstance(ob, str)}
+    old = json.loads(dest.read_text()) if dest.exists() else {"theorems": {}}
+    current = {sha(src(ob)) for ob in obs.values() if not isinstance(ob, str)}
     keep = old["theorems"] if old.get("host") == host else {}
     out = {"host": host, "theorems": {h: t for h, t in keep.items() if h in current}}
     for uid, ob in obs.items():
         if isinstance(ob, str):
             continue
-        h = sha(gluing_source(ob))
+        h = sha(src(ob))
         if not (results / f"{h}.exit").exists():
             continue
         rec = {"exit": int((results / f"{h}.exit").read_text().strip()), "log": (results / f"{h}.log").read_text(),
                "seconds": round(float((results / f"{h}.time").read_text().strip()), 1)}
-        ok = judge(ob, rec, gluing=True)
+        ok = judge(ob, rec, gluing=gluing)
         errors = [ln for ln in rec["log"].splitlines() if ": error" in ln][:5]
         out["theorems"][h] = {"unit": uid, "name": ob[-1][0], "theorems": len(ob), "status": "accepted" if ok else "rejected",
                               "exit": rec["exit"], "seconds": rec["seconds"],
                               "log": rec["log"] if ok else "\n".join(
                                   ln for ln in rec["log"].splitlines() if ": error" in ln or "depends on axioms" in ln),
                               **({"errors": errors} if errors else {})}
-    GLUE_RESULTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
-    print(f"wrote {GLUE_RESULTS}: {sum(t['status'] == 'accepted' for t in out['theorems'].values())} accepted of {len(out['theorems'])}")
+    dest.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    print(f"wrote {dest}: {sum(t['status'] == 'accepted' for t in out['theorems'].values())} accepted of {len(out['theorems'])}")
 
 
 def gluing_status(store: dict, results: dict) -> dict:
@@ -1283,9 +1593,11 @@ def table_text(path: Path | None = None) -> str:
         out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas, the per-cell facts and the "
                 f"whole-domain theorem), import included, on {host.get('name', '?')} ({host.get('cpus', '?')} CPUs)."]
     out += _gluing_section(store)
-    out += ["", "Not covered: the per-cell label of `tvd_harten` (cells pruned when lower-dimensional, so the leaves are "
-            "not a full split tree) and of `depth_positivity_exact` (square roots of g*h kept as variables, so H is not "
-            "equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`.", ""]
+    out += _harten_section(store)
+    out += ["", "Not covered: the per-cell label of `depth_positivity_exact` (square roots of g*h kept as variables, so H "
+            "is not equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`. The "
+            "per-cell label of `tvd_harten` also stays that level in the counts above; its whole-domain theorems are the "
+            "section before this line.", ""]
     return "\n".join(out)
 
 
@@ -1397,6 +1709,10 @@ if __name__ == "__main__":
         emit_gluing(Path(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)
     elif cmd == "ingest-gluing":
         ingest_gluing(Path(sys.argv[2]))
+    elif cmd == "emit-harten":
+        emit_harten(Path(sys.argv[2]))
+    elif cmd == "ingest-harten":
+        ingest_harten(Path(sys.argv[2]))
     elif cmd == "table":
         st = Path(sys.argv[sys.argv.index("--store") + 1]) if "--store" in sys.argv else None
         sys.exit(table("--check" in sys.argv, (ROOT / st) if st and not st.is_absolute() else st))

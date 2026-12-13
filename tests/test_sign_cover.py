@@ -235,6 +235,99 @@ def test_gluing_results_are_for_the_current_text(gluing):
     assert "'u7_monotone3' depends on axioms: [propext, Classical.choice, Quot.sound]" in rus["log"]
 
 
+@pytest.fixture(scope="module")
+def harten():
+    return S.harten_obligations(_store(), negative=True)
+
+
+def _harten_spec(uid):
+    spec = schemes.exact_numbers(S.unit_specs({uid})[uid])
+    return spec, S.lean_cert.checks.update(spec)
+
+
+def test_the_per_cell_tvd_harten_units_are_stated(harten):
+    """The store's verdicts with the per-cell label resting on tvd_harten are on two units (both
+    local_max_principle_under_cfl); each gets a whole-domain theorem and the claim, last."""
+    units = S.harten_units(_store())
+    assert units == ['benchmark/outside ["lax-friedrichs-global-advection.json", {}]', "schemes/limiters/advection-minmod.json"]
+    for n, uid in enumerate(units):
+        ob = harten[uid]
+        assert not isinstance(ob, str), ob
+        assert [x[0] for x in ob[-2:]] == [f"t{n}_tvd_harten_whole", f"t{n}_local_max_principle"]
+        assert "SignCover.whole" in ob[-2][2] and f"t{n}_tvd_harten_whole lam (w 0)" in ob[-1][2]
+    assert S._HALVES["schemes/limiters/advection-minmod.json"] == (64, 18)
+    assert S._HALVES[units[0]] == (2, 2)
+
+
+def test_the_unpruned_split_keeps_the_checks_cells_and_adds_the_dropped_ones():
+    """harten_tree redoes limiters.cells' split with nothing dropped: the leaves outside the dropped subtrees are
+    exactly the check's cells, the tree has one leaf per sign leaf, and minmod's 8 dropped nodes hold 14 leaves."""
+    from physverify.schemes import limiters as Lm
+    _, e = _harten_spec("schemes/limiters/advection-minmod.json")
+    signs, tree = S.harten_tree(e)
+    assert len(signs) == 32 and sum(c["pruned"] for c in signs) == 14
+    assert len(Lm.cells(e)["cells"]) == 18 and len(Lm.cells(e)["pruned"]) == 8
+    assert sorted(i for i, _ in S.leaves(tree)) == list(range(len(signs)))
+    assert all(path == signs[i]["atoms"] for i, path in S.leaves(tree))
+
+
+def test_the_claim_is_the_statement_the_refutation_side_negates():
+    """`<tag>_local_max_principle` states exactly what lean_cert.refutation_obligations negates for a
+    max_principle_violation REFUTED (same head, same H)."""
+    class Stub:
+        refutation_proof = staticmethod(lambda spec, r: "")
+        sqrt_proof = staticmethod(lambda L, n: "")
+    for uid in S.harten_units(_store()):
+        spec, _ = _harten_spec(uid)
+        neg = S.lean_cert.refutation_obligations(spec, {"check": "max_principle_violation", "witness": {}}, "x", Stub)[0][1]
+        assert neg == f"¬ ({S.lmp_statement(spec)})"
+
+
+def test_the_harten_statement_without_a_kept_half_is_false():
+    """At a point strictly inside the left-out half (and the CFL region) no listed half's atoms hold."""
+    from physverify.schemes import limiters as Lm
+    for uid, k in S.NEGATIVE_HARTEN:
+        spec, _ = _harten_spec(uid)
+        M = S.harten_parts(spec, Lm.tvd_harten(spec), drop=k)
+        assert M["cells"][k]["kept"]
+        rng = random.Random(0)
+        for _ in range(2000):
+            pt = {"lam": Fraction(rng.randint(1, 20), 20), **{x: Fraction(rng.randint(-40, 40), 40) for x in checks.STENCIL5}}
+            if all(P.evaluate(a, pt) > 0 for a in M["cells"][k]["atoms"]) and all(P.evaluate(a, pt) >= 0 for a in M["cfl"]):
+                break
+        else:
+            pytest.fail("no interior point found")
+        assert [i for i in M["listed"] if all(P.evaluate(a, pt) >= 0 for a in M["cells"][i]["atoms"])] == []
+
+
+def test_harten_results_are_for_the_current_text(harten):
+    """Every tvd_harten theorem stated now has a Lean run on record for exactly its text (lean_harten_results.json),
+    check_batch fed the recorded output gives the recorded status: the units' accepted, the negative one rejected."""
+    rec = json.loads(S.HARTEN_RESULTS.read_text())
+    shas = {}
+    for key, ob in harten.items():
+        h = S.sha(S.source(ob))
+        assert h in rec["theorems"], f"{key}: no Lean run on record for the current text (run emit-harten/ingest-harten)"
+        t = rec["theorems"][h]
+        assert S.judge(ob, t) == (t["status"] == "accepted") and t["theorems"] == len(ob)
+        shas[h] = key
+    assert set(rec["theorems"]) == set(shas)
+    status = {shas[h]: t["status"] for h, t in rec["theorems"].items()}
+    assert {k: v for k, v in status.items() if " without half " in k} == {
+        f"{uid} without half {k}": "rejected" for uid, k in S.NEGATIVE_HARTEN}
+    assert all(v == "accepted" for k, v in status.items() if " without half " not in k)
+    for t in rec["theorems"].values():
+        if t["status"] == "accepted":
+            assert f"'{t['name']}' depends on axioms: [propext, Classical.choice, Quot.sound]" in t["log"]
+
+
+def test_harten_files_have_no_escape_hatch(harten):
+    for uid, ob in harten.items():
+        src = S.source(ob)
+        for bad in (r"\bsorry\b", r"\badmit\b", r"native_decide", r"^\s*(private\s+)?axiom\s", r"\bsorryAx\b"):
+            assert not re.search(bad, src, re.M), (uid, bad)
+
+
 def test_assurance_table_is_generated():
     out = subprocess.run([sys.executable, str(ROOT / "tools" / "sign_cover.py"), "table", "--check"], cwd=ROOT,
                          capture_output=True, text=True)

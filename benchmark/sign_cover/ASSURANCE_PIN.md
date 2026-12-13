@@ -192,4 +192,31 @@ theorem u7_monotone : ∀ lam : ℝ, 0 < lam → (∀ u0 up1 a b : ℝ, (∀ s �
 theorem u7_monotone3 : ∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1)))))))
 ```
 
-Not covered: the per-cell label of `tvd_harten` (cells pruned when lower-dimensional, so the leaves are not a full split tree) and of `depth_positivity_exact` (square roots of g*h kept as variables, so H is not equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`.
+## Lean whole-domain theorems of tvd_harten (the local maximum principle)
+
+Generated from `benchmark/sign_cover/lean_harten_results.json`. `limiters._tvd_cells` certifies Harten's two conditions with the upwind split (C >= 0 and C <= 1, where H - u_i = -C (u_i - u_(i-1)) for a > 0) on each closed half-cell (a sign cell split once more by the sign of the upwind difference), and drops the nodes of the split and the halves that a Farkas certificate shows to lie in a hyperplane. Every atom is a homogeneous linear form, so no cell is empty: the dropped ones are lower-dimensional, and the check's cover argument for them is topological (in Python). Here the split is redone with nothing dropped (`harten_tree`), every leaf a half-cell, so `SignCover.whole` applies unchanged. `<tag>_tvd_harten_whole`: for lam > 0 with lo <= a*lam <= hi, at every state (u_(i-2), ..., u_(i+2)) some listed half-cell holds, H (|x| as Real.sqrt (x ^ 2)) equals its polynomial there, and both conditions hold there. On a kept half the conditions are the statements of the check's per-cell theorems; on a dropped one they are true as well and proven from a Farkas certificate in nu found for that leaf (the same planner), not assumed. From it, `<tag>_local_max_principle` is the verdict's claim itself, in the form the refutation side states negated: H lies between any bounds of its five stencil values (`LocalMaxPrinciple` of PhysVerify.Scheme). Harten's lemma (TV non-increasing) is not part of these theorems. The levels and counts above are not changed by this section: the pinned run's counts are printed by a paper that is frozen.
+
+| unit | half-cells (kept by the check + dropped) | theorems | Lean | wall s |
+|---|---:|---:|---|---:|
+| benchmark/outside ["lax-friedrichs-global-advection.json", {}] | 2 (2 + 0) | 4 | accepted | 7.6 |
+| benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}] |  |  | not stated: farkas_in_nu finds no certificate on dropped half-cell 98 of the unpruned split (722 sign leaves, 672 of them dropped) |  |
+| schemes/limiters/advection-minmod.json | 64 (18 + 46) | 66 | accepted | 2802.2 |
+| schemes/limiters/advection-superbee.json |  |  | not stated: farkas_in_nu finds no certificate on dropped half-cell 98 of the unpruned split (722 sign leaves, 672 of them dropped) |  |
+
+Wall time: `lake env lean` on one file per unit (the generic lemmas, one theorem per half-cell, the whole-domain theorem and the claim), import included, on office worker VM (4 CPUs).
+
+Statements of the accepted claims (`#print axioms`: propext, Classical.choice, Quot.sound only):
+
+benchmark/outside ["lax-friedrichs-global-advection.json", {}]:
+
+```lean
+theorem t0_local_max_principle : ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((((1 : ℝ) * (w 2)) + ((1 : ℝ) * (w 3))) / (2 : ℝ)) - (((1 : ℝ) * ((w 3) - (w 2))) / (2 : ℝ))) - (((((1 : ℝ) * (w 1)) + ((1 : ℝ) * (w 2))) / (2 : ℝ)) - (((1 : ℝ) * ((w 2) - (w 1))) / (2 : ℝ)))))))
+```
+
+schemes/limiters/advection-minmod.json:
+
+```lean
+theorem t1_local_max_principle : ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))))))))
+```
+
+Not covered: the per-cell label of `depth_positivity_exact` (square roots of g*h kept as variables, so H is not equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`. The per-cell label of `tvd_harten` also stays that level in the counts above; its whole-domain theorems are the section before this line.
