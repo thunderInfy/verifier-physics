@@ -75,6 +75,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_ec_s4_v4_a7.py:240` | `test_julia_live_on_a7_toys` | expected | No Julia binary, or StaticArrays not loadable in its environment (CI has neither); the committed Julia record is checked by `test_julia_record` without Julia. |
 | `test_exec_r2_manifest.py:89` | `test_python_adapter_rerun_matches_committed_output` | expected | The route (b) venv under `/tmp/w0708` and bwrap (not in CI). |
 | `test_exec_r2_manifest.py:94` | `test_python_adapter_rerun_matches_committed_output` | expected | The upstream source archive under `/tmp/w0708/src` (not in CI). |
+| `test_frozen_paper.py:21` | `pytestmark` | other | Needs the git binary to build a scratch repository; git is always present in CI, so it never skips there. |
 | `test_g1_member_r7.py:135` | `needs_r7` | expected | The round 7 Trixi.jl source tree (an upstream clone, not in CI). |
 | `test_g1_writers_r7.py:185` | `test_built_folders_match_record_and_are_blind` | expected | The built inputs need a Trixi.jl clone (not in CI). |
 | `test_g1_writers_r7.py:209` | `test_from_built_on_built_folders_gives_recorded_src` | expected | The same Trixi.jl-built inputs (not in CI). |

@@ -13,6 +13,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from conftest import assert_on_history
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "papers" / "workshop-exact-checker" / "sync_numbers.py"
@@ -189,13 +190,10 @@ def test_unfreezing_restores_head_behaviour(repo):
 
 
 def test_the_real_paper_passes_its_check():
-    """Frozen or not, the workshop paper passes sync_numbers.py --check. A frozen paper needs the history; a shallow
-    checkout skips (CI checks out with fetch-depth: 0)."""
+    """Frozen or not, the workshop paper passes sync_numbers.py --check. A frozen paper needs its pinned commit:
+    `assert_on_history` fails if it is missing from a full clone and skips only in a shallow one (CI checks out with
+    fetch-depth: 0)."""
     marker = ROOT / "papers" / "workshop-exact-checker" / "FROZEN"
-    if not marker.exists():
-        assert sync.main(["--check"]) == 0
-        return
-    if subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "-q", "HEAD~1"],
-                      capture_output=True).returncode != 0:
-        pytest.skip("the paper is frozen but this checkout has no git history (shallow clone)")
+    if marker.exists():
+        assert_on_history(marker.read_text(encoding="utf-8").split()[0])
     assert sync.main(["--check"]) == 0
