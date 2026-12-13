@@ -404,6 +404,9 @@ def _on_the_domain(spec: dict, rows: list[dict], narrow: bool = False) -> list[d
 # set is true of nothing. The restrictions that bound dt/dx: the claimed range of nu = a*lam of the checks below,
 # and the assumption lines whose text is one of the forms below. A line not of these forms bounds no lam (the state
 # bounds lam*|uL| <= c of entropy_stability, the shallow-water CFL line, whose check refuses c <= 0 itself, prose).
+# A range of nu with no constant speed a, or a state bound with f' not affine, is not read as a bound: the row is
+# UNKNOWN (no committed spec reaches either; each check before refuses such a flux, except ssp with cfl = 0, which
+# is read exactly as dt = 0).
 NU_RANGE = {"positivity": "positive_cfl", "von_neumann": "von_neumann_cfl", "tvd_linear": "tvd_cfl",
             "max_principle_linear": "tvd_cfl", "tvd_harten": "tvd_cfl", "ssp": "ssp", "ssp_linear": "ssp"}
 _LAM_POSITIVE = re.compile(r"lam = dt/dx > 0\b|lam > 0$")
@@ -422,22 +425,32 @@ def _speed(spec: dict) -> Fraction | None:
     return f[one] if list(f) == [one] else None
 
 
+NO_SPEED = ("a nu range for a non-linear flux bounds no lam (the check's proof needs lam*|f'(u)| <= c at every "
+            "state, and the spec gives no state box)")
+NOT_AFFINE = ("a state bound lam*|f'(u)| <= c with f' not affine bounds lam by c / min |f'(u)| over the states, and "
+              "that minimum is not decided here")
+
+
 def _lam_restrictions(spec: dict, r: dict) -> tuple[list, list, list]:
     """(bounds, non-zero, undecided) on lam = dt/dx for the row r: each bound (text, lo, lo strict, hi, hi strict)
-    with None for no bound; each non-zero (text, expression in lam and nu); each undecided a text."""
+    with None for no bound; each non-zero (text, expression in lam and nu); each undecided a text, a restriction
+    the row rests on that is not read as a bound on lam (`empty_domain` then makes the VERIFIED UNKNOWN). The
+    SSP row with cfl = 0 means dt = 0 whatever the flux ("every stage is u^n"): lam in [0, 0], no speed needed."""
     bounds, nonzero, undecided = [], [], []
     a, cl = _speed(spec), spec.get("claims", {})
 
     def nu_in(text, lo, hi, lo_strict=False, hi_strict=False):
         if a is None:
-            undecided.append(f"{text} (no constant speed a to read nu = a*lam)")
+            undecided.append(f"{text}: {NO_SPEED}")
         elif a > 0:
             bounds.append((text, lo / a, lo_strict, hi / a, hi_strict))
         else:
             bounds.append((text, hi / a, hi_strict, lo / a, lo_strict))
     key = NU_RANGE.get(r["check"])
     try:
-        if key == "ssp" and isinstance(cl.get("ssp"), dict):
+        if key == "ssp" and isinstance(cl.get("ssp"), dict) and Fraction(cl["ssp"]["cfl"]) == 0:
+            bounds.append(("lam in [0, 0] (claims.ssp.cfl = 0: dt = 0)", Fraction(0), False, Fraction(0), False))
+        elif key == "ssp" and isinstance(cl.get("ssp"), dict):
             nu_in(f"nu = a*lam in [0, {cl['ssp']['cfl']}] (claims.ssp.cfl)", Fraction(0), Fraction(cl["ssp"]["cfl"]))
         elif key and isinstance(cl.get(key), (list, tuple)) and len(cl[key]) == 2:
             lo, hi = (Fraction(x) for x in cl[key])
@@ -457,7 +470,7 @@ def _lam_restrictions(spec: dict, r: dict) -> tuple[list, list, list]:
                 if b:
                     bounds.append((f"{s} (f' = {fp[()]} at every state)", None, False, Fraction(m[1]) / b, False))
             elif not (checks.P.variables(fp) <= {"u"} and all(k <= 1 for mono in fp for _, k in mono)):
-                undecided.append(f"{s} (f' = {checks.P.show(fp)} is not affine)")
+                undecided.append(f"{s} (f' = {checks.P.show(fp)}): {NOT_AFFINE}")
             # f' affine and not constant: f'(u) = 0 at a state, which meets the bound for every lam
         elif (m := _NU_CFL.match(s)) and a is not None:
             c = Fraction(m[1]) / abs(a)
@@ -473,7 +486,10 @@ def empty_domain(spec: dict, r: dict) -> dict | None:
     empty, or one point p, where a written denominator that is identically 0 once lam = p and nu = a*p are put in
     (`defined.vanishes_at`) leaves no point; or it has more than one point, and then no finite set of zeros of
     the written denominators (none of them identically zero: `undefined`) empties it. The interval of one point
-    with no vanishing denominator (positivity of upwind on [0, 0]) is a domain, and the row stays."""
+    with no vanishing denominator (positivity of upwind on [0, 0]) is a domain, and the row stays. When the bounds
+    read leave a point but a restriction was not read as a bound (`_lam_restrictions`' undecided), the domain is
+    not decided: the UNKNOWN row, with the reason (an empty domain from the bounds read is MALFORMED all the same,
+    since a further restriction only removes points)."""
     if r["status"] != checks.VERIFIED:
         return None
     bounds, nonzero, undecided = _lam_restrictions(spec, r)
@@ -482,14 +498,14 @@ def empty_domain(spec: dict, r: dict) -> dict | None:
     lo = max(lows, key=lambda x: (x[0], x[1]), default=None)
     hi = min(highs, key=lambda x: (x[0], not x[1]), default=None)
     if lo is None or hi is None or lo[0] < hi[0]:
-        return None
+        return _not_decided(r, undecided)
     why = [lo[2], hi[2]] if lo[2] != hi[2] else [lo[2]]
     if lo[0] == hi[0] and not lo[1] and not hi[1]:
         a = _speed(spec)
         point = {"lam": lo[0], **({"nu": a * lo[0]} if a is not None else {})}
         zero = [t for t, e in nonzero if vanishes_at(e, point)]
         if not zero:
-            return None
+            return _not_decided(r, undecided)
         why += zero
         where = f"they leave only lam = {lo[0]}, where {', '.join(t.split(' != ')[0] for t in zero)} is 0"
     elif lo[0] == hi[0]:
@@ -504,8 +520,20 @@ def empty_domain(spec: dict, r: dict) -> dict | None:
         r["assumptions"])
 
 
+def _not_decided(r: dict, undecided: list) -> dict | None:
+    """The UNKNOWN row for a VERIFIED row r whose domain in lam rests on the undecided restrictions, else None."""
+    if not undecided:
+        return None
+    return checks.result(
+        r["check"], checks.UNKNOWN, r["claim"],
+        f"not decided: whether some lam = dt/dx meets every restriction this check rests on: {'; '.join(undecided)}. "
+        f"The check's VERIFIED is withheld. What it found: {r['detail']}",
+        {**r["witness"], "domain not decided": undecided}, r["assumptions"])
+
+
 def _nonempty(spec: dict, rows: list[dict]) -> list[dict]:
-    """The rows with every VERIFIED whose domain is empty (`empty_domain`) made MALFORMED."""
+    """The rows with every VERIFIED whose domain is empty (`empty_domain`) made MALFORMED, and every one whose
+    domain is not decided UNKNOWN."""
     return [empty_domain(spec, r) or r for r in rows]
 
 

@@ -8,6 +8,7 @@ import json
 
 import pytest
 
+import physverify.schemes as S
 from physverify.schemes import check, empty_domain
 
 LF = "(uL+uR)/2-(uR-uL)/(2*lam)"
@@ -83,3 +84,63 @@ def test_a_normal_spec_is_unchanged(s):
     v, rows = verdict(s)
     assert v["verdict"] == "VERIFIED", v
     assert all(empty_domain(s, r) is None for r in rows.values())
+
+
+# The nu-range gap (docs/FAULTS.md, 2026-12-13): a range of nu = a*lam needs a constant speed a to bound lam.
+SSP0 = {"method": "ssprk33", "property": "tvd", "cfl": "0"}
+
+
+def test_ssp_at_cfl_zero_is_dt_zero_whatever_the_flux():
+    """ssp with cfl = 0 is VERIFIED as "dt = 0 and every stage is u^n" before the flux is read; its domain is
+    lam in [0, 0], read exactly with no speed a. Rusanov-Burgers writes no denominator in lam: {0} is a domain."""
+    s = spec("u^2/2", RUSANOV_BURGERS, "ssp_preserves", {"ssp": SSP0})
+    v, rows = verdict(s)
+    assert v["verdict"] == "VERIFIED", v
+    assert rows["ssp"]["status"] == "VERIFIED" and "cfl = 0" in rows["ssp"]["detail"]
+    assert not any("constant speed" in json.dumps(r) or "not decided" in r["detail"] for r in rows.values())
+    bounds, nonzero, undecided = S._lam_restrictions(s, rows["ssp"])
+    assert undecided == [] and bounds == [("lam in [0, 0] (claims.ssp.cfl = 0: dt = 0)", 0, False, 0, False)]
+    assert empty_domain(s, rows["ssp"]) is None
+
+
+def test_ssp_at_cfl_zero_is_the_same_bound_for_a_linear_flux():
+    """With a constant speed (upwind on 2*u) the bound is the one nu = a*lam in [0, 0] gave before: lam in [0, 0]."""
+    s = spec("2*u", "2*uL", "ssp_preserves", {"ssp": SSP0})
+    v, rows = verdict(s)
+    assert v["verdict"] == "VERIFIED", v
+    assert S._lam_restrictions(s, rows["ssp"])[0] == [("lam in [0, 0] (claims.ssp.cfl = 0: dt = 0)", 0, False, 0,
+                                                       False)]
+
+
+def _verified(check, assumptions=()):
+    return {"check": check, "status": "VERIFIED", "guarantee": "exact", "claim": "c", "detail": "found",
+            "witness": {}, "assumptions": list(assumptions)}
+
+
+@pytest.mark.parametrize("row, claims_, reason", [
+    pytest.param(_verified("positivity"), {"positive_cfl": ["0", "1"]}, S.NO_SPEED, id="nu range, Burgers"),
+    pytest.param(_verified("ssp"), {"ssp": {**SSP0, "cfl": "1/2"}}, S.NO_SPEED, id="ssp cfl 1/2, Burgers"),
+    pytest.param(_verified("monotonicity", ["every state u in the stencil has lam*|f'(u)| <= 1"]), {}, S.NOT_AFFINE,
+                 id="state CFL, f' = u^2 not affine"),
+])
+def test_an_undecided_restriction_makes_the_verified_unknown(row, claims_, reason):
+    """The guards: no check reaches them today (each refuses such a flux before VERIFIED), so the rows are built
+    by hand. A range of nu with no constant speed a, or a state bound with f' not affine, bounds no lam that is
+    read here: the row is UNKNOWN with the reason, never VERIFIED with a note."""
+    flux = "u^3/3" if reason == S.NOT_AFFINE else "u^2/2"
+    s = spec(flux, RUSANOV_BURGERS, "positive_under_cfl", claims_)
+    out = empty_domain(s, row)
+    assert out["status"] == "UNKNOWN" and reason in out["detail"] and "found" in out["detail"], out
+    assert out["witness"]["domain not decided"] and all(reason in w for w in out["witness"]["domain not decided"])
+    assert S._nonempty(s, [row]) == [out]
+
+
+def test_an_empty_domain_beside_an_undecided_one_is_still_malformed():
+    """A further restriction only removes points: lam > 0 with lam in [0, 0] is empty, undecided or not."""
+    s = spec("u^2/2", RUSANOV_BURGERS, "ssp_preserves", {"ssp": SSP0})
+    row = _verified("ssp", ["lam = dt/dx > 0", "every state u in the stencil has lam*|f'(u)| <= 1"])
+    s["pde"]["flux"] = "u^3/3"
+    out = empty_domain(s, row)
+    assert out["status"] == "MALFORMED" and "empty domain" in out["detail"]
+    assert out["witness"]["also asked, not decided exactly"]
+
