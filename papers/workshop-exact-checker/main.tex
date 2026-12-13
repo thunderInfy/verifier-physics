@@ -355,8 +355,10 @@ form of Section~\ref{sec:rusanov}, from certificates made after the pin; the ste
 level (for each of its units it is a separate Lean theorem, \supp{B}). The \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} verdicts
 among them reuse a monotonicity certificate and also rest on conservation, consistency and the unformalised
 Crandall--Majda theorem. ``Whole statement'': the Lean theorem is the statement writer's whole statement, whose
-domain may be narrower (the positivity and TVD writers assume $\lambda > 0$ where the claimed range includes
-$\nu = 0$, a trivial endpoint). ``Per cell'' leaves the cover to exact Python. One tool assigns the levels from the
+domain may be narrower. The positivity and TVD writers assume $\lambda > 0$; for most of their verdicts this omits
+only $\nu = 0$, but the three Lax--Friedrichs positivity verdicts claim $\nu \in [-1, 1]$, and Lean covers only the
+half where $\nu = a\lambda$ has the sign of $a$ (the exact decision covers all of it). Where the flux divides by
+$\lambda$, the decision at $\nu = 0$ is about the update's continuous extension (\supp{D}). ``Per cell'' leaves the cover to exact Python. One tool assigns the levels from the
 stored labels and recorded Lean runs; they are not the long paper's main-store counts (\supp{D}).
 
 \begin{table}[t]\footnotesize

@@ -257,10 +257,41 @@ runs (no judgement per verdict):
   (there is no Lean proof of the entropy limit here).
 \item \emph{Lean, whole statement} (the paper: ``as the statement writer writes it''): ``proven (Lean)'' on a \V{}
   or \NR{} verdict, where the Lean theorem is the statement writer's whole statement of the claim (or of its class
-  statement). Its domain is the writer's, which can be narrower than the claim's: the positivity and TVD writers
-  assume $\lambda > 0$, while a claimed range $[0, \nu_{\max}]$ includes $\nu = 0$ (upwind positivity, for example,
-  whose $\lambda = 0$ step is the identity and trivially positive, is outside its Lean theorem there). We have not
-  audited each translation against its claim's domain.
+  statement). Its domain is the writer's, which can be narrower than the claim's. We checked this for the
+  positivity and TVD verdicts at this level: eleven, eight \code{positive\_\allowbreak{}under\_\allowbreak{}cfl} and
+  three \code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} (by Harten's lemma), on ten units. Both writers state
+  $\forall \lambda,\ 0 < \lambda \to \nu_{\mathrm{lo}} \le a\lambda \to a\lambda \le \nu_{\mathrm{hi}} \to \dots$;
+  the exact check decides the claim for every $\nu$ in the closed range $[\nu_{\mathrm{lo}}, \nu_{\mathrm{hi}}]$,
+  with the update's coefficients written as polynomials in $\nu$.
+  \begin{itemize}
+  \item Eight verdicts claim $[0, \nu_{\max}]$, and Lean omits only $\nu = 0$: upwind positivity
+    (\code{schemes/\allowbreak{}advection-\allowbreak{}upwind.json},
+    \code{benchmark/\allowbreak{}outside/\allowbreak{}specs/\allowbreak{}upwind-\allowbreak{}advection.json} and the update
+    form \code{benchmark/\allowbreak{}scheme-claims/\allowbreak{}specs/\allowbreak{}advection-\allowbreak{}upwind-\allowbreak{}update-\allowbreak{}form.json}),
+    two-stage SSP Runge--Kutta upwind positivity
+    (\code{benchmark/\allowbreak{}outside/\allowbreak{}specs/\allowbreak{}ssp-\allowbreak{}rk2-\allowbreak{}upwind-\allowbreak{}advection.json}),
+    minmod TVD (\code{schemes/\allowbreak{}limiters/\allowbreak{}advection-\allowbreak{}minmod.json}, as its own unit and
+    as its scheme-claims copy), and Harten's scheme with viscosity $Q(x) = x^2 + 1/4$, positivity and TVD
+    (\code{benchmark/\allowbreak{}outside/\allowbreak{}specs/\allowbreak{}harten-\allowbreak{}q-\allowbreak{}quadratic-\allowbreak{}advection.json}).
+    For the six of them whose flux or update does not divide by $\lambda$, the $\nu = 0$ step is the identity,
+    trivially positive and TVD.
+  \item Three Lax--Friedrichs positivity verdicts claim $\nu \in [-1, 1]$:
+    \code{schemes/\allowbreak{}advection-\allowbreak{}lax-\allowbreak{}friedrichs.json} ($a = 1$), as its own unit and
+    as its scheme-claims copy, and
+    \code{benchmark/\allowbreak{}scheme-claims/\allowbreak{}specs/\allowbreak{}advection-\allowbreak{}lax-\allowbreak{}friedrichs-\allowbreak{}update-\allowbreak{}form.json}
+    ($a = -1/2$). With $\lambda > 0$, $\nu = a\lambda$ has the sign of $a$, so Lean covers $(0, 1]$ for the first
+    two and $[-1, 0)$ for the third, about half the claimed range. The other half and $\nu = 0$ need $\lambda \le 0$,
+    a time step that is not positive; there the exact decision is the only evidence.
+  \item Four of the eleven verdicts, on three units, have a flux that divides by $\lambda$: Lax--Friedrichs's own
+    flux (both its units) and Harten's scheme (positivity and TVD). There $H$ is undefined at $\nu = 0$, and the
+    exact decision, in which $1/\lambda$ cancels once the coefficients are written in $\nu$, is about the update's
+    continuous extension: at $\nu = 0$ that is the average $(u_{j-1} + u_{j+1})/2$ for Lax--Friedrichs and
+    $u_j + (u_{j+1} - 2u_j + u_{j-1})/8$ for Harten's scheme, not the identity.
+  \end{itemize}
+  This census is from the pinned run's stored labels and the two statement writers at the run's commit (the spec
+  files are the same there and at the artifact commit). We have not checked the domains of the other kinds at this
+  level (\code{conservative}, \code{consistent}, \code{del\_\allowbreak{}equations},
+  \code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved}).
 \item \emph{Lean, per cell; cover in exact Python}: the per-cell facts are Lean theorems; that the cells cover the
   domain is argued in Python only. Verdicts decided by Harten's conditions (cells pruned when lower-dimensional, so
   the leaves are not a full split tree) or by exact depth positivity (square roots of $gh$ kept as variables, so $H$
