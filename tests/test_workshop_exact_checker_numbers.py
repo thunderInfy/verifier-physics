@@ -128,10 +128,13 @@ def test_the_caveats_that_must_stay_in_the_paper():
             "each claim kind's formal reading (no independent specialist has reviewed the readings)",
             # the statement writer writes H's formula: a writer error makes Lean prove the wrong H
             "a writer error would make Lean prove a statement about the wrong $H$",
-            # the empty-domain check on lam (schemes.empty_domain) and the gap that remains after it
+            # the empty-domain check on lam (schemes.empty_domain), and the two gaps after it, closed: a stated_identity
+            # domain decided in Q (2387d424) and a nu range for a non-linear flux (ee4debb8); what is left is UNKNOWN
             "decides exactly (interval arithmetic in $\\mathbb{Q}$) whether the restrictions on $\\lambda$ a \\V{} rests "
-            "on have a common point", "\\emph{A gap remains:} a $\\nu$ range for a non-linear flux bounds no $\\lambda$",
-            "a \\code{stated\\_identity} whose domain contradicts itself still gets \\V{}",
+            "on have a common point", "a \\code{stated\\_identity} whose domain contradicts itself is now "
+            "\\textsf{MALFORMED} (decided exactly in $\\mathbb{Q}$ for affine conditions, else \\U;",
+            "a $\\nu$ range for a non-linear flux, reachable only as SSP at CFL $0$ ($\\lambda = 0$), is read exactly "
+            "there and gives \\U{} elsewhere (\\code{ee4debb8})",
             # the Julia reader's runtime check: all its yes cases are entropy-conservative, so coverage, not power
             "all \\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check "
             "catches a false acceptance.",
@@ -143,7 +146,7 @@ def test_the_caveats_that_must_stay_in_the_paper():
             "for the constant did not cover textbooks."):
         assert said in paper, said
     # no sentence about sessions, models or how the text was written
-    for gone in ("session", "model family", "Automated"):
+    for gone in ("session", "model family", "Automated", "A gap remains", "still gets \\V"):
         assert gone not in paper, gone
     assert "checked mechanically nowhere" not in paper
     assert "NodePy computes SSP coefficients" not in paper

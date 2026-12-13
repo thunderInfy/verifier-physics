@@ -74,7 +74,7 @@ checker refutes monotonicity at CFL~1 and verifies it at~1/3, and we prove that 
 on \rn{diff.cases} generated cases, no decided answer disagreed with the checker (\rn{diff.notcompared} could not be
 compared); yet on \rn{diff.empty.domain.agree} claims over an empty domain the checker said \V{} and both solvers
 agreed: agreement on the truth of a universal sentence cannot show that its domain is non-empty. The current checker
-calls all these cases ill-posed, but does not yet catch every empty domain. Of \pubRunClaims{} claims from published
+calls all these cases ill-posed, and closes the two empty-domain gaps we found later. Of \pubRunClaims{} claims from published
 sources, read and predicted before the run, \pubClaimsDis{} disagree with their source on the reading we intended.
 For every verdict of our pinned run we state how strongly it is backed.
 \end{abstract}
@@ -111,7 +111,7 @@ certificates; Lean proves the update monotone (componentwise order) at 1/3, and 
 and claim no priority for it. (b)~Against z3 and cvc5 no decided answer disagreed, yet the checker said \V{} on
 claims over an empty domain and the solvers agreed: a universal sentence over an empty set is true, so agreement on
 its truth cannot show the domain is non-empty; that needs a separate feasibility check, which the checker now makes
-for the restrictions on $\lambda$ (Section~\ref{sec:limits}).
+for the restrictions on $\lambda$ and the domain of a \code{stated\_identity} (Section~\ref{sec:limits}).
 
 As a tool, the work contributes four things. (1)~A claim language: a library of claim kinds, each with its reading
 stated in a registry a reviewer can read; the user names a property and writes no logic. (2)~An exact checker whose
@@ -163,8 +163,8 @@ and refuted only with one member of the class; an existential one is verified th
 written, under the printed premises. A check also reports \emph{ill-posed} input: a claim about an empty set of
 states (a reversed CFL range, a negative bound, restrictions on $\lambda$ with no common point), a term with no value at some state of the claim, or data that are
 not what the kind says (an invalid entropy pair). A claim with such a row is ill-posed (\textsf{MALFORMED}), never
-\V, \R{} or \U, whatever its other rows say. This well-formedness layer is tested less than the checks, and has a
-known gap (Section~\ref{sec:limits}).
+\V, \R{} or \U, whatever its other rows say. This well-formedness layer is tested less than the checks; its known
+gaps are closed (Section~\ref{sec:limits}).
 
 \paragraph{The relation table and the judge.} A \emph{check} is \emph{exact} (\code{Fraction} arithmetic) or
 \emph{empirical} (float64; never verifies). For each claim the relation table (\rn{table.claims} claims,
@@ -415,8 +415,10 @@ $\nu = a\lambda$ for $f = au$), the assumptions $\lambda > 0$, $\lambda \ne 0$, 
 constant and $|\nu| \le c$, and the denominators the spec writes. The two inputs a review found (CFL range $[0,0]$
 with a denominator $2\lambda$; CFL bound $0$ on a flux of non-zero speed) are now \textsf{MALFORMED}; one-point
 domains (upwind on $[0,0]$, Lax--Friedrichs on $[1,1]$, Rusanov at bound $0$) keep \V; on the long paper's main
-store no claim or check changed. \emph{A gap remains:} a $\nu$ range for a non-linear flux bounds no $\lambda$, and
-a \code{stated\_identity} whose domain contradicts itself still gets \V{} (no feasibility check of that domain). A misformalization shared by spec and encoding passes. The test
+store no claim or check changed. Two further gaps are closed: a \code{stated\_identity} whose domain
+contradicts itself is now \textsf{MALFORMED} (decided exactly in $\mathbb{Q}$ for affine conditions, else \U;
+\code{2387d424}), and a $\nu$ range for a non-linear flux, reachable only as SSP at CFL $0$ ($\lambda = 0$), is read
+exactly there and gives \U{} elsewhere (\code{ee4debb8}). A misformalization shared by spec and encoding passes. The test
 covered no class kinds, limits $\Delta x \to 0$ or systems; its specs are our generator's. We alone read the
 published sentences into specs (Section~\ref{sec:published}); no independent reader checked those readings.
 
@@ -424,8 +426,8 @@ published sentences into specs (Section~\ref{sec:published}); no independent rea
 \rn{faults.rows} fault-log rows (the list and the log: \supp{F}). Those that bear on this paper's verdicts are of one
 family: (6)~claims over an empty set were vacuously \V{} (a sweep of our keys found \rn{emptyset.wrong.main} such
 inputs on main before the fix), (1)~a slope defined at no state got \V{} (\U{} from 2026-11-29, \textsf{MALFORMED}
-now), and (2)~$u_L/u_L$ cancelled without $u_L \ne 0$; the inputs that exposed them are now refused, with the gap
-above. Fault (4), a proof text that could make Lean accept a later,
+now), and (2)~$u_L/u_L$ cancelled without $u_L \ne 0$; the inputs that exposed them are now refused, and the gaps
+above closed. Fault (4), a proof text that could make Lean accept a later,
 false statement, bears on Lean labels (a deny-list refuses the forms we tried). Faults (8)--(12) are in a prototype
 reader of Julia source outside this paper. In a separate test of that reader, a runtime check kept all
 \rn{ecj0b.rtwos.kept} of the \rn{ecj0b.rtwos.yes} cases it had accepted and refused \rn{ecj0b.rtwos.refused}; all
@@ -502,8 +504,8 @@ Lean certificate.
 \section{Conclusion}\label{sec:conclusion}
 
 For claims about one update formula, named claim kinds with exact verdicts and re-checkable witnesses are feasible;
-their worst failure was one that agreement on a universal sentence cannot reveal. Next: check the feasibility of
-the remaining domains, replay cell splitting, close coverage losses, test class kinds, limits and systems, and have
+their worst failure was one that agreement on a universal sentence cannot reveal. Next: decide the feasibility of
+non-affine domains (now \U), replay cell splitting, close coverage losses, test class kinds, limits and systems, and have
 specialists review our readings of published sentences.
 
 \bibliographystyle{ACM-Reference-Format}
