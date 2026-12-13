@@ -22,7 +22,10 @@ lists conditions "p > 0" or "p >= 0" on the variables; a witness must satisfy th
 
 The residual LHS - RHS is brought to N/Dn with N, Dn in the normal form of poly.py (division by a sum
 is allowed here: N/Dn = 0 iff N = 0 where Dn != 0). VERIFIED: N normalises to 0, so the identity holds
-wherever every denominator is non-zero. REFUTED: an exact rational point inside the domain, with
+wherever every denominator is non-zero, and the domain it is about has a point (the stated conditions, lam > 0
+where the claim involves lam, every written denominator non-zero): one found by the point search, or one from an
+exact decision when every condition is affine; an empty domain is MALFORMED (ill-posed), an undecided one UNKNOWN
+(`_verified`). REFUTED: an exact rational point inside the domain, with
 Dn != 0, where N/Dn != 0 (for the amplification form, a rational nu and a rational point z = ((1 - t^2)
 + 2 t i)/(1 + t^2) on the unit circle, where g as written and the symbol of the update are evaluated in
 exact complex rationals by replay.py); every denominator the residual writes is non-zero at the point, also one
@@ -35,7 +38,7 @@ from __future__ import annotations
 from fractions import Fraction
 from itertools import product
 
-from ..defined import denominator_nodes, why_undefined
+from ..defined import as_written, denominator_nodes, why_undefined
 from ..expr import E, diff, intern, lit, substitute, var, variables
 from . import checks, linear, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
@@ -152,15 +155,19 @@ def _at_u(e: E, x: str) -> E:
     return substitute(e, {"u": var(x)})
 
 
-def _domain(spec: dict) -> list[tuple[P.Poly, P.Poly, bool]]:
-    """(N, Dn, strict) for each condition N/Dn > 0 (strict) or >= 0."""
+def _domain_exprs(spec: dict) -> list[tuple[str, E, bool]]:
+    """(the condition as written, p - q, strict) for each condition "p > q" (strict) or "p >= q"."""
     out = []
     for c in _block(spec).get("domain", []):
         op = ">=" if ">=" in c else ">"
         lhs, rhs = c.split(op)
-        n, d = rational(_sub(checks._expr(spec, lhs), checks._expr(spec, rhs)))
-        out.append((n, d, op == ">"))
+        out.append((c.strip(), _sub(checks._expr(spec, lhs), checks._expr(spec, rhs)), op == ">"))
     return out
+
+
+def _domain(spec: dict) -> list[tuple[P.Poly, P.Poly, bool]]:
+    """(N, Dn, strict) for each condition N/Dn > 0 (strict) or >= 0."""
+    return [(*rational(e), strict) for _, e, strict in _domain_exprs(spec)]
 
 
 def _domain_as_written(spec: dict) -> list:
@@ -213,6 +220,211 @@ def _written_denominators(e: E) -> list[tuple[P.Poly, P.Poly]]:
     return [rational(d) for d in denominator_nodes(e)]
 
 
+# ---------------------------------------------------------------- the stated domain has a point
+
+# A VERIFIED "for all states in the stated domain" over an empty domain is about no state (docs/FAULTS.md, the
+# empty-set family, 2026-12-13). The domain a VERIFIED rests on: the stated conditions, lam = dt/dx > 0 where the
+# claim involves lam, and every written denominator non-zero (of the residual and of the conditions). It has a
+# point if the point search finds one; when every condition is affine it is decided exactly (`_affine_point`);
+# otherwise it is not decided, and the VERIFIED becomes UNKNOWN.
+BRANCH_CAP = 64        # sign cases (N/Dn with Dn not constant, D != 0) of one affine decision
+FM_CAP = 400           # inequalities alive at once during one Fourier-Motzkin elimination
+
+
+class _Cap(Exception):
+    """The affine decision is over the caps: not decided."""
+
+
+def _conditions(spec: dict, exprs: list[E], lam: bool) -> list[tuple[str, str, object]]:
+    """The domain a VERIFIED on `exprs` rests on, as (text, "cond", (N, Dn, strict)) for N/Dn > 0 / >= 0 and
+    (text, "nonzero", n) for a written denominator n/d (its own denominators d are written ones too, listed
+    apart). Raises P.Undecided (as `_domain` and `_written_denominators` do) outside the fragment."""
+    stated = _domain_exprs(spec)
+    out = [(c, "cond", (*rational(e), strict)) for c, e, strict in stated]
+    every = [*exprs, *(e for _, e, _ in stated)]
+    if lam and "lam" in set().union(*(variables(e) for e in every)):
+        out.append(("lam = dt/dx > 0", "cond", (P.var("lam"), P.const(1), True)))
+    seen = set()
+    for e in every:
+        for d in denominator_nodes(e):
+            if as_written(d) not in seen:
+                seen.add(as_written(d))
+                out.append((f"{as_written(d)} != 0 (a denominator the spec writes)", "nonzero", rational(d)[0]))
+    return out
+
+
+def _holds(conds, pt) -> bool:
+    for _, kind, c in conds:
+        if kind == "cond":
+            if not _inside([c], pt):
+                return False
+            continue
+        try:
+            v = P.evaluate(c, pt)
+        except ZeroDivisionError:
+            return False
+        if not v:                                      # 0, or irrational (None)
+            return False
+    return True
+
+
+def _names(conds) -> list[str]:
+    out = set()
+    for _, kind, c in conds:
+        out |= P.variables(c[0]) | P.variables(c[1]) if kind == "cond" else P.variables(c)
+    return sorted(out)
+
+
+def _search(conds):
+    """A rational point where every condition holds, by the point search of `_witness`, or None."""
+    names = _names(conds)
+    grid = (dict(zip(names, vs)) for vs in product(VALUES, repeat=len(names))) if len(names) <= 5 else iter(())
+    for pt in [*grid, *checks._points(names)]:
+        if _holds(conds, pt):
+            return pt
+    return None
+
+
+def _linear(p: P.Poly) -> dict | None:
+    """p as {variable: coefficient, (): constant} if p is affine in plain variables, else None."""
+    out = {}
+    for m, c in p.items():
+        if m == ():
+            out[()] = c
+        elif len(m) == 1 and m[0][0][0] == "v" and m[0][1] == 1:
+            out[m[0][0][1]] = c
+        else:
+            return None
+    return out
+
+
+def _neg(lin: dict) -> dict:
+    return {k: -v for k, v in lin.items()}
+
+
+def _cases(kind: str, c) -> list[list[tuple[dict, bool]]] | None:
+    """The condition as a disjunction of conjunctions of affine inequalities (lin, strict): lin > 0 (strict) or
+    lin >= 0; None if it is not affine. N/Dn > 0 iff (N > 0 and Dn > 0) or (-N > 0 and -Dn > 0), and the same
+    with >= on N; D != 0 iff D > 0 or -D > 0."""
+    if kind == "nonzero":
+        d = _linear(c)
+        return None if d is None else [[(d, True)], [(_neg(d), True)]]
+    n, dn, strict = _linear(c[0]), _linear(c[1]), c[2]
+    if n is None or dn is None:
+        return None
+    if set(dn) <= {()}:                                # a constant Dn (non-zero: rational() refuses 1/0)
+        return [[(n if dn.get((), 0) > 0 else _neg(n), strict)]]
+    return [[(n, strict), (dn, True)], [(_neg(n), strict), (_neg(dn), True)]]
+
+
+def _fm(cons: list[tuple[dict, bool]], names: list[str]) -> dict | None:
+    """A rational point with lin > 0 / >= 0 for every (lin, strict) in cons, or None if there is none: Fourier-
+    Motzkin elimination in exact rationals (a positive combination of two inequalities is strict if either is,
+    which keeps the elimination exact over Q with strict and non-strict ones), then back-substitution."""
+    levels, cur = [], cons
+    for x in names:
+        levels.append((x, cur))
+        lo = [c for c in cur if c[0].get(x, 0) > 0]
+        hi = [c for c in cur if c[0].get(x, 0) < 0]
+        nxt = [c for c in cur if not c[0].get(x, 0)]
+        for (p, sp), (q, sq) in product(lo, hi):
+            a, b = p[x], -q[x]
+            comb = {k: b * p.get(k, 0) + a * q.get(k, 0) for k in set(p) | set(q) if k != x}
+            nxt.append(({k: v for k, v in comb.items() if v}, sp or sq))
+        if len(nxt) > FM_CAP:
+            raise _Cap(f"more than {FM_CAP} inequalities while eliminating {x}")
+        cur = nxt
+    for lin, strict in cur:                            # no variable left: constants
+        c = lin.get((), 0)
+        if c < 0 or (strict and not c):
+            return None
+    pt: dict = {}
+    for x, cs in reversed(levels):
+        lows, highs = [], []
+        for lin, strict in cs:
+            a = lin.get(x, 0)
+            if a:
+                rest = lin.get((), 0) + sum(v * pt.get(y, 0) for y, v in lin.items() if y not in ((), x))
+                (lows if a > 0 else highs).append((-rest / a, strict))
+        lo = max(lows, key=lambda t: (t[0], t[1]), default=None)
+        hi = min(highs, key=lambda t: (t[0], not t[1]), default=None)
+        if lo is None and hi is None:
+            pt[x] = Fraction(0)
+        elif hi is None:
+            pt[x] = lo[0] + 1 if lo[1] else lo[0]
+        elif lo is None:
+            pt[x] = hi[0] - 1 if hi[1] else hi[0]
+        elif lo[0] < hi[0]:
+            pt[x] = (lo[0] + hi[0]) / 2
+        elif lo[0] == hi[0] and not lo[1] and not hi[1]:
+            pt[x] = lo[0]
+        else:                                          # cannot happen when the elimination said feasible
+            raise _Cap(f"back-substitution found no value of {x}")
+    return pt
+
+
+def _affine_point(conds) -> dict | None:
+    """Exact: a point of the domain if every condition is affine (`_cases`) and some case of their sign split is
+    feasible over Q (`_fm`), else None if none is. Raises _Cap if a condition is not affine or the caps are passed."""
+    cases = [_cases(kind, c) for _, kind, c in conds]
+    if any(c is None for c in cases):
+        raise _Cap("conditions not affine")
+    count = 1
+    for c in cases:
+        count *= len(c)
+    if count > BRANCH_CAP:
+        raise _Cap(f"{count} sign cases, more than {BRANCH_CAP}")
+    names = _names(conds)
+    for pick in product(*cases):
+        pt = _fm([x for conj in pick for x in conj], names)
+        if pt is not None:
+            return pt
+    return None
+
+
+def _domain_point(conds) -> tuple[str, object]:
+    """("point", (the point, how it was found)), ("empty", the conflicting conditions: a minimal set by deletion),
+    or ("undecided", why)."""
+    pt = _search(conds)
+    if pt is not None:
+        return "point", (pt, "the point search")
+    try:
+        pt = _affine_point(conds)
+        if pt is not None:                             # asked again, by evaluation, before it is reported
+            if not _holds(conds, pt):
+                return "undecided", "the point of the affine decision does not satisfy the conditions"
+            return "point", (pt, "Fourier-Motzkin elimination over Q (every condition affine)")
+        core = list(conds)
+        for c in list(core):
+            rest = [x for x in core if x is not c]
+            if _affine_point(rest) is None:
+                core = rest
+        return "empty", [t for t, _, _ in core]
+    except _Cap as ex:
+        return "undecided", str(ex)
+
+
+def _verified(claim: str, detail: str, wit: dict, assumptions: list, conds) -> dict:
+    """The VERIFIED row `detail` says, if the domain it rests on (`conds`) has a point; MALFORMED if it has none;
+    UNKNOWN if that is not decided. A claim with no condition is about every state, which exists."""
+    if not conds:
+        return result("stated_identity", VERIFIED, claim, detail, wit, assumptions)
+    kind, got = _domain_point(conds)
+    if kind == "point":
+        pt, how = got
+        wit["a point of the domain"] = {**checks._fmt(pt), "found by": how}
+        return result("stated_identity", VERIFIED, claim, detail, wit, assumptions)
+    if kind == "empty":
+        wit["empty domain"] = got
+        return checks.ill_posed("stated_identity", claim,
+                                f"empty domain: no state satisfies all of: {'; '.join(got)} (decided exactly over Q, "
+                                f"every condition affine); {detail}, but a VERIFIED would be about no state", wit,
+                                assumptions)
+    return result("stated_identity", UNKNOWN, claim,
+                  f"{detail}, but the stated domain was not shown to have a point ({got}; no point found by the "
+                  "search)", wit, assumptions)
+
+
 # ---------------------------------------------------------------- the amplification form
 
 def _cmul(a, b):
@@ -254,9 +466,9 @@ def _amplification(spec: dict, claim: str) -> dict:
     wit = {"nu": f"{a}*lam (a = {a})", "z": "e^{i theta}", "symbol sum_k c_k z^k": P.show(symbol),
            "stated g": P.show(g), "residual g - symbol": P.show(r)}
     assumptions = ["linear constant-coefficient update on a uniform grid; z^-1 = e^{-i theta}"]
-    if not r:
-        return result("stated_identity", VERIFIED, claim, "g - symbol normalises to 0 as a Laurent polynomial in z",
-                      wit, assumptions)
+    if not r:      # the domain is in nu (and z, |z| = 1, which the conditions do not name): stated conditions only
+        return _verified(claim, "g - symbol normalises to 0 as a Laurent polynomial in z", wit, assumptions,
+                         _conditions(spec, [], lam=False))
     hit = _amplification_witness(r, _domain(spec))
     if hit is None:
         return result("stated_identity", UNKNOWN, claim, "non-zero residual but no witness found", wit, assumptions)
@@ -323,6 +535,7 @@ def stated_identity(spec: dict) -> dict:
         N, Dn, divides = reduced(_sub(lhs, rhs))
         written = _written_denominators(_sub(lhs, rhs))
         dom = _domain(spec)
+        conds = _conditions(spec, [lhs, rhs], lam=True) if not N else []
     except P.Undecided as ex:
         return result("stated_identity", UNKNOWN, claim, str(ex))
     wit = {"residual LHS - RHS": P.show(N) + ("" if Dn == P.const(1) else f" over {P.show(Dn)}")}
@@ -330,11 +543,13 @@ def stated_identity(spec: dict) -> dict:
     if block.get("domain"):
         assumptions.append("states in the domain " + ", ".join(block["domain"]))
     if not N:
-        return result("stated_identity", VERIFIED, claim, "LHS - RHS normalises to 0", wit, assumptions)
+        return _verified(claim, "LHS - RHS normalises to 0", wit, assumptions, conds)
     if "lam" in P.variables(N) | P.variables(Dn):
         dom.append((P.var("lam"), P.const(1), True))
         assumptions.append("lam = dt/dx > 0")
     names = P.variables(N) | P.variables(Dn)
+    for n, d, _ in dom:                # the point must give every condition a value (N = 1 with "u > 0" raised)
+        names |= P.variables(n) | P.variables(d)
     for a, b in written:               # a variable that cancelled from the residual still has to be non-zero
         names |= P.variables(a) | P.variables(b)
     hit = _witness(N, Dn, dom, names, written)
