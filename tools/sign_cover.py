@@ -1606,7 +1606,9 @@ def _harten_section(store: dict) -> tuple[list, dict]:
            "claim itself: H lies between any bounds of its five stencil values (`LocalMaxPrinciple` of "
            "PhysVerify.Scheme) for every lam with lo <= a*lam <= hi, the spec's closed range claims.tvd_cfl, lam = 0 "
            "included. Its proof splits on lam: at lam = 0, H is u_i; for lam > 0 it is the whole-domain theorem. (The "
-           "refutation side negates the same statement with lam > 0 added, a narrower claim.) Harten's lemma (TV non-increasing) is not part of these theorems. The levels and counts above are not "
+           "refutation side negates the same statement with lam > 0 added, a narrower claim.) An independent review of "
+           "the earlier statements, which assumed lam > 0 and so left lam = 0 out, is in `benchmark/sign_cover/referee/`. "
+           "Harten's lemma (TV non-increasing) is not part of these theorems. The levels and counts above are not "
            "changed by this section: the pinned run's counts are printed by a paper that is frozen.", "",
            "| unit | half-cells (kept by the check + dropped) | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
     for uid, w in sorted(st.items()):

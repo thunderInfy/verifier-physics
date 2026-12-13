@@ -1,0 +1,45 @@
+{
+  "theorems": [
+    {
+      "name": "t0_local_max_principle",
+      "update_matches_spec": true,
+      "update_notes": "By reading ASSURANCE.md line 223 and simplifying by hand, with w_j = w j and w_2 = u_i, H = w_2 − λ{[(w_2+w_3)/2 − (w_3−w_2)/2] − [(w_1+w_2)/2 − (w_2−w_1)/2]}. The brackets are the right and left interface fluxes respectively. In lax-friedrichs-global-advection.json, a = 1 gives F(L,R) = (L+R)/2 − (R−L)/2 = L. Thus both expressions give H = w_2 − λ(w_2−w_1) = (1−λ)w_2 + λw_1. The dissipative term has the specified minus sign. w_3 cancels, and w_0 and w_4 never enter.",
+      "statement_vs_claim": "weaker",
+      "hypotheses_notes": "By reading, named_claims contains local_max_principle_under_cfl and claims.tvd_cfl is [0,1]. With params.a fixed at +1, 0 < λ and 0 ≤ 1·λ ≤ 1 reduce to 0 < λ ≤ 1. The lower non-strict inequality is redundant. The hypotheses are consistent (e.g. λ = 1/2) and include λ = 1. There is no missing negative-speed case. The label compares coverage with the literal closed interval. Only λ = 0 is excluded, and H = w_2 there for every stencil. Under the report's positive-step convention the match is exact.",
+      "counterexample": {
+        "kind": "domain difference only",
+        "w": [0, 1, 2, 1, -1],
+        "lam": 0,
+        "spec_cfl_satisfied": true,
+        "theorem_hypotheses_satisfied": false,
+        "theorem_H": 2,
+        "spec_H": 2,
+        "explanation": "The closed interval includes this input. The theorem's implication is vacuous here because 0 < λ fails. The bound −1 ≤ 2 ≤ 2 holds."
+      }
+    },
+    {
+      "name": "t1_local_max_principle",
+      "update_matches_spec": true,
+      "update_notes": "By reading ASSURANCE.md line 229 and simplifying by hand, w_2 = u_i. Write d_j = w_j − w_(j−1) and b = (1−λ)/2. Then H = w_2 − λ{[w_2 + b M(d_3,d_2)] − [w_1 + b M(d_2,d_1)]} = (1−λ)w_2 + λw_1 − λ(1−λ)[M(d_3,d_2)−M(d_2,d_1)]/2. In the printed expression each Real.sqrt (z ^ 2) is |z| by the nonnegative real square root. The inner terms are p = (x+y−|x−y|)/2 = min(x,y) and q = (x+y+|x−y|)/2 = max(x,y). The outer terms give M = (p+|0−p|)/2 + (q−|0−q|)/2 = max(0,p) + min(0,q). This selects the smaller positive or the less negative of two same-sign slopes, and returns zero for opposite signs or either zero. M(t,t) = t, including t = 0, and M(t,−t) = 0. This is minmod. In advection-minmod.json with a = 1 the flux is L + b minmod(R−L,L−LL). The (LL,L,R) triples are (w_1,w_2,w_3) on the right and (w_0,w_1,w_2) on the left. The slope signs, coefficient and flux subtraction agree. w_4 is unused.",
+      "statement_vs_claim": "weaker",
+      "hypotheses_notes": "By reading, named_claims includes local_max_principle_under_cfl and claims.tvd_cfl is [0,1]. params.a is +1, so no other speed or sign is required. The theorem imposes 0 < λ ≤ 1, with 0 ≤ 1·λ redundant. This is nonvacuous (e.g. λ = 1/2) and includes λ = 1. The test configuration does not restrict the claim to its sample λ, grids or data. Relative to the literal closed interval only λ = 0 is omitted. The outer factor λ makes H = w_2 there for all slopes. Under the report's positive-step convention the match is exact.",
+      "counterexample": {
+        "kind": "domain difference only",
+        "w": [0, 1, 2, 1, -1],
+        "lam": 0,
+        "spec_cfl_satisfied": true,
+        "theorem_hypotheses_satisfied": false,
+        "theorem_H": 2,
+        "spec_H": 2,
+        "explanation": "The closed interval includes this input, but the theorem requires 0 < λ. The right and left limiters are 0 and 1 respectively. Both updates still give 2 within [−1,2]."
+      }
+    }
+  ],
+  "local_max_principle_meaning": "Scheme.lean lines 73–85 order w_0,...,w_4 as u_(i−2), u_(i−1), u_i, u_(i+1), u_(i+2). For every real five-tuple and every real m,M bounding all five entries inclusively, m ≤ H(w) ≤ M. Taking the actual minimum and maximum gives the equivalent five-value range condition. Even unused entries are quantified. The predicate itself requires neither a grid nor a boundary condition. It does not state a two-value upwind bound or a total-variation inequality.",
+  "report_prose_issues": [
+    "The report explicitly says λ > 0. Its description of the five-value bound is accurate. Calling it the verdict's claim itself depends on that positive-step convention. Neither JSON separately states strict positivity. Reading [0,1] inclusively gives the sole coverage mismatch, remedied mathematically by direct substitution at zero. No update or bound violation was found.",
+    "The printed conclusions do not certify the described half-cell counts, coverage construction, polynomial identities or Farkas certificates. The report attributes those details to separate results or proof machinery. The two statements alone cannot verify that account. The report correctly excludes Harten's TVD conclusion, and the minmod theorem does not establish the other named claims."
+  ],
+  "verdict": "mismatch found",
+  "method": "Reading and hand algebra established the stencil, real identities, signs and hypothesis domains. I used the only CFL range supplied, claims.tvd_cfl, as a closed interval for the named local maximum principle. The JSON gives fluxes, so I used the conservative update u_i − λ(F_right−F_left). Computation independently translated the printed Lean bodies to Python Fraction arithmetic, taking exact nonnegative square roots of squared rationals and checking their squares. I evaluated each JSON flux with a = 1 and implemented minmod independently by sign and smaller magnitude. For every w in {−2,−1,0,1,2}^5 and λ in {0,1/4,1/2,3/4,1}, both update equality and the five-value bound passed (15,625 cases per theorem). These finite checks supplement the algebra. Lean acceptance was assumed."
+}
