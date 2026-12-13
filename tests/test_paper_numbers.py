@@ -5379,7 +5379,8 @@ def test_j0b_counts_next_to_j0_alone():
     said = [tex[m.end():m.end() + 40] for m in re.finditer(r"\\rn\{ecj0\.rtwos\.untested\}", tex)]
     assert len(said) == 2 and all("by J0 alone" in s for s in said), said
     assert ("are untested by J0 alone (fixed for round 2, stored, by J0b, which calls them in the normal form and "
-            "keeps all of them: RECORD \\code{20261212T172939Z}, item 5).") in tex
+            "keeps all of them: RECORD \\code{20261212T172939Z}, item 5); and J0's report labelled two kept yeses not "
+            "entropy conservative") in tex
     assert "(recorded, not fixed)" not in tex
     for m in re.finditer(r"\\rn\{ecj0b\.[a-z.]*rows\}", tex):
         before = tex[:m.start()]
