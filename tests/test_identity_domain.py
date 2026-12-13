@@ -130,6 +130,39 @@ def test_no_assumption_is_added_when_the_domain_decision_added_none():
     assert row(with_(PAIR, ["u - 1 > 0"]))["assumptions"] == ["states in the domain u - 1 > 0"]
 
 
+@pytest.mark.parametrize("s, named", [
+    pytest.param(with_(PAIR, ["u - 1 > 0", "0 - u > 0"], q="u^3/3 + u"), ["u - 1 > 0", "0 - u > 0"],
+                 id="entropy_pair, u > 1 and u < 0"),
+    pytest.param(with_(LF, ["0 - lam >= 0"], Q="1/lam + 1"), ["0 - lam >= 0", "lam = dt/dx > 0"],
+                 id="viscosity_form, lam <= 0 against lam > 0"),
+    pytest.param(with_(AMP, ["nu - 1 > 0", "0 - nu > 0"], g="1 - nu + nu*z^-1 + nu"), ["nu - 1 > 0", "0 - nu > 0"],
+                 id="amplification, nu"),
+])
+def test_a_non_zero_residual_on_an_empty_domain_is_malformed(s, named):
+    """Before: no counterexample point exists in an empty domain, so the row was UNKNOWN ("no witness found")."""
+    r = row(s)
+    assert r["status"] == "MALFORMED" and r["detail"].startswith("ill-posed: empty domain"), r
+    assert "no witness found" in r["detail"] and r["witness"]["residual LHS - RHS" if "g" not in
+                                                              s["claims"]["stated_identity"] else "residual g - symbol"]
+    assert sorted(r["witness"]["empty domain"]) == sorted(named), r["witness"]
+    v = check(s)["claims"][0]
+    assert v["verdict"] == "MALFORMED" and "empty domain" in v["detail"], v
+
+
+@pytest.mark.parametrize("s, status", [
+    pytest.param(with_(PAIR, ["u - 1 > 0"], q="u^3/3 + u"), "REFUTED", id="a witness in the domain"),
+    pytest.param(with_(PAIR, ["1/100 - (u^2 - 2)^2 > 0"], q="u^3/3 + u"), "UNKNOWN",
+                 id="non-empty, no rational point found"),
+    pytest.param(with_(PAIR, ["0 - u^2 > 0"], q="u^3/3 + u"), "UNKNOWN", id="empty, not decided (not affine)"),
+])
+def test_a_non_zero_residual_on_a_domain_not_shown_empty_is_unchanged(s, status):
+    r = row(s)
+    assert r["status"] == status, r
+    if status == "UNKNOWN":
+        assert r["detail"] == "non-zero residual but no witness found in the domain", r
+        assert "empty domain" not in r["witness"]
+
+
 def test_refuted_is_unchanged_its_counterexample_is_a_point_of_the_domain():
     s = with_(PAIR, ["u - 1/2 > 0"], q="u^3/3 + u")
     r = row(s)

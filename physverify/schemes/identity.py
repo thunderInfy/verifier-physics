@@ -25,12 +25,13 @@ is allowed here: N/Dn = 0 iff N = 0 where Dn != 0). VERIFIED: N normalises to 0,
 wherever every denominator is non-zero, and the domain it is about has a point (the stated conditions, lam > 0
 where the claim involves lam, every written denominator non-zero): one found by the point search, or one from an
 exact decision when every condition is affine; an empty domain is MALFORMED (ill-posed), an undecided one UNKNOWN
-(`_verified`). REFUTED: an exact rational point inside the domain, with
+(`_verified`). A non-zero N with no witness found is decided the same way: MALFORMED if that domain is empty,
+else UNKNOWN (`_no_witness`). REFUTED: an exact rational point inside the domain, with
 Dn != 0, where N/Dn != 0 (for the amplification form, a rational nu and a rational point z = ((1 - t^2)
 + 2 t i)/(1 + t^2) on the unit circle, where g as written and the symbol of the update are evaluated in
 exact complex rationals by replay.py); every denominator the residual writes is non-zero at the point, also one
 that cancelled (1/(1/x) at x = 0). UNKNOWN: anything outside the fragment (exp, log, non-integer powers, ...),
-or a non-zero N with no witness found. No verdict rests on a floating-point number.
+or a non-zero N with no witness found in a domain not shown empty. No verdict rests on a floating-point number.
 """
 
 from __future__ import annotations
@@ -450,6 +451,22 @@ def _empty(claim: str, core: list, why: str, wit: dict, assumptions: list) -> di
                             f"every condition affine); {why}", wit, assumptions)
 
 
+def _no_witness(claim: str, detail: str, wit: dict, assumptions: list, conds) -> dict:
+    """A non-zero residual with no counterexample found: UNKNOWN, unless the domain (`conds()`, the one a VERIFIED
+    would rest on) is decided empty, which makes the claim malformed whatever the residual (MALFORMED). A REFUTED
+    needs no such step: its counterexample is a point of the domain."""
+    try:
+        cs = conds()
+    except P.Undecided:
+        cs = []
+    if cs:
+        kind, got = _domain_point(cs)
+        if kind == "empty":
+            return _empty(claim, got, f"{detail}: the claim is about no state", wit,
+                          _shown(assumptions, cs))
+    return result("stated_identity", UNKNOWN, claim, detail, wit, assumptions)
+
+
 # ---------------------------------------------------------------- the amplification form
 
 def _cmul(a, b):
@@ -496,7 +513,8 @@ def _amplification(spec: dict, claim: str) -> dict:
                          _conditions(spec, [], lam=False))
     hit = _amplification_witness(r, _domain(spec))
     if hit is None:
-        return result("stated_identity", UNKNOWN, claim, "non-zero residual but no witness found", wit, assumptions)
+        return _no_witness(claim, "non-zero residual but no witness found", wit, assumptions,
+                           lambda: _conditions(spec, [], lam=False))
     nu, z, found = hit
     try:
         v = _replay_amplification(spec, nu, z)
@@ -569,18 +587,18 @@ def stated_identity(spec: dict) -> dict:
         assumptions.append("states in the domain " + ", ".join(block["domain"]))
     if not N:
         return _verified(claim, "LHS - RHS normalises to 0", wit, assumptions, conds)
-    if "lam" in P.variables(N) | P.variables(Dn):
-        dom.append((P.var("lam"), P.const(1), True))
-        assumptions.append(LAM)
     names = P.variables(N) | P.variables(Dn)
     for n, d, _ in dom:                # the point must give every condition a value (N = 1 with "u > 0" raised)
         names |= P.variables(n) | P.variables(d)
     for a, b in written:               # a variable that cancelled from the residual still has to be non-zero
         names |= P.variables(a) | P.variables(b)
+    if "lam" in names:                 # also a lam that cancelled: replay.compare asks lam > 0 of any point with lam
+        dom.append((P.var("lam"), P.const(1), True))
+        assumptions.append(LAM)
     hit = _witness(N, Dn, dom, names, written)
     if hit is None:
-        return result("stated_identity", UNKNOWN, claim, "non-zero residual but no witness found in the domain",
-                      wit, assumptions)
+        return _no_witness(claim, "non-zero residual but no witness found in the domain", wit, assumptions,
+                           lambda: _conditions(spec, [lhs, rhs], lam=True))
     pt, val = hit
     try:
         full = checks._completed(pt, lhs, rhs)
