@@ -1,0 +1,51 @@
+{
+  "theorems": [
+    {
+      "name": "t0_local_max_principle",
+      "spec": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
+      "formula_matches": true,
+      "hypotheses_match": true,
+      "conclusion_matches": true,
+      "evidence": "With w2 at i, F(L,R)=(L+R)/2−(R−L)/2=L. Both the quoted flux difference and the JSON therefore give (1−lam)w2+lam*w1. With a=1 the two Lean inequalities give exactly claims.tvd_cfl = [0,1] for a*lam. At lam=0 the output is w2 and at 1 it is w1. Scheme.lean:84–85 quantifies over every five-tuple and every enclosing interval. Taking its endpoints to be the stencil extrema gives the bound in limiters.py:710–717, and that bound implies containment in every such interval. All 15,625 exact comparisons agreed and satisfied the bound.",
+      "issues": []
+    },
+    {
+      "name": "t1_local_max_principle",
+      "spec": "schemes/limiters/advection-minmod.json",
+      "formula_matches": true,
+      "hypotheses_match": true,
+      "conclusion_matches": true,
+      "evidence": "Write Δk=w(k+1)−wk. Using sqrt(t²)=|t|, the nested terms reduce to max(0,min(x,y))+min(0,max(x,y)), equal to minmod even for zero or opposite slopes. Both formulas give w2−lam*(F2−F1) with Fk=wk+(1−lam)/2*minmod(Δk,Δ(k−1)). With a=1 the two Lean inequalities give exactly claims.tvd_cfl = [0,1] for a*lam. At lam=0 the output is w2 and at 1 it is w1. Scheme.lean:84–85 quantifies over every five-tuple and every enclosing interval. Taking its endpoints to be the stencil extrema gives the bound in limiters.py:710–717, and that bound implies containment in every such interval. All 15,625 exact comparisons agreed and satisfied the bound.",
+      "issues": []
+    },
+    {
+      "name": "d0_positive_depth",
+      "spec": "schemes/systems/broken-shallow-water-nonconservative.json",
+      "formula_matches": true,
+      "hypotheses_match": true,
+      "conclusion_matches": true,
+      "evidence": "The expression (hm1+hp1)/2−lam*(mp1−mm1)/2 is scheme.update[0] verbatim up to notation. The nonconservative momentum update is outside this claim. The hypotheses '0 < lam' (systems.py:841–843 explicitly assumes dt/dx > 0), '0 < g' and strict positivity of all three old depths match the checker and PDE domain. Each of the three bounds is lam*(|m_j/h_j| + sqrt(g*h_j)) ≤ 9/10, including equality, using claims.riemann.cfl. Momenta are arbitrary subject to these bounds. The conclusion is strict positivity of the updated central depth, exactly the induction step in depth_positivity_exact. All 20,250 exact comparisons agreed and gave positive depth.",
+      "issues": []
+    },
+    {
+      "name": "d1_positive_depth",
+      "spec": "schemes/systems/shallow-water-lax-friedrichs.json",
+      "formula_matches": true,
+      "hypotheses_match": true,
+      "conclusion_matches": true,
+      "evidence": "Both use F(L,R)=(mL+mR)/2−(hR−hL)/(2*lam). Expanding h0−lam*(F(0,+1)−F(−1,0)) cancels h0 and m0 and yields (hm1+hp1)/2−lam*(mp1−mm1)/2 for lam>0. The hypotheses '0 < lam' (systems.py:841–843 explicitly assumes dt/dx > 0), '0 < g' and strict positivity of all three old depths match the checker and PDE domain. Each of the three bounds is lam*(|m_j/h_j| + sqrt(g*h_j)) ≤ 9/10, including equality, using claims.riemann.cfl. Momenta are arbitrary subject to these bounds. The conclusion is strict positivity of the updated central depth, exactly the induction step in depth_positivity_exact. All 20,250 exact comparisons agreed and gave positive depth.",
+      "issues": []
+    },
+    {
+      "name": "d2_positive_depth",
+      "spec": "schemes/systems/shallow-water-rusanov.json",
+      "formula_matches": true,
+      "hypotheses_match": true,
+      "conclusion_matches": true,
+      "evidence": "Since h>0, sqrt(m²/h²)=|m/h|. For speeds x,y of the form |m/h|+sqrt(g*h), (x+y+sqrt((x−y)²))/2=max(x,y), ties included. Both depth fluxes are (mL+mR)/2−max(x,y)*(hR−hL)/2, evaluated separately on (0,+1) and (−1,0) and subtracted right minus left in h0−lam*(Fright−Fleft). The hypotheses '0 < lam' (systems.py:841–843 explicitly assumes dt/dx > 0), '0 < g' and strict positivity of all three old depths match the checker and PDE domain. Each of the three bounds is lam*(|m_j/h_j| + sqrt(g*h_j)) ≤ 9/10, including equality, using claims.riemann.cfl. Momenta are arbitrary subject to these bounds. The conclusion is strict positivity of the updated central depth, exactly the induction step in depth_positivity_exact. All 20,250 exact comparisons agreed and gave positive depth.",
+      "issues": []
+    }
+  ],
+  "verdict": "all match",
+  "notes": "All five statements are local one-step claims. ASSURANCE describes the scalar result as a bound on H and explicitly excludes Harten's TVD lemma. The t1 theorem covers local_max_principle_under_cfl only. Minmod's separate tvd_under_cfl claim would require a total-variation inequality (limiters.py:483–485). Unused stencil entries cannot weaken these universal bounds because they can be set equal to the center. ASSURANCE explicitly excludes induction over time for depth. Iteration requires the CFL condition at every step. The Riemann study's g, cases and sampled time steps do not restrict depth_positivity_exact.\n\nI translated the quoted Lean update expressions and the JSON expressions separately into Python Fraction arithmetic, checking every square root by squaring its rational result. Flux differencing followed limiters._step and systems.read. Scalar tests crossed all five-tuples from {−2,−1/3,0,1/2,2} with lam in {0,1/9,1/2,7/8,1}, including constant states, equal neighbors and zero slopes. Depth tests crossed g in {1/4,1,9} with all triples of cells independently taking h in {1/10000,1,9/4} and u in {−2,−1/3,0,1/3,2}, m=h*u. I used lam=(9/10)/max_j(|u_j|+sqrt(g*h_j)) and half that value, covering tied speeds and either choice of faster neighbor. These checks supplement the algebraic comparisons."
+}

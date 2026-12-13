@@ -1,0 +1,174 @@
+{
+  "worker": "w1350",
+  "owner": "<redacted>",
+  "engine": "codex",
+  "staged_at": "2026-12-13T20:54:38Z",
+  "repo_main": "f34ede69d9545649c7bd0d011199ddb968eb2c8d",
+  "files": [
+    {
+      "from": "<repo> main@f34ede69d954:benchmark/sign_cover/ASSURANCE.md",
+      "path": "/work/benchmark/sign_cover/ASSURANCE.md",
+      "sha256": "5f909f146fc43e718c9da97b193b94864f1b35e2467816f1d4a07173cd0b9b34"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:benchmark/sign_cover/ASSURANCE_PIN.md",
+      "path": "/work/benchmark/sign_cover/ASSURANCE_PIN.md",
+      "sha256": "bcfaaea0ad9a0e55f6acc9ae836044070fad3ebec74a7a097830cdcd75bd9f8e"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:lean/PhysVerify/Scheme.lean",
+      "path": "/work/lean/PhysVerify/Scheme.lean",
+      "sha256": "6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:physverify/schemes/claims.py",
+      "path": "/work/physverify/schemes/claims.py",
+      "sha256": "07d49cd08f061277f35f2bf20016a8b3b3a3797fb116efbfb91f770f3bcfcc71"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:physverify/claimkinds.py",
+      "path": "/work/physverify/claimkinds.py",
+      "sha256": "7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:physverify/schemes/limiters.py",
+      "path": "/work/physverify/schemes/limiters.py",
+      "sha256": "cbebe1382373537178b469768357778f761a84a37b60c2f5f66df93fb4f65629"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:schemes/burgers-engquist-osher.json",
+      "path": "/work/schemes/burgers-engquist-osher.json",
+      "sha256": "06026543bede816e5578cf5fba0eb019d7a798f5a46dc83aa5ef0b2714252edc"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:schemes/burgers-rusanov.json",
+      "path": "/work/schemes/burgers-rusanov.json",
+      "sha256": "fb7c63fd77bfa24f66602b7bfeb197d55851e961ff231373d5cc144baf964e15"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:schemes/advection-lax-friedrichs.json",
+      "path": "/work/schemes/advection-lax-friedrichs.json",
+      "sha256": "9f4d786b63b20de249de2536d3fcc45a51c859829fede515fc18c010b524bdd5"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:schemes/advection-upwind.json",
+      "path": "/work/schemes/advection-upwind.json",
+      "sha256": "4c989e34b8d44f80f97e958452c9108f74e3f2db461269e9a8f704930fce8519"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:schemes/broken-burgers-nonconservative.json",
+      "path": "/work/schemes/broken-burgers-nonconservative.json",
+      "sha256": "e6a2b96a46417155fe90e3ac1acd679214cd33def303d25be144b96582b82aac"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:schemes/burgers-lax-friedrichs.json",
+      "path": "/work/schemes/burgers-lax-friedrichs.json",
+      "sha256": "aa11c7e3d9bf5a6b9463f7895c0f281c544c61f9ba1edd2b8c3689f5d5db7d72"
+    },
+    {
+      "from": "<repo> main@f34ede69d954:schemes/limiters/advection-superbee.json",
+      "path": "/work/schemes/limiters/advection-superbee.json",
+      "sha256": "bfe3a81a5fdd7d556646109ab48a40b5783c95a71c76b7a3ec28e8608271dda5"
+    }
+  ],
+  "output": "review.json",
+  "save_as": null,
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "session_id": "d6b942bb-8a19-43e5-886a-3452729c0324",
+  "codex_version": "codex-cli 0.177.3",
+  "started": "2026-12-13T20:54:42Z",
+  "tools": "codex exec defaults (shell, apply_patch); web search off",
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--ro-bind-try",
+    "/etc/alternatives",
+    "/etc/alternatives",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "<home>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin",
+    "/opt/codex",
+    "--bind",
+    "<office>/state/clean/w1350/cfg",
+    "/cfg",
+    "--bind",
+    "<office>/state/clean/w1350/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "--setenv",
+    "OFFICE_RUN",
+    "d6b942bb-8a19-43e5-886a-3452729c0324",
+    "/opt/codex/codex",
+    "exec",
+    "--json",
+    "--skip-git-repo-check",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "-c",
+    "web_search=\"disabled\"",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=\"medium\"",
+    "-"
+  ],
+  "env_names": [
+    "CODEX_HOME",
+    "HOME",
+    "LANG",
+    "PATH",
+    "SHELL"
+  ],
+  "brief_sha256": "4711d717ce216646aab4f53d1e3664996bf6bd90cb70a7a70aa490dcb1224776",
+  "prompt_sha256": "7d4c5a3853979b65f69cf9f791d135aeb7e9830aa5e0ae792970175ce49da8da",
+  "prompt": "You are working alone on one task. Everything you need is in your working folder, /work; nothing outside it is\navailable to you, and you don't need it. Don't go looking for other files, earlier work, or anything on the web.\n\nFiles you were given (copies, in /work):\n- /work/benchmark/sign_cover/ASSURANCE.md\n- /work/benchmark/sign_cover/ASSURANCE_PIN.md\n- /work/lean/PhysVerify/Scheme.lean\n- /work/physverify/schemes/claims.py\n- /work/physverify/claimkinds.py\n- /work/physverify/schemes/limiters.py\n- /work/schemes/burgers-engquist-osher.json\n- /work/schemes/burgers-rusanov.json\n- /work/schemes/advection-lax-friedrichs.json\n- /work/schemes/advection-upwind.json\n- /work/schemes/broken-burgers-nonconservative.json\n- /work/schemes/burgers-lax-friedrichs.json\n- /work/schemes/limiters/advection-superbee.json\n\n## Task: Codex referee: monotone3 x8 + superbee t2 statements\n\n# Referee: do nine Lean claim statements say what the spec claims?\n\nYou are an independent referee. You are given:\n- `benchmark/sign_cover/ASSURANCE.md`: the section \"Lean whole-domain theorems of monotonicity\" (or similarly named;\n  it lists `u0_monotone3` ... `u7_monotone3` with their spec files and quotes each statement verbatim).\n- `benchmark/sign_cover/ASSURANCE_PIN.md`: the section on tvd_harten whole-domain theorems, which quotes\n  `t2_local_max_principle` (spec `schemes/limiters/advection-superbee.json`) verbatim. It is long (H is written out).\n- The spec JSON files those theorems come from (under `schemes/`). A row like\n  `benchmark/scheme-claims [\"../../schemes/burgers-rusanov.json\", {}]` means the spec file `schemes/burgers-rusanov.json`.\n- `lean/PhysVerify/Scheme.lean` (definitions of `MonotoneOn3` and `LocalMaxPrinciple`).\n- `physverify/schemes/claims.py`, `physverify/claimkinds.py`, `physverify/schemes/limiters.py` (how the checker reads\n  each spec's `claims`, e.g. `cfl`, `tvd_cfl`, and what `monotone_under_cfl`, `local_max_principle_under_cfl` mean).\n\nLean has already accepted these theorems; your job is NOT to re-prove them. For each of the nine theorems\n(u0..u7_monotone3 and t2_local_max_principle), decide whether the statement says what the spec's claim says, no weaker\nand no narrower. Check in particular:\n1. The update formula (and for monotone3, the per-value CFL condition C) equals the spec's (expand by hand or with\n   exact rational arithmetic in Python; test many exact rational points including edge cases such as zero slopes,\n   equal neighbours, lam at the ends of its range, sign changes of u for the Burgers schemes).\n2. The hypotheses: is every hypothesis implied by the spec's stated conditions? Is any value the spec allows\n   excluded (e.g. lam = 0, or an endpoint of a closed range)? Is any extra hypothesis assumed that the spec does not\n   state? Quote the hypothesis you object to.\n3. The conclusion: does it match the claim's meaning as the checker defines it? For t2, state explicitly whether\n   `LocalMaxPrinciple` is the non-strict condition min(stencil) <= H <= max(stencil), and whether any inequality in\n   the statement is strict.\n4. Anything else that would mislead a reader of \"Lean proved the claim\" (e.g. one time step vs all steps; whether\n   the ASSURANCE text says which).\nTwo copies of superbee exist in the pinned store (own spec and a scheme-claims copy); both refer to the same file.\n\nWrite `review.json`: `{\"theorems\": [{\"name\": ..., \"spec\": ..., \"formula_matches\": bool, \"hypotheses_match\": bool,\n\"conclusion_matches\": bool, \"evidence\": \"<what you computed or checked>\", \"issues\": [..]}], \"verdict\":\n\"all match\" | \"mismatch found\", \"notes\": \"...\"}`. Be concrete. Do not invent issues: if it matches, say so and say\nhow you checked.\n\n\n## Output\nWrite your result to /work/review.json. That file is the only thing that is kept and read afterwards. If you can't\nfinish, still write it, saying what you did and what is missing.\n\nWhen you're done, reply with two or three sentences on what you produced.\n",
+  "codex_model": "gpt-6.3-astra",
+  "ended": "2026-12-13T20:56:55Z",
+  "session_ok": true,
+  "tool_calls": 9,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "<office>/logs/sessions/w1350.jsonl",
+  "output_sha256": "6e6ffb4a1a64e56219c01f88b9e18376c6060c8c75f332bd4b28f67a8174b4ad"
+}

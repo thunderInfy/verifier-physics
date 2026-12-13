@@ -1932,6 +1932,9 @@ def _harten_section(store: dict) -> tuple[list, dict]:
            "included. Its proof splits on lam: at lam = 0, H is u_i; for lam > 0 it is the whole-domain theorem. (The "
            "refutation side negates the same statement with lam > 0 added, a narrower claim.) An independent review of "
            "the earlier statements, which assumed lam > 0 and so left lam = 0 out, is in `benchmark/sign_cover/referee/`. "
+           "Later reviews there found the closed-range statements to match their specs: minmod's and the global "
+           "Lax-Friedrichs's (`harten-depth-statements-review.json`) and superbee's in ASSURANCE_PIN.md "
+           "(`monotone3-superbee-statements-review.json`). "
            "Harten's lemma (TV non-increasing) is not part of these theorems. The levels and counts above are not "
            "changed by this section: the pinned run's counts are printed by a paper that is frozen.", "",
            f"A split of more than {HARTEN_FULL_MAX} half-cells (superbee: 722 sign leaves, 1444 half-cells, of which "
@@ -2067,7 +2070,9 @@ def _depth_section(store: dict) -> tuple[list, dict]:
            "induction step h_j^n > 0 and lam (|m_j / h_j| + sqrt(g h_j)) <= c for j = i-1, i, i+1 give h_i^{n+1} > 0 "
            "(the induction over n is not part of the theorem). Unlike the tvd_harten claims above, these keep lam > 0 as "
            "a hypothesis, and rightly: the check's claim is for lam = dt/dx > 0 with an upper CFL bound only (no closed "
-           "range that holds 0), and Lax-Friedrichs's flux divides by 2*lam, undefined at lam = 0. The levels and counts "
+           "range that holds 0), and Lax-Friedrichs's flux divides by 2*lam, undefined at lam = 0. An independent review "
+           "found the `<tag>_positive_depth` statements to match their specs: "
+           "`benchmark/sign_cover/referee/harten-depth-statements-review.json`. The levels and counts "
            "above are not changed by this section.", "",
            "| unit | cells | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
     for uid, w in sorted(st.items()):
@@ -2380,7 +2385,10 @@ def _gluing_section(store: dict) -> list:
            "box is C x C x C for one per-value condition C (the CFL atoms of one stencil value), "
            "`SignCover.monotoneOn3_of_axes` (C order-convex and H monotone on every axis segment inside the box give "
            "H a b c <= H a' b c <= H a' b' c <= H a' b' c') turns the three axes into `<tag>_monotone3`: H monotone in "
-           "the componentwise order on the box, `MonotoneOn3` of PhysVerify.Scheme. The levels and counts above are "
+           "the componentwise order on the box, `MonotoneOn3` of PhysVerify.Scheme. An independent review found the "
+           "`<tag>_monotone3` statements to match their specs, reading the CFL bound as one on a positive time step "
+           "(they assume lam > 0, so none covers lam = 0): "
+           "`benchmark/sign_cover/referee/monotone3-superbee-statements-review.json`. The levels and counts above are "
            "not changed by this section.", "",
            "| unit | theorem | Lean | wall s |", "|---|---|---|---:|"]
     for uid, w in sorted(st.items()):
