@@ -1289,3 +1289,20 @@ def test_whole_domain_tvd_harten_accepted_and_a_dropped_half_rejected():
                                    timeout=1800)
     assert all(out[n].ok for n, _, _ in good + leaves), [out[n].log[-3000:] for n, _, _ in good + leaves if not out[n].ok]
     assert out["dropped_tvd_harten_leaf1"].ok and not out["dropped_tvd_harten_whole"].ok
+
+
+@needs_lean
+def test_whole_domain_depth_positivity_accepted_and_a_wider_cfl_rejected():
+    """depth_positivity_exact's cells: the whole-domain theorem and the positive-depth claim of shallow-water
+    lax-friedrichs (one cell; the per-cell facts used at z_j = lam*sqrt(g h_j)) are accepted, and the same claim with
+    the CFL bound 3/2 instead of 9/10 (false: tests/test_sign_cover.py replays an exact counterexample) is rejected.
+    Rusanov's 32-cell file took 53 min on 4 CPUs: its record is benchmark/sign_cover/lean_depth_results.json."""
+    from fractions import Fraction
+    S = _sign_cover()
+    uid = "schemes/systems/shallow-water-lax-friedrichs.json"
+    spec, r = S._depth_checked(S.unit_specs({uid})[uid])
+    good = S.depth_obligation(spec, r, "live")
+    bad = S.depth_obligation(spec, r, "wide", cfl=Fraction(3, 2))
+    out = lean_backend.check_batch(good + bad, preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS, timeout=1200)
+    assert all(out[n].ok for n, _, _ in good), [out[n].log[-3000:] for n, _, _ in good if not out[n].ok]
+    assert out["wide_depth_pos"].ok and not out["wide_depth_whole"].ok and not out["wide_positive_depth"].ok

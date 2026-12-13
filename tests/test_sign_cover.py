@@ -328,6 +328,99 @@ def test_harten_files_have_no_escape_hatch(harten):
             assert not re.search(bad, src, re.M), (uid, bad)
 
 
+@pytest.fixture(scope="module")
+def depth():
+    return S.depth_obligations(_store(), negative=True)
+
+
+DEPTH_UNITS = ["schemes/systems/broken-shallow-water-nonconservative.json",
+               "schemes/systems/shallow-water-lax-friedrichs.json", "schemes/systems/shallow-water-rusanov.json"]
+
+
+def test_the_per_cell_depth_units_are_stated(depth):
+    """The store's verdicts with the per-cell label resting on depth_positivity_exact are on three units (all
+    positive_depth_under_cfl); each gets a theorem per cell, the whole-domain theorem and the claim, last. The split
+    trees are full: 1, 1 and 32 leaves, every one a cell of the check."""
+    assert S.depth_units(_store()) == DEPTH_UNITS
+    for n, uid in enumerate(DEPTH_UNITS):
+        ob = depth[uid]
+        assert not isinstance(ob, str), ob
+        assert [x[0] for x in ob[-2:]] == [f"d{n}_depth_whole", f"d{n}_positive_depth"]
+        assert "SignCover.whole" in ob[-2][2] and f"d{n}_depth_whole lam g hm1 h0 hp1 (mm1 / hm1)" in ob[-1][2]
+    assert [S._DCELLS[u] for u in DEPTH_UNITS] == [1, 1, 32]
+
+
+def test_the_depth_statements_are_about_the_real_state(depth):
+    """No relaxed variable of the check (s_j, w_j, z_j) is left in the whole-domain theorem or the claim: sqrt(g h_j)
+    appears as Real.sqrt itself. The claim's hypotheses are exactly the claim's: lam, g, h_j > 0 and the CFL bound of
+    the spec at the three stencil cells; its conclusion is the spec's depth update (over h_j and m_j) > 0."""
+    for n, uid in enumerate(DEPTH_UNITS):
+        spec, r = S._depth_checked(S.unit_specs({uid})[uid])
+        whole, claim = depth[uid][-2][1], depth[uid][-1][1]
+        for text in (whole, claim):
+            assert not re.search(r"\b(v_)?[swz]_(m1|0|p1)\b", text), uid
+        c = S.lean_cert.rat(Fraction(spec["claims"]["riemann"]["cfl"]))
+        hyps = ("0 < lam → 0 < g → 0 < hm1 → 0 < h0 → 0 < hp1 → "
+                + "".join(f"lam * (|m{j} / h{j}| + Real.sqrt (g * h{j})) ≤ {c} → " for j in ("m1", "0", "p1")))
+        roots: list = []
+        H = S.real(S.systems.read(spec)["update"][0], {x: x for x in ("lam", "g", "hm1", "h0", "hp1", "mm1", "m0", "mp1")},
+                   set(S.DPOS), roots)
+        assert claim == f"∀ lam g hm1 h0 hp1 mm1 m0 mp1 : ℝ, {hyps}0 < {H}"
+
+
+def test_the_perturbed_depth_claim_is_false():
+    """The negative case states the claim with a larger CFL bound; there it is false: an exact positive stencil state
+    within that bound has h_i^{n+1} < 0 (found by the check's own search and replayed from the spec)."""
+    for uid, c in S.NEGATIVE_DEPTH:
+        spec, _ = S._depth_checked(S.unit_specs({uid})[uid])
+        e = S.systems.read(spec)["update"][0]
+        hit = S.systems._depth_point(P.from_expr(e, positive=S.systems.STEP_N), c)
+        assert hit is not None and Fraction(hit["h_i^{n+1}"]) < 0
+        S.systems._replay_depth(e, hit, c)
+        assert all(Fraction(x) <= c for x in hit["cfl_numbers"])
+
+
+def test_depth_results_are_for_the_current_text(depth):
+    """Every depth theorem stated now has a Lean run on record for exactly its text (lean_depth_results.json), and
+    check_batch fed the recorded output gives the recorded status: the units' accepted, the negative one rejected."""
+    rec = json.loads(S.DEPTH_RESULTS.read_text())
+    shas = {}
+    for key, ob in depth.items():
+        h = S.sha(S.source(ob))
+        assert h in rec["theorems"], f"{key}: no Lean run on record for the current text (run emit-depth/ingest-depth)"
+        t = rec["theorems"][h]
+        assert S.judge(ob, t) == (t["status"] == "accepted") and t["theorems"] == len(ob)
+        shas[h] = key
+    assert set(rec["theorems"]) == set(shas)
+    status = {shas[h]: t["status"] for h, t in rec["theorems"].items()}
+    assert {k: v for k, v in status.items() if " with cfl " in k} == {
+        f"{uid} with cfl {c}": "rejected" for uid, c in S.NEGATIVE_DEPTH}
+    assert all(v == "accepted" for k, v in status.items() if " with cfl " not in k)
+    for t in rec["theorems"].values():
+        if t["status"] == "accepted":
+            assert f"'{t['name']}' depends on axioms: [propext, Classical.choice, Quot.sound]" in t["log"]
+
+
+def test_depth_files_have_no_escape_hatch(depth):
+    for uid, ob in depth.items():
+        src = S.source(ob)
+        for bad in (r"\bsorry\b", r"\badmit\b", r"native_decide", r"^\s*(private\s+)?axiom\s", r"\bsorryAx\b"):
+            assert not re.search(bad, src, re.M), (uid, bad)
+
+
+def test_pinned_runs_depth_units_have_the_specs_of_the_pin():
+    """The pinned run (PAPER_STORE) has the same depth units, and their spec files are byte for byte those of its
+    commits, so the theorems stated from the current specs are about the pinned verdicts' update formulas."""
+    pn = S._paper_numbers()
+    store = json.loads(pn.PAPER_STORE.read_text())
+    assert S.depth_units(store) == DEPTH_UNITS
+    for rev in (store["commit"], store["file_commit"]):
+        for f in DEPTH_UNITS:
+            old = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True)
+            assert old.returncode == 0, old.stderr
+            assert old.stdout == (ROOT / f).read_bytes(), (rev, f)
+
+
 def test_assurance_table_is_generated():
     out = subprocess.run([sys.executable, str(ROOT / "tools" / "sign_cover.py"), "table", "--check"], cwd=ROOT,
                          capture_output=True, text=True)

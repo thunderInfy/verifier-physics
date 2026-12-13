@@ -1,5 +1,5 @@
 """Usage: uv run python tools/sign_cover.py emit DIR | ingest RESULTS | emit-gluing DIR [UNIT] | ingest-gluing RESULTS
-       | emit-harten DIR | ingest-harten RESULTS | table [--check] [--store STORE]
+       | emit-harten DIR | ingest-harten RESULTS | emit-depth DIR | ingest-depth RESULTS | table [--check] [--store STORE]
 
 The cover of the sign cells, kernel-checked, and the assurance level of every verdict of the scheme-claims paper.
 
@@ -35,6 +35,10 @@ Here:
   cells: the split redone with nothing dropped (`harten_tree`), one theorem per half-cell, the whole-domain theorem
   through `whole`, and the local maximum principle claim from it (`emit-harten` / `ingest-harten`, records in
   lean_harten_results.json; a section of the table, no level changed).
+- `depth_obligation`: the same for the per-cell verdicts of `systems.depth_positivity_exact`, whose cells keep
+  sqrt(g h_j) as a relaxed variable: the per-cell facts are used at that square root itself, so the cells are about
+  the real state; one theorem per cell, the whole-domain theorem through `whole`, and the positive-depth claim from it
+  (`emit-depth` / `ingest-depth`, records in lean_depth_results.json; a section of the table, no level changed).
 """
 from __future__ import annotations
 
@@ -51,7 +55,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from physverify import lean_backend  # noqa: E402
-from physverify.schemes import checks, lean_cert, lean_planner, poly as P  # noqa: E402
+from physverify.schemes import checks, lean_cert, lean_planner, poly as P, systems  # noqa: E402
 from physverify.schemes.lean_cert import Unsupported, poly_lean, real  # noqa: E402
 
 OUT = ROOT / "benchmark" / "sign_cover"
@@ -542,12 +546,20 @@ def _disjunction(M: dict, names: dict) -> str:
 
 
 # M's optional keys "order", "point", "proj", "disjunct", "leaf" (the variables, the point type, its projections, the
-# disjunct of a cell and the leaf theorem's name) let `whole_statement`, `whole_proof` and the leaf goals serve other
-# kinds than monotonicity (`harten_parts`); the defaults are monotonicity's.
+# disjunct of a cell and the leaf theorem's name), "hyps" (M, names -> the hypotheses after 0 < lam, as Lean text) and
+# "names" (names -> names with the cells' other variables, e.g. sqrt(g h_j)) let `whole_statement`, `whole_proof` and
+# the leaf goals serve other kinds than monotonicity (`harten_parts`, `depth_parts`); the defaults are monotonicity's:
+# the CFL atoms, each `0 ≤ atom`, and the names as they are.
+def _hyps(M: dict, names: dict) -> list:
+    if "hyps" in M:
+        return M["hyps"](M, names)
+    return [f"0 ≤ {poly_lean(a, names)}" for a in M["cfl"]]
+
+
 def whole_statement(M: dict) -> str:
     order = M.get("order", ORDER)
     names = {x: x for x in order}
-    hyps = "".join(f"0 ≤ {poly_lean(a, names)} → " for a in M["cfl"])
+    hyps = "".join(f"{h} → " for h in _hyps(M, names))
     return f"∀ {' '.join(order)} : ℝ, 0 < lam → {hyps}{_disjunction(M, names)}"
 
 
@@ -624,24 +636,28 @@ def leaf_proof(M: dict, i: int) -> str:
     return "\n".join(lines)
 
 
-def _heq_lines(e, poly: P.Poly, hook, names: dict, hyps: list) -> list:
+def _heq_lines(e, poly: P.Poly, hook, names: dict, hyps: list, positive: frozenset = frozenset({"lam"}),
+               square: str = "ring") -> list:
     """Tactic lines proving `heq : H = poly` on a cell: every square root equals its value on the cell (`hook`, the
-    sign_cells hook of the cell's assignment), inner ones first, each >= 0 by linarith from the cell's atoms `hyps`."""
+    sign_cells hook of the cell's assignment), inner ones first, each >= 0 by linarith from the cell's atoms `hyps`.
+    A square root whose value is itself (a cell variable printed as that root, e.g. sqrt(g h_j)) needs no rewrite.
+    `positive`: the variables `real` may divide by; `square`: the tactic for `argument = value ^ 2`."""
     values, eqs, seen, lines = {}, [], set(), []
+    bare = lambda s: s.replace("(", "").replace(")", "")
     for j, node in enumerate(_sqrt_nodes(e, [])):
         v = P.from_expr(node, hook)
         values[id(node)] = poly_lean(v, names)
         base = node.args[0]
         lhs = f"Real.sqrt {_real_sub(base, names, values)}"
-        if lhs in seen:
+        if lhs in seen or bare(lhs) == bare(values[id(node)]):
             continue
         seen.add(lhs)
         lines.append(f"have r{j} : {lhs} = {values[id(node)]} := by")
-        lines.append(f"  rw [show {_real_sub(base, names, values)} = {values[id(node)]} ^ (2 : ℕ) by ring]")
+        lines.append(f"  rw [show {_real_sub(base, names, values)} = {values[id(node)]} ^ (2 : ℕ) by {square}]")
         lines.append(f"  exact Real.sqrt_sq (by first | linarith [{', '.join(hyps) or 'hlam'}] | norm_num)")
         eqs.append(f"r{j}")
     roots: list = []
-    H = real(e, names, {"lam"}, roots)
+    H = real(e, names, set(positive), roots)
     lines.append(f"have heq : {H} = {poly_lean(poly, names)} := by")
     if eqs:
         lines.append(f"  rw [{', '.join(eqs)}]")
@@ -653,13 +669,14 @@ def _leaf_use(M: dict, i: int, path: list, tag: str) -> str:
     """The leaf's goal `∀ v, ctx v → Q v` of `whole`, from the leaf theorem (or, for a cell left out of the
     statement, an attempt that cannot succeed: the negative test)."""
     order = M.get("order", ORDER)
-    ctx = "⟨hlam, " + ", ".join(f"hc{j}" for j in range(len(M["cfl"]))) + "⟩" if M["cfl"] else "hlam"
+    nh = len(_hyps(M, {x: x for x in order}))
+    ctx = "⟨hlam, " + ", ".join(f"hc{j}" for j in range(nh)) + "⟩" if nh else "hlam"
     for j in range(len(path)):
         ctx = f"⟨{ctx}, ha{j}⟩"
     lines = [f"rintro ⟨{', '.join(order)}⟩ {ctx}", "try dsimp only at *"]
     if i not in M["listed"]:
         return "\n".join(lines + ["exfalso", "linarith"])
-    args = " ".join([f"{' '.join(order)} hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]
+    args = " ".join([f"{' '.join(order)} hlam"] + [f"hc{j}" for j in range(nh)]
                     + [f"(by linarith [ha{j}])" for j in range(len(path))])
     pos, n = M["listed"].index(i), len(M["listed"])
     term = f"({M.get('leaf', _leaf_name)(tag, i)} {args})"
@@ -679,10 +696,11 @@ def _under_proof(M: dict, tree, tag: str, path=()) -> str:
 
 def whole_proof(M: dict, tag: str) -> str:
     order, point, proj = M.get("order", ORDER), M.get("point", POINT), M.get("proj", PROJ)
-    pnames = {x: proj[x] for x in order}
-    hs = " ".join(f"hc{j}" for j in range(len(M["cfl"])))
-    ctx = " ∧ ".join(["0 < p.1"] + [f"0 ≤ {poly_lean(a, pnames)}" for a in M["cfl"]])
-    pack = "⟨" + ", ".join(["hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]) + "⟩"
+    pnames = M.get("names", dict)({x: proj[x] for x in order})
+    hyps = _hyps(M, pnames)
+    hs = " ".join(f"hc{j}" for j in range(len(hyps)))
+    ctx = " ∧ ".join(["0 < p.1"] + hyps)
+    pack = "⟨" + ", ".join(["hlam"] + [f"hc{j}" for j in range(len(hyps))]) + "⟩"
     return (f"intro {' '.join(order)} hlam {hs}\n"
             f"refine SignCover.whole (V := {point}) {_tree_term(M['tree'], pnames, point)}\n"
             f"  (fun p : {point} => {_disjunction(M, pnames)})\n"
@@ -870,6 +888,245 @@ def harten_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) ->
     items.append((f"{tag}_tvd_harten_whole", whole_statement(M), whole_proof(M, tag)))
     if drop is None:
         items.append((_lmp_name(tag), lmp_statement(spec), lmp_proof(M, tag)))
+    return items
+
+
+# ---------------------------------------------------------------- the whole-domain theorem (depth_positivity_exact)
+#
+# `systems.depth_positivity_exact` writes the depth update with m_j = h_j*u_j and splits it into sign cells
+# (`systems._depth_cells`); a square root of g*h_j is not split but kept as a variable s_j, and the certificates are
+# over the scaled variables w_j = lam*u_j, z_j = lam*s_j with z_j only known >= 0 (s_j^2 = g h_j is forgotten). The
+# per-cell facts (`lean_cert._depth_goals`: every depth coefficient c_j >= 0, and one of them or their sum minus
+# eps*t >= 0) are universally quantified over those relaxed variables, so they hold in particular at z_j =
+# lam*Real.sqrt (g*h_j), s_j = Real.sqrt (g*h_j): nothing about the root is assumed but Real.sqrt's own facts
+# (>= 0, and > 0 for g*h_j > 0). With s_j printed as that root, the atoms of the cells are functions of the real
+# state, `SignCover.whole` applies to them unchanged (it takes any functions as nodes), and on each cell the real
+# h_i^{n+1} equals sum_j c_j h_j: every other square root is a |x| of the split, rewritten as for monotonicity.
+
+DORDER = ("lam", "g", "hm1", "h0", "hp1", "um1", "u0", "up1")
+DPOINT = " × ".join(["ℝ"] * len(DORDER))
+DPROJ = {x: "p" + ".2" * i + (".1" if i < len(DORDER) - 1 else "") for i, x in enumerate(DORDER)}
+DPOS = frozenset({"lam", "g", "hm1", "h0", "hp1"})               # what `real` may divide by (all > 0 in the claim)
+DSQUARE = "first | ring1 | (field_simp; ring1) | field_simp"    # (h_j*u_j)^2/h_j^2 = u_j^2 needs h_j ≠ 0
+DEPTH_POS = ("∀ a b c x y z : ℝ, 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 < x → 0 < y → 0 < z → 0 < a + b + c → "
+             "0 < a * x + b * y + c * z")
+DEPTH_POS_PROOF = """\
+intro a b c x y z ha hb hc hx hy hz h
+rcases lt_or_eq_of_le ha with ha' | ha'
+· linarith [mul_pos ha' hx, mul_nonneg hb hy.le, mul_nonneg hc hz.le]
+· rcases lt_or_eq_of_le hb with hb' | hb'
+  · linarith [mul_nonneg ha hx.le, mul_pos hb' hy, mul_nonneg hc hz.le]
+  · have hc' : 0 < c := by linarith
+    linarith [mul_nonneg ha hx.le, mul_nonneg hb hy.le, mul_pos hc' hz]"""
+
+
+def _dnames(names: dict) -> dict:
+    """`names` with the check's variable s_j printed as the square root it stands for, Real.sqrt (g * h_j)."""
+    return {**names, **{f"s_{j}": f"(Real.sqrt ({names['g']} * {names['h' + j]}))" for j in systems.SLOTS}}
+
+
+def _depth_hyps(M: dict, names: dict) -> list:
+    """After 0 < lam: g > 0, h_j > 0 and lam*(|u_j| + sqrt(g h_j)) <= c at the three stencil cells (the claim's)."""
+    n = names
+    return ([f"0 < {n['g']}"] + [f"0 < {n['h' + j]}" for j in systems.SLOTS]
+            + [f"{n['lam']} * (|{n['u' + j]}| + Real.sqrt ({n['g']} * {n['h' + j]})) ≤ {lean_cert.rat(M['c'])}"
+               for j in systems.SLOTS])
+
+
+def _lam_power(scaled: P.Poly, p: P.Poly) -> int:
+    """k with scaled = lam^k * p at w_j = lam*u_j, z_j = lam*s_j (`systems._depth_scaled` undone)."""
+    lam = P.var("lam")
+    back = P.subst(scaled, {**{f"w_{j}": P.mul(lam, P.var(f"u{j}")) for j in systems.SLOTS},
+                            **{f"z_{j}": P.mul(lam, P.var(f"s_{j}")) for j in systems.SLOTS}})
+    for k in range(4):
+        if back == P.mul(P.power(lam, k), p):
+            return k
+    raise Unsupported(f"{P.show(scaled)} is not lam^k times its unscaled form")
+
+
+def _depth_name(tag: str, i: int) -> str:
+    return f"{tag}_depth_leaf{i}"
+
+
+def depth_parts(spec: dict, r: dict, drop: int | None = None, cfl: Fraction | None = None) -> dict:
+    """Everything the depth whole-domain statement and proof need (the `M` of `whole_statement`/`whole_proof`),
+    re-derived as the check derives it: the update e (in h_j, m_j) and eu (m_j = h_j*u_j), the cells of eu with their
+    depth coefficients, the split tree and the per-cell goals of `lean_cert._depth_goals`. `drop`: leave cell `drop`
+    out of the statement; `cfl`: state the CFL bound as this number instead of the claimed one (negative tests)."""
+    from physverify.expr import E, substitute, var
+    if r["check"] != "depth_positivity_exact" or r["status"] != checks.VERIFIED:
+        raise Unsupported("no sign-cell certificate of depth_positivity_exact")
+    e = systems.read(spec)["update"][0]
+    eu = substitute(e, {f"m{j}": E("mul", (var(f"h{j}"), var(f"u{j}"))) for j in systems.SLOTS})
+    cells, roots = systems._depth_cells(eu)
+    if set(roots) - {f"s_{j}" for j in systems.SLOTS}:
+        raise Unsupported(f"square roots other than sqrt(g h_j) are kept as variables: {sorted(roots)}")
+    tree = split_tree(cells)
+    got = sorted(leaves(tree), key=lambda t: t[0])
+    if [i for i, _ in got] != list(range(len(cells))) or any(a != cells[i][1] for i, a in got):
+        raise ValueError("the tree's leaves are not the cells")
+    goals = lean_cert._depth_goals(spec, r)
+    per, k = [], 0
+    for (Hc, atoms), row in zip(cells, r["witness"]["cells"], strict=True):
+        n = 1 if "empty" in row else len(systems.DEPTH) + 1
+        co = systems._depth_coefficients(Hc)
+        if co is None:
+            raise Unsupported("a cell polynomial is not linear in the depths")
+        per.append({"poly": Hc, "atoms": atoms, "empty": "empty" in row, "goals": goals[k:k + n],
+                    "coeffs": [co.get(h, {}) for h in systems.DEPTH]})
+        k += n
+    if k != len(goals):
+        raise Unsupported("the per-cell goals do not line up with the cells")
+    c = Fraction(spec["claims"]["riemann"]["cfl"])
+    return {"e": eu, "e_m": e, "cells": per, "tree": tree, "c": c if cfl is None else cfl,
+            "listed": [i for i in range(len(per)) if i != drop], "order": DORDER, "point": DPOINT, "proj": DPROJ,
+            "disjunct": _depth_disjunct, "leaf": _depth_name, "hyps": _depth_hyps, "names": _dnames}
+
+
+def _coeff_texts(cell: dict, names: dict) -> list:
+    return [f"({poly_lean(c, names)} : ℝ)" for c in cell["coeffs"]]
+
+
+def _depth_sum(cell: dict, names: dict) -> str:
+    C = _coeff_texts(cell, names)
+    return " + ".join(f"{c} * {names['h' + j]}" for c, j in zip(C, systems.SLOTS))
+
+
+def _depth_disjunct(cell: dict, e, names: dict) -> str:
+    """On the cell (its atoms hold): h_i^{n+1} = sum_j c_j h_j, every c_j >= 0 and sum_j c_j > 0."""
+    names = _dnames(names)
+    roots: list = []
+    C = _coeff_texts(cell, names)
+    parts = [f"0 ≤ {poly_lean(a, names)}" for a in cell["atoms"]]
+    parts.append(f"{real(e, names, set(DPOS), roots)} = {_depth_sum(cell, names)}")
+    parts += [f"0 ≤ {c}" for c in C] + [f"0 < {' + '.join(C)}"]
+    return "(" + " ∧ ".join(parts) + ")"
+
+
+def depth_leaf_statement(M: dict, i: int) -> str:
+    names = {x: x for x in DORDER}
+    hyps = "".join(f"{h} → " for h in _depth_hyps(M, names))
+    atoms = "".join(f"0 ≤ {poly_lean(a, _dnames(names))} → " for a in M["cells"][i]["atoms"])
+    return f"∀ {' '.join(DORDER)} : ℝ, 0 < lam → {hyps}{atoms}{_depth_disjunct(M['cells'][i], M['e'], names)}"
+
+
+def _depth_value(node, atoms: list) -> P.Poly:
+    """The value of a square root of the update on the cell with these atoms: of the cells `systems._depth_cells`
+    gives for the node alone, the one whose atoms are all atoms of this cell."""
+    got = [p for p, at in systems._depth_cells(node)[0] if all(a in atoms for a in at)]
+    if len(got) != 1:
+        raise Unsupported("a square root has no single value on the cell")
+    return got[0]
+
+
+def depth_leaf_proof(M: dict, i: int) -> str:
+    """The check's per-cell facts at w_j = lam*u_j, z_j = lam*sqrt(g h_j), s_j = sqrt(g h_j) (each hypothesis of a fact:
+    a scaled cell atom from the cell's atom, any other from the claim's hypotheses and Real.sqrt's facts), then
+    h_i^{n+1} = the cell polynomial (`_heq_lines`) = sum_j c_j h_j, c_j >= 0 and sum_j c_j > 0 (from the strict fact
+    p - eps*t >= 0 with t = 1 or z_j > 0)."""
+    names = _dnames({x: x for x in DORDER})
+    cell = M["cells"][i]
+    S = systems.SLOTS
+    b = [f"b{j}" for j in range(len(cell["atoms"]))]
+    lines = ["intro " + " ".join([*DORDER, "hlam", "hg", *[f"hh{j}" for j in S], *[f"hc{j}" for j in S], *b]),
+             "have hl0 : lam ≠ 0 := ne_of_gt hlam"]
+    hint = ["hlam"]
+    for j in S:
+        lines += [f"have hn{j} : h{j} ≠ 0 := ne_of_gt hh{j}",
+                  f"have hs{j} : 0 < Real.sqrt (g * h{j}) := Real.sqrt_pos.mpr (mul_pos hg hh{j})",
+                  f"have hz{j} : 0 < lam * Real.sqrt (g * h{j}) := mul_pos hlam hs{j}",
+                  f"have hp{j} : lam * u{j} ≤ lam * |u{j}| := mul_le_mul_of_nonneg_left (le_abs_self u{j}) hlam.le",
+                  f"have hq{j} : lam * (-u{j}) ≤ lam * |u{j}| := mul_le_mul_of_nonneg_left (neg_le_abs u{j}) hlam.le"]
+        hint += [f"hc{j}", f"hp{j}", f"hq{j}", f"hz{j}", f"hs{j}"]
+    inst = {"lam": "lam", **{f"w_{j}": f"(lam * u{j})" for j in S}, **{f"z_{j}": f"(lam * Real.sqrt (g * h{j}))" for j in S},
+            **{f"s_{j}": f"(Real.sqrt (g * h{j}))" for j in S}}
+    own = {checks._key(systems._depth_scaled(a)): (j, a) for j, a in enumerate(cell["atoms"])}
+    for g, (p, reg, h) in enumerate(cell["goals"]):
+        vs = sorted(P.variables(p).union(*(P.variables(a) for a in reg)))
+        if set(vs) - set(inst):
+            raise Unsupported(f"a per-cell fact has variables {sorted(set(vs) - set(inst))}")
+        lines.append(f"have f{g} : {lean_cert.cell_statement(p, reg)} := by")
+        lines.append(_indent(lean_planner.cell_proof(p, reg, h), 2))
+        args = []
+        for a in reg:
+            hit = own.get(checks._key(a))
+            if hit is not None and a == systems._depth_scaled(hit[1]):
+                args.append(f"(by {_up(_lam_power(a, hit[1]), b[hit[0]])})")
+            else:
+                args.append(f"(by linarith [{', '.join(hint)}])")
+        lines.append(f"have g{g} := f{g} {' '.join(inst[v] for v in vs)} {' '.join(args)}")
+    if cell["empty"]:
+        return "\n".join(lines + ["exfalso", "linarith [g0]"])
+    lines += _heq_lines(M["e"], cell["poly"], lambda node, rec: _depth_value(node, cell["atoms"]), names,
+                        b + [f"hs{j}" for j in S], positive=DPOS, square=DSQUARE)
+    roots: list = []
+    lines += [f"have hdec : {real(M['e'], names, set(DPOS), roots)} = {_depth_sum(cell, names)} := by",
+              "  rw [heq]", "  ring1"]
+    C, Ct = cell["coeffs"], _coeff_texts(cell, names)
+    scaled = [systems._depth_scaled(c) for c in C]
+    for g in range(3):
+        if scaled[g] != cell["goals"][g][0]:
+            raise Unsupported("a per-cell fact is not the scaled depth coefficient")
+        lines.append(f"have k{g} : 0 ≤ {Ct[g]} := by {_up(-_lam_power(scaled[g], C[g]), f'g{g}')}")
+    q, total = cell["goals"][3][0], P.add(P.add(scaled[0], scaled[1]), scaled[2])
+    hits = [(t, p) for t in [*(P.var(f"z_{j}") for j in S), P.const(1)] for p in [*scaled, total]
+            if p and P.add(q, P.scale(t, systems.DEPTH_EPS)) == p]
+    if not hits:
+        raise Unsupported("the strict fact is not a coefficient (or their sum) minus eps*t")
+    t, p = hits[0]
+    if _lam_power(p, P.add(P.add(C[0], C[1]), C[2]) if p == total else C[scaled.index(p)]) != 0:
+        raise Unsupported("the strict fact is scaled by a power of lam")
+    tpos = [] if t == P.const(1) else [f"hz{next(iter(P.variables(t)))[2:]}"]
+    lines.append(f"have hsum : 0 < {' + '.join(Ct)} := by linarith [{', '.join(['g3', 'k0', 'k1', 'k2', *tpos])}]")
+    lines.append("exact ⟨" + ", ".join([*b, "hdec", "k0", "k1", "k2", "hsum"]) + "⟩")
+    return "\n".join(lines)
+
+
+def _depth_claim_name(tag: str) -> str:
+    return f"{tag}_positive_depth"
+
+
+def depth_claim_statement(M: dict) -> str:
+    """The verdict's claim over the spec's own variables (depths h_j, momenta m_j): lam > 0, g > 0, h_j > 0 and
+    lam*(|m_j/h_j| + sqrt(g h_j)) <= c at the three stencil cells give h_i^{n+1} > 0."""
+    names = {x: x for x in ("lam", "g", "hm1", "h0", "hp1", "mm1", "m0", "mp1")}
+    hyps = "".join(f"{h} → " for h in _depth_hyps(M, {**names, **{f"u{j}": f"m{j} / h{j}" for j in systems.SLOTS}}))
+    roots: list = []
+    return f"∀ lam g hm1 h0 hp1 mm1 m0 mp1 : ℝ, 0 < lam → {hyps}0 < {real(M['e_m'], names, set(DPOS), roots)}"
+
+
+def depth_claim_proof(M: dict, tag: str) -> str:
+    """From the whole-domain theorem at u_j = m_j / h_j (h_j * (m_j / h_j) = m_j as h_j ≠ 0): on the cell that holds,
+    h_i^{n+1} = sum_j c_j h_j with c_j >= 0, sum_j c_j > 0 and h_j > 0, so it is > 0 (`<tag>_depth_pos`)."""
+    from physverify.expr import variables
+    S = systems.SLOTS
+    hyps = ["hlam", "hg", *[f"hh{j}" for j in S], *[f"hc{j}" for j in S]]
+    used = [j for j in S if f"m{j}" in variables(M["e_m"])]
+    lines = ["intro lam g hm1 h0 hp1 mm1 m0 mp1 " + " ".join(hyps),
+             f"have h := {tag}_depth_whole lam g hm1 h0 hp1 {' '.join(f'(m{j} / h{j})' for j in S)} {' '.join(hyps)}"]
+    for j in used:
+        lines += [f"have hn{j} : h{j} ≠ 0 := ne_of_gt hh{j}", f"have e{j} : h{j} * (m{j} / h{j}) = m{j} := by field_simp"]
+    if used:
+        lines.append(f"rw [{', '.join(f'e{j}' for j in used)}] at h")
+    lines.append("rcases h with " + " | ".join(["h"] * len(M["listed"])))
+    for i in M["listed"]:
+        pat = ", ".join(["-"] * len(M["cells"][i]["atoms"]) + ["heq", "k0", "k1", "k2", "hs"])
+        lines += [f"· obtain ⟨{pat}⟩ := h", "  rw [heq]",
+                  f"  exact {tag}_depth_pos _ _ _ _ _ _ k0 k1 k2 hhm1 hh0 hhp1 hs"]
+    return "\n".join(lines)
+
+
+def depth_obligation(spec: dict, r: dict, tag: str, drop: int | None = None, cfl: Fraction | None = None) -> list:
+    """[(name, statement, proof)] for a depth_positivity_exact VERIFIED: `<tag>_depth_pos` (a + b + c > 0 with a, b,
+    c >= 0 and x, y, z > 0 gives a x + b y + c z > 0), one theorem per cell, the whole-domain theorem
+    `<tag>_depth_whole` over (h_j, u_j) citing them, then (not with `drop`) the verdict's claim itself over (h_j, m_j)
+    from it, last. `drop` / `cfl`: the negative tests of `depth_parts`."""
+    M = depth_parts(spec, r, drop, cfl)
+    items = [(f"{tag}_depth_pos", DEPTH_POS, DEPTH_POS_PROOF)]
+    items += [(_depth_name(tag, i), depth_leaf_statement(M, i), depth_leaf_proof(M, i)) for i in M["listed"]]
+    items.append((f"{tag}_depth_whole", whole_statement(M), whole_proof(M, tag)))
+    if drop is None:
+        items.append((_depth_claim_name(tag), depth_claim_statement(M), depth_claim_proof(M, tag)))
     return items
 
 
@@ -1312,9 +1569,9 @@ def harten_status(store: dict, results: dict) -> dict:
     return out
 
 
-def _harten_section(store: dict) -> list:
-    """The units whose tvd_harten cells have a whole-domain theorem (`harten_obligation`) and its Lean record
-    (HARTEN_RESULTS, timed on its own host). It changes no level above."""
+def _harten_section(store: dict) -> tuple[list, dict]:
+    """(lines, harten_status) for the units whose tvd_harten cells have a whole-domain theorem (`harten_obligation`)
+    and its Lean record (HARTEN_RESULTS, timed on its own host). It changes no level above."""
     results = json.loads(HARTEN_RESULTS.read_text()) if HARTEN_RESULTS.exists() else {"theorems": {}}
     st = harten_status(store, results)
     out = ["", "## Lean whole-domain theorems of tvd_harten (the local maximum principle)", "",
@@ -1350,7 +1607,127 @@ def _harten_section(store: dict) -> list:
             out += ["", f"{uid}:", "", "```lean"]
             out += [f"theorem {n} : {s}" for n, s in w["statements"] if n.endswith("_local_max_principle")]
             out += ["```"]
+    return out, st
+
+
+DEPTH_RESULTS = OUT / "lean_depth_results.json"
+_DCELLS: dict = {}                       # unit id -> number of cells (leaves of the split tree)
+# the negative case: lax-friedrichs's claim stated with the CFL bound 3/2 instead of 9/10, which is false (an exact
+# positive stencil state with h_i^{n+1} < 0, `systems._depth_point`); Lean must reject it
+NEGATIVE_DEPTH = (("schemes/systems/shallow-water-lax-friedrichs.json", Fraction(3, 2)),)
+
+
+def depth_units(store: dict) -> list[str]:
+    """The units whose store has a depth_positivity_exact-decided verdict with the per-cell label."""
+    return sorted(uid for uid, rec in store["specs"].items()
+                  if any(v["guarantee"].startswith(lean_cert.LEAN_CELLS) and v.get("lean_check") == "depth_positivity_exact"
+                         for v in rec.get("claims", [])))
+
+
+def _depth_checked(spec: dict) -> tuple[dict, dict]:
+    from physverify import schemes
+    spec = schemes.exact_numbers(spec)
+    return spec, systems.depth_positivity_exact(spec)
+
+
+def depth_obligations(store: dict, negative: bool = False) -> dict:
+    """{unit id: [(name, statement, proof)]} (`depth_obligation`, tags d0, d1, ... in MAIN_STORE's order) or {unit id:
+    "not stated: ..."}; with negative=True also {"<unit id> with cfl c": (...)} for NEGATIVE_DEPTH."""
+    ids = depth_units(store)
+    specs = unit_specs(set(ids) | {uid for uid, _ in NEGATIVE_DEPTH} if negative else set(ids))
+    ref = depth_units(main_store()[1])
+    order = ref + [u for u in ids if u not in ref]
+    out = {}
+    for uid in ids:
+        spec, r = _depth_checked(specs[uid])
+        try:
+            out[uid] = depth_obligation(spec, r, f"d{order.index(uid)}")
+            _DCELLS[uid] = len(depth_parts(spec, r)["cells"])
+        except (Unsupported, P.Undecided, ValueError, KeyError) as ex:
+            out[uid] = f"not stated: {ex}"
+    if negative:
+        for n, (uid, c) in enumerate(NEGATIVE_DEPTH):
+            spec, r = _depth_checked(specs[uid])
+            out[f"{uid} with cfl {c}"] = depth_obligation(spec, r, f"dn{n}", cfl=c)
     return out
+
+
+def emit_depth(dest: Path) -> None:
+    """One .lean file per unit (`source`, the same preamble as the monotonicity files) and jobs.json."""
+    _, store = main_store()
+    dest.mkdir(parents=True, exist_ok=True)
+    jobs = {}
+    for uid, ob in depth_obligations(store, negative=True).items():
+        if isinstance(ob, str):
+            print(f"{uid}: {ob}")
+            continue
+        src = source(ob)
+        h = sha(src)
+        (dest / f"{h}.lean").write_text(src)
+        jobs[h] = {"unit": uid, "name": ob[-1][0]}
+        print(f"{uid}: {ob[-1][0]} -> {h}.lean ({len(src)} chars, {len(ob)} theorems)")
+    (dest / "jobs.json").write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
+
+
+def ingest_depth(results: Path) -> None:
+    """As `ingest_harten`, into DEPTH_RESULTS."""
+    _, store = main_store()
+    _ingest_into(results, depth_obligations(store, negative=True), source, DEPTH_RESULTS, gluing=False)
+
+
+def depth_status(store: dict, results: dict) -> dict:
+    """{unit id: {"status", "seconds", "name", "theorems", "cells", "statements"}} for `depth_units(store)`
+    (statements: [(name, statement)] of the claim)."""
+    out = {}
+    for uid, ob in depth_obligations(store).items():
+        if isinstance(ob, str):
+            out[uid] = {"status": "not stated", "seconds": None, "name": None, "theorems": None, "cells": None,
+                        "statements": [], "note": ob}
+            continue
+        t = results["theorems"].get(sha(source(ob)))
+        out[uid] = {"status": "not run" if t is None else t["status"], "seconds": None if t is None else t["seconds"],
+                    "name": ob[-1][0], "theorems": len(ob), "cells": _DCELLS[uid],
+                    "statements": [(n, s) for n, s, _ in ob if n.endswith("_positive_depth")]}
+    return out
+
+
+def _depth_section(store: dict) -> tuple[list, dict]:
+    """(lines, depth_status) for the units whose depth_positivity_exact cells have a whole-domain theorem
+    (`depth_obligation`) and its Lean record (DEPTH_RESULTS, timed on its own host). It changes no level above."""
+    results = json.loads(DEPTH_RESULTS.read_text()) if DEPTH_RESULTS.exists() else {"theorems": {}}
+    st = depth_status(store, results)
+    out = ["", "## Lean whole-domain theorems of depth_positivity_exact (positive depth)", "",
+           f"Generated from `{DEPTH_RESULTS.relative_to(ROOT)}`. `systems.depth_positivity_exact` writes the depth update "
+           "with m_j = h_j u_j, splits it into closed sign cells, and keeps each sqrt(g h_j) as a variable s_j; its "
+           "certificates (every depth coefficient c_j >= 0, and one of them or their sum > 0) are over w_j = lam u_j and "
+           "z_j = lam s_j with z_j only known >= 0, forgetting z_j^2 = lam^2 g h_j. Those per-cell facts are universally "
+           "quantified, so here they are used at z_j = lam Real.sqrt (g h_j): the square root of g h_j is eliminated, not "
+           "bounded, and nothing about it is assumed beyond Real.sqrt's own facts (>= 0, and > 0 as g h_j > 0). With s_j "
+           "printed as that root, the cells' atoms are functions of the real state, the split tree is full (no cell is "
+           "dropped), and `SignCover.whole` applies unchanged. `<tag>_depth_whole`: for lam > 0, g > 0, h_j > 0 and "
+           "lam (|u_j| + sqrt(g h_j)) <= c at the three stencil cells, some cell holds, h_i^{n+1} (its other square roots "
+           "|x| as Real.sqrt (x ^ 2), rewritten on the cell) equals sum_j c_j h_j there, every c_j >= 0 and sum_j c_j > 0. "
+           "From it, `<tag>_positive_depth` is the verdict's claim itself over the spec's variables (h_j, m_j): the "
+           "induction step h_j^n > 0 and lam (|m_j / h_j| + sqrt(g h_j)) <= c for j = i-1, i, i+1 give h_i^{n+1} > 0 "
+           "(the induction over n is not part of the theorem). The levels and counts above are not changed by this "
+           "section.", "",
+           "| unit | cells | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
+    for uid, w in sorted(st.items()):
+        out.append(f"| {uid} | {'' if w['cells'] is None else w['cells']} | {w['theorems'] or ''} | "
+                   f"{w.get('note') or w['status']} | {'' if w['seconds'] is None else w['seconds']} |")
+    host = results.get("host")
+    if host:
+        out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas, one theorem per cell, the "
+                f"whole-domain theorem and the claim), import included, on {host.get('name', '?')} "
+                f"({host.get('cpus', '?')} CPUs)."]
+    done = [(uid, w) for uid, w in sorted(st.items()) if w["status"] == "accepted"]
+    if done:
+        out += ["", "Statements of the accepted claims (`#print axioms`: propext, Classical.choice, Quot.sound only):"]
+        for uid, w in done:
+            out += ["", f"{uid}:", "", "```lean"]
+            out += [f"theorem {n} : {s}" for n, s in w["statements"]]
+            out += ["```"]
+    return out, st
 
 
 def gluing_obligations(store: dict) -> dict:
@@ -1593,11 +1970,15 @@ def table_text(path: Path | None = None) -> str:
         out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas, the per-cell facts and the "
                 f"whole-domain theorem), import included, on {host.get('name', '?')} ({host.get('cpus', '?')} CPUs)."]
     out += _gluing_section(store)
-    out += _harten_section(store)
-    out += ["", "Not covered: the per-cell label of `depth_positivity_exact` (square roots of g*h kept as variables, so H "
-            "is not equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`. The "
-            "per-cell label of `tvd_harten` also stays that level in the counts above; its whole-domain theorems are the "
-            "section before this line.", ""]
+    hlines, hst = _harten_section(store)
+    dlines, dst = _depth_section(store)
+    out += hlines + dlines
+    open_ = [f"{uid} ({kind}: {w['status']})" for kind, st in (("tvd_harten", hst), ("depth_positivity_exact", dst))
+             for uid, w in sorted(st.items()) if w["status"] != "accepted"]
+    out += ["", "Not covered: the per-cell labels of `tvd_harten` and `depth_positivity_exact` stay `Lean, per cell + cover "
+            "in Python` in the counts above (lifting them is not done here); their whole-domain theorems are the two "
+            "sections before this line." + (" Without an accepted whole-domain theorem: " + "; ".join(open_) + "."
+                                            if open_ else ""), ""]
     return "\n".join(out)
 
 
@@ -1713,6 +2094,10 @@ if __name__ == "__main__":
         emit_harten(Path(sys.argv[2]))
     elif cmd == "ingest-harten":
         ingest_harten(Path(sys.argv[2]))
+    elif cmd == "emit-depth":
+        emit_depth(Path(sys.argv[2]))
+    elif cmd == "ingest-depth":
+        ingest_depth(Path(sys.argv[2]))
     elif cmd == "table":
         st = Path(sys.argv[sys.argv.index("--store") + 1]) if "--store" in sys.argv else None
         sys.exit(table("--check" in sys.argv, (ROOT / st) if st and not st.is_absolute() else st))

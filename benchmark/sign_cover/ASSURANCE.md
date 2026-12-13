@@ -229,4 +229,36 @@ schemes/limiters/advection-minmod.json:
 theorem t1_local_max_principle : ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))))))))
 ```
 
-Not covered: the per-cell label of `depth_positivity_exact` (square roots of g*h kept as variables, so H is not equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`. The per-cell label of `tvd_harten` also stays that level in the counts above; its whole-domain theorems are the section before this line.
+## Lean whole-domain theorems of depth_positivity_exact (positive depth)
+
+Generated from `benchmark/sign_cover/lean_depth_results.json`. `systems.depth_positivity_exact` writes the depth update with m_j = h_j u_j, splits it into closed sign cells, and keeps each sqrt(g h_j) as a variable s_j; its certificates (every depth coefficient c_j >= 0, and one of them or their sum > 0) are over w_j = lam u_j and z_j = lam s_j with z_j only known >= 0, forgetting z_j^2 = lam^2 g h_j. Those per-cell facts are universally quantified, so here they are used at z_j = lam Real.sqrt (g h_j): the square root of g h_j is eliminated, not bounded, and nothing about it is assumed beyond Real.sqrt's own facts (>= 0, and > 0 as g h_j > 0). With s_j printed as that root, the cells' atoms are functions of the real state, the split tree is full (no cell is dropped), and `SignCover.whole` applies unchanged. `<tag>_depth_whole`: for lam > 0, g > 0, h_j > 0 and lam (|u_j| + sqrt(g h_j)) <= c at the three stencil cells, some cell holds, h_i^{n+1} (its other square roots |x| as Real.sqrt (x ^ 2), rewritten on the cell) equals sum_j c_j h_j there, every c_j >= 0 and sum_j c_j > 0. From it, `<tag>_positive_depth` is the verdict's claim itself over the spec's variables (h_j, m_j): the induction step h_j^n > 0 and lam (|m_j / h_j| + sqrt(g h_j)) <= c for j = i-1, i, i+1 give h_i^{n+1} > 0 (the induction over n is not part of the theorem). The levels and counts above are not changed by this section.
+
+| unit | cells | theorems | Lean | wall s |
+|---|---:|---:|---|---:|
+| schemes/systems/broken-shallow-water-nonconservative.json | 1 | 4 | accepted | 33.2 |
+| schemes/systems/shallow-water-lax-friedrichs.json | 1 | 4 | accepted | 33.0 |
+| schemes/systems/shallow-water-rusanov.json | 32 | 35 | accepted | 3171.9 |
+
+Wall time: `lake env lean` on one file per unit (the generic lemmas, one theorem per cell, the whole-domain theorem and the claim), import included, on office worker VM (4 CPUs).
+
+Statements of the accepted claims (`#print axioms`: propext, Classical.choice, Quot.sound only):
+
+schemes/systems/broken-shallow-water-nonconservative.json:
+
+```lean
+theorem d0_positive_depth : ∀ lam g hm1 h0 hp1 mm1 m0 mp1 : ℝ, 0 < lam → 0 < g → 0 < hm1 → 0 < h0 → 0 < hp1 → lam * (|mm1 / hm1| + Real.sqrt (g * hm1)) ≤ ((9 : ℝ) / 10) → lam * (|m0 / h0| + Real.sqrt (g * h0)) ≤ ((9 : ℝ) / 10) → lam * (|mp1 / hp1| + Real.sqrt (g * hp1)) ≤ ((9 : ℝ) / 10) → 0 < (((hm1 + hp1) / (2 : ℝ)) - ((lam * (mp1 - mm1)) / (2 : ℝ)))
+```
+
+schemes/systems/shallow-water-lax-friedrichs.json:
+
+```lean
+theorem d1_positive_depth : ∀ lam g hm1 h0 hp1 mm1 m0 mp1 : ℝ, 0 < lam → 0 < g → 0 < hm1 → 0 < h0 → 0 < hp1 → lam * (|mm1 / hm1| + Real.sqrt (g * hm1)) ≤ ((9 : ℝ) / 10) → lam * (|m0 / h0| + Real.sqrt (g * h0)) ≤ ((9 : ℝ) / 10) → lam * (|mp1 / hp1| + Real.sqrt (g * hp1)) ≤ ((9 : ℝ) / 10) → 0 < (h0 - (lam * ((((m0 + mp1) / (2 : ℝ)) - ((hp1 - h0) / ((2 : ℝ) * lam))) - (((mm1 + m0) / (2 : ℝ)) - ((h0 - hm1) / ((2 : ℝ) * lam))))))
+```
+
+schemes/systems/shallow-water-rusanov.json:
+
+```lean
+theorem d2_positive_depth : ∀ lam g hm1 h0 hp1 mm1 m0 mp1 : ℝ, 0 < lam → 0 < g → 0 < hm1 → 0 < h0 → 0 < hp1 → lam * (|mm1 / hm1| + Real.sqrt (g * hm1)) ≤ ((9 : ℝ) / 10) → lam * (|m0 / h0| + Real.sqrt (g * h0)) ≤ ((9 : ℝ) / 10) → lam * (|mp1 / hp1| + Real.sqrt (g * hp1)) ≤ ((9 : ℝ) / 10) → 0 < (h0 - (lam * ((((m0 + mp1) / (2 : ℝ)) - (((((((Real.sqrt ((m0 ^ (2 : ℕ)) / (h0 ^ (2 : ℕ)))) + (Real.sqrt (g * h0))) + ((Real.sqrt ((mp1 ^ (2 : ℕ)) / (hp1 ^ (2 : ℕ)))) + (Real.sqrt (g * hp1)))) + (Real.sqrt ((((Real.sqrt ((m0 ^ (2 : ℕ)) / (h0 ^ (2 : ℕ)))) + (Real.sqrt (g * h0))) - ((Real.sqrt ((mp1 ^ (2 : ℕ)) / (hp1 ^ (2 : ℕ)))) + (Real.sqrt (g * hp1)))) ^ (2 : ℕ)))) / (2 : ℝ)) * (hp1 - h0)) / (2 : ℝ))) - (((mm1 + m0) / (2 : ℝ)) - (((((((Real.sqrt ((mm1 ^ (2 : ℕ)) / (hm1 ^ (2 : ℕ)))) + (Real.sqrt (g * hm1))) + ((Real.sqrt ((m0 ^ (2 : ℕ)) / (h0 ^ (2 : ℕ)))) + (Real.sqrt (g * h0)))) + (Real.sqrt ((((Real.sqrt ((mm1 ^ (2 : ℕ)) / (hm1 ^ (2 : ℕ)))) + (Real.sqrt (g * hm1))) - ((Real.sqrt ((m0 ^ (2 : ℕ)) / (h0 ^ (2 : ℕ)))) + (Real.sqrt (g * h0)))) ^ (2 : ℕ)))) / (2 : ℝ)) * (h0 - hm1)) / (2 : ℝ))))))
+```
+
+Not covered: the per-cell labels of `tvd_harten` and `depth_positivity_exact` stay `Lean, per cell + cover in Python` in the counts above (lifting them is not done here); their whole-domain theorems are the two sections before this line.
