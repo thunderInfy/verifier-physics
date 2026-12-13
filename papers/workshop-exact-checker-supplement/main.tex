@@ -390,8 +390,8 @@ read \V{} before and both read \textsf{MALFORMED} now, the two conditions named 
 stood. Every check of a $\nu$ range refuses such a flux before a \V, except SSP at CFL $0$ (every stage is $u^n$), so
 that was the only case a check could reach; it is now read exactly as $\lambda \in [0, 0]$, and a restriction that is
 still not read turns the \V{} into \U{} (above; \code{ee4debb8}). Run before and after on 227 committed specs, none of
-the 471 \V{} rows moved (no committed spec has SSP at CFL $0$); this count is recorded only in the message of
-commit \code{ee4debb8} (no script or test of it is committed), and \code{tests/\allowbreak{}test\_empty\_domain.py}
+the 471 \V{} rows moved (no committed spec has SSP at CFL $0$; record
+\code{benchmark/\allowbreak{}nu\_range\_recount.json}, from \code{tools/\allowbreak{}nu\_range\_recount.py}), and \code{tests/\allowbreak{}test\_empty\_domain.py}
 reaches both restrictions that now give \U{} on rows built by hand.
 
 % ====================================================================================================

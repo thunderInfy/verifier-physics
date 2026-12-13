@@ -186,6 +186,24 @@ def test_what_the_paper_says_lean_proves_of_rusanov_is_on_record():
     assert whole.count("((1 : ℝ) / 3)") == 6 and "Monotone" not in whole
 
 
+def test_the_nu_range_recount_in_supplement_f_is_the_committed_record():
+    """Supplement F's before/after count of the nu-range fix (227 specs, 471 VERIFIED rows, none moved) is the
+    record tools/nu_range_recount.py wrote, and the record's totals agree with its own rows."""
+    rec = json.loads((ROOT / "benchmark" / "nu_range_recount.json").read_text(encoding="utf-8"))
+    t = rec["totals"]
+    assert (rec["before"][:8], rec["after"][:8]) == ("f92a6eef", "ee4debb8")
+    assert len(rec["rows"]) == t["specs"] and len(rec["spec_files"]) == t["spec files"]
+    assert t["VERIFIED rows before"] == sum(s == "VERIFIED" for r in rec["rows"] for _, s in r["before"])
+    assert t["VERIFIED rows after"] == sum(s == "VERIFIED" for r in rec["rows"] for _, s in r["after"])
+    assert t["rows changed"] == len(rec["changed"]) == 0 == len(rec["claims_changed"])
+    assert all(r["before"] == r["after"] for r in rec["rows"])
+    supp = _flat(SUPPLEMENT / "main.tex")
+    said = (f"Run before and after on {t['specs']} committed specs, none of the {t['VERIFIED rows before']} \\V{{}} "
+            "rows moved (no committed spec has SSP at CFL $0$; record \\code{benchmark/\\allowbreak{}nu\\_range\\_recount.json}, "
+            "from \\code{tools/\\allowbreak{}nu\\_range\\_recount.py})")
+    assert said in supp
+
+
 def test_build_checks_six_pages_and_the_slot():
     sh = (PAPER / "build.sh").read_text(encoding="utf-8")
     assert "pages > 6" in sh and "MIN_FREE" in sh and "/tmp/" in sh and "sync_numbers.py --check" in sh
