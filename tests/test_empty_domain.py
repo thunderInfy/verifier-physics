@@ -144,3 +144,26 @@ def test_an_empty_domain_beside_an_undecided_one_is_still_malformed():
     assert out["status"] == "MALFORMED" and "empty domain" in out["detail"]
     assert out["witness"]["also asked, not decided exactly"]
 
+
+# claims.entropy_stability: an entropy pair is (eta, q), both or neither (docs/spec-format.md 3.3)
+@pytest.mark.parametrize("given, missing", [({"eta": "u^2/2"}, "q"), ({"q": "u^3/3"}, "eta")])
+def test_half_an_entropy_pair_is_malformed_and_names_the_missing_key(given, missing):
+    s = spec("u^2/2", RUSANOV_BURGERS, "entropy_stable_tadmor", {"entropy_stability": given})
+    v, rows = verdict(s)
+    row = rows["entropy_stability"]
+    assert v["verdict"] == "MALFORMED" and row["status"] == "MALFORMED", v
+    assert f"the missing key is '{missing}'" in row["detail"] and row["witness"]["missing key"] == missing
+    assert f"'{missing}'" in v["detail"]
+
+
+def test_the_two_chen_shu_readings_get_a_verdict():
+    """The two specs of the second outside set that give eta without q raised KeyError: 'q' (their readings are
+    stored as SPEC_ERROR, and are not rewritten): now MALFORMED, naming q."""
+    from pathlib import Path
+
+    specs = json.loads((Path(__file__).resolve().parents[1] / "benchmark/outside_v2/readings.json").read_text())["specs"]
+    names = sorted(k for k in specs if k.startswith("chen-shu-"))
+    assert names == ["chen-shu-godunov-burgers.json", "chen-shu-hll-rusanov-burgers.json"]
+    for k in names:
+        v, rows = verdict(specs[k])
+        assert v["verdict"] == "MALFORMED" and rows["entropy_stability"]["witness"]["missing key"] == "q", (k, v)
