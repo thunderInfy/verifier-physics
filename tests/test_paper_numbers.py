@@ -2621,7 +2621,7 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     # Since 2026-12-02 the row names the measured commit, off main; until 2026-12-11 also the twin it is carried to,
     # an id each rebase moved: now it names no carrying commit and says what the build checks; since 2026-12-13 that
     # the store on main has HEAD's key and holds the run's theorems, paper_numbers.main_store_is_this_run)
-    assert ("It is carried to main, not re-run: the build checks that the store on main has the key") in appendix
+    assert ("It is carried to main without re-running: the build checks that the store on main has the key") in appendix
     assert "lean.main.twin" not in appendix
     assert "is on main and has the key the run's store file records" not in appendix
     # who wrote and who checked this text
@@ -2952,18 +2952,18 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit of main"
             not in tex) and "which is on main and has the key" not in tex
     assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit, of a work "
-            "branch, not on main; carried to main, not re-run: the build checks that the store on main has the Lean "
-            "key of the commit the PDF was built from and holds this run's theorems, each under the same text hash "
-            "and status, so no carrying commit is named. Theorem texts identical.") in tex
+            "branch, not on main; carried to main without re-running: the build checks that the store on main has "
+            "the Lean key of the commit the PDF was built from and holds this run's theorems, each with the same "
+            "text hash and status. Theorem texts are identical.") in tex
     assert "this run's Lean key equals the key of the main commit" not in tex
     assert "lean.main.twin" not in tex
     assert ("After the row above, the two incremental-form kinds and the all-$n$ layer were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
     assert ("The run of the fourth row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
             "names, the head of a work branch that was rebased onto main before its merge, so that commit is not on "
-            "main. It is carried to main, not re-run: the build checks that the store on main has the key (the git "
-            "tree ids of the paths the theorem files depend on, the Lean toolchain and the Mathlib revision) of the "
-            "main commit the PDF was built from and holds the run's theorems, each under the same text hash and "
-            "status, so no carrying commit is named; theorem texts identical.") in tex
+            "main. It is carried to main without re-running: the build checks that the store on main has the key "
+            "(the git tree ids of the paths the theorem files depend on, the Lean toolchain and the Mathlib "
+            "revision) of the commit the PDF was built from and holds the run's theorems, each with the same text "
+            "hash and status. Theorem texts are identical.") in tex
     assert "the build checks that the key the run's store file records" not in tex
     # the ids printed are the store file's: the measured commit is the run's own, and all of its theorems accepted
     nums = (PAPER / "numbers.tex").read_text()
