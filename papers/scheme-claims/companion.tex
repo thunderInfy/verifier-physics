@@ -162,8 +162,9 @@ commit & date & what was run & result \\ \midrule
   \rn{lean.v4pin.accepted} of \rn{lean.v4pin.theorems} accepted; \rn{lean.v4pin.registry} meaning theorems
   accepted \\ \addlinespace
 \code{\rn{lean.main.measured.commit}} & \rn{lean.main.date} & measured at this commit, of a work branch, not
-  on main; carried to main, not re-run: the build checks that this run's Lean key equals the key of the main
-  commit the PDF was built from, so no carrying commit is named. Theorem texts identical. After the row
+  on main; carried to main, not re-run: the build checks that the store on main has the Lean key of the commit
+  the PDF was built from and holds this run's theorems, each under the same text hash and status, so no carrying
+  commit is named. Theorem texts identical. After the row
   above, the two incremental-form kinds and the all-$n$ layer were added: \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
   \rn{lean.main.theorems} accepted; \rn{lean.main.registry} meaning theorems accepted \\ \addlinespace
 current main (no commit) & not run & carried from the row above

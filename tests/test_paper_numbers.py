@@ -2909,8 +2909,9 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     Since 2026-12-11 the twin is not pinned: it is computed (paper_numbers.measured_twin, whose comment defines it)
     and checked here as a property: it exists, is an ancestor of HEAD, has the key the measured run's store records,
     and its first parent has another key. Since 2026-12-11 neither numbers.tex nor the paper prints it (a rebase moved
-    its id): the row says what is checked instead, that the run's key is the key of the commit read (HEAD;
-    paper_numbers.measured_key_is_heads), and names no carrying commit.
+    its id): the row says what is checked instead, and names no carrying commit. Since 2026-12-13 that is that the
+    store on main has the key of the commit read (HEAD) and holds the run's theorems under the same text hashes
+    and statuses (paper_numbers.main_store_is_this_run); before, that the run's own key was HEAD's.
     Without the history (a shallow clone, no git) or with no commit carrying the key, this FAILS, saying which; it
     does not skip (CI checks out the full history, fetch-depth 0 in .github/workflows/tests.yml)."""
     import subprocess
@@ -2935,8 +2936,13 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     # the run is made at the head of a work branch that the merge gate rebases, so its commit is in no public ref
     # (OFF_HISTORY); the twin is the commit where the run's key begins on the rebased history
     assert "main: twin on main" not in out and twin[:7] not in OFF_HISTORY
-    assert ml.lean_key() == store["key"]                    # the property the row states
-    pn.measured_key_is_heads(ml)
+    # the property the row states (since 2026-12-13; until then: the run's key is HEAD's, which a checker change
+    # breaks while no theorem text changes): the store on main has HEAD's key and holds this run's theorems
+    main = json.loads(pn.MAIN_STORE.read_text())
+    assert ml.lean_key() == main["key"]
+    assert main["carried"]["measured_store"] == pn.MAIN_MEASURED_STORE.name and main["carried"]["theorems_rerun"] == 0
+    assert all(main["theorems"][h] == store["theorems"][h] for s in main["specs"].values() for _, h in s["theorems"])
+    pn.main_store_is_this_run(ml)
     assert out["main: measured commit"] == store["file_commit"][:7] and out["main: measured commit"] in OFF_HISTORY
     tex = " ".join(_tex_sources()["main.tex"].split())
     # (2026-12-02) the row follows the rule of the carried stores: measured at the run's commit, carried (to its twin
@@ -2945,9 +2951,10 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit of main"
             not in tex) and "which is on main and has the key" not in tex
     assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit, of a work "
-            "branch, not on main; carried to main, not re-run: the build checks that this run's Lean key equals the "
-            "key of the main commit the PDF was built from, so no carrying commit is named. Theorem texts "
-            "identical.") in tex
+            "branch, not on main; carried to main, not re-run: the build checks that the store on main has the Lean "
+            "key of the commit the PDF was built from and holds this run's theorems, each under the same text hash "
+            "and status, so no carrying commit is named. Theorem texts identical.") in tex
+    assert "this run's Lean key equals the key of the main commit" not in tex
     assert "lean.main.twin" not in tex
     assert ("After the row above, the two incremental-form kinds and the all-$n$ layer were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
     assert ("The run of the fourth row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
@@ -2986,6 +2993,57 @@ def test_the_twin_fails_loudly_where_no_commit_has_the_key(tmp_path, monkeypatch
     monkeypatch.setattr(pn, "MAIN_MEASURED_STORE", fake)
     with pytest.raises(RuntimeError, match="no commit on HEAD's first-parent history has the Lean key"):
         pn.measured_twin()
+
+
+def _main_store_copy(tmp_path, monkeypatch, pn, edit):
+    store = json.loads(pn.MAIN_STORE.read_text())
+    edit(store)
+    fake = tmp_path / pn.MAIN_STORE.name
+    fake.write_text(json.dumps(store))
+    monkeypatch.setattr(pn, "MAIN_STORE", fake)
+
+
+def test_main_store_check_fails_where_a_theorem_text_hash_changed(tmp_path, monkeypatch):
+    """paper_numbers.main_store_is_this_run with a copy of MAIN_STORE in which one theorem a spec uses is listed under
+    another text hash (its record moved along): it raises, naming the theorem, though key and carried block agree."""
+    pn = _paper_numbers()
+    pn.main_store_is_this_run()
+
+    def rehash(store):
+        uid, spec = next(iter(store["specs"].items()))
+        name, h = spec["theorems"][0]
+        new = "f" * len(h)
+        store["theorems"][new] = store["theorems"].pop(h)
+        for s in store["specs"].values():
+            s["theorems"] = [[n, new if x == h else x] for n, x in s["theorems"]]
+    _main_store_copy(tmp_path, monkeypatch, pn, rehash)
+    with pytest.raises(RuntimeError, match="under that text hash"):
+        pn.main_store_is_this_run()
+
+
+def test_main_store_check_fails_where_a_status_or_the_run_differs(tmp_path, monkeypatch):
+    """The same check with one theorem's status changed, with another measured run named, with a theorem re-run,
+    and with a key that is not HEAD's: each raises."""
+    pn = _paper_numbers()
+
+    def flip(store):
+        h = next(iter(store["specs"].values()))["theorems"][0][1]
+        store["theorems"][h]["status"] = "timeout"
+
+    def other_run(store):
+        store["carried"]["measured_store"] = "lean_measured_0000000.json"
+
+    def rerun(store):
+        store["carried"]["theorems_rerun"] = 1
+
+    def key(store):
+        store["key"]["trees"]["physverify/schemes"] = "0" * 40
+    for edit, msg in ((flip, "its record changed"), (other_run, "records the run of"), (rerun, "re-run since"),
+                      (key, "is not HEAD's")):
+        with monkeypatch.context() as m:
+            _main_store_copy(tmp_path, m, pn, edit)
+            with pytest.raises(RuntimeError, match=msg):
+                pn.main_store_is_this_run()
 
 
 def test_the_v4_pin_lean_run_keeps_its_row():

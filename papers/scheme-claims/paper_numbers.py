@@ -2698,7 +2698,7 @@ def _lw_tv_tex(t: dict | None = None) -> str:
 # another key. It is measure_lean.commit_with_key(K, "HEAD"). The measured run is made on a work branch, and the
 # merge gate rebases the branch, which gives T a new id but keeps its trees. Since 2026-12-11 the paper prints no
 # twin (numbers.tex had it as lean.main.twin, an id that moved with every rebase): lean_current runs this as a
-# check only, with the check the paper states (measured_key_is_heads). The measured commit itself
+# check only, beside the check the paper states (main_store_is_this_run). The measured commit itself
 # (lean.main.measured.commit) stays the run's own commit, off the history once rebased (tests/test_paper_numbers.py,
 # OFF_HISTORY).
 def measured_twin(ml=None) -> str:
@@ -2728,16 +2728,45 @@ def measured_twin(ml=None) -> str:
     return twin
 
 
-def measured_key_is_heads(ml=None) -> None:
-    """What Appendix A says of the run of the fourth row of the table of Lean runs: its Lean key (the store of that
-    run, MAIN_MEASURED_STORE) equals the key of the commit being read (HEAD), so its records are carried to this
-    code with no commit named. Raises where they differ (the key paths changed after that run: carry the store and
-    reword the row)."""
+def main_store_is_this_run(ml=None) -> None:
+    """What Appendix A says of the run of the fourth row of the table of Lean runs (its store MAIN_MEASURED_STORE):
+    its records are carried to main, not re-run, on identical theorem texts. Checked from the two store files and
+    HEAD, it raises naming what fails:
+    (a) MAIN_STORE's Lean key is HEAD's (the main store is current: the theorem files HEAD writes are those whose
+        text hashes MAIN_STORE's specs list, as `measure_lean.py carry` computed them);
+    (b) MAIN_STORE records MAIN_MEASURED_STORE's run as the one it was measured at (`carried`: measured_store,
+        measured_commit; the same `measured` date and host) and no theorem re-run;
+    (c) every theorem a spec of MAIN_STORE uses is in MAIN_MEASURED_STORE under the same text hash (measure_lean.sha
+        of the whole theorem file, the key of `theorems`) and name, with the record unchanged (status included).
+    The run's own key need not be HEAD's: the key covers whole code trees, so a checker change moves it while no
+    theorem text changes."""
     ml = ml or _measure_lean()
-    key = ml.load_store(MAIN_MEASURED_STORE)["key"]
-    if ml.lean_key("HEAD", tuple(key["trees"])) != key:
-        raise RuntimeError(f"the Lean key of {MAIN_MEASURED_STORE.name} is not HEAD's: the key paths changed since "
-                           "that run, and the paper says the run's key is that of the commit it was built from")
+    store, run = ml.load_store(MAIN_STORE), ml.load_store(MAIN_MEASURED_STORE)
+    if ml.lean_key("HEAD", tuple(store["key"]["trees"])) != store["key"]:
+        raise RuntimeError(f"the Lean key of {MAIN_STORE.name} is not HEAD's: the key paths changed since the carry "
+                           "(carry the store again and repoint MAIN_STORE)")
+    if MAIN_STORE != MAIN_MEASURED_STORE:
+        c = store.get("carried")
+        if c is None:
+            raise RuntimeError(f"{MAIN_STORE.name} is neither {MAIN_MEASURED_STORE.name} nor carried from a run")
+        if (c["measured_store"], c["measured_commit"]) != (MAIN_MEASURED_STORE.name, run["file_commit"]) \
+                or (store["measured"], store["host"]) != (run["measured"], run["host"]):
+            raise RuntimeError(f"{MAIN_STORE.name} records the run of {c['measured_store']} at "
+                               f"{c['measured_commit'][:7]} ({store['measured']}), not {MAIN_MEASURED_STORE.name}")
+        if c["theorems_rerun"] != 0:
+            raise RuntimeError(f"{MAIN_STORE.name}: {c['theorems_rerun']} theorems re-run since {MAIN_MEASURED_STORE.name}")
+    bad = []
+    for uid, spec in store["specs"].items():
+        for name, h in spec["theorems"]:
+            t = run["theorems"].get(h)
+            if t is None:
+                bad.append(f"{uid}: {name} ({h}) is not in {MAIN_MEASURED_STORE.name} under that text hash")
+            elif t["name"] != name or store["theorems"].get(h) != t:
+                bad.append(f"{uid}: {name} ({h}) is {store['theorems'].get(h, {}).get('status')} in {MAIN_STORE.name}, "
+                           f"{t['status']} ({t['name']}) in {MAIN_MEASURED_STORE.name}: its record changed")
+    if bad:
+        raise RuntimeError(f"{MAIN_STORE.name} does not hold the theorems of {MAIN_MEASURED_STORE.name} unchanged "
+                           f"({len(bad)}):\n  " + "\n  ".join(bad[:20]))
 
 
 def lean_current() -> dict:
@@ -2768,8 +2797,9 @@ def lean_current() -> dict:
         out[f"{name}: measured commit"] = carried.get("measured_commit", store["file_commit"])[:7]
         if name == "main":
             # the run's own commit was on a work branch and is in no public ref: what the paper says instead is
-            # checked here (its key is HEAD's; a commit of HEAD's history where that key begins exists), no id given
-            measured_key_is_heads(ml)
+            # checked here (the store on main has HEAD's key and holds the run's theorems unchanged; a commit of
+            # HEAD's history where the run's key begins exists), no id given
+            main_store_is_this_run(ml)
             measured_twin(ml)
         # "carried from": the store of that measured run (the paper prints it as the run's file). For a store carried
         # more than once it is the store the chain of carries starts at, not the last link (`carried["from"]`)
