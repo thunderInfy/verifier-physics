@@ -41,25 +41,29 @@ the preregistration, with output to /tmp as written; the files were then copied 
 
 | Block | Line 3 | Output here | Printed exit | Wall time of line 3 |
 |---|---|---|---|---|
-| Stage 1 | `uv run python -m physverify.schemes $(ls benchmark/published/specs/*.json \| LC_ALL=C sort) --json > /tmp/published-stage2.jsonl; echo "exit $?"` | `stage1.jsonl` (34 reports) | `exit 1` | 13.0 s (23:54:30.57Z to 23:54:43.55Z) |
-| 1b FV | `uv run python -m physverify.schemes $(python3 -c "...claims_1b_FV.json...") --json > /tmp/published-stage2-1b-fv.jsonl; echo "exit $?"` (ADDENDUM_1B_FV.md s6, in full in `scripts/block_fv.sh`) | `stage1b_fv.jsonl` (21 reports) | `exit 1` | 7.2 s (23:54:30.56Z to 23:54:37.78Z) |
-| 1b SSP | `uv run python -m physverify.schemes $(ls benchmark/published/specs/1b_ssp/*.json \| LC_ALL=C sort) benchmark/published/specs/gs98-rk32-coefficient.json ... gs98-rk33-class.json --json > /tmp/published-stage2-1b-ssp.jsonl; echo "exit $?"` | `stage1b_ssp.jsonl` (47 reports) | `exit 1` | 28.5 s (23:54:30.60Z to 23:54:59.13Z) |
+| Stage 1 | `uv run python -m physverify.schemes $(ls benchmark/published/specs/*.json \| LC_ALL=C sort) --json > /tmp/published-stage2.jsonl; echo "exit $?"` | `stage1.stdout` (34 reports) | `exit 1` | 13.0 s (23:54:30.57Z to 23:54:43.55Z) |
+| 1b FV | `uv run python -m physverify.schemes $(python3 -c "...claims_1b_FV.json...") --json > /tmp/published-stage2-1b-fv.jsonl; echo "exit $?"` (ADDENDUM_1B_FV.md s6, in full in `scripts/block_fv.sh`) | `stage1b_fv.stdout` (21 reports) | `exit 1` | 7.2 s (23:54:30.56Z to 23:54:37.78Z) |
+| 1b SSP | `uv run python -m physverify.schemes $(ls benchmark/published/specs/1b_ssp/*.json \| LC_ALL=C sort) benchmark/published/specs/gs98-rk32-coefficient.json ... gs98-rk33-class.json --json > /tmp/published-stage2-1b-ssp.jsonl; echo "exit $?"` | `stage1b_ssp.stdout` (47 reports) | `exit 1` | 28.5 s (23:54:30.60Z to 23:54:59.13Z) |
 
 Exit 1 was expected in all three, since some named claims are REFUTED. Exit 3 would mean MALFORMED or INCONSISTENT,
 and none occurred. No single spec came near 30 minutes. The first `uv run` built the worktree's `.venv`; that is logged
 in `logs/s2-stage1.log`, inside line 2's time.
 
 The outputs are the checker's own `--json` stream: one indent-1 JSON object per spec, in command-line order. They are
-not one object per line. `score.py` reads them in that order and asserts that each object's `scheme` is its spec's
-`name`.
+not JSON Lines, so we committed them byte for byte as `*.stdout`, not `*.jsonl`. There is also a practical reason:
+`papers/scheme-claims/paper_numbers.py::known_faults` parses every `*.jsonl` under `benchmark/` one line at a time,
+so under that name these files made the paper-number test fail. The preregistered commands wrote `/tmp/*.jsonl`. Only
+the committed copies are renamed; their bytes are unchanged. `score.py` reads the reports in order and asserts that
+each object's `scheme` is its spec's `name`.
 
-sha256 of the outputs: `stage1.jsonl` `163392c69d98e4ceca166e13312547e5ac6465c2b5cf7d3730aa9977081ea066`,
-`stage1b_fv.jsonl` `5aa8e6bc767765f34967101773105b2e45270d6fc01deb6b13db306c40ec47bf`, `stage1b_ssp.jsonl`
+sha256 of the outputs (same bytes as the /tmp files): `stage1.stdout`
+`163392c69d98e4ceca166e13312547e5ac6465c2b5cf7d3730aa9977081ea066`, `stage1b_fv.stdout`
+`5aa8e6bc767765f34967101773105b2e45270d6fc01deb6b13db306c40ec47bf`, `stage1b_ssp.stdout`
 `a41326f2dfcb82dd433aa337ec846b6ff0aca68d7a06ce371dd677ee6a1d63e2`.
 
 ## Files
 
-- `stage1.jsonl`, `stage1b_fv.jsonl`, `stage1b_ssp.jsonl`: raw checker outputs.
+- `stage1.stdout`, `stage1b_fv.stdout`, `stage1b_ssp.stdout`: raw checker outputs (the stdout of line 3 of each block).
 - `logs/`: the three block logs (each line's timestamps and exit code, and the sha256sum output in full) and
   `corrections-check.log`.
 - `scripts/`: the wrapper scripts as run.

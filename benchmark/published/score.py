@@ -51,12 +51,12 @@ def _ssp_order(claims):
 # key, title, claims file, raw output, candidates file, the spec order of the preregistered command line,
 # the candidate-file headings that open each source's rows (prefix -> source id; None closes the source part)
 STAGES = [
-    ("stage1", "Stage 1", "claims.json", "stage1.jsonl", "CANDIDATES.md", _stage1_order,
+    ("stage1", "Stage 1", "claims.json", "stage1.stdout", "CANDIDATES.md", _stage1_order,
      [("## 1. Mishra", "MFA"), ("## 2. Gottlieb and Shu", "GS98"), ("## 3. Tadmor", "T84"), ("## Read but", None)]),
-    ("stage1b_fv", "Stage 1b, share FV", "claims_1b_FV.json", "stage1b_fv.jsonl", "CANDIDATES_1B_FV.md", _fv_order,
+    ("stage1b_fv", "Stage 1b, share FV", "claims_1b_FV.json", "stage1b_fv.stdout", "CANDIDATES_1B_FV.md", _fv_order,
      [("## LeVeque 1992", "LV92"), ("## LeVeque 2002", "LV02"), ("## Toro 2009", "TORO09"),
       ("## Hesthaven 2018", "HES18")]),
-    ("stage1b_ssp", "Stage 1b, share SSP", "claims_1b_SSP.json", "stage1b_ssp.jsonl", "CANDIDATES_1B_SSP.md",
+    ("stage1b_ssp", "Stage 1b, share SSP", "claims_1b_SSP.json", "stage1b_ssp.stdout", "CANDIDATES_1B_SSP.md",
      _ssp_order, [("### GKS11", "GKS11"), ("### GKS09", "GKS09"), ("### GST01", "GST01"), ("### KGM11", "KGM11"),
                   ("## 2. Sources", None)]),
 ]
