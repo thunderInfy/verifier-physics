@@ -81,6 +81,8 @@ for t in order:
     print(f"| {t} | {rows[t][0]} | {rows[t][1]:,} | {rows[t][2]:,} |")
 print(f"| total | {tot[0]:,} | {tot[1]:,} | {tot[2]:,} |")
 print(f"trusted share {100 * tot[1] / (tot[1] + tot[2]):.1f}%")
+k = rows["kernel"][1] + rows["kernel"][2]
+print(f"kernel/ would hold {k:,} lines ({round(100 * k / (tot[1] + tot[2]))}%)")
 print("not in the table:", len(missing), "lines", sum(m[2] for m in missing))
 print("in the table, not in the code:", len(stale))
 if "--missing" in sys.argv:

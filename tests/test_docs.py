@@ -183,6 +183,8 @@ def test_the_trust_numbers_are_typed_once_and_counted_by_the_script():
     functions, t, u = written["total"]
     percent = round(100 * t / (t + u))
     assert f"So {percent}% of the package is trusted today" in size
+    kernel = next(line for line in out.splitlines() if line.startswith("kernel/ would hold"))
+    assert kernel in size.replace("\n", " ")
     readme = (ROOT / "README.md").read_text()
     m = re.search(r"\(docs/TRUST\.md\): ([\d,]+) of ([\d,]+) code lines \((\d+)%\) are trusted today", readme)
     assert m and [int(x.replace(",", "")) for x in m.groups()] == [t, t + u, percent]
