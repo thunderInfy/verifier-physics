@@ -243,13 +243,34 @@ def _conditions(spec: dict, exprs: list[E], lam: bool) -> list[tuple[str, str, o
     out = [(c, "cond", (*rational(e), strict)) for c, e, strict in stated]
     every = [*exprs, *(e for _, e, _ in stated)]
     if lam and "lam" in set().union(*(variables(e) for e in every)):
-        out.append(("lam = dt/dx > 0", "cond", (P.var("lam"), P.const(1), True)))
+        out.append((LAM, "cond", (P.var("lam"), P.const(1), True)))
     seen = set()
     for e in every:
         for d in denominator_nodes(e):
             if as_written(d) not in seen:
                 seen.add(as_written(d))
-                out.append((f"{as_written(d)} != 0 (a denominator the spec writes)", "nonzero", rational(d)[0]))
+                out.append((as_written(d) + WRITTEN, "nonzero", rational(d)[0]))
+    return out
+
+
+WRITTEN = " != 0 (a denominator the spec writes)"
+LAM = "lam = dt/dx > 0"
+DENOMINATORS = "every denominator of the stated expressions is non-zero"
+
+
+def _shown(assumptions: list, conds) -> list:
+    """The assumptions with the conditions the domain decision added to the stated ones named: lam = dt/dx > 0, and
+    the written denominators (replacing the bare DENOMINATORS line), so the result shows the exact set it is about."""
+    out = list(assumptions)
+    dens = [t.removesuffix(WRITTEN) for t, kind, _ in conds if kind == "nonzero"]
+    if dens:
+        line = f"{DENOMINATORS}: " + ", ".join(f"{d} != 0" for d in dens)
+        if DENOMINATORS in out:
+            out[out.index(DENOMINATORS)] = line
+        else:
+            out.insert(0, line)
+    if any(t == LAM for t, _, _ in conds) and LAM not in out:
+        out.append(LAM)
     return out
 
 
@@ -408,20 +429,25 @@ def _verified(claim: str, detail: str, wit: dict, assumptions: list, conds) -> d
     UNKNOWN if that is not decided. A claim with no condition is about every state, which exists."""
     if not conds:
         return result("stated_identity", VERIFIED, claim, detail, wit, assumptions)
+    assumptions = _shown(assumptions, conds)
     kind, got = _domain_point(conds)
     if kind == "point":
         pt, how = got
         wit["a point of the domain"] = {**checks._fmt(pt), "found by": how}
         return result("stated_identity", VERIFIED, claim, detail, wit, assumptions)
     if kind == "empty":
-        wit["empty domain"] = got
-        return checks.ill_posed("stated_identity", claim,
-                                f"empty domain: no state satisfies all of: {'; '.join(got)} (decided exactly over Q, "
-                                f"every condition affine); {detail}, but a VERIFIED would be about no state", wit,
-                                assumptions)
+        return _empty(claim, got, f"{detail}, but a VERIFIED would be about no state", wit, assumptions)
     return result("stated_identity", UNKNOWN, claim,
                   f"{detail}, but the stated domain was not shown to have a point ({got}; no point found by the "
                   "search)", wit, assumptions)
+
+
+def _empty(claim: str, core: list, why: str, wit: dict, assumptions: list) -> dict:
+    """MALFORMED (ill-posed): the domain has no state; `core` names a minimal conflicting set of conditions."""
+    wit["empty domain"] = core
+    return checks.ill_posed("stated_identity", claim,
+                            f"empty domain: no state satisfies all of: {'; '.join(core)} (decided exactly over Q, "
+                            f"every condition affine); {why}", wit, assumptions)
 
 
 # ---------------------------------------------------------------- the amplification form
@@ -538,14 +564,14 @@ def stated_identity(spec: dict) -> dict:
     except P.Undecided as ex:
         return result("stated_identity", UNKNOWN, claim, str(ex))
     wit = {"residual LHS - RHS": P.show(N) + ("" if Dn == P.const(1) else f" over {P.show(Dn)}")}
-    assumptions = ["every denominator of the stated expressions is non-zero"] if divides else []
+    assumptions = [DENOMINATORS] if divides else []
     if block.get("domain"):
         assumptions.append("states in the domain " + ", ".join(block["domain"]))
     if not N:
         return _verified(claim, "LHS - RHS normalises to 0", wit, assumptions, conds)
     if "lam" in P.variables(N) | P.variables(Dn):
         dom.append((P.var("lam"), P.const(1), True))
-        assumptions.append("lam = dt/dx > 0")
+        assumptions.append(LAM)
     names = P.variables(N) | P.variables(Dn)
     for n, d, _ in dom:                # the point must give every condition a value (N = 1 with "u > 0" raised)
         names |= P.variables(n) | P.variables(d)

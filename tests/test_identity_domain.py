@@ -111,6 +111,25 @@ def test_the_elimination_cap(monkeypatch):
     assert r["status"] == "UNKNOWN" and "more than 1 inequalities" in r["detail"], r
 
 
+def test_verified_shows_lam_and_the_written_denominators_it_assumed():
+    r = row(LF)
+    assert r["status"] == "VERIFIED", r
+    assert r["assumptions"] == ["every denominator of the stated expressions is non-zero: 2 * lam != 0, lam != 0",
+                                "lam = dt/dx > 0"], r
+
+
+def test_verified_shows_a_denominator_of_the_stated_domain():
+    r = row(with_(PAIR, ["(u - 1)/(u - 2) > 0", "0 - u > 0"]))
+    assert r["status"] == "VERIFIED", r
+    assert r["assumptions"] == ["every denominator of the stated expressions is non-zero: u - 2 != 0",
+                                "states in the domain (u - 1)/(u - 2) > 0, 0 - u > 0"], r
+
+
+def test_no_assumption_is_added_when_the_domain_decision_added_none():
+    assert row(PAIR)["assumptions"] == []
+    assert row(with_(PAIR, ["u - 1 > 0"]))["assumptions"] == ["states in the domain u - 1 > 0"]
+
+
 def test_refuted_is_unchanged_its_counterexample_is_a_point_of_the_domain():
     s = with_(PAIR, ["u - 1/2 > 0"], q="u^3/3 + u")
     r = row(s)
