@@ -20,7 +20,6 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "papers" / "workshop-exact-checker"
 SUPPLEMENT = ROOT / "papers" / "workshop-exact-checker-supplement"
-LONG = ROOT / "papers" / "scheme-claims"
 DIRS = pytest.mark.parametrize("directory", [PAPER, SUPPLEMENT], ids=["paper", "supplement"])
 
 
@@ -45,7 +44,7 @@ def _flat(path: Path) -> str:
 
 @DIRS
 def test_every_line_is_a_pnset_line_of_the_long_paper(directory):
-    long_lines = set(_lines(LONG / "numbers.tex"))
+    long_lines = set(_sync().long_lines().values())   # the long paper's, at the pinned commit if frozen
     ours = _lines(directory / "numbers.tex")
     assert ours, "numbers.tex is empty"
     for line in ours:
