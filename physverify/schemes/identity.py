@@ -384,16 +384,15 @@ def _affine_point(conds) -> dict | None:
 
 def _domain_point(conds) -> tuple[str, object]:
     """("point", (the point, how it was found)), ("empty", the conflicting conditions: a minimal set by deletion),
-    or ("undecided", why)."""
-    pt = _search(conds)
-    if pt is not None:
-        return "point", (pt, "the point search")
+    or ("undecided", why). A point is reported only after `_holds` has evaluated every condition at it."""
     try:
-        pt = _affine_point(conds)
-        if pt is not None:                             # asked again, by evaluation, before it is reported
+        pt, how = _search(conds), "the point search"
+        if pt is None:
+            pt, how = _affine_point(conds), "Fourier-Motzkin elimination over Q (every condition affine)"
+        if pt is not None:
             if not _holds(conds, pt):
-                return "undecided", "the point of the affine decision does not satisfy the conditions"
-            return "point", (pt, "Fourier-Motzkin elimination over Q (every condition affine)")
+                return "undecided", f"the point of {how} does not satisfy the conditions"
+            return "point", (pt, how)
         core = list(conds)
         for c in list(core):
             rest = [x for x in core if x is not c]
