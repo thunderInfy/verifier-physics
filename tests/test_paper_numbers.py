@@ -2757,7 +2757,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 45
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 46
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("4", "1", "1")
@@ -2813,12 +2813,15 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     # rule of the Julia reader's toy sweeps left a toy whose Julia driver died unscored; no count moved), and two
     # more rows of 2026-12-12: round 2's cases were never stored, so J0 could not run them (fixed by round 2, stored),
     # and J0 run 1's Julia depot lacked MuladdMacro (34 yes verdicts refused for the environment); and one more: J0's
-    # driver does not call the normal-direction signature (33 round-2-stored cases untested; recorded, not fixed)
+    # driver does not call the normal-direction signature (33 round-2-stored cases untested; recorded, not fixed);
+    # and the row of 2026-12-13: J0's report labelled two kept yeses not EC on a NaN at the equal states their
+    # VERIFIED-UNDER hypothesis excludes (a report label only; no J0 verdict moved)
     assert [start for _, start, c in pn.FAULT_ROWS if c == "test harness"] == [
         "Our test harness, not the checker", "Our scorer, not the checker", "Our scorer, not the checker",
         "Soundness end to end, not of one check", "Our environment comparison, not the checker",
         "Our scorer, not the checker", "Our record, not the reader",
-        "Our harness, not the reader", "Our J0 driver, not the reader"] and t["test harness"] == "9"
+        "Our harness, not the reader", "Our J0 driver, not the reader",
+        "Our J0 report, not the reader"] and t["test harness"] == "10"
     # the row of 2026-12-02 on a binary float for a printed decimal is a fault of the exact scheme checks, latent (no
     # recorded verdict went through it): fault 7 of the trust section, the fourth row of class "told: scheme checks"
     assert [start for _, start, c in pn.FAULT_ROWS if c == "told: scheme checks"][-1] == (
@@ -2837,7 +2840,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 12 + 3 + 14 + 2 + 3 + 9 == 43                                              # the classes sum to the rows
+    assert 12 + 3 + 14 + 2 + 3 + 10 == 44                                             # the classes sum to the rows
     assert "And \\rn{faults.harness} rows are faults of our own test and scoring code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)

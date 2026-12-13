@@ -3271,7 +3271,7 @@ pins, so the v4 pin's own check failed once rows were added; it now reads the la
 checked packages and not interpreters, so one probe ran on Python 3.12.15 where 3.12.3 was recorded; it now checks every interpreter and fails when none is recorded, and a rerun on the corrected environment agreed
 on every claim. Last, the false-verdict rule of the Julia source reader's toy sweeps left a toy unscored when its
 Julia driver died or timed out; no record held such a case, so no count moved, and the rule now counts it as a
-throw. Three rows of the same family, on the reader's runs and not the checker: round 2's generated cases were not
+throw. Four rows of the same family, on the reader's runs and not the checker: round 2's generated cases were not
 stored, so its first run cannot be audited after the fact (fixed by a new dated run on regenerated, stored cases,
 \code{benchmark/ec\_s4/v4/out/r2\_stored/}, which does not re-label the first; J0 kept every case of it that it
 checked end to end and left the rest untested, and J0b then kept every yes case of it, each one labelled EC, which
@@ -3279,9 +3279,12 @@ measures J0b's coverage and not its power to refuse a false yes; paragraphs ``A 
 ``J0b'' of Section~\ref{sec:trust});
 J0's first Julia depot lacked MuladdMacro, so
 \rn{ecj0.depot} cases were refused for the environment alone (fixed; all pass, and none is counted as a J0
-refusal); and J0's driver calls the flux with orientation 1, so the \rn{ecj0.rtwos.normal} round-2 cases with the
+refusal); J0's driver calls the flux with orientation 1, so the \rn{ecj0.rtwos.normal} round-2 cases with the
 normal-direction signature are untested by J0 alone (fixed for round 2, stored, by J0b, which calls them in the
-normal form and keeps all of them: RECORD \code{20261212T172939Z}, item 5).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+normal form and keeps all of them: RECORD \code{20261212T172939Z}, item 5); and J0's report labelled two kept yeses
+not entropy conservative in J0's own Float64 run because that run is NaN at the equal states their
+\textsf{VERIFIED-UNDER} hypothesis excludes (fixed, amendment \code{20261213T102727Z}: a report label only, no J0
+verdict moved).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression

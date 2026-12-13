@@ -3891,6 +3891,10 @@ FAULT_ROWS = (
     # round 2, stored have no matching method: untested by J0, not failed; fixed for round 2, stored by J0b, which
     # calls the normal-direction form and keeps all 33 (RECORD 20261212T172939Z)
     ("2026-12-12", "Our J0 driver, not the reader", "test harness"),
+    # our report code: J0's own_ec labelled a run "not EC" on a NaN at the equal pairs a VERIFIED-UNDER excludes, so
+    # two kept yeses (blind1 B32, c3 lm_bad_21) were listed as not EC; a report label only, no J0 verdict moved
+    # (amendment 20261213T102727Z, RECORD 20261213T103818Z)
+    ("2026-12-13", "Our J0 report, not the reader", "test harness"),
 )
 
 
