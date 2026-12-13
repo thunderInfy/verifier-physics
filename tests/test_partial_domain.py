@@ -261,7 +261,8 @@ def _eval(e):
 
 
 def test_a_denominator_without_a_rational_zero_keeps_the_old_answer():
-    """No zero found (uR^2 + 1 has none): the row is UNKNOWN as before, with what holds where it is non-zero."""
+    """No rational zero found (uR^2 + 1 has none): `undefined_state` finds no state where the spec is undefined, so
+    the spec is not called ill-posed, and no row of the report is VERIFIED or MALFORMED."""
     from physverify import schemes
     rep = schemes.check(probed(BURGERS, FLUX, times("(uR^2 + 1)/(uR^2 + 1)")))
     assert schemes.undefined_state(probed(BURGERS, FLUX, times("(uR^2 + 1)/(uR^2 + 1)"))) is None
