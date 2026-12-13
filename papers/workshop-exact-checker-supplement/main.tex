@@ -473,6 +473,23 @@ rules), the hash lists (\code{SHA256SUMS*}, with \code{CORRECTIONS.md}), and und
 outputs of the three preregistered commands, \code{RUN.md} (start commit, checker tree, exit codes), and
 \code{RESULTS.md} / \code{results.json} (every reading, its verdict and evidence).
 
+\paragraph{What was frozen, and when.} The claims files were frozen on 2026-12-12 at 16:04:15Z (stage~1, base
+commit \code{e24e692b}) and at 18:59:39Z and 19:08:11Z (the FV and SSP shares, base commit \code{2e2c6cc2})
+(\code{frozen\_utc} and \code{base\_commit} in each claims file): every reading, its predicted verdict and the
+reason, and each claim's ``intended'' text. The three commands ran once each on 2026-12-12 between 23:54:26Z and
+23:54:59Z, from main at \code{43ce83c7} with the checker (physverify/) at tree \code{7d0ca010}, the tree at both
+base commits too and the tree of the paper's per-kind rerun (\code{run/RUN.md}). \code{score.py}, which maps each
+intended text to reading ids, marks the identity kinds and classifies the mismatches, was first committed on
+2026-12-13 at 00:01Z, after the run. The fixes of the paper's Section~5 that call more inputs ill-posed
+(\code{742a2b37}, \code{2387d424}, \code{ee4debb8}) came later still; no reading of this run got
+\textsf{MALFORMED}.
+
+\paragraph{Selection.} This is a purposive demonstration of what the language can state, on our own readings, not
+a sample of the literature: the stage-1 section was chosen because it holds the Rusanov sentence, the readings are
+ours alone, and \pubFVCandNotRun{} in-scope rows of the FV share were left out by the cap (below). It measures
+neither how often published claims are wrong nor how usable the language is for others; a blind selection of
+sections and readings checked by independent specialists would be needed for that.
+
 \paragraph{Sources.} We read sections of \pubAllSourcesSeen{} sources. Claims came from \pubRunSources: the lecture
 notes of Mishra, Fjordholm and Abgrall (MAT4301, Oslo, 2023 copy), Gottlieb and Shu (Math.\ Comp.\ 1998) and Tadmor
 (Math.\ Comp.\ 1984) (stage~1, \pubOneSources{} sources); LeVeque (1992, 2002), Toro (2009) and Hesthaven (2018)
@@ -493,7 +510,11 @@ asserts every part) or \emph{instances} (the spec fixes one member of a class th
 identities and are counted apart. Source agreement is decided only by \V{} or \R; \U{} and \textsf{MALFORMED} count
 as undecided. Which readings a claim's frozen ``intended'' text names, which kinds are identities, and the
 classification of each mismatch were written after the run (\code{score.py}: \code{INTENDED}, \code{TRIVIAL},
-\code{NOTES}).
+\code{NOTES}). A claim agrees with its source if every reading its intended text names agrees, disagrees if one of
+them disagrees, and is undecided otherwise; the intended text names all conjuncts of a claim, or one alternative,
+or an instance. An agreeing instance shows only that the sentence is compatible with that member of the class, not
+that the universal sentence holds. One SSP claim (``twice as large a value of $C_{\text{eff}}$'', below) has no
+intended reading, so the claim columns count one claim fewer than the \pubRunClaims{} of the run.
 
 \paragraph{Counts.} \pubRunReadings{} readings of \pubRunClaims{} claims (\pubOneReadings, \pubFVReadings{} and
 \pubSSPReadings{} per block). Substantive readings agreeing / disagreeing / undecided with the source:
@@ -533,7 +554,15 @@ from the source (\pubSrcMismatches); \code{RESULTS.md} gives each with its evide
 \item \emph{SSPRK(5,4), the monograph's Table~6.1} (p.~84): $C_{\text{eff}} = \pubSSPfourTable$. The checker's
   exact enclosure gives $C \approx \pubSSPfourC$, so $C/5 \approx \pubSSPfourCfive$ (the value the same book gives on
   p.~23, with $C_{\text{eff}} = C/m$, $m$ the number of function evaluations, p.~19) and $C/4 \approx \pubSSPfourCfour$. The upper
-  conjunct of the reading is \V; the lower one is \R.
+  conjunct of the reading is \V; the lower one is \R. The input that gave the enclosure: claim \code{GKS-16}, readings
+  \code{GKS-16.lo} and \code{GKS-16.hi} (specs \code{specs/\allowbreak{}1b\_ssp/\allowbreak{}gks11-ssprk54-ge-1\_8825.json}
+  and \code{gks11-ssprk54-lt-1\_8875.json}): the book's Shu--Osher coefficients of SSPRK(5,4) as printed, except
+  that the last $\alpha$ of the last row is lowered by $10^{-15}$ so that the row sums to $1$ (the same adjustment
+  the checker's named method \code{ssprk54} makes), with the table's $0.377$ read as rounded, i.e.\
+  $0.3765 \le C/5 < 0.3775$, so the conjuncts $C \ge 1.8825$ (\R) and $C < 1.8875$ (\V). The tableau exactly as
+  printed is a different reading, \code{GKS-09.printed} (spec \code{gks11-ssprk54-printed-ge-1\_5075.json}), the
+  \U{} of the first bullet; the p.~23 readings on the adjusted tableau, $C \ge 1.5075$ and $C < 1.5085$, are both
+  \V{} with the same enclosure (\code{run/\allowbreak{}results.json}).
 \item \emph{A convention}: the book gives a reducible method (Example~3.2) the coefficient of the forward Euler method
   it reduces to; the checker computes the tableau's radius of absolute monotonicity, $C = \pubRedC$. Forward Euler
   itself is \V.
@@ -544,9 +573,12 @@ from the source (\pubSrcMismatches); \code{RESULTS.md} gives each with its evide
   hypothesis list only, without the row-sum condition stated in the sentence before it (the reading with it is \V);
   and the notes' footnote bound for Rusanov, above.
 \end{itemize}
-A refuted reading does not mean the source is wrong. Of the claims that disagree, we classify only the Rusanov
-sentence and the table entry as errors of the source, and both rest on our readings; the reducible method is a
-difference of conventions.
+A refuted reading does not mean the source is wrong. The three claims that disagree are of three kinds. The
+Rusanov sentence states no constant: the run gives a counterexample to one plausible reading (the bound of (4.10)),
+and the sentence lacks a qualification, since the local wave speed varies with the data and a proof copied from the
+constant-viscosity case misses its derivative; a smaller bound, $1/3$, does hold (the paper's Proposition), so we
+do not call the sentence an error. The table entry is a discrepancy between two values the same book prints for one
+method, on our reading of the table's column. The reducible method is a difference of conventions.
 An instance that holds does not verify a universal sentence. The section choice was not blind: we read more of the
 sources before fixing the sections, and the stage-1 section was chosen because it holds the Rusanov sentence.
 
