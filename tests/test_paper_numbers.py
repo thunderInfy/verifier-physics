@@ -5298,12 +5298,14 @@ def test_j0_counts_cases_and_round_two_is_stored():
     assert (o["over refusals"], o["over refusals rows"], o["over no exact"], o["over retro"], o["over r2s"],
             o["untested"], o["untested rows"]) == ("5", "5", "5", "0", "0", "969", "1951")
     # the kept-but-not-EC cases: none is a false yes (BigFloat and exact residuals at the covered points)
-    assert "None of them is a false yes" in para and "the blind toys B27 and B37" in para
-    assert (o["kept not ec bigfloat not ec"], o["kept not ec rounding"], o["kept not ec rounding rows"],
-            o["kept not ec hyp"], o["kept not ec hyp rows"], o["kept not ec hyp points"]) == (
-        "0", "2", "4", "2", "2", "24")
-    assert (o["kept not ec float64"], o["kept not ec ratio"], o["kept not ec under"], o["kept not ec bigfloat exp"],
-            o["ec tolerance exp"]) == ("2.6", "2.6e+10", "9.6e-17", "-74", "-10")
+    assert "None of them is a false yes" in para and "Both of them, the blind toys B27 and B37" in para
+    # "Both": the paper hard-codes the count, ec_j0 asserts it; the NaN-at-equal-states cases left the list under
+    # amendment 20261213T102727Z, and so did their sentence and macros
+    assert (o["kept not ec"], o["kept not ec rows"], o["kept not ec bigfloat not ec"]) == ("2", "4", "0")
+    assert "ecj0.keptnotec.round" not in tex and "ecj0.keptnotec.hyp" not in tex and "keptnotec.under" not in tex
+    assert "B32" not in para and "lm\\_bad\\_21" not in para
+    assert (o["kept not ec float64"], o["kept not ec ratio"], o["kept not ec bigfloat exp"],
+            o["ec tolerance exp"]) == ("2.6", "2.6e+10", "-74", "-10")
     # the series-branch loss: stored now, and J0 checked none of it (it gates yes verdicts only)
     assert ("but J0 gates only yes verdicts, so it checked \\rn{ecj0.rtwos.series.checked} of them: the text-level "
             "check is still their only one.") in tex

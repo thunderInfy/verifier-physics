@@ -2437,24 +2437,17 @@ def ec_j0() -> dict:
     # the yeses J0 keeps although its own Float64 run is not EC, re-read from its Float64 and BigFloat values
     k = J.kept_not_ec()
     by = k["by kind"]
-    assert set(by) <= {"rounding", "outside the hypothesis"}, by   # a kind 'not EC in BigFloat' is a false yes
-    assert sum(n[0] for n in by.values()) == c["kept not ec"][0] and sum(n[1] for n in by.values()) == c[
-        "kept not ec"][1]
+    # The paper says "Both of them, the blind toys B27 and B37": every kept-not-EC case is one of those two rounding
+    # toys. A kind 'not EC in BigFloat' would be a false yes; 'outside the hypothesis' (Float64 not EC only where a
+    # VERIFIED-UNDER's hypothesis excludes) has no case since amendment 20261213T102727Z and no sentence in the paper.
+    assert set(by) == {"rounding"}, by
+    assert by["rounding"] == c["kept not ec"] and c["kept not ec"][0] == 2, (by, c["kept not ec"])
     assert k["names"]["rounding"] == ["blind1 B27", "blind1 B37"]
-    assert k["names"]["outside the hypothesis"] == ["blind1 B32", "c3 lm_bad_21"]
-    assert all(x["verdict"] == "VERIFIED-UNDER" for x in k["rows"] if x["kind"] == "outside the hypothesis")
-    assert k["max float64 outside"] < 2.0 ** -52
     big = max(k["max bigfloat"], k["max exact"])
     out["kept not ec bigfloat exp"] = str(math.floor(math.log10(big)) + 1)
     out["kept not ec bigfloat not ec"] = str(by.get("not EC in BigFloat", (0, 0))[0])
-    out["kept not ec rounding"], out["kept not ec rounding rows"] = map(str, by["rounding"])
-    out["kept not ec hyp"], out["kept not ec hyp rows"] = map(str, by["outside the hypothesis"])
-    pts = {x["points"] for x in k["rows"] if x["kind"] == "outside the hypothesis"}
-    assert len(pts) == 1
-    out["kept not ec hyp points"] = str(pts.pop())
     out["kept not ec float64"] = f"{k['max float64 rounding']:.1f}"
     out["kept not ec ratio"] = f"{k['max float64 rounding'] / k['tolerance']:.1e}"
-    out["kept not ec under"] = f"{k['max float64 outside']:.1e}"
     assert k["tolerance"] == 1e-10
     out["ec tolerance exp"] = str(round(math.log10(k["tolerance"])))
     return out
@@ -5177,10 +5170,7 @@ NUMBERS = {
         ("keptnotec", "kept not ec"), ("keptnotec.rows", "kept not ec rows"),
         ("over.rows", "over refusals rows"), ("over.noexact", "over no exact"), ("over.retro", "over retro"),
         ("over.rtwos", "over r2s"), ("untested", "untested"), ("untested.rows", "untested rows"),
-        ("keptnotec.bignotec", "kept not ec bigfloat not ec"), ("keptnotec.round", "kept not ec rounding"),
-        ("keptnotec.round.rows", "kept not ec rounding rows"), ("keptnotec.hyp", "kept not ec hyp"),
-        ("keptnotec.hyp.rows", "kept not ec hyp rows"), ("keptnotec.hyp.points", "kept not ec hyp points"),
-        ("keptnotec.f64", "kept not ec float64"),
+        ("keptnotec.bignotec", "kept not ec bigfloat not ec"), ("keptnotec.f64", "kept not ec float64"),
         # round 2, stored (benchmark/ec_s4/v4/out/r2_stored/): J0 on every yes of the regenerated, stored cases
         ("rtwos.yes", "r2s yes"), ("rtwos.kept", "r2s kept"), ("rtwos.untested", "r2s untested"),
         ("rtwos.nopoints", "r2s no points"), ("rtwos.normal", "r2s normal direction"),
@@ -5189,7 +5179,6 @@ NUMBERS = {
     "ecj0.keptnotec.big": ("ec_j0", "kept not ec bigfloat exp", lambda v: f"$10^{{{v}}}$"),
     "ecj0.ectol": ("ec_j0", "ec tolerance exp", lambda v: f"$10^{{{v}}}$"),
     "ecj0.keptnotec.ratio": ("ec_j0", "kept not ec ratio", lambda v: _sci(v)),
-    "ecj0.keptnotec.under": ("ec_j0", "kept not ec under", lambda v: _sci(v)),
     # J0b, J0 extended to more systems and the normal-direction call (a precondition, not a proof); in CASES as ecj0.*,
     # from out/j0b/j0b_results.json and out/r2_stored/j0b/j0b_r2.json. The ecj0.* keys stay J0 alone.
     **{f"ecj0b.{k}": ("ec_j0b", v) for k, v in (

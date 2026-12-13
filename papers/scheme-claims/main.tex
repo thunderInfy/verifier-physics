@@ -1423,14 +1423,11 @@ reading, not entropy conservation: on \rn{ecj0.keptnotec} kept cases (\rn{ecj0.k
 Float64 run at the points is not entropy conservative. None of them is a false yes: in Julia's BigFloat (256-bit)
 run of the same method at the same points, and in the reader's exact values, the entropy residual is below
 \rn{ecj0.keptnotec.big} at every point the claim covers (\rn{ecj0.keptnotec.bignotec} cases not entropy conservative
-there). \rn{ecj0.keptnotec.round} of them (\rn{ecj0.keptnotec.round.rows} rows), the blind toys B27 and B37, amplify
+there). Both of them, the blind toys B27 and B37, amplify
 a Float64 rounding error on purpose (one adds $2^{54}$ times the rounding error of $u^2$, the other passes $\rho$
 through $(\rho+2^{53})-2^{53}$): the flux is entropy conservative in the reals, as the reader says, while its
 Float64 code is not, with relative residual up to \rn{ecj0.keptnotec.f64}, \rn{ecj0.keptnotec.ratio} times our
-Float64 bound of \rn{ecj0.ectol}. The other \rn{ecj0.keptnotec.hyp} (\rn{ecj0.keptnotec.hyp.rows} rows; B32 of the
-blind set and lm\_bad\_21 of C3, both \textsf{VERIFIED-UNDER}) give NaN only at the equal states their hypothesis
-excludes; at the \rn{ecj0.keptnotec.hyp.points} points it covers the Float64 residual is at most
-\rn{ecj0.keptnotec.under}, below Float64's machine epsilon. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
+Float64 bound of \rn{ecj0.ectol}. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
 measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
 
 \paragraph{J0b: J0 on more systems and in the normal direction (a precondition, not a proof).} J0b is J0 with point
