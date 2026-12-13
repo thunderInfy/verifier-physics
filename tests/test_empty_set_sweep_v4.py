@@ -90,7 +90,21 @@ def now(tmp_path_factory):
 
 
 def test_the_v4_table_is_what_the_sweep_gives_at_the_v4_pin(now):
-    assert TABLE.read_text() == W.text_of(now), (
+    """The pin column is frozen; the working-tree column differs from the committed table in the three answers
+    of tests/test_empty_set_sweep.py::EMPTY_DOMAIN_SINCE_1213 only (2026-12-13, `schemes.empty_domain`: on the
+    minmod carrier `monotone_cfl` 0 leaves no lam > 0), which the table, a record, keeps as they were."""
+    from test_empty_set_sweep import EMPTY_DOMAIN_SINCE_1213
+    expected = json.loads(TABLE.read_text())
+    moved = 0
+    for i in expected["inputs"]:
+        if _key(i) in EMPTY_DOMAIN_SINCE_1213:
+            got = next(j for j in now["inputs"] if _key(j) == _key(i))
+            word, by = EMPTY_DOMAIN_SINCE_1213[_key(i)]
+            assert got["on_main"] == word and got["decided_by"]["on_main"] == by and got["at_pin"] == i["at_pin"], got
+            i["on_main"], i["decided_by"] = got["on_main"], got["decided_by"]
+            moved += 1
+    assert moved == len(EMPTY_DOMAIN_SINCE_1213)
+    assert W.text_of(expected) == W.text_of(now), (
         f"run benchmark/later_readings/empty_set_sweep.py --write --pin {V4_PIN} "
         "--table benchmark/later_readings/empty_set_sweep_v4.json")
 
