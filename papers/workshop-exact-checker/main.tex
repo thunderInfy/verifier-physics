@@ -41,9 +41,8 @@
 \newcommand{\SUF}{\textsf{SUFFICIENT}}
 \newcommand{\NEC}{\textsf{NECESSARY}}
 \newcommand{\EQV}{\textsf{EQUIVALENT}}
-% The public supplement (papers/workshop-exact-checker-supplement/) is cited at one commit, defined here once: the
-% main commit 1f6a45a7ca9da218beed4c4e34b74398adfbeb34, which holds the final supplement and the code, records and
-% Lean files the paper cites.
+% The public supplement (papers/workshop-exact-checker-supplement/) is cited at one commit, defined here once: a
+% commit of main that holds the final supplement and the code, records and Lean files the paper cites.
 \newcommand{\artifactcommit}{fb59c1ac}
 \newcommand{\supp}[1]{Supplement~#1}
 % Where the paper ends (build.sh reads it from main.aux to report the free space on the last page): page, x and y
@@ -423,7 +422,7 @@ covered no class kinds, limits $\Delta x \to 0$ or systems; its specs are our ge
 published sentences into specs (Section~\ref{sec:published}); no independent reader checked those readings.
 
 \paragraph{Known faults.} We list \rn{faults.told} fault families in the checking itself, selected from
-\rn{faults.rows} fault-log rows (the list and the log: \supp{F}). Those that bear on this paper's verdicts are of one
+\rn{faults.rows} fault-log rows (the families: \supp{F}; the log: \code{docs/FAULTS.md}). Those that bear on this paper's verdicts are of one
 family: (6)~claims over an empty set were vacuously \V{} (a sweep of our keys found \rn{emptyset.wrong.main} such
 inputs on main before the fix), (1)~a slope defined at no state got \V{} (\U{} from 2026-11-29, \textsf{MALFORMED}
 now), and (2)~$u_L/u_L$ cancelled without $u_L \ne 0$; the inputs that exposed them are now refused, and the gaps
@@ -504,8 +503,8 @@ Lean certificate.
 \section{Conclusion}\label{sec:conclusion}
 
 For claims about one update formula, named claim kinds with exact verdicts and re-checkable witnesses are feasible;
-their worst failure was one that agreement on a universal sentence cannot reveal. Next: decide the feasibility of
-non-affine domains (now \U), replay cell splitting, close coverage losses, test class kinds, limits and systems, and have
+their worst failure was one that agreement on a universal sentence cannot reveal. Next: decide feasibility where the
+point search fails on a non-affine domain (now \U), replay cell splitting, close coverage losses, test class kinds, limits and systems, and have
 specialists review our readings of published sentences.
 
 \bibliographystyle{ACM-Reference-Format}
