@@ -110,6 +110,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_s13_amend_c.py:61` | `_line_commit` | other | Shallow clone only; the test fails in a full clone (`pytest.fail` right after). |
 | `test_s13_amend_d.py:67` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
 | `test_s13_pin_population.py:91` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
+| `test_spec_format_raises.py:243` | `_param` | other | Strict xfail for a case of a row of docs/spec-format.md section 4 that is false of the code here (the document is pinned by its hash and is not edited to match). One now: a `pde` of `"a*u +"` raises `ValueError: expected None, got None`, a message that is not among those of 2.1. Strict, so the case fails the day the code or the document changes and the mark must go. |
 | `test_stepmap_julia.py:122` | `test_julia_fixtures` | expected | Route (b) Julia (not in CI). |
 | `test_stepmap_julia.py:136` | `test_julia_mutant_list_regenerates` | expected | Julia and the pinned ClimaTimeSteppers source under `/tmp/w0708` (not in CI). |
 | `test_stepmap_layer2.py:64` | `test_pygimli_order3_consistent_with_1_on_forced` | expected | The route (b) venv and pyGIMLi source under `/tmp/w0708` (not in CI). |
