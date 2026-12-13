@@ -65,7 +65,9 @@ WRONG_AT_PIN = WRONG_ON_MAIN + FAULT_2
 
 # ONE_POINT: the bound 0 leaves one point, not the empty set (lam*abs(f'(u)) <= 0 with lam > 0 is u = 0 for
 # Burgers' flux; abs(nu) <= 0 is dt = 0 for the five-point update). The answer is true of that point and is no
-# statement under a CFL condition; the runner refuses the bound
+# statement under a CFL condition; the runner refuses the bound. Since 2026-12-13 the five-point (minmod) one
+# is not counted as a point on the working tree: its row also assumes lam = dt/dx > 0, and with a = 1 no lam
+# meets both (`schemes.empty_domain`; EMPTY_DOMAIN_SINCE_1213 below)
 ONE_POINT = (("monotone_under_cfl", "claims.monotone_cfl", "zero", (MINMOD, EO, BLF, BUP)),
              ("selects_entropy_solution", "claims.monotone_cfl", "zero", (MINMOD, EO, BLF)),
              ("entropy_stable_tadmor", "claims.entropy_stability.cfl", "zero", (BLF,)),
@@ -134,8 +136,28 @@ def now(tmp_path_factory):
     return W.sweep(W.pin_tree(tmp_path_factory.mktemp("pin")))
 
 
+# docs/FAULTS.md, the empty-set family, 2026-12-13: a VERIFIED needs a common point of the restrictions on lam it
+# rests on (`schemes.empty_domain`). On the minmod carrier (linear advection, a = 1) `monotone_cfl` 0 makes the
+# monotonicity row assume lam = dt/dx > 0 and |nu| = |a*lam| <= 0: no lam, so the row is MALFORMED, and so is
+# every claim it decides (correct_shock_speed was UNKNOWN: its other evidence did not decide it). The committed
+# table is the record of the working tree after the key-path batch and is also what the v4 pin reads
+# (tests/test_empty_set_sweep_v4.py), so it is not rewritten: these three answers of the working tree differ.
+EMPTY_DOMAIN_SINCE_1213 = {(kind, "claims.monotone_cfl", "zero", MINMOD): ("MALFORMED", ["monotonicity"])
+                           for kind in ("monotone_under_cfl", "selects_entropy_solution", "correct_shock_speed")}
+
+
 def test_the_committed_table_is_what_the_sweep_gives_at_the_pin_and_on_the_working_tree(now):
-    assert W.AFTER.read_text() == W.text_of(now), \
+    expected = json.loads(W.AFTER.read_text())
+    moved = 0
+    for i in expected["inputs"]:
+        if _key(i) in EMPTY_DOMAIN_SINCE_1213:
+            got = next(j for j in now["inputs"] if _key(j) == _key(i))
+            word, by = EMPTY_DOMAIN_SINCE_1213[_key(i)]
+            assert got["on_main"] == word and got["decided_by"]["on_main"] == by, got
+            i["on_main"], i["decided_by"] = got["on_main"], got["decided_by"]
+            moved += 1
+    assert moved == len(EMPTY_DOMAIN_SINCE_1213)
+    assert W.text_of(expected) == W.text_of(now), \
         "run benchmark/later_readings/empty_set_sweep.py --write --table benchmark/differential/fix1/empty_set_sweep_after.json"
 
 

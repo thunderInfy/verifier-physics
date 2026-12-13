@@ -37,7 +37,8 @@ from fractions import Fraction
 from pathlib import Path
 
 from .. import limits
-from ..defined import as_written, denominator_nodes, monomial_in, not_decided, why_undefined, zero_state
+from ..defined import (as_written, denominator_nodes, monomial_in, not_decided, vanishes_at, why_undefined,
+                       zero_state)
 from ..expr import lit, parse, substitute
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
 from . import harten_class, ssp_class
@@ -399,6 +400,115 @@ def _on_the_domain(spec: dict, rows: list[dict], narrow: bool = False) -> list[d
     return out
 
 
+# The domain a VERIFIED row rests on must have a point (docs/FAULTS.md, 2026-12-13): a for-all claim over an empty
+# set is true of nothing. The restrictions that bound dt/dx: the claimed range of nu = a*lam of the checks below,
+# and the assumption lines whose text is one of the forms below. A line not of these forms bounds no lam (the state
+# bounds lam*|uL| <= c of entropy_stability, the shallow-water CFL line, whose check refuses c <= 0 itself, prose).
+NU_RANGE = {"positivity": "positive_cfl", "von_neumann": "von_neumann_cfl", "tvd_linear": "tvd_cfl",
+            "max_principle_linear": "tvd_cfl", "tvd_harten": "tvd_cfl", "ssp": "ssp", "ssp_linear": "ssp"}
+_LAM_POSITIVE = re.compile(r"lam = dt/dx > 0\b|lam > 0$")
+_LAM_NONZERO = ("lam = dt/dx != 0", "lam is non-zero", "nu is non-zero")
+_STATE_CFL = re.compile(r"every state u in the stencil has lam\*\|f'\(u\)\| <= (\S+)$")
+_NU_CFL = re.compile(r"nu = a\*lam with \|nu\| <= (\S+)$")
+
+
+def _speed(spec: dict) -> Fraction | None:
+    """a for a flux f = a*u, else None."""
+    try:
+        f = checks.P.from_expr(checks.pde_flux(spec))
+    except Exception:                                    # noqa: BLE001 (no pde block, outside the fragment)
+        return None
+    one = ((("v", "u"), 1),)
+    return f[one] if list(f) == [one] else None
+
+
+def _lam_restrictions(spec: dict, r: dict) -> tuple[list, list, list]:
+    """(bounds, non-zero, undecided) on lam = dt/dx for the row r: each bound (text, lo, lo strict, hi, hi strict)
+    with None for no bound; each non-zero (text, expression in lam and nu); each undecided a text."""
+    bounds, nonzero, undecided = [], [], []
+    a, cl = _speed(spec), spec.get("claims", {})
+
+    def nu_in(text, lo, hi, lo_strict=False, hi_strict=False):
+        if a is None:
+            undecided.append(f"{text} (no constant speed a to read nu = a*lam)")
+        elif a > 0:
+            bounds.append((text, lo / a, lo_strict, hi / a, hi_strict))
+        else:
+            bounds.append((text, hi / a, hi_strict, lo / a, lo_strict))
+    key = NU_RANGE.get(r["check"])
+    try:
+        if key == "ssp" and isinstance(cl.get("ssp"), dict):
+            nu_in(f"nu = a*lam in [0, {cl['ssp']['cfl']}] (claims.ssp.cfl)", Fraction(0), Fraction(cl["ssp"]["cfl"]))
+        elif key and isinstance(cl.get(key), (list, tuple)) and len(cl[key]) == 2:
+            lo, hi = (Fraction(x) for x in cl[key])
+            nu_in(f"nu = a*lam in [{lo}, {hi}] (claims.{key})", lo, hi)
+    except (ValueError, TypeError, ZeroDivisionError, KeyError):
+        undecided.append(f"claims.{key}: not read as two numbers")
+    nodes = _denominators(spec)
+    for s in r["assumptions"]:
+        if _LAM_POSITIVE.match(s):
+            bounds.append((s, Fraction(0), True, None, False))
+        elif s in _LAM_NONZERO:
+            nonzero.append((s, parse(s.split()[0])))
+        elif m := _STATE_CFL.match(s):
+            fp = checks.P.derivative(checks.P.from_expr(checks.pde_flux(spec)), "u")
+            if not fp or set(fp) == {()}:                # f' = b, a constant: |b|*lam <= c
+                b = abs(fp.get((), Fraction(0)))
+                if b:
+                    bounds.append((f"{s} (f' = {fp[()]} at every state)", None, False, Fraction(m[1]) / b, False))
+            elif not (checks.P.variables(fp) <= {"u"} and all(k <= 1 for mono in fp for _, k in mono)):
+                undecided.append(f"{s} (f' = {checks.P.show(fp)} is not affine)")
+            # f' affine and not constant: f'(u) = 0 at a state, which meets the bound for every lam
+        elif (m := _NU_CFL.match(s)) and a is not None:
+            c = Fraction(m[1]) / abs(a)
+            bounds.append((s, -c, False, c, False))
+        elif s.startswith(DENOMINATORS):
+            nonzero += [(f"{d} != 0 (a denominator the spec writes)", nodes[d]) for d in nodes]
+    return bounds, nonzero, undecided
+
+
+def empty_domain(spec: dict, r: dict) -> dict | None:
+    """The MALFORMED row for a VERIFIED row r whose restrictions on lam (`_lam_restrictions`) have no common
+    point, else None. Exact: the bounds are linear in lam with rational ends, so they meet in an interval; it is
+    empty, or one point p, where a written denominator that is identically 0 once lam = p and nu = a*p are put in
+    (`defined.vanishes_at`) leaves no point; or it has more than one point, and then no finite set of zeros of
+    the written denominators (none of them identically zero: `undefined`) empties it. The interval of one point
+    with no vanishing denominator (positivity of upwind on [0, 0]) is a domain, and the row stays."""
+    if r["status"] != checks.VERIFIED:
+        return None
+    bounds, nonzero, undecided = _lam_restrictions(spec, r)
+    lows = [(b[1], b[2], b[0]) for b in bounds if b[1] is not None]
+    highs = [(b[3], b[4], b[0]) for b in bounds if b[3] is not None]
+    lo = max(lows, key=lambda x: (x[0], x[1]), default=None)
+    hi = min(highs, key=lambda x: (x[0], not x[1]), default=None)
+    if lo is None or hi is None or lo[0] < hi[0]:
+        return None
+    why = [lo[2], hi[2]] if lo[2] != hi[2] else [lo[2]]
+    if lo[0] == hi[0] and not lo[1] and not hi[1]:
+        a = _speed(spec)
+        point = {"lam": lo[0], **({"nu": a * lo[0]} if a is not None else {})}
+        zero = [t for t, e in nonzero if vanishes_at(e, point)]
+        if not zero:
+            return None
+        why += zero
+        where = f"they leave only lam = {lo[0]}, where {', '.join(t.split(' != ')[0] for t in zero)} is 0"
+    elif lo[0] == hi[0]:
+        where = f"they meet only at lam = {lo[0]}, which a strict one excludes"
+    else:
+        where = f"lam >{'' if lo[1] else '='} {lo[0]} and lam <{'' if hi[1] else '='} {hi[0]} do not meet"
+    return checks.ill_posed(
+        r["check"], r["claim"],
+        f"empty domain: no lam = dt/dx satisfies all of: {'; '.join(why)} ({where}); the check's VERIFIED would "
+        f"be about no point. What it found: {r['detail']}",
+        {"empty domain": why, **({"also asked, not decided exactly": undecided} if undecided else {})},
+        r["assumptions"])
+
+
+def _nonempty(spec: dict, rows: list[dict]) -> list[dict]:
+    """The rows with every VERIFIED whose domain is empty (`empty_domain`) made MALFORMED."""
+    return [empty_domain(spec, r) or r for r in rows]
+
+
 # The checkers whose rows are not named after the function: (module, function) -> the check names of the rows
 # it returns for a spec. Every other checker returns one row, named after the function.
 ROWS_OF = {("convergence", "studies"): convergence.study_keys,
@@ -451,12 +561,12 @@ def _check(spec: dict, shock_grids, rarefaction_grids, riemann_grids) -> dict:
              "detail": "not judged: input violates the contract; not a verdict on physics: " + row["detail"]}
             for v in claims.judge(names, [row])]}
     raw = _rows(spec, names, shock_grids, rarefaction_grids, riemann_grids)
-    out = _on_the_domain(spec, raw)
+    out = _nonempty(spec, _on_the_domain(spec, raw))
     verdicts = claims.judge(names, out)
     if any(a["status"] != b["status"] for a, b in zip(raw, out)):
         # a claim that would be VERIFIED where every denominator is non-zero, and is not: the reason, and the
         # narrower statement as a finding
-        for v, n in zip(verdicts, claims.judge(names, _on_the_domain(spec, raw, narrow=True))):
+        for v, n in zip(verdicts, claims.judge(names, _nonempty(spec, _on_the_domain(spec, raw, narrow=True)))):
             if n["verdict"] == claims.VERIFIED != v["verdict"] != claims.MALFORMED:
                 by = claims.rests_on(v["claim"], n["decided_by"])
                 v["detail"] = not_decided(reached(spec), f"this claim (by {', '.join(by)}: see the "
