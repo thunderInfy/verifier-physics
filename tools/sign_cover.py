@@ -34,7 +34,10 @@ Here:
 - `harten_obligation`: the same for the per-cell verdicts of `limiters.tvd_harten`, whose split drops lower-dimensional
   cells: the split redone with nothing dropped (`harten_tree`), one theorem per half-cell, the whole-domain theorem
   through `whole`, and the local maximum principle claim from it (`emit-harten` / `ingest-harten`, records in
-  lean_harten_results.json; a section of the table, no level changed).
+  lean_harten_results.json; a section of the table, no level changed). A split too large to write out (superbee's
+  1444 half-cells) takes the dense route (`dense_obligation`): the check's own split, dropped cells excluded at points
+  off finitely many hyperplanes, the conclusion extended to every state by continuity; emit-harten / ingest-harten
+  also cover the pinned run's units (`harten_all`).
 - `depth_obligation`: the same for the per-cell verdicts of `systems.depth_positivity_exact`, whose cells keep
   sqrt(g h_j) as a relaxed variable: the per-cell facts are used at that square root itself, so the cells are about
   the real state; one theorem per cell, the whole-domain theorem through `whole`, and the positive-depth claim from it
@@ -637,11 +640,12 @@ def leaf_proof(M: dict, i: int) -> str:
 
 
 def _heq_lines(e, poly: P.Poly, hook, names: dict, hyps: list, positive: frozenset = frozenset({"lam"}),
-               square: str = "ring") -> list:
+               square: str = "ring", only: bool = False) -> list:
     """Tactic lines proving `heq : H = poly` on a cell: every square root equals its value on the cell (`hook`, the
     sign_cells hook of the cell's assignment), inner ones first, each >= 0 by linarith from the cell's atoms `hyps`.
     A square root whose value is itself (a cell variable printed as that root, e.g. sqrt(g h_j)) needs no rewrite.
-    `positive`: the variables `real` may divide by; `square`: the tactic for `argument = value ^ 2`."""
+    `positive`: the variables `real` may divide by; `square`: the tactic for `argument = value ^ 2`; `only`: linarith
+    from the atoms alone (`linarith only`, much faster in a large context)."""
     values, eqs, seen, lines = {}, [], set(), []
     bare = lambda s: s.replace("(", "").replace(")", "")
     for j, node in enumerate(_sqrt_nodes(e, [])):
@@ -654,7 +658,8 @@ def _heq_lines(e, poly: P.Poly, hook, names: dict, hyps: list, positive: frozens
         seen.add(lhs)
         lines.append(f"have r{j} : {lhs} = {values[id(node)]} := by")
         lines.append(f"  rw [show {_real_sub(base, names, values)} = {values[id(node)]} ^ (2 : ℕ) by {square}]")
-        lines.append(f"  exact Real.sqrt_sq (by first | linarith [{', '.join(hyps) or 'hlam'}] | norm_num)")
+        lines.append(f"  exact Real.sqrt_sq (by first | linarith{' only' if only else ''} [{', '.join(hyps) or 'hlam'}] "
+                     "| norm_num)")
         eqs.append(f"r{j}")
     roots: list = []
     H = real(e, names, set(positive), roots)
@@ -833,9 +838,10 @@ def harten_leaf_statement(M: dict, i: int) -> str:
     return f"∀ {' '.join(HORDER)} : ℝ, 0 < lam → {hyps}{_harten_disjunct(half, M['e'], names)}"
 
 
-def harten_leaf_proof(M: dict, i: int) -> str:
+def harten_leaf_proof(M: dict, i: int, only: bool = False) -> str:
     """Per goal the per-cell fact (`lean_cert.cell_statement` in nu, the planner's proof) taken at nu = a*lam, then
-    the rewrite of H on the cell and the two conditions in lam."""
+    the rewrite of H on the cell and the two conditions in lam. `only` (the dense route): each linarith outside the
+    per-cell facts uses only the hypotheses it needs (`linarith only`), with the earlier forms as fallbacks."""
     from physverify.schemes import limiters as Lm
     names = {x: x for x in HORDER}
     half = M["cells"][i]
@@ -846,10 +852,12 @@ def harten_leaf_proof(M: dict, i: int) -> str:
         lines.append(_indent(lean_planner.cell_proof(p, atoms, hint), 2))
         vs = sorted(P.variables(p).union(*(P.variables(x) for x in atoms)))
         args = [f"({lean_cert.rat(M['a'])} * lam)" if v == "nu" else v for v in vs]
-        args += [f"b{j}" for j in range(m)] + ["(by linarith [hc0])", "(by linarith [hc1])"]
+        o = " only" if only else ""
+        args += [f"b{j}" for j in range(m)] + [f"(by linarith{o} [hc0])", f"(by linarith{o} [hc1])"]
         lines.append(f"have g{g} := f{g} {' '.join(args)}")
-        lines.append(f"have d{g} : 0 ≤ {poly_lean(half['conds'][g], names)} := by first | linarith [g{g}] | nlinarith [g{g}]")
-    lines += _heq_lines(M["e"], half["poly"], Lm._hook(half["assign"]), names, [f"b{j}" for j in range(m)])
+        lines.append(f"have d{g} : 0 ≤ {poly_lean(half['conds'][g], names)} := by first | "
+                     + (f"linarith only [g{g}] | " if only else "") + f"linarith [g{g}] | nlinarith [g{g}]")
+    lines += _heq_lines(M["e"], half["poly"], Lm._hook(half["assign"]), names, [f"b{j}" for j in range(m)], only=only)
     lines.append("exact ⟨" + ", ".join([f"b{j}" for j in range(m)] + ["heq", "d0", "d1"]) + "⟩")
     return "\n".join(lines)
 
@@ -896,15 +904,313 @@ def lmp_proof(M: dict, tag: str, spec: dict) -> str:
     return "\n".join(lines)
 
 
-def harten_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) -> list:
+def harten_obligation(spec: dict, r: dict, tag: str, drop: int | None = None, dense: bool | None = None) -> list:
     """[(name, statement, proof)] for a tvd_harten VERIFIED on sign cells: one theorem per half-cell of the unpruned
     split, the whole-domain theorem `<tag>_tvd_harten_whole` citing them, then (not with `drop`) the local maximum
-    principle claim itself from it, last. `drop`: leave half `drop` out of the whole statement (the negative test)."""
+    principle claim itself from it, last. `drop`: leave half `drop` out of the whole statement (the negative test).
+    An unpruned split of more than HARTEN_FULL_MAX half-cells takes the dense route (`dense_obligation`); `dense`
+    forces one route (the live Lean test runs the dense one on a small unit)."""
+    if dense is None:
+        dense = 2 * len(harten_tree(checks.update(spec))[0]) > HARTEN_FULL_MAX
+    if dense:
+        return dense_obligation(spec, r, tag, drop)
     M = harten_parts(spec, r, drop)
     items = [(_harten_leaf_name(tag, i), harten_leaf_statement(M, i), harten_leaf_proof(M, i)) for i in M["listed"]]
     items.append((f"{tag}_tvd_harten_whole", whole_statement(M), whole_proof(M, tag)))
     if drop is None:
         items.append((_lmp_name(tag), lmp_statement(spec), lmp_proof(M, tag, spec)))
+    return items
+
+
+# ---------------------------------------------------------------- tvd_harten: the dense route (large splits)
+#
+# Superbee's unpruned split has 722 sign leaves, 672 of them below a dropped node: 1444 half-cells. One disjunct per
+# half with H written out (about 20k characters) makes a whole statement of about 30 MB, so the route above does not
+# scale to it (and Farkas in nu finds no certificate on 12 of its dropped halves, where the condition vanishes on the
+# half's span). The dense route keeps the split of `limiters._cells` itself: a dropped node, and a dropped half of a
+# kept cell, is a leaf with no theorem of its own, and every kept half is a leaf with the check's per-cell theorems,
+# as above. The tree is walked only at a point off the finitely many hyperplanes {x = 0}, x a node of the split or
+# the upwind difference (`<tag>_tvd_harten_generic`): there a dropped leaf cannot hold (the Farkas certificate that
+# dropped it puts it inside one of those hyperplanes; linarith finds it again), so a kept half holds and gives Harten's
+# conditions, that is, H between u_i and its upwind neighbour. That conclusion is a closed condition on the state and
+# H is continuous, so it holds at every state (`<tag>_tvd_harten_whole`): at v, the points v + t*d (d a fixed
+# rational direction on none of the hyperplanes) are off all of them for every small t > 0 (`SignCover.eventually_ne`),
+# and a closed set of t holding for those t holds at 0 (`SignCover.at_zero`). This is the cover argument the check
+# itself gives for the dropped cells (they are lower-dimensional, and the kept closed cells cover a dense set), here
+# checked by Lean. H is a definition `<tag>_H` in front of the theorems, so its text appears once.
+
+HARTEN_FULL_MAX = 256                     # half-cells of the unpruned split above which the dense route is taken
+DENSE = """\
+namespace SignCover
+
+/-- c + t * e ≠ 0 for every t > 0 close enough to 0, when e ≠ 0. -/
+theorem eventually_ne (c e : ℝ) (he : e ≠ 0) :
+    ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), c + t * e ≠ 0 := by
+  rcases eq_or_ne c 0 with hc | hc
+  · filter_upwards [self_mem_nhdsWithin] with t ht
+    rw [hc, zero_add]
+    exact mul_ne_zero (ne_of_gt ht) he
+  · have h : Filter.Tendsto (fun t : ℝ => c + t * e) (nhds 0) (nhds (c + 0 * e)) :=
+      ((continuous_const.add (continuous_id.mul continuous_const)).tendsto (0 : ℝ))
+    rw [zero_mul, add_zero] at h
+    exact nhdsWithin_le_nhds (h.eventually_ne hc)
+
+/-- A closed set of reals that holds every t > 0 close enough to 0 holds 0. -/
+theorem at_zero (S : Set ℝ) (hS : IsClosed S) (h : ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), t ∈ S) :
+    (0 : ℝ) ∈ S :=
+  hS.mem_of_tendsto (tendsto_nhdsWithin_of_tendsto_nhds Filter.tendsto_id) h
+
+end SignCover
+"""
+DIMPORTS = ("Mathlib.Topology.Order.OrderClosed", "Mathlib.Topology.Algebra.Ring.Real", "Mathlib.Tactic.LinearCombination")
+DMODULE = MODULE + "".join(f"\nimport {m}" for m in DIMPORTS)      # check_batch writes `import {module}`
+
+
+class Dense(list):
+    """The theorems of a dense-route file; `pre` (DENSE and the definition of H) and `module` (the imports) go in front
+    of them; `leaves`, `kept`: the leaves of its split and how many of them are kept halves."""
+    pre, module, leaves, kept = "", MODULE, 0, 0
+
+
+def harten_source(ob) -> str:
+    """`source`, or for the dense route the same with its imports and preamble (the text `check_batch` runs)."""
+    if not isinstance(ob, Dense):
+        return source(ob)
+    return (f"import {ob.module}\nopen {OPENS}\n\n{PREAMBLE}\n\n{ob.pre}\n"
+            + "".join(lean_backend._theorem(*it) + "\n" for it in ob))
+
+
+def _dense_tree(e, delta) -> tuple[list, tuple, list]:
+    """(leaves, tree, nodes): the split of `limiters._cells` (a child the check drops is a leaf) with each kept cell
+    split once more on delta (each half a leaf); a dropped leaf has "zero": an atom that vanishes on it (the atom of
+    `limiters.lower_dimensional`'s certificate). nodes: the split's polynomials, delta first."""
+    from physverify.schemes import limiters as Lm
+    e = Lm.intern(e)
+    leaves, nodes, cells = [], [delta], []
+
+    def zero(atoms):
+        cert = Lm.lower_dimensional(atoms)
+        return None if cert is None else next(j for j, x in enumerate(atoms) if P.show(x) == cert["atom"])
+
+    def leaf(d: dict):
+        leaves.append(d)
+        return ("leaf", len(leaves) - 1)
+
+    def build(assign: dict):
+        try:
+            p = Lm.normal(e, assign)
+        except checks._Split as s:
+            nodes.append(s.p)
+            kids = []
+            for sgn in (1, -1):
+                a2 = {**assign, checks._key(s.p): (s.p, sgn)}
+                j = zero(Lm._atoms(a2))
+                kids.append(build(a2) if j is None else leaf({"atoms": Lm._atoms(a2), "kept": False, "zero": j}))
+            return ("node", s.p, *kids)
+        cells.append(Lm._atoms(assign))
+        kids = []
+        for sgn in (1, -1):
+            atoms = Lm._atoms(assign) + [P.scale(delta, sgn)]
+            j = zero(atoms)
+            kids.append(leaf({"poly": p, "atoms": atoms, "assign": assign, "s": sgn, "kept": j is None, "zero": j}))
+        return ("node", delta, *kids)
+
+    tree = build({})
+    if sorted(tuple(map(checks._key, c)) for c in cells) != sorted(
+            tuple(map(checks._key, c["atoms"])) for c in Lm.cells(e)["cells"]):
+        raise ValueError("the dense split does not keep limiters.cells' cells")
+    return leaves, tree, nodes
+
+
+def dense_parts(spec: dict, r: dict, drop: int | None = None) -> dict:
+    """The `M` of the dense route: leaves (kept halves with their Harten goals as in `harten_parts`), the tree, the
+    hyperplanes ("planes", each node up to sign once; every dropped leaf's "plane" is the one its zero atom is on) and
+    a direction "dir" on none of them."""
+    import random
+    from physverify.schemes import limiters as Lm
+    lo, hi = Lm._tvd_range(spec)
+    a = Lm._advection(spec)
+    e = checks.update(spec)
+    if r["check"] != "tvd_harten" or r["status"] != checks.VERIFIED or "cells" not in r["witness"]:
+        raise Unsupported("no sign-cell certificate of tvd_harten")
+    delta = P.add(P.var("u0"), P.var("um1"), -1) if a > 0 else P.add(P.var("up1"), P.var("u0"), -1)
+    leaves, tree, nodes = _dense_tree(e, delta)
+    planes, where = [], {}
+    for x in nodes:
+        if checks._key(x) not in where:
+            for y in (x, P.scale(x, -1)):
+                where[checks._key(y)] = len(planes)
+            planes.append(x)
+    nu_atoms = [P.add(Lm.NU, P.const(lo), -1), P.add(P.const(hi), Lm.NU, -1)]
+    for c in leaves:
+        if not c["kept"]:
+            c["plane"] = where[checks._key(c["atoms"][c["zero"]])]
+            continue
+        s = c["s"]
+        N, Nl = Lm._in_nu(P.add(c["poly"], P.var("u0"), -1), a), P.add(c["poly"], P.var("u0"), -1)
+        if a > 0:
+            goals, conds = [P.scale(N, -s), P.scale(P.add(N, delta), s)], [P.scale(Nl, -s), P.scale(P.add(Nl, delta), s)]
+        else:
+            goals, conds = [P.scale(N, s), P.scale(P.add(delta, N, -1), s)], [P.scale(Nl, s), P.scale(P.add(delta, Nl, -1), s)]
+        c["conds"] = conds
+        c["goals"] = [(g, c["atoms"] + nu_atoms, {"nu_interval": (lo, hi), "cell_atoms": c["atoms"]}) for g in goals]
+    kept_goals = [g for c in leaves if c["kept"] for g in c["goals"]]
+    if sorted((P.show(p), tuple(map(P.show, at))) for p, at, _ in kept_goals) != sorted(
+            (P.show(p), tuple(map(P.show, at))) for p, at, _ in lean_cert._tvd_goals(spec, r)):
+        raise ValueError("the kept halves' goals are not lean_cert._tvd_goals'")
+    rng = random.Random(0)
+    for _ in range(1000):
+        d = {x: Fraction(rng.choice([k for k in range(-9, 10) if k])) for x in checks.STENCIL5}
+        if all(P.evaluate(x, d) for x in planes):
+            break
+    else:
+        raise Unsupported("no direction off every hyperplane of the split found")
+    cfl = [P.add(P.scale(P.var("lam"), a), P.const(lo), -1), P.add(P.const(hi), P.scale(P.var("lam"), a), -1)]
+    kept = [i for i, c in enumerate(leaves) if c["kept"]]
+    if drop is not None and drop not in kept:
+        raise ValueError(f"leaf {drop} is not a kept half")
+    return {"e": e, "cells": leaves, "tree": tree, "cfl": cfl, "a": a, "lo": lo, "hi": hi, "planes": planes, "dir": d,
+            "listed": [i for i in kept if i != drop]}
+
+
+def _dense_h(tag: str, names: dict) -> str:
+    return f"{tag}_H " + " ".join(names[x] for x in HORDER)
+
+
+def _dense_q(M: dict, tag: str, names: dict) -> str:
+    """H between u_i and its upwind neighbour (Harten's two conditions with the upwind split)."""
+    H, u, up = _dense_h(tag, names), names["u0"], names["um1" if M["a"] > 0 else "up1"]
+    return f"({up} ≤ {H} ∧ {H} ≤ {u}) ∨ ({u} ≤ {H} ∧ {H} ≤ {up})"
+
+
+def _dense_hyps(M: dict, names: dict) -> list:
+    return [f"0 ≤ {poly_lean(x, names)}" for x in M["cfl"]] + [f"{poly_lean(x, names)} ≠ 0" for x in M["planes"]]
+
+
+def dense_leaf_statement(M: dict, i: int, tag: str) -> str:
+    """`harten_leaf_statement` with H as `<tag>_H` (its proof, `harten_leaf_proof`, is unchanged)."""
+    names = {x: x for x in HORDER}
+    half = M["cells"][i]
+    hyps = "".join(f"0 ≤ {poly_lean(x, names)} → " for x in [*M["cfl"], *half["atoms"]])
+    parts = ([f"0 ≤ {poly_lean(x, names)}" for x in half["atoms"]] + [f"{_dense_h(tag, names)} = {poly_lean(half['poly'], names)}"]
+             + [f"0 ≤ {poly_lean(c, names)}" for c in half["conds"]])
+    return f"∀ {' '.join(HORDER)} : ℝ, 0 < lam → {hyps}({' ∧ '.join(parts)})"
+
+
+def _dense_use(M: dict, i: int, path: list, tag: str) -> str:
+    """A leaf's goal of `whole`: a dropped leaf contradicts the point's being off its hyperplane; a kept half gives H
+    between u_i and the upwind value from its theorem; a kept half left out (`drop`) is tried by linarith, which fails."""
+    nh = len(M["cfl"]) + len(M["planes"])
+    ctx = "⟨hlam, " + ", ".join(f"hc{j}" for j in range(nh)) + "⟩"
+    for j in range(len(path)):
+        ctx = f"⟨{ctx}, ha{j}⟩"
+    lines = [f"rintro ⟨{', '.join(HORDER)}⟩ {ctx}", "try dsimp only at *"]
+    leaf = M["cells"][i]
+    if not leaf["kept"]:
+        only = ", ".join(f"ha{j}" for j in range(len(path)))
+        return "\n".join(lines + [f"exact (hc{len(M['cfl']) + leaf['plane']} "
+                                  f"(le_antisymm (by linarith only [{only}]) (by linarith only [{only}]))).elim"])
+    if i not in M["listed"]:
+        return "\n".join(lines + ["exfalso", "linarith"])
+    pat = ", ".join(["-"] * len(leaf["atoms"]) + ["heq", "d0", "d1"])
+    args = " ".join([*HORDER, "hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]
+                    + [f"(by linarith only [ha{j}])" for j in range(len(path))])
+    side = "left" if (leaf["s"] > 0) == (M["a"] > 0) else "right"
+    return "\n".join(lines + [f"obtain ⟨{pat}⟩ := {_harten_leaf_name(tag, i)} {args}", side,
+                              "constructor <;> linarith only [heq, d0, d1]"])
+
+
+def _dense_under(M: dict, tree, tag: str, path=()) -> str:
+    if tree[0] == "leaf":
+        return _dense_use(M, tree[1], list(path), tag)
+    _, x, pos, neg = tree
+    return ("refine ⟨?_, ?_⟩\n· " + _indent(_dense_under(M, pos, tag, (*path, x)), 2)[2:]
+            + "\n· " + _indent(_dense_under(M, neg, tag, (*path, P.scale(x, -1))), 2)[2:])
+
+
+def dense_generic_statement(M: dict, tag: str) -> str:
+    names = {x: x for x in HORDER}
+    hyps = "".join(f"{h} → " for h in _dense_hyps(M, names))
+    return f"∀ {' '.join(HORDER)} : ℝ, 0 < lam → {hyps}{_dense_q(M, tag, names)}"
+
+
+def dense_generic_proof(M: dict, tag: str) -> str:
+    pnames = {x: HPROJ[x] for x in HORDER}
+    hyps = _dense_hyps(M, pnames)
+    hs = " ".join(f"hc{j}" for j in range(len(hyps)))
+    ctx = " ∧ ".join(["0 < p.1"] + hyps)
+    pack = "⟨" + ", ".join(["hlam"] + [f"hc{j}" for j in range(len(hyps))]) + "⟩"
+    return (f"intro {' '.join(HORDER)} hlam {hs}\n"
+            f"refine SignCover.whole (V := {HPOINT}) {_tree_term(M['tree'], pnames, HPOINT)}\n"
+            f"  (fun p : {HPOINT} => {_dense_q(M, tag, pnames)})\n"
+            f"  (fun p : {HPOINT} => {ctx}) ?_ ({', '.join(HORDER)}) {pack}\n"
+            + _dense_under(M, M["tree"], tag))
+
+
+def dense_whole_statement(M: dict, tag: str) -> str:
+    names = {x: x for x in HORDER}
+    hyps = "".join(f"0 ≤ {poly_lean(x, names)} → " for x in M["cfl"])
+    return f"∀ {' '.join(HORDER)} : ℝ, 0 < lam → {hyps}{_dense_q(M, tag, names)}"
+
+
+def dense_whole_proof(M: dict, tag: str) -> str:
+    """From the generic theorem along v + t*d, t > 0 small (off every hyperplane), and closedness at t = 0."""
+    names = {x: x for x in HORDER}
+    d = M["dir"]
+    tn = {x: x if x == "lam" else f"({x} + t * {lean_cert.rat(d[x])})" for x in HORDER}
+    nc = len(M["cfl"])
+    evs = ", ".join(f"SignCover.eventually_ne ({poly_lean(x, names)}) {lean_cert.rat(P.evaluate(x, d))} (by norm_num)"
+                    for x in M["planes"])
+    hs = " ".join(f"h{k}" for k in range(len(M["planes"])))
+    gens = " ".join(f"(fun h => h{k} (by linear_combination h))" for k in range(len(M["planes"])))
+    cs = " ".join(f"hc{j}" for j in range(nc))
+    return "\n".join([
+        f"intro {' '.join(HORDER)} hlam {cs}",
+        f"have hH : Continuous (fun t : ℝ => {_dense_h(tag, tn)}) := by",
+        f"  unfold {tag}_H",
+        "  fun_prop",
+        f"have hS : IsClosed {{t : ℝ | {_dense_q(M, tag, tn)}}} :=",
+        "  ((isClosed_le (by fun_prop) hH).inter (isClosed_le hH (by fun_prop))).union",
+        "    ((isClosed_le (by fun_prop) hH).inter (isClosed_le hH (by fun_prop)))",
+        "have h0 := SignCover.at_zero _ hS (by",
+        f"  filter_upwards [{evs}] with t {hs}",
+        f"  exact {tag}_tvd_harten_generic {' '.join(tn[x] for x in HORDER)} hlam {cs} {gens})",
+        "simp only [Set.mem_setOf_eq, zero_mul, add_zero] at h0",
+        "exact h0"])
+
+
+def dense_lmp_proof(M: dict, tag: str, spec: dict) -> str:
+    """`lmp_proof` from `<tag>_tvd_harten_whole` of the dense route (H between u_i and its upwind neighbour)."""
+    up = "1" if M["a"] > 0 else "3"
+    nonneg = _lmp_range_gives_lam_nonneg(spec)
+    return "\n".join([
+        "intro lam " + ("" if nonneg else "hnn ") + "hlo hhi w m M hw",
+        "obtain ⟨hu0, hU0⟩ := hw 2",
+        "rcases eq_or_lt_of_le (show (0 : ℝ) ≤ lam by linarith) with hz | hlam",
+        "· subst hz", "  beta_reduce", "  simp only [zero_mul, sub_zero]", "  constructor <;> linarith",
+        f"· have h := {tag}_tvd_harten_whole lam (w 0) (w 1) (w 2) (w 3) (w 4) hlam (by linarith) (by linarith)",
+        f"  obtain ⟨hu1, hU1⟩ := hw {up}",
+        f"  unfold {tag}_H at h",
+        "  beta_reduce",
+        "  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> constructor <;> linarith"])
+
+
+def dense_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) -> Dense:
+    """The dense route's file: one theorem per kept half (as `harten_obligation`'s, H as `<tag>_H`), the generic-point
+    theorem, then (not with `drop`) the whole-domain theorem and the local maximum principle claim, last. `drop`:
+    leave kept half `drop` out (the negative test: the generic-point theorem must be rejected)."""
+    M = dense_parts(spec, r, drop)
+    names = {x: x for x in HORDER}
+    items = Dense((_harten_leaf_name(tag, i), dense_leaf_statement(M, i, tag), harten_leaf_proof(M, i, only=True))
+                  for i in M["listed"])
+    items.append((f"{tag}_tvd_harten_generic", dense_generic_statement(M, tag), dense_generic_proof(M, tag)))
+    if drop is None:
+        items.append((f"{tag}_tvd_harten_whole", dense_whole_statement(M, tag), dense_whole_proof(M, tag)))
+        items.append((_lmp_name(tag), lmp_statement(spec), dense_lmp_proof(M, tag, spec)))
+    items.pre = (f"{DENSE}\nnoncomputable def {tag}_H ({' '.join(HORDER)} : ℝ) : ℝ :=\n"
+                 f"  {real(M['e'], names, {'lam'}, [])}\n")
+    items.module = DMODULE
+    items.leaves, items.kept = len(M["cells"]), sum(c["kept"] for c in M["cells"])
     return items
 
 
@@ -1465,12 +1771,15 @@ def emit(dest: Path) -> None:
 
 def judge(items: list, rec: dict, gluing: bool = False) -> bool:
     """Acceptance by `lean_backend.check_batch` itself, its `_run` answered from the record: every theorem of
-    the file accepted. gluing: the file of `gluing_source` (its imports and preamble)."""
+    the file accepted. gluing: the file of `gluing_source` (its imports and preamble); a `Dense` file: its own."""
     saved = lean_backend._run
     lean_backend._run = lambda src, timeout: (rec["exit"] == 0, rec["log"])
     try:
-        out = lean_backend.check_batch(items, preamble=GPREAMBLE if gluing else PREAMBLE,
-                                       module=GMODULE if gluing else MODULE, opens=OPENS)
+        if isinstance(items, Dense):
+            pre, mod = PREAMBLE + "\n\n" + items.pre, items.module
+        else:
+            pre, mod = (GPREAMBLE, GMODULE) if gluing else (PREAMBLE, MODULE)
+        out = lean_backend.check_batch(items, preamble=pre, module=mod, opens=OPENS)
         return all(out[n].ok for n, _, _ in items)
     finally:
         lean_backend._run = saved
@@ -1508,9 +1817,11 @@ def ingest(results: Path) -> None:
 
 HARTEN_RESULTS = OUT / "lean_harten_results.json"
 _HALVES: dict = {}                       # unit id -> (half-cells of the unpruned split, of them kept by the check)
-# the negative case: the whole-domain theorem with a kept half-cell left out of the statement, which Lean must reject
-# (a point inside that half, e.g. u0 > um1, is on no other listed half)
-NEGATIVE_HARTEN = (('benchmark/outside ["lax-friedrichs-global-advection.json", {}]', 0),)
+# the negative cases: the whole-domain theorem with a kept half-cell left out of the statement, which Lean must reject
+# (a point inside that half, e.g. u0 > um1, is on no other listed half); for superbee (the dense route) its kept leaf 1
+# left out of the generic-point theorem (a point inside it, off every hyperplane, is on no other leaf)
+NEGATIVE_HARTEN = (('benchmark/outside ["lax-friedrichs-global-advection.json", {}]', 0),
+                   ("schemes/limiters/advection-superbee.json", 1))
 
 
 def harten_units(store: dict) -> list[str]:
@@ -1530,13 +1841,18 @@ def harten_obligations(store: dict, negative: bool = False) -> dict:
     # tags in MAIN_STORE's order, then the store's other units: a unit's text is the same for every store
     ref = harten_units(main_store()[1])
     order = ref + [u for u in ids if u not in ref]
+    # a unit outside MAIN_STORE takes the tag of the first such unit with the same update, range and flux (superbee
+    # is in the pinned run twice, once through benchmark/scheme-claims), so both have one text and one Lean run
+    same = {u: (lmp_statement(s), Lm._advection(s)) for u in order[len(ref):] for s in [schemes.exact_numbers(specs[u])]}
     out = {}
     for uid in ids:
         spec = schemes.exact_numbers(specs[uid])
         r = Lm.tvd_harten(spec)
+        twin = uid if uid in ref else next(u for u in order[len(ref):] if same[u] == same[uid])
         try:
-            out[uid] = harten_obligation(spec, r, f"t{order.index(uid)}")
-            halves = sum(1 for name, _, _ in out[uid] if "_leaf" in name)
+            out[uid] = harten_obligation(spec, r, f"t{order.index(twin)}")
+            ob = out[uid]
+            halves = ob.leaves if isinstance(ob, Dense) else sum(1 for name, _, _ in ob if "_leaf" in name)
             _HALVES[uid] = (halves, len(lean_cert._tvd_goals(spec, r)) // 2)
         except (Unsupported, P.Undecided, ValueError, KeyError) as ex:
             out[uid] = f"not stated: {ex}"
@@ -1547,16 +1863,25 @@ def harten_obligations(store: dict, negative: bool = False) -> dict:
     return out
 
 
+def harten_all(negative: bool = False) -> dict:
+    """`harten_obligations` of MAIN_STORE, then of PAPER_STORE's other units (superbee's tvd_harten verdicts are
+    per-cell only in the pinned run): every text emit-harten writes and ingest-harten records."""
+    out = harten_obligations(main_store()[1], negative=negative)
+    for uid, ob in harten_obligations(main_store(_paper_numbers().PAPER_STORE)[1]).items():
+        out.setdefault(uid, ob)
+    return out
+
+
 def emit_harten(dest: Path) -> None:
-    """One .lean file per unit (`source`, the same preamble as the monotonicity files) and jobs.json."""
-    _, store = main_store()
+    """One .lean file per unit (`harten_source`: the preamble of the monotonicity files, and for the dense route
+    its own after it) and jobs.json."""
     dest.mkdir(parents=True, exist_ok=True)
     jobs = {}
-    for uid, ob in harten_obligations(store, negative=True).items():
+    for uid, ob in harten_all(negative=True).items():
         if isinstance(ob, str):
             print(f"{uid}: {ob}")
             continue
-        src = source(ob)
+        src = harten_source(ob)
         h = sha(src)
         (dest / f"{h}.lean").write_text(src)
         jobs[h] = {"unit": uid, "name": ob[-1][0]}
@@ -1565,9 +1890,8 @@ def emit_harten(dest: Path) -> None:
 
 
 def ingest_harten(results: Path) -> None:
-    """As `ingest_gluing`, into HARTEN_RESULTS (files of `source`, judged with the plain preamble)."""
-    _, store = main_store()
-    _ingest_into(results, harten_obligations(store, negative=True), source, HARTEN_RESULTS, gluing=False)
+    """As `ingest_gluing`, into HARTEN_RESULTS (files of `harten_source`, judged with their preamble)."""
+    _ingest_into(results, harten_all(negative=True), harten_source, HARTEN_RESULTS, gluing=False)
 
 
 def harten_status(store: dict, results: dict) -> dict:
@@ -1579,7 +1903,7 @@ def harten_status(store: dict, results: dict) -> dict:
             out[uid] = {"status": "not stated", "seconds": None, "name": None, "theorems": None, "halves": None,
                         "kept": None, "statements": [], "note": ob}
             continue
-        t = results["theorems"].get(sha(source(ob)))
+        t = results["theorems"].get(sha(harten_source(ob)))
         out[uid] = {"status": "not run" if t is None else t["status"], "seconds": None if t is None else t["seconds"],
                     "name": ob[-1][0], "theorems": len(ob), "halves": _HALVES[uid][0], "kept": _HALVES[uid][1],
                     "statements": [(n, s) for n, s, _ in ob if "_leaf" not in n]}
@@ -1610,7 +1934,19 @@ def _harten_section(store: dict) -> tuple[list, dict]:
            "the earlier statements, which assumed lam > 0 and so left lam = 0 out, is in `benchmark/sign_cover/referee/`. "
            "Harten's lemma (TV non-increasing) is not part of these theorems. The levels and counts above are not "
            "changed by this section: the pinned run's counts are printed by a paper that is frozen.", "",
-           "| unit | half-cells (kept by the check + dropped) | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
+           f"A split of more than {HARTEN_FULL_MAX} half-cells (superbee: 722 sign leaves, 1444 half-cells, of which "
+           "the check keeps 50; written out as above the whole statement alone would be about 30 MB) takes the dense "
+           "route (`dense_obligation`): its leaves are the check's own split, a dropped node or half a leaf with no "
+           "theorem, a kept half a leaf with the check's per-cell theorems as above, and H is a definition `<tag>_H`. "
+           "`<tag>_tvd_harten_generic`: at every state off the hyperplanes {x = 0} of the split's atoms (x a node or the "
+           "upwind difference) H lies between u_i and its upwind neighbour; a dropped leaf cannot hold there, since the "
+           "Farkas certificate that dropped it puts it in one of those hyperplanes (linarith finds it again). "
+           "`<tag>_tvd_harten_whole`: the same at every state, lam > 0 and lo <= a*lam <= hi: H is continuous and the "
+           "conclusion closed, and v + t*d (d a fixed rational direction on no hyperplane) is off all of them for every "
+           "small t > 0 (`SignCover.eventually_ne`, `SignCover.at_zero`). This is the check's own cover argument for "
+           "the dropped cells (lower-dimensional, so the kept closed cells cover a dense set), here checked by Lean. "
+           "The claim is then proven from it as above.", "",
+           "| unit | leaves of the split (kept halves + dropped) | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
     for uid, w in sorted(st.items()):
         halves = "" if w["halves"] is None else f"{w['halves']} ({w['kept']} + {w['halves'] - w['kept']})"
         out.append(f"| {uid} | {halves} | {w['theorems'] or ''} | {w.get('note') or w['status']} | "

@@ -237,7 +237,7 @@ def test_gluing_results_are_for_the_current_text(gluing):
 
 @pytest.fixture(scope="module")
 def harten():
-    return S.harten_obligations(_store(), negative=True)
+    return S.harten_all(negative=True)
 
 
 def _harten_spec(uid):
@@ -290,11 +290,14 @@ def test_the_claim_is_the_statement_the_refutation_side_negates():
 
 
 def test_the_harten_statement_without_a_kept_half_is_false():
-    """At a point strictly inside the left-out half (and the CFL region) no listed half's atoms hold."""
+    """At a point strictly inside the left-out half (and the CFL region) no listed half's atoms hold; for the dense
+    route the point is also off every hyperplane (the generic-point theorem's hypotheses hold there) and no leaf
+    other than the left-out one holds."""
     from physverify.schemes import limiters as Lm
     for uid, k in S.NEGATIVE_HARTEN:
         spec, _ = _harten_spec(uid)
-        M = S.harten_parts(spec, Lm.tvd_harten(spec), drop=k)
+        dense = uid.endswith("advection-superbee.json")
+        M = (S.dense_parts if dense else S.harten_parts)(spec, Lm.tvd_harten(spec), drop=k)
         assert M["cells"][k]["kept"]
         rng = random.Random(0)
         for _ in range(2000):
@@ -304,6 +307,9 @@ def test_the_harten_statement_without_a_kept_half_is_false():
         else:
             pytest.fail("no interior point found")
         assert [i for i in M["listed"] if all(P.evaluate(a, pt) >= 0 for a in M["cells"][i]["atoms"])] == []
+        if dense:
+            assert all(P.evaluate(x, pt) != 0 for x in M["planes"])
+            assert [i for i, c in enumerate(M["cells"]) if all(P.evaluate(a, pt) >= 0 for a in c["atoms"])] == [k]
 
 
 def test_harten_results_are_for_the_current_text(harten):
@@ -312,7 +318,7 @@ def test_harten_results_are_for_the_current_text(harten):
     rec = json.loads(S.HARTEN_RESULTS.read_text())
     shas = {}
     for key, ob in harten.items():
-        h = S.sha(S.source(ob))
+        h = S.sha(S.harten_source(ob))
         assert h in rec["theorems"], f"{key}: no Lean run on record for the current text (run emit-harten/ingest-harten)"
         t = rec["theorems"][h]
         assert S.judge(ob, t) == (t["status"] == "accepted") and t["theorems"] == len(ob)
@@ -329,9 +335,53 @@ def test_harten_results_are_for_the_current_text(harten):
 
 def test_harten_files_have_no_escape_hatch(harten):
     for uid, ob in harten.items():
-        src = S.source(ob)
+        src = S.harten_source(ob)
         for bad in (r"\bsorry\b", r"\badmit\b", r"native_decide", r"^\s*(private\s+)?axiom\s", r"\bsorryAx\b"):
             assert not re.search(bad, src, re.M), (uid, bad)
+
+
+SUPERBEE = "schemes/limiters/advection-superbee.json"
+SUPERBEE_BENCH = 'benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}]'
+
+
+def test_superbee_takes_the_dense_route_with_one_text_for_both_copies(harten):
+    """Superbee's tvd_harten verdict is per-cell in the pinned run only, twice (its spec, and the scheme-claims copy);
+    its unpruned split has 1444 half-cells (> HARTEN_FULL_MAX), so it takes the dense route: 50 kept halves (the
+    check's), 136 leaves, then the generic-point theorem, the whole-domain theorem and the claim. Both copies get the
+    same tag and text (one Lean run); minmod and lax-friedrichs-global keep the route and texts they had."""
+    pin = S.main_store(S._paper_numbers().PAPER_STORE)[1]
+    assert S.harten_units(pin) == sorted(S.harten_units(_store()) + [SUPERBEE, SUPERBEE_BENCH])
+    assert SUPERBEE not in S.harten_units(_store())
+    ob = harten[SUPERBEE]
+    assert isinstance(ob, S.Dense) and S.harten_source(ob) == S.harten_source(harten[SUPERBEE_BENCH])
+    assert (ob.leaves, ob.kept) == (136, 50) and S._HALVES[SUPERBEE] == (136, 50)
+    assert [n for n, _, _ in ob[-3:]] == ["t2_tvd_harten_generic", "t2_tvd_harten_whole", "t2_local_max_principle"]
+    assert sum("_leaf" in n for n, _, _ in ob) == 50
+    spec, _ = _harten_spec(SUPERBEE)
+    assert ob[-1][1] == S.lmp_statement(spec)                     # the claim, the same statement as the other units
+    assert "noncomputable def t2_H " in ob.pre and S.DENSE in ob.pre
+    for uid in S.harten_units(_store()):
+        assert not isinstance(harten[uid], S.Dense)
+
+
+def test_the_dense_split_is_the_checks_split_and_its_dropped_leaves_are_on_a_hyperplane():
+    """The dense tree's kept cells are limiters.cells' (checked when built); every dropped leaf lies in the hyperplane
+    of its plane (an exact Farkas identity: -a = sum mu_i a_i with mu_i >= 0 over its atoms), the direction is on no
+    hyperplane, and the leaves of the tree are the leaves listed, each once."""
+    from physverify.schemes import limiters as Lm
+    spec, e = _harten_spec(SUPERBEE)
+    M = S.dense_parts(spec, Lm.tvd_harten(spec))
+    assert sorted(i for i, _ in S.leaves(M["tree"])) == list(range(len(M["cells"])))
+    assert len(M["planes"]) == 9 and all(P.evaluate(x, M["dir"]) != 0 for x in M["planes"])
+    keys = [S.checks._key(x) for x in M["planes"]]
+    for c in M["cells"]:
+        if c["kept"]:
+            continue
+        z = c["atoms"][c["zero"]]
+        assert S.checks._key(z) in keys or S.checks._key(P.scale(z, -1)) in keys
+        assert Lm.lower_dimensional(c["atoms"])["atom"] == P.show(z)
+        assert not Lm.lsubst(z, Lm.span(c["atoms"], []))          # z = 0 on the leaf's span
+    assert sum(not c["kept"] for c in M["cells"]) == 86
 
 
 @pytest.fixture(scope="module")

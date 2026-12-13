@@ -1299,6 +1299,27 @@ def test_whole_domain_tvd_harten_accepted_and_a_dropped_half_rejected():
 
 
 @needs_lean
+def test_whole_domain_tvd_harten_dense_route_accepted_and_a_dropped_half_rejected():
+    """The dense route (superbee's; its file takes hours, so it rests on its record in lean_harten_results.json), forced
+    on lax-friedrichs-global: the generic-point theorem, the whole-domain theorem by continuity and the claim are
+    accepted; with kept half 0 left out the generic-point theorem is rejected."""
+    from physverify import schemes
+    from physverify.schemes import limiters
+    S = _sign_cover()
+    uid = 'benchmark/outside ["lax-friedrichs-global-advection.json", {}]'
+    spec = schemes.exact_numbers(S.unit_specs({uid})[uid])
+    good = S.harten_obligation(spec, limiters.tvd_harten(spec), "dl", dense=True)
+    bad = S.harten_obligation(spec, limiters.tvd_harten(spec), "dd", drop=0, dense=True)
+    assert [n for n, _, _ in good] == ["dl_tvd_harten_leaf0", "dl_tvd_harten_leaf1", "dl_tvd_harten_generic",
+                                       "dl_tvd_harten_whole", "dl_local_max_principle"]
+    assert good[-1][1] == S.lmp_statement(spec)
+    pre = S.PREAMBLE + "\n\n" + good.pre + "\n" + bad.pre.replace(S.DENSE, "")
+    out = lean_backend.check_batch(list(good) + list(bad), preamble=pre, module=S.DMODULE, opens=S.OPENS, timeout=1200)
+    assert all(out[n].ok for n, _, _ in good), [out[n].log[-3000:] for n, _, _ in good if not out[n].ok]
+    assert out["dd_tvd_harten_leaf1"].ok and not out["dd_tvd_harten_generic"].ok
+
+
+@needs_lean
 def test_whole_domain_depth_positivity_accepted_and_a_wider_cfl_rejected():
     """depth_positivity_exact's cells: the whole-domain theorem and the positive-depth claim of shallow-water
     lax-friedrichs (one cell; the per-cell facts used at z_j = lam*sqrt(g h_j)) are accepted, and the same claim with
