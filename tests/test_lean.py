@@ -1266,3 +1266,26 @@ def test_whole_domain_monotonicity_accepted_and_a_dropped_cell_rejected():
     out = lean_backend.check_batch(good + bad, preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS, timeout=1200)
     assert all(out[n].ok for n, _, _ in good), [out[n].log[-3000:] for n, _, _ in good if not out[n].ok]
     assert out["dropped_monotonicity_leaf0"].ok and not out["dropped_monotonicity_whole"].ok
+
+
+@needs_lean
+def test_whole_domain_tvd_harten_accepted_and_a_dropped_half_rejected():
+    """tvd_harten's cells: the whole-domain theorem and the local maximum principle claim of lax-friedrichs-global (two
+    half-cells) are accepted, and rejected with half 0 left out of the statement; on minmod, the theorem of a half-cell
+    the check dropped (leaf 0, lower-dimensional) and of a kept one (leaf 1) are accepted (the whole file takes ~47 min
+    on 4 CPUs: its record is benchmark/sign_cover/lean_harten_results.json)."""
+    from physverify import schemes
+    from physverify.schemes import limiters
+    S = _sign_cover()
+    uid = 'benchmark/outside ["lax-friedrichs-global-advection.json", {}]'
+    spec = schemes.exact_numbers(S.unit_specs({uid})[uid])
+    good = S.harten_obligation(spec, limiters.tvd_harten(spec), "live")
+    bad = S.harten_obligation(spec, limiters.tvd_harten(spec), "dropped", drop=0)
+    spec = schemes.exact_numbers(schemes.load(ROOT / "schemes" / "limiters" / "advection-minmod.json"))
+    M = S.harten_parts(spec, limiters.tvd_harten(spec))
+    assert not M["cells"][0]["kept"] and M["cells"][1]["kept"]
+    leaves = [(f"mm_leaf{i}", S.harten_leaf_statement(M, i), S.harten_leaf_proof(M, i)) for i in (0, 1)]
+    out = lean_backend.check_batch(good + bad + leaves, preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS,
+                                   timeout=1800)
+    assert all(out[n].ok for n, _, _ in good + leaves), [out[n].log[-3000:] for n, _, _ in good + leaves if not out[n].ok]
+    assert out["dropped_tvd_harten_leaf1"].ok and not out["dropped_tvd_harten_whole"].ok
