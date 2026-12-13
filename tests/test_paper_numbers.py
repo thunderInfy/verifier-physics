@@ -5301,7 +5301,7 @@ def test_j0_counts_cases_and_round_two_is_stored():
     assert (o["over refusals"], o["over refusals rows"], o["over no exact"], o["over retro"], o["over r2s"],
             o["untested"], o["untested rows"]) == ("5", "5", "5", "0", "0", "969", "1951")
     # the kept-but-not-EC cases: none is a false yes (BigFloat and exact residuals at the covered points)
-    assert "None of them is a false yes" in para and "Both of them, the blind toys B27 and B37" in para
+    assert "None of them is a false yes" in para and "Both kept cases, the blind toys B27 and B37" in para
     # "Both": the paper hard-codes the count, ec_j0 asserts it; the NaN-at-equal-states cases left the list under
     # amendment 20261213T102727Z, and so did their sentence and macros
     assert (o["kept not ec"], o["kept not ec rows"], o["kept not ec bigfloat not ec"]) == ("2", "4", "0")
