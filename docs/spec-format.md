@@ -372,7 +372,7 @@ conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu
 | `claims.smooth_truncation.order` | integer p | the pointwise truncation order claimed. The value of `claims.smooth_truncation` is an object |
 | `claims.smooth_truncation.nu`, `claims.smooth_truncation.data`, `claims.smooth_truncation.placements` | lists | optional search data of the refutation: values of nu (default `["1/2", "1/3", "3/4"]`), profiles U(x) as expressions in `x` (default `["1 - x^2/2", "x^2/2 - 1", "x", "x^3"]`), grid offsets theta with x_i = theta*dx (default `["0", "1/2", "1/3"]`) |
 | `claims.entropy_stability` | object | may be `{}`; absent and needed by a named claim, it is taken as `{}` |
-| `claims.entropy_stability.eta`, `claims.entropy_stability.q` | expressions in `u` | the entropy pair; give both or neither. Default u^2/2, u^3/3 when the flux is u^2/2; otherwise `UNKNOWN` without a pair |
+| `claims.entropy_stability.eta`, `claims.entropy_stability.q` | expressions in `u` | the entropy pair; give both or neither (half a pair is `MALFORMED`, section 4). Default u^2/2, u^3/3 when the flux is u^2/2; otherwise `UNKNOWN` without a pair |
 | `claims.entropy_stability.cfl` | number c | restricts the inequality to states with lam*abs(uL), lam*abs(uR) <= c. Default: all states |
 | `claims.shock_speed.cases` | list, required in the block | Riemann problems with a shock: each `{"uL", "uR", "T", "lam"}` (numbers; lam = dt/dx of the run) |
 | `claims.shock_speed.x0` | number | position of the jump on [0, 1]; default `"1/4"` |
@@ -639,9 +639,9 @@ Raises (the message is the exception's text at the pin):
 | no `pde`, or no `scheme`, in a spec with a scheme claim; a `scheme` with neither field | `KeyError: 'pde'`, `KeyError: 'scheme'`, `KeyError: 'update'` |
 | a symbol in a scalar update that is no stencil name, `lam` or param | `KeyError: '<the symbol>'` |
 | a range that is not a list of two | `ValueError: not enough values to unpack (expected 2, got 1)` |
-| a number that is none (in a range, `monotone_cfl`, a case) | `ValueError: Invalid literal for Fraction: '...'` |
+| a number that is none (in a range, a case) | `ValueError: Invalid literal for Fraction: '...'` |
 | `consistent_order` that is no integer | `ValueError: invalid literal for int() with base 10: '...'` |
-| a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `entropy_stability`: `q` beside `eta`; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann`: `g`, `cfl`, `cases`; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
+| a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann`: `g`, `cfl`, `cases`; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
 | `smooth_truncation` given as a number | `TypeError: 'int' object is not subscriptable` |
 | an entry of `stated_identity.domain` without `>` or `>=` | `ValueError: not enough values to unpack (expected 2, got 1)` |
 | a system: a constraint other than `"positive"`; lists of different lengths; a list flux without `pde.state` | `ValueError: unsupported domain constraints {...}; only "positive" (> 0) is supported`; `ValueError: state, flux and numerical flux must have the same number of components`; `KeyError: 'state'` |
@@ -674,6 +674,8 @@ Does not raise:
 | a check outside its scope (3.5): positivity for a nonlinear flux, Tadmor's check for an update or a four-point flux | `NOT_APPLICABLE` or `UNKNOWN`, the claim `UNKNOWN` |
 | lo > hi in `positive_cfl`, `tvd_cfl` or `von_neumann_cfl` | `MALFORMED`, "ill-posed: empty CFL range", with the range as the witness, for a flux and for an `update`. At the pin: `positive_cfl` was not tested (`VERIFIED` when the coefficients are >= 0 at both ends, else `UNKNOWN`), `von_neumann_cfl` gave `UNKNOWN`, and `tvd_cfl` raised `ValueError: empty interval` for a numerical flux that the second certificate of `tvd_harten` reads (f = a*u, a > 0: upwind, Lax-Friedrichs, the minmod flux of 1.1) and could read `VERIFIED` for an `update` |
 | c < 0 in `monotone_cfl` or `entropy_stability.cfl`; `ssp.cfl` < 0; `nu_max` <= 0 | `MALFORMED` for the first two, "ill-posed: empty set of states", with the bound as the witness (at the pin: no message, and upwind with `monotone_cfl` `"-1"` read `VERIFIED`). c = 0 leaves one point and is not refused. `UNKNOWN` for the others ("negative CFL bound", "nu_max must be > 0") |
+| half an entropy pair: `entropy_stability` with `eta` and no `q`, or with `q` and no `eta` | the `entropy_stability` row `MALFORMED`, "ill-posed: claims.entropy_stability gives eta without q: ...", naming the missing key (the witness: the missing key and the one given); Tadmor's check does not run, and a claim that reads the row is `MALFORMED`. At the pin: `eta` without `q` raised `KeyError: 'q'`, and `q` without `eta` was passed over (the default pair when the flux is u^2/2, else `UNKNOWN`) |
+| `monotone_cfl` that is no number | the `monotonicity` row `UNKNOWN`, "claims.monotone_cfl = '...' is no number", and the claim `UNKNOWN` (at the pin: `ValueError: Invalid literal for Fraction: '...'`) |
 | a stencil name inside a numerical flux; an unknown top-level field | nothing: the name is one more symbol, the field is ignored |
 
 ```json spec

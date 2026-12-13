@@ -160,8 +160,9 @@ def test_the_hashes_of_the_pin_are_those_of_the_files():
     assert all(f"`{rel}` (sha256 `{h}`)" in prereg or f"`{h}`" in prereg for rel, h in recorded.items()), \
         "section 11 records the same hashes"
     # the files that did not move since the pin are still the tree's (docs/claim-kinds.md moved with the line of
-    # 2026-12-11 on the meaning theorem of orbit_excluded; it is read at the checker commit above)
-    for rel in ("docs/spec-format.md", f"{LATER}/spec_writer_brief.md", f"{LATER}/spec_keys.json"):
+    # 2026-12-11 on the meaning theorem of orbit_excluded, docs/spec-format.md with the line of 2026-12-13 on half
+    # an entropy pair; each is read at the checker commit above)
+    for rel in (f"{LATER}/spec_writer_brief.md", f"{LATER}/spec_keys.json"):
         assert sha(rel) == recorded[rel], rel
 
 
