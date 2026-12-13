@@ -1,0 +1,79 @@
+{
+ "uid": "schemes/limiters/broken-advection-superbee-monotone.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 5.32,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "24bc46ee79798e051bc4"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "ee13b5922237c82aa0f6"
+  ],
+  [
+   "s0_conservation_0",
+   "14e5bdac291658a34978"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "5f9fa5334d7df84fca43"
+  ],
+  [
+   "s0_monotonicity_ref",
+   "53d9669e2dfaf5584851"
+  ],
+  [
+   "s0_monotonicity_ref_sqrt",
+   "03ddafa72ab9c40439c9"
+  ]
+ ],
+ "pending": [
+  "03ddafa72ab9c40439c9",
+  "14e5bdac291658a34978",
+  "24bc46ee79798e051bc4",
+  "53d9669e2dfaf5584851",
+  "5f9fa5334d7df84fca43",
+  "ee13b5922237c82aa0f6"
+ ],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0, s0_consistency_0_sqrt"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0, s0_conservation_0_sqrt"
+  },
+  {
+   "check": "monotonicity",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_monotonicity_ref, s0_monotonicity_ref_sqrt"
+  }
+ ]
+}

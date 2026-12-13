@@ -1,0 +1,68 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.05,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "cfdc80a7b4296ee98693"
+  ],
+  [
+   "s0_conservation_0",
+   "abbf9fc96b2e412f4d05"
+  ],
+  [
+   "s0_positivity_0",
+   "a8410319b83bef66f029"
+  ],
+  [
+   "s0_monotonicity_0",
+   "b07f307fe6112372a8e3"
+  ],
+  [
+   "s0_monotonicity_1",
+   "604b3f1a2a24316de3fc"
+  ],
+  [
+   "s0_monotonicity_2",
+   "fe2cc286256b3e80be99"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean": "3 theorems accepted"
+  }
+ ]
+}

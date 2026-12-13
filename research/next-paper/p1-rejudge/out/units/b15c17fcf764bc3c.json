@@ -1,0 +1,54 @@
+{
+ "uid": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.08,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "4bfc8afbc9e872f2bb24"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "42266984986dcef2d677"
+  ],
+  [
+   "s0_conservation_0",
+   "c8b38dfb3369ca5c8e8e"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "62745976589f82b09d6e"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "entropy_stable_tadmor",
+   "verdict": "VERIFIED",
+   "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

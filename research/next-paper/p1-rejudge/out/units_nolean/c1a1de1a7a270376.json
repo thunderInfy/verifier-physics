@@ -1,0 +1,42 @@
+{
+ "uid": "benchmark/scheme-claims [\"specs/burgers-godunov.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 3.02,
+ "error": null,
+ "theorems": [
+  [
+   "s0_conservation_0",
+   "fa646c91633de2944f3e"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "a4bbcfa9bae0bdba09a9"
+  ]
+ ],
+ "pending": [
+  "a4bbcfa9bae0bdba09a9",
+  "fa646c91633de2944f3e"
+ ],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  },
+  {
+   "claim": "entropy_stable_tadmor",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  }
+ ],
+ "checks": [
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0, s0_conservation_0_sqrt"
+  }
+ ]
+}

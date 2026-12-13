@@ -1,0 +1,35 @@
+{
+ "uid": "benchmark/variational/isotropic-oscillator-mixed-quadrature.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.16,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "1f96d7a42ad8262092f2"
+  ]
+ ],
+ "pending": [
+  "1f96d7a42ad8262092f2"
+ ],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "isotropic oscillator in 2D, mixed quadrature: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  },
+  {
+   "claim": "isotropic oscillator in 2D, mixed quadrature: consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  }
+ ]
+}

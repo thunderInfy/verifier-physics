@@ -1,0 +1,61 @@
+{
+ "uid": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "6ae2828d113bab38cbf5"
+  ],
+  [
+   "s0_conservation_0",
+   "a2344ef2c08752bf60fd"
+  ],
+  [
+   "s0_tv_increase_ref",
+   "f20334ae5c62046ba983"
+  ],
+  [
+   "s0_max_principle_violation_ref",
+   "64af3af674cfa5eff69f"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "local_max_principle_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "max_principle_violation"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "tv_increase",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "max_principle_violation",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "uid": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "aa111f4d45292d34b0ff"
+  ],
+  [
+   "s0_conservation_0",
+   "5cf1eca8129b64929425"
+  ]
+ ],
+ "pending": [
+  "5cf1eca8129b64929425",
+  "aa111f4d45292d34b0ff"
+ ],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  }
+ ]
+}

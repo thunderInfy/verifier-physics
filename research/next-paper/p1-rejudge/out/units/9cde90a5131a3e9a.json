@@ -1,0 +1,63 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.14,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "167cf4403f5768572256"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "efdfbbd53a0f5b06d349"
+  ],
+  [
+   "s0_conservation_0",
+   "e869169fcea88e061ef6"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "beffdff125f14b37a096"
+  ],
+  [
+   "s0_monotonicity_ref",
+   "fa3310fbb606794a0166"
+  ],
+  [
+   "s0_monotonicity_ref_sqrt",
+   "6f2b5b88f6424800cf3a"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "monotonicity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

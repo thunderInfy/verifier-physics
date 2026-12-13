@@ -1,0 +1,60 @@
+{
+ "uid": "benchmark/variational/oscillator-rectangle-rule.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.13,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "18aaf80d7199516294ff"
+  ],
+  [
+   "cert_1",
+   "d1758074917cb0e0ee0b"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "harmonic oscillator, rectangle rule V(q0): del_equations",
+   "kind": "del_equations",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, rectangle rule V(q0): del_equations",
+   "kind": "del_equations",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, rectangle rule V(q0): consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  },
+  {
+   "claim": "harmonic oscillator, rectangle rule V(q0): exact_order_p 1",
+   "kind": "exact_order_p",
+   "verdict": "REFUTED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  },
+  {
+   "claim": "harmonic oscillator, rectangle rule V(q0): consistent_order_p 1",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  }
+ ]
+}

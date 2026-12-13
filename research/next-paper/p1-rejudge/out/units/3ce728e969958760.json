@@ -1,0 +1,67 @@
+{
+ "uid": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 1.3,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "5ac0d00ef9ca6d54fcd1"
+  ],
+  [
+   "s0_conservation_0",
+   "0e5986aab97b35145f8a"
+  ],
+  [
+   "s0_positivity_0",
+   "71f387c0cbcfce441283"
+  ],
+  [
+   "s0_tvd_harten",
+   "b78c6eab40ea06002977"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "positivity"
+  },
+  {
+   "claim": "tvd_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "tvd_harten"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "tvd_harten",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "TVD through Harten's lemma: 1 theorems accepted"
+  }
+ ]
+}

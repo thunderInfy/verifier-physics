@@ -1,0 +1,74 @@
+{
+ "uid": "schemes/systems/broken-shallow-water-nonconservative.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.64,
+ "error": null,
+ "theorems": [
+  [
+   "s0_conservation_1",
+   "03b0051f0cd6e7183a70"
+  ],
+  [
+   "s0_depth_positivity_exact_0",
+   "fcdf9b0dc256135e6d40"
+  ],
+  [
+   "s0_depth_positivity_exact_1",
+   "f0226142c30c7930cdec"
+  ],
+  [
+   "s0_depth_positivity_exact_2",
+   "3b2e806e0ef206c83f8f"
+  ],
+  [
+   "s0_depth_positivity_exact_3",
+   "e9cbc99e6ad6308cfb7d"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 5,
+ "claims": [
+  {
+   "claim": "hyperbolic",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "consistent",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  },
+  {
+   "claim": "positive_depth_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean_check": "depth_positivity_exact"
+  },
+  {
+   "claim": "converges_to_riemann_solution",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  }
+ ],
+ "checks": [
+  {
+   "check": "conservation",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "depth_positivity_exact",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean": "4 theorems accepted"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "uid": "benchmark/variational/central-quartic-symplectic-euler.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "19d9c6023449d9dcda42"
+  ],
+  [
+   "cert_1",
+   "59be0d15b3d59b2a49bb"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, symplectic Euler map: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, symplectic Euler map: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  }
+ ]
+}

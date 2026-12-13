@@ -1,0 +1,68 @@
+{
+ "uid": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 10.31,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "67b269bf9d269509df71"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "5e8d8e632874ceeef210"
+  ],
+  [
+   "s0_conservation_0",
+   "2f94c33fcd75630f2cb7"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "689dc7526a7c1b12e940"
+  ]
+ ],
+ "pending": [
+  "2f94c33fcd75630f2cb7",
+  "5e8d8e632874ceeef210",
+  "67b269bf9d269509df71",
+  "689dc7526a7c1b12e940"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  },
+  {
+   "claim": "selects_entropy_solution_semidiscrete",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0, s0_consistency_0_sqrt"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0, s0_conservation_0_sqrt"
+  }
+ ]
+}

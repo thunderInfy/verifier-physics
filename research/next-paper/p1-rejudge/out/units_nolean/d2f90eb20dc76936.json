@@ -1,0 +1,80 @@
+{
+ "uid": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.06,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "5affc5d36740f0488f2e"
+  ],
+  [
+   "s0_conservation_0",
+   "72355058b309f3985073"
+  ],
+  [
+   "s0_tv_increase_ref",
+   "30081e3d6cd46534e811"
+  ],
+  [
+   "s0_max_principle_violation_ref",
+   "d51705c167e86cf956f4"
+  ]
+ ],
+ "pending": [
+  "30081e3d6cd46534e811",
+  "5affc5d36740f0488f2e",
+  "72355058b309f3985073",
+  "d51705c167e86cf956f4"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "tvd_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "local_max_principle_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "tv_increase",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_tv_increase_ref"
+  },
+  {
+   "check": "max_principle_violation",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_max_principle_violation_ref"
+  }
+ ]
+}

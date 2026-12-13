@@ -1,0 +1,65 @@
+{
+ "uid": "benchmark/variational/oscillator-symplectic-euler-map.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "ecb2e8692df9b475d74c"
+  ],
+  [
+   "cert_1",
+   "0b06f93644007e16162c"
+  ],
+  [
+   "cert_2",
+   "67ba4a219bf5fd01a963"
+  ],
+  [
+   "cert_3",
+   "d0b298984d41d68fef65"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "harmonic oscillator, symplectic Euler map: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, symplectic Euler map: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, symplectic Euler map: update_conserves_order_p 1",
+   "kind": "update_conserves_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, symplectic Euler map: update_conserves_order_p 2",
+   "kind": "update_conserves_order_p",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "uid": "schemes/limiters/advection-minmod.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 6.3,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "167cf4403f5768572256"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "efdfbbd53a0f5b06d349"
+  ],
+  [
+   "s0_conservation_0",
+   "e869169fcea88e061ef6"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "beffdff125f14b37a096"
+  ],
+  [
+   "s0_tvd_harten",
+   "c34e9ee877778d286218"
+  ],
+  [
+   "s0_tvd_harten_sqrt",
+   "7e003d4edcae72b89fd1"
+  ],
+  [
+   "s0_tvd_harten_0",
+   "9c6d2bb07f4cf1c7c2f8"
+  ],
+  [
+   "s0_tvd_harten_1",
+   "4855b27604bf9cf74842"
+  ],
+  [
+   "s0_tvd_harten_2",
+   "a5b137abd61bee044ff1"
+  ],
+  [
+   "s0_tvd_harten_3",
+   "906bf903b0e9b77f9923"
+  ],
+  [
+   "s0_tvd_harten_4",
+   "274c2890bbe04eefa322"
+  ],
+  [
+   "s0_tvd_harten_5",
+   "970be675af06c383b191"
+  ],
+  [
+   "s0_tvd_harten_6",
+   "73921f38b880f539448a"
+  ],
+  [
+   "s0_tvd_harten_7",
+   "9ff399e8ec463eee5d7f"
+  ],
+  [
+   "s0_tvd_harten_8",
+   "db24ba5cd43c17a70a5b"
+  ],
+  [
+   "s0_tvd_harten_9",
+   "4512e6a46a040e9725f9"
+  ],
+  [
+   "s0_tvd_harten_10",
+   "45c31871966ec5d2657a"
+  ],
+  [
+   "s0_tvd_harten_11",
+   "a45938b92c57e5ac14c2"
+  ],
+  [
+   "s0_tvd_harten_12",
+   "f48ba717b15d3e7e832c"
+  ],
+  [
+   "s0_tvd_harten_13",
+   "58130819e4ea13830d5f"
+  ],
+  [
+   "s0_tvd_harten_14",
+   "8d44d83efb50175fd6d7"
+  ],
+  [
+   "s0_tvd_harten_15",
+   "7c6dbc046b9a443d7be6"
+  ],
+  [
+   "s0_tvd_harten_16",
+   "5b11287c5cc0a9baccf5"
+  ],
+  [
+   "s0_tvd_harten_17",
+   "2ec313aadcabb1bc1232"
+  ],
+  [
+   "s0_tvd_harten_18",
+   "56b216d72e49aefa168f"
+  ],
+  [
+   "s0_tvd_harten_19",
+   "8c9434d1c1c732abdd4c"
+  ],
+  [
+   "s0_tvd_harten_20",
+   "2d405969cdd8af882b12"
+  ],
+  [
+   "s0_tvd_harten_21",
+   "e80e683cb75749df2881"
+  ],
+  [
+   "s0_tvd_harten_22",
+   "6f818c12b9a13b257ccc"
+  ],
+  [
+   "s0_tvd_harten_23",
+   "d7f3287db70f6668d50e"
+  ],
+  [
+   "s0_tvd_harten_24",
+   "75f27d29be1e7c48fd52"
+  ],
+  [
+   "s0_tvd_harten_25",
+   "35abcb1497f6ff3a7f49"
+  ],
+  [
+   "s0_tvd_harten_26",
+   "ef69a72aa76b077541cb"
+  ],
+  [
+   "s0_tvd_harten_27",
+   "9918d89f350abf2fe088"
+  ],
+  [
+   "s0_tvd_harten_28",
+   "dc3a34bd8e681aee41a1"
+  ],
+  [
+   "s0_tvd_harten_29",
+   "0fb63dc29c7d434b7fcd"
+  ],
+  [
+   "s0_tvd_harten_30",
+   "fbae2a8efa443441d0a2"
+  ],
+  [
+   "s0_tvd_harten_31",
+   "a07fc121df79e420a251"
+  ],
+  [
+   "s0_tvd_harten_32",
+   "4c15b4ef77f6fc47d28d"
+  ],
+  [
+   "s0_tvd_harten_33",
+   "edfbd3d75d82c28b843d"
+  ],
+  [
+   "s0_tvd_harten_34",
+   "49d4649d33d6922bd5c3"
+  ],
+  [
+   "s0_tvd_harten_35",
+   "74fb46bd22114e722e58"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 39,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "tvd_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "tvd_harten"
+  },
+  {
+   "claim": "local_max_principle_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean_check": "tvd_harten"
+  },
+  {
+   "claim": "converges_order_p_l1",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "tvd_harten",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "TVD through Harten's lemma: 2 theorems accepted; cells: 36 theorems accepted"
+  }
+ ]
+}

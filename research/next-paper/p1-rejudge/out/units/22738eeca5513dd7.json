@@ -1,0 +1,157 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/burgers-engquist-osher.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 2.42,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "0105510473b10271711d"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "12b5476a5d7f0e3dd3f4"
+  ],
+  [
+   "s0_conservation_0",
+   "a6032e5970a383fb64ee"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "9607a0b22b822f844019"
+  ],
+  [
+   "s0_monotonicity_0",
+   "f6603f7bb17e2429adc5"
+  ],
+  [
+   "s0_monotonicity_1",
+   "9d4de634048342996b1b"
+  ],
+  [
+   "s0_monotonicity_2",
+   "09207e1812173ef403f5"
+  ],
+  [
+   "s0_monotonicity_3",
+   "ddfe8bca040269b8392c"
+  ],
+  [
+   "s0_monotonicity_4",
+   "4aa63a7992734ffb0395"
+  ],
+  [
+   "s0_monotonicity_5",
+   "59a4e4597ca154e0b59a"
+  ],
+  [
+   "s0_monotonicity_6",
+   "2cdda2a35826d73576bd"
+  ],
+  [
+   "s0_monotonicity_7",
+   "4faecd49bddc82352ce8"
+  ],
+  [
+   "s0_monotonicity_8",
+   "0edd4dd32b7c5bb8fdeb"
+  ],
+  [
+   "s0_monotonicity_9",
+   "731cf1ae1bb2ac89d1cc"
+  ],
+  [
+   "s0_monotonicity_10",
+   "77d8102e0d4abdc5773f"
+  ],
+  [
+   "s0_monotonicity_11",
+   "1c2bf52807926e83769a"
+  ],
+  [
+   "s0_monotonicity_12",
+   "8323f54b03586ae952a2"
+  ],
+  [
+   "s0_monotonicity_13",
+   "7ac21782777c09fe3c8d"
+  ],
+  [
+   "s0_monotonicity_14",
+   "21815470753066bf0320"
+  ],
+  [
+   "s0_monotonicity_15",
+   "5c0f6a404fcfa2da2bb9"
+  ],
+  [
+   "s0_monotonicity_16",
+   "b0b93c72334f63deb38c"
+  ],
+  [
+   "s0_monotonicity_17",
+   "f72a151d7f401947a18f"
+  ],
+  [
+   "s0_monotonicity_18",
+   "d8a35902f0c427f12e79"
+  ],
+  [
+   "s0_monotonicity_19",
+   "bad8121de09a7b575180"
+  ],
+  [
+   "s0_monotonicity_20",
+   "94807f1857c688762330"
+  ],
+  [
+   "s0_monotonicity_21",
+   "b77caf6726f5969b3496"
+  ],
+  [
+   "s0_monotonicity_22",
+   "bbddc397e77dda44337c"
+  ],
+  [
+   "s0_monotonicity_23",
+   "1adc58207195923c9869"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 26,
+ "claims": [
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean_check": "monotonicity"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean_check": "monotonicity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean": "24 theorems accepted"
+  }
+ ]
+}

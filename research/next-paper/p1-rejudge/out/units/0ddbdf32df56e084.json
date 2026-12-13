@@ -1,0 +1,40 @@
+{
+ "uid": "schemes/identity/broken-entropy-balance-zero-flux-printed.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.04,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "7999cf3de57a43bfce1c"
+  ],
+  [
+   "s0_conservation_0",
+   "71a73a6a4b8a6aa11246"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "stated_identity",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

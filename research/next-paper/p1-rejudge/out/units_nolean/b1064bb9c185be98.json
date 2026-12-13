@@ -1,0 +1,53 @@
+{
+ "uid": "schemes/broken-advection-inconsistent-flux.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.11,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "bb948b68dd7ccd491d79"
+  ],
+  [
+   "s0_conservation_0",
+   "3bc01e1095935b5b1b57"
+  ]
+ ],
+ "pending": [
+  "3bc01e1095935b5b1b57",
+  "bb948b68dd7ccd491d79"
+ ],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "REFUTED_EMPIRICALLY",
+   "guarantee": "empirical"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  }
+ ]
+}

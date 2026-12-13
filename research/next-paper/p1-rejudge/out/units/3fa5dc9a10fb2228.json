@@ -1,0 +1,43 @@
+{
+ "uid": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [
+  [
+   "s0_positivity_0",
+   "e6134704920f7548a70a"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "positivity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not stated: the flux recovered from an update is not certified yet"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not stated: free variable um2"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

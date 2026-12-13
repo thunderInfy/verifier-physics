@@ -1,0 +1,65 @@
+{
+ "uid": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 8.81,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "67b269bf9d269509df71"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "5e8d8e632874ceeef210"
+  ],
+  [
+   "s0_conservation_0",
+   "2f94c33fcd75630f2cb7"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "689dc7526a7c1b12e940"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  },
+  {
+   "claim": "selects_entropy_solution_semidiscrete",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

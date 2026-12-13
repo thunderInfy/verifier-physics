@@ -1,0 +1,110 @@
+{
+ "uid": "schemes/advection-lax-friedrichs.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.24,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "2c8e73a3db8afe73d72b"
+  ],
+  [
+   "s0_conservation_0",
+   "059d6f1441e8aabe3bc5"
+  ],
+  [
+   "s0_positivity_0",
+   "9883734536c459b66233"
+  ],
+  [
+   "s0_monotonicity_0",
+   "412d8ffb43024d0bc7c8"
+  ],
+  [
+   "s0_monotonicity_1",
+   "fc451b643476b2cb64e7"
+  ],
+  [
+   "s0_monotonicity_2",
+   "e0457201669022333cc1"
+  ]
+ ],
+ "pending": [
+  "059d6f1441e8aabe3bc5",
+  "2c8e73a3db8afe73d72b",
+  "412d8ffb43024d0bc7c8",
+  "9883734536c459b66233",
+  "e0457201669022333cc1",
+  "fc451b643476b2cb64e7"
+ ],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "stable_for_small_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_positivity_0"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_monotonicity_0, s0_monotonicity_1, s0_monotonicity_2"
+  }
+ ]
+}

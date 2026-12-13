@@ -1,0 +1,46 @@
+{
+ "uid": "benchmark/variational/free-particle-2d.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 2.4,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "cc1844c685603ae3064e"
+  ],
+  [
+   "cert_1",
+   "55fe2f6331fe2cfd6c73"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "free particle in 2D: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "free particle in 2D: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "free particle in 2D: consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  }
+ ]
+}

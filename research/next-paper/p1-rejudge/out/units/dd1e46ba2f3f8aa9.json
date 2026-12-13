@@ -1,0 +1,51 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.1,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "372dabbb4ae9e4f15ff5"
+  ],
+  [
+   "s0_conservation_0",
+   "ff4bbff9efe47cde80ec"
+  ],
+  [
+   "s0_positivity_0",
+   "e40f1f36c77b0be54ebf"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "positivity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "positivity",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

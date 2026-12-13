@@ -1,0 +1,53 @@
+{
+ "uid": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "dabb0eb6bf9cfa0292cb"
+  ],
+  [
+   "s0_conservation_0",
+   "bc2574c19fd65ea7a742"
+  ]
+ ],
+ "pending": [
+  "bc2574c19fd65ea7a742",
+  "dabb0eb6bf9cfa0292cb"
+ ],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "stable_for_small_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  }
+ ]
+}

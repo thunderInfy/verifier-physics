@@ -1,0 +1,70 @@
+{
+ "uid": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 1.22,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "5ac0d00ef9ca6d54fcd1"
+  ],
+  [
+   "s0_conservation_0",
+   "0e5986aab97b35145f8a"
+  ],
+  [
+   "s0_positivity_0",
+   "71f387c0cbcfce441283"
+  ],
+  [
+   "s0_tvd_harten",
+   "b78c6eab40ea06002977"
+  ]
+ ],
+ "pending": [
+  "0e5986aab97b35145f8a",
+  "5ac0d00ef9ca6d54fcd1",
+  "71f387c0cbcfce441283",
+  "b78c6eab40ea06002977"
+ ],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "tvd_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_positivity_0"
+  },
+  {
+   "check": "tvd_harten",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "TVD through Harten's lemma: not proven: s0_tvd_harten"
+  }
+ ]
+}

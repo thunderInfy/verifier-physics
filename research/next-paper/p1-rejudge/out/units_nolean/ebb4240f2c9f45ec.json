@@ -1,0 +1,75 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.04,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "cfdc80a7b4296ee98693"
+  ],
+  [
+   "s0_conservation_0",
+   "abbf9fc96b2e412f4d05"
+  ],
+  [
+   "s0_positivity_0",
+   "809e44fd3d255f6cc44a"
+  ],
+  [
+   "s0_monotonicity_0",
+   "b07f307fe6112372a8e3"
+  ],
+  [
+   "s0_monotonicity_1",
+   "604b3f1a2a24316de3fc"
+  ],
+  [
+   "s0_monotonicity_2",
+   "fe2cc286256b3e80be99"
+  ]
+ ],
+ "pending": [
+  "604b3f1a2a24316de3fc",
+  "809e44fd3d255f6cc44a",
+  "abbf9fc96b2e412f4d05",
+  "b07f307fe6112372a8e3",
+  "cfdc80a7b4296ee98693",
+  "fe2cc286256b3e80be99"
+ ],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "positivity",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_positivity_0"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_monotonicity_0, s0_monotonicity_1, s0_monotonicity_2"
+  }
+ ]
+}

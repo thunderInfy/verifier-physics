@@ -1,0 +1,74 @@
+{
+ "uid": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 1.25,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "6ae2828d113bab38cbf5"
+  ],
+  [
+   "s0_conservation_0",
+   "a2344ef2c08752bf60fd"
+  ],
+  [
+   "s0_tvd_harten",
+   "7aee14ca05d1563a649b"
+  ],
+  [
+   "s0_tvd_harten_0",
+   "310c57a6688801005169"
+  ],
+  [
+   "s0_tvd_harten_1",
+   "00a7eb971a69efbaa8a5"
+  ],
+  [
+   "s0_tvd_harten_2",
+   "6ca7bd87f458ea01be26"
+  ],
+  [
+   "s0_tvd_harten_3",
+   "de2f3b9aa349f8aa520f"
+  ]
+ ],
+ "pending": [
+  "00a7eb971a69efbaa8a5",
+  "310c57a6688801005169",
+  "6ae2828d113bab38cbf5",
+  "6ca7bd87f458ea01be26",
+  "7aee14ca05d1563a649b",
+  "a2344ef2c08752bf60fd",
+  "de2f3b9aa349f8aa520f"
+ ],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "local_max_principle_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "tvd_harten",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "TVD through Harten's lemma: not proven: s0_tvd_harten; cells: not proven: s0_tvd_harten_0, s0_tvd_harten_1, s0_tvd_harten_2, s0_tvd_harten_3"
+  }
+ ]
+}

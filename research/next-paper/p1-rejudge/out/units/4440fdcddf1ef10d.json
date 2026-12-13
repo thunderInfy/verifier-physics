@@ -1,0 +1,60 @@
+{
+ "uid": "schemes/systems/broken-shallow-water-elliptic.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.05,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "082874931c963d8222e8"
+  ],
+  [
+   "s0_consistency_1",
+   "fc1047aa002ccdf5794e"
+  ],
+  [
+   "s0_conservation_0",
+   "1c0829105cce45bd6271"
+  ],
+  [
+   "s0_conservation_1",
+   "b0cfe909e9a677823aea"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "hyperbolic",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

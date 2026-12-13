@@ -1,0 +1,70 @@
+{
+ "uid": "benchmark/kernels/oscillator-symplectic-euler.json",
+ "present_at_head": true,
+ "kind": "kernels",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "b88aa059fd01bc5c537d"
+  ],
+  [
+   "cert_1",
+   "aec4fcefba145a81e786"
+  ],
+  [
+   "cert_2",
+   "2af93aeb810129e6da47"
+  ],
+  [
+   "cert_3",
+   "a813b7e22f09ce487a45"
+  ]
+ ],
+ "pending": [
+  "2af93aeb810129e6da47",
+  "a813b7e22f09ce487a45",
+  "aec4fcefba145a81e786",
+  "b88aa059fd01bc5c537d"
+ ],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "harmonic oscillator, symplectic Euler kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, symplectic Euler kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, symplectic Euler kernel: update_conserves_order_p 1",
+   "kind": "update_conserves_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, symplectic Euler kernel: update_conserves_order_p 2",
+   "kind": "update_conserves_order_p",
+   "verdict": "REFUTED",
+   "guarantee": "exact (Python)",
+   "attempts": [
+    "refuted: failed"
+   ]
+  }
+ ]
+}

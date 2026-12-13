@@ -1,0 +1,48 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/burgers-roe-harten-fix.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 7.74,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "2a1d1fa7b236058e96e2"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "53ae37b216cc20599862"
+  ],
+  [
+   "s0_conservation_0",
+   "9d437550e83e1ee26982"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "882671c59f142e99be17"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

@@ -1,0 +1,3818 @@
+{
+ "faults": {
+  "F-zero-denominator": {
+   "date": "2026-11-29",
+   "what": "a spec dividing by an identically zero expression was judged (false VERIFIED for a flux defined at no state; the workshop's fault (1))",
+   "fix": "540f739, 4e27cae (physverify/defined.py)",
+   "predicate": "divides"
+  },
+  "F-vanishing-denominator": {
+   "date": "2026-11-29",
+   "what": "a spec dividing by something that vanishes at some states was judged with no word about it (the workshop's fault (2), uL/uL)",
+   "fix": "865e521, cd56498, 87e4587, 5a88c01; 5b56ae03 (2026-12-01: exactly-0 denominator at a rational state is MALFORMED)",
+   "predicate": "divides"
+  },
+  "F-cancelled-flux": {
+   "date": "2026-11-29",
+   "what": "a PDE flux equal to the shallow-water flux only after cancelling (m/m) was taken for it",
+   "fix": "cdb1a9c",
+   "predicate": "cancels"
+  },
+  "F-tv-duplicates": {
+   "date": "2026-11-29",
+   "what": "the TV-search candidate list had duplicates (counts only; no verdict changed)",
+   "fix": "80958ca",
+   "predicate": "tvd_claim"
+  },
+  "F-unreplayed-label": {
+   "date": "2026-11-29",
+   "what": "the label 'Lean certificate pending' of an unreplayed exact verdict (wording of a label)",
+   "fix": "4a59c73",
+   "predicate": "pending_label"
+  },
+  "F-batch-injection": {
+   "date": "2026-11-30",
+   "what": "a proof text in a batch file could issue a command so that Lean accepted a later false statement (bears on Lean labels; no recorded run shows it)",
+   "fix": "b0a7b72",
+   "predicate": "lean_label"
+  },
+  "F-amplification-witness": {
+   "date": "2026-11-30",
+   "what": "stated_identity amplification form took its refuting point from a normal form that read abs/sqrt as nu (refutation side)",
+   "fix": "schemes/replay.py:complex_value",
+   "predicate": "abs_sqrt_identity"
+  },
+  "F-empty-set": {
+   "date": "2026-11-30",
+   "what": "claims over an empty set (reversed range, negative bound, empty list) were vacuously VERIFIED (the workshop's fault (6); the vacuity sweep's 18 inputs)",
+   "fix": "1d0690a (key-path batch)",
+   "predicate": "sweep_hit"
+  },
+  "F-semidiscrete-convexity": {
+   "date": "2026-11-30",
+   "what": "selects_entropy_solution_semidiscrete takes Tadmor's inequality as sufficient without checking that the flux is strictly convex; NOT FIXED on main (tests/test_convexity_assumption.py, strict xfail)",
+   "fix": "open",
+   "predicate": "semidiscrete"
+  },
+  "F-lost-refutation-nu0": {
+   "date": "2026-12-01",
+   "what": "lost refutations at nu = 0 on a flux written with /lam (positivity, von Neumann, negative_coefficient; refutation side)",
+   "fix": "1d0690a (key-path batch)",
+   "predicate": "nu0_lam"
+  },
+  "F-binary-float": {
+   "date": "2026-12-02",
+   "what": "a JSON number with a fraction part read as a binary float in params/claims",
+   "fix": "commit adding the row (schemes.exact_numbers)",
+   "predicate": "json_float"
+  },
+  "C-lam-restrictions": {
+   "date": "2026-12-13",
+   "what": "a scheme VERIFIED needs a common point of the lam restrictions it rests on, else MALFORMED; SSP at CFL 0",
+   "fix": "742a2b37, ee4debb8",
+   "predicate": "scheme_layer"
+  },
+  "C-identity-domain": {
+   "date": "2026-12-13",
+   "what": "stated_identity: a VERIFIED needs a point of the stated domain (else MALFORMED or UNKNOWN) and names what its domain decision assumed",
+   "fix": "2387d424, 4dc72c96, baf856ff",
+   "predicate": "identity"
+  }
+ },
+ "skipped_rows": {
+  "4e700316 (2026-12-13) half an entropy pair is MALFORMED, not KeyError": "changes an exception into a verdict; every pinned unit ran without exception",
+  "8cb0129a (2026-12-01) ill-posed input is MALFORMED, never UNKNOWN": "moves UNKNOWNs only",
+  "2026-11-28 MALFORMED finding did not make the report MALFORMED": "theories layer (not in the pinned store)",
+  "2026-11-28 DE440 data caveat": "trajectory/Kepler verdicts (not in the pinned store)",
+  "2026-11-29 mpmath iv.exp/iv.log": "interval library of the theories layer; no module the pinned units run imports mpmath (checked: grep in physverify/schemes, variational.py, kernel.py)",
+  "2026-11-29..30 text corrections (superbee sentence, ENO bound, blind/read, gloss, front page, FTCS)": "wording of documents, no verdict",
+  "2026-11-30 no-answer inputs": "inputs with no verdict (a run that does not end); a pinned unit that ended is not one",
+  "2026-11-30 cell-average empty hypotheses": "reconstruction layer (not in the pinned store)",
+  "2026-12-01 differential-test harness, godunov_order_barrier document, scorer rows": "our harness, a frozen document, scorers",
+  "2026-12-02 pipeline end to end (reading, routing)": "the reading pipeline of the later readings, not the checker on a given spec",
+  "2026-12-08 and later": "environment, Julia source reader, J0 harness rows"
+ },
+ "verified": 161,
+ "touched_per_fault": {
+  "F-zero-denominator": 57,
+  "F-vanishing-denominator": 57,
+  "F-batch-injection": 110,
+  "C-lam-restrictions": 128,
+  "F-lost-refutation-nu0": 13,
+  "F-semidiscrete-convexity": 3,
+  "C-identity-domain": 7,
+  "F-tv-duplicates": 7
+ },
+ "touched_by_a_verdict_bearing_fault": 146,
+ "touched_and_changed_at_head": [],
+ "rows": [
+  {
+   "unit": "benchmark/variational/position-dependent-mass-midpoint.json",
+   "claim": "position-dependent mass, midpoint rule: consistent_order_p 2",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: a, h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: a, h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/position-dependent-mass-rectangle.json",
+   "claim": "position-dependent mass, rectangle rule: consistent_order_p 1",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: a, h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: a, h"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "converges_order_p",
+   "claim_kind": "converges_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "consistent_order_p",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "von_neumann_stable_under_cfl",
+   "claim_kind": "von_neumann_stable_under_cfl",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-friedrichs.json",
+   "claim": "stable_for_small_cfl",
+   "claim_kind": "stable_for_small_cfl",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-wendroff.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-wendroff.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-wendroff.json",
+   "claim": "converges_order_p",
+   "claim_kind": "converges_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-wendroff.json",
+   "claim": "consistent_order_p",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-wendroff.json",
+   "claim": "von_neumann_stable_under_cfl",
+   "claim_kind": "von_neumann_stable_under_cfl",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-lax-wendroff.json",
+   "claim": "stable_for_small_cfl",
+   "claim_kind": "stable_for_small_cfl",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-upwind.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-upwind.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-upwind.json",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-upwind.json",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-upwind.json",
+   "claim": "consistent_order_p",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-upwind.json",
+   "claim": "von_neumann_stable_under_cfl",
+   "claim_kind": "von_neumann_stable_under_cfl",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/advection-upwind.json",
+   "claim": "stable_for_small_cfl",
+   "claim_kind": "stable_for_small_cfl",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-downwind.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-downwind.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-fake-second-order.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-fake-second-order.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-ftcs.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-ftcs.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-ftcs.json",
+   "claim": "consistent_order_p",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-inconsistent-flux.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-burgers-nonconservative.json",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/broken-burgers-scaled-flux.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-engquist-osher.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-engquist-osher.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-engquist-osher.json",
+   "claim": "correct_shock_speed",
+   "claim_kind": "correct_shock_speed",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-engquist-osher.json",
+   "claim": "entropy_stable_tadmor",
+   "claim_kind": "entropy_stable_tadmor",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-engquist-osher.json",
+   "claim": "selects_entropy_solution",
+   "claim_kind": "selects_entropy_solution",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-engquist-osher.json",
+   "claim": "selects_entropy_solution_semidiscrete",
+   "claim_kind": "selects_entropy_solution_semidiscrete",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-semidiscrete-convexity",
+     "evidence": "flux u^2/2"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-engquist-osher.json",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-lax-friedrichs.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-lax-friedrichs.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-lax-friedrichs.json",
+   "claim": "correct_shock_speed",
+   "claim_kind": "correct_shock_speed",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-lax-friedrichs.json",
+   "claim": "entropy_stable_tadmor",
+   "claim_kind": "entropy_stable_tadmor",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-lax-friedrichs.json",
+   "claim": "selects_entropy_solution",
+   "claim_kind": "selects_entropy_solution",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-lax-friedrichs.json",
+   "claim": "selects_entropy_solution_semidiscrete",
+   "claim_kind": "selects_entropy_solution_semidiscrete",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-semidiscrete-convexity",
+     "evidence": "flux u^2/2"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-lax-friedrichs.json",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-roe-harten-fix.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*delta)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*delta)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-roe-harten-fix.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*delta)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*delta)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-rusanov.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-rusanov.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-rusanov.json",
+   "claim": "entropy_stable_tadmor",
+   "claim_kind": "entropy_stable_tadmor",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-rusanov.json",
+   "claim": "selects_entropy_solution",
+   "claim_kind": "selects_entropy_solution",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-rusanov.json",
+   "claim": "selects_entropy_solution_semidiscrete",
+   "claim_kind": "selects_entropy_solution_semidiscrete",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-semidiscrete-convexity",
+     "evidence": "flux u^2/2"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/burgers-rusanov.json",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/identity/amplification-upwind.json",
+   "claim": "stated_identity",
+   "claim_kind": "stated_identity",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "C-identity-domain",
+     "evidence": "a stated identity"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/identity/entropy-balance-burgers-corrected.json",
+   "claim": "stated_identity",
+   "claim_kind": "stated_identity",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "C-identity-domain",
+     "evidence": "a stated identity"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/identity/entropy-balance-zero-flux-corrected.json",
+   "claim": "stated_identity",
+   "claim_kind": "stated_identity",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "C-identity-domain",
+     "evidence": "a stated identity"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/identity/entropy-conservative-burgers.json",
+   "claim": "stated_identity",
+   "claim_kind": "stated_identity",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "C-identity-domain",
+     "evidence": "a stated identity"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/identity/entropy-pair-burgers.json",
+   "claim": "stated_identity",
+   "claim_kind": "stated_identity",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "C-identity-domain",
+     "evidence": "a stated identity"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/identity/viscosity-lax-friedrichs.json",
+   "claim": "stated_identity",
+   "claim_kind": "stated_identity",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "C-identity-domain",
+     "evidence": "a stated identity"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/advection-minmod.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/advection-minmod.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/advection-minmod.json",
+   "claim": "tvd_under_cfl",
+   "claim_kind": "tvd_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "tvd_harten"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-tv-duplicates",
+     "evidence": "tvd_under_cfl"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/advection-minmod.json",
+   "claim": "local_max_principle_under_cfl",
+   "claim_kind": "local_max_principle_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "tvd_harten"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-tv-duplicates",
+     "evidence": "local_max_principle_under_cfl"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/advection-superbee.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/advection-superbee.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/advection-superbee.json",
+   "claim": "tvd_under_cfl",
+   "claim_kind": "tvd_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "tvd_harten"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-tv-duplicates",
+     "evidence": "tvd_under_cfl"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-advection-superbee-monotone.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-advection-superbee-monotone.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/broken-shallow-water-elliptic.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/broken-shallow-water-elliptic.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/broken-shallow-water-nonconservative.json",
+   "claim": "hyperbolic",
+   "claim_kind": "hyperbolic",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h, h0, hm1, hp1"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h, h0, hm1, hp1"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/broken-shallow-water-nonconservative.json",
+   "claim": "positive_depth_under_cfl",
+   "claim_kind": "positive_depth_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "depth_positivity_exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h, h0, hm1, hp1"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h, h0, hm1, hp1"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-lax-friedrichs.json",
+   "claim": "hyperbolic",
+   "claim_kind": "hyperbolic",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-lax-friedrichs.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-lax-friedrichs.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-lax-friedrichs.json",
+   "claim": "positive_depth_under_cfl",
+   "claim_kind": "positive_depth_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "depth_positivity_exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam), h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-rusanov.json",
+   "claim": "hyperbolic",
+   "claim_kind": "hyperbolic",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-rusanov.json",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-rusanov.json",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "schemes/systems/shallow-water-rusanov.json",
+   "claim": "positive_depth_under_cfl",
+   "claim_kind": "positive_depth_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "depth_positivity_exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h, hL, hR"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}]",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}]",
+   "claim": "converges_order_p",
+   "claim_kind": "converges_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}]",
+   "claim": "consistent_order_p",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}]",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, von_neumann_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}]",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}]",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-rusanov.json\", {}]",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-engquist-osher.json\", {}]",
+   "claim": "monotone_under_cfl",
+   "claim_kind": "monotone_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-engquist-osher.json\", {}]",
+   "claim": "selects_entropy_solution",
+   "claim_kind": "selects_entropy_solution",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "monotonicity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/burgers-engquist-osher-integral.json\", {}]",
+   "claim": "entropy_stable_tadmor",
+   "claim_kind": "entropy_stable_tadmor",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}]",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}]",
+   "claim": "correct_shock_speed",
+   "claim_kind": "correct_shock_speed",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}]",
+   "claim": "limit_is_weak_solution",
+   "claim_kind": "limit_is_weak_solution",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]",
+   "claim": "conservative",
+   "claim_kind": "conservative",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "conservation"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}]",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}]",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}]",
+   "claim": "entropy_stable_tadmor",
+   "claim_kind": "entropy_stable_tadmor",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}]",
+   "claim": "tvd_under_cfl",
+   "claim_kind": "tvd_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "tvd_harten"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-tv-duplicates",
+     "evidence": "tvd_under_cfl"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"order\": {\"combined\": 1}}}]",
+   "claim": "converges_order_p",
+   "claim_kind": "converges_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {}]",
+   "claim": "consistent_order_p",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}]",
+   "claim": "consistent",
+   "claim_kind": "consistent",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "consistency"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}]",
+   "claim": "entropy_stable_tadmor",
+   "claim_kind": "entropy_stable_tadmor",
+   "pinned_guarantee": "exact; semi-discrete inequality only, time stepping not certified",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}]",
+   "claim": "tvd_under_cfl",
+   "claim_kind": "tvd_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "tvd_harten"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-tv-duplicates",
+     "evidence": "tvd_under_cfl"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}]",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]",
+   "claim": "local_max_principle_under_cfl",
+   "claim_kind": "local_max_principle_under_cfl",
+   "pinned_guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean, per cell; cover in exact Python)",
+    "lean_check": "tvd_harten"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-tv-duplicates",
+     "evidence": "local_max_principle_under_cfl"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean, per cell; cover in exact Python)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, tvd_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
+   "claim": "tvd_under_cfl",
+   "claim_kind": "tvd_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "tvd_harten"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (2*lam)"
+    },
+    {
+     "fault": "F-tv-duplicates",
+     "evidence": "tvd_under_cfl"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "F-lost-refutation-nu0",
+     "evidence": "range from 0 or symmetric (positive_cfl, tvd_cfl) and a flux written with /lam"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/outside [\"upwind-advection.json\", {}]",
+   "claim": "von_neumann_stable_under_cfl",
+   "claim_kind": "von_neumann_stable_under_cfl",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/outside [\"upwind-advection.json\", {}]",
+   "claim": "positive_under_cfl",
+   "claim_kind": "positive_under_cfl",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)",
+    "lean_check": "positivity"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    },
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/outside [\"tecno-entropy-conservative-burgers.json\", {}]",
+   "claim": "stated_identity",
+   "claim_kind": "stated_identity",
+   "pinned_guarantee": "exact",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "C-lam-restrictions",
+     "evidence": "a scheme-layer VERIFIED"
+    },
+    {
+     "fault": "C-identity-domain",
+     "evidence": "a stated identity"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/anharmonic-trapezoid.json",
+   "claim": "quartic oscillator, trapezoidal rule: consistent_order_p 2",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: a, h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: a, h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/central-quartic-explicit-euler.json",
+   "claim": "central quartic potential in 2D, explicit Euler map: update_conserves_order_p 1",
+   "claim_kind": "update_conserves_order_p",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/central-quartic-symplectic-euler.json",
+   "claim": "central quartic potential in 2D, symplectic Euler map: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/central-quartic-trapezoid.json",
+   "claim": "central quartic potential in 2D, trapezoidal rule: discrete_momentum_conserved",
+   "claim_kind": "discrete_momentum_conserved",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: a, h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: a, h"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/central-quartic-trapezoid.json",
+   "claim": "central quartic potential in 2D, trapezoidal rule: consistent_order_p 2",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: a, h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: a, h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/central-quartic-verlet.json",
+   "claim": "central quartic potential in 2D, Stormer-Verlet map: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/central-quartic-verlet.json",
+   "claim": "central quartic potential in 2D, Stormer-Verlet map: update_conserves_order_p 5",
+   "claim_kind": "update_conserves_order_p",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/free-particle-2d.json",
+   "claim": "free particle in 2D: discrete_momentum_conserved",
+   "claim_kind": "discrete_momentum_conserved",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/free-particle-2d.json",
+   "claim": "free particle in 2D: discrete_momentum_conserved",
+   "claim_kind": "discrete_momentum_conserved",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/free-particle-2d.json",
+   "claim": "free particle in 2D: consistent_order_p 2",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/isotropic-oscillator-mixed-quadrature.json",
+   "claim": "isotropic oscillator in 2D, mixed quadrature: consistent_order_p 2",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/kepler-trapezoid.json",
+   "claim": "Kepler problem, trapezoidal rule: discrete_momentum_conserved",
+   "claim_kind": "discrete_momentum_conserved",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h, sqrt"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h, sqrt"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-implicit-midpoint-map.json",
+   "claim": "harmonic oscillator, implicit midpoint rule as an explicit map: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (4 + h^2*w^2)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (4 + h^2*w^2)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-midpoint.json",
+   "claim": "harmonic oscillator, midpoint rule: del_equations",
+   "claim_kind": "del_equations",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-midpoint.json",
+   "claim": "harmonic oscillator, midpoint rule: consistent_order_p 2",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-midpoint.json",
+   "claim": "harmonic oscillator, midpoint rule: discrete_momentum_conserved",
+   "claim_kind": "discrete_momentum_conserved",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-rectangle-rule.json",
+   "claim": "harmonic oscillator, rectangle rule V(q0): del_equations",
+   "claim_kind": "del_equations",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-rectangle-rule.json",
+   "claim": "harmonic oscillator, rectangle rule V(q0): consistent_order_p 2",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-rectangle-rule.json",
+   "claim": "harmonic oscillator, rectangle rule V(q0): consistent_order_p 1",
+   "claim_kind": "consistent_order_p",
+   "pinned_guarantee": "exact (Python)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact (Python)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: h"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: h"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-symplectic-euler-map.json",
+   "claim": "harmonic oscillator, symplectic Euler map: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/variational/oscillator-symplectic-euler-map.json",
+   "claim": "harmonic oscillator, symplectic Euler map: update_conserves_order_p 1",
+   "claim_kind": "update_conserves_order_p",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "claim": "central quartic potential in 2D, the symplectic Euler assignments in the other order: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "claim": "central quartic potential in 2D, the symplectic Euler assignments in the other order: update_conserves_order_p 3",
+   "claim_kind": "update_conserves_order_p",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/central-quartic-explicit-euler.json",
+   "claim": "central quartic potential in 2D, explicit Euler kernel: update_conserves_order_p 1",
+   "claim_kind": "update_conserves_order_p",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/central-quartic-symplectic-euler.json",
+   "claim": "central quartic potential in 2D, symplectic Euler kernel: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/central-quartic-verlet.json",
+   "claim": "central quartic potential in 2D, Stormer-Verlet kernel: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/central-quartic-verlet.json",
+   "claim": "central quartic potential in 2D, Stormer-Verlet kernel: update_conserves_order_p 5",
+   "claim_kind": "update_conserves_order_p",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/oscillator-adjoint-symplectic-euler.json",
+   "claim": "harmonic oscillator, the symplectic Euler assignments in the other order: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/oscillator-implicit-midpoint.json",
+   "claim": "harmonic oscillator, implicit midpoint rule as a kernel: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-zero-denominator",
+     "evidence": "divides by: (4 + h^2*w^2)"
+    },
+    {
+     "fault": "F-vanishing-denominator",
+     "evidence": "divides by: (4 + h^2*w^2)"
+    },
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/oscillator-symplectic-euler.json",
+   "claim": "harmonic oscillator, symplectic Euler kernel: update_conserves",
+   "claim_kind": "update_conserves",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  },
+  {
+   "unit": "benchmark/kernels/oscillator-symplectic-euler.json",
+   "claim": "harmonic oscillator, symplectic Euler kernel: update_conserves_order_p 1",
+   "claim_kind": "update_conserves_order_p",
+   "pinned_guarantee": "proven (Lean)",
+   "head": {
+    "verdict": "VERIFIED",
+    "guarantee": "proven (Lean)"
+   },
+   "category": "survived",
+   "touched_by": [
+    {
+     "fault": "F-batch-injection",
+     "evidence": "proven (Lean)"
+    }
+   ]
+  }
+ ]
+}

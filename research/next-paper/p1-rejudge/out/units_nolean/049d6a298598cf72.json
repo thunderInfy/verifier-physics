@@ -1,0 +1,75 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.16,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "54b6cb61b6ed20325a37"
+  ],
+  [
+   "s0_conservation_0",
+   "46ecbc718a253f1fbee9"
+  ],
+  [
+   "s0_entropy_stability_ref",
+   "8925248069aa3beed21c"
+  ],
+  [
+   "s0_monotonicity_0",
+   "cf28cef864464686814f"
+  ],
+  [
+   "s0_monotonicity_1",
+   "0e43e4c52dbeaf1149fa"
+  ],
+  [
+   "s0_monotonicity_2",
+   "34b29b9b07a3c936e63d"
+  ]
+ ],
+ "pending": [
+  "0e43e4c52dbeaf1149fa",
+  "34b29b9b07a3c936e63d",
+  "46ecbc718a253f1fbee9",
+  "54b6cb61b6ed20325a37",
+  "8925248069aa3beed21c",
+  "cf28cef864464686814f"
+ ],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "entropy_stable_tadmor",
+   "verdict": "REFUTED",
+   "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "entropy_stability",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean); semi-discrete inequality only, time stepping not certified",
+   "lean": "not proven: s0_entropy_stability_ref"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_monotonicity_0, s0_monotonicity_1, s0_monotonicity_2"
+  }
+ ]
+}

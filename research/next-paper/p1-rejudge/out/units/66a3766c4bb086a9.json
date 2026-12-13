@@ -1,0 +1,52 @@
+{
+ "uid": "benchmark/variational/central-quartic-explicit-euler.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.04,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "91ba613bb7c276b29bc2"
+  ],
+  [
+   "cert_1",
+   "9be4f8b8be5168f85037"
+  ],
+  [
+   "cert_2",
+   "5fdd198f0726e1a551f4"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, explicit Euler map: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, explicit Euler map: update_conserves_order_p 1",
+   "kind": "update_conserves_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, explicit Euler map: update_conserves_order_p 2",
+   "kind": "update_conserves_order_p",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  }
+ ]
+}

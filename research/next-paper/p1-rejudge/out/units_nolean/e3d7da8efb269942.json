@@ -1,0 +1,42 @@
+{
+ "uid": "benchmark/kernels/central-quartic-symplectic-euler.json",
+ "present_at_head": true,
+ "kind": "kernels",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "1b33d0342ac6b2fec168"
+  ],
+  [
+   "cert_1",
+   "e5b581848545972ddf6e"
+  ]
+ ],
+ "pending": [
+  "1b33d0342ac6b2fec168",
+  "e5b581848545972ddf6e"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, symplectic Euler kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, symplectic Euler kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  }
+ ]
+}

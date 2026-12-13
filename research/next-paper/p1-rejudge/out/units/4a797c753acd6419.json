@@ -1,0 +1,89 @@
+{
+ "uid": "schemes/burgers-roe-harten-fix.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 24.84,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "2a1d1fa7b236058e96e2"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "53ae37b216cc20599862"
+  ],
+  [
+   "s0_conservation_0",
+   "9d437550e83e1ee26982"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "882671c59f142e99be17"
+  ],
+  [
+   "s0_entropy_stability_ref",
+   "ef597d50f88fcda30611"
+  ],
+  [
+   "s0_entropy_stability_ref_sqrt",
+   "0291112c45e23143da9e"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "correct_shock_speed",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "selects_entropy_solution_semidiscrete",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "entropy_stability",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean); semi-discrete inequality only, time stepping not certified",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

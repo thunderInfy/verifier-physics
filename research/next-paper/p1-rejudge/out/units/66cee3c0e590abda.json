@@ -1,0 +1,69 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/broken-burgers-nonconservative.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 7.31,
+ "error": null,
+ "theorems": [
+  [
+   "s0_conservation_0",
+   "c02beaf13b03b16fc127"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "73294233b314ddd28672"
+  ],
+  [
+   "s0_monotonicity_0",
+   "7941168891e06a7b740e"
+  ],
+  [
+   "s0_monotonicity_1",
+   "272dad3365f8c616010c"
+  ],
+  [
+   "s0_monotonicity_2",
+   "5ff418792bce71fc2b0b"
+  ],
+  [
+   "s0_monotonicity_3",
+   "2aa5d59211f13fea70b1"
+  ],
+  [
+   "s0_monotonicity_4",
+   "b7e22706c9de910d33c2"
+  ],
+  [
+   "s0_monotonicity_5",
+   "edec95096beda267c732"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 8,
+ "claims": [
+  {
+   "claim": "correct_shock_speed",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "limit_is_weak_solution",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "conservation",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean": "6 theorems accepted"
+  }
+ ]
+}

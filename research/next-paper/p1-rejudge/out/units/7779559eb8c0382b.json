@@ -1,0 +1,67 @@
+{
+ "uid": "schemes/advection-lax-wendroff.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.04,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "372dabbb4ae9e4f15ff5"
+  ],
+  [
+   "s0_conservation_0",
+   "ff4bbff9efe47cde80ec"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "stable_for_small_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "uid": "schemes/broken-burgers-rusanov-wide-cfl.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 4.96,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "62ea3f4241a03b1c284d"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "9a58342532c88b384b3c"
+  ],
+  [
+   "s0_conservation_0",
+   "3d448950e5d943a015dc"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "90991a8f4bddb0760989"
+  ],
+  [
+   "s0_monotonicity_ref",
+   "db29cc3afd3af917b7ac"
+  ],
+  [
+   "s0_monotonicity_ref_sqrt",
+   "caf8f279d2d37116cc62"
+  ]
+ ],
+ "pending": [
+  "3d448950e5d943a015dc",
+  "62ea3f4241a03b1c284d",
+  "90991a8f4bddb0760989",
+  "9a58342532c88b384b3c",
+  "caf8f279d2d37116cc62",
+  "db29cc3afd3af917b7ac"
+ ],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0, s0_consistency_0_sqrt"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0, s0_conservation_0_sqrt"
+  },
+  {
+   "check": "monotonicity",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_monotonicity_ref, s0_monotonicity_ref_sqrt"
+  }
+ ]
+}

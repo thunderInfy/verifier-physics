@@ -1,0 +1,107 @@
+{
+ "uid": "schemes/advection-lax-friedrichs.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.08,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "2c8e73a3db8afe73d72b"
+  ],
+  [
+   "s0_conservation_0",
+   "059d6f1441e8aabe3bc5"
+  ],
+  [
+   "s0_positivity_0",
+   "9883734536c459b66233"
+  ],
+  [
+   "s0_monotonicity_0",
+   "412d8ffb43024d0bc7c8"
+  ],
+  [
+   "s0_monotonicity_1",
+   "fc451b643476b2cb64e7"
+  ],
+  [
+   "s0_monotonicity_2",
+   "e0457201669022333cc1"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "positivity"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean_check": "monotonicity"
+  },
+  {
+   "claim": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "stable_for_small_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean": "3 theorems accepted"
+  }
+ ]
+}

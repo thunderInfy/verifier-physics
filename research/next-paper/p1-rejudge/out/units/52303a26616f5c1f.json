@@ -1,0 +1,40 @@
+{
+ "uid": "schemes/identity/entropy-balance-burgers-corrected.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.04,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "cd1e7dd326d7dde3c20a"
+  ],
+  [
+   "s0_conservation_0",
+   "9edc255c83e217c9b0a2"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "stated_identity",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "uid": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "s0_conservation_0",
+   "63d20a7d2cd1763295bd"
+  ],
+  [
+   "s0_positivity_0",
+   "30e332a9ba8a4b57cee1"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "positivity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not stated: the flux recovered from an update is not certified yet"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

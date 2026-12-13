@@ -1,0 +1,40 @@
+{
+ "uid": "schemes/identity/broken-viscosity-lax-friedrichs.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.06,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "2c8e73a3db8afe73d72b"
+  ],
+  [
+   "s0_conservation_0",
+   "059d6f1441e8aabe3bc5"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "stated_identity",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

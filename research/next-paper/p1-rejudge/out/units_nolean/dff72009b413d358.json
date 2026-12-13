@@ -1,0 +1,49 @@
+{
+ "uid": "benchmark/kernels/oscillator-implicit-midpoint.json",
+ "present_at_head": true,
+ "kind": "kernels",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "29d725d76fbbd8c72cb5"
+  ],
+  [
+   "cert_1",
+   "43cd1ffbb41ddd471dc5"
+  ]
+ ],
+ "pending": [
+  "29d725d76fbbd8c72cb5",
+  "43cd1ffbb41ddd471dc5"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "harmonic oscillator, implicit midpoint rule as a kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, implicit midpoint rule as a kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, implicit midpoint rule as a kernel: update_conserves_order_p 2",
+   "kind": "update_conserves_order_p",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": []
+  }
+ ]
+}

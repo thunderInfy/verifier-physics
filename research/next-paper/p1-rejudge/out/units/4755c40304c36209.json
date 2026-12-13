@@ -1,0 +1,48 @@
+{
+ "uid": "benchmark/outside [\"harten-second-order-q1-advection.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 4.14,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "9b27f980314e3e806dea"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "efdfbbd53a0f5b06d349"
+  ],
+  [
+   "s0_conservation_0",
+   "bd5f3add819a828cc5d2"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "412966c7d8293ad43cfb"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "truncation_order_smooth_data",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

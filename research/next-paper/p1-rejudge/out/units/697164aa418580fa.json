@@ -1,0 +1,63 @@
+{
+ "uid": "schemes/broken-advection-lax-wendroff-monotone.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.45,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "372dabbb4ae9e4f15ff5"
+  ],
+  [
+   "s0_conservation_0",
+   "ff4bbff9efe47cde80ec"
+  ],
+  [
+   "s0_monotonicity_ref",
+   "d2a7a5f638dad21fddf0"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "monotonicity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

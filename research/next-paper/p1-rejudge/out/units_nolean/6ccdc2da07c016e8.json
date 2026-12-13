@@ -1,0 +1,53 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-second-order.json\", {\"test\": {\"T\": 0.2371, \"lam\": 0.37}}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.71,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "167cf4403f5768572256"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "efdfbbd53a0f5b06d349"
+  ],
+  [
+   "s0_conservation_0",
+   "e869169fcea88e061ef6"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "beffdff125f14b37a096"
+  ]
+ ],
+ "pending": [
+  "167cf4403f5768572256",
+  "beffdff125f14b37a096",
+  "e869169fcea88e061ef6",
+  "efdfbbd53a0f5b06d349"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "converges_order_p_linf",
+   "verdict": "REFUTED_EMPIRICALLY",
+   "guarantee": "empirical"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0, s0_consistency_0_sqrt"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0, s0_conservation_0_sqrt"
+  }
+ ]
+}

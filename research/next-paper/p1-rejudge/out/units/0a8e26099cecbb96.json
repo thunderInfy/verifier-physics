@@ -1,0 +1,33 @@
+{
+ "uid": "benchmark/variational/anharmonic-trapezoid.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.17,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "0d995e03d845ba45e8b5"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "quartic oscillator, trapezoidal rule: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  },
+  {
+   "claim": "quartic oscillator, trapezoidal rule: consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  }
+ ]
+}

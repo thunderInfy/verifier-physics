@@ -1,0 +1,477 @@
+{
+ "uid": "schemes/burgers-rusanov.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 18.7,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "62ea3f4241a03b1c284d"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "9a58342532c88b384b3c"
+  ],
+  [
+   "s0_conservation_0",
+   "3d448950e5d943a015dc"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "90991a8f4bddb0760989"
+  ],
+  [
+   "s0_monotonicity_0",
+   "a62bace70401e9b0e532"
+  ],
+  [
+   "s0_monotonicity_1",
+   "dbbb2db9ac11d1f86bfe"
+  ],
+  [
+   "s0_monotonicity_2",
+   "61a04dff0163c74b945a"
+  ],
+  [
+   "s0_monotonicity_3",
+   "6f1562fe44509fd0571c"
+  ],
+  [
+   "s0_monotonicity_4",
+   "2aa18953c74c272c6b43"
+  ],
+  [
+   "s0_monotonicity_5",
+   "83f59a333a0c78b2714e"
+  ],
+  [
+   "s0_monotonicity_6",
+   "e7c6ed7a73a26a29bb84"
+  ],
+  [
+   "s0_monotonicity_7",
+   "82f984241cb7d826e2f5"
+  ],
+  [
+   "s0_monotonicity_8",
+   "69a450ce1a20f2a89d29"
+  ],
+  [
+   "s0_monotonicity_9",
+   "e12a2bb239c53139762c"
+  ],
+  [
+   "s0_monotonicity_10",
+   "436081bc10ab085e1580"
+  ],
+  [
+   "s0_monotonicity_11",
+   "b117f154ed6adca621c3"
+  ],
+  [
+   "s0_monotonicity_12",
+   "d30e7e2fe94a1a32d9b2"
+  ],
+  [
+   "s0_monotonicity_13",
+   "a9ce1fa5b312a995a542"
+  ],
+  [
+   "s0_monotonicity_14",
+   "840c4961fd1d112bf7ca"
+  ],
+  [
+   "s0_monotonicity_15",
+   "b64cd0507f177ad50475"
+  ],
+  [
+   "s0_monotonicity_16",
+   "d0a00b933bad01418bda"
+  ],
+  [
+   "s0_monotonicity_17",
+   "030303f1e3a8bc3ba9ae"
+  ],
+  [
+   "s0_monotonicity_18",
+   "73ce46602a0c65d04628"
+  ],
+  [
+   "s0_monotonicity_19",
+   "ebeaeeca4ac4c09adf36"
+  ],
+  [
+   "s0_monotonicity_20",
+   "ea381ab0fbd759e19e59"
+  ],
+  [
+   "s0_monotonicity_21",
+   "e0d2c73475953b66696c"
+  ],
+  [
+   "s0_monotonicity_22",
+   "56fa3ca767fffd1b5952"
+  ],
+  [
+   "s0_monotonicity_23",
+   "a44c68d8769edabce677"
+  ],
+  [
+   "s0_monotonicity_24",
+   "59d0ef4dafe83f2fbf2f"
+  ],
+  [
+   "s0_monotonicity_25",
+   "b01af40832a6ba26fa2e"
+  ],
+  [
+   "s0_monotonicity_26",
+   "c943cfdcd4b11d1f8519"
+  ],
+  [
+   "s0_monotonicity_27",
+   "1449ade0ddc338b259ed"
+  ],
+  [
+   "s0_monotonicity_28",
+   "e041ad05ba896aa854e3"
+  ],
+  [
+   "s0_monotonicity_29",
+   "d1e5353351933e6637a9"
+  ],
+  [
+   "s0_monotonicity_30",
+   "40287bc03b2fba815fa2"
+  ],
+  [
+   "s0_monotonicity_31",
+   "0e3764c82ca31a7536cc"
+  ],
+  [
+   "s0_monotonicity_32",
+   "ad1abced28f40e9d9349"
+  ],
+  [
+   "s0_monotonicity_33",
+   "6e37b233b22b17b26174"
+  ],
+  [
+   "s0_monotonicity_34",
+   "653e29f4c67b3cb52981"
+  ],
+  [
+   "s0_monotonicity_35",
+   "2629259ac40b39dd3fad"
+  ],
+  [
+   "s0_monotonicity_36",
+   "9479700a8d29c9d657f0"
+  ],
+  [
+   "s0_monotonicity_37",
+   "46cb45abd0956707996f"
+  ],
+  [
+   "s0_monotonicity_38",
+   "8b4f99593e89a4c32bab"
+  ],
+  [
+   "s0_monotonicity_39",
+   "2eaf793f2d939821fadf"
+  ],
+  [
+   "s0_monotonicity_40",
+   "737a4846862e8f056ae4"
+  ],
+  [
+   "s0_monotonicity_41",
+   "ddc465d5ba038e329843"
+  ],
+  [
+   "s0_monotonicity_42",
+   "1eaaa0a243b21de733ba"
+  ],
+  [
+   "s0_monotonicity_43",
+   "b455f889a7853d6ad63d"
+  ],
+  [
+   "s0_monotonicity_44",
+   "5b3b50ca13a755299f35"
+  ],
+  [
+   "s0_monotonicity_45",
+   "d5288478b488061afcb8"
+  ],
+  [
+   "s0_monotonicity_46",
+   "c4e83e1ed9b50fcd6e90"
+  ],
+  [
+   "s0_monotonicity_47",
+   "fe40a1203d2ecc3d2b88"
+  ],
+  [
+   "s0_monotonicity_48",
+   "126ac4e9f06da6f7b3ef"
+  ],
+  [
+   "s0_monotonicity_49",
+   "073d231de5d84ecfb1f6"
+  ],
+  [
+   "s0_monotonicity_50",
+   "9293a56b0d9e35df9c13"
+  ],
+  [
+   "s0_monotonicity_51",
+   "57910b27e0c41c07425e"
+  ],
+  [
+   "s0_monotonicity_52",
+   "d4b056f14a0272efda49"
+  ],
+  [
+   "s0_monotonicity_53",
+   "2d546531152cba89b525"
+  ],
+  [
+   "s0_monotonicity_54",
+   "d76cdcf315ee6cb81147"
+  ],
+  [
+   "s0_monotonicity_55",
+   "baa6d5a9f17309c5be4d"
+  ],
+  [
+   "s0_monotonicity_56",
+   "32d2f7ef11bcc7f60611"
+  ],
+  [
+   "s0_monotonicity_57",
+   "7651159a674aebd324b6"
+  ],
+  [
+   "s0_monotonicity_58",
+   "dfb1f6d2d10a14b427c3"
+  ],
+  [
+   "s0_monotonicity_59",
+   "605e564d29e5631d06e2"
+  ],
+  [
+   "s0_monotonicity_60",
+   "acfc3b791db6a0b5b167"
+  ],
+  [
+   "s0_monotonicity_61",
+   "8829db32d719b7601977"
+  ],
+  [
+   "s0_monotonicity_62",
+   "fe566afd4a20c9b562d8"
+  ],
+  [
+   "s0_monotonicity_63",
+   "12cc81cb8e1eda153bea"
+  ],
+  [
+   "s0_monotonicity_64",
+   "bbb4283d37ab0cf64001"
+  ],
+  [
+   "s0_monotonicity_65",
+   "c39706efba481303a78b"
+  ],
+  [
+   "s0_monotonicity_66",
+   "c7a3d2fee54d07cae330"
+  ],
+  [
+   "s0_monotonicity_67",
+   "024613aed59b4baf28ae"
+  ],
+  [
+   "s0_monotonicity_68",
+   "1bbbc7ce0141e498ff00"
+  ],
+  [
+   "s0_monotonicity_69",
+   "f8b95d2a91b4d5b1c5fc"
+  ],
+  [
+   "s0_monotonicity_70",
+   "0d10014f15e38973a68d"
+  ],
+  [
+   "s0_monotonicity_71",
+   "3fc3c9ab2aa1f6c50947"
+  ],
+  [
+   "s0_monotonicity_72",
+   "12a238680a46fcb23db2"
+  ],
+  [
+   "s0_monotonicity_73",
+   "1fb1cb9296365e65567a"
+  ],
+  [
+   "s0_monotonicity_74",
+   "0b8222ce5045e85a04bd"
+  ],
+  [
+   "s0_monotonicity_75",
+   "df51fb4dabbf40dbb1b8"
+  ],
+  [
+   "s0_monotonicity_76",
+   "7d42756691cddf097650"
+  ],
+  [
+   "s0_monotonicity_77",
+   "f3b9cd1404d657d51937"
+  ],
+  [
+   "s0_monotonicity_78",
+   "049dd970a1737b16cbfb"
+  ],
+  [
+   "s0_monotonicity_79",
+   "23385db2fcb6d47c5568"
+  ],
+  [
+   "s0_monotonicity_80",
+   "0c9463e26be38d64e67c"
+  ],
+  [
+   "s0_monotonicity_81",
+   "39cb635914803f21053f"
+  ],
+  [
+   "s0_monotonicity_82",
+   "e4bd3c747910f636dda7"
+  ],
+  [
+   "s0_monotonicity_83",
+   "cda526a7bcd56e202da4"
+  ],
+  [
+   "s0_monotonicity_84",
+   "1d022c59d7d861f49189"
+  ],
+  [
+   "s0_monotonicity_85",
+   "6fc14da7e37ec10da1e4"
+  ],
+  [
+   "s0_monotonicity_86",
+   "5dafa7a76a1a046fd65d"
+  ],
+  [
+   "s0_monotonicity_87",
+   "227ae36eaeac97bbf9a4"
+  ],
+  [
+   "s0_monotonicity_88",
+   "e258cd6be0bc8b0d7b38"
+  ],
+  [
+   "s0_monotonicity_89",
+   "f8604475c29dad6f978a"
+  ],
+  [
+   "s0_monotonicity_90",
+   "66ca77c5b9f6eb64c87a"
+  ],
+  [
+   "s0_monotonicity_91",
+   "bd218abc15b8cc1e7614"
+  ],
+  [
+   "s0_monotonicity_92",
+   "7fc0bd882c5948308221"
+  ],
+  [
+   "s0_monotonicity_93",
+   "b3d23866f7d0822c8154"
+  ],
+  [
+   "s0_monotonicity_94",
+   "072fa9904763913e35f8"
+  ],
+  [
+   "s0_monotonicity_95",
+   "5695dd599717a53f0151"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 98,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "correct_shock_speed",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "entropy_stable_tadmor",
+   "verdict": "VERIFIED",
+   "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean_check": "monotonicity"
+  },
+  {
+   "claim": "selects_entropy_solution_semidiscrete",
+   "verdict": "VERIFIED",
+   "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean_check": "monotonicity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean": "96 theorems accepted"
+  }
+ ]
+}

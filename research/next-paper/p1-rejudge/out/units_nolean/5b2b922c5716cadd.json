@@ -1,0 +1,64 @@
+{
+ "uid": "schemes/broken-advection-downwind.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "cfdc80a7b4296ee98693"
+  ],
+  [
+   "s0_conservation_0",
+   "8092941fc030ecce2b71"
+  ],
+  [
+   "s0_positivity_0",
+   "ca517dc7c0b362035eb8"
+  ]
+ ],
+ "pending": [
+  "8092941fc030ecce2b71",
+  "ca517dc7c0b362035eb8",
+  "cfdc80a7b4296ee98693"
+ ],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "positivity",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_positivity_0"
+  }
+ ]
+}

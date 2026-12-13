@@ -1,0 +1,67 @@
+{
+ "uid": "schemes/broken-advection-ftcs.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.29,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "f6d94eff08a9de2dee06"
+  ],
+  [
+   "s0_conservation_0",
+   "e054a879f25395670d6f"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "REFUTED_EMPIRICALLY",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "stable_for_small_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

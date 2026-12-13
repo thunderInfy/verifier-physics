@@ -1,0 +1,19 @@
+{
+ "uid": "benchmark/variational/position-dependent-mass-midpoint.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "position-dependent mass, midpoint rule: consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  }
+ ]
+}

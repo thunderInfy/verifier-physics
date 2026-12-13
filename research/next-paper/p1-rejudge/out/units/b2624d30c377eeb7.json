@@ -1,0 +1,26 @@
+{
+ "uid": "benchmark/variational/position-dependent-mass-rectangle.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "position-dependent mass, rectangle rule: consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "REFUTED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  },
+  {
+   "claim": "position-dependent mass, rectangle rule: consistent_order_p 1",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  }
+ ]
+}

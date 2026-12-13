@@ -1,0 +1,54 @@
+{
+ "uid": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"von_neumann_cfl\": [\"0\", \"2\"]}}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 0.12,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "cfdc80a7b4296ee98693"
+  ],
+  [
+   "s0_conservation_0",
+   "abbf9fc96b2e412f4d05"
+  ],
+  [
+   "s0_positivity_0",
+   "a8410319b83bef66f029"
+  ]
+ ],
+ "pending": [
+  "a8410319b83bef66f029",
+  "abbf9fc96b2e412f4d05",
+  "cfdc80a7b4296ee98693"
+ ],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_positivity_0"
+  }
+ ]
+}

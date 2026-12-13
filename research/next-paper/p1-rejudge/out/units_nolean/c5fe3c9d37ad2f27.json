@@ -1,0 +1,56 @@
+{
+ "uid": "benchmark/kernels/central-quartic-explicit-euler.json",
+ "present_at_head": true,
+ "kind": "kernels",
+ "seconds": 0.05,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "b77ffcfe4022225746c4"
+  ],
+  [
+   "cert_1",
+   "8a2b94c923bad8911257"
+  ],
+  [
+   "cert_2",
+   "c22bdf86c800fc2361e0"
+  ]
+ ],
+ "pending": [
+  "8a2b94c923bad8911257",
+  "b77ffcfe4022225746c4",
+  "c22bdf86c800fc2361e0"
+ ],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, explicit Euler kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, explicit Euler kernel: update_conserves_order_p 1",
+   "kind": "update_conserves_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, explicit Euler kernel: update_conserves_order_p 2",
+   "kind": "update_conserves_order_p",
+   "verdict": "REFUTED",
+   "guarantee": "exact (Python)",
+   "attempts": [
+    "refuted: failed"
+   ]
+  }
+ ]
+}

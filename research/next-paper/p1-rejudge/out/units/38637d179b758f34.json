@@ -1,0 +1,145 @@
+{
+ "uid": "schemes/broken-burgers-roe-no-entropy-fix.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 13.33,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "7fc2b6167c161a14137b"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "e963cd0999f981b4d5d7"
+  ],
+  [
+   "s0_conservation_0",
+   "71ed399fbe114a23812b"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "4d50db9a26ed664d2ba8"
+  ],
+  [
+   "s0_entropy_stability_ref",
+   "5fb72aa44db45a6158f5"
+  ],
+  [
+   "s0_entropy_stability_ref_sqrt",
+   "31e11d019c2678392e33"
+  ],
+  [
+   "s0_monotonicity_ref",
+   "932ad58ea79fc805f4f6"
+  ],
+  [
+   "s0_monotonicity_ref_sqrt",
+   "9f2711d990b5b772bd28"
+  ],
+  [
+   "s0_steady_nonentropy_step_ref",
+   "33fd1d3b4b06836040a6"
+  ],
+  [
+   "s0_steady_nonentropy_step_ref_sqrt",
+   "d5b910ad11e8b5ada2b9"
+  ],
+  [
+   "s0_steady_nonentropy_step_semidiscrete_ref",
+   "3c99cd90b02adb64c815"
+  ],
+  [
+   "s0_steady_nonentropy_step_semidiscrete_ref_sqrt",
+   "20978df8c4088dea4489"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 8,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "correct_shock_speed",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "entropy_stable_tadmor",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean); semi-discrete inequality only, time stepping not certified",
+   "lean_check": "entropy_stability"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "steady_nonentropy_step"
+  },
+  {
+   "claim": "selects_entropy_solution_semidiscrete",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "steady_nonentropy_step_semidiscrete"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "monotonicity"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "entropy_stability",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean); semi-discrete inequality only, time stepping not certified",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "steady_nonentropy_step",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "steady_nonentropy_step_semidiscrete",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

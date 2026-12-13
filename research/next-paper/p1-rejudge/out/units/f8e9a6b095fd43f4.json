@@ -1,0 +1,40 @@
+{
+ "uid": "benchmark/outside [\"tecno-entropy-conservative-burgers.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "dbf84bf7f3b371e9f857"
+  ],
+  [
+   "s0_conservation_0",
+   "5de86a4c0b113e6e1576"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "stated_identity",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

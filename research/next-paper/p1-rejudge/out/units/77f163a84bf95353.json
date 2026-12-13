@@ -1,0 +1,51 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.06,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "5affc5d36740f0488f2e"
+  ],
+  [
+   "s0_conservation_0",
+   "72355058b309f3985073"
+  ],
+  [
+   "s0_tv_increase_ref",
+   "30081e3d6cd46534e811"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "tvd_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "tv_increase"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "tv_increase",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

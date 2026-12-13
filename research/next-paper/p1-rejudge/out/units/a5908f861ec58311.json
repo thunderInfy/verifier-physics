@@ -1,0 +1,41 @@
+{
+ "uid": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}]",
+ "present_at_head": true,
+ "kind": "outside",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "aa111f4d45292d34b0ff"
+  ],
+  [
+   "s0_conservation_0",
+   "5cf1eca8129b64929425"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

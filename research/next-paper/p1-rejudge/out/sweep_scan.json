@@ -1,0 +1,793 @@
+{
+ "pin_commit": "1d73a80e0d344eefb250d34cc0ba3649686009d1",
+ "swept_keys": {
+  "claims.positive_cfl": "range",
+  "claims.entropy_stability.cfl": "bound",
+  "claims.monotone_cfl": "bound",
+  "claims.entropy_rarefaction.cases": "list",
+  "claims.entropy_rarefaction.lams": "list",
+  "claims.von_neumann_cfl": "range",
+  "claims.tvd_cfl": "range",
+  "claims.shock_speed.cases": "list",
+  "claims.smooth_truncation.nu": "list",
+  "claims.smooth_truncation.data": "list",
+  "claims.smooth_truncation.placements": "list",
+  "claims.riemann.cfl": "bound",
+  "claims.riemann.cases": "list",
+  "claims.riemann.lams": "list",
+  "claims.stated_identity.domain": "list",
+  "claims.ssp.cfl": "bound",
+  "claims.ssp_class.c": "bound",
+  "claims.ssp_class.families": "list",
+  "claims.ssp_class.conditions": "list",
+  "claims.tvd_monotone_class.conditions": "list",
+  "claims.tvd_limiter_class.nu_max": "bound",
+  "claims.tvd_limiter_class.pieces": "list",
+  "claims[].eps.c": "bound",
+  "claims[].eps.m": "bound",
+  "reconstruction.candidates": "list",
+  "reconstruction.weights.d": "list",
+  "reconstruction.weights.beta": "list",
+  "reconstruction.weights.tau": "list",
+  "claims[].lam": "range",
+  "reconstruction.hypotheses": "list",
+  "reconstruction.theta": "list",
+  "reconstruction.extrema_over": "list",
+  "claims[].on": "list"
+ },
+ "units": 107,
+ "units_read": 107,
+ "unreadable": [],
+ "units_with_hit": [],
+ "rows": [
+  {
+   "uid": "benchmark/variational/position-dependent-mass-midpoint.json",
+   "kind": "variational",
+   "path": "benchmark/variational/position-dependent-mass-midpoint.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/position-dependent-mass-rectangle.json",
+   "kind": "variational",
+   "path": "benchmark/variational/position-dependent-mass-rectangle.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/advection-lax-friedrichs.json",
+   "kind": "schemes",
+   "path": "schemes/advection-lax-friedrichs.json",
+   "pinned_verified": 8,
+   "hits": []
+  },
+  {
+   "uid": "schemes/advection-lax-wendroff.json",
+   "kind": "schemes",
+   "path": "schemes/advection-lax-wendroff.json",
+   "pinned_verified": 6,
+   "hits": []
+  },
+  {
+   "uid": "schemes/advection-upwind.json",
+   "kind": "schemes",
+   "path": "schemes/advection-upwind.json",
+   "pinned_verified": 7,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-advection-downwind.json",
+   "kind": "schemes",
+   "path": "schemes/broken-advection-downwind.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-advection-fake-second-order.json",
+   "kind": "schemes",
+   "path": "schemes/broken-advection-fake-second-order.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-advection-ftcs.json",
+   "kind": "schemes",
+   "path": "schemes/broken-advection-ftcs.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-advection-inconsistent-flux.json",
+   "kind": "schemes",
+   "path": "schemes/broken-advection-inconsistent-flux.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "kind": "schemes",
+   "path": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "kind": "schemes",
+   "path": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-burgers-nonconservative.json",
+   "kind": "schemes",
+   "path": "schemes/broken-burgers-nonconservative.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "kind": "schemes",
+   "path": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "kind": "schemes",
+   "path": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/broken-burgers-scaled-flux.json",
+   "kind": "schemes",
+   "path": "schemes/broken-burgers-scaled-flux.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/burgers-engquist-osher.json",
+   "kind": "schemes",
+   "path": "schemes/burgers-engquist-osher.json",
+   "pinned_verified": 7,
+   "hits": []
+  },
+  {
+   "uid": "schemes/burgers-lax-friedrichs.json",
+   "kind": "schemes",
+   "path": "schemes/burgers-lax-friedrichs.json",
+   "pinned_verified": 7,
+   "hits": []
+  },
+  {
+   "uid": "schemes/burgers-roe-harten-fix.json",
+   "kind": "schemes",
+   "path": "schemes/burgers-roe-harten-fix.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/burgers-rusanov.json",
+   "kind": "schemes",
+   "path": "schemes/burgers-rusanov.json",
+   "pinned_verified": 6,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/amplification-upwind.json",
+   "kind": "schemes",
+   "path": "schemes/identity/amplification-upwind.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/broken-amplification-upwind.json",
+   "kind": "schemes",
+   "path": "schemes/identity/broken-amplification-upwind.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/broken-entropy-balance-burgers-printed.json",
+   "kind": "schemes",
+   "path": "schemes/identity/broken-entropy-balance-burgers-printed.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/broken-entropy-balance-zero-flux-printed.json",
+   "kind": "schemes",
+   "path": "schemes/identity/broken-entropy-balance-zero-flux-printed.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/broken-entropy-pair-burgers.json",
+   "kind": "schemes",
+   "path": "schemes/identity/broken-entropy-pair-burgers.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/broken-viscosity-lax-friedrichs.json",
+   "kind": "schemes",
+   "path": "schemes/identity/broken-viscosity-lax-friedrichs.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/entropy-balance-burgers-corrected.json",
+   "kind": "schemes",
+   "path": "schemes/identity/entropy-balance-burgers-corrected.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/entropy-balance-zero-flux-corrected.json",
+   "kind": "schemes",
+   "path": "schemes/identity/entropy-balance-zero-flux-corrected.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/entropy-conservative-burgers.json",
+   "kind": "schemes",
+   "path": "schemes/identity/entropy-conservative-burgers.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/entropy-pair-burgers-exp.json",
+   "kind": "schemes",
+   "path": "schemes/identity/entropy-pair-burgers-exp.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/entropy-pair-burgers-log.json",
+   "kind": "schemes",
+   "path": "schemes/identity/entropy-pair-burgers-log.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/entropy-pair-burgers.json",
+   "kind": "schemes",
+   "path": "schemes/identity/entropy-pair-burgers.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/identity/viscosity-lax-friedrichs.json",
+   "kind": "schemes",
+   "path": "schemes/identity/viscosity-lax-friedrichs.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/advection-minmod.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/advection-minmod.json",
+   "pinned_verified": 4,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/advection-superbee.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/advection-superbee.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/broken-advection-minmod-second-order.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/broken-advection-minmod-second-order.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/broken-advection-superbee-monotone.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/broken-advection-superbee-monotone.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+   "kind": "schemes",
+   "path": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/systems/broken-shallow-water-elliptic.json",
+   "kind": "schemes",
+   "path": "schemes/systems/broken-shallow-water-elliptic.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/systems/broken-shallow-water-nonconservative.json",
+   "kind": "schemes",
+   "path": "schemes/systems/broken-shallow-water-nonconservative.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "schemes/systems/shallow-water-lax-friedrichs.json",
+   "kind": "schemes",
+   "path": "schemes/systems/shallow-water-lax-friedrichs.json",
+   "pinned_verified": 4,
+   "hits": []
+  },
+  {
+   "uid": "schemes/systems/shallow-water-rusanov.json",
+   "kind": "schemes",
+   "path": "schemes/systems/shallow-water-rusanov.json",
+   "pinned_verified": 4,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/advection-lax-wendroff.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}]",
+   "kind": "bench",
+   "path": "schemes/advection-lax-wendroff.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/burgers-lax-wendroff.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}]",
+   "kind": "bench",
+   "path": "schemes/advection-upwind.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"von_neumann_cfl\": [\"0\", \"2\"]}}]",
+   "kind": "bench",
+   "path": "schemes/advection-upwind.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/advection-lax-friedrichs.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/advection-ftcs.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/burgers-rusanov.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/burgers-rusanov.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/burgers-engquist-osher.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/burgers-engquist-osher.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/burgers-engquist-osher-integral.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/burgers-engquist-osher-integral.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/burgers-roe-harten-fix.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/burgers-roe-harten-fix.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/burgers-lax-friedrichs.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/broken-burgers-nonconservative.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/broken-burgers-nonconservative.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/advection-upwind-update-form.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/advection-lax-friedrichs-update-form.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}]",
+   "kind": "bench",
+   "path": "schemes/burgers-lax-friedrichs.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/burgers-godunov.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/burgers-godunov.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/burgers-godunov-squared-form.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/limiters/advection-minmod.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-second-order.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/limiters/broken-advection-minmod-second-order.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-second-order.json\", {\"test\": {\"T\": 0.2371, \"lam\": 0.37}}]",
+   "kind": "bench",
+   "path": "schemes/limiters/broken-advection-minmod-second-order.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"order\": {\"combined\": 1}}}]",
+   "kind": "bench",
+   "path": "schemes/advection-upwind.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/advection-upwind.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"order\": {\"space\": 1, \"time\": 1}}}]",
+   "kind": "bench",
+   "path": "schemes/advection-upwind.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}]",
+   "kind": "bench",
+   "path": "benchmark/scheme-claims/specs/burgers-rusanov-u-squared.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/limiters/advection-superbee.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}]",
+   "kind": "bench",
+   "path": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/ssp-rk2-upwind-advection.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/ssp-rk2-upwind-advection.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"harten-second-order-q1-advection.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/harten-second-order-q1-advection.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/harten-q-quadratic-advection.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"upwind-advection.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/upwind-advection.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"von_neumann_cfl\": [\"0\", \"2\"]}}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/upwind-advection.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/upwind-advection.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"tecno-entropy-conservative-burgers.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/tecno-entropy-conservative-burgers.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/half-entropy-conservative-burgers.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/outside [\"tecno-entropy-balance-burgers-as-transcribed.json\", {}]",
+   "kind": "outside",
+   "path": "benchmark/outside/specs/tecno-entropy-balance-burgers-as-transcribed.json",
+   "pinned_verified": 0,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/anharmonic-trapezoid.json",
+   "kind": "variational",
+   "path": "benchmark/variational/anharmonic-trapezoid.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/central-quartic-explicit-euler.json",
+   "kind": "variational",
+   "path": "benchmark/variational/central-quartic-explicit-euler.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/central-quartic-symplectic-euler.json",
+   "kind": "variational",
+   "path": "benchmark/variational/central-quartic-symplectic-euler.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/central-quartic-trapezoid.json",
+   "kind": "variational",
+   "path": "benchmark/variational/central-quartic-trapezoid.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/central-quartic-verlet.json",
+   "kind": "variational",
+   "path": "benchmark/variational/central-quartic-verlet.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/free-particle-2d.json",
+   "kind": "variational",
+   "path": "benchmark/variational/free-particle-2d.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/isotropic-oscillator-mixed-quadrature.json",
+   "kind": "variational",
+   "path": "benchmark/variational/isotropic-oscillator-mixed-quadrature.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/kepler-trapezoid.json",
+   "kind": "variational",
+   "path": "benchmark/variational/kepler-trapezoid.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/oscillator-implicit-midpoint-map.json",
+   "kind": "variational",
+   "path": "benchmark/variational/oscillator-implicit-midpoint-map.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/oscillator-midpoint.json",
+   "kind": "variational",
+   "path": "benchmark/variational/oscillator-midpoint.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/oscillator-rectangle-rule.json",
+   "kind": "variational",
+   "path": "benchmark/variational/oscillator-rectangle-rule.json",
+   "pinned_verified": 3,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/variational/oscillator-symplectic-euler-map.json",
+   "kind": "variational",
+   "path": "benchmark/variational/oscillator-symplectic-euler-map.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "kind": "kernels",
+   "path": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/kernels/central-quartic-explicit-euler.json",
+   "kind": "kernels",
+   "path": "benchmark/kernels/central-quartic-explicit-euler.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/kernels/central-quartic-symplectic-euler.json",
+   "kind": "kernels",
+   "path": "benchmark/kernels/central-quartic-symplectic-euler.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/kernels/central-quartic-verlet.json",
+   "kind": "kernels",
+   "path": "benchmark/kernels/central-quartic-verlet.json",
+   "pinned_verified": 2,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/kernels/oscillator-adjoint-symplectic-euler.json",
+   "kind": "kernels",
+   "path": "benchmark/kernels/oscillator-adjoint-symplectic-euler.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/kernels/oscillator-implicit-midpoint.json",
+   "kind": "kernels",
+   "path": "benchmark/kernels/oscillator-implicit-midpoint.json",
+   "pinned_verified": 1,
+   "hits": []
+  },
+  {
+   "uid": "benchmark/kernels/oscillator-symplectic-euler.json",
+   "kind": "kernels",
+   "path": "benchmark/kernels/oscillator-symplectic-euler.json",
+   "pinned_verified": 2,
+   "hits": []
+  }
+ ]
+}

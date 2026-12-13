@@ -1,0 +1,52 @@
+{
+ "uid": "schemes/broken-burgers-scaled-flux.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.18,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "55172c03b5262a07bf0a"
+  ],
+  [
+   "s0_conservation_0",
+   "94cdae237c4ae87596db"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "consistency"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "converges_order_p",
+   "verdict": "REFUTED_EMPIRICALLY",
+   "guarantee": "empirical"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

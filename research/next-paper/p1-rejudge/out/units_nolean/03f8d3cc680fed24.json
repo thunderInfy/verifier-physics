@@ -1,0 +1,100 @@
+{
+ "uid": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 4.17,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "8926ca0a7d1c95b73300"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "f310898830cc2eda09f1"
+  ],
+  [
+   "s0_conservation_0",
+   "d9600e28735edb35c43c"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "3702066fc42f917938eb"
+  ],
+  [
+   "s0_steady_nonentropy_step_ref",
+   "d1e2264b0c12c924f4ad"
+  ],
+  [
+   "s0_steady_nonentropy_step_ref_sqrt",
+   "adf09c4325c31283b437"
+  ],
+  [
+   "s0_steady_nonentropy_step_semidiscrete_ref",
+   "75927ca81defc2a3839b"
+  ],
+  [
+   "s0_steady_nonentropy_step_semidiscrete_ref_sqrt",
+   "7a4a8c1504df1dd14224"
+  ]
+ ],
+ "pending": [
+  "3702066fc42f917938eb",
+  "75927ca81defc2a3839b",
+  "7a4a8c1504df1dd14224",
+  "8926ca0a7d1c95b73300",
+  "adf09c4325c31283b437",
+  "d1e2264b0c12c924f4ad",
+  "d9600e28735edb35c43c",
+  "f310898830cc2eda09f1"
+ ],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "selects_entropy_solution_semidiscrete",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0, s0_consistency_0_sqrt"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0, s0_conservation_0_sqrt"
+  },
+  {
+   "check": "steady_nonentropy_step",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_steady_nonentropy_step_ref, s0_steady_nonentropy_step_ref_sqrt"
+  },
+  {
+   "check": "steady_nonentropy_step_semidiscrete",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_steady_nonentropy_step_semidiscrete_ref, s0_steady_nonentropy_step_semidiscrete_ref_sqrt"
+  }
+ ]
+}

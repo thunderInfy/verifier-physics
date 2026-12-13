@@ -1,0 +1,63 @@
+{
+ "uid": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 6.34,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "24bc46ee79798e051bc4"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "ee13b5922237c82aa0f6"
+  ],
+  [
+   "s0_conservation_0",
+   "14e5bdac291658a34978"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "5f9fa5334d7df84fca43"
+  ],
+  [
+   "s0_tv_increase_ref",
+   "da199a4ae0f35e479953"
+  ],
+  [
+   "s0_tv_increase_ref_sqrt",
+   "ed8723af62ac8fe95c6e"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 4,
+ "claims": [
+  {
+   "claim": "tvd_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "tv_increase"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "tv_increase",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

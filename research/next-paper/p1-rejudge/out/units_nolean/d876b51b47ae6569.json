@@ -1,0 +1,63 @@
+{
+ "uid": "benchmark/variational/central-quartic-trapezoid.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.72,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "bb1218e697c004d79a04"
+  ],
+  [
+   "cert_1",
+   "0e7469c0ba547a7d1552"
+  ],
+  [
+   "cert_2",
+   "4600dcf7465489286485"
+  ]
+ ],
+ "pending": [
+  "0e7469c0ba547a7d1552",
+  "4600dcf7465489286485",
+  "bb1218e697c004d79a04"
+ ],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, trapezoidal rule: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, trapezoidal rule: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, trapezoidal rule: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, trapezoidal rule: consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  }
+ ]
+}

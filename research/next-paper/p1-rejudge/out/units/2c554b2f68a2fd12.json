@@ -1,0 +1,67 @@
+{
+ "uid": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 2.44,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "eb95f5bccb8f39143110"
+  ],
+  [
+   "s0_conservation_0",
+   "8762b5b1b7abd6865984"
+  ],
+  [
+   "s0_entropy_stability_ref",
+   "32112d71b181c4265e2c"
+  ],
+  [
+   "s0_steady_nonentropy_step_ref",
+   "6b4005bae1d2454b60c2"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 1,
+ "claims": [
+  {
+   "claim": "entropy_stable_tadmor",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean); semi-discrete inequality only, time stepping not certified",
+   "lean_check": "entropy_stability"
+  },
+  {
+   "claim": "selects_entropy_solution",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "steady_nonentropy_step"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "entropy_stability",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean); semi-discrete inequality only, time stepping not certified",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "steady_nonentropy_step",
+   "status": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  }
+ ]
+}

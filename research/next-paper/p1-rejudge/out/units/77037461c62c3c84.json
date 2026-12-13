@@ -1,0 +1,39 @@
+{
+ "uid": "benchmark/kernels/central-quartic-verlet.json",
+ "present_at_head": true,
+ "kind": "kernels",
+ "seconds": 0.14,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "c619c801c1c766397bf0"
+  ],
+  [
+   "cert_1",
+   "e27b2b18c4070ab02e78"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, Stormer-Verlet kernel: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, Stormer-Verlet kernel: update_conserves_order_p 5",
+   "kind": "update_conserves_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  }
+ ]
+}

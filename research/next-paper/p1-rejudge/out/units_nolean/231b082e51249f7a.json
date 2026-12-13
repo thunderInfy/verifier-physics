@@ -1,0 +1,49 @@
+{
+ "uid": "benchmark/variational/oscillator-midpoint.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.48,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "64b1d76c03df882b70fd"
+  ],
+  [
+   "cert_2",
+   "22916a73c33113962276"
+  ]
+ ],
+ "pending": [
+  "22916a73c33113962276",
+  "64b1d76c03df882b70fd"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "harmonic oscillator, midpoint rule: del_equations",
+   "kind": "del_equations",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, midpoint rule: consistent_order_p 2",
+   "kind": "consistent_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": []
+  },
+  {
+   "claim": "harmonic oscillator, midpoint rule: discrete_momentum_conserved",
+   "kind": "discrete_momentum_conserved",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  }
+ ]
+}

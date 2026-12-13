@@ -1,0 +1,42 @@
+{
+ "uid": "benchmark/variational/central-quartic-verlet.json",
+ "present_at_head": true,
+ "kind": "variational",
+ "seconds": 0.07,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "568be5443b9830798dfd"
+  ],
+  [
+   "cert_1",
+   "7ba084c22fe38bd417ce"
+  ]
+ ],
+ "pending": [
+  "568be5443b9830798dfd",
+  "7ba084c22fe38bd417ce"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, Stormer-Verlet map: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, Stormer-Verlet map: update_conserves_order_p 5",
+   "kind": "update_conserves_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": [
+    "verified: failed"
+   ]
+  }
+ ]
+}

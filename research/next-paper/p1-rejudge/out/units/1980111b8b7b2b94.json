@@ -1,0 +1,39 @@
+{
+ "uid": "benchmark/kernels/oscillator-adjoint-symplectic-euler.json",
+ "present_at_head": true,
+ "kind": "kernels",
+ "seconds": 0.01,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "a81128689acd96687cae"
+  ],
+  [
+   "cert_1",
+   "fc746c60733559b77ea9"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "harmonic oscillator, the symplectic Euler assignments in the other order: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "REFUTED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "refuted: ok"
+   ]
+  },
+  {
+   "claim": "harmonic oscillator, the symplectic Euler assignments in the other order: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "attempts": [
+    "verified: ok"
+   ]
+  }
+ ]
+}

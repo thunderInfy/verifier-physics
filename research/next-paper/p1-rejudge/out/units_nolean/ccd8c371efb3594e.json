@@ -1,0 +1,43 @@
+{
+ "uid": "schemes/identity/entropy-pair-burgers-log.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.03,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "dbf84bf7f3b371e9f857"
+  ],
+  [
+   "s0_conservation_0",
+   "5de86a4c0b113e6e1576"
+  ]
+ ],
+ "pending": [
+  "5de86a4c0b113e6e1576",
+  "dbf84bf7f3b371e9f857"
+ ],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "stated_identity",
+   "verdict": "UNKNOWN",
+   "guarantee": ""
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  }
+ ]
+}

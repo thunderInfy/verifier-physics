@@ -1,0 +1,56 @@
+{
+ "uid": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+ "present_at_head": true,
+ "kind": "kernels",
+ "seconds": 0.23,
+ "error": null,
+ "theorems": [
+  [
+   "cert_0",
+   "9441fc8bf05f993773dd"
+  ],
+  [
+   "cert_1",
+   "61b778b13fc6808b951b"
+  ],
+  [
+   "cert_2",
+   "c1a6b9ad7df3918e4164"
+  ]
+ ],
+ "pending": [
+  "61b778b13fc6808b951b",
+  "9441fc8bf05f993773dd",
+  "c1a6b9ad7df3918e4164"
+ ],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "central quartic potential in 2D, the symplectic Euler assignments in the other order: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "verified: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, the symplectic Euler assignments in the other order: update_conserves",
+   "kind": "update_conserves",
+   "verdict": "UNKNOWN",
+   "guarantee": "none",
+   "attempts": [
+    "refuted: failed"
+   ]
+  },
+  {
+   "claim": "central quartic potential in 2D, the symplectic Euler assignments in the other order: update_conserves_order_p 3",
+   "kind": "update_conserves_order_p",
+   "verdict": "VERIFIED",
+   "guarantee": "exact (Python)",
+   "attempts": [
+    "verified: failed"
+   ]
+  }
+ ]
+}

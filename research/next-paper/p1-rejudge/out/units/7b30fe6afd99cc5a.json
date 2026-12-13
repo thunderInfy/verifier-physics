@@ -1,0 +1,74 @@
+{
+ "uid": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 7.09,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "54b6cb61b6ed20325a37"
+  ],
+  [
+   "s0_conservation_0",
+   "46ecbc718a253f1fbee9"
+  ],
+  [
+   "s0_monotonicity_0",
+   "cf28cef864464686814f"
+  ],
+  [
+   "s0_monotonicity_1",
+   "0e43e4c52dbeaf1149fa"
+  ],
+  [
+   "s0_monotonicity_2",
+   "34b29b9b07a3c936e63d"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 3,
+ "claims": [
+  {
+   "claim": "converges_order_p",
+   "verdict": "NOT_REFUTED",
+   "guarantee": "empirical"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean_check": "conservation"
+  },
+  {
+   "claim": "correct_shock_speed",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "limit_is_weak_solution",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "1 theorems accepted"
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean, per cell; cover in exact Python)",
+   "lean": "3 theorems accepted"
+  }
+ ]
+}

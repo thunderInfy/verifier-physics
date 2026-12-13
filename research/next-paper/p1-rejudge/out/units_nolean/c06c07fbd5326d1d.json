@@ -1,0 +1,85 @@
+{
+ "uid": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.14,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "2c8e73a3db8afe73d72b"
+  ],
+  [
+   "s0_conservation_0",
+   "059d6f1441e8aabe3bc5"
+  ],
+  [
+   "s0_positivity_0",
+   "8ffdd1dc13db20e9b98a"
+  ],
+  [
+   "s0_monotonicity_ref",
+   "e834b1c6f772ffb60468"
+  ]
+ ],
+ "pending": [
+  "059d6f1441e8aabe3bc5",
+  "2c8e73a3db8afe73d72b",
+  "8ffdd1dc13db20e9b98a",
+  "e834b1c6f772ffb60468"
+ ],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "monotone_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "verdict": "REFUTED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "positivity",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_positivity_0"
+  },
+  {
+   "check": "monotonicity",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_monotonicity_ref"
+  }
+ ]
+}

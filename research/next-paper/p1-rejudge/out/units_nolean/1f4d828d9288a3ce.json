@@ -1,0 +1,43 @@
+{
+ "uid": "schemes/identity/entropy-balance-zero-flux-corrected.json",
+ "present_at_head": true,
+ "kind": "schemes",
+ "seconds": 0.04,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "7999cf3de57a43bfce1c"
+  ],
+  [
+   "s0_conservation_0",
+   "71a73a6a4b8a6aa11246"
+  ]
+ ],
+ "pending": [
+  "71a73a6a4b8a6aa11246",
+  "7999cf3de57a43bfce1c"
+ ],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "stated_identity",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_consistency_0"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "uid": "benchmark/scheme-claims [\"specs/burgers-engquist-osher-integral.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.09,
+ "error": null,
+ "theorems": [
+  [
+   "s0_consistency_0",
+   "5ba13fe5c7cca66d0f40"
+  ],
+  [
+   "s0_consistency_0_sqrt",
+   "12b5476a5d7f0e3dd3f4"
+  ],
+  [
+   "s0_conservation_0",
+   "3776f5126e626dde6341"
+  ],
+  [
+   "s0_conservation_0_sqrt",
+   "a2258c5fd72672761eb2"
+  ]
+ ],
+ "pending": [],
+ "theorems_in_pin": 2,
+ "claims": [
+  {
+   "claim": "entropy_stable_tadmor",
+   "verdict": "VERIFIED",
+   "guarantee": "exact; semi-discrete inequality only, time stepping not certified"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "proven (Lean)",
+   "lean": "2 theorems accepted"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "uid": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]",
+ "present_at_head": true,
+ "kind": "bench",
+ "seconds": 0.02,
+ "error": null,
+ "theorems": [
+  [
+   "s0_conservation_0",
+   "96efdee2b17a342b74f0"
+  ],
+  [
+   "s0_positivity_0",
+   "4f54abbc9ba861dc239c"
+  ]
+ ],
+ "pending": [
+  "4f54abbc9ba861dc239c",
+  "96efdee2b17a342b74f0"
+ ],
+ "theorems_in_pin": 0,
+ "claims": [
+  {
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  },
+  {
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "guarantee": "exact"
+  }
+ ],
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not stated: the flux recovered from an update is not certified yet"
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_conservation_0"
+  },
+  {
+   "check": "positivity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "lean": "not proven: s0_positivity_0"
+  }
+ ]
+}
