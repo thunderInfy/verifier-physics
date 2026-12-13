@@ -1271,7 +1271,8 @@ def test_whole_domain_monotonicity_accepted_and_a_dropped_cell_rejected():
 @needs_lean
 def test_whole_domain_tvd_harten_accepted_and_a_dropped_half_rejected():
     """tvd_harten's cells: the whole-domain theorem and the local maximum principle claim of lax-friedrichs-global (two
-    half-cells) are accepted, and rejected with half 0 left out of the statement; on minmod, the theorem of a half-cell
+    half-cells) are accepted, the claim also at lam = 0 (the spec's closed range; applied there by `live_lmp_at_zero`),
+    and rejected with half 0 left out of the statement; on minmod, the theorem of a half-cell
     the check dropped (leaf 0, lower-dimensional) and of a kept one (leaf 1) are accepted (the whole file takes ~47 min
     on 4 CPUs: its record is benchmark/sign_cover/lean_harten_results.json)."""
     from physverify import schemes
@@ -1281,6 +1282,12 @@ def test_whole_domain_tvd_harten_accepted_and_a_dropped_half_rejected():
     spec = schemes.exact_numbers(S.unit_specs({uid})[uid])
     good = S.harten_obligation(spec, limiters.tvd_harten(spec), "live")
     bad = S.harten_obligation(spec, limiters.tvd_harten(spec), "dropped", drop=0)
+    # the claim covers lam = 0 (tvd_cfl is the closed [0, 1]; the whole-domain theorem needs lam > 0): applied at 0
+    claim = S.lmp_statement(spec)
+    assert claim.startswith("∀ lam : ℝ, (0 : ℝ) ≤ ") and "0 < lam" not in claim
+    good.append(("live_lmp_at_zero", "PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => (w 2))",
+                 "have h := live_local_max_principle 0 (by norm_num) (by norm_num)\n"
+                 "simpa only [zero_mul, sub_zero] using h"))
     spec = schemes.exact_numbers(schemes.load(ROOT / "schemes" / "limiters" / "advection-minmod.json"))
     M = S.harten_parts(spec, limiters.tvd_harten(spec))
     assert not M["cells"][0]["kept"] and M["cells"][1]["kept"]

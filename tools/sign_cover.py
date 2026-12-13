@@ -858,24 +858,41 @@ def _lmp_name(tag: str) -> str:
     return f"{tag}_local_max_principle"
 
 
+def _lmp_range_gives_lam_nonneg(spec: dict) -> bool:
+    """Whether lo <= a*lam <= hi alone gives lam >= 0 (a > 0 and lo >= 0, or a < 0 and hi <= 0)."""
+    from physverify.schemes import limiters as Lm
+    lo, hi = Lm._tvd_range(spec)
+    a = Lm._advection(spec)
+    return (a > 0 and lo >= 0) or (a < 0 and hi <= 0)
+
+
 def lmp_statement(spec: dict) -> str:
-    """The local maximum principle claim, as `lean_cert.refutation_obligations` states it (there negated)."""
+    """The local maximum principle claim over the spec's closed range lo <= a*lam <= hi (claims.tvd_cfl), lam = 0
+    included: `lean_cert._tvd_head` without its `0 < lam`, which the refutation side keeps (there negated, a narrower
+    claim, so a stronger refutation). Where the range alone allows lam < 0, `0 ≤ lam` (dt/dx is not negative) takes
+    its place. The whole-domain theorem keeps `0 < lam`; `lmp_proof` covers lam = 0 by itself."""
     roots: list = []
     H = real(checks.update(spec), {"lam": "lam", **{x: f"(w {i})" for i, x in enumerate(checks.STENCIL5)}}, {"lam"}, roots)
-    return f"{lean_cert._tvd_head(spec)}PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => {H})"
+    head = lean_cert._tvd_head(spec).replace("0 < lam → ", "" if _lmp_range_gives_lam_nonneg(spec) else "0 ≤ lam → ", 1)
+    return f"{head}PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => {H})"
 
 
-def lmp_proof(M: dict, tag: str) -> str:
-    """From the whole-domain theorem at (lam, w 0, ..., w 4): on the half-cell that holds, H = the cell polynomial
-    lies between u_i and its upwind neighbour (Harten's conditions), so between any bounds m, M of the stencil."""
+def lmp_proof(M: dict, tag: str, spec: dict) -> str:
+    """lam = 0: H is w 2 (the update is u_i - lam*(...)), between any bounds of the stencil. lam > 0: from the
+    whole-domain theorem at (lam, w 0, ..., w 4): on the half-cell that holds, H = the cell polynomial lies between
+    u_i and its upwind neighbour (Harten's conditions), so between any bounds m, M of the stencil."""
     up = "1" if M["a"] > 0 else "3"
-    lines = ["intro lam hlam hlo hhi w m M hw",
-             f"have h := {tag}_tvd_harten_whole lam (w 0) (w 1) (w 2) (w 3) (w 4) hlam (by linarith) (by linarith)",
-             "obtain ⟨hu0, hU0⟩ := hw 2", f"obtain ⟨hu1, hU1⟩ := hw {up}", "beta_reduce",
-             "rcases h with " + " | ".join(["h"] * len(M["listed"]))]
+    nonneg = _lmp_range_gives_lam_nonneg(spec)
+    lines = ["intro lam " + ("" if nonneg else "hnn ") + "hlo hhi w m M hw",
+             "obtain ⟨hu0, hU0⟩ := hw 2",
+             "rcases eq_or_lt_of_le (show (0 : ℝ) ≤ lam by linarith) with hz | hlam",
+             "· subst hz", "  beta_reduce", "  simp only [zero_mul, sub_zero]", "  constructor <;> linarith",
+             f"· have h := {tag}_tvd_harten_whole lam (w 0) (w 1) (w 2) (w 3) (w 4) hlam (by linarith) (by linarith)",
+             f"  obtain ⟨hu1, hU1⟩ := hw {up}", "  beta_reduce",
+             "  rcases h with " + " | ".join(["h"] * len(M["listed"]))]
     for i in M["listed"]:
         pat = ", ".join(["-"] * (len(M["cells"][i]["atoms"]) - 1) + ["hs", "heq", "d0", "d1"])
-        lines += [f"· obtain ⟨{pat}⟩ := h", "  constructor <;> linarith"]
+        lines += [f"  · obtain ⟨{pat}⟩ := h", "    constructor <;> linarith"]
     return "\n".join(lines)
 
 
@@ -887,7 +904,7 @@ def harten_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) ->
     items = [(_harten_leaf_name(tag, i), harten_leaf_statement(M, i), harten_leaf_proof(M, i)) for i in M["listed"]]
     items.append((f"{tag}_tvd_harten_whole", whole_statement(M), whole_proof(M, tag)))
     if drop is None:
-        items.append((_lmp_name(tag), lmp_statement(spec), lmp_proof(M, tag)))
+        items.append((_lmp_name(tag), lmp_statement(spec), lmp_proof(M, tag, spec)))
     return items
 
 
@@ -1586,10 +1603,11 @@ def _harten_section(store: dict) -> tuple[list, dict]:
            "its polynomial there, and both conditions hold there. On a kept half the conditions are the statements of the "
            "check's per-cell theorems; on a dropped one they are true as well and proven from a Farkas certificate in nu "
            "found for that leaf (the same planner), not assumed. From it, `<tag>_local_max_principle` is the verdict's "
-           "claim itself, in the form the refutation side states negated: H lies between any bounds of its five stencil "
-           "values (`LocalMaxPrinciple` of PhysVerify.Scheme). Harten's lemma (TV non-increasing) is not part of these "
-           "theorems. The levels and counts above are not changed by this section: the pinned run's counts are "
-           "printed by a paper that is frozen.", "",
+           "claim itself: H lies between any bounds of its five stencil values (`LocalMaxPrinciple` of "
+           "PhysVerify.Scheme) for every lam with lo <= a*lam <= hi, the spec's closed range claims.tvd_cfl, lam = 0 "
+           "included. Its proof splits on lam: at lam = 0, H is u_i; for lam > 0 it is the whole-domain theorem. (The "
+           "refutation side negates the same statement with lam > 0 added, a narrower claim.) Harten's lemma (TV non-increasing) is not part of these theorems. The levels and counts above are not "
+           "changed by this section: the pinned run's counts are printed by a paper that is frozen.", "",
            "| unit | half-cells (kept by the check + dropped) | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
     for uid, w in sorted(st.items()):
         halves = "" if w["halves"] is None else f"{w['halves']} ({w['kept']} + {w['halves'] - w['kept']})"
@@ -1709,8 +1727,10 @@ def _depth_section(store: dict) -> tuple[list, dict]:
            "|x| as Real.sqrt (x ^ 2), rewritten on the cell) equals sum_j c_j h_j there, every c_j >= 0 and sum_j c_j > 0. "
            "From it, `<tag>_positive_depth` is the verdict's claim itself over the spec's variables (h_j, m_j): the "
            "induction step h_j^n > 0 and lam (|m_j / h_j| + sqrt(g h_j)) <= c for j = i-1, i, i+1 give h_i^{n+1} > 0 "
-           "(the induction over n is not part of the theorem). The levels and counts above are not changed by this "
-           "section.", "",
+           "(the induction over n is not part of the theorem). Unlike the tvd_harten claims above, these keep lam > 0 as "
+           "a hypothesis, and rightly: the check's claim is for lam = dt/dx > 0 with an upper CFL bound only (no closed "
+           "range that holds 0), and Lax-Friedrichs's flux divides by 2*lam, undefined at lam = 0. The levels and counts "
+           "above are not changed by this section.", "",
            "| unit | cells | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
     for uid, w in sorted(st.items()):
         out.append(f"| {uid} | {'' if w['cells'] is None else w['cells']} | {w['theorems'] or ''} | "

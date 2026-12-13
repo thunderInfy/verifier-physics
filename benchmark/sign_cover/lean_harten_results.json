@@ -4,32 +4,32 @@
   "name": "office worker VM"
  },
  "theorems": {
-  "540cbb8cdf393d3b4470": {
+  "368e11e22ee1a95387bd": {
    "exit": 0,
    "log": "'t1_tvd_harten_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf8' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf9' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf10' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf11' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf12' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf13' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf14' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf15' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf16' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf17' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf18' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf19' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf20' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf21' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf22' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf23' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf24' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf25' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf26' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf27' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf28' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf29' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf30' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf31' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf32' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf33' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf34' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf35' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf36' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf37' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf38' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf39' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf40' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf41' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf42' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf43' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf44' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf45' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf46' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf47' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf48' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf49' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf50' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf51' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf52' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf53' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf54' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf55' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf56' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf57' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf58' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf59' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf60' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf61' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf62' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_leaf63' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_tvd_harten_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n't1_local_max_principle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
    "name": "t1_local_max_principle",
-   "seconds": 2802.2,
+   "seconds": 2309.4,
    "status": "accepted",
    "theorems": 66,
    "unit": "schemes/limiters/advection-minmod.json"
   },
   "a3a1498c1b0a0108f57a": {
    "errors": [
-    "/tmp/w1337_emit/a3a1498c1b0a0108f57a.lean:104:4: error: linarith failed to find a contradiction"
+    "/tmp/w1343/emit/a3a1498c1b0a0108f57a.lean:104:4: error: linarith failed to find a contradiction"
    ],
    "exit": 1,
-   "log": "'tn0_tvd_harten_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n/tmp/w1337_emit/a3a1498c1b0a0108f57a.lean:104:4: error: linarith failed to find a contradiction\n'tn0_tvd_harten_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+   "log": "'tn0_tvd_harten_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n/tmp/w1343/emit/a3a1498c1b0a0108f57a.lean:104:4: error: linarith failed to find a contradiction\n'tn0_tvd_harten_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
    "name": "tn0_tvd_harten_whole",
-   "seconds": 5.2,
+   "seconds": 5.1,
    "status": "rejected",
    "theorems": 2,
    "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] without half 0"
   },
-  "d8eef1d0bb6e88a2ecc4": {
+  "ae0d304be60b48c048ec": {
    "exit": 0,
    "log": "'t0_tvd_harten_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n't0_tvd_harten_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n't0_tvd_harten_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n't0_local_max_principle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
    "name": "t0_local_max_principle",
-   "seconds": 7.6,
+   "seconds": 7.3,
    "status": "accepted",
    "theorems": 4,
    "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]"

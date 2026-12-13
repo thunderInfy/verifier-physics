@@ -272,15 +272,21 @@ def test_the_unpruned_split_keeps_the_checks_cells_and_adds_the_dropped_ones():
 
 
 def test_the_claim_is_the_statement_the_refutation_side_negates():
-    """`<tag>_local_max_principle` states exactly what lean_cert.refutation_obligations negates for a
-    max_principle_violation REFUTED (same head, same H)."""
+    """`<tag>_local_max_principle` states what lean_cert.refutation_obligations negates for a
+    max_principle_violation REFUTED (same range, same H), without the refutation's `0 < lam`: the spec's range
+    tvd_cfl is closed, [0, 1] for both units with a = 1, so the claim covers lam = 0 and its only hypotheses on lam
+    are the range's."""
     class Stub:
         refutation_proof = staticmethod(lambda spec, r: "")
         sqrt_proof = staticmethod(lambda L, n: "")
     for uid in S.harten_units(_store()):
         spec, _ = _harten_spec(uid)
+        assert [Fraction(str(x)) for x in spec["claims"]["tvd_cfl"]] == [0, 1]
         neg = S.lean_cert.refutation_obligations(spec, {"check": "max_principle_violation", "witness": {}}, "x", Stub)[0][1]
-        assert neg == f"¬ ({S.lmp_statement(spec)})"
+        claim = S.lmp_statement(spec)
+        assert claim.startswith("∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → ")
+        assert "0 < lam" not in claim
+        assert neg == f"¬ ({claim.replace('∀ lam : ℝ, ', '∀ lam : ℝ, 0 < lam → ', 1)})"
 
 
 def test_the_harten_statement_without_a_kept_half_is_false():
