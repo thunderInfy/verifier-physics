@@ -56,4 +56,30 @@ def test_slot_text_numbers_are_macros():
     assert used <= defined, used - defined
     for key in ("One", "FV", "SSP"):   # per stage: claims, substantive apart from trivial, source agreement
         assert {f"pub{key}Claims", f"pub{key}Subst", f"pub{key}SubstSrcAgree", f"pub{key}SubstSrcDis"} <= used, key
+    assert {"pubClaimsDis", "pubRunReadings", "pubPredMismatches", "pubSSPfourTable", "pubRusCfl"} <= used
     assert "\\input{published_numbers" in slot
+    # no count typed by hand where a macro exists
+    for typed in ("Three claims", "Both exceptions", "0.377", "notes, 2 papers"):
+        assert typed not in slot, typed
+    flat = " ".join(slot.split())
+    for caveat in ("The readings are ours, not the authors' stated intent",
+                   "the section choice was not blind",
+                   "under the CFL bound we read from the notes' (4.10)",
+                   "Our preregistered account of the gap",
+                   "A refuted reading does not mean the source is wrong, and an instance that holds does not verify a "
+                   "universal sentence."):
+        assert caveat in flat, caveat
+
+
+def test_summed_and_source_macros():
+    """The macros the slot adds up are the sums of the per-block macros; the Table 6.1 value is the frozen quote's."""
+    tex = (ROOT / "papers" / "workshop-exact-checker" / "published_numbers.tex").read_text()
+    m = dict(re.findall(r"\\newcommand\{\\(pub\w+)\}\{([^}]*)\}", tex))
+    blocks = ("One", "FV", "SSP")
+    assert int(m["pubClaimsDis"]) == sum(int(m[f"pub{b}ClaimsDis"]) for b in blocks)
+    assert int(m["pubRunReadings"]) == sum(int(m[f"pub{b}Readings"]) for b in blocks) == 48 + 27 + 50
+    res = json.loads((PUB / "run" / "results.json").read_text())
+    assert int(m["pubClaimsDis"]) == sum(c["intended_agrees_with_source"] == "no" for c in res["claims"])
+    ssp = json.loads((PUB / "claims_1b_SSP.json").read_text())["claims"]
+    quote = next(c["quote"] for c in ssp if c["id"] == "GKS-16")
+    assert quote.startswith(f"SSPRK(5,4)  {m['pubSSPfourTable']}  ")

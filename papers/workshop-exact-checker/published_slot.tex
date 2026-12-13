@@ -1,42 +1,49 @@
 % Published sentences, preregistered (benchmark/published/). Every count and evidence number is a macro of
 % published_numbers.tex, written by benchmark/published/score.py --tex; tests/test_published_stage2.py checks it.
 \ifdefined\pubOneClaims\else\input{published_numbers.tex}\fi
-\paragraph{Published sentences, read before the run.}
+\subsection{Published sentences, read before the run}\label{sec:published}
+
 We took whole sections of \pubAllSourcesSeen{} sources on finite-volume schemes and SSP Runge--Kutta methods. A fixed
 rule kept every sentence whose property a claim kind states and that a spec can express without additions, and a cap
 fixed in advance picked the run set: \pubRunClaims{} claims from \pubRunSources{} sources (lecture
-notes~\cite{mishranotes2023}, two papers, four textbooks including~\cite{leveque2002}, an SSP monograph and a review).
-We wrote readings (spec plus kind) and predicted each verdict. All were hashed and committed before any check ran,
-and each command ran once. The readings are ours, not the authors' stated intent. The section choice was not blind (the
-preregistration says so), and the run set is small. Identity readings (consistency, conservation) are counted apart
-(Table~\ref{tab:published}).
+notes~\cite{mishranotes2023}, papers, textbooks including~\cite{leveque2002}, an SSP monograph and a review;
+\supp{H}). We wrote readings (spec plus kind) and predicted each verdict; all were hashed and committed before any
+check ran, and each command ran once. The readings are ours, not the authors' stated intent; the section choice was
+not blind (the preregistration says so), and the run set is small.
 
 \begin{table}[t]
-\centering\small
-\caption{Published sentences. Substantive readings: agree / disagree / undecided (UNKNOWN) with the source; claims
-judged on the intended reading (one SSP claim has none).}
+\caption{Published sentences per block of sources (number of sources). A/D/U: the checker's verdict agrees with the
+source, disagrees, or leaves it undecided (\U). Identity readings (consistency, conservation) are counted apart. A
+claim is judged by its intended reading; SSP claims with none: \pubSSPClaimsNone.}
 \label{tab:published}
-\begin{tabular}{@{}lrrrr@{}}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcrc@{}}
 \toprule
-Sources & claims & substantive & identities & claims \\ \midrule
-notes, 2 papers & \pubOneClaims & \pubOneSubst: \pubOneSubstSrcAgree/\pubOneSubstSrcDis/\pubOneSubstSrcUnd
+ & & substantive & identity & claims vs.\ source \\
+sources & claims & readings: A/D/U & readings & A/D/U \\ \midrule
+notes, papers (\pubOneSources) & \pubOneClaims & \pubOneSubst: \pubOneSubstSrcAgree/\pubOneSubstSrcDis/\pubOneSubstSrcUnd
   & \pubOneTrivial & \pubOneClaimsAgree/\pubOneClaimsDis/\pubOneClaimsUnd \\
-FV textbooks & \pubFVClaims & \pubFVSubst: \pubFVSubstSrcAgree/\pubFVSubstSrcDis/\pubFVSubstSrcUnd
+FV textbooks (\pubFVSources) & \pubFVClaims & \pubFVSubst: \pubFVSubstSrcAgree/\pubFVSubstSrcDis/\pubFVSubstSrcUnd
   & \pubFVTrivial & \pubFVClaimsAgree/\pubFVClaimsDis/\pubFVClaimsUnd \\
-SSP sources & \pubSSPClaims & \pubSSPSubst: \pubSSPSubstSrcAgree/\pubSSPSubstSrcDis/\pubSSPSubstSrcUnd
+SSP sources (\pubSSPSources) & \pubSSPClaims & \pubSSPSubst: \pubSSPSubstSrcAgree/\pubSSPSubstSrcDis/\pubSSPSubstSrcUnd
   & \pubSSPTrivial & \pubSSPClaimsAgree/\pubSSPClaimsDis/\pubSSPClaimsUnd \\ \bottomrule
 \end{tabular}
 \end{table}
 
-All but \pubPredMismatches{} verdicts matched our predictions. Both exceptions are UNKNOWN: an unsimplified square root
-and a row printed to sum to $1+10^{-15}$. Three claims disagree with their source on the intended reading. The notes
-say ``The Rusanov scheme (4.32) is monotone''. For Burgers' equation, $H$ falls from \pubRusHBefore{} to
-\pubRusHAfter{} as $u_0$ grows by \pubRusDu{} at $(\pubRusState)$, $\lambda=\pubRusLam$, within the notes'
-$\lambda\max|u|\le\pubRusCfl$; we rechecked this in exact arithmetic. The proof treats the local wave speed as
-constant. The SSP monograph's Table~6.1 gives $C_{\text{eff}}=0.377$ for SSPRK(5,4), while $C\approx\pubSSPfourC$ gives
-$C/5\approx\pubSSPfourCfive$ (the book's own p.~23) and $C/4\approx\pubSSPfourCfour$. The third is a convention: for a
-reducible method the book assigns the reduced method's coefficient, while the tableau has $C=\pubRedC$. In the other
-refuted readings the surrounding text supplies what our reading left out: a misprinted SSPRK(5,3), whose printed form
-has $C\approx\pubSSPfiveThreeC$ while the intended form holds; ``twice as large'', which is approximate
-($C=\pubSSPtenC$); and a row-sum condition stated just before a hypothesis list. A refuted reading does not mean the
-source is wrong, and an instance that holds does not verify a universal sentence.
+All but \pubPredMismatches{} of the \pubRunReadings{} verdicts matched our predictions; the exceptions are \U{} (an
+unsimplified square root; a row printed to sum to $1+10^{-15}$). On the intended reading, \pubClaimsDis{} claims
+disagree with their source. (1)~The notes say ``The Rusanov scheme (4.32) is monotone. The proof follows as above''
+(Sec.~4.4.4, p.~50). The sentence states no bound; we read it for Burgers' equation under the CFL bound we read from
+the notes' (4.10), $\lambda\max|u|\le\pubRusCfl$, which the Lax--Friedrichs proof ``above'' uses. This reading is the
+case $c = \pubRusCfl$ of part~(ii) of the Proposition of Section~\ref{sec:rusanov}; the run's witness: $H$ falls
+from \pubRusHBefore{} to \pubRusHAfter{} as $u_0$ grows by \pubRusDu{} at $(\pubRusState)$, $\lambda=\pubRusLam$,
+rechecked in exact arithmetic. Our preregistered account of the gap: the computation ``above'' has a constant
+viscosity coefficient, while in (4.32) it is the local wave speed, whose derivative that computation lacks.
+(2)~The SSP monograph's Table~6.1 (p.~84) gives $C_{\text{eff}}=\pubSSPfourTable$ for the five-stage SSPRK(5,4);
+the checker's $C\approx\pubSSPfourC$ gives $C/5\approx\pubSSPfourCfive$, as the book's own p.~23 says, and
+$C/4\approx\pubSSPfourCfour$. (3)~A convention: for a reducible method the book assigns the reduced method's
+coefficient, while the tableau has $C=\pubRedC$. The other readings that disagree with their source are the notes'
+footnote bound~1 for (1), which fails likewise, and those where nearby text supplies what our reading left out: a
+misprinted SSPRK(5,3), whose printed form has $C\approx\pubSSPfiveThreeC$ while the intended form holds; ``twice as
+large'', which is approximate ($C=\pubSSPtenC$); and a row-sum condition stated just before a hypothesis list. A
+refuted reading does not mean the source is wrong, and an instance that holds does not verify a universal sentence.

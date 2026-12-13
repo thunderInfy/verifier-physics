@@ -6,8 +6,8 @@ every number goes through \\rn{key} or \\rv{key}, and each directory's numbers.t
 the keys its .tex files print, copied byte for byte (same key, value and source) from papers/scheme-claims/numbers.tex,
 in that file's order. The website builds each paper directory on its own (`git archive main papers/<name>`), so
 nothing is \\input across directories: the generated .tex files the paper inputs from the long manuscript, and the
-files the supplement inputs from this directory (the Rusanov proposition and its proof, the full per-kind table),
-are copied, and these copies are checked to be identical.
+files the supplement inputs from this directory (the Rusanov proposition and its proof, the full per-kind table,
+the published-claims macros), are copied, and these copies are checked to be identical.
 
     python3 sync_numbers.py          # rewrite both numbers.tex files and the copied files
     python3 sync_numbers.py --check  # exit 1 if any of them is out of date
@@ -29,7 +29,9 @@ SUPPLEMENT = HERE.parent / "workshop-exact-checker-supplement"
 COPIED = ("farkas_identity.tex",)
 # Files the supplement \input's, copied unchanged from this directory: {name in the supplement: source}.
 SUPPLEMENT_COPIED = {"rusanov_prop.tex": HERE / "proofs" / "rusanov_prop.tex",
-                     "p1_eval_table.tex": HERE / "p1_eval_table.tex"}
+                     "p1_eval_table.tex": HERE / "p1_eval_table.tex",
+                     # the \pub... macros of the published-claims run (benchmark/published/score.py --tex)
+                     "published_numbers.tex": HERE / "published_numbers.tex"}
 
 USE_RE = re.compile(r"\\r[nv]\{([^}]+)\}")
 COMMENT_RE = re.compile(r"(?<!\\)%.*")  # a TeX comment; \% is a percent sign

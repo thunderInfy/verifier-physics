@@ -32,6 +32,7 @@
 \makeatother
 \input{numbers.tex}
 \input{rusanov_prop.tex}% a copy of ../workshop-exact-checker/proofs/rusanov_prop.tex (sync_numbers.py keeps it identical)
+\input{published_numbers.tex}% a copy of ../workshop-exact-checker/published_numbers.tex (score.py --tex; Section H)
 \def\UrlBreaks{\do\/\do\.\do\:\do\_}
 
 \newcommand{\code}[1]{\texttt{#1}}
@@ -51,7 +52,8 @@ Schemes''}
 \noindent This supplement holds what the six-page paper cuts: the source of every reported result (A), the full proof of
 the Rusanov proposition and what Lean checks of it (B), the full per-kind evaluation table (C), the assurance level
 of every verdict of the pinned run (D), why the claim-kind counts read \rn{diff.schemekinds}, \rn{table.claims} and
-\rn{families.kinds} (E), the full list of known faults (F), and text the paper shortened (G). Sections, tables and
+\rn{families.kinds} (E), the full list of known faults (F), text the paper shortened (G), and the published-claims
+run in full (H). Sections, tables and
 paragraphs of ``the paper'' are those of the paper. Paths are relative to the repository's root.
 
 % ====================================================================================================
@@ -65,7 +67,11 @@ two test bounds $c = 334/1000$ and $c = 1/2$ of the paper's Section~3 (from \cod
 of that file, which reads the record named below; \code{tests/\allowbreak{}test\_paper\_numbers.py} runs every
 function again and compares its value with the printed one. The one exception is the table of
 Section~D by claim kind (\code{assurance\_by\_kind.tex}): \code{tools/\allowbreak{}sign\_cover.py} writes it with
-its numbers, and \code{tests/\allowbreak{}test\_sign\_cover.py} writes it again and compares.
+its numbers, and \code{tests/\allowbreak{}test\_sign\_cover.py} writes it again and compares. The published-claims
+numbers of the paper's Section~4.5 and of Section~H are \code{\textbackslash pub...} macros of
+\code{published\_numbers.tex}, written by \code{benchmark/\allowbreak{}published/\allowbreak{}score.py -{}-tex} from
+the raw outputs under \code{benchmark/\allowbreak{}published/\allowbreak{}run/}; \code{tests/\allowbreak{}test\_published\_stage2.py}
+derives them again and compares.
 
 \medskip
 {\footnotesize\noindent
@@ -85,7 +91,7 @@ exactly & \code{rusanov\_c1\_mechanism}; \code{farkas\_identity} (writes \code{f
 the whole-domain Lean theorems of the paper's Section~3 (no key) & \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_results.json}
 (Lean's output per generated file, judged by the checker's own rule) & \code{tools/\allowbreak{}sign\_cover.py}
 (\code{emit}, \code{ingest}); \code{tests/\allowbreak{}test\_sign\_cover.py} \\
-the monotonicity theorem \code{u7\_monotone} of the paper's Section~3 (no key) &
+the monotonicity theorem \code{u7\_monotone3} of the paper's Section~3 (no key) &
 \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_gluing\_results.json} & \code{tools/\allowbreak{}sign\_cover.py} \\
 \code{families.kinds}, \code{families.other} & \code{physverify/\allowbreak{}claimkinds.py} (the claim-kind registry) &
 \code{claim\_families} \\
@@ -162,16 +168,30 @@ cell $C_k$ and $\partial_j$ the partial derivative in the $j$-th stencil value:
   (\code{SignCover.whole}, through \code{SignCover.cover}: every point lies on the closed cell of some leaf of a
   binary sign-split tree, by induction with \code{le\_total}) to the split tree that
   \code{tools/\allowbreak{}sign\_cover.py} rebuilds from the cells, and cites the cell theorems;
-\item \emph{monotonicity theorem} \code{u7\_monotone}: for all real $\lambda > 0$ and each stencil argument, with
+\item \emph{axis theorem} \code{u7\_monotone}: for all real $\lambda > 0$ and each stencil argument, with
   the other two fixed, $H$ is non-decreasing (\code{MonotoneOn}) on every interval $[a,b]$ all of whose points satisfy
   the six CFL inequalities. Its proof applies generic gluing lemmas (\code{SignCover.monotoneOn\_of\_local\_deriv}: a
   function continuous on $[a,b]$ that equals, to the right of every point, a differentiable function with derivative
-  $\ge 0$ is monotone on $[a,b]$; \code{SignCover.SplitTree.right\_cell}; joined in
-  \code{SignCover.monotoneOn\_of\_cells}) to the split tree restricted to each axis, with each leaf's facts from the
-  cell theorems; Lean itself proves that each cell polynomial has the derivative used there. Accepted with the
-  standard axioms only, on the record in
-  \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_gluing\_results.json}.
+  $\ge 0$ is monotone on $[a,b]$; \code{SignCover.SplitTree.right\_cell}: at every point of the axis one cell holds
+  on a whole interval to its right; joined in \code{SignCover.monotoneOn\_of\_cells}) to the split tree restricted
+  to each axis, with each leaf's facts from the cell theorems. On each leaf Python supplies the cell polynomial's
+  coefficients along the axis (Horner form); Lean checks by ring normalisation that $H$ equals that polynomial
+  (from the cell theorem's $H = P_k$) and that the cell theorem's $\partial_j P_k$ equals the polynomial's
+  derivative, which is Lean's own (\code{SignCover.hasDerivAt\_horner}). So the derivatives are checked in Lean,
+  not taken from Python;
+\item \emph{monotonicity theorem} \code{u7\_monotone3}: for all real $\lambda > 0$, $H$ is monotone on
+  $B_{\lambda,1/3}$ in the componentwise order: \code{MonotoneOn3} (\code{lean/\allowbreak{}PhysVerify/\allowbreak{}Scheme.lean})
+  of the per-value condition $0 \le \tfrac13 - \lambda u$, $0 \le \tfrac13 + \lambda u$ and $H$, i.e.\ $u \le v$
+  componentwise, every $u_j$ and $v_j$ in the box, implies $H(u) \le H(v)$. Its proof applies
+  \code{SignCover.monotoneOn3\_of\_axes} (the condition's truth set is an interval, and $H$ monotone on every axis
+  segment inside the box gives $H(a,b,c) \le H(a',b,c) \le H(a',b',c) \le H(a',b',c')$) to the axis theorem: the
+  step ``One coordinate at a time'' of the proof above. $H$ is written out in the statement (each maximum through
+  square roots, exactly), by the statement writer from the spec; the theorem's name does not tie it to the spec.
 \end{itemize}
+Both are accepted with the standard axioms only (\code{\#print axioms}: propext, Classical.choice, Quot.sound), on
+the record in \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_gluing\_results.json}; the same gluing
+gives \code{<tag>\_monotone3} for each of the eight units of Section~D, all accepted
+(\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE.md}, section ``Lean-proved monotonicity of H'').
 The statements are over $u$ and every $\lambda > 0$; inside each cell proof the check's per-cell Farkas fact is proved
 in the scaled variables $w = \lambda u$ and moved back. $c$ is fixed at $1/3$. The same construction (not the same
 statement: each unit has its own update and domain, e.g.\ Engquist--Osher at $c = 1$) gives cell and cover theorems
@@ -180,9 +200,7 @@ with per-cell monotonicity proofs (Section~D). \code{uv run python tools/\allowb
 record holds each file's hash, Lean's output and the wall time. Two negative files, each with one cell left out of the
 statement, are rejected, as they must be.
 
-\emph{Not in Lean}: part~(i) for $c < 1/3$ (a smaller box, so it follows by inclusion); the step from ``in each
-argument'' to the componentwise order (the box is a product of intervals; the paragraph ``One coordinate at a
-time'' above); the symbolic bounds $\partial_y G \ge 1 - 3c$ for every $c$ (checked by the script, [S3]); and the
+\emph{Not in Lean}: part~(i) for $c < 1/3$ (a smaller box, so it follows by inclusion); the symbolic bounds $\partial_y G \ge 1 - 3c$ for every $c$ (checked by the script, [S3]); and the
 scaling to every $\lambda$ in the proof of part~(ii). Lean checks the $\lambda = 1$ witness of part~(ii) for every
 real $c > 1/3$; the scaling argument above gives part~(ii) for each $\lambda > 0$.
 In detail: \code{s0\_monotonicity\_sharp} (statement and proof in
@@ -231,8 +249,8 @@ runs (no judgement per verdict):
   cell holds (the split tree and \code{SignCover.cover}), $H$ with its square roots equals that cell's polynomial
   there, and the explicit polynomials Python computed as its partials are $\ge 0$ there (the check's per-cell
   certificate): a whole-domain certificate for monotonicity, made after the pin and applied to its verdicts. The
-  level does not include the step to ``$H$ is non-decreasing''; for Rusanov that step is the Lean theorem
-  \code{u7\_monotone} (Section~B). The \code{monotone\_\allowbreak{}under\_\allowbreak{}cfl} verdicts at this level
+  level does not include the step to ``$H$ is monotone''; for each of the eight units at this level that step is a
+  separate Lean theorem, \code{<tag>\_monotone3} (for Rusanov \code{u7\_monotone3}, Section~B). The \code{monotone\_\allowbreak{}under\_\allowbreak{}cfl} verdicts at this level
   rest on the certificate directly; the \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} verdicts reuse a
   monotonicity certificate and also need conservation, consistency and the unformalised Crandall--Majda implication
   (there is no Lean proof of the entropy limit here).
@@ -370,5 +388,96 @@ replayed. In the pinned run the planner failed on \rn{lean.pin.notaccepted} theo
 error, \rn{lean.pin.heartbeat} heartbeat cap); no verdict changed, and after two planner fixes the run at
 \code{\rn{lean.fixed.commit}} accepted \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the pin's
 specs.
+
+% ====================================================================================================
+\section*{H. Published sentences, read before the run}\label{app:published}
+
+The paper's Section~4.5 in full. Every number here is a macro of \code{published\_numbers.tex} (a copy of the
+paper's), which \code{benchmark/\allowbreak{}published/\allowbreak{}score.py -{}-tex} writes from the raw run outputs;
+\code{tests/\allowbreak{}test\_published\_stage2.py} re-derives it. Records: the preregistration
+\code{benchmark/\allowbreak{}published/\allowbreak{}PREREG.md} (stage~1) and its two addenda
+\code{ADDENDUM\_1B\_FV.md}, \code{ADDENDUM\_1B\_SSP.md} (stage~1b), the frozen claims files
+(\code{claims.json}, \code{claims\_1b\_FV.json}, \code{claims\_1b\_SSP.json}: quotes, every choice of every reading,
+the prediction and its reason), the candidate files (every sentence of the chosen sections with its verdict under the
+rules), the hash lists (\code{SHA256SUMS*}, with \code{CORRECTIONS.md}), and under \code{run/} the raw checker
+outputs of the three preregistered commands, \code{RUN.md} (start commit, checker tree, exit codes), and
+\code{RESULTS.md} / \code{results.json} (every reading, its verdict and evidence).
+
+\paragraph{Sources.} We read sections of \pubAllSourcesSeen{} sources. Claims came from \pubRunSources: the lecture
+notes of Mishra, Fjordholm and Abgrall (MAT4301, Oslo, 2023 copy), Gottlieb and Shu (Math.\ Comp.\ 1998) and Tadmor
+(Math.\ Comp.\ 1984) (stage~1, \pubOneSources{} sources); LeVeque (1992, 2002), Toro (2009) and Hesthaven (2018)
+(the FV share, \pubFVSources); the monograph of Gottlieb, Ketcheson and Shu (2011) and the review of Gottlieb, Shu
+and Tadmor (SIAM Rev.\ 2001) (the SSP share, \pubSSPSources). The others gave no claim: one FV text had no section
+in scope by the rule, two SSP papers only restated claims of the monograph, and two Runge--Kutta texts had no section
+on SSP coefficients. The source copies are not committed; the preregistration and the addenda name each source
+and the copy read.
+
+\paragraph{Rules.} A sentence is in scope if it states a property of a scheme or method (or of a class given by
+stated conditions) that an existing claim kind states, and if a spec can express it with nothing beyond conventions
+the source states (rules (a) and (b), \code{PREREG.md} section~1). Sentences we expected to be false or undecidable
+stayed in. Out of scope by these rules: \pubOneCandOut, \pubFVCandOut{} and \pubSSPCandOut{} candidate rows of the
+three blocks; the FV share's cap, fixed in advance, left \pubFVCandNotRun{} in-scope rows out of the run. A claim has
+one or more readings (spec plus kind): \emph{alternatives} (two defensible readings), \emph{conjuncts} (the sentence
+asserts every part) or \emph{instances} (the spec fixes one member of a class the sentence is about; an instance
+\R{} refutes a universal sentence, an instance \V{} does not verify it). Consistency and conservation readings are
+identities and are counted apart. Source agreement is decided only by \V{} or \R; \U{} and \textsf{MALFORMED} count
+as undecided. Which readings a claim's frozen ``intended'' text names, which kinds are identities, and the
+classification of each mismatch were written after the run (\code{score.py}: \code{INTENDED}, \code{TRIVIAL},
+\code{NOTES}).
+
+\paragraph{Counts.} \pubRunReadings{} readings of \pubRunClaims{} claims (\pubOneReadings, \pubFVReadings{} and
+\pubSSPReadings{} per block). Substantive readings agreeing / disagreeing / undecided with the source:
+\pubOneSubstSrcAgree/\pubOneSubstSrcDis/\pubOneSubstSrcUnd{} (stage~1),
+\pubFVSubstSrcAgree/\pubFVSubstSrcDis/\pubFVSubstSrcUnd{} (FV), \pubSSPSubstSrcAgree/\pubSSPSubstSrcDis/\pubSSPSubstSrcUnd{}
+(SSP); identity readings agreeing / undecided: \pubOneTrivialSrcAgree/\pubOneTrivialSrcUnd,
+\pubFVTrivialSrcAgree/\pubFVTrivialSrcUnd, \pubSSPTrivialSrcAgree/\pubSSPTrivialSrcUnd. Claims by the intended
+reading, agree / disagree / undecided: \pubOneClaimsAgree/\pubOneClaimsDis/\pubOneClaimsUnd,
+\pubFVClaimsAgree/\pubFVClaimsDis/\pubFVClaimsUnd, \pubSSPClaimsAgree/\pubSSPClaimsDis/\pubSSPClaimsUnd{}
+(SSP claims with no intended reading: \pubSSPClaimsNone). \code{RESULTS.md} pools no counts across blocks, on
+purpose; the paper's totals (\pubRunReadings{} readings, \pubClaimsDis{} claims that disagree) are plain sums of
+the per-block counts, not a rate.
+
+\paragraph{The mismatches.} \pubMismatches{} readings differ from our prediction (\pubPredMismatches) or, decided,
+from the source (\pubSrcMismatches); \code{RESULTS.md} gives each with its evidence and classification.
+\begin{itemize}
+\item \emph{Predictions missed}: the consistency of the Godunov flux for Burgers leaves a residual
+  $\tfrac12\sqrt{u^4/4} - u^2/4$, zero for every real $u$, that the normaliser does not reduce (\U, predicted \V;
+  the preregistration listed this flux's nested maxima of squares as a risk of \U{} for monotonicity); and the SSPRK(5,4) tableau as printed, whose last
+  row sums to $1 + 10^{-15}$, got \U{} where we predicted \textsf{MALFORMED} (undecided either way).
+\item \emph{Rusanov, the notes, p.~50} (Sec.~4.4.4): ``The Rusanov scheme (4.32) is monotone. The proof follows as
+  above.'' The sentence is for every differentiable $f$ and states no bound. Our readings (frozen in
+  \code{claims.json}): Burgers' equation (the equation of every experiment of the notes' Chapter~4) under the CFL
+  condition we read from the notes' (4.10), $\max_j |f'(U_j)|\,\Delta t/\Delta x \le \pubRusCfl$ (p.~39; ``as
+  above'' is the Lax--Friedrichs bullet, whose bound ``follows from the CFL condition (4.10)''), the intended
+  reading; the same under footnote~1 of p.~39, bound~1, an alternative; and linear advection, where the flux is
+  upwind (\V, an instance that does not verify the sentence). The maximum over all $j$ in (4.10) and the checker's
+  bound at each stencil state agree for a three-point scheme. Both Burgers readings are \R, as predicted; the
+  bound-$\pubRusCfl$ witness is the paper's ($\lambda = \pubRusLam$, state $(\pubRusState)$, $H$ from
+  \pubRusHBefore{} to \pubRusHAfter{} as $u_0$ grows by \pubRusDu), recomputed by \code{score.py} with its own
+  transcription of (4.32) in exact arithmetic, all four states within the bound. Our account, written in the
+  preregistration before the run: the proof ``as above'' copies the Lax--Friedrichs computation, whose viscosity
+  coefficient is a constant, while in (4.32) it is the local wave speed $\max(|f'(U_j)|, |f'(U_{j+1})|)$, whose
+  derivative enters the flux's partial derivatives. This is our reading of a one-line proof, not a statement of the
+  notes; we did not re-read the source after the run. On p.~51 (outside the chosen section) the notes list the
+  scheme among those monotone ``under a CFL condition like (4.10)''; ``like'' need not commit them to $1/2$.
+\item \emph{SSPRK(5,4), the monograph's Table~6.1} (p.~84): $C_{\text{eff}} = \pubSSPfourTable$. The checker's
+  exact enclosure gives $C \approx \pubSSPfourC$, so $C/5 \approx \pubSSPfourCfive$ (the value the same book gives on
+  p.~23, with $C_{\text{eff}} = C/m$, $m$ the number of function evaluations, p.~19) and $C/4 \approx \pubSSPfourCfour$. The upper
+  conjunct of the reading is \V; the lower one is \R.
+\item \emph{A convention}: the book gives a reducible method (Example~3.2) the coefficient of the forward Euler method
+  it reduces to; the checker computes the tableau's radius of absolute monotonicity, $C = \pubRedC$. Forward Euler
+  itself is \V.
+\item \emph{Readings that are not the intended one}: SSPRK(5,3) as printed (a misprint the preregistration
+  identified on the page images; the printed form has $C \approx \pubSSPfiveThreeC$, the intended form is \V{} in all
+  three conjuncts); ``twice as large a value of $C_{\text{eff}}$'' read as at least twice ($C = \pubSSPtenC$ for
+  SSPRK(10,4); the claim has no intended reading, since no tolerance is stated); a class theorem read with its
+  hypothesis list only, without the row-sum condition stated in the sentence before it (the reading with it is \V);
+  and the notes' footnote bound for Rusanov, above.
+\end{itemize}
+A refuted reading does not mean the source is wrong. Of the claims that disagree, we classify only the Rusanov
+sentence and the table entry as errors of the source, and both rest on our readings; the reducible method is a
+difference of conventions.
+An instance that holds does not verify a universal sentence. The section choice was not blind: we read more of the
+sources before fixing the sections, and the stage-1 section was chosen because it holds the Rusanov sentence.
 
 \end{document}

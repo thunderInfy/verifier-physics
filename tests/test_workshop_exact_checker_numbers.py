@@ -103,19 +103,26 @@ def test_the_supplement_commit_is_defined_once_and_cited():
     assert "\\cite{supplement}" in tex
 
 
-def test_the_published_claims_slot_is_left_empty():
+def test_the_published_claims_section_is_in_the_paper_and_the_supplement():
+    """Section 4.5 is published_slot.tex, input once before Section 5; its numbers come from published_numbers.tex,
+    which the supplement holds as a copy (Section H)."""
     tex = (PAPER / "main.tex").read_text(encoding="utf-8")
-    assert tex.count("% SLOT: published claims (stage 2), ~0.4 page") == 1
-    after = tex.split("% SLOT: published claims (stage 2), ~0.4 page", 1)[1].lstrip()
-    assert after.startswith("% ===="), "something was written into the slot"
+    assert "% SLOT" not in tex
+    assert tex.count("\\input{published_slot}") == 1 and "\\input{published_numbers.tex}" in tex
+    assert tex.index("\\input{published_slot}") < tex.index("\\section{What failed, and the limits}")
+    assert "\\label{sec:published}" in (PAPER / "published_slot.tex").read_text(encoding="utf-8")
+    supp = (SUPPLEMENT / "main.tex").read_text(encoding="utf-8")
+    assert "\\input{published_numbers.tex}" in supp and "\\label{app:published}" in supp
+    assert SUPPLEMENT / "published_numbers.tex" in _sync().expected()
 
 
 def test_the_caveats_that_must_stay_in_the_paper():
     paper = _flat(PAPER / "main.tex")
     for said in (
-            # Lean proves monotonicity in each argument at c = 1/3 (u7_monotone); what stays by hand is named
-            "\\code{u7\\_monotone}", "\\emph{By hand only:} $c < 1/3$, the step from ``each argument'' to the "
-            "componentwise order, and the scaling in part~(ii)",
+            # Lean proves monotonicity in the componentwise order at c = 1/3 (u7_monotone3); what stays by hand is named
+            "\\code{u7\\_monotone3}: $H$ is monotone on $B_{\\lambda,1/3}$ in the componentwise order",
+            "so Lean, not Python, checks the derivatives used",
+            "\\emph{By hand only:} $c < 1/3$ (a smaller box) and the scaling in part~(ii)",
             # the differential test checks only a stated sentence's logic
             "The test checks only a stated sentence's logic",
             # the formal readings: no independent specialist review (no sentence about who or what wrote them)
@@ -127,13 +134,12 @@ def test_the_caveats_that_must_stay_in_the_paper():
             # the Julia reader's runtime check: all its yes cases are entropy-conservative, so coverage, not power
             "all \\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check "
             "catches a false acceptance.",
-            # the lecture-notes sentence, unchanged in substance
+            # the lecture-notes sentence: Section 3 points to Section 4.5, which reads it under (4.10), our reading
             "We found no source that states this constant for the local-speed flux. That search (December 2026) was "
             "narrow: the lecture notes \\cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a "
-            "constant (Sec.~4.4.4, p.~50; Sec.~4.5.1, p.~51 lists it among schemes monotone ``under a CFL condition "
-            "like (4.10)'', and their (4.10) bounds $\\max_j|f'(U_j)|\\,\\Delta t/\\Delta x$ by $1/2$, where part (ii) "
-            "gives a decreasing pair; ``like'' need not commit them to that bound). We claim nothing about textbooks, "
-            "which we are still examining."):
+            "constant (Section~\\ref{sec:published} reads that sentence; p.~51 lists the scheme among those monotone "
+            "``under a CFL condition like (4.10)'', and ``like'' need not commit them to the $1/2$ of (4.10)). We claim "
+            "nothing about textbooks, which we are still examining."):
         assert said in paper, said
     # no sentence about sessions, models or how the text was written
     for gone in ("session", "model family", "Automated"):

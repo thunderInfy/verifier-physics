@@ -30,6 +30,7 @@
 \makeatother
 \input{numbers.tex}
 \input{proofs/rusanov_prop.tex}% the Rusanov proposition: statement in Section 3, proof in the supplement
+\input{published_numbers.tex}% \pub... macros of the published-claims run (benchmark/published/score.py --tex)
 \def\UrlBreaks{\do\/\do\.\do\:\do\_}
 
 \newcommand{\code}[1]{\texttt{#1}}
@@ -102,7 +103,7 @@ carry these to the limit of fine grids \cite{laxwendroff1960,crandallmajda1980}.
 
 Two results frame the paper. (a)~For Rusanov's scheme on Burgers' equation, the checker refutes the illustrative
 claim of monotonicity at CFL~1 with an exact counterexample and verifies it at CFL~1/3 by cell-wise Farkas
-certificates; Lean proves the update non-decreasing in each argument at 1/3, and we prove that 1/3 is sharp
+certificates; Lean proves the update monotone (componentwise order) at 1/3, and we prove that 1/3 is sharp
 (Section~\ref{sec:rusanov}). Lecture notes list the scheme among those monotone ``under a CFL condition like
 (4.10)'' \cite[Sec.~4.5.1, p.~51]{mishranotes2023}; we found no source stating the constant, in a narrow search,
 and claim no priority for it. (b)~Against z3 and cvc5 no decided answer disagreed, yet the checker said \V{} on
@@ -113,7 +114,7 @@ As a tool, the work contributes four things. (1)~A claim language: a library of 
 stated in a registry a reviewer can read; the user names a property and writes no logic. (2)~An exact checker whose
 answer is \V, \R{} or \U, printed with the premises it used, with exact evidence for each exact \R{} and, for many
 \V{}s, Farkas or other certificates that Lean replays. (3)~An evaluation, with the assurance level of every verdict
-of our pinned run stated (Section~\ref{sec:eval}). (4)~An account of what failed (Section~\ref{sec:limits}). These
+of our pinned run stated, and a preregistered run on \pubRunClaims{} published claims (Section~\ref{sec:eval}). (4)~An account of what failed (Section~\ref{sec:limits}). These
 are supported on the cases tested. The supplement \cite{supplement} holds every proof, table and caveat cut from
 these six pages, and the record and function behind every reported result (\supp{A}).
 
@@ -231,10 +232,11 @@ $c = 1/3$.
 accepts with the standard axioms only: per cell $C_k$ (linear sign conditions), that $H$ agrees there with the
 cell's polynomial $P_k$ and that the three expressions Python computed as the partials of $P_k$ are $\ge 0$; that the
 \rv{rusanov.third.cells} closed cells cover the CFL box (a generic lemma on sign-split trees); and theorem
-\code{u7\_monotone}: $H$ is non-decreasing in each argument along every segment of $B_{\lambda,1/3}$, joining the
-cell facts by generic lemmas, so Lean, not Python, checks the derivatives used there. $H$ is written as in the spec
-($\sqrt{x^2}$ for $|x|$), the box as six linear inequalities. \emph{By hand only:}
-$c < 1/3$, the step from ``each argument'' to the componentwise order, and the scaling in part~(ii) (\supp{B}).
+\code{u7\_monotone3}: $H$ is monotone on $B_{\lambda,1/3}$ in the componentwise order, i.e.\ part~(i) at
+$c = 1/3$. Its proof joins the cell facts along each axis by generic lemmas, where a ring identity checks each
+partial Python supplied against Lean's own derivative of $P_k$ along that axis; so Lean, not Python, checks the
+derivatives used. $H$ is written as in the spec ($\sqrt{x^2}$ for $|x|$), the box as six linear inequalities.
+\emph{By hand only:} $c < 1/3$ (a smaller box) and the scaling in part~(ii) (\supp{B}).
 
 \paragraph{The sharp bound.} \RusanovProposition
 
@@ -255,10 +257,10 @@ the script \code{proofs/\allowbreak{}rusanov\_check.py}, not by Lean; tests at \
 tests only.
 
 We found no source that states this constant for the local-speed flux. That search (December 2026) was narrow: the
-lecture notes \cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a constant (Sec.~4.4.4,
-p.~50; Sec.~4.5.1, p.~51 lists it among schemes monotone ``under a CFL condition like (4.10)'', and their (4.10)
-bounds $\max_j|f'(U_j)|\,\Delta t/\Delta x$ by $1/2$, where part (ii) gives a decreasing pair; ``like'' need not
-commit them to that bound). We claim nothing about textbooks, which we are still examining.
+lecture notes \cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a constant
+(Section~\ref{sec:published} reads that sentence; p.~51 lists the scheme among those monotone ``under a CFL
+condition like (4.10)'', and ``like'' need not commit them to the $1/2$ of (4.10)). We claim nothing about
+textbooks, which we are still examining.
 
 % ====================================================================================================
 \section{Evaluation}\label{sec:eval}
@@ -348,7 +350,7 @@ A verdict is only as strong as what backs it. Table~\ref{tab:assure} counts the 
 Lean numbers Section~\ref{sec:lean} reports (\rn{p1.assure.units} specs, \rn{p1.assure.total} verdicts), by the
 strongest evidence each has (scheme, variational, kernel). ``Lean, whole domain'' is the cell-and-cover
 form of Section~\ref{sec:rusanov}, from certificates made after the pin; the step to monotonicity is not part of the
-level (for Rusanov it is a Lean theorem). The \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} verdicts
+level (for each of its units it is a separate Lean theorem, \supp{B}). The \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} verdicts
 among them reuse a monotonicity certificate and also rest on conservation, consistency and the unformalised
 Crandall--Majda theorem. ``Whole statement'': the Lean theorem is the statement writer's whole statement, whose
 domain may be narrower (the positivity and TVD writers assume $\lambda > 0$ where the claimed range includes
@@ -389,7 +391,8 @@ only. \emph{It does not guarantee} that the statement is the right reading of th
 (no independent reader checked our readings), that the cells cover every state where a label is per cell, or
 anything about float64 code: empirical checks are never replayed.
 
-% SLOT: published claims (stage 2), ~0.4 page
+% Published claims (stage 2): text in published_slot.tex, its numbers in published_numbers.tex (score.py --tex).
+\input{published_slot}
 
 % ====================================================================================================
 \section{What failed, and the limits}\label{sec:limits}
@@ -405,9 +408,9 @@ the property query, and its rule flagged all \rn{diff.undefined.flagged}. On hea
 \rv{p1.full.empty.claims} of these cases \textsf{MALFORMED} (fault 6, fixed for these forms). \emph{A gap remains:}
 domain restrictions added apart from the CFL range ($\lambda > 0$, a non-zero denominator in $\lambda$) are not yet
 checked for joint feasibility with it, so some claims whose premises have no model still get \V{} (e.g.\ a CFL
-bound of zero on a flux of non-zero speed). A misformalization shared by spec and encoding passes. Class kinds,
-limits $\Delta x \to 0$, systems and reading a printed sentence into a spec were not tested; the specs are our
-generator's.
+bound of zero on a flux of non-zero speed). A misformalization shared by spec and encoding passes. The test
+covered no class kinds, limits $\Delta x \to 0$ or systems; its specs are our generator's. We alone read the
+published sentences into specs (Section~\ref{sec:published}); no independent reader checked those readings.
 
 \paragraph{Known faults.} We list \rn{faults.told} fault families in the checking itself, selected from
 \rn{faults.rows} fault-log rows (the list and the log: \supp{F}). Those that bear on this paper's verdicts are of one
@@ -492,8 +495,8 @@ Lean certificate.
 
 For claims about one update formula, named claim kinds with exact verdicts and re-checkable witnesses are feasible;
 their worst failure was one that agreement on a universal sentence cannot reveal. Next: check joint feasibility of
-domain restrictions, replay cell splitting, close coverage losses, test class kinds, limits and systems, and read
-published sentences into claims, with specialist review.
+domain restrictions, replay cell splitting, close coverage losses, test class kinds, limits and systems, and have
+specialists review our readings of published sentences.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

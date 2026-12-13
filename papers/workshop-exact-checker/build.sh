@@ -4,7 +4,7 @@
 # papers/workshop-exact-checker-supplement/) are out of date with the long manuscript (sync_numbers.py rewrites them),
 # on undefined references or citations, on an overfull hbox wider than 5pt or an overfull vbox taller than 5pt, or if
 # the PDF has more than 6 pages. Reports the pages and the free space after the paper's end (\paperendmark) on the
-# last page, which must leave room for the published-claims slot (MIN_FREE, in pages; default 0.4).
+# last page, which must be at least MIN_FREE pages (default 0: the published-claims section is now in the text).
 # The first build of a new package needs network (tectonic fetches it once, then caches it).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -13,7 +13,7 @@ TECTONIC=${TECTONIC:-$(command -v tectonic || echo "$HOME/.local/bin/tectonic")}
 OUT=${OUT:-/tmp/workshop-exact-checker-build}
 mkdir -p "$OUT"
 "$TECTONIC" -X compile main.tex --outdir "$OUT" --keep-logs --keep-intermediates
-OUT="$OUT" MIN_FREE="${MIN_FREE:-0.4}" python3 -I - <<'EOF'
+OUT="$OUT" MIN_FREE="${MIN_FREE:-0}" python3 -I - <<'EOF'
 import os, re, sys
 out = os.environ["OUT"]
 log = open(os.path.join(out, "main.log"), encoding="utf-8", errors="replace").read()
@@ -42,5 +42,5 @@ print(f"build.sh: {pages} pages (limit 6); the paper ends on page {page}, "
 if pages > 6 or page > 6:
     sys.exit("build.sh: more than 6 pages")
 if free < float(os.environ["MIN_FREE"]):
-    sys.exit("build.sh: less free space than the published-claims slot needs")
+    sys.exit("build.sh: less free space than MIN_FREE")
 EOF

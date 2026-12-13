@@ -33,7 +33,8 @@ decreasing steps lie.
 ### Checked by hand only
 
 - The Lemma (mean value theorem on each closed piece, then chaining through breakpoints).
-- Reduction to one coordinate at a time (the box is a product of intervals).
+- Reduction to one coordinate at a time (the box is a product of intervals); at c = 1/3 Lean also proves it
+  (`SignCover.monotoneOn3_of_axes`, below).
 - **Covering**: for each coordinate with the other two fixed, the kink points {0, +-r} cut [-c, c] into
   finitely many closed intervals on which the sign of t and each comparison \|t\| vs r are fixed, so G is
   one polynomial on each and these intervals cover [-c, c]. The checker (and S3) bound partials cell by
@@ -41,11 +42,12 @@ decreasing steps lie.
   Since 2026-12-12 Lean checks part of this at c = 1/3 (benchmark/sign_cover/, tools/sign_cover.py): one
   theorem per sign cell and one whole-domain theorem saying that every point of the CFL box (every lambda > 0)
   lies on some cell, where H equals that cell's polynomial and the expressions Python computed as its partials
-  are >= 0. Theorem `u7_monotone` (standard axioms only) then proves, for every lambda > 0, that H is
-  non-decreasing in each argument along every segment of the box B_{lambda,1/3}: it joins the cell facts by
-  generic gluing lemmas, so Lean also checks the derivatives there. Still by hand: c < 1/3 (a smaller box), the
-  step from "each argument" to the componentwise order (the box is a product of intervals), and the scaling in
-  part (ii).
+  are >= 0. Theorem `u7_monotone3` (standard axioms only) then proves, for every lambda > 0, that H is
+  monotone in the componentwise order on the box B_{lambda,1/3} (`MonotoneOn3`, lean/PhysVerify/Scheme.lean):
+  generic gluing lemmas join the cell facts along each axis (`SignCover.monotoneOn_of_cells`; there a ring
+  identity checks each partial Python supplied against Lean's derivative of the cell polynomial in Horner form,
+  `SignCover.hasDerivAt_horner`), and `SignCover.monotoneOn3_of_axes` joins the three axes. Still by hand:
+  c < 1/3 (a smaller box) and the scaling in part (ii).
 - The short inequality chains for each partial in the .tex (S3 confirms the resulting bounds on every
   cell independently, so an error in a chain would not hide a false bound).
 - G continuous (composition of continuous maps); only used to say G agrees with each cell polynomial on
@@ -63,5 +65,6 @@ We found no source that states the constant 1/3 for the local-speed (Rusanov) fl
 was narrow: the lecture notes by Mishra, Fjordholm and Abgrall (MAT4301 PDF, University of Oslo, autumn 2023
 course page) say in Sec. 4.4.4 (p. 50) that the Rusanov scheme is monotone, "The proof follows as above", with no
 constant; Sec. 4.5.1 (p. 51) lists it among three-point monotone schemes "under a CFL condition like (4.10)", and
-(4.10) is max_j |f'(U_j)| dt/dx <= 1/2, where part (ii) gives a decreasing pair. Textbooks are being examined
-separately; the paper claims nothing about them, and no novelty.
+(4.10) is max_j |f'(U_j)| dt/dx <= 1/2, where part (ii) gives a decreasing pair. The paper's published-claims
+section (benchmark/published/, claim MFA-10) reads the p. 50 sentence under (4.10), our reading. Textbooks are
+being examined separately; the paper claims nothing about them, and no novelty.
