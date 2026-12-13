@@ -52,7 +52,8 @@ Schemes''}
 \noindent This supplement holds what the six-page paper cuts: the source of every reported result (A), the full proof of
 the Rusanov proposition and what Lean checks of it (B), the full per-kind evaluation table (C), the assurance level
 of every verdict of the pinned run (D), why the claim-kind counts read \rn{diff.schemekinds}, \rn{table.claims} and
-\rn{families.kinds} (E), the full list of known faults (F), text the paper shortened (G), and the published-claims
+\rn{families.kinds} (E), the \rn{faults.told} selected fault families, with a pointer to the full fault log
+\code{docs/\allowbreak{}FAULTS.md} (F), text the paper shortened (G), and the published-claims
 run in full (H). Sections, tables and
 paragraphs of ``the paper'' are those of the paper. Paths are relative to the repository's root.
 
@@ -117,7 +118,7 @@ every \code{p1.assure.*} key (the paper's Table~3, Table~\ref{tab:assure} here) 
 \code{tools/\allowbreak{}sign\_cover.py}'s \code{level\_rows} (also written to
 \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE\_PIN.md}) & \code{p1\_eval};
 \code{tests/\allowbreak{}test\_sign\_cover.py} \\
-every \code{lean.pin.*} and \code{lean.fixed.*} key, \code{lean.all.limit} &
+every \code{lean.pin.*} and \code{lean.fixed.*} key, \code{lean.all.limit}, \code{lean.all.retrylimit} &
 \code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json} (the pinned run),
 \code{lean\_measured\_fee9d14.json} (the run after the planner fixes), written by \code{measure\_lean.py} &
 \code{lean\_current}, \code{lean\_replay\_all} \\
@@ -336,7 +337,7 @@ the replay (fixed: \U); (4)~a proof text could make Lean accept a later, false s
 tried); (5)~another tool's interval exp/log could round the wrong way (fixed: padded outward; tested, not proven);
 (6)~claims over an empty set were vacuously \V{} (a separate sweep, of our keys only, found \rn{emptyset.wrong.main}
 such inputs on main before the fix; the reversed-range and negative-bound forms, restrictions on $\lambda$
-with no common point, and a stated identity's domain with no point are now ill-posed, below); (7)~latent: a JSON decimal read as a binary float (no recorded verdict used it; numeric input is now read
+with no common point, and a stated identity's domain proved empty are now ill-posed, below); (7)~latent: a JSON decimal read as a binary float (no recorded verdict used it; numeric input is now read
 through its decimal text, but a JSON number with more than 15 significant digits is still rounded by the JSON
 parser first, so exact rational input should be written as a string); (8)--(12)~Five faults of one shape in a prototype Julia-source reader (outside this paper; under
 active fault-finding) that certified code it had not read or Julia would not run (a rebound argument, skipped
@@ -365,20 +366,21 @@ $\lambda$, so it bounds nothing); $|\nu| \le c$; and, where the row assumes them
 bounds have rational ends, so they meet in an interval, decided exactly; if it is a single point, each denominator is
 evaluated there exactly. No common point: the row is \textsf{MALFORMED}, with the conflicting restrictions as its
 witness, and so is every claim it decides. A restriction the row rests on that is not read as a bound (a $\nu$ range
-with no constant $a$; a CFL line with $f'$ not affine) leaves the domain undecided: if the bounds read leave a point,
+with no constant $a$ outside SSP at CFL $0$; a CFL line with $f'$ not affine) leaves the domain undecided: if the bounds read leave a point,
 the \V{} becomes \U{} with the reason (an empty domain from the bounds read stays \textsf{MALFORMED}). Both inputs above are now \textsf{MALFORMED}; domains of one point keep
 their verdict (positivity of upwind on $[0,0]$, Lax--Friedrichs positivity on $[1,1]$, Burgers' Rusanov scheme at
 monotone bound $0$, whose domain is the states $u = 0$); \code{tests/\allowbreak{}test\_empty\_domain.py}. On the
 long paper's main store no claim or check changed (the Lean store carried to the new key, commit \code{45ea553a});
 in the empty-set sweep three answers on the minmod carrier at bound $0$ (which assumes $\lambda > 0$ and
-$|\nu| \le 0$) moved to \textsf{MALFORMED} (\code{tests/\allowbreak{}test\_empty\_set\_sweep.py}).
+$|\nu| \le 0$) moved to \textsf{MALFORMED} (commit \code{742a2b37}; the three are listed and checked as
+\code{EMPTY\_DOMAIN\_SINCE\_1213} in \code{tests/\allowbreak{}test\_empty\_set\_sweep.py}).
 
 \emph{Since closed.} Two gaps remained after \code{742a2b37}, and both are now closed. (a)~A \code{stated\_identity}
 claim whose stated domain contradicts itself got \V. Its \V{} now needs a point of the domain (the stated conditions,
 $\lambda > 0$ where the claim involves $\lambda$, every written denominator non-zero): a point the search finds,
 evaluated again exactly before it is reported, or, when every condition is affine, an exact decision in $\mathbb{Q}$
 (Fourier--Motzkin elimination with strict and non-strict inequalities, after splitting each quotient and each
-denominator by sign). An empty domain is \textsf{MALFORMED}, with a minimal set of conflicting conditions named; a
+denominator by sign). A domain proved empty is \textsf{MALFORMED}, with a minimal set of conflicting conditions named; a
 domain that is not affine and in which no point is found is \U{} (commits \code{2387d424}, \code{45f5fb39}; the same
 decision on the path where the residual is not $0$ and no counterexample is found, \code{4dc72c96}; the \V{} lists
 what the decision assumed, \code{baf856ff}). The upwind amplification identity with domain $\nu > 1$, $\nu < 0$, and
@@ -388,7 +390,9 @@ read \V{} before and both read \textsf{MALFORMED} now, the two conditions named 
 stood. Every check of a $\nu$ range refuses such a flux before a \V, except SSP at CFL $0$ (every stage is $u^n$), so
 that was the only case a check could reach; it is now read exactly as $\lambda \in [0, 0]$, and a restriction that is
 still not read turns the \V{} into \U{} (above; \code{ee4debb8}). Run before and after on 227 committed specs, none of
-the 471 \V{} rows moved (no committed spec has SSP at CFL $0$).
+the 471 \V{} rows moved (no committed spec has SSP at CFL $0$); this count is recorded only in the message of
+commit \code{ee4debb8} (no script or test of it is committed), and \code{tests/\allowbreak{}test\_empty\_domain.py}
+reaches both restrictions that now give \U{} on rows built by hand.
 
 % ====================================================================================================
 \section*{G. Text the paper shortened}\label{app:cut}
