@@ -359,9 +359,11 @@ def test_lean_stores_are_named_explicitly():
     at ff34f79 (orbit_excluded's meaning as one proposition, OrbitExcluded, changed the Lean project):
     lean_measured_key_7e7607526bbd.json, in one link at the same code, no theorem re-run and no verdict changed; the
     run at 91f73b8 and its carried store lean_measured_key_ed2b2d7092a6.json stay as the record of that run (the same
-    686 theorem files). The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
+    686 theorem files). Then lean_measured_key_9fcdda62e1f8.json, a second link, to the code whose VERIFIED needs a
+    common point of the lam restrictions it rests on (schemes.empty_domain, 2026-12-13): the theorem files are the
+    same, and no verdict and no label differs. The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_7e7607526bbd.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_9fcdda62e1f8.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_ff34f79.json"
     real, now = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("ff34f79", "key_7e7607526bbd"))
     c0 = now["carried"]
@@ -369,6 +371,11 @@ def test_lean_stores_are_named_explicitly():
         "lean_measured_ff34f79.json", "lean_measured_ff34f79.json", 0, 1)
     assert c0["from_key"] == real["key"] == now["key"] and "carried" not in real
     assert (c0["claims_changed"], c0["checks_changed"]) == ([], [])
+    cur = json.loads(pn.MAIN_STORE.read_text())
+    c1 = cur["carried"]
+    assert (c1["from"], c1["measured_store"], c1["theorems_rerun"], len(c1["chain"])) == (
+        "lean_measured_key_7e7607526bbd.json", "lean_measured_ff34f79.json", 0, 2)
+    assert c1["from_key"] == now["key"] != cur["key"] and (c1["claims_changed"], c1["checks_changed"]) == ([], [])
     before = json.loads((PAPER / "lean_measured_91f73b8.json").read_text())      # the run before: same theorem files
     assert set(before["theorems"]) == set(real["theorems"])
     assert {k: v for k, v in before["registry"]["theorems"].items() if k != "orbit_excluded"} == \
@@ -1257,7 +1264,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_7e7607526bbd.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_9fcdda62e1f8.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("ff34f79", "ff34f79")
     assert out["main: theorems re-run since the measured commit"] == "0"
