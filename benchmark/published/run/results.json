@@ -1,0 +1,5017 @@
+{
+ "start_commit": "43ce83c78446959a16076234b19b12ce5ca9b9b6",
+ "checker_tree": "7d0ca010d00995b7cae51bd5c0b604b3b289248a",
+ "trivial_kinds": {
+  "consistent": "F(u, u) = f(u), a polynomial identity",
+  "conservative": "the update telescopes, an identity",
+  "conservation_class": "every flux-form update telescopes, an identity"
+ },
+ "readings": [
+  {
+   "stage": "stage1",
+   "claim": "MFA-01",
+   "reading": "MFA-01.R1",
+   "source": "MFA",
+   "page": "48",
+   "role": "alternative",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/mfa-central-linear.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 2 > 1 at nu = 1 (lam = 1), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-01",
+   "reading": "MFA-01.R2",
+   "source": "MFA",
+   "page": "48",
+   "role": "alternative",
+   "kind": "stable_for_small_cfl",
+   "spec": "specs/mfa-central-linear.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann_small_cfl"
+   ],
+   "evidence": "von_neumann_small_cfl: G = 1 - |g|^2 has lowest term (z^2 - 1)*nu^2, which is -1 < 0 at cos(theta) = 0; so |g|^2 > 1 there for every nu in (0, 1], and no nu0 works (replayed from the update as written: |g|^2 at nu = 1, 1/2, 1/10; not replayed: the bound for...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-02",
+   "reading": "MFA-02.R1",
+   "source": "MFA",
+   "page": "48",
+   "role": "alternative",
+   "kind": "selects_entropy_solution",
+   "spec": "specs/mfa-one-sided-burgers-entropy.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "steady_nonentropy_step"
+   ],
+   "evidence": "steady_nonentropy_step: the step uL = -1 | uR = 1 is an exact fixed point of the update at every dt/dx (candidate pair); f'(uL) = -1 < f'(uR) = 1, so the entropy solution is the rarefaction fan, not this step",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-03",
+   "reading": "MFA-03.R1",
+   "source": "MFA",
+   "page": "48",
+   "role": "instance",
+   "kind": "selects_entropy_solution",
+   "spec": "specs/mfa-roe-burgers-entropy.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "steady_nonentropy_step"
+   ],
+   "evidence": "steady_nonentropy_step: the step uL = -1 | uR = 1 is an exact fixed point of the update at every dt/dx (candidate pair); f'(uL) = -1 < f'(uR) = 1, so the entropy solution is the rarefaction fan, not this step",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-04",
+   "reading": "MFA-04.R1",
+   "source": "MFA",
+   "page": "48",
+   "role": "instance",
+   "kind": "conservation_class",
+   "spec": "specs/mfa-conservation-class.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation_class"
+   ],
+   "evidence": "conservation_class: the sum telescopes for every flux, whatever its stencil or formula (PhysVerify.ClassKinds.conservation_class_meaning); replayed exactly as a polynomial identity in lam, u_i and the fluxes G_i on N = 1..6 periodic cells",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "reading": "MFA-05.central",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-central-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "reading": "MFA-05.one-sided",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-one-sided-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "reading": "MFA-05.roe",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-roe-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "reading": "MFA-05.lax-friedrichs",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-lax-friedrichs-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "reading": "MFA-05.rusanov",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-rusanov-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "reading": "MFA-05.engquist-osher",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-engquist-osher-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "reading": "MFA-05.godunov",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-godunov-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "decided_by": [],
+   "evidence": "consistency: residual 1/2*sqrt(1/4*u^4) - 1/4*u^2 not decided",
+   "agrees_with_prediction": "no",
+   "agrees_with_source": "undecided"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-06",
+   "reading": "MFA-06.c1",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-central-burgers-cc.json",
+   "polarity": "asserted (consistent, conservative); negated (stable)",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-06",
+   "reading": "MFA-06.c2",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-central-burgers-cc.json",
+   "polarity": "asserted (consistent, conservative); negated (stable)",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-06",
+   "reading": "MFA-06.c3",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/mfa-central-linear.json",
+   "polarity": "asserted (consistent, conservative); negated (stable)",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 2 > 1 at nu = 1 (lam = 1), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-07",
+   "reading": "MFA-07.c1",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/mfa-roe-burgers-cc.json",
+   "polarity": "asserted (consistent, conservative); negated (entropy solution)",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-07",
+   "reading": "MFA-07.c2",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-roe-burgers-cc.json",
+   "polarity": "asserted (consistent, conservative); negated (entropy solution)",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-07",
+   "reading": "MFA-07.c3",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "selects_entropy_solution",
+   "spec": "specs/mfa-roe-burgers-entropy.json",
+   "polarity": "asserted (consistent, conservative); negated (entropy solution)",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "steady_nonentropy_step"
+   ],
+   "evidence": "steady_nonentropy_step: the step uL = -1 | uR = 1 is an exact fixed point of the update at every dt/dx (candidate pair); f'(uL) = -1 < f'(uR) = 1, so the entropy solution is the rarefaction fan, not this step",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "reading": "MFA-08.central",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-central-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "reading": "MFA-08.one-sided",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-one-sided-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "reading": "MFA-08.roe",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-roe-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "reading": "MFA-08.lax-friedrichs",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-lax-friedrichs-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "reading": "MFA-08.rusanov",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-rusanov-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "reading": "MFA-08.engquist-osher",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-engquist-osher-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "reading": "MFA-08.godunov",
+   "source": "MFA",
+   "page": "49",
+   "role": "conjunct",
+   "kind": "conservative",
+   "spec": "specs/mfa-godunov-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-09",
+   "reading": "MFA-09.R1",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-lax-friedrichs-burgers-monotone-1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-09",
+   "reading": "MFA-09.R2",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-lax-friedrichs-burgers-monotone-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-10",
+   "reading": "MFA-10.R1",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-rusanov-burgers-monotone-1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: H decreases from 7791/40000 to 1541/8000 when u0 increases by 1/100 at lam = 1, state ['-47/100', '49/100', '1/50']",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-10",
+   "reading": "MFA-10.R2",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-rusanov-burgers-monotone-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: H decreases from 2433/3200 to 60481/80000 when u0 increases by 1/100 at lam = 1, state ['39/40', '19/20', '1/40']",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-10",
+   "reading": "MFA-10.R3",
+   "source": "MFA",
+   "page": "50",
+   "role": "instance",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-rusanov-linear-monotone-1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-11",
+   "reading": "MFA-11.R1",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-engquist-osher-burgers-monotone-1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 8 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-11",
+   "reading": "MFA-11.R2",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-engquist-osher-burgers-monotone-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 8 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-12",
+   "reading": "MFA-12.R1",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-godunov-burgers-monotone-1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 24 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-12",
+   "reading": "MFA-12.R2",
+   "source": "MFA",
+   "page": "50",
+   "role": "alternative",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-godunov-burgers-monotone-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 24 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-13",
+   "reading": "MFA-13.central",
+   "source": "MFA",
+   "page": "50",
+   "role": "conjunct",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-central-burgers-monotone-1_2.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: H decreases from 9/20 to 17911/40000 when um1 increases by 1/100 at lam = 1, state ['-9/20', '9/20', '9/20']",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-13",
+   "reading": "MFA-13.one-sided",
+   "source": "MFA",
+   "page": "50",
+   "role": "conjunct",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-one-sided-burgers-monotone-1_2.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: H decreases from 9/20 to 8911/20000 when um1 increases by 1/100 at lam = 1, state ['-9/20', '9/20', '9/20']",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-13",
+   "reading": "MFA-13.roe",
+   "source": "MFA",
+   "page": "50",
+   "role": "conjunct",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-roe-burgers-monotone-1_2.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: H decreases from 577/1250 to 1829/4000 when um1 increases by 1/100 at lam = 1, state ['-11/25', '12/25', '-11/25']",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-01",
+   "reading": "GS-01.R1",
+   "source": "GS98",
+   "page": "76",
+   "role": "alternative",
+   "kind": "tvd_under_cfl",
+   "spec": "specs/gs98-fe-muscl-minmod-godunov-burgers.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "UNKNOWN",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "decided_by": [],
+   "evidence": "tvd_harten: nonlinear flux f = 1/2*u^2: the nu-parametrised certificate needs f = a*u; Harten's form with general C, D: nonlinear flux f = 1/2*u^2; tv_increase: nonlinear flux f = 1/2*u^2: the search is parametrised by nu = a*dt/dx; tvd_linear: nonlinear fl...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "undecided"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-02",
+   "reading": "GS-02.R1",
+   "source": "GS98",
+   "page": "76",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/gs98-rk24-coefficient-positive.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-03",
+   "reading": "GS-03.R1",
+   "source": "GS98",
+   "page": "76",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/gs98-rk25-coefficient.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-04",
+   "reading": "GS-04.R1",
+   "source": "GS98",
+   "page": "77",
+   "role": "alternative",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/gs98-rk24-stages-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 2, c = 1 (13 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class fo...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-05",
+   "reading": "GS-05.R1",
+   "source": "GS98",
+   "page": "78",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/gs98-rk32-coefficient.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-05",
+   "reading": "GS-05.R2",
+   "source": "GS98",
+   "page": "78",
+   "role": "alternative",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/gs98-rk32-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 2, c = 1 (13 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class fo...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-06",
+   "reading": "GS-06.R1",
+   "source": "GS98",
+   "page": "78",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/gs98-rk33-coefficient.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-06",
+   "reading": "GS-06.R2",
+   "source": "GS98",
+   "page": "78",
+   "role": "alternative",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/gs98-rk33-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 3, c = 1 (24 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class fo...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "T84-01",
+   "reading": "T84-01.R1",
+   "source": "T84",
+   "page": "371",
+   "role": "alternative",
+   "kind": "tvd_incremental_form",
+   "spec": "specs/t84-tvd-viscosity-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "incremental_form_tvd"
+   ],
+   "evidence": "incremental_form_tvd: the conditions imply every hypothesis of PhysVerify.Harten.tvd_incremental_form_meaning (3 targets: C >= 0, D >= 0, C + D <= 1; each certified exactly: C >= 0 by Farkas, D >= 0 by Farkas, C + D <= 1 by Farkas), so Harten's lemma: TV(v)...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "T84-02",
+   "reading": "T84-02.R1",
+   "source": "T84",
+   "page": "371",
+   "role": "instance",
+   "kind": "selects_entropy_solution",
+   "spec": "specs/t84-cir-burgers-entropy.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "steady_nonentropy_step"
+   ],
+   "evidence": "steady_nonentropy_step: the step uL = -1 | uR = 1 is an exact fixed point of the update at every dt/dx (candidate pair); f'(uL) = -1 < f'(uR) = 1, so the entropy solution is the rarefaction fan, not this step",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1",
+   "claim": "T84-03",
+   "reading": "T84-03.R1",
+   "source": "T84",
+   "page": "372",
+   "role": "alternative",
+   "kind": "max_principle_incremental_form",
+   "spec": "specs/t84-max-principle-viscosity-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "incremental_form_max_principle"
+   ],
+   "evidence": "incremental_form_max_principle: the conditions imply every hypothesis of PhysVerify.Harten.max_principle_incremental_form_meaning (3 targets: C >= 0, D >= 0, C(x) + D(y) <= 1 (x, y: the interfaces j+1/2 and j-1/2); each certified exactly: C >= 0 by Farkas, ...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-01",
+   "reading": "LV92-01.c1",
+   "source": "LV92",
+   "page": "111",
+   "role": "conjunct",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/lax-friedrichs-linear.json",
+   "polarity": "asserted (sufficient); negated (necessary: unstable outside (10.55))",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: 1 - |g|^2 = (1 - z)^1 * (1 + z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-01",
+   "reading": "LV92-01.c2",
+   "source": "LV92",
+   "page": "111",
+   "role": "conjunct",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/lax-friedrichs-linear-vn-1-2.json",
+   "polarity": "asserted (sufficient); negated (necessary: unstable outside (10.55))",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 4 > 1 at nu = 2 (lam = 2), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-05",
+   "reading": "LV92-05.R1",
+   "source": "LV92",
+   "page": "112",
+   "role": "alternative",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/upwind-linear.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: 1 - |g|^2 = (1 - z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-06",
+   "reading": "LV92-06.R1",
+   "source": "LV92",
+   "page": "125",
+   "role": "alternative",
+   "kind": "conservative",
+   "spec": "specs/mfa-one-sided-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-08",
+   "reading": "LV92-08.R1",
+   "source": "LV92",
+   "page": "140",
+   "role": "instance",
+   "kind": "conservative",
+   "spec": "specs/mfa-godunov-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-10",
+   "reading": "LV92-10.R1",
+   "source": "LV92",
+   "page": "170",
+   "role": "instance",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-lax-friedrichs-burgers-monotone-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-01",
+   "reading": "LV02-01.R1",
+   "source": "LV02",
+   "page": "68-69",
+   "role": "instance",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/upwind-linear-vn-1-2.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 5 > 1 at nu = 2 (lam = 2), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-01",
+   "reading": "LV02-01.R2",
+   "source": "LV02",
+   "page": "68-69",
+   "role": "instance",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/lax-friedrichs-linear-vn-1-2.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 4 > 1 at nu = 2 (lam = 2), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-03",
+   "reading": "LV02-03.R1",
+   "source": "LV02",
+   "page": "71",
+   "role": "instance",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/lax-friedrichs-linear.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: 1 - |g|^2 = (1 - z)^1 * (1 + z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-05",
+   "reading": "LV02-05.c1",
+   "source": "LV02",
+   "page": "74",
+   "role": "conjunct",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/upwind-linear-vn-1-2.json",
+   "polarity": "negated (the method is unstable outside (4.27))",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 5 > 1 at nu = 2 (lam = 2), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-05",
+   "reading": "LV02-05.c2",
+   "source": "LV02",
+   "page": "74",
+   "role": "conjunct",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/upwind-wrong-sign-linear.json",
+   "polarity": "negated (the method is unstable outside (4.27))",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 5 > 1 at nu = -1 (lam = 1), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-08",
+   "reading": "LV02-08.R1",
+   "source": "LV02",
+   "page": "115",
+   "role": "alternative",
+   "kind": "tvd_under_cfl",
+   "spec": "specs/1b_fv/lv02-minmod-limiter-linear-tvd.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "tvd_harten"
+   ],
+   "evidence": "tvd_harten: Harten's conditions certified on every one of 18 closed half-cells (18 sign cells, each split by the sign of the upwind difference) for every nu in [0, 1]; also Harten's form with general C, D read off the flux (upwind split, A(nu) = 0, B(nu) = ...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-08",
+   "reading": "LV02-08.R2",
+   "source": "LV02",
+   "page": "115",
+   "role": "alternative",
+   "kind": "tvd_limiter_class",
+   "spec": "specs/1b_fv/lv02-minmod-limiter-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "limiter_class"
+   ],
+   "evidence": "limiter_class: the bounds imply every hypothesis of PhysVerify.Harten.tvd_limiter_class_meaning with nu_max = 1 (8 piece-target pairs, each a polynomial >= 0 certified by Sturm sequences)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-15",
+   "reading": "LV02-15.c1",
+   "source": "LV02",
+   "page": "195",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_fv/lv02-rk-midpoint-coefficient.json",
+   "polarity": "negated ((10.16)); asserted ((10.18))",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-15",
+   "reading": "LV02-15.c2",
+   "source": "LV02",
+   "page": "195",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/gs98-rk24-coefficient-positive.json",
+   "polarity": "negated ((10.16)); asserted ((10.18))",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-01",
+   "reading": "TORO-01.R1",
+   "source": "TORO09",
+   "page": "168",
+   "role": "alternative",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_fv/upwind-linear.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: 1 - |g|^2 = (1 - z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-07",
+   "reading": "TORO-07.R1",
+   "source": "TORO09",
+   "page": "177",
+   "role": "instance",
+   "kind": "conservative",
+   "spec": "specs/1b_fv/upwind-linear.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-07",
+   "reading": "TORO-07.R2",
+   "source": "TORO09",
+   "page": "177",
+   "role": "instance",
+   "kind": "conservative",
+   "spec": "specs/mfa-godunov-burgers-cc.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-09",
+   "reading": "TORO-09.R1",
+   "source": "TORO09",
+   "page": "184",
+   "role": "alternative",
+   "kind": "conservative",
+   "spec": "specs/1b_fv/toro-lax-friedrichs-update-linear.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": "conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-12",
+   "reading": "TORO-12.R1",
+   "source": "TORO09",
+   "page": "441",
+   "role": "instance",
+   "kind": "local_max_principle_monotone_class",
+   "spec": "specs/1b_fv/toro-monotone-flux-class-max-principle.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "max_principle_class"
+   ],
+   "evidence": "max_principle_class: the conditions imply every hypothesis of PhysVerify.Harten.local_max_principle_monotone_class_meaning (4 targets, each with a Farkas certificate over the conditions and their pairwise products, replayed exactly): every scheme of the cla...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-17",
+   "reading": "TORO-17.R1",
+   "source": "TORO09",
+   "page": "447",
+   "role": "alternative",
+   "kind": "godunov_order_barrier",
+   "spec": "specs/1b_fv/toro-godunov-order-barrier.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "godunov_barrier"
+   ],
+   "evidence": "godunov_barrier: for nu not an integer, sum_j j^2 c_j - nu^2 = sum_j c_j (j + nu)^2 >= dist(nu, Z)^2 > 0 on the class (PhysVerify.ClassKinds.second_moment_identity, PhysVerify.ClassKinds.godunov_order_barrier_meaning; the identity replayed exactly, the LP m...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-01",
+   "reading": "HES-01.R1",
+   "source": "HES18",
+   "page": "71",
+   "role": "alternative",
+   "kind": "conservation_class",
+   "spec": "specs/mfa-conservation-class.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "conservation_class"
+   ],
+   "evidence": "conservation_class: the sum telescopes for every flux, whatever its stencil or formula (PhysVerify.ClassKinds.conservation_class_meaning); replayed exactly as a polynomial identity in lam, u_i and the fluxes G_i on N = 1..6 periodic cells",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-04",
+   "reading": "HES-04.c1",
+   "source": "HES18",
+   "page": "74",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/1b_fv/hes-lax-friedrichs-u2.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-04",
+   "reading": "HES-04.c2",
+   "source": "HES18",
+   "page": "74",
+   "role": "conjunct",
+   "kind": "consistent",
+   "spec": "specs/1b_fv/hes-lax-wendroff-u2.json",
+   "polarity": "asserted",
+   "trivial": true,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": "consistency: F(u,u) - f(u) normalizes to 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-16",
+   "reading": "HES-16.R1",
+   "source": "HES18",
+   "page": "125",
+   "role": "alternative",
+   "kind": "selects_entropy_solution",
+   "spec": "specs/1b_fv/hes-roe-u2-entropy.json",
+   "polarity": "negated",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "steady_nonentropy_step"
+   ],
+   "evidence": "steady_nonentropy_step: the step uL = -1 | uR = 1 is an exact fixed point of the update at every dt/dx (candidate pair); f'(uL) = -2 < f'(uR) = 2, so the entropy solution is the rarefaction fan, not this step",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-19",
+   "reading": "HES-19.R1",
+   "source": "HES18",
+   "page": "134",
+   "role": "instance",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/1b_fv/hes-engquist-osher-u2-monotone-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": "monotonicity: every partial of H is >= 0 on each of 8 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-23",
+   "reading": "HES-23.R1",
+   "source": "HES18",
+   "page": "175",
+   "role": "alternative",
+   "kind": "tvd_incremental_form",
+   "spec": "specs/1b_fv/hes-harten-incremental-form.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "incremental_form_tvd"
+   ],
+   "evidence": "incremental_form_tvd: the conditions imply every hypothesis of PhysVerify.Harten.tvd_incremental_form_meaning (3 targets: C >= 0, D >= 0, C + D <= 1; each certified exactly: C >= 0 by Farkas, D >= 0 by Farkas, C + D <= 1 by Farkas), so Harten's lemma: TV(v)...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-01",
+   "reading": "GKS-01.R1",
+   "source": "GKS11",
+   "page": "10 (PDF 23)",
+   "role": "alternative",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_ssp/gks11-upwind-fe-linear-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: 1 - |g|^2 = (1 - z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-01",
+   "reading": "GKS-01.R2",
+   "source": "GKS11",
+   "page": "10 (PDF 23)",
+   "role": "alternative",
+   "kind": "von_neumann_stable_under_cfl",
+   "spec": "specs/1b_ssp/gks11-upwind-fe-linear-11_10.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": "von_neumann: |g|^2 = 61/50 > 1 at nu = 11/10 (lam = 11/10), cos(theta) = 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-02",
+   "reading": "GKS-02.R1",
+   "source": "GKS11",
+   "page": "12-13 (PDF 25-26)",
+   "role": "instance",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/1b_ssp/gks11-thm21-class-s3-c1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 3, c = 1 (24 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class fo...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-02",
+   "reading": "GKS-02.R2",
+   "source": "GKS11",
+   "page": "12-13 (PDF 25-26)",
+   "role": "alternative",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/1b_ssp/gks09-thm11-class-s3-c1-no-rowsum.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: a method in the class violates sum_k alpha_1k >= 1, and one step at dt = 1 dt_FE leaves a convex set forward Euler keeps: u_1 = 0 != 1 (row 1 of alpha sums to 0)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-03",
+   "reading": "GKS-03.R1",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "role": "alternative",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/1b_ssp/gks11-heun-214-class-c1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 2, c = 1/2 (13 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class ...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-03",
+   "reading": "GKS-03.R2",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-heun-214-coefficient-ge-1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-04",
+   "reading": "GKS-04.c1",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-heun-213-coefficient-gt-1_2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-04",
+   "reading": "GKS-04.c2",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "role": "conjunct",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/gs98-rk32-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 2, c = 1 (13 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class fo...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-05",
+   "reading": "GKS-05.R1",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-heun-213-coefficient-eq-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-06",
+   "reading": "GKS-06.ssprk22",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/gs98-rk32-coefficient.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-06",
+   "reading": "GKS-06.ssprk33",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/gs98-rk33-coefficient.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-06",
+   "reading": "GKS-06.gst-22",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "alternative",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/gs98-rk32-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 2, c = 1 (13 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class fo...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-06",
+   "reading": "GKS-06.gst-33",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "alternative",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/gs98-rk33-class.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: the conditions imply every hypothesis of the class theorem for s = 3, c = 1 (24 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class fo...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-07",
+   "reading": "GKS-07.T2.lo",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t2-ge-2_625.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~2.65063, ~2.65063) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-07",
+   "reading": "GKS-07.T2.hi",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t2-lt-2_675.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~2.65063, ~2.65063) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-07",
+   "reading": "GKS-07.T2.cmp",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t2-gt-5_3.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~2.65063, ~2.65063) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-07",
+   "reading": "GKS-07.T1.lo",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t1-ge-2_625.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~0.973404, ~0.973404) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-07",
+   "reading": "GKS-07.T1.hi",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t1-lt-2_675.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~0.973404, ~0.973404) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-07",
+   "reading": "GKS-07.T1.cmp",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t1-gt-5_3.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~0.973404, ~0.973404) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-08",
+   "reading": "GKS-08.R1",
+   "source": "GKS11",
+   "page": "22 (PDF 35)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-rk4-eq-0.json",
+   "polarity": "asserted (C = 0, written as the positive claim, as stage-1 GS-03)",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-09",
+   "reading": "GKS-09.printed",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-printed-ge-1_5075.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "MALFORMED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "decided_by": [],
+   "evidence": "ssp_coefficient: row 5 of alpha sums to 1000000000000001/1000000000000000, not 1 (the form needs consistency)",
+   "agrees_with_prediction": "no",
+   "agrees_with_source": "undecided"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-09",
+   "reading": "GKS-09.lo",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-ge-1_5075.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~1.50818, ~1.50818) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-09",
+   "reading": "GKS-09.hi",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-lt-1_5085.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~1.50818, ~1.50818) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-09",
+   "reading": "GKS-09.cmp",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-lt-5_3.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~1.50818, ~1.50818) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-10",
+   "reading": "GKS-10.R1",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk104-ge-6_032.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-10",
+   "reading": "GKS-10.R2",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk104-gt-3_016.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-11",
+   "reading": "GKS-11.R1",
+   "source": "GKS11",
+   "page": "24 (PDF 37)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk104-eq-6.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-12",
+   "reading": "GKS-12.R1",
+   "source": "GKS11",
+   "page": "24 (PDF 37)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk104-gt-3_016.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-12",
+   "reading": "GKS-12.R2",
+   "source": "GKS11",
+   "page": "24 (PDF 37)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk104-gt-10_3.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-13",
+   "reading": "GKS-13.R1",
+   "source": "GKS11",
+   "page": "26 (PDF 39)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ex32-eq-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-13",
+   "reading": "GKS-13.R2",
+   "source": "GKS11",
+   "page": "26 (PDF 39)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-forward-euler-eq-1.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-14",
+   "reading": "GKS-14.A-exists",
+   "source": "GKS11",
+   "page": "65 (PDF 78)",
+   "role": "instance",
+   "kind": "ssp_class_preserves_exists",
+   "spec": "specs/1b_ssp/gks11-obs52-a21-neg-exists.json",
+   "polarity": "negated (no method with a negative entry has C > 0)",
+   "trivial": false,
+   "predicted": "UNKNOWN",
+   "source_agrees_if": "REFUTED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "decided_by": [],
+   "evidence": "ssp_class_exists: no member found that has the property, and the existential is never refuted here (that needs every member to fail): {'coefficients': {'alpha_10': '1', 'beta_10': '-1', 'alpha_20': '1', 'beta_20': '1', 'alpha_21': '0', 'beta_21': '0'}}: REF...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "undecided"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-14",
+   "reading": "GKS-14.A-all",
+   "source": "GKS11",
+   "page": "65 (PDF 78)",
+   "role": "instance",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/1b_ssp/gks11-obs52-a21-neg-all.json",
+   "polarity": "negated (no method with a negative entry has C > 0)",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: a method in the class violates beta_10 >= 0, and one step at dt = 1/10 dt_FE leaves a convex set forward Euler keeps: u_1 = -31/10 < 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-14",
+   "reading": "GKS-14.b-exists",
+   "source": "GKS11",
+   "page": "65 (PDF 78)",
+   "role": "instance",
+   "kind": "ssp_class_preserves_exists",
+   "spec": "specs/1b_ssp/gks11-obs52-b2-neg-exists.json",
+   "polarity": "negated (no method with a negative entry has C > 0)",
+   "trivial": false,
+   "predicted": "UNKNOWN",
+   "source_agrees_if": "REFUTED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "decided_by": [],
+   "evidence": "ssp_class_exists: no member found that has the property, and the existential is never refuted here (that needs every member to fail): {'coefficients': {'alpha_10': '1', 'beta_10': '1', 'alpha_20': '1', 'beta_20': '0', 'alpha_21': '0', 'beta_21': '-1'}}: REF...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "undecided"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-14",
+   "reading": "GKS-14.b-all",
+   "source": "GKS11",
+   "page": "65 (PDF 78)",
+   "role": "instance",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/1b_ssp/gks11-obs52-b2-neg-all.json",
+   "polarity": "negated (no method with a negative entry has C > 0)",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: a method in the class violates beta_10 >= 0, and one step at dt = 1/10 dt_FE leaves a convex set forward Euler keeps: u_2 = -311/100 < 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-15",
+   "reading": "GKS-15.exists",
+   "source": "GKS11",
+   "page": "73 (PDF 86)",
+   "role": "instance",
+   "kind": "ssp_class_preserves_exists",
+   "spec": "specs/1b_ssp/gks11-c-le-s-s2-exists.json",
+   "polarity": "negated (no explicit s-stage first order method has C > s)",
+   "trivial": false,
+   "predicted": "UNKNOWN",
+   "source_agrees_if": "REFUTED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "decided_by": [],
+   "evidence": "ssp_class_exists: no member found that has the property, and the existential is never refuted here (that needs every member to fail): {'coefficients': {'alpha_10': '1', 'beta_10': '1', 'alpha_20': '1', 'beta_20': '1', 'alpha_21': '0', 'beta_21': '0'}}: REFU...",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "undecided"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-15",
+   "reading": "GKS-15.all",
+   "source": "GKS11",
+   "page": "73 (PDF 86)",
+   "role": "instance",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/1b_ssp/gks11-c-le-s-s2-all.json",
+   "polarity": "negated (no explicit s-stage first order method has C > s)",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "REFUTED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": "ssp_class: a method in the class violates beta_10 >= 0, and one step at dt = 21/10 dt_FE leaves a convex set forward Euler keeps: u_2 = -11/10 < 0",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-16",
+   "reading": "GKS-16.lo",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-ge-1_8825.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~1.50818, ~1.50818) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "no"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-16",
+   "reading": "GKS-16.hi",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-lt-1_8875.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~1.50818, ~1.50818) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-17",
+   "reading": "GKS-17.m3",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "role": "instance",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk-m2-m3-eq-2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 2 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-17",
+   "reading": "GKS-17.m10",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "role": "instance",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk-m2-m10-eq-9.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 9 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-18",
+   "reading": "GKS-18.R1",
+   "source": "GKS11",
+   "page": "85 (PDF 98)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk43-eq-2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 2 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-19",
+   "reading": "GKS-19.R1",
+   "source": "GKS11",
+   "page": "85 (PDF 98)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk43-eq-2.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 2 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-19",
+   "reading": "GKS-19.R2",
+   "source": "GKS11",
+   "page": "85 (PDF 98)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk43-gt-ssprk33.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 2, C(other) = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-20",
+   "reading": "GKS-20.n3",
+   "source": "GKS11",
+   "page": "85-86 (PDF 98-99)",
+   "role": "instance",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk-n2-3-n3-eq-6.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-20",
+   "reading": "GKS-20.n4",
+   "source": "GKS11",
+   "page": "85-86 (PDF 98-99)",
+   "role": "instance",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk-n2-3-n4-eq-12.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = 12 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GST-01",
+   "reading": "GST-01.lo",
+   "source": "GST01",
+   "page": "101-102 (PDF 13-14)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gst01-low-storage-ge-0_315.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~0.322349, ~0.322349) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GST-01",
+   "reading": "GST-01.hi",
+   "source": "GST01",
+   "page": "101-102 (PDF 13-14)",
+   "role": "conjunct",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gst01-low-storage-lt-0_325.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~0.322349, ~0.322349) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GST-01",
+   "reading": "GST-01.ge",
+   "source": "GST01",
+   "page": "101-102 (PDF 13-14)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gst01-low-storage-ge-0_32.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~0.322349, ~0.322349) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GST-02",
+   "reading": "GST-02.R1",
+   "source": "GST01",
+   "page": "102 (PDF 14)",
+   "role": "alternative",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gst01-low-storage-lt-rk33.json",
+   "polarity": "asserted",
+   "trivial": false,
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "VERIFIED",
+   "label": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": "ssp_coefficient: C = in [~0.322349, ~0.322349), C(other) = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "agrees_with_prediction": "yes",
+   "agrees_with_source": "yes"
+  }
+ ],
+ "claims": [
+  {
+   "stage": "stage1",
+   "claim": "MFA-01",
+   "source": "MFA",
+   "page": "48",
+   "polarity": "negated",
+   "intended_text": "R2 (no time step makes it stable); R1 is the weaker 'not stable on all of [0, 1]'",
+   "intended": [
+    "MFA-01.R2"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-02",
+   "source": "MFA",
+   "page": "48",
+   "polarity": "negated",
+   "intended_text": "R1",
+   "intended": [
+    "MFA-02.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-03",
+   "source": "MFA",
+   "page": "48",
+   "polarity": "negated",
+   "intended_text": "R1",
+   "intended": [
+    "MFA-03.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-04",
+   "source": "MFA",
+   "page": "48",
+   "polarity": "asserted",
+   "intended_text": "the whole equivalence; R1 covers one direction only",
+   "intended": [
+    "MFA-04.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-05",
+   "source": "MFA",
+   "page": "49",
+   "polarity": "asserted",
+   "intended_text": "all conjuncts",
+   "intended": [
+    "MFA-05.central",
+    "MFA-05.one-sided",
+    "MFA-05.roe",
+    "MFA-05.lax-friedrichs",
+    "MFA-05.rusanov",
+    "MFA-05.engquist-osher",
+    "MFA-05.godunov"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "undecided",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-06",
+   "source": "MFA",
+   "page": "49",
+   "polarity": "asserted (consistent, conservative); negated (stable)",
+   "intended_text": "all conjuncts",
+   "intended": [
+    "MFA-06.c1",
+    "MFA-06.c2",
+    "MFA-06.c3"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-07",
+   "source": "MFA",
+   "page": "49",
+   "polarity": "asserted (consistent, conservative); negated (entropy solution)",
+   "intended_text": "all conjuncts",
+   "intended": [
+    "MFA-07.c1",
+    "MFA-07.c2",
+    "MFA-07.c3"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-08",
+   "source": "MFA",
+   "page": "49",
+   "polarity": "asserted",
+   "intended_text": "all conjuncts",
+   "intended": [
+    "MFA-08.central",
+    "MFA-08.one-sided",
+    "MFA-08.roe",
+    "MFA-08.lax-friedrichs",
+    "MFA-08.rusanov",
+    "MFA-08.engquist-osher",
+    "MFA-08.godunov"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-09",
+   "source": "MFA",
+   "page": "50",
+   "polarity": "asserted",
+   "intended_text": "R1 (the sentence cites (4.10))",
+   "intended": [
+    "MFA-09.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-10",
+   "source": "MFA",
+   "page": "50",
+   "polarity": "asserted",
+   "intended_text": "R1: the sentence is for every differentiable f under (4.10); a REFUTED on the Burgers instance refutes it, and the gap is in the one-line proof (dF/da of (4.32) contains the derivative of s_j+1/2, which the Lax-Friedrichs computation does not have)",
+   "intended": [
+    "MFA-10.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "no",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-11",
+   "source": "MFA",
+   "page": "50",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "MFA-11.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-12",
+   "source": "MFA",
+   "page": "50",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "MFA-12.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "MFA-13",
+   "source": "MFA",
+   "page": "50",
+   "polarity": "negated",
+   "intended_text": "all conjuncts",
+   "intended": [
+    "MFA-13.central",
+    "MFA-13.one-sided",
+    "MFA-13.roe"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-01",
+   "source": "GS98",
+   "page": "76",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GS-01.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "undecided",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-02",
+   "source": "GS98",
+   "page": "76",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GS-02.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-03",
+   "source": "GS98",
+   "page": "76",
+   "polarity": "negated",
+   "intended_text": "R1",
+   "intended": [
+    "GS-03.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-04",
+   "source": "GS98",
+   "page": "77",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GS-04.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-05",
+   "source": "GS98",
+   "page": "78",
+   "polarity": "asserted",
+   "intended_text": "R2 (the sentence says 'c = 1 in (1.9)'); R1 is the method-level reading",
+   "intended": [
+    "GS-05.R2"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "GS-06",
+   "source": "GS98",
+   "page": "78",
+   "polarity": "asserted",
+   "intended_text": "R2",
+   "intended": [
+    "GS-06.R2"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "T84-01",
+   "source": "T84",
+   "page": "371",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "T84-01.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "T84-02",
+   "source": "T84",
+   "page": "371",
+   "polarity": "negated",
+   "intended_text": "R1",
+   "intended": [
+    "T84-02.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1",
+   "claim": "T84-03",
+   "source": "T84",
+   "page": "372",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "T84-03.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-01",
+   "source": "LV92",
+   "page": "111",
+   "polarity": "asserted (sufficient); negated (necessary: unstable outside (10.55))",
+   "intended_text": "both conjuncts",
+   "intended": [
+    "LV92-01.c1",
+    "LV92-01.c2"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-05",
+   "source": "LV92",
+   "page": "112",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "LV92-05.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-06",
+   "source": "LV92",
+   "page": "125",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "LV92-06.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-08",
+   "source": "LV92",
+   "page": "140",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "LV92-08.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV92-10",
+   "source": "LV92",
+   "page": "170",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "LV92-10.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-01",
+   "source": "LV02",
+   "page": "68-69",
+   "polarity": "negated",
+   "intended_text": "both instances (the sentence is universal over two-point fluxes; a VERIFIED instance would refute it)",
+   "intended": [
+    "LV02-01.R1",
+    "LV02-01.R2"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-03",
+   "source": "LV02",
+   "page": "71",
+   "polarity": "asserted",
+   "intended_text": "R1 (an instance; a REFUTED would refute the sentence)",
+   "intended": [
+    "LV02-03.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-05",
+   "source": "LV02",
+   "page": "74",
+   "polarity": "negated (the method is unstable outside (4.27))",
+   "intended_text": "both conjuncts",
+   "intended": [
+    "LV02-05.c1",
+    "LV02-05.c2"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-08",
+   "source": "LV02",
+   "page": "115",
+   "polarity": "asserted",
+   "intended_text": "R1 (the scheme); R2 states the same through the limiter",
+   "intended": [
+    "LV02-08.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "LV02-15",
+   "source": "LV02",
+   "page": "195",
+   "polarity": "negated ((10.16)); asserted ((10.18))",
+   "intended_text": "all conjuncts",
+   "intended": [
+    "LV02-15.c1",
+    "LV02-15.c2"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-01",
+   "source": "TORO09",
+   "page": "168",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "TORO-01.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-07",
+   "source": "TORO09",
+   "page": "177",
+   "polarity": "asserted",
+   "intended_text": "both instances (the sentence is for every scalar law)",
+   "intended": [
+    "TORO-07.R1",
+    "TORO-07.R2"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-09",
+   "source": "TORO09",
+   "page": "184",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "TORO-09.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-12",
+   "source": "TORO09",
+   "page": "441",
+   "polarity": "asserted",
+   "intended_text": "R1 (an instance: a VERIFIED does not verify the theorem for every monotone H; a REFUTED would refute it)",
+   "intended": [
+    "TORO-12.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "TORO-17",
+   "source": "TORO09",
+   "page": "447",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "TORO-17.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-01",
+   "source": "HES18",
+   "page": "71",
+   "polarity": "asserted",
+   "intended_text": "R1 (periodic case)",
+   "intended": [
+    "HES-01.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-04",
+   "source": "HES18",
+   "page": "74",
+   "polarity": "asserted",
+   "intended_text": "both conjuncts",
+   "intended": [
+    "HES-04.c1",
+    "HES-04.c2"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-16",
+   "source": "HES18",
+   "page": "125",
+   "polarity": "negated",
+   "intended_text": "R1",
+   "intended": [
+    "HES-16.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-19",
+   "source": "HES18",
+   "page": "134",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "HES-19.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_fv",
+   "claim": "HES-23",
+   "source": "HES18",
+   "page": "175",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "HES-23.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-01",
+   "source": "GKS11",
+   "page": "10 (PDF 23)",
+   "polarity": "asserted",
+   "intended_text": "R1 (the sentence states a sufficient condition); R2 is the sharp reading the phrase is often given",
+   "intended": [
+    "GKS-01.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-02",
+   "source": "GKS11",
+   "page": "12-13 (PDF 25-26)",
+   "polarity": "asserted",
+   "intended_text": "R1 (every copy states consistency next to the form); R2 is the literal hypothesis list of GKS09 and is not what the review means",
+   "intended": [
+    "GKS-02.R1"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Theorem 3.1, p. 28 (PDF 41), explicit part",
+    "GKS09 Theorem 1.1, p. 12",
+    "GST01 Lemma 2.1, p. 92 (PDF 4)",
+    "KGM11 p. 3, after (1.7)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-03",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GKS-03.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Example 3.1, (3.2), p. 25 (PDF 38)",
+    "GKS11 Example 3.6, canonical form at r = 1/2, pp. 37-38 (PDF 50-51)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-04",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "polarity": "asserted",
+   "intended_text": "both conjuncts",
+   "intended": [
+    "GKS-04.c1",
+    "GKS-04.c2"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Example 3.1, (3.3), p. 25 (PDF 38)",
+    "GKS11 Example 3.6, canonical form at r = 1, p. 38 (PDF 51)",
+    "GKS11 Example 3.1, 'to obtain a positive value of C(alpha,beta)', p. 25",
+    "GKS11 (3.4), pp. 25-26: forms with C(alpha, beta) = 2 alpha^ (none above 1)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-05",
+   "source": "GKS11",
+   "page": "14 (PDF 27)",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GKS-05.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Example 3.1, 'the largest possible value of C(alpha,beta) for this method', p. 25 (PDF 38)",
+    "GKS11 Example 3.6, 'if we take r > 1, we find that alpha_31 < 0', p. 38 (PDF 51)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-06",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "polarity": "asserted",
+   "intended_text": "the two conjuncts; the GST01 copy also the two class readings",
+   "intended": [
+    "GKS-06.ssprk22",
+    "GKS-06.ssprk33"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 p. 19 'the effective SSP coefficient is C_eff = 1/2 and C_eff = 1/3'",
+    "GKS11 p. 85 'The three-stage third order method has C = 1 and C_eff = 1/3'",
+    "GKS11 Table 6.1 rows SSPRK(2,2) 0.500, SSPRK(3,3) 0.333, p. 84",
+    "GKS09 p. 22 (two sentences), Table 3.3 (m = 2, 3), Table 3.4, p. 27",
+    "GST01 Proposition 4.1, (4.1) and (4.2), p. 100 (PDF 12)",
+    "stage 1: Gottlieb-Shu 1998 Propositions 3.1, 3.2 (claims GS-05, GS-06)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-07",
+   "source": "GKS11",
+   "page": "19 (PDF 32)",
+   "polarity": "asserted",
+   "intended_text": "the T2 conjuncts (the printed last superscript is almost surely a misprint: we checked the page images of GKS11 p. 19 and GKS09 p. 23, both print (1)); the T1 conjuncts are the formula as printed",
+   "intended": [
+    "GKS-07.T2.lo",
+    "GKS-07.T2.hi",
+    "GKS-07.T2.cmp"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS09 p. 23, (3.3) (the same misprint)",
+    "GKS09 Table 3.3, m = 5, p = 3: 0.53"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-08",
+   "source": "GKS11",
+   "page": "22 (PDF 35)",
+   "polarity": "asserted (C = 0, written as the positive claim, as stage-1 GS-03)",
+   "intended_text": "R1",
+   "intended": [
+    "GKS-08.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Example 3.7, 'C(beta_0) = 0', p. 41 (PDF 54)",
+    "GKS11 Example 3.7, the monotonicity counterexample at Dt = Dt_FE, p. 42 (PDF 55) (C < 1)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-09",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "polarity": "asserted",
+   "intended_text": "the three conjuncts (lo, hi, cmp); C_eff = 0.302 rounded gives 1.5075 <= C < 1.5125, implied by lo and hi",
+   "intended": [
+    "GKS-09.lo",
+    "GKS-09.hi",
+    "GKS-09.cmp"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS09 p. 23",
+    "GKS09 Table 3.3, m = 5, p = 4: 0.30"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-10",
+   "source": "GKS11",
+   "page": "23 (PDF 36)",
+   "polarity": "asserted",
+   "intended_text": "neither exactly: 'twice' is approximate in the book's own numbers (3/5 against 0.302) and no tolerance is stated; R1 is the literal bound, R2 the part that holds whatever the tolerance",
+   "intended": [],
+   "intended_roles": [],
+   "intended_agrees_with_source": "no intended reading",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-11",
+   "source": "GKS11",
+   "page": "24 (PDF 37)",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GKS-11.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 p. 87 'C = R_10,4 = 6'",
+    "GKS11 Table 6.1 SSPRK(10,4) 0.600",
+    "GKS09 pp. 25-26 (3.6) 'c = 6'",
+    "GKS09 Tables 3.3 (m = 10, p = 4: 0.60) and 3.4 (0.600)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-12",
+   "source": "GKS11",
+   "page": "24 (PDF 37)",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GKS-12.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-13",
+   "source": "GKS11",
+   "page": "26 (PDF 39)",
+   "polarity": "asserted",
+   "intended_text": "R1 under the book's convention; a REFUTED there is a convention difference (reducible methods), not an error of either side, and will be reported as such",
+   "intended": [
+    "GKS-13.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "no",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-14",
+   "source": "GKS11",
+   "page": "65 (PDF 78)",
+   "polarity": "negated (no method with a negative entry has C > 0)",
+   "intended_text": "the -exists readings (faithful), which the kind cannot refute; the -all readings are the part a REFUTED can confirm",
+   "intended": [
+    "GKS-14.A-exists",
+    "GKS-14.b-exists"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "undecided",
+   "duplicates": [
+    "GKS11 p. 63, 'A >= 0 and b > 0, to have a non-zero SSP coefficient' (announcement; the b > 0 part needs irreducibility)"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-15",
+   "source": "GKS11",
+   "page": "73 (PDF 86)",
+   "polarity": "negated (no explicit s-stage first order method has C > s)",
+   "intended_text": "the exists reading (faithful); the all reading is the part a REFUTED can confirm",
+   "intended": [
+    "GKS-15.exists"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "undecided",
+   "duplicates": [
+    "GKS11 p. 69 'For explicit methods, we will show that C_eff <= 1'",
+    "GKS11 p. 83 'any explicit Runge-Kutta method must have effective SSP coefficient C_eff <= 1'"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-16",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "polarity": "asserted",
+   "intended_text": "both conjuncts (as printed); a REFUTED of lo would be an error of the table (we checked the entry on the page images of GKS11 p. 84 and GKS09 p. 27: both print 0.377)",
+   "intended": [
+    "GKS-16.lo",
+    "GKS-16.hi"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "no",
+   "duplicates": [
+    "GKS09 Table 3.4, p. 27"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-17",
+   "source": "GKS11",
+   "page": "84 (PDF 97)",
+   "polarity": "asserted",
+   "intended_text": "all instances",
+   "intended": [
+    "GKS-17.m3",
+    "GKS-17.m10"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Table 6.1 'SSPRK(m,2) 1 - 1/m'",
+    "GKS09 p. 25, (3.4) 'These methods are SSP with c = m - 1'",
+    "GKS09 Table 3.3 p = 2 column, Table 3.4"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-18",
+   "source": "GKS11",
+   "page": "85 (PDF 98)",
+   "polarity": "asserted",
+   "intended_text": "R1 (the literal 'three-stage fourth order method' names no printed method and cannot be written)",
+   "intended": [
+    "GKS-18.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Table 6.1 'SSPRK(4,3) 0.500'",
+    "GKS09 p. 25 (3.5) n = 2",
+    "GKS09 Table 3.3, m = 4, p = 3: 0.5"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-19",
+   "source": "GKS11",
+   "page": "85 (PDF 98)",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GKS-19.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS09 p. 25 'The four-stage method is 50% more efficient and requires the same amount of memory as the three-stage method.'"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GKS-20",
+   "source": "GKS11",
+   "page": "85-86 (PDF 98-99)",
+   "polarity": "asserted",
+   "intended_text": "all instances",
+   "intended": [
+    "GKS-20.n3",
+    "GKS-20.n4"
+   ],
+   "intended_roles": [
+    "instance"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": [
+    "GKS11 Table 6.1 'SSPRK(n^2,3) 1 - 1/n'",
+    "GKS09 p. 25 (3.5) 'with SSP coefficient c = n^2 - n' and 'c_eff = 1 - 1/n'",
+    "GKS09 Tables 3.3 (m = 9: 0.67), 3.4"
+   ]
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GST-01",
+   "source": "GST01",
+   "page": "101-102 (PDF 13-14)",
+   "polarity": "asserted",
+   "intended_text": "lo and hi (the number as a rounded value)",
+   "intended": [
+    "GST-01.lo",
+    "GST-01.hi"
+   ],
+   "intended_roles": [
+    "conjunct"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  },
+  {
+   "stage": "stage1b_ssp",
+   "claim": "GST-02",
+   "source": "GST01",
+   "page": "102 (PDF 14)",
+   "polarity": "asserted",
+   "intended_text": "R1",
+   "intended": [
+    "GST-02.R1"
+   ],
+   "intended_roles": [
+    "alternative"
+   ],
+   "intended_agrees_with_source": "yes",
+   "duplicates": []
+  }
+ ],
+ "candidates": {
+  "stage1": {
+   "MFA": {
+    "(lead-in)": 1,
+    "IN": 13,
+    "OUT (a)": 18,
+    "none": 12
+   },
+   "GS98": {
+    "IN": 6,
+    "IN, merged": 1,
+    "OUT (a)": 10,
+    "OUT (b)": 8,
+    "none": 9
+   },
+   "T84": {
+    "IN": 3,
+    "OUT (a)": 11,
+    "OUT (b)": 2,
+    "none": 8
+   }
+  },
+  "stage1b_fv": {
+   "LV92": {
+    "IN, not in run set": 13,
+    "IN, run set": 5,
+    "OUT (a)": 65,
+    "OUT (b)": 4,
+    "none": 37,
+    "none / OUT (a)": 1
+   },
+   "LV02": {
+    "IN, merged": 3,
+    "IN, not in run set": 23,
+    "IN, run set": 5,
+    "OUT (a)": 169,
+    "OUT (b)": 6,
+    "none": 85
+   },
+   "TORO09": {
+    "IN, merged": 7,
+    "IN, not in run set": 17,
+    "IN, run set": 5,
+    "OUT (a)": 144,
+    "OUT (b)": 12,
+    "none": 116
+   },
+   "HES18": {
+    "IN, merged": 8,
+    "IN, not in run set": 49,
+    "IN, run set": 5,
+    "OUT (a)": 143,
+    "OUT (b)": 15,
+    "none": 128
+   }
+  },
+  "stage1b_ssp": {
+   "GKS11": {
+    "IN": 20,
+    "IN, duplicate": 23,
+    "OUT (a)": 158,
+    "OUT (b)": 39,
+    "none": 140
+   },
+   "GKS09": {
+    "IN, duplicate": 15,
+    "OUT (a)": 63,
+    "OUT (b)": 14,
+    "none": 32
+   },
+   "GST01": {
+    "IN": 2,
+    "IN, duplicate": 3,
+    "OUT (a)": 31,
+    "OUT (b)": 10,
+    "none": 25
+   },
+   "KGM11": {
+    "IN, duplicate": 1,
+    "OUT (a)": 16,
+    "OUT (b)": 3,
+    "none": 15
+   }
+  }
+ },
+ "cross_stage": [
+  {
+   "spec": "specs/gs98-rk24-coefficient-positive.json",
+   "in": "stage1b_fv",
+   "verdicts": [
+    [
+     "ssp_coefficient",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/mfa-conservation-class.json",
+   "in": "stage1b_fv",
+   "verdicts": [
+    [
+     "conservation_class",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/mfa-godunov-burgers-cc.json",
+   "in": "stage1b_fv",
+   "verdicts": [
+    [
+     "consistent",
+     "UNKNOWN",
+     ""
+    ],
+    [
+     "conservative",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/mfa-lax-friedrichs-burgers-monotone-1.json",
+   "in": "stage1b_fv",
+   "verdicts": [
+    [
+     "monotone_under_cfl",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/mfa-one-sided-burgers-cc.json",
+   "in": "stage1b_fv",
+   "verdicts": [
+    [
+     "consistent",
+     "VERIFIED",
+     "exact"
+    ],
+    [
+     "conservative",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/gs98-rk32-coefficient.json",
+   "in": "stage1b_ssp",
+   "verdicts": [
+    [
+     "ssp_coefficient",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/gs98-rk33-coefficient.json",
+   "in": "stage1b_ssp",
+   "verdicts": [
+    [
+     "ssp_coefficient",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/gs98-rk32-class.json",
+   "in": "stage1b_ssp",
+   "verdicts": [
+    [
+     "ssp_class_preserves",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  },
+  {
+   "spec": "specs/gs98-rk33-class.json",
+   "in": "stage1b_ssp",
+   "verdicts": [
+    [
+     "ssp_class_preserves",
+     "VERIFIED",
+     "exact"
+    ]
+   ],
+   "same_verdicts": true,
+   "same_report": true
+  }
+ ],
+ "mismatches": [
+  {
+   "reading": "MFA-05.godunov",
+   "stage": "stage1",
+   "kind": "consistent",
+   "spec": "specs/mfa-godunov-burgers-cc.json",
+   "predicted": "VERIFIED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "type": "prediction",
+   "evidence": "consistency: residual 1/2*sqrt(1/4*u^4) - 1/4*u^2 not decided",
+   "note": "undecided (a checker incompleteness, not a fault): consistency of the Godunov flux (4.16) for Burgers leaves the residual 1/2*sqrt(1/4*u^4) - 1/4*u^2, which is 0 for every real u (sqrt(u^4/4) = u^2/2) but which the normaliser does not reduce; PREREG.md 4.2 listed Godunov's nested max/min of squares as an UNKNOWN risk (for monotonicity; the monotonicity readings of the same flux were decided). Not caused by 8cb0129a or 5b56ae03 (no MALFORMED). The spec is the frozen transcription of (4.16); we see nothing wrong in it."
+  },
+  {
+   "reading": "MFA-10.R1",
+   "stage": "stage1",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-rusanov-burgers-monotone-1_2.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "monotonicity: H decreases from 7791/40000 to 1541/8000 when u0 increases by 1/100 at lam = 1, state ['-47/100', '49/100', '1/50']",
+   "note": "PREREG.md 4.3 class 'the source is wrong' (the sentence as written, for every differentiable f under (4.10), is false for the Burgers instance), predicted in PREREG.md 4.1: the witness was recomputed in exact arithmetic with our own transcription of (4.32) (hand_checks in results.json): the Rusanov update H for Burgers decreases in u0 at a state with lam*max|u| <= 1/2. PREREG.md 4.1's account: 'the proof follows as above' copies the Lax-Friedrichs computation, where the viscosity coefficient is constant; in (4.32) it is the local speed, whose derivative enters dF/da. The intended reading is R1. We did not re-read the source after the run. Not caused by 8cb0129a or 5b56ae03."
+  },
+  {
+   "reading": "MFA-10.R2",
+   "stage": "stage1",
+   "kind": "monotone_under_cfl",
+   "spec": "specs/mfa-rusanov-burgers-monotone-1.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "monotonicity: H decreases from 2433/3200 to 60481/80000 when u0 increases by 1/100 at lam = 1, state ['39/40', '19/20', '1/40']",
+   "note": "as R1 with the footnote's CFL bound 1 (PREREG.md 4.1); witness recomputed by hand (hand_checks). R2 is not the intended reading; it is the bound the workshop paper attributes to the scheme."
+  },
+  {
+   "reading": "GKS-02.R2",
+   "stage": "stage1b_ssp",
+   "kind": "ssp_class_preserves",
+   "spec": "specs/1b_ssp/gks09-thm11-class-s3-c1-no-rowsum.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "ssp_class: a method in the class violates sum_k alpha_1k >= 1, and one step at dt = 1 dt_FE leaves a convex set forward Euler keeps: u_1 = 0 != 1 (row 1 of alpha sums to 0)",
+   "note": "our reading drops a condition the source states, predicted in ADDENDUM_1B_SSP.md section 6: GKS09 lists alpha, beta >= 0 as Theorem 1.1's hypotheses and states the row sums in the sentence before it; without them the class contains alpha = beta = 0, which maps u = 1 to 0 under F = 0 (the checker's counterexample). The intended reading R1 (row sums included) is VERIFIED. Not an error of the source."
+  },
+  {
+   "reading": "GKS-07.T1.lo",
+   "stage": "stage1b_ssp",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t1-ge-2_625.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "ssp_coefficient: C = in [~0.973404, ~0.973404) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "note": "the formula as printed is a different method, predicted in ADDENDUM_1B_SSP.md section 6 (and section 7: the printed last term on F(u^(1)) satisfies only the first order condition): checker C ~ 0.973 < 2.625. The intended reading T2 (last term on F(u^(4))) is VERIFIED in all three conjuncts. A misprint in the displayed formula, read literally; the source's C_eff ~ 0.53 is about T2."
+  },
+  {
+   "reading": "GKS-07.T1.cmp",
+   "stage": "stage1b_ssp",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk53-t1-gt-5_3.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "ssp_coefficient: C = in [~0.973404, ~0.973404) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "note": "as GKS-07.T1.lo: C ~ 0.973 is not > 5/3 (ADDENDUM_1B_SSP.md section 6)."
+  },
+  {
+   "reading": "GKS-09.printed",
+   "stage": "stage1b_ssp",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-printed-ge-1_5075.json",
+   "predicted": "MALFORMED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "UNKNOWN",
+   "label": "",
+   "type": "prediction",
+   "evidence": "ssp_coefficient: row 5 of alpha sums to 1000000000000001/1000000000000000, not 1 (the form needs consistency)",
+   "note": "undecided, and a wrong guess about the checker's word, not about mathematics: we predicted MALFORMED for the method as printed (last row of alpha sums to 1 + 1e-15); the checker says UNKNOWN ('row 5 of alpha sums to 1000000000000001/1000000000000000, not 1 (the form needs consistency)'). ADDENDUM_1B_SSP.md 6.1 allowed for this ('the checker might call it UNKNOWN or ill-posed; either way it is undecided'). 8cb0129a (ill-posed input -> MALFORMED) does not cover this case: the ssp_coefficient check reports the row-sum violation as UNKNOWN. Whether it should say MALFORMED is a question for the checker, not a result here."
+  },
+  {
+   "reading": "GKS-10.R1",
+   "stage": "stage1b_ssp",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk104-ge-6_032.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "ssp_coefficient: C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "note": "the literal word, predicted in ADDENDUM_1B_SSP.md section 6: 'twice as large a value of C_eff' read as at least twice needs C(SSPRK(10,4)) >= 6.032; the checker's C = 6 exactly (6/10 = 0.6 against 2 x 0.302 = 0.604 by the book's own numbers). The sentence means 'about twice'; no tolerance is stated, so neither reading is the intended one. Not an error of the source."
+  },
+  {
+   "reading": "GKS-13.R1",
+   "stage": "stage1b_ssp",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ex32-eq-1.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "ssp_coefficient: C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "note": "a difference of conventions, predicted in ADDENDUM_1B_SSP.md section 6: the book gives the reducible method (3.5) the C of the forward Euler method it reduces to (its definition is for irreducible methods); the checker computes the tableau's radius of absolute monotonicity, C = 0 (binding entry P_10: the first stage is a backward step). R2 (forward Euler itself) is VERIFIED. Not an error of either side."
+  },
+  {
+   "reading": "GKS-16.lo",
+   "stage": "stage1b_ssp",
+   "kind": "ssp_coefficient",
+   "spec": "specs/1b_ssp/gks11-ssprk54-ge-1_8825.json",
+   "predicted": "REFUTED",
+   "source_agrees_if": "VERIFIED",
+   "verdict": "REFUTED",
+   "label": "exact",
+   "type": "source",
+   "evidence": "ssp_coefficient: C = in [~1.50818, ~1.50818) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "note": "PREREG.md 4.3 class 'the source is wrong' for this table entry, predicted in ADDENDUM_1B_SSP.md section 6: Table 6.1 gives C_eff = 0.377 for the 5-stage SSPRK(5,4); the checker's C ~ 1.5082 (an exact enclosure), so C/5 ~ 0.3016 and C/4 ~ 0.3770: the entry equals C divided by 4, not by the 5 stages (the same book's p. 23 gives C = 1.508 and C_eff = 0.302, and GKS09 Table 3.3 prints 0.30, ADDENDUM_1B_SSP.md section 6). hi (C < 1.8875) is VERIFIED; the book's text on p. 23 (GKS-09) agrees with the checker."
+  }
+ ],
+ "hand_checks": [
+  {
+   "spec": "specs/mfa-rusanov-burgers-monotone-1_2.json",
+   "state": [
+    "-47/100",
+    "49/100",
+    "1/50"
+   ],
+   "lam": "1",
+   "du": "1/100",
+   "H_before": "7791/40000",
+   "H_after": "1541/8000",
+   "matches_checker": true,
+   "decreases": true,
+   "cfl": "1/2",
+   "within_cfl": true
+  },
+  {
+   "spec": "specs/mfa-rusanov-burgers-monotone-1.json",
+   "state": [
+    "39/40",
+    "19/20",
+    "1/40"
+   ],
+   "lam": "1",
+   "du": "1/100",
+   "H_before": "2433/3200",
+   "H_after": "60481/80000",
+   "matches_checker": true,
+   "decreases": true,
+   "cfl": "1",
+   "within_cfl": true
+  }
+ ],
+ "counts": {
+  "stage1": {
+   "readings": {
+    "n": 48,
+    "VERIFIED": 34,
+    "REFUTED": 12,
+    "UNKNOWN": 2,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 47,
+    "pred_no": 1,
+    "src_yes": 44,
+    "src_no": 2,
+    "src_undecided": 2
+   },
+   "substantive": {
+    "n": 29,
+    "VERIFIED": 16,
+    "REFUTED": 12,
+    "UNKNOWN": 1,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 29,
+    "pred_no": 0,
+    "src_yes": 26,
+    "src_no": 2,
+    "src_undecided": 1
+   },
+   "trivial": {
+    "n": 19,
+    "VERIFIED": 18,
+    "REFUTED": 0,
+    "UNKNOWN": 1,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 18,
+    "pred_no": 1,
+    "src_yes": 18,
+    "src_no": 0,
+    "src_undecided": 1
+   },
+   "by_source": {
+    "MFA": {
+     "substantive alternative": {
+      "n": 11,
+      "VERIFIED": 6,
+      "REFUTED": 5,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 11,
+      "pred_no": 0,
+      "src_yes": 9,
+      "src_no": 2,
+      "src_undecided": 0
+     },
+     "substantive conjunct": {
+      "n": 5,
+      "VERIFIED": 0,
+      "REFUTED": 5,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 5,
+      "pred_no": 0,
+      "src_yes": 5,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive instance": {
+      "n": 2,
+      "VERIFIED": 1,
+      "REFUTED": 1,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "trivial conjunct": {
+      "n": 18,
+      "VERIFIED": 17,
+      "REFUTED": 0,
+      "UNKNOWN": 1,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 17,
+      "pred_no": 1,
+      "src_yes": 17,
+      "src_no": 0,
+      "src_undecided": 1
+     },
+     "trivial instance": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     }
+    },
+    "GS98": {
+     "substantive alternative": {
+      "n": 8,
+      "VERIFIED": 7,
+      "REFUTED": 0,
+      "UNKNOWN": 1,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 8,
+      "pred_no": 0,
+      "src_yes": 7,
+      "src_no": 0,
+      "src_undecided": 1
+     }
+    },
+    "T84": {
+     "substantive alternative": {
+      "n": 2,
+      "VERIFIED": 2,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive instance": {
+      "n": 1,
+      "VERIFIED": 0,
+      "REFUTED": 1,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     }
+    }
+   },
+   "claims": {
+    "MFA": {
+     "n": 13,
+     "yes": 11,
+     "no": 1,
+     "undecided": 1,
+     "none": 0
+    },
+    "GS98": {
+     "n": 6,
+     "yes": 5,
+     "no": 0,
+     "undecided": 1,
+     "none": 0
+    },
+    "T84": {
+     "n": 3,
+     "yes": 3,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "all": {
+     "n": 22,
+     "yes": 19,
+     "no": 1,
+     "undecided": 2,
+     "none": 0
+    }
+   },
+   "substantive_alternative": {
+    "n": 21,
+    "VERIFIED": 15,
+    "REFUTED": 5,
+    "UNKNOWN": 1,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 21,
+    "pred_no": 0,
+    "src_yes": 18,
+    "src_no": 2,
+    "src_undecided": 1
+   },
+   "substantive_conjunct": {
+    "n": 5,
+    "VERIFIED": 0,
+    "REFUTED": 5,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 5,
+    "pred_no": 0,
+    "src_yes": 5,
+    "src_no": 0,
+    "src_undecided": 0
+   },
+   "substantive_instance": {
+    "n": 3,
+    "VERIFIED": 1,
+    "REFUTED": 2,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 3,
+    "pred_no": 0,
+    "src_yes": 3,
+    "src_no": 0,
+    "src_undecided": 0
+   }
+  },
+  "stage1b_fv": {
+   "readings": {
+    "n": 27,
+    "VERIFIED": 21,
+    "REFUTED": 6,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 27,
+    "pred_no": 0,
+    "src_yes": 27,
+    "src_no": 0,
+    "src_undecided": 0
+   },
+   "substantive": {
+    "n": 19,
+    "VERIFIED": 13,
+    "REFUTED": 6,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 19,
+    "pred_no": 0,
+    "src_yes": 19,
+    "src_no": 0,
+    "src_undecided": 0
+   },
+   "trivial": {
+    "n": 8,
+    "VERIFIED": 8,
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 8,
+    "pred_no": 0,
+    "src_yes": 8,
+    "src_no": 0,
+    "src_undecided": 0
+   },
+   "by_source": {
+    "LV92": {
+     "substantive alternative": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive conjunct": {
+      "n": 2,
+      "VERIFIED": 1,
+      "REFUTED": 1,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive instance": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "trivial alternative": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "trivial instance": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     }
+    },
+    "LV02": {
+     "substantive alternative": {
+      "n": 2,
+      "VERIFIED": 2,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive conjunct": {
+      "n": 4,
+      "VERIFIED": 2,
+      "REFUTED": 2,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 4,
+      "pred_no": 0,
+      "src_yes": 4,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive instance": {
+      "n": 3,
+      "VERIFIED": 1,
+      "REFUTED": 2,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 3,
+      "pred_no": 0,
+      "src_yes": 3,
+      "src_no": 0,
+      "src_undecided": 0
+     }
+    },
+    "TORO09": {
+     "substantive alternative": {
+      "n": 2,
+      "VERIFIED": 2,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive instance": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "trivial alternative": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "trivial instance": {
+      "n": 2,
+      "VERIFIED": 2,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     }
+    },
+    "HES18": {
+     "substantive alternative": {
+      "n": 2,
+      "VERIFIED": 1,
+      "REFUTED": 1,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive instance": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "trivial alternative": {
+      "n": 1,
+      "VERIFIED": 1,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 1,
+      "pred_no": 0,
+      "src_yes": 1,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "trivial conjunct": {
+      "n": 2,
+      "VERIFIED": 2,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     }
+    },
+    "GR21": {}
+   },
+   "claims": {
+    "LV92": {
+     "n": 5,
+     "yes": 5,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "LV02": {
+     "n": 5,
+     "yes": 5,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "TORO09": {
+     "n": 5,
+     "yes": 5,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "HES18": {
+     "n": 5,
+     "yes": 5,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "GR21": {
+     "n": 0,
+     "yes": 0,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "all": {
+     "n": 20,
+     "yes": 20,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    }
+   },
+   "substantive_alternative": {
+    "n": 7,
+    "VERIFIED": 6,
+    "REFUTED": 1,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 7,
+    "pred_no": 0,
+    "src_yes": 7,
+    "src_no": 0,
+    "src_undecided": 0
+   },
+   "substantive_conjunct": {
+    "n": 6,
+    "VERIFIED": 3,
+    "REFUTED": 3,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 6,
+    "pred_no": 0,
+    "src_yes": 6,
+    "src_no": 0,
+    "src_undecided": 0
+   },
+   "substantive_instance": {
+    "n": 6,
+    "VERIFIED": 4,
+    "REFUTED": 2,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 6,
+    "pred_no": 0,
+    "src_yes": 6,
+    "src_no": 0,
+    "src_undecided": 0
+   }
+  },
+  "stage1b_ssp": {
+   "readings": {
+    "n": 50,
+    "VERIFIED": 36,
+    "REFUTED": 10,
+    "UNKNOWN": 4,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 49,
+    "pred_no": 1,
+    "src_yes": 40,
+    "src_no": 6,
+    "src_undecided": 4
+   },
+   "substantive": {
+    "n": 50,
+    "VERIFIED": 36,
+    "REFUTED": 10,
+    "UNKNOWN": 4,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 49,
+    "pred_no": 1,
+    "src_yes": 40,
+    "src_no": 6,
+    "src_undecided": 4
+   },
+   "trivial": {
+    "n": 0,
+    "VERIFIED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 0,
+    "pred_no": 0,
+    "src_yes": 0,
+    "src_no": 0,
+    "src_undecided": 0
+   },
+   "by_source": {
+    "GKS11": {
+     "substantive alternative": {
+      "n": 20,
+      "VERIFIED": 15,
+      "REFUTED": 4,
+      "UNKNOWN": 1,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 19,
+      "pred_no": 1,
+      "src_yes": 16,
+      "src_no": 3,
+      "src_undecided": 1
+     },
+     "substantive conjunct": {
+      "n": 15,
+      "VERIFIED": 12,
+      "REFUTED": 3,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 15,
+      "pred_no": 0,
+      "src_yes": 12,
+      "src_no": 3,
+      "src_undecided": 0
+     },
+     "substantive instance": {
+      "n": 11,
+      "VERIFIED": 5,
+      "REFUTED": 3,
+      "UNKNOWN": 3,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 11,
+      "pred_no": 0,
+      "src_yes": 8,
+      "src_no": 0,
+      "src_undecided": 3
+     }
+    },
+    "GKS09": {},
+    "GST01": {
+     "substantive alternative": {
+      "n": 2,
+      "VERIFIED": 2,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     },
+     "substantive conjunct": {
+      "n": 2,
+      "VERIFIED": 2,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "MALFORMED": 0,
+      "other": 0,
+      "pred_yes": 2,
+      "pred_no": 0,
+      "src_yes": 2,
+      "src_no": 0,
+      "src_undecided": 0
+     }
+    },
+    "KGM11": {},
+    "HNW87": {},
+    "AM225": {}
+   },
+   "claims": {
+    "GKS11": {
+     "n": 20,
+     "yes": 15,
+     "no": 2,
+     "undecided": 2,
+     "none": 1
+    },
+    "GKS09": {
+     "n": 0,
+     "yes": 0,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "GST01": {
+     "n": 2,
+     "yes": 2,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "KGM11": {
+     "n": 0,
+     "yes": 0,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "HNW87": {
+     "n": 0,
+     "yes": 0,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "AM225": {
+     "n": 0,
+     "yes": 0,
+     "no": 0,
+     "undecided": 0,
+     "none": 0
+    },
+    "all": {
+     "n": 22,
+     "yes": 17,
+     "no": 2,
+     "undecided": 2,
+     "none": 1
+    }
+   },
+   "substantive_alternative": {
+    "n": 22,
+    "VERIFIED": 17,
+    "REFUTED": 4,
+    "UNKNOWN": 1,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 21,
+    "pred_no": 1,
+    "src_yes": 18,
+    "src_no": 3,
+    "src_undecided": 1
+   },
+   "substantive_conjunct": {
+    "n": 17,
+    "VERIFIED": 14,
+    "REFUTED": 3,
+    "UNKNOWN": 0,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 17,
+    "pred_no": 0,
+    "src_yes": 14,
+    "src_no": 3,
+    "src_undecided": 0
+   },
+   "substantive_instance": {
+    "n": 11,
+    "VERIFIED": 5,
+    "REFUTED": 3,
+    "UNKNOWN": 3,
+    "MALFORMED": 0,
+    "other": 0,
+    "pred_yes": 11,
+    "pred_no": 0,
+    "src_yes": 8,
+    "src_no": 0,
+    "src_undecided": 3
+   }
+  }
+ }
+}
