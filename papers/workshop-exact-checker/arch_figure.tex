@@ -2,12 +2,12 @@
 \begin{tikzpicture}[font=\scriptsize, node distance=2.5mm and 3mm,
     box/.style={draw, rounded corners=2pt, align=center, text width=22mm, minimum height=11mm, inner sep=1.5pt},
     arr/.style={-{Stealth[length=1.4mm]}, semithick}]
-  \node[box] (claim) {\textbf{named claim}\\ spec + claim kind (one fixed formal statement)};
+  \node[box] (claim) {\textbf{named claim}\\ spec + claim kind (a reading in the registry)};
   \node[box, right=of claim] (proc) {\textbf{checks}\\ exact; empirical (float64) never verify};
   \node[box, right=of proc] (rel) {\textbf{relation table}\\ check $\to$ claim, with a theorem};
-  \node[box, below=of rel] (judge) {\textbf{judge}\\ \V, \R{} or \U{} (or ill-posed), with premises};
+  \node[box, below=of rel] (judge) {\textbf{judge}\\ \V, \R, \U, ill-posed, \ldots, with premises};
   \node[box, left=of judge] (cert) {\textbf{certificate}\\ counterexample or identities};
-  \node[box, dashed, left=of cert] (lean) {\textbf{Lean replay}\\ label only; never changes a verdict};
+  \node[box, dashed, left=of cert] (lean) {\textbf{Lean replay}\\ label only (scheme verdicts)};
   \draw[arr] (claim) -- (proc);
   \draw[arr] (proc) -- (rel);
   \draw[arr] (rel) -- (judge);

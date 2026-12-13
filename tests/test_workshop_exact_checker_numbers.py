@@ -113,31 +113,36 @@ def test_the_published_claims_slot_is_left_empty():
 def test_the_caveats_that_must_stay_in_the_paper():
     paper = _flat(PAPER / "main.tex")
     for said in (
-            # the gluing step is the hand-proved Lemma, not Lean
-            "\\emph{Not in Lean:} the gluing step from these facts to ``$H$ is non-decreasing on the box'', i.e.\\ the "
-            "Lemma", "which we prove by hand",
+            # Lean proves monotonicity in each argument at c = 1/3 (u7_monotone); what stays by hand is named
+            "\\code{u7\\_monotone}", "\\emph{By hand only:} $c < 1/3$, the step from ``each argument'' to the "
+            "componentwise order, and the scaling in part~(ii)",
             # the differential test checks only a stated sentence's logic
             "The test checks only a stated sentence's logic",
-            # the formal reading: chosen by a session, no specialist review
-            "the formal reading, which a session chose and no specialist reviewed",
-            # J0b's yes cases are all labelled EC: coverage, not refusal power (one sentence)
-            "keeps all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} yes cases and refuses "
-            "\\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of them are labelled EC, so the run measures J0b's "
-            "coverage, not its power to refuse a false yes.",
-            "Automated sessions of one model family wrote much of the checker, the test and this text, with no "
-            "specialist review",
+            # the formal readings: no independent specialist review (no sentence about who or what wrote them)
+            "each claim kind's formal reading (no independent specialist has reviewed the readings)",
+            # the statement writer writes H's formula: a writer error makes Lean prove the wrong H
+            "a writer error would make Lean prove a statement about the wrong $H$",
+            # the empty-domain gap that remains after the fix
+            "\\emph{A gap remains:}", "not yet checked for joint feasibility",
+            # the Julia reader's runtime check: all its yes cases are entropy-conservative, so coverage, not power
+            "all \\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check "
+            "catches a false acceptance.",
             # the lecture-notes sentence, unchanged in substance
             "We found no source that states this constant for the local-speed flux. That search (December 2026) was "
             "narrow: the lecture notes \\cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a "
             "constant (Sec.~4.4.4, p.~50; Sec.~4.5.1, p.~51 lists it among schemes monotone ``under a CFL condition "
             "like (4.10)'', and their (4.10) bounds $\\max_j|f'(U_j)|\\,\\Delta t/\\Delta x$ by $1/2$, where part (ii) "
-            "gives a decreasing pair). We claim nothing about textbooks, which we are still examining."):
+            "gives a decreasing pair; ``like'' need not commit them to that bound). We claim nothing about textbooks, "
+            "which we are still examining."):
         assert said in paper, said
+    # no sentence about sessions, models or how the text was written
+    for gone in ("session", "model family", "Automated"):
+        assert gone not in paper, gone
     assert "checked mechanically nowhere" not in paper
     assert "NodePy computes SSP coefficients" not in paper
     # the assurance counts are the pinned run's, named as such, and not the main store's
     assert "Table~\\ref{tab:assure} counts the verdicts of the pinned run" in paper
-    assert "\\rv{p1.assure.total}" in paper and "These are not the long paper's main-store counts" in paper
+    assert "\\rv{p1.assure.total}" in paper and "not the long paper's main-store counts" in paper
 
 
 def test_cut_caveats_survive_in_the_supplement():

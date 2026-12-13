@@ -1,7 +1,7 @@
 % Rusanov's scheme on Burgers: the sharp CFL bound 1/3, as a proposition with a proof.
 % The single source of the proposition: main.tex \input's this file in its preamble and prints the parts where
-% they belong (Section "One claim: Rusanov's scheme" prints \RusanovSetting, \RusanovProposition, \RusanovExample
-% and \RusanovLemma, the gluing step Lean does not check); the supplement
+% they belong (Section "One claim: Rusanov's scheme" prints \RusanovSetting, \RusanovProposition and
+% \RusanovExample); the supplement
 % (papers/workshop-exact-checker-supplement/, which inputs a copy of this file that sync_numbers.py keeps identical)
 % prints \RusanovProof, which starts with \RusanovLemma.
 % Needs only amsmath/amssymb (no amsthm). Every algebraic step marked [S1]-[S4] is checked exactly by
@@ -56,7 +56,8 @@ neighbouring coordinate(s) ($|y|$ for $t = x$ or $z$; $|x|$ and $|z|$ for $t = y
 $[-c,c]$ into closed intervals covering it; on each, $t$ has one sign $\sigma$ ($\sigma t = |t|$) and each
 comparison $|t| \ge r$ or $|t| \le r$ holds throughout, so $M$ is one of $\sigma t$ or $r$ and $G$ is a polynomial
 in $t$ there. By the Lemma it suffices that this polynomial has non-negative derivative on its closed interval
-[S3: the same bounds, on all 32 sign-and-order cells of $Q_c$].
+[S3: the same bounds, on all 32 sign-and-order cells of $Q_c$]. Below, $\partial$ is the derivative of the
+polynomial branch selected on such an interval (one-sided at its endpoints, which are possible kinks).
 
 \emph{$x$ and $z$.} If $|x| \ge |y|$: $\partial_x G = \tfrac x2 + |x| - \tfrac{\sigma_x y}{2} \ge \tfrac{|x| -
 |y|}{2} \ge 0$; if $|x| \le |y|$: $\partial_x G = \tfrac{x + |y|}{2} \ge 0$. Symmetrically, if $|z| \ge |y|$:
@@ -66,7 +67,8 @@ z}{2} \ge 0$. (No CFL condition is needed in $x$ and $z$.)
 \emph{$y$.} $\partial_y G = 1 + \tfrac12\partial_y[M(y,z)(z-y)] - \tfrac12\partial_y[M(x,y)(y-x)]$. If $|y| \le
 |z|$ the first bracket's derivative is $-|z| \ge -c$; if $|y| \ge |z|$ it is $\sigma_y z - 2|y| \ge -3c$. If $|y|
 \le |x|$ the second is $|x| \le c$; if $|y| \ge |x|$ it is $2|y| - \sigma_y x \le 3c$. So $\partial_y G \ge 1 - 3c
-\ge 0$ for $c \le 1/3$, which proves (i). The bound is attained at $y = c$, $x = z = -c$ [S3].
+\ge 0$ for $c \le 1/3$, which proves (i). The bound is attained by the branch $y \ge |x|, |z|$ at $y = c$,
+$x = z = -c$, a tie where it is a one-sided derivative [S3].
 
 \emph{(ii)} [S4]. Let $c > 1/3$, $a = (3c+1)/6$, so $0 < a$ and $c - a = \tfrac12(c - \tfrac13) > 0$. The states
 $w = (-a, a, -a) \le w' = (-a, c, -a)$ lie in $Q_c$. With $x = z = -a$, $G(-a,y,-a) = y - M(y,a)(y+a)$, so
@@ -74,7 +76,7 @@ $G(w) = a - 2a^2$ and $G(w') = c - c^2 - ac$, and with $c = \tfrac13 + s$, $a = 
 $G(w') - G(w) = -s^2 = -(c - \tfrac13)^2 < 0$. For any $\lambda > 0$ take $u = w/\lambda \le v = w'/\lambda$ in
 $B_{\lambda,c}$: $H(v) - H(u) = -(c-\tfrac13)^2/\lambda < 0$. \hfill$\square$
 
-\smallskip\noindent\textbf{Remark.} A pointwise condition ``every partial $\ge 0$'' is not defined at the kinks
+\smallskip\noindent\textbf{Remark.} A pointwise condition ``every partial $\ge 0$'' is not defined at the possible kinks
 $\{t = 0\}$, $\{|t| = r\}$; the Lemma and the covering by closed intervals are what turn per-cell partial bounds
 into monotonicity on the box. An exact checker that certifies the partials cell by cell does not by itself certify
-this covering; the argument above does.}
+this covering; the argument above does (and, at $c = 1/3$, Lean's \texttt{u7\_monotone}).}
