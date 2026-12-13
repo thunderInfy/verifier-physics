@@ -598,7 +598,8 @@ in sample.
   \item \emph{Timeouts.} \rn{diff.timeout.any} compared cases had at least one solver time out at
     \rn{diff.limit}~s; \rn{diff.timeout.other} of them were decided by the other solver and compared as above,
     \rn{diff.timeout.both} were undecided by both (the group ``both solvers timed out''). This count overlaps the
-    groups above and is not added to them.
+    groups above and is not added to them. Of the \rn{diff.agree} agreements, \rn{diff.agree.both} were decided by
+    both solvers and \rn{diff.agree.one} by one solver alone, the other having timed out.
   \item \emph{What agreement means.} The solvers decide our encoding of the stated sentence
     (\code{ENCODING.md}), not the intent of a paper: an agreement checks the logic of that sentence, and a
     misformalization shared by the spec and the encoding passes.

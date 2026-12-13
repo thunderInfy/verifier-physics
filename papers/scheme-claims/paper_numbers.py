@@ -2142,7 +2142,12 @@ def differential() -> dict:
     agreed = lambda rows: sum(r["checker"] == "VERIFIED" and r["comparison"] == "agreement" for r in rows)
     assert len(wf) == em["cases"] and flagged(wf) == em["flagged_by_well_formedness"]
     assert agreed(empty) == em["agreement_with_a_wrong_verified"] and not any(r["checker"] == "VERIFIED" for r in undef)
-    return {"cases": str(cm["cases"]), "cases generated": str(len(res["cases"])), "kinds run": str(cm["kinds_run"]),
+    # an agreement needs at least one deciding solver and no other decision against it: count the agreements by how
+    # many solvers decided (the other one timed out)
+    deciding = collections.Counter(sum(x["outcome"] in ("holds", "fails") for x in r["solvers"].values())
+                                   for r in res["cases"] if r["purpose"] == "compare" and r["comparison"] == "agreement")
+    assert set(deciding) <= {1, 2} and sum(deciding.values()) == p["agreement"], deciding
+    return {"agreement, both solvers decided": str(deciding[2]), "agreement, one solver decided": str(deciding[1]),"cases": str(cm["cases"]), "cases generated": str(len(res["cases"])), "kinds run": str(cm["kinds_run"]),
             "scheme kinds": str(cm["scheme_kinds"]), "agreement": str(p["agreement"]),
             "consistent (weaker sentence)": str(p["consistent (weaker sentence)"]),
             "disagreement": word(p["DISAGREEMENT"]), "not compared": str(p["not compared"]),
@@ -5010,7 +5015,8 @@ NUMBERS = {
     # the differential test: the checker against two SMT solvers on generated cases (benchmark/differential)
     **{f"diff.{k}": ("differential", v) for k, v in (
         ("cases", "cases"), ("generated", "cases generated"), ("kinds", "kinds run"), ("schemekinds", "scheme kinds"),
-        ("agree", "agreement"), ("weaker", "consistent (weaker sentence)"), ("disagree", "disagreement"),
+        ("agree", "agreement"), ("agree.both", "agreement, both solvers decided"),
+        ("agree.one", "agreement, one solver decided"), ("weaker", "consistent (weaker sentence)"), ("disagree", "disagreement"),
         ("notcompared", "not compared"), ("nc.sufficient", "not compared: sufficient"),
         ("nc.unknown", "not compared: checker_undecided"), ("nc.timeout", "not compared: both_timeout"),
         ("timeout.any", "timeout, at least one solver"), ("timeout.other", "timeout, decided by the other"),
