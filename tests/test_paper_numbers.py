@@ -2959,7 +2959,11 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     assert ("After the row above, the two incremental-form kinds and the all-$n$ layer were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
     assert ("The run of the fourth row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
             "names, the head of a work branch that was rebased onto main before its merge, so that commit is not on "
-            "main. It is carried to main, not re-run: the build checks that the key the run's store file records") in tex
+            "main. It is carried to main, not re-run: the build checks that the store on main has the key (the git "
+            "tree ids of the paths the theorem files depend on, the Lean toolchain and the Mathlib revision) of the "
+            "main commit the PDF was built from and holds the run's theorems, each under the same text hash and "
+            "status, so no carrying commit is named; theorem texts identical.") in tex
+    assert "the build checks that the key the run's store file records" not in tex
     # the ids printed are the store file's: the measured commit is the run's own, and all of its theorems accepted
     nums = (PAPER / "numbers.tex").read_text()
     st = json.loads(pn.MAIN_MEASURED_STORE.read_text())
