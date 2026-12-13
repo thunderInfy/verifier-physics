@@ -2190,4 +2190,26 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   commit and the writers of the pinned rounds were given the file at its pinned hash. **Tests that pin this:**
   `tests/test_dev_pin.py` (the pinned hash at the checker commit), `tests/test_spec_writer_brief.py` (the file in
   the tree at the hash of this line).
+- 2026-12-13, the second move of `docs/spec-format.md` that day, after the line above and before the edit it
+  declares, a change of bookkeeping only. **Three places of `docs/spec-format.md` made true of main.**
+  `tests/test_spec_format_raises.py`, which holds every row of section 4 to the code here, found three places
+  where the document is not true of main; the document moves, no code does. (i) Section 2.1: an expression that
+  ends where an operand is expected (`a*u +`) raises `ValueError: expected None, got None`, at the pins and on
+  main, a message the block `expr invalid` did not list; the block gains that line, and one sentence after it says
+  that `None` in these messages is the end of the input. (ii) The row of the table "Does not raise" on a
+  denominator that involves a state variable, and the sentence of section 2.2 that says the same: when no rational
+  zero is found, a check that reads the denominator gives the reason "division by a sum is outside the polynomial
+  fragment", and only a check that would be `VERIFIED` without reading it says what holds where the denominator is
+  non-zero; both said the latter of every such case. The pins give the same details. (iii) The row of the table
+  "Raises" on an entry of `stated_identity.domain` without `>` or `>=`, whose header gives the exception's text at
+  the pin: at the pins (dbcf669 and the checker commit of the development rerun) the domain was not read when the
+  identity holds, and the claim was `VERIFIED`; the row gains that note, its message is unchanged. No other text
+  changes: `docs/spec-format.md` changes from sha256
+  `a4ed3d89c5b1d826eec25d14272b4f8ad07c03b5a53f70d12d328217d4061338` to `docs/spec-format.md` (sha256
+  `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52`). The hash of the pin of the development
+  rerun (`DEV_PIN.md`) is unchanged and is read at the pin's checker commit (the line above). No pin, verdict file,
+  bundle, layer-B file or results page is edited, no recorded hash or count changes, and no pinned run is
+  re-scored. **Tests that pin this:** `tests/test_dev_pin.py` (the pinned hash at the checker commit),
+  `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line),
+  `tests/test_spec_format_raises.py` (the three places against the code here).
 <!-- later-readings-followup:end -->
