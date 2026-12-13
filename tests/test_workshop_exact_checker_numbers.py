@@ -129,8 +129,10 @@ def test_the_caveats_that_must_stay_in_the_paper():
             "each claim kind's formal reading (no independent specialist has reviewed the readings)",
             # the statement writer writes H's formula: a writer error makes Lean prove the wrong H
             "a writer error would make Lean prove a statement about the wrong $H$",
-            # the empty-domain gap that remains after the fix
-            "\\emph{A gap remains:}", "not yet checked for joint feasibility",
+            # the empty-domain check on lam (schemes.empty_domain) and the gap that remains after it
+            "decides exactly (interval arithmetic in $\\mathbb{Q}$) whether the restrictions on $\\lambda$ a \\V{} rests "
+            "on have a common point", "\\emph{A gap remains:} a $\\nu$ range for a non-linear flux bounds no $\\lambda$",
+            "a \\code{stated\\_identity} whose domain contradicts itself still gets \\V{}",
             # the Julia reader's runtime check: all its yes cases are entropy-conservative, so coverage, not power
             "all \\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check "
             "catches a false acceptance.",
