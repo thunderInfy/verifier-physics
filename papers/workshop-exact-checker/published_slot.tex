@@ -1,0 +1,42 @@
+% Published sentences, preregistered (benchmark/published/). Every count and evidence number is a macro of
+% published_numbers.tex, written by benchmark/published/score.py --tex; tests/test_published_stage2.py checks it.
+\ifdefined\pubOneClaims\else\input{published_numbers.tex}\fi
+\paragraph{Published sentences, read before the run.}
+We took whole sections of \pubAllSourcesSeen{} sources on finite-volume schemes and SSP Runge--Kutta methods. A fixed
+rule kept every sentence whose property a claim kind states and that a spec can express without additions, and a cap
+fixed in advance picked the run set: \pubRunClaims{} claims from \pubRunSources{} sources (lecture
+notes~\cite{mishranotes2023}, two papers, four textbooks including~\cite{leveque2002}, an SSP monograph and a review).
+We wrote readings (spec plus kind) and predicted each verdict. All were hashed and committed before any check ran,
+and each command ran once. The readings are ours, not the authors' stated intent. The section choice was not blind (the
+preregistration says so), and the run set is small. Identity readings (consistency, conservation) are counted apart
+(Table~\ref{tab:published}).
+
+\begin{table}[t]
+\centering\small
+\caption{Published sentences. Substantive readings: agree / disagree / undecided (UNKNOWN) with the source; claims
+judged on the intended reading (one SSP claim has none).}
+\label{tab:published}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sources & claims & substantive & identities & claims \\ \midrule
+notes, 2 papers & \pubOneClaims & \pubOneSubst: \pubOneSubstSrcAgree/\pubOneSubstSrcDis/\pubOneSubstSrcUnd
+  & \pubOneTrivial & \pubOneClaimsAgree/\pubOneClaimsDis/\pubOneClaimsUnd \\
+FV textbooks & \pubFVClaims & \pubFVSubst: \pubFVSubstSrcAgree/\pubFVSubstSrcDis/\pubFVSubstSrcUnd
+  & \pubFVTrivial & \pubFVClaimsAgree/\pubFVClaimsDis/\pubFVClaimsUnd \\
+SSP sources & \pubSSPClaims & \pubSSPSubst: \pubSSPSubstSrcAgree/\pubSSPSubstSrcDis/\pubSSPSubstSrcUnd
+  & \pubSSPTrivial & \pubSSPClaimsAgree/\pubSSPClaimsDis/\pubSSPClaimsUnd \\ \bottomrule
+\end{tabular}
+\end{table}
+
+All but \pubPredMismatches{} verdicts matched our predictions. Both exceptions are UNKNOWN: an unsimplified square root
+and a row printed to sum to $1+10^{-15}$. Three claims disagree with their source on the intended reading. The notes
+say ``The Rusanov scheme (4.32) is monotone''. For Burgers' equation, $H$ falls from \pubRusHBefore{} to
+\pubRusHAfter{} as $u_0$ grows by \pubRusDu{} at $(\pubRusState)$, $\lambda=\pubRusLam$, within the notes'
+$\lambda\max|u|\le\pubRusCfl$; we rechecked this in exact arithmetic. The proof treats the local wave speed as
+constant. The SSP monograph's Table~6.1 gives $C_{\text{eff}}=0.377$ for SSPRK(5,4), while $C\approx\pubSSPfourC$ gives
+$C/5\approx\pubSSPfourCfive$ (the book's own p.~23) and $C/4\approx\pubSSPfourCfour$. The third is a convention: for a
+reducible method the book assigns the reduced method's coefficient, while the tableau has $C=\pubRedC$. In the other
+refuted readings the surrounding text supplies what our reading left out: a misprinted SSPRK(5,3), whose printed form
+has $C\approx\pubSSPfiveThreeC$ while the intended form holds; ``twice as large'', which is approximate
+($C=\pubSSPtenC$); and a row-sum condition stated just before a hypothesis list. A refuted reading does not mean the
+source is wrong, and an instance that holds does not verify a universal sentence.
