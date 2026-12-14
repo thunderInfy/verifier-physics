@@ -124,6 +124,10 @@ FROZEN_UPSTREAM = {
     "theories/receipts/*.json": (
         ("714601b",),
         "the Lean toolchain's build commit in `lean --version`, in judge receipt sidecars recorded on the Lean machine"),
+    "research/next-paper/g1enc-referee/mutants/elab.json": (
+        ("714601b",),
+        "the Lean toolchain's build commit in `lean --version`, recorded by mutate.py; the file is pinned by sha256 in "
+        "the G1-enc PREREG.md section 9 (tests/test_g1enc_prereg.py)"),
 }
 
 # every text source type we commit (from `git ls-files` extensions on 2026-12-06, plus the source types we may add)
