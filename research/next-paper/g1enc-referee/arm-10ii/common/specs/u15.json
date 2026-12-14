@@ -1,0 +1,15 @@
+{
+  "pde": {
+    "flux": "u^2/2"
+  },
+  "scheme": {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
+  },
+  "named_claims": [
+    "consistent",
+    "entropy_stable_tadmor"
+  ],
+  "claims": {
+    "entropy_stability": {}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "pde": {
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
+  },
+  "scheme": {
+    "numerical_flux": "(a*uL + a*uR)/2"
+  },
+  "named_claims": [
+    "consistent",
+    "conservative",
+    "stable_for_small_cfl"
+  ]
+}

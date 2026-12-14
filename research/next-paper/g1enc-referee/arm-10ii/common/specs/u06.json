@@ -1,0 +1,29 @@
+{
+  "pde": {
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
+  },
+  "scheme": {
+    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+  },
+  "named_claims": [
+    "positive_under_cfl"
+  ],
+  "claims": {
+    "positive_cfl": [
+      "-1",
+      "1"
+    ],
+    "order": {
+      "combined": 1
+    },
+    "monotone_cfl": "1",
+    "consistent_order": 1,
+    "von_neumann_cfl": [
+      "-1",
+      "1"
+    ]
+  }
+}

@@ -1,0 +1,266 @@
+{
+ "store": "papers/scheme-claims/lean_measured_key_60c39062c670.json",
+ "pre_commit": "8e1b00cd46be672aabbffe4220ab9c6e1774901a",
+ "fix_commit": "27376179de8f30f54f36f60d6a12aa24dad16d39",
+ "harten_results": "benchmark/sign_cover/lean_harten_results.json",
+ "store_units": {
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "71f387c0cbcfce441283"
+    ]
+   ]
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1": {
+   "theorems": [
+    [
+     "s0_tvd_harten",
+     "b78c6eab40ea06002977"
+    ]
+   ]
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "e6134704920f7548a70a"
+    ]
+   ]
+  },
+  "benchmark/outside [\"upwind-advection.json\", {}] #1": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "a8410319b83bef66f029"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "9883734536c459b66233"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "e40f1f36c77b0be54ebf"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1": {
+   "theorems": [
+    [
+     "s0_tvd_harten",
+     "c34e9ee877778d286218"
+    ],
+    [
+     "s0_tvd_harten_sqrt",
+     "7e003d4edcae72b89fd1"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_tvd_harten",
+     "a1707ce19e337278a561"
+    ],
+    [
+     "s0_tvd_harten_sqrt",
+     "803ef71283fcafc36ac0"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_tv_increase_ref",
+     "da199a4ae0f35e479953"
+    ],
+    [
+     "s0_tv_increase_ref_sqrt",
+     "ed8723af62ac8fe95c6e"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_consistency_0",
+     "dabb0eb6bf9cfa0292cb"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "30e332a9ba8a4b57cee1"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "4f54abbc9ba861dc239c"
+    ]
+   ]
+  },
+  "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0": {
+   "theorems": [
+    [
+     "s0_consistency_0",
+     "4bfc8afbc9e872f2bb24"
+    ],
+    [
+     "s0_consistency_0_sqrt",
+     "42266984986dcef2d677"
+    ]
+   ]
+  },
+  "schemes/broken-advection-downwind.json #2": {
+   "theorems": [
+    [
+     "s0_positivity_0",
+     "ca517dc7c0b362035eb8"
+    ]
+   ]
+  },
+  "schemes/broken-advection-fake-second-order.json #1": {
+   "theorems": [
+    [
+     "s0_conservation_0",
+     "80f621621139748f452e"
+    ]
+   ]
+  },
+  "schemes/broken-advection-ftcs.json #1": {
+   "theorems": [
+    [
+     "s0_conservation_0",
+     "e054a879f25395670d6f"
+    ]
+   ]
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0": {
+   "theorems": [
+    [
+     "s0_consistency_0",
+     "2c8e73a3db8afe73d72b"
+    ]
+   ]
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #1": {
+   "theorems": [
+    [
+     "s0_conservation_0",
+     "ff4bbff9efe47cde80ec"
+    ]
+   ]
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #1": {
+   "theorems": [
+    [
+     "s0_conservation_0",
+     "3d448950e5d943a015dc"
+    ],
+    [
+     "s0_conservation_0_sqrt",
+     "90991a8f4bddb0760989"
+    ]
+   ]
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3": {
+   "theorems": [
+    [
+     "s0_max_principle_violation_ref",
+     "d51705c167e86cf956f4"
+    ]
+   ]
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #0": {
+   "theorems": [
+    [
+     "s0_consistency_0",
+     "167cf4403f5768572256"
+    ],
+    [
+     "s0_consistency_0_sqrt",
+     "efdfbbd53a0f5b06d349"
+    ]
+   ]
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json #1": {
+   "theorems": [
+    [
+     "s0_conservation_0",
+     "9da69decc511108542e4"
+    ],
+    [
+     "s0_conservation_0_sqrt",
+     "beffdff125f14b37a096"
+    ]
+   ]
+  },
+  "schemes/ssp/advection-upwind-rk4.json #0": {
+   "theorems": [
+    [
+     "s0_consistency_0",
+     "cfdc80a7b4296ee98693"
+    ]
+   ]
+  }
+ },
+ "paired": {
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]": {
+   "pre": {
+    "name": "t0_local_max_principle",
+    "sha": "d8eef1d0bb6e88a2ecc4",
+    "record": {
+     "name": "t0_local_max_principle",
+     "status": "accepted",
+     "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]",
+     "seconds": 7.6
+    }
+   },
+   "fixed": {
+    "name": "t0_local_max_principle",
+    "sha": "ae0d304be60b48c048ec",
+    "record": {
+     "name": "t0_local_max_principle",
+     "status": "accepted",
+     "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]",
+     "seconds": 7.3
+    }
+   }
+  },
+  "schemes/limiters/advection-minmod.json": {
+   "pre": {
+    "name": "t1_local_max_principle",
+    "sha": "540cbb8cdf393d3b4470",
+    "record": {
+     "name": "t1_local_max_principle",
+     "status": "accepted",
+     "unit": "schemes/limiters/advection-minmod.json",
+     "seconds": 2802.2
+    }
+   },
+   "fixed": {
+    "name": "t1_local_max_principle",
+    "sha": "368e11e22ee1a95387bd",
+    "record": {
+     "name": "t1_local_max_principle",
+     "status": "accepted",
+     "unit": "schemes/limiters/advection-minmod.json",
+     "seconds": 2309.4
+    }
+   }
+  }
+ }
+}

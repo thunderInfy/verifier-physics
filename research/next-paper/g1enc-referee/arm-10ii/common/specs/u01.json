@@ -1,0 +1,23 @@
+{
+  "pde": {
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
+  },
+  "scheme": {
+    "numerical_flux": "a*(uL + minmod(uR - uL, uL - uLL)/2)"
+  },
+  "named_claims": [
+    "consistent",
+    "conservative",
+    "ssp_preserves"
+  ],
+  "claims": {
+    "ssp": {
+      "method": "ssprk54",
+      "property": "tvd",
+      "cfl": "3/4"
+    }
+  }
+}
