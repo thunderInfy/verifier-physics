@@ -6,20 +6,11 @@
     "a": "1"
   },
   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - ((a*lam)^2 + 1/4)/(2*lam)*(uR - uL)"
+    "numerical_flux": "(a*uL + a*uR)/2"
   },
   "named_claims": [
-    "positive_under_cfl",
-    "tvd_under_cfl"
-  ],
-  "claims": {
-    "positive_cfl": [
-      "0",
-      "433/500"
-    ],
-    "tvd_cfl": [
-      "0",
-      "433/500"
-    ]
-  }
+    "consistent",
+    "conservative",
+    "stable_for_small_cfl"
+  ]
 }

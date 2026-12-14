@@ -23,20 +23,20 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u06_statement : Prop :=
-  ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))
+  ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((w 2) + (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - (((1 : ℝ) * lam) * (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - ((w 1) - (((1 : ℝ) * lam) * ((w 1) - (w 0)))))))) / (2 : ℝ)))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
 --   binder: ∀ lam : ℝ,
 --   hypothesis: 0 < lam
---   hypothesis: (-1 : ℝ) ≤ ((1 : ℝ) * lam)
+--   hypothesis: (0 : ℝ) ≤ ((1 : ℝ) * lam)
 --   hypothesis: ((1 : ℝ) * lam) ≤ (1 : ℝ)
---   conclusion: PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))
+--   conclusion: PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((w 2) + (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - (((1 : ℝ) * lam) * (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - ((w 1) - (((1 : ℝ) * lam) * ((w 1) - (w 0)))))))) / (2 : ℝ)))
 
 -- 3. The library and the claim kind: the registry names `NonnegComb.step_nonneg` (Scheme.lean) as this kind's meaning theorem.
 
 /-! 4. Decoded (aid only)
 
 u06_statement =
-  ∀ lam : ℝ, 0 < lam → (-1) ≤ (1 * lam) → (1 * lam) ≤ 1 → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (u0 - (lam * ((((1 * (u0 + up1)) / 2) - ((up1 - u0) / (2 * lam))) - (((1 * (um1 + u0)) / 2) - ((u0 - um1) / (2 * lam)))))))
+  ∀ lam : ℝ, 0 < lam → 0 ≤ (1 * lam) → (1 * lam) ≤ 1 → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((u0 + ((u0 - ((1 * lam) * (u0 - um1))) - ((1 * lam) * ((u0 - ((1 * lam) * (u0 - um1))) - (um1 - ((1 * lam) * (um1 - um2))))))) / 2))
 
 -/

@@ -1,16 +1,12 @@
 /-! # u08
 
-spec: common/specs/u08.json, claim kind `positive_under_cfl`
+spec: common/specs/u08.json, claim kind `consistent`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
 Do not trust this table: check it against the spec format and the Lean definitions (`step`, `stepSum`).
 
-  w 0 ↦ um2
-  w 1 ↦ um1
-  w 2 ↦ u0
-  w 3 ↦ up1
-  w 4 ↦ up2
+  q 0 ↦ the state: u, and each of uL, uR (and uLL, uRR) of a numerical flux, at a constant state
   lam ↦ lam (dt/dx)
 
 This file is not compiled. Part 1 is the statement. Part 2 names its pieces. Part 3 says what the library gives
@@ -23,20 +19,20 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u08_statement : Prop :=
-  ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 3) - (w 2)))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 2) - (w 1))))))))
+  ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → ((((1 : ℝ) * (q 0)) + ((1 : ℝ) * (q 0))) / (2 : ℝ)) = ((1 : ℝ) * (q 0))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
---   binder: ∀ lam : ℝ,
+--   binder: ∀ (lam : ℝ),
 --   hypothesis: 0 < lam
---   hypothesis: (0 : ℝ) ≤ ((1 : ℝ) * lam)
---   hypothesis: ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500)
---   conclusion: PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 3) - (w 2)))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 2) - (w 1))))))))
+--   binder: ∀ q : Fin 1 → ℝ,
+--   hypothesis: (fun q : Fin 1 → ℝ => True) q
+--   conclusion: ((((1 : ℝ) * (q 0)) + ((1 : ℝ) * (q 0))) / (2 : ℝ)) = ((1 : ℝ) * (q 0))
 
--- 3. The library and the claim kind: the registry names `NonnegComb.step_nonneg` (Scheme.lean) as this kind's meaning theorem.
+-- 3. The library and the claim kind: the conclusion is an identity between two real expressions; the registry names no meaning theorem.
 
 /-! 4. Decoded (aid only)
 
 u08_statement =
-  ∀ lam : ℝ, 0 < lam → 0 ≤ (1 * lam) → (1 * lam) ≤ (433/500) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (u0 - (lam * ((((1 * (u0 + up1)) / 2) - (((((1 * lam) ^ (2 : ℕ)) + (1 / 4)) / (2 * lam)) * (up1 - u0))) - (((1 * (um1 + u0)) / 2) - (((((1 * lam) ^ (2 : ℕ)) + (1 / 4)) / (2 * lam)) * (u0 - um1)))))))
+  ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (((1 * u) + (1 * u)) / 2) = (1 * u)
 
 -/

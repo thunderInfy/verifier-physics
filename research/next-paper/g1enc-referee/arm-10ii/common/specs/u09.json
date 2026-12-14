@@ -6,18 +6,20 @@
     "a": "1"
   },
   "scheme": {
-    "numerical_flux": "a*uL"
+    "numerical_flux": "a*(uL + uR)/2 - ((a*lam)^2 + 1/4)/(2*lam)*(uR - uL)"
   },
   "named_claims": [
-    "consistent",
-    "conservative",
-    "ssp_preserves"
+    "positive_under_cfl",
+    "tvd_under_cfl"
   ],
   "claims": {
-    "ssp": {
-      "method": "rk4",
-      "property": "positivity",
-      "cfl": "1"
-    }
+    "positive_cfl": [
+      "0",
+      "433/500"
+    ],
+    "tvd_cfl": [
+      "0",
+      "433/500"
+    ]
   }
 }

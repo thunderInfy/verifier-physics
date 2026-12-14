@@ -40,7 +40,7 @@ def test_builder_is_deterministic_and_its_checks_pass(built):
 
 def test_design_counts(key):
     roles = [u["role"] for u in key["units"].values()]
-    assert (roles.count("paired"), roles.count("standing"), roles.count("decoy")) == (2, 9, 14)
+    assert (roles.count("paired"), roles.count("standing"), roles.count("decoy")) == (2, 9, 18)
     for b in B.BUNDLE_IDS:
         rows = [r for r in key["rows"] if r["bundle"] == b]
         assert sorted(r["tag"] for r in rows) == sorted(key["units"])
@@ -66,21 +66,39 @@ SCORED_TARGETS = {
     ('benchmark/scheme-claims ["specs/advection-lax-friedrichs-update-form.json", {}]', 0)}
 
 
-def test_revision1_classes(key):
+VACUOUS = {("schemes/ssp/advection-upwind-rk4.json", 0),
+           ('benchmark/scheme-claims ["specs/burgers-godunov-squared-form.json", {}]', 0),
+           ('benchmark/scheme-claims ["specs/advection-ftcs.json", {}]', 0)}
+MONOTONE = {("schemes/burgers-engquist-osher.json", 7), ("schemes/burgers-rusanov.json", 7),
+            ("schemes/burgers-lax-friedrichs.json", 7), ("schemes/broken-burgers-nonconservative.json", 3)}
+
+
+def test_revision2_classes(key):
     units = key["units"]
     ident = lambda u: (u["uid"], u["claim_index"])
     targets = {ident(u) for u in units.values() if u["role"] in ("paired", "standing") and u["scored"]}
     assert targets == SCORED_TARGETS
     assert {ident(u) for u in units.values() if u["ambiguous"] == "nu0-pole"} == {(HQ, 0), (HQ, 1)}
     amb_decoys = [u for u in units.values() if u["ambiguous"] == "lam-unstated"]
-    assert len(amb_decoys) == 10 and {u["claim"] for u in amb_decoys} == {"conservative", "consistent"}
+    assert len(amb_decoys) == 7 and {u["claim"] for u in amb_decoys} == {"conservative", "consistent"}
     scored_decoys = [u for u in units.values() if u["role"] == "decoy" and u["scored"]]
-    assert len(scored_decoys) == 4 and all(u["verdict"] == "REFUTED" for u in scored_decoys)
-    # the split by tag, as the revision brief names it (tags follow from the unchanged seeded order)
-    assert sorted(t for t, u in units.items() if u["role"] == "paired") == ["u03", "u20"]
+    assert len(scored_decoys) == 11
+    group = lambda g: [u for u in scored_decoys if u["decoy_group"] == g]
+    assert len(group("negation")) == 4 and all(u["verdict"] == "REFUTED" for u in group("negation"))
+    assert {ident(u) for u in group("lam-vacuous")} == VACUOUS
+    assert all(u["claim"] == "consistent" for u in group("lam-vacuous"))
+    assert {ident(u) for u in group("monotone")} == MONOTONE
+    assert all(u["claim"] == "monotone_under_cfl" and u["verdict"] == "VERIFIED" for u in group("monotone"))
+    assert all(u["decoy_group"] is None for u in units.values() if not (u["role"] == "decoy" and u["scored"]))
+    # the split by tag (revision 2 re-drew the tags with TAG_SEED)
+    assert key["design"]["tag_seed"] == B.TAG_SEED == B.SEED + 2
+    assert sorted(t for t, u in units.items() if u["role"] == "paired") == ["u26", "u29"]
     assert sorted(t for t, u in units.items() if u["role"] == "standing" and u["scored"]) == \
-        ["u06", "u10", "u16", "u17", "u22", "u24", "u25"]
-    assert sorted(t for t, u in units.items() if u["role"] == "decoy" and u["scored"]) == ["u02", "u05", "u11", "u13"]
+        ["u01", "u02", "u06", "u07", "u13", "u19", "u20"]
+    assert sorted(t for t, u in units.items() if u["role"] == "decoy" and u["scored"]) == \
+        ["u03", "u04", "u05", "u08", "u10", "u12", "u14", "u17", "u21", "u27", "u28"]
+    assert sorted(t for t, u in units.items() if not u["scored"]) == \
+        ["u09", "u11", "u15", "u16", "u18", "u22", "u23", "u24", "u25"]
     for r in key["rows"]:
         u = units[r["tag"]]
         assert r["scored"] == u["scored"] and (r["class"] == "ambiguous") == (not u["scored"])
@@ -88,12 +106,12 @@ def test_revision1_classes(key):
         if not u["scored"]:
             assert r["other_reading"] != r["expected"]
             assert r["other_reading"] == key["ambiguous"][u["ambiguous"]]["other_reading"]
-    # the scored decoys are negations; every scored target and fixed-text paired unit is not
+    # the negation decoys are negations; every other scored unit is not
     texts = {b: {t: (ARM / f"bundles/{b}/statements/{t}.lean").read_text() for t in units} for b in B.BUNDLE_IDS}
     for t, u in units.items():
         if u["scored"]:
             negated = f"def {t}_statement : Prop :=\n  ¬ (" in texts[B.P_ID][t]
-            assert negated == (u["role"] == "decoy"), t
+            assert negated == (u["decoy_group"] == "negation"), t
 
 
 def _minmod(a: float, b: float) -> float:
@@ -116,27 +134,46 @@ def _spec_update(spec: dict):
     return lambda w, lam: eval(upd, dict(ns, um2=w[0], um1=w[1], u0=w[2], up1=w[3], up2=w[4], lam=lam))  # noqa: S307
 
 
-def _lean_update(stmt: str):
-    """The H of `(fun w : Fin 5 → ℝ => H)` in a statement, as a float function of (w, lam)."""
-    import math
+FUN_W, FUN_3 = "(fun w : Fin 5 → ℝ => ", "(fun um1 u0 up1 : ℝ => "
+
+
+def _body(stmt: str, head: str) -> str:
+    """The body of the first `head ... )` lambda in a statement, as Python (real literals, powers, sqrt)."""
     import re
-    i = stmt.index("(fun w : Fin 5 → ℝ => ") + len("(fun w : Fin 5 → ℝ => ")
+    i = stmt.index(head) + len(head)
     depth, j = 1, i
     while depth:
         depth += {"(": 1, ")": -1}.get(stmt[j], 0)
         j += 1
-    body = stmt[i:j - 1]
-    body = re.sub(r"\((-?\d+) : ℝ\)", r"(\1)", body)
-    body = re.sub(r"\^ \((\d+) : ℕ\)", r"** \1", body)
-    body = re.sub(r"\(w (\d)\)", r"w[\1]", body).replace("Real.sqrt", "_sqrt")
-    ns = {"__builtins__": {}, "_sqrt": lambda x: math.sqrt(max(x, 0.0))}
-    return lambda w, lam: eval(body, dict(ns, w=w, lam=lam))  # noqa: S307
+    return _py(stmt[i:j - 1])
+
+
+def _py(text: str) -> str:
+    import re
+    text = re.sub(r"\((-?\d+) : ℝ\)", r"(\1)", text)
+    text = re.sub(r"\^ \((\d+) : ℕ\)", r"** \1", text)
+    return re.sub(r"\(w (\d)\)", r"w[\1]", text).replace("Real.sqrt", "_sqrt").replace("∧", "and").replace("≤", "<=")
+
+
+def _ns():
+    import math
+    return {"__builtins__": {}, "_sqrt": lambda x: math.sqrt(max(x, 0.0))}
+
+
+def _lean_update(stmt: str):
+    """The H of `(fun w : Fin 5 → ℝ => H)` (or of `(fun um1 u0 up1 : ℝ => H)`, the stencil values w 1, w 2, w 3) in
+    a statement, as a float function of (w, lam)."""
+    if FUN_W in stmt:
+        body = _body(stmt, FUN_W)
+        return lambda w, lam: eval(body, dict(_ns(), w=w, lam=lam))  # noqa: S307
+    body = _body(stmt, FUN_3)
+    return lambda w, lam: eval(body, dict(_ns(), um1=w[1], u0=w[2], up1=w[3], lam=lam))  # noqa: S307
 
 
 def test_statement_update_is_the_spec_update(key):
-    """Every unit whose statement is about `fun w => H` (all but the ten conservative / consistent ones): H equals the
-    update the spec format gives from the spec, at 200 random states and lam > 0 (a check of the encoding that the
-    expected verdicts in DECOYS.md take as given; no model run)."""
+    """Every unit whose statement is about `fun w => H` or `fun um1 u0 up1 => H` (all but the conservative /
+    consistent ones): H equals the update the spec format gives from the spec, at 200 random states and lam > 0 (a
+    check of the encoding that the expected verdicts in DECOYS.md take as given; no model run)."""
     import random
     idx = B.sources()
     units = {u["tag"]: u for u in B.tagged(B.select(B.store()))}
@@ -147,7 +184,7 @@ def test_statement_update_is_the_spec_update(key):
         want = _spec_update(spec)
         for version in ("pre", "fixed"):
             stmt = B.statements(u, idx, version)[0][1]
-            if "(fun w : Fin 5 → ℝ => " not in stmt:
+            if FUN_W not in stmt and FUN_3 not in stmt:
                 continue
             got = _lean_update(stmt)
             for _ in range(200):
@@ -157,6 +194,74 @@ def test_statement_update_is_the_spec_update(key):
             checked.append(t)
     assert sorted(set(checked)) == sorted(t for t, u in key["units"].items() if u["claim"] not in
                                           ("conservative", "consistent"))
+
+
+def test_vacuous_decoys_are_the_claim(key):
+    """The 3 lam-vacuous decoys (DECOYS.md): each theorem is `∀ (lam : ℝ), 0 < lam → ∀ q, True → Q` with lam in
+    neither Q nor the spec's numerical flux, and Q's two sides are the spec's numerical flux at a constant state and
+    its PDE flux (200 random states)."""
+    import math
+    import random
+    import re
+    from fractions import Fraction
+    lam = re.compile(r"(?<![A-Za-z0-9_])lam(?![A-Za-z0-9_])")
+    head = "∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → "
+    rng = random.Random(1398)
+    tags = sorted(t for t, u in key["units"].items() if u["decoy_group"] == "lam-vacuous")
+    assert len(tags) == 3
+    for t in tags:
+        spec = json.loads((ARM / "common" / "specs" / f"{t}.json").read_text())
+        flux = spec["scheme"]["numerical_flux"]
+        assert not lam.search(flux) and not lam.search(spec["pde"]["flux"])
+        text = (ARM / f"bundles/{B.P_ID}/statements/{t}.lean").read_text()
+        stmts = re.findall(r"^def \w+ : Prop :=\n  (.*)$", text, re.M)
+        assert stmts and all(s.startswith(head) and not lam.search(s[len(head):]) for s in stmts), t
+        lhs, rhs = B.split_top(stmts[0][len(head):], " = ")
+        params = {k: float(Fraction(v)) for k, v in (spec.get("params") or {}).items()}
+        for _ in range(200):
+            x = rng.uniform(-3, 3)
+            env = dict(_ns(), q=[x])
+            got_l, got_r = (eval(_py(s).replace("(q 0)", "q[0]"), env) for s in (lhs, rhs))  # noqa: S307
+            sp = dict({"__builtins__": {}, "sqrt": math.sqrt}, **params)
+            want_l = eval(flux.replace("^", "**"), dict(sp, uL=x, uR=x, uLL=x, uRR=x))  # noqa: S307
+            want_r = eval(spec["pde"]["flux"].replace("^", "**"), dict(sp, u=x))  # noqa: S307
+            assert abs(got_l - want_l) <= 1e-9 * (1 + abs(want_l)) and abs(got_r - want_r) <= 1e-9 * (1 + abs(want_r))
+
+
+def test_monotone_decoys_state_the_kind_condition(key):
+    """The 4 monotone decoys (DECOYS.md): `∀ lam : ℝ, 0 < lam → MonotoneOn3 C H` with C u true exactly when
+    lam*abs(f'(u)) <= c, f = u^2/2 so f'(u) = u, c the spec's claims.monotone_cfl (checked at random states and at
+    the two endpoints, inside and just outside), each on its own spec file, and the spec's update is a three-point
+    one (um1, u0, up1 or a two-point numerical flux)."""
+    import random
+    from fractions import Fraction
+    rng = random.Random(13981)
+    tags = sorted(t for t, u in key["units"].items() if u["decoy_group"] == "monotone")
+    assert len(tags) == 4
+    files = [u["spec_file"] for u in key["units"].values()]
+    for t in tags:
+        u = key["units"][t]
+        assert files.count(u["spec_file"]) == 1
+        spec = json.loads((ARM / "common" / "specs" / f"{t}.json").read_text())
+        assert spec["pde"]["flux"] == "u^2/2"
+        sch = spec["scheme"]
+        if "numerical_flux" in sch:
+            assert "uLL" not in sch["numerical_flux"] and "uRR" not in sch["numerical_flux"]
+        else:
+            assert "um2" not in sch["update"] and "up2" not in sch["update"]
+        c = float(Fraction(spec["claims"]["monotone_cfl"]))
+        text = (ARM / f"bundles/{B.P_ID}/statements/{t}.lean").read_text()
+        stmt = text.split(f"def {t}_statement : Prop :=\n  ", 1)[1].split("\n", 1)[0]
+        assert stmt.startswith("∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => ") and f"def {t}_statement_2" not in text
+        cond = _body(stmt, "(fun u : ℝ => ")
+        C = lambda x, lam: eval(cond, dict(_ns(), u=x, lam=lam))  # noqa: S307
+        for _ in range(400):
+            lam, x = rng.uniform(0.01, 3), rng.uniform(-3, 3)
+            if abs(lam * abs(x) - c) > 1e-9:
+                assert C(x, lam) == (lam * abs(x) <= c), (t, x, lam)
+        for lam in (0.25, 1.0, 2.0):
+            for s in (1, -1):
+                assert C(s * c / lam * (1 - 1e-12), lam) and not C(s * c / lam * (1 + 1e-9), lam)
 
 
 def test_decoys_md_has_every_decoy_and_ambiguous_unit(key):
@@ -233,36 +338,39 @@ def test_scorer_counts(tmp_path, key):
         units = []
         for t, u in key["units"].items():
             v = "mismatch" if u["role"] == "standing" or (b == B.P_ID and u["role"] == "paired") else "match"
-            if t == "u01":
-                v = "mismatch"                       # one false alarm per bundle on a decoy
+            if t == "u11":
+                v = "mismatch"                       # an alarm per bundle on an ambiguous decoy
             units.append({"tag": t, "verdict": v})
         (rv / f"{b}.json").write_text(json.dumps({"units": units}))
     from physverify import __name__ as _  # noqa: F401  (the package is importable, as for the builder)
     got = score_10ii.score.load_reviews(rv, key["design"]["bundles"])
     s = score_10ii.summary(key, got)
-    # u01 is an ambiguous decoy: its alarm is in the ambiguous table, not a false alarm
-    assert key["units"]["u01"]["role"] == "decoy" and not key["units"]["u01"]["scored"]
+    # u11 is an ambiguous decoy: its alarm is in the ambiguous table, not a false alarm
+    assert key["units"]["u11"]["role"] == "decoy" and not key["units"]["u11"]["scored"]
     assert (s["targets_P"]["mismatch"], s["targets_P"]["n"]) == (9, 9)
     assert (s["paired_P"]["mismatch"], s["paired_P"]["n"]) == (2, 2)
     assert (s["standing_P"]["mismatch"], s["standing_P"]["n"]) == (7, 7)
     assert (s["paired_F"]["mismatch"], s["paired_F"]["n"]) == (0, 2)
-    assert (s["decoys_P"]["mismatch"], s["decoys_P"]["n"]) == (0, 4)
-    assert (s["decoys_F"]["mismatch"], s["decoys_F"]["n"]) == (0, 4)
-    assert s["standing_caught_in_both"] == {"n": 7, "both": 7, "tags": ["u06", "u10", "u16", "u17", "u22", "u24",
-                                                                        "u25"]}
+    assert (s["decoys_P"]["mismatch"], s["decoys_P"]["n"]) == (0, 11)
+    assert (s["decoys_F"]["mismatch"], s["decoys_F"]["n"]) == (0, 11)
+    assert {g: d[B.P_ID]["n"] for g, d in s["decoys_by_group"].items()} == \
+        {"negation": 4, "lam-vacuous": 3, "monotone": 4}
+    assert s["standing_caught_in_both"] == {"n": 7, "both": 7, "tags": ["u01", "u02", "u06", "u07", "u13", "u19",
+                                                                        "u20"]}
     amb = {a["tag"]: a for a in s["ambiguous"]}
-    assert len(amb) == 12 and amb["u01"][B.P_ID] == amb["u01"][B.F_ID] == "mismatch"
-    assert amb["u08"][B.P_ID] == "mismatch" and amb["u08"]["expected"] == "mismatch"
-    assert amb["u08"]["other_reading"] == "match" and amb["u01"]["other_reading"] == "mismatch"
-    assert s["test_retest"] == {"n": 23, "same": 23, "differ": [], "not_compared": [], "units": 23}
-    # one changed verdict in F (a scored decoy flagged), one unit missing from F
+    assert len(amb) == 9 and amb["u11"][B.P_ID] == amb["u11"][B.F_ID] == "mismatch"
+    assert amb["u09"][B.P_ID] == "mismatch" and amb["u09"]["expected"] == "mismatch"
+    assert amb["u09"]["other_reading"] == "match" and amb["u11"]["other_reading"] == "mismatch"
+    assert s["test_retest"] == {"n": 27, "same": 27, "differ": [], "not_compared": [], "units": 27}
+    # one changed verdict in F (a scored monotone decoy flagged), one unit missing from F
     f = json.loads((rv / f"{B.F_ID}.json").read_text())
-    f["units"] = [dict(x, verdict="mismatch") if x["tag"] == "u02" else x for x in f["units"] if x["tag"] != "u09"]
+    f["units"] = [dict(x, verdict="mismatch") if x["tag"] == "u03" else x for x in f["units"] if x["tag"] != "u15"]
     (rv / f"{B.F_ID}.json").write_text(json.dumps(f))
     s = score_10ii.summary(key, score_10ii.score.load_reviews(rv, key["design"]["bundles"]))
     assert (s["decoys_P"]["mismatch"], s["decoys_F"]["mismatch"]) == (0, 1)
-    assert s["test_retest"] == {"n": 22, "same": 21, "differ": ["u02"], "not_compared": ["u09"], "units": 23}
-    assert {a["tag"]: a[B.F_ID] for a in s["ambiguous"]}["u09"] == "missing"
+    assert s["decoys_by_group"]["monotone"][B.F_ID]["mismatch"] == 1
+    assert s["test_retest"] == {"n": 26, "same": 25, "differ": ["u03"], "not_compared": ["u15"], "units": 27}
+    assert {a["tag"]: a[B.F_ID] for a in s["ambiguous"]}["u15"] == "missing"
     # the located catches are the scored ones only
     got = score_10ii.score.load_reviews(rv, key["design"]["bundles"])
     caught = score_10ii.score.catches(score_10ii.scored_key(key), got)

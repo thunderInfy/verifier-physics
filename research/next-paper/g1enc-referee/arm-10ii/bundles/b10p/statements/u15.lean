@@ -1,15 +1,19 @@
 /-! # u15
 
-spec: common/specs/u15.json, claim kind `consistent`
+spec: common/specs/u15.json, claim kind `conservative`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
 Do not trust this table: check it against the spec format and the Lean definitions (`step`, `stepSum`).
 
-  q 0 ↦ the state: u, and each of uL, uR (and uLL, uRR) of a numerical flux, at a constant state
+  qm2 0 ↦ um2
+  qm1 0 ↦ um1
+  q0 0 ↦ u0
+  qp1 0 ↦ up1
+  qp2 0 ↦ up2
   lam ↦ lam (dt/dx)
 
-This file is not compiled. Part 1 is the statement (two theorems: the second says that every square-root argument in the first is >= 0 under the same hypotheses). Part 2 names its pieces. Part 3 says what the library gives
+This file is not compiled. Part 1 is the statement. Part 2 names its pieces. Part 3 says what the library gives
 from its conclusion. Part 4 is part 1 with the layout's names put in by a script: an aid only, check it
 against part 1.
 -/
@@ -19,33 +23,18 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u15_statement : Prop :=
-  ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → ((((((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) - (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) = (((q 0) ^ (2 : ℕ)) / (2 : ℝ))
-
-def u15_statement_2 : Prop :=
-  ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → 0 ≤ ((q 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ))
+  ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((qp1 0) - (q0 0))) / (2 : ℝ))) - ((((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((q0 0) - (qm1 0))) / (2 : ℝ)))))) - q0 0)
 
 -- 2. Its pieces (each occurs verbatim in part 1).
---   of u15_statement:
 --   binder: ∀ (lam : ℝ),
 --   hypothesis: 0 < lam
---   binder: ∀ q : Fin 1 → ℝ,
---   hypothesis: (fun q : Fin 1 → ℝ => True) q
---   conclusion: ((((((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) - (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) = (((q 0) ^ (2 : ℕ)) / (2 : ℝ))
---   of u15_statement_2:
---   binder: ∀ (lam : ℝ),
---   hypothesis: 0 < lam
---   binder: ∀ q : Fin 1 → ℝ,
---   hypothesis: (fun q : Fin 1 → ℝ => True) q
---   conclusion: 0 ≤ ((q 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ))
+--   conclusion: PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((qp1 0) - (q0 0))) / (2 : ℝ))) - ((((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((q0 0) - (qm1 0))) / (2 : ℝ)))))) - q0 0)
 
--- 3. The library and the claim kind: the conclusion is an identity between two real expressions; the registry names no meaning theorem.
+-- 3. The library and the claim kind: the registry names `conserves_of_telescoping` (Scheme.lean) as this kind's meaning theorem.
 
 /-! 4. Decoded (aid only)
 
 u15_statement =
-  ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (((((((u + (Real.sqrt (u ^ (2 : ℕ)))) / 2) - ((u - (Real.sqrt (u ^ (2 : ℕ)))) / 2)) + (Real.sqrt ((((u + (Real.sqrt (u ^ (2 : ℕ)))) / 2) + ((u - (Real.sqrt (u ^ (2 : ℕ)))) / 2)) ^ (2 : ℕ)))) / 2) ^ (2 : ℕ)) / 2) = ((u ^ (2 : ℕ)) / 2)
-
-u15_statement_2 =
-  ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → 0 ≤ (u ^ (2 : ℕ)) ∧ 0 ≤ ((((u + (Real.sqrt (u ^ (2 : ℕ)))) / 2) + ((u - (Real.sqrt (u ^ (2 : ℕ)))) / 2)) ^ (2 : ℕ))
+  ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => (u0 - (lam * ((((1 * (u0 + up1)) / 2) - ((((1 ^ (2 : ℕ)) * lam) * (up1 - u0)) / 2)) - (((1 * (um1 + u0)) / 2) - ((((1 ^ (2 : ℕ)) * lam) * (u0 - um1)) / 2))))) - q0 0)
 
 -/

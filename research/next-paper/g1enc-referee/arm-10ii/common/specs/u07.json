@@ -3,17 +3,20 @@
     "flux": "a*u"
   },
   "params": {
-    "a": "1"
+    "a": "3/2"
   },
   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    "update": "u0 - a*lam*(u0 - um1)"
   },
   "named_claims": [
     "consistent",
     "conservative",
-    "monotone_under_cfl"
+    "positive_under_cfl"
   ],
   "claims": {
-    "monotone_cfl": "1"
+    "positive_cfl": [
+      "0",
+      "1"
+    ]
   }
 }

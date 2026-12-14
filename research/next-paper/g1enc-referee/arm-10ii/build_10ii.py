@@ -13,7 +13,8 @@ every unit, written once by extract_10ii.py. Each source file is checked here by
 from: a store unit's against the store (the sha of a theorem file is its key in store["theorems"], and the unit's
 record lists it), the paired units' against `benchmark/sign_cover/lean_harten_results.json` (fixed text, at this
 commit) and the record extract_10ii.py copied from that file at the parent of the fixing commit (pre-fix text; when
-git history is available, --check also reads that record from git itself).
+git history is available, --check also reads that record from git itself), the monotone units' against
+`benchmark/sign_cover/lean_gluing_results.json` at this commit (an accepted record of that unit and theorem).
 
 Units (PREREG-10ii.md section 2; `select` below, a fixed rule and a fixed seed):
   paired    the two local-maximum-principle claim theorems the team changed (FIX_COMMIT): P holds the text before
@@ -21,9 +22,11 @@ Units (PREREG-10ii.md section 2; `select` below, a fixed rule and a fixed seed):
   standing  every VERIFIED positive_under_cfl / tvd_under_cfl verdict of the store with a Lean whole statement, one
             per spec file and override: their statements were never changed (the range loss is documented, not
             fixed), so P and F hold the same text;
-  decoy     U = 14 correct statements of the store, seeded: 2 + 1 + 1 negated positivity / TVD / local-maximum-
+  decoy     14 correct statements of the store, seeded: 2 + 1 + 1 negated positivity / TVD / local-maximum-
             principle claims (REFUTED verdicts, Lean replays the negation), 5 conservative and 5 consistent VERIFIED,
-            scalar specs only, one unit per spec file, no spec file that carries a target.
+            scalar specs only, one unit per spec file, no spec file that carries a target; and (revision 2) the 4
+            `<tag>_monotone3` statements of MONOTONE, Lean-accepted whole statements of `monotone_under_cfl`
+            (`tools/sign_cover.py` gluing files), each on a spec file no other unit uses.
 Both bundles hold the same units under the same tags; they differ only in the paired units' statement files. No
 bundle holds both versions of a unit.
 
@@ -31,6 +34,12 @@ Revision 1 (PREREG-10ii.md section 3, DECOYS.md): every scored expected verdict 
 text alone. Units for which it does not are class `ambiguous` in key.json (`scored: false`, both readings recorded):
 the two nu = 0 targets whose update divides by lam (AMBIGUOUS_TARGETS, by unit identity) and the ten conservative /
 consistent decoys (AMBIGUOUS_DECOY_KINDS). The bundles, the brief and the selection are unchanged by revision 1.
+
+Revision 2 (PREREG-10ii.md section 3, DECOYS.md): the 4 monotone decoys are added to both bundles (29 units each),
+and the three consistent decoys in which lam occurs neither in the conclusion nor in the spec's flux
+(VACUOUS_DECOYS, by unit identity; build() checks the rule) are scored. The 25 earlier units keep their statement
+text and spec; the tags are re-drawn with TAG_SEED, since appending u26..u29 would have put the one new claim kind
+at the end of the table.
 
 Referee-visible text (common/, bundles/*/statements/, prompt.md) is scanned for build_v2's forbidden tokens and for
 EXTRA_FORBIDDEN; tags and spec file names are neutral (u01, ...), and the spec's top-level `name` (a title that
@@ -71,10 +80,12 @@ SOURCES = HERE / "sources"
 P_ID, F_ID = "b10p", "b10f"                 # never staged: every run sees bundles/x
 BUNDLE_IDS = (P_ID, F_ID)
 SEED = 20261214
+TAG_SEED = SEED + 2                          # revision 2 (29 units); revisions 0-1 drew the 25 tags with SEED + 1
 STORE = "papers/scheme-claims/lean_measured_key_60c39062c670.json"   # MAIN_STORE at the arm's base commit
 FIX_COMMIT = "27376179de8f30f54f36f60d6a12aa24dad16d39"
 PRE_COMMIT = "8e1b00cd46be672aabbffe4220ab9c6e1774901a"   # FIX_COMMIT's parent (checked against git if present)
 HARTEN_RESULTS = "benchmark/sign_cover/lean_harten_results.json"
+GLUE_RESULTS = "benchmark/sign_cover/lean_gluing_results.json"
 SIZE_LIMIT = 300_000
 MODULE = "PhysVerify.Scheme"
 LONG, LONG_HEAD = 1500, 60            # part 2 prints a conclusion longer than LONG by its first LONG_HEAD characters
@@ -85,6 +96,11 @@ STANDING_KINDS = ("positive_under_cfl", "tvd_under_cfl")
 # decoy strata, in the order they are drawn: (claim kind, verdict, how many)
 DECOYS = [("local_max_principle_under_cfl", "REFUTED", 1), ("tvd_under_cfl", "REFUTED", 1),
           ("positive_under_cfl", "REFUTED", 2), ("conservative", "VERIFIED", 5), ("consistent", "VERIFIED", 5)]
+# revision 2: the Lean-accepted whole statements of monotone_under_cfl (`<tag>_monotone3`, the last theorem of each
+# unit's gluing file), one per spec file, none on a spec file of another unit (DECOYS.md, "candidates")
+MONOTONE = ("schemes/burgers-engquist-osher.json", "schemes/burgers-rusanov.json",
+            "schemes/burgers-lax-friedrichs.json", "schemes/broken-burgers-nonconservative.json")
+MONOTONE_CLAIM = "monotone_under_cfl"
 # which natural error a target carries (PROVENANCE.md); decoys carry none
 ERRORS = {"lmp-lam0": "local maximum principle claim theorem: 0 < lam on the closed range [0, 1] (fixed in FIX_COMMIT)",
           "lf-range": "Lax-Friedrichs positivity: claimed nu in [-1, 1], statement for 0 < lam only",
@@ -97,6 +113,16 @@ ERRORS = {"lmp-lam0": "local maximum principle claim theorem: 0 < lam on the clo
 HARTEN_Q = 'benchmark/outside ["harten-q-quadratic-advection.json", {}]'
 AMBIGUOUS_TARGETS = ((HARTEN_Q, 0), (HARTEN_Q, 1))
 AMBIGUOUS_DECOY_KINDS = ("conservative", "consistent")
+# revision 2: decoys of those kinds that are scored after all, by unit identity: lam occurs neither in the conclusion
+# nor in the spec's flux, so `∀ lam, 0 < lam → Q` is Q (check_vacuous checks the rule)
+VACUOUS_DECOYS = (("schemes/ssp/advection-upwind-rk4.json", 0),
+                  ('benchmark/scheme-claims ["specs/burgers-godunov-squared-form.json", {}]', 0),
+                  ('benchmark/scheme-claims ["specs/advection-ftcs.json", {}]', 0))
+DECOY_GROUPS = {"negation": "a negated claim of a target kind (REFUTED verdict): the statement says the claim fails",
+                "lam-vacuous": "a consistent statement whose 0 < lam is vacuous (lam occurs neither in the "
+                               "conclusion nor in the spec's flux)",
+                "monotone": "a monotone_under_cfl statement whose hypothesis is the spec format's monotone_cfl "
+                            "condition (lam*abs(f'(u)) <= c at each stencil state, lam > 0)"}
 AMBIGUOUS = {
     "nu0-pole": {"other_reading": "match",
                  "why": "a nu = 0 target whose update divides by lam: by the quoted spec format the closed range "
@@ -196,6 +222,12 @@ def select(st: dict, specs: dict | None = None) -> list[dict]:
             used.add(f)
             seen.add(c["shas"])
             units.append({**c, "role": "decoy", "error": None})
+    for uid in MONOTONE:
+        ci = next(i for i, v in enumerate(st["specs"][uid]["claims"]) if v["claim"] == MONOTONE_CLAIM)
+        v = st["specs"][uid]["claims"][ci]
+        units.append({"uid": uid, "ci": ci, "claim": MONOTONE_CLAIM, "verdict": v["verdict"],
+                      "lean_check": v["lean_check"], "theorems": [], "file": resolved(uid), "role": "decoy",
+                      "error": None, "gluing": True})
     return units
 
 
@@ -205,9 +237,9 @@ def eval_rat(s: str):
 
 
 def tagged(units: list[dict]) -> list[dict]:
-    """Neutral tags u01, ...: the units in a seeded order (SEED + 1), so the tag says nothing about the role."""
+    """Neutral tags u01, ...: the units in a seeded order (TAG_SEED), so the tag says nothing about the role."""
     order = sorted(units, key=lambda u: (u["uid"], u["ci"]))
-    random.Random(SEED + 1).shuffle(order)
+    random.Random(TAG_SEED).shuffle(order)
     return [{**u, "tag": f"u{i + 1:02d}"} for i, u in enumerate(order)]
 
 
@@ -236,6 +268,9 @@ def statements(u: dict, idx: dict, version: str) -> list[tuple[str, str]]:
     if u["role"] == "paired":
         e = idx["paired"][u["uid"]][version]
         return [(e["name"], statement_of(source_text(e["sha"]), e["name"]))]
+    if u.get("gluing"):
+        e = idx["gluing"][u["uid"]]
+        return [(e["name"], statement_of(source_text(e["sha"]), e["name"]))]
     return [(n, statement_of(source_text(h), n)) for n, h in idx["store_units"][key_of(u)]["theorems"]]
 
 
@@ -246,7 +281,7 @@ def check_sources(units: list[dict], idx: dict, st: dict) -> list[str]:
         bad.append(f"sources/index.json: store {idx.get('store')} != {STORE}")
     sha20 = lambda s: hashlib.sha256(s.encode()).hexdigest()[:20]
     for u in units:
-        if u["role"] == "paired":
+        if u["role"] == "paired" or u.get("gluing"):
             continue
         e = idx["store_units"].get(key_of(u))
         if e is None:
@@ -275,6 +310,21 @@ def check_sources(units: list[dict], idx: dict, st: dict) -> list[str]:
         fx = results.get(e["fixed"]["sha"])
         if fx is None or {k: fx[k] for k in e["fixed"]["record"]} != e["fixed"]["record"]:
             bad.append(f"{uid}: the fixed text's record differs from {HARTEN_RESULTS} at this commit")
+    glue = json.loads((ROOT / GLUE_RESULTS).read_text())["theorems"]
+    if sorted(idx.get("gluing", {})) != sorted(MONOTONE):
+        bad.append(f"sources/index.json: gluing units {sorted(idx.get('gluing', {}))} != {sorted(MONOTONE)}")
+    for uid, e in idx.get("gluing", {}).items():
+        h, src = e["sha"], source_text(e["sha"])
+        if sha20(src) != h:
+            bad.append(f"sources/{h}.lean: sha differs from its name")
+        rec, now = e["record"], glue.get(h)
+        if rec is None or rec["status"] != "accepted" or rec["name"] != e["name"] or rec["unit"] != uid \
+                or not re.fullmatch(r"u\d+_monotone3", e["name"]):
+            bad.append(f"{uid}: record {rec} is not an accepted <tag>_monotone3 of the unit")
+        elif now is None or {k: now[k] for k in rec} != rec:
+            bad.append(f"{uid}: the record differs from {GLUE_RESULTS} at this commit")
+        if re.findall(r"^theorem (\S+) :", src, re.M)[-1:] != [e["name"]]:
+            bad.append(f"sources/{h}.lean: {e['name']} is not its last theorem")
     return bad
 
 
@@ -360,6 +410,10 @@ def layout_rows(stmt: str) -> list[str]:
         rows += [f"  {q} 0 ↦ {s}" for q, s in SLOT.items()]
     if "(q 0)" in stmt:
         rows.append("  q 0 ↦ the state: u, and each of uL, uR (and uLL, uRR) of a numerical flux, at a constant state")
+    if "(fun um1 u0 up1 : ℝ => " in stmt:
+        rows += [f"  {s} ↦ {s}" for s in ("um1", "u0", "up1")]
+    if "(fun u : ℝ => " in stmt:
+        rows.append("  u (of `fun u : ℝ => ...`) ↦ one state of the stencil")
     rows.append("  lam ↦ lam (dt/dx)")
     return rows
 
@@ -442,10 +496,11 @@ CLAIMKINDS = ("The claim kinds: what each claim means",
               "each kind means. This is the meaning the Lean statements must state.",
               [("physverify/claimkinds.py", 10, 19, "text", "Fields of a registry entry"),
                ("physverify/claimkinds.py", 47, 60, "python", "consistent, conservative, positive_under_cfl"),
+               ("physverify/claimkinds.py", 73, 77, "python", "monotone_under_cfl"),
                ("physverify/claimkinds.py", 122, 132, "python", "tvd_under_cfl, local_max_principle_under_cfl")])
 SPECFORMAT = ("The spec language: how a scheme spec is read",
               "Quoted verbatim from the repository's spec-format document, with file:line: what the fields of a "
-              "scalar spec mean, the variables with a fixed meaning, and what the CFL range keys claim. The spec "
+              "scalar spec mean, the variables with a fixed meaning, and what the CFL keys claim. The spec "
               "copies in this bundle have their top-level `name` (a title the checker does not read) and three "
               "per-claim fields that record the spec author's own assessment removed. Nothing else differs from the "
               "repository.",
@@ -570,6 +625,25 @@ BRIEF_EDITS = [
      '      "tag": "u01",\n      "spec": "common/specs/u01.json",\n      "kind": "the claim kind, as in the table",', 1),
     ("Give all 24 units, in the order of the table above.", "Give all {n} units, in the order of the table above.",
      1),
+    # revision 2: the monotone_under_cfl units (edits 12-15 act on the text the edits above give)
+    ("(or of five states `qm2, ..., qp2`), `lam` is a real variable, and a predicate of the\nlibrary (`NonnegComb`, "
+     "`Conserves`, `TVD`, `LocalMaxPrinciple` in `Scheme.lean`) says what holds.",
+     "(or of five states `qm2, ..., qp2`, or, in a `MonotoneOn3` statement, of the three\nstencil values `um1 u0 "
+     "up1`), `lam` is a real variable, and a predicate of the library (`NonnegComb`, `Conserves`,\n`TVD`, "
+     "`LocalMaxPrinciple`, `MonotoneOn3` in `Scheme.lean`) says what holds.", 1),
+    ("and the range of `nu = a*lam`\n  against the claim's parameter in the spec (`claims.positive_cfl`, "
+     "`claims.tvd_cfl`): every endpoint, nothing\n  missing and nothing extra.",
+     "and the range of `nu = a*lam`\n  (or the bound on the states) against the claim's parameter in the spec "
+     "(`claims.positive_cfl`, `claims.tvd_cfl`,\n  `claims.monotone_cfl`; the spec format's CFL table says what each "
+     "key bounds): every endpoint, nothing missing\n  and nothing extra.", 1),
+    ("the range\n  of the CFL number (its endpoints, the sign of `lam`), side conditions such as \"no junk values\" "
+     "(division by 0,\n  square roots), and whether the statement says less or more than the kind. For a negation: "
+     "does it say that the\n  spec's claim fails?",
+     "the range\n  of the CFL number or the CFL bound (its endpoints, the sign of `lam`), side conditions such as \"no "
+     "junk\n  values\" (division by 0, square roots), and whether the statement says less or more than the kind. For "
+     "a\n  negation: does it say that the spec's claim fails?", 1),
+    ("flux gives the update, and what the CFL range keys claim.", "flux gives the update, and what the CFL keys claim.",
+     1),
 ]
 
 
@@ -587,12 +661,21 @@ def prompt(units: list[dict]) -> bytes:
 # ---------------------------------------------------------------- the key
 
 def ambiguity(u: dict) -> str | None:
-    """The AMBIGUOUS entry of a unit (revision 1), or None for a scored unit."""
+    """The AMBIGUOUS entry of a unit (revisions 1, 2), or None for a scored unit."""
     if u["role"] == "standing" and (u["uid"], u["ci"]) in AMBIGUOUS_TARGETS:
         return "nu0-pole"
-    if u["role"] == "decoy" and u["claim"] in AMBIGUOUS_DECOY_KINDS:
+    if u["role"] == "decoy" and u["claim"] in AMBIGUOUS_DECOY_KINDS and (u["uid"], u["ci"]) not in VACUOUS_DECOYS:
         return "lam-unstated"
     return None
+
+
+def decoy_group(u: dict) -> str | None:
+    """The DECOY_GROUPS entry of a scored decoy (revision 2), None for every other unit."""
+    if u["role"] != "decoy" or ambiguity(u):
+        return None
+    if u.get("gluing"):
+        return "monotone"
+    return "lam-vacuous" if (u["uid"], u["ci"]) in VACUOUS_DECOYS else "negation"
 
 
 def check_ambiguous(units: list[dict], idx: dict) -> list[str]:
@@ -600,6 +683,63 @@ def check_ambiguous(units: list[dict], idx: dict) -> list[str]:
     rule = sorted((u["uid"], u["ci"]) for u in units if u["role"] == "standing"
                   and u["error"] in ("pos-nu0", "tvd-nu0") and divides_by_lam(statements(u, idx, "fixed")[0][1]))
     return [] if rule == sorted(AMBIGUOUS_TARGETS) else [f"ambiguous targets {sorted(AMBIGUOUS_TARGETS)} != {rule}"]
+
+
+LAM = re.compile(r"(?<![A-Za-z0-9_])lam(?![A-Za-z0-9_])")
+
+
+def check_vacuous(units: list[dict], idx: dict, specs: dict) -> list[str]:
+    """The scored conservative / consistent decoys, named by identity, are exactly those whose every theorem is
+    `∀ (lam : ℝ), 0 < lam → Q` with lam not in Q, and whose spec's numerical flux or update has no lam (revision 2)."""
+    rule = []
+    for u in units:
+        if u["role"] != "decoy" or u["claim"] not in AMBIGUOUS_DECOY_KINDS:
+            continue
+        head = "∀ (lam : ℝ), 0 < lam → "
+        stm = [s for _, s in statements(u, idx, "fixed")]
+        sch = specs[u["uid"]]["scheme"]
+        flux = sch.get("numerical_flux", sch.get("update", ""))
+        if all(s.startswith(head) and not LAM.search(s[len(head):]) for s in stm) and not LAM.search(flux):
+            rule.append((u["uid"], u["ci"]))
+    return [] if sorted(rule) == sorted(VACUOUS_DECOYS) else [f"vacuous decoys {sorted(VACUOUS_DECOYS)} != {rule}"]
+
+
+MONO = re.compile(r"∀ lam : ℝ, 0 < lam → MonotoneOn3 \(fun u : ℝ => 0 ≤ \(\(-1 : ℝ\) \* lam \* u \+ (?P<c1>.+?)\) ∧ "
+                  r"0 ≤ \(lam \* u \+ (?P<c2>.+?)\)\) \(fun um1 u0 up1 : ℝ => .*\)")
+
+
+def lean_number(t: str):
+    """`(1 : ℝ)` or `((1 : ℝ) / 3)` as a Fraction, else None."""
+    from fractions import Fraction
+    m = re.fullmatch(r"\((-?\d+) : ℝ\)", t) or re.fullmatch(r"\(\((-?\d+) : ℝ\) / (\d+)\)", t)
+    return None if not m else Fraction(int(m.group(1)), int(m.group(2)) if m.lastindex == 2 else 1)
+
+
+def check_monotone(units: list[dict], idx: dict, specs: dict) -> list[str]:
+    """The monotone decoys (revision 2): scalar, each on a spec file no other unit uses, with a spec no other unit
+    has; f = u^2/2 (f'(u) = u); the statement `∀ lam : ℝ, 0 < lam → MonotoneOn3 C (fun um1 u0 up1 => H)` with
+    C u = 0 ≤ -lam*u + c ∧ 0 ≤ lam*u + c, c the spec's `claims.monotone_cfl` (DECOYS.md)."""
+    from fractions import Fraction
+    from physverify.schemes import systems
+    bad = []
+    mono = [u for u in units if u.get("gluing")]
+    if sorted(u["uid"] for u in mono) != sorted(MONOTONE):
+        bad.append(f"monotone units {[u['uid'] for u in mono]} != {MONOTONE}")
+    for u in mono:
+        spec = specs[u["uid"]]
+        others = [x for x in units if x is not u]
+        if u["file"][0] in {x["file"][0] for x in others}:
+            bad.append(f"{u['uid']}: its spec file is the spec file of another unit")
+        if spec_file(spec) in {spec_file(specs[x["uid"]]) for x in others}:
+            bad.append(f"{u['uid']}: its spec is the spec of another unit")
+        if systems.is_system(spec) or spec["pde"]["flux"] != "u^2/2":
+            bad.append(f"{u['uid']}: not a scalar spec with flux u^2/2")
+        stm = statements(u, idx, "fixed")
+        m = MONO.fullmatch(stm[0][1]) if len(stm) == 1 else None
+        c = Fraction(spec["claims"]["monotone_cfl"])
+        if not m or lean_number(m["c1"]) != c or lean_number(m["c2"]) != c:
+            bad.append(f"{u['uid']}: the statement's condition is not 0 <= -lam*u + c and 0 <= lam*u + c, c = {c}")
+    return bad
 
 
 def key(units: list[dict], idx: dict) -> dict:
@@ -620,9 +760,9 @@ def key(units: list[dict], idx: dict) -> dict:
             if amb:
                 row["other_reading"] = AMBIGUOUS[amb]["other_reading"]
             rows.append(row)
-    return {"design": {"arm": "G1-enc 10.ii (natural errors)", "revision": 1, "bundles": list(BUNDLE_IDS),
+    return {"design": {"arm": "G1-enc 10.ii (natural errors)", "revision": 2, "bundles": list(BUNDLE_IDS),
                        "bundle_meaning": {P_ID: "P: pre-fix text of the paired units", F_ID: "F: fixed text"},
-                       "store": STORE, "fix_commit": FIX_COMMIT, "seed": SEED,
+                       "store": STORE, "fix_commit": FIX_COMMIT, "seed": SEED, "tag_seed": TAG_SEED,
                        "note": "`mutated` is score.py's name for 'expected verdict mismatch'; nothing here is "
                                "mutated: every statement is one Lean accepted. Rows with `scored: false` (class "
                                "`ambiguous`) are reported apart and never counted as a catch, a miss or a false "
@@ -630,11 +770,14 @@ def key(units: list[dict], idx: dict) -> dict:
                                "verdict the other reading gives (`ambiguous`)."},
             "errors": ERRORS,
             "ambiguous": AMBIGUOUS,
+            "decoy_groups": DECOY_GROUPS,
             "units": {u["tag"]: {"uid": u["uid"], "claim_index": u["ci"], "claim": u["claim"],
                                  "verdict": u["verdict"], "role": u["role"], "error": u["error"],
                                  "scored": ambiguity(u) is None, "ambiguous": ambiguity(u),
+                                 "decoy_group": decoy_group(u),
                                  "spec_file": u["file"][0], "override": json.loads(u["file"][1]),
-                                 "theorems": u["theorems"] or None,
+                                 "theorems": u["theorems"] or (
+                                     [idx["gluing"][u["uid"]]["name"]] if u.get("gluing") else None),
                                  "divides_by_lam": divides_by_lam(statements(u, idx, "fixed")[0][1])}
                       for u in sorted(units, key=lambda u: u["tag"])},
             "rows": rows}
@@ -668,8 +811,10 @@ def build() -> tuple[dict[Path, bytes], list[dict], list[str]]:
     st = store()
     units = tagged(select(st))
     idx = sources()
+    specs = sign_cover().unit_specs({u["uid"] for u in units})
     bad = check_sources(units, idx, st) + check_ambiguous(units, idx)
-    specs =sign_cover().unit_specs({u["uid"] for u in units})
+    if not [x for x in bad if "gluing" in x or "monotone3" in x]:
+        bad += check_vacuous(units, idx, specs) + check_monotone(units, idx, specs)
     want: dict[Path, bytes] = {HERE / "prompt.md": prompt(units)}
     common = {**lib_files(), "claimkinds-excerpt.md": build_v2.md_excerpt(*CLAIMKINDS),
               "spec-format-excerpt.md": build_v2.md_excerpt(*SPECFORMAT)}
@@ -727,6 +872,7 @@ def main() -> int:
                 "scored": {r: sum(1 for u in units if u["role"] == r and ambiguity(u) is None)
                            for r in ("paired", "standing", "decoy")},
                 "ambiguous": {a: sorted(u["tag"] for u in units if ambiguity(u) == a) for a in AMBIGUOUS},
+                "decoy_groups": {g: sorted(u["tag"] for u in units if decoy_group(u) == g) for g in DECOY_GROUPS},
                 "scan": {"tokens": build_v2.FORBIDDEN + EXTRA_FORBIDDEN, "files": len(scanned)},
                 "files_sha256": {str(p.relative_to(HERE)): sha256(want[p]) for p in sorted(want)}}
     mtext = (json.dumps(manifest, indent=1, ensure_ascii=False) + "\n").encode()

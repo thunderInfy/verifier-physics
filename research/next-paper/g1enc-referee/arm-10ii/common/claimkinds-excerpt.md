@@ -36,6 +36,16 @@ Fields of an entry:
         "params": {"nu_range": {"schemes": "claims.positive_cfl"}}},
 ```
 
+## monotone_under_cfl: `physverify/claimkinds.py:73-77`
+
+```python
+    "monotone_under_cfl": {
+        "gloss": "the update H is non-decreasing in each stencil value under the claimed CFL bound",
+        "quantifier": "for all states with lam*|f'(u)| <= c: H is non-decreasing in each argument",
+        "layers": ["schemes"], "meaning": None,
+        "params": {"c": {"schemes": "claims.monotone_cfl"}}},
+```
+
 ## tvd_under_cfl, local_max_principle_under_cfl: `physverify/claimkinds.py:122-132`
 
 ```python

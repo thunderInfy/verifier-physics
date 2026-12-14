@@ -1,15 +1,19 @@
 {
   "pde": {
-    "flux": "u^2/2"
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
   },
   "scheme": {
-    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
+    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
   },
   "named_claims": [
     "consistent",
-    "entropy_stable_tadmor"
+    "conservative",
+    "monotone_under_cfl"
   ],
   "claims": {
-    "entropy_stability": {}
+    "monotone_cfl": "1"
   }
 }

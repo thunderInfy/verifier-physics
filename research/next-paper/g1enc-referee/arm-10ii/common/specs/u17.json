@@ -6,18 +6,16 @@
     "a": "1"
   },
   "scheme": {
-    "numerical_flux": "a*uL"
+    "numerical_flux": "a*uL + a/2*(1 - a*lam)*(uR - uL)"
   },
   "named_claims": [
-    "von_neumann_stable_under_cfl",
-    "positive_under_cfl"
+    "consistent",
+    "conservative",
+    "tvd_under_cfl",
+    "local_max_principle_under_cfl"
   ],
   "claims": {
-    "von_neumann_cfl": [
-      "0",
-      "1"
-    ],
-    "positive_cfl": [
+    "tvd_cfl": [
       "0",
       "1"
     ]

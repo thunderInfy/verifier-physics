@@ -1,16 +1,15 @@
 /-! # u03
 
-spec: common/specs/u03.json, claim kind `local_max_principle_under_cfl`
+spec: common/specs/u03.json, claim kind `monotone_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
 Do not trust this table: check it against the spec format and the Lean definitions (`step`, `stepSum`).
 
-  w 0 ↦ um2
-  w 1 ↦ um1
-  w 2 ↦ u0
-  w 3 ↦ up1
-  w 4 ↦ up2
+  um1 ↦ um1
+  u0 ↦ u0
+  up1 ↦ up1
+  u (of `fun u : ℝ => ...`) ↦ one state of the stencil
   lam ↦ lam (dt/dx)
 
 This file is not compiled. Part 1 is the statement. Part 2 names its pieces. Part 3 says what the library gives
@@ -23,20 +22,18 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u03_statement : Prop :=
-  ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((((1 : ℝ) * (w 2)) + ((1 : ℝ) * (w 3))) / (2 : ℝ)) - (((1 : ℝ) * ((w 3) - (w 2))) / (2 : ℝ))) - (((((1 : ℝ) * (w 1)) + ((1 : ℝ) * (w 2))) / (2 : ℝ)) - (((1 : ℝ) * ((w 2) - (w 1))) / (2 : ℝ)))))))
+  ∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam)))))))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
 --   binder: ∀ lam : ℝ,
 --   hypothesis: 0 < lam
---   hypothesis: (0 : ℝ) ≤ ((1 : ℝ) * lam)
---   hypothesis: ((1 : ℝ) * lam) ≤ (1 : ℝ)
---   conclusion: PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((((1 : ℝ) * (w 2)) + ((1 : ℝ) * (w 3))) / (2 : ℝ)) - (((1 : ℝ) * ((w 3) - (w 2))) / (2 : ℝ))) - (((((1 : ℝ) * (w 1)) + ((1 : ℝ) * (w 2))) / (2 : ℝ)) - (((1 : ℝ) * ((w 2) - (w 1))) / (2 : ℝ)))))))
+--   conclusion: MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam)))))))
 
 -- 3. The library and the claim kind: the registry names no meaning theorem for this kind: the conclusion's predicate is read by its definition in Scheme.lean.
 
 /-! 4. Decoded (aid only)
 
 u03_statement =
-  ∀ lam : ℝ, 0 < lam → 0 ≤ (1 * lam) → (1 * lam) ≤ 1 → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => (u0 - (lam * (((((1 * u0) + (1 * up1)) / 2) - ((1 * (up1 - u0)) / 2)) - ((((1 * um1) + (1 * u0)) / 2) - ((1 * (u0 - um1)) / 2))))))
+  ∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1) * lam * u + 1) ∧ 0 ≤ (lam * u + 1)) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / 4) - ((up1 - u0) / (2 * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / 4) - ((u0 - um1) / (2 * lam)))))))
 
 -/

@@ -1,16 +1,15 @@
 /-! # u21
 
-spec: common/specs/u21.json, claim kind `conservative`
+spec: common/specs/u21.json, claim kind `monotone_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
 Do not trust this table: check it against the spec format and the Lean definitions (`step`, `stepSum`).
 
-  qm2 0 ↦ um2
-  qm1 0 ↦ um1
-  q0 0 ↦ u0
-  qp1 0 ↦ up1
-  qp2 0 ↦ up2
+  um1 ↦ um1
+  u0 ↦ u0
+  up1 ↦ up1
+  u (of `fun u : ℝ => ...`) ↦ one state of the stencil
   lam ↦ lam (dt/dx)
 
 This file is not compiled. Part 1 is the statement. Part 2 names its pieces. Part 3 says what the library gives
@@ -23,18 +22,18 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u21_statement : Prop :=
-  ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - q0 0)
+  ∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)))))))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
---   binder: ∀ (lam : ℝ),
+--   binder: ∀ lam : ℝ,
 --   hypothesis: 0 < lam
---   conclusion: PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - q0 0)
+--   conclusion: MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)))))))
 
--- 3. The library and the claim kind: the registry names `conserves_of_telescoping` (Scheme.lean) as this kind's meaning theorem.
+-- 3. The library and the claim kind: the registry names no meaning theorem for this kind: the conclusion's predicate is read by its definition in Scheme.lean.
 
 /-! 4. Decoded (aid only)
 
 u21_statement =
-  ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => (u0 - (lam * (((1 * (u0 + up1)) / 2) - ((1 * (um1 + u0)) / 2)))) - q0 0)
+  ∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1) * lam * u + 1) ∧ 0 ≤ (lam * u + 1)) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / 2) ^ (2 : ℕ)) / 2) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / 2) ^ (2 : ℕ)) / 2)) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / 2) ^ (2 : ℕ)) / 2) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / 2) ^ (2 : ℕ)) / 2))))))
 
 -/

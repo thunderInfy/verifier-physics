@@ -1,16 +1,15 @@
 /-! # u10
 
-spec: common/specs/u10.json, claim kind `positive_under_cfl`
+spec: common/specs/u10.json, claim kind `monotone_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
 Do not trust this table: check it against the spec format and the Lean definitions (`step`, `stepSum`).
 
-  w 0 ↦ um2
-  w 1 ↦ um1
-  w 2 ↦ u0
-  w 3 ↦ up1
-  w 4 ↦ up2
+  um1 ↦ um1
+  u0 ↦ u0
+  up1 ↦ up1
+  u (of `fun u : ℝ => ...`) ↦ one state of the stencil
   lam ↦ lam (dt/dx)
 
 This file is not compiled. Part 1 is the statement. Part 2 names its pieces. Part 3 says what the library gives
@@ -23,20 +22,18 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u10_statement : Prop :=
-  ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ (((3 : ℝ) / 2) * lam) → (((3 : ℝ) / 2) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - ((((3 : ℝ) / 2) * lam) * ((w 2) - (w 1)))))
+  ∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (u0 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))))))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
 --   binder: ∀ lam : ℝ,
 --   hypothesis: 0 < lam
---   hypothesis: (0 : ℝ) ≤ (((3 : ℝ) / 2) * lam)
---   hypothesis: (((3 : ℝ) / 2) * lam) ≤ (1 : ℝ)
---   conclusion: PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - ((((3 : ℝ) / 2) * lam) * ((w 2) - (w 1)))))
+--   conclusion: MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (u0 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))))))
 
--- 3. The library and the claim kind: the registry names `NonnegComb.step_nonneg` (Scheme.lean) as this kind's meaning theorem.
+-- 3. The library and the claim kind: the registry names no meaning theorem for this kind: the conclusion's predicate is read by its definition in Scheme.lean.
 
 /-! 4. Decoded (aid only)
 
 u10_statement =
-  ∀ lam : ℝ, 0 < lam → 0 ≤ ((3/2) * lam) → ((3/2) * lam) ≤ 1 → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (u0 - (((3/2) * lam) * (u0 - um1))))
+  ∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1) * lam * u + (1/3)) ∧ 0 ≤ (lam * u + (1/3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / 2) * (u0 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / 2) * (up1 - u0))))))
 
 -/

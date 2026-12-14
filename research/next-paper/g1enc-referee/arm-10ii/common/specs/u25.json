@@ -3,18 +3,27 @@
     "flux": "a*u"
   },
   "params": {
-    "a": "-1/2"
+    "a": "1"
   },
   "scheme": {
-    "update": "(up1 + um1)/2 - a*lam*(up1 - um1)/2"
+    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
   },
   "named_claims": [
-    "positive_under_cfl"
+    "consistent",
+    "conservative",
+    "positive_under_cfl",
+    "monotone_under_cfl",
+    "von_neumann_stable_under_cfl"
   ],
   "claims": {
     "positive_cfl": [
-      "-1",
-      "1"
+      "0",
+      "11/10"
+    ],
+    "monotone_cfl": "11/10",
+    "von_neumann_cfl": [
+      "0",
+      "11/10"
     ]
   }
 }

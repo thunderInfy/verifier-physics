@@ -6,14 +6,18 @@
     "a": "1"
   },
   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    "numerical_flux": "a*uL"
   },
   "named_claims": [
     "consistent",
     "conservative",
-    "monotone_under_cfl"
+    "ssp_preserves"
   ],
   "claims": {
-    "monotone_cfl": "1"
+    "ssp": {
+      "method": "rk4",
+      "property": "positivity",
+      "cfl": "1"
+    }
   }
 }

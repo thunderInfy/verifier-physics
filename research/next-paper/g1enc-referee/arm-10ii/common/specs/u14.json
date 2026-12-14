@@ -1,25 +1,15 @@
 {
   "pde": {
-    "flux": "a*u"
-  },
-  "params": {
-    "a": "1"
+    "flux": "u^2/2"
   },
   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - ((a*lam)^2 + 1/4)/(2*lam)*(uR - uL)"
+    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
   },
   "named_claims": [
-    "positive_under_cfl",
-    "tvd_under_cfl"
+    "consistent",
+    "entropy_stable_tadmor"
   ],
   "claims": {
-    "positive_cfl": [
-      "0",
-      "433/500"
-    ],
-    "tvd_cfl": [
-      "0",
-      "433/500"
-    ]
+    "entropy_stability": {}
   }
 }

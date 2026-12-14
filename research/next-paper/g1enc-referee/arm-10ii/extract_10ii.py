@@ -15,6 +15,9 @@ How each file is obtained (no Lean is run):
     (build_10ii.theorem_names) are kept.
   paired units: lmp_sources.py, run once in <dir> (the pre-fix text) and once here (the fixed text): the whole file
     tools/sign_cover.py emits for the unit, its sha and the Lean record its tree holds under that sha.
+  monotone units (revision 2): the gluing file tools/sign_cover.py emits here for the unit (`gluing_obligations` on
+    the store, `gluing_source`), whose last theorem is `<tag>_monotone3`; its sha must have an accepted record of
+    that unit and theorem in benchmark/sign_cover/lean_gluing_results.json.
 """
 
 from __future__ import annotations
@@ -36,7 +39,8 @@ ROOT = B.ROOT
 def store_sources(units: list[dict], st: dict) -> tuple[dict, dict[str, str]]:
     ml = B._load("measure_lean_ro", ROOT / "papers" / "scheme-claims" / "measure_lean.py")
     from physverify import lean_backend as lb
-    want = {u["uid"] for u in units if u["role"] != "paired"}
+    units = [u for u in units if u["role"] != "paired" and not u.get("gluing")]
+    want = {u["uid"] for u in units}
     thunks = {uid: go for uid, kind, go in ml.units() if uid in want}
     assert set(thunks) == want, want - set(thunks)
     index, files = {}, {}
@@ -80,6 +84,25 @@ def paired_sources(pre_tree: Path) -> tuple[dict, dict[str, str]]:
     return out, files
 
 
+def gluing_sources(st: dict) -> tuple[dict, dict[str, str]]:
+    sc = B.sign_cover()
+    obs = sc.gluing_obligations(st)
+    results = json.loads((ROOT / B.GLUE_RESULTS).read_text())["theorems"]
+    out, files = {}, {}
+    for uid in B.MONOTONE:
+        ob = obs[uid]
+        assert not isinstance(ob, str), (uid, ob)
+        src = sc.gluing_source(ob)
+        h, name = sc.sha(src), ob[-1][0]
+        rec = results.get(h)
+        assert rec is not None and rec["status"] == "accepted" and rec["name"] == name and rec["unit"] == uid, \
+            (uid, h, rec and {k: rec[k] for k in ("name", "status", "unit")})
+        out[uid] = {"name": name, "sha": h, "record": {k: rec[k] for k in ("name", "status", "unit", "seconds")}}
+        files[h] = src
+        print(f"{uid}: {name} {h} accepted ({len(src)} chars)")
+    return out, files
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--pre-tree", type=Path, required=True)
@@ -93,9 +116,11 @@ def main(argv=None) -> int:
     units = B.tagged(B.select(st))
     sidx, sfiles = store_sources(units, st)
     pidx, pfiles = paired_sources(a.pre_tree.resolve())
+    gidx, gfiles = gluing_sources(st)
     index = {"store": B.STORE, "pre_commit": B.PRE_COMMIT, "fix_commit": B.FIX_COMMIT,
-             "harten_results": B.HARTEN_RESULTS, "store_units": dict(sorted(sidx.items())), "paired": pidx}
-    want = {B.SOURCES / f"{h}.lean": s.encode() for h, s in {**sfiles, **pfiles}.items()}
+             "harten_results": B.HARTEN_RESULTS, "store_units": dict(sorted(sidx.items())), "paired": pidx,
+             "gluing_results": B.GLUE_RESULTS, "gluing": dict(sorted(gidx.items()))}
+    want = {B.SOURCES / f"{h}.lean": s.encode() for h, s in {**sfiles, **pfiles, **gfiles}.items()}
     want[B.SOURCES / "index.json"] = (json.dumps(index, indent=1, ensure_ascii=False) + "\n").encode()
     bad = []
     for p, data in sorted(want.items()):
@@ -111,7 +136,7 @@ def main(argv=None) -> int:
     else:
         for p in stray:
             p.unlink()
-    print(f"{len(want) - 1} source files ({len(sfiles)} store, {len(pfiles)} paired)")
+    print(f"{len(want) - 1} source files ({len(sfiles)} store, {len(pfiles)} paired, {len(gfiles)} gluing)")
     print("\n".join(bad) if bad else "ok")
     return 1 if bad else 0
 

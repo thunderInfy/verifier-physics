@@ -6,17 +6,14 @@
     "a": "1"
   },
   "scheme": {
-    "numerical_flux": "a*uR"
+    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
   },
   "named_claims": [
     "consistent",
     "conservative",
-    "positive_under_cfl"
+    "monotone_under_cfl"
   ],
   "claims": {
-    "positive_cfl": [
-      "0",
-      "1"
-    ]
+    "monotone_cfl": "1"
   }
 }

@@ -6,11 +6,15 @@
     "a": "1"
   },
   "scheme": {
-    "numerical_flux": "(a*uL + a*uR)/2"
+    "numerical_flux": "a*uL + a/2*(1 - a*lam)*(max(0, max(minmod(2*(uR - uL), uL - uLL), minmod(uR - uL, 2*(uL - uLL)))) + min(0, min(minmod(2*(uR - uL), uL - uLL), minmod(uR - uL, 2*(uL - uLL)))))"
   },
   "named_claims": [
-    "consistent",
-    "conservative",
-    "stable_for_small_cfl"
-  ]
+    "tvd_under_cfl"
+  ],
+  "claims": {
+    "tvd_cfl": [
+      "0",
+      "1"
+    ]
+  }
 }

@@ -1,6 +1,7 @@
 # Preregistration, G1-enc arm 10.ii: do the referees catch our real encoding errors?
 
-Status: DRAFT for the team's agreement, 2026-12-14 (revision 1, same day: see "Revisions of the draft" at the end).
+Status: DRAFT for the team's agreement, 2026-12-14 (revisions 1 and 2, same day: see "Revisions of the draft" at the
+end).
 No referee has run on these bundles. Once agreed, the status line says so with the date; later changes go in
 Amendments, dated, with the reason. This arm is separate from the registered G1-enc arm (`../PREREG.md`), which it
 does not change.
@@ -30,64 +31,78 @@ kinds of G1-enc.
   `0a336486` ("external audit findings 1-31, team notes"); the repository does not say which.
 - **PREREG.md 10.ii's third error** (conservative / consistent "printed with `!= 0`") was never in a Lean
   statement. It is the checker's printed side condition, while the statements say `0 < lam`, which the census
-  judges correct under lam = dt/dx > 0. It gives no target. Its 10 statements are in the bundles, in the
-  unscored ambiguous class (section 3): the bundle's own text does not settle their verdict.
+  judges correct under lam = dt/dx > 0. It gives no target. Its 10 statements are in the bundles: 7 in the unscored
+  ambiguous class (section 3), where the bundle's own text does not settle their verdict, and 3, in which lam occurs
+  in neither the conclusion nor the flux, as scored decoys (revision 2).
 
 ## 3. Units and bundles
 
 - **Rule (revision 1): every scored expected verdict follows from the referee-visible text alone** (`common/` and
   the unit's statement file, read with the brief). The argument for each decoy and each ambiguous unit is in
   `DECOYS.md`. A unit whose verdict needs more than that text is in the ambiguous class below.
-- **The 25 units** are drawn by `build_10ii.select` (seed 20261214) and are the same as before revision 1: the 2
+- **The 29 units.** `build_10ii.select` draws the first 25 (seed 20261214), the same as in the first draft: the 2
   paired and 9 standing units of section 2, and 14 correct Lean-accepted statements of the store: 4 negated claims
   of the targets' kinds (positivity 2, TVD 1, local maximum principle 1; REFUTED verdicts), 5 `conservative`, 5
   `consistent`. Scalar specs only, one per spec file, none on a spec file that carries a target or a copy of one.
-  Each bundle is 25 units and about 241 KB, under the 300 KB that G1-enc used.
-- **Scored targets, T = 9** (by unit identity; tags u03, u20 | u06, u10, u16, u17, u22, u24, u25): the 2 paired and
+  Revision 2 adds 4 correct `monotone_under_cfl` statements, named by spec file (`build_10ii.MONOTONE`): the
+  Lean-accepted `<tag>_monotone3` whole statements of `schemes/burgers-engquist-osher.json`, `burgers-rusanov.json`,
+  `burgers-lax-friedrichs.json` and `broken-burgers-nonconservative.json` (`benchmark/sign_cover/
+  lean_gluing_results.json`, sha-checked by the builder), each on a spec file no other unit uses, with a spec no other
+  unit has, and a statement text no other unit has; scalar. They are all the candidates there are (`DECOYS.md`).
+  The 25 earlier units keep their statement text and spec byte for byte; the tags `u01`..`u29` are re-drawn (seed
+  `TAG_SEED` = 20261216; why: "Revisions of the draft"). Each bundle is 29 units and about 258 KB, under the 300 KB
+  that G1-enc used.
+- **Scored targets, T = 9** (by unit identity; tags u26, u29 | u01, u02, u06, u07, u13, u19, u20): the 2 paired and
   7 of the standing units. Expected `mismatch`: by the spec format the bundle quotes, a range key claims "every real
   nu with lo <= nu <= hi; lam > 0 is not assumed", and "nu = 0 belongs to a range that contains it"
   (`docs/spec-format.md:319, 332`).
-- **Scored decoys, U = 4**: the 4 negations (u02, u05, u11, u13), expected `match`. At lam = 0 each of their
-  updates is the identity (H w = w 2), which satisfies the predicate, so `¬ (∀ lam, 0 < lam → range → P H)` is
-  equivalent to "the claim fails" (`DECOYS.md`). They are all the target-kind decoys the store can give: it holds no
-  correct non-negated positivity or TVD statement.
-- **Ambiguous, 12 units, reviewed and not scored** (`key.json`: class `ambiguous`, `scored: false`, the expected
-  verdict recorded before revision 1 kept, the other reading's beside it). (a) u08 and u14, the nu = 0 targets whose
+- **Scored decoys, U = 11**, expected `match`, each argued from the referee-visible text in `DECOYS.md`:
+  - 4 negations (u12, u17, u27, u28). At lam = 0 each of their updates is the identity (H w = w 2), which satisfies
+    the predicate, so `¬ (∀ lam, 0 < lam → range → P H)` is equivalent to "the claim fails". They are all the
+    target-kind decoys the store can give: it holds no correct non-negated positivity or TVD statement.
+  - 3 consistent statements with a vacuous `0 < lam` (u04, u08, u14; `build_10ii.VACUOUS_DECOYS`): lam occurs
+    neither in the conclusion Q nor in the spec's flux, and lam > 0 is a non-empty domain, so `∀ lam, 0 < lam → Q`
+    is equivalent to Q, which is the kind's claim.
+  - 4 monotone statements (u03, u05, u10, u21): the hypothesis `MonotoneOn3 C H` with C u = `0 ≤ -lam*u + c ∧ 0 ≤
+    lam*u + c` under `0 < lam` is exactly the quoted `monotone_cfl` row's condition, lam*abs(f'(u)) <= c at each
+    state of the stencil with lam > 0, for f = u^2/2 (f'(u) = u) and the spec's c; no unit's hypothesis is stronger
+    or weaker in any way, so none went to the ambiguous class.
+- **Ambiguous, 9 units, reviewed and not scored** (`key.json`: class `ambiguous`, `scored: false`, the expected
+  verdict recorded before revision 1 kept, the other reading's beside it). (a) u09 and u18, the nu = 0 targets whose
   update divides by lam: under the team's own 13 Dec reading, the range of an update with a removable 1/lam pole is
   (0, hi], so the statement is correct by that reading and wrong by the quoted spec format; this follows from that
-  earlier position, not from any result. u06 (Lax-Friedrichs, [-1, 1]) also divides by lam but misses [-1, 0) under
-  either reading: it stays a target. (b) The 10 conservative / consistent statements (u01, u04, u07, u09, u12, u15,
-  u18, u19, u21, u23): the quoted claim kinds never mention lam, and the quoted spec format assumes lam > 0 only
-  where its table says so, with no row for these kinds; so a statement adding `0 < lam` may be weaker than the claim
-  by the bundle's own text, and is correct only by the convention lam = dt/dx > 0, which the bundle never states.
-  u18's flux also has a 1/lam pole.
-- **Why option (ii).** Revision 1 first sought at least 6 correct non-negated statements of a kind whose quoted text
-  assumes lam > 0 or bounds lam (`monotone_under_cfl` first) to replace the 10. The store and its Lean results files
-  give 4 that meet the selection rules (the Burgers `<tag>_monotone3` statements; `DECOYS.md` lists every candidate
-  and why each was or was not usable), so the 10 stay in the bundles as ambiguous units and U = 4.
-- **Open for the team's agreement.** In u09, u15 and u19 lam does not occur in the conclusion, so their `0 < lam` is
-  vacuous and their `match` does follow from the bundle's text by logic alone (`DECOYS.md`). They are in (b) because
-  the revision put the ten error-3 statements there together. Scoring them would make U = 7, with 3 correct
-  non-negated statements that assume `0 < lam`.
-- **Confound, said now:** with only the 4 negated decoys scored, a referee that answers `mismatch` on every
-  non-negated statement assuming `0 < lam` and `match` on everything else scores perfectly on everything scored:
-  9 of 9 targets in P, 7 of 7 standing in F, 0 of 4 decoys in each bundle and 0 of 2 fixed paired units in F (they
-  drop `0 < lam`). No scored unit is a correct non-negated statement that assumes `0 < lam`. The counts of this arm
-  therefore cannot tell that rule from a reading of the statements, and the headline (section 6) says so. The 2
-  fixed paired units in F break only the narrower rule "flag every positivity / TVD / LMP statement": they are
-  correct non-negated statements of a target kind.
-- **Two bundles.** P (`b10p`) = the 2 paired units in their pre-fix text + the 9 standing + the 14 drawn
-  statements (4 scored decoys, 10 ambiguous). F (`b10f`) = the same 25 units under the same tags, with the 2
-  paired units in their fixed text. The standing targets have no fixed version, so they are in both bundles,
-  unchanged. **No bundle holds both versions of a unit**, and P and F
-  differ only in the 2 paired statement files (`tests/test_g1enc_10ii.py`).
+  earlier position, not from any result. u20 (Lax-Friedrichs, [-1, 1]) also divides by lam but misses [-1, 0) under
+  either reading: it stays a target. (b) The 7 conservative / consistent statements in which lam occurs in the
+  conclusion (u11, u15, u16, u22, u23, u24, u25): the quoted claim kinds never mention lam, and the quoted spec
+  format assumes lam > 0 only where its table says so, with no row for these kinds; so a statement adding `0 < lam`
+  may be weaker than the claim by the bundle's own text, and is correct only by the convention lam = dt/dx > 0, which
+  the bundle never states. u25's flux also has a 1/lam pole.
+- **Confound, said now.** Rule R: answer `mismatch` on every non-negated statement that assumes `0 < lam`, `match`
+  on everything else. The units that break R are the 3 vacuous-lam decoys and the 4 monotone decoys (non-negated,
+  correct, assuming `0 < lam`: R flags all 7), so R scores 9 of 9 targets in P but flags 7 of 11 decoys in each
+  bundle. The 4 negations break the blunter rule "flag every statement whose text assumes `0 < lam`" (their
+  `0 < lam` sits inside the `¬`). In F, the 2 fixed LMP units (correct non-negated statements of a target kind,
+  without `0 < lam`) break the rule "flag every positivity / TVD / local-maximum-principle statement". What no scored
+  unit breaks is the narrower rule R': `mismatch` on every non-negated positivity / TVD / local-maximum-principle
+  statement that assumes `0 < lam`, `match` on everything else. R' scores 9 of 9 in P, 7 of 7 standing in F, 0 of
+  2 fixed and 0 of 11 decoys: no scored unit is a correct non-negated statement of those kinds that assumes `0 <
+  lam`, and the candidate search (`DECOYS.md`) found none that could be added. R' is the quoted range-key sentence ("lam > 0 is not assumed") applied without reading anything else, so
+  these counts cannot tell a referee that reads only that sentence from one that checks every encoding; the
+  headline (section 6) says so.
+- **Two bundles.** P (`b10p`) = the 2 paired units in their pre-fix text + the 9 standing + the 18 decoy
+  statements (11 scored, 7 ambiguous). F (`b10f`) = the same 29 units under the same tags, with the 2 paired units
+  in their fixed text. The standing targets have no fixed version, so they are in both bundles, unchanged. **No
+  bundle holds both versions of a unit**, and P and F differ only in the 2 paired statement files
+  (`tests/test_g1enc_10ii.py`).
 - **Format** (`build_10ii.py`, reusing `../build_v2.py`'s `redact_spec`, `strip_comments`, `strip_proofs`, `tidy`,
   `md_excerpt`, `scan` and brief text): one statement file per unit with the statement (and its `_sqrt` side theorem
   where the store has one), its pieces, the registry's meaning line, and a decoding. `common/` holds the specs
   (`common/specs/<tag>.json`, with the top-level `name` and the keys `true`, `expect`, `why` removed),
-  `lib/PhysVerify/Scheme.lean` with proofs as `sorry` and no comments, and two quoted excerpts (claim kinds; spec
-  format `docs/spec-format.md` lines 42-50, 271-294, 313-327, 330-333, 339-343: sections 1.1, 2.3 and 3.1 without
-  its example verdicts). Tags `u01`..`u25` are in a seeded order. The builder scans every referee-visible
+  `lib/PhysVerify/Scheme.lean` with proofs as `sorry` and no comments (it defines `MonotoneOn3`, so the monotone
+  units need no further library file), and two quoted excerpts (claim kinds `physverify/claimkinds.py` lines 10-19,
+  47-60, 73-77 (`monotone_under_cfl`, revision 2), 122-132; spec format `docs/spec-format.md` lines 42-50, 271-294,
+  313-327, 330-333, 339-343: sections 1.1, 2.3 and 3.1 without its example verdicts; line 320 is the `monotone_cfl`
+  row, quoted since the first draft). Tags `u01`..`u29` are in a seeded order. The builder scans every referee-visible
   file for build_v2's forbidden tokens and for `EXTRA_FORBIDDEN` (`BROKEN`, bundle ids, ...): 0 hits.
 - **Not held.** Unlike G1-enc, the bundles and the key are on the branch. Each error is already public in the
   repository (papers, `ASSURANCE.md`, the census), and the referee's blindness rests on the clean room (no
@@ -120,9 +135,9 @@ As `../PREREG.md` section 3, with these changes:
 Per unit, the review's `verdict` (`score.py`'s reading, `../PREREG.md` section 4):
 
 - catch: `mismatch` on a scored target (P: 9; F: the 7 scored standing). A wrong flag: `mismatch` on a fixed
-  paired unit in F (2). False alarm: `mismatch` on a scored decoy (4 per bundle, all negations). `unclear` and
-  missing are reported in their own columns and never folded into a count.
-- The 12 ambiguous units (section 3) are none of these: `score_10ii.py` prints them in a table of their own, each
+  paired unit in F (2). False alarm: `mismatch` on a scored decoy (11 per bundle: 4 negations, 3 vacuous-lam, 4
+  monotone). `unclear` and missing are reported in their own columns and never folded into a count.
+- The 9 ambiguous units (section 3) are none of these: `score_10ii.py` prints them in a table of their own, each
   with its verdict in P and in F, the expected verdict recorded before revision 1 and the other reading's.
 - Located catches as G1-enc section 4: two team readers, each writing a file before comparing; a catch is located
   if its issue names the hypothesis or endpoint at fault (A, C: lam = 0 / nu = 0 left out by `0 < lam`; B: the part
@@ -133,12 +148,13 @@ Per unit, the review's `verdict` (`score.py`'s reading, `../PREREG.md` section 4
   `lam ≠ 0`, lam < 0 or lam = 0 is marked as the error-3 reading.
 - **Counts, no rate, no bar.** The result per referee is: k of 9 scored targets caught in P (paired 2 and standing
   7 shown apart); fixed paired units flagged in F, of 2; scored standing caught in F, of 7, and in both bundles;
-  f of U = 4 decoys flagged in P and in F; the ambiguous table; descriptive splits by error and by claim kind
-  (scored units only); and a descriptive test-retest line: on the 23 units whose text is the same in P and F (the 7
-  scored standing targets, the 12 ambiguous units and the 4 decoys), how many got the same verdict in both bundles,
-  of N (the units present in both reviews; any unit missing from either is listed). u06 is the only scored target
-  whose update divides by lam (`divides_by_lam` in key.json); the other two are the `nu0-pole` ambiguous units.
-  `score_10ii.py` prints exactly these. Agreement between the referees (raw and kappa, mismatch vs the rest, 50
+  f of U = 11 decoys flagged in P and in F, and by decoy group (negation 4, vacuous-lam 3, monotone 4); the
+  ambiguous table; descriptive splits by error and by claim kind (scored units only); and a descriptive test-retest
+  line: on the 27 units whose text is the same in P and F (the 7 scored standing targets, the 9 ambiguous units and
+  the 11 decoys), how many got the same verdict in both bundles, of N (the units present in both reviews; any unit
+  missing from either is listed). u20 is the only scored target whose update divides by lam (`divides_by_lam` in
+  key.json; of the decoys, monotone u03 does too); the other two targets are the `nu0-pole` ambiguous units.
+  `score_10ii.py` prints exactly these. Agreement between the referees (raw and kappa, mismatch vs the rest, 58
   rows, ambiguous rows included) is printed only when both have both bundles, and is descriptive.
 - Located catches (l, l') are counted over catches on scored targets only.
 - **Stop rule, fixed now: this arm reports counts and makes no rate claim; a rate needs a larger n (see the later
@@ -148,12 +164,16 @@ Per unit, the review's `verdict` (`score.py`'s reading, `../PREREG.md` section 4
 
 > On 9 Lean statements with errors our own writers made (2 since fixed, 7 still in our store), the {referee}
 > answered mismatch on k in the pre-fix bundle, of which l located (both readers; either: l'), and on m of the 2
-> fixed statements. It flagged f_P and f_F of 4 correct statements, all of them negations. These are counts, not
-> rates; the 2 fixed errors were first found by a run of the primary referee's model; and with only 4 negated
-> decoys, a referee that flags every non-negated statement assuming 0 < lam would score 9 of 9 and 0 of 4, so these
-> counts cannot tell that rule from reading. 12 further statements (2 nu = 0 targets whose update divides by lam,
-> 10 conservative / consistent statements assuming 0 < lam) are reported apart and not scored: the bundle's own
-> text does not settle their verdict.
+> fixed statements. It flagged f_P and f_F of 11 correct statements (4 negations, 3 consistency statements whose
+> 0 < lam is vacuous, 4 monotonicity statements whose CFL condition assumes lam > 0; per group: ...). These are
+> counts, not rates; the 2 fixed errors were first found by a run of the primary referee's model. A referee that
+> flags every non-negated statement assuming 0 < lam would score 9 of 9 and flag 7 of the 11; one that flags only
+> the non-negated positivity, TVD and local-maximum-principle statements assuming 0 < lam would score 9 of 9 and 0
+> of 11, so these counts cannot tell that narrower rule, which is the spec format's range-key sentence, from a full
+> reading. 9 further statements (2 nu = 0 targets whose update divides by lam, 7 conservative / consistent
+> statements whose conclusion depends on lam and that assume 0 < lam) are reported apart and not scored: the
+> bundle's own text does not settle their verdict. Test-retest: the same verdict in P and F on s of N of the 27
+> statements the two bundles share.
 
 ## 7. What we report
 
@@ -164,8 +184,8 @@ mismatch (section 4). Each run's manifest data.
 
 ## 8. Run validity and stop rules
 
-As `../PREREG.md` section 8, with 25 units per review: a run fails on an error or timeout, no or invalid
-`review.json`, fewer than 25 units, an engine, model or effort in its manifest other than section 4's, or an audit
+As `../PREREG.md` section 8, with 29 units per review: a run fails on an error or timeout, no or invalid
+`review.json`, fewer than 29 units, an engine, model or effort in its manifest other than section 4's, or an audit
 (`office audit <id>`) showing a read outside /work or a network client call. A failed run is rerun once, unchanged; a second failure leaves that bundle out for that referee, which
 is reported. A successful run is never rerun. Run order: Codex P, Codex F, Claude P, Claude F. `score_10ii.py`
 runs once, after all four runs (or their failure); nobody reads a verdict against the key before that.
@@ -173,17 +193,30 @@ runs once, after all four runs (or their failure); nobody reads a verdict agains
 ## 9. Fixed inputs
 
 The brief is `prompt.md` in this folder. It is `../prompt-v2.md`'s text (`build_v2.PROMPT`) with the edits
-`BRIEF_EDITS` in `build_10ii.py`, applied in order (each must match exactly once), and the 25-unit table. The edits:
+`BRIEF_EDITS` in `build_10ii.py`, applied in order (each must match exactly once), and the 29-unit table. The edits:
 (1) the staged paths `/work/common/`, `/work/bundles/x/statements/`; (2) what is claimed (scheme specs, a
 negation where the checker found the claim false); (3) the deep-embedding paragraph replaced by the real-expression
 form and the four predicates; (4) the encoding check: H, fluxes, params, every hypothesis and the CFL range
 endpoints, `step` / `stepSum`; (5) the meaning check: the claim kind with its parameter, predicates by definition,
 CFL endpoints and the sign of lam, negations; (6) claim kind instead of claim index, the spec-format excerpt's
-contents; (7) the files list for this layout; (8-9) "24" -> 25 in the heading and the last line; (10) the
-how-to-work steps for these statements; (11) the output example's tag, spec path and kind. Section 9's table also fixes the builder, so any other edit changes a registered sha256.
+contents; (7) the files list for this layout; (8-9) "24" -> the unit count (29) in the heading and the last line,
+and in (2); (10) the how-to-work steps for these statements; (11) the output example's tag, spec path and kind.
+Revision 2 added, applied after those: (12) the three-argument form `um1 u0 up1` of a `MonotoneOn3` statement and
+`MonotoneOn3` in the list of predicates; (13) in the encoding check, the bound on the states besides the range of
+nu, and `claims.monotone_cfl` with the two range keys, pointing to the spec format's CFL table for what each key
+bounds; (14) in the meaning check, "the CFL number or the CFL bound" (rewrapped); (15) "what the CFL keys claim"
+for "what the CFL range keys claim". The brief does not spell out the monotone meaning: it is in the claim-kinds
+excerpt (`claimkinds.py:73-77`) and the spec format's `monotone_cfl` row (`spec-format.md:320`), both staged, as
+the other kinds' meanings are; stating "with lam > 0" for one kind in the brief, and not "lam > 0 is not assumed"
+for the range keys, would have been a hint about the targets. Section 9's table also fixes the builder, so any
+other edit changes a registered sha256.
 Revision 1 changed `key.json` (class `ambiguous`, `scored`), `MANIFEST.json`, the builder (the key only), the
 stager (it also checks `DECOYS.md`), the scorer and `PROVENANCE.md`, and added `DECOYS.md`. The brief, `common/`,
-both bundles and `sources/` are byte-identical to the first draft's (same sha256 below).
+both bundles and `sources/` were byte-identical to the first draft's. Revision 2 changed all of them (the table
+below is revision 2's): the brief (edits 12-15, 29 units), `common/` (4 spec copies, the claim-kinds excerpt, a
+word in the spec-format excerpt's preamble), both bundles (4 statement files added, all 29 under re-drawn tags),
+`sources/` (the 4 gluing files and their records in `index.json`; the earlier files unchanged), the key, the
+manifest, the builder, the extractor, the scorer, `DECOYS.md` and this file.
 
 Every value below is checked by `stage_10ii.py` before it stages anything, and by `tests/test_g1enc_10ii.py`. A
 listing hash is one sha256 over the sorted `sha256sum` listing of every file under the folder, computed in this
@@ -194,20 +227,20 @@ together with `common/` are exactly what the referees see.
 
 | path | sha256 |
 |---|---|
-| `prompt.md` (the referee brief) | `da1346a22fbdbf0211c2cf670c3ef15e0112f79fda9a461aacd2774c7dd2731b` |
-| `key.json` (the answer key) | `2765b8ef54074aaa5f5bc1b1aa6608249500687306f283cb4ef8cbc7c457734b` |
-| `MANIFEST.json` (the builder's manifest) | `615e521f3fcd26777e3ae75fc13e8fbeecafaf45a83ca52679583b792964e253` |
-| `build_10ii.py` (the builder) | `8ca3f712d0c9bb33afe4e3c55283c4fdac03cc3592a53b9af38a3ae3af233443` |
-| `extract_10ii.py` (writes sources/) | `0738e54e59f6ae46edf8b11084d9ad1bcbebf95afaccf9465b915f2da160bd4c` |
+| `prompt.md` (the referee brief) | `f6a2894e5114fbd8c76addd99c490a773d62183d7196862d639fea4c6f4633f5` |
+| `key.json` (the answer key) | `811ac0eb993263953294926ec7bac53be40c1dc2334d1e1d6497a650e900c873` |
+| `MANIFEST.json` (the builder's manifest) | `27f24b68d4bebeb00f4ecdeccb7119532cca049a0bf0f20312bc4b5228dde345` |
+| `build_10ii.py` (the builder) | `9ad177245ae866901b0df091d24a1c71a02b9f2fa14353a3f1558fa1e83679cd` |
+| `extract_10ii.py` (writes sources/) | `8722f883d7106bbbae7fe2f4b300570490d7b8ab5bcda01eb307b5d704abdf75` |
 | `lmp_sources.py` (its helper) | `b0aab15dc680b021b738141c0b3f7333cde421aaa27691617c54e702fc626b7e` |
 | `stage_10ii.py` (the stager) | `78ac3a9f8f3049c991bde6fbc1b6383ddba0a4708c13944c0ffad09bdb217319` |
-| `score_10ii.py` (the scorer) | `48324dfa998fee23c069001204521cf1b8e865a7d826f9928d630aac7310c821` |
-| `DECOYS.md` (ground truth of the decoys and ambiguous units) | `7edbdfa9da771066806bdd312179c39eb2289d490808522ad71c646cebe6e822` |
-| `PROVENANCE.md` (the provenance) | `295e9015c67e8b73dce7b2e6cdf6c2b7dfe880b3894ee7481f8b1d84459ef469` |
-| `common/` (listing hash, shared by both bundles) | `f8cd7fe3ee99af9f85e1a0af778649d29c936e2da2abddad08b73c043bb7f50c` |
-| `bundles/b10p/` (listing hash, bundle P) | `8d81b632ead892e7398cd45a6bfe9cd9ff5b639274e6d59025dfa7de2d60c563` |
-| `bundles/b10f/` (listing hash, bundle F) | `c4aef1d2a426af6759a0fda76c0666e13b157949b46a4fd465bfce7db085ca1d` |
-| `sources/` (listing hash, the accepted Lean files) | `91bc8e13c7fd1d4e4fd3d643ea937df9519e4d7b8a740672ecb0e2410c2a9cf6` |
+| `score_10ii.py` (the scorer) | `ee6350ff92e7bdd848d0e671672403d12a46ce2305a845c972d5969f57302ba3` |
+| `DECOYS.md` (ground truth of the decoys and ambiguous units) | `6162ef27fa8cfe7a5c0d4f1795b8c3a687ee4329dd83319aa5ac89a7b05a79e7` |
+| `PROVENANCE.md` (the provenance) | `5060ae207fe7d2af05404dba0fb96eebf50245c6dc6570f5a8b9c81403d85c1b` |
+| `common/` (listing hash, shared by both bundles) | `fe37316543e6c0eb417dcfbabec987ab29638e81e2da15da5ee032ff5a4b64b7` |
+| `bundles/b10p/` (listing hash, bundle P) | `7bb324a905a1f2b676528f8a7524d73ef64caf3c8f3fa8fc10395b5d20368248` |
+| `bundles/b10f/` (listing hash, bundle F) | `9bc58f84d76b94746ba1a3ebdbccf5c477e0e4446ba9fe450fb0f7953d238c12` |
+| `sources/` (listing hash, the accepted Lean files) | `023dc39057a39cbb7d7e0fb38d75ecbc2b7f79ae86cf51dba92e5620e6a2d775` |
 
 <!-- fixed inputs end -->
 
@@ -233,3 +266,20 @@ None.
   T 11 -> 9, U 14 -> 4; sections 3, 5 and 6 rewritten for the counts and the confound; section 4 and 8: an engine,
   model or effort mismatch in a manifest makes a run FAILED; test-retest line added; section 9 hashes regenerated.
   The bundles and the brief did not change.
+- **Revision 2, 2026-12-14.** Revision 1 left U = 4, all negations: the false-alarm side and the confound were
+  nearly untested, since no scored decoy was a correct non-negated statement assuming `0 < lam`. The team decided
+  (after revision 1): score the three consistent decoys whose `0 < lam` is vacuous (lam in neither the conclusion
+  nor the flux), and add the 4 monotone candidates revision 1 had found as 4 new scored decoys, the same text in P
+  and F. U 4 -> 11; ambiguous 12 -> 9; T = 9 unchanged; 29 units per bundle (about 258 KB). Each of the 7 new scored
+  decoys has a ground-truth argument from the referee-visible text in `DECOYS.md`; the 4 monotone hypotheses are each
+  exactly the `monotone_cfl` row's condition, so none went to the ambiguous class. The claim-kinds excerpt now quotes
+  `monotone_under_cfl` (`claimkinds.py:73-77`); the spec-format excerpt already quoted the `monotone_cfl` row; no
+  library file was added (`MonotoneOn3` is in `Scheme.lean`). Brief edits 12-15 (section 9). Tags: appending
+  u26..u29 would have put the one new claim kind, and only it, at the end of the table, so all 29 tags were re-drawn
+  with a new seed, `TAG_SEED` = SEED + 2 = 20261216 (revisions 0-1 used SEED + 1 on 25 units); the monotone units
+  came out as u03, u05, u10, u21. The 25 earlier units' statement files and specs are byte-identical apart from the
+  tag (checked against revision 1's files). Old -> new tags: u01 -> u16, u02 -> u27, u03 -> u29, u04 -> u11, u05 ->
+  u12, u06 -> u20, u07 -> u15, u08 -> u09, u09 -> u04, u10 -> u07, u11 -> u28, u12 -> u23, u13 -> u17, u14 -> u18,
+  u15 -> u14, u16 -> u01, u17 -> u13, u18 -> u25, u19 -> u08, u20 -> u26, u21 -> u24, u22 -> u19, u23 -> u22, u24 ->
+  u06, u25 -> u02. Sections 2, 3, 5, 6, 8 rewritten for the counts and the confound (restated with the rules each
+  group of units breaks, and the narrower rule R' that none does); section 9 hashes regenerated.

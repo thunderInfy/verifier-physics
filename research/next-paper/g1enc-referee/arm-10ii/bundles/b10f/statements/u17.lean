@@ -1,6 +1,6 @@
 /-! # u17
 
-spec: common/specs/u17.json, claim kind `positive_under_cfl`
+spec: common/specs/u17.json, claim kind `local_max_principle_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
@@ -23,20 +23,21 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u17_statement : Prop :=
-  ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))
+  ¬ (∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 3) - (w 2)))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 2) - (w 1)))))))))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
+--   negation of: ¬ (...)
 --   binder: ∀ lam : ℝ,
 --   hypothesis: 0 < lam
 --   hypothesis: (0 : ℝ) ≤ ((1 : ℝ) * lam)
 --   hypothesis: ((1 : ℝ) * lam) ≤ (1 : ℝ)
---   conclusion: PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))
+--   conclusion: PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 3) - (w 2)))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 2) - (w 1))))))))
 
--- 3. The library and the claim kind: the registry names `NonnegComb.step_nonneg` (Scheme.lean) as this kind's meaning theorem.
+-- 3. The library and the claim kind: the registry names no meaning theorem for this kind: the conclusion's predicate is read by its definition in Scheme.lean.
 
 /-! 4. Decoded (aid only)
 
 u17_statement =
-  ∀ lam : ℝ, 0 < lam → 0 ≤ (1 * lam) → (1 * lam) ≤ 1 → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (u0 - (lam * ((1 * u0) - (1 * um1)))))
+  ¬ (∀ lam : ℝ, 0 < lam → 0 ≤ (1 * lam) → (1 * lam) ≤ 1 → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * (up1 - u0))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * (u0 - um1))))))))
 
 -/

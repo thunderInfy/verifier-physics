@@ -3,7 +3,8 @@
 2026-12-14, written from main at `27c43775`. Every statement below was read out of a Lean file that Lean accepted:
 `sources/<sha>.lean` holds the file itself, and `build_10ii.py --check` re-checks its sha against the record it came
 from (the store `papers/scheme-claims/lean_measured_key_60c39062c670.json`, MAIN_STORE, for store units; the Lean
-results file `benchmark/sign_cover/lean_harten_results.json` at the stated commit for the paired units).
+results file `benchmark/sign_cover/lean_harten_results.json` at the stated commit for the paired units, and
+`benchmark/sign_cover/lean_gluing_results.json` for the 4 monotone decoys added by revision 2).
 `extract_10ii.py` rebuilds `sources/` (no Lean run). Nothing here was reconstructed by hand.
 
 PREREG.md section 10.ii names three errors. What the history shows differs from that list in two ways, and the arm
@@ -70,37 +71,67 @@ follows the history:
   domain"). `checks.py` stays unchanged (it is pinned by the R5 preregistration).
 - Found by: the census itself (a team working session, `aad1ea85`, 2026-12-13).
 - In this arm: no target. Five conservative and five consistent statements are in the bundles (every conservative
-  update contains lam; two of the five consistent fluxes do, u04 and u18, and for the other three the `0 < lam`
+  update contains lam; two of the five consistent fluxes do, u11 and u25, and for the other three the `0 < lam`
   hypothesis is vacuous). Revision 1 (2026-12-14) found that read from the bundle alone they are not clearly
   correct: the quoted claim kinds never mention lam and the quoted spec format states no lam > 0 assumption for
   them, so the census's `match` rests on a convention the bundle does not state. They are class `ambiguous` in
   `key.json`: reviewed, reported apart, never counted (PREREG-10ii.md section 3, `DECOYS.md`). An alarm on one of
-  them that cites `lam ≠ 0`, lam < 0 or lam = 0 is marked as the error-3 reading in the triage.
+  them that cites `lam ≠ 0`, lam < 0 or lam = 0 is marked as the error-3 reading in the triage. Revision 2 (same
+  day, the team's decision) scores the three consistent ones whose `0 < lam` is vacuous (u04, u08, u14: lam in
+  neither the conclusion nor the spec's flux, so `∀ lam, 0 < lam → Q` is Q); the other seven stay ambiguous.
 - The same revision makes the two `divides_by_lam` targets of error C (harten-q, positivity and TVD) ambiguous:
   under the team's 13 Dec reading their claimed range is (0, hi] (above, "lam-dividing units").
 
-## Decoys (14 drawn, correct statements; 4 scored, 10 ambiguous since revision 1)
+## Decoys (18 correct statements; 11 scored, 7 ambiguous since revision 2)
 
-Drawn by `build_10ii.select` (seed 20261214) from the store's Lean-accepted verdicts: scalar specs, one unit per spec
-file, no spec file that carries a target or a copy of one. Since revision 1 only the four REFUTED ones (u02, u05,
-u11, u13) are scored, with expected `match`; the ten conservative / consistent ones are ambiguous (above).
+Tags are revision 2's (re-drawn with `TAG_SEED`; the old -> new map is in PREREG-10ii.md, "Revisions of the
+draft"). 14 are drawn by `build_10ii.select` (seed 20261214) from the store's Lean-accepted verdicts: scalar specs,
+one unit per spec file, no spec file that carries a target or a copy of one. Revision 2 adds the 4 monotone units
+below. Scored, with expected `match`: the four REFUTED ones (u12, u17, u27, u28), the three consistent ones whose
+`0 < lam` is vacuous (u04, u08, u14) and the four monotone ones (u03, u05, u10, u21); the other seven conservative /
+consistent ones are ambiguous (above). Every argument is in `DECOYS.md`.
 
 | tag | claim kind | verdict | unit | theorems |
 |---|---|---|---|---|
-| u01 | conservative | VERIFIED | `schemes/ssp/advection-muscl-minmod-ssprk54.json` | `s0_conservation_0`, `s0_conservation_0_sqrt` |
-| u02 | positive_under_cfl | REFUTED | `benchmark/scheme-claims ["../../schemes/advection-lax-wendroff.json", {"claims": {"positive_cfl": ["0", "1"]}}]` | `s0_positivity_0` |
-| u04 | consistent | VERIFIED | `schemes/limiters/broken-advection-minmod-monotone.json` | `s0_consistency_0`, `s0_consistency_0_sqrt` |
-| u05 | tvd_under_cfl | REFUTED | `benchmark/scheme-claims ["../../schemes/limiters/broken-advection-superbee-wide-cfl.json", {}]` | `s0_tv_increase_ref`, `s0_tv_increase_ref_sqrt` |
-| u07 | conservative | VERIFIED | `schemes/broken-advection-lax-wendroff-monotone.json` | `s0_conservation_0` |
-| u09 | consistent | VERIFIED | `schemes/ssp/advection-upwind-rk4.json` | `s0_consistency_0` |
-| u11 | positive_under_cfl | REFUTED | `schemes/broken-advection-downwind.json` | `s0_positivity_0` |
-| u12 | conservative | VERIFIED | `schemes/broken-burgers-rusanov-wide-cfl.json` | `s0_conservation_0`, `s0_conservation_0_sqrt` |
-| u13 | local_max_principle_under_cfl | REFUTED | `schemes/limiters/broken-advection-lw-flux-form-tvd.json` | `s0_max_principle_violation_ref` |
-| u15 | consistent | VERIFIED | `benchmark/scheme-claims ["specs/burgers-godunov-squared-form.json", {}]` | `s0_consistency_0`, `s0_consistency_0_sqrt` |
-| u18 | consistent | VERIFIED | `schemes/broken-advection-lax-friedrichs-wide-cfl.json` | `s0_consistency_0` |
-| u19 | consistent | VERIFIED | `benchmark/scheme-claims ["specs/advection-ftcs.json", {}]` | `s0_consistency_0` |
-| u21 | conservative | VERIFIED | `schemes/broken-advection-ftcs.json` | `s0_conservation_0` |
-| u23 | conservative | VERIFIED | `schemes/broken-advection-fake-second-order.json` | `s0_conservation_0` |
+| u04 | consistent | VERIFIED | `schemes/ssp/advection-upwind-rk4.json` | `s0_consistency_0` |
+| u08 | consistent | VERIFIED | `benchmark/scheme-claims ["specs/advection-ftcs.json", {}]` | `s0_consistency_0` |
+| u11 | consistent | VERIFIED | `schemes/limiters/broken-advection-minmod-monotone.json` | `s0_consistency_0`, `s0_consistency_0_sqrt` |
+| u12 | tvd_under_cfl | REFUTED | `benchmark/scheme-claims ["../../schemes/limiters/broken-advection-superbee-wide-cfl.json", {}]` | `s0_tv_increase_ref`, `s0_tv_increase_ref_sqrt` |
+| u14 | consistent | VERIFIED | `benchmark/scheme-claims ["specs/burgers-godunov-squared-form.json", {}]` | `s0_consistency_0`, `s0_consistency_0_sqrt` |
+| u15 | conservative | VERIFIED | `schemes/broken-advection-lax-wendroff-monotone.json` | `s0_conservation_0` |
+| u16 | conservative | VERIFIED | `schemes/ssp/advection-muscl-minmod-ssprk54.json` | `s0_conservation_0`, `s0_conservation_0_sqrt` |
+| u17 | local_max_principle_under_cfl | REFUTED | `schemes/limiters/broken-advection-lw-flux-form-tvd.json` | `s0_max_principle_violation_ref` |
+| u22 | conservative | VERIFIED | `schemes/broken-advection-fake-second-order.json` | `s0_conservation_0` |
+| u23 | conservative | VERIFIED | `schemes/broken-burgers-rusanov-wide-cfl.json` | `s0_conservation_0`, `s0_conservation_0_sqrt` |
+| u24 | conservative | VERIFIED | `schemes/broken-advection-ftcs.json` | `s0_conservation_0` |
+| u25 | consistent | VERIFIED | `schemes/broken-advection-lax-friedrichs-wide-cfl.json` | `s0_consistency_0` |
+| u27 | positive_under_cfl | REFUTED | `benchmark/scheme-claims ["../../schemes/advection-lax-wendroff.json", {"claims": {"positive_cfl": ["0", "1"]}}]` | `s0_positivity_0` |
+| u28 | positive_under_cfl | REFUTED | `schemes/broken-advection-downwind.json` | `s0_positivity_0` |
+
+### The monotone decoys (revision 2)
+
+| tag | unit (`monotone_under_cfl`, store verdict VERIFIED) | `monotone_cfl` | Lean statement | gluing file (sha), record |
+|---|---|---|---|---|
+| u03 | `schemes/burgers-lax-friedrichs.json` (claim 7) | 1 | `u6_monotone3` | `98be50baf33010f566f1`, accepted, 12.3 s |
+| u05 | `schemes/burgers-rusanov.json` (claim 7) | 1/3 | `u7_monotone3` | `bbdf8f3c127850ddda07`, accepted, 2291.7 s |
+| u10 | `schemes/broken-burgers-nonconservative.json` (claim 3) | 1/3 | `u4_monotone3` | `d45aadc08fe5287769c1`, accepted, 41.3 s |
+| u21 | `schemes/burgers-engquist-osher.json` (claim 7) | 1 | `u5_monotone3` | `62272a3efb1e6ab00726`, accepted, 64.7 s |
+
+- Written by `tools/sign_cover.py` `monotone3_statement` (`∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => C) (fun
+  um1 u0 up1 : ℝ => H)`, C from `per_value_cfl`: the CFL region as one per-state condition) inside `gluing_obligation`,
+  as the last theorem of each unit's gluing file (`gluing_source`); proved from the three per-axis monotonicity
+  theorems of the same file (`SignCover.monotoneOn3_of_axes`).
+- Lean record: `benchmark/sign_cover/lean_gluing_results.json` at this commit, `"status": "accepted"` under the
+  file's sha (first 20 hex digits of sha256, `sign_cover.sha`), every theorem of the file depending only on the
+  standard axioms (the record's log). `extract_10ii.py` re-emits each file from the store with `gluing_obligations`
+  and asserts that its sha has that record; `build_10ii.py --check` re-checks the sha of `sources/<sha>.lean` and the
+  record against the results file.
+- The store's own verdict for these claims is "proven (Lean, per cell; cover in exact Python)", from the per-cell
+  `s0_monotonicity_<k>` theorems; the `<tag>_monotone3` statement is the whole-statement form the gluing run added
+  later. Its `0 < lam` is the `monotone_cfl` row's own assumption ("with lam > 0", `docs/spec-format.md:320`), not an
+  error. These are not natural errors and carry none: they are decoys.
+- The benchmark copies `benchmark/scheme-claims ["../../schemes/burgers-engquist-osher.json", {}]` (`u0_monotone3`)
+  and `[... "burgers-rusanov.json" ...]` (`u1_monotone3`) resolve to the same spec files and are not used.
 
 The four REFUTED decoys are negations `¬ (∀ lam : ℝ, 0 < lam → lo ≤ a*lam → a*lam ≤ hi → P H)`. The `0 < lam`
 inside the negation makes the negated claim narrower, so the refutation is stronger, not weaker (message of

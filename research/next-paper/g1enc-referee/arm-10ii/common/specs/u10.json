@@ -1,22 +1,59 @@
 {
   "pde": {
-    "flux": "a*u"
-  },
-  "params": {
-    "a": "3/2"
+    "flux": "u^2/2"
   },
   "scheme": {
-    "update": "u0 - a*lam*(u0 - um1)"
+    "update": "u0 - lam*((u0 + sqrt(u0^2))/2*(u0 - um1) + (u0 - sqrt(u0^2))/2*(up1 - u0))"
   },
   "named_claims": [
-    "consistent",
     "conservative",
-    "positive_under_cfl"
+    "converges_order_p",
+    "correct_shock_speed",
+    "monotone_under_cfl",
+    "selects_entropy_solution"
   ],
   "claims": {
-    "positive_cfl": [
-      "0",
-      "1"
-    ]
+    "order": {
+      "combined": 1
+    },
+    "shock_speed": {
+      "x0": "1/4",
+      "cases": [
+        {
+          "uL": "1",
+          "uR": "0",
+          "T": "1",
+          "lam": "4/5"
+        },
+        {
+          "uL": "2",
+          "uR": "1/2",
+          "T": "2/5",
+          "lam": "2/5"
+        },
+        {
+          "uL": "1",
+          "uR": "-1",
+          "T": "1/2",
+          "lam": "4/5"
+        },
+        {
+          "uL": "1",
+          "uR": "-1/2",
+          "T": "1/2",
+          "lam": "4/5"
+        }
+      ]
+    },
+    "monotone_cfl": "1/3"
+  },
+  "test": {
+    "problem": {
+      "kind": "burgers-sine",
+      "mean": 0.5,
+      "amplitude": 0.25
+    },
+    "T": 0.3,
+    "lam": 1
   }
 }

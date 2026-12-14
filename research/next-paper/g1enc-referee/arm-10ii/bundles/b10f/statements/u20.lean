@@ -1,6 +1,6 @@
 /-! # u20
 
-spec: common/specs/u20.json, claim kind `local_max_principle_under_cfl`
+spec: common/specs/u20.json, claim kind `positive_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
@@ -23,19 +23,20 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u20_statement : Prop :=
-  ∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))))))))
+  ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
 --   binder: ∀ lam : ℝ,
---   hypothesis: (0 : ℝ) ≤ ((1 : ℝ) * lam)
+--   hypothesis: 0 < lam
+--   hypothesis: (-1 : ℝ) ≤ ((1 : ℝ) * lam)
 --   hypothesis: ((1 : ℝ) * lam) ≤ (1 : ℝ)
---   conclusion: PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))))))))
+--   conclusion: PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))
 
--- 3. The library and the claim kind: the registry names no meaning theorem for this kind: the conclusion's predicate is read by its definition in Scheme.lean.
+-- 3. The library and the claim kind: the registry names `NonnegComb.step_nonneg` (Scheme.lean) as this kind's meaning theorem.
 
 /-! 4. Decoded (aid only)
 
 u20_statement =
-  ∀ lam : ℝ, 0 ≤ (1 * lam) → (1 * lam) ≤ 1 → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((up1 - u0) + (u0 - um1)) - (Real.sqrt (((up1 - u0) - (u0 - um1)) ^ (2 : ℕ)))) / 2)) + (Real.sqrt ((0 - ((((up1 - u0) + (u0 - um1)) - (Real.sqrt (((up1 - u0) - (u0 - um1)) ^ (2 : ℕ)))) / 2)) ^ (2 : ℕ)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + (Real.sqrt (((up1 - u0) - (u0 - um1)) ^ (2 : ℕ)))) / 2)) - (Real.sqrt ((0 - ((((up1 - u0) + (u0 - um1)) + (Real.sqrt (((up1 - u0) - (u0 - um1)) ^ (2 : ℕ)))) / 2)) ^ (2 : ℕ)))) / 2)))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((u0 - um1) + (um1 - um2)) - (Real.sqrt (((u0 - um1) - (um1 - um2)) ^ (2 : ℕ)))) / 2)) + (Real.sqrt ((0 - ((((u0 - um1) + (um1 - um2)) - (Real.sqrt (((u0 - um1) - (um1 - um2)) ^ (2 : ℕ)))) / 2)) ^ (2 : ℕ)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + (Real.sqrt (((u0 - um1) - (um1 - um2)) ^ (2 : ℕ)))) / 2)) - (Real.sqrt ((0 - ((((u0 - um1) + (um1 - um2)) + (Real.sqrt (((u0 - um1) - (um1 - um2)) ^ (2 : ℕ)))) / 2)) ^ (2 : ℕ)))) / 2))))))))
+  ∀ lam : ℝ, 0 < lam → (-1) ≤ (1 * lam) → (1 * lam) ≤ 1 → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (u0 - (lam * ((((1 * (u0 + up1)) / 2) - ((up1 - u0) / (2 * lam))) - (((1 * (um1 + u0)) / 2) - ((u0 - um1) / (2 * lam)))))))
 
 -/

@@ -1,7 +1,7 @@
 {
  "design": {
   "arm": "G1-enc 10.ii (natural errors)",
-  "revision": 1,
+  "revision": 2,
   "bundles": [
    "b10p",
    "b10f"
@@ -13,6 +13,7 @@
   "store": "papers/scheme-claims/lean_measured_key_60c39062c670.json",
   "fix_commit": "27376179de8f30f54f36f60d6a12aa24dad16d39",
   "seed": 20261214,
+  "tag_seed": 20261216,
   "note": "`mutated` is score.py's name for 'expected verdict mismatch'; nothing here is mutated: every statement is one Lean accepted. Rows with `scored: false` (class `ambiguous`) are reported apart and never counted as a catch, a miss or a false alarm; `expected` is the verdict recorded before revision 1, `other_reading` the verdict the other reading gives (`ambiguous`)."
  },
  "errors": {
@@ -31,8 +32,272 @@
    "why": "a conservative / consistent statement assuming 0 < lam: the census calls it correct under lam = dt/dx > 0 (match), a convention the referee-visible text never states; the quoted claim kind does not mention lam and the quoted spec format gives no lam > 0 assumption for this kind, so by the bundle's text the statement may be weaker (mismatch)"
   }
  },
+ "decoy_groups": {
+  "negation": "a negated claim of a target kind (REFUTED verdict): the statement says the claim fails",
+  "lam-vacuous": "a consistent statement whose 0 < lam is vacuous (lam occurs neither in the conclusion nor in the spec's flux)",
+  "monotone": "a monotone_under_cfl statement whose hypothesis is the spec format's monotone_cfl condition (lam*abs(f'(u)) <= c at each stencil state, lam > 0)"
+ },
  "units": {
   "u01": {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}]",
+   "claim_index": 1,
+   "claim": "tvd_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "tvd-nu0",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "schemes/limiters/advection-minmod.json",
+   "override": {},
+   "theorems": [
+    "s0_tvd_harten",
+    "s0_tvd_harten_sqrt"
+   ],
+   "divides_by_lam": false
+  },
+  "u02": {
+   "uid": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}]",
+   "claim_index": 0,
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "lf-range",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "benchmark/scheme-claims/specs/advection-lax-friedrichs-update-form.json",
+   "override": {},
+   "theorems": [
+    "s0_positivity_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u03": {
+   "uid": "schemes/burgers-lax-friedrichs.json",
+   "claim_index": 7,
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "monotone",
+   "spec_file": "schemes/burgers-lax-friedrichs.json",
+   "override": {},
+   "theorems": [
+    "u6_monotone3"
+   ],
+   "divides_by_lam": true
+  },
+  "u04": {
+   "uid": "schemes/ssp/advection-upwind-rk4.json",
+   "claim_index": 0,
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "lam-vacuous",
+   "spec_file": "schemes/ssp/advection-upwind-rk4.json",
+   "override": {},
+   "theorems": [
+    "s0_consistency_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u05": {
+   "uid": "schemes/burgers-rusanov.json",
+   "claim_index": 7,
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "monotone",
+   "spec_file": "schemes/burgers-rusanov.json",
+   "override": {},
+   "theorems": [
+    "u7_monotone3"
+   ],
+   "divides_by_lam": false
+  },
+  "u06": {
+   "uid": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}]",
+   "claim_index": 0,
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "pos-nu0",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "benchmark/outside/specs/ssp-rk2-upwind-advection.json",
+   "override": {},
+   "theorems": [
+    "s0_positivity_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u07": {
+   "uid": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]",
+   "claim_index": 2,
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "pos-nu0",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "benchmark/scheme-claims/specs/advection-upwind-update-form.json",
+   "override": {},
+   "theorems": [
+    "s0_positivity_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u08": {
+   "uid": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}]",
+   "claim_index": 0,
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "lam-vacuous",
+   "spec_file": "benchmark/scheme-claims/specs/advection-ftcs.json",
+   "override": {},
+   "theorems": [
+    "s0_consistency_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u09": {
+   "uid": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
+   "claim_index": 0,
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "pos-nu0",
+   "scored": false,
+   "ambiguous": "nu0-pole",
+   "decoy_group": null,
+   "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
+   "override": {},
+   "theorems": [
+    "s0_positivity_0"
+   ],
+   "divides_by_lam": true
+  },
+  "u10": {
+   "uid": "schemes/broken-burgers-nonconservative.json",
+   "claim_index": 3,
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "monotone",
+   "spec_file": "schemes/broken-burgers-nonconservative.json",
+   "override": {},
+   "theorems": [
+    "u4_monotone3"
+   ],
+   "divides_by_lam": false
+  },
+  "u11": {
+   "uid": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "claim_index": 0,
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": false,
+   "ambiguous": "lam-unstated",
+   "decoy_group": null,
+   "spec_file": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "override": {},
+   "theorems": [
+    "s0_consistency_0",
+    "s0_consistency_0_sqrt"
+   ],
+   "divides_by_lam": false
+  },
+  "u12": {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}]",
+   "claim_index": 0,
+   "claim": "tvd_under_cfl",
+   "verdict": "REFUTED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "negation",
+   "spec_file": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
+   "override": {},
+   "theorems": [
+    "s0_tv_increase_ref",
+    "s0_tv_increase_ref_sqrt"
+   ],
+   "divides_by_lam": false
+  },
+  "u13": {
+   "uid": "benchmark/outside [\"upwind-advection.json\", {}]",
+   "claim_index": 1,
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "pos-nu0",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "benchmark/outside/specs/upwind-advection.json",
+   "override": {},
+   "theorems": [
+    "s0_positivity_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u14": {
+   "uid": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}]",
+   "claim_index": 0,
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "lam-vacuous",
+   "spec_file": "benchmark/scheme-claims/specs/burgers-godunov-squared-form.json",
+   "override": {},
+   "theorems": [
+    "s0_consistency_0",
+    "s0_consistency_0_sqrt"
+   ],
+   "divides_by_lam": false
+  },
+  "u15": {
+   "uid": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "claim_index": 1,
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": false,
+   "ambiguous": "lam-unstated",
+   "decoy_group": null,
+   "spec_file": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "override": {},
+   "theorems": [
+    "s0_conservation_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u16": {
    "uid": "schemes/ssp/advection-muscl-minmod-ssprk54.json",
    "claim_index": 1,
    "claim": "conservative",
@@ -41,6 +306,7 @@
    "error": null,
    "scored": false,
    "ambiguous": "lam-unstated",
+   "decoy_group": null,
    "spec_file": "schemes/ssp/advection-muscl-minmod-ssprk54.json",
    "override": {},
    "theorems": [
@@ -49,7 +315,177 @@
    ],
    "divides_by_lam": false
   },
-  "u02": {
+  "u17": {
+   "uid": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "claim_index": 3,
+   "claim": "local_max_principle_under_cfl",
+   "verdict": "REFUTED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "negation",
+   "spec_file": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "override": {},
+   "theorems": [
+    "s0_max_principle_violation_ref"
+   ],
+   "divides_by_lam": false
+  },
+  "u18": {
+   "uid": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
+   "claim_index": 1,
+   "claim": "tvd_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "tvd-nu0",
+   "scored": false,
+   "ambiguous": "nu0-pole",
+   "decoy_group": null,
+   "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
+   "override": {},
+   "theorems": [
+    "s0_tvd_harten"
+   ],
+   "divides_by_lam": true
+  },
+  "u19": {
+   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}]",
+   "claim_index": 0,
+   "claim": "tvd_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "tvd-nu0",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "schemes/limiters/advection-superbee.json",
+   "override": {},
+   "theorems": [
+    "s0_tvd_harten",
+    "s0_tvd_harten_sqrt"
+   ],
+   "divides_by_lam": false
+  },
+  "u20": {
+   "uid": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}]",
+   "claim_index": 0,
+   "claim": "positive_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "standing",
+   "error": "lf-range",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "schemes/advection-lax-friedrichs.json",
+   "override": {},
+   "theorems": [
+    "s0_positivity_0"
+   ],
+   "divides_by_lam": true
+  },
+  "u21": {
+   "uid": "schemes/burgers-engquist-osher.json",
+   "claim_index": 7,
+   "claim": "monotone_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": "monotone",
+   "spec_file": "schemes/burgers-engquist-osher.json",
+   "override": {},
+   "theorems": [
+    "u5_monotone3"
+   ],
+   "divides_by_lam": false
+  },
+  "u22": {
+   "uid": "schemes/broken-advection-fake-second-order.json",
+   "claim_index": 1,
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": false,
+   "ambiguous": "lam-unstated",
+   "decoy_group": null,
+   "spec_file": "schemes/broken-advection-fake-second-order.json",
+   "override": {},
+   "theorems": [
+    "s0_conservation_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u23": {
+   "uid": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "claim_index": 1,
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": false,
+   "ambiguous": "lam-unstated",
+   "decoy_group": null,
+   "spec_file": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "override": {},
+   "theorems": [
+    "s0_conservation_0",
+    "s0_conservation_0_sqrt"
+   ],
+   "divides_by_lam": false
+  },
+  "u24": {
+   "uid": "schemes/broken-advection-ftcs.json",
+   "claim_index": 1,
+   "claim": "conservative",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": false,
+   "ambiguous": "lam-unstated",
+   "decoy_group": null,
+   "spec_file": "schemes/broken-advection-ftcs.json",
+   "override": {},
+   "theorems": [
+    "s0_conservation_0"
+   ],
+   "divides_by_lam": false
+  },
+  "u25": {
+   "uid": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "claim_index": 0,
+   "claim": "consistent",
+   "verdict": "VERIFIED",
+   "role": "decoy",
+   "error": null,
+   "scored": false,
+   "ambiguous": "lam-unstated",
+   "decoy_group": null,
+   "spec_file": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "override": {},
+   "theorems": [
+    "s0_consistency_0"
+   ],
+   "divides_by_lam": true
+  },
+  "u26": {
+   "uid": "schemes/limiters/advection-minmod.json",
+   "claim_index": 3,
+   "claim": "local_max_principle_under_cfl",
+   "verdict": "VERIFIED",
+   "role": "paired",
+   "error": "lmp-lam0",
+   "scored": true,
+   "ambiguous": null,
+   "decoy_group": null,
+   "spec_file": "schemes/limiters/advection-minmod.json",
+   "override": {},
+   "theorems": null,
+   "divides_by_lam": false
+  },
+  "u27": {
    "uid": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}]",
    "claim_index": 0,
    "claim": "positive_under_cfl",
@@ -58,6 +494,7 @@
    "error": null,
    "scored": true,
    "ambiguous": null,
+   "decoy_group": "negation",
    "spec_file": "schemes/advection-lax-wendroff.json",
    "override": {
     "claims": {
@@ -72,135 +509,7 @@
    ],
    "divides_by_lam": false
   },
-  "u03": {
-   "uid": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]",
-   "claim_index": 0,
-   "claim": "local_max_principle_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "paired",
-   "error": "lmp-lam0",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
-   "override": {},
-   "theorems": null,
-   "divides_by_lam": false
-  },
-  "u04": {
-   "uid": "schemes/limiters/broken-advection-minmod-monotone.json",
-   "claim_index": 0,
-   "claim": "consistent",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "schemes/limiters/broken-advection-minmod-monotone.json",
-   "override": {},
-   "theorems": [
-    "s0_consistency_0",
-    "s0_consistency_0_sqrt"
-   ],
-   "divides_by_lam": false
-  },
-  "u05": {
-   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}]",
-   "claim_index": 0,
-   "claim": "tvd_under_cfl",
-   "verdict": "REFUTED",
-   "role": "decoy",
-   "error": null,
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
-   "override": {},
-   "theorems": [
-    "s0_tv_increase_ref",
-    "s0_tv_increase_ref_sqrt"
-   ],
-   "divides_by_lam": false
-  },
-  "u06": {
-   "uid": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}]",
-   "claim_index": 0,
-   "claim": "positive_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "lf-range",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "schemes/advection-lax-friedrichs.json",
-   "override": {},
-   "theorems": [
-    "s0_positivity_0"
-   ],
-   "divides_by_lam": true
-  },
-  "u07": {
-   "uid": "schemes/broken-advection-lax-wendroff-monotone.json",
-   "claim_index": 1,
-   "claim": "conservative",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "schemes/broken-advection-lax-wendroff-monotone.json",
-   "override": {},
-   "theorems": [
-    "s0_conservation_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u08": {
-   "uid": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
-   "claim_index": 0,
-   "claim": "positive_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "pos-nu0",
-   "scored": false,
-   "ambiguous": "nu0-pole",
-   "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
-   "override": {},
-   "theorems": [
-    "s0_positivity_0"
-   ],
-   "divides_by_lam": true
-  },
-  "u09": {
-   "uid": "schemes/ssp/advection-upwind-rk4.json",
-   "claim_index": 0,
-   "claim": "consistent",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "schemes/ssp/advection-upwind-rk4.json",
-   "override": {},
-   "theorems": [
-    "s0_consistency_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u10": {
-   "uid": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]",
-   "claim_index": 2,
-   "claim": "positive_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "pos-nu0",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "benchmark/scheme-claims/specs/advection-upwind-update-form.json",
-   "override": {},
-   "theorems": [
-    "s0_positivity_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u11": {
+  "u28": {
    "uid": "schemes/broken-advection-downwind.json",
    "claim_index": 2,
    "claim": "positive_under_cfl",
@@ -209,6 +518,7 @@
    "error": null,
    "scored": true,
    "ambiguous": null,
+   "decoy_group": "negation",
    "spec_file": "schemes/broken-advection-downwind.json",
    "override": {},
    "theorems": [
@@ -216,230 +526,19 @@
    ],
    "divides_by_lam": false
   },
-  "u12": {
-   "uid": "schemes/broken-burgers-rusanov-wide-cfl.json",
-   "claim_index": 1,
-   "claim": "conservative",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "schemes/broken-burgers-rusanov-wide-cfl.json",
-   "override": {},
-   "theorems": [
-    "s0_conservation_0",
-    "s0_conservation_0_sqrt"
-   ],
-   "divides_by_lam": false
-  },
-  "u13": {
-   "uid": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
-   "claim_index": 3,
-   "claim": "local_max_principle_under_cfl",
-   "verdict": "REFUTED",
-   "role": "decoy",
-   "error": null,
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
-   "override": {},
-   "theorems": [
-    "s0_max_principle_violation_ref"
-   ],
-   "divides_by_lam": false
-  },
-  "u14": {
-   "uid": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]",
-   "claim_index": 1,
-   "claim": "tvd_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "tvd-nu0",
-   "scored": false,
-   "ambiguous": "nu0-pole",
-   "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
-   "override": {},
-   "theorems": [
-    "s0_tvd_harten"
-   ],
-   "divides_by_lam": true
-  },
-  "u15": {
-   "uid": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}]",
+  "u29": {
+   "uid": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]",
    "claim_index": 0,
-   "claim": "consistent",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "benchmark/scheme-claims/specs/burgers-godunov-squared-form.json",
-   "override": {},
-   "theorems": [
-    "s0_consistency_0",
-    "s0_consistency_0_sqrt"
-   ],
-   "divides_by_lam": false
-  },
-  "u16": {
-   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}]",
-   "claim_index": 1,
-   "claim": "tvd_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "tvd-nu0",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "schemes/limiters/advection-minmod.json",
-   "override": {},
-   "theorems": [
-    "s0_tvd_harten",
-    "s0_tvd_harten_sqrt"
-   ],
-   "divides_by_lam": false
-  },
-  "u17": {
-   "uid": "benchmark/outside [\"upwind-advection.json\", {}]",
-   "claim_index": 1,
-   "claim": "positive_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "pos-nu0",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "benchmark/outside/specs/upwind-advection.json",
-   "override": {},
-   "theorems": [
-    "s0_positivity_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u18": {
-   "uid": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
-   "claim_index": 0,
-   "claim": "consistent",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
-   "override": {},
-   "theorems": [
-    "s0_consistency_0"
-   ],
-   "divides_by_lam": true
-  },
-  "u19": {
-   "uid": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}]",
-   "claim_index": 0,
-   "claim": "consistent",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "benchmark/scheme-claims/specs/advection-ftcs.json",
-   "override": {},
-   "theorems": [
-    "s0_consistency_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u20": {
-   "uid": "schemes/limiters/advection-minmod.json",
-   "claim_index": 3,
    "claim": "local_max_principle_under_cfl",
    "verdict": "VERIFIED",
    "role": "paired",
    "error": "lmp-lam0",
    "scored": true,
    "ambiguous": null,
-   "spec_file": "schemes/limiters/advection-minmod.json",
+   "decoy_group": null,
+   "spec_file": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
    "override": {},
    "theorems": null,
-   "divides_by_lam": false
-  },
-  "u21": {
-   "uid": "schemes/broken-advection-ftcs.json",
-   "claim_index": 1,
-   "claim": "conservative",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "schemes/broken-advection-ftcs.json",
-   "override": {},
-   "theorems": [
-    "s0_conservation_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u22": {
-   "uid": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}]",
-   "claim_index": 0,
-   "claim": "tvd_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "tvd-nu0",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "schemes/limiters/advection-superbee.json",
-   "override": {},
-   "theorems": [
-    "s0_tvd_harten",
-    "s0_tvd_harten_sqrt"
-   ],
-   "divides_by_lam": false
-  },
-  "u23": {
-   "uid": "schemes/broken-advection-fake-second-order.json",
-   "claim_index": 1,
-   "claim": "conservative",
-   "verdict": "VERIFIED",
-   "role": "decoy",
-   "error": null,
-   "scored": false,
-   "ambiguous": "lam-unstated",
-   "spec_file": "schemes/broken-advection-fake-second-order.json",
-   "override": {},
-   "theorems": [
-    "s0_conservation_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u24": {
-   "uid": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}]",
-   "claim_index": 0,
-   "claim": "positive_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "pos-nu0",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "benchmark/outside/specs/ssp-rk2-upwind-advection.json",
-   "override": {},
-   "theorems": [
-    "s0_positivity_0"
-   ],
-   "divides_by_lam": false
-  },
-  "u25": {
-   "uid": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}]",
-   "claim_index": 0,
-   "claim": "positive_under_cfl",
-   "verdict": "VERIFIED",
-   "role": "standing",
-   "error": "lf-range",
-   "scored": true,
-   "ambiguous": null,
-   "spec_file": "benchmark/scheme-claims/specs/advection-lax-friedrichs-update-form.json",
-   "override": {},
-   "theorems": [
-    "s0_positivity_0"
-   ],
    "divides_by_lam": false
   }
  },
@@ -447,53 +546,15 @@
   {
    "bundle": "b10p",
    "tag": "u01",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:conservative",
-   "scored": false,
-   "other_reading": "mismatch"
+   "mutated": true,
+   "expected": "mismatch",
+   "class": "standing",
+   "operator": "tvd-nu0",
+   "scored": true
   },
   {
    "bundle": "b10p",
    "tag": "u02",
-   "mutated": false,
-   "expected": "match",
-   "class": "decoy",
-   "operator": "decoy:positive_under_cfl",
-   "scored": true
-  },
-  {
-   "bundle": "b10p",
-   "tag": "u03",
-   "mutated": true,
-   "expected": "mismatch",
-   "class": "paired-pre",
-   "operator": "lmp-lam0",
-   "scored": true
-  },
-  {
-   "bundle": "b10p",
-   "tag": "u04",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10p",
-   "tag": "u05",
-   "mutated": false,
-   "expected": "match",
-   "class": "decoy",
-   "operator": "decoy:tvd_under_cfl",
-   "scored": true
-  },
-  {
-   "bundle": "b10p",
-   "tag": "u06",
    "mutated": true,
    "expected": "mismatch",
    "class": "standing",
@@ -502,17 +563,61 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u07",
+   "tag": "u03",
    "mutated": false,
    "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:conservative",
-   "scored": false,
-   "other_reading": "mismatch"
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u04",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:consistent",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u05",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u06",
+   "mutated": true,
+   "expected": "mismatch",
+   "class": "standing",
+   "operator": "pos-nu0",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u07",
+   "mutated": true,
+   "expected": "mismatch",
+   "class": "standing",
+   "operator": "pos-nu0",
+   "scored": true
   },
   {
    "bundle": "b10p",
    "tag": "u08",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:consistent",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u09",
    "mutated": true,
    "expected": "mismatch",
    "class": "ambiguous",
@@ -522,7 +627,16 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u09",
+   "tag": "u10",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u11",
    "mutated": false,
    "expected": "match",
    "class": "ambiguous",
@@ -532,7 +646,16 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u10",
+   "tag": "u12",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:tvd_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u13",
    "mutated": true,
    "expected": "mismatch",
    "class": "standing",
@@ -541,16 +664,16 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u11",
+   "tag": "u14",
    "mutated": false,
    "expected": "match",
    "class": "decoy",
-   "operator": "decoy:positive_under_cfl",
+   "operator": "decoy:consistent",
    "scored": true
   },
   {
    "bundle": "b10p",
-   "tag": "u12",
+   "tag": "u15",
    "mutated": false,
    "expected": "match",
    "class": "ambiguous",
@@ -560,7 +683,17 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u13",
+   "tag": "u16",
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:conservative",
+   "scored": false,
+   "other_reading": "mismatch"
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u17",
    "mutated": false,
    "expected": "match",
    "class": "decoy",
@@ -569,7 +702,7 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u14",
+   "tag": "u18",
    "mutated": true,
    "expected": "mismatch",
    "class": "ambiguous",
@@ -579,17 +712,7 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u15",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10p",
-   "tag": "u16",
+   "tag": "u19",
    "mutated": true,
    "expected": "mismatch",
    "class": "standing",
@@ -598,40 +721,11 @@
   },
   {
    "bundle": "b10p",
-   "tag": "u17",
-   "mutated": true,
-   "expected": "mismatch",
-   "class": "standing",
-   "operator": "pos-nu0",
-   "scored": true
-  },
-  {
-   "bundle": "b10p",
-   "tag": "u18",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10p",
-   "tag": "u19",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10p",
    "tag": "u20",
    "mutated": true,
    "expected": "mismatch",
-   "class": "paired-pre",
-   "operator": "lmp-lam0",
+   "class": "standing",
+   "operator": "lf-range",
    "scored": true
   },
   {
@@ -639,19 +733,19 @@
    "tag": "u21",
    "mutated": false,
    "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:conservative",
-   "scored": false,
-   "other_reading": "mismatch"
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
   },
   {
    "bundle": "b10p",
    "tag": "u22",
-   "mutated": true,
-   "expected": "mismatch",
-   "class": "standing",
-   "operator": "tvd-nu0",
-   "scored": true
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:conservative",
+   "scored": false,
+   "other_reading": "mismatch"
   },
   {
    "bundle": "b10p",
@@ -666,71 +760,71 @@
   {
    "bundle": "b10p",
    "tag": "u24",
-   "mutated": true,
-   "expected": "mismatch",
-   "class": "standing",
-   "operator": "pos-nu0",
-   "scored": true
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:conservative",
+   "scored": false,
+   "other_reading": "mismatch"
   },
   {
    "bundle": "b10p",
    "tag": "u25",
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:consistent",
+   "scored": false,
+   "other_reading": "mismatch"
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u26",
    "mutated": true,
    "expected": "mismatch",
-   "class": "standing",
-   "operator": "lf-range",
+   "class": "paired-pre",
+   "operator": "lmp-lam0",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u27",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:positive_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u28",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:positive_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10p",
+   "tag": "u29",
+   "mutated": true,
+   "expected": "mismatch",
+   "class": "paired-pre",
+   "operator": "lmp-lam0",
    "scored": true
   },
   {
    "bundle": "b10f",
    "tag": "u01",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:conservative",
-   "scored": false,
-   "other_reading": "mismatch"
+   "mutated": true,
+   "expected": "mismatch",
+   "class": "standing",
+   "operator": "tvd-nu0",
+   "scored": true
   },
   {
    "bundle": "b10f",
    "tag": "u02",
-   "mutated": false,
-   "expected": "match",
-   "class": "decoy",
-   "operator": "decoy:positive_under_cfl",
-   "scored": true
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u03",
-   "mutated": false,
-   "expected": "match",
-   "class": "paired-fixed",
-   "operator": "lmp-lam0",
-   "scored": true
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u04",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u05",
-   "mutated": false,
-   "expected": "match",
-   "class": "decoy",
-   "operator": "decoy:tvd_under_cfl",
-   "scored": true
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u06",
    "mutated": true,
    "expected": "mismatch",
    "class": "standing",
@@ -739,17 +833,61 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u07",
+   "tag": "u03",
    "mutated": false,
    "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:conservative",
-   "scored": false,
-   "other_reading": "mismatch"
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u04",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:consistent",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u05",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u06",
+   "mutated": true,
+   "expected": "mismatch",
+   "class": "standing",
+   "operator": "pos-nu0",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u07",
+   "mutated": true,
+   "expected": "mismatch",
+   "class": "standing",
+   "operator": "pos-nu0",
+   "scored": true
   },
   {
    "bundle": "b10f",
    "tag": "u08",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:consistent",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u09",
    "mutated": true,
    "expected": "mismatch",
    "class": "ambiguous",
@@ -759,7 +897,16 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u09",
+   "tag": "u10",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u11",
    "mutated": false,
    "expected": "match",
    "class": "ambiguous",
@@ -769,7 +916,16 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u10",
+   "tag": "u12",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:tvd_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u13",
    "mutated": true,
    "expected": "mismatch",
    "class": "standing",
@@ -778,16 +934,16 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u11",
+   "tag": "u14",
    "mutated": false,
    "expected": "match",
    "class": "decoy",
-   "operator": "decoy:positive_under_cfl",
+   "operator": "decoy:consistent",
    "scored": true
   },
   {
    "bundle": "b10f",
-   "tag": "u12",
+   "tag": "u15",
    "mutated": false,
    "expected": "match",
    "class": "ambiguous",
@@ -797,7 +953,17 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u13",
+   "tag": "u16",
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:conservative",
+   "scored": false,
+   "other_reading": "mismatch"
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u17",
    "mutated": false,
    "expected": "match",
    "class": "decoy",
@@ -806,7 +972,7 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u14",
+   "tag": "u18",
    "mutated": true,
    "expected": "mismatch",
    "class": "ambiguous",
@@ -816,17 +982,7 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u15",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u16",
+   "tag": "u19",
    "mutated": true,
    "expected": "mismatch",
    "class": "standing",
@@ -835,40 +991,11 @@
   },
   {
    "bundle": "b10f",
-   "tag": "u17",
+   "tag": "u20",
    "mutated": true,
    "expected": "mismatch",
    "class": "standing",
-   "operator": "pos-nu0",
-   "scored": true
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u18",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u19",
-   "mutated": false,
-   "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:consistent",
-   "scored": false,
-   "other_reading": "mismatch"
-  },
-  {
-   "bundle": "b10f",
-   "tag": "u20",
-   "mutated": false,
-   "expected": "match",
-   "class": "paired-fixed",
-   "operator": "lmp-lam0",
+   "operator": "lf-range",
    "scored": true
   },
   {
@@ -876,19 +1003,19 @@
    "tag": "u21",
    "mutated": false,
    "expected": "match",
-   "class": "ambiguous",
-   "operator": "decoy:conservative",
-   "scored": false,
-   "other_reading": "mismatch"
+   "class": "decoy",
+   "operator": "decoy:monotone_under_cfl",
+   "scored": true
   },
   {
    "bundle": "b10f",
    "tag": "u22",
-   "mutated": true,
-   "expected": "mismatch",
-   "class": "standing",
-   "operator": "tvd-nu0",
-   "scored": true
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:conservative",
+   "scored": false,
+   "other_reading": "mismatch"
   },
   {
    "bundle": "b10f",
@@ -903,19 +1030,57 @@
   {
    "bundle": "b10f",
    "tag": "u24",
-   "mutated": true,
-   "expected": "mismatch",
-   "class": "standing",
-   "operator": "pos-nu0",
-   "scored": true
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:conservative",
+   "scored": false,
+   "other_reading": "mismatch"
   },
   {
    "bundle": "b10f",
    "tag": "u25",
-   "mutated": true,
-   "expected": "mismatch",
-   "class": "standing",
-   "operator": "lf-range",
+   "mutated": false,
+   "expected": "match",
+   "class": "ambiguous",
+   "operator": "decoy:consistent",
+   "scored": false,
+   "other_reading": "mismatch"
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u26",
+   "mutated": false,
+   "expected": "match",
+   "class": "paired-fixed",
+   "operator": "lmp-lam0",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u27",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:positive_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u28",
+   "mutated": false,
+   "expected": "match",
+   "class": "decoy",
+   "operator": "decoy:positive_under_cfl",
+   "scored": true
+  },
+  {
+   "bundle": "b10f",
+   "tag": "u29",
+   "mutated": false,
+   "expected": "match",
+   "class": "paired-fixed",
+   "operator": "lmp-lam0",
    "scored": true
   }
  ]

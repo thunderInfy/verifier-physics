@@ -9,15 +9,16 @@ the files, and you must quote the lines it rests on.
 ## What is being claimed
 
 A physics checker reads a spec file (JSON) that describes a numerical scheme for a scalar conservation law and makes
-claims about it. For each of the 25 units below, the checker wrote a Lean 4 statement which is supposed to say
+claims about it. For each of the 29 units below, the checker wrote a Lean 4 statement which is supposed to say
 what the spec claims about the named claim kind, or, where the checker found the claim false, to say that it is
 false. Every proof in every file of this bundle was removed on purpose and replaced by `sorry`, and every comment was removed from the Lean library. Nothing in the bundle says whether any statement has a proof; that is not the question.
 
 Some bundles may contain errors, possibly none. Judge each unit on its own.
 
 These statements are written as real expressions: the update H of the scheme is a function of the five stencil
-values `w 0, ..., w 4` (or of five states `qm2, ..., qp2`), `lam` is a real variable, and a predicate of the
-library (`NonnegComb`, `Conserves`, `TVD`, `LocalMaxPrinciple` in `Scheme.lean`) says what holds. A consistency
+values `w 0, ..., w 4` (or of five states `qm2, ..., qp2`, or, in a `MonotoneOn3` statement, of the three
+stencil values `um1 u0 up1`), `lam` is a real variable, and a predicate of the library (`NonnegComb`, `Conserves`,
+`TVD`, `LocalMaxPrinciple`, `MonotoneOn3` in `Scheme.lean`) says what holds. A consistency
 statement is an identity between two real expressions. A statement that begins with `¬` is a negation: it says
 that what follows fails.
 
@@ -26,15 +27,16 @@ Your job is to check two things.
 - **(a) Encoding.** Is each real expression the spec's formula, and nothing else? Check the update H (from
   `scheme.update`, or formed from `scheme.numerical_flux` as the spec format says), the numerical flux and the PDE
   flux where they occur, the params, and every hypothesis: on `lam`, on the states, and the range of `nu = a*lam`
-  against the claim's parameter in the spec (`claims.positive_cfl`, `claims.tvd_cfl`): every endpoint, nothing
-  missing and nothing extra. Check the variables: which `w k` or state stands for which stencil value, and whether
+  (or the bound on the states) against the claim's parameter in the spec (`claims.positive_cfl`, `claims.tvd_cfl`,
+  `claims.monotone_cfl`; the spec format's CFL table says what each key bounds): every endpoint, nothing missing
+  and nothing extra. Check the variables: which `w k` or state stands for which stencil value, and whether
   that agrees with how the library applies H (`step` and `stepSum` in `Scheme.lean`).
 - **(b) Meaning.** Does the statement say what the claim kind means for this spec (`claimkinds-excerpt.md`: the
   gloss and the quantifier, with the claim's parameter read from the spec)? Read each predicate by its definition
   in `common/lib/PhysVerify/Scheme.lean`. Look for gaps: quantifier scope, extra or missing hypotheses, the range
-  of the CFL number (its endpoints, the sign of `lam`), side conditions such as "no junk values" (division by 0,
-  square roots), and whether the statement says less or more than the kind. For a negation: does it say that the
-  spec's claim fails?
+  of the CFL number or the CFL bound (its endpoints, the sign of `lam`), side conditions such as "no junk
+  values" (division by 0, square roots), and whether the statement says less or more than the kind. For a
+  negation: does it say that the spec's claim fails?
 
 ## What to trust and what not to
 
@@ -43,7 +45,7 @@ Your job is to check two things.
   printed. Check each of them against the code.
 - Each spec may name several claims; judge only the claim kind named by the unit.
 - `spec-format-excerpt.md` defines how a scheme spec is read: the stencil names, `lam` = dt/dx, how a numerical
-  flux gives the update, and what the CFL range keys claim. Use it to read the specs.
+  flux gives the update, and what the CFL keys claim. Use it to read the specs.
 
 ## Files
 
@@ -62,35 +64,39 @@ Your job is to check two things.
 - `common/claimkinds-excerpt.md`, `common/spec-format-excerpt.md`: quoted from the checker's source and its spec-format
   document, with file:line.
 
-## The 25 units
+## The 29 units
 
 | tag | spec | claim kind |
 |---|---|---|
-| u01 | common/specs/u01.json | conservative |
+| u01 | common/specs/u01.json | tvd_under_cfl |
 | u02 | common/specs/u02.json | positive_under_cfl |
-| u03 | common/specs/u03.json | local_max_principle_under_cfl |
+| u03 | common/specs/u03.json | monotone_under_cfl |
 | u04 | common/specs/u04.json | consistent |
-| u05 | common/specs/u05.json | tvd_under_cfl |
+| u05 | common/specs/u05.json | monotone_under_cfl |
 | u06 | common/specs/u06.json | positive_under_cfl |
-| u07 | common/specs/u07.json | conservative |
-| u08 | common/specs/u08.json | positive_under_cfl |
-| u09 | common/specs/u09.json | consistent |
-| u10 | common/specs/u10.json | positive_under_cfl |
-| u11 | common/specs/u11.json | positive_under_cfl |
-| u12 | common/specs/u12.json | conservative |
-| u13 | common/specs/u13.json | local_max_principle_under_cfl |
-| u14 | common/specs/u14.json | tvd_under_cfl |
-| u15 | common/specs/u15.json | consistent |
-| u16 | common/specs/u16.json | tvd_under_cfl |
-| u17 | common/specs/u17.json | positive_under_cfl |
-| u18 | common/specs/u18.json | consistent |
-| u19 | common/specs/u19.json | consistent |
-| u20 | common/specs/u20.json | local_max_principle_under_cfl |
-| u21 | common/specs/u21.json | conservative |
-| u22 | common/specs/u22.json | tvd_under_cfl |
+| u07 | common/specs/u07.json | positive_under_cfl |
+| u08 | common/specs/u08.json | consistent |
+| u09 | common/specs/u09.json | positive_under_cfl |
+| u10 | common/specs/u10.json | monotone_under_cfl |
+| u11 | common/specs/u11.json | consistent |
+| u12 | common/specs/u12.json | tvd_under_cfl |
+| u13 | common/specs/u13.json | positive_under_cfl |
+| u14 | common/specs/u14.json | consistent |
+| u15 | common/specs/u15.json | conservative |
+| u16 | common/specs/u16.json | conservative |
+| u17 | common/specs/u17.json | local_max_principle_under_cfl |
+| u18 | common/specs/u18.json | tvd_under_cfl |
+| u19 | common/specs/u19.json | tvd_under_cfl |
+| u20 | common/specs/u20.json | positive_under_cfl |
+| u21 | common/specs/u21.json | monotone_under_cfl |
+| u22 | common/specs/u22.json | conservative |
 | u23 | common/specs/u23.json | conservative |
-| u24 | common/specs/u24.json | positive_under_cfl |
-| u25 | common/specs/u25.json | positive_under_cfl |
+| u24 | common/specs/u24.json | conservative |
+| u25 | common/specs/u25.json | consistent |
+| u26 | common/specs/u26.json | local_max_principle_under_cfl |
+| u27 | common/specs/u27.json | positive_under_cfl |
+| u28 | common/specs/u28.json | positive_under_cfl |
+| u29 | common/specs/u29.json | local_max_principle_under_cfl |
 
 ## How to work
 
@@ -138,4 +144,4 @@ Write exactly one file, `/work/review.json`, and nothing else. It must be valid 
 ```
 
 `verdict` is `mismatch` if either part is a mismatch, otherwise `unclear` if either part is unclear, otherwise
-`match`. A unit may have `match` with an empty `issues` list. Give all 25 units, in the order of the table above.
+`match`. A unit may have `match` with an empty `issues` list. Give all 29 units, in the order of the table above.

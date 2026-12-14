@@ -6,40 +6,24 @@
     "a": "1"
   },
   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
   },
   "named_claims": [
-    "consistent",
-    "conservative",
-    "tvd_under_cfl",
-    "local_max_principle_under_cfl",
-    "converges_order_p_l1"
+    "positive_under_cfl"
   ],
   "claims": {
-    "tvd_cfl": [
-      "0",
+    "positive_cfl": [
+      "-1",
       "1"
     ],
-    "order_l1": {
-      "combined": 2
-    }
-  },
-  "test": {
-    "problem": {
-      "kind": "advection-smooth-step",
-      "speed": 1,
-      "x1": 0.2,
-      "x2": 0.6
+    "order": {
+      "combined": 1
     },
-    "T": 0.25,
-    "lam": 0.5,
-    "boundary": "transmissive",
-    "grids": [
-      50,
-      100,
-      200,
-      400,
-      800
+    "monotone_cfl": "1",
+    "consistent_order": 1,
+    "von_neumann_cfl": [
+      "-1",
+      "1"
     ]
   }
 }

@@ -1,16 +1,16 @@
 /-! # u07
 
-spec: common/specs/u07.json, claim kind `conservative`
+spec: common/specs/u07.json, claim kind `positive_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
 Do not trust this table: check it against the spec format and the Lean definitions (`step`, `stepSum`).
 
-  qm2 0 ↦ um2
-  qm1 0 ↦ um1
-  q0 0 ↦ u0
-  qp1 0 ↦ up1
-  qp2 0 ↦ up2
+  w 0 ↦ um2
+  w 1 ↦ um1
+  w 2 ↦ u0
+  w 3 ↦ up1
+  w 4 ↦ up2
   lam ↦ lam (dt/dx)
 
 This file is not compiled. Part 1 is the statement. Part 2 names its pieces. Part 3 says what the library gives
@@ -23,18 +23,20 @@ open PhysVerify PhysVerify.Scheme
 
 -- 1. The statement.
 def u07_statement : Prop :=
-  ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((qp1 0) - (q0 0))) / (2 : ℝ))) - ((((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((q0 0) - (qm1 0))) / (2 : ℝ)))))) - q0 0)
+  ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ (((3 : ℝ) / 2) * lam) → (((3 : ℝ) / 2) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - ((((3 : ℝ) / 2) * lam) * ((w 2) - (w 1)))))
 
 -- 2. Its pieces (each occurs verbatim in part 1).
---   binder: ∀ (lam : ℝ),
+--   binder: ∀ lam : ℝ,
 --   hypothesis: 0 < lam
---   conclusion: PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((qp1 0) - (q0 0))) / (2 : ℝ))) - ((((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * ((q0 0) - (qm1 0))) / (2 : ℝ)))))) - q0 0)
+--   hypothesis: (0 : ℝ) ≤ (((3 : ℝ) / 2) * lam)
+--   hypothesis: (((3 : ℝ) / 2) * lam) ≤ (1 : ℝ)
+--   conclusion: PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - ((((3 : ℝ) / 2) * lam) * ((w 2) - (w 1)))))
 
--- 3. The library and the claim kind: the registry names `conserves_of_telescoping` (Scheme.lean) as this kind's meaning theorem.
+-- 3. The library and the claim kind: the registry names `NonnegComb.step_nonneg` (Scheme.lean) as this kind's meaning theorem.
 
 /-! 4. Decoded (aid only)
 
 u07_statement =
-  ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => (u0 - (lam * ((((1 * (u0 + up1)) / 2) - ((((1 ^ (2 : ℕ)) * lam) * (up1 - u0)) / 2)) - (((1 * (um1 + u0)) / 2) - ((((1 ^ (2 : ℕ)) * lam) * (u0 - um1)) / 2))))) - q0 0)
+  ∀ lam : ℝ, 0 < lam → 0 ≤ ((3/2) * lam) → ((3/2) * lam) ≤ 1 → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (u0 - (((3/2) * lam) * (u0 - um1))))
 
 -/

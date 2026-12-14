@@ -6,15 +6,32 @@
     "a": "1"
   },
   "scheme": {
-    "update": "(u0 + ((u0 - a*lam*(u0 - um1)) - a*lam*((u0 - a*lam*(u0 - um1)) - (um1 - a*lam*(um1 - um2)))))/2"
+    "numerical_flux": "a*(uL + uR)/2"
   },
   "named_claims": [
-    "positive_under_cfl"
+    "consistent",
+    "conservative",
+    "consistent_order_p",
+    "von_neumann_stable_under_cfl",
+    "converges_order_p",
+    "stable_for_small_cfl"
   ],
   "claims": {
-    "positive_cfl": [
+    "consistent_order": 1,
+    "von_neumann_cfl": [
       "0",
       "1"
-    ]
+    ],
+    "order": {
+      "combined": 1
+    }
+  },
+  "test": {
+    "problem": {
+      "kind": "advection-sine",
+      "speed": 1
+    },
+    "T": 0.5,
+    "lam": 0.8
   }
 }

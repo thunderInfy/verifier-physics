@@ -262,5 +262,48 @@
     }
    }
   }
+ },
+ "gluing_results": "benchmark/sign_cover/lean_gluing_results.json",
+ "gluing": {
+  "schemes/broken-burgers-nonconservative.json": {
+   "name": "u4_monotone3",
+   "sha": "d45aadc08fe5287769c1",
+   "record": {
+    "name": "u4_monotone3",
+    "status": "accepted",
+    "unit": "schemes/broken-burgers-nonconservative.json",
+    "seconds": 41.3
+   }
+  },
+  "schemes/burgers-engquist-osher.json": {
+   "name": "u5_monotone3",
+   "sha": "62272a3efb1e6ab00726",
+   "record": {
+    "name": "u5_monotone3",
+    "status": "accepted",
+    "unit": "schemes/burgers-engquist-osher.json",
+    "seconds": 64.7
+   }
+  },
+  "schemes/burgers-lax-friedrichs.json": {
+   "name": "u6_monotone3",
+   "sha": "98be50baf33010f566f1",
+   "record": {
+    "name": "u6_monotone3",
+    "status": "accepted",
+    "unit": "schemes/burgers-lax-friedrichs.json",
+    "seconds": 12.3
+   }
+  },
+  "schemes/burgers-rusanov.json": {
+   "name": "u7_monotone3",
+   "sha": "bbdf8f3c127850ddda07",
+   "record": {
+    "name": "u7_monotone3",
+    "status": "accepted",
+    "unit": "schemes/burgers-rusanov.json",
+    "seconds": 2291.7
+   }
+  }
  }
 }

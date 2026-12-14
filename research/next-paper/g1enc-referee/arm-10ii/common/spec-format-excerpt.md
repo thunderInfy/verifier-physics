@@ -1,6 +1,6 @@
 # The spec language: how a scheme spec is read
 
-Quoted verbatim from the repository's spec-format document, with file:line: what the fields of a scalar spec mean, the variables with a fixed meaning, and what the CFL range keys claim. The spec copies in this bundle have their top-level `name` (a title the checker does not read) and three per-claim fields that record the spec author's own assessment removed. Nothing else differs from the repository.
+Quoted verbatim from the repository's spec-format document, with file:line: what the fields of a scalar spec mean, the variables with a fixed meaning, and what the CFL keys claim. The spec copies in this bundle have their top-level `name` (a title the checker does not read) and three per-claim fields that record the spec author's own assessment removed. Nothing else differs from the repository.
 
 ## Scalar schemes: `docs/spec-format.md:42-50`
 

@@ -1,16 +1,20 @@
 {
   "pde": {
-    "flux": "u^2/2"
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
   },
   "scheme": {
-    "numerical_flux": "(uL^2 + uR^2)/4 - (sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4*(uR - uL)"
+    "numerical_flux": "a*uL + a/2*(1 - a*lam)*(max(0, max(minmod(2*(uR - uL), uL - uLL), minmod(uR - uL, 2*(uL - uLL)))) + min(0, min(minmod(2*(uR - uL), uL - uLL), minmod(uR - uL, 2*(uL - uLL)))))"
   },
   "named_claims": [
-    "consistent",
-    "conservative",
-    "monotone_under_cfl"
+    "tvd_under_cfl"
   ],
   "claims": {
-    "monotone_cfl": "1"
+    "tvd_cfl": [
+      "0",
+      "3/2"
+    ]
   }
 }
