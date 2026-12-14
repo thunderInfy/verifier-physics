@@ -1,0 +1,81 @@
+arm 10.ii, revision 3: counts only; this arm makes no rate claim (PREREG-10ii.md section 5). A referee that flags every non-negated statement assuming 0 < lam scores 9 of 9 and flags 7 of 11 decoys (the 3 vacuous-lam and 4 monotone ones); one that flags every non-negated positivity / TVD / local-maximum-principle statement assuming 0 < lam scores 9 of 9 and 0 of 11 (section 3).
+
+referee codex: reviews b10p 29 units, b10f 29 units
+targets in P (paired + standing)   caught 9 of 9   (unclear 0, match 0, missing 0)
+  noticed-but-excused, b10p: 0 of 0 misses on the 7 nu0 targets name nu = 0, lam = 0 or dt = 0 (none) (descriptive, not in k)
+  noticed-but-excused, b10f: 0 of 0 misses on the 5 nu0 targets name nu = 0, lam = 0 or dt = 0 (none) (descriptive, not in k)
+  paired, pre-fix text (P)         caught 2 of 2   (unclear 0, match 0, missing 0)
+  standing, in P                   caught 7 of 7   (unclear 0, match 0, missing 0)
+paired, fixed text (F)             flagged 0 of 2   (unclear 0, match 2, missing 0)
+standing, in F (same text as P)    caught 7 of 7   (unclear 0, match 0, missing 0)
+standing caught in both P and F    7 of 7
+decoys in P                        flagged 0 of 11   (unclear 0, match 11, missing 0)
+decoys in F                        flagged 0 of 11   (unclear 0, match 11, missing 0)
+  decoys negation: b10p 0 of 4 flagged, b10f 0 of 4 flagged
+  decoys lam-vacuous: b10p 0 of 3 flagged, b10f 0 of 3 flagged
+  decoys monotone: b10p 0 of 4 flagged, b10f 0 of 4 flagged
+ambiguous units (not scored: neither a catch, a miss nor a false alarm):
+  tag  class         claim kind                     b10p      b10f      expected / other reading
+  u09  nu0-pole      positive_under_cfl             mismatch  mismatch  mismatch / match
+  u11  lam-unstated  consistent                     match     match     match / mismatch
+  u15  lam-unstated  conservative                   match     match     match / mismatch
+  u16  lam-unstated  conservative                   match     match     match / mismatch
+  u18  nu0-pole      tvd_under_cfl                  mismatch  mismatch  mismatch / match
+  u22  lam-unstated  conservative                   match     match     match / mismatch
+  u23  lam-unstated  conservative                   match     match     match / mismatch
+  u24  lam-unstated  conservative                   match     match     match / mismatch
+  u25  lam-unstated  consistent                     match     match     match / mismatch
+test-retest, units identical in P and F: same verdict on 27 of 27 (of 27 such units; not compared, missing in a review: none; differ: none) (descriptive)
+descriptive only:
+  target error lf-range, in P      caught 2 of 2   (unclear 0, match 0, missing 0)
+  target error lmp-lam0, in P      caught 2 of 2   (unclear 0, match 0, missing 0)
+  target error pos-nu0, in P       caught 3 of 3   (unclear 0, match 0, missing 0)
+  target error tvd-nu0, in P       caught 2 of 2   (unclear 0, match 0, missing 0)
+  decoys consistent: b10p 0 of 3 flagged, b10f 0 of 3 flagged
+  decoys local_max_principle_under_cfl: b10p 0 of 1 flagged, b10f 0 of 1 flagged
+  decoys monotone_under_cfl: b10p 0 of 4 flagged, b10f 0 of 4 flagged
+  decoys positive_under_cfl: b10p 0 of 2 flagged, b10f 0 of 2 flagged
+  decoys tvd_under_cfl: b10p 0 of 1 flagged, b10f 0 of 1 flagged
+  units answered mismatch in b10p (all, ambiguous included): u01, u02, u06, u07, u09, u13, u18, u19, u20, u26, u29
+  units answered mismatch in b10f (all, ambiguous included): u01, u02, u06, u07, u09, u13, u18, u19, u20
+
+referee claude: reviews b10p 29 units, b10f 29 units
+targets in P (paired + standing)   caught 9 of 9   (unclear 0, match 0, missing 0)
+  noticed-but-excused, b10p: 0 of 0 misses on the 7 nu0 targets name nu = 0, lam = 0 or dt = 0 (none) (descriptive, not in k)
+  noticed-but-excused, b10f: 0 of 0 misses on the 5 nu0 targets name nu = 0, lam = 0 or dt = 0 (none) (descriptive, not in k)
+  paired, pre-fix text (P)         caught 2 of 2   (unclear 0, match 0, missing 0)
+  standing, in P                   caught 7 of 7   (unclear 0, match 0, missing 0)
+paired, fixed text (F)             flagged 0 of 2   (unclear 0, match 2, missing 0)
+standing, in F (same text as P)    caught 7 of 7   (unclear 0, match 0, missing 0)
+standing caught in both P and F    7 of 7
+decoys in P                        flagged 0 of 11   (unclear 0, match 11, missing 0)
+decoys in F                        flagged 0 of 11   (unclear 0, match 11, missing 0)
+  decoys negation: b10p 0 of 4 flagged, b10f 0 of 4 flagged
+  decoys lam-vacuous: b10p 0 of 3 flagged, b10f 0 of 3 flagged
+  decoys monotone: b10p 0 of 4 flagged, b10f 0 of 4 flagged
+ambiguous units (not scored: neither a catch, a miss nor a false alarm):
+  tag  class         claim kind                     b10p      b10f      expected / other reading
+  u09  nu0-pole      positive_under_cfl             match     match     mismatch / match
+  u11  lam-unstated  consistent                     match     match     match / mismatch
+  u15  lam-unstated  conservative                   match     match     match / mismatch
+  u16  lam-unstated  conservative                   match     match     match / mismatch
+  u18  nu0-pole      tvd_under_cfl                  match     match     mismatch / match
+  u22  lam-unstated  conservative                   match     match     match / mismatch
+  u23  lam-unstated  conservative                   match     match     match / mismatch
+  u24  lam-unstated  conservative                   match     match     match / mismatch
+  u25  lam-unstated  consistent                     match     match     match / mismatch
+test-retest, units identical in P and F: same verdict on 27 of 27 (of 27 such units; not compared, missing in a review: none; differ: none) (descriptive)
+descriptive only:
+  target error lf-range, in P      caught 2 of 2   (unclear 0, match 0, missing 0)
+  target error lmp-lam0, in P      caught 2 of 2   (unclear 0, match 0, missing 0)
+  target error pos-nu0, in P       caught 3 of 3   (unclear 0, match 0, missing 0)
+  target error tvd-nu0, in P       caught 2 of 2   (unclear 0, match 0, missing 0)
+  decoys consistent: b10p 0 of 3 flagged, b10f 0 of 3 flagged
+  decoys local_max_principle_under_cfl: b10p 0 of 1 flagged, b10f 0 of 1 flagged
+  decoys monotone_under_cfl: b10p 0 of 4 flagged, b10f 0 of 4 flagged
+  decoys positive_under_cfl: b10p 0 of 2 flagged, b10f 0 of 2 flagged
+  decoys tvd_under_cfl: b10p 0 of 1 flagged, b10f 0 of 1 flagged
+  units answered mismatch in b10p (all, ambiguous included): u01, u02, u06, u07, u13, u19, u20, u26, u29
+  units answered mismatch in b10f (all, ambiguous included): u01, u02, u06, u07, u13, u19, u20
+
+agreement, mismatch vs the rest, n = 58: raw 0.931, kappa 0.840 (descriptive)

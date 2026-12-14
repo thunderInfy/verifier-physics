@@ -340,3 +340,6 @@ in PREREG.md section 9). Both referees: 28/28 mutants caught, 0/92 false alarms,
 synthetic mutants the arm is at ceiling and does not separate the referees. The runs, scores, located files and the
 report are in `results/` (`results/REPORT.md`; `results/reproduce.sh` re-runs the scoring calls on the published files
 and diffs the output). The "staged, not run" notes above describe the state before the runs.
+
+Arm 10.ii (natural errors, `arm-10ii/`): four registered runs, scored once; results and report in
+`arm-10ii/results/REPORT.md` (one error family, 9 instances; counts only).

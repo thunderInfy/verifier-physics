@@ -1,0 +1,16 @@
+Clean-room audit for w1406: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1406.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: nl -ba common/claimkinds-excerpt.md; nl -ba common/spec-format-excerpt.md; wc -lc common/specs/* bundles/x/statements/*
+   3. Bash: for f in common/specs/*; do echo "$f"; nl -ba "$f"; done
+   4. Bash: for tag in 02 01 03 17 23; do nl -ba bundles/x/statements/u$tag.lean; done
+   5. Bash: for tag in 04 05 06 07 08 09 10 11 12 13 14 15 16 18 19 20 21 22 24 25 26 27 28 29; do echo $tag; nl -ba bundles/x/statements/u$tag.lean | sed -n '/-- 1\./,/-- 2\./p' | cut -c1-2600; done
+   6. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ from collections import defaultdict ⏎ by_layout=defaultdict(list) ⏎ for n in range(1,30): ⏎  t=f'u{n:02}' ⏎  s=Path(f'bundles/x/statements/{t}.lean').read_text() ⏎  by_layout[s.split('\n\n')[3]].append(t) ⏎  print(t,s.splitlines()[2], [(len(l),l[-50:]) f
+   7. Bash: for f in u04 u07 u14 u16 u26; do tail -n 8 "bundles/x/statements/$f.lean" | cut -c1-230; done
+   8. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import ast,re,json ⏎ def num(x): ⏎  return f'({x} : ℝ)' if '/' not in x else f'(({x.split("/")[0]} : ℝ) / {x.split("/")[1]})' ⏎ def op(l,o,r): ⏎  return f'({l} {o} {r})' ⏎ def extremum(f,x,y): ⏎  return op(op(op(x,'+',y),'+' if f=='max' else '-',sqrt(op(
+   9. Bash: nl -ba common/claimkinds-excerpt.md | sed -n '20,63p'; nl -ba common/spec-format-excerpt.md | sed -n '48,85p'; for f in u11 u15 u25; do nl -ba bundles/x/statements/$f.lean | head -n 28; done
+  10. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ for n in [12,19]: ⏎  p=Path(f'bundles/x/statements/u{n}.lean').read_text().splitlines() ⏎  for k in [26,29]: ⏎   s=p[k-1] ⏎   print(n,k,len(s),s[:200],s[-290:], 'roots',s.count('Real.sqrt'),'squares',s.count('^ (2 : ℕ)'), 'bounds',s.count('0 ≤ ')) ⏎ PY
+  11. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ d={} ⏎ for n in range(1,30): ⏎  t=f'u{n:02}' ⏎  p=Path(f'common/specs/{t}.json') ⏎  l=Path(f'bundles/x/statements/{t}.lean').read_text().splitlines() ⏎  s=json.loads(p.read_text()) ⏎  body={k:v.strip() for k,v in enumerate(l,1) if v.startsw
+  12. Bash: cat > /work/review.json <<'END_JSON' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "u01", ⏎       "spec": "common/specs/u01.json", ⏎       "kind": "tvd_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         { ⏎           "p

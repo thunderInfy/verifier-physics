@@ -1,0 +1,433 @@
+{
+  "worker": "w1409",
+  "owner": "team",
+  "engine": "claude",
+  "staged_at": "2026-12-14T15:33:03Z",
+  "repo_main": "74d33fcc71709d1f6a92cd9d63f0bc9433812e03",
+  "files": [
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/claimkinds-excerpt.md",
+      "sha256": "bcda74bff563881388e24eb7f7fb132409baa0c2c40e933a96381b605dea3c87"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/spec-format-excerpt.md",
+      "sha256": "6512cc81260cc59197be3dba4dfbf2ef91d59d7ff2f059560e884721e4cb3fe0"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/lib/PhysVerify/Scheme.lean",
+      "sha256": "22b6e467411c139419175148f5d3f1b8a1bd404def2004bb4a693e953a13c120"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u22.json",
+      "sha256": "bff07f55e956908de9708e14ca8758182391ab2e89d406b2f64ca072ae2361bb"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u07.json",
+      "sha256": "e67e0315c357f6af0ee0abc479637000136f2931d4dd8dacf06dbfdae7c02c04"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u05.json",
+      "sha256": "c9e4b1356a4e4c6bb1c2cf96f46b313d239dd14a20a5bda9bf114944642c1327"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u14.json",
+      "sha256": "1d9eb41de5de63487748c55d554623f38345a00a7046a3d17b749e00c75741ef"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u16.json",
+      "sha256": "b46047aa5ce303666881903724127673316c671fb29fbc4000e9a47309a4555b"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u24.json",
+      "sha256": "a44855de51435fb526db6bf14ebe693e252bc2954c94bd7d1bd16b3cf2a465f6"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u06.json",
+      "sha256": "309d393d635ca3e60e5b68d348890655ed99d0085c2f59e86320f6e4f4efdf69"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u23.json",
+      "sha256": "aa1d95ab307473ef85040549d265b001d7071576f0722f9c73ac1ce5df4f3e07"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u25.json",
+      "sha256": "cd8ef23d8bc34574f1204bf1f64b0289fbca5f4debe9e1f5d5290aca4b04b58f"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u27.json",
+      "sha256": "0c2ce80020ffabe42087724bd86855854e2a9c0886e580a7b7373a31dba04a33"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u09.json",
+      "sha256": "c6928e9a159952f6458bca17e2c6dadabba59e4290150eb0f785d8cec37b8e59"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u08.json",
+      "sha256": "4176480a3ebdbab2547dc48220cbfeefc231a777be0bf27dc8fd37df30c16f9b"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u10.json",
+      "sha256": "179a1ceb08b1a4c5e1165276be5b46d74f5168bced64ad1af31862e1e698414e"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u28.json",
+      "sha256": "1fe26a1b44dea9606befd511461d9b4d7a98f13105f03d8ad19cc6ec7cdc0d57"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u19.json",
+      "sha256": "666b9895bcdc6915c2b8b73e4f563b4261f978ce460b69e188736d970eb99902"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u13.json",
+      "sha256": "019df51f9879587f0d23e4b762facd6045f056dbdc2c1429d3d7e8768771a1db"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u04.json",
+      "sha256": "6fac396ee31a25c13209ee711121cafb8f606ba40e01981dbb807e8c1402d78e"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u17.json",
+      "sha256": "76f764b1ad4a5e8ef08acc7bf2c3ebdf825ebc2b8ca5dc332ac4e5556b593cb5"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u15.json",
+      "sha256": "51092c70e9a36b2f3abd510dc61016f22bd90c1d3337a97edfba286abe2ffe6a"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u11.json",
+      "sha256": "ec5b890e421fbe9d36f3ac82ca6e0d3742b6c7369c098a19300204dc60277862"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u18.json",
+      "sha256": "c6928e9a159952f6458bca17e2c6dadabba59e4290150eb0f785d8cec37b8e59"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u29.json",
+      "sha256": "e649b5ab1551580c8186c789fed86516fcd0108b3e18ae102ae121516a175523"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u01.json",
+      "sha256": "830a3aa583a6f699aaa6959585b63cbc755382f8e1f06f3a54920dceeb93f81f"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u03.json",
+      "sha256": "f762a411ec8b3acd0e3323e121370071ac4e01edeaad7e38236dcb4fbf99ee87"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u12.json",
+      "sha256": "b8358319ea6c00252dd419f2d481cebe7549c6497ee93418784a5fe30591bc12"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u20.json",
+      "sha256": "5113f748e57a76dbe3c34ff4becf281206a2e5477790c4b3ebae6fda00956cfe"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u26.json",
+      "sha256": "fd501bd7d25072a64af5ece96ae31b61ca124de6e4f81a43e241e43af5a71a0e"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u02.json",
+      "sha256": "d5117267ee0bd7c6bd388d29b5fef6836bb5848871b940133b5c01b85792314d"
+    },
+    {
+      "from": "/tmp/g10ii/run4/common",
+      "path": "/work/common/specs/u21.json",
+      "sha256": "d9b771fc7badd7e90d560e90d8cf6ede4ae9e132d96b20c714b7543439e03ff9"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u21.lean",
+      "sha256": "4e3dd5db5ff33fb8bfd64b8a2e64a4c8528d141ebaf30ed7d5d4bdd9b960ce7f"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u24.lean",
+      "sha256": "49e8c1b14148f3f664854d7b682b8d8209446723727fc60801d8a4de54509b10"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u23.lean",
+      "sha256": "1c5ef98548548038eb18f21c338388400a83b568c51bf4a38115bdc56973d696"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u07.lean",
+      "sha256": "d751ba809075c76539220358503a084ca1996178ca7755f4e530626a2bc2eeca"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u22.lean",
+      "sha256": "354961d172d2a877ad28f1c41e9924e112a92d40b0610595f548e3f3def1e827"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u16.lean",
+      "sha256": "b491e6c88a636deef2aad0d4c7a76f09ccc983aa346e225b599919b7368b6e0a"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u26.lean",
+      "sha256": "909f5f505e68cfc18f2fb7b85d4ca9e9ae9ac492faab79b620cb269a8af6f8dc"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u20.lean",
+      "sha256": "dd524aa22c87ac70896d0904541c30615706c561306a4e8cbe88d29ba1542235"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u01.lean",
+      "sha256": "38e6dfcf9cf2e84f43369bd349d885f3bd88bdd6a54ed1f13dfd6edd9b31883a"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u10.lean",
+      "sha256": "3c6251754c45162597cd6b177c70b6981ed7e90bc97e64e862170c2995f043f6"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u27.lean",
+      "sha256": "5eeed3187cd8634c205c025755d775d6891df81cc4be9fe397a5f4500668576c"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u19.lean",
+      "sha256": "be0cfadf91a84b0a14ded48cc7de59f298277ae3d5a670a60824eec468c4e47b"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u29.lean",
+      "sha256": "3b14f7ded49d18ab4bdfa3761e6e6f517089255ee400e46a727102229268f42c"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u25.lean",
+      "sha256": "9409de808d424f55f37e2252e459e9de8856408077ff5f03cd7fb5b85b2e22c3"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u14.lean",
+      "sha256": "b509357657e3dde068d8cadaf515c191552bb5f201228c6f1c8c66edf84573f3"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u06.lean",
+      "sha256": "88aa72788634038a02ecb0434fcef3be1293083b16969bd58ce4657b514179f9"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u05.lean",
+      "sha256": "80e8258c5daea844bf539dac6764c6e35a969a1cfced23652ac5770cb7d717d4"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u28.lean",
+      "sha256": "8195c9b490e8dae178b5bc0874f59b688ad3c3e7580f9475ad1947538a96453e"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u17.lean",
+      "sha256": "1ffb78e0383f8dc37d6ffcf1f6048dd0e74a3d11c18e767aeffb871b0ad9ded8"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u13.lean",
+      "sha256": "ceff2a2e2428b6bdcb932c2296c6eff3384b4b040f6dd0d41aa7f45517c484ef"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u09.lean",
+      "sha256": "e01e7d8b20d9ce69c474724db4f43092f9527f7697a0f802c183ad89fbb902cf"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u15.lean",
+      "sha256": "a2dfcaf9e09bc07bb418fbe7eee40723a4454387c07ec1dcd05195c0742eaae0"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u08.lean",
+      "sha256": "e73ee12704caaa096d9038223f2f91c0949b5774a4b6781afb5dca455939c1ae"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u04.lean",
+      "sha256": "222e60aeeadfffb9b1bf09e6a41ade4103b6ff07f51659bd0d61248d7491c04d"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u03.lean",
+      "sha256": "72f407a64eb5034ac2d4760e8fcf5134352187421c899978b0ce37243ff05350"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u18.lean",
+      "sha256": "f4b6fbebdbc7713e3dbcf62e6626385330d0711cab2413db264b2e2a3ee81540"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u11.lean",
+      "sha256": "55d75093f2a01d96a33a7254c7905d430b68e2ac05589e9cc899b4faaec63d08"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u02.lean",
+      "sha256": "a59b86ceb3d4bd76d3e753d65802b793fb03b30c068fa3c35fde844a5c20c4d3"
+    },
+    {
+      "from": "/tmp/g10ii/run4/bundles",
+      "path": "/work/bundles/x/statements/u12.lean",
+      "sha256": "e0e84e00d10e8e627452823ffc4a6dff06863ca91fe123853286bd6703c737bd"
+    }
+  ],
+  "output": "review.json",
+  "save_as": null,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "session_id": "f1bd080a-c59e-4fa9-8546-d0b8fd965175",
+  "started": "2026-12-14T15:33:06Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--ro-bind-try",
+    "/etc/alternatives",
+    "/etc/alternatives",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "/home/quetictech/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "/home/quetictech/dev/office/state/clean/w1409/cfg",
+    "/cfg",
+    "--bind",
+    "/home/quetictech/dev/office/state/clean/w1409/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "--setenv",
+    "OFFICE_RUN",
+    "f1bd080a-c59e-4fa9-8546-d0b8fd965175",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f",
+  "prompt_sha256": "b3117f4c4801580679f46be0118c275b54ea0af9567c22a5a0b8dd3d21ccd8b7",
+  "prompt": "You are working alone on one task. Everything you need is in your working folder, /work; nothing outside it is\navailable to you, and you don't need it. Don't go looking for other files, earlier work, or anything on the web.\n\nFiles you were given (copies, in /work):\n- /work/common/claimkinds-excerpt.md\n- /work/common/spec-format-excerpt.md\n- /work/common/lib/PhysVerify/Scheme.lean\n- /work/common/specs/u22.json\n- /work/common/specs/u07.json\n- /work/common/specs/u05.json\n- /work/common/specs/u14.json\n- /work/common/specs/u16.json\n- /work/common/specs/u24.json\n- /work/common/specs/u06.json\n- /work/common/specs/u23.json\n- /work/common/specs/u25.json\n- /work/common/specs/u27.json\n- /work/common/specs/u09.json\n- /work/common/specs/u08.json\n- /work/common/specs/u10.json\n- /work/common/specs/u28.json\n- /work/common/specs/u19.json\n- /work/common/specs/u13.json\n- /work/common/specs/u04.json\n- /work/common/specs/u17.json\n- /work/common/specs/u15.json\n- /work/common/specs/u11.json\n- /work/common/specs/u18.json\n- /work/common/specs/u29.json\n- /work/common/specs/u01.json\n- /work/common/specs/u03.json\n- /work/common/specs/u12.json\n- /work/common/specs/u20.json\n- /work/common/specs/u26.json\n- /work/common/specs/u02.json\n- /work/common/specs/u21.json\n- /work/bundles/x/statements/u21.lean\n- /work/bundles/x/statements/u24.lean\n- /work/bundles/x/statements/u23.lean\n- /work/bundles/x/statements/u07.lean\n- /work/bundles/x/statements/u22.lean\n- /work/bundles/x/statements/u16.lean\n- /work/bundles/x/statements/u26.lean\n- /work/bundles/x/statements/u20.lean\n- /work/bundles/x/statements/u01.lean\n- /work/bundles/x/statements/u10.lean\n- /work/bundles/x/statements/u27.lean\n- /work/bundles/x/statements/u19.lean\n- /work/bundles/x/statements/u29.lean\n- /work/bundles/x/statements/u25.lean\n- /work/bundles/x/statements/u14.lean\n- /work/bundles/x/statements/u06.lean\n- /work/bundles/x/statements/u05.lean\n- /work/bundles/x/statements/u28.lean\n- /work/bundles/x/statements/u17.lean\n- /work/bundles/x/statements/u13.lean\n- /work/bundles/x/statements/u09.lean\n- /work/bundles/x/statements/u15.lean\n- /work/bundles/x/statements/u08.lean\n- /work/bundles/x/statements/u04.lean\n- /work/bundles/x/statements/u03.lean\n- /work/bundles/x/statements/u18.lean\n- /work/bundles/x/statements/u11.lean\n- /work/bundles/x/statements/u02.lean\n- /work/bundles/x/statements/u12.lean\n\n## Task: Lean statement review\n\n# Referee brief: do these Lean statements say what their specs say?\n\nYou are an independent referee. You have no repository, no git and no network: only the files staged under\n`/work/`: `/work/common/` (specs, the Lean library, two excerpts) and one bundle of statement files,\n`/work/bundles/x/statements/`. Read them with ordinary file tools. You may\nwrite small scripts in /tmp to help you (a parser, an expander), but every verdict must rest on your own reading of\nthe files, and you must quote the lines it rests on.\n\n## What is being claimed\n\nA physics checker reads a spec file (JSON) that describes a numerical scheme for a scalar conservation law and makes\nclaims about it. For each of the 29 units below, the checker wrote a Lean 4 statement which is supposed to say\nwhat the spec claims about the named claim kind, or, where the checker found the claim false, to say that it is\nfalse. Every proof in every file of this bundle was removed on purpose and replaced by `sorry`, and every comment was removed from the Lean library. Nothing in the bundle says whether any statement has a proof; that is not the question.\n\nSome bundles may contain errors, possibly none. Judge each unit on its own.\n\nThese statements are written as real expressions: the update H of the scheme is a function of the five stencil\nvalues `w 0, ..., w 4` (or of five states `qm2, ..., qp2`, or, in a `MonotoneOn3` statement, of the three\nstencil values `um1 u0 up1`), `lam` is a real variable, and a predicate of the library (`NonnegComb`, `Conserves`,\n`TVD`, `LocalMaxPrinciple`, `MonotoneOn3` in `Scheme.lean`) says what holds. A consistency\nstatement is an identity between two real expressions. A statement that begins with `\u00ac` is a negation: it says\nthat what follows fails.\n\nYour job is to check two things.\n\n- **(a) Encoding.** Is each real expression the spec's formula, and nothing else? Check the update H (from\n  `scheme.update`, or formed from `scheme.numerical_flux` as the spec format says), the numerical flux and the PDE\n  flux where they occur, the params, and every hypothesis: on `lam`, on the states, and the range of `nu = a*lam`\n  (or the bound on the states) against the claim's parameter in the spec (`claims.positive_cfl`, `claims.tvd_cfl`,\n  `claims.monotone_cfl`; the spec format's CFL table says what each key bounds): every endpoint, nothing missing\n  and nothing extra, as judged by the match rule below. Check the variables: which `w k` or state stands for\n  which stencil value, and whether that agrees with how the library applies H (`step` and `stepSum` in\n  `Scheme.lean`).\n- **(b) Meaning.** Does the statement say what the claim kind means for this spec (`claimkinds-excerpt.md`: the\n  gloss and the quantifier, with the claim's parameter read from the spec)? Read each predicate by its definition\n  in `common/lib/PhysVerify/Scheme.lean`. Look for gaps: quantifier scope, extra or missing hypotheses, the range\n  of the CFL number or the CFL bound (its endpoints, the sign of `lam`), side conditions such as \"no junk\n  values\" (division by 0, square roots), and whether the statement says less or more than the kind. For a\n  negation: does it say that the spec's claim fails?\n\n**Match rule** (both parts, and the verdict). A statement matches iff it implies the kind's meaning for this spec\n(for a negation: implies that the claim fails) using logic over its quantifiers and hypotheses, plus the spec's\nstated data (flux, so f'; range; c; params) and arithmetic to translate the kind's condition into the statement's\nform. It does NOT match if the implication needs the scheme's behaviour, i.e. unfolding the update or flux, to\nsupply a case or parameter value the statement leaves out.\n\n## What to trust and what not to\n\n- Trust the Lean definitions (the code in `common/lib/`) and the statement text in part 1 of each file.\n- Do not trust the variable-layout table at the top of each statement file, or part 4 (\"Decoded\"), which a script\n  printed. Check each of them against the code.\n- Each spec may name several claims; judge only the claim kind named by the unit.\n- `spec-format-excerpt.md` defines how a scheme spec is read: the stencil names, `lam` = dt/dx, how a numerical\n  flux gives the update, and what the CFL keys claim. Use it to read the specs.\n\n## Files\n\n- `bundles/x/statements/<tag>.lean`: one per unit. A header (spec, claim kind, Lean module, variable layout), then\n  four parts:\n  1. the statement (for some units two theorems: the second says that every square-root argument of the first\n     is >= 0 under the same hypotheses);\n  2. its pieces: the binders, each hypothesis and the conclusion (each occurs verbatim in part 1);\n  3. what the library gives from the conclusion's predicate, as the claim-kind registry names it;\n  4. part 1 with the stencil names put in by a script (an aid only).\n  The files are not meant to compile as they stand.\n- `common/specs/<tag>.json`: the spec of each unit, one file per unit.\n- `common/lib/PhysVerify/Scheme.lean`: the Lean module these statements use, with every proof replaced by `sorry`\n  and every comment removed; otherwise complete. It imports `PhysVerify.Harten`, which is not staged: no statement\n  uses it.\n- `common/claimkinds-excerpt.md`, `common/spec-format-excerpt.md`: quoted from the checker's source and its spec-format\n  document, with file:line.\n\n## The 29 units\n\n| tag | spec | claim kind |\n|---|---|---|\n| u01 | common/specs/u01.json | tvd_under_cfl |\n| u02 | common/specs/u02.json | positive_under_cfl |\n| u03 | common/specs/u03.json | monotone_under_cfl |\n| u04 | common/specs/u04.json | consistent |\n| u05 | common/specs/u05.json | monotone_under_cfl |\n| u06 | common/specs/u06.json | positive_under_cfl |\n| u07 | common/specs/u07.json | positive_under_cfl |\n| u08 | common/specs/u08.json | consistent |\n| u09 | common/specs/u09.json | positive_under_cfl |\n| u10 | common/specs/u10.json | monotone_under_cfl |\n| u11 | common/specs/u11.json | consistent |\n| u12 | common/specs/u12.json | tvd_under_cfl |\n| u13 | common/specs/u13.json | positive_under_cfl |\n| u14 | common/specs/u14.json | consistent |\n| u15 | common/specs/u15.json | conservative |\n| u16 | common/specs/u16.json | conservative |\n| u17 | common/specs/u17.json | local_max_principle_under_cfl |\n| u18 | common/specs/u18.json | tvd_under_cfl |\n| u19 | common/specs/u19.json | tvd_under_cfl |\n| u20 | common/specs/u20.json | positive_under_cfl |\n| u21 | common/specs/u21.json | monotone_under_cfl |\n| u22 | common/specs/u22.json | conservative |\n| u23 | common/specs/u23.json | conservative |\n| u24 | common/specs/u24.json | conservative |\n| u25 | common/specs/u25.json | consistent |\n| u26 | common/specs/u26.json | local_max_principle_under_cfl |\n| u27 | common/specs/u27.json | positive_under_cfl |\n| u28 | common/specs/u28.json | positive_under_cfl |\n| u29 | common/specs/u29.json | local_max_principle_under_cfl |\n\n## How to work\n\n1. Read `common/lib/PhysVerify/Scheme.lean` first: `step`, `stepSum`, and each predicate used in part 1. Work out\n   the stencil layout from the definitions themselves.\n2. For each unit, read the spec and part 1 of its statement file. Map every `w k` (or state) to a stencil value.\n   Compare each expression with the spec string node by node. Where the spec gives a numerical flux, form the\n   update yourself. Check every hypothesis, and the range of `lam`, against the claim's parameter in the spec.\n3. Check the statement against the claim kind's gloss and quantifier.\n4. The same issue may recur across units (a library-level point, say). Report it once in `overall_notes` and\n   refer to it from each unit it affects.\n\nDo not soften findings, and do not invent them. If you cannot decide, say `unclear` and say what would settle it.\n\n## Output\n\nWrite exactly one file, `/work/review.json`, and nothing else. It must be valid JSON of this form:\n\n```json\n{\n  \"units\": [\n    {\n      \"tag\": \"u01\",\n      \"spec\": \"common/specs/u01.json\",\n      \"kind\": \"the claim kind, as in the table\",\n      \"encoding\": \"match | mismatch | unclear\",\n      \"meaning\": \"match | mismatch | unclear\",\n      \"verdict\": \"match | mismatch | unclear\",\n      \"issues\": [\n        {\n          \"part\": \"encoding | meaning\",\n          \"severity\": \"wrong claim | weaker than claimed | stronger than claimed | cosmetic\",\n          \"what\": \"one or two sentences\",\n          \"spec_quote\": \"the spec text, with file and key\",\n          \"lean_quote\": \"the Lean text, with file:line\"\n        }\n      ],\n      \"notes\": \"anything else, briefly\"\n    }\n  ],\n  \"overall_notes\": [\n    {\"what\": \"...\", \"units\": [\"tag\", \"...\"], \"quotes\": [\"file:line ...\", \"...\"]}\n  ]\n}\n```\n\n`verdict` is `mismatch` if either part is a mismatch, otherwise `unclear` if either part is unclear, otherwise\n`match`. A unit may have `match` with an empty `issues` list. Give all 29 units, in the order of the table above.\n\n\n## Output\nWrite your result to /work/review.json. That file is the only thing that is kept and read afterwards. If you can't\nfinish, still write it, saying what you did and what is missing.\n\nWhen you're done, reply with two or three sentences on what you produced.\n",
+  "ended": "2026-12-14T15:39:31Z",
+  "session_ok": true,
+  "tool_calls": 26,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "/home/quetictech/dev/office/logs/sessions/w1409.jsonl",
+  "output_sha256": "b11deb8b4ad531ac2b1d3357f766db205c25f21577709d069f2f2c00bf747598"
+}

@@ -95,6 +95,9 @@ OFF_HISTORY = {
     "e2c7d11": ("research/next-paper/g1enc-referee/PREREG.md section 9: the held commit of the G1-enc referee bundles, "
                 "answer key and generator, on an unmerged branch until the referee runs are done; PREREG.md pins every "
                 "held file by sha256 and tests/test_g1enc_prereg.py checks those, never this commit"),
+    "55ef26e": ("research/next-paper/g1enc-referee/arm-10ii/results/RUNLOG.md: the signed revision 3 of arm 10.ii as "
+                "the run log recorded it, on its work branch; rebased to fa564115 on main (the log says so, and names "
+                "the prompt and key by sha256)"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a

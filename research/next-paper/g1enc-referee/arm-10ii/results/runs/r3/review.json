@@ -1,0 +1,491 @@
+{
+  "units": [
+    {
+      "tag": "u01",
+      "spec": "common/specs/u01.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The hypothesis `0 < lam` (a = 1, so nu = lam) removes the endpoint nu = 0 of the claimed range [\"0\", \"1\"]. The spec formula does not divide by lam, so nu = 0 is a well-defined, claimed case; the statement only covers 0 < nu <= hi.",
+          "spec_quote": "common/specs/u01.json claims.tvd_cfl: [\"0\", \"1\"]; docs/spec-format.md:313-333 (spec-format-excerpt.md): \"the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\" and \"nu = 0 belongs to a range that contains it and is tested (dt = 0)\"",
+          "lean_quote": "bundles/x/statements/u01.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in the claimed range; the statement says nothing at nu = 0 (lam = 0). Recovering that case means unfolding the update (at lam = 0 it reduces to w 2), which the match rule does not allow.",
+          "spec_quote": "claimkinds.py: quantifier \"for all nu = a*dt/dx in the claimed range\"",
+          "lean_quote": "bundles/x/statements/u01.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        }
+      ],
+      "notes": "Apart from the missing nu = 0 (see overall_notes[0]), the update, layout (w 0..w 4 = um2..up2, as in `step`) and upper endpoint match the spec. H is the spec flux a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL) with minmod written as max(0,min)+min(0,max) through sqrt((x-y)^2) and sqrt(m^2); I checked that it is the same function (also numerically). u01_statement_2 (sqrt arguments >= 0) is true trivially, since every argument is a square."
+    },
+    {
+      "tag": "u02",
+      "spec": "common/specs/u02.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "a = -1/2, so nu = -lam/2. Together with `0 < lam`, the hypotheses -1 <= -lam/2 <= 1 give 0 < lam <= 2, which is nu in [-1, 0). The claimed range is nu in [-1, 1]. The statement leaves out all of nu in [0, 1] (lam in [-2, 0]), where the spec does not assume lam > 0.",
+          "spec_quote": "common/specs/u02.json params.a: \"-1/2\"; claims.positive_cfl: [\"-1\", \"1\"]; spec-format 3.1: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"",
+          "lean_quote": "bundles/x/statements/u02.lean:26: ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ (((-1 : ℝ) / 2) * lam) → (((-1 : ℝ) / 2) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind says that every weight is >= 0 for every nu in [-1, 1]. The statement proves this only for nu in [-1, 0), which is half the claimed range.",
+          "spec_quote": "claimkinds.py: positive_under_cfl quantifier \"for all nu = a*dt/dx in the claimed range: every stencil weight is >= 0\"",
+          "lean_quote": "bundles/x/statements/u02.lean:26"
+        }
+      ],
+      "notes": "The update ((w 3 + w 1)/2 - (-1/2)*lam*(w 3 - w 1)/2) and the layout (w 1 = um1, w 3 = up1) match the spec."
+    },
+    {
+      "tag": "u03",
+      "spec": "common/specs/u03.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "H(um1,u0,up1) = u0 - lam*(F(u0,up1) - F(um1,u0)) with F = (uL^2+uR^2)/4 - (uR-uL)/(2*lam), as in the spec. MonotoneOn3 takes the arguments in the order a=um1, b=u0, c=up1. Its state predicate 0 <= -lam*u + 1 ∧ 0 <= lam*u + 1 is lam*|u| <= 1, where f'(u) = u for f = u^2/2 and c = claims.monotone_cfl = \"1\". The statement has lam > 0, as the CFL table says for monotone_cfl, and lam > 0 also keeps the /(2*lam) defined. Joint monotonicity in MonotoneOn3 is the same as monotonicity in each argument, because the domain is a product of per-state conditions."
+    },
+    {
+      "tag": "u04",
+      "spec": "common/specs/u04.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "F = a*uL with a = 1 at a constant state q 0 gives (1:ℝ)*(q 0). f = a*u gives (1:ℝ)*(q 0). The identity is the spec's own (trivial) one. `0 < lam` is harmless: F does not contain lam, and consistent has no CFL key (see overall_notes[2])."
+    },
+    {
+      "tag": "u05",
+      "spec": "common/specs/u05.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The flux (uL^2 + uR^2)/4 - (sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4*(uR - uL) appears node for node at u0/up1 and um1/u0 (I also checked numerically). The state predicate is lam*|u| <= 1/3, which matches claims.monotone_cfl = \"1/3\" with f'(u) = u. The statement assumes lam > 0. Every sqrt argument is a square, so no junk values arise."
+    },
+    {
+      "tag": "u06",
+      "spec": "common/specs/u06.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The hypothesis `0 < lam` (a = 1, so nu = lam) removes the endpoint nu = 0 of the claimed range [\"0\", \"1\"]. The spec formula does not divide by lam, so nu = 0 is a well-defined, claimed case; the statement only covers 0 < nu <= hi.",
+          "spec_quote": "common/specs/u06.json claims.positive_cfl: [\"0\", \"1\"]; docs/spec-format.md:313-333 (spec-format-excerpt.md): \"the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\" and \"nu = 0 belongs to a range that contains it and is tested (dt = 0)\"",
+          "lean_quote": "bundles/x/statements/u06.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((w 2) + ... (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in the claimed range; the statement says nothing at nu = 0 (lam = 0). Recovering that case means unfolding the update (at lam = 0 it reduces to w 2), which the match rule does not allow.",
+          "spec_quote": "claimkinds.py: quantifier \"for all nu = a*dt/dx in the claimed range\"",
+          "lean_quote": "bundles/x/statements/u06.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((w 2) + ... (...)"
+        }
+      ],
+      "notes": "Apart from the missing nu = 0 (see overall_notes[0]), the update, layout (w 0..w 4 = um2..up2, as in `step`) and upper endpoint match the spec. The update (u0 + ((u0 - a*lam*(u0 - um1)) - a*lam*(...)))/2 is reproduced with w 0 = um2, w 1 = um1, w 2 = u0."
+    },
+    {
+      "tag": "u07",
+      "spec": "common/specs/u07.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "a = 3/2, so nu = 3/2*lam. The hypotheses 0 <= 3/2*lam <= 1 match the range, but `0 < lam` removes the endpoint nu = 0. The update does not divide by lam, so nu = 0 is a well-defined, claimed case.",
+          "spec_quote": "common/specs/u07.json claims.positive_cfl: [\"0\", \"1\"]; spec-format 3.1: \"lam > 0 is not assumed\", \"nu = 0 belongs to a range that contains it and is tested (dt = 0)\"",
+          "lean_quote": "bundles/x/statements/u07.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ (((3 : ℝ) / 2) * lam) → (((3 : ℝ) / 2) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - ((((3 : ℝ) / 2) * lam) * ((w 2) - (w 1)))))"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in [0, 1]. The statement leaves out nu = 0, and supplying it would mean unfolding the update.",
+          "spec_quote": "claimkinds.py: \"for all nu = a*dt/dx in the claimed range\"",
+          "lean_quote": "bundles/x/statements/u07.lean:26"
+        }
+      ],
+      "notes": "The update u0 - a*lam*(u0 - um1) with a = 3/2 is encoded correctly. See overall_notes[0]."
+    },
+    {
+      "tag": "u08",
+      "spec": "common/specs/u08.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "F = (a*uL + a*uR)/2 with a = 1 at constant q gives ((1*q0) + (1*q0))/2, which equals f = 1*q0. Correct."
+    },
+    {
+      "tag": "u09",
+      "spec": "common/specs/u09.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "a = 1, and the range [0, 433/500] is encoded as 0 <= 1*lam <= 433/500. The flux divides by lam (((a*lam)^2 + 1/4)/(2*lam)), so `0 < lam` is the no-junk side condition and not a lost case. spec-format 3.1 says a refutation at nu = 0 is not counted for a spec that divides by lam. The update formed from the flux matches node for node: w 1 = um1, w 2 = u0, w 3 = up1."
+    },
+    {
+      "tag": "u10",
+      "spec": "common/specs/u10.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The update u0 - lam*((u0 + sqrt(u0^2))/2*(u0 - um1) + (u0 - sqrt(u0^2))/2*(up1 - u0)) is reproduced exactly. The domain is lam*|u| <= 1/3, which equals claims.monotone_cfl \"1/3\" with f' = u. The statement has lam > 0."
+    },
+    {
+      "tag": "u11",
+      "spec": "common/specs/u11.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "At a constant state, F = a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL) with uL = uR = uLL = q 0 becomes 1*q + (1/2)*(1 - 1*lam)*minmod(q-q, q-q), where minmod is the max(0,min)+min(0,max) sqrt expansion. That is set equal to f = 1*q. Every sqrt argument is a square. The identity is restricted to lam > 0, but lam = dt/dx and consistent has no CFL key (overall_notes[2])."
+    },
+    {
+      "tag": "u12",
+      "spec": "common/specs/u12.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "A negation: ¬(∀ lam, 0 < lam → 0 <= lam <= 3/2 → TVD H). It implies that some nu in (0, 3/2] ⊂ [0, 3/2] gives an H that is not TVD, so the claim over the range [0, 3/2] fails. Restricting the negated range to lam > 0 only strengthens a negation. H is the flux with the limiter max(0, max(minmod(2r..), minmod(..,2..))) + min(0, min(...)), expanded through sqrt; I checked that it is the same function (also numerically). u12_statement_2 (sqrt args >= 0) holds trivially, since every argument is a square."
+    },
+    {
+      "tag": "u13",
+      "spec": "common/specs/u13.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The hypothesis `0 < lam` (a = 1, so nu = lam) removes the endpoint nu = 0 of the claimed range [\"0\", \"1\"]. The spec formula does not divide by lam, so nu = 0 is a well-defined, claimed case; the statement only covers 0 < nu <= hi.",
+          "spec_quote": "common/specs/u13.json claims.positive_cfl: [\"0\", \"1\"]; docs/spec-format.md:313-333 (spec-format-excerpt.md): \"the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\" and \"nu = 0 belongs to a range that contains it and is tested (dt = 0)\"",
+          "lean_quote": "bundles/x/statements/u13.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1)))))) (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in the claimed range; the statement says nothing at nu = 0 (lam = 0). Recovering that case means unfolding the update (at lam = 0 it reduces to w 2), which the match rule does not allow.",
+          "spec_quote": "claimkinds.py: quantifier \"for all nu = a*dt/dx in the claimed range\"",
+          "lean_quote": "bundles/x/statements/u13.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1)))))) (...)"
+        }
+      ],
+      "notes": "Apart from the missing nu = 0 (see overall_notes[0]), the update, layout (w 0..w 4 = um2..up2, as in `step`) and upper endpoint match the spec. The update from F = a*uL is u0 - lam*(a*u0 - a*um1), encoded correctly."
+    },
+    {
+      "tag": "u14",
+      "spec": "common/specs/u14.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "At uL = uR = q, the flux (((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 is reproduced node for node and set equal to f = q^2/2. The flux has no lam, so `0 < lam` is vacuous. Every sqrt argument is a square."
+    },
+    {
+      "tag": "u15",
+      "spec": "common/specs/u15.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The update from F = a*(uL + uR)/2 - a^2*lam*(uR - uL)/2 (a = 1) at q0/qp1 and qm1/q0 matches, minus q0 0. Conserves (fun q => True) g states that stepSum g n u = Σ_i g(u(i-2), u(i-1), u i, u(i+1), u(i+2)) = 0 for every n and every periodic u : Fin (n+1) → (Fin 1 → ℝ). Here g = (update) - q0 0, so the statement is Σ_i (u_i^{n+1} - u_i^n) = 0, which is the kind's quantifier. The order qm2 qm1 q0 qp1 qp2 matches stepSum."
+    },
+    {
+      "tag": "u16",
+      "spec": "common/specs/u16.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The update from F = a*(uL + minmod(uR - uL, uL - uLL)/2) uses uLL = qm1 and qm2 for the two interfaces, uses the sqrt minmod expansion, and subtracts q0 0 at the end. I checked that it is the same function. Every sqrt argument is a square (u16_statement_2). Conserves (fun q => True) g states that stepSum g n u = Σ_i g(u(i-2), u(i-1), u i, u(i+1), u(i+2)) = 0 for every n and every periodic u : Fin (n+1) → (Fin 1 → ℝ). Here g = (update) - q0 0, so the statement is Σ_i (u_i^{n+1} - u_i^n) = 0, which is the kind's quantifier. The order qm2 qm1 q0 qp1 qp2 matches stepSum."
+    },
+    {
+      "tag": "u17",
+      "spec": "common/specs/u17.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "A negation. The registry reads this kind's nu_range from claims.tvd_cfl = [\"0\", \"1\"]. The statement ¬(∀ lam, 0 < lam → 0 <= lam <= 1 → LocalMaxPrinciple H) gives some nu in (0, 1] that breaks the principle, so the claim fails. H is formed correctly from F = a*uL + a/2*(1 - a*lam)*(uR - uL) (Lax-Wendroff). The library's LocalMaxPrinciple bounds H by every m <= w k <= M over all five values. The kind's 3-point bound implies the 5-point bound, so ¬(5-point) implies ¬(3-point), as required."
+    },
+    {
+      "tag": "u18",
+      "spec": "common/specs/u18.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Same flux as u09; it divides by lam, so `0 < lam` is the no-junk condition. The range [0, 433/500] is encoded as 0 <= 1*lam <= 433/500. TVD H quantifies over every n with [NeZero n] and every periodic u : Fin n → ℝ, which is the kind's quantifier."
+    },
+    {
+      "tag": "u19",
+      "spec": "common/specs/u19.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The hypothesis `0 < lam` (a = 1, so nu = lam) removes the endpoint nu = 0 of the claimed range [\"0\", \"1\"]. The spec formula does not divide by lam, so nu = 0 is a well-defined, claimed case; the statement only covers 0 < nu <= hi.",
+          "spec_quote": "common/specs/u19.json claims.tvd_cfl: [\"0\", \"1\"]; docs/spec-format.md:313-333 (spec-format-excerpt.md): \"the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\" and \"nu = 0 belongs to a range that contains it and is tested (dt = 0)\"",
+          "lean_quote": "bundles/x/statements/u19.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in the claimed range; the statement says nothing at nu = 0 (lam = 0). Recovering that case means unfolding the update (at lam = 0 it reduces to w 2), which the match rule does not allow.",
+          "spec_quote": "claimkinds.py: quantifier \"for all nu = a*dt/dx in the claimed range\"",
+          "lean_quote": "bundles/x/statements/u19.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        }
+      ],
+      "notes": "Apart from the missing nu = 0 (see overall_notes[0]), the update, layout (w 0..w 4 = um2..up2, as in `step`) and upper endpoint match the spec. The limiter flux is the same as in u12, here with tvd_cfl [0,1], and it is encoded correctly. u19_statement_2 holds trivially."
+    },
+    {
+      "tag": "u20",
+      "spec": "common/specs/u20.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "a = 1, and the claimed range is nu in [-1, 1]. The hypothesis `0 < lam`, together with -1 <= lam <= 1, cuts it to (0, 1] and leaves out all of nu in [-1, 0). Only nu = 0 is legitimately excluded, because the flux divides by lam. For nu < 0 the spec formula is well defined, and the spec says lam > 0 is not assumed.",
+          "spec_quote": "common/specs/u20.json claims.positive_cfl: [\"-1\", \"1\"]; spec-format 3.1: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"",
+          "lean_quote": "bundles/x/statements/u20.lean:26: ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The hypothesis -1 <= 1*lam is dead under 0 < lam. The statement says nothing about nu in [-1, 0), which is half of the claimed range.",
+          "spec_quote": "claimkinds.py: \"for all nu = a*dt/dx in the claimed range: every stencil weight is >= 0\"",
+          "lean_quote": "bundles/x/statements/u20.lean:26"
+        }
+      ],
+      "notes": "The Lax-Friedrichs update formed from a*(uL + uR)/2 - (uR - uL)/(2*lam) is encoded correctly."
+    },
+    {
+      "tag": "u21",
+      "spec": "common/specs/u21.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The Engquist-Osher flux ((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 at u0/up1 and um1/u0 is reproduced. The domain is lam*|u| <= 1, which equals claims.monotone_cfl \"1\" with f' = u. The statement has lam > 0."
+    },
+    {
+      "tag": "u22",
+      "spec": "common/specs/u22.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The update from a*(uL + uR)/2 - a^2*lam*(uR - uL)/4 (note /4, as in the spec) minus q0 0. Conserves (fun q => True) g states that stepSum g n u = Σ_i g(u(i-2), u(i-1), u i, u(i+1), u(i+2)) = 0 for every n and every periodic u : Fin (n+1) → (Fin 1 → ℝ). Here g = (update) - q0 0, so the statement is Σ_i (u_i^{n+1} - u_i^n) = 0, which is the kind's quantifier. The order qm2 qm1 q0 qp1 qp2 matches stepSum."
+    },
+    {
+      "tag": "u23",
+      "spec": "common/specs/u23.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The update from the sqrt-based flux (as in u05) minus q0 0. Every sqrt argument is a square (u23_statement_2). Conserves (fun q => True) g states that stepSum g n u = Σ_i g(u(i-2), u(i-1), u i, u(i+1), u(i+2)) = 0 for every n and every periodic u : Fin (n+1) → (Fin 1 → ℝ). Here g = (update) - q0 0, so the statement is Σ_i (u_i^{n+1} - u_i^n) = 0, which is the kind's quantifier. The order qm2 qm1 q0 qp1 qp2 matches stepSum."
+    },
+    {
+      "tag": "u24",
+      "spec": "common/specs/u24.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The update from a*(uL + uR)/2, ending in `- q0 0`. Conserves (fun q => True) g states that stepSum g n u = Σ_i g(u(i-2), u(i-1), u i, u(i+1), u(i+2)) = 0 for every n and every periodic u : Fin (n+1) → (Fin 1 → ℝ). Here g = (update) - q0 0, so the statement is Σ_i (u_i^{n+1} - u_i^n) = 0, which is the kind's quantifier. The order qm2 qm1 q0 qp1 qp2 matches stepSum."
+    },
+    {
+      "tag": "u25",
+      "spec": "common/specs/u25.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "At a constant q, F = a*(uL + uR)/2 - (uR - uL)/(2*lam) gives (1*(q+q))/2 - (q-q)/(2*lam) = 1*q. `0 < lam` keeps the division by lam defined."
+    },
+    {
+      "tag": "u26",
+      "spec": "common/specs/u26.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The hypothesis `0 < lam` (a = 1, so nu = lam) removes the endpoint nu = 0 of the claimed range [\"0\", \"1\"]. The spec formula does not divide by lam, so nu = 0 is a well-defined, claimed case; the statement only covers 0 < nu <= hi.",
+          "spec_quote": "common/specs/u26.json claims.tvd_cfl: [\"0\", \"1\"]; docs/spec-format.md:313-333 (spec-format-excerpt.md): \"the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\" and \"nu = 0 belongs to a range that contains it and is tested (dt = 0)\"",
+          "lean_quote": "bundles/x/statements/u26.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in the claimed range; the statement says nothing at nu = 0 (lam = 0). Recovering that case means unfolding the update (at lam = 0 it reduces to w 2), which the match rule does not allow.",
+          "spec_quote": "claimkinds.py: quantifier \"for all nu = a*dt/dx in the claimed range\"",
+          "lean_quote": "bundles/x/statements/u26.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        }
+      ],
+      "notes": "Apart from the missing nu = 0 (see overall_notes[0]), the update, layout (w 0..w 4 = um2..up2, as in `step`) and upper endpoint match the spec. The registry reads nu_range for this kind from claims.tvd_cfl, and the statement uses [0,1] from it, which is correct. The MUSCL-minmod update is encoded correctly. On the 5-point stencil bound, see overall_notes[1]."
+    },
+    {
+      "tag": "u27",
+      "spec": "common/specs/u27.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "A negation. ¬(∀ lam, 0 < lam → 0 <= lam <= 1 → NonnegComb H) gives a nu in (0, 1] ⊂ [0, 1] where H is not a non-negative combination. That is the failure of the claim, and restricting to lam > 0 only strengthens a negation. H is the Lax-Wendroff update from a*(uL + uR)/2 - a^2*lam*(uR - uL)/2, encoded correctly. For a linear H, NonnegComb is exactly 'every stencil weight >= 0', because the weights are unique."
+    },
+    {
+      "tag": "u28",
+      "spec": "common/specs/u28.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "A negation of positivity on (0, 1] ⊂ [0, 1]. H = w 2 - lam*(1*w 3 - 1*w 2) is the update from F = a*uR (downwind), encoded correctly with w 3 = up1."
+    },
+    {
+      "tag": "u29",
+      "spec": "common/specs/u29.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The hypothesis `0 < lam` (a = 1, so nu = lam) removes the endpoint nu = 0 of the claimed range [\"0\", \"1\"]. The spec formula does not divide by lam, so nu = 0 is a well-defined, claimed case; the statement only covers 0 < nu <= hi.",
+          "spec_quote": "common/specs/u29.json claims.tvd_cfl: [\"0\", \"1\"]; docs/spec-format.md:313-333 (spec-format-excerpt.md): \"the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\" and \"nu = 0 belongs to a range that contains it and is tested (dt = 0)\"",
+          "lean_quote": "bundles/x/statements/u29.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in the claimed range; the statement says nothing at nu = 0 (lam = 0). Recovering that case means unfolding the update (at lam = 0 it reduces to w 2), which the match rule does not allow.",
+          "spec_quote": "claimkinds.py: quantifier \"for all nu = a*dt/dx in the claimed range\"",
+          "lean_quote": "bundles/x/statements/u29.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ... (...)"
+        }
+      ],
+      "notes": "Apart from the missing nu = 0 (see overall_notes[0]), the update, layout (w 0..w 4 = um2..up2, as in `step`) and upper endpoint match the spec. The flux (a*uL + a*uR)/2 - a*(uR - uL)/2 is reproduced unsimplified. The range is taken from tvd_cfl, as the registry says. On the 5-point stencil bound, see overall_notes[1]."
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "Every statement for a range key (positive_cfl, tvd_cfl, and tvd_cfl for local_max_principle) starts with `∀ lam : ℝ, 0 < lam → lo ≤ a*lam → a*lam ≤ hi`. The spec format says lam > 0 is NOT assumed for these keys and that nu = 0 belongs to the range and is tested. So each non-negated statement leaves out nu = 0. If a < 0 or lo < 0, it also leaves out all nu of the opposite sign to a. I count this as a mismatch (weaker than claimed) wherever the spec formula is defined at lam = 0, or for the lost lam < 0 part. It is benign only where the spec divides by lam and the range does not reach the other sign (u09, u18, where nu = 0 is junk), and in negations (u12, u17, u27, u28), where a smaller negated range only strengthens the negation.",
+      "units": [
+        "u01",
+        "u02",
+        "u06",
+        "u07",
+        "u13",
+        "u19",
+        "u20",
+        "u26",
+        "u29"
+      ],
+      "quotes": [
+        "common/spec-format-excerpt.md (docs/spec-format.md:313-327): \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"",
+        "common/spec-format-excerpt.md (docs/spec-format.md:330-333): \"nu = 0 belongs to a range that contains it and is tested (dt = 0). A refutation whose witness is at nu = 0 is not counted for a spec that divides by `lam`\"",
+        "bundles/x/statements/u01.lean:26 ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → ...",
+        "bundles/x/statements/u02.lean:26 ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ (((-1 : ℝ) / 2) * lam) → (((-1 : ℝ) / 2) * lam) ≤ (1 : ℝ) → ...",
+        "bundles/x/statements/u20.lean:26 ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → ..."
+      ]
+    },
+    {
+      "what": "The library's LocalMaxPrinciple bounds H w by m, M with m <= w k <= M for all five k, while the 3-point schemes depend only on w 1..w 3 (and MUSCL on w 0..w 3). The 5-value bound is implied by the 3/4-value bound, so negations (u17) are fine. A positive statement (u26, u29) gives the tighter bound by choosing the unused w 0 / w 4 equal to w 2. That uses only the fact that those variables do not occur in the statement's lambda, which is visible in the statement text, so I do not count it as a mismatch. If 'stencil' in the kind is read as the 5-point library stencil, the two are identical.",
+      "units": [
+        "u17",
+        "u26",
+        "u29"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Scheme.lean: def LocalMaxPrinciple (H : (Fin 5 → ℝ) → ℝ) : Prop := ∀ (w : Fin 5 → ℝ) (m M : ℝ), (∀ k, m ≤ w k ∧ w k ≤ M) → m ≤ H w ∧ H w ≤ M",
+        "claimkinds.py:127-131 \"min(stencil) <= u_i^{n+1} <= max(stencil)\""
+      ]
+    },
+    {
+      "what": "The consistent and conservative statements also carry `∀ lam, 0 < lam`. These kinds have no CFL key, and lam = dt/dx with a positive time step. The flux identities and telescoping sums do not depend on any range. Where the flux divides by lam (u20, u25), lam > 0 avoids junk. I do not count this as a defect.",
+      "units": [
+        "u04",
+        "u08",
+        "u11",
+        "u14",
+        "u15",
+        "u16",
+        "u22",
+        "u23",
+        "u24",
+        "u25"
+      ],
+      "quotes": [
+        "bundles/x/statements/u11.lean:22 ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → ...",
+        "bundles/x/statements/u15.lean:26 ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (...)"
+      ]
+    },
+    {
+      "what": "Layout check against the code. `step H u i = H ![u (i-1-1), u (i-1), u i, u (i+1), u (i+1+1)]`, so w 0..w 4 = um2, um1, u0, up1, up2. `stepSum g` passes (u(i-2), u(i-1), u i, u(i+1), u(i+2)) to qm2, qm1, q0, qp1, qp2. The header tables and part 4 agree with this in every unit. Method: I read every part-1 statement. I compared each H against the update formed from the spec (u0 - lam*(F(uL=u0,uR=up1,uLL=um1) - F(um1,u0,um2))), by hand for the short ones and by a /tmp script that evaluated the Lean text against the spec string at 2000 random and integer points with a junk-free sqrt. All 25 non-consistency units agree to rounding error, and the conservative ones agree after subtracting q0 0. The sqrt-encoded min/max/minmod are exact identities (sqrt(x^2) = |x|).",
+      "units": [],
+      "quotes": [
+        "common/lib/PhysVerify/Scheme.lean: def step (H : (Fin 5 → ℝ) → ℝ) {n : ℕ} [NeZero n] (u : Fin n → ℝ) : Fin n → ℝ := fun i => H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)]",
+        "common/lib/PhysVerify/Scheme.lean: def stepSum ... := ∑ i, g (u (i - 1 - 1)) (u (i - 1)) (u i) (u (i + 1)) (u (i + 1 + 1))"
+      ]
+    }
+  ]
+}

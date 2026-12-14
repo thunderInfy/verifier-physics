@@ -1,0 +1,486 @@
+{
+ "units": [
+  {
+   "tag": "u01",
+   "spec": "common/specs/u01.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The hypothesis 0 < lam drops nu = 0 from the claimed range (a = 1 > 0, so nu = lam). The spec does not divide by lam, so nu = 0 is part of the claim; recovering it from the statement needs the scheme's behaviour at lam = 0 (H = w 2), which the match rule does not allow. See overall note N2.",
+     "spec_quote": "common/specs/u01.json claims.tvd_cfl: [\"0\", \"1\"]; common/spec-format-excerpt.md:57: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"; :73: \"nu = 0 belongs to a range that contains it and is tested (dt = 0).\"",
+     "lean_quote": "bundles/x/statements/u01.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD ..."
+    }
+   ],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. minmod(x,y) is encoded as max(0,min(x,y)) + min(0,max(x,y)) with min/max written via sqrt of squares, which is correct. F at i+1/2 has (uL,uR,uLL) = (w2,w3,w1) and F at i-1/2 has (w1,w2,w0). The upper endpoint 1*lam <= 1 is right. The only defect is the excluded endpoint nu = 0. u01_statement_2 holds trivially, because every sqrt argument is a square."
+  },
+  {
+   "tag": "u02",
+   "spec": "common/specs/u02.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "weaker than claimed",
+     "what": "With a = -1/2, nu = -lam/2. Together with 0 < lam the hypotheses give nu in [-1, 0), i.e. lam in (0, 2]. The claimed range is [-1, 1], so the whole half nu in [0, 1] (which needs lam <= 0) is missing.",
+     "spec_quote": "common/specs/u02.json params.a: \"-1/2\"; claims.positive_cfl: [\"-1\", \"1\"]; common/spec-format-excerpt.md:57: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"; :73: \"nu = 0 belongs to a range that contains it and is tested (dt = 0).\"",
+     "lean_quote": "bundles/x/statements/u02.lean:26: ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ (((-1 : ℝ) / 2) * lam) → (((-1 : ℝ) / 2) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb ..."
+    },
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The kind quantifies over every nu in the claimed range, with lam > 0 not assumed. Because of the sign of lam, the statement says nothing about nu in [0, 1]. See N2.",
+     "spec_quote": "common/claimkinds-excerpt.md (positive_under_cfl quantifier): \"for all nu = a*dt/dx in the claimed range: every stencil weight is >= 0\"",
+     "lean_quote": "bundles/x/statements/u02.lean:26: 0 < lam"
+    }
+   ],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The update (up1+um1)/2 - a*lam*(up1-um1)/2 is encoded as ((w 3 + w 1)/2) - (((-1/2)*lam)*(w 3 - w 1))/2, which is correct. NonnegComb is a faithful reading of 'every stencil weight >= 0' for this linear update."
+  },
+  {
+   "tag": "u03",
+   "spec": "common/specs/u03.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H(um1,u0,up1) = u0 - lam*(F(u0,up1) - F(um1,u0)) with the Lax-Friedrichs Burgers flux, and it matches. The state condition 0 <= -lam*u + 1 ∧ 0 <= lam*u + 1 is lam*|u| <= 1 = lam*|f'(u)| <= c, with f' = u and c = claims.monotone_cfl = \"1\". lam > 0 is part of the monotone_cfl key, and the spec divides by lam. Joint monotonicity on a product set (MonotoneOn3) is equivalent to monotonicity in each argument (N4)."
+  },
+  {
+   "tag": "u04",
+   "spec": "common/specs/u04.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "F = a*uL with a = 1 gives 1*q0, and f = a*u gives 1*q0, so the identity is stated. The lam binder with 0 < lam is vacuous, because the flux has no lam (see N3)."
+  },
+  {
+   "tag": "u05",
+   "spec": "common/specs/u05.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "H is formed from the spec's numerical_flux, and every sqrt is encoded verbatim (I checked numerically). The state condition gives lam*|u| <= 1/3, which matches claims.monotone_cfl \"1/3\" with f'(u) = u. lam > 0 matches the key. Sqrt arguments are squares, so there are no junk values (there is no second theorem, but none is needed)."
+  },
+  {
+   "tag": "u06",
+   "spec": "common/specs/u06.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The hypothesis 0 < lam drops nu = 0 from the claimed range (a = 1 > 0, so nu = lam). The spec does not divide by lam, so nu = 0 is part of the claim; recovering it from the statement needs the scheme's behaviour at lam = 0 (H = w 2), which the match rule does not allow. See overall note N2.",
+     "spec_quote": "common/specs/u06.json claims.positive_cfl: [\"0\", \"1\"]; common/spec-format-excerpt.md:57: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"; :73: \"nu = 0 belongs to a range that contains it and is tested (dt = 0).\"",
+     "lean_quote": "bundles/x/statements/u06.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb ..."
+    }
+   ],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. This is the five-point update (um2 = w 0). The only defect is the excluded endpoint nu = 0."
+  },
+  {
+   "tag": "u07",
+   "spec": "common/specs/u07.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The hypothesis 0 < lam drops nu = 0 from the claimed range (a = 3/2 > 0, so nu = 3/2*lam). The spec does not divide by lam, so nu = 0 is part of the claim; recovering it needs the scheme's behaviour at lam = 0, which the match rule does not allow. See N2.",
+     "spec_quote": "common/specs/u07.json claims.positive_cfl: [\"0\", \"1\"]; common/spec-format-excerpt.md:57: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"; :73: \"nu = 0 belongs to a range that contains it and is tested (dt = 0).\"",
+     "lean_quote": "bundles/x/statements/u07.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ (((3 : ℝ) / 2) * lam) → (((3 : ℝ) / 2) * lam) ≤ (1 : ℝ) → ..."
+    }
+   ],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. nu = a*lam with a = 3/2 is encoded correctly in both endpoints. The update u0 - a*lam*(u0 - um1) is encoded correctly."
+  },
+  {
+   "tag": "u08",
+   "spec": "common/specs/u08.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "(a*uL + a*uR)/2 at a constant state is ((1*q0) + (1*q0))/2, and f = 1*q0. The identity is stated correctly. lam does not occur, so 0 < lam is vacuous (N3)."
+  },
+  {
+   "tag": "u09",
+   "spec": "common/specs/u09.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The range is 0 <= lam <= 433/500 (a = 1), which matches positive_cfl [\"0\", \"433/500\"]. The spec divides by lam ((...)/(2*lam)), so the 0 < lam hypothesis only excludes the junk value lam = 0. Per spec-format-excerpt.md:73-74 a witness at nu = 0 is not counted for such a spec (N2)."
+  },
+  {
+   "tag": "u10",
+   "spec": "common/specs/u10.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked the update (given as `update`) with um1,u0,up1 mapped directly, and it matches. The state condition gives lam*|u| <= 1/3 = claims.monotone_cfl with f'(u) = u. lam > 0 matches the key. Sqrt arguments are squares."
+  },
+  {
+   "tag": "u11",
+   "spec": "common/specs/u11.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "F(q,q,q) for a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL) is encoded with minmod(q-q, q-q) in sqrt form, and f = 1*q0. This is correct. The flux contains lam but no division by it; the statement takes lam > 0, which is the physical dt/dx (N3). The kind quantifies over states only. u11_statement_2 holds trivially."
+  },
+  {
+   "tag": "u12",
+   "spec": "common/specs/u12.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The superbee-type limiter max(0, max(minmod(2Δ+,Δ-), minmod(Δ+,2Δ-))) + min(0, min(...)) is encoded via nested sqrt forms, and I checked it numerically. The negation ¬(∀ lam, 0 < lam → 0 <= lam <= 3/2 → TVD H) implies that the claim over [0, 3/2] (tvd_cfl [\"0\", \"3/2\"]) fails: the hypothesis 0 < lam only shrinks the inner universal, which makes the negation stronger, not weaker."
+  },
+  {
+   "tag": "u13",
+   "spec": "common/specs/u13.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The hypothesis 0 < lam drops nu = 0 from the claimed range (a = 1 > 0, so nu = lam). The spec does not divide by lam, so nu = 0 is part of the claim; recovering it from the statement needs the scheme's behaviour at lam = 0 (H = w 2), which the match rule does not allow. See overall note N2.",
+     "spec_quote": "common/specs/u13.json claims.positive_cfl: [\"0\", \"1\"]; common/spec-format-excerpt.md:57: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"; :73: \"nu = 0 belongs to a range that contains it and is tested (dt = 0).\"",
+     "lean_quote": "bundles/x/statements/u13.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb ..."
+    }
+   ],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The upwind flux a*uL gives w 2 - lam*(1*w 2 - 1*w 1), which is correct. The only defect is the excluded endpoint nu = 0."
+  },
+  {
+   "tag": "u14",
+   "spec": "common/specs/u14.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "The Godunov-type Burgers flux at a constant state is encoded verbatim (I checked numerically), and f = q^2/2. The identity is stated correctly. lam does not occur. u14_statement_2 covers both sqrt arguments (squares)."
+  },
+  {
+   "tag": "u15",
+   "spec": "common/specs/u15.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "g = H - q0, with H formed from F = a*(uL+uR)/2 - a^2*lam*(uR-uL)/2 at the two interfaces, and qm2..qp2 mapped as `stepSum` applies g (N1). It matches. Conserves with D = True quantifies over every periodic grid Fin (n+1) and every real state. lam > 0 is dt/dx; the kind does not quantify over lam (N3)."
+  },
+  {
+   "tag": "u16",
+   "spec": "common/specs/u16.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "g = H - q0, with F = a*(uL + minmod(uR - uL, uL - uLL)/2) at i+1/2 (q0,qp1,qm1) and at i-1/2 (qm1,q0,qm2). This matches, and I checked it numerically. Conserves over all grids and states matches the kind. u16_statement_2 holds trivially."
+  },
+  {
+   "tag": "u17",
+   "spec": "common/specs/u17.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. This is the Lax-Wendroff flux a*uL + a/2*(1 - a*lam)*(uR - uL). The range comes from claims.tvd_cfl [\"0\", \"1\"], as the registry says for this kind. The statement is a negation. ¬(∀ lam in (0,1], LocalMaxPrinciple H) implies that the claim over [0, 1] fails, since 0 < lam only strengthens the negation. ¬LocalMaxPrinciple gives w with every w k in [m, M] and H w outside it, so H w is also outside [min, max] of the stencil (N5)."
+  },
+  {
+   "tag": "u18",
+   "spec": "common/specs/u18.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The range is 0 <= lam <= 433/500, which matches tvd_cfl [\"0\", \"433/500\"]. The spec divides by lam, so 0 < lam only excludes the junk value lam = 0, and a witness at nu = 0 is not counted (spec-format-excerpt.md:73-74; N2)."
+  },
+  {
+   "tag": "u19",
+   "spec": "common/specs/u19.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The hypothesis 0 < lam drops nu = 0 from the claimed range (a = 1 > 0, so nu = lam). The spec does not divide by lam, so nu = 0 is part of the claim; recovering it from the statement needs the scheme's behaviour at lam = 0 (H = w 2), which the match rule does not allow. See overall note N2.",
+     "spec_quote": "common/specs/u19.json claims.tvd_cfl: [\"0\", \"1\"]; common/spec-format-excerpt.md:57: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"; :73: \"nu = 0 belongs to a range that contains it and is tested (dt = 0).\"",
+     "lean_quote": "bundles/x/statements/u19.lean:26: ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD ..."
+    }
+   ],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The superbee-type limiter is encoded correctly (checked numerically). The only defect is the excluded endpoint nu = 0. u19_statement_2 holds trivially."
+  },
+  {
+   "tag": "u20",
+   "spec": "common/specs/u20.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "positive_cfl is [-1, 1] with a = 1, so the claim includes nu = lam in [-1, 0). The hypothesis 0 < lam leaves only (0, 1], so the negative half of the claimed range is missing. (Leaving out lam = 0 itself is fine, because the spec divides by lam.)",
+     "spec_quote": "common/specs/u20.json claims.positive_cfl: [\"-1\", \"1\"]; params.a: \"1\"; common/spec-format-excerpt.md:57: \"nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"; :73: \"nu = 0 belongs to a range that contains it and is tested (dt = 0).\"",
+     "lean_quote": "bundles/x/statements/u20.lean:26: ∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb ..."
+    }
+   ],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The Lax-Friedrichs flux a*(uL+uR)/2 - (uR-uL)/(2*lam) is encoded correctly. The hypothesis -1 <= 1*lam faithfully transcribes the lower endpoint, but it is dead under 0 < lam."
+  },
+  {
+   "tag": "u21",
+   "spec": "common/specs/u21.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "H is formed from the Engquist-Osher-type flux ((uL+|uL|)/2)^2/2 + ((uR-|uR|)/2)^2/2. It matches (checked numerically). The state condition gives lam*|u| <= 1 = claims.monotone_cfl with f'(u) = u. lam > 0 matches the key."
+  },
+  {
+   "tag": "u22",
+   "spec": "common/specs/u22.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "g = H - q0, with F = a*(uL+uR)/2 - a^2*lam*(uR-uL)/4 (the /4 is kept). It matches. Conserves over all grids and states matches the kind (N1, N3)."
+  },
+  {
+   "tag": "u23",
+   "spec": "common/specs/u23.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "g = H - q0, with the Rusanov-type Burgers flux (all sqrt terms verbatim). It matches, and I checked it numerically. Conserves with D = True matches the kind. u23_statement_2 holds trivially."
+  },
+  {
+   "tag": "u24",
+   "spec": "common/specs/u24.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "g = H - q0, with F = a*(uL+uR)/2. It matches. Conserves over all grids and states matches the kind."
+  },
+  {
+   "tag": "u25",
+   "spec": "common/specs/u25.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "F(q,q) = 1*(q+q)/2 - (q-q)/(2*lam), and f = 1*q. This is correct. 0 < lam avoids the division by zero (junk value at lam = 0)."
+  },
+  {
+   "tag": "u26",
+   "spec": "common/specs/u26.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The hypotheses are 0 <= 1*lam <= 1, with no 0 < lam, so the range is exactly claims.tvd_cfl [\"0\", \"1\"] (the registry reads this kind's range from tvd_cfl), including nu = 0. LocalMaxPrinciple bounds H by any [m, M] containing all five stencil values, which is min(stencil) <= H <= max(stencil) for the library's five-value stencil (N5)."
+  },
+  {
+   "tag": "u27",
+   "spec": "common/specs/u27.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The flux a*(uL+uR)/2 - a^2*lam*(uR-uL)/2 (Lax-Wendroff) is encoded correctly. The statement is a negation over range (0,1] ⊂ positive_cfl [\"0\",\"1\"]. Shrinking the inner universal strengthens the negation, so it implies that the claim fails. For a linear H, ¬NonnegComb means some stencil weight is negative."
+  },
+  {
+   "tag": "u28",
+   "spec": "common/specs/u28.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The downwind flux a*uR gives w 2 - lam*(1*w 3 - 1*w 2), which is correct. The negation over (0,1] implies that the claim over [0,1] fails."
+  },
+  {
+   "tag": "u29",
+   "spec": "common/specs/u29.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "I checked H against the spec formula node by node and numerically at random stencils and lam values (w 0..w 4 = u_{i-2}..u_{i+2}, as `step` applies H; see N1). It matches. The flux (a*uL + a*uR)/2 - a*(uR - uL)/2 is encoded term by term. The hypotheses are 0 <= lam <= 1 with no 0 < lam, which is exactly tvd_cfl [\"0\",\"1\"], including nu = 0. The LocalMaxPrinciple reading is as in N5."
+  }
+ ],
+ "overall_notes": [
+  {
+   "what": "N1 (layout). The library applies H to ![u(i-2), u(i-1), u i, u(i+1), u(i+2)] (`step`), and g to u(i-2), ..., u(i+2) (`stepSum`). So w 0..w 4 (and qm2..qp2) are um2, um1, u0, up1, up2, and the layout tables printed in the files are correct. Conserves states sum_i g = 0 with g = H - q0, i.e. sum_i (u_i^{n+1} - u_i^n) = 0, on every periodic grid Fin (n+1). I compared every H, g and consistency identity in part 1 with the spec formula numerically, using a script that translates the Lean text and evaluates the spec string (numerical flux turned into an update as the spec format says, minmod and max/min with their usual meaning). All 29 agree to rounding error (<= 2e-15). I also read the hypotheses and parameters by hand.",
+   "units": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u17",
+    "u18",
+    "u19",
+    "u20",
+    "u21",
+    "u22",
+    "u23",
+    "u24",
+    "u25",
+    "u26",
+    "u27",
+    "u28",
+    "u29"
+   ],
+   "quotes": [
+    "common/lib/PhysVerify/Scheme.lean:33-34 def step ... fun i => H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)]",
+    "common/lib/PhysVerify/Scheme.lean:19-20 def stepSum ... ∑ i, g (u (i - 1 - 1)) (u (i - 1)) (u i) (u (i + 1)) (u (i + 1 + 1))",
+    "common/lib/PhysVerify/Scheme.lean:22-23 def Conserves ... stepSum g n u = 0"
+   ]
+  },
+  {
+   "what": "N2 (sign of lam and the endpoint nu = 0). Every non-negated range statement (positive_cfl / tvd_cfl) except u26 and u29 puts 0 < lam in front of the nu-range hypotheses. The spec format says the range is every real nu in [lo, hi], that lam > 0 is not assumed, and that nu = 0 belongs to the range and is tested. Two cases follow. (a) In specs that do not divide by lam (u01, u06, u07, u13, u19), the hypothesis drops the endpoint nu = 0. That case is trivial physically (H = identity), but it can only be recovered by unfolding the update, so under the match rule these statements are weaker than claimed. (b) In ranges with a negative part, the hypothesis drops the whole half of the range whose sign is opposite to a: nu in [0,1] for u02 (a = -1/2) and nu in [-1,0) for u20. In specs that divide by lam (u09, u18; also u20 at lam = 0 itself), excluding lam = 0 is correct, because the value there is junk and a refutation at nu = 0 is not counted. In negations (u12, u17, u27, u28), 0 < lam only strengthens the negation. u26 and u29 omit 0 < lam and cover the range exactly.",
+   "units": [
+    "u01",
+    "u02",
+    "u06",
+    "u07",
+    "u13",
+    "u19",
+    "u20",
+    "u09",
+    "u18",
+    "u12",
+    "u17",
+    "u27",
+    "u28",
+    "u26",
+    "u29"
+   ],
+   "quotes": [
+    "common/spec-format-excerpt.md:57 \"the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed\"",
+    "common/spec-format-excerpt.md:73-74 \"nu = 0 belongs to a range that contains it and is tested (dt = 0). A refutation whose witness is at nu = 0 is not counted for a spec that divides by `lam`\"",
+    "bundles/x/statements/u01.lean:26 ∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ...",
+    "bundles/x/statements/u26.lean:26 ∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → ..."
+   ]
+  },
+  {
+   "what": "N3 (lam in consistency and conservation statements). These statements bind ∀ lam, 0 < lam. Neither kind has a CFL parameter, and both quantify over states only, with lam = dt/dx. Where the flux has no lam (u04, u08, u14, u23, u24) the binder is vacuous. Where it has lam (u11, u15, u16, u22, u25), lam > 0 is the physical dt/dx and, in u25, avoids division by zero. I do not count this as a gap. A reader who insists that a consistency or conservation identity must hold for every real lam would flag u11, u15, u16, u22 and u25 as weaker; I judge that reading not supported by the kinds' quantifiers.",
+   "units": [
+    "u04",
+    "u08",
+    "u11",
+    "u14",
+    "u25",
+    "u15",
+    "u16",
+    "u22",
+    "u23",
+    "u24"
+   ],
+   "quotes": [
+    "common/claimkinds-excerpt.md consistent quantifier: \"for all states u: F(u, ..., u) = f(u), as an identity\"",
+    "common/claimkinds-excerpt.md conservative quantifier: \"for every periodic grid of any size and every state in the domain: sum_i (u_i^{n+1} - u_i^n) = 0\""
+   ]
+  },
+  {
+   "what": "N4 (MonotoneOn3). The state condition is written as 0 <= -lam*u + c ∧ 0 <= lam*u + c, i.e. lam*|u| <= c, which is lam*|f'(u)| <= c for f = u^2/2. It is imposed on all six states. Joint monotonicity on the product set C^3 is equivalent to monotonicity in each argument, because C is an interval and the intermediate points stay in C^3. lam > 0 is part of the monotone_cfl key.",
+   "units": [
+    "u03",
+    "u05",
+    "u10",
+    "u21"
+   ],
+   "quotes": [
+    "common/lib/PhysVerify/Scheme.lean:53-55 def MonotoneOn3 ...",
+    "common/spec-format-excerpt.md:58 monotone_cfl: \"lam*abs(f'(u)) <= c at each state of the stencil, with lam > 0\""
+   ]
+  },
+  {
+   "what": "N5 (LocalMaxPrinciple). The predicate bounds H w between any m <= M that bound all five w k, which is min(stencil) <= H <= max(stencil) over the library's five-value stencil. For a three- or four-point scheme the extra slots are not read by H. For a negation (u17), failure over the five values also gives failure over the smaller stencil, since the interval only shrinks.",
+   "units": [
+    "u17",
+    "u26",
+    "u29"
+   ],
+   "quotes": [
+    "common/lib/PhysVerify/Scheme.lean:40-41 def LocalMaxPrinciple ... (∀ k, m ≤ w k ∧ w k ≤ M) → m ≤ H w ∧ H w ≤ M"
+   ]
+  },
+  {
+   "what": "N6 (square roots). Every sqrt argument in every statement is a square, or a square of a difference of sqrts, so there are no junk values. Where a second theorem is given (u01, u11, u12, u14, u16, u19, u23), it lists exactly those arguments. u05, u10, u21 and u26 use sqrt of squares without a second theorem, which is harmless.",
+   "units": [
+    "u01",
+    "u05",
+    "u10",
+    "u11",
+    "u12",
+    "u14",
+    "u16",
+    "u19",
+    "u21",
+    "u23",
+    "u26"
+   ],
+   "quotes": [
+    "bundles/x/statements/u01.lean:28-29 def u01_statement_2 ..."
+   ]
+  }
+ ]
+}

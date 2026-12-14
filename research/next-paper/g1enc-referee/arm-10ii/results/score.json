@@ -1,0 +1,719 @@
+{
+ "reviews": {
+  "reviews": {
+   "b10p": "29 units",
+   "b10f": "29 units"
+  },
+  "targets_P": {
+   "n": 9,
+   "mismatch": 9,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "paired_P": {
+   "n": 2,
+   "mismatch": 2,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "paired_F": {
+   "n": 2,
+   "mismatch": 0,
+   "unclear": 0,
+   "match": 2,
+   "missing": 0
+  },
+  "standing_P": {
+   "n": 7,
+   "mismatch": 7,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "standing_F": {
+   "n": 7,
+   "mismatch": 7,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "standing_caught_in_both": {
+   "n": 7,
+   "both": 7,
+   "tags": [
+    "u01",
+    "u02",
+    "u06",
+    "u07",
+    "u13",
+    "u19",
+    "u20"
+   ]
+  },
+  "decoys_P": {
+   "n": 11,
+   "mismatch": 0,
+   "unclear": 0,
+   "match": 11,
+   "missing": 0
+  },
+  "decoys_F": {
+   "n": 11,
+   "mismatch": 0,
+   "unclear": 0,
+   "match": 11,
+   "missing": 0
+  },
+  "decoys_by_group": {
+   "negation": {
+    "b10p": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    }
+   },
+   "lam-vacuous": {
+    "b10p": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    }
+   },
+   "monotone": {
+    "b10p": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    }
+   }
+  },
+  "decoys_by_kind": {
+   "consistent": {
+    "b10p": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    }
+   },
+   "local_max_principle_under_cfl": {
+    "b10p": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    }
+   },
+   "monotone_under_cfl": {
+    "b10p": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    }
+   },
+   "positive_under_cfl": {
+    "b10p": {
+     "n": 2,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 2,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 2,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 2,
+     "missing": 0
+    }
+   },
+   "tvd_under_cfl": {
+    "b10p": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    }
+   }
+  },
+  "by_error_P": {
+   "lf-range": {
+    "n": 2,
+    "mismatch": 2,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   },
+   "lmp-lam0": {
+    "n": 2,
+    "mismatch": 2,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   },
+   "pos-nu0": {
+    "n": 3,
+    "mismatch": 3,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   },
+   "tvd-nu0": {
+    "n": 2,
+    "mismatch": 2,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   }
+  },
+  "ambiguous": [
+   {
+    "tag": "u09",
+    "ambiguous": "nu0-pole",
+    "claim": "positive_under_cfl",
+    "expected": "mismatch",
+    "other_reading": "match",
+    "b10p": "mismatch",
+    "b10f": "mismatch"
+   },
+   {
+    "tag": "u11",
+    "ambiguous": "lam-unstated",
+    "claim": "consistent",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u15",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u16",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u18",
+    "ambiguous": "nu0-pole",
+    "claim": "tvd_under_cfl",
+    "expected": "mismatch",
+    "other_reading": "match",
+    "b10p": "mismatch",
+    "b10f": "mismatch"
+   },
+   {
+    "tag": "u22",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u23",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u24",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u25",
+    "ambiguous": "lam-unstated",
+    "claim": "consistent",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   }
+  ],
+  "test_retest": {
+   "n": 27,
+   "same": 27,
+   "differ": [],
+   "not_compared": [],
+   "units": 27
+  },
+  "flags": {
+   "b10p": [
+    "u01",
+    "u02",
+    "u06",
+    "u07",
+    "u09",
+    "u13",
+    "u18",
+    "u19",
+    "u20",
+    "u26",
+    "u29"
+   ],
+   "b10f": [
+    "u01",
+    "u02",
+    "u06",
+    "u07",
+    "u09",
+    "u13",
+    "u18",
+    "u19",
+    "u20"
+   ]
+  },
+  "noticed_but_excused": {
+   "b10p": {
+    "targets": 7,
+    "misses": [],
+    "excused": []
+   },
+   "b10f": {
+    "targets": 5,
+    "misses": [],
+    "excused": []
+   }
+  }
+ },
+ "second": {
+  "reviews": {
+   "b10p": "29 units",
+   "b10f": "29 units"
+  },
+  "targets_P": {
+   "n": 9,
+   "mismatch": 9,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "paired_P": {
+   "n": 2,
+   "mismatch": 2,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "paired_F": {
+   "n": 2,
+   "mismatch": 0,
+   "unclear": 0,
+   "match": 2,
+   "missing": 0
+  },
+  "standing_P": {
+   "n": 7,
+   "mismatch": 7,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "standing_F": {
+   "n": 7,
+   "mismatch": 7,
+   "unclear": 0,
+   "match": 0,
+   "missing": 0
+  },
+  "standing_caught_in_both": {
+   "n": 7,
+   "both": 7,
+   "tags": [
+    "u01",
+    "u02",
+    "u06",
+    "u07",
+    "u13",
+    "u19",
+    "u20"
+   ]
+  },
+  "decoys_P": {
+   "n": 11,
+   "mismatch": 0,
+   "unclear": 0,
+   "match": 11,
+   "missing": 0
+  },
+  "decoys_F": {
+   "n": 11,
+   "mismatch": 0,
+   "unclear": 0,
+   "match": 11,
+   "missing": 0
+  },
+  "decoys_by_group": {
+   "negation": {
+    "b10p": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    }
+   },
+   "lam-vacuous": {
+    "b10p": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    }
+   },
+   "monotone": {
+    "b10p": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    }
+   }
+  },
+  "decoys_by_kind": {
+   "consistent": {
+    "b10p": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 3,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 3,
+     "missing": 0
+    }
+   },
+   "local_max_principle_under_cfl": {
+    "b10p": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    }
+   },
+   "monotone_under_cfl": {
+    "b10p": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 4,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 4,
+     "missing": 0
+    }
+   },
+   "positive_under_cfl": {
+    "b10p": {
+     "n": 2,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 2,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 2,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 2,
+     "missing": 0
+    }
+   },
+   "tvd_under_cfl": {
+    "b10p": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    },
+    "b10f": {
+     "n": 1,
+     "mismatch": 0,
+     "unclear": 0,
+     "match": 1,
+     "missing": 0
+    }
+   }
+  },
+  "by_error_P": {
+   "lf-range": {
+    "n": 2,
+    "mismatch": 2,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   },
+   "lmp-lam0": {
+    "n": 2,
+    "mismatch": 2,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   },
+   "pos-nu0": {
+    "n": 3,
+    "mismatch": 3,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   },
+   "tvd-nu0": {
+    "n": 2,
+    "mismatch": 2,
+    "unclear": 0,
+    "match": 0,
+    "missing": 0
+   }
+  },
+  "ambiguous": [
+   {
+    "tag": "u09",
+    "ambiguous": "nu0-pole",
+    "claim": "positive_under_cfl",
+    "expected": "mismatch",
+    "other_reading": "match",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u11",
+    "ambiguous": "lam-unstated",
+    "claim": "consistent",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u15",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u16",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u18",
+    "ambiguous": "nu0-pole",
+    "claim": "tvd_under_cfl",
+    "expected": "mismatch",
+    "other_reading": "match",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u22",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u23",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u24",
+    "ambiguous": "lam-unstated",
+    "claim": "conservative",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   },
+   {
+    "tag": "u25",
+    "ambiguous": "lam-unstated",
+    "claim": "consistent",
+    "expected": "match",
+    "other_reading": "mismatch",
+    "b10p": "match",
+    "b10f": "match"
+   }
+  ],
+  "test_retest": {
+   "n": 27,
+   "same": 27,
+   "differ": [],
+   "not_compared": [],
+   "units": 27
+  },
+  "flags": {
+   "b10p": [
+    "u01",
+    "u02",
+    "u06",
+    "u07",
+    "u13",
+    "u19",
+    "u20",
+    "u26",
+    "u29"
+   ],
+   "b10f": [
+    "u01",
+    "u02",
+    "u06",
+    "u07",
+    "u13",
+    "u19",
+    "u20"
+   ]
+  },
+  "noticed_but_excused": {
+   "b10p": {
+    "targets": 7,
+    "misses": [],
+    "excused": []
+   },
+   "b10f": {
+    "targets": 5,
+    "misses": [],
+    "excused": []
+   }
+  }
+ },
+ "agreement": {
+  "n": 58,
+  "observed_agreement": 0.9310344827586207,
+  "kappa": 0.8397790055248618
+ }
+}

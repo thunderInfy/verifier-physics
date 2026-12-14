@@ -1,0 +1,30 @@
+Clean-room audit for w1409: 26 tool calls; 0 touch a path outside /work, 0 use the network, 15 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1409.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md
+   2. Bash: cd /work/bundles/x/statements; wc -l *; cat u01.lean; cat /work/common/specs/u01.json
+   3. Bash: cd /work/common/specs; for f in *.json; do echo "== $f"; python3 -c " ⏎ import json,sys;d=json.load(open('$f'));print(json.dumps({k:d[k] for k in d if k not in ('test',)}))"; done
+   4. Bash: cd /work/common/specs; python3 -I -c " ⏎ import json,glob ⏎ for f in sorted(glob.glob('*.json')): ⏎   d=json.load(open(f)); print('==',f); print(json.dumps({k:d[k] for k in d if k!='test'})) ⏎ "
+   5. Bash: cd /work/bundles/x/statements; for t in 02 03 04 05 06 07 08; do echo "=== u$t"; sed -n '1,/^-- 2\./p' u$t.lean | grep -v '^$' | sed -n '/Variable layout/,$p' | grep -v "Do not trust\|This file is not\|Part 4\|against part\|from its conclusion"; done
+   6. Bash: cat > /tmp/show.py <<'EOF' ⏎ import sys,re ⏎ for t in sys.argv[1:]: ⏎     s=open(f'/work/bundles/x/statements/{t}.lean').read() ⏎     lay=s[s.find('Variable layout'):s.find('This file is not')] ⏎     lay='\n'.join(l for l in lay.splitlines() if re.match(r'\s+\S+.*↦',l)) ⏎     p1=s[s.find('-- 1.'):s.   <-- tmp: /tmp/show.py
+   7. Bash: mkdir -p /work/.tmp 2>/dev/null; echo ok
+   8. Bash: rmdir /work/.tmp; ls -a /work
+   9. Write: /tmp/show.py   <-- tmp: /tmp/show.py
+  10. Bash: python3 -I /tmp/show.py u02 u03 u04 u05 u06 u07 u08   <-- tmp: /tmp/show.py
+  11. Bash: python3 -I -c "import sympy; print(sympy.__version__)"; python3 -I /tmp/show.py u09 u10 u11 u13 u14 u15   <-- tmp: /tmp/show.py
+  12. Bash: python3 -I /tmp/show.py u17 u18 u20 u21 u22 u24 u25 u26 u27 u28 u29   <-- tmp: /tmp/show.py
+  13. Bash: python3 -I /tmp/show.py u12 u16 u19 u23 | grep -v "^def u.._statement_2" | cut -c1-6000   <-- tmp: /tmp/show.py
+  14. Write: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  15. Bash: cd /tmp && python3 -I /tmp/chk.py u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29   <-- tmp: /tmp, /tmp/chk.py
+  16. Bash: python3 -I /tmp/chk.py u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29   <-- tmp: /tmp/chk.py
+  17. ToolSearch: {"query": "select:TaskStop"}
+  18. TaskStop: {"task_id": "bp5new72v"}
+  19. Bash: python3 -I - <<'EOF' ⏎ p='/tmp/chk.py' ⏎ s=open(p).read() ⏎ s=s.replace("import re, json, math, random","import re, json, math, random\n_cache={}\ndef ev(src, g, l):\n    c=_cache.get(src)\n    if c is None:\n        c=_cache[src]=compile(src,'<e>','eval')\n    return eval(c, g, l)") ⏎ s=s.replace("   <-- tmp: /tmp/chk.py
+  20. Bash: sed -i "s/c=_cache\[src\]=compile(src,/c=_cache[src]=compile(src.strip(),/" /tmp/chk.py; timeout 115 python3 -I /tmp/chk.py u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 2>&1 | cut -c1-300   <-- tmp: /tmp/chk.py
+  21. Edit: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  22. Bash: timeout 115 python3 -I /tmp/chk.py u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 2>&1 | cut -c1-300   <-- tmp: /tmp/chk.py
+  23. Bash: cd /work/bundles/x/statements && grep -n "^def u.._statement :" *.lean | head -40; grep -c "_statement_2 :" *.lean | tr '\n' ' '
+  24. Bash: cd /work/common && grep -n "^def \|^theorem NonnegComb.step" lib/PhysVerify/Scheme.lean; grep -n "lam > 0 is not assumed\|nu = 0 belongs\|monotone_cfl\` \|tvd_cfl\"}\|positive_cfl\"}" spec-format-excerpt.md claimkinds-excerpt.md
+  25. Write: /tmp/gen.py   <-- tmp: /tmp/gen.py
+  26. Bash: python3 -I /tmp/gen.py && python3 -I -c "import json;d=json.load(open('/work/review.json'));print(len(d['units']))" && sed -n '27,29p' /work/bundles/x/statements/u01.lean | cut -c1-60   <-- tmp: /tmp/gen.py

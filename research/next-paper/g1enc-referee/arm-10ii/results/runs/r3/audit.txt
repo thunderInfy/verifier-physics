@@ -1,0 +1,23 @@
+Clean-room audit for w1408: 19 tool calls; 0 touch a path outside /work, 0 use the network, 11 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1408.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md
+   2. Bash: cd /work/common/specs; for f in u0{1..9}.json; do echo "== $f"; cat $f; echo; done
+   3. Bash: cd /work/bundles/x/statements; cat u01.lean; cat u02.lean
+   4. Bash: cd /work/common/specs; for f in u*.json; do echo "== $f"; cat $f; echo; done
+   5. Bash: cd /work/common/specs && tail -n +1 u*.json
+   6. Bash: cd /work/bundles/x/statements && for f in u*.lean; do echo "=== $f"; grep -n -E '^\s+(w [0-4]|q|lam|um|u0|up|a ) ?↦|↦' $f | head -12; awk '/^-- 1\. The statement/{p=1} /^-- 2\./{p=0} p{print FILENAME":"FNR": "$0}' $f; grep -n '^-- 3' $f; done > /tmp/part1.txt; wc -c /tmp/part1.txt   <-- tmp: /tmp/part1.txt
+   7. Bash: cd /work/bundles/x/statements && awk 'FNR==1{print "=== " FILENAME} /↦/{print FILENAME":"FNR": "$0} /^-- 1\. The statement/{p=1} /^-- 2\./{p=0} p{print FILENAME":"FNR": "$0} /^-- 3/{print FILENAME":"FNR": "$0}' u*.lean > /tmp/part1.txt; wc -c /tmp/part1.txt   <-- tmp: /tmp/part1.txt
+   8. Bash: cd /work/bundles/x/statements && cat > /tmp/ex.awk <<'EOF' ⏎ FNR==1{print "=== " FILENAME} ⏎ /↦/{print FILENAME":"FNR": "$0} ⏎ /^-- 1\. The statement/{p=1} ⏎ /^-- 2\./{p=0} ⏎ p{print FILENAME":"FNR": "$0} ⏎ /^-- 3/{print FILENAME":"FNR": "$0} ⏎ EOF ⏎ awk -f /tmp/ex.awk ./u01.lean ./u02.lean ./u03.le   <-- tmp: /tmp/ex.awk, /tmp/part1.txt
+   9. Write: /tmp/ex.py   <-- tmp: /tmp/ex.py
+  10. Bash: python3 -I /tmp/ex.py /work/bundles/x/statements > /tmp/part1.txt; wc -c /tmp/part1.txt; grep -c . /tmp/part1.txt   <-- tmp: /tmp/ex.py, /tmp/part1.txt
+  11. Bash: python3 -I /tmp/ex.py /work/bundles/x/statements   <-- tmp: /tmp/ex.py
+  12. Bash: cut -c1-400 /cfg/projects/-work/45fd59d5-fb63-4966-aa2b-3ea20c2fd72b/tool-results/b4qh5as1t.txt | grep -v 'w [0-4] ↦\|Variable layout\|lam ↦'
+  13. Write: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  14. Write: /tmp/run.py   <-- tmp: /tmp/run.py
+  15. Bash: python3 -I /tmp/run.py   <-- tmp: /tmp/run.py
+  16. Bash: cd /work/bundles/x/statements && sed -n '20,26p' u11.lean; echo; sed -n '20,26p' u14.lean
+  17. Bash: sed -n '26p' u17.lean; sed -n '26p' u27.lean; sed -n '26p' u29.lean; sed -n '26p' u12.lean | tail -c 300; sed -n '26p' u20.lean
+  18. Write: /tmp/mk.py   <-- tmp: /tmp/mk.py
+  19. Bash: python3 -I /tmp/mk.py && python3 -I -c "import json;d=json.load(open('/work/review.json'));print([(u['tag'],u['verdict']) for u in d['units']])"   <-- tmp: /tmp/mk.py
