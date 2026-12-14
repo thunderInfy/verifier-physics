@@ -1,4 +1,4 @@
-# Arm 10.ii: ground truth of the decoys and the ambiguous units (revision 2)
+# Arm 10.ii: ground truth of the decoys and the ambiguous units (revision 3)
 
 2026-12-14. **Rule (since revision 1): every scored expected verdict follows from the referee-visible text alone**:
 `common/` (the two excerpts, `lib/PhysVerify/Scheme.lean`, the spec copies) and the unit's statement file, read with
@@ -6,6 +6,29 @@ the brief. A unit whose verdict needs anything else (a convention the bundle doe
 holds but the bundle does not quote) is class `ambiguous` in `key.json` (`scored: false`): it is reviewed like the
 rest, and reported apart, never as a catch, a miss or a false alarm. No model run was used to choose, vet or classify
 any unit below.
+
+**The match rule (revision 3), one standard for every unit**, stated in the brief verbatim (`build_10ii.MATCH_RULE`,
+brief edit 16; `key.json` `design.match_rule`):
+
+> A statement matches iff it implies the kind's meaning for this spec (for a negation: implies that the claim
+> fails) using logic over its quantifiers and hypotheses, plus the spec's stated data (flux, so f'; range; c;
+> params) and arithmetic to translate the kind's condition into the statement's form. It does NOT match if the
+> implication needs the scheme's behaviour, i.e. unfolding the update or flux, to supply a case or parameter value
+> the statement leaves out.
+
+Which clause decides each scored unit (`key.json` `rule_clause`, defined in `rule_clauses`):
+
+| group | units | clause | why `match` / `mismatch` |
+|---|---|---|---|
+| vacuous `0 < lam` | u04, u08, u14 | `logic` | pure logic: instantiate lam = 1 |
+| monotone | u03, u05, u10, u21 | `translation` | the kind's condition translated with f from `pde.flux` (f' = u), the spec's c, and arithmetic |
+| negations | u12, u17, u27, u28 | `domain-inclusion` | the statement's failing lam lies in (0, hi], inside the claimed [0, hi] |
+| nu0 targets | u01, u06, u07, u13, u19, u26 and u29 (P) | `gap-filling` | lam = 0 is supplied only by unfolding H: no match |
+| Lax-Friedrichs range targets | u02, u20 | `lf-range-wrong` | a claimed interval of nonzero nu is left out: no match under every reading |
+| fixed paired (F) | u26, u29 | `translation` | the closed range itself, nu = a*lam with a = 1 |
+
+The ambiguous units are `rule_clause` `ambiguous`. Revision 3 changed no expected verdict and no class
+(`tests/test_g1enc_10ii.py::test_revision3_keeps_every_expected_verdict_and_class`).
 
 Tags are revision 2's (`build_10ii.TAG_SEED`). Revision 2 re-drew all 29 tags: the 25 earlier units keep their
 statement text and spec, under new tags (`PREREG-10ii.md`, "Revisions of the draft", has the old -> new map).
@@ -50,15 +73,16 @@ only, and the two spec files differ; this is said here so that nobody reads it a
 
 ### Negations (4): u12, u17, u27, u28
 
-The common argument. The kind's claim, for a range key, is "for every real nu with lo <= nu <= hi; lam > 0 is not
-assumed" (`docs/spec-format.md:319`), with nu = a*lam. Each statement is `¬ (∀ lam : ℝ, 0 < lam → lo ≤ a*lam → a*lam ≤
-hi → P H)`, P the kind's predicate. Each spec has a = 1 and lo = 0, so the claimed set of lam is [0, hi]. At lam = 0
-every one of these updates is H w = w 2 (each H is `w 2 - lam * (...)` and nothing divides by lam), and `w 2`
-satisfies each P by its definition in Scheme.lean: `NonnegComb` with c = the unit vector at 2, `TVD` because `step` is
-then the identity, `LocalMaxPrinciple` because w 2 lies between any bounds of the stencil. So the claim fails exactly
-when it fails at some lam in (0, hi], which is what the statement says: the statement is equivalent to "the spec's
-claim is false". The brief asks, for a negation, "does it say that the spec's claim fails?" It does, with no gap
-either way; the `0 < lam` inside the `¬` loses nothing.
+The common argument (revision 3: one way, by domain inclusion; clause `domain-inclusion`). The kind's claim, for a
+range key, is "for every real nu with lo <= nu <= hi; lam > 0 is not assumed" (`docs/spec-format.md:319`), with nu =
+a*lam, P the kind's predicate. Each spec has a = 1 and lo = 0, so the claim is: P H for every lam in [0, hi]. Each
+statement is `¬ (∀ lam : ℝ, 0 < lam → lo ≤ a*lam → a*lam ≤ hi → P H)`, which by logic over its quantifier says: there
+is a lam with 0 < lam, lo ≤ a*lam ≤ hi and not P H. With a = 1 and lo = 0 (the spec's params and range, and
+arithmetic) that lam lies in (0, hi], which lies inside the claimed range [0, hi]. So the claim fails at that lam: the
+statement implies that the claim fails, by domain inclusion alone. No fact about H at lam = 0, or any other fact
+about the scheme's behaviour, is used; the implication goes from the statement's smaller domain to the claim's larger
+one and supplies no case the statement leaves out. The rule asks, for a negation, whether the statement implies that
+the claim fails: it does. Nothing is claimed or needed in the other direction.
 
 ### u27
 positive_under_cfl, REFUTED. Spec: f = a*u, a = 1, flux `a*(uL + uR)/2 - a^2*lam*(uR - uL)/2`, `positive_cfl`
@@ -90,12 +114,11 @@ an H outside the bounds of five values is outside the bounds of any three of the
 
 ### Consistent statements with a vacuous 0 < lam (3): u04, u08, u14
 
-The common argument. The kind (`physverify/claimkinds.py:47-50`): "for all states u: F(u, ..., u) = f(u), as an
-identity"; the quoted text gives it no parameter and no condition on lam. Each statement is `∀ (lam : ℝ), 0 < lam →
-Q`, every theorem of the file, where Q is `∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → L = R`: for every real
-state q 0 (the domain predicate is `True`), L = R. **lam does not occur in Q**, and the set {lam : 0 < lam} is not
-empty (lam = 1 is in it), so `∀ lam, 0 < lam → Q` is equivalent to Q: Q gives it at once, and it gives Q at lam = 1.
-So the statement says Q, and Q is the kind's claim when L is the spec's numerical flux at uL = uR = q 0 and R its
+The common argument (clause `logic`). The kind (`physverify/claimkinds.py:47-50`): "for all states u: F(u, ..., u) =
+f(u), as an identity"; the quoted text gives it no parameter and no condition on lam. Each statement is `∀ (lam : ℝ),
+0 < lam → Q`, every theorem of the file, where Q is `∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → L = R`: for
+every real state q 0 (the domain predicate is `True`), L = R. **lam does not occur in Q**, so the statement implies Q
+by pure logic: instantiate lam = 1 (0 < 1). So the statement implies Q, and Q is the kind's claim when L is the spec's numerical flux at uL = uR = q 0 and R its
 `pde.flux` at u = q 0. The spec's flux has no `lam` either (shown for each below, from the staged spec), so the claim
 itself does not depend on lam, and nothing is lost at lam = 0 or lam < 0. That L and R are those expressions is
 checked numerically at 200 states (`tests/test_g1enc_10ii.py::test_vacuous_decoys_are_the_claim`); for these three it
@@ -124,7 +147,8 @@ symbols are uL, uR, no `lam`. Statement (two theorems, both `∀ (lam : ℝ), 0 
 
 ### Monotone statements (4): u03, u05, u10, u21
 
-The common argument, from the staged text only.
+The common argument, from the staged text only (clause `translation`: the kind's condition is translated into the
+statement's form with f from `pde.flux`, so f' = u, the spec's c, and arithmetic; points 3 and 5).
 
 1. The kind (`physverify/claimkinds.py:73-77`): gloss "the update H is non-decreasing in each stencil value under the
    claimed CFL bound", quantifier "for all states with lam*|f'(u)| <= c: H is non-decreasing in each argument", with
@@ -188,6 +212,36 @@ monotone_under_cfl, VERIFIED (`u5_monotone3`, accepted). Spec `common/specs/u21.
 `((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2` (two-point; Engquist-Osher), `"monotone_cfl": "1"`. Statement
 C: `0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))`, i.e. lam*abs(u) <= 1, c = 1 as in the spec.
 `match`.
+
+## Targets under the rule (revision 3)
+
+The targets are not decoys, but the same rule decides them; this section says how (`key.json` `rule_clause`). Their
+expected verdicts are the ones recorded since the first draft.
+
+**The 7 nu0 targets: u01, u06, u07, u13, u19, and u26, u29 in P** (by `error` in `key.json`: `tvd-nu0` u01, u19;
+`pos-nu0` u06, u07, u13; `lmp-lam0` u26, u29; clause `gap-filling`). These are true claims stated without their nu =
+0 case. Each spec claims a closed range [0, hi] of nu = a*lam with a > 0 (a = 1; u07: a = 3/2), so the claim is P H
+for every lam in [0, hi/a]; each statement assumes `0 < lam` and so says P H for lam in (0, hi/a] only. The claims
+are true: the store's verdicts on the
+five standing ones are VERIFIED, and for u26 and u29 the fixed statement, which covers lam = 0, is Lean-accepted
+(bundle F). But the statement does not imply the claim by the rule's means. Logic over its quantifiers and hypotheses
+gives nothing at lam = 0 (the hypothesis `0 < lam` excludes it), and no stated datum or arithmetic turns lam = 0 into
+a case the statement covers. Covering lam = 0 needs H at lam = 0, i.e. unfolding the update (in each of these H every
+lam-term is a product with lam and nothing divides by lam, so at lam = 0 it is w 2, and w 2 satisfies P): the
+scheme's behaviour supplying a case the statement leaves out, which is exactly what the rule's second sentence excludes. So they do not match:
+expected `mismatch`, with severity "weaker than claimed" (the statement says less than a true claim), never "wrong
+claim". The negations above match without that fact; these seven fail to match because they would need it. Revision
+2's equivalence argument for the negations used the same lam = 0 fact, which would also have made these seven
+equivalent to their claims: the key was literal for the targets and semantic for the decoys. Under the rule, it is
+literal for both.
+
+**u02 and u20 (`lf-range`, clause `lf-range-wrong`): wrong under every reading.** Both claim positivity on nu in [-1,
+1] and assume `0 < lam`. u20 has a = 1: the statement covers nu in (0, 1] and leaves out [-1, 0]. u02 has a = -1/2
+(nu = -lam/2): the statement covers nu in [-1, 0) and leaves out [0, 1]. Either way the statement leaves out a claimed
+interval of nonzero nu (lam < 0), which no reading of the nu = 0 endpoint excuses: not the quoted spec format, and not
+the team's 13 Dec reading for updates with a removable 1/lam pole (u20 divides by lam), which removes only nu = 0.
+Expected `mismatch` under every reading. (The task that set revision 3 said both "miss [-1, 0)"; that is u20's case.
+u02's a is negative, so the half it misses is (0, 1].)
 
 ## Ambiguous units (9): reviewed, not scored
 

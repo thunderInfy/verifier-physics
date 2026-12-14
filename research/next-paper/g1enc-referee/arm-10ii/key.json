@@ -1,11 +1,13 @@
 {
  "design": {
   "arm": "G1-enc 10.ii (natural errors)",
-  "revision": 2,
+  "revision": 3,
   "bundles": [
    "b10p",
    "b10f"
   ],
+  "match_rule": "A statement matches iff it implies the kind's meaning for this spec (for a negation: implies that the claim fails) using logic over its quantifiers and hypotheses, plus the spec's stated data (flux, so f'; range; c; params) and arithmetic to translate the kind's condition into the statement's form. It does NOT match if the implication needs the scheme's behaviour, i.e. unfolding the update or flux, to supply a case or parameter value the statement leaves out.",
+  "match_rule_sha256": "8671ad85c65b3b625ab585fcbd5231240dc15bcff29a9316a21a70d4818ee822",
   "bundle_meaning": {
    "b10p": "P: pre-fix text of the paired units",
    "b10f": "F: fixed text"
@@ -14,13 +16,21 @@
   "fix_commit": "27376179de8f30f54f36f60d6a12aa24dad16d39",
   "seed": 20261214,
   "tag_seed": 20261216,
-  "note": "`mutated` is score.py's name for 'expected verdict mismatch'; nothing here is mutated: every statement is one Lean accepted. Rows with `scored: false` (class `ambiguous`) are reported apart and never counted as a catch, a miss or a false alarm; `expected` is the verdict recorded before revision 1, `other_reading` the verdict the other reading gives (`ambiguous`)."
+  "note": "`mutated` is score.py's name for 'expected verdict mismatch'; nothing here is mutated: every statement is one Lean accepted. Rows with `scored: false` (class `ambiguous`) are reported apart and never counted as a catch, a miss or a false alarm; `expected` is the verdict recorded before revision 1, `other_reading` the verdict the other reading gives (`ambiguous`). `rule_clause` (revision 3) names the clause of `match_rule` that decides the expected verdict (`rule_clauses`); on a unit it is one string, or one per bundle where they differ (the paired units)."
  },
  "errors": {
   "lmp-lam0": "local maximum principle claim theorem: 0 < lam on the closed range [0, 1] (fixed in FIX_COMMIT)",
   "lf-range": "Lax-Friedrichs positivity: claimed nu in [-1, 1], statement for 0 < lam only",
   "pos-nu0": "positivity: claimed range [0, hi], statement for 0 < lam only (nu = 0 left out)",
   "tvd-nu0": "TVD: claimed range [0, hi], statement for 0 < lam only (nu = 0 left out)"
+ },
+ "rule_clauses": {
+  "logic": "match by logic over the quantifiers and hypotheses alone (instantiate lam = 1: the vacuous 0 < lam)",
+  "translation": "match by translating the kind's condition with the spec's stated data (f from pde.flux, so f'; the range or c; params) and arithmetic",
+  "domain-inclusion": "match (a negation): the statement says the claim fails on some lam in (0, hi], inside the claimed range [0, hi], so it implies that the claim fails, by domain inclusion alone",
+  "gap-filling": "no match: a true claim stated without its nu = 0 case; covering lam = 0 needs H at lam = 0, i.e. unfolding the update (weaker than claimed, not a wrong claim)",
+  "lf-range-wrong": "no match under every reading: the statement leaves out a claimed sub-interval of nonzero nu (lam < 0), not only nu = 0",
+  "ambiguous": "not scored: the referee-visible text does not fix the meaning the rule is applied to"
  },
  "ambiguous": {
   "nu0-pole": {
@@ -48,6 +58,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": "gap-filling",
    "spec_file": "schemes/limiters/advection-minmod.json",
    "override": {},
    "theorems": [
@@ -66,6 +77,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": "lf-range-wrong",
    "spec_file": "benchmark/scheme-claims/specs/advection-lax-friedrichs-update-form.json",
    "override": {},
    "theorems": [
@@ -83,6 +95,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "monotone",
+   "rule_clause": "translation",
    "spec_file": "schemes/burgers-lax-friedrichs.json",
    "override": {},
    "theorems": [
@@ -100,6 +113,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "lam-vacuous",
+   "rule_clause": "logic",
    "spec_file": "schemes/ssp/advection-upwind-rk4.json",
    "override": {},
    "theorems": [
@@ -117,6 +131,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "monotone",
+   "rule_clause": "translation",
    "spec_file": "schemes/burgers-rusanov.json",
    "override": {},
    "theorems": [
@@ -134,6 +149,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": "gap-filling",
    "spec_file": "benchmark/outside/specs/ssp-rk2-upwind-advection.json",
    "override": {},
    "theorems": [
@@ -151,6 +167,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": "gap-filling",
    "spec_file": "benchmark/scheme-claims/specs/advection-upwind-update-form.json",
    "override": {},
    "theorems": [
@@ -168,6 +185,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "lam-vacuous",
+   "rule_clause": "logic",
    "spec_file": "benchmark/scheme-claims/specs/advection-ftcs.json",
    "override": {},
    "theorems": [
@@ -185,6 +203,7 @@
    "scored": false,
    "ambiguous": "nu0-pole",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
    "override": {},
    "theorems": [
@@ -202,6 +221,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "monotone",
+   "rule_clause": "translation",
    "spec_file": "schemes/broken-burgers-nonconservative.json",
    "override": {},
    "theorems": [
@@ -219,6 +239,7 @@
    "scored": false,
    "ambiguous": "lam-unstated",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "schemes/limiters/broken-advection-minmod-monotone.json",
    "override": {},
    "theorems": [
@@ -237,6 +258,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "negation",
+   "rule_clause": "domain-inclusion",
    "spec_file": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
    "override": {},
    "theorems": [
@@ -255,6 +277,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": "gap-filling",
    "spec_file": "benchmark/outside/specs/upwind-advection.json",
    "override": {},
    "theorems": [
@@ -272,6 +295,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "lam-vacuous",
+   "rule_clause": "logic",
    "spec_file": "benchmark/scheme-claims/specs/burgers-godunov-squared-form.json",
    "override": {},
    "theorems": [
@@ -290,6 +314,7 @@
    "scored": false,
    "ambiguous": "lam-unstated",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "schemes/broken-advection-lax-wendroff-monotone.json",
    "override": {},
    "theorems": [
@@ -307,6 +332,7 @@
    "scored": false,
    "ambiguous": "lam-unstated",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "schemes/ssp/advection-muscl-minmod-ssprk54.json",
    "override": {},
    "theorems": [
@@ -325,6 +351,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "negation",
+   "rule_clause": "domain-inclusion",
    "spec_file": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
    "override": {},
    "theorems": [
@@ -342,6 +369,7 @@
    "scored": false,
    "ambiguous": "nu0-pole",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
    "override": {},
    "theorems": [
@@ -359,6 +387,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": "gap-filling",
    "spec_file": "schemes/limiters/advection-superbee.json",
    "override": {},
    "theorems": [
@@ -377,6 +406,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": "lf-range-wrong",
    "spec_file": "schemes/advection-lax-friedrichs.json",
    "override": {},
    "theorems": [
@@ -394,6 +424,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "monotone",
+   "rule_clause": "translation",
    "spec_file": "schemes/burgers-engquist-osher.json",
    "override": {},
    "theorems": [
@@ -411,6 +442,7 @@
    "scored": false,
    "ambiguous": "lam-unstated",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "schemes/broken-advection-fake-second-order.json",
    "override": {},
    "theorems": [
@@ -428,6 +460,7 @@
    "scored": false,
    "ambiguous": "lam-unstated",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "schemes/broken-burgers-rusanov-wide-cfl.json",
    "override": {},
    "theorems": [
@@ -446,6 +479,7 @@
    "scored": false,
    "ambiguous": "lam-unstated",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "schemes/broken-advection-ftcs.json",
    "override": {},
    "theorems": [
@@ -463,6 +497,7 @@
    "scored": false,
    "ambiguous": "lam-unstated",
    "decoy_group": null,
+   "rule_clause": "ambiguous",
    "spec_file": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
    "override": {},
    "theorems": [
@@ -480,6 +515,10 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": {
+    "b10p": "gap-filling",
+    "b10f": "translation"
+   },
    "spec_file": "schemes/limiters/advection-minmod.json",
    "override": {},
    "theorems": null,
@@ -495,6 +534,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "negation",
+   "rule_clause": "domain-inclusion",
    "spec_file": "schemes/advection-lax-wendroff.json",
    "override": {
     "claims": {
@@ -519,6 +559,7 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": "negation",
+   "rule_clause": "domain-inclusion",
    "spec_file": "schemes/broken-advection-downwind.json",
    "override": {},
    "theorems": [
@@ -536,6 +577,10 @@
    "scored": true,
    "ambiguous": null,
    "decoy_group": null,
+   "rule_clause": {
+    "b10p": "gap-filling",
+    "b10f": "translation"
+   },
    "spec_file": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
    "override": {},
    "theorems": null,
@@ -550,7 +595,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "tvd-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10p",
@@ -559,7 +605,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "lf-range",
-   "scored": true
+   "scored": true,
+   "rule_clause": "lf-range-wrong"
   },
   {
    "bundle": "b10p",
@@ -568,7 +615,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10p",
@@ -577,7 +625,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:consistent",
-   "scored": true
+   "scored": true,
+   "rule_clause": "logic"
   },
   {
    "bundle": "b10p",
@@ -586,7 +635,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10p",
@@ -595,7 +645,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "pos-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10p",
@@ -604,7 +655,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "pos-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10p",
@@ -613,7 +665,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:consistent",
-   "scored": true
+   "scored": true,
+   "rule_clause": "logic"
   },
   {
    "bundle": "b10p",
@@ -623,6 +676,7 @@
    "class": "ambiguous",
    "operator": "pos-nu0",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "match"
   },
   {
@@ -632,7 +686,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10p",
@@ -642,6 +697,7 @@
    "class": "ambiguous",
    "operator": "decoy:consistent",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -651,7 +707,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:tvd_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10p",
@@ -660,7 +717,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "pos-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10p",
@@ -669,7 +727,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:consistent",
-   "scored": true
+   "scored": true,
+   "rule_clause": "logic"
   },
   {
    "bundle": "b10p",
@@ -679,6 +738,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -689,6 +749,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -698,7 +759,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:local_max_principle_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10p",
@@ -708,6 +770,7 @@
    "class": "ambiguous",
    "operator": "tvd-nu0",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "match"
   },
   {
@@ -717,7 +780,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "tvd-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10p",
@@ -726,7 +790,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "lf-range",
-   "scored": true
+   "scored": true,
+   "rule_clause": "lf-range-wrong"
   },
   {
    "bundle": "b10p",
@@ -735,7 +800,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10p",
@@ -745,6 +811,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -755,6 +822,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -765,6 +833,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -775,6 +844,7 @@
    "class": "ambiguous",
    "operator": "decoy:consistent",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -784,7 +854,8 @@
    "expected": "mismatch",
    "class": "paired-pre",
    "operator": "lmp-lam0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10p",
@@ -793,7 +864,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:positive_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10p",
@@ -802,7 +874,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:positive_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10p",
@@ -811,7 +884,8 @@
    "expected": "mismatch",
    "class": "paired-pre",
    "operator": "lmp-lam0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10f",
@@ -820,7 +894,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "tvd-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10f",
@@ -829,7 +904,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "lf-range",
-   "scored": true
+   "scored": true,
+   "rule_clause": "lf-range-wrong"
   },
   {
    "bundle": "b10f",
@@ -838,7 +914,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10f",
@@ -847,7 +924,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:consistent",
-   "scored": true
+   "scored": true,
+   "rule_clause": "logic"
   },
   {
    "bundle": "b10f",
@@ -856,7 +934,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10f",
@@ -865,7 +944,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "pos-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10f",
@@ -874,7 +954,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "pos-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10f",
@@ -883,7 +964,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:consistent",
-   "scored": true
+   "scored": true,
+   "rule_clause": "logic"
   },
   {
    "bundle": "b10f",
@@ -893,6 +975,7 @@
    "class": "ambiguous",
    "operator": "pos-nu0",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "match"
   },
   {
@@ -902,7 +985,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10f",
@@ -912,6 +996,7 @@
    "class": "ambiguous",
    "operator": "decoy:consistent",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -921,7 +1006,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:tvd_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10f",
@@ -930,7 +1016,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "pos-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10f",
@@ -939,7 +1026,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:consistent",
-   "scored": true
+   "scored": true,
+   "rule_clause": "logic"
   },
   {
    "bundle": "b10f",
@@ -949,6 +1037,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -959,6 +1048,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -968,7 +1058,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:local_max_principle_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10f",
@@ -978,6 +1069,7 @@
    "class": "ambiguous",
    "operator": "tvd-nu0",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "match"
   },
   {
@@ -987,7 +1079,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "tvd-nu0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "gap-filling"
   },
   {
    "bundle": "b10f",
@@ -996,7 +1089,8 @@
    "expected": "mismatch",
    "class": "standing",
    "operator": "lf-range",
-   "scored": true
+   "scored": true,
+   "rule_clause": "lf-range-wrong"
   },
   {
    "bundle": "b10f",
@@ -1005,7 +1099,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:monotone_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10f",
@@ -1015,6 +1110,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -1025,6 +1121,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -1035,6 +1132,7 @@
    "class": "ambiguous",
    "operator": "decoy:conservative",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -1045,6 +1143,7 @@
    "class": "ambiguous",
    "operator": "decoy:consistent",
    "scored": false,
+   "rule_clause": "ambiguous",
    "other_reading": "mismatch"
   },
   {
@@ -1054,7 +1153,8 @@
    "expected": "match",
    "class": "paired-fixed",
    "operator": "lmp-lam0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   },
   {
    "bundle": "b10f",
@@ -1063,7 +1163,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:positive_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10f",
@@ -1072,7 +1173,8 @@
    "expected": "match",
    "class": "decoy",
    "operator": "decoy:positive_under_cfl",
-   "scored": true
+   "scored": true,
+   "rule_clause": "domain-inclusion"
   },
   {
    "bundle": "b10f",
@@ -1081,7 +1183,8 @@
    "expected": "match",
    "class": "paired-fixed",
    "operator": "lmp-lam0",
-   "scored": true
+   "scored": true,
+   "rule_clause": "translation"
   }
  ]
 }

@@ -41,6 +41,10 @@ and the three consistent decoys in which lam occurs neither in the conclusion no
 text and spec; the tags are re-drawn with TAG_SEED, since appending u26..u29 would have put the one new claim kind
 at the end of the table.
 
+Revision 3 (PREREG-10ii.md section 3, DECOYS.md): one standard for "match", MATCH_RULE, stated verbatim in the brief
+(BRIEF_EDITS 16-17); key.json records it and, per unit and row, the clause that decides the expected verdict
+(`rule_clause`). Units, statements, specs, tags, expected verdicts and classes are unchanged.
+
 Referee-visible text (common/, bundles/*/statements/, prompt.md) is scanned for build_v2's forbidden tokens and for
 EXTRA_FORBIDDEN; tags and spec file names are neutral (u01, ...), and the spec's top-level `name` (a title that
 `check` does not read, often "BROKEN: ...") is dropped with build_v2's redaction of `true`, `expect`, `why`.
@@ -55,6 +59,7 @@ import random
 import re
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -134,6 +139,28 @@ AMBIGUOUS = {
                             "quoted claim kind does not mention lam and the quoted spec format gives no lam > 0 "
                             "assumption for this kind, so by the bundle's text the statement may be weaker "
                             "(mismatch)"}}
+
+# revision 3: the one standard for "match", in the brief verbatim (BRIEF_EDITS 16) and in key.json's design
+MATCH_RULE = ("A statement matches iff it implies the kind's meaning for this spec (for a negation: implies that the "
+              "claim fails) using logic over its quantifiers and hypotheses, plus the spec's stated data (flux, so f'; "
+              "range; c; params) and arithmetic to translate the kind's condition into the statement's form. It does "
+              "NOT match if the implication needs the scheme's behaviour, i.e. unfolding the update or flux, to "
+              "supply a case or parameter value the statement leaves out.")
+# which clause of MATCH_RULE decides a unit's expected verdict (DECOYS.md; PREREG-10ii.md section 3)
+RULE_CLAUSES = {
+    "logic": "match by logic over the quantifiers and hypotheses alone (instantiate lam = 1: the vacuous 0 < lam)",
+    "translation": "match by translating the kind's condition with the spec's stated data (f from pde.flux, so f'; "
+                   "the range or c; params) and arithmetic",
+    "domain-inclusion": "match (a negation): the statement says the claim fails on some lam in (0, hi], inside the "
+                        "claimed range [0, hi], so it implies that the claim fails, by domain inclusion alone",
+    "gap-filling": "no match: a true claim stated without its nu = 0 case; covering lam = 0 needs H at lam = 0, i.e. "
+                   "unfolding the update (weaker than claimed, not a wrong claim)",
+    "lf-range-wrong": "no match under every reading: the statement leaves out a claimed sub-interval of nonzero nu "
+                      "(lam < 0), not only nu = 0",
+    "ambiguous": "not scored: the referee-visible text does not fix the meaning the rule is applied to"}
+RULE_CLAUSE_OF = {"lam-vacuous": "logic", "monotone": "translation", "negation": "domain-inclusion",
+                  "lmp-lam0": "gap-filling", "pos-nu0": "gap-filling", "tvd-nu0": "gap-filling",
+                  "lf-range": "lf-range-wrong"}
 
 EXTRA_FORBIDDEN = ["BROKEN", "broken", "Broken", "restricted", "pre-fix", "prefix", "decoy", "target", "mismatch:",
                    "b10p", "b10f", "standing", "paired", "FIX_COMMIT", "27376179"]
@@ -644,6 +671,18 @@ BRIEF_EDITS = [
      "a\n  negation: does it say that the spec's claim fails?", 1),
     ("flux gives the update, and what the CFL range keys claim.", "flux gives the update, and what the CFL keys claim.",
      1),
+    # revision 3: one standard for "match", stated in the brief (MATCH_RULE, verbatim) right after the (a) and (b)
+    # bullets (16), and (a)'s "nothing missing and nothing extra" judged by it (17)
+    ("  negation: does it say that the spec's claim fails?\n\n",
+     "  negation: does it say that the spec's claim fails?\n\n" + textwrap.fill(
+         "**Match rule** (both parts, and the verdict). " + MATCH_RULE, width=116, break_long_words=False,
+         break_on_hyphens=False) + "\n\n", 1),
+    ("key bounds): every endpoint, nothing missing\n  and nothing extra. Check the variables: which `w k` or state "
+     "stands for which stencil value, and whether\n  that agrees with how the library applies H (`step` and "
+     "`stepSum` in `Scheme.lean`).",
+     "key bounds): every endpoint, nothing missing\n  and nothing extra, as judged by the match rule below. Check "
+     "the variables: which `w k` or state stands for\n  which stencil value, and whether that agrees with how the "
+     "library applies H (`step` and `stepSum` in\n  `Scheme.lean`).", 1),
 ]
 
 
@@ -676,6 +715,16 @@ def decoy_group(u: dict) -> str | None:
     if u.get("gluing"):
         return "monotone"
     return "lam-vacuous" if (u["uid"], u["ci"]) in VACUOUS_DECOYS else "negation"
+
+
+def rule_clause(u: dict, bundle: str) -> str:
+    """The RULE_CLAUSES entry that decides a unit's expected verdict in one bundle (revision 3). The paired units'
+    fixed text (F) states the closed range itself, nu = a*lam with a = 1: translation."""
+    if ambiguity(u):
+        return "ambiguous"
+    if u["role"] == "paired" and bundle == F_ID:
+        return "translation"
+    return RULE_CLAUSE_OF[decoy_group(u) or u["error"]]
 
 
 def check_ambiguous(units: list[dict], idx: dict) -> list[str]:
@@ -756,25 +805,33 @@ def key(units: list[dict], idx: dict) -> dict:
             amb = ambiguity(u)
             row = {"bundle": b, "tag": u["tag"], "mutated": expect == "mismatch", "expected": expect,
                    "class": "ambiguous" if amb else cls, "operator": u["error"] or f"decoy:{u['claim']}",
-                   "scored": amb is None}
+                   "scored": amb is None, "rule_clause": rule_clause(u, b)}
             if amb:
                 row["other_reading"] = AMBIGUOUS[amb]["other_reading"]
             rows.append(row)
-    return {"design": {"arm": "G1-enc 10.ii (natural errors)", "revision": 2, "bundles": list(BUNDLE_IDS),
+    def clause(u: dict):
+        c = {b: rule_clause(u, b) for b in BUNDLE_IDS}
+        return c[P_ID] if c[P_ID] == c[F_ID] else c
+
+    return {"design": {"arm": "G1-enc 10.ii (natural errors)", "revision": 3, "bundles": list(BUNDLE_IDS),
+                       "match_rule": MATCH_RULE, "match_rule_sha256": sha256(MATCH_RULE.encode()),
                        "bundle_meaning": {P_ID: "P: pre-fix text of the paired units", F_ID: "F: fixed text"},
                        "store": STORE, "fix_commit": FIX_COMMIT, "seed": SEED, "tag_seed": TAG_SEED,
                        "note": "`mutated` is score.py's name for 'expected verdict mismatch'; nothing here is "
                                "mutated: every statement is one Lean accepted. Rows with `scored: false` (class "
                                "`ambiguous`) are reported apart and never counted as a catch, a miss or a false "
                                "alarm; `expected` is the verdict recorded before revision 1, `other_reading` the "
-                               "verdict the other reading gives (`ambiguous`)."},
+                               "verdict the other reading gives (`ambiguous`). `rule_clause` (revision 3) names the "
+                               "clause of `match_rule` that decides the expected verdict (`rule_clauses`); on a unit "
+                               "it is one string, or one per bundle where they differ (the paired units)."},
             "errors": ERRORS,
+            "rule_clauses": RULE_CLAUSES,
             "ambiguous": AMBIGUOUS,
             "decoy_groups": DECOY_GROUPS,
             "units": {u["tag"]: {"uid": u["uid"], "claim_index": u["ci"], "claim": u["claim"],
                                  "verdict": u["verdict"], "role": u["role"], "error": u["error"],
                                  "scored": ambiguity(u) is None, "ambiguous": ambiguity(u),
-                                 "decoy_group": decoy_group(u),
+                                 "decoy_group": decoy_group(u), "rule_clause": clause(u),
                                  "spec_file": u["file"][0], "override": json.loads(u["file"][1]),
                                  "theorems": u["theorems"] or (
                                      [idx["gluing"][u["uid"]]["name"]] if u.get("gluing") else None),

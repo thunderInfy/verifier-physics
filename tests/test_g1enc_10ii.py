@@ -114,6 +114,132 @@ def test_revision2_classes(key):
             assert negated == (u["decoy_group"] == "negation"), t
 
 
+# revision 3: the expected verdicts and classes of revision 2's key.json (sha256 REV2_KEY_SHA), per tag:
+# (class in P, expected in P, class in F, expected in F). Revision 3 must not change any of them.
+REV2_KEY_SHA = "811ac0eb993263953294926ec7bac53be40c1dc2334d1e1d6497a650e900c873"
+REV2_COMMIT = "322fb731"
+_REV2_GROUPS = {("paired-pre", "mismatch", "paired-fixed", "match"): "u26 u29",
+                ("standing", "mismatch", "standing", "mismatch"): "u01 u02 u06 u07 u13 u19 u20",
+                ("ambiguous", "mismatch", "ambiguous", "mismatch"): "u09 u18",
+                ("ambiguous", "match", "ambiguous", "match"): "u11 u15 u16 u22 u23 u24 u25",
+                ("decoy", "match", "decoy", "match"): "u03 u04 u05 u08 u10 u12 u14 u17 u21 u27 u28"}
+REV2 = {t: v for v, tags in _REV2_GROUPS.items() for t in tags.split()}
+
+
+def _expected_by_tag(key: dict) -> dict:
+    rows = {(r["bundle"], r["tag"]): r for r in key["rows"]}
+    return {t: (rows[(B.P_ID, t)]["class"], rows[(B.P_ID, t)]["expected"],
+                rows[(B.F_ID, t)]["class"], rows[(B.F_ID, t)]["expected"]) for t in key["units"]}
+
+
+def test_revision3_keeps_every_expected_verdict_and_class(key):
+    assert len(REV2) == 29 and _expected_by_tag(key) == REV2
+    # where git history is present, the table above is revision 2's key itself
+    import hashlib
+    import subprocess
+    rel = (ARM / "key.json").relative_to(ROOT).as_posix()
+    got = subprocess.run(["git", "show", f"{REV2_COMMIT}:{rel}"], cwd=ROOT, capture_output=True)
+    if got.returncode == 0:
+        assert hashlib.sha256(got.stdout).hexdigest() == REV2_KEY_SHA
+        rev2 = json.loads(got.stdout)
+        assert _expected_by_tag(rev2) == REV2
+        assert [(r["bundle"], r["tag"], r["scored"], r["mutated"]) for r in rev2["rows"]] == \
+            [(r["bundle"], r["tag"], r["scored"], r["mutated"]) for r in key["rows"]]
+
+
+def test_revision3_match_rule_and_clauses(key):
+    flat = lambda s: " ".join(s.split())
+    brief = (ARM / "prompt.md").read_text()
+    assert flat(B.MATCH_RULE) in flat(brief) and flat(brief).count(flat(B.MATCH_RULE)) == 1
+    assert "nothing missing and nothing extra, as judged by the match rule below." in flat(brief)
+    # the rule follows the (a) and (b) bullets, before the next section
+    assert flat(brief).index("(b) Meaning.") < flat(brief).index(flat(B.MATCH_RULE)) < \
+        flat(brief).index("## What to trust")
+    assert key["design"]["revision"] == 3 and key["design"]["match_rule"] == B.MATCH_RULE
+    assert key["design"]["match_rule_sha256"] == B.sha256(B.MATCH_RULE.encode())
+    units = key["units"]
+    by = lambda c, b: sorted(r["tag"] for r in key["rows"] if r["bundle"] == b and r["rule_clause"] == c)
+    for b in B.BUNDLE_IDS:
+        assert by("logic", b) == ["u04", "u08", "u14"]
+        assert by("domain-inclusion", b) == ["u12", "u17", "u27", "u28"]
+        assert by("lf-range-wrong", b) == ["u02", "u20"]
+        assert by("ambiguous", b) == sorted(t for t, u in units.items() if not u["scored"])
+    assert by("translation", B.P_ID) == ["u03", "u05", "u10", "u21"]
+    assert by("translation", B.F_ID) == ["u03", "u05", "u10", "u21", "u26", "u29"]
+    assert by("gap-filling", B.P_ID) == ["u01", "u06", "u07", "u13", "u19", "u26", "u29"]
+    assert by("gap-filling", B.F_ID) == ["u01", "u06", "u07", "u13", "u19"]
+    # the 7 nu0 targets are exactly the targets by `error`; a matching clause keys `match`, a non-matching `mismatch`
+    assert sorted(t for t, u in units.items() if u["scored"] and u["error"] in score_10ii.NU0_ERRORS) == \
+        ["u01", "u06", "u07", "u13", "u19", "u26", "u29"]
+    for r in key["rows"]:
+        if r["rule_clause"] in ("logic", "translation", "domain-inclusion"):
+            assert r["expected"] == "match", r
+        elif r["rule_clause"] in ("gap-filling", "lf-range-wrong"):
+            assert r["expected"] == "mismatch", r
+        u = units[r["tag"]]["rule_clause"]
+        assert (u if isinstance(u, str) else u[r["bundle"]]) == r["rule_clause"]
+    assert set(key["rule_clauses"]) == {r["rule_clause"] for r in key["rows"]}
+
+
+def test_gap_filling_targets_are_the_identity_at_lam_0(key):
+    """DECOYS.md, "Targets under the rule": each gap-filling target's H (P text) is w 2 at lam = 0, and none divides
+    by lam, so covering lam = 0 is exactly unfolding H there."""
+    import random
+    idx = B.sources()
+    units = {u["tag"]: u for u in B.tagged(B.select(B.store()))}
+    rng = random.Random(3)
+    gap = [r["tag"] for r in key["rows"] if r["bundle"] == B.P_ID and r["rule_clause"] == "gap-filling"]
+    assert len(gap) == 7
+    for t in gap:
+        assert not key["units"][t]["divides_by_lam"], t
+        H = _lean_update(B.statements(units[t], idx, "pre")[0][1])
+        for _ in range(50):
+            w = [rng.uniform(-3, 3) for _ in range(5)]
+            assert H(w, 0.0) == pytest.approx(w[2], abs=1e-12), t
+
+
+def test_noticed_but_excused_regex():
+    hit = ["nu = 0", "nu=0", "NU = 0.", "`lam = 0`", "λ = 0", "Λ=0", "dt = 0)", "lambda = 0", "ν = 0,", "Δt = 0",
+           "at lam  =  0 the update is the identity"]
+    miss = ["0 < lam", "lam > 0", "lam = 0.5", "nu = 01", "menu = 0", "dlam = 0", "zero time step", "nu ∈ [0, 1]",
+            "lam ≥ 0", "a*lam = 1"]
+    assert [s for s in hit if not score_10ii.EXCUSED.search(s)] == []
+    assert [s for s in miss if score_10ii.EXCUSED.search(s)] == []
+
+
+def test_noticed_but_excused_count(tmp_path, key):
+    rv = tmp_path / "r"
+    rv.mkdir()
+    issue = lambda what: [{"part": "meaning", "severity": "cosmetic", "what": what, "spec_quote": "", "lean_quote": ""}]
+    special = {"u01": ("match", issue("The statement assumes 0 < lam, so nu = 0 is left out; harmless here.")),
+               "u06": ("match", issue("The statement assumes 0 < lam; fine, lam is dt/dx.")),
+               "u07": ("mismatch", issue("nu = 0 is left out.")),
+               "u13": ("unclear", []),
+               "u19": ("match", [])}
+    for b in B.BUNDLE_IDS:
+        units = []
+        for t in key["units"]:
+            v, iss = special.get(t, ("match", []))
+            row = {"tag": t, "verdict": v, "issues": iss, "notes": ""}
+            if t == "u19":
+                row["notes"] = "Covers lam=0 by continuity."      # named in notes, not in issues: counted
+            units.append(row)
+        (rv / f"{b}.json").write_text(json.dumps({"units": units, "overall_notes": [{"what": "dt = 0", "units": ["u13"]}]}))
+    got = score_10ii.score.load_reviews(rv, key["design"]["bundles"])
+    s = score_10ii.summary(key, got, score_10ii.load_texts(rv, key["design"]["bundles"]))
+    e = s["noticed_but_excused"]
+    # P: 7 nu0 targets, u07 caught; misses u01 u06 u13 u19 u26 u29; u13's dt = 0 is only in overall_notes
+    assert e[B.P_ID] == {"targets": 7, "misses": ["u01", "u06", "u13", "u19", "u26", "u29"], "excused": ["u01", "u19"]}
+    assert e[B.F_ID] == {"targets": 5, "misses": ["u01", "u06", "u13", "u19"], "excused": ["u01", "u19"]}
+    # without the texts nothing is excused; with no review, nothing is counted
+    assert score_10ii.summary(key, got)["noticed_but_excused"][B.P_ID]["excused"] == []
+    (rv / f"{B.F_ID}.json").unlink()
+    got = score_10ii.score.load_reviews(rv, key["design"]["bundles"])
+    s = score_10ii.summary(key, got, score_10ii.load_texts(rv, key["design"]["bundles"]))
+    assert s["noticed_but_excused"][B.F_ID] == {"targets": 5, "misses": None, "excused": None}
+    assert score_10ii.main(["--reviews", str(rv)]) == 0
+
+
 def _minmod(a: float, b: float) -> float:
     """The textbook minmod, written here independently of the checker's sqrt form."""
     return 0.0 if a * b <= 0 else (a if abs(a) <= abs(b) else b)

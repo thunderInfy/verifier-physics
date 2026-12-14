@@ -18,6 +18,9 @@ Printed per referee (k, f and the rest are counts out of the number given, never
                   statements: two looks per referee), and how many units were caught in both
   decoys          f of U = 11 answered `mismatch`, in P and in F separately; by decoy group (4 negations, 3 with a
                   vacuous 0 < lam, 4 monotone) and by claim kind
+  noticed-but-excused  (revision 3) per bundle, among the misses (verdict not `mismatch`) on the nu0 targets (errors
+                  lmp-lam0, pos-nu0, tvd-nu0: 7 in P, the 5 standing in F), those whose unit text (every string
+                  value of its row, issues included) matches EXCUSED below; descriptive, printed beside k, not in it
   ambiguous       a table, one line per ambiguous unit (9): its verdict in P and in F, the expected verdict recorded
                   and the other reading's. Neither a catch, a miss nor a false alarm
   test-retest     on every unit identical in P and F (all but the 2 paired: 7 scored standing, 9 ambiguous, 11
@@ -34,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -59,7 +63,65 @@ def verdict(got: dict, b: str, tag: str) -> str:
     return "no review" if got.get(b) is None else got[b].get(tag, "missing")
 
 
-def summary(key: dict, got: dict) -> dict:
+# revision 3 (PREREG-10ii.md section 5): a unit's referee text names nu = 0, lam = 0 or dt = 0
+EXCUSED = re.compile(r"(?<!\w)(?:nu|ν|lambda|lam|λ|dt|Δt)\s*=\s*0(?!\d|\.\d)", re.IGNORECASE)
+NU0_ERRORS = ("lmp-lam0", "pos-nu0", "tvd-nu0")
+
+
+def strings(x) -> list[str]:
+    """Every string value in a JSON value, recursively (dict keys are not values)."""
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, dict):
+        return [s for v in x.values() for s in strings(v)]
+    if isinstance(x, list):
+        return [s for v in x for s in strings(v)]
+    return []
+
+
+def unit_texts(review) -> dict[str, list[str]]:
+    """tag -> every string value of that unit's row(s) in a review (issues included; overall_notes not)."""
+    out: dict[str, list[str]] = {}
+    for u in review.get("units", []) if isinstance(review, dict) else []:
+        if isinstance(u, dict) and isinstance(u.get("tag"), str):
+            out.setdefault(u["tag"], []).extend(strings(u))
+    return out
+
+
+def load_texts(d: Path | None, bundles: list[str]) -> dict[str, dict[str, list[str]] | None]:
+    """As score.load_reviews, but each unit's free text instead of its verdict."""
+    out = {}
+    for b in bundles:
+        p = d / f"{b}.json" if d else None
+        if p is None or not p.is_file():
+            out[b] = None
+            continue
+        try:
+            out[b] = unit_texts(json.loads(p.read_text()))
+        except json.JSONDecodeError:
+            out[b] = {}
+    return out
+
+
+def noticed_but_excused(key: dict, got: dict, texts: dict) -> dict:
+    """Per bundle, among the misses (verdict not `mismatch`) on the scored nu0 targets (errors NU0_ERRORS: 7 in P,
+    the 5 standing ones in F), those whose unit text matches EXCUSED. Descriptive, not in k."""
+    units = key["units"]
+    out = {}
+    for b in B.BUNDLE_IDS:
+        tags = sorted(r["tag"] for r in key["rows"] if r["bundle"] == b and r["scored"]
+                      and r["expected"] == "mismatch" and units[r["tag"]]["error"] in NU0_ERRORS)
+        if got.get(b) is None:
+            out[b] = {"targets": len(tags), "misses": None, "excused": None}
+            continue
+        misses = [t for t in tags if verdict(got, b, t) != "mismatch"]
+        text = texts.get(b) or {}
+        out[b] = {"targets": len(tags), "misses": misses,
+                  "excused": [t for t in misses if any(EXCUSED.search(s) for s in text.get(t, []))]}
+    return out
+
+
+def summary(key: dict, got: dict, texts: dict | None = None) -> dict:
     rows = [r for r in key["rows"] if r["scored"]]
     units = key["units"]
     sel = lambda **kw: [r for r in rows if all((units[r["tag"]].get(k) if k in ("role", "claim", "decoy_group")
@@ -100,6 +162,7 @@ def summary(key: dict, got: dict) -> dict:
     out["test_retest"] = {"n": len(same) + len(diff), "same": len(same), "differ": diff, "not_compared": skipped,
                           "units": sum(1 for u in units.values() if u["role"] != "paired")}
     out["flags"] = {b: sorted(t for t, v in (got.get(b) or {}).items() if v == "mismatch") for b in B.BUNDLE_IDS}
+    out["noticed_but_excused"] = noticed_but_excused(key, got, texts or {})
     return out
 
 
@@ -111,6 +174,10 @@ def line(name: str, c: dict, what: str) -> str:
 def report(s: dict, who: str) -> list[str]:
     L = [f"referee {who}: reviews " + ", ".join(f"{b} {v}" for b, v in s["reviews"].items())]
     L.append(line("targets in P (paired + standing)", s["targets_P"], "caught"))
+    for b, e in s["noticed_but_excused"].items():
+        L.append(f"  noticed-but-excused, {b}: " + ("no review" if e["misses"] is None else
+                 f"{len(e['excused'])} of {len(e['misses'])} misses on the {e['targets']} nu0 targets name nu = 0, "
+                 f"lam = 0 or dt = 0 ({', '.join(e['excused']) or 'none'}) (descriptive, not in k)"))
     L.append(line("  paired, pre-fix text (P)", s["paired_P"], "caught"))
     L.append(line("  standing, in P", s["standing_P"], "caught"))
     L.append(line("paired, fixed text (F)", s["paired_F"], "flagged"))
@@ -151,8 +218,8 @@ def main(argv=None) -> int:
     key = json.loads(a.key.read_text())
     bundles = key["design"]["bundles"]
     got = score.load_reviews(a.reviews, bundles)
-    out = {"reviews": summary(key, got)}
-    L = ["arm 10.ii, revision 2: counts only; this arm makes no rate claim (PREREG-10ii.md section 5). A referee "
+    out = {"reviews": summary(key, got, load_texts(a.reviews, bundles))}
+    L = ["arm 10.ii, revision 3: counts only; this arm makes no rate claim (PREREG-10ii.md section 5). A referee "
          "that flags every non-negated statement assuming 0 < lam scores 9 of 9 and flags 7 of 11 decoys (the 3 "
          "vacuous-lam and 4 monotone ones); one that flags every non-negated positivity / TVD / local-maximum-"
          "principle statement assuming 0 < lam scores 9 of 9 and 0 of 11 (section 3).", ""]
@@ -167,7 +234,7 @@ def main(argv=None) -> int:
         L += [f"  not read by reader {x['reader']} (counted as no): {x['bundle']} {x['tag']}" for x in loc["not_read"]]
     if a.second:
         second = score.load_reviews(a.second, bundles)
-        out["second"] = summary(key, second)
+        out["second"] = summary(key, second, load_texts(a.second, bundles))
         L += [""] + report(out["second"], a.second.name)
         if all(got.get(b) is not None and second.get(b) is not None for b in bundles):
             k = score.kappa(got, second, key["rows"], lambda v: v == "mismatch")

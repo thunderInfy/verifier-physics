@@ -29,14 +29,21 @@ Your job is to check two things.
   flux where they occur, the params, and every hypothesis: on `lam`, on the states, and the range of `nu = a*lam`
   (or the bound on the states) against the claim's parameter in the spec (`claims.positive_cfl`, `claims.tvd_cfl`,
   `claims.monotone_cfl`; the spec format's CFL table says what each key bounds): every endpoint, nothing missing
-  and nothing extra. Check the variables: which `w k` or state stands for which stencil value, and whether
-  that agrees with how the library applies H (`step` and `stepSum` in `Scheme.lean`).
+  and nothing extra, as judged by the match rule below. Check the variables: which `w k` or state stands for
+  which stencil value, and whether that agrees with how the library applies H (`step` and `stepSum` in
+  `Scheme.lean`).
 - **(b) Meaning.** Does the statement say what the claim kind means for this spec (`claimkinds-excerpt.md`: the
   gloss and the quantifier, with the claim's parameter read from the spec)? Read each predicate by its definition
   in `common/lib/PhysVerify/Scheme.lean`. Look for gaps: quantifier scope, extra or missing hypotheses, the range
   of the CFL number or the CFL bound (its endpoints, the sign of `lam`), side conditions such as "no junk
   values" (division by 0, square roots), and whether the statement says less or more than the kind. For a
   negation: does it say that the spec's claim fails?
+
+**Match rule** (both parts, and the verdict). A statement matches iff it implies the kind's meaning for this spec
+(for a negation: implies that the claim fails) using logic over its quantifiers and hypotheses, plus the spec's
+stated data (flux, so f'; range; c; params) and arithmetic to translate the kind's condition into the statement's
+form. It does NOT match if the implication needs the scheme's behaviour, i.e. unfolding the update or flux, to
+supply a case or parameter value the statement leaves out.
 
 ## What to trust and what not to
 
