@@ -124,7 +124,8 @@ Per unit, the review's `verdict` field.
     (`unclear` and missing = no alarm) is at most 20%. In integers: PASS needs at most 10 of 92 alarms (10/92: upper
     bound 0.189; 11/92: 0.202, FAIL).
 
-  92 = 5 bundles x 24 units = 120 rows, minus the 28 mutated rows (24 in b0 + 4 x 17 in b1..b4). Wilson with
+  92 = 5 bundles x 24 units = 120 rows, minus the 28 mutated rows (7 in each of b1..b4) = 92 unmutated rows (24 in
+  b0 + 4 x 17 in b1..b4) (wording corrected by Amendment 1). Wilson with
   z = 1.96, as in `score.py`, which prints for each referee `catch k/28 (Wilson LB x.xxx) PASS|FAIL` and
   `false alarm m/92 (Wilson UB x.xxx) PASS|FAIL` from these two integer thresholds. If a bundle is left out after
   a failed rerun (section 8), the same two Wilson conditions are applied to the remaining n, and `score.py` prints
@@ -249,4 +250,8 @@ says? No seeded errors and no catch rate is claimed for this layer; we report th
 
 ## Amendments
 
-(none yet)
+- **Amendment 1, 2026-12-14, wording only, before any referee run; numbers unchanged.** Section 5's derivation of
+  the false-alarm denominator put the unmutated-row breakdown next to the mutated-row count. It read "... minus the
+  28 mutated rows (24 in b0 + 4 x 17 in b1..b4)" and now reads "... minus the 28 mutated rows (7 in each of b1..b4)
+  = 92 unmutated rows (24 in b0 + 4 x 17 in b1..b4)". The bar (20/28, 10/92), the key and every section 9 hash are
+  unchanged.
