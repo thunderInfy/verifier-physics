@@ -18,7 +18,7 @@ CI time is the time of the pytest step of the `tests` workflow on the gate run o
 | d. Opt-in `slow` tier, path-triggered at merge plus nightly | 90 | 14 | 182.5 | ~58 per merge on average (0 when no trigger path is touched; 182.5 when one is) | Merge-time detection of a change that breaks a finished experiment's rerun **without** touching `physverify/`, `schemes/`, `tools/`, the lock files or that experiment's `benchmark/` dir. That is caught by the nightly run within 24 h. |
 | d2. Also the `r2_stored_j0b` regeneration (team's call) | 2 + fixture | 1 | 27.5 | ~0 (on top of d) | The paper-cited `test_counts_are_the_recorded_ones` would read the committed sha-pinned `j0b_r2.json` instead of a fresh rescoring. |
 | e1. Shard CI into N=4 jobs by measured file time | all | all | 1,040 | ~285 wall | Nothing. Runner-minutes rise ~7% (free for a public repo). |
-| e2. `pytest-xdist -n 4` in one job | all | all | 1,040 | see [e2](#e2-pytest-xdist): measured on this VM | Nothing, if it runs clean. |
+| e2. `pytest-xdist -n 4` in one job | all | all | 1,040 | ~300 to 740 (est.; VM measured 1.42x under shared load) | Nothing, but a wall-clock assert (`test_imex_box.py`) failed under contention on the VM. |
 | **d + e1** | | | 1,040 | **~240 wall** (no trigger) to ~285 (trigger) | As for d. |
 
 Bottom line: **test count is not the cost.** The 1,894 cases of option b take 1.5 s of CI. Half the CI time is spent
@@ -216,7 +216,21 @@ session fixture `scored_tree` (a `git archive` of one commit) is built once per 
 
 ### e2: pytest-xdist
 
-PENDING: filled in from the xdist run (see below).
+**Measured on this VM** with pytest-xdist 3.9.0 installed into the worktree's own `.venv` (no repo file changed):
+`python -m pytest -q -p no:cacheprovider -n 4 --dist loadfile tests/ --ignore=tests/test_lean.py`.
+
+| Run (same VM, same commit) | Wall | CPU used | Summed junit time | Result |
+|---|---:|---:|---:|---|
+| serial (the timed run above) | 58 min 45 s | ~1 core | 3,466 s | 2 failed (env) |
+| `-n 4 --dist loadfile` | 41 min 23 s | 184% | 9,206 s (2.66x) | 3 failed: the 2 env ones and `test_imex_box.py::test_timing_degenerate_order3_six_stages` (38.1 s, limit 30 s) |
+
+The VM is shared and its load was 5 to 10 during the run, so the 4 workers got under 2 cores between them. Each
+test ran 2.66x slower and the speed-up was only 1.42x. On a dedicated 4-vCPU GitHub runner the speed-up should be
+higher, but subprocess-heavy tests still oversubscribe the CPUs. **Estimate for CI: 1.4x to 3.5x, so 5 to 12 min.**
+This one isn't measured; one trial run on a branch would settle it. xdist needs: `pytest-xdist` in the dev group
+(uv.lock changes), and a decision on the wall-clock asserts (`test_imex_box.py` failed here under contention;
+`test_rk_box.py`'s 30 s limit is the same kind). **Recommendation: prefer e1.** Shards are separate machines, so
+there is no contention and no timing assert changes; the wall time is predictable from the measured file times.
 
 ### What could break in parallel (checked by grep)
 
@@ -233,6 +247,11 @@ PENDING: filled in from the xdist run (see below).
   The repeated cost is small for `loadfile` / file-level shards.
 - Subprocess-heavy tests (`test_mutation_holes.py` runs a child pytest per hole; the `sign_cover table --check`
   subprocesses) use extra CPUs beyond the worker count.
+- **Install xdist into the project venv** (a dev dependency), not with `uv run --with pytest-xdist`. Under `--with`,
+  pytest runs from an overlay interpreter. Many tests start `sys.executable -S` or a cleaned environment
+  (`run_later`, `no_answer_sweep`, `spec_answer`, the `*_spec_format_doc` pin checks, the empty-set sweeps), and in
+  those children numpy and mpmath are missing. **Measured:** 32 such failures in a first `-n 4` run. The same
+  tests fail serially under `--with` and pass in the project venv.
 
 ## Other no-loss savings found (not costed precisely; each is an estimate)
 
