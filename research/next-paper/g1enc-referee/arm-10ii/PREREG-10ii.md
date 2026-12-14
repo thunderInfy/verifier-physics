@@ -1,7 +1,8 @@
 # Preregistration, G1-enc arm 10.ii: do the referees catch our real encoding errors?
 
 Status: AGREED by the team, 2026-12-14, at revision 3 (draft revisions 1, 2 and 3, same day: see "Revisions of the
-draft" at the end). Signed text: commit 55ef26ed (tree of this folder 7b8e5d7b), brief prompt.md sha256
+draft" at the end). Signed text: commit 55ef26ed, which the merge gate rebased onto main as fa564115 without changing
+this folder (tree of this folder 7b8e5d7b in both), brief prompt.md sha256
 27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f, key.json sha256
 e73806694dd00abbd58c326b6767eea7387a77358d3c53ead6659180774a1c37. No referee had run on these bundles when it was
 agreed. Later changes go in Amendments, dated, with the reason. This arm is separate from the registered G1-enc arm
