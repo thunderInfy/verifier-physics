@@ -1,0 +1,7 @@
+Clean-room audit for w1369: 3 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1369.jsonl
+
+   1. Bash: cat INSTRUCTIONS.md
+   2. Bash: cat paper.tex
+   3. Bash: cat > /work/target.lean <<'EOF' ⏎ namespace IndependentTarget ⏎  ⏎ def f (u : ℝ) : ℝ := u ^ 2 / 2 ⏎  ⏎ def M (p q : ℝ) : ℝ := max |p| |q| ⏎  ⏎ def F (uL uR : ℝ) : ℝ := ⏎   (1 / 2 : ℝ) * (f uL + f uR) - (1 / 2 : ℝ) * M uL uR * (uR - uL) ⏎  ⏎ def H (lam a b d : ℝ) : ℝ := ⏎   b - lam * (F b d - F a b)

@@ -112,3 +112,43 @@ and `H`. We paste the text unchanged between `noncomputable section` and `end`. 
 > A target written blind from this section's Setting and Proposition by a separate model session, with `|x|`,
 > `max` and the box `λ|u_j| ≤ 1/3`, follows from the generated `u7_monotone3` by a 9-line Lean proof
 > (rewriting `√(x²)` as `|x|`, then `ring`), accepted with the standard axioms only.
+
+## Clean-room rerun (2026-12-14)
+
+The first session was not sandboxed, so we reran the same blind step in the clean-room sandbox (files in `clean/`).
+The model was Codex CLI 0.177.3, `gpt-6.3-astra`, effort high, web search off, 2026-12-14 02:46–02:47 UTC. The
+inputs were the same two files, `INSTRUCTIONS.md` and `paper.tex` (sha256s as above, recorded in
+`clean/manifest.json`). The prompt was the same line, `Read INSTRUCTIONS.md in the current directory and do exactly
+what it says.`, inside the sandbox's standard wrapper (in the manifest). The sandbox was bubblewrap with only `/usr`, a few `/etc` files, an empty
+config dir and `/work` (the two inputs); there was no home directory, no repo and no git. Network was shared, but
+web search was off. The audit (`clean/audit.txt`, full log `clean/w1369.jsonl`) found 3 tool calls: `cat
+INSTRUCTIONS.md`, `cat paper.tex` and one heredoc writing `target.lean`. None touched a path outside `/work` and
+none used the network. Its target (`clean/target.lean`) differs from the first one only in text
+(`diff codex_target.lean clean/target.lean`):
+
+```
+8c8
+<   (1 / 2) * (f uL + f uR) - (1 / 2) * M uL uR * (uR - uL)
+---
+>   (1 / 2 : ℝ) * (f uL + f uR) - (1 / 2 : ℝ) * M uL uR * (uR - uL)
+16,17c16,17
+< -- We write the inequalities explicitly because the paper compares the two
+< -- triples coordinate by coordinate and requires both to lie in the box.
+---
+> -- The three explicit inequalities express the paper's componentwise order
+> -- on the two triples (a, b, d) and (a', b', d') in the same CFL box.
+19,20c19,20
+<   ∀ lam : ℝ, 0 < lam →
+<     ∀ a b d a' b' d' : ℝ,
+---
+>   ∀ (lam : ℝ), 0 < lam →
+>     ∀ (a b d a' b' d' : ℝ),
+```
+
+`clean/Equiv.lean` pastes both targets verbatim under `import Mathlib`. The clean one's namespace is renamed to
+`CleanTarget`, and nothing else is changed. The file then proves `theorem clean_iff_first : CleanTarget.target ↔
+IndependentTarget.target := Iff.rfl`. Lean accepts it (`clean/equiv.log`, 118 s), so the two statements are
+definitionally equal. The axioms are `[propext, Classical.choice, Quot.sound]`; they come from ℝ in the
+definitions, since `Iff.rfl` adds none. With `flagship_independent` above, `u7_monotone3` therefore also proves
+the clean-room target. We did not write the composition `clean_iff_first.mpr flagship_independent` as one Lean file,
+because that file would also have to import the generated module (`run.sh`, ~1 h compile).

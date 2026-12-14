@@ -1,0 +1,8 @@
+# Lean check of Equiv.lean (2026-12-14, office worker VM, 4 CPUs shared)
+# toolchain leanprover/lean4:v4.30.0-rc1, Mathlib f369f66ea08e49c46a2fffaceb6699e6bef11555 (lake exe cache get)
+# command (from lean/): lake env lean -j3 ../research/next-paper/independent-target/clean/Equiv.lean
+# full output follows; Lean printed nothing but the #print axioms line
+2026-12-14T02:56:40Z
+'clean_iff_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 118.27 s
+[office detach] exit 0
