@@ -107,12 +107,12 @@ the Size table of \code{docs/\allowbreak{}TRUST.md} & \code{replay\_module}, \co
 every \code{diff.*} key (the paper's Table~1) & \code{benchmark/\allowbreak{}differential/\allowbreak{}results\_full.json},
 \code{full\_rows.jsonl}, \code{unknown\_classes.json}, \code{RESULTS\_FULL.md} (written by the run,
 \code{benchmark/\allowbreak{}differential/\allowbreak{}full.py}) & \code{differential} \\
-every \code{p1.*} key but \code{p1.assure.*} (the paper's Table~2, Table~\ref{tab:p1kinds} here) &
+every \code{p1.*} key but \code{p1.assure.*} (the paper's Section~4.2, Table~\ref{tab:p1kinds} here) &
 \code{benchmark/\allowbreak{}differential/\allowbreak{}rerun\_20261212T170849Z/\allowbreak{}rerun.json} (written by
 \code{benchmark/\allowbreak{}differential/\allowbreak{}p1.py render}); the Lean column from
 \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_results.json} through \code{tools/\allowbreak{}sign\_cover.py}'s
 \code{whole\_by\_kind} over the long paper's main store & \code{p1\_eval}; \code{tests/\allowbreak{}test\_p1\_rerun.py} \\
-every \code{p1.assure.*} key (the paper's Table~3, Table~\ref{tab:assure} here) &
+every \code{p1.assure.*} key (the paper's Table~2, Table~\ref{tab:assure} here) &
 \code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json} (the pinned run) and
 \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_results.json}, levelled by
 \code{tools/\allowbreak{}sign\_cover.py}'s \code{level\_rows} (also written to
@@ -149,6 +149,16 @@ checked by hand (\code{papers/\allowbreak{}workshop-exact-checker/\allowbreak{}p
 which is which).
 
 \medskip\RusanovProof
+
+\smallskip\noindent\emph{Where the bound $1 - 3c$ is reached} (review round~2). In the step on $y$ above, the bound
+$1 - 3c$ is the derivative of the polynomial of the branch $y \ge |x|, |z|$ on its closed cell, at its corner
+$y = c$, $x = z = -c$. With $x = z = -c$ fixed, that branch holds on the box's segment only at its end $y = c$, so
+there $1 - 3c$ is the slope outward, outside the box; the slope from inside, on the branch $|y| \le |x|, |z|$, is
+$1 - c$. A slope inside the box comes as close as we like: at $x = z = -c + \epsilon$, $y = c$ ($0 < \epsilon < c$) the
+branch $y \ge |x|, |z|$ holds on $[c - \epsilon, c]$ and its derivative there is $1 - 3c + \epsilon$. (Checked exactly
+at $c \in \{1/5, 1/3, 1/2\}$ and two $\epsilon$ each; \code{papers/\allowbreak{}workshop-exact-checker/\allowbreak{}REVIEW\_R2.md}, O8.)
+Part~(i) uses only the lower bound $\partial_y G \ge 1 - 3c$ on every closed cell, and part~(ii) its exact finite
+pair, so neither depends on where the bound is reached.
 
 \subsection*{What Lean checks of it}
 
@@ -217,8 +227,8 @@ strict decrease). Tests at \rn{sharp.tested} rational $c$ are tests only.
 % ====================================================================================================
 \section*{C. The full per-kind evaluation}\label{app:perkind}
 
-The paper's Table~2 is a column-width cut of Table~\ref{tab:p1kinds}. The rerun (physverify/ tree
-\code{\rn{p1.rerun.tree}}; preregistered in \code{benchmark/\allowbreak{}prereg/\allowbreak{}20261212T170451Z-p1-rerun-on-head.md})
+The paper's Section~4.2 prints the rerun's totals; Table~\ref{tab:p1kinds} is the per-kind table. The rerun (physverify/ tree
+\code{\rn{p1.rerun.tree}}; preregistered in \code{benchmark/\allowbreak{}prereg/\allowbreak{}20261212T170451Z-\allowbreak{}p1-\allowbreak{}rerun-\allowbreak{}on-\allowbreak{}head.md})
 covered three sets: feasibility (\rn{p1.feasibility.cases} cases, \rn{p1.feasibility.changed} responses changed,
 \rn{p1.feasibility.unexplained} unexplained, \rn{p1.feasibility.disagreements} disagreements on head), full
 (\rn{p1.full.cases}, \rn{p1.full.changed}, \rn{p1.full.unexplained}, \rn{p1.full.disagreements}) and the set after
@@ -232,14 +242,19 @@ The rerun's preregistration says the VM has 2 CPUs; the run's machine record (\c
 \rn{p1.cpus}, and the table prints the recorded value. Solver times are over the property queries each solver
 decided; the \rn{p1.rerun.minutes} minutes cover the two measured phases together. The Lean column counts the
 whole-domain files over the long paper's main store, whole-file times with imports; the same eight files serve the
-pinned run's verdicts (Section~D).
+pinned run's verdicts (Section~D). It is not a replay of these cases: its times are those of the eight
+cell-and-cover files made after the pin (one per unit, the benchmark's copy of Rusanov's spec counted as its own
+unit), from \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_\allowbreak{}results.json}. The gluing files that prove
+\code{MonotoneOn3} from them (Section~B) are timed in
+\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_\allowbreak{}gluing\_\allowbreak{}results.json}, not in this column. Neither the
+differential runs nor the published run used Lean, so neither has a Lean replay rate.
 
 \input{p1_eval_table.tex}
 
 % ====================================================================================================
 \section*{D. Assurance of every verdict of the pinned run}\label{app:assurance}
 
-The paper's Table~3 counts the verdicts of the pinned run, \code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json}
+The paper's Table~2 counts the verdicts of the pinned run, \code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json}
 (\rn{p1.assure.units} specs, \rn{p1.assure.total} verdicts), the run whose Lean numbers the paper's Section~4.4
 reports. The long paper's main store, a larger set, has its own table
 (\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE.md}); its counts are not these and are not printed
@@ -309,7 +324,7 @@ monotonicity proofs in the pinned run are those of the main store, and their spe
 (\code{tests/\allowbreak{}test\_sign\_cover.py} checks both), so the same theorem texts apply to the pinned verdicts.
 
 \begin{table}[h]\small\centering
-\caption{The pinned run's verdicts by level (the paper's Table~3).}\label{tab:assure}
+\caption{The pinned run's verdicts by level (the paper's Table~2).}\label{tab:assure}
 \begin{tabular}{@{}lr@{}}
 \toprule
 Lean, whole domain (cell theorems + cover) & \rv{p1.assure.wholedomain} \\
@@ -377,8 +392,10 @@ statements, a rebound index name, a method Julia would not dispatch to; types an
 changed. The reader's gate J0b, run end to end on round~2's stored cases, keeps all \rn{ecj0b.rtwos.kept} of the
 \rn{ecj0b.rtwos.yes} yes cases and refuses \rn{ecj0b.rtwos.refused}, but all \rn{ecj0b.rtwos.ec} of these yes cases
 are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes; a blind adversarial set found
-more (see the long paper). Beyond the wrong empty-domain \V{}s of the paper's Section~5, we know of no other wrong
-\V{} or \R{} in the audited runs that these faults cause; their fixes also changed \U{}s and errors (Section~C).
+more (see the long paper). For each fault the log's column ``Seen by a user'' records what the tool said while the
+fault was there; beyond the wrong \V{}s of the empty-domain family of the paper's Section~5 (faults (6), (1), (2)),
+it records no wrong final \V{} or \R{} from these faults: (3) was caught by the replay before any output, and their
+fixes also changed \U{}s and errors (Section~C). We have not re-run every earlier run after each fix.
 
 \paragraph{Restrictions on $\lambda$, and the domain of a stated identity.} The range check refuses reversed and
 negative CFL bounds. Two inputs found while reviewing this paper (not benchmark cases) showed that a range together
@@ -446,7 +463,9 @@ narrows the range of $\lambda$; positivity assumes a linear update); the encoder
 \rn{diff.stop}, where the run stopped before any affected solver query, and the preregistration was not changed.
 
 \paragraph{The judge and well-formedness.} Whether a claim is well-formed (a non-empty set of states, every term
-defined on it) is a separate layer, tested less than the checks (its two known gaps, now closed: Section~F); a claim with an ill-posed row is ill-posed
+defined on it) is a separate layer, tested less than the checks. The inputs that exposed its known gaps no longer
+give \V{} (Section~F): a domain it proves empty is \textsf{MALFORMED}, one it proves non-empty (a point, checked
+exactly, or an exact decision) keeps its verdict, and one it can show neither empty nor non-empty gives \U. A claim with an ill-posed row is ill-posed
 (\textsf{MALFORMED}) whatever its other rows say.
 
 \paragraph{Lean labels.} A scheme verdict is labelled ``proven (Lean)'' only if one deciding check and all its
@@ -455,7 +474,7 @@ Acceptance means Lean elaborated the declarations without error and the axiom re
 axioms; the batch deny-list blocks the proof forms we tested, with no general isolation proof. The pinned run's
 files hold one theorem each; the later cover and gluing files hold many. Some checks are never
 replayed. In the pinned run the planner failed on \rn{lean.pin.notaccepted} theorems (\rn{lean.pin.tactic} tactic
-error, \rn{lean.pin.heartbeat} heartbeat cap); no verdict changed, and after two planner fixes the run at
+error, \rn{lean.pin.heartbeat} heartbeat cap, superbee's TVD theorem, on its retry); no verdict changed, and after two planner fixes the run at
 \code{\rn{lean.fixed.commit}} accepted \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the pin's
 specs.
 
