@@ -451,17 +451,20 @@ elimination \cite{hongliskasteinberg1997} can return the sharp bound where our c
 proofs cover one scheme \cite{boldo2010} and one direction of the Lax equivalence theorem \cite{tekriwal2021}; nonlinear real
 inequalities have been proved from certificates a prover checks \cite{harrison2007,solovyev2013}; generated
 finite-difference code has been verified against its specification \cite{hueckelheim2017}. Phocus
-\cite{laurel2025phocus} returns sound bounds for the schemes its abstract transformers support, and the DSL pipeline
-\cite{shockconfidence2025} proves properties of the solvers built in its DSL; we take a given update formula.
-Quantifier elimination decides the same sentences once they are written, and SMT solvers \cite{z3,cvc5} do when
-they finish; dReal \cite{dreal2013} decides a $\delta$-weakened sentence on bounded domains instead.
+\cite{laurel2025phocus} and the DSL pipeline \cite{shockconfidence2025} handle the schemes their transformers or DSL
+support; we take a given update formula.
+Once a claim is encoded as a first-order sentence over the reals with its domain guards, real quantifier
+elimination decides it, and SMT solvers \cite{z3,cvc5} do when they return \emph{sat} or \emph{unsat} rather than
+\emph{unknown}; dReal \cite{dreal2013} answers on bounded domains either \emph{unsat} for the sentence itself or
+$\delta$-\emph{sat}, which holds only for a weakened sentence.
 Table~\ref{tab:related} compares the tools; ``?'' marks a cell the cited paper (or, where noted, its abstract)
 does not settle.
 
 \begin{table}[t]\scriptsize
 \caption{Related tools as their cited papers describe them. In: a \emph{given} scheme, one built in the tool's own
-\emph{DSL}, or other. Ex.: exact arithmetic. Wit.: a counterexample when the property fails. Cert.: output a third
-party can check without trusting the tool.}\label{tab:related}
+\emph{DSL}, or other. Ex.: exact arithmetic (ours: on exact paths). Wit.: a counterexample with each refutation
+returned. Cert.: output a third party can check
+without trusting the tool.}\label{tab:related}
 \setlength{\tabcolsep}{2pt}
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.2\columnwidth}>{\raggedright\arraybackslash}p{0.1\columnwidth}>{\raggedright\arraybackslash}p{0.11\columnwidth}llc>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -485,12 +488,11 @@ $^f$~Checked by Coq, with a few stated axioms or hypotheses. $^g$~Abstracts only
 matrices of schemes built in its own algebra; Ganzha--Vorozhtsov analyse given Euler schemes, rationals in numeric
 stages, output not stated. $^h$~Levandovskyy--Martin: linear constant-coefficient schemes as
 polynomials in shift operators, exact rationals and CAD, the stable region, no certificate; Hong--Liska--Steinberg
-read in abstract only. $^i$~cvc5 uses exact rationals; the z3 paper does not say; dReal decides a $\delta$-weakened
-formula and its models witness only that. $^j$~cvc5 emits unsat proofs (Alethe, Lean~4, LFSC); dReal has its own
+read in abstract only. $^i$~cvc5 uses exact rationals; the z3 paper does not say; dReal's $\delta$-sat models witness
+only a weakened formula. $^j$~cvc5 emits unsat proofs (Alethe, Lean~4, LFSC); dReal has its own
 proof checker; the z3 paper describes none. $^k$~Runge--Kutta and multistep coefficients; exact for SymPy input,
 floating point for NumPy. $^l$~Exact checks use rationals; float64 checks never give \V. $^m$~Lean
-replays Farkas certificates for many \V{}s and proves Rusanov's monotonicity at $c = 1/3$; many verdicts have no
-Lean certificate.
+checks selected obligations (Section~\ref{sec:lean}); many verdicts have none.
 \end{table}
 
 % ====================================================================================================
