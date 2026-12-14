@@ -260,9 +260,14 @@ def test_the_whole_statement_domain_census_in_supplement_d():
                  "For the six of them whose flux or update does not divide by $\\lambda$",
                  f"{WORDS[3]} Lax--Friedrichs positivity verdicts claim $\\nu \\in [-1, 1]$",
                  f"{WORDS[4]} of the {WORDS[11]} verdicts, on {WORDS[3].lower()} units, have a flux that divides by",
-                 "We have not checked the domains of the other kinds at this level"):
+                 "For the six other kinds at this level", "\\code{DOMAIN\\_\\allowbreak{}CENSUS}",
+                 "\\rn{p1.assure.wholestatement.match}", "\\rn{p1.assure.wholestatement.unchecked} unchecked",
+                 "\\rn{p1.assure.wholestatement.lamonly} of them only if"):
         assert said in supp, said
     assert "We have not audited each translation" not in supp
+    assert "We have not checked the domains of the other kinds" not in supp
+    kinds = {k for k, _ in S.DOMAIN_CENSUS} - {"positive_under_cfl", "tvd_under_cfl", "tvd_monotone_class"}
+    assert len(kinds) == 6 and all(f"\\code{{{k}}}".replace("_", "\\_\\allowbreak{}") in supp for k in kinds), kinds
     assert (f"the {WORDS[3].lower()} Lax--Friedrichs positivity verdicts claim $\\nu \\in [-1, 1]$, and Lean covers "
             "only the half where $\\nu = a\\lambda$ has the sign of $a$") in paper
     assert "the decision at $\\nu = 0$ is about the update's continuous extension" in paper

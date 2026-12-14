@@ -358,14 +358,14 @@ $\lambda$, the decision at $\nu = 0$ is about the update's continuous extension 
 stored labels and Lean runs (\supp{D}); they are not the long paper's main-store counts.
 
 \begin{table}[t]\footnotesize
-\caption{Verdicts of the pinned run by assurance level.}\label{tab:assure}
+\caption{Verdicts of the pinned run by assurance level; a/b/c splits a level by what its Lean theorems prove.}\label{tab:assure}
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X r@{}}
 \toprule
-Lean, whole domain (cell theorems + cover) & \rv{p1.assure.wholedomain} \\
-Lean, whole statement as the statement writer writes it & \rv{p1.assure.wholestatement} \\
+Lean, whole domain (cell theorems + cover): monotonicity / \emph{conditional} on an unformalised implication / the claim itself (local max.\ principle, positive depth) & \rv{p1.assure.wholedomain.monotone}/\rv{p1.assure.wholedomain.conditional}/\rv{p1.assure.wholedomain.claim} \\
+Lean, the statement writer's whole statement: known restricted / domain matched by a census (\rv{p1.assure.wholestatement.lamonly} only if $\lambda > 0$) / unchecked & \rv{p1.assure.wholestatement.restricted}/\rv{p1.assure.wholestatement.match}/\rv{p1.assure.wholestatement.unchecked} \\
 Lean, per cell; cover in exact Python & \rv{p1.assure.percell} \\
 exact Python only & \rv{p1.assure.python} \\
-exact refutation, Lean replays it & \rv{p1.assure.cexlean} \\
+exact refutation, Lean replays: the negated claim at a witness / a necessary condition fails (implication cited) & \rv{p1.assure.cexlean.direct}/\rv{p1.assure.cexlean.necessary} \\
 exact refutation, not replayed & \rv{p1.assure.cexpython} \\
 coefficient identities Lean-checked & \rv{p1.assure.coefficients} \\
 empirical (float64; never \V) & \rv{p1.assure.empirical} \\

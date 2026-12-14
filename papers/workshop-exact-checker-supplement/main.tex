@@ -323,9 +323,17 @@ runs (no judgement per verdict):
     $u_j + (u_{j+1} - 2u_j + u_{j-1})/8$ for Harten's scheme, not the identity.
   \end{itemize}
   This census is from the pinned run's stored labels and the two statement writers at the run's commit (the spec
-  files are the same there and at the artifact commit). We have not checked the domains of the other kinds at this
-  level (\code{conservative}, \code{consistent}, \code{del\_\allowbreak{}equations},
-  \code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved}).
+  files are the same there and at the artifact commit). For the six other kinds at this level
+  (\code{conservative}, \code{consistent}, \code{del\_\allowbreak{}equations},
+  \code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved}, \code{update\_\allowbreak{}conserves},
+  \code{update\_\allowbreak{}conserves\_\allowbreak{}order\_\allowbreak{}p}), a census of each statement writer's
+  hypotheses against the claim's domain (\code{research/\allowbreak{}next-\allowbreak{}paper/\allowbreak{}domain-\allowbreak{}census.md},
+  kept as the table \code{DOMAIN\_\allowbreak{}CENSUS} of \code{tools/\allowbreak{}sign\_\allowbreak{}cover.py}) finds
+  the domain matched for \rn{p1.assure.wholestatement.match} of their verdicts here
+  (\rn{p1.assure.wholestatement.unchecked} unchecked), \rn{p1.assure.wholestatement.lamonly} of them only if
+  $\lambda = \Delta t/\Delta x > 0$: the \code{conservative} verdicts and the \code{consistent} ones whose flux contains
+  $\lambda$ are stated for $0 < \lambda$, which against the conservation check's printed side condition
+  ``$\lambda \ne 0$'' is narrower by $\lambda < 0$, no time step (the identities hold there too).
 \item \emph{Lean, per cell; cover in exact Python}: the per-cell facts are Lean theorems; that the cells cover the
   domain is argued in Python only. The two \code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} verdicts decided by
   Harten's conditions (superbee, as its own unit and as its scheme-claims copy) stay here: the whole-domain theorem of
@@ -349,10 +357,18 @@ local-maximum-principle units and the three depth units, are byte for byte those
 \begin{tabular}{@{}lr@{}}
 \toprule
 Lean, whole domain (cell theorems + cover) & \rv{p1.assure.wholedomain} \\
+\quad a monotonicity certificate of the claim & \rv{p1.assure.wholedomain.monotone} \\
+\quad \emph{conditional}: its premise, through an implication not in Lean & \rv{p1.assure.wholedomain.conditional} \\
+\quad the claim itself (local maximum principle; positive depth at every step $n$) &\rv{p1.assure.wholedomain.claim} \\
 Lean, whole statement as the statement writer writes it & \rv{p1.assure.wholestatement} \\
+\quad known restricted (Section~D) & \rv{p1.assure.wholestatement.restricted} \\
+\quad domain matched by the census (only if $\lambda > 0$: \rv{p1.assure.wholestatement.lamonly}) & \rv{p1.assure.wholestatement.match} \\
+\quad domain unchecked & \rv{p1.assure.wholestatement.unchecked} \\
 Lean, per cell; cover in exact Python & \rv{p1.assure.percell} \\
 exact Python only & \rv{p1.assure.python} \\
 exact refutation, Lean replays it & \rv{p1.assure.cexlean} \\
+\quad the negated claim at a witness & \rv{p1.assure.cexlean.direct} \\
+\quad a necessary condition fails (implication cited, not in Lean) & \rv{p1.assure.cexlean.necessary} \\
 exact refutation, not replayed & \rv{p1.assure.cexpython} \\
 coefficient identities Lean-checked & \rv{p1.assure.coefficients} \\
 empirical & \rv{p1.assure.empirical} \\
