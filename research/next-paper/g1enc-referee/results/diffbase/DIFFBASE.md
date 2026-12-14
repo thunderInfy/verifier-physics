@@ -4,12 +4,13 @@ NOT PREREGISTERED. A baseline added after the registered G1-enc runs were scored
 
 ## Headline
 
-A deterministic checker of about 900 lines, written blind in one five-minute clean-room session, caught 28 of 28
-planted mutants and flagged 0 of 92 unmutated units, the same numbers as both LLM referees (verdicts identical on all
-120 rows, kappa 1.000 against each). Each of its 28 catches names the changed piece and atom. So the G1-enc mutants
-are within reach of parsing the statement and diffing it term by term against the spec. The arm measures that
-ability, which is the caveat `../REPORT.md` already states in its headline. It does not measure judgement about
-natural misformalizations; arm 10.ii is meant to test that.
+A deterministic checker of about 900 lines, written in one five-minute clean-room session without seeing the bundles,
+the benchmark specs or the key, caught 28 of 28 planted mutants and flagged 0 of 92 unmutated units, the same numbers
+as both LLM referees (verdicts identical on all 120 rows, kappa 1.000 against each). Each of its 28 catches names the
+changed piece and atom. So the G1-enc mutants are within reach of parsing the statement and diffing it term by term
+against the spec. The arm measures that ability, which is the caveat `../REPORT.md` already states in its headline.
+It does not measure judgement about natural misformalizations; arm 10.ii is meant to test that. Its brief named the
+pieces to compare, a list that overlaps the mutation operators (below).
 
 ## The checker and how it was made
 
@@ -34,9 +35,9 @@ natural misformalizations; arm 10.ii is meant to test that.
 - The clean-room audit lists 0 network calls and 2 of 17 calls "touching a path outside /work". Both flagged
   "paths" are fragments of Python source inside a heredoc (`/path).read_text(encoding=` and `/re.search(`), not file
   accesses. The other /tmp uses were the session's private scratch copy of the examples.
-- The clean-room manifest (`manifest.json` next to the frozen file) is not copied here. Its `owner` field holds a
-  name that the repository's blocked-word rule forbids, and we report that rather than edit the file. The fields
-  above are quoted from it.
+- The clean-room manifest and audit are in `../../diffbase/` (`manifest.json`, `audit.txt`, next to the frozen
+  file), with only the manifest's `owner` value changed, to "team" (original sha256 in
+  `../../diffbase/MANIFEST-ORIGINAL-SHA256.txt`). The fields above are quoted from it.
 - One point against blindness: the brief tells the author what to compare ("the update / Lagrangian / invariant
   expressions, constants, the domain / hypotheses (parameter ranges, strict vs non-strict inequalities, which
   parameters are constrained), the order p, the claim kind"). The team wrote that list knowing the mutation

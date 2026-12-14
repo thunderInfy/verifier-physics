@@ -1,0 +1,1 @@
+c5def8d5ef353eae1511ff9d86fe4acdbd5456c63d67edee1865ff9164ace590  manifest.json (as written by the office; owner field then replaced by "team")

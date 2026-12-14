@@ -1,0 +1,219 @@
+{
+  "worker": "w1402",
+  "owner": "team",
+  "engine": "codex",
+  "staged_at": "2026-12-14T15:18:59Z",
+  "repo_main": "74d33fcc71709d1f6a92cd9d63f0bc9433812e03",
+  "files": [
+    {
+      "from": "/tmp/diffbase-author/stage/prompt-v2.md",
+      "path": "/work/prompt-v2.md",
+      "sha256": "5ed13abd242a3437232f7e2652332c001c3656d3df6d1b4cd5f1e092c0a47f9a"
+    },
+    {
+      "from": "/tmp/diffbase-author/stage/claimkinds-excerpt.md",
+      "path": "/work/claimkinds-excerpt.md",
+      "sha256": "82d535a57fc3237fcf6f31a56ab0e3be649717e8275355a343968ed44402fac3"
+    },
+    {
+      "from": "/tmp/diffbase-author/stage/spec-format-excerpt.md",
+      "path": "/work/spec-format-excerpt.md",
+      "sha256": "8926e3c25eeb22f9ded50fb2e2b3b4e625d38777b50d2d975baec72d2ac3c495"
+    },
+    {
+      "from": "/tmp/diffbase-author/stage/README-examples.md",
+      "path": "/work/README-examples.md",
+      "sha256": "aad3f5c77ee98a7e4518f5f6f026e7f99ea4c3694203c5c35c376e64bf414ec3"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/v2/common/lib",
+      "path": "/work/lib/PhysVerify/Deriv.excerpt.lean",
+      "sha256": "7d5f3144fce91729771c457c6bccba1a432484c2d42ccf4c30aee427e080f3e1"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/v2/common/lib",
+      "path": "/work/lib/PhysVerify/Update.lean",
+      "sha256": "8fc02b0f7f0b0976287cb99b5035109ee9fa382257956fb529c34c01339f8255"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/v2/common/lib",
+      "path": "/work/lib/PhysVerify/Discrete.lean",
+      "sha256": "8b0c34f7c6b37d5a2b659a34538332b6d3a3a06e9f33b58fcbcb38b744c53c39"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/v2/common/lib",
+      "path": "/work/lib/PhysVerify/UpdateOrder.lean",
+      "sha256": "70c13b233e90c91532232ce69ea5187f47400fd944842a0c6efc4e07ba464f9b"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/v2/common/lib",
+      "path": "/work/lib/PhysVerify/Expr.lean",
+      "sha256": "26c090cdbda2194e50293a0fda6d02c4b97e9ee95b2784fe64eee4695bc4706a"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/v2/common/lib",
+      "path": "/work/lib/PhysVerify/EulerLagrange.excerpt.lean",
+      "sha256": "8569c7aa088fdf1a3f260229fa0add52e06f2b837d6747519b0f29f31603c401"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/v2/common/lib",
+      "path": "/work/lib/PhysVerify/Kernel.lean",
+      "sha256": "b82abb84ddb0056545d5fea6bcf47cc00f8884fc0398ebbdcd76913038f21cb4"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/examples.json",
+      "sha256": "da3ed0346f6b98b09688469f47aeba8dfe2c5d12585a6fa4f09015bd1154a34a"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/specs/kernels/isotropic-oscillator-verlet.json",
+      "sha256": "1c4b9238730ec34c199130c039155be1f6a36dd8fcd15baba7ffa6dcfe4acfe1"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/specs/variational/isotropic-oscillator-mixed-quadrature.json",
+      "sha256": "62de689f99b09a944c89d5330aa40e9ca505372b0b82cbb37f914fde3763cdc9"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/specs/variational/anharmonic-trapezoid.json",
+      "sha256": "8ecff548a44fa526dc66a51ba683abc1d5aeeab5908530e17e4d5d37cef9042d"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/specs/variational/duffing-symplectic-euler-map.json",
+      "sha256": "3e675c1d54ab3e5bc2eb0feefd9ee12d04a02723e4491e621c1ddc3c71ab4f86"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/specs/variational/falling-particle-midpoint.json",
+      "sha256": "7845528053a671c45b903101d7c7f2576fdcf1e18110b1b3ed8bb7dd15f1973b"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/statements/var-falling-particle-midpoint-c0-del.lean",
+      "sha256": "e9fce11283dc547a18005cd6139974c3d351d6ada325adcbbec8421a932b3118"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/statements/var-anharmonic-trapezoid-c0-dmom.lean",
+      "sha256": "82fa9e2faaefb201b3e6cf49d34ef0d823e3dfb2c3645d7b27cc478defb5d6bc"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/statements/var-isotropic-oscillator-mixed-quadrature-c0-dmom.lean",
+      "sha256": "e218e73d40951fe38bbbecd78050723925544189555217de3ef5bdc136ada422"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/statements/ker-isotropic-oscillator-verlet-c0-upd.lean",
+      "sha256": "cae6a8d3bea082b2fc088bffbdb79591cf98416d7ac96cf8e6d3f9a7f47f079c"
+    },
+    {
+      "from": "/tmp/diffbase-author/research/next-paper/g1enc-referee/diffbase/examples",
+      "path": "/work/examples/statements/var-duffing-symplectic-euler-map-c0-ord.lean",
+      "sha256": "7c5f3f621113475d98ba9fa5c37765efc9ec7e0feb710d9b66760f3d32462fd3"
+    }
+  ],
+  "output": "diffbase.py",
+  "save_as": null,
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "session_id": "29f7cc5b-49f4-49a7-93dc-dc3db1ea7014",
+  "codex_version": "codex-cli 0.177.3",
+  "started": "2026-12-14T15:19:04Z",
+  "tools": "codex exec defaults (shell, apply_patch); web search off",
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--ro-bind-try",
+    "/etc/alternatives",
+    "/etc/alternatives",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "/home/quetictech/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin",
+    "/opt/codex",
+    "--bind",
+    "/home/quetictech/dev/office/state/clean/w1402/cfg",
+    "/cfg",
+    "--bind",
+    "/home/quetictech/dev/office/state/clean/w1402/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "--setenv",
+    "OFFICE_RUN",
+    "29f7cc5b-49f4-49a7-93dc-dc3db1ea7014",
+    "/opt/codex/codex",
+    "exec",
+    "--json",
+    "--skip-git-repo-check",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "-c",
+    "web_search=\"disabled\"",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=\"medium\"",
+    "-"
+  ],
+  "env_names": [
+    "CODEX_HOME",
+    "HOME",
+    "LANG",
+    "PATH",
+    "SHELL"
+  ],
+  "brief_sha256": "052d754001f058a6979a0fd2ffed374eb911697184417dffda59cc3b608a21a3",
+  "prompt_sha256": "33339964550a0bf3357ee15493c0d9bdb8d1728459d3978a77c5814e54bd417f",
+  "prompt": "You are working alone on one task. Everything you need is in your working folder, /work; nothing outside it is\navailable to you, and you don't need it. Don't go looking for other files, earlier work, or anything on the web.\n\nFiles you were given (copies, in /work):\n- /work/prompt-v2.md\n- /work/claimkinds-excerpt.md\n- /work/spec-format-excerpt.md\n- /work/README-examples.md\n- /work/lib/PhysVerify/Deriv.excerpt.lean\n- /work/lib/PhysVerify/Update.lean\n- /work/lib/PhysVerify/Discrete.lean\n- /work/lib/PhysVerify/UpdateOrder.lean\n- /work/lib/PhysVerify/Expr.lean\n- /work/lib/PhysVerify/EulerLagrange.excerpt.lean\n- /work/lib/PhysVerify/Kernel.lean\n- /work/examples/examples.json\n- /work/examples/specs/kernels/isotropic-oscillator-verlet.json\n- /work/examples/specs/variational/isotropic-oscillator-mixed-quadrature.json\n- /work/examples/specs/variational/anharmonic-trapezoid.json\n- /work/examples/specs/variational/duffing-symplectic-euler-map.json\n- /work/examples/specs/variational/falling-particle-midpoint.json\n- /work/examples/statements/var-falling-particle-midpoint-c0-del.lean\n- /work/examples/statements/var-anharmonic-trapezoid-c0-dmom.lean\n- /work/examples/statements/var-isotropic-oscillator-mixed-quadrature-c0-dmom.lean\n- /work/examples/statements/ker-isotropic-oscillator-verlet-c0-upd.lean\n- /work/examples/statements/var-duffing-symplectic-euler-map-c0-ord.lean\n\n## Task: Diff baseline author (Codex)\n\n# Write a deterministic checker: does each Lean certificate statement say what its spec claims?\n\nYou have, in this folder:\n- `prompt-v2.md`: the brief given to human-like referees for this task. Read it for the task definition, the\n  folder layout a bundle has (`common/...`, `bundles/x/statements/*.lean`) and THE OUTPUT FORMAT (review.json schema).\n  Ignore its instructions about reading and judging by hand: you are writing a program, not reviewing.\n- `spec-format-excerpt.md`, `claimkinds-excerpt.md`: the spec JSON format and the claim kinds.\n- `lib/`: excerpts of the Lean library the statements use (proofs replaced by `sorry`).\n- `examples/`: five example statement files (`statements/*.lean`), their redacted specs (`specs/...`) and\n  `examples.json` (tag, spec, claim_index, kind). Four are correct. One is deliberately WRONG and is marked\n  `\"planted\"` in examples.json with what was changed.\n- `README-examples.md`: how the examples were made.\n\n## Task\nWrite ONE Python 3 file, `diffbase.py` (standard library only; `fractions` and `ast`/regex parsing are fine; no\nsympy, no network, no Lean), that:\n1. Takes `--bundle DIR` (a folder laid out as prompt-v2.md says: `DIR/common/specs/<kernels|variational>/*.json`\n   and `DIR/bundles/x/statements/*.lean`) and `--out FILE`.\n2. For every statement file: parses the four parts, finds its spec and claim (the statement file says which, as in\n   the examples), and compares, term by term, what the Lean statement asserts with what the spec claims: the\n   update / Lagrangian / invariant expressions, constants, the domain / hypotheses (parameter ranges, strict vs\n   non-strict inequalities, which parameters are constrained), the order p, the claim kind. Compare expressions\n   by meaning where you can do so exactly (e.g. normalise both to polynomials or rational functions with\n   `fractions.Fraction` coefficients), not by string.\n3. Writes FILE in exactly the review.json schema of prompt-v2.md: one entry per unit with verdict match /\n   mismatch (/ unsure if the schema has it), and for each mismatch an issue naming the part and the atom, and a\n   severity in the schema's vocabulary when your rule can decide it (e.g. an added or tightened hypothesis means\n   the statement is weaker than the claim; a dropped or loosened one, stronger). If something cannot be parsed,\n   say so in the issue and use the schema's \"unsure\" verdict if it has one (else mismatch with what=\"parse\n   failure\"): never guess silently.\n4. Is deterministic: same input, byte-identical output.\n\n## Check before you finish\nRun it on `examples/` laid out as a bundle (copy into /tmp in the expected layout; specs under common/specs,\nstatements under bundles/x/statements). Required: the four correct examples come out match, and the planted one\nmismatch with an issue that names the changed atom. Do NOT special-case any example (no tags, names or constants\nof the examples in the code); it must work on statements and specs it has never seen. Rules must be general.\n\n## Output\nThe single output file is `diffbase.py`. Put, as a module docstring at the top: what it compares, what it cannot\ncompare (be specific), and the result of your check on the examples.\n\n\n## Output\nWrite your result to /work/diffbase.py. That file is the only thing that is kept and read afterwards. If you can't\nfinish, still write it, saying what you did and what is missing.\n\nWhen you're done, reply with two or three sentences on what you produced.\n",
+  "codex_model": "gpt-6.3-astra",
+  "ended": "2026-12-14T15:24:28Z",
+  "session_ok": true,
+  "tool_calls": 17,
+  "tool_calls_naming_outside_paths": 2,
+  "session_log": "/home/quetictech/dev/office/logs/sessions/w1402.jsonl",
+  "output_sha256": "44d9c152f57eff67149d1af852d41e83d9eb258d43f51a86986dbf07e5a4bb1d"
+}

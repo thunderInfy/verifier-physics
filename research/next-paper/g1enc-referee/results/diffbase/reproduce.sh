@@ -14,6 +14,9 @@ trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/reviews" "$T/codex" "$T/claude"
 
 echo "$FROZEN  $CHK" | sha256sum -c -
+# the clean-room manifest records the same sha for the file it produced
+grep -q "\"output_sha256\": \"$FROZEN\"" $HERE/diffbase/manifest.json
+echo "manifest output_sha256: OK"
 
 i=0
 for b in b0 b1 b2 b3 b4; do
