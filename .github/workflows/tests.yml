@@ -1,8 +1,15 @@
 name: tests
 on: [push, pull_request]
 jobs:
-  fast:
+  # The test files are split into 4 shards by measured CI time (tools/ci_shards.py, tests/ci_durations.json).
+  # Together the shards run the same files as `uv run pytest -q tests/ --ignore=tests/test_lean.py`.
+  shard:
+    name: shard ${{ matrix.index }} of 4
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3]
     steps:
       # Full history: the tests read old commits (frozen benchmark items, the Lean stores' tree keys and
       # ancestors, the paper numbers' data commit). The default depth-1 checkout has none of them.
@@ -11,5 +18,17 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync
-      # Same command as the merge gate: every test file except the Lean end-to-end tests (no Lean here).
-      - run: uv run pytest -q tests/ --ignore=tests/test_lean.py
+      # Fails unless the 4 shards are disjoint and together cover every test file except tests/test_lean.py.
+      - run: uv run python tools/ci_shards.py --shards 4 --check
+      - run: uv run python tools/ci_shards.py --shards 4 --index ${{ matrix.index }} > shard-files.txt
+      # With no file arguments pytest would collect the whole checkout, test_lean.py included: refuse an empty list.
+      - run: test -s shard-files.txt && cat shard-files.txt
+      - run: uv run pytest -q $(cat shard-files.txt)
+  # The single result the merge gate relies on: fails unless every shard succeeded (a failed, cancelled or
+  # skipped shard all fail it).
+  all-shards:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.shard.result }}" = "success"
