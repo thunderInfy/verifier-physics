@@ -1,0 +1,29 @@
+merges: 192 (successful gate runs whose tip is on main's first-parent history)
+  touch physverify/              10%
+  touch schemes/                  0%
+  touch tools/                    8%
+  touch papers/                  34%
+  touch benchmark/               75%
+  touch tests/                   76%
+  touch shared code (BASE)       18%
+
+tier test: share of merges that would still run it at merge time; expected CI saving per merge
+    18% runs   saves ~ 28.7 of  35.1 s   test_mutation_holes.py::test_closed_hole
+    18% runs   saves ~  0.6 of   0.7 s   test_mutation_holes.py::test_resited_closing_test_passes
+    18% runs   saves ~  4.0 of   4.9 s   test_mutation_holes.py::test_closing_tests_pass_on_the_real_code
+    18% runs   saves ~  2.3 of   2.8 s   test_mutation_holes.py::test_the_mechanism_sees_a_killed_mutant
+    18% runs   saves ~  0.4 of   0.5 s   test_mutation_holes.py::test_hole[
+    51% runs   saves ~ 20.5 of  41.4 s   test_ec_s4_v5_s2b.py::test_trixi_verdicts_regenerate_without_julia
+    19% runs   saves ~ 20.1 of  24.8 s   test_empty_set_sweep_v4.py::test_the_v4_table_is_what_the_sweep_gives_at_the_v4_pin
+    28% runs   saves ~ 14.7 of  20.3 s   test_imex_s3_rerun_tie.py::test_committed_json_matches_a_rerun
+    21% runs   saves ~ 11.2 of  14.1 s   test_imex_s3_ladder_outputs.py::test_run_matches_a_rerun
+    51% runs   saves ~  5.6 of  11.4 s   test_ec_s4_review_r2.py::test_reader_subset_no_false_verdicts
+    51% runs   saves ~  5.1 of  10.2 s   test_ec_s4_review_r2_batch_c.py::test_batch_c_subset_no_false_verdicts
+    51% runs   saves ~  1.2 of   2.5 s   test_ec_s4_v4_j0.py::test_rescoring_from_the_run_files_reproduces_the_report
+    51% runs   saves ~  0.5 of   1.0 s   test_ec_s4_v4_j0b.py::test_rescoring_from_the_run_files_reproduces_the_report
+    51% runs   saves ~  0.7 of   1.4 s   test_ec_s4_v4_blind1.py::test_live_reader_rerun_matches_record
+    51% runs   saves ~  2.1 of   4.3 s   test_ec_s4_v5_s2.py::test_dev_table_rows_regenerate
+    18% runs   saves ~  2.4 of   2.9 s   test_ls_recheck_agreement.py::test_both_rechecks_give_the_committed_outcomes_on_a_fixed_part
+    18% runs   saves ~  2.8 of   3.4 s   test_round1_runner.py::(all)
+    18% runs   saves ~  0.6 of   0.8 s   test_round1_report_followup.py::(all)
+tier CI seconds 183; expected saving per merge ~124 s (estimate)

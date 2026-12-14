@@ -1,0 +1,110 @@
+CI pytest step on cc5c40e9 (measured): 1040 s; per-test sum 1040 s
+
+== per proposed action (classification.csv, after the Codex cross-check) ==
+action          rows  tests files     vm_s    ci_s est_ci_saved
+hash-manifest     13     26    13      0.3     0.1          0.0
+keep             450   7468   324   2989.3   828.3          0.0
+merge-into        10   1894    10      4.3     1.5          1.2
+opt-in            15     92    15    472.4   210.0        210.0
+
+== per category ==
+CLAIM        tests   816  vm  1176.3 s  ci  375.4 s (36%)
+CORE         tests  4017  vm  1010.7 s  ci  293.2 s (28%)
+FAULT        tests   771  vm   487.1 s  ci  195.9 s (19%)
+PREREG       tests  2304  vm   656.6 s  ci  154.7 s (15%)
+RECORD       tests   104  vm   114.9 s  ci   13.0 s (1%)
+DUP          tests  1468  vm    20.7 s  ci    7.7 s (1%)
+
+== option d: the opt-in tier (TIER above) ==
+tests 90, files 14, ci 182.5 s (estimated), vm 418.1 s (measured)
+    35.1 s ci   57 tests  test_mutation_holes.py::test_closed_hole
+     0.7 s ci    3 tests  test_mutation_holes.py::test_resited_closing_test_passes
+     4.9 s ci    1 tests  test_mutation_holes.py::test_closing_tests_pass_on_the_real_code
+     2.8 s ci    1 tests  test_mutation_holes.py::test_the_mechanism_sees_a_killed_mutant
+     0.5 s ci    1 tests  test_mutation_holes.py::test_hole[
+    41.4 s ci    1 tests  test_ec_s4_v5_s2b.py::test_trixi_verdicts_regenerate_without_julia
+    24.8 s ci    1 tests  test_empty_set_sweep_v4.py::test_the_v4_table_is_what_the_sweep_gives_at_the_v4_pin
+    20.3 s ci    1 tests  test_imex_s3_rerun_tie.py::test_committed_json_matches_a_rerun
+    14.1 s ci    1 tests  test_imex_s3_ladder_outputs.py::test_run_matches_a_rerun
+    11.4 s ci    1 tests  test_ec_s4_review_r2.py::test_reader_subset_no_false_verdicts
+    10.2 s ci    1 tests  test_ec_s4_review_r2_batch_c.py::test_batch_c_subset_no_false_verdicts
+     2.5 s ci    1 tests  test_ec_s4_v4_j0.py::test_rescoring_from_the_run_files_reproduces_the_report
+     1.0 s ci    1 tests  test_ec_s4_v4_j0b.py::test_rescoring_from_the_run_files_reproduces_the_report
+     1.4 s ci    1 tests  test_ec_s4_v4_blind1.py::test_live_reader_rerun_matches_record
+     4.3 s ci    1 tests  test_ec_s4_v5_s2.py::test_dev_table_rows_regenerate
+     2.9 s ci    1 tests  test_ls_recheck_agreement.py::test_both_rechecks_give_the_committed_outcomes_on_a_fixed_part
+     3.4 s ci    9 tests  test_round1_runner.py::(all)
+     0.8 s ci    7 tests  test_round1_report_followup.py::(all)
+
+== tests >= 3 s in CI (estimated), with category; * = in the proposed tier ==
+  58.8  5.7% vm  157.9   CLAIM      test_paper_numbers.py::test_numbers_tex_is_what_paper_numbers_gives_now
+  41.4  9.6% vm   93.8 * PREREG     test_ec_s4_v5_s2b.py::test_trixi_verdicts_regenerate_without_julia
+  26.5 12.2% vm  114.8   CLAIM      test_sign_cover.py::test_assurance_table_of_the_pinned_run_is_generated
+  26.5 14.7% vm  114.8   CLAIM      test_sign_cover.py::test_the_per_cell_tvd_harten_units_are_stated
+  26.1 17.2% vm   51.5   PREREG     test_ec_s4_v4_r2_stored_j0b.py::test_report_regenerates_from_the_run_files
+  24.8 19.6% vm   52.5 * FAULT      test_empty_set_sweep_v4.py::test_the_v4_table_is_what_the_sweep_gives_at_the_v4_pin
+  23.1 21.8% vm   48.9   FAULT      test_empty_set_sweep.py::test_the_committed_table_is_what_the_sweep_gives_at_the_pin_and_on_the_working_tree
+  20.3 23.8% vm   43.0 * PREREG     test_imex_s3_rerun_tie.py::test_committed_json_matches_a_rerun
+  15.6 25.3% vm   31.3   FAULT      test_division_by_zero.py::test_no_expression_written_in_the_repository_is_called_undefined
+  14.1 26.6% vm   29.9 * PREREG     test_imex_s3_ladder_outputs.py::test_run_matches_a_rerun
+  13.7 28.0% vm   59.4   CLAIM      test_sign_cover.py::test_sub_rows_sum_to_their_level
+  13.6 29.3% vm   38.3   CLAIM      test_partial_domain.py::test_partial_domain_table[trajectory, refuted theory]
+  12.1 30.4% vm   38.1   CORE       test_irk_recheck_independent.py::test_irreducibility_against_irk_and_by_construction
+  11.4 31.5% vm   35.8   CLAIM      test_partial_domain.py::test_partial_domain_table[limiter flux, TVD fails]
+  11.4 32.6% vm   25.6 * CORE       test_ec_s4_review_r2.py::test_reader_subset_no_false_verdicts
+  10.9 33.7% vm   20.9   CLAIM      test_enclosure_undecided.py::test_the_mercury_verdicts_are_what_they_were
+  10.6 34.7% vm   22.4   CLAIM      test_empty_set_sweep.py::test_no_committed_spec_outside_the_two_unopened_sets_has_a_swept_input
+  10.2 35.7% vm   22.9 * CORE       test_ec_s4_review_r2_batch_c.py::test_batch_c_subset_no_false_verdicts
+   9.9 36.6% vm   16.5   FAULT      test_commits_on_history.py::test_every_named_commit_is_on_the_history_or_a_listed_record
+   9.7 37.6% vm   26.0   CLAIM      test_paper_numbers.py::test_generated_tables_match_their_sources
+   9.7 38.5% vm   30.2   CLAIM      test_partial_domain.py::test_partial_domain_table[limiter flux, Burgers]
+   9.6 39.4% vm   41.7   CLAIM      test_sign_cover.py::test_assurance_table_is_generated
+   9.2 40.3% vm   17.8   CLAIM      test_claims_bench.py::test_bench_has_no_wrong_verdict_and_matches_what_is_recorded
+   8.2 41.1% vm   22.1   CLAIM      test_paper_numbers.py::test_every_repro_target_resolves
+   6.9 41.8% vm   11.5   FAULT      test_commits_on_history.py::test_the_listed_records_are_still_named
+   6.6 42.4% vm   17.2 * FAULT      test_mutation_holes.py::test_closed_hole[reconstruction-727-bool_or_and]
+   6.5 43.0% vm   11.9   CORE       test_imex_box.py::test_timing_degenerate_order3_six_stages
+   6.4 43.6% vm   23.2   CORE       test_schemes.py::test_correct_schemes_pass[advection-upwind]
+   6.3 44.2% vm   11.7   CORE       test_imex_box_lit.py::test_rank_reason_entry_wise_and_literal
+   6.3 44.8% vm   16.9   CLAIM      test_lean_caveat.py::test_roe_entropy_verdicts_keep_the_caveat
+   6.3 45.4% vm   14.2   CORE       test_ec_s4_v5_s2.py::test_trixi_keys_translate
+   6.2 46.0% vm   10.7   PREREG     test_prereg_layout.py::test_entries_are_never_edited_renamed_or_deleted
+   5.8 46.6% vm   15.5   CLAIM      test_paper_numbers.py::test_quantifier_rule_numbers_are_the_stored_measurement
+   5.2 47.1% vm   22.4   CLAIM      test_sign_cover.py::test_every_per_cell_monotonicity_unit_is_stated
+   5.1 47.6% vm   14.3   CLAIM      test_partial_domain_lists.py::test_the_partial_domain_lists_are_the_scripts
+   5.1 48.1% vm   22.1   CLAIM      test_sign_cover.py::test_depth_verdicts_lift_only_by_an_accepted_claim_over_every_step
+   4.9 48.5% vm   14.0 * FAULT      test_mutation_holes.py::test_closing_tests_pass_on_the_real_code
+   4.9 49.0% vm   23.5   CORE       test_irk.py::test_undecided_before_through_the_public_api
+   4.8 49.5% vm   11.0   FAULT      test_ec_s4_v4_f5.py::test_toys_live_match_the_record
+   4.7 49.9% vm   14.0   CORE       test_spec_answer.py::test_on_a_bundle_where_every_spec_answers_the_unchanged_runner_accepts_exactly_as_before
+   4.5 50.4% vm   13.3   CORE       test_spec_answer.py::test_a_spec_with_a_huge_exponent_has_no_answer_twice_and_nothing_is_left
+   4.3 50.8% vm    9.9   FAULT      test_ec_s4_v4_a7.py::test_toys_live_match_the_record
+   4.3 51.2% vm    9.7 * RECORD     test_ec_s4_v5_s2.py::test_dev_table_rows_regenerate
+   4.0 51.6% vm    8.1   CLAIM      test_division_by_zero.py::test_identically_zero_denominator_is_never_decided[trajectory, refuted theory]
+   4.0 52.0% vm   10.7   CLAIM      test_paper_numbers.py::test_lean_measurements_match_their_commits
+   4.0 52.4% vm   10.3   CORE       test_reconstruction_verdicts.py::test_every_reconstruction_result_is_as_recorded
+   3.7 52.7% vm   15.3   CORE       test_ssp.py::test_spec_verdicts[advection-muscl-minmod-ssprk54]
+   3.5 53.1% vm    7.7   PREREG     test_rk_box_implicit.py::test_explicit_tables_give_the_recorded_outputs_byte_for_byte
+   3.5 53.4% vm    6.9   CORE       test_ec_s4_v4_j0b.py::test_ec_fixtures_pass
+   3.5 53.7% vm    5.2   FAULT      test_frozen_pin_layer_b.py::test_a_row_added_later_does_not_change_what_a_frozen_pin_expects
+   3.4 54.1% vm   10.6   CLAIM      test_partial_domain.py::test_partial_domain_table[Rusanov flux]
+   3.3 54.4% vm    9.3   CLAIM      test_partial_domain.py::test_partial_domain_table[SSP, flux]
+   3.2 54.7% vm   10.0   CLAIM      test_partial_domain.py::test_partial_domain_table[limiter flux, TVD holds]
+   3.1 55.0% vm    5.7   CORE       test_imex_box.py::test_ars443_krawczyk_when_witness_skipped
+   3.1 55.3% vm   13.4   CLAIM      test_sign_cover.py::test_every_gluing_unit_gets_monotone3_on_its_per_value_box
+   3.0 55.6% vm    8.3   CORE       test_depth_induction.py::test_files_are_what_assemble_writes
+   3.0 55.9% vm    5.0   FAULT      test_commits_on_history.py::test_the_frozen_upstream_ids_are_still_named_where_listed
+   3.0 56.1% vm    5.5   PREREG     test_imex_s1_oracle.py::test_oracle_reproduces_the_entry_values
+
+== option e: sharding by file (LPT on CI seconds per file; estimate) ==
+N=1: slowest shard   1040 s tests, + 25 s overhead = ~17.8 min wall; runner-minutes ~17.8
+N=2: slowest shard    520 s tests, + 25 s overhead = ~ 9.1 min wall; runner-minutes ~18.2
+N=3: slowest shard    347 s tests, + 25 s overhead = ~ 6.2 min wall; runner-minutes ~18.6
+N=4: slowest shard    260 s tests, + 25 s overhead = ~ 4.8 min wall; runner-minutes ~19.0
+N=6: slowest shard    173 s tests, + 25 s overhead = ~ 3.3 min wall; runner-minutes ~19.8
+N=8: slowest shard    130 s tests, + 25 s overhead = ~ 2.6 min wall; runner-minutes ~20.7
+with option d's tier out of the run (a merge that touches no trigger path):
+  N=1: ~14.7 min wall
+  N=2: ~ 7.6 min wall
+  N=4: ~ 4.0 min wall
+floor: the largest file, test_sign_cover.py 102 s, test_paper_numbers.py 97 s, test_partial_domain.py 68 s

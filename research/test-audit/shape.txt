@@ -1,0 +1,93 @@
+CI (estimated per file, measured in total): 1040 s; top 20 files by CI time:
+    102.2 s  vm   443.2 s  ci-skipped   0  test_sign_cover.py
+     97.0 s  vm   261.6 s  ci-skipped   0  test_paper_numbers.py
+     68.0 s  vm   202.1 s  ci-skipped   0  test_partial_domain.py
+     50.6 s  vm   102.7 s  ci-skipped   0  test_division_by_zero.py
+     44.2 s  vm   117.2 s  ci-skipped   0  test_mutation_holes.py
+     41.4 s  vm   140.0 s  ci-skipped   2  test_ec_s4_v5_s2b.py
+     34.0 s  vm    72.0 s  ci-skipped   0  test_empty_set_sweep.py
+     28.0 s  vm    67.1 s  ci-skipped   1  test_ec_s4_v4_r2_stored_j0b.py
+     25.0 s  vm    53.0 s  ci-skipped   0  test_empty_set_sweep_v4.py
+     20.3 s  vm    43.0 s  ci-skipped   0  test_imex_s3_rerun_tie.py
+     19.9 s  vm    33.3 s  ci-skipped   0  test_commits_on_history.py
+     17.5 s  vm    54.0 s  ci-skipped   0  test_run_later.py
+     15.7 s  vm    64.0 s  ci-skipped   0  test_ssp.py
+     14.9 s  vm    43.9 s  ci-skipped   0  test_spec_answer.py
+     14.3 s  vm    30.4 s  ci-skipped   0  test_imex_s3_ladder_outputs.py
+     14.1 s  vm    46.0 s  ci-skipped   0  test_irk_recheck_independent.py
+     12.7 s  vm    24.4 s  ci-skipped   0  test_enclosure_undecided.py
+     11.6 s  vm    26.0 s  ci-skipped   0  test_ec_s4_review_r2.py
+     10.9 s  vm    19.7 s  ci-skipped   0  test_fixed_jump.py
+     10.6 s  vm    57.4 s  ci-skipped   1  test_ec_s4_v5_s2.py
+
+files 325, tests 9480, summed junit time 3466.3 s (57.8 min)
+50% of time: 14 files (4.3%), 763 tests
+    by single test: 43 tests (0.5%) make up 50%
+80% of time: 49 files (15.1%), 1732 tests
+    by single test: 207 tests (2.2%) make up 80%
+95% of time: 111 files (34.2%), 3916 tests
+    by single test: 770 tests (8.1%) make up 95%
+
+top 30 files by time:
+     443.2 s  12.8%    54 tests  test_sign_cover.py  (slowest 114.8 s test_assurance_table_of_the_pinned_run_is_generated)
+     261.6 s   7.5%   102 tests  test_paper_numbers.py  (slowest 157.9 s test_numbers_tex_is_what_paper_numbers_gives_now)
+     202.1 s   5.8%    82 tests  test_partial_domain.py  (slowest 38.3 s test_partial_domain_table[trajectory, refuted theory])
+     140.0 s   4.0%    21 tests  test_ec_s4_v5_s2b.py  (slowest 93.8 s test_trixi_verdicts_regenerate_without_julia)
+     117.2 s   3.4%    66 tests  test_mutation_holes.py  (slowest 17.2 s test_closed_hole[reconstruction-727-bool_or_and])
+     102.7 s   3.0%    92 tests  test_division_by_zero.py  (slowest 31.3 s test_no_expression_written_in_the_repository_is_called_undefined)
+      72.0 s   2.1%    37 tests  test_empty_set_sweep.py  (slowest 48.9 s test_the_committed_table_is_what_the_sweep_gives_at_the_pin_and_on_the_working_tree)
+      69.5 s   2.0%     2 tests  test_r4_iib_muladd.py  (slowest 69.5 s test_form_muladd_checks)
+      67.1 s   1.9%     6 tests  test_ec_s4_v4_r2_stored_j0b.py  (slowest 51.5 s test_report_regenerates_from_the_run_files)
+      66.4 s   1.9%     2 tests  test_r4_exactnum.py  (slowest 66.4 s test_exactnum_negative_checks)
+      66.0 s   1.9%    28 tests  test_ec_s4_heldout.py  (slowest 51.4 s test_registry_regenerates)
+      64.0 s   1.8%    44 tests  test_ssp.py  (slowest 15.3 s test_spec_verdicts[advection-muscl-minmod-ssprk54])
+      57.4 s   1.7%    68 tests  test_ec_s4_v5_s2.py  (slowest 33.4 s test_julia113_live_export_reproduces)
+      54.0 s   1.6%   159 tests  test_run_later.py  (slowest 7.4 s test_validation_runs_no_check_and_lists_every_error_of_the_two_invalid_specs)
+      53.0 s   1.5%     7 tests  test_empty_set_sweep_v4.py  (slowest 52.5 s test_the_v4_table_is_what_the_sweep_gives_at_the_v4_pin)
+      51.1 s   1.5%     9 tests  test_ec_s4_v5_spike.py  (slowest 32.2 s test_julia_live_ir_hash_matches_record)
+      50.5 s   1.5%    45 tests  test_steady_smallnu.py  (slowest 17.5 s test_tadmor_verified_flux_has_no_steady_step[burgers-roe-harten-fix])
+      47.0 s   1.4%    18 tests  test_ec_s4_truth_d.py  (slowest 42.3 s test_julia_version)
+      46.0 s   1.3%    45 tests  test_irk_recheck_independent.py  (slowest 38.1 s test_irreducibility_against_irk_and_by_construction)
+      43.9 s   1.3%    16 tests  test_spec_answer.py  (slowest 14.0 s test_on_a_bundle_where_every_spec_answers_the_unchanged_runner_accepts_exactly_as_before)
+      43.0 s   1.2%     7 tests  test_imex_s3_rerun_tie.py  (slowest 43.0 s test_committed_json_matches_a_rerun)
+      39.0 s   1.1%    13 tests  test_ec_s4_v5_s2c.py  (slowest 19.8 s test_julia113_live_bigfloat_sanity_reproduces)
+      37.1 s   1.1%    11 tests  test_ec_s4_v4_j0b.py  (slowest 24.0 s test_julia_live_on_fixtures)
+      33.3 s   1.0%     5 tests  test_commits_on_history.py  (slowest 16.5 s test_every_named_commit_is_on_the_history_or_a_listed_record)
+      32.7 s   0.9%   120 tests  test_schemes.py  (slowest 23.2 s test_correct_schemes_pass[advection-upwind])
+      31.1 s   0.9%    46 tests  test_irk.py  (slowest 23.5 s test_undecided_before_through_the_public_api)
+      30.4 s   0.9%     6 tests  test_imex_s3_ladder_outputs.py  (slowest 29.9 s test_run_matches_a_rerun)
+      28.9 s   0.8%    20 tests  test_ec_s4_run14.py  (slowest 22.1 s test_toy_d_expected_vs_got)
+      27.8 s   0.8%    35 tests  test_ec_s4_v4_j0.py  (slowest 12.7 s test_julia_live_on_fixtures)
+      26.0 s   0.7%    22 tests  test_ec_s4_review_r2.py  (slowest 25.6 s test_reader_subset_no_false_verdicts)
+
+top 30 files by test count:
+   1119 tests (1109 parametrised)      3.1 s  test_crosscheck_ls.py
+    553 tests (540 parametrised)      5.9 s  test_carry_rule.py
+    399 tests (391 parametrised)      0.5 s  test_typed_entry_v2.py
+    159 tests (83 parametrised)     54.0 s  test_run_later.py
+    159 tests (136 parametrised)      7.3 s  test_ec_s4_reader_adversarial.py
+    148 tests (99 parametrised)      0.3 s  test_harvest_loader.py
+    137 tests (126 parametrised)      2.9 s  test_reconstruction.py
+    134 tests (131 parametrised)      0.2 s  test_extracted_outputs.py
+    121 tests (111 parametrised)      4.2 s  test_stencil_box_tvd.py
+    120 tests (75 parametrised)     32.7 s  test_schemes.py
+    106 tests (58 parametrised)      2.7 s  test_loader_v2.py
+    104 tests (76 parametrised)      4.2 s  test_ec_s4_a3prime.py
+    102 tests (0 parametrised)    261.6 s  test_paper_numbers.py
+     95 tests (55 parametrised)      1.4 s  test_loader_followup.py
+     92 tests (87 parametrised)    102.7 s  test_division_by_zero.py
+     86 tests (75 parametrised)      0.9 s  test_scaling_limiter.py
+     82 tests (55 parametrised)    202.1 s  test_partial_domain.py
+     80 tests (61 parametrised)      0.3 s  test_ec_s4_tripwire.py
+     75 tests (71 parametrised)      1.9 s  test_spec_format_raises.py
+     72 tests (70 parametrised)     10.7 s  test_reconstruction_lean.py
+     71 tests (69 parametrised)      0.5 s  test_extracted_v2_outputs.py
+     70 tests (61 parametrised)     19.7 s  test_fixed_jump.py
+     69 tests (54 parametrised)     16.1 s  test_iv_rounding.py
+     69 tests (56 parametrised)      6.7 s  test_ec_s4_v4_a3.py
+     68 tests (27 parametrised)     57.4 s  test_ec_s4_v5_s2.py
+     68 tests (66 parametrised)      0.1 s  test_typed_entry.py
+     67 tests (59 parametrised)      0.9 s  test_stencil_box.py
+     67 tests (58 parametrised)      0.1 s  test_reading_schema.py
+     66 tests (61 parametrised)    117.2 s  test_mutation_holes.py
+     65 tests (24 parametrised)     18.7 s  test_run_r5.py

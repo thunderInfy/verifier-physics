@@ -1,0 +1,13 @@
+You are reviewing a proposal to cut down the pytest suite of this repository (the current directory). Read-only: do not edit, create or delete any file in the repository, and do not run pytest.
+
+The file research/test-audit/crosscheck_list.csv lists tests proposed for one of: remove, merge-into (fold into another named test, then drop), thin (keep fewer parametrised cases, or fold cases into one looping test), or hash-manifest (replace the test by one test that checks the sha256 of the record files it reads against a committed manifest; the per-number error message is lost).
+
+For EACH row, independently find anything the listed test(s) guard that the proposed action would lose. Specifically look for:
+1. a paper claim: a number, verdict or sentence in papers/*/main.tex, papers/*/companion.tex or papers/*/numbers.tex that the test pins, or a `tests/<file>.py::<name>` reproducibility marker in papers/ that names the test (a cited test cannot be removed or renamed);
+2. a docs/FAULTS.md row whose "what pins it" column names the test or file;
+3. a preregistration (benchmark/**/PREREG*.md, benchmark/ARTIFACT_PREREG.md, benchmark/prereg/, research/**) or a pinned script/sha256 that names the test, the test file, or the record it checks;
+4. for merge-into: whether the target test really checks the same thing (same bytes / same assertion), or whether something checked only by the listed test would be lost;
+5. for hash-manifest: whether the test checks anything beyond the bytes of committed files (e.g. that a script still regenerates the record, a live code path, a computed property) that a sha256 manifest would not catch;
+6. other files that refer to the test by name (tests/SKIPS.md, benchmark/mutation/*, scripts that run a test file by name).
+
+Output a Markdown table with one row per input row, columns: file | tests | verdict (OK = nothing lost / LOSES = something is lost / UNSURE) | what is lost or why OK | evidence (repo path:line). Then a short list of anything else you noticed. Be concrete and cite paths; do not guess.
