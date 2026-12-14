@@ -7,15 +7,20 @@ Nothing here has been run by a referee yet.
 
 ## v2: blind bundles with seeded errors
 
-The measurement plan is `PREREG.md` (draft, to be frozen before the first run). In short: five bundles of the same 24
+The measurement plan is `PREREG.md` (final: agreed by the team on 2026-12-14 before any referee run; later changes
+only as dated amendments). In short: five bundles of the same 24
 units. b0 holds the 24 originals; b1..b4 each hold 7 mutants among the 24 (28 in all, 12 hyp-strengthening, 16
 claim-changing), and the referee is told only that "some bundles may contain errors, possibly none". `score.py` gives
 the catch rate on mutants and the false-alarm rate on originals.
 
 The bundles, the answer key and the mutant generator are **held** until the referee runs are done: this repository
 is public, and each of them shows which units are mutated (b1..b4 by a diff against b0 or the v1 statements; the
-generator by being run). They are at commit `e2c7d117` on an unmerged, unpushed branch; `PREREG.md` section 9 gives
-the sha256 of each, and they are published here unchanged after the runs.
+generator by being run). `PREREG.md` section 9 gives the sha256 of each, and they are published here unchanged after
+the runs. The held files exist at commit `e2c7d117` on an unmerged branch AND as a tar archive
+`g1enc-held-e2c7d117.tar` (a `git archive` of `research/next-paper/g1enc-referee` and
+`tests/test_g1enc_referee_v2.py` at `e2c7d117`; tar sha256
+`6ee471e04d635ef4b2f583bec60f5d5dc772d06b0d04acfd97d79ded5a0b45b8`) kept in two private places on the team's
+machine, one of them `~/office-persist/`. Every member was checked against section 9 on 2026-12-14 (all six match).
 
 ### Files on main
 
@@ -25,7 +30,8 @@ the sha256 of each, and they are published here unchanged after the runs.
   referees).
 - `build_v2.py`: writes the brief, `v2/common/` and b0 from public inputs; it picks no mutant (see below).
 - `tests/test_g1enc_prereg.py` (repository root): PREREG lists a sha256 for each held path; a held path that is
-  present must match it; `score.py` scores a made-up key and reviews.
+  present must match it; `score.py` scores a made-up key and reviews; the bar's integer thresholds, the pinned
+  models and the status line are in PREREG.md; `--located` counts on two made-up reader files.
 
 ### Held files (listed by path, not present on main)
 
@@ -156,20 +162,23 @@ sha256 checked against PREREG.md section 9), one session per bundle and referee,
 room shows the title to the session):
 
     for b in b0 b1 b2 b3 b4; do
-      office spawn --clean --codex --codex-model <MODEL> --codex-effort <EFFORT> \
+      office spawn --clean --codex --codex-model gpt-6.3-astra --codex-effort high \
           --title "G1-enc statement review" --output review.json \
           --save-as research/next-paper/g1enc-referee/runs/codex/$b.json \
           --task-file research/next-paper/g1enc-referee/v2/prompt.md \
           $(sed 's/^/--file /' research/next-paper/g1enc-referee/v2/bundles/$b/files.txt)
     done
-    # second rater, same bundles and brief, Claude engine:
+    # second rater, same bundles and brief, Claude engine (model claude-opus-5-5, effort high: the office's session
+    # setting, which has no per-run flag; check it before each run, and the manifest must record these):
     #   office spawn --clean --title "G1-enc statement review" --output review.json \
     #       --save-as research/next-paper/g1enc-referee/runs/claude/$b.json --task-file ... $(sed ... $b/files.txt)
     uv run python research/next-paper/g1enc-referee/score.py --reviews research/next-paper/g1enc-referee/runs/codex \
-        --second research/next-paper/g1enc-referee/runs/claude
+        --second research/next-paper/g1enc-referee/runs/claude [--located readerA.json readerB.json]
 
-`<MODEL>` / `<EFFORT>` are fixed in PREREG.md before the first run (office defaults on 2026-12-12: gpt-6.3-astra,
-medium). The clean room lists the staged paths to the session; they differ between bundles only in the bundle
+Models and efforts are pinned in PREREG.md section 3 (Codex `gpt-6.3-astra` / `high`, Claude `claude-opus-5-5` /
+`high`). `score.py` prints the bar (PREREG.md section 5) per referee; `--located` reads the two readers' located
+files for the catches of the `--reviews` referee (run it again with the other referee's reviews as `--reviews` for
+its l). The clean room lists the staged paths to the session; they differ between bundles only in the bundle
 directory name (`b0`..`b4`). Nothing in v2 was written with Codex's help.
 
 Caution: the clean room shares the network, and this repository is public. The key and the bundles are held, but

@@ -1,8 +1,8 @@
-# Preregistration (draft): a blind referee of the G1-enc statements, with seeded errors
+# Preregistration: a blind referee of the G1-enc statements, with seeded errors
 
-Status: DRAFT, written before any referee run. Nothing below has been run by a referee. Once the team signs off,
-this file is frozen by a commit; any later change is a dated amendment appended at the end, and the report says
-which amendments came after which runs.
+Status: FINAL, agreed by the team on 2026-12-14 before any referee run. Changes after this point go in Amendments, dated, with the reason.
+
+Nothing below has been run by a referee. The report says which amendments (if any) came after which runs.
 
 This is a measurement plan, not a test of a hypothesis. Whatever the outcome, we report the numbers listed under
 "What we report".
@@ -64,13 +64,15 @@ the held `v2/prompt.md`), `build_v2.py` and the sha256 of every held file.
 
 ## 3. The referees
 
-- Primary: OpenAI Codex in the office clean room (`office spawn --clean --codex`): no repository, no git, no web
-  search, only the files of one bundle. One session per bundle, five sessions, each blind to the others. Model and
-  effort pinned on the command line (`--codex-model`, `--codex-effort`); the values used, the codex CLI version and
-  the prompt's sha256 are copied from each run's manifest into the report.
-- Second rater: Claude in the same clean room (`office spawn --clean`, Claude engine), the same five bundles, the
-  same prompt (byte-identical: same sha256), blind to Codex's answers (nothing from a Codex run is staged). Model and
-  effort from its manifest.
+- Primary: OpenAI Codex CLI, model `gpt-6.3-astra`, reasoning effort `high`, in the office clean room
+  (`office spawn --clean --codex --codex-model gpt-6.3-astra --codex-effort high`): no repository, no git, no web
+  search, only the files of one bundle. One session per bundle, five sessions, each blind to the others.
+- Second rater: Claude, model `claude-opus-5-5`, effort `high`, in the same clean room (`office spawn --clean`,
+  Claude engine), the same five bundles and staged files, the same prompt (byte-identical: same sha256), blind to
+  Codex's answers (nothing from a Codex run is staged).
+- Each run's manifest records the model and effort actually run; they must equal the ones above (a run on any other
+  model or effort is not a run of this registration). The report copies from each manifest the model, the effort,
+  the codex CLI version and the prompt's sha256.
 - Every session gets the same title, "G1-enc statement review", and `--output review.json`. What a session sees
   besides the files is the office's clean-room template, the title and the brief; the file listing in it differs
   between bundles only in the bundle directory name (`b0`..`b4`).
@@ -87,9 +89,13 @@ Per unit, the review's `verdict` field.
   unclear as alarm / as no alarm.
 - missing: a unit absent from the review, or a verdict outside the three words: a miss for catch, no alarm for false
   alarm, reported in its own column.
-- A catch counts whatever issue the referee names. Separately and descriptively, one team member reads each catch
-  with the key and records whether the referee's issue points at the planted change ("located") or at something
-  else; this does not change the catch rate.
+- A catch counts whatever issue the referee names: any `mismatch` on a mutated unit is a catch for the bar.
+- Located catches (reported in the headline, no bar): a catch is "located" if the referee's issue points at the
+  mutated formula or atom. Two team readers judge this independently, each with the key and the reviews, and each
+  writes a file before they compare: one entry per catch with the tag, the bundle, located yes/no and a one-line
+  reason (`score.py --located A.json B.json` reads the two files). Disagreements are reported, not resolved
+  silently. The headline l is the number of catches both readers mark located; the number either reader marks
+  located is given beside it.
 - An alarm on an unmutated unit counts as a false alarm in the rate, whatever its content. Separately, the team
   triages every such alarm (real defect of our encoding / not a defect / undecided) and reports the triage next to
   the rate. A real defect found this way is also reported as a finding in its own right.
@@ -107,26 +113,39 @@ Per unit, the review's `verdict` field.
   bundles, and one session judges a whole bundle. We say so next to the numbers and do not adjust.
 - Agreement between the two referees: Cohen's kappa on the three-way verdict and on mismatch vs the rest, over all
   120 (bundle, unit) judgments; reported with the raw agreement, no bar.
-- Bar (to be fixed by the team before the first run; draft proposal, not yet agreed): the referee is called a
-  useful screen for this arm if the lower Wilson bound of the pooled catch rate (unclear as miss) is at least 50% and
-  the upper Wilson bound of the pooled false-alarm rate (unclear as no alarm) is at most 20%.
+- Bar, per referee: the referee is called a useful screen for this arm if both hold:
+  - catch: the 95% Wilson lower bound of the pooled catch rate over the 28 mutants (`unclear` and missing = miss) is
+    at least 50%. In integers: PASS needs at least 20 of 28 caught (20/28: lower bound 0.529; 19/28: 0.493, FAIL).
+  - false alarm: the 95% Wilson upper bound of the pooled false-alarm rate over the 92 unmutated unit-bundle rows
+    (`unclear` and missing = no alarm) is at most 20%. In integers: PASS needs at most 10 of 92 alarms (10/92: upper
+    bound 0.189; 11/92: 0.202, FAIL).
+
+  92 = 5 bundles x 24 units = 120 rows, minus the 28 mutated rows (24 in b0 + 4 x 17 in b1..b4). Wilson with
+  z = 1.96, as in `score.py`, which prints for each referee `catch k/28 (Wilson LB x.xxx) PASS|FAIL` and
+  `false alarm m/92 (Wilson UB x.xxx) PASS|FAIL` from these two integer thresholds. If a bundle is left out after
+  a failed rerun (section 8), the same two Wilson conditions are applied to the remaining n, and `score.py` prints
+  the integer threshold for that n.
 
 ## 6. The headline, whatever the outcome
 
-The catch rate is an UPPER BOUND for natural misformalizations: a syntactic plant in one term is easier to see than
-an error the statement writer makes consistently, and some of our plants make the statement false or ill-dimensioned,
-which a referee can see without the spec. This goes in the headline sentence, not a footnote. Template:
+We expect it to overestimate the catch rate for natural misformalizations (planted errors are local, and some make
+the statement false on its face); the natural-error arm (10.ii) is the check. This goes in the headline sentence, not
+a footnote, together with the located count (section 4). Template:
 
-> On 28 errors we planted in 24 deep-embedding statements, the {referee} flagged k of 28 ({rate}%, Wilson 95%
-> [{lo}, {hi}]); planted errors are easier to see than natural ones, so this is an upper bound on its catch rate for
-> natural misformalizations. It flagged f of 92 unmutated units ({rate}%, [{lo}, {hi}]).
+> On 28 errors we planted in 24 deep-embedding statements, the {referee} caught k of 28 ({rate}%, Wilson 95%
+> [{lo}, {hi}]; bar {PASS|FAIL}), of which l located (both readers; either reader: l'). We expect it to overestimate
+> the catch rate for natural misformalizations (planted errors are local, and some make the statement false on its
+> face); the natural-error arm (10.ii) is the check. It flagged f of 92 unmutated units ({rate}%, [{lo}, {hi}];
+> bar {PASS|FAIL}).
 
 ## 7. What we report, whatever the outcome
 
 - The two pooled rates with intervals, both unclear readings, for each referee; the b0-only and b1..b4-only
   false-alarm rates; the descriptive per-operator, per-class and per-bundle tables; kappa.
+- The bar result per referee (section 5), as `score.py` prints it.
 - Every mutant with its operator, class and one-line diff (from `mutants/key.json`), and the referee's verdict and
-  issue for it; the located / not located reading.
+  issue for it; for each catch, both readers' located / not located readings with their reasons (section 4); l
+  (both readers) and l' (either reader) per referee; every disagreement between the readers, listed, unresolved.
 - Every alarm on an unmutated unit with its triage.
 - Failed or truncated runs (section 8), and the counts of `mutants/rejects.json` by reason.
 - Each run's manifest data: model, effort, codex version, prompt sha256, the staged files' sha256, the audit
@@ -184,6 +203,13 @@ runs on the public statements, so running it (with sympy and the built Lean libr
 `build_v2.py` is on main: it writes the brief, `v2/common/` and b0 from public inputs, chooses no mutant, and only
 reads `mutants/key.json` (if present) to check the bundles against it.
 
+Held copies: the held files exist at commit `e2c7d117` on an unmerged branch AND as a tar archive
+`g1enc-held-e2c7d117.tar` (a `git archive` of `research/next-paper/g1enc-referee` and
+`tests/test_g1enc_referee_v2.py` at `e2c7d117`; tar sha256
+`6ee471e04d635ef4b2f583bec60f5d5dc772d06b0d04acfd97d79ded5a0b45b8`) kept in two private places on the team's
+machine, one of them `~/office-persist/`. Every member was checked against this section on 2026-12-14 (all six
+match).
+
 ## 10. Other arms (TODO, not part of this registration)
 
 ### (i) Named-theorem arm
@@ -205,7 +231,8 @@ This arm gives a catch rate on natural errors (n is small: report counts, not ra
 
 TODO. A referee (same clean-room set-up) re-derives the grade (G1 / G2 / G3) of a random sample of verdicts from
 the grade rules and the evidence the inventory cites, blind to our grade. Proposal: n = 40, stratified by grade
-and seeded: G1 16 (of 111 on MAIN), G2 14 (of 63), G3 10 (of 58). Reasons: G1 is the claim the paper makes, so a
+and seeded: G1 16 (of 111), G2 14 (of 63), G3 10 (of 58), the VERIFIED verdicts of MAIN_STORE at commit `253c69cb`
+(recounted there with `research/next-paper/grades.py`, which produces the counts of `research/next-paper/inventory.md`). Reasons: G1 is the claim the paper makes, so a
 G1 that should be G2 changes the headline and gets the most draws; G2 rests on judged "one step outside Lean"
 readings, so it is oversampled against its share; G3 is the easiest to check (no Lean theorem) and gets the fewest.
 Within each grade, sample proportionally to claim kind. With no disagreement in 40, the Wilson upper bound on the

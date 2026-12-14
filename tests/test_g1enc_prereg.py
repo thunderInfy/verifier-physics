@@ -57,7 +57,29 @@ def test_prereg_registers_every_held_path():
         assert p in reg and HEX.fullmatch(reg[p]), f"PREREG.md section 9 gives no sha256 for held path {p}"
     text = PREREG.read_text()
     assert "e2c7d117" in text, "PREREG.md must name the held commit"
-    assert "Status: DRAFT" in text
+
+
+def test_prereg_status_is_final():
+    status = [l for l in PREREG.read_text().splitlines() if l.startswith("Status:")]
+    assert len(status) == 1
+    assert "DRAFT" not in status[0]
+    assert status[0].startswith("Status: FINAL, agreed by the team on 2026-12-14 before any referee run.")
+    assert "Changes after this point go in Amendments, dated, with the reason." in status[0]
+    assert "not yet agreed" not in PREREG.read_text()
+    assert "draft" not in (HERE / "README.md").read_text().lower()
+
+
+def test_prereg_states_the_bar_thresholds_and_pinned_models():
+    text = " ".join(PREREG.read_text().split())
+    for s in ("at least 20 of 28", "20/28: lower bound 0.529", "19/28: 0.493, FAIL",
+              "at most 10 of 92", "10/92: upper bound 0.189", "11/92: 0.202, FAIL",
+              "--clean --codex --codex-model gpt-6.3-astra --codex-effort high",
+              "model `gpt-6.3-astra`, reasoning effort `high`", "model `claude-opus-5-5`, effort `high`",
+              "We expect it to overestimate the catch rate for natural misformalizations",
+              "the natural-error arm (10.ii) is the check", "of which l located",
+              "6ee471e04d635ef4b2f583bec60f5d5dc772d06b0d04acfd97d79ded5a0b45b8"):
+        assert s in text, s
+    assert "UPPER BOUND" not in text and "upper bound on its catch rate" not in text
 
 
 def test_prompt_on_main_matches_registered_sha():
@@ -147,6 +169,60 @@ def test_wilson_matches_the_prereg_example():
     assert S.wilson(0, 0) is None
 
 
+def test_bar_thresholds_from_wilson():
+    S = _score_module()
+    assert (S.CATCH_PASS_MIN, S.FALSE_ALARM_PASS_MAX) == (20, 10)
+    assert S.wilson(20, 28)[1] >= 0.5 > S.wilson(19, 28)[1]
+    assert S.wilson(10, 92)[2] <= 0.2 < S.wilson(11, 92)[2]
+    assert (round(S.wilson(19, 28)[1], 3), round(S.wilson(20, 28)[1], 3)) == (0.493, 0.529)
+    assert (round(S.wilson(10, 92)[2], 3), round(S.wilson(11, 92)[2], 3)) == (0.189, 0.202)
+
+    def pooled(k, m, nk=28, nm=92):
+        z = {"unclear": 0, "match": 0, "missing": 0}
+        return {"mutants": {"n": nk, "mismatch": k, **z}, "originals": {"n": nm, "mismatch": m, **z}}
+    b = S.bar(pooled(20, 10))
+    assert b["catch"]["pass"] and b["false_alarm"]["pass"]
+    assert S.bar_lines(b) == ["catch 20/28 (Wilson LB 0.529) PASS", "false alarm 10/92 (Wilson UB 0.189) PASS"]
+    b = S.bar(pooled(19, 11))
+    assert not b["catch"]["pass"] and not b["false_alarm"]["pass"]
+    assert S.bar_lines(b) == ["catch 19/28 (Wilson LB 0.493) FAIL", "false alarm 11/92 (Wilson UB 0.202) FAIL"]
+    # a bundle left out (section 8): the same Wilson conditions on the remaining n
+    b = S.bar(pooled(15, 8, nk=21, nm=75))
+    assert b["catch"]["threshold"] == S.catch_threshold(21)
+    assert b["catch"]["pass"] == (S.wilson(15, 21)[1] >= 0.5)
+    assert b["false_alarm"]["pass"] == (S.wilson(8, 75)[2] <= 0.2)
+
+
+def test_located_both_either_and_disagreements(tmp_path):
+    S = _score_module()
+    a = tmp_path / "A.json"
+    b = tmp_path / "B.json"
+    a.write_text(json.dumps([
+        {"bundle": "b1", "tag": "u1", "located": "yes", "reason": "points at the changed atom"},
+        {"bundle": "b1", "tag": "u2", "located": "yes", "reason": "names the swapped index"},
+        {"bundle": "b2", "tag": "u3", "located": "no", "reason": "complains about notation"}]))
+    b.write_text(json.dumps([
+        {"bundle": "b1", "tag": "u1", "located": "yes", "reason": "same"},
+        {"bundle": "b1", "tag": "u2", "located": "no", "reason": "issue is elsewhere"},
+        {"bundle": "b2", "tag": "u3", "located": "yes", "reason": "mentions the bound"}]))
+    r = S.located(S.load_located(a), S.load_located(b))
+    assert (r["catches"], r["both"], r["either"]) == (3, 1, 3)
+    assert r["disagreements"] == [{"bundle": "b1", "tag": "u2", "A": "yes", "B": "no"},
+                                  {"bundle": "b2", "tag": "u3", "A": "no", "B": "yes"}]
+    assert r["not_read"] == [] and r["not_a_catch"] == []
+
+    # through the CLI with the made-up key: the only catch of REVIEWS is (b1, u1)
+    key = tmp_path / "key.json"
+    key.write_text(json.dumps(KEY))
+    out = tmp_path / "s.json"
+    rc = S.main(["--key", str(key), "--reviews", str(_write(tmp_path / "r", REVIEWS)),
+                 "--located", str(a), str(b), "--json", str(out)])
+    assert rc == 0
+    loc = json.loads(out.read_text())["located"]
+    assert (loc["catches"], loc["both"], loc["either"], loc["disagreements"]) == (1, 1, 1, [])
+    assert {(x["bundle"], x["tag"]) for x in loc["not_a_catch"]} == {("b1", "u2"), ("b2", "u3")}
+
+
 def test_score_counts_catch_false_alarm_unclear_missing(tmp_path):
     S = _score_module()
     got = S.load_reviews(_write(tmp_path / "r", REVIEWS), KEY["design"]["bundles"])
@@ -191,4 +267,5 @@ def test_score_cli_writes_report_and_json(tmp_path, capsys):
     assert rc == 0
     text = capsys.readouterr().out
     assert "pooled mutants" in text and "descriptive only (no bar)" in text
+    assert "catch 1/2 (Wilson LB" in text and "false alarm 1/6 (Wilson UB" in text
     assert json.loads(out.read_text())["pooled"]["mutants"]["n"] == 2
