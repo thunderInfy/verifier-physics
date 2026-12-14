@@ -149,3 +149,17 @@ other value added in this round, with its committed source:
 - 1e-15, 0.386708617503269 and 1.8825 / 1.8875 / 1.5075 / 1.5085: the spec files and `claims_1b_SSP.json`
   named above.
 - 1 - c, 1 - 3c and 1 - 3c + e: the derivation above.
+
+## Builds and tests
+
+- `papers/workshop-exact-checker/build.sh`: 6 pages, 0.01 pages free (before: 6 pages, 0.08 free).
+  `papers/workshop-exact-checker-supplement/build.sh`: 15 pages. Both build without errors.
+- `uv run pytest -q tests/ --ignore=tests/test_lean.py`: everything passes except two ANUGA fresh-build tests,
+  `test_anuga_ct_r7.py::test_helpers_fresh_build_matches` and
+  `test_anuga_ct_r7_phase_a.py::test_phase_a_fresh_run_against_shipped_wheel`. Both fail the same way on main in a
+  separate worktree, so the failure is in the environment and was there before this round.
+- Three paper-text guards followed the cut of the J0b sentence:
+  - `test_workshop_exact_checker_numbers.py::test_the_caveats_that_must_stay_in_the_paper`
+  - `test_paper_numbers.py::test_j0_counts_cases_and_round_two_is_stored`
+  - the J0 inventory
+  The J0b sentence and its EC caveat are still checked, now in the supplement.
