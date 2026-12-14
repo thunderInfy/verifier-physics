@@ -1,0 +1,5 @@
+Clean-room audit for w1380: 3 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+
+   1. Bash: cat INSTRUCTIONS.md
+   2. Bash: cat paper.tex
+   3. Bash: cat > /work/target.lean <<'EOF' ...

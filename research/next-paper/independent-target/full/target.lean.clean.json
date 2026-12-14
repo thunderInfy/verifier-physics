@@ -1,0 +1,37 @@
+{
+  "worker": "w1380",
+  "owner": "[redacted]",
+  "engine": "codex",
+  "staged_at": "2026-12-14T11:26:45Z",
+  "repo_main": "27c437756b5358f10513d6f9befe5f966eb5ab49",
+  "files": [
+    {
+      "from": "[redacted]/w9full/INSTRUCTIONS.md",
+      "path": "/work/INSTRUCTIONS.md",
+      "sha256": "727696bd6029f3d25da095bb340f9a086fb1e0caeb915f0e796a220f646d4699"
+    },
+    {
+      "from": "[redacted]/w9full/paper.tex",
+      "path": "/work/paper.tex",
+      "sha256": "3907f754dae8e730b1928e5638a3005242fab87883b6b0f481a54c4a87688426"
+    }
+  ],
+  "output": "target.lean",
+  "save_as": "research/next-paper/independent-target/full/target.lean",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "session_id": "36364674-6cf9-40da-93af-1b1f3908c2d6",
+  "codex_version": "codex-cli 0.177.3",
+  "started": "2026-12-14T11:26:50Z",
+  "tools": "codex exec defaults (shell, apply_patch); web search off",
+  "sandbox": "bubblewrap: read-only /usr and a few /etc files, private /tmp, /work = copies of the two input files, /cfg = fresh Codex config; no home directory, no repo (full argv in the office copy of this manifest)",
+  "brief_sha256": "bca63a9867cc1fbb991f7b4e882b685789dcc6309a50fe201e87f384793a85fc",
+  "prompt_sha256": "aab9f6d5d78917b6a4032cab279f7381856fc3908f18889f22bb0854bfb114ee",
+  "prompt": "You are working alone on one task. Everything you need is in your working folder, /work; nothing outside it is\navailable to you, and you don't need it. Don't go looking for other files, earlier work, or anything on the web.\n\nFiles you were given (copies, in /work):\n- /work/INSTRUCTIONS.md\n- /work/paper.tex\n\n## Task: W9-full clean-room blind targets (i all c, ii) (Codex)\n\nRead INSTRUCTIONS.md in the current directory and do exactly what it says.\n\n\n## Output\nWrite your result to /work/target.lean. That file is the only thing that is kept and read afterwards. If you can't\nfinish, still write it, saying what you did and what is missing.\n\nWhen you're done, reply with two or three sentences on what you produced.\n",
+  "codex_model": "gpt-6.3-astra",
+  "ended": "2026-12-14T11:27:25Z",
+  "session_ok": true,
+  "tool_calls": 3,
+  "tool_calls_naming_outside_paths": 0,
+  "output_sha256": "80420e329504c5fef901461154433707f0f5ea4a362bf1651c41e3d495c57a66"
+}
