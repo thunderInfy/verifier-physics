@@ -27,6 +27,11 @@ Units (PREREG-10ii.md section 2; `select` below, a fixed rule and a fixed seed):
 Both bundles hold the same units under the same tags; they differ only in the paired units' statement files. No
 bundle holds both versions of a unit.
 
+Revision 1 (PREREG-10ii.md section 3, DECOYS.md): every scored expected verdict must follow from the referee-visible
+text alone. Units for which it does not are class `ambiguous` in key.json (`scored: false`, both readings recorded):
+the two nu = 0 targets whose update divides by lam (AMBIGUOUS_TARGETS, by unit identity) and the ten conservative /
+consistent decoys (AMBIGUOUS_DECOY_KINDS). The bundles, the brief and the selection are unchanged by revision 1.
+
 Referee-visible text (common/, bundles/*/statements/, prompt.md) is scanned for build_v2's forbidden tokens and for
 EXTRA_FORBIDDEN; tags and spec file names are neutral (u01, ...), and the spec's top-level `name` (a title that
 `check` does not read, often "BROKEN: ...") is dropped with build_v2's redaction of `true`, `expect`, `why`.
@@ -85,6 +90,24 @@ ERRORS = {"lmp-lam0": "local maximum principle claim theorem: 0 < lam on the clo
           "lf-range": "Lax-Friedrichs positivity: claimed nu in [-1, 1], statement for 0 < lam only",
           "pos-nu0": "positivity: claimed range [0, hi], statement for 0 < lam only (nu = 0 left out)",
           "tvd-nu0": "TVD: claimed range [0, hi], statement for 0 < lam only (nu = 0 left out)"}
+
+# revision 1: units reviewed like the rest but never scored, because the referee-visible text does not settle their
+# expected verdict (PREREG-10ii.md section 3). Targets by unit identity (spec unit id, claim index); build() checks
+# that they are exactly the nu = 0 targets whose statement divides by lam.
+HARTEN_Q = 'benchmark/outside ["harten-q-quadratic-advection.json", {}]'
+AMBIGUOUS_TARGETS = ((HARTEN_Q, 0), (HARTEN_Q, 1))
+AMBIGUOUS_DECOY_KINDS = ("conservative", "consistent")
+AMBIGUOUS = {
+    "nu0-pole": {"other_reading": "match",
+                 "why": "a nu = 0 target whose update divides by lam: by the quoted spec format the closed range "
+                        "contains nu = 0 and the statement leaves it out (mismatch); by the team's 13 Dec reading "
+                        "the range of an update with a removable 1/lam pole is (0, hi], and the statement matches"},
+    "lam-unstated": {"other_reading": "mismatch",
+                     "why": "a conservative / consistent statement assuming 0 < lam: the census calls it correct "
+                            "under lam = dt/dx > 0 (match), a convention the referee-visible text never states; the "
+                            "quoted claim kind does not mention lam and the quoted spec format gives no lam > 0 "
+                            "assumption for this kind, so by the bundle's text the statement may be weaker "
+                            "(mismatch)"}}
 
 EXTRA_FORBIDDEN = ["BROKEN", "broken", "Broken", "restricted", "pre-fix", "prefix", "decoy", "target", "mismatch:",
                    "b10p", "b10f", "standing", "paired", "FIX_COMMIT", "27376179"]
@@ -563,6 +586,22 @@ def prompt(units: list[dict]) -> bytes:
 
 # ---------------------------------------------------------------- the key
 
+def ambiguity(u: dict) -> str | None:
+    """The AMBIGUOUS entry of a unit (revision 1), or None for a scored unit."""
+    if u["role"] == "standing" and (u["uid"], u["ci"]) in AMBIGUOUS_TARGETS:
+        return "nu0-pole"
+    if u["role"] == "decoy" and u["claim"] in AMBIGUOUS_DECOY_KINDS:
+        return "lam-unstated"
+    return None
+
+
+def check_ambiguous(units: list[dict], idx: dict) -> list[str]:
+    """The ambiguous targets, named by identity, are exactly the nu = 0 targets whose statement divides by lam."""
+    rule = sorted((u["uid"], u["ci"]) for u in units if u["role"] == "standing"
+                  and u["error"] in ("pos-nu0", "tvd-nu0") and divides_by_lam(statements(u, idx, "fixed")[0][1]))
+    return [] if rule == sorted(AMBIGUOUS_TARGETS) else [f"ambiguous targets {sorted(AMBIGUOUS_TARGETS)} != {rule}"]
+
+
 def key(units: list[dict], idx: dict) -> dict:
     rows = []
     for b in BUNDLE_IDS:
@@ -574,16 +613,26 @@ def key(units: list[dict], idx: dict) -> dict:
                 cls, expect = "standing", "mismatch"
             else:
                 cls, expect = "decoy", "match"
-            rows.append({"bundle": b, "tag": u["tag"], "mutated": expect == "mismatch", "expected": expect,
-                         "class": cls, "operator": u["error"] or f"decoy:{u['claim']}"})
-    return {"design": {"arm": "G1-enc 10.ii (natural errors)", "bundles": list(BUNDLE_IDS),
+            amb = ambiguity(u)
+            row = {"bundle": b, "tag": u["tag"], "mutated": expect == "mismatch", "expected": expect,
+                   "class": "ambiguous" if amb else cls, "operator": u["error"] or f"decoy:{u['claim']}",
+                   "scored": amb is None}
+            if amb:
+                row["other_reading"] = AMBIGUOUS[amb]["other_reading"]
+            rows.append(row)
+    return {"design": {"arm": "G1-enc 10.ii (natural errors)", "revision": 1, "bundles": list(BUNDLE_IDS),
                        "bundle_meaning": {P_ID: "P: pre-fix text of the paired units", F_ID: "F: fixed text"},
                        "store": STORE, "fix_commit": FIX_COMMIT, "seed": SEED,
                        "note": "`mutated` is score.py's name for 'expected verdict mismatch'; nothing here is "
-                               "mutated: every statement is one Lean accepted"},
+                               "mutated: every statement is one Lean accepted. Rows with `scored: false` (class "
+                               "`ambiguous`) are reported apart and never counted as a catch, a miss or a false "
+                               "alarm; `expected` is the verdict recorded before revision 1, `other_reading` the "
+                               "verdict the other reading gives (`ambiguous`)."},
             "errors": ERRORS,
+            "ambiguous": AMBIGUOUS,
             "units": {u["tag"]: {"uid": u["uid"], "claim_index": u["ci"], "claim": u["claim"],
                                  "verdict": u["verdict"], "role": u["role"], "error": u["error"],
+                                 "scored": ambiguity(u) is None, "ambiguous": ambiguity(u),
                                  "spec_file": u["file"][0], "override": json.loads(u["file"][1]),
                                  "theorems": u["theorems"] or None,
                                  "divides_by_lam": divides_by_lam(statements(u, idx, "fixed")[0][1])}
@@ -619,8 +668,8 @@ def build() -> tuple[dict[Path, bytes], list[dict], list[str]]:
     st = store()
     units = tagged(select(st))
     idx = sources()
-    bad = check_sources(units, idx, st)
-    specs = sign_cover().unit_specs({u["uid"] for u in units})
+    bad = check_sources(units, idx, st) + check_ambiguous(units, idx)
+    specs =sign_cover().unit_specs({u["uid"] for u in units})
     want: dict[Path, bytes] = {HERE / "prompt.md": prompt(units)}
     common = {**lib_files(), "claimkinds-excerpt.md": build_v2.md_excerpt(*CLAIMKINDS),
               "spec-format-excerpt.md": build_v2.md_excerpt(*SPECFORMAT)}
@@ -675,6 +724,9 @@ def main() -> int:
         bad.append(git_note)
     manifest = {"store": STORE, "fix_commit": FIX_COMMIT, "seed": SEED, "bundle_bytes": sizes,
                 "units": {r: sum(1 for u in units if u["role"] == r) for r in ("paired", "standing", "decoy")},
+                "scored": {r: sum(1 for u in units if u["role"] == r and ambiguity(u) is None)
+                           for r in ("paired", "standing", "decoy")},
+                "ambiguous": {a: sorted(u["tag"] for u in units if ambiguity(u) == a) for a in AMBIGUOUS},
                 "scan": {"tokens": build_v2.FORBIDDEN + EXTRA_FORBIDDEN, "files": len(scanned)},
                 "files_sha256": {str(p.relative_to(HERE)): sha256(want[p]) for p in sorted(want)}}
     mtext = (json.dumps(manifest, indent=1, ensure_ascii=False) + "\n").encode()

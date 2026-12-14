@@ -11,6 +11,29 @@
   "standing": 9,
   "decoy": 14
  },
+ "scored": {
+  "paired": 2,
+  "standing": 7,
+  "decoy": 4
+ },
+ "ambiguous": {
+  "nu0-pole": [
+   "u08",
+   "u14"
+  ],
+  "lam-unstated": [
+   "u01",
+   "u04",
+   "u07",
+   "u09",
+   "u12",
+   "u15",
+   "u18",
+   "u19",
+   "u21",
+   "u23"
+  ]
+ },
  "scan": {
   "tokens": [
    "accepted",
@@ -127,7 +150,7 @@
   "common/specs/u23.json": "bff07f55e956908de9708e14ca8758182391ab2e89d406b2f64ca072ae2361bb",
   "common/specs/u24.json": "309d393d635ca3e60e5b68d348890655ed99d0085c2f59e86320f6e4f4efdf69",
   "common/specs/u25.json": "d5117267ee0bd7c6bd388d29b5fef6836bb5848871b940133b5c01b85792314d",
-  "key.json": "4155c5ce6ffe9fd56aa1795016419a023d936728df662e59e7c157b15373584e",
+  "key.json": "2765b8ef54074aaa5f5bc1b1aa6608249500687306f283cb4ef8cbc7c457734b",
   "prompt.md": "da1346a22fbdbf0211c2cf670c3ef15e0112f79fda9a461aacd2774c7dd2731b"
  }
 }

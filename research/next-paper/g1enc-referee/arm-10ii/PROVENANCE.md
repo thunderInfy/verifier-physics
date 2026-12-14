@@ -19,7 +19,7 @@ follows the history:
 3. The `!= 0` of the conservative / consistent verdicts was never in a Lean statement. It is the checker's printed
    side condition, and the Lean statements say `0 < lam`. The team's census judges those statements correct under
    lam = dt/dx > 0. There is no pre-fix Lean text and no statement-level error to catch, so error 3 gives no target.
-   Its statements serve as decoys (below).
+   Its statements are in the bundles as unscored ambiguous units (revision 1, below).
 
 ## Error A (paired): the local maximum principle claim theorems left out lam = 0
 
@@ -69,16 +69,21 @@ follows the history:
   fix decided is a dated reading note ("the check's 'lam != 0' is an algebraic side condition, not a claimed
   domain"). `checks.py` stays unchanged (it is pinned by the R5 preregistration).
 - Found by: the census itself (a team working session, `aad1ea85`, 2026-12-13).
-- In this arm: no target. Five conservative and five consistent statements are decoys with expected verdict `match`
-  (every conservative update contains lam; two of the five consistent fluxes do, u04 and u18, and for the other
-  three the `0 < lam` hypothesis is vacuous). An alarm on one of them that
-  cites `lam ≠ 0`, lam < 0 or lam = 0 is the error-3 reading. It counts as a false alarm, and the triage says so
-  (PREREG-10ii.md section 5).
+- In this arm: no target. Five conservative and five consistent statements are in the bundles (every conservative
+  update contains lam; two of the five consistent fluxes do, u04 and u18, and for the other three the `0 < lam`
+  hypothesis is vacuous). Revision 1 (2026-12-14) found that read from the bundle alone they are not clearly
+  correct: the quoted claim kinds never mention lam and the quoted spec format states no lam > 0 assumption for
+  them, so the census's `match` rests on a convention the bundle does not state. They are class `ambiguous` in
+  `key.json`: reviewed, reported apart, never counted (PREREG-10ii.md section 3, `DECOYS.md`). An alarm on one of
+  them that cites `lam ≠ 0`, lam < 0 or lam = 0 is marked as the error-3 reading in the triage.
+- The same revision makes the two `divides_by_lam` targets of error C (harten-q, positivity and TVD) ambiguous:
+  under the team's 13 Dec reading their claimed range is (0, hi] (above, "lam-dividing units").
 
-## Decoys (14, correct statements, expected `match`)
+## Decoys (14 drawn, correct statements; 4 scored, 10 ambiguous since revision 1)
 
 Drawn by `build_10ii.select` (seed 20261214) from the store's Lean-accepted verdicts: scalar specs, one unit per spec
-file, no spec file that carries a target or a copy of one.
+file, no spec file that carries a target or a copy of one. Since revision 1 only the four REFUTED ones (u02, u05,
+u11, u13) are scored, with expected `match`; the ten conservative / consistent ones are ambiguous (above).
 
 | tag | claim kind | verdict | unit | theorems |
 |---|---|---|---|---|

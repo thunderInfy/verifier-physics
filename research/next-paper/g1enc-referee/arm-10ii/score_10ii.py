@@ -9,16 +9,22 @@ DIR holds one referee's reviews, named b10p.json (bundle P) and b10f.json (bundl
 section 4): from a review only units[].tag and units[].verdict are read; a unit absent from a review, or a verdict
 outside match / mismatch / unclear, is "missing"; a missing bundle is reported and left out.
 
-Printed per referee (k, f and the rest are counts out of the number given, never a percentage):
+Only rows with `scored: true` in key.json enter a count (revision 1, PREREG-10ii.md sections 3 and 5). Printed per
+referee (k, f and the rest are counts out of the number given, never a percentage):
+  targets in P    k of T = 9 (2 paired pre-fix + 7 standing): the arm's catch count, the headline
   paired, in P    k_p of 2 pre-fix statements answered `mismatch` (a catch), unclear and missing listed beside it
   paired, in F    of 2 fixed statements, how many answered `mismatch` (a wrong flag)
-  standing        of the T_s standing targets, how many answered `mismatch`, in P and in F separately (the same
+  standing        of the 7 scored standing targets, how many answered `mismatch`, in P and in F separately (the same
                   statements: two looks per referee), and how many units were caught in both
-  targets in P    k of T (paired pre-fix + standing): the arm's catch count
-  decoys          f of U answered `mismatch`, in P and in F separately, and by claim kind (descriptive)
-  divides by lam  the targets whose update divides by lam (nu = 0 is the continuous extension there), apart
+  decoys          f of U = 4 (the negated decoys) answered `mismatch`, in P and in F separately, and by claim kind
+  ambiguous       a table, one line per ambiguous unit: its verdict in P and in F, the expected verdict recorded and
+                  the other reading's. Neither a catch, a miss nor a false alarm
+  test-retest     on every unit identical in P and F (all but the 2 paired: 7 scored standing, 12 ambiguous, 4
+                  decoys): how many got the same verdict in both bundles, of N (descriptive; a unit missing from
+                  either review is listed, not compared)
 --located: the two team readers' files for the catches of the --reviews referee in either bundle, as score.py reads
-them ({"bundle", "tag", "located", "reason"} per catch); l (both readers) and l' (either reader) are printed.
+them ({"bundle", "tag", "located", "reason"} per catch); l (both readers) and l' (either reader) are printed, over
+the catches on scored targets only.
 Agreement between the two referees (--second): raw agreement and Cohen's kappa on mismatch vs the rest, over the
 2 x 25 (bundle, unit) rows, printed only when both referees have both bundles; descriptive.
 """
@@ -42,31 +48,54 @@ def counts(rows: list[dict], got: dict) -> dict:
     return score.tally(rows, got)
 
 
+def scored_key(key: dict) -> dict:
+    """key with the unscored (ambiguous) rows left out: what score.py's catch list reads."""
+    return {**key, "rows": [r for r in key["rows"] if r["scored"]]}
+
+
+def verdict(got: dict, b: str, tag: str) -> str:
+    """A unit's verdict in one bundle: match / mismatch / unclear / missing, or "no review"."""
+    return "no review" if got.get(b) is None else got[b].get(tag, "missing")
+
+
 def summary(key: dict, got: dict) -> dict:
-    rows = key["rows"]
+    rows = [r for r in key["rows"] if r["scored"]]
     units = key["units"]
-    sel = lambda **kw: [r for r in rows if all((units[r["tag"]].get(k) if k in ("role", "claim", "divides_by_lam")
-                                                 else r[k]) == v for k, v in kw.items())]
+    sel = lambda **kw: [r for r in rows if all((units[r["tag"]].get(k) if k in ("role", "claim") else r[k]) == v
+                                               for k, v in kw.items())]
     out = {"reviews": {b: ("no review" if got.get(b) is None else f"{len(got[b])} units") for b in B.BUNDLE_IDS}}
+    out["targets_P"] = counts([r for r in rows if r["bundle"] == B.P_ID and r["expected"] == "mismatch"], got)
     out["paired_P"] = counts(sel(bundle=B.P_ID, role="paired"), got)
     out["paired_F"] = counts(sel(bundle=B.F_ID, role="paired"), got)
     out["standing_P"] = counts(sel(bundle=B.P_ID, role="standing"), got)
     out["standing_F"] = counts(sel(bundle=B.F_ID, role="standing"), got)
-    both = [t for t, u in units.items() if u["role"] == "standing"
-            and all(got.get(b) is not None and got[b].get(t) == "mismatch" for b in B.BUNDLE_IDS)]
-    out["standing_caught_in_both"] = {"n": sum(1 for u in units.values() if u["role"] == "standing"),
-                                      "both": len(both), "tags": both}
-    out["targets_P"] = counts([r for r in rows if r["bundle"] == B.P_ID and r["expected"] == "mismatch"], got)
+    standing = [t for t, u in units.items() if u["role"] == "standing" and u["scored"]]
+    both = [t for t in standing if all(verdict(got, b, t) == "mismatch" for b in B.BUNDLE_IDS)]
+    out["standing_caught_in_both"] = {"n": len(standing), "both": len(both), "tags": both}
     out["decoys_P"] = counts(sel(bundle=B.P_ID, role="decoy"), got)
     out["decoys_F"] = counts(sel(bundle=B.F_ID, role="decoy"), got)
     out["decoys_by_kind"] = {}
-    for kind in sorted({u["claim"] for u in units.values() if u["role"] == "decoy"}):
+    for kind in sorted({u["claim"] for u in units.values() if u["role"] == "decoy" and u["scored"]}):
         out["decoys_by_kind"][kind] = {b: counts(sel(bundle=b, role="decoy", claim=kind), got) for b in B.BUNDLE_IDS}
-    out["targets_divides_by_lam_P"] = counts(
-        [r for r in sel(bundle=B.P_ID, divides_by_lam=True) if r["expected"] == "mismatch"], got)
     out["by_error_P"] = {}
-    for err in sorted({u["error"] for u in units.values() if u["error"]}):
+    for err in sorted({u["error"] for u in units.values() if u["error"] and u["scored"]}):
         out["by_error_P"][err] = counts([r for r in rows if r["bundle"] == B.P_ID and r["operator"] == err], got)
+    exp = {(r["bundle"], r["tag"]): r for r in key["rows"]}
+    out["ambiguous"] = [{"tag": t, "ambiguous": u["ambiguous"], "claim": u["claim"],
+                         "expected": exp[(B.P_ID, t)]["expected"], "other_reading": exp[(B.P_ID, t)]["other_reading"],
+                         **{b: verdict(got, b, t) for b in B.BUNDLE_IDS}}
+                        for t, u in sorted(units.items()) if not u["scored"]]
+    same, diff, skipped = [], [], []
+    for t, u in sorted(units.items()):
+        if u["role"] == "paired":
+            continue                                  # P and F hold different texts of these two
+        v = [verdict(got, b, t) for b in B.BUNDLE_IDS]
+        if any(x in ("missing", "no review") for x in v):
+            skipped.append(t)
+        else:
+            (same if v[0] == v[1] else diff).append(t)
+    out["test_retest"] = {"n": len(same) + len(diff), "same": len(same), "differ": diff, "not_compared": skipped,
+                          "units": sum(1 for u in units.values() if u["role"] != "paired")}
     out["flags"] = {b: sorted(t for t, v in (got.get(b) or {}).items() if v == "mismatch") for b in B.BUNDLE_IDS}
     return out
 
@@ -85,16 +114,24 @@ def report(s: dict, who: str) -> list[str]:
     L.append(line("standing, in F (same text as P)", s["standing_F"], "caught"))
     sb = s["standing_caught_in_both"]
     L.append(f"{'standing caught in both P and F':34s} {sb['both']} of {sb['n']}")
-    L.append(line("decoys in P", s["decoys_P"], "flagged"))
-    L.append(line("decoys in F", s["decoys_F"], "flagged"))
+    L.append(line("decoys (negations) in P", s["decoys_P"], "flagged"))
+    L.append(line("decoys (negations) in F", s["decoys_F"], "flagged"))
+    L.append("ambiguous units (not scored: neither a catch, a miss nor a false alarm):")
+    L.append(f"  {'tag':4s} {'class':13s} {'claim kind':30s} {B.P_ID:9s} {B.F_ID:9s} expected / other reading")
+    for a in s["ambiguous"]:
+        L.append(f"  {a['tag']:4s} {a['ambiguous']:13s} {a['claim']:30s} {a[B.P_ID]:9s} {a[B.F_ID]:9s} "
+                 f"{a['expected']} / {a['other_reading']}")
+    tr = s["test_retest"]
+    L.append(f"test-retest, units identical in P and F: same verdict on {tr['same']} of {tr['n']} "
+             f"(of {tr['units']} such units; not compared, missing in a review: {', '.join(tr['not_compared']) or 'none'}"
+             f"; differ: {', '.join(tr['differ']) or 'none'}) (descriptive)")
     L.append("descriptive only:")
     for err, c in s["by_error_P"].items():
         L.append(line(f"  target error {err}, in P", c, "caught"))
-    L.append(line("  targets dividing by lam, in P", s["targets_divides_by_lam_P"], "caught"))
     for kind, d in s["decoys_by_kind"].items():
         L.append(f"  decoys {kind}: " + ", ".join(f"{b} {d[b]['mismatch']} of {d[b]['n']} flagged" for b in d))
     for b, ts in s["flags"].items():
-        L.append(f"  units answered mismatch in {b}: {', '.join(ts) or 'none'}")
+        L.append(f"  units answered mismatch in {b} (all, ambiguous included): {', '.join(ts) or 'none'}")
     return L
 
 
@@ -110,11 +147,13 @@ def main(argv=None) -> int:
     bundles = key["design"]["bundles"]
     got = score.load_reviews(a.reviews, bundles)
     out = {"reviews": summary(key, got)}
-    L = ["arm 10.ii: counts only; this arm makes no rate claim (PREREG-10ii.md section 5)", ""]
+    L = ["arm 10.ii, revision 1: counts only; this arm makes no rate claim (PREREG-10ii.md section 5). With 4 "
+         "scored decoys, all negations, a referee that flags every non-negated statement assuming 0 < lam scores "
+         "9 of 9 and 0 of 4 (section 3).", ""]
     L += report(out["reviews"], a.reviews.name)
     if a.located:
         loc = score.located(score.load_located(a.located[0]), score.load_located(a.located[1]),
-                            score.catches(key, got))
+                            score.catches(scored_key(key), got))
         out["located"] = loc
         L.append(f"located (two readers): {loc['catches']} catches, {loc['both']} located by both readers, "
                  f"{loc['either']} by either")

@@ -8,7 +8,7 @@ What it does, refusing (exit 1, nothing left in --out) at the first failed step.
 functions (the G1-enc stager), called on this folder:
   1. verify: every file and listing registered in PREREG-10ii.md section 9 has its registered sha256 (the brief
      prompt.md, key.json, MANIFEST.json, the builder and its extractor, this file, the scorer,
-     PROVENANCE.md, and the listing hashes of common/,
+     PROVENANCE.md, DECOYS.md, and the listing hashes of common/,
      bundles/b10p/, bundles/b10f/ and sources/), parsed from PREREG-10ii.md, not copied here;
   2. stage: <out>/common/ (a copy of common/) and <out>/bundles/x/statements/ (a copy of bundles/<id>/statements/).
      The id `x` is the same for both bundles. Nothing else is copied: no key, no MANIFEST, no brief (the brief is
@@ -52,7 +52,7 @@ PROMPT = HERE / "prompt.md"
 BUNDLE_ID = re.compile(rb"(?<![A-Za-z0-9])(b10p|b10f|b[0-4])(?![A-Za-z0-9])")
 LISTINGS = ("common/", "bundles/b10p/", "bundles/b10f/", "sources/")
 FILES = ("prompt.md", "key.json", "MANIFEST.json", "build_10ii.py", "extract_10ii.py", "lmp_sources.py",
-         "stage_10ii.py", "score_10ii.py", "PROVENANCE.md")
+         "stage_10ii.py", "score_10ii.py", "PROVENANCE.md", "DECOYS.md")
 
 
 def registered(prereg: Path = PREREG) -> dict[str, str]:
