@@ -8,8 +8,8 @@ re-scored for this report.
 
 On single-edit synthetic mutants both referees are at ceiling (28/28 caught, 0/92 false alarms, kappa 1.0). This arm
 cannot separate them, and it does not measure judgement: every catch was an encoding-level mismatch that a careful
-term-by-term comparison finds, and both referees said they compared parsed terms against the spec strings. The
-natural-error arm (10.ii) is the test.
+term-by-term comparison finds, and nine of the ten runs (all five Claude runs, four of the five Codex runs) said they
+compared parsed terms against the spec strings. The natural-error arm (10.ii) is the test.
 
 (All 56 catches have `encoding: mismatch` with an `encoding` issue first. Four of the five Codex runs and all five
 Claude runs describe parsing the spec strings or comparing trees node by node in their `overall_notes`; Codex r03 says
