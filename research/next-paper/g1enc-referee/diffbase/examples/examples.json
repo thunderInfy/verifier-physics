@@ -1,0 +1,35 @@
+{
+ "examples": [
+  {
+   "tag": "var-anharmonic-trapezoid-c0-dmom",
+   "spec": "specs/variational/anharmonic-trapezoid.json",
+   "claim_index": 0,
+   "kind": "discrete_momentum_conserved"
+  },
+  {
+   "tag": "var-falling-particle-midpoint-c0-del",
+   "spec": "specs/variational/falling-particle-midpoint.json",
+   "claim_index": 0,
+   "kind": "del_equations"
+  },
+  {
+   "tag": "ker-isotropic-oscillator-verlet-c0-upd",
+   "spec": "specs/kernels/isotropic-oscillator-verlet.json",
+   "claim_index": 0,
+   "kind": "update_conserves"
+  },
+  {
+   "tag": "var-duffing-symplectic-euler-map-c0-ord",
+   "spec": "specs/variational/duffing-symplectic-euler-map.json",
+   "claim_index": 0,
+   "kind": "update_conserves_order_p"
+  },
+  {
+   "tag": "var-isotropic-oscillator-mixed-quadrature-c0-dmom",
+   "spec": "specs/variational/isotropic-oscillator-mixed-quadrature.json",
+   "claim_index": 0,
+   "kind": "discrete_momentum_conserved",
+   "planted": "Ld: the denominator of k/2 in the potential term k/2*(x_0^2 + y_0*y_1) changed from 2 to 3"
+  }
+ ]
+}

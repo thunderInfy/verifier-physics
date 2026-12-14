@@ -1,0 +1,19 @@
+{
+  "kind": "update_map",
+  "name": "Duffing oscillator, symplectic Euler map",
+  "state": ["q", "v"],
+  "symbols": {"q": {"dim": "L"}, "v": {"dim": "L T^-1"}, "h": {"dim": "T"}, "w": {"dim": "T^-1"},
+              "b": {"dim": "L^-2 T^-2"}},
+  "update": [{"v": "v - h*(w^2*q + b*q^3)"}, {"q": "q + h*v"}],
+  "domain": ["w > 0", "b > 0"],
+  "claims": [
+    {
+      "claim": "update_conserves_order_p",
+      "quantity": "v^2/2 + w^2*q^2/2 + b*q^4/4",
+      "p": 1,
+      "true": true,
+      "expect": "VERIFIED",
+      "why": "a first-order method: the energy error per step is O(h^2) (written for the diff-baseline examples, not a benchmark spec)"
+    }
+  ]
+}

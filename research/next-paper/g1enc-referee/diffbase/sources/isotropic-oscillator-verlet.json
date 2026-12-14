@@ -1,0 +1,26 @@
+{
+  "kind": "kernel",
+  "name": "isotropic oscillator in 2D, velocity Verlet kernel",
+  "state": ["x", "y", "px", "py"],
+  "symbols": {"x": {"dim": "L"}, "y": {"dim": "L"}, "px": {"dim": "L T^-1"}, "py": {"dim": "L T^-1"},
+              "h": {"dim": "T"}, "w": {"dim": "T^-1"}},
+  "program": [
+    {"set": "c", "to": "h*w^2/2"},
+    {"set": "px", "to": "px - c*x"},
+    {"set": "py", "to": "py - c*y"},
+    {"set": "x", "to": "x + h*px"},
+    {"set": "y", "to": "y + h*py"},
+    {"set": "px", "to": "px - c*x"},
+    {"set": "py", "to": "py - c*y"}
+  ],
+  "domain": ["w > 0"],
+  "claims": [
+    {
+      "claim": "update_conserves",
+      "quantity": "px^2 + w^2*(1 - h^2*w^2/4)*x^2",
+      "true": true,
+      "expect": "VERIFIED",
+      "why": "velocity Verlet on a linear oscillator conserves the modified energy p^2 + w^2 (1 - h^2 w^2/4) q^2 of each coordinate exactly (written for the diff-baseline examples, not a benchmark spec)"
+    }
+  ]
+}
