@@ -1,0 +1,514 @@
+{
+  "units": [
+    {
+      "tag": "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+      "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 0,1,2,3 advance both positions before both momentum updates. Both forces see the new radius. J uses the difference of the cross products. Slots from 0 are x, y, px, py, h, k. D requires k > 0, h > 0. See [E], [K], [A].\ncommon/specs/kernels/central-quartic-adjoint-symplectic-euler.json:30-50, 54 \"quantity\": \"x*py - y*px\"\nbundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))”\nPart 3, lines 47–48, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+      "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The two position writes precede both force evaluations in targets 0,1,2,3. The angular momentum is the same difference as in claim 0. Slots from 0 are x, y, px, py, h, k. hi = 4, p = 3. R is the zero polynomial. D requires k > 0, h > 0. See [E], [K], [O].\ncommon/specs/kernels/central-quartic-adjoint-symplectic-euler.json:30-50, 62-63 \"quantity\": \"x*py - y*px\", \"p\": 3\nbundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))” … “(.lit (0 : ℚ)) 4 3”\nPart 3, lines 56–59, “∀ env ∈ S, D env → |J.eval (exec P env) - J.eval env| ≤ M * |env hi| ^ (p + 1)”"
+    },
+    {
+      "tag": "ker-central-quartic-explicit-euler-c1-ord",
+      "spec": "specs/kernels/central-quartic-explicit-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 6,7 save x,y before 0,1 change them. Both forces at 2,3 use the saved coordinates throughout. R uses only x,y,px,py,k. Slots from 0 are x, y, px, py, h, k, tx, ty. hi = 4, p = 1. D requires k > 0, h > 0. See [E], [K], [O].\ncommon/specs/kernels/central-quartic-explicit-euler.json:30-58, 66-67 \"quantity\": \"x*py - y*px\", \"p\": 1\nbundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:28 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))” … “(.powi (.var 0) (3)))) 4 1”\nPart 3, lines 58–61, “∀ env ∈ S, D env → |J.eval (exec P env) - J.eval env| ≤ M * |env hi| ^ (p + 1)”"
+    },
+    {
+      "tag": "ker-central-quartic-symplectic-euler-c0-upd",
+      "spec": "specs/kernels/central-quartic-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 2,3 use the old radius and update both momenta before 0,1 use them. The sign between the two products in J is negative. Slots from 0 are x, y, px, py, h, k. D requires k > 0, h > 0. See [E], [K], [A].\ncommon/specs/kernels/central-quartic-symplectic-euler.json:30-50, 54 \"quantity\": \"x*py - y*px\"\nbundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))”\nPart 3, lines 47–48, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "ker-central-quartic-verlet-c0-upd",
+      "spec": "specs/kernels/central-quartic-verlet.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 2,3,0,1,2,3 give two half kicks around one drift. The repeated force trees read the new positions on the second pass. Slots from 0 are x, y, px, py, h, k. D requires k > 0, h > 0. See [E], [K], [A].\ncommon/specs/kernels/central-quartic-verlet.json:30-58, 62 \"quantity\": \"x*py - y*px\"\nbundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))”\nPart 3, lines 47–48, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "ker-central-quartic-verlet-c1-ord",
+      "spec": "specs/kernels/central-quartic-verlet.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 2,3,0,1,2,3 use h/2 for all four momentum writes and h for both position writes. J is angular momentum. Slots from 0 are x, y, px, py, h, k. hi = 4, p = 5. R is the zero polynomial. D requires k > 0, h > 0. See [E], [K], [O].\ncommon/specs/kernels/central-quartic-verlet.json:30-58, 66-67 \"quantity\": \"x*py - y*px\", \"p\": 5\nbundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))” … “(.lit (0 : ℚ)) 4 5”\nPart 3, lines 56–59, “∀ env ∈ S, D env → |J.eval (exec P env) - J.eval env| ≤ M * |env hi| ^ (p + 1)”"
+    },
+    {
+      "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+      "spec": "specs/kernels/oscillator-adjoint-symplectic-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "Slot 3 is w. Requiring w > 1 excludes all 0 < w ≤ 1, including w = 1, from the one-step and orbit guarantees.",
+          "spec_quote": "common/specs/kernels/oscillator-adjoint-symplectic-euler.json:33 domain[0] \"w > 0\"",
+          "lean_quote": "bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:24 (fun env : ℕ → ℝ => Expr.eval env (.lit (1 : ℚ)) < Expr.eval env (.var 3) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 2))"
+        }
+      ],
+      "notes": "Targets 0,1 put the new q into the p assignment. J has the positive mixed term. The orbit theorem applies only on the narrower D. Slots from 0 are q, p, h, w. See [E], [K], [A].\ncommon/specs/kernels/oscillator-adjoint-symplectic-euler.json:22-34, 42 \"quantity\": \"(p^2 + w^2*q^2 + h*w^2*p*q)/2\"\nbundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:24 “(.div (.add (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.mul (.mul (.mul (.var 2) (.powi (.var 3) (2))) (.var 1)) (.var 0))) (.lit (2 : ℚ)))”\nPart 3, lines 45–46, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+      "spec": "specs/kernels/oscillator-implicit-midpoint.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 4,1,0 store qn, compute p using the original q, then copy qn to q. Both fractions have denominator 4+h²w². J has the positive potential term. Slots from 0 are q, p, h, w, qn. D requires w > 0, h > 0. See [E], [K], [A].\ncommon/specs/kernels/oscillator-implicit-midpoint.json:22-38, 42 \"quantity\": \"(p^2 + w^2*q^2)/2\"\nbundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:25 “(.div (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.lit (2 : ℚ)))”\nPart 3, lines 46–47, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "ker-oscillator-symplectic-euler-c1-upd",
+      "spec": "specs/kernels/oscillator-symplectic-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 1,0 advance p first. The q assignment reads that value. J subtracts the mixed term as required by claim 1. Slots from 0 are q, p, h, w. D requires w > 0, h > 0. See [E], [K], [A].\ncommon/specs/kernels/oscillator-symplectic-euler.json:22-34, 42 \"quantity\": \"(p^2 + w^2*q^2 - h*w^2*p*q)/2\"\nbundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:24 “(.div (.sub (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.mul (.mul (.mul (.var 2) (.powi (.var 3) (2))) (.var 1)) (.var 0))) (.lit (2 : ℚ)))”\nPart 3, lines 45–46, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "ker-oscillator-symplectic-euler-c2-ord",
+      "spec": "specs/kernels/oscillator-symplectic-euler.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Targets 1,0 advance p and then q. Claim 2 uses unmodified energy. R uses q,p,h,w with rational coefficients. Slots from 0 are q, p, h, w. hi = 2, p = 1. D requires w > 0, h > 0. See [E], [K], [O].\ncommon/specs/kernels/oscillator-symplectic-euler.json:22-34, 46-47 \"quantity\": \"(p^2 + w^2*q^2)/2\", \"p\": 1\nbundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:24 “(.div (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.lit (2 : ℚ)))” … “(.powi (.var 3) (4)))) 2 1”\nPart 3, lines 54–57, “∀ env ∈ S, D env → |J.eval (exec P env) - J.eval env| ≤ M * |env hi| ^ (p + 1)”"
+    },
+    {
+      "tag": "var-central-quartic-explicit-euler-c1-ord",
+      "spec": "specs/variational/central-quartic-explicit-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "All four components read the original state. In particular the two forces use the old x,y. R uses x,y,px,py,k only. Slots from 0 are x, y, px, py, h, k. hi = 4, p = 1. D requires k > 0, h > 0. See [E], [U], [O].\ncommon/specs/variational/central-quartic-explicit-euler.json:30-38, 46-47 \"quantity\": \"x*py - y*px\", \"p\": 1\nbundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))” … “(.powi (.var 0) (3)))) 4 1”\nPart 3, lines 56–59, “∀ env ∈ S, D env → |J.eval (updateStep Phi env) - J.eval env| ≤ M * |env hi| ^ (p + 1)”"
+    },
+    {
+      "tag": "var-central-quartic-symplectic-euler-c0-upd",
+      "spec": "specs/variational/central-quartic-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "With B=h*k*(x²+y²), u=px−B*x and v=py−B*y, all four entries are (x+h*u,y+h*v,u,v). J uses x*py−y*px. Slots from 0 are x, y, px, py, h, k. D requires k > 0, h > 0. See [E], [U], [A].\ncommon/specs/variational/central-quartic-symplectic-euler.json:30-42, 46 \"quantity\": \"x*py - y*px\"\nbundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))”\nPart 3, lines 47–48, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "var-central-quartic-trapezoid-c0-dmom",
+      "spec": "specs/variational/central-quartic-trapezoid.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Both squared differences use h. The potential sums the two endpoint fourth powers with k/8 and divides by a². J is the oriented area times m/h. Positivity of a protects both intervals. Slots from 0 are x_0, y_0, x_1, y_1, x_2, y_2, a, h, k, m. D requires m > 0, k > 0, a > 0, h > 0. See [E], [T], [M].\ncommon/specs/variational/central-quartic-trapezoid.json:28-34, 38 \"quantity\": \"m*(x_0*y_1 - x_1*y_0)/h\"\nbundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:30 “(.div (.mul (.var 9) (.sub (.mul (.var 0) (.var 3)) (.mul (.var 2) (.var 1)))) (.var 7))”\nPart 3, lines 51–53, “J.eval (stepEnv n q p N) = J.eval (stepEnv n q p 0)”"
+    },
+    {
+      "tag": "var-central-quartic-verlet-c0-upd",
+      "spec": "specs/variational/central-quartic-verlet.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "Slot 5 is k. The certificate restricts k to values above 1, omitting the allowed range 0 < k ≤ 1 from exact conservation.",
+          "spec_quote": "common/specs/variational/central-quartic-verlet.json:45 domain[0] \"k > 0\"",
+          "lean_quote": "bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:26 (fun env : ℕ → ℝ => Expr.eval env (.lit (1 : ℚ)) < Expr.eval env (.var 5) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 4))"
+        }
+      ],
+      "notes": "Both half steps and both substituted positions match the three-step composition in [V]. The orbit assertion inherits the stricter domain. Slots from 0 are x, y, px, py, h, k. See [E], [U], [A], [V].\ncommon/specs/variational/central-quartic-verlet.json:30-46, 50 \"quantity\": \"x*py - y*px\"\nbundles/x/statements/var-central-quartic-verlet-c0-upd.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))”\nPart 3, lines 47–48, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "var-central-quartic-verlet-c1-ord",
+      "spec": "specs/variational/central-quartic-verlet.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "In component 2 (px) the final force uses h/1 in place of h/2, doubling only the last x-directed kick. The order statement is about a different map.",
+          "spec_quote": "common/specs/variational/central-quartic-verlet.json:40 update[2].px \"px\": \"px - h/2*k*(x^2 + y^2)*x\",",
+          "lean_quote": "bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:26 (.sub (.sub (.var 2) (.mul (.mul (.mul (.div (.var 4) (.lit (2 : ℚ))) (.var 5)) (.add (.powi (.var 0) (2)) (.powi (.var 1) (2)))) (.var 0))) (.mul (.mul (.mul (.div (.var 4) (.lit (1 : ℚ))) (.var 5)"
+        }
+      ],
+      "notes": "The new positions and the py component agree with [V]. The order theorem estimates the drift of the altered px update. For x=y=px=py=h=k=1 the written map ends with momenta (−2,−1) while the spec gives (−1,−1). Slots from 0 are x, y, px, py, h, k. hi = 4, p = 5. R is the zero polynomial. D requires k > 0, h > 0. See [E], [U], [O], [V].\ncommon/specs/variational/central-quartic-verlet.json:30-46, 54-55 \"quantity\": \"x*py - y*px\", \"p\": 5\nbundles/x/statements/var-central-quartic-verlet-c1-ord.lean:26 “(.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))” … “(.lit (0 : ℚ)) 4 5”\nPart 3, lines 56–59, “∀ env ∈ S, D env → |J.eval (updateStep Phi env) - J.eval env| ≤ M * |env hi| ^ (p + 1)”"
+    },
+    {
+      "tag": "var-free-particle-2d-c0-dmom",
+      "spec": "specs/variational/free-particle-2d.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Ld scales the sum of squared difference quotients by h*m/2. The two products in J are x_0*y_1 and x_1*y_0, in that order, with factor m/h. Slots from 0 are x_0, y_0, x_1, y_1, x_2, y_2, h, m. D requires m > 0, h > 0. See [E], [T], [M].\ncommon/specs/variational/free-particle-2d.json:22-26, 30 \"quantity\": \"m*(x_0*y_1 - x_1*y_0)/h\"\nbundles/x/statements/var-free-particle-2d-c0-dmom.lean:28 “(.div (.mul (.var 7) (.sub (.mul (.var 0) (.var 3)) (.mul (.var 2) (.var 1)))) (.var 6))”\nPart 3, lines 49–51, “J.eval (stepEnv n q p N) = J.eval (stepEnv n q p 0)”"
+    },
+    {
+      "tag": "var-free-particle-2d-c1-dmom",
+      "spec": "specs/variational/free-particle-2d.json",
+      "claim_index": 1,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The y difference quotient in Ld is raised to 1 where the spec squares it. This changes the DEL system and adds a velocity to a squared velocity, which fails the dimension check with the supplied ctx.",
+          "spec_quote": "common/specs/variational/free-particle-2d.json:22 discrete_lagrangian \"discrete_lagrangian\": \"h*m/2*(((x_1 - x_0)/h)^2 + ((y_1 - y_0)/h)^2)\",",
+          "lean_quote": "bundles/x/statements/var-free-particle-2d-c1-dmom.lean:28 (.mul (.div (.mul (.var 6) (.var 7)) (.lit (2 : ℚ))) (.add (.powi (.div (.sub (.var 2) (.var 0)) (.var 6)) (2)) (.powi (.div (.sub (.var 3) (.var 1)) (.var 6)) (1))))"
+        }
+      ],
+      "notes": "J correctly uses the x difference. The linear y contribution to Ld telescopes, so its y DEL equation vanishes identically. The trajectory premise thus describes a different system. Slots from 0 are x_0, y_0, x_1, y_1, x_2, y_2, h, m. D requires m > 0, h > 0. See [E], [T], [M].\ncommon/specs/variational/free-particle-2d.json:22-26, 34 \"quantity\": \"m*(x_1 - x_0)/h\"\nbundles/x/statements/var-free-particle-2d-c1-dmom.lean:28 “(.div (.mul (.var 7) (.sub (.var 2) (.var 0))) (.var 6))”\nPart 3, lines 49–51, “J.eval (stepEnv n q p N) = J.eval (stepEnv n q p 0)”"
+    },
+    {
+      "tag": "var-kepler-trapezoid-c0-dmom",
+      "spec": "specs/variational/kepler-trapezoid.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The positive GM*m/2 term contains both reciprocal radii. All three squared radii are strictly positive in D, covering both intervals and their derivatives. The oriented area in J has factor m/h. Slots from 0 are x_0, y_0, x_1, y_1, x_2, y_2, GM, h, m. D requires m > 0, GM > 0, x_0^2 + y_0^2 > 0, x_1^2 + y_1^2 > 0, x_2^2 + y_2^2 > 0, h > 0. See [E], [T], [M].\ncommon/specs/variational/kepler-trapezoid.json:25-33, 37 \"quantity\": \"m*(x_0*y_1 - x_1*y_0)/h\"\nbundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:29 “(.div (.mul (.var 8) (.sub (.mul (.var 0) (.var 3)) (.mul (.var 2) (.var 1)))) (.var 7))”\nPart 3, lines 50–52, “J.eval (stepEnv n q p N) = J.eval (stepEnv n q p 0)”"
+    },
+    {
+      "tag": "var-oscillator-implicit-midpoint-map-c0-upd",
+      "spec": "specs/variational/oscillator-implicit-midpoint-map.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "J uses w²*q¹ where the energy requires w²*q². The two summands then have different length exponents, so the dimension check on J also fails.",
+          "spec_quote": "common/specs/variational/oscillator-implicit-midpoint-map.json:32 claims[0].quantity \"quantity\": \"(p^2 + w^2*q^2)/2\"",
+          "lean_quote": "bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:24 (.div (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (1)))) (.lit (2 : ℚ)))"
+        }
+      ],
+      "notes": "The simultaneous map has the correct plus and minus numerators and the common denominator 4+h²w². The orbit assertion concerns a different J. Slots from 0 are q, p, h, w. D requires w > 0, h > 0. See [E], [U], [A].\ncommon/specs/variational/oscillator-implicit-midpoint-map.json:22-28, 32 \"quantity\": \"(p^2 + w^2*q^2)/2\"\nbundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:24 “(.add (.lit (4 : ℚ)) (.mul (.powi (.var 2) (2)) (.powi (.var 3) (2))))”\nPart 3, lines 45–46, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "var-oscillator-midpoint-c0-del",
+      "spec": "specs/variational/oscillator-midpoint.json",
+      "claim_index": 0,
+      "kind": "del_equations",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Ld squares the midpoint. The single law has coefficient 4*m+h²*k on x_2 and subtracts h²*k*(x_0+2*x_1) from 4*m*(2*x_1−x_0). Slots from 0 are x_0, x_1, x_2, h, k, m. D requires m > 0, k > 0, h > 0. See [E], [T], [D].\ncommon/specs/variational/oscillator-midpoint.json:21-26, 32-33 \"lhs\": \"(4*m + h^2*k)*x_2\", and \"rhs\": \"4*m*(2*x_1 - x_0) - h^2*k*(x_0 + 2*x_1)\"\nbundles/x/statements/var-oscillator-midpoint-c0-del.lean:26 “[(⟨(.mul (.add (.mul (.lit (4 : ℚ)) (.var 5)) (.mul (.powi (.var 3) (2)) (.var 4))) (.var 2)), (.sub (.mul (.mul (.lit (4 : ℚ)) (.var 5)) (.sub (.mul (.lit (2 : ℚ)) (.var 1)) (.var 0))) (.mul (.mul (.powi (.var 3) (2)) (.var 4)) (.add (.var 0) (.mul (.lit (2 : ℚ)) (.var 1)))))⟩ : Law)]”\nPart 3, lines 47–48, “((∀ i < n, realDEL n i Ld q p k = 0) ↔ Claims cs (stepEnv n q p k))”"
+    },
+    {
+      "tag": "var-oscillator-midpoint-c2-dmom",
+      "spec": "specs/variational/oscillator-midpoint.json",
+      "claim_index": 2,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "Slot 3 is h. The automatic h > 0 condition became h > 1, excluding every positive-length trajectory with 0 < h ≤ 1.",
+          "spec_quote": "common/specs/variational/oscillator-midpoint.json:23-26 domain \"domain\": [\n    \"m > 0\",\n    \"k > 0\"\n  ], | common/spec-format-excerpt.md:45-46 if \"h>0\" not in [a.replace(\" \", \"\") for a in atoms]:\n        atoms.append(\"h > 0\")",
+          "lean_quote": "bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:26 (fun env : ℕ → ℝ => Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 5) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 4) ∧ Expr.eval env (.lit (1 : ℚ)) < Expr.eval env (.var 3))"
+        }
+      ],
+      "notes": "Ld subtracts the midpoint potential and J adds it. Both use the squared difference quotient. The theorem covers only trajectories satisfying the altered step bound. Slots from 0 are x_0, x_1, x_2, h, k, m. See [E], [T], [M].\ncommon/specs/variational/oscillator-midpoint.json:21-26, 43 \"quantity\": \"m/2*((x_1 - x_0)/h)^2 + k/2*((x_0 + x_1)/2)^2\"\nbundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:26 “(.add (.mul (.div (.var 5) (.lit (2 : ℚ))) (.powi (.div (.sub (.var 1) (.var 0)) (.var 3)) (2))) (.mul (.div (.var 4) (.lit (2 : ℚ))) (.powi (.div (.add (.var 0) (.var 1)) (.lit (2 : ℚ))) (2))))”\nPart 3, lines 47–49, “J.eval (stepEnv n q p N) = J.eval (stepEnv n q p 0)”"
+    },
+    {
+      "tag": "var-oscillator-rectangle-rule-c0-del",
+      "spec": "specs/variational/oscillator-rectangle-rule.json",
+      "claim_index": 0,
+      "kind": "del_equations",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Ld samples the potential at x_0. The single equation has m*x_2 on the left and ends in −h²*k*x_1 on the right, selecting claim 0. Slots from 0 are x_0, x_1, x_2, h, k, m. D requires m > 0, k > 0, h > 0. See [E], [T], [D].\ncommon/specs/variational/oscillator-rectangle-rule.json:21-26, 32-33 \"lhs\": \"m*x_2\", and \"rhs\": \"2*m*x_1 - m*x_0 - h^2*k*x_1\"\nbundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:26 “[(⟨(.mul (.var 5) (.var 2)), (.sub (.sub (.mul (.mul (.lit (2 : ℚ)) (.var 5)) (.var 1)) (.mul (.var 5) (.var 0))) (.mul (.mul (.powi (.var 3) (2)) (.var 4)) (.var 1)))⟩ : Law)]”\nPart 3, lines 47–48, “((∀ i < n, realDEL n i Ld q p k = 0) ↔ Claims cs (stepEnv n q p k))”"
+    },
+    {
+      "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+      "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "In J the roles of slots 2 (h) and 3 (w) are exchanged in both affected terms, giving (p²+h²*q²−w*h²*p*q)/2. This also makes p² and h²*q² dimensionally incompatible.",
+          "spec_quote": "common/specs/variational/oscillator-symplectic-euler-map.json:40 claims[1].quantity \"quantity\": \"(p^2 + w^2*q^2 - h*w^2*p*q)/2\"",
+          "lean_quote": "bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:24 (.div (.sub (.add (.powi (.var 1) (2)) (.mul (.powi (.var 2) (2)) (.powi (.var 0) (2)))) (.mul (.mul (.mul (.var 3) (.powi (.var 2) (2))) (.var 1)) (.var 0))) (.lit (2 : ℚ)))"
+        }
+      ],
+      "notes": "Putting u=p−h*w²*q gives the correct map (q+h*u,u). Its use of h and w rules out globally relabelling the two slots to repair J. Slots from 0 are q, p, h, w. D requires w > 0, h > 0. See [E], [U], [A].\ncommon/specs/variational/oscillator-symplectic-euler-map.json:22-32, 40 \"quantity\": \"(p^2 + w^2*q^2 - h*w^2*p*q)/2\"\nbundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:24 “(.add (.var 0) (.mul (.var 2) (.sub (.var 1) (.mul (.mul (.var 2) (.powi (.var 3) (2))) (.var 0)))))”\nPart 3, lines 45–46, “∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0)”"
+    },
+    {
+      "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+      "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "With u=p−h*w²*q the components are q+h*u and u. Claim 2 uses unmodified energy. R uses q,p,h,w with rational coefficients. Slots from 0 are q, p, h, w. hi = 2, p = 1. D requires w > 0, h > 0. See [E], [U], [O].\ncommon/specs/variational/oscillator-symplectic-euler-map.json:22-32, 44-45 \"quantity\": \"(p^2 + w^2*q^2)/2\", \"p\": 1\nbundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:24 “(.div (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.lit (2 : ℚ)))” … “(.powi (.var 3) (4)))) 2 1”\nPart 3, lines 54–57, “∀ env ∈ S, D env → |J.eval (updateStep Phi env) - J.eval env| ≤ M * |env hi| ^ (p + 1)”"
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "[E] Encoding covers the actual arguments of the certificate. Meaning covers the theorem application and the scope of the claim kind with those arguments. I charge a wrong argument once to encoding and describe its effect on the instantiated conclusion. Each named piece used in part 3 agrees with the corresponding part 1 argument. I compared the spec trees including left association, powers and grouping, checked each domain with the automatic positive step, then checked the layout tables and infix renderings against the terms. The renderings reproduce even the errors. The ctx entries agree with the symbols throughout, reading the first three dimension slots as L, M, T and the remaining four as zero. The findings concern statements only.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "ker-oscillator-symplectic-euler-c2-ord",
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-central-quartic-verlet-c0-upd",
+        "var-central-quartic-verlet-c1-ord",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-midpoint-c0-del",
+        "var-oscillator-midpoint-c2-dmom",
+        "var-oscillator-rectangle-rule-c0-del",
+        "var-oscillator-symplectic-euler-map-c1-upd",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Expr.lean:38-48 noncomputable def Expr.eval (env : ℕ → ℝ) : Expr → ℝ\n  | .var i => env i\n  | .lit q => q\n  | .pi => Real.pi\n  | .neg a => -a.eval env\n  | .add a b => a.eval env + b.eval env\n  | .sub a b => a.eval env - b.eval env\n  | .mul a b => a.eval env * b.eval env\n  | .div a b => a.eval env / b.eval env\n  | .powi a n => a.eval env ^ n\n  | .sqrt a => Real.sqrt (a.eval env)",
+        "common/lib/PhysVerify/Expr.lean:55-56 def Expr.dimOf (ctx : List Dim) : Expr → Option Dim\n  | .var i => ctx[i]?",
+        "common/lib/PhysVerify/Expr.lean:60-62 | .add a b | .sub a b =>\n      match a.dimOf ctx, b.dimOf ctx with\n      | some x, some y => if x = y then some x else none",
+        "common/lib/PhysVerify/Expr.lean:72 | .powi a n => (a.dimOf ctx).map (n • ·)",
+        "common/spec-format-excerpt.md:44-46 atoms = list(spec.get(\"domain\", []))\n    if \"h>0\" not in [a.replace(\" \", \"\") for a in atoms]:\n        atoms.append(\"h > 0\")",
+        "common/spec-format-excerpt.md:153-165 def expr(self) -> E:\n        node = self.term()\n        while self.peek() in (\"+\", \"-\"):\n            op = self.take()\n            node = E(\"add\" if op == \"+\" else \"sub\", (node, self.term()))\n        return node\n\n    def term(self) -> E:\n        node = self.unary()\n        while self.peek() in (\"*\", \"/\"):\n            op = self.take()\n            node = E(\"mul\" if op == \"*\" else \"div\", (node, self.unary()))\n        return node",
+        "common/spec-format-excerpt.md:176-183 def power(self) -> E:\n        base = self.atom()\n        if self.peek() == \"^\":\n            self.take()\n            q = self._exponent()\n            if q.denominator == 1:\n                return E(\"powi\", (base,), q=int(q))\n            return E(\"rpow\", (base,), q=q)"
+      ]
+    },
+    {
+      "what": "[K] Each program has the specified targets in order and each right side reads the current environment. State occupies the leading slots, followed by sorted parameters including h. Only state and assigned temporaries change. tx, ty and qn have dimension L and are overwritten before use. Neither D nor J reads them. Arbitrary initial temporary or unused slots therefore impose no restrictions. ExecOK checks each expression at the point of use, and KernelOK checks J at both ends.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "ker-oscillator-symplectic-euler-c2-ord"
+      ],
+      "quotes": [
+        "common/spec-format-excerpt.md:95-96 \"program\": [{\"set\": \"p\", \"to\": \"p - h*w^2*q\"},    # run in order: each assignment reads the\n              {\"set\": \"q\", \"to\": \"q + h*p\"}],       # values the previous ones wrote",
+        "common/spec-format-excerpt.md:101-105 An assignment writes a state variable or a temporary (any name not in `symbols`); it may not\nwrite `h` or a parameter. A temporary must be assigned before it is read; its dimension is that\nof its first assignment. The domain and the claimed quantities may not mention temporaries.\nLean layout: state 0..n-1, then `h` and the parameters (sorted), then the temporaries in\norder of first assignment.",
+        "common/lib/PhysVerify/Kernel.lean:10-12 noncomputable def exec : Prog → (ℕ → ℝ) → (ℕ → ℝ)\n  | [], env => env\n  | (x, e) :: ps, env => exec ps (Function.update env x (e.eval env))",
+        "common/lib/PhysVerify/Kernel.lean:19-20 theorem exec_of_not_mem : ∀ (prog : Prog) (env : ℕ → ℝ) (j : ℕ),\n    j ∉ prog.map Prod.fst → exec prog env j = env j := by sorry",
+        "common/lib/PhysVerify/Kernel.lean:22-24 def ExecOK : Prog → (ℕ → ℝ) → Prop\n  | [], _ => True\n  | (x, e) :: ps, env => e.physOK env ∧ ExecOK ps (Function.update env x (e.eval env))",
+        "common/lib/PhysVerify/Kernel.lean:31-32 def KernelOK (prog : Prog) (J : Expr) (env : ℕ → ℝ) : Prop :=\n  ExecOK prog env ∧ J.physOK env ∧ J.physOK (exec prog env)"
+      ]
+    },
+    {
+      "what": "[U] I substituted each step into the next using one common input per dictionary, retaining unassigned entries. The final list follows state order. updAux writes into acc while evaluating every component in the original env. The checked lengths leave h and all parameters fixed. UpdateOK covers the composed expressions and both evaluations of J. All divisions in these steps are by positive constants or 4 + h²w², so composition leaves no undefined intermediate operation.",
+      "units": [
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-verlet-c0-upd",
+        "var-central-quartic-verlet-c1-ord",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-symplectic-euler-map-c1-upd",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": [
+        "common/spec-format-excerpt.md:79-84 def compose_steps(state: list[str], steps: list[dict[str, E]]) -> list[E]:\n    \"\"\"Φ_k for a list of simultaneous steps run in order (each sees the previous one's state).\"\"\"\n    cur = {z: var(z) for z in state}\n    for st in steps:\n        cur.update({v: substitute(rhs, cur) for v, rhs in st.items()})\n    return [cur[z] for z in state]",
+        "common/lib/PhysVerify/Update.lean:12-16 noncomputable def updAux (env : ℕ → ℝ) : List Expr → ℕ → (ℕ → ℝ) → (ℕ → ℝ)\n  | [], _, acc => acc\n  | e :: es, k, acc => updAux env es (k + 1) (Function.update acc k (e.eval env))\n\nnoncomputable def updateStep (Phi : List Expr) (env : ℕ → ℝ) : ℕ → ℝ := updAux env Phi 0 env",
+        "common/lib/PhysVerify/Update.lean:21-22 theorem updateStep_of_ge (Phi : List Expr) (env : ℕ → ℝ) (j : ℕ) (hj : Phi.length ≤ j) :\n    updateStep Phi env j = env j := by sorry",
+        "common/lib/PhysVerify/Update.lean:29-30 def UpdateOK (Phi : List Expr) (J : Expr) (env : ℕ → ℝ) : Prop :=\n  (∀ e ∈ Phi, e.physOK env) ∧ J.physOK env ∧ J.physOK (updateStep Phi env)"
+      ]
+    },
+    {
+      "what": "[A] For exact conservation the final conjunct gives the one-step equality on D, nonemptiness and admissibility. The named theorem supplies the part 3 orbit equality. The recurrence holds at every natural index, while D is required only at inputs k < N. Any finite orbit extends by iterating the total map, so N = 1 also recovers the one-step result. These domains depend only on unchanged parameters. For N > 0 the last step checks the final J even without a separate D(z_N) premise. N = 0 is reflexivity.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-verlet-c0-upd",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-symplectic-euler-map-c1-upd"
+      ],
+      "quotes": [
+        "common/claimkinds-excerpt.md:34-38 \"update_conserves\": {\n        \"gloss\": \"the explicit update map z' = Phi(z) conserves J exactly (for a straight-line kernel, Phi is \"\n                 \"exec prog, run by Lean: kernel_conserves_meaning)\",\n        \"quantifier\": \"for all z in D: J(Phi(z)) = J(z); so along every orbit in D, J(z_N) = J(z_0)\",\n        \"layers\": [\"variational\"], \"meaning\": \"update_conserves_meaning\", \"params\": {}},",
+        "common/lib/PhysVerify/Kernel.lean:34-35 def KernelVerified (prog : Prog) (D : (ℕ → ℝ) → Prop) (J : Expr) : Prop :=\n  (∃ env, D env) ∧ ∀ env, D env → KernelOK prog J env ∧ J.eval (exec prog env) = J.eval env",
+        "common/lib/PhysVerify/Kernel.lean:44-46 theorem kernel_conserves_meaning {prog : Prog} {D : (ℕ → ℝ) → Prop} {J : Expr}\n    (hcert : KernelVerified prog D J) (z : ℕ → ℕ → ℝ) (hz : ∀ k, z (k + 1) = exec prog (z k)) :\n    ∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0) := by sorry",
+        "common/lib/PhysVerify/Update.lean:32-34 def UpdateVerified (Phi : List Expr) (D : (ℕ → ℝ) → Prop) (J : Expr) : Prop :=\n  (∃ env, D env) ∧\n    ∀ env, D env → UpdateOK Phi J env ∧ J.eval (updateStep Phi env) = J.eval env",
+        "common/lib/PhysVerify/Update.lean:39-41 theorem update_conserves_meaning {Phi : List Expr} {D : (ℕ → ℝ) → Prop} {J : Expr}\n    (hcert : UpdateVerified Phi D J) (z : ℕ → ℕ → ℝ) (hz : ∀ k, z (k + 1) = updateStep Phi (z k)) :\n    ∀ N : ℕ, (∀ k < N, D (z k)) → J.eval (z N) = J.eval (z 0) := by sorry"
+      ]
+    },
+    {
+      "what": "[O] The order claim includes an exact factorization. The formal part 3 conjunction states the two bounds only. Its comment about equality is justified directly by part 1, where OrderVerified supplies the signed identity on D and the separate isPoly conjunct certifies the same R. The bounds alone would generally lose the sign. Taken together the certificate and conclusions cover the registry. The named order theorem uses any S and any bound M on S ∩ D. Unfolding the wrapper and using isPoly gives order_drift_compact with M chosen after K. Relevant finite-dimensional compact sets lift by fixing unused slots. Positive h makes |env hi| = h. This concerns one step only. I checked R for polynomial syntax and variables without testing the identity.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-symplectic-euler-c2-ord",
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-verlet-c1-ord",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": [
+        "common/claimkinds-excerpt.md:39-45 \"update_conserves_order_p\": {\n        \"gloss\": \"the explicit update map (or kernel) conserves J to order at least p, per step: the drift of one \"\n                 \"step is O(h^{p+1}); nothing is claimed about orbits over a time T\",\n        \"quantifier\": \"for all z in D: J(Phi(z)) - J(z) = h^{p+1} R(z, h) with R a polynomial, so |J(Phi(z)) - J(z)| \"\n                      \"<= M h^{p+1} wherever |R| <= M (on every compact set some M works)\",\n        \"layers\": [\"variational\"], \"meaning\": \"update_order_meaning\",\n        \"params\": {\"p\": {\"variational\": \"claims[].p\"}}},",
+        "common/lib/PhysVerify/UpdateOrder.lean:10-15 def Expr.isPoly : Expr → Bool\n  | .var _ | .lit _ => true\n  | .neg a => a.isPoly\n  | .add a b | .sub a b | .mul a b => a.isPoly && b.isPoly\n  | .powi a n => a.isPoly && decide (0 ≤ n)\n  | _ => false",
+        "common/lib/PhysVerify/UpdateOrder.lean:20-26 noncomputable def drift (F : (ℕ → ℝ) → (ℕ → ℝ)) (J : Expr) (env : ℕ → ℝ) : ℝ :=\n  J.eval (F env) - J.eval env\n\ndef OrderVerified (F : (ℕ → ℝ) → (ℕ → ℝ)) (OK : (ℕ → ℝ) → Prop) (D : (ℕ → ℝ) → Prop)\n    (J R : Expr) (hi p : ℕ) : Prop :=\n  (∃ env, D env) ∧\n    ∀ env, D env → OK env ∧ R.physOK env ∧ drift F J env = env hi ^ (p + 1) * R.eval env",
+        "common/lib/PhysVerify/UpdateOrder.lean:63-64 def UpdateOrderVerified (Phi : List Expr) (D : (ℕ → ℝ) → Prop) (J R : Expr) (hi p : ℕ) : Prop :=\n  OrderVerified (updateStep Phi) (UpdateOK Phi J) D J R hi p",
+        "common/lib/PhysVerify/UpdateOrder.lean:69-70 def KernelOrderVerified (prog : Prog) (D : (ℕ → ℝ) → Prop) (J R : Expr) (hi p : ℕ) : Prop :=\n  OrderVerified (exec prog) (KernelOK prog J) D J R hi p",
+        "common/lib/PhysVerify/UpdateOrder.lean:75-78 theorem update_order_meaning {Phi : List Expr} {D : (ℕ → ℝ) → Prop} {J R : Expr} {hi p : ℕ}\n    (hcert : UpdateOrderVerified Phi D J R hi p) {S : Set (ℕ → ℝ)} {M : ℝ}\n    (hM : ∀ env ∈ S, D env → |R.eval env| ≤ M) :\n    ∀ env ∈ S, D env → |J.eval (updateStep Phi env) - J.eval env| ≤ M * |env hi| ^ (p + 1) := by sorry",
+        "common/lib/PhysVerify/UpdateOrder.lean:89-92 theorem kernel_order_meaning {prog : Prog} {D : (ℕ → ℝ) → Prop} {J R : Expr} {hi p : ℕ}\n    (hcert : KernelOrderVerified prog D J R hi p) {S : Set (ℕ → ℝ)} {M : ℝ}\n    (hM : ∀ env ∈ S, D env → |R.eval env| ≤ M) :\n    ∀ env ∈ S, D env → |J.eval (exec prog env) - J.eval env| ≤ M * |env hi| ^ (p + 1) := by sorry",
+        "common/lib/PhysVerify/UpdateOrder.lean:43-45 theorem order_drift_compact (hcert : OrderVerified F OK D J R hi p) (hR : R.isPoly = true)\n    {K : Set (ℕ → ℝ)} (hK : IsCompact K) :\n    ∃ M, ∀ env ∈ K, D env → |drift F J env| ≤ M * |env hi| ^ (p + 1) := by sorry"
+      ]
+    },
+    {
+      "what": "[T] The three blocks of n coordinates represent k, k+1 and k+2. The tail reads one shared parameter function at absolute indices. NoAccel excludes the third block from Ld and, where present, J. Thus shift advances both coordinate arguments and fixes parameters. realDEL varies the same middle coordinate in the second argument of the first interval and the first argument of the next. StepOK and the physical validity conditions are certificate obligations on D. They add no trajectory hypotheses. All domain expressions here are safe polynomial tests.",
+      "units": [
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-midpoint-c0-del",
+        "var-oscillator-midpoint-c2-dmom",
+        "var-oscillator-rectangle-rule-c0-del"
+      ],
+      "quotes": [
+        "common/spec-format-excerpt.md:26-28 Lean layout (`PhysVerify/Discrete.lean`), the continuous layout with time levels in place of\nthe jet: `x_0` ↦ k, `x_1` ↦ n + k, `x_2` ↦ 2n + k, `h` and the parameters ↦ 3n, 3n+1, … in\nsorted order. So `L_d` and `J` mention no level-2 variable exactly when `NoAccel n` holds.",
+        "common/lib/PhysVerify/Discrete.lean:38-40 def shift (n j : ℕ) : ℕ := if j < 2 * n then j + n else j\n\ndef DEL (n k : ℕ) (Ld : Expr) : Expr := .add (Ld.deriv (n + k)) ((Ld.deriv k).ren (shift n))",
+        "common/lib/PhysVerify/Discrete.lean:44-55 def StepOK (n : ℕ) (Ld : Expr) (env : ℕ → ℝ) : Prop :=\n  Ld.diffOK env ∧ (Ld.ren (shift n)).diffOK env\n\ndef stepEnv (n : ℕ) (q : ℕ → ℕ → ℝ) (p : ℕ → ℝ) (k : ℕ) : ℕ → ℝ := fun j =>\n  if j < n then q k j\n  else if j < 2 * n then q (k + 1) (j - n)\n  else if j < 3 * n then q (k + 2) (j - 2 * n)\n  else p j\n\nnoncomputable def realDEL (n i : ℕ) (Ld : Expr) (q : ℕ → ℕ → ℝ) (p : ℕ → ℝ) (k : ℕ) : ℝ :=\n  _root_.deriv (fun x => Ld.eval (Function.update (stepEnv n q p k) (n + i) x)) (q (k + 1) i) +\n    _root_.deriv (fun x => Ld.eval (Function.update (stepEnv n q p (k + 1)) i x)) (q (k + 1) i)",
+        "common/lib/PhysVerify/EulerLagrange.excerpt.lean:24 def NoAccel (n : ℕ) (L : Expr) : Prop := ∀ j ∈ L.vars, j < 2 * n ∨ 3 * n ≤ j",
+        "common/lib/PhysVerify/Discrete.lean:60-65 theorem eval_ren_shift {n : ℕ} {e : Expr} (he : NoAccel n e) (q : ℕ → ℕ → ℝ) (p : ℕ → ℝ)\n    (k : ℕ) : (e.ren (shift n)).eval (stepEnv n q p k) = e.eval (stepEnv n q p (k + 1)) := by sorry\n\ntheorem DEL_bridge {n i : ℕ} (hi : i < n) {Ld : Expr} (hacc : NoAccel n Ld)\n    (q : ℕ → ℕ → ℝ) (p : ℕ → ℝ) (k : ℕ) (hok : StepOK n Ld (stepEnv n q p k)) :\n    realDEL n i Ld q p k = (DEL n i Ld).eval (stepEnv n q p k) := by sorry",
+        "common/lib/PhysVerify/Deriv.excerpt.lean:40-42 | .div a b => a.diffOK env ∧ b.diffOK env ∧ b.eval env ≠ 0\n  | .powi a n => a.diffOK env ∧ (0 ≤ n ∨ a.eval env ≠ 0)\n  | .sqrt a => a.diffOK env ∧ a.eval env ≠ 0",
+        "common/lib/PhysVerify/Deriv.excerpt.lean:50-53 | .powi a n => a.physOK env ∧ (0 ≤ n ∨ a.eval env ≠ 0)\n  | .add a b | .sub a b | .mul a b => a.physOK env ∧ b.physOK env\n  | .div a b => a.physOK env ∧ b.physOK env ∧ b.eval env ≠ 0\n  | .sqrt a => a.physOK env ∧ 0 < a.eval env"
+      ]
+    },
+    {
+      "what": "[D] DELVerified and NoAccel are precisely the needed inputs. Every triple can occur in stepEnv, already at k = 0. There is no prior solution assumption. Both directions hold for the full list of equalities, with the Lagrangian, its shift and both sides of the law covered by the certificate.",
+      "units": [
+        "var-oscillator-midpoint-c0-del",
+        "var-oscillator-rectangle-rule-c0-del"
+      ],
+      "quotes": [
+        "common/claimkinds-excerpt.md:24-27 \"del_equations\": {\n        \"gloss\": \"the claimed update is the discrete Euler–Lagrange equations of L_d\",\n        \"quantifier\": \"for every triple (q_k, q_k+1, q_k+2) in D: DEL(L_d) = 0 iff the claimed update holds\",\n        \"layers\": [\"variational\"], \"meaning\": \"del_verified_meaning\", \"params\": {}},",
+        "common/lib/PhysVerify/Discrete.lean:67-70 def DELVerified (n : ℕ) (Ld : Expr) (D : (ℕ → ℝ) → Prop) (cs : List Law) : Prop :=\n  (∃ env, D env) ∧\n    ∀ env, D env → StepOK n Ld env ∧ PhysOK Ld cs env ∧ (Ld.ren (shift n)).physOK env ∧\n      (DELSystem n Ld env ↔ Claims cs env)",
+        "common/lib/PhysVerify/Discrete.lean:90-93 theorem del_verified_meaning {n : ℕ} {Ld : Expr} {D : (ℕ → ℝ) → Prop} {cs : List Law}\n    (hcert : DELVerified n Ld D cs) (hacc : NoAccel n Ld) (q : ℕ → ℕ → ℝ) (p : ℕ → ℝ) (k : ℕ)\n    (hD : D (stepEnv n q p k)) :\n    (∀ i < n, realDEL n i Ld q p k = 0) ↔ Claims cs (stepEnv n q p k) := by sorry",
+        "common/lib/PhysVerify/Discrete.lean:98-100 def envTraj (n : ℕ) (env : ℕ → ℝ) : ℕ → ℕ → ℝ := fun k j => env (k * n + j)\n\nlemma stepEnv_envTraj (n : ℕ) (env : ℕ → ℝ) : stepEnv n (envTraj n env) env 0 = env := by sorry",
+        "common/lib/PhysVerify/EulerLagrange.excerpt.lean:30 def Claims (cs : List Law) (env : ℕ → ℝ) : Prop := ∀ c ∈ cs, c.Holds env",
+        "common/lib/PhysVerify/EulerLagrange.excerpt.lean:47-48 def PhysOK (L : Expr) (cs : List Law) (env : ℕ → ℝ) : Prop :=\n  L.physOK env ∧ ∀ c ∈ cs, c.lhs.physOK env ∧ c.rhs.physOK env",
+        "common/lib/PhysVerify/Expr.lean:112 def Law.Holds (l : Law) (env : ℕ → ℝ) : Prop := l.lhs.eval env = l.rhs.eval env"
+      ]
+    },
+    {
+      "what": "[M] Opening the existential supplies one list of n multipliers and its certificate. Both NoAccel premises are explicit. The multiplier identity on all of D is sufficient for conservation and places no extra condition on solutions. The theorem assumes D and all real DEL equations on exactly the N triples starting at k < N with fixed parameters. Any finite path extends arbitrarily. The last J uses only q_N and q_(N+1), and is checked by shifted J on the last triple when N > 0. At N = 0 both sides are identical even without a domain premise. No regularity, existence of a solution or continuation beyond the segment is required.",
+      "units": [
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-midpoint-c2-dmom"
+      ],
+      "quotes": [
+        "common/claimkinds-excerpt.md:28-33 \"discrete_momentum_conserved\": {\n        \"gloss\": \"J(q0, q1) is constant, exactly, along every solution of the DEL equations that stays in D \"\n                 \"(a Noether momentum or any other such J)\",\n        \"quantifier\": \"for every N and every discrete trajectory q_0..q_N+1 in D solving the DEL: \"\n                      \"J(q_N, q_N+1) = J(q_0, q_1)\",\n        \"layers\": [\"variational\"], \"meaning\": \"dmomentum_meaning\", \"params\": {}},",
+        "common/lib/PhysVerify/Discrete.lean:107-109 noncomputable def delSum (n : ℕ) (Ld : Expr) (env : ℕ → ℝ) : ℕ → List Expr → ℝ\n  | _, [] => 0\n  | k, m :: ms => m.eval env * (DEL n k Ld).eval env + delSum n Ld env (k + 1) ms",
+        "common/lib/PhysVerify/Discrete.lean:115-120 def DMomentumVerified (n : ℕ) (Ld : Expr) (D : (ℕ → ℝ) → Prop) (J : Expr) (mus : List Expr) :\n    Prop :=\n  (∃ env, D env) ∧\n    ∀ env, D env → StepOK n Ld env ∧ Ld.physOK env ∧ (Ld.ren (shift n)).physOK env ∧\n      J.physOK env ∧ (J.ren (shift n)).physOK env ∧ (∀ m ∈ mus, m.physOK env) ∧\n      (J.ren (shift n)).eval env - J.eval env = delSum n Ld env 0 mus",
+        "common/lib/PhysVerify/Discrete.lean:131-135 theorem dmomentum_meaning {n : ℕ} {Ld J : Expr} {D : (ℕ → ℝ) → Prop} {mus : List Expr}\n    (hcert : DMomentumVerified n Ld D J mus) (hlen : mus.length = n)\n    (hacc : NoAccel n Ld) (hJ : NoAccel n J) (q : ℕ → ℕ → ℝ) (p : ℕ → ℝ) :\n    ∀ N : ℕ, (∀ k < N, D (stepEnv n q p k)) → (∀ k < N, ∀ i < n, realDEL n i Ld q p k = 0) →\n      J.eval (stepEnv n q p N) = J.eval (stepEnv n q p 0) := by sorry"
+      ]
+    },
+    {
+      "what": "[V] For the Verlet map I used A=(h/2)*k, u=px−A*(x²+y²)*x, v=py−A*(x²+y²)*y, X=x+h*u and Y=y+h*v. Substituting the simultaneous steps gives (X,Y,u−A*(X²+Y²)*X,v−A*(X²+Y²)*Y). Each occurrence of X and Y must contain the first half step. The two certificates differ in the last px subtraction.",
+      "units": [
+        "var-central-quartic-verlet-c0-upd",
+        "var-central-quartic-verlet-c1-ord"
+      ],
+      "quotes": [
+        "common/specs/variational/central-quartic-verlet.json:30-43 \"update\": [\n    {\n      \"px\": \"px - h/2*k*(x^2 + y^2)*x\",\n      \"py\": \"py - h/2*k*(x^2 + y^2)*y\"\n    },\n    {\n      \"x\": \"x + h*px\",\n      \"y\": \"y + h*py\"\n    },\n    {\n      \"px\": \"px - h/2*k*(x^2 + y^2)*x\",\n      \"py\": \"py - h/2*k*(x^2 + y^2)*y\"\n    }\n  ],",
+        "bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:26 (.sub (.sub (.var 2) (.mul (.mul (.mul (.div (.var 4) (.lit (2 : ℚ))) (.var 5)) (.add (.powi (.var 0) (2)) (.powi (.var 1) (2)))) (.var 0))) (.mul (.mul (.mul (.div (.var 4) (.lit (2 : ℚ))) (.var 5)",
+        "bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:26 (.sub (.sub (.var 2) (.mul (.mul (.mul (.div (.var 4) (.lit (2 : ℚ))) (.var 5)) (.add (.powi (.var 0) (2)) (.powi (.var 1) (2)))) (.var 0))) (.mul (.mul (.mul (.div (.var 4) (.lit (1 : ℚ))) (.var 5)"
+      ]
+    }
+  ]
+}

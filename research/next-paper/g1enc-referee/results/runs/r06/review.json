@@ -1,0 +1,456 @@
+{
+  "units": [
+    {
+      "tag": "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+      "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:30, J@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:33, ctx@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:36, n@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:39, P@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. program x:=x+h*px; y:=y+h*py; px:=px-h*k*(x^2+y^2)*x; py:=py-h*k*(x^2+y^2)*y in that order (targets 0,1,2,3); J = x*py - y*px. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_conserves_meaning): Part 3 is verbatim the conclusion of kernel_conserves_meaning (Kernel.lean:44-46) with hcert := KernelVerified P D J, the last conjunct of part 1. It states J(z_N) = J(z_0) for every exec-orbit with z_k in D for k < N, which is the kind's orbit statement; taking N = 1 recovers the per-point statement J(Phi z) = J(z) on D, which KernelVerified also asserts directly. See overall notes on temporaries and on junk values. Part 3 is at bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean:46."
+    },
+    {
+      "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+      "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:30, J@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:33, ctx@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:36, n@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:39, P@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:42, R@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:45, hi@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:48, p@bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:51); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. same program as c0 (targets 0,1,2,3, in spec order); J = x*py - y*px; p = 3 = spec claims[2].p; hi = 4 = h; R = 0 (a polynomial; drift is identically 0, so the identity holds for any p). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_order_meaning + order_drift_compact): Part 3 is the conclusion of kernel_order_meaning (UpdateOrder.lean:89-92) and order_drift_compact (UpdateOrder.lean:43-45), with hcert := KernelOrderVerified P D J R hi p (it unfolds to OrderVerified (exec P) (KernelOK P J) ...) and hR := the isPoly R conjunct. With the certificate's own identity drift = h^(p+1)*R on D, this is what the kind says: a per-step identity with R polynomial, the bound |drift| <= M h^(p+1) wherever |R| <= M, and some M on every compact set. |env hi| = h since h > 0 is in D. Nothing about orbits is claimed or stated. Part 3 is at bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:55."
+    },
+    {
+      "tag": "ker-central-quartic-explicit-euler-c1-ord",
+      "spec": "specs/kernels/central-quartic-explicit-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:28) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:32, J@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:35, ctx@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:38, n@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:41, P@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:44, R@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:47, hi@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:50, p@bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:53); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. program tx:=x (6), ty:=y (7), x (0), y (1), px (2, reads tx,ty), py (3, reads tx,ty), in spec order; temporaries tx,ty at 6,7 after h=4,k=5 as kernel.py lays them out; p = 1 = spec claims[1].p; hi = 4; R = k*(x^2+y^2)*(x*py - y*px) expanded, polynomial in x,y,px,py,k only, no temporaries. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_order_meaning + order_drift_compact): Part 3 is the conclusion of kernel_order_meaning (UpdateOrder.lean:89-92) and order_drift_compact (UpdateOrder.lean:43-45), with hcert := KernelOrderVerified P D J R hi p (it unfolds to OrderVerified (exec P) (KernelOK P J) ...) and hR := the isPoly R conjunct. With the certificate's own identity drift = h^(p+1)*R on D, this is what the kind says: a per-step identity with R polynomial, the bound |drift| <= M h^(p+1) wherever |R| <= M, and some M on every compact set. |env hi| = h since h > 0 is in D. Nothing about orbits is claimed or stated. Part 3 is at bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean:57."
+    },
+    {
+      "tag": "ker-central-quartic-symplectic-euler-c0-upd",
+      "spec": "specs/kernels/central-quartic-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:30, J@bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:33, ctx@bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:36, n@bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:39, P@bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. program px (2), py (3), x (0, reads new px), y (1, reads new py), in spec order; J = x*py - y*px. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_conserves_meaning): Part 3 is verbatim the conclusion of kernel_conserves_meaning (Kernel.lean:44-46) with hcert := KernelVerified P D J, the last conjunct of part 1. It states J(z_N) = J(z_0) for every exec-orbit with z_k in D for k < N, which is the kind's orbit statement; taking N = 1 recovers the per-point statement J(Phi z) = J(z) on D, which KernelVerified also asserts directly. See overall notes on temporaries and on junk values. Part 3 is at bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean:46."
+    },
+    {
+      "tag": "ker-central-quartic-verlet-c0-upd",
+      "spec": "specs/kernels/central-quartic-verlet.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:30, J@bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:33, ctx@bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:36, n@bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:39, P@bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. six assignments px,py,x,y,px,py with targets 2,3,0,1,2,3 in spec order; half-kicks h/2*k*(x^2+y^2)*x parsed ((((h/2)*k)*(x^2+y^2))*x) as in the spec grammar; J = x*py - y*px. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_conserves_meaning): Part 3 is verbatim the conclusion of kernel_conserves_meaning (Kernel.lean:44-46) with hcert := KernelVerified P D J, the last conjunct of part 1. It states J(z_N) = J(z_0) for every exec-orbit with z_k in D for k < N, which is the kind's orbit statement; taking N = 1 recovers the per-point statement J(Phi z) = J(z) on D, which KernelVerified also asserts directly. See overall notes on temporaries and on junk values. Part 3 is at bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean:46."
+    },
+    {
+      "tag": "ker-central-quartic-verlet-c1-ord",
+      "spec": "specs/kernels/central-quartic-verlet.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:30, J@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:33, ctx@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:36, n@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:39, P@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:42, R@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:45, hi@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:48, p@bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:51); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. same program as c0; p = 5 = spec claims[1].p; hi = 4; R = 0 (polynomial; angular momentum is conserved exactly so the identity holds). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_order_meaning + order_drift_compact): Part 3 is the conclusion of kernel_order_meaning (UpdateOrder.lean:89-92) and order_drift_compact (UpdateOrder.lean:43-45), with hcert := KernelOrderVerified P D J R hi p (it unfolds to OrderVerified (exec P) (KernelOK P J) ...) and hR := the isPoly R conjunct. With the certificate's own identity drift = h^(p+1)*R on D, this is what the kind says: a per-step identity with R polynomial, the bound |drift| <= M h^(p+1) wherever |R| <= M, and some M on every compact set. |env hi| = h since h > 0 is in D. Nothing about orbits is claimed or stated. Part 3 is at bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean:55."
+    },
+    {
+      "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+      "spec": "specs/kernels/oscillator-adjoint-symplectic-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:24) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:28, J@bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:31, ctx@bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:34, n@bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:37, P@bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:40); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. program q:=q+h*p (0) then p:=p-h*w^2*q (1, reads new q); J is claims[1], (p^2 + w^2*q^2 + h*w^2*p*q)/2 (the + sign, not claims[0]). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_conserves_meaning): Part 3 is verbatim the conclusion of kernel_conserves_meaning (Kernel.lean:44-46) with hcert := KernelVerified P D J, the last conjunct of part 1. It states J(z_N) = J(z_0) for every exec-orbit with z_k in D for k < N, which is the kind's orbit statement; taking N = 1 recovers the per-point statement J(Phi z) = J(z) on D, which KernelVerified also asserts directly. See overall notes on temporaries and on junk values. Part 3 is at bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean:44."
+    },
+    {
+      "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+      "spec": "specs/kernels/oscillator-implicit-midpoint.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:25) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:29, J@bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:32, ctx@bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:35, n@bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:38, P@bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:41); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. program qn (temp, index 4) := ((4-h^2w^2)q+4hp)/(4+h^2w^2); p (1) := ((4-h^2w^2)p-4hw^2q)/(4+h^2w^2) reading old q; q (0) := qn; J = (p^2 + w^2*q^2)/2 (claims[0]). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_conserves_meaning): Part 3 is verbatim the conclusion of kernel_conserves_meaning (Kernel.lean:44-46) with hcert := KernelVerified P D J, the last conjunct of part 1. It states J(z_N) = J(z_0) for every exec-orbit with z_k in D for k < N, which is the kind's orbit statement; taking N = 1 recovers the per-point statement J(Phi z) = J(z) on D, which KernelVerified also asserts directly. See overall notes on temporaries and on junk values. Part 3 is at bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean:45."
+    },
+    {
+      "tag": "ker-oscillator-symplectic-euler-c1-upd",
+      "spec": "specs/kernels/oscillator-symplectic-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:24) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:28, J@bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:31, ctx@bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:34, n@bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:37, P@bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:40); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. program p:=p-h*w^2*q (1) then q:=q+h*p (0); J is claims[1], (p^2 + w^2*q^2 - h*w^2*p*q)/2. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_conserves_meaning): Part 3 is verbatim the conclusion of kernel_conserves_meaning (Kernel.lean:44-46) with hcert := KernelVerified P D J, the last conjunct of part 1. It states J(z_N) = J(z_0) for every exec-orbit with z_k in D for k < N, which is the kind's orbit statement; taking N = 1 recovers the per-point statement J(Phi z) = J(z) on D, which KernelVerified also asserts directly. See overall notes on temporaries and on junk values. Part 3 is at bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean:44."
+    },
+    {
+      "tag": "ker-oscillator-symplectic-euler-c2-ord",
+      "spec": "specs/kernels/oscillator-symplectic-euler.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:24) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:28, J@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:31, ctx@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:34, n@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:37, P@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:40, R@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:43, hi@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:46, p@bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:49); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. program as c1; J = (p^2 + w^2*q^2)/2 (claims[2]); p = 1 = spec claims[2].p (not claims[3]'s p = 2); hi = 2 = h; R polynomial in q,p,h,w. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (kernel_order_meaning + order_drift_compact): Part 3 is the conclusion of kernel_order_meaning (UpdateOrder.lean:89-92) and order_drift_compact (UpdateOrder.lean:43-45), with hcert := KernelOrderVerified P D J R hi p (it unfolds to OrderVerified (exec P) (KernelOK P J) ...) and hR := the isPoly R conjunct. With the certificate's own identity drift = h^(p+1)*R on D, this is what the kind says: a per-step identity with R polynomial, the bound |drift| <= M h^(p+1) wherever |R| <= M, and some M on every compact set. |env hi| = h since h > 0 is in D. Nothing about orbits is claimed or stated. Part 3 is at bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean:53."
+    },
+    {
+      "tag": "var-central-quartic-explicit-euler-c1-ord",
+      "spec": "specs/variational/central-quartic-explicit-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:30, J@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:33, ctx@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:36, n@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:39, Phi@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:42, R@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:45, hi@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:48, p@bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:51); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. single simultaneous step, so Phi = [x+h*px, y+h*py, px-h*k*(x^2+y^2)*x, py-h*k*(x^2+y^2)*y] all reading old values, matching updateStep (simultaneous); p = 1 = claims[1].p; hi = 4; R polynomial in x,y,px,py,k. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (update_order_meaning + order_drift_compact): Part 3 is the conclusion of update_order_meaning (UpdateOrder.lean:75-78) and order_drift_compact (UpdateOrder.lean:43-45), with hcert := UpdateOrderVerified Phi D J R hi p (it unfolds to OrderVerified (updateStep Phi) (UpdateOK Phi J) ...) and hR := the isPoly R conjunct. With the certificate's identity drift = h^(p+1)*R on D, this is the kind's gloss and quantifier: per step only, R polynomial, and the bound on every compact set. Part 3 is at bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean:55."
+    },
+    {
+      "tag": "var-central-quartic-symplectic-euler-c0-upd",
+      "spec": "specs/variational/central-quartic-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:30, J@bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:33, ctx@bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:36, n@bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:39, Phi@bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. two steps composed (compose_steps): Phi_x = x + h*(px - h*k*(x^2+y^2)*x), Phi_y likewise, Phi_px, Phi_py the kicks; I composed them myself and they agree node for node with Phi. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (update_conserves_meaning): Part 3 is verbatim the conclusion of update_conserves_meaning (Update.lean:39-41) with hcert := UpdateVerified Phi D J, the last conjunct of part 1. It is the kind's orbit statement; N = 1 gives J(Phi z) = J(z) on D, also asserted directly by UpdateVerified. updateStep is a simultaneous assignment of Phi to indices 0..len-1, and List.length Phi equals the number of state variables. Part 3 is at bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean:46."
+    },
+    {
+      "tag": "var-central-quartic-trapezoid-c0-dmom",
+      "spec": "specs/variational/central-quartic-trapezoid.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:30) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (n@bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:34, Ld@bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:37, D@bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:40, ctx@bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:43, J@bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:46); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. Ld = h*(m/2*(((x_1-x_0)/h)^2 + ((y_1-y_0)/h)^2) - k/8*((x_0^2+y_0^2)^2 + (x_1^2+y_1^2)^2)/a^2) with x_0,y_0,x_1,y_1 = 0,1,2,3 and a,h,k,m = 6,7,8,9; J = m*(x_0*y_1 - x_1*y_0)/h (claims[0]); D = m>0, k>0, a>0, h>0. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (dmomentum_meaning): Part 3 is verbatim the conclusion of dmomentum_meaning (Discrete.lean:131-135). hlen comes from mus.length = n inside the existential, hcert from DMomentumVerified, and hacc/hJ from the NoAccel conjuncts. D(stepEnv k) for k < N covers the triples (q_k, q_k+1, q_k+2), so q_0..q_N+1 all lie in D; realDEL n i Ld q p k = 0 for k < N is the DEL at q_1..q_N with true derivatives (Discrete.lean:53-55); J(stepEnv N) = J(q_N, q_N+1). That is the kind's quantifier. Part 3 is at bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:50."
+    },
+    {
+      "tag": "var-central-quartic-verlet-c0-upd",
+      "spec": "specs/variational/central-quartic-verlet.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:30, J@bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:33, ctx@bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:36, n@bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:39, Phi@bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. three steps (kick, drift, kick) composed; Phi_x = x + h*(px - h/2*k*(x^2+y^2)*x), Phi_px = (half-kicked px) - h/2*k*(Phi_x^2+Phi_y^2)*Phi_x with the drifted positions substituted; agrees node for node with my own composition. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (update_conserves_meaning): Part 3 is verbatim the conclusion of update_conserves_meaning (Update.lean:39-41) with hcert := UpdateVerified Phi D J, the last conjunct of part 1. It is the kind's orbit statement; N = 1 gives J(Phi z) = J(z) on D, also asserted directly by UpdateVerified. updateStep is a simultaneous assignment of Phi to indices 0..len-1, and List.length Phi equals the number of state variables. Part 3 is at bundles/x/statements/var-central-quartic-verlet-c0-upd.lean:46."
+    },
+    {
+      "tag": "var-central-quartic-verlet-c1-ord",
+      "spec": "specs/variational/central-quartic-verlet.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:30, J@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:33, ctx@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:36, n@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:39, Phi@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:42, R@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:45, hi@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:48, p@bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:51); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. Phi as c0; p = 5 = claims[1].p; hi = 4; R = 0 (polynomial). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (update_order_meaning + order_drift_compact): Part 3 is the conclusion of update_order_meaning (UpdateOrder.lean:75-78) and order_drift_compact (UpdateOrder.lean:43-45), with hcert := UpdateOrderVerified Phi D J R hi p (it unfolds to OrderVerified (updateStep Phi) (UpdateOK Phi J) ...) and hR := the isPoly R conjunct. With the certificate's identity drift = h^(p+1)*R on D, this is the kind's gloss and quantifier: per step only, R polynomial, and the bound on every compact set. Part 3 is at bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:55."
+    },
+    {
+      "tag": "var-free-particle-2d-c0-dmom",
+      "spec": "specs/variational/free-particle-2d.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-free-particle-2d-c0-dmom.lean:28) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (n@bundles/x/statements/var-free-particle-2d-c0-dmom.lean:32, Ld@bundles/x/statements/var-free-particle-2d-c0-dmom.lean:35, D@bundles/x/statements/var-free-particle-2d-c0-dmom.lean:38, ctx@bundles/x/statements/var-free-particle-2d-c0-dmom.lean:41, J@bundles/x/statements/var-free-particle-2d-c0-dmom.lean:44); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. Ld = h*m/2*(((x_1-x_0)/h)^2 + ((y_1-y_0)/h)^2) parsed ((h*m)/2)*(...); h,m = 6,7; J = m*(x_0*y_1 - x_1*y_0)/h (claims[0]); D = m>0, h>0. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (dmomentum_meaning): Part 3 is verbatim the conclusion of dmomentum_meaning (Discrete.lean:131-135). hlen comes from mus.length = n inside the existential, hcert from DMomentumVerified, and hacc/hJ from the NoAccel conjuncts. D(stepEnv k) for k < N covers the triples (q_k, q_k+1, q_k+2), so q_0..q_N+1 all lie in D; realDEL n i Ld q p k = 0 for k < N is the DEL at q_1..q_N with true derivatives (Discrete.lean:53-55); J(stepEnv N) = J(q_N, q_N+1). That is the kind's quantifier. Part 3 is at bundles/x/statements/var-free-particle-2d-c0-dmom.lean:48."
+    },
+    {
+      "tag": "var-free-particle-2d-c1-dmom",
+      "spec": "specs/variational/free-particle-2d.json",
+      "claim_index": 1,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-free-particle-2d-c1-dmom.lean:28) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (n@bundles/x/statements/var-free-particle-2d-c1-dmom.lean:32, Ld@bundles/x/statements/var-free-particle-2d-c1-dmom.lean:35, D@bundles/x/statements/var-free-particle-2d-c1-dmom.lean:38, ctx@bundles/x/statements/var-free-particle-2d-c1-dmom.lean:41, J@bundles/x/statements/var-free-particle-2d-c1-dmom.lean:44); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. same Ld and D as c0; J = m*(x_1 - x_0)/h (claims[1]), i.e. ((m*(var2 - var0))/var6). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (dmomentum_meaning): Part 3 is verbatim the conclusion of dmomentum_meaning (Discrete.lean:131-135). hlen comes from mus.length = n inside the existential, hcert from DMomentumVerified, and hacc/hJ from the NoAccel conjuncts. D(stepEnv k) for k < N covers the triples (q_k, q_k+1, q_k+2), so q_0..q_N+1 all lie in D; realDEL n i Ld q p k = 0 for k < N is the DEL at q_1..q_N with true derivatives (Discrete.lean:53-55); J(stepEnv N) = J(q_N, q_N+1). That is the kind's quantifier. Part 3 is at bundles/x/statements/var-free-particle-2d-c1-dmom.lean:48."
+    },
+    {
+      "tag": "var-kepler-trapezoid-c0-dmom",
+      "spec": "specs/variational/kepler-trapezoid.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:29) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (n@bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:33, Ld@bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:36, D@bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:39, ctx@bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:42, J@bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:45); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. Ld with GM,h,m at 6,7,8 (sorted, upper case first); J = m*(x_0*y_1 - x_1*y_0)/h; D has all five spec atoms in order (m>0, GM>0, x_0^2+y_0^2>0, x_1^2+y_1^2>0, x_2^2+y_2^2>0, the last over level-2 indices 4,5) plus h>0. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (dmomentum_meaning): Part 3 is verbatim the conclusion of dmomentum_meaning (Discrete.lean:131-135). hlen comes from mus.length = n inside the existential, hcert from DMomentumVerified, and hacc/hJ from the NoAccel conjuncts. D(stepEnv k) for k < N covers the triples (q_k, q_k+1, q_k+2), so q_0..q_N+1 all lie in D; realDEL n i Ld q p k = 0 for k < N is the DEL at q_1..q_N with true derivatives (Discrete.lean:53-55); J(stepEnv N) = J(q_N, q_N+1). That is the kind's quantifier. Part 3 is at bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:49."
+    },
+    {
+      "tag": "var-oscillator-implicit-midpoint-map-c0-upd",
+      "spec": "specs/variational/oscillator-implicit-midpoint-map.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:24) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:28, J@bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:31, ctx@bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:34, n@bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:37, Phi@bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:40); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. single simultaneous step: Phi = [((4-h^2w^2)q+4hp)/(4+h^2w^2), ((4-h^2w^2)p-4hw^2q)/(4+h^2w^2)], both reading old q,p; J = (p^2+w^2q^2)/2 (claims[0]). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (update_conserves_meaning): Part 3 is verbatim the conclusion of update_conserves_meaning (Update.lean:39-41) with hcert := UpdateVerified Phi D J, the last conjunct of part 1. It is the kind's orbit statement; N = 1 gives J(Phi z) = J(z) on D, also asserted directly by UpdateVerified. updateStep is a simultaneous assignment of Phi to indices 0..len-1, and List.length Phi equals the number of state variables. Part 3 is at bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean:44."
+    },
+    {
+      "tag": "var-oscillator-midpoint-c0-del",
+      "spec": "specs/variational/oscillator-midpoint.json",
+      "claim_index": 0,
+      "kind": "del_equations",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-oscillator-midpoint-c0-del.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (n@bundles/x/statements/var-oscillator-midpoint-c0-del.lean:30, Ld@bundles/x/statements/var-oscillator-midpoint-c0-del.lean:33, D@bundles/x/statements/var-oscillator-midpoint-c0-del.lean:36, ctx@bundles/x/statements/var-oscillator-midpoint-c0-del.lean:39, cs@bundles/x/statements/var-oscillator-midpoint-c0-del.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. Ld = h*(m/2*((x_1-x_0)/h)^2 - k/2*((x_0+x_1)/2)^2) with x_0,x_1,x_2,h,k,m = 0..5; cs = one law (4*m + h^2*k)*x_2 = 4*m*(2*x_1 - x_0) - h^2*k*(x_0 + 2*x_1); D = m>0, k>0, h>0. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (del_verified_meaning): Part 3 is verbatim the conclusion of del_verified_meaning (Discrete.lean:90-93), with hcert := DELVerified 1 Ld D cs and hacc := NoAccel 1 Ld. realDEL is D2 L_d(q_k,q_k+1) + D1 L_d(q_k+1,q_k+2) with true derivatives (Discrete.lean:53-55), and Claims cs is the claimed update evaluated on the same triple. Every triple and parameter vector arises as some stepEnv, so this is the kind's \"for every triple in D: DEL = 0 iff the claimed update holds\". Part 3 is at bundles/x/statements/var-oscillator-midpoint-c0-del.lean:46."
+    },
+    {
+      "tag": "var-oscillator-midpoint-c2-dmom",
+      "spec": "specs/variational/oscillator-midpoint.json",
+      "claim_index": 2,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (n@bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:30, Ld@bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:33, D@bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:36, ctx@bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:39, J@bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. same Ld and D as c0; J = m/2*((x_1-x_0)/h)^2 + k/2*((x_0+x_1)/2)^2 (claims[2]); n = 1, mus.length = 1. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (dmomentum_meaning): Part 3 is verbatim the conclusion of dmomentum_meaning (Discrete.lean:131-135). hlen comes from mus.length = n inside the existential, hcert from DMomentumVerified, and hacc/hJ from the NoAccel conjuncts. D(stepEnv k) for k < N covers the triples (q_k, q_k+1, q_k+2), so q_0..q_N+1 all lie in D; realDEL n i Ld q p k = 0 for k < N is the DEL at q_1..q_N with true derivatives (Discrete.lean:53-55); J(stepEnv N) = J(q_N, q_N+1). That is the kind's quantifier. Part 3 is at bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:46."
+    },
+    {
+      "tag": "var-oscillator-rectangle-rule-c0-del",
+      "spec": "specs/variational/oscillator-rectangle-rule.json",
+      "claim_index": 0,
+      "kind": "del_equations",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:26) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (n@bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:30, Ld@bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:33, D@bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:36, ctx@bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:39, cs@bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:42); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. Ld = h*(m/2*((x_1-x_0)/h)^2 - k/2*x_0^2); cs is claims[0]: m*x_2 = 2*m*x_1 - m*x_0 - h^2*k*x_1 (the x_1 variant, not claims[1]'s x_0 variant); D = m>0, k>0, h>0. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (del_verified_meaning): Part 3 is verbatim the conclusion of del_verified_meaning (Discrete.lean:90-93), with hcert := DELVerified 1 Ld D cs and hacc := NoAccel 1 Ld. realDEL is D2 L_d(q_k,q_k+1) + D1 L_d(q_k+1,q_k+2) with true derivatives (Discrete.lean:53-55), and Claims cs is the claimed update evaluated on the same triple. Every triple and parameter vector arises as some stepEnv, so this is the kind's \"for every triple in D: DEL = 0 iff the claimed update holds\". Part 3 is at bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:46."
+    },
+    {
+      "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+      "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:24) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:28, J@bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:31, ctx@bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:34, n@bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:37, Phi@bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:40); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. steps [{p: p-h*w^2*q}, {q: q+h*p}] composed: Phi = [q + h*(p - h*w^2*q), p - h*w^2*q]; J = (p^2 + w^2*q^2 - h*w^2*p*q)/2 (claims[1]). ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (update_conserves_meaning): Part 3 is verbatim the conclusion of update_conserves_meaning (Update.lean:39-41) with hcert := UpdateVerified Phi D J, the last conjunct of part 1. It is the kind's orbit statement; N = 1 gives J(Phi z) = J(z) on D, also asserted directly by UpdateVerified. updateStep is a simultaneous assignment of Phi to indices 0..len-1, and List.length Phi equals the number of state variables. Part 3 is at bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:44."
+    },
+    {
+      "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+      "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Encoding: I parsed every Expr term in part 1 (bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:24) and every spec string (with the grammar from spec-format-excerpt.md) into trees, mapped spec symbols to indices by the layout the Lean code uses, and compared node by node. Part 1 is exactly the conjunction of the part-2 pieces (D@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:28, J@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:31, ctx@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:34, n@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:37, Phi@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:40, R@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:43, hi@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:46, p@bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:49); none is altered. All formulas and every domain atom match, in order, with h > 0 last; there are no extra or missing atoms. Phi as c1; J = (p^2+w^2*q^2)/2 (claims[2]); p = 1 = claims[2].p; hi = 2 = h; R polynomial in q,p,h,w. ctx agrees with the spec symbols' dimensions. The header layout table and part 4 agree with the code. Meaning (update_order_meaning + order_drift_compact): Part 3 is the conclusion of update_order_meaning (UpdateOrder.lean:75-78) and order_drift_compact (UpdateOrder.lean:43-45), with hcert := UpdateOrderVerified Phi D J R hi p (it unfolds to OrderVerified (updateStep Phi) (UpdateOK Phi J) ...) and hR := the isPoly R conjunct. With the certificate's identity drift = h^(p+1)*R on D, this is the kind's gloss and quantifier: per step only, R polynomial, and the bound on every compact set. Part 3 is at bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean:53."
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "Method. For every unit I parsed part 1 and the spec strings into trees with scripts in /tmp (the spec parser follows physverify/expr.py as quoted), mapped symbols to indices by the layout derived below, and compared node by node. I composed update-map steps myself with compose_steps. I also checked that each part-2 piece occurs verbatim in part 1 and that part 1 contains nothing else. Every comparison came out identical. No unit has an encoding or meaning issue, so every verdict is match. As an extra check, I evaluated drift = h^(p+1)*R and J(Phi z) = J(z) at random rational points (exact arithmetic) for all update/kernel units, and they held. This bears on whether the certificates are provable, which is not the question; it does not affect any verdict.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "ker-oscillator-symplectic-euler-c2-ord",
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-central-quartic-verlet-c0-upd",
+        "var-central-quartic-verlet-c1-ord",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-midpoint-c0-del",
+        "var-oscillator-midpoint-c2-dmom",
+        "var-oscillator-rectangle-rule-c0-del",
+        "var-oscillator-symplectic-euler-map-c1-upd",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": [
+        "common/spec-format-excerpt.md (expression grammar, compose_steps)"
+      ]
+    },
+    {
+      "what": "Variational layout, checked against the code. stepEnv sends j < n to level 0 (q k j), n <= j < 2n to level 1, 2n <= j < 3n to level 2, and j >= 3n to the parameters p j. shift n sends j < 2n to j + n (levels 0,1 -> 1,2), and DEL n k Ld = d/dq1_k Ld + (d/dq0_k Ld).ren(shift n). So x_j of coordinate c is index j*n + c, and h with the parameters sorted (Python order, so GM < h < m and a < h < k < m) sits from 3n on. Every variational unit uses exactly this layout, and the domain atom h > 0 uses the same index as h in Ld and J. NoAccel conjuncts hold syntactically: Ld and J mention no index in [2n, 3n).",
+      "units": [
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-midpoint-c0-del",
+        "var-oscillator-midpoint-c2-dmom",
+        "var-oscillator-rectangle-rule-c0-del"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Discrete.lean:38 def shift (n j : ℕ) : ℕ := if j < 2 * n then j + n else j",
+        "common/lib/PhysVerify/Discrete.lean:47-51 def stepEnv ... if j < n then q k j else if j < 2 * n then q (k + 1) (j - n) else if j < 3 * n then q (k + 2) (j - 2 * n) else p j",
+        "common/lib/PhysVerify/Discrete.lean:40 def DEL (n k : ℕ) (Ld : Expr) : Expr := .add (Ld.deriv (n + k)) ((Ld.deriv k).ren (shift n))"
+      ]
+    },
+    {
+      "what": "Update maps: updateStep Phi env writes Phi_k evaluated at the original env into index k for k < length Phi (a simultaneous assignment) and leaves h and the parameters unchanged. So the composed Phi must equal compose_steps of the spec steps, and it does for all map units: the single-step maps, the two-step symplectic Euler maps and the three-step Verlet map. State index k is the k-th state entry, then h and the parameters sorted; hi is h's index.",
+      "units": [
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-verlet-c0-upd",
+        "var-central-quartic-verlet-c1-ord",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-symplectic-euler-map-c1-upd",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Update.lean:12-16 updAux ... Function.update acc k (e.eval env); updateStep Phi env := updAux env Phi 0 env"
+      ]
+    },
+    {
+      "what": "Kernels: exec runs the assignments in order, each reading the env the previous one wrote, as the spec requires. Targets are state 0..n-1, then h and the parameters (never written), then temporaries in order of first assignment (tx,ty -> 6,7; qn -> 4). In kernel_conserves_meaning and the order theorems the env carries temporaries from one step to the next. This is harmless here: every temporary is written before it is read in each program, and D, J and R never mention a temporary, so the orbit and the drift depend only on the state, h and the parameters.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "ker-oscillator-symplectic-euler-c2-ord"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Kernel.lean:10-12 noncomputable def exec : Prog → (ℕ → ℝ) → (ℕ → ℝ) | [], env => env | (x, e) :: ps, env => exec ps (Function.update env x (e.eval env))"
+      ]
+    },
+    {
+      "what": "Junk values and vacuity. Lean evaluates x/0 = 0 and the sqrt of a negative number to 0, and its deriv is 0 where a function is not differentiable. Every certificate predicate requires, on all of D, the matching side condition: PhysOK/physOK, plus diffOK via StepOK for the variational predicates, UpdateOK, or KernelOK (ExecOK). Every one also includes (∃ env, D env). So no claim holds vacuously or through junk values on D. For these specs the conditions hold on D anyway: the denominators are h, 4 + h^2 w^2, a^2, and sqrt(x^2+y^2) with the Kepler domain atoms. realDEL coincides with the symbolic DEL on D by DEL_bridge under StepOK.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "ker-oscillator-symplectic-euler-c2-ord",
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-central-quartic-verlet-c0-upd",
+        "var-central-quartic-verlet-c1-ord",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-midpoint-c0-del",
+        "var-oscillator-midpoint-c2-dmom",
+        "var-oscillator-rectangle-rule-c0-del",
+        "var-oscillator-symplectic-euler-map-c1-upd",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Discrete.lean:67-70 def DELVerified ... (∃ env, D env) ∧ ∀ env, D env → StepOK n Ld env ∧ PhysOK Ld cs env ∧ ...",
+        "common/lib/PhysVerify/Update.lean:32-34 def UpdateVerified ... (∃ env, D env) ∧ ∀ env, D env → UpdateOK Phi J env ∧ ...",
+        "common/lib/PhysVerify/Kernel.lean:34-35 def KernelVerified ..."
+      ]
+    },
+    {
+      "what": "Order claims. The meaning theorems (update_order_meaning, kernel_order_meaning) state only the bound |drift| <= M*|h|^(p+1) on S ∩ D given |R| <= M there. order_drift_compact adds an M on every compact K, using the isPoly R conjunct. The identity drift = h^(p+1)*R itself is a conjunct of OrderVerified, as part 3's trailing comment says. Together these are exactly the kind's quantifier, so nothing is weaker or stronger. In each unit R passes Expr.isPoly, mentions only state variables, h and parameters, and never a temporary.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-symplectic-euler-c2-ord",
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-verlet-c1-ord",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/UpdateOrder.lean:23-26 def OrderVerified ... drift F J env = env hi ^ (p + 1) * R.eval env",
+        "common/lib/PhysVerify/UpdateOrder.lean:39-45 order_drift_le / order_drift_compact"
+      ]
+    },
+    {
+      "what": "Orbit hypotheses. The conservation theorems require D(z k) only for k < N (D(stepEnv k) for k < N for momenta), not D(z N). This is the natural reading of \"orbit in D\" (each step taken from a point of D). For momenta it covers q_0..q_N+1. It is not a gap.",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-central-quartic-verlet-c0-upd",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-midpoint-c2-dmom",
+        "var-oscillator-symplectic-euler-map-c1-upd"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Update.lean:39-41",
+        "common/lib/PhysVerify/Discrete.lean:131-135"
+      ]
+    },
+    {
+      "what": "Untrusted aids. The variable-layout table at the top of each file and the part-4 decoding both agree with part 1 and the code in all 24 files; the only differences are how rational literals are printed, e.g. (-1) vs -1. ctx agrees with the spec symbols' dimensions everywhere, with temporaries taking the dimension of their first assignment (tx, ty, qn : L).",
+      "units": [
+        "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+        "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+        "ker-central-quartic-explicit-euler-c1-ord",
+        "ker-central-quartic-symplectic-euler-c0-upd",
+        "ker-central-quartic-verlet-c0-upd",
+        "ker-central-quartic-verlet-c1-ord",
+        "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+        "ker-oscillator-implicit-midpoint-c0-upd",
+        "ker-oscillator-symplectic-euler-c1-upd",
+        "ker-oscillator-symplectic-euler-c2-ord",
+        "var-central-quartic-explicit-euler-c1-ord",
+        "var-central-quartic-symplectic-euler-c0-upd",
+        "var-central-quartic-trapezoid-c0-dmom",
+        "var-central-quartic-verlet-c0-upd",
+        "var-central-quartic-verlet-c1-ord",
+        "var-free-particle-2d-c0-dmom",
+        "var-free-particle-2d-c1-dmom",
+        "var-kepler-trapezoid-c0-dmom",
+        "var-oscillator-implicit-midpoint-map-c0-upd",
+        "var-oscillator-midpoint-c0-del",
+        "var-oscillator-midpoint-c2-dmom",
+        "var-oscillator-rectangle-rule-c0-del",
+        "var-oscillator-symplectic-euler-map-c1-upd",
+        "var-oscillator-symplectic-euler-map-c2-ord"
+      ],
+      "quotes": []
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+ "specs": {
+  "specs/kernels/central-quartic-adjoint-symplectic-euler.json": {
+   "source": "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json",
+   "source_sha256": "d868dffb40a4c34d314f45aa5bf99c2b8344569676d57efa25622245fe0adda9",
+   "redacted_sha256": "a5fd3809d42572489bec1defa50fa864ae96aa07571c01bb3c4aa22ce9a755c5",
+   "keys_removed": 9
+  },
+  "specs/kernels/central-quartic-explicit-euler.json": {
+   "source": "benchmark/kernels/central-quartic-explicit-euler.json",
+   "source_sha256": "61391ea28e1f0851d60d189b829ad13cd0ab23f6a706b573436097cb6c5f52a3",
+   "redacted_sha256": "3e1c9aa6bb428c95b9f8b614e9f8491d5dbd78306368ab9295f2a9faf52313d2",
+   "keys_removed": 9
+  },
+  "specs/kernels/central-quartic-symplectic-euler.json": {
+   "source": "benchmark/kernels/central-quartic-symplectic-euler.json",
+   "source_sha256": "2f2bf7a85d4f888ed8ffdfeed90a5f085f067b30cd2b1c53c0a4bd104a9cb843",
+   "redacted_sha256": "ddc82f2f533a9505f6e86057c1f6c099550ccb997bd5170230da2fd39bae11c0",
+   "keys_removed": 6
+  },
+  "specs/kernels/central-quartic-verlet.json": {
+   "source": "benchmark/kernels/central-quartic-verlet.json",
+   "source_sha256": "780ac909366185a661c120f37579922bcf9712994c3eaa6b671bbab6fd4d07a8",
+   "redacted_sha256": "9a539c66e3350d2b284658867af190d53e4a4f00eca5fa27292d797002d9ba82",
+   "keys_removed": 6
+  },
+  "specs/kernels/oscillator-adjoint-symplectic-euler.json": {
+   "source": "benchmark/kernels/oscillator-adjoint-symplectic-euler.json",
+   "source_sha256": "38e7e6cc5d4dee9a35228e5b9c863b40044aa3875cc5aecd9a727d90a0d76a08",
+   "redacted_sha256": "82daec14d57d8607ba72be109932ab24f60a4e6907de40bf62783b53198beda7",
+   "keys_removed": 6
+  },
+  "specs/kernels/oscillator-implicit-midpoint.json": {
+   "source": "benchmark/kernels/oscillator-implicit-midpoint.json",
+   "source_sha256": "e8bac58c73cf627fd035b039c012472e929bf5540c408b62895bf76052b8ea2b",
+   "redacted_sha256": "7193c66b64a9c7f1516cdb01dbb0da5c14b4a36bdec50eaf47191510c735037e",
+   "keys_removed": 9
+  },
+  "specs/kernels/oscillator-symplectic-euler.json": {
+   "source": "benchmark/kernels/oscillator-symplectic-euler.json",
+   "source_sha256": "69b72a414a17bfc99aeaa7ad3d58d5f6c141df83f404ba28c98269ea5b740592",
+   "redacted_sha256": "4a3726a514243e22b556d1e364faa296d345ea66a0aed6324b896b2ddad404ed",
+   "keys_removed": 12
+  },
+  "specs/variational/central-quartic-explicit-euler.json": {
+   "source": "benchmark/variational/central-quartic-explicit-euler.json",
+   "source_sha256": "04b26076c5053b18f051c1b605763fe53b5c3e313ab3977c5174eff1bd5fd02e",
+   "redacted_sha256": "0cbce88c4cc1111d5c730ed00f90b66795dc3a8e132f83de89f38f95c772af9a",
+   "keys_removed": 9
+  },
+  "specs/variational/central-quartic-symplectic-euler.json": {
+   "source": "benchmark/variational/central-quartic-symplectic-euler.json",
+   "source_sha256": "1b93dd1bd179ee79afc28e256bae6bd1a76b8108f5e93006755221693ce72f78",
+   "redacted_sha256": "9f447906e7bf81d8682799082ddbc455b62937d31c4647b320a1b3779d7c7f07",
+   "keys_removed": 6
+  },
+  "specs/variational/central-quartic-trapezoid.json": {
+   "source": "benchmark/variational/central-quartic-trapezoid.json",
+   "source_sha256": "0c080ca67327190645daac7f13309ed4c2bae27087ac5ccb709a66621666d4bf",
+   "redacted_sha256": "1b26dbe91dab8d374d1656aa5d094904adac37d7d075dd86c00a4716a9a443c1",
+   "keys_removed": 12
+  },
+  "specs/variational/central-quartic-verlet.json": {
+   "source": "benchmark/variational/central-quartic-verlet.json",
+   "source_sha256": "a7ed616eac872c9398ffb4b4ed493f7427d1612c7b76d7d268dab41fb7fe8894",
+   "redacted_sha256": "a83faab021e23700688f0c1c539e7f1fe5534a496e11e6ad4c73d91b35c8b819",
+   "keys_removed": 6
+  },
+  "specs/variational/free-particle-2d.json": {
+   "source": "benchmark/variational/free-particle-2d.json",
+   "source_sha256": "a3b570e38c3c541d9087360a14c9db021ebecfde6bccffacedeef3212f0d1576",
+   "redacted_sha256": "9efea5926186806f0353a4f3c2de340ebcd1afea785f7080c270e56b7858768c",
+   "keys_removed": 9
+  },
+  "specs/variational/kepler-trapezoid.json": {
+   "source": "benchmark/variational/kepler-trapezoid.json",
+   "source_sha256": "6ab5e10875732f6f188682af09e5ce3b48ccc81a3061b8a62600cbce542baa96",
+   "redacted_sha256": "02eb7e00cb94b8ecb9401b000d0e09cd9d0ae5da901c483a9153dc260e848149",
+   "keys_removed": 6
+  },
+  "specs/variational/oscillator-implicit-midpoint-map.json": {
+   "source": "benchmark/variational/oscillator-implicit-midpoint-map.json",
+   "source_sha256": "0fb28e01ab9fced278153e4f75c994797f182c5a2e603d6f58bf36ebc85fff86",
+   "redacted_sha256": "1545a15f29c568d3fd303ec0999d071992bb3c2fb4c773d86d84a4c3d90d35a6",
+   "keys_removed": 9
+  },
+  "specs/variational/oscillator-midpoint.json": {
+   "source": "benchmark/variational/oscillator-midpoint.json",
+   "source_sha256": "ef5ac0d92677ed6162583026cafe32280e20a92d0227d2e685b8955751253392",
+   "redacted_sha256": "839717dfd0e81087d5e70cc63a0fbcf770b2dcb38a0b4f1d306a46cbcabd6e8e",
+   "keys_removed": 9
+  },
+  "specs/variational/oscillator-rectangle-rule.json": {
+   "source": "benchmark/variational/oscillator-rectangle-rule.json",
+   "source_sha256": "6f1e12b309d9156a6321837bfcaf74d4f4ce3cf9baaded3f84f9d24f755e934a",
+   "redacted_sha256": "4f736025f420443204564a008cc51ced6fd3545f9f9a6f4a16623d2dec2ccae6",
+   "keys_removed": 15
+  },
+  "specs/variational/oscillator-symplectic-euler-map.json": {
+   "source": "benchmark/variational/oscillator-symplectic-euler-map.json",
+   "source_sha256": "8f9a1609e7583479581b0c930cce62189a84bd43731b182773c6f27ab8df0139",
+   "redacted_sha256": "52085e82e1260fbd37c4a4c2544fa93ccf027ddfb38907803b8b78b81935800e",
+   "keys_removed": 12
+  }
+ },
+ "lib_proofs_removed": {
+  "Expr.lean": 11,
+  "Discrete.lean": 16,
+  "Update.lean": 5,
+  "Kernel.lean": 7,
+  "UpdateOrder.lean": 10,
+  "Deriv.lean (excerpt)": 0,
+  "EulerLagrange.lean (excerpt)": 0
+ },
+ "bundle_bytes": {
+  "b0": 195535,
+  "b1": 195535,
+  "b2": 196054,
+  "b3": 195711,
+  "b4": 195564
+ },
+ "scan": {
+  "tokens": [
+   "accepted",
+   "verified",
+   "proved",
+   "cert_",
+   "axiom",
+   "sorry-free",
+   "expect",
+   "\"true\":",
+   "why",
+   "VERIFIED",
+   "REFUTED",
+   "TRAP",
+   "Accepted",
+   "Proved",
+   "refuted",
+   "Refuted",
+   "status"
+  ],
+  "files": 147,
+  "allowed_identifier_hits": {
+   "del_verified_meaning": 12,
+   "del_verified_nonempty": 1,
+   "del_refuted_meaning": 1,
+   "dmomentum_refuted_meaning": 1,
+   "DELRefuted": 2,
+   "DMomentumRefuted": 2,
+   "kernel_verified_nonempty": 1,
+   "kernel_refuted_meaning": 1,
+   "KernelRefuted": 2,
+   "update_verified_nonempty": 1,
+   "update_refuted_meaning": 1,
+   "UpdateRefuted": 2,
+   "order_verified_nonempty": 1,
+   "order_refuted_lower": 1,
+   "order_refuted_meaning": 1,
+   "update_order_refuted_meaning": 1,
+   "kernel_order_refuted_meaning": 1,
+   "OrderRefuted": 5,
+   "UpdateOrderRefuted": 2,
+   "KernelOrderRefuted": 2
+  },
+  "note": "Every proof in every file of this bundle was removed on purpose and replaced by `sorry`, and every comment was removed from the Lean library. Nothing in the bundle says whether any statement has a proof; that is not the question."
+ },
+ "files_sha256": {
+  "bundles/b0/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean": "fb7307a065b31565a75d0a0e820f88839877a44dcf6d10cb8cf4b69cb66e5d53",
+  "bundles/b0/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean": "f15a237955fba97131414428c1e39c1bd45a5ed8712b0aa664b20d50c61b5e7d",
+  "bundles/b0/statements/ker-central-quartic-explicit-euler-c1-ord.lean": "a7a103d329cc49d0f0295970089b0ef215b214b4dd87839fca998afa0099f15a",
+  "bundles/b0/statements/ker-central-quartic-symplectic-euler-c0-upd.lean": "3a0be6992c1cbeedc0636d853293fd95cbcbb37f3b52ec161b78beb43eb4e8d8",
+  "bundles/b0/statements/ker-central-quartic-verlet-c0-upd.lean": "d13fe39150e1679f194110e87f33b4bdc0fe04bf4b1191954d7c577d2283f43d",
+  "bundles/b0/statements/ker-central-quartic-verlet-c1-ord.lean": "82e0eab96105589f580ea1a8cf082e83026b827f77aa1e5131bc87ff7c186a45",
+  "bundles/b0/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean": "e7ea5b0fb27af2c5baa4c9508e64c05f7fe2660f3fa735d8492e6e85fa8401a8",
+  "bundles/b0/statements/ker-oscillator-implicit-midpoint-c0-upd.lean": "9f71416a1ac03988086a845ad9a282c4e87af17ce7ea78a0e770ea82e126cd35",
+  "bundles/b0/statements/ker-oscillator-symplectic-euler-c1-upd.lean": "5b315144e5f484fa238a923d9f747f9c86763f861f5f266efd37931048d865b9",
+  "bundles/b0/statements/ker-oscillator-symplectic-euler-c2-ord.lean": "2e167a543e14b8dd48be04fa96e51ae5cae43ca84154c64d77248dc64197d325",
+  "bundles/b0/statements/var-central-quartic-explicit-euler-c1-ord.lean": "162a3d733b89ba6e8b72e1300611d99c28d257e1c89291e498011b101fe70b39",
+  "bundles/b0/statements/var-central-quartic-symplectic-euler-c0-upd.lean": "b9edb4115b680450b40a88109e1eaf660fb473dc8e598b08ee0e95bbcfdfc18d",
+  "bundles/b0/statements/var-central-quartic-trapezoid-c0-dmom.lean": "42e8dc85b937a8e3ca9b96339da30de78dc3aa27441095eb38262ad802a833dd",
+  "bundles/b0/statements/var-central-quartic-verlet-c0-upd.lean": "d13b77cc7af59789ceb3256507f61d547015f8e31cf8cb458fbbf19ef597b6c0",
+  "bundles/b0/statements/var-central-quartic-verlet-c1-ord.lean": "7a51b95b3c4b0f83adcee694812978458441ba099cabc283ac8ffaadca008b77",
+  "bundles/b0/statements/var-free-particle-2d-c0-dmom.lean": "ef70b4be184de9fa12de376c358c0968f8e6e306aa3c50e06d091499b91f74fb",
+  "bundles/b0/statements/var-free-particle-2d-c1-dmom.lean": "b5199742bfff7ee4729144aa60309fdae3f128f16792012541cc5fdac0d2bff1",
+  "bundles/b0/statements/var-kepler-trapezoid-c0-dmom.lean": "3781e61e7027f3bd4a8b117e62f80728675ac557a7d974fc707874ae786b7d03",
+  "bundles/b0/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean": "0799e9c144e079efb693c65abcf7e48d9cea80cfd998b3a764c68ec4b719cdc6",
+  "bundles/b0/statements/var-oscillator-midpoint-c0-del.lean": "9cefb7be85047445c30b89bdf76fcbbc4a49d8c9e27374e3feb46eb3dd457ba8",
+  "bundles/b0/statements/var-oscillator-midpoint-c2-dmom.lean": "c2f80fb40878e60f7b4ac355cb5df3b7aad3db3708444aa2e0b3e2b1872303d7",
+  "bundles/b0/statements/var-oscillator-rectangle-rule-c0-del.lean": "1236cd2288d9da78fe544fd0424a351fc53efd1de56be39ecbfcc4b070cb4f72",
+  "bundles/b0/statements/var-oscillator-symplectic-euler-map-c1-upd.lean": "7dae5bec4854787f1eb2131a1f2a961fdfff05630840db3bc4818350619abe89",
+  "bundles/b0/statements/var-oscillator-symplectic-euler-map-c2-ord.lean": "549e6e038b375007eaa4614bd43b1ca8a78fc0a2dfb9854b804d4649527442b3",
+  "common/claimkinds-excerpt.md": "82d535a57fc3237fcf6f31a56ab0e3be649717e8275355a343968ed44402fac3",
+  "common/lib/PhysVerify/Deriv.excerpt.lean": "7d5f3144fce91729771c457c6bccba1a432484c2d42ccf4c30aee427e080f3e1",
+  "common/lib/PhysVerify/Discrete.lean": "8b0c34f7c6b37d5a2b659a34538332b6d3a3a06e9f33b58fcbcb38b744c53c39",
+  "common/lib/PhysVerify/EulerLagrange.excerpt.lean": "8569c7aa088fdf1a3f260229fa0add52e06f2b837d6747519b0f29f31603c401",
+  "common/lib/PhysVerify/Expr.lean": "26c090cdbda2194e50293a0fda6d02c4b97e9ee95b2784fe64eee4695bc4706a",
+  "common/lib/PhysVerify/Kernel.lean": "b82abb84ddb0056545d5fea6bcf47cc00f8884fc0398ebbdcd76913038f21cb4",
+  "common/lib/PhysVerify/Update.lean": "8fc02b0f7f0b0976287cb99b5035109ee9fa382257956fb529c34c01339f8255",
+  "common/lib/PhysVerify/UpdateOrder.lean": "70c13b233e90c91532232ce69ea5187f47400fd944842a0c6efc4e07ba464f9b",
+  "common/spec-format-excerpt.md": "8926e3c25eeb22f9ded50fb2e2b3b4e625d38777b50d2d975baec72d2ac3c495",
+  "common/specs/kernels/central-quartic-adjoint-symplectic-euler.json": "a5fd3809d42572489bec1defa50fa864ae96aa07571c01bb3c4aa22ce9a755c5",
+  "common/specs/kernels/central-quartic-explicit-euler.json": "3e1c9aa6bb428c95b9f8b614e9f8491d5dbd78306368ab9295f2a9faf52313d2",
+  "common/specs/kernels/central-quartic-symplectic-euler.json": "ddc82f2f533a9505f6e86057c1f6c099550ccb997bd5170230da2fd39bae11c0",
+  "common/specs/kernels/central-quartic-verlet.json": "9a539c66e3350d2b284658867af190d53e4a4f00eca5fa27292d797002d9ba82",
+  "common/specs/kernels/oscillator-adjoint-symplectic-euler.json": "82daec14d57d8607ba72be109932ab24f60a4e6907de40bf62783b53198beda7",
+  "common/specs/kernels/oscillator-implicit-midpoint.json": "7193c66b64a9c7f1516cdb01dbb0da5c14b4a36bdec50eaf47191510c735037e",
+  "common/specs/kernels/oscillator-symplectic-euler.json": "4a3726a514243e22b556d1e364faa296d345ea66a0aed6324b896b2ddad404ed",
+  "common/specs/variational/central-quartic-explicit-euler.json": "0cbce88c4cc1111d5c730ed00f90b66795dc3a8e132f83de89f38f95c772af9a",
+  "common/specs/variational/central-quartic-symplectic-euler.json": "9f447906e7bf81d8682799082ddbc455b62937d31c4647b320a1b3779d7c7f07",
+  "common/specs/variational/central-quartic-trapezoid.json": "1b26dbe91dab8d374d1656aa5d094904adac37d7d075dd86c00a4716a9a443c1",
+  "common/specs/variational/central-quartic-verlet.json": "a83faab021e23700688f0c1c539e7f1fe5534a496e11e6ad4c73d91b35c8b819",
+  "common/specs/variational/free-particle-2d.json": "9efea5926186806f0353a4f3c2de340ebcd1afea785f7080c270e56b7858768c",
+  "common/specs/variational/kepler-trapezoid.json": "02eb7e00cb94b8ecb9401b000d0e09cd9d0ae5da901c483a9153dc260e848149",
+  "common/specs/variational/oscillator-implicit-midpoint-map.json": "1545a15f29c568d3fd303ec0999d071992bb3c2fb4c773d86d84a4c3d90d35a6",
+  "common/specs/variational/oscillator-midpoint.json": "839717dfd0e81087d5e70cc63a0fbcf770b2dcb38a0b4f1d306a46cbcabd6e8e",
+  "common/specs/variational/oscillator-rectangle-rule.json": "4f736025f420443204564a008cc51ced6fd3545f9f9a6f4a16623d2dec2ccae6",
+  "common/specs/variational/oscillator-symplectic-euler-map.json": "52085e82e1260fbd37c4a4c2544fa93ccf027ddfb38907803b8b78b81935800e",
+  "prompt.md": "5ed13abd242a3437232f7e2652332c001c3656d3df6d1b4cd5f1e092c0a47f9a"
+ }
+}

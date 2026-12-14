@@ -1,0 +1,19 @@
+Clean-room audit for w1384: 15 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1384.jsonl
+
+   1. Bash: cd common/lib/PhysVerify && nl -ba Expr.lean && wc -l *.lean
+   2. Bash: cd common/lib/PhysVerify && for f in Deriv* Euler* Discrete.lean Update.lean Kernel.lean UpdateOrder.lean; do echo $f; nl -ba $f; done
+   3. Bash: cd common && nl -ba claimkinds-excerpt.md && nl -ba spec-format-excerpt.md && wc -lc ../bundles/x/statements/*
+   4. Bash: cd common && for f in specs/*/*.json; do echo $f; nl -ba $f; done
+   5. Bash: cd bundles/x/statements && for f in ker-central*adj*lean var-kepler* var-osc*mid*c0-del* var-osc*euler*c1*; do echo $f; nl -ba $f; done
+   6. Bash: python - <<'PY' ⏎ from pathlib import Path ⏎ import re ⏎ seen=set() ⏎ for f in sorted(Path('bundles/x/statements').glob('*.lean')): ⏎  s=f.read_text() ⏎  cert=re.search(r'certificate : Prop :=\n  (.*)',s)[1] ⏎  named=dict(re.findall(r'^def (\w+) : .* :=\n  (.*)',s.split('-- 2.')[1].split('-- 3.')[0]
+   7. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import re ⏎ seen=set() ⏎ for f in sorted(Path('bundles/x/statements').glob('*.lean')): ⏎  s=f.read_text() ⏎  cert=re.search(r'certificate : Prop :=\n  (.*)',s)[1] ⏎  named=dict(re.findall(r'^def (\w+) : .* :=\n  (.*)',s.split('-- 2.')[1].split('-- 3.')[0
+   8. Bash: cd bundles/x/statements; for f in ker-central*explicit* ker-central*verlet*c1* ker-oscillator-sym* var-central*sym* var-free*c0* var-osc*sym*c2*; do echo $f; nl -ba $f | sed -n '9,18p;24,28p;/-- 3\./,$p'; done
+   9. Bash: python3 -B - <<'PY' ⏎ from pathlib import Path ⏎ import re, ast,json ⏎ files=sorted(Path('bundles/x/statements').glob('*.lean')) ⏎ def expr(s,scope=None): ⏎  if scope is None: scope=idx ⏎  def emit(t): ⏎   if isinstance(t,ast.Name):return scope[t.id] ⏎   if isinstance(t,ast.Constant): ⏎    assert ty
+  10. Bash: cd bundles/x/statements; for f in *.lean; do echo "$f"; grep -n -E '^-- 3\.|^--    From|^def .*certificate|^def .*claim |^  ∀|^  \(∀|^    ∀|^    \(∀|^    J|^    \(\(∀|^  -- and,' "$f"; done
+  11. Bash: python3 -B - <<'PY' ⏎ from pathlib import Path ⏎ import re, ast,json ⏎ files=sorted(Path('bundles/x/statements').glob('*.lean')) ⏎ def expr(s,scope=None): ⏎  if scope is None: scope=idx ⏎  def emit(t): ⏎   if isinstance(t,ast.Name):return scope[t.id] ⏎   if isinstance(t,ast.Constant): ⏎    assert ty
+  12. Bash: python3 -B - <<'PY' ⏎ details={ ⏎ 1: "Targets 0,1,2,3 advance both positions before either momentum. Both forces use the new x and y.", ⏎ 2: "Targets 0,1,2,3 use the advanced positions in both forces. The certificate takes hi=4, p=3 and R=0, giving exponent 4.", ⏎ 3: "Targets 6,7,0,1,2,3 save both o
+  13. Bash: python3 -B - <<'PY' ⏎ details={ ⏎ 1: "Targets 0,1,2,3 advance both positions before either momentum. Both forces use the new x and y.", ⏎ 2: "Targets 0,1,2,3 use the advanced positions in both forces. The certificate takes hi=4, p=3 and R=0, giving exponent 4.", ⏎ 3: "Targets 6,7,0,1,2,3 save both o
+  14. Bash: python3 -B - <<'PY' ⏎ details={ ⏎ 1: "Targets 0,1,2,3 advance both positions before either momentum. Both forces use the new x and y.", ⏎ 2: "Targets 0,1,2,3 use the advanced positions in both forces. The certificate takes hi=4, p=3 and R=0, giving exponent 4.", ⏎ 3: "Targets 6,7,0,1,2,3 save both o
+  15. Bash: python3 -B - <<'PY' ⏎ details={ ⏎ 1: "Targets 0,1,2,3 advance both positions before either momentum. Both forces use the new x and y.", ⏎ 2: "Targets 0,1,2,3 use the advanced positions in both forces. The certificate takes hi=4, p=3 and R=0, giving exponent 4.", ⏎ 3: "Targets 6,7,0,1,2,3 save both o

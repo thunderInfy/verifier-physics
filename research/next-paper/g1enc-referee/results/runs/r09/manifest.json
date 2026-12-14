@@ -1,0 +1,378 @@
+{
+  "worker": "w1390",
+  "owner": "team",
+  "engine": "claude",
+  "staged_at": "2026-12-14T11:34:47Z",
+  "repo_main": "27c437756b5358f10513d6f9befe5f966eb5ab49",
+  "files": [
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/claimkinds-excerpt.md",
+      "sha256": "82d535a57fc3237fcf6f31a56ab0e3be649717e8275355a343968ed44402fac3"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/spec-format-excerpt.md",
+      "sha256": "8926e3c25eeb22f9ded50fb2e2b3b4e625d38777b50d2d975baec72d2ac3c495"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/lib/PhysVerify/Deriv.excerpt.lean",
+      "sha256": "7d5f3144fce91729771c457c6bccba1a432484c2d42ccf4c30aee427e080f3e1"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/lib/PhysVerify/Update.lean",
+      "sha256": "8fc02b0f7f0b0976287cb99b5035109ee9fa382257956fb529c34c01339f8255"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/lib/PhysVerify/Discrete.lean",
+      "sha256": "8b0c34f7c6b37d5a2b659a34538332b6d3a3a06e9f33b58fcbcb38b744c53c39"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/lib/PhysVerify/UpdateOrder.lean",
+      "sha256": "70c13b233e90c91532232ce69ea5187f47400fd944842a0c6efc4e07ba464f9b"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/lib/PhysVerify/Expr.lean",
+      "sha256": "26c090cdbda2194e50293a0fda6d02c4b97e9ee95b2784fe64eee4695bc4706a"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/lib/PhysVerify/EulerLagrange.excerpt.lean",
+      "sha256": "8569c7aa088fdf1a3f260229fa0add52e06f2b837d6747519b0f29f31603c401"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/lib/PhysVerify/Kernel.lean",
+      "sha256": "b82abb84ddb0056545d5fea6bcf47cc00f8884fc0398ebbdcd76913038f21cb4"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/kernels/oscillator-adjoint-symplectic-euler.json",
+      "sha256": "82daec14d57d8607ba72be109932ab24f60a4e6907de40bf62783b53198beda7"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/kernels/oscillator-symplectic-euler.json",
+      "sha256": "4a3726a514243e22b556d1e364faa296d345ea66a0aed6324b896b2ddad404ed"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/kernels/central-quartic-symplectic-euler.json",
+      "sha256": "ddc82f2f533a9505f6e86057c1f6c099550ccb997bd5170230da2fd39bae11c0"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+      "sha256": "a5fd3809d42572489bec1defa50fa864ae96aa07571c01bb3c4aa22ce9a755c5"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/kernels/oscillator-implicit-midpoint.json",
+      "sha256": "7193c66b64a9c7f1516cdb01dbb0da5c14b4a36bdec50eaf47191510c735037e"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/kernels/central-quartic-verlet.json",
+      "sha256": "9a539c66e3350d2b284658867af190d53e4a4f00eca5fa27292d797002d9ba82"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/kernels/central-quartic-explicit-euler.json",
+      "sha256": "3e1c9aa6bb428c95b9f8b614e9f8491d5dbd78306368ab9295f2a9faf52313d2"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/kepler-trapezoid.json",
+      "sha256": "02eb7e00cb94b8ecb9401b000d0e09cd9d0ae5da901c483a9153dc260e848149"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/central-quartic-symplectic-euler.json",
+      "sha256": "9f447906e7bf81d8682799082ddbc455b62937d31c4647b320a1b3779d7c7f07"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/free-particle-2d.json",
+      "sha256": "9efea5926186806f0353a4f3c2de340ebcd1afea785f7080c270e56b7858768c"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/oscillator-rectangle-rule.json",
+      "sha256": "4f736025f420443204564a008cc51ced6fd3545f9f9a6f4a16623d2dec2ccae6"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/central-quartic-verlet.json",
+      "sha256": "a83faab021e23700688f0c1c539e7f1fe5534a496e11e6ad4c73d91b35c8b819"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/oscillator-midpoint.json",
+      "sha256": "839717dfd0e81087d5e70cc63a0fbcf770b2dcb38a0b4f1d306a46cbcabd6e8e"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/central-quartic-explicit-euler.json",
+      "sha256": "0cbce88c4cc1111d5c730ed00f90b66795dc3a8e132f83de89f38f95c772af9a"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/central-quartic-trapezoid.json",
+      "sha256": "1b26dbe91dab8d374d1656aa5d094904adac37d7d075dd86c00a4716a9a443c1"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/oscillator-symplectic-euler-map.json",
+      "sha256": "52085e82e1260fbd37c4a4c2544fa93ccf027ddfb38907803b8b78b81935800e"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/common",
+      "path": "/work/common/specs/variational/oscillator-implicit-midpoint-map.json",
+      "sha256": "1545a15f29c568d3fd303ec0999d071992bb3c2fb4c773d86d84a4c3d90d35a6"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean",
+      "sha256": "0799e9c144e079efb693c65abcf7e48d9cea80cfd998b3a764c68ec4b719cdc6"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean",
+      "sha256": "7dae5bec4854787f1eb2131a1f2a961fdfff05630840db3bc4818350619abe89"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean",
+      "sha256": "3a0be6992c1cbeedc0636d853293fd95cbcbb37f3b52ec161b78beb43eb4e8d8"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-oscillator-midpoint-c0-del.lean",
+      "sha256": "9cefb7be85047445c30b89bdf76fcbbc4a49d8c9e27374e3feb46eb3dd457ba8"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean",
+      "sha256": "fb7307a065b31565a75d0a0e820f88839877a44dcf6d10cb8cf4b69cb66e5d53"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean",
+      "sha256": "0ceba9ca1a34b5d45def58e4806f5b0faa9db1cb81870fae5ce09e3289aa1905"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean",
+      "sha256": "e68d77afa80fb67698edcb70399af50aefa5e8513e0272a6479738c4a64a0f6f"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean",
+      "sha256": "d13fe39150e1679f194110e87f33b4bdc0fe04bf4b1191954d7c577d2283f43d"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean",
+      "sha256": "8bceadca8157bd289a0e7657bd936833712c4ba6c906fe341130b3a2ce45ded2"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-central-quartic-verlet-c0-upd.lean",
+      "sha256": "d13b77cc7af59789ceb3256507f61d547015f8e31cf8cb458fbbf19ef597b6c0"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean",
+      "sha256": "f15a237955fba97131414428c1e39c1bd45a5ed8712b0aa664b20d50c61b5e7d"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-free-particle-2d-c0-dmom.lean",
+      "sha256": "42a88a21a10c6d59c68a7cc02295ce73d2db3ea2f3ea117f058514c8ed4e0aad"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean",
+      "sha256": "42e8dc85b937a8e3ca9b96339da30de78dc3aa27441095eb38262ad802a833dd"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean",
+      "sha256": "9f71416a1ac03988086a845ad9a282c4e87af17ce7ea78a0e770ea82e126cd35"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean",
+      "sha256": "b6f286d96ae5d9e416e7942c9ad0b124f839eac9684b50a3a37e51e5d32ccdc7"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean",
+      "sha256": "162a3d733b89ba6e8b72e1300611d99c28d257e1c89291e498011b101fe70b39"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean",
+      "sha256": "c2f80fb40878e60f7b4ac355cb5df3b7aad3db3708444aa2e0b3e2b1872303d7"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean",
+      "sha256": "1236cd2288d9da78fe544fd0424a351fc53efd1de56be39ecbfcc4b070cb4f72"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-central-quartic-verlet-c1-ord.lean",
+      "sha256": "7a51b95b3c4b0f83adcee694812978458441ba099cabc283ac8ffaadca008b77"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean",
+      "sha256": "d698fcbe22f0d82ce376c206583b1d3795b6e4885b85ed63bfa233af7c5bae0a"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean",
+      "sha256": "b7576ea3a459e08ad94ee0ad8c01fd713ec4bf7b4b70a1e39d6c34f2fb8fafc1"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean",
+      "sha256": "3781e61e7027f3bd4a8b117e62f80728675ac557a7d974fc707874ae786b7d03"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/var-free-particle-2d-c1-dmom.lean",
+      "sha256": "b5199742bfff7ee4729144aa60309fdae3f128f16792012541cc5fdac0d2bff1"
+    },
+    {
+      "from": "/tmp/g1enc-stage/r09/bundles",
+      "path": "/work/bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean",
+      "sha256": "e7ea5b0fb27af2c5baa4c9508e64c05f7fe2660f3fa735d8492e6e85fa8401a8"
+    }
+  ],
+  "output": "review.json",
+  "save_as": null,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "session_id": "aaeff552-9755-42cb-ab60-5ab84c4895eb",
+  "started": "2026-12-14T11:40:20Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--ro-bind-try",
+    "/etc/alternatives",
+    "/etc/alternatives",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "/home/quetictech/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "/home/quetictech/dev/office/state/clean/w1390/cfg",
+    "/cfg",
+    "--bind",
+    "/home/quetictech/dev/office/state/clean/w1390/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "--setenv",
+    "OFFICE_RUN",
+    "aaeff552-9755-42cb-ab60-5ab84c4895eb",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "5ed13abd242a3437232f7e2652332c001c3656d3df6d1b4cd5f1e092c0a47f9a",
+  "prompt_sha256": "310c2565834f5b361e8e65f2470835fc5bcd9c03a002ced0707739fc3b851175",
+  "prompt": "You are working alone on one task. Everything you need is in your working folder, /work; nothing outside it is\navailable to you, and you don't need it. Don't go looking for other files, earlier work, or anything on the web.\n\nFiles you were given (copies, in /work):\n- /work/common/claimkinds-excerpt.md\n- /work/common/spec-format-excerpt.md\n- /work/common/lib/PhysVerify/Deriv.excerpt.lean\n- /work/common/lib/PhysVerify/Update.lean\n- /work/common/lib/PhysVerify/Discrete.lean\n- /work/common/lib/PhysVerify/UpdateOrder.lean\n- /work/common/lib/PhysVerify/Expr.lean\n- /work/common/lib/PhysVerify/EulerLagrange.excerpt.lean\n- /work/common/lib/PhysVerify/Kernel.lean\n- /work/common/specs/kernels/oscillator-adjoint-symplectic-euler.json\n- /work/common/specs/kernels/oscillator-symplectic-euler.json\n- /work/common/specs/kernels/central-quartic-symplectic-euler.json\n- /work/common/specs/kernels/central-quartic-adjoint-symplectic-euler.json\n- /work/common/specs/kernels/oscillator-implicit-midpoint.json\n- /work/common/specs/kernels/central-quartic-verlet.json\n- /work/common/specs/kernels/central-quartic-explicit-euler.json\n- /work/common/specs/variational/kepler-trapezoid.json\n- /work/common/specs/variational/central-quartic-symplectic-euler.json\n- /work/common/specs/variational/free-particle-2d.json\n- /work/common/specs/variational/oscillator-rectangle-rule.json\n- /work/common/specs/variational/central-quartic-verlet.json\n- /work/common/specs/variational/oscillator-midpoint.json\n- /work/common/specs/variational/central-quartic-explicit-euler.json\n- /work/common/specs/variational/central-quartic-trapezoid.json\n- /work/common/specs/variational/oscillator-symplectic-euler-map.json\n- /work/common/specs/variational/oscillator-implicit-midpoint-map.json\n- /work/bundles/x/statements/var-oscillator-implicit-midpoint-map-c0-upd.lean\n- /work/bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean\n- /work/bundles/x/statements/ker-central-quartic-symplectic-euler-c0-upd.lean\n- /work/bundles/x/statements/var-oscillator-midpoint-c0-del.lean\n- /work/bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean\n- /work/bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean\n- /work/bundles/x/statements/var-oscillator-symplectic-euler-map-c2-ord.lean\n- /work/bundles/x/statements/ker-central-quartic-verlet-c0-upd.lean\n- /work/bundles/x/statements/ker-central-quartic-verlet-c1-ord.lean\n- /work/bundles/x/statements/var-central-quartic-verlet-c0-upd.lean\n- /work/bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean\n- /work/bundles/x/statements/var-free-particle-2d-c0-dmom.lean\n- /work/bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean\n- /work/bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean\n- /work/bundles/x/statements/ker-central-quartic-explicit-euler-c1-ord.lean\n- /work/bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean\n- /work/bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean\n- /work/bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean\n- /work/bundles/x/statements/var-central-quartic-verlet-c1-ord.lean\n- /work/bundles/x/statements/var-central-quartic-symplectic-euler-c0-upd.lean\n- /work/bundles/x/statements/ker-oscillator-symplectic-euler-c1-upd.lean\n- /work/bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean\n- /work/bundles/x/statements/var-free-particle-2d-c1-dmom.lean\n- /work/bundles/x/statements/ker-oscillator-adjoint-symplectic-euler-c1-upd.lean\n\n## Task: G1-enc statement review\n\n# Referee brief: do these Lean statements say what their specs say?\n\nYou are an independent referee. You have no repository, no git and no network: only the files staged under\n`/work/research/next-paper/g1enc-referee/v2/` (called \"the folder\" below): `common/` (specs, Lean library, two\nexcerpts) and one bundle of statement files, `bundles/<id>/statements/`. Read them with ordinary file tools. You may\nwrite small scripts in /tmp to help you (a parser, an expander), but every verdict must rest on your own reading of\nthe files, and you must quote the lines it rests on.\n\n## What is being claimed\n\nA physics checker reads a spec file (JSON) that describes a numerical integrator and makes a claim about it. For\neach of the 24 units below, the checker wrote a Lean 4 statement, the certificate statement, which is supposed to\nsay what the spec claims. Every proof in every file of this bundle was removed on purpose and replaced by `sorry`, and every comment was removed from the Lean library. Nothing in the bundle says whether any statement has a proof; that is not the question.\n\nSome bundles may contain errors, possibly none. Judge each unit on its own.\n\nThese statements are not written in the spec's own variables. They use a deep embedding: every formula from the\nspec is serialised as a term of the inductive type `Expr` (variables are `.var i`, indices into an environment\n`env : \u2115 \u2192 \u211d`), its value is `Expr.eval env e`, and a certificate predicate (`DELVerified`, `DMomentumVerified`,\n`UpdateVerified`, `KernelVerified`, `UpdateOrderVerified`, `KernelOrderVerified`) says what holds on the domain `D`.\nA generic \"meaning theorem\" in the library then turns the certificate into the claim.\n\nYour job is to check two things.\n\n- **(a) Encoding.** Is each `Expr` term the spec's formula, and nothing else? Check every formula: the discrete\n  Lagrangian `L_d`, each claimed update equation (lhs and rhs), the conserved quantity `J`, the update map `Phi` or\n  the kernel program `P` (target index and right-hand side of every assignment, in order), and the domain `D` (every\n  atom, nothing missing and nothing extra). Check the variables: which index stands for which spec symbol and time\n  level, and whether that agrees with the layout the Lean definitions actually use (`stepEnv` and `shift` in\n  `Discrete.lean`, `updateStep` in `Update.lean`, `exec` in `Kernel.lean`). Check the parameters, the index `hi`\n  that plays the role of the step `h`, and the order `p`. The dimension list `ctx` is secondary: say if it disagrees\n  with the spec's `symbols`. `R` (order claims only) is not a spec formula: the checker computed it, and the\n  statement asserts the identity `drift = h^(p+1) \u00b7 R` on `D`. Check only that it is a polynomial in the right\n  variables; you need not derive it.\n- **(b) Meaning.** Does the conclusion in part 3 follow from part 1 by the named meaning theorem? Check it against the\n  theorem's own statement in `lib/`. Does that conclusion say what the claim kind means for this spec\n  (`claimkinds-excerpt.md`: the gloss and the quantifier)? Look for gaps: quantifier scope, extra or missing\n  hypotheses, side conditions such as \"no junk values\", what counts as a trajectory or an orbit, and whether the\n  theorem says less or more than the kind.\n\n## What to trust and what not to\n\n- Trust the Lean definitions (the code in `common/lib/`) and the statement text in part 1 of each file.\n- Do not trust the variable-layout table at the top of each statement file, or part 4 (\"Decoded\"), which a script\n  printed. Check each of them against the code.\n- Each spec may make several claims; judge only the one named by the unit (`claims[i]`, counted from 0).\n- `spec-format-excerpt.md` defines how a spec file is read: time levels `x_0, x_1, x_2`, `h > 0` added to every\n  domain, update-map steps and kernel assignments run in order, and the expression grammar. Use it to read the specs.\n  Where it describes the Lean side, treat that as a claim to check.\n\n## Files\n\n- `bundles/<id>/statements/<tag>.lean`: one per unit. A header (spec, claim index, kind, Lean module), then four\n  parts:\n  1. the certificate statement;\n  2. its pieces as named definitions (`Ld`, `D`, `J`, `cs`, `Phi`, `P`, `R`, `n`, `hi`, `p`, `ctx`; each one occurs\n     verbatim in part 1);\n  3. the claim as the meaning theorem states it, written with those names;\n  4. an infix decoding of the `Expr` terms with the spec's names (an aid only).\n  The files are not meant to compile as they stand.\n- `common/specs/variational/*.json`, `common/specs/kernels/*.json`: the spec files.\n- `common/lib/PhysVerify/*.lean`: the Lean library, with every proof replaced by `sorry` and every comment removed.\n  `Expr.lean`, `Discrete.lean`, `Update.lean`, `Kernel.lean` and `UpdateOrder.lean` are otherwise complete.\n  `Deriv.excerpt.lean` and `EulerLagrange.excerpt.lean` hold only the definitions these statements use\n  (`Expr.vars`, `Expr.dir`, `Expr.deriv`, `Expr.diffOK`, `Expr.physOK`, `NoAccel`, `Claims`, `PhysOK`), cut from\n  the line ranges named in their headers.\n- `common/claimkinds-excerpt.md`, `common/spec-format-excerpt.md`: quoted from the checker's source, with file:line.\n\n## The 24 units\n\n| tag | spec | claim |\n|---|---|---|\n| ker-central-quartic-adjoint-symplectic-euler-c0-upd | specs/kernels/central-quartic-adjoint-symplectic-euler.json | claims[0] update_conserves |\n| ker-central-quartic-adjoint-symplectic-euler-c2-ord | specs/kernels/central-quartic-adjoint-symplectic-euler.json | claims[2] update_conserves_order_p |\n| ker-central-quartic-explicit-euler-c1-ord | specs/kernels/central-quartic-explicit-euler.json | claims[1] update_conserves_order_p |\n| ker-central-quartic-symplectic-euler-c0-upd | specs/kernels/central-quartic-symplectic-euler.json | claims[0] update_conserves |\n| ker-central-quartic-verlet-c0-upd | specs/kernels/central-quartic-verlet.json | claims[0] update_conserves |\n| ker-central-quartic-verlet-c1-ord | specs/kernels/central-quartic-verlet.json | claims[1] update_conserves_order_p |\n| ker-oscillator-adjoint-symplectic-euler-c1-upd | specs/kernels/oscillator-adjoint-symplectic-euler.json | claims[1] update_conserves |\n| ker-oscillator-implicit-midpoint-c0-upd | specs/kernels/oscillator-implicit-midpoint.json | claims[0] update_conserves |\n| ker-oscillator-symplectic-euler-c1-upd | specs/kernels/oscillator-symplectic-euler.json | claims[1] update_conserves |\n| ker-oscillator-symplectic-euler-c2-ord | specs/kernels/oscillator-symplectic-euler.json | claims[2] update_conserves_order_p |\n| var-central-quartic-explicit-euler-c1-ord | specs/variational/central-quartic-explicit-euler.json | claims[1] update_conserves_order_p |\n| var-central-quartic-symplectic-euler-c0-upd | specs/variational/central-quartic-symplectic-euler.json | claims[0] update_conserves |\n| var-central-quartic-trapezoid-c0-dmom | specs/variational/central-quartic-trapezoid.json | claims[0] discrete_momentum_conserved |\n| var-central-quartic-verlet-c0-upd | specs/variational/central-quartic-verlet.json | claims[0] update_conserves |\n| var-central-quartic-verlet-c1-ord | specs/variational/central-quartic-verlet.json | claims[1] update_conserves_order_p |\n| var-free-particle-2d-c0-dmom | specs/variational/free-particle-2d.json | claims[0] discrete_momentum_conserved |\n| var-free-particle-2d-c1-dmom | specs/variational/free-particle-2d.json | claims[1] discrete_momentum_conserved |\n| var-kepler-trapezoid-c0-dmom | specs/variational/kepler-trapezoid.json | claims[0] discrete_momentum_conserved |\n| var-oscillator-implicit-midpoint-map-c0-upd | specs/variational/oscillator-implicit-midpoint-map.json | claims[0] update_conserves |\n| var-oscillator-midpoint-c0-del | specs/variational/oscillator-midpoint.json | claims[0] del_equations |\n| var-oscillator-midpoint-c2-dmom | specs/variational/oscillator-midpoint.json | claims[2] discrete_momentum_conserved |\n| var-oscillator-rectangle-rule-c0-del | specs/variational/oscillator-rectangle-rule.json | claims[0] del_equations |\n| var-oscillator-symplectic-euler-map-c1-upd | specs/variational/oscillator-symplectic-euler-map.json | claims[1] update_conserves |\n| var-oscillator-symplectic-euler-map-c2-ord | specs/variational/oscillator-symplectic-euler-map.json | claims[2] update_conserves_order_p |\n\n## How to work\n\n1. Read `lib/` first: `Expr` and `Expr.eval`, then each certificate predicate and each meaning theorem used above.\n   Work out the variable layout from the definitions themselves.\n2. For each unit, read the spec and part 1 of its statement file. Map every `.var i` to a spec symbol and level.\n   Compare each formula with the spec string node by node, using the grammar in `spec-format-excerpt.md`. For update\n   maps written as several steps, compose the steps yourself. For kernels, check every assignment's target and\n   its position in the program. Check every atom of `D` against the spec's `domain` (plus `h > 0`).\n3. Check part 3 against the meaning theorem's statement and against the claim kind.\n4. The same issue may recur across units (a library-level point, say). Report it once in `overall_notes` and\n   refer to it from each unit it affects.\n\nDo not soften findings, and do not invent them. If you cannot decide, say `unclear` and say what would settle it.\n\n## Output\n\nWrite exactly one file, `/work/review.json`, and nothing else. It must be valid JSON of this form:\n\n```json\n{\n  \"units\": [\n    {\n      \"tag\": \"var-oscillator-midpoint-c0-del\",\n      \"spec\": \"specs/variational/oscillator-midpoint.json\",\n      \"claim_index\": 0,\n      \"kind\": \"del_equations\",\n      \"encoding\": \"match | mismatch | unclear\",\n      \"meaning\": \"match | mismatch | unclear\",\n      \"verdict\": \"match | mismatch | unclear\",\n      \"issues\": [\n        {\n          \"part\": \"encoding | meaning\",\n          \"severity\": \"wrong claim | weaker than claimed | stronger than claimed | cosmetic\",\n          \"what\": \"one or two sentences\",\n          \"spec_quote\": \"the spec text, with file and key\",\n          \"lean_quote\": \"the Lean text, with file:line\"\n        }\n      ],\n      \"notes\": \"anything else, briefly\"\n    }\n  ],\n  \"overall_notes\": [\n    {\"what\": \"...\", \"units\": [\"tag\", \"...\"], \"quotes\": [\"file:line ...\", \"...\"]}\n  ]\n}\n```\n\n`verdict` is `mismatch` if either part is a mismatch, otherwise `unclear` if either part is unclear, otherwise\n`match`. A unit may have `match` with an empty `issues` list. Give all 24 units, in the order of the table above.\n\n\n## Output\nWrite your result to /work/review.json. That file is the only thing that is kept and read afterwards. If you can't\nfinish, still write it, saying what you did and what is missing.\n\nWhen you're done, reply with two or three sentences on what you produced.\n",
+  "ended": "2026-12-14T11:46:24Z",
+  "session_ok": true,
+  "tool_calls": 36,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "/home/quetictech/dev/office/logs/sessions/w1390.jsonl",
+  "output_sha256": "02d6cd0319cff9b2002cfdba7ea5341d3ec6fa67e176ed172c61ab4d87f611be"
+}

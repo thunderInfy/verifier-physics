@@ -1,0 +1,55 @@
+{
+  "kind": "kernel",
+  "name": "harmonic oscillator, symplectic Euler kernel",
+  "state": [
+    "q",
+    "p"
+  ],
+  "symbols": {
+    "q": {
+      "dim": "L"
+    },
+    "p": {
+      "dim": "L T^-1"
+    },
+    "h": {
+      "dim": "T"
+    },
+    "w": {
+      "dim": "T^-1"
+    }
+  },
+  "program": [
+    {
+      "set": "p",
+      "to": "p - h*w^2*q"
+    },
+    {
+      "set": "q",
+      "to": "q + h*p"
+    }
+  ],
+  "domain": [
+    "w > 0"
+  ],
+  "claims": [
+    {
+      "claim": "update_conserves",
+      "quantity": "(p^2 + w^2*q^2)/2"
+    },
+    {
+      "claim": "update_conserves",
+      "quantity": "(p^2 + w^2*q^2 - h*w^2*p*q)/2"
+    },
+    {
+      "claim": "update_conserves_order_p",
+      "quantity": "(p^2 + w^2*q^2)/2",
+      "p": 1
+    },
+    {
+      "claim": "update_conserves_order_p",
+      "quantity": "(p^2 + w^2*q^2)/2",
+      "p": 2
+    }
+  ]
+}

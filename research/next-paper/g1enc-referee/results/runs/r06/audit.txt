@@ -1,0 +1,39 @@
+Clean-room audit for w1387: 35 tool calls; 0 touch a path outside /work, 0 use the network, 21 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1387.jsonl
+
+   1. Bash: cd /work; wc -l common/*.md common/lib/PhysVerify/* bundles/x/statements/* common/specs/*/*.json; cat common/*.md
+   2. Bash: cd /work/common/lib/PhysVerify; cat -n Expr.lean Discrete.lean
+   3. Bash: cd /work/common/lib/PhysVerify; cat -n Update.lean Kernel.lean UpdateOrder.lean Deriv.excerpt.lean EulerLagrange.excerpt.lean
+   4. Bash: cd /work/bundles/x/statements; cat -n var-oscillator-midpoint-c0-del.lean; cat -n /work/common/specs/variational/oscillator-midpoint.json
+   5. Bash: cd /work/bundles/x/statements; for f in ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean var-oscillator-symplectic-euler-map-c1-upd.lean var-kepler-trapezoid-c0-dmom.lean; do cat -n $f; done
+   6. Bash: cd /work/bundles/x/statements; cat -n ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean var-oscillator-symplectic-euler-map-c1-upd.lean var-kepler-trapezoid-c0-dmom.lean
+   7. Bash: cd /work/common/specs; for f in */*.json; do echo "=== $f"; python3 -I -c " ⏎ import json,sys ⏎ d=json.load(open(sys.argv[1])) ⏎ for k,v in d.items(): ⏎     if k=='symbols': print(k, {a:b.get('dim') for a,b in v.items()}, [b for b in v.values() if set(b)-{'dim'}]) ⏎     elif k=='claims': ⏎         f
+   8. Bash: mkdir -p /tmp/rv && cat > /tmp/rv/show.py <<'EOF' ⏎ import json,sys,glob ⏎ for f in sorted(glob.glob('/work/common/specs/*/*.json')): ⏎     print("===", f[len('/work/common/'):]) ⏎     d=json.load(open(f)) ⏎     for k,v in d.items(): ⏎         if k=='symbols': print(k, {a:b.get('dim') for a,b in v.i   <-- tmp: /tmp/rv, /tmp/rv/show.py
+   9. Write: /tmp/rv/show.py   <-- tmp: /tmp/rv/show.py
+  10. Bash: python3 -I /tmp/rv/show.py   <-- tmp: /tmp/rv/show.py
+  11. Bash: python3 -I -c "import sympy; print(sympy.__version__)"; cd /work/bundles/x/statements; grep -c "" *.lean | head -0; grep -l "rpow\|\.app\|\.pi\b" *.lean; grep -ho "theorem it states it: [a-z_]*\|meaning theorem states it: [^(]*" *.lean | sort | uniq -c
+  12. Write: /tmp/rv/tool.py   <-- tmp: /tmp/rv/tool.py
+  13. Write: /tmp/rv/run.py   <-- tmp: /tmp/rv/run.py
+  14. Bash: cd /tmp/rv && python3 -I run.py 2>&1 | head -400   <-- tmp: /tmp/rv
+  15. Bash: python3 -I /tmp/rv/run.py > /tmp/rv/out.txt 2>&1; wc -l /tmp/rv/out.txt   <-- tmp: /tmp/rv/out.txt, /tmp/rv/run.py
+  16. Bash: python3 -I /tmp/rv/run.py   <-- tmp: /tmp/rv/run.py
+  17. Bash: grep -o "lit ([^)]*)" /work/bundles/x/statements/*.lean | sed 's/.*lit/lit/' | sort | uniq -c
+  18. Bash: grep -o "lit ((.\{0,20\}" /work/bundles/x/statements/*.lean | sort | uniq -c
+  19. Bash: cd /tmp/rv && python3 - <<'EOF' ⏎ s=open('tool.py').read() ⏎ s=s.replace(r'''LTOK = re.compile(r"\s*(Expr\.eval|\.[a-z]+|-?\d+/\d+|-?\d+|[()\[\],:⟨⟩<∧≠≤]|ℚ|env|[A-Za-z_]+)")''', ⏎  r'''LTOK = re.compile(r"\s*(Expr\.eval|\.[a-z]+|-?\d+/\d+|-?\d+|[()\[\],:⟨⟩<∧≠≤/]|ℚ|env|[A-Za-z_]+)")''') ⏎ s=s.replace   <-- tmp: /tmp/rv
+  20. Edit: /tmp/rv/tool.py   <-- tmp: /tmp/rv/tool.py
+  21. Edit: /tmp/rv/tool.py   <-- tmp: /tmp/rv/tool.py
+  22. Bash: python3 -I /tmp/rv/run.py ker-oscillator-symplectic-euler-c2-ord var-central-quartic-explicit-euler-c1-ord var-central-quartic-symplectic-euler-c0-upd var-central-quartic-trapezoid-c0-dmom var-central-quartic-verlet-c0-upd var-central-quartic-verlet-c1-ord var-free-particle-2d-c0-dmom   <-- tmp: /tmp/rv/run.py
+  23. Bash: python3 -I /tmp/rv/run.py var-free-particle-2d-c1-dmom var-kepler-trapezoid-c0-dmom var-oscillator-implicit-midpoint-map-c0-upd var-oscillator-midpoint-c0-del var-oscillator-midpoint-c2-dmom var-oscillator-rectangle-rule-c0-del var-oscillator-symplectic-euler-map-c1-upd var-oscillator-symplectic-eul   <-- tmp: /tmp/rv/run.py
+  24. Write: /tmp/rv/p3.py   <-- tmp: /tmp/rv/p3.py
+  25. Bash: python3 -I /tmp/rv/p3.py   <-- tmp: /tmp/rv/p3.py
+  26. Write: /tmp/rv/rcheck.py   <-- tmp: /tmp/rv/rcheck.py
+  27. Bash: python3 -I /tmp/rv/rcheck.py   <-- tmp: /tmp/rv/rcheck.py
+  28. Write: /tmp/rv/p4.py   <-- tmp: /tmp/rv/p4.py
+  29. Bash: python3 -I /tmp/rv/p4.py   <-- tmp: /tmp/rv/p4.py
+  30. Bash: cd /work/bundles/x/statements; grep -n "^def P \|^def Phi\|^def hi\|^def p :\|_claim : Prop" ker-central-quartic-explicit-euler-c1-ord.lean ker-oscillator-implicit-midpoint-c0-upd.lean var-central-quartic-verlet-c0-upd.lean | head; sed -n '/^P =/,/^R/p;/^Phi =/,/^-/p' ker-central-quartic-explicit-eu
+  31. Grep: /work/bundles/x/statements
+  32. Write: /tmp/rv/gen.py   <-- tmp: /tmp/rv/gen.py
+  33. Grep: /work/common/lib/PhysVerify
+  34. Bash: python3 -I - <<'EOF' ⏎ p='/tmp/rv/gen.py' ⏎ s=open(p).read() ⏎ for a,b in [('Kernel.lean:45-47','Kernel.lean:44-46'),('UpdateOrder.lean:96-99','UpdateOrder.lean:89-92'), ⏎             ('UpdateOrder.lean:50-52','UpdateOrder.lean:43-45'),('UpdateOrder.lean:82-85','UpdateOrder.lean:75-78'), ⏎             <-- tmp: /tmp/rv/gen.py
+  35. Bash: python3 -I -c " ⏎ import json; d=json.load(open('/work/review.json')) ⏎ print([ (u['tag'],u['claim_index'],u['verdict']) for u in d['units']][:3], len(d['units']), len(d['overall_notes'])) ⏎ print(d['units'][2]['notes'])"

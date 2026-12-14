@@ -1,0 +1,46 @@
+{
+  "kind": "variational",
+  "name": "harmonic oscillator, midpoint rule",
+  "coordinates": [
+    "x"
+  ],
+  "symbols": {
+    "x": {
+      "dim": "L"
+    },
+    "h": {
+      "dim": "T"
+    },
+    "m": {
+      "dim": "M"
+    },
+    "k": {
+      "dim": "M T^-2"
+    }
+  },
+  "discrete_lagrangian": "h*(m/2*((x_1 - x_0)/h)^2 - k/2*((x_0 + x_1)/2)^2)",
+  "lagrangian": "m/2*x_dot^2 - k/2*x^2",
+  "domain": [
+    "m > 0",
+    "k > 0"
+  ],
+  "claims": [
+    {
+      "claim": "del_equations",
+      "update": [
+        {
+          "lhs": "(4*m + h^2*k)*x_2",
+          "rhs": "4*m*(2*x_1 - x_0) - h^2*k*(x_0 + 2*x_1)"
+        }
+      ]
+    },
+    {
+      "claim": "consistent_order_p",
+      "p": 2
+    },
+    {
+      "claim": "discrete_momentum_conserved",
+      "quantity": "m/2*((x_1 - x_0)/h)^2 + k/2*((x_0 + x_1)/2)^2"
+    }
+  ]
+}

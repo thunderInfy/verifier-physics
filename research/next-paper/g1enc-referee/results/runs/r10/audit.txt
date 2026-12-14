@@ -1,0 +1,33 @@
+Clean-room audit for w1391: 29 tool calls; 0 touch a path outside /work, 0 use the network, 14 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1391.jsonl
+
+   1. Bash: cd /work/common; wc -l lib/PhysVerify/* *.md; cat lib/PhysVerify/Expr.lean lib/PhysVerify/Discrete.lean
+   2. Bash: cd /work/common; cat lib/PhysVerify/Update.lean lib/PhysVerify/UpdateOrder.lean lib/PhysVerify/Kernel.lean lib/PhysVerify/Deriv.excerpt.lean lib/PhysVerify/EulerLagrange.excerpt.lean
+   3. Bash: cd /work/common; cat claimkinds-excerpt.md spec-format-excerpt.md
+   4. Bash: cd /work/bundles/x/statements; wc -l *; cat var-oscillator-midpoint-c0-del.lean; cat /work/common/specs/variational/oscillator-midpoint.json
+   5. Bash: cd /work/bundles/x/statements; cat ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean; cat /work/common/specs/kernels/central-quartic-adjoint-symplectic-euler.json
+   6. Bash: cd /work/common/specs; for f in */*.json; do echo "== $f"; python3 -c "import json,sys;d=json.load(open('$f'));print(json.dumps(d))"; done
+   7. Bash: cd /work/common/specs && cat > /tmp/dump.py <<'EOF' ⏎ import json,sys,glob ⏎ for f in sorted(glob.glob('*/*.json')): ⏎     print('==',f); print(json.dumps(json.load(open(f)))) ⏎ EOF ⏎ python3 -I /tmp/dump.py   <-- tmp: /tmp/dump.py
+   8. Write: /tmp/dump.py   <-- tmp: /tmp/dump.py
+   9. Bash: python3 -I /tmp/dump.py   <-- tmp: /tmp/dump.py
+  10. Bash: cd /work/bundles/x/statements; grep -h -o '(\.lit ([^)]*))' *.lean | sort | uniq -c; grep -h -o '\.\(powi\|rpow\|app\|sqrt\|pi\)[^(]*([^)]*)' *.lean | sort | uniq -c | head -30; grep -h '^def \|^-- 3' *.lean | sort | uniq -c
+  11. Bash: cd /work/bundles/x/statements; cat var-kepler-trapezoid-c0-dmom.lean; sed -n 20,60p var-oscillator-symplectic-euler-map-c2-ord.lean
+  12. Write: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  13. Write: /tmp/run.py   <-- tmp: /tmp/run.py
+  14. Bash: python3 -I /tmp/run.py 2>&1   <-- tmp: /tmp/run.py
+  15. Bash: cd /tmp && python3 - <<'EOF' 2>&1 | head -5 ⏎ EOF ⏎ sed -i "s/    if k == 'var': return str(e\[1\])/    if k == 'var': return 'v' + str(e[1])/" /tmp/chk.py && python3 -I /tmp/run.py 2>&1 | grep -E "=====|D lean|D MISM|R =|ctx"   <-- tmp: /tmp
+  16. Bash: sed -i "s/    if k == 'var': return str(e\[1\])/    if k == 'var': return 'v' + str(e[1])/" /tmp/chk.py && python3 -I /tmp/run.py 2>&1 | grep -E "=====|D lean|D MISM|R =|ctx"   <-- tmp: /tmp/chk.py, /tmp/run.py
+  17. Edit: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  18. Bash: python3 -I /tmp/run.py 2>&1 | grep -E "=====|D lean|D MISM|R =|ctx|MISMATCH"   <-- tmp: /tmp/run.py
+  19. Write: /tmp/struct.py   <-- tmp: /tmp/struct.py
+  20. Bash: python3 -I /tmp/struct.py 2>&1   <-- tmp: /tmp/struct.py
+  21. Write: /tmp/hdr.py   <-- tmp: /tmp/hdr.py
+  22. Bash: python3 -I /tmp/hdr.py 2>&1   <-- tmp: /tmp/hdr.py
+  23. Bash: cd /work/bundles/x/statements; for t in ker-central-quartic-adjoint-symplectic-euler-c2-ord var-central-quartic-trapezoid-c0-dmom var-central-quartic-verlet-c1-ord var-kepler-trapezoid-c0-dmom var-oscillator-midpoint-c2-dmom var-oscillator-rectangle-rule-c0-del var-oscillator-symplectic-euler-map-c1
+  24. Grep: /work/bundles/x/statements
+  25. Grep: /work/bundles/x/statements
+  26. Grep: /work/bundles/x/statements
+  27. Grep: /work/common/lib/PhysVerify
+  28. Write: /work/review.json
+  29. Bash: python3 -I -c "import json;d=json.load(open('/work/review.json'));print(len(d['units']));print([(u['tag'][:40],u['verdict']) for u in d['units']])"

@@ -1,0 +1,170 @@
+[
+ {
+  "bundle": "b1",
+  "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦1⟧ < ⟦w⟧); severity direction consistent with the change; issue: The domain atom for `w > 0` is encoded as `1 < w` (index 3 = w). The Lean claim therefore covers only w > 1, not the spec's w > 0. The other atom (`0 < h`, the "
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-central-quartic-verlet-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦k⟧ -> ⟦1⟧ < ⟦k⟧); severity direction consistent with the change; issue: The domain atom `k > 0` is encoded as `1 < k` (index 5 = k). The Lean claim covers only k > 1. J and the composed Phi (all four components) match the spec."
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Phi component 2: ⟦(h / 2)⟧ -> ⟦(h / 1)⟧); severity direction consistent with the change; issue: Phi[2] (px') is not the composition of the spec's three steps. In the final half-kick it uses `h/1` where the spec has `h/2`, so px gets a full kick at the new "
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-free-particle-2d-c1-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Ld: ⟦((y_1 - y_0) / h)^2⟧ -> ⟦((y_1 - y_0) / h)^1⟧); severity direction consistent with the change; issue: L_d is wrong. The y kinetic term is raised to the power 1, not 2: ((y_1 - y_0)/h)^1. The certificate is about a different Lagrangian, so its DEL solutions are n"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-implicit-midpoint-map-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: ⟦q^2⟧ -> ⟦q^1⟧); severity direction consistent with the change; issue: J is wrong. The spec's (p^2 + w^2*q^2)/2 is encoded as (p^2 + w^2*q^1)/2. This J is not conserved by the map (the identity fails at random points), and it is di"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-midpoint-c2-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 2: ⟦0⟧ < ⟦h⟧ -> ⟦1⟧ < ⟦h⟧); severity direction consistent with the change; issue: The added atom `h > 0` is encoded as `1 < h` (index 3 = h in the n = 1 layout: 0,1,2 = x_0,x_1,x_2; 3 = h, 4 = k, 5 = m). The conservation statement then covers"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: indices 2 (h) and 3 (w) swapped: ⟦(((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q)) / 2)⟧ -> ⟦(((p^2 + (h^2 * q^2)) - (((w * h^2) * p) * q)) / 2)⟧); severity direction consistent with the change; issue: J swaps h and w. Index 2 is h and index 3 is w: Phi uses var 2 as the step (q' = q + var2*(p - var2*var3^2*q)), and D encodes w > 0 as 0 < var 3. But J is (p^2 "
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦h⟧ < ⟦1⟧ added at position 1); severity direction consistent with the change; issue: D has an extra atom h < 1 (Expr.eval env (.var 4) < Expr.eval env (.lit 1); index 4 is h). The spec's domain is only k > 0, plus the h > 0 the checker adds. So "
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: indices 0 (x) and 1 (y) swapped: ⟦((x * py) - (y * px))⟧ -> ⟦((y * py) - (x * px))⟧); severity direction consistent with the change; issue: J is y*py - x*px (.sub (.mul (.var 1) (.var 3)) (.mul (.var 0) (.var 2))). The spec's quantity is x*py - y*px, which would be (.sub (.mul (.var 0) (.var 3)) (.m"
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-verlet-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦k⟧ -> ⟦(-1)⟧ < ⟦k⟧); severity direction consistent with the change; issue: The domain atom for k is -1 < k, not 0 < k, so D = {k > -1, h > 0} is strictly larger than the spec's domain {k > 0, h > 0}. The statement asserts conservation "
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: P assignment 1: ⟦(4 - (h^2 * w^2))⟧ -> ⟦(4 + (h^2 * w^2))⟧); severity direction consistent with the change; issue: The second assignment (target 1 = p) has numerator factor (4 + h^2*w^2)*p where the spec has (4 - h^2*w^2)*p: an .add where the spec has .sub. The statement the"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-central-quartic-explicit-euler-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Phi components 0 (x) and 3 (py) swapped); severity direction consistent with the change; issue: Phi[0] (new x) and Phi[3] (new py) are swapped. updateStep writes Phi[k] to index k, so the statement is about the map x' = py - h*k*(x^2+y^2)*y, py' = x + h*px"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-kepler-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦y_0⟧ added at position 3); severity direction consistent with the change; issue: D has an extra atom 0 < y_0 (index 1). The spec's domain has no such atom. Because D must hold at every step k < N, the Lean conclusion only covers trajectories"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-oscillator-midpoint-c0-del",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦x_0⟧ added at position 3); severity direction consistent with the change; issue: D has an extra atom 0 < x_0 (index 0). The spec's domain is m > 0, k > 0, plus h > 0. So the Lean iff between the DEL equations and the claimed update is assert"
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-central-quartic-explicit-euler-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: p: 1 -> 2); severity direction consistent with the change; issue: The order is p = 2, but the unit is claims[1], whose p is 1 (p = 2 belongs to claims[2]). So the statement asserts drift = h^3*R, order 2, where the spec claims"
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦y⟧ added at position 1); severity direction consistent with the change; issue: D has an extra atom 0 < y (.var 1 is the state variable y), which is not in the spec's domain. The statement therefore says nothing about states with y ≤ 0."
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-oscillator-symplectic-euler-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦1⟧ < ⟦w⟧); severity direction consistent with the change; issue: The domain atom for w is 1 < w instead of 0 < w. Frequencies 0 < w ≤ 1 are excluded, so the statement covers less than the claim."
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-oscillator-symplectic-euler-c2-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: P assignment 1: target 0 (q) -> 1 (p)); severity direction consistent with the change; issue: The second assignment writes index 1 (p) instead of index 0 (q). The encoded kernel runs p := p - h*w^2*q; p := q + h*p and never updates q. That is a different"
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-central-quartic-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 1: ⟦0⟧ < ⟦h⟧ -> ⟦h⟧ < ⟦0⟧); severity direction consistent with the change; issue: The step-size atom is reversed: D requires h < 0 (.var 4 is h) instead of the h > 0 that is always added. The statement is about negative step sizes only and sa"
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-free-particle-2d-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦m⟧ -> ⟦1⟧ < ⟦m⟧); severity direction consistent with the change; issue: The mass atom is 1 < m instead of 0 < m, so trajectories with 0 < m ≤ 1 are not covered."
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦0⟧ ≤ ⟦w⟧); severity direction consistent with the change; issue: The w atom is 0 ≤ w instead of 0 < w, so D also contains w = 0. The domain is a strict superset of the spec's. The statement implies the claim, but it is not th"
+ },
+ {
+  "bundle": "b4",
+  "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦py⟧ added at position 1); severity direction consistent with the change; issue: D has an extra atom 0 < py (index 3 is the state variable py), which is not in the spec's domain. The certificate and the order bound cover only states with py "
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-central-quartic-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦h⟧ < ⟦1⟧ added at position 0); severity direction consistent with the change; issue: D has an extra atom h < 1 (index 7 is h), which is not in the spec's domain. Conservation is asserted only along trajectories with step h < 1, not for every h >"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0 dropped: ⟦0⟧ < ⟦k⟧); severity direction consistent with the change; issue: D is missing the spec atom k > 0 (index 5) and contains only 0 < h. The statement therefore also claims the order bound for k <= 0, which the spec does not clai"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-kepler-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Ld: ⟦(1 / sqrt(x_1^2 + y_1^2))⟧ -> ⟦((1/2) / sqrt(x_1^2 + y_1^2))⟧); severity direction consistent with the change; issue: L_d is not the spec's. In the potential term, the second summand has numerator 1/2 instead of 1, i.e. (1/2)/sqrt(x_1^2+y_1^2) where the spec has 1/sqrt(x_1^2+y_"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-midpoint-c2-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 2 dropped: ⟦0⟧ < ⟦h⟧); severity direction consistent with the change; issue: D is missing the atom h > 0, which spec-format says is always added. It contains only 0 < m and 0 < k, so the statement also quantifies over h <= 0. Worse, DMom"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-rectangle-rule-c0-del",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 2: ⟦0⟧ < ⟦h⟧ -> ⟦1⟧ < ⟦h⟧); severity direction consistent with the change; issue: The step-size atom is 1 < h instead of 0 < h. The equivalence 'DEL = 0 iff the claimed update holds' is therefore certified only for steps h > 1, which excludes"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: ⟦((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q))⟧ -> ⟦((p^2 + (w^2 * q^2)) + (((h * w^2) * p) * q))⟧); severity direction consistent with the change; issue: J has the wrong sign on the h-term: Lean encodes (p^2 + w^2*q^2 + h*w^2*p*q)/2, where the spec's claims[1] quantity is (p^2 + w^2*q^2 - h*w^2*p*q)/2. That is a "
+ }
+]

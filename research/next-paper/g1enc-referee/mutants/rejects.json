@@ -1,0 +1,172 @@
+[
+ {
+  "id": "ker-central-quartic-adjoint-symplectic-euler-c2-ord#d006",
+  "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+  "operator": "d",
+  "variant": "swap",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "composed maps agree (sympy)",
+  "diff": "P assignment 1: indices 3 (py) and 4 (h) swapped: ⟦(y + (h * py))⟧ -> ⟦(y + (py * h))⟧"
+ },
+ {
+  "id": "ker-central-quartic-verlet-c0-upd#d008",
+  "tag": "ker-central-quartic-verlet-c0-upd",
+  "operator": "d",
+  "variant": "swap",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "composed maps agree (sympy)",
+  "diff": "P assignment 5: indices 4 (h) and 5 (k) swapped: ⟦(py - ((((h / 2) * k) * (x^2 + y^2)) * y))⟧ -> ⟦(py - ((((k / 2) * h) * (x^2 + y^2)) * y))⟧"
+ },
+ {
+  "id": "ker-oscillator-adjoint-symplectic-euler-c1-upd#c006",
+  "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 2*J + 0",
+  "diff": "J: ⟦(((p^2 + (w^2 * q^2)) + (((h * w^2) * p) * q)) / 2)⟧ -> ⟦(((p^2 + (w^2 * q^2)) + (((h * w^2) * p) * q)) / 1)⟧"
+ },
+ {
+  "id": "ker-oscillator-implicit-midpoint-c0-upd#c007",
+  "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 2/3*J + 0",
+  "diff": "J: ⟦((p^2 + (w^2 * q^2)) / 2)⟧ -> ⟦((p^2 + (w^2 * q^2)) / 3)⟧"
+ },
+ {
+  "id": "ker-oscillator-implicit-midpoint-c0-upd#d008",
+  "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+  "operator": "d",
+  "variant": "swap",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 1*J + 0",
+  "diff": "J: indices 0 (q) and 3 (w) swapped: ⟦((p^2 + (w^2 * q^2)) / 2)⟧ -> ⟦((p^2 + (q^2 * w^2)) / 2)⟧"
+ },
+ {
+  "id": "ker-oscillator-symplectic-euler-c1-upd#c006",
+  "tag": "ker-oscillator-symplectic-euler-c1-upd",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 2/3*J + 0",
+  "diff": "J: ⟦(((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q)) / 2)⟧ -> ⟦(((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q)) / 3)⟧"
+ },
+ {
+  "id": "ker-oscillator-symplectic-euler-c2-ord#c006",
+  "tag": "ker-oscillator-symplectic-euler-c2-ord",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 2*J + 0",
+  "diff": "J: ⟦((p^2 + (w^2 * q^2)) / 2)⟧ -> ⟦((p^2 + (w^2 * q^2)) / 1)⟧"
+ },
+ {
+  "id": "var-central-quartic-explicit-euler-c1-ord#d006",
+  "tag": "var-central-quartic-explicit-euler-c1-ord",
+  "operator": "d",
+  "variant": "swap",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 1*J + 0",
+  "diff": "J: indices 0 (x) and 3 (py) swapped: ⟦((x * py) - (y * px))⟧ -> ⟦((py * x) - (y * px))⟧"
+ },
+ {
+  "id": "var-free-particle-2d-c0-dmom#c006",
+  "tag": "var-free-particle-2d-c0-dmom",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "DEL(Ld): equations proportional ([2/3, 2/3])",
+  "diff": "Ld: ⟦((h * m) / 2)⟧ -> ⟦((h * m) / 3)⟧"
+ },
+ {
+  "id": "var-free-particle-2d-c0-dmom#f011",
+  "tag": "var-free-particle-2d-c0-dmom",
+  "operator": "f",
+  "variant": "add->sub",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "DEL(Ld): equations proportional ([1, -1])",
+  "diff": "Ld: ⟦(((x_1 - x_0) / h)^2 + ((y_1 - y_0) / h)^2)⟧ -> ⟦(((x_1 - x_0) / h)^2 - ((y_1 - y_0) / h)^2)⟧"
+ },
+ {
+  "id": "var-free-particle-2d-c1-dmom#c006",
+  "tag": "var-free-particle-2d-c1-dmom",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "DEL(Ld): equations proportional ([1/2, 1/2])",
+  "diff": "Ld: ⟦((h * m) / 2)⟧ -> ⟦((h * m) / 4)⟧"
+ },
+ {
+  "id": "var-free-particle-2d-c1-dmom#d007",
+  "tag": "var-free-particle-2d-c1-dmom",
+  "operator": "d",
+  "variant": "swap",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = -1*J + 0",
+  "diff": "J: indices 0 (x_0) and 2 (x_1) swapped: ⟦((m * (x_1 - x_0)) / h)⟧ -> ⟦((m * (x_0 - x_1)) / h)⟧"
+ },
+ {
+  "id": "var-free-particle-2d-c1-dmom#f011",
+  "tag": "var-free-particle-2d-c1-dmom",
+  "operator": "f",
+  "variant": "add->sub",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "DEL(Ld): equations proportional ([1, -1])",
+  "diff": "Ld: ⟦(((x_1 - x_0) / h)^2 + ((y_1 - y_0) / h)^2)⟧ -> ⟦(((x_1 - x_0) / h)^2 - ((y_1 - y_0) / h)^2)⟧"
+ },
+ {
+  "id": "var-oscillator-midpoint-c0-del#d009",
+  "tag": "var-oscillator-midpoint-c0-del",
+  "operator": "d",
+  "variant": "swap",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "DEL(Ld): equations proportional ([1])",
+  "diff": "Ld: indices 0 (x_0) and 1 (x_1) swapped: ⟦(h * (((m / 2) * ((x_1 - x_0) / h)^2) - ((k / 2) * ((x_0 + x_1) / 2)^2)))⟧ -> ⟦(h * (((m / 2) * ((x_0 - x_1) / h)^2) - ((k / 2) * ((x_1 + x_0) / 2)^2)))⟧"
+ },
+ {
+  "id": "var-oscillator-rectangle-rule-c0-del#d009",
+  "tag": "var-oscillator-rectangle-rule-c0-del",
+  "operator": "d",
+  "variant": "swap",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "DEL(Ld): equations proportional ([1])",
+  "diff": "Ld: indices 0 (x_0) and 1 (x_1) swapped: ⟦(h * (((m / 2) * ((x_1 - x_0) / h)^2) - ((k / 2) * x_0^2)))⟧ -> ⟦(h * (((m / 2) * ((x_0 - x_1) / h)^2) - ((k / 2) * x_1^2)))⟧"
+ },
+ {
+  "id": "var-oscillator-symplectic-euler-map-c1-upd#c006",
+  "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 2*J + 0",
+  "diff": "J: ⟦(((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q)) / 2)⟧ -> ⟦(((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q)) / 1)⟧"
+ },
+ {
+  "id": "var-oscillator-symplectic-euler-map-c2-ord#c006",
+  "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+  "operator": "c",
+  "variant": "lit",
+  "class": "claim",
+  "reason": "equal",
+  "detail": "J' = 2*J + 0",
+  "diff": "J: ⟦((p^2 + (w^2 * q^2)) / 2)⟧ -> ⟦((p^2 + (w^2 * q^2)) / 1)⟧"
+ }
+]

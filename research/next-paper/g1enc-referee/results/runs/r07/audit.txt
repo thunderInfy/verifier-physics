@@ -1,0 +1,52 @@
+Clean-room audit for w1388: 48 tool calls; 0 touch a path outside /work, 0 use the network, 20 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1388.jsonl
+
+   1. Bash: wc -l common/*.md common/lib/PhysVerify/* && ls bundles/x/statements | wc -l
+   2. Read: /work/common/lib/PhysVerify/Expr.lean
+   3. Read: /work/common/lib/PhysVerify/Discrete.lean
+   4. Read: /work/common/lib/PhysVerify/Update.lean
+   5. Read: /work/common/lib/PhysVerify/Kernel.lean
+   6. Read: /work/common/lib/PhysVerify/UpdateOrder.lean
+   7. Read: /work/common/lib/PhysVerify/Deriv.excerpt.lean
+   8. Read: /work/common/lib/PhysVerify/EulerLagrange.excerpt.lean
+   9. Read: /work/common/spec-format-excerpt.md
+  10. Read: /work/common/claimkinds-excerpt.md
+  11. Bash: cd /work/bundles/x/statements && cat var-oscillator-midpoint-c0-del.lean; cat /work/common/specs/variational/oscillator-midpoint.json
+  12. Bash: cat ker-central-quartic-verlet-c1-ord.lean; cat /work/common/specs/kernels/central-quartic-verlet.json
+  13. Bash: for f in *.lean; do echo "=== $f"; sed -n '/^-- 3\./,/^\/-! 4/p' $f; sed -n '/^def n /,+1p;/^def hi/,+1p;/^def p /,+1p' $f; done
+  14. Bash: for f in *.lean; do echo "=== $f"; sed -n '/^-- 3\./,/^\/-! 4/p' "$f"; done
+  15. Write: /tmp/rv/show3.py   <-- tmp: /tmp/rv/show3.py
+  16. Bash: python3 -I /tmp/rv/show3.py   <-- tmp: /tmp/rv/show3.py
+  17. Bash: sed -n '1,/^-- 3\./p' var-free-particle-2d-c0-dmom.lean; cat /work/common/specs/variational/free-particle-2d.json
+  18. Read: /work/bundles/x/statements/var-free-particle-2d-c0-dmom.lean
+  19. Read: /work/common/specs/variational/free-particle-2d.json
+  20. Write: /tmp/rv/cmp.py   <-- tmp: /tmp/rv/cmp.py
+  21. Write: /tmp/rv/drive.py   <-- tmp: /tmp/rv/drive.py
+  22. Bash: cd /tmp/rv && python3 -I drive.py 2>&1 | head -400   <-- tmp: /tmp/rv
+  23. Bash: python3 -I /tmp/rv/drive.py > /tmp/rv/out.txt 2>&1; echo $?; wc -l /tmp/rv/out.txt   <-- tmp: /tmp/rv/drive.py, /tmp/rv/out.txt
+  24. Bash: python3 -I /tmp/rv/drive.py > /tmp/rv/out.txt 2>&1; wc -l /tmp/rv/out.txt   <-- tmp: /tmp/rv/drive.py, /tmp/rv/out.txt
+  25. Bash: python3 -I /tmp/rv/drive.py   <-- tmp: /tmp/rv/drive.py
+  26. Edit: /tmp/rv/cmp.py   <-- tmp: /tmp/rv/cmp.py
+  27. Edit: /tmp/rv/cmp.py   <-- tmp: /tmp/rv/cmp.py
+  28. Bash: python3 -I /tmp/rv/drive.py var   <-- tmp: /tmp/rv/drive.py
+  29. Bash: grep -n -A1 '^def Phi' /work/bundles/x/statements/var-central-quartic-explicit-euler-c1-ord.lean | cut -c1-200
+  30. Edit: /tmp/rv/cmp.py   <-- tmp: /tmp/rv/cmp.py
+  31. Bash: python3 -I /tmp/rv/drive.py   <-- tmp: /tmp/rv/drive.py
+  32. Bash: grep -n -A1 '^def R' /work/bundles/x/statements/ker-oscillator-symplectic-euler-c2-ord.lean
+  33. Edit: /tmp/rv/cmp.py   <-- tmp: /tmp/rv/cmp.py
+  34. Bash: python3 -I /tmp/rv/drive.py oscillator-symplectic-euler-c2; python3 -I /tmp/rv/drive.py var   <-- tmp: /tmp/rv/drive.py
+  35. Bash: grep -n '^spec:' *.lean
+  36. Bash: grep -n -o 'Expr.eval env (.lit (1 : ℚ)) < Expr.eval env (.var [0-9]*)' *.lean; grep -n -o '(.div (.var 4) (.lit (1 : ℚ)))' var-central-quartic-verlet-c1-ord.lean | head; grep -n -o '(.powi (.div (.sub (.var 3) (.var 1)) (.var 6)) (1))' var-free-particle-2d-c1-dmom.lean; grep -n -o '(.powi (.var 0) 
+  37. Bash: cd /work/common/specs && cat kernels/oscillator-adjoint-symplectic-euler.json variational/central-quartic-verlet.json variational/oscillator-implicit-midpoint-map.json variational/oscillator-symplectic-euler-map.json
+  38. Bash: cd /work/bundles/x/statements && grep -n -A1 -E '^def (J|Phi|D) ' var-oscillator-symplectic-euler-map-c1-upd.lean var-oscillator-implicit-midpoint-map-c0-upd.lean; grep -n ' ↦ ' var-oscillator-symplectic-euler-map-c1-upd.lean var-oscillator-implicit-midpoint-map-c0-upd.lean
+  39. Write: /tmp/rv/num.py   <-- tmp: /tmp/rv/num.py
+  40. Write: /tmp/rv/num.py   <-- tmp: /tmp/rv/num.py
+  41. Bash: python3 -I /tmp/rv/num.py   <-- tmp: /tmp/rv/num.py
+  42. Bash: cd /work && grep -n -A1 -E '^def (Ld|J|D) ' bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean; grep -E '"(discrete_lagrangian|quantity)"|"domain"' -A3 common/specs/variational/kepler-trapezoid.json common/specs/variational/central-
+  43. Bash: cd /work/common/specs/kernels && grep -A40 '"program"' oscillator-implicit-midpoint.json central-quartic-explicit-euler.json | grep -E '"(set|to|claim|quantity|p)"|domain' ; grep -n ' ↦ ' /work/bundles/x/statements/ker-oscillator-implicit-midpoint-c0-upd.lean /work/bundles/x/statements/ker-central-q
+  44. Bash: cd /work/bundles/x/statements && grep -n -E '⟦1⟧ <|h / 1|\^1\b' ker-oscillator-adjoint-symplectic-euler-c1-upd.lean var-central-quartic-verlet-c0-upd.lean var-oscillator-midpoint-c2-dmom.lean var-central-quartic-verlet-c1-ord.lean var-free-particle-2d-c1-dmom.lean var-oscillator-implicit-midpoint-ma
+  45. Bash: grep -n -E '_certificate : Prop|^def (D|J|Ld|Phi|P|cs|R) |_claim : Prop' *.lean | cut -c1-140
+  46. Bash: grep -A1 '^def ctx' ker-oscillator-implicit-midpoint-c0-upd.lean ker-central-quartic-explicit-euler-c1-ord.lean; grep -A1 -E '^def (Ld|cs|D) ' var-oscillator-rectangle-rule-c0-del.lean; grep -E '"(discrete_lagrangian|lhs|rhs)"|>' /work/common/specs/variational/oscillator-rectangle-rule.json
+  47. Write: /tmp/rv/write_review.py   <-- tmp: /tmp/rv/write_review.py
+  48. Bash: python3 -I /tmp/rv/write_review.py && python3 -I -c "import json;d=json.load(open('/work/review.json'));print(len(d['units']),[u['tag'] for u in d['units'] if u['verdict']!='match'])"   <-- tmp: /tmp/rv/write_review.py

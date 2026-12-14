@@ -1,0 +1,53 @@
+{
+  "kind": "update_map",
+  "name": "central quartic potential in 2D, symplectic Euler map",
+  "state": [
+    "x",
+    "y",
+    "px",
+    "py"
+  ],
+  "symbols": {
+    "x": {
+      "dim": "L"
+    },
+    "y": {
+      "dim": "L"
+    },
+    "px": {
+      "dim": "L T^-1"
+    },
+    "py": {
+      "dim": "L T^-1"
+    },
+    "h": {
+      "dim": "T"
+    },
+    "k": {
+      "dim": "L^-2 T^-2"
+    }
+  },
+  "update": [
+    {
+      "px": "px - h*k*(x^2 + y^2)*x",
+      "py": "py - h*k*(x^2 + y^2)*y"
+    },
+    {
+      "x": "x + h*px",
+      "y": "y + h*py"
+    }
+  ],
+  "domain": [
+    "k > 0"
+  ],
+  "claims": [
+    {
+      "claim": "update_conserves",
+      "quantity": "x*py - y*px"
+    },
+    {
+      "claim": "update_conserves",
+      "quantity": "x*py + y*px"
+    }
+  ]
+}

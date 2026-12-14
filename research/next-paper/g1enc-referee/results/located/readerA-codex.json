@@ -1,0 +1,170 @@
+[
+ {
+  "bundle": "b1",
+  "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+  "located": "yes",
+  "reason": "codex: names the w domain atom encoded as 1<w (mutated D atom 0)"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-central-quartic-verlet-c0-upd",
+  "located": "yes",
+  "reason": "codex: names the k domain atom encoded as 1<k (mutated D atom 0)"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "codex: names h/1 for h/2 in Phi component 2 (px), the mutated term"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-free-particle-2d-c1-dmom",
+  "located": "yes",
+  "reason": "codex: names the y difference quotient raised to 1 in Ld, the mutated term"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-implicit-midpoint-map-c0-upd",
+  "located": "yes",
+  "reason": "codex: names q^1 for q^2 in J, the mutated term"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-midpoint-c2-dmom",
+  "located": "yes",
+  "reason": "codex: names the h atom encoded as 1<h (mutated D atom 2)"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+  "located": "yes",
+  "reason": "codex: names h and w swapped in J, the mutated formula"
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "codex: names the extra atom h<1 in D, the added atom"
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "codex: names J as y*py - x*px, x and y swapped, the mutated formula"
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-verlet-c0-upd",
+  "located": "yes",
+  "reason": "codex: names the k atom with lower bound -1, the mutated D atom 0"
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+  "located": "yes",
+  "reason": "codex: names 4+h^2w^2 for 4-h^2w^2 in P assignment 1, the mutated term"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-central-quartic-explicit-euler-c1-ord",
+  "located": "yes",
+  "reason": "codex: names Phi components 0 and 3 swapped, the mutation"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-kepler-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "codex: names the extra atom 0<y_0 in D, the added atom"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-oscillator-midpoint-c0-del",
+  "located": "yes",
+  "reason": "codex: names the extra atom 0<x_0 in D, the added atom"
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-central-quartic-explicit-euler-c1-ord",
+  "located": "yes",
+  "reason": "codex: names order p=2 where claims[1] has p=1, the mutated p"
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "codex: names the extra atom 0<y in D, the added atom"
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-oscillator-symplectic-euler-c1-upd",
+  "located": "yes",
+  "reason": "codex: names the w atom encoded as 1<w (mutated D atom 0)"
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-oscillator-symplectic-euler-c2-ord",
+  "located": "yes",
+  "reason": "codex: names P assignment 1 writing p instead of q, the mutated target"
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-central-quartic-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "codex: names the reversed step atom h<0, the mutated D atom 1"
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-free-particle-2d-c0-dmom",
+  "located": "yes",
+  "reason": "codex: names the m atom encoded as 1<m (mutated D atom 0)"
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+  "located": "yes",
+  "reason": "codex: names 0<=w for 0<w, the mutated D atom 0"
+ },
+ {
+  "bundle": "b4",
+  "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+  "located": "yes",
+  "reason": "codex: names the extra atom 0<py in D, the added atom"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-central-quartic-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "codex: names the extra atom h<1 in D, the added atom"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "codex: names the dropped k>0 atom, the mutation"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-kepler-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "codex: names numerator 1/2 for 1 on the 1/sqrt(x_1^2+y_1^2) term of Ld, the mutated term"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-midpoint-c2-dmom",
+  "located": "yes",
+  "reason": "codex: names the dropped h>0 atom, the mutation"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-rectangle-rule-c0-del",
+  "located": "yes",
+  "reason": "codex: names the h atom encoded as 1<h (mutated D atom 2)"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+  "located": "yes",
+  "reason": "codex: names + for - on the h*w^2*p*q term of J, the mutated sign"
+ }
+]

@@ -1,0 +1,6 @@
+{
+ "run": "r10",
+ "engine": "claude",
+ "bundle": "b4",
+ "worker": "w1391"
+}

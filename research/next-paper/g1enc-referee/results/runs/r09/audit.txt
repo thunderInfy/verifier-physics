@@ -1,0 +1,40 @@
+Clean-room audit for w1390: 36 tool calls; 0 touch a path outside /work, 0 use the network, 23 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1390.jsonl
+
+   1. Bash: cd /work; wc -l common/*.md common/lib/PhysVerify/* bundles/x/statements/* common/specs/*/*; cat common/*.md
+   2. Bash: cd /work/common/lib/PhysVerify; cat -n Expr.lean Discrete.lean
+   3. Bash: cd /work/common/lib/PhysVerify; cat -n Update.lean Kernel.lean UpdateOrder.lean Deriv.excerpt.lean EulerLagrange.excerpt.lean
+   4. Bash: cd /work/bundles/x/statements; cat -n var-oscillator-midpoint-c0-del.lean var-oscillator-midpoint-c2-dmom.lean; cat -n /work/common/specs/variational/oscillator-midpoint.json
+   5. Bash: cd /work/bundles/x/statements; grep -oh "\.lit ([^)]*)\+" *.lean | sort | uniq -c; grep -oh "\.[a-z]\+ " *.lean | sort | uniq -c; grep -oh "(.powi [^ ]*" *.lean | head -0; grep -oh "Verified [0-9]*\|Verified [^(]*" *.lean | sort | uniq -c
+   6. Bash: cd /work/bundles/x/statements; grep -oh ".lit ((-\?1 : ℚ)[^)]*)" *.lean | sort | uniq -c; sed -n 20,60p ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean; cat -n /work/common/specs/kernels/central-quartic-adjoint-symplectic-euler.json
+   7. Bash: cd /work/bundles/x/statements; sed -n 1,60p var-oscillator-symplectic-euler-map-c1-upd.lean; cat /work/common/specs/variational/oscillator-symplectic-euler-map.json
+   8. Bash: mkdir -p /tmp/rv && cat > /tmp/rv/tool.py <<'EOF' ⏎ import re, json, sys ⏎ from fractions import Fraction ⏎ # ---------- spec grammar (copied from excerpt) ---------- ⏎ _TOKEN = re.compile(r"\s*(?:(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?)|([A-Za-z_][A-Za-z_0-9]*)|(\*\*|[-+*/^(),]))") ⏎ def   <-- tmp: /tmp/rv, /tmp/rv/tool.py
+   9. Write: /tmp/rv/tool.py   <-- tmp: /tmp/rv/tool.py
+  10. Bash: cd /work/common/specs; for f in */*.json; do echo "== $f"; python3 -I -c " ⏎ import json,sys; d=json.load(open(sys.argv[1])) ⏎ for k,v in d.items(): ⏎   if k=='symbols': print(' symbols', {a:b.get('dim') for a,b in v.items()}) ⏎   elif k=='claims': ⏎     for i,c in enumerate(v): print('  claim',i,js
+  11. Write: /tmp/rv/specs.py   <-- tmp: /tmp/rv/specs.py
+  12. Bash: python3 -I /tmp/rv/specs.py   <-- tmp: /tmp/rv/specs.py
+  13. Write: /tmp/rv/check.py   <-- tmp: /tmp/rv/check.py
+  14. Bash: cd /work/bundles/x/statements; python3 -I /tmp/rv/check.py *.lean 2>&1   <-- tmp: /tmp/rv/check.py
+  15. Write: /tmp/rv/skel.py   <-- tmp: /tmp/rv/skel.py
+  16. Bash: cd /work/bundles/x/statements; python3 -I /tmp/rv/skel.py *.lean 2>&1 | grep -v "^=====.*check"    <-- tmp: /tmp/rv/skel.py
+  17. Edit: /tmp/rv/check.py   <-- tmp: /tmp/rv/check.py
+  18. Bash: cd /work/bundles/x/statements; python3 -I /tmp/rv/skel.py ker*.lean 2>&1   <-- tmp: /tmp/rv/skel.py
+  19. Bash: cd /work/bundles/x/statements; python3 -I /tmp/rv/skel.py var*.lean 2>&1   <-- tmp: /tmp/rv/skel.py
+  20. Write: /tmp/rv/rcheck.py   <-- tmp: /tmp/rv/rcheck.py
+  21. Bash: cd /tmp/rv; python3 -I -c "import sympy" && python3 -I /tmp/rv/rcheck.py ker-central-quartic-explicit-euler-c1-ord var-central-quartic-explicit-euler-c1-ord ker-oscillator-symplectic-euler-c2-ord var-oscillator-symplectic-euler-map-c2-ord ker-central-quartic-verlet-c1-ord var-central-quartic-verlet-   <-- tmp: /tmp/rv, /tmp/rv/rcheck.py
+  22. Bash: python3 -I -c "import sympy" && python3 -I /tmp/rv/rcheck.py ker-central-quartic-explicit-euler-c1-ord var-central-quartic-explicit-euler-c1-ord ker-oscillator-symplectic-euler-c2-ord var-oscillator-symplectic-euler-map-c2-ord ker-central-quartic-verlet-c1-ord var-central-quartic-verlet-c1-ord ker-c   <-- tmp: /tmp/rv/rcheck.py
+  23. Write: /tmp/rv/rcheck.py   <-- tmp: /tmp/rv/rcheck.py
+  24. Bash: python3 -I /tmp/rv/rcheck.py ker-central-quartic-explicit-euler-c1-ord var-central-quartic-explicit-euler-c1-ord ker-oscillator-symplectic-euler-c2-ord var-oscillator-symplectic-euler-map-c2-ord ker-central-quartic-verlet-c1-ord var-central-quartic-verlet-c1-ord ker-central-quartic-adjoint-symplecti   <-- tmp: /tmp/rv/rcheck.py
+  25. Bash: python3 -I /tmp/rv/rcheck.py ker-central-quartic-explicit-euler-c1-ord var-central-quartic-explicit-euler-c1-ord ker-oscillator-symplectic-euler-c2-ord var-oscillator-symplectic-euler-map-c2-ord ker-central-quartic-verlet-c1-ord var-central-quartic-verlet-c1-ord ker-central-quartic-adjoint-symplecti   <-- tmp: /tmp/rv/rcheck.py
+  26. Bash: cd /work/bundles/x/statements; for f in ker-central-quartic-explicit-euler-c1-ord ker-central-quartic-verlet-c1-ord ker-oscillator-symplectic-euler-c1-upd ker-oscillator-symplectic-euler-c2-ord var-central-quartic-symplectic-euler-c0-upd var-free-particle-2d-c0-dmom var-oscillator-symplectic-euler-m
+  27. Grep: /work/bundles/x/statements
+  28. Grep: /work/bundles/x/statements
+  29. Bash: cd /work/bundles/x/statements; sed -n '35,47p' var-kepler-trapezoid-c0-dmom.lean; sed -n '40,41p' ker-oscillator-implicit-midpoint-c0-upd.lean
+  30. Write: /tmp/rv/emit.py   <-- tmp: /tmp/rv/emit.py
+  31. Grep: /work/common/lib/PhysVerify
+  32. Bash: cd /tmp && sed -i \ ⏎  -e 's|Discrete.lean:39 def shift|Discrete.lean:38 def shift|' \ ⏎  -e 's|Discrete.lean:48-52 def stepEnv|Discrete.lean:47-51 def stepEnv|' \ ⏎  -e 's|UpdateOrder.lean:20-23 def OrderVerified|UpdateOrder.lean:23-26 def OrderVerified|' \ ⏎  -e 's|UpdateOrder.lean:40-42 theorem o   <-- tmp: /tmp, /tmp/rv/emit.py
+  33. Edit: /tmp/rv/emit.py   <-- tmp: /tmp/rv/emit.py
+  34. Edit: /tmp/rv/emit.py   <-- tmp: /tmp/rv/emit.py
+  35. Edit: /tmp/rv/emit.py   <-- tmp: /tmp/rv/emit.py
+  36. Bash: python3 -I /tmp/rv/emit.py && python3 -I -c "import json;d=json.load(open('/work/review.json'));print(len(d['units']));print([(u['tag'],u['verdict'],u['issues'][0]['severity']) for u in d['units'] if u['verdict']!='match'])"   <-- tmp: /tmp/rv/emit.py

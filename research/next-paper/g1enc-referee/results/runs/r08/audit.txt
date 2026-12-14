@@ -1,0 +1,45 @@
+Clean-room audit for w1389: 41 tool calls; 2 touch a path outside /work, 0 use the network, 20 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1389.jsonl
+
+   1. Bash: cd /work; find . -type f | xargs wc -l | sort -k2; cat common/lib/PhysVerify/Expr.lean
+   2. Bash: cd /work/common/lib/PhysVerify; cat Discrete.lean Update.lean
+   3. Bash: cd /work/common/lib/PhysVerify; cat Kernel.lean UpdateOrder.lean Deriv.excerpt.lean EulerLagrange.excerpt.lean
+   4. Bash: cd /work/common; cat claimkinds-excerpt.md spec-format-excerpt.md
+   5. Bash: cd /work/bundles/x/statements; cat var-oscillator-midpoint-c0-del.lean; cat ../../../common/specs/variational/oscillator-midpoint.json
+   6. Bash: cd /work/bundles/x/statements; cat -n var-oscillator-midpoint-c0-del.lean; cat /work/common/specs/variational/oscillator-midpoint.json
+   7. Bash: cd /work/bundles/x/statements; cat -n ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean; cat /work/common/specs/kernels/central-quartic-adjoint-symplectic-euler.json
+   8. Bash: cd /work/bundles/x/statements; grep -oh '\.[a-z]\+ ' *.lean | sort | uniq -c; grep -oh '(\.lit ([^)]*))' *.lean | sort | uniq -c; grep -oh '\.powi.\{0,3\}' *.lean | head -0; grep -oh '(-\?[0-9]\+))' *.lean | sort | uniq -c; grep -h '^def\|^  [0-9(\[]' *.lean | grep -A1 '^def \(hi\|p\|n\)' | head -0;
+   9. Bash: cd /work/common/specs; for f in */*.json; do echo "== $f"; python3 -I -c " ⏎ import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps(d))" $f; done
+  10. Write: /tmp/dump.py   <-- tmp: /tmp/dump.py
+  11. Bash: python3 -I /tmp/dump.py   <-- tmp: /tmp/dump.py
+  12. Bash: python3 -I -c "import sympy; print(sympy.__version__)"; cd /work/bundles/x/statements; grep -h -A1 '^def \(n\|hi\|p\) ' *.lean | grep -v '^--' | paste - - | sort | uniq -c; grep -c '' /dev/null; grep -ho '≠\|≤ Expr\|< Expr' *.lean | sort | uniq -c
+  13. Bash: python3 -I -c "import sympy; print(sympy.__version__)"
+  14. Write: /tmp/pv.py   <-- tmp: /tmp/pv.py
+  15. Write: /tmp/check.py   <-- tmp: /tmp/check.py
+  16. Bash: python3 -I /tmp/check.py 2>&1 | head -400   <-- tmp: /tmp/check.py
+  17. Bash: cd /work/bundles/x/statements; grep -A1 '^def R' ker-oscillator-symplectic-euler-c2-ord.lean; grep -oh '\.lit ([^:]*:' *.lean | sort | uniq -c
+  18. Bash: cd /tmp && python3 -I - <<'EOF' ⏎ s = open('/tmp/pv.py').read() ⏎ old = '''            s.take("("); q = Fr(s.take()); s.take(":"); s.take("ℚ"); s.take(")"); s.take(")"); return ("lit", q)''' ⏎ new = '''            s.take("(") ⏎             if s.peek() == "(": ⏎                 s.take("("); a = Fr(s.   <-- outside /work: /ker-oscillator-symplectic-euler-c2-ord/,$p; tmp: /tmp, /tmp/check.py, /tmp/pv.py
+  19. Edit: /tmp/pv.py   <-- tmp: /tmp/pv.py
+  20. Edit: /tmp/pv.py   <-- tmp: /tmp/pv.py
+  21. Bash: python3 -I /tmp/check.py > /tmp/out.txt 2>&1; sed -n '/ker-oscillator-symplectic-euler-c2-ord/,$p' /tmp/out.txt   <-- outside /work: /ker-oscillator-symplectic-euler-c2-ord/,$p; tmp: /tmp/check.py, /tmp/out.txt
+  22. Bash: python3 -I /tmp/check.py   <-- tmp: /tmp/check.py
+  23. Bash: cd /work/bundles/x/statements; grep -h -A1 '^def Phi' var-*.lean
+  24. Edit: /tmp/pv.py   <-- tmp: /tmp/pv.py
+  25. Bash: python3 -I /tmp/check.py | awk '/var-central-quartic-explicit-euler-c1-ord/{f=1} f'   <-- tmp: /tmp/check.py
+  26. Bash: python3 -I /tmp/check.py > /tmp/out.txt 2>&1; echo done   <-- tmp: /tmp/check.py, /tmp/out.txt
+  27. Read: /tmp/out.txt   <-- tmp: /tmp/out.txt
+  28. Edit: /tmp/check.py   <-- tmp: /tmp/check.py
+  29. Bash: python3 -I /tmp/check.py var   <-- tmp: /tmp/check.py
+  30. Bash: cd /work/bundles/x/statements; sed -n 20,50p var-central-quartic-trapezoid-c0-dmom.lean
+  31. Write: /tmp/skel.py   <-- tmp: /tmp/skel.py
+  32. Bash: python3 -I /tmp/skel.py   <-- tmp: /tmp/skel.py
+  33. Write: /tmp/check2.py   <-- tmp: /tmp/check2.py
+  34. Bash: python3 -I /tmp/check2.py   <-- tmp: /tmp/check2.py
+  35. Bash: cd /work/bundles/x/statements; grep -n -A1 '^def \(D\|J\|P\|Phi\) ' ker-central-quartic-adjoint-symplectic-euler-c0-upd.lean ker-central-quartic-symplectic-euler-c0-upd.lean ker-central-quartic-verlet-c0-upd.lean ker-oscillator-implicit-midpoint-c0-upd.lean var-central-quartic-explicit-euler-c1-ord.
+  36. Bash: cd /work/bundles/x/statements; grep -n '_certificate : Prop' *.lean | cut -d: -f1,2 | tr '\n' ' '; echo; for f in ker-central-quartic-symplectic-euler-c0-upd ker-oscillator-implicit-midpoint-c0-upd var-central-quartic-explicit-euler-c1-ord ker-central-quartic-verlet-c0-upd var-kepler-trapezoid-c0-dm
+  37. Bash: cd /work/bundles/x/statements; grep -n '_certificate : Prop' *.lean | cut -d: -f1,2
+  38. Grep: /work/bundles/x/statements
+  39. Write: /work/review.json
+  40. Bash: python3 -I -c "import json; d=json.load(open('/work/review.json')); print(len(d['units']), [u['verdict'] for u in d['units']].count('mismatch'))"; grep -n 'def stepEnv\|def shift\|theorem del_verified_meaning\|theorem dmomentum_meaning\|def DELVerified\|def DMomentumVerified' /work/common/lib/PhysVe
+  41. Bash: cd /work && python3 -I -c " ⏎ import json ⏎ s=open('review.json').read() ⏎ rep={'Discrete.lean:47-51 stepEnv':'Discrete.lean:47-51 stepEnv','Discrete.lean:39 shift':'Discrete.lean:38 shift', ⏎ 'Discrete.lean:99-102 del_verified_meaning':'Discrete.lean:90-93 del_verified_meaning', ⏎ 'Discrete.lean:13

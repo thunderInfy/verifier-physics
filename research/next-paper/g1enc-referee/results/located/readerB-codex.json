@@ -1,0 +1,170 @@
+[
+ {
+  "bundle": "b1",
+  "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦1⟧ < ⟦w⟧); severity direction consistent with the change; issue: Slot 3 is w. Requiring w > 1 excludes all 0 < w ≤ 1, including w = 1, from the one-step and orbit guarantees."
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-central-quartic-verlet-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦k⟧ -> ⟦1⟧ < ⟦k⟧); severity direction consistent with the change; issue: Slot 5 is k. The certificate restricts k to values above 1, omitting the allowed range 0 < k ≤ 1 from exact conservation."
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Phi component 2: ⟦(h / 2)⟧ -> ⟦(h / 1)⟧); severity direction consistent with the change; issue: In component 2 (px) the final force uses h/1 in place of h/2, doubling only the last x-directed kick. The order statement is about a different map."
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-free-particle-2d-c1-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Ld: ⟦((y_1 - y_0) / h)^2⟧ -> ⟦((y_1 - y_0) / h)^1⟧); severity direction consistent with the change; issue: The y difference quotient in Ld is raised to 1 where the spec squares it. This changes the DEL system and adds a velocity to a squared velocity, which fails the"
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-implicit-midpoint-map-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: ⟦q^2⟧ -> ⟦q^1⟧); severity direction consistent with the change; issue: J uses w²*q¹ where the energy requires w²*q². The two summands then have different length exponents, so the dimension check on J also fails."
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-midpoint-c2-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 2: ⟦0⟧ < ⟦h⟧ -> ⟦1⟧ < ⟦h⟧); severity direction consistent with the change; issue: Slot 3 is h. The automatic h > 0 condition became h > 1, excluding every positive-length trajectory with 0 < h ≤ 1."
+ },
+ {
+  "bundle": "b1",
+  "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: indices 2 (h) and 3 (w) swapped: ⟦(((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q)) / 2)⟧ -> ⟦(((p^2 + (h^2 * q^2)) - (((w * h^2) * p) * q)) / 2)⟧); severity direction consistent with the change; issue: In J the roles of slots 2 (h) and 3 (w) are exchanged in both affected terms, giving (p²+h²*q²−w*h²*p*q)/2. This also makes p² and h²*q² dimensionally incompati"
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦h⟧ < ⟦1⟧ added at position 1); severity direction consistent with the change; issue: Slot 4 is h. The certificate inserts h < 1 between the required k > 0 and h > 0."
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: indices 0 (x) and 1 (y) swapped: ⟦((x * py) - (y * px))⟧ -> ⟦((y * py) - (x * px))⟧); severity direction consistent with the change; issue: With slots 0,1,2,3 = x,y,px,py, J reads y*py − x*px. Both position indices are reversed in the products."
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-central-quartic-verlet-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦k⟧ -> ⟦(-1)⟧ < ⟦k⟧); severity direction consistent with the change; issue: Slot 5 is k. The lower bound is −1 in place of 0, with h > 0 unchanged."
+ },
+ {
+  "bundle": "b2",
+  "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: P assignment 1: ⟦(4 - (h^2 * w^2))⟧ -> ⟦(4 + (h^2 * w^2))⟧); severity direction consistent with the change; issue: In the second assignment, the coefficient multiplying p in the numerator is 4 + h²w². The spec subtracts h²w² there, while the denominator and the subtraction o"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-central-quartic-explicit-euler-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Phi components 0 (x) and 3 (py) swapped); severity direction consistent with the change; issue: Phi interchanges outputs 0 and 3, writing the py update to x and the x update to py. Their dimensions L T^-1 and L also conflict with the respective targets in "
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-kepler-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦y_0⟧ added at position 3); severity direction consistent with the change; issue: All three positive squared radii and m, GM, h > 0 are present. The extra positivity test on slot 1 requires y_0 > 0 even though a nonzero radius allows either s"
+ },
+ {
+  "bundle": "b2",
+  "tag": "var-oscillator-midpoint-c0-del",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦x_0⟧ added at position 3); severity direction consistent with the change; issue: D adds strict positivity of slot 0, the first position x_0. The spec only requires positive m, k and the implicit positive h."
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-central-quartic-explicit-euler-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: p: 1 -> 2); severity direction consistent with the change; issue: The last argument to KernelOrderVerified is 2. With h at slot 4, this demands a cubic drift factor, while claims[1] asks for p=1 and a quadratic factor."
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦y⟧ added at position 1); severity direction consistent with the change; issue: Slot 1 is y. The extra conjunct 0 < y excludes all states with y ≤ 0 from both the identity and the bounds, although the spec allows them."
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-oscillator-symplectic-euler-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦1⟧ < ⟦w⟧); severity direction consistent with the change; issue: Slot 3 is w. Requiring 1 < w excludes every input with 0 < w ≤ 1 from the one-step guarantee and hence from nontrivial orbit comparisons."
+ },
+ {
+  "bundle": "b3",
+  "tag": "ker-oscillator-symplectic-euler-c2-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: P assignment 1: target 0 (q) -> 1 (p)); severity direction consistent with the change; issue: The second assignment writes q + h*p to slot 1 (p) again, leaving slot 0 (q) unchanged. The drift is therefore for a different program."
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-central-quartic-symplectic-euler-c0-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 1: ⟦0⟧ < ⟦h⟧ -> ⟦h⟧ < ⟦0⟧); severity direction consistent with the change; issue: Slot 4 is h. The reversed inequality requires h < 0, disjoint from the mandatory positive-step domain, so no requested positive step is covered."
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-free-particle-2d-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦m⟧ -> ⟦1⟧ < ⟦m⟧); severity direction consistent with the change; issue: Slot 7 is m. Requiring 1 < m omits every positive-length trajectory with 0 < m ≤ 1."
+ },
+ {
+  "bundle": "b3",
+  "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦0⟧ ≤ ⟦w⟧); severity direction consistent with the change; issue: The non-strict comparison at slot 3 admits w=0 as well as w>0. The identity and bounds therefore extend to an extra parameter value."
+ },
+ {
+  "bundle": "b4",
+  "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦0⟧ < ⟦py⟧ added at position 1); severity direction consistent with the change; issue: D adds 0 < env 3, which means py > 0. The order-3 identity and bounds therefore omit inputs with py ≤ 0 even when k and h are positive."
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-central-quartic-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D: atom ⟦h⟧ < ⟦1⟧ added at position 0); severity direction consistent with the change; issue: Slot 7 is h, so the extra first inequality h < 1 limits conservation to positive steps below 1. The spec also covers trajectories with h ≥ 1."
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-central-quartic-verlet-c1-ord",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 0 dropped: ⟦0⟧ < ⟦k⟧); severity direction consistent with the change; issue: D keeps only h > 0 and drops k > 0 (slot 5). This extends the order-5 claim to k = 0 and negative k."
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-kepler-trapezoid-c0-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: Ld: ⟦(1 / sqrt(x_1^2 + y_1^2))⟧ -> ⟦((1/2) / sqrt(x_1^2 + y_1^2))⟧); severity direction consistent with the change; issue: The level-1 reciprocal radius has numerator 1/2 instead of 1 inside the GM*m/2 factor. This changes the combined potential coefficient at the shared point from "
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-midpoint-c2-dmom",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 2 dropped: ⟦0⟧ < ⟦h⟧); severity direction consistent with the change; issue: D omits the mandatory h > 0 at slot 3 and includes negative and zero steps. At h = 0 the divisions by h in Ld and J fail Ld.diffOK and both physOK checks, which"
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-rectangle-rule-c0-del",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: D atom 2: ⟦0⟧ < ⟦h⟧ -> ⟦1⟧ < ⟦h⟧); severity direction consistent with the change; issue: The lower bound on h (slot 3) is 1 instead of 0. The equivalence omits every triple with 0 < h ≤ 1 and positive m and k."
+ },
+ {
+  "bundle": "b4",
+  "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+  "located": "yes",
+  "reason": "issue names the mutated atom/term at the right slot and the change (key diff: J: ⟦((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q))⟧ -> ⟦((p^2 + (w^2 * q^2)) + (((h * w^2) * p) * q))⟧); severity direction consistent with the change; issue: The numerator adds h*w^2*p*q where claims[1] subtracts it. At q = p = h = w = 1 the encoded J is 3/2 and the specified J is 1/2."
+ }
+]

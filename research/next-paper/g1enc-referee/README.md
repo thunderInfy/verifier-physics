@@ -331,3 +331,12 @@ d0cee6484721ee779af2d3439d7c194f3e9fec3dc4de4e9a05b15742ebf59872  statements/var
 04ba4185559eceed459adf4730a6c49517c7d5f3d578eb43c11b1a4debf408fd  units.json
 ```
 <!-- sha256 end -->
+
+## Results (v2, 2026-12-14)
+
+The ten referee runs are done (Codex and Claude, five bundles each, all valid, no reruns) and scored once. The held
+files are now published here unchanged (`mutants/`, `mutate.py`, `v2/`, `tests/test_g1enc_referee_v2.py`; sha256 as
+in PREREG.md section 9). Both referees: 28/28 mutants caught, 0/92 false alarms, kappa 1.0, bar PASS. On these
+synthetic mutants the arm is at ceiling and does not separate the referees. The runs, scores, located files and the
+report are in `results/` (`results/REPORT.md`; `results/reproduce.sh` re-runs the scoring calls on the published files
+and diffs the output). The "staged, not run" notes above describe the state before the runs.
