@@ -3,11 +3,12 @@
 \begin{longtable}{@{}p{0.31\linewidth}p{0.2\linewidth}p{0.33\linewidth}r@{}}
 \toprule claim kind & verdict & level & verdicts \\ \midrule \endhead
 \bottomrule \endfoot
-\code{conservative} & REFUTED & exact rational counterexample, Lean replays it & 2 \\
-\code{conservative} & VERIFIED & Lean, whole statement & 30 \\
-\code{consistent} & REFUTED & exact rational counterexample, Lean replays it & 3 \\
+\code{conservative} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 2 \\
+\code{conservative} & VERIFIED & Lean, whole statement: domain matched if $\lambda > 0$ & 30 \\
+\code{consistent} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 3 \\
 \code{consistent} & UNKNOWN & UNKNOWN & 2 \\
-\code{consistent} & VERIFIED & Lean, whole statement & 26 \\
+\code{consistent} & VERIFIED & Lean, whole statement: domain matched & 13 \\
+\code{consistent} & VERIFIED & Lean, whole statement: domain matched if $\lambda > 0$ & 13 \\
 \code{consistent} & VERIFIED & exact Python only & 2 \\
 \code{consistent\_\allowbreak{}order\_\allowbreak{}p} & REFUTED & exact rational counterexample, not replayed in Lean & 2 \\
 \code{consistent\_\allowbreak{}order\_\allowbreak{}p} & UNKNOWN & UNKNOWN & 1 \\
@@ -22,11 +23,11 @@
 \code{correct\_\allowbreak{}shock\_\allowbreak{}speed} & NOT\_\allowbreak{}REFUTED & empirical & 3 \\
 \code{correct\_\allowbreak{}shock\_\allowbreak{}speed} & REFUTED & exact rational counterexample, not replayed in Lean & 2 \\
 \code{correct\_\allowbreak{}shock\_\allowbreak{}speed} & VERIFIED & exact Python only & 3 \\
-\code{del\_\allowbreak{}equations} & REFUTED & exact rational counterexample, Lean replays it & 1 \\
-\code{del\_\allowbreak{}equations} & VERIFIED & Lean, whole statement & 2 \\
-\code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved} & REFUTED & exact rational counterexample, Lean replays it & 4 \\
-\code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved} & VERIFIED & Lean, whole statement & 5 \\
-\code{entropy\_\allowbreak{}stable\_\allowbreak{}tadmor} & REFUTED & exact rational counterexample, Lean replays it & 3 \\
+\code{del\_\allowbreak{}equations} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 1 \\
+\code{del\_\allowbreak{}equations} & VERIFIED & Lean, whole statement: domain matched & 2 \\
+\code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 4 \\
+\code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved} & VERIFIED & Lean, whole statement: domain matched & 5 \\
+\code{entropy\_\allowbreak{}stable\_\allowbreak{}tadmor} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 3 \\
 \code{entropy\_\allowbreak{}stable\_\allowbreak{}tadmor} & UNKNOWN & UNKNOWN & 1 \\
 \code{entropy\_\allowbreak{}stable\_\allowbreak{}tadmor} & VERIFIED & exact Python only & 6 \\
 \code{exact\_\allowbreak{}order\_\allowbreak{}p} & REFUTED & exact rational counterexample, not replayed in Lean & 1 \\
@@ -34,19 +35,19 @@
 \code{hyperbolic} & VERIFIED & exact Python only & 3 \\
 \code{limit\_\allowbreak{}is\_\allowbreak{}weak\_\allowbreak{}solution} & REFUTED & exact rational counterexample, not replayed in Lean & 1 \\
 \code{limit\_\allowbreak{}is\_\allowbreak{}weak\_\allowbreak{}solution} & VERIFIED & exact Python only & 1 \\
-\code{local\_\allowbreak{}max\_\allowbreak{}principle\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it & 2 \\
-\code{local\_\allowbreak{}max\_\allowbreak{}principle\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole domain (new) & 2 \\
-\code{monotone\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it & 8 \\
-\code{monotone\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole domain (new) & 8 \\
-\code{positive\_\allowbreak{}depth\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole domain (new) & 3 \\
-\code{positive\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it & 6 \\
-\code{positive\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole statement & 8 \\
+\code{local\_\allowbreak{}max\_\allowbreak{}principle\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 2 \\
+\code{local\_\allowbreak{}max\_\allowbreak{}principle\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole domain (new): the claim itself & 2 \\
+\code{monotone\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 8 \\
+\code{monotone\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole domain (new): monotonicity certificate & 8 \\
+\code{positive\_\allowbreak{}depth\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole domain (new): the claim itself & 3 \\
+\code{positive\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 6 \\
+\code{positive\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole statement: known restricted & 8 \\
 \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} & NOT\_\allowbreak{}REFUTED & empirical & 2 \\
-\code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} & REFUTED & exact rational counterexample, Lean replays it & 4 \\
+\code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} & REFUTED & exact rational counterexample, Lean replays it: a necessary condition fails (implication cited) & 4 \\
 \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} & REFUTED & exact rational counterexample, not replayed in Lean & 1 \\
 \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} & UNKNOWN & UNKNOWN & 1 \\
-\code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} & VERIFIED & Lean, whole domain (new) & 4 \\
-\code{selects\_\allowbreak{}entropy\_\allowbreak{}solution\_\allowbreak{}semidiscrete} & REFUTED & exact rational counterexample, Lean replays it & 3 \\
+\code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} & VERIFIED & Lean, whole domain (new): CONDITIONAL on an unformalised implication & 4 \\
+\code{selects\_\allowbreak{}entropy\_\allowbreak{}solution\_\allowbreak{}semidiscrete} & REFUTED & exact rational counterexample, Lean replays it: a necessary condition fails (implication cited) & 3 \\
 \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution\_\allowbreak{}semidiscrete} & UNKNOWN & UNKNOWN & 2 \\
 \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution\_\allowbreak{}semidiscrete} & VERIFIED & exact Python only & 3 \\
 \code{stable\_\allowbreak{}for\_\allowbreak{}small\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, not replayed in Lean & 2 \\
@@ -55,14 +56,14 @@
 \code{stated\_\allowbreak{}identity} & UNKNOWN & UNKNOWN & 2 \\
 \code{stated\_\allowbreak{}identity} & VERIFIED & exact Python only & 7 \\
 \code{truncation\_\allowbreak{}order\_\allowbreak{}smooth\_\allowbreak{}data} & REFUTED & exact rational counterexample, not replayed in Lean & 3 \\
-\code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it & 4 \\
+\code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 4 \\
 \code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, per cell + cover in Python & 2 \\
-\code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole statement & 3 \\
-\code{update\_\allowbreak{}conserves} & REFUTED & exact rational counterexample, Lean replays it & 10 \\
-\code{update\_\allowbreak{}conserves} & VERIFIED & Lean, whole statement & 10 \\
-\code{update\_\allowbreak{}conserves\_\allowbreak{}order\_\allowbreak{}p} & REFUTED & exact rational counterexample, Lean replays it & 4 \\
+\code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & Lean, whole statement: known restricted & 3 \\
+\code{update\_\allowbreak{}conserves} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 10 \\
+\code{update\_\allowbreak{}conserves} & VERIFIED & Lean, whole statement: domain matched & 10 \\
+\code{update\_\allowbreak{}conserves\_\allowbreak{}order\_\allowbreak{}p} & REFUTED & exact rational counterexample, Lean replays it: the negated claim at a witness & 4 \\
 \code{update\_\allowbreak{}conserves\_\allowbreak{}order\_\allowbreak{}p} & UNKNOWN & UNKNOWN & 2 \\
-\code{update\_\allowbreak{}conserves\_\allowbreak{}order\_\allowbreak{}p} & VERIFIED & Lean, whole statement & 7 \\
+\code{update\_\allowbreak{}conserves\_\allowbreak{}order\_\allowbreak{}p} & VERIFIED & Lean, whole statement: domain matched & 7 \\
 \code{von\_\allowbreak{}neumann\_\allowbreak{}stable\_\allowbreak{}under\_\allowbreak{}cfl} & REFUTED & exact rational counterexample, not replayed in Lean & 5 \\
 \code{von\_\allowbreak{}neumann\_\allowbreak{}stable\_\allowbreak{}under\_\allowbreak{}cfl} & VERIFIED & exact Python only & 4 \\
 \midrule total & & & 278 \\
