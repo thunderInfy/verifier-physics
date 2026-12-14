@@ -77,6 +77,28 @@ printed in `../ASSURANCE.md` (section "Lean whole-domain theorems of tvd_harten"
   it to a `sed` address (`/^ f,g=/,$d`) that its path heuristic read as an absolute path; that call only edited and
   ran the referee's own script in /work.
 
+## The depth claims over every step n
+
+`depth-all-n-statements-review.json` reviews the three `<tag>_positive_depth_all_n` statements (the claim
+`positive_depth_under_cfl` over every step n, proven in Lean by induction from the one-step `<tag>_positive_depth`)
+against the registry entry (`physverify/claimkinds.py`), the checker's reading `_DEPTH_STEP`
+(`physverify/schemes/claims.py`) and the three spec files; `depth-all-n-statements-review.manifest.json` records
+the run.
+
+- **By whom.** OpenAI Codex CLI 0.177.3, model gpt-6.3-astra, reasoning effort high, through plain `codex exec`
+  (not the sandbox of the runs above) in a working directory holding only the prompt. The prompt carries every text
+  it reviews inline (the manifest's `prompt`); the session ran no command. The review is not blind to the question.
+- **Asked.** Per unit, whether the statement says what the claim says, no more and no less: the CFL condition at
+  every cell of every earlier step of the actual orbit, positive initial depth with any momentum, the conclusion for
+  every n and cell, the spec's depth and momentum updates at the stencil, the grid (cells with neighbour maps L, R)
+  against "any boundary that copies grid states into ghost cells", and the other hypotheses.
+- **Finding.** MATCH for all three (`OVERALL: MATCH`); the answer is in the review's `answer` field, verbatim. On the
+  neighbour maps it notes they are more general than one-dimensional grids with copied ghost cells and argues this
+  does not change the property (every triple of grid states also occurs on an ordinary grid).
+- **This file is not the referee's own output.** Unlike the files above, the review JSON is written from the answer
+  by the worker who ran it (the per-unit verdicts and `verdict` read off the answer, `answer` verbatim, its sha256
+  `answer_sha256` in the manifest).
+
 ## How the files relate to the runs
 
 Each `<name>-review.json` is byte-for-byte the referee's output (its sha256 is the manifest's `output_sha256`).

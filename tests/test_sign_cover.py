@@ -139,8 +139,8 @@ def test_lean_results_are_for_the_current_text_and_judged_by_check_batch(obligat
 
 def test_whole_by_kind_maps_each_lifted_verdict_to_its_units_theorem(obligations, monkeypatch):
     """whole_by_kind: per claim kind, the verdicts it lists are exactly the ones ASSURANCE.md counts as `Lean, whole
-    domain (new)` (8 monotone_under_cfl, 4 selects_entropy_solution, and 2 local_max_principle_under_cfl lifted by
-    their claim theorems in lean_harten_results.json), each with its unit's theorem record; a theorem whose record is
+    domain (new)` (8 monotone_under_cfl, 4 selects_entropy_solution, and 2 local_max_principle_under_cfl and 3
+    positive_depth_under_cfl lifted by their claim theorems), each with its unit's theorem record; a theorem whose record is
     missing is "not run" with no seconds, a rejected one "rejected", and neither is lifted in the table. With
     claims=False (the join p1_tables' Lean column uses) only the monotonicity theorems of lean_results.json."""
     monkeypatch.setattr(S, "obligations", lambda store, negative=False: obligations)
@@ -149,14 +149,15 @@ def test_whole_by_kind_maps_each_lifted_verdict_to_its_units_theorem(obligations
     counts = {k: sum(len(e["verdicts"]) for e in us.values()) for k, us in by.items()}
     table = dict(re.findall(r"^\| (\w+) \| VERIFIED \| Lean, whole domain \(new\) \| (\d+) \|$", S.TABLE.read_text(), re.M))
     assert counts == {k: int(n) for k, n in table.items()} == {
-        "monotone_under_cfl": 8, "selects_entropy_solution": 4, "local_max_principle_under_cfl": 2}
+        "monotone_under_cfl": 8, "selects_entropy_solution": 4, "local_max_principle_under_cfl": 2,
+        "positive_depth_under_cfl": 3}
     assert set(S.whole_by_kind(store, rec, claims=False)) == {"monotone_under_cfl", "selects_entropy_solution"}
-    hrec = json.loads(S.HARTEN_RESULTS.read_text())
     for kind, us in by.items():
-        by_name = {t["name"]: t for t in (hrec if kind in S.CLAIM_LIFTS else rec)["theorems"].values()}
+        lift = S.CLAIM_LIFTS.get(kind)
+        by_name = {t["name"]: t for t in (json.loads(lift[1].read_text()) if lift else rec)["theorems"].values()}
         for uid, e in us.items():
             assert e["status"] == "accepted"
-            assert uid in (S.harten_units(store) if kind in S.CLAIM_LIFTS else S.cell_units(store))
+            assert uid in (lift[2](store) if lift else S.cell_units(store))
             assert e["seconds"] == by_name[e["name"]]["seconds"] and e["theorems"] == by_name[e["name"]]["theorems"]
     rus = next(h for h, t in rec["theorems"].items() if t["unit"] == "schemes/burgers-rusanov.json")
     eo = next(h for h, t in rec["theorems"].items() if t["unit"] == "schemes/burgers-engquist-osher.json")
@@ -391,8 +392,9 @@ def test_lmp_verdicts_lift_by_their_claim_theorem_and_tvd_stays_per_cell(harten)
     superbee's two tvd_under_cfl verdicts rest on tvd_harten too but are never lifted (TV non-increase is not a theorem
     per unit), and stay per cell in level_rows, as ASSURANCE_PIN.md counts them."""
     pin = _pin()
-    assert _claim_lifted(pin) == [(u, LMP, "VERIFIED") for u in LMP_UNITS]
-    assert _claim_lifted(_store()) == [(u, LMP, "VERIFIED") for u in LMP_UNITS]
+    assert [x for x in _claim_lifted(pin) if x[1] == LMP] == [(u, LMP, "VERIFIED") for u in LMP_UNITS]
+    assert [x for x in _claim_lifted(_store()) if x[1] == LMP] == [(u, LMP, "VERIFIED") for u in LMP_UNITS]
+    assert {x[1] for x in _claim_lifted(pin)} == set(S.CLAIM_LIFTS) == {LMP, "positive_depth_under_cfl"}
     ct = S.claim_theorems(pin)[LMP]
     rec = json.loads(S.HARTEN_RESULTS.read_text())["theorems"]
     for n, uid in enumerate(LMP_UNITS):
@@ -422,7 +424,7 @@ def test_a_stale_rejected_or_other_record_does_not_lift(harten):
     for bad, status in ((stale, "not run"), (rejected, "rejected"), (other, "not stated")):
         records = {S.HARTEN_RESULTS: bad}
         assert S.claim_theorems(pin, records)[LMP][LMP_UNITS[1]]["status"] == status
-        assert _claim_lifted(pin, records) == [(LMP_UNITS[0], LMP, "VERIFIED")]
+        assert [x for x in _claim_lifted(pin, records) if x[1] == LMP] == [(LMP_UNITS[0], LMP, "VERIFIED")]
     rows = S.level_rows(S._paper_numbers().PAPER_STORE, {S.HARTEN_RESULTS: rejected})[3]
     assert sum(r[1:] == (LMP, "VERIFIED", PER_CELL) for r in rows) == 1
     assert sum(r[1:] == (LMP, "VERIFIED", WHOLE) for r in rows) == 1
@@ -459,14 +461,17 @@ DEPTH_UNITS = ["schemes/systems/broken-shallow-water-nonconservative.json",
 
 def test_the_per_cell_depth_units_are_stated(depth):
     """The store's verdicts with the per-cell label resting on depth_positivity_exact are on three units (all
-    positive_depth_under_cfl); each gets a theorem per cell, the whole-domain theorem and the claim, last. The split
-    trees are full: 1, 1 and 32 leaves, every one a cell of the check."""
+    positive_depth_under_cfl); each gets a theorem per cell, the whole-domain theorem, the one step and the claim over
+    every step n, last, with the induction in the file's own preamble. The split trees are full: 1, 1 and 32 leaves,
+    every one a cell of the check."""
     assert S.depth_units(_store()) == DEPTH_UNITS
     for n, uid in enumerate(DEPTH_UNITS):
         ob = depth[uid]
         assert not isinstance(ob, str), ob
-        assert [x[0] for x in ob[-2:]] == [f"d{n}_depth_whole", f"d{n}_positive_depth"]
-        assert "SignCover.whole" in ob[-2][2] and f"d{n}_depth_whole lam g hm1 h0 hp1 (mm1 / hm1)" in ob[-1][2]
+        assert isinstance(ob, S.Prefixed) and ob.pre == S.DEPTH_INDUCTION and S.DEPTH_INDUCTION in S.source(ob)
+        assert [x[0] for x in ob[-3:]] == [f"d{n}_depth_whole", f"d{n}_positive_depth", f"d{n}_positive_depth_all_n"]
+        assert "SignCover.whole" in ob[-3][2] and f"d{n}_depth_whole lam g hm1 h0 hp1 (mm1 / hm1)" in ob[-2][2]
+        assert "DepthInduction.step_induction L R h" in ob[-1][2] and f"exact d{n}_positive_depth lam g " in ob[-1][2]
     assert [S._DCELLS[u] for u in DEPTH_UNITS] == [1, 1, 32]
 
 
@@ -476,8 +481,8 @@ def test_the_depth_statements_are_about_the_real_state(depth):
     the spec at the three stencil cells; its conclusion is the spec's depth update (over h_j and m_j) > 0."""
     for n, uid in enumerate(DEPTH_UNITS):
         spec, r = S._depth_checked(S.unit_specs({uid})[uid])
-        whole, claim = depth[uid][-2][1], depth[uid][-1][1]
-        for text in (whole, claim):
+        whole, claim, all_n = depth[uid][-3][1], depth[uid][-2][1], depth[uid][-1][1]
+        for text in (whole, claim, all_n):
             assert not re.search(r"\b(v_)?[swz]_(m1|0|p1)\b", text), uid
         c = S.lean_cert.rat(Fraction(spec["claims"]["riemann"]["cfl"]))
         hyps = ("0 < lam → 0 < g → 0 < hm1 → 0 < h0 → 0 < hp1 → "
@@ -486,6 +491,25 @@ def test_the_depth_statements_are_about_the_real_state(depth):
         H = S.real(S.systems.read(spec)["update"][0], {x: x for x in ("lam", "g", "hm1", "h0", "hp1", "mm1", "m0", "mp1")},
                    set(S.DPOS), roots)
         assert claim == f"∀ lam g hm1 h0 hp1 mm1 m0 mp1 : ℝ, {hyps}0 < {H}"
+        Mo = S.real(S.systems.read(spec)["update"][1], {x: x for x in ("lam", "g", "hm1", "h0", "hp1", "mm1", "m0", "mp1")},
+                    set(S.DPOS), [])
+        at = "(h n (L i)) (h n i) (h n (R i)) (m n (L i)) (m n i) (m n (R i))"
+        assert all_n == (
+            "∀ (ι : Type) (L R : ι → ι) (lam g : ℝ) (h m : ℕ → ι → ℝ), 0 < lam → 0 < g → (∀ i, 0 < h 0 i) → "
+            f"(∀ n i, h (n + 1) i = (fun hm1 h0 hp1 mm1 m0 mp1 : ℝ => {H}) {at}) → "
+            f"(∀ n i, m (n + 1) i = (fun hm1 h0 hp1 mm1 m0 mp1 : ℝ => {Mo}) {at}) → "
+            f"∀ n, (∀ k < n, ∀ i, lam * (|m k i / h k i| + Real.sqrt (g * h k i)) ≤ {c}) → ∀ i, 0 < h n i")
+
+
+def test_the_induction_lemma_is_the_induction_over_n():
+    """DEPTH_INDUCTION's one lemma: the step at L i, i, R i of step n, and positive initial depth, give positive depth
+    at step n whenever the CFL condition held at every cell of every step before n (and nothing at step n itself)."""
+    assert ("theorem step_induction {ι : Type*} (L R : ι → ι) (h : ℕ → ι → ℝ) (cfl : ℕ → ι → Prop)\n"
+            "    (step : ∀ n i, 0 < h n (L i) → 0 < h n i → 0 < h n (R i) →\n"
+            "      cfl n (L i) → cfl n i → cfl n (R i) → 0 < h (n + 1) i)\n"
+            "    (h0 : ∀ i, 0 < h 0 i) :\n"
+            "    ∀ n, (∀ k < n, ∀ i, cfl k i) → ∀ i, 0 < h n i := by\n") in S.DEPTH_INDUCTION
+    assert "DepthInduction" not in S.GENERIC and "DepthInduction" not in S.PREAMBLE
 
 
 def test_the_perturbed_depth_claim_is_false():
@@ -528,6 +552,51 @@ def test_depth_files_have_no_escape_hatch(depth):
             assert not re.search(bad, src, re.M), (uid, bad)
 
 
+DEPTH = "positive_depth_under_cfl"
+
+
+def test_depth_verdicts_lift_only_by_an_accepted_claim_over_every_step(depth, monkeypatch):
+    """The gate: a positive_depth_under_cfl verdict is lifted only by an accepted record of its unit's current file
+    that ends in `<tag>_positive_depth_all_n`. With lean_depth_results.json as recorded, the three verdicts lift (in
+    level_rows too); with the one-step files' accepted records (no `_all_n`: a file that ends in `<tag>_positive_depth`,
+    its record accepted for exactly that text), or the `_all_n` records rejected or under another sha, none does."""
+    pin = _pin()
+    rec = json.loads(S.DEPTH_RESULTS.read_text())
+    assert [x for x in _claim_lifted(pin) if x[1] == DEPTH] == [(u, DEPTH, "VERIFIED") for u in DEPTH_UNITS]
+    rows = S.level_rows(S._paper_numbers().PAPER_STORE)[3]
+    assert sum(r[1:] == (DEPTH, "VERIFIED", WHOLE) for r in rows) == 3
+    assert sum(r[1:] == (DEPTH, "VERIFIED", PER_CELL) for r in rows) == 0
+    st = S.depth_status(pin, rec)
+    for n, uid in enumerate(DEPTH_UNITS):
+        assert [name for name, _ in st[uid]["statements"]] == [f"d{n}_positive_depth_all_n"]
+    shas = {S.sha(S.source(depth[u])): u for u in DEPTH_UNITS}
+    rejected = {**rec, "theorems": {h: ({**t, "status": "rejected"} if h in shas else t) for h, t in rec["theorems"].items()}}
+    stale = {**rec, "theorems": {(h[::-1] if h in shas else h): t for h, t in rec["theorems"].items()}}
+    for bad, status in ((rejected, "rejected"), (stale, "not run")):
+        records = {S.DEPTH_RESULTS: bad}
+        assert {u: e["status"] for u, e in S.claim_theorems(pin, records)[DEPTH].items()} == {u: status for u in DEPTH_UNITS}
+        assert [x for x in _claim_lifted(pin, records) if x[1] == DEPTH] == []
+    rows = S.level_rows(S._paper_numbers().PAPER_STORE, {S.DEPTH_RESULTS: rejected})[3]
+    assert sum(r[1:] == (DEPTH, "VERIFIED", PER_CELL) for r in rows) == 3
+    # the one-step files: every theorem up to `<tag>_positive_depth`, accepted for exactly that text
+    step = {u: S.Prefixed(depth[u][:-1]) for u in DEPTH_UNITS}
+    for ob in step.values():
+        ob.pre = S.DEPTH_INDUCTION
+    one = {"theorems": {S.sha(S.source(ob)): {"unit": u, "name": ob[-1][0], "theorems": len(ob), "status": "accepted",
+                                              "seconds": 1.0, "exit": 0, "log": ""} for u, ob in step.items()}}
+    check, path, _, suffix = S.CLAIM_LIFTS[DEPTH]
+    monkeypatch.setitem(S.CLAIM_LIFTS, DEPTH, (check, path, lambda store: dict(step), suffix))
+    ct = S.claim_theorems(pin, {S.DEPTH_RESULTS: one})[DEPTH]
+    assert {u: e["status"] for u, e in ct.items()} == {u: "not stated" for u in DEPTH_UNITS}
+    assert [x for x in _claim_lifted(pin, {S.DEPTH_RESULTS: one}) if x[1] == DEPTH] == []
+    monkeypatch.undo()
+    old =json.loads(subprocess.run(["git", "show", "575aa437:benchmark/sign_cover/lean_depth_results.json"], cwd=ROOT,
+                                    capture_output=True, text=True, check=True).stdout)
+    assert {t["name"] for t in old["theorems"].values() if t["status"] == "accepted"} >= {
+        f"d{n}_positive_depth" for n in range(3)}                  # the one-step records the earlier tables cite
+    assert [x for x in _claim_lifted(pin, {S.DEPTH_RESULTS: old}) if x[1] == DEPTH] == []
+
+
 def test_pinned_runs_depth_units_have_the_specs_of_the_pin():
     """The pinned run (PAPER_STORE) has the same depth units, and their spec files are byte for byte those of its
     commits, so the theorems stated from the current specs are about the pinned verdicts' update formulas."""
@@ -536,6 +605,21 @@ def test_pinned_runs_depth_units_have_the_specs_of_the_pin():
     assert S.depth_units(store) == DEPTH_UNITS
     for rev in (store["commit"], store["file_commit"]):
         for f in DEPTH_UNITS:
+            old = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True)
+            assert old.returncode == 0, old.stderr
+            assert old.stdout == (ROOT / f).read_bytes(), (rev, f)
+
+
+def test_pinned_runs_lmp_units_have_the_specs_of_the_pin():
+    """The two local_max_principle_under_cfl verdicts CLAIM_LIFTS lifts in the pinned run are on units whose spec files
+    are byte for byte those of the pin's commits, so the claim theorems stated from the current specs are about the
+    pinned verdicts' updates."""
+    pn = S._paper_numbers()
+    store = json.loads(pn.PAPER_STORE.read_text())
+    assert [u for u in S.harten_units(store) if u in LMP_UNITS] == LMP_UNITS
+    files = ["schemes/limiters/advection-minmod.json", "benchmark/outside/specs/lax-friedrichs-global-advection.json"]
+    for rev in (store["commit"], store["file_commit"]):
+        for f in files:
             old = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True)
             assert old.returncode == 0, old.stderr
             assert old.stdout == (ROOT / f).read_bytes(), (rev, f)

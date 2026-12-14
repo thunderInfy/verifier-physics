@@ -4,48 +4,48 @@
   "name": "office worker VM"
  },
  "theorems": {
-  "5c3633b924a30d46ca0b": {
-   "exit": 0,
-   "log": "'d2_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf11' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf12' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf13' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf14' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf15' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf17' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf29' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf30' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf31' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_positive_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-   "name": "d2_positive_depth",
-   "seconds": 3171.9,
-   "status": "accepted",
-   "theorems": 35,
-   "unit": "schemes/systems/shallow-water-rusanov.json"
-  },
-  "6e666ab9b0092dcdce09": {
+  "18dd5a2ac14bf8ebc521": {
    "errors": [
-    "/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:142: error: linarith failed to find a contradiction",
-    "/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:248: error: linarith failed to find a contradiction",
-    "/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:354: error: linarith failed to find a contradiction",
-    "/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:460: error: linarith failed to find a contradiction",
-    "/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:566: error: linarith failed to find a contradiction"
+    "/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:142: error: linarith failed to find a contradiction",
+    "/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:248: error: linarith failed to find a contradiction",
+    "/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:354: error: linarith failed to find a contradiction",
+    "/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:460: error: linarith failed to find a contradiction",
+    "/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:566: error: linarith failed to find a contradiction"
    ],
    "exit": 1,
-   "log": "'dn0_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:142: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:248: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:354: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:460: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:566: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:103:672: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:107:142: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:107:248: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:107:354: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:107:460: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:107:566: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:107:672: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:111:142: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:111:248: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:111:354: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:111:460: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:111:566: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:111:672: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:115:142: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:115:248: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:115:354: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:115:460: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:115:566: error: linarith failed to find a contradiction\n/tmp/w1340_depth_run/6e666ab9b0092dcdce09.lean:115:672: error: linarith failed to find a contradiction\n'dn0_depth_leaf0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'dn0_depth_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'dn0_positive_depth' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
-   "name": "dn0_positive_depth",
-   "seconds": 29.5,
+   "log": "'dn0_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:142: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:248: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:354: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:460: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:566: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:126:672: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:130:142: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:130:248: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:130:354: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:130:460: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:130:566: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:130:672: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:134:142: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:134:248: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:134:354: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:134:460: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:134:566: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:134:672: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:138:142: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:138:248: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:138:354: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:138:460: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:138:566: error: linarith failed to find a contradiction\n/tmp/w1366-depth/18dd5a2ac14bf8ebc521.lean:138:672: error: linarith failed to find a contradiction\n'dn0_depth_leaf0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'dn0_depth_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'dn0_positive_depth' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'dn0_positive_depth_all_n' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+   "name": "dn0_positive_depth_all_n",
+   "seconds": 93.4,
    "status": "rejected",
-   "theorems": 4,
+   "theorems": 5,
    "unit": "schemes/systems/shallow-water-lax-friedrichs.json with cfl 3/2"
   },
-  "7c82f3f5639b62478b98": {
+  "2f017b07f419f6db465e": {
    "exit": 0,
-   "log": "'d0_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd0_depth_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd0_depth_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd0_positive_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-   "name": "d0_positive_depth",
-   "seconds": 33.2,
+   "log": "'d0_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd0_depth_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd0_depth_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd0_positive_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd0_positive_depth_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "d0_positive_depth_all_n",
+   "seconds": 130.5,
    "status": "accepted",
-   "theorems": 4,
+   "theorems": 5,
    "unit": "schemes/systems/broken-shallow-water-nonconservative.json"
   },
-  "84f7ed929884c10365e4": {
+  "79a3ea8285716ab42124": {
    "exit": 0,
-   "log": "'d1_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd1_depth_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd1_depth_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd1_positive_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-   "name": "d1_positive_depth",
-   "seconds": 33.0,
+   "log": "'d1_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd1_depth_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd1_depth_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd1_positive_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd1_positive_depth_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "d1_positive_depth_all_n",
+   "seconds": 87.4,
    "status": "accepted",
-   "theorems": 4,
+   "theorems": 5,
    "unit": "schemes/systems/shallow-water-lax-friedrichs.json"
+  },
+  "cfa53459ac3e3238296d": {
+   "exit": 0,
+   "log": "'d2_depth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf11' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf12' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf13' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf14' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf15' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf17' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf29' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf30' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_leaf31' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_depth_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_positive_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'd2_positive_depth_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "d2_positive_depth_all_n",
+   "seconds": 5542.9,
+   "status": "accepted",
+   "theorems": 36,
+   "unit": "schemes/systems/shallow-water-rusanov.json"
   }
  }
 }

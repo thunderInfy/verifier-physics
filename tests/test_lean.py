@@ -1331,6 +1331,9 @@ def test_whole_domain_depth_positivity_accepted_and_a_wider_cfl_rejected():
     spec, r = S._depth_checked(S.unit_specs({uid})[uid])
     good = S.depth_obligation(spec, r, "live")
     bad = S.depth_obligation(spec, r, "wide", cfl=Fraction(3, 2))
-    out = lean_backend.check_batch(good + bad, preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS, timeout=1200)
+    out = lean_backend.check_batch(list(good) + list(bad), preamble=S.PREAMBLE + "\n\n" + good.pre, module=S.MODULE,
+                                   opens=S.OPENS, timeout=1200)
     assert all(out[n].ok for n, _, _ in good), [out[n].log[-3000:] for n, _, _ in good if not out[n].ok]
+    assert good[-1][0] == "live_positive_depth_all_n"
     assert out["wide_depth_pos"].ok and not out["wide_depth_whole"].ok and not out["wide_positive_depth"].ok
+    assert not out["wide_positive_depth_all_n"].ok

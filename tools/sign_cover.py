@@ -41,8 +41,10 @@ Here:
   also cover the pinned run's units (`harten_all`).
 - `depth_obligation`: the same for the per-cell verdicts of `systems.depth_positivity_exact`, whose cells keep
   sqrt(g h_j) as a relaxed variable: the per-cell facts are used at that square root itself, so the cells are about
-  the real state; one theorem per cell, the whole-domain theorem through `whole`, and the positive-depth claim from it
-  (`emit-depth` / `ingest-depth`, records in lean_depth_results.json; a section of the table, no level changed).
+  the real state; one theorem per cell, the whole-domain theorem through `whole`, the one-step positive depth from it,
+  and the claim over every step n by induction (`DEPTH_INDUCTION`) (`emit-depth` / `ingest-depth`, records in
+  lean_depth_results.json; a section of the table; an accepted claim over n lifts the unit's positive_depth_under_cfl
+  verdicts, `CLAIM_LIFTS`).
 """
 from __future__ import annotations
 
@@ -723,9 +725,18 @@ def whole_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) -> 
     return items + [(f"{tag}_monotonicity_whole", whole_statement(M), whole_proof(M, tag))]
 
 
+class Prefixed(list):
+    """Theorems with a preamble of their own: `pre` goes after PREAMBLE, `module` names the imports."""
+    pre, module = "", MODULE
+
+
 def source(items: list) -> str:
-    """The file `check_batch` writes for these theorems (the text that is hashed and run)."""
-    return f"import {MODULE}\nopen {OPENS}\n\n{PREAMBLE}\n" + "".join(lean_backend._theorem(*it) + "\n" for it in items)
+    """The file `check_batch` writes for these theorems (the text that is hashed and run); for `Prefixed` theorems
+    with their imports and their own preamble after PREAMBLE."""
+    body = "".join(lean_backend._theorem(*it) + "\n" for it in items)
+    if isinstance(items, Prefixed):
+        return f"import {items.module}\nopen {OPENS}\n\n{PREAMBLE}\n\n{items.pre}\n" + body
+    return f"import {MODULE}\nopen {OPENS}\n\n{PREAMBLE}\n" + body
 
 
 # ---------------------------------------------------------------- the whole-domain theorem (tvd_harten)
@@ -967,18 +978,15 @@ DIMPORTS = ("Mathlib.Topology.Order.OrderClosed", "Mathlib.Topology.Algebra.Ring
 DMODULE = MODULE + "".join(f"\nimport {m}" for m in DIMPORTS)      # check_batch writes `import {module}`
 
 
-class Dense(list):
+class Dense(Prefixed):
     """The theorems of a dense-route file; `pre` (DENSE and the definition of H) and `module` (the imports) go in front
     of them; `leaves`, `kept`: the leaves of its split and how many of them are kept halves."""
     pre, module, leaves, kept = "", MODULE, 0, 0
 
 
 def harten_source(ob) -> str:
-    """`source`, or for the dense route the same with its imports and preamble (the text `check_batch` runs)."""
-    if not isinstance(ob, Dense):
-        return source(ob)
-    return (f"import {ob.module}\nopen {OPENS}\n\n{PREAMBLE}\n\n{ob.pre}\n"
-            + "".join(lean_backend._theorem(*it) + "\n" for it in ob))
+    """`source`: for the dense route with its imports and preamble (the text `check_batch` runs)."""
+    return source(ob)
 
 
 def _dense_tree(e, delta) -> tuple[list, tuple, list]:
@@ -1440,17 +1448,85 @@ def depth_claim_proof(M: dict, tag: str) -> str:
     return "\n".join(lines)
 
 
-def depth_obligation(spec: dict, r: dict, tag: str, drop: int | None = None, cfl: Fraction | None = None) -> list:
+# The induction over n, in front of every depth file only (in GENERIC it would change the text, and so stale the Lean
+# record, of every other file). Cells `ι` with the neighbour maps L, R: on a periodic grid L i = i - 1, R i = i + 1;
+# a boundary that copies grid states into ghost cells is the same with L, R sending an edge cell to the cell copied.
+DEPTH_INDUCTION = """\
+namespace DepthInduction
+
+/-- The induction over n. Depths `h n i` on cells `ι` with left and right neighbours `L i`, `R i`; `cfl n j`: the CFL
+condition at cell j of step n. If each step keeps the depth positive at i whenever it is positive and the CFL
+condition holds at L i, i and R i, then positive initial depth stays positive at step n as long as the CFL condition
+held at every cell of the steps before n. -/
+theorem step_induction {ι : Type*} (L R : ι → ι) (h : ℕ → ι → ℝ) (cfl : ℕ → ι → Prop)
+    (step : ∀ n i, 0 < h n (L i) → 0 < h n i → 0 < h n (R i) →
+      cfl n (L i) → cfl n i → cfl n (R i) → 0 < h (n + 1) i)
+    (h0 : ∀ i, 0 < h 0 i) :
+    ∀ n, (∀ k < n, ∀ i, cfl k i) → ∀ i, 0 < h n i := by
+  intro n
+  induction n with
+  | zero => intro _; exact h0
+  | succ n ih =>
+    intro hc i
+    have hp := ih (fun k hk => hc k (Nat.lt_succ_of_lt hk))
+    have hn := hc n (Nat.lt_succ_self n)
+    exact step n i (hp _) (hp _) (hp _) (hn _) (hn _) (hn _)
+
+end DepthInduction
+"""
+DSTENCIL = ("hm1", "h0", "hp1", "mm1", "m0", "mp1")
+
+
+def _depth_all_n_name(tag: str) -> str:
+    return f"{tag}_positive_depth_all_n"
+
+
+def _depth_cfl(M: dict, h: str, m: str) -> str:
+    return f"lam * (|{m} / {h}| + Real.sqrt (g * {h})) ≤ {lean_cert.rat(M['c'])}"
+
+
+def depth_all_n_statement(spec: dict, M: dict) -> str:
+    """The verdict's claim over every step n (claims.py `_DEPTH_STEP`, the registry's "for all positive data and every
+    step at which the CFL condition holds on every stencil"): cells ι with neighbour maps L, R (periodic, or a boundary
+    that copies grid states into ghost cells), lam > 0 and g > 0 fixed, positive initial depth, the orbit (h^n, m^n) of
+    the unit's full update (depth and momentum, as the spec writes them, at the stencil L i, i, R i), and the CFL
+    condition at every cell of every step before n, a hypothesis about the orbit itself: then h^n_i > 0 at every i."""
+    upd = systems.read(spec)["update"]
+    if len(upd) != 2:
+        raise Unsupported(f"the update has {len(upd)} components, not (h, m)")
+    names = {x: x for x in ("lam", "g", *DSTENCIL)}
+    args = " ".join(f"({x} n {j})" for x in ("h", "m") for j in ("(L i)", "i", "(R i)"))
+    steps = "".join(f"(∀ n i, {x} (n + 1) i = (fun {' '.join(DSTENCIL)} : ℝ => {real(e, names, set(DPOS), [])}) {args}) → "
+                    for x, e in zip(("h", "m"), upd))
+    return ("∀ (ι : Type) (L R : ι → ι) (lam g : ℝ) (h m : ℕ → ι → ℝ), 0 < lam → 0 < g → (∀ i, 0 < h 0 i) → "
+            f"{steps}∀ n, (∀ k < n, ∀ i, {_depth_cfl(M, 'h k i', 'm k i')}) → ∀ i, 0 < h n i")
+
+
+def depth_all_n_proof(M: dict, tag: str) -> str:
+    """`DepthInduction.step_induction` with the step `<tag>_positive_depth` at the stencil L i, i, R i of step n (the
+    depth update rewritten by the orbit's hypothesis); the momentum update is not used (it enters only through the
+    CFL premise, which is on the orbit)."""
+    at = " ".join(f"({x} n {j})" for x in ("h", "m") for j in ("(L i)", "i", "(R i)"))
+    return "\n".join([
+        "intro ι L R lam g h m hlam hg hpos hh _hm",
+        f"exact DepthInduction.step_induction L R h (fun k j => {_depth_cfl(M, 'h k j', 'm k j')})",
+        f"  (fun n i a b c d e f => by rw [hh n i]; exact {_depth_claim_name(tag)} lam g {at} hlam hg a b c d e f) hpos"])
+
+
+def depth_obligation(spec: dict, r: dict, tag: str, drop: int | None = None, cfl: Fraction | None = None) -> Prefixed:
     """[(name, statement, proof)] for a depth_positivity_exact VERIFIED: `<tag>_depth_pos` (a + b + c > 0 with a, b,
     c >= 0 and x, y, z > 0 gives a x + b y + c z > 0), one theorem per cell, the whole-domain theorem
-    `<tag>_depth_whole` over (h_j, u_j) citing them, then (not with `drop`) the verdict's claim itself over (h_j, m_j)
-    from it, last. `drop` / `cfl`: the negative tests of `depth_parts`."""
+    `<tag>_depth_whole` over (h_j, u_j) citing them, then (not with `drop`) the one step over (h_j, m_j) from it,
+    `<tag>_positive_depth`, and the verdict's claim itself over every step n from that, `<tag>_positive_depth_all_n`,
+    last. The file's own preamble is DEPTH_INDUCTION. `drop` / `cfl`: the negative tests of `depth_parts`."""
     M = depth_parts(spec, r, drop, cfl)
-    items = [(f"{tag}_depth_pos", DEPTH_POS, DEPTH_POS_PROOF)]
+    items = Prefixed([(f"{tag}_depth_pos", DEPTH_POS, DEPTH_POS_PROOF)])
+    items.pre = DEPTH_INDUCTION
     items += [(_depth_name(tag, i), depth_leaf_statement(M, i), depth_leaf_proof(M, i)) for i in M["listed"]]
     items.append((f"{tag}_depth_whole", whole_statement(M), whole_proof(M, tag)))
     if drop is None:
         items.append((_depth_claim_name(tag), depth_claim_statement(M), depth_claim_proof(M, tag)))
+        items.append((_depth_all_n_name(tag), depth_all_n_statement(spec, M), depth_all_n_proof(M, tag)))
     return items
 
 
@@ -1772,11 +1848,12 @@ def emit(dest: Path) -> None:
 
 def judge(items: list, rec: dict, gluing: bool = False) -> bool:
     """Acceptance by `lean_backend.check_batch` itself, its `_run` answered from the record: every theorem of
-    the file accepted. gluing: the file of `gluing_source` (its imports and preamble); a `Dense` file: its own."""
+    the file accepted. gluing: the file of `gluing_source` (its imports and preamble); a `Prefixed` file (the dense route,
+    the depth files): its own."""
     saved = lean_backend._run
     lean_backend._run = lambda src, timeout: (rec["exit"] == 0, rec["log"])
     try:
-        if isinstance(items, Dense):
+        if isinstance(items, Prefixed):
             pre, mod = PREAMBLE + "\n\n" + items.pre, items.module
         else:
             pre, mod = (GPREAMBLE, GMODULE) if gluing else (PREAMBLE, MODULE)
@@ -2011,6 +2088,10 @@ def _depth_checked(spec: dict) -> tuple[dict, dict]:
 def depth_obligations(store: dict, negative: bool = False) -> dict:
     """{unit id: [(name, statement, proof)]} (`depth_obligation`, tags d0, d1, ... in MAIN_STORE's order) or {unit id:
     "not stated: ..."}; with negative=True also {"<unit id> with cfl c": (...)} for NEGATIVE_DEPTH."""
+    return _memo(("depth", tuple(depth_units(store)), negative), lambda: _depth_obligations(store, negative))
+
+
+def _depth_obligations(store: dict, negative: bool) -> dict:
     ids = depth_units(store)
     specs = unit_specs(set(ids) | {uid for uid, _ in NEGATIVE_DEPTH} if negative else set(ids))
     ref = depth_units(main_store()[1])
@@ -2065,13 +2146,14 @@ def depth_status(store: dict, results: dict) -> dict:
         t = results["theorems"].get(sha(source(ob)))
         out[uid] = {"status": "not run" if t is None else t["status"], "seconds": None if t is None else t["seconds"],
                     "name": ob[-1][0], "theorems": len(ob), "cells": _DCELLS[uid],
-                    "statements": [(n, s) for n, s, _ in ob if n.endswith("_positive_depth")]}
+                    "statements": [(n, s) for n, s, _ in ob if n.endswith("_positive_depth_all_n")]}
     return out
 
 
 def _depth_section(store: dict) -> tuple[list, dict]:
     """(lines, depth_status) for the units whose depth_positivity_exact cells have a whole-domain theorem
-    (`depth_obligation`) and its Lean record (DEPTH_RESULTS, timed on its own host). It changes no level above."""
+    (`depth_obligation`) and its Lean record (DEPTH_RESULTS, timed on its own host). The levels above take its
+    accepted claims over every step n through `CLAIM_LIFTS`, not from this section."""
     results = json.loads(DEPTH_RESULTS.read_text()) if DEPTH_RESULTS.exists() else {"theorems": {}}
     st = depth_status(store, results)
     out = ["", "## Lean whole-domain theorems of depth_positivity_exact (positive depth)", "",
@@ -2085,22 +2167,30 @@ def _depth_section(store: dict) -> tuple[list, dict]:
            "dropped), and `SignCover.whole` applies unchanged. `<tag>_depth_whole`: for lam > 0, g > 0, h_j > 0 and "
            "lam (|u_j| + sqrt(g h_j)) <= c at the three stencil cells, some cell holds, h_i^{n+1} (its other square roots "
            "|x| as Real.sqrt (x ^ 2), rewritten on the cell) equals sum_j c_j h_j there, every c_j >= 0 and sum_j c_j > 0. "
-           "From it, `<tag>_positive_depth` is the verdict's claim itself over the spec's variables (h_j, m_j): the "
-           "induction step h_j^n > 0 and lam (|m_j / h_j| + sqrt(g h_j)) <= c for j = i-1, i, i+1 give h_i^{n+1} > 0 "
-           "(the induction over n is not part of the theorem). Unlike the tvd_harten claims above, these keep lam > 0 as "
+           "From it, `<tag>_positive_depth` is one step over the spec's variables (h_j, m_j): h_j^n > 0 and "
+           "lam (|m_j / h_j| + sqrt(g h_j)) <= c for j = i-1, i, i+1 give h_i^{n+1} > 0. From that, by induction over n "
+           "in Lean (`DepthInduction.step_induction`, in the depth files' own preamble), `<tag>_positive_depth_all_n` "
+           "is the verdict's claim itself, over every step: on cells with neighbour maps L, R (a periodic grid, or a "
+           "boundary that copies grid states into ghost cells), for lam > 0 and g > 0, positive initial depth, the "
+           "orbit (h^n, m^n) of the unit's full update (depth and momentum as the spec writes them, at the stencil L i, "
+           "i, R i) and the CFL condition at every cell of every step before n (a hypothesis about the orbit itself), "
+           "h^n_i > 0 at every cell. An accepted `<tag>_positive_depth_all_n` for the current text lifts the unit's "
+           "positive_depth_under_cfl verdicts in the counts above (`CLAIM_LIFTS`); the one-step theorem alone never "
+           "does. Unlike the tvd_harten claims above, these keep lam > 0 as "
            "a hypothesis, and rightly: the check's claim is for lam = dt/dx > 0 with an upper CFL bound only (no closed "
            "range that holds 0), and Lax-Friedrichs's flux divides by 2*lam, undefined at lam = 0. An independent review "
            "found the `<tag>_positive_depth` statements to match their specs: "
-           "`benchmark/sign_cover/referee/harten-depth-statements-review.json`. The levels and counts "
-           "above are not changed by this section.", "",
+           "`benchmark/sign_cover/referee/harten-depth-statements-review.json`; a review of the "
+           "`<tag>_positive_depth_all_n` statements against the claim found them to match "
+           "(`benchmark/sign_cover/referee/depth-all-n-statements-review.json`, not blind).", "",
            "| unit | cells | theorems | Lean | wall s |", "|---|---:|---:|---|---:|"]
     for uid, w in sorted(st.items()):
         out.append(f"| {uid} | {'' if w['cells'] is None else w['cells']} | {w['theorems'] or ''} | "
                    f"{w.get('note') or w['status']} | {'' if w['seconds'] is None else w['seconds']} |")
     host = results.get("host")
     if host:
-        out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas, one theorem per cell, the "
-                f"whole-domain theorem and the claim), import included, on {host.get('name', '?')} "
+        out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas and the induction, one theorem "
+                f"per cell, the whole-domain theorem, the step and the claim), import included, on {host.get('name', '?')} "
                 f"({host.get('cpus', '?')} CPUs)."]
     done = [(uid, w) for uid, w in sorted(st.items()) if w["status"] == "accepted"]
     if done:
@@ -2277,6 +2367,8 @@ def lifted(store: dict, uid: str, v: dict) -> bool:
 # lean_harten_results.json state the local maximum principle only.
 CLAIM_LIFTS = {
     "local_max_principle_under_cfl": ("tvd_harten", HARTEN_RESULTS, harten_obligations, "_local_max_principle"),
+    # the claim over every step n (induction over n in Lean); the one-step `<tag>_positive_depth` never lifts
+    "positive_depth_under_cfl": ("depth_positivity_exact", DEPTH_RESULTS, depth_obligations, "_positive_depth_all_n"),
 }
 
 
@@ -2436,13 +2528,20 @@ def table_text(path: Path | None = None) -> str:
             "whose file ends in the claim): " + ("; ".join(f"{c}: {n} verdict(s) on {', '.join(us)}"
                                                          for c, (n, us) in sorted(up.items())) or "none") + ".",
             "", "Not covered: these per-cell verdicts stay `Lean, per cell + cover in Python` in the counts above: "
-            + ("; ".join(f"{uid} ({c} {vd}: {why})" for uid, c, vd, why in stay) or "none") + ". "
-            "The tvd_under_cfl ones stay because TV non-increase is not proved per unit: the tvd_harten theorems state "
-            "the local maximum principle only (Harten's lemma, lean/PhysVerify/Harten.lean, is not composed with them "
-            "per unit). The depth_positivity_exact ones stay because `<tag>_positive_depth` is one step (the induction "
-            "step), not the claim over every step n." + (" Without an accepted whole-domain theorem: " + "; ".join(open_)
-                                                         + "." if open_ else ""), ""]
+            + ("; ".join(f"{uid} ({c} {vd}: {why})" for uid, c, vd, why in stay) or "none") + "."
+            + "".join(why for c, why in _STAY_WHY.items() if any(s[1] == c for s in stay))
+            + (" Without an accepted whole-domain theorem: " + "; ".join(open_) + "." if open_ else ""), ""]
     return "\n".join(out)
+
+
+_STAY_WHY = {  # why a claim's per-cell verdicts stay, printed when some do
+    "tvd_under_cfl": " The tvd_under_cfl ones stay because TV non-increase is not proved per unit: the tvd_harten "
+                     "theorems state the local maximum principle only (Harten's lemma, lean/PhysVerify/Harten.lean, is "
+                     "not composed with them per unit).",
+    "positive_depth_under_cfl": " A positive_depth_under_cfl verdict is lifted only by an accepted "
+                                "`<tag>_positive_depth_all_n` (the claim over every step n), never by the one step "
+                                "`<tag>_positive_depth`.",
+}
 
 
 def _claim_levels(store: dict, whole: dict) -> tuple[dict, list]:
