@@ -690,7 +690,7 @@ class Recorder:
     def __init__(self):
         self.calls = []
 
-    def order(self, method, p, *, free_sets=None, seconds=None, witness=True):
+    def order(self, method, p, *, free_sets=None, steps=None, witness=True):
         self.calls.append(("order", copy.deepcopy(method), p, None, {"witness": witness}))
         A = method.get("butcher", {}).get("A", [[]])
         if any(isinstance(x, float) for r in A for x in r):

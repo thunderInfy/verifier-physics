@@ -152,7 +152,7 @@ def newton_point(lit: dict, p: int) -> tuple[dict, str]:
     The verdict dict does not carry the point. Falls back to the printed values when Newton fails."""
     from physverify.rk_box import _pvars
     prob = imex_box.LitProblem(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"], lit["b_I"], p)
-    search = imex_box._ImexSearch(prob, time.monotonic() + imex_box.IMEX_MAX_SECONDS, imex_box.IMEX_MAX_SECONDS)
+    search = imex_box._ImexSearch(prob, imex_box.IMEX_MAX_STEPS)
     rows = [k for k, (_lab, g, _req) in enumerate(prob.conditions) if _pvars(g)]
     try:
         x, why = search.newton_point(rows)

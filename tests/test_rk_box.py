@@ -429,17 +429,47 @@ def test_a_binary_float_entry_is_refused():
         R.order(GILL, 6)
 
 
-def test_the_time_limit_gives_unknown():
-    r = R.order(KM, 4, seconds=0)
-    assert r["verdict"] == R.UNKNOWN and r["reason"].startswith("limit: ")
+def test_the_step_limit_gives_unknown():
+    r = R.order(KM, 4, steps=0)
+    assert r["verdict"] == R.UNKNOWN and r["reason"].startswith("limit: more than 0 steps (")
+    assert r["reason"].endswith("; physverify/rk_box.py MAX_STEPS)")
 
 
-LIMIT_SECONDS = 30.0     # stated bound for one verdict on a 4- or 5-stage tableau at p = 4 on this 2-CPU VM
+def _no_time(r):
+    return {k: v for k, v in r.items() if k != "seconds"}       # "seconds" is measured, informational only
+
+
+def test_the_step_limit_is_deterministic():
+    """The limit counts search steps (MAX_STEPS), not time: Gill at order 4 is decided with the default budget, and
+    with a budget of 20 steps it stops at the same place, with the same output, every time."""
+    assert R.order(GILL, 4)["verdict"] == R.VERIFIED
+    a, b = R.order(GILL, 4, steps=20), R.order(GILL, 4, steps=20)
+    assert a["reason"] == "limit: more than 20 steps (exact witness; physverify/rk_box.py MAX_STEPS)"
+    assert a["verdict"] == R.UNKNOWN and _no_time(a) == _no_time(b)
+
+
+def test_verdicts_do_not_depend_on_the_clock(monkeypatch):
+    """A clock that jumps 1e6 s at every reading (a very loaded machine) changes no verdict, reason or certificate."""
+    cases = [(GILL, 4), (GILL, 5), (KM, 4)]
+    before = [_no_time(R.order(m, p)) for m, p in cases]
+    assert [r["verdict"] for r in before] == [R.VERIFIED, R.REFUTED, R.VERIFIED]
+    t = [0.0]
+
+    def jump():
+        t[0] += 1e6
+        return t[0]
+    monkeypatch.setattr(R.time, "monotonic", jump)
+    after = [R.order(m, p) for m, p in cases]
+    assert all(r["seconds"] >= 1e6 for r in after)              # the clock did jump
+    assert [_no_time(r) for r in after] == before
+
+
+LIMIT_SECONDS = 30.0    # stated bound for one verdict on a 4- or 5-stage tableau at p = 4 on this 2-CPU VM
 
 
 def test_wall_time_of_4_and_5_stage_tableaux_at_order_4():
     for name, m in (("Gill (4 stages)", GILL), ("Kutta-Merson (5 stages)", KM),
                     ("SSPRK(5,4) Shu-Osher (5 stages)", ssp.METHODS["ssprk54"])):
         r = _run(name, m, 4)
-        assert r["seconds"] < LIMIT_SECONDS < R.MAX_SECONDS
+        assert r["seconds"] < LIMIT_SECONDS
     print("\nwall times:", {k: round(v, 2) for k, v in TIMES.items()})

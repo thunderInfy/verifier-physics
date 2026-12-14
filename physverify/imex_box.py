@@ -92,7 +92,9 @@ arithmetic for enclosures and the Krawczyk image). A failure there is UNKNOWN('c
 LIMITS (policy limits, not claims about any input; a hit is UNKNOWN('limit: ...') with n and m counted):
   IMEX_MAX_STAGES = 8 stages per side (rk_box.MAX_STAGES and irk.MAX_STAGES; NOT rk_box.MAX_STAGES_IMPLICIT = 4,
       which bounds the Leibniz determinant of the R(inf) row, and no determinant is formed here);
-  IMEX_MAX_SECONDS = 60 s of wall time per verdict;
+  IMEX_MAX_STEPS = 2500 search steps per verdict (calls of _ImexSearch.tick, counted as in rk_box; a count, not a
+      time, so the verdict depends on the input alone; until 2026-12-14 it was 60 s of wall time). The largest
+      decided verdict of the tested and pinned inputs needs 533 steps (research/notes/box-step-budget.md);
   IMEX_MAX_WITNESS_POINTS = 512 is rk_box's MAX_WITNESS_POINTS: the reused witness search reads rk_box's constant,
       so this name records the value in force (checked at import) rather than sets it (rk_box.py is unchanged);
   IMEX_MAX_FREE_SETS = 4: the first 4 of rk_box's free sets (its list holds up to 20) are tried.
@@ -122,7 +124,7 @@ from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
 
 IMEX_MAX_ORDER = irk_imex.IMEX_MAX_ORDER     # 3: the stage-1 cap of IMEX order conditions
 IMEX_MAX_STAGES = 8                          # stages per side
-IMEX_MAX_SECONDS = 60.0                      # wall time of one verdict
+IMEX_MAX_STEPS = 2500                        # search steps of one verdict (calls of _ImexSearch.tick)
 IMEX_MAX_WITNESS_POINTS = 512                # = rk_box.MAX_WITNESS_POINTS (the reused search reads rk_box's)
 IMEX_MAX_FREE_SETS = 4                       # free sets tried (the first 4 of rk_box's list)
 assert IMEX_MAX_WITNESS_POINTS == rk_box.MAX_WITNESS_POINTS and IMEX_MAX_FREE_SETS <= rk_box.MAX_FREE_SETS
@@ -328,12 +330,13 @@ class LitProblem(ImexProblem):
 
 
 class _ImexSearch(rk_box._Search):
-    """rk_box's search with this module's limits: the wall time named in the reason, at most IMEX_MAX_FREE_SETS
+    """rk_box's search with this module's limits: IMEX_MAX_STEPS named in the reason, at most IMEX_MAX_FREE_SETS
     free sets, and Gauss-Newton started at the printed values (no LP start; module docstring, LIMITS)."""
 
-    def __init__(self, prob, deadline, seconds):
-        super().__init__(prob, deadline)
-        self.seconds = seconds
+    LIMIT_NAME = "physverify/imex_box.py IMEX_MAX_STEPS"
+
+    def __init__(self, prob, max_steps):
+        super().__init__(prob, max_steps)
         self.rows, self.point = None, None          # the system and Newton point of the last newton_point call
 
     def newton_point(self, rows):
@@ -362,11 +365,6 @@ class _ImexSearch(rk_box._Search):
             return 0, at
         sv = np.linalg.svd(J, compute_uv=False)
         return int((sv > RANK_RTOL * sv[0]).sum()), at
-
-    def tick(self, what):
-        if time.monotonic() > self.deadline:
-            raise rk_box._Limit(f"limit: more than {self.seconds} s ({what}; physverify/imex_box.py "
-                                "IMEX_MAX_SECONDS)")
 
     def lp_start(self, rows):
         return None, None               # rk_box.newton_point then starts at u = 0, the printed values
@@ -402,19 +400,20 @@ def text(verdict: str, route: str | None, p: int, cert: dict | None, reason: str
     return f"UNKNOWN: {reason}"
 
 
-def imex_order_box(AE, bE, AI, bI, p: int, *, free_sets: list | None = None, seconds: float | None = None,
+def imex_order_box(AE, bE, AI, bI, p: int, *, free_sets: list | None = None, steps: int | None = None,
                    witness: bool = True) -> dict:
     """The verdict on "a pair in the printed box of (A_E, b_E, A_I, b_I) has IMEX order p" (reading (a); module
     docstring). Never raises on an input: a malformed one is UNKNOWN with "refused": True. Returns {"claim",
     "verdict", "text", "reason", "route", "n", "m", "jacobian_rank", "refused", "certificate", "witness_search",
-    "seconds"}; n and m are integers whenever the input got as far as counting them (None before). free_sets,
-    seconds and witness are rk_box.order's (free-set names such as "A_I[2][2]", "b_E[1]")."""
+    "seconds"}; n and m are integers whenever the input got as far as counting them (None before); "seconds" is
+    the measured time, informational. free_sets and witness are rk_box.order's (free-set names such as
+    "A_I[2][2]", "b_E[1]"); steps replaces IMEX_MAX_STEPS for this call."""
     return _run("imex_order_box", lambda: ImexProblem(AE, bE, AI, bI, p),
-                {"A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}, p, free_sets, seconds, witness)
+                {"A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}, p, free_sets, steps, witness)
 
 
 def imex_order_box_lit(literals: dict, AE, bE, AI, bI, p: int, *, free_sets: list | None = None,
-                       seconds: float | None = None, witness: bool = True, tie: str | None = None,
+                       steps: int | None = None, witness: bool = True, tie: str | None = None,
                        unnamed=()) -> dict:
     """imex_order_box with the box variables the source's decimal literals (module docstring, LITERAL VARIABLES):
     `literals` = an ordered {name: decimal literal text}; each entry an expression (text) over those names,
@@ -445,7 +444,7 @@ def imex_order_box_lit(literals: dict, AE, bE, AI, bI, p: int, *, free_sets: lis
                     "classes": tv["classes"], "source_input": inp}
             inp = {k: tv[k] for k in ("literals", "A_E", "b_E", "A_I", "b_I")}
             build = lambda: LitProblem(inp["literals"], inp["A_E"], inp["b_E"], inp["A_I"], inp["b_I"], p)  # noqa
-    out = _run("imex_order_box_lit", build, inp, p, free_sets, seconds, witness,
+    out = _run("imex_order_box_lit", build, inp, p, free_sets, steps, witness,
                extra=None if tied is None else {"tie": tied})
     out["n_in_conditions"] = (out["certificate"] or {}).get("n_in_conditions")
     out["n_named"] = len(inp["literals"]) if isinstance(inp["literals"], dict) else None
@@ -455,10 +454,10 @@ def imex_order_box_lit(literals: dict, AE, bE, AI, bI, p: int, *, free_sets: lis
     return out
 
 
-def _run(kind, build, inp, p, free_sets, seconds, witness, extra=None) -> dict:
+def _run(kind, build, inp, p, free_sets, steps, witness, extra=None) -> dict:
     from . import imex_box_recheck
     t0 = time.monotonic()
-    limit = IMEX_MAX_SECONDS if seconds is None else seconds
+    limit = IMEX_MAX_STEPS if steps is None else steps
     out = {"claim": kind, "p": p, "route": None, "n": None, "m": None, "jacobian_rank": None, "refused": False,
            "certificate": None, "witness_search": None}
     cert: dict = {}
@@ -510,7 +509,7 @@ def _run(kind, build, inp, p, free_sets, seconds, witness, extra=None) -> dict:
             return done(UNKNOWN, reason="internal: irk_imex.imex_order and the expanded conditions disagree")
         return done(ex["verdict"], "exact")
 
-    search = _ImexSearch(prob, t0 + limit, limit)
+    search = _ImexSearch(prob, limit)
     try:
         ref = search.refute()
         if ref is not None:

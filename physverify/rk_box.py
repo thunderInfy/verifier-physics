@@ -119,9 +119,13 @@ and, for an all-exact input, "VERIFIED: this tableau has order p" / "REFUTED: th
 LIMITS (policy limits of this module, not claims about any input; same spirit as physverify/limits.py): order at
 most MAX_ORDER, at most MAX_STAGES stages (MAX_STAGES_IMPLICIT for an implicit table), MAX_FREE_SETS free sets,
 MAX_WITNESS_CANDIDATES candidates per entry
-and MAX_WITNESS_POINTS points for the exact witness, and MAX_SECONDS of wall time per verdict, past
-which the verdict is UNKNOWN('limit: ...'). Missing a witness only costs an answer: the Krawczyk step follows. A time limit makes the verdict depend on the machine in principle; the
-4- and 5-stage tableaux of the tests take well under it (timings in tests/test_rk_box.py).
+and MAX_WITNESS_POINTS points for the exact witness, and MAX_STEPS search steps per verdict (calls of
+_Search.tick: one per condition enclosed, LP, Gauss-Newton step, free set, Krawczyk row, witness point), past
+which the verdict is UNKNOWN('limit: more than N steps (...; physverify/rk_box.py MAX_STEPS)'). Missing a witness
+only costs an answer: the Krawczyk step follows. The limit is a count, not a time, so a verdict is a function of
+its input alone (until 2026-12-14 it was MAX_SECONDS = 120 s of wall time, which made it depend on machine load).
+"seconds" in the result is measured time, informational only. Calibration (research/notes/box-step-budget.md): the
+largest decided verdict of every tested and pinned input needs 551 steps; MAX_STEPS = 2500 is 4.5 times that.
 
 STABILITY (2026-12-09; the design note of the implicit box checker, section 1, and Q3, Q4, Q9, Q10 of the dated
 PREREG entry of that day): `stable(method, p, kind)`, kind "A" or "L", decides "a method in the box has order p and
@@ -172,7 +176,7 @@ MAX_FREE_SETS = 20       # free-set choices tried for the Krawczyk test
 MAX_WITNESS_CANDIDATES = 3   # per box entry: this many simplest rationals of its box (then the written decimal)
 MAX_WITNESS_POINTS = 512     # candidate points evaluated exactly by the exact-witness step
 WITNESS_PRINT = 8            # a witness with at most this many box entries is printed in the verdict text
-MAX_SECONDS = 120.0      # wall time of one verdict; past it UNKNOWN('limit: ...')
+MAX_STEPS = 2500         # search steps of one verdict (calls of _Search.tick); past it UNKNOWN('limit: ...')
 LP_BITS = 64             # significant bits of the data of the starting-point LP (a heuristic; nothing rests on it)
 MANTISSA_BITS = 200      # significant bits kept by the (harmless) rounding of the Newton point, Y, and the solves
 NEWTON_STEPS = 12        # Gauss-Newton steps per active set
@@ -666,17 +670,22 @@ def _ivstr(a) -> list[str]:
 
 
 class _Search:
-    def __init__(self, prob: Problem, deadline: float):
+    LIMIT_NAME = "physverify/rk_box.py MAX_STEPS"      # named in the limit reason
+
+    def __init__(self, prob: Problem, max_steps: int):
         self.P = prob
-        self.deadline = deadline
+        self.max_steps = max_steps
+        self.steps = 0
         self.box = prob.box()
         self.grad: dict = {}
         self.witness_stats = None
         self.more = prob.implicit or prob.claim_extra is not None   # certificates carry the implicit keys
 
     def tick(self, what):
-        if time.monotonic() > self.deadline:
-            raise _Limit(f"limit: more than {MAX_SECONDS} s ({what}; physverify/rk_box.py MAX_SECONDS)")
+        self.steps += 1
+        if self.steps > self.max_steps:
+            raise _Limit(f"limit: more than {self.max_steps} steps ({what}; "
+                         f"{self.LIMIT_NAME})")
 
     def dg(self, k, i):
         if (k, i) not in self.grad:
@@ -1046,17 +1055,18 @@ def text(verdict: str, p: int, *, exact: bool, condition: str | None = None, rea
     return f"UNKNOWN: {reason}"
 
 
-def order(method: dict, p: int, *, free_sets: list | None = None, seconds: float | None = None,
+def order(method: dict, p: int, *, free_sets: list | None = None, steps: int | None = None,
           witness: bool = True, extra: str | None = None) -> dict:
     """The verdict on "the printed tableau `method` has order p" (box semantics; see the module docstring).
-    Returns {"verdict", "text", "certificate", "reason", "exact", "witness_search", "seconds"}. `free_sets`, if
+    Returns {"verdict", "text", "certificate", "reason", "exact", "witness_search", "seconds"} ("seconds" is the
+    measured time, informational; `steps` replaces MAX_STEPS for this call). `free_sets`, if
     given, replaces the heuristic's list of free sets (each a list of entry names such as "A[2][1]", "b[3]",
     "alpha[2][0]"). `witness=False` skips the exact-witness step (tests use it to reach the Krawczyk step);
     witness_search is None when the step did not run, else {points_tried, bound, bound_hit, found}.
     `extra="r_inf_zero"` adds det(A - 1 b^T) = 0 (label R_INF) to the same system (module docstring, IMPLICIT)."""
     from . import rk_box_recheck
     t0 = time.monotonic()
-    limit = MAX_SECONDS if seconds is None else seconds
+    limit = MAX_STEPS if steps is None else steps
     prob = Problem(method, p, extra)
     exact = not prob.names
     out = {"exact": exact}
@@ -1076,7 +1086,7 @@ def order(method: dict, p: int, *, free_sets: list | None = None, seconds: float
             "box": {n: _ivstr(iv) for n, iv in zip(prob.names, prob.box())}}
     if prob.implicit or extra is not None:
         base.update(implicit=prob.implicit, extra=extra, assumptions=prob.assumptions)
-    search = _Search(prob, t0 + limit)
+    search = _Search(prob, limit)
     try:
         ref = search.refute()
         if ref is not None:
@@ -1104,12 +1114,12 @@ def _box_table(prob: Problem, X):
     return [[_pevali(a, X) for a in row] for row in prob.A], [_pevali(v, X) for v in prob.b]
 
 
-def stable(method: dict, p: int | None, kind: str, *, free_sets: list | None = None, seconds: float | None = None,
+def stable(method: dict, p: int | None, kind: str, *, free_sets: list | None = None, steps: int | None = None,
            witness: bool = True) -> dict:
     """The verdict on "a method in the printed box of `method` has order p and is A-stable" (kind "A") or
     "... L-stable" (kind "L"); module docstring, STABILITY. p None: only the box-wide refutations (Q9).
     Returns {"claim", "kind", "p", "verdict", "text", "reason", "route", "certificate", "exact", "witness_search",
-    "seconds"}. free_sets, seconds and witness are passed to `order`. A malformed input (a binary float, a bad
+    "seconds"}. free_sets, steps and witness are passed to `order`. A malformed input (a binary float, a bad
     shape, a Shu-Osher form, a bad kind or p) raises Unsupported, as `order` does."""
     from . import irk, irk_box, rk_box_recheck
     t0 = time.monotonic()
@@ -1161,7 +1171,7 @@ def stable(method: dict, p: int | None, kind: str, *, free_sets: list | None = N
     # 2. the order, with R(inf) = 0 in the same system for L
     extra = "r_inf_zero" if kind == "L" else None
     try:
-        od = order(method, p, free_sets=free_sets, seconds=seconds, witness=witness, extra=extra)
+        od = order(method, p, free_sets=free_sets, steps=steps, witness=witness, extra=extra)
     except Unsupported as e:
         return done(UNKNOWN, reason=f"{claim_text} refused: {e}")
     out["witness_search"] = od["witness_search"]

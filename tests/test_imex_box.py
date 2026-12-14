@@ -15,6 +15,10 @@ from physverify import imex_box as IB
 from physverify import imex_box_recheck as IBR
 from physverify import irk_imex
 
+# CPU-time scale of the performance guards below: the 60 s wall-time limit the module had before its limit became a
+# step count (IMEX_MAX_STEPS). A guard only, never part of a verdict.
+CPU_BUDGET_SECONDS = 60.0
+
 getcontext().prec = 60
 R2 = Decimal(2).sqrt()
 
@@ -183,12 +187,12 @@ def test_ars443_krawczyk_when_witness_skipped():
     """Without the witness step: at p = 2 Krawczyk certifies (n = 28 >= m = 6, 6 free and 22 fixed). At p = 3 the
     coloured system is NOT regular at the exact table: c_E = c_I = (0, 1/2, 2/3, 1/2, 1) makes coupling conditions
     dependent, and the exact Jacobian of the 20 conditions has rank 14 there. Route (a2) needs a square REGULAR
-    system, so the verdict is UNKNOWN (only the witness (a1) decides ARS443 at order 3), inside the time limit.
+    system, so the verdict is UNKNOWN (only the witness (a1) decides ARS443 at order 3), inside the step limit.
 
-    Timing: the reason check (search exhausted, not "limit:") is what shows the search ended inside its own wall-clock
+    Timing: the reason check (search exhausted, not "limit:") is what shows the search ended inside its own step
     budget. The CPU-time bound (process_time, which load from other processes does not inflate; the code under test
     is in-process and spawns nothing) is a performance-regression guard: this search should cost well under
-    IMEX_MAX_SECONDS of CPU."""
+    CPU_BUDGET_SECONDS of CPU."""
     v = run(ars443(6), 2, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", 28, 6)
     assert len(v["certificate"]["search"]["free"]) == 6
@@ -199,7 +203,7 @@ def test_ars443_krawczyk_when_witness_skipped():
     v = run(ars443(6), 3, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("UNKNOWN", None, 28, 20)
     assert v["reason"].startswith("no condition excluded over the box; ")
-    assert time.process_time() - t < IB.IMEX_MAX_SECONDS
+    assert time.process_time() - t < CPU_BUDGET_SECONDS
 
 
 def test_wrong_digit_refuted_box_wide():
@@ -398,27 +402,57 @@ def test_refusals_and_limits():
            ["0.5"] + ["0"] * (s - 1))
     v = IB.imex_order_box(*big, 1)
     assert v["verdict"] == "UNKNOWN" and v["reason"].startswith("limit:") and (v["n"], v["m"]) == (2, 2)
-    v = IB.imex_order_box(*ARS222, 2, seconds=0.0)
-    assert v["verdict"] == "UNKNOWN" and v["reason"].startswith("limit:") and "IMEX_MAX_SECONDS" in v["reason"]
+    v = IB.imex_order_box(*ARS222, 2, steps=0)
+    assert v["verdict"] == "UNKNOWN" and v["reason"].startswith("limit: more than 0 steps (")
+    assert "physverify/imex_box.py IMEX_MAX_STEPS)" in v["reason"]
     assert (v["n"], v["m"]) == (10, 6)
+
+
+def _no_time(v):
+    return {k: x for k, x in v.items() if k != "seconds"}       # "seconds" is measured, informational only
+
+
+def test_the_step_limit_is_deterministic():
+    """The limit counts search steps (IMEX_MAX_STEPS), not time: ARS222 at order 2 is decided with the default
+    budget, and with a budget of 10 steps it stops at the same place, with the same output, every time."""
+    assert run(ARS222, 2)["verdict"] == "VERIFIED"
+    a, b = run(ARS222, 2, steps=10), run(ARS222, 2, steps=10)
+    assert a["reason"] == ("limit: more than 10 steps (exact witness; physverify/imex_box.py IMEX_MAX_STEPS); "
+                           "n = 10, m = 6")
+    assert a["verdict"] == "UNKNOWN" and _no_time(a) == _no_time(b)
+
+
+def test_verdicts_do_not_depend_on_the_clock(monkeypatch):
+    """A clock that jumps 1e6 s at every reading (a very loaded machine) changes no verdict, reason or certificate."""
+    before = [_no_time(run(ARS222, p)) for p in (2, 3)]
+    assert [v["verdict"] for v in before] == ["VERIFIED", "REFUTED"]
+    t = [0.0]
+
+    def jump():
+        t[0] += 1e6
+        return t[0]
+    monkeypatch.setattr(time, "monotonic", jump)
+    after = [run(ARS222, p) for p in (2, 3)]
+    assert all(v["seconds"] >= 1e6 for v in after)              # the clock did jump
+    assert [_no_time(v) for v in after] == before
 
 
 @pytest.mark.parametrize("s,n", [(6, 15 + 6 + 21 + 6), (8, 28 + 8 + 36 + 8)])
 def test_timing_large_pairs_krawczyk(s, n):
     """Synthetic non-degenerate IMEX order-2 pairs over Q(sqrt 2) at 17 digits, 6 stages (n = 48) and 8 stages
-    (n = 80), m = 6: VERIFIED by Krawczyk well inside IMEX_MAX_SECONDS; order 3 is refuted box-wide (the pairs are
+    (n = 80), m = 6: VERIFIED by Krawczyk well inside the step limit; order 3 is refuted box-wide (the pairs are
     not third order).
 
-    Timing: a performance-regression guard, Krawczyk at n = 80 must cost under a quarter of IMEX_MAX_SECONDS. It is
-    measured as process CPU time, which load from other processes does not inflate (the code under test is in-process
-    and spawns nothing); the VERIFIED verdict already shows the module's own wall-clock budget was not hit."""
+    Timing: a performance-regression guard, Krawczyk at n = 80 must cost under a quarter of CPU_BUDGET_SECONDS. It
+    is measured as process CPU time, which load from other processes does not inflate (the code under test is
+    in-process and spawns nothing); the VERIFIED verdict already shows the module's own step budget was not hit."""
     AE, bE, AI, bI = imex_order2(s, seed=s)
     pair = printed(AE, bE) + printed(AI, bI)
     t = time.process_time()
     v = run(pair, 2)
     dt = time.process_time() - t
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", n, 6), v["reason"]
-    assert dt < IB.IMEX_MAX_SECONDS / 4, dt
+    assert dt < CPU_BUDGET_SECONDS / 4, dt
     v = run(pair, 3)
     assert (v["verdict"], v["route"]) == ("REFUTED", "box_wide")
 
@@ -426,10 +460,10 @@ def test_timing_large_pairs_krawczyk(s, n):
 def test_timing_degenerate_order3_six_stages():
     """The slow path: a 6-stage explicit order-3 table on both sides (A_I = A_E, b_I = b_E; n = 2 x (15 + 6) = 42,
     m = 20 at p = 3). The system is singular at every such pair (b_E = b_I, c_E = c_I), so no witness, every free set
-    fails, UNKNOWN; the whole search still ends well inside IMEX_MAX_SECONDS.
+    fails, UNKNOWN; the whole search still ends inside the step limit.
 
-    Timing: the "not limit" reason check is what shows the search ended inside the module's own wall-clock budget.
-    The CPU-time bound (half of IMEX_MAX_SECONDS, process_time, which load from other processes does not inflate; the
+    Timing: the "not limit" reason check is what shows the search ended inside the module's own step budget.
+    The CPU-time bound (half of CPU_BUDGET_SECONDS, process_time, which load from other processes does not inflate; the
     code under test is in-process and spawns nothing) is a performance-regression guard on this slow path."""
     A, b = printed(*explicit_order3(6, seed=6))
     t = time.process_time()
@@ -437,7 +471,7 @@ def test_timing_degenerate_order3_six_stages():
     dt = time.process_time() - t
     assert (v["verdict"], v["n"], v["m"]) == ("UNKNOWN", 42, 20)
     assert not v["reason"].startswith("limit")
-    assert dt < IB.IMEX_MAX_SECONDS / 2, dt
+    assert dt < CPU_BUDGET_SECONDS / 2, dt
 
 
 # ---------------------------------------------------------------- the re-check: forgeries
