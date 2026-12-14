@@ -12,8 +12,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 ARM = ROOT / "research" / "next-paper" / "g1enc-referee" / "arm-10ii"
-if not (ARM / "build_10ii.py").is_file():
-    pytest.skip("arm 10.ii folder not present", allow_module_level=True)
 sys.path.insert(0, str(ARM))
 
 import build_10ii as B  # noqa: E402
