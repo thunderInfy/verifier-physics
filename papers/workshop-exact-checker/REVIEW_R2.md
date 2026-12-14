@@ -163,3 +163,51 @@ other value added in this round, with its committed source:
   - `test_paper_numbers.py::test_j0_counts_cases_and_round_two_is_stored`
   - the J0 inventory
   The J0b sentence and its EC caveat are still checked, now in the supplement.
+
+## Final text pass (2026-12-14, from main 25ed2116)
+
+Text only; every new count is a key or is checked against its record by a test (Supp A lists them). FROZEN stays
+deleted (the re-pin is a separate step).
+
+### Dispositions of W1-W5 and W9-W11
+
+| item | disposition | where, and on what record |
+|---|---|---|
+| W1 audit of the 91 writer statements | adopted | The census is code (`DOMAIN_CENSUS` in `tools/sign_cover.py`, from `research/next-paper/domain-census.md` at aad1ea85). Table 2 prints known restricted / census-matched / unchecked (keys `p1.assure.wholestatement.{restricted,match,unchecked}`: 11/80/0) and "lamonly need lam > 0" (43). Section 4.3: no verdict is affected if lam = dt/dx > 0; 43 of the 80 would differ only if lam < 0 counted. Supp D names all six other kinds. |
+| W2 the 54 replayed refutations | adopted (the 24 unreplayed not split) | Table 2: negated claim at a witness / a necessary condition fails, implication cited (keys `p1.assure.cexlean.{direct,necessary}`: 47/7). The 7 are the steady non-entropy step of `selects_entropy_solution` (4) and its semi-discrete form (3): Lean proves only the step identities; Supp D states the implication. Section 4.3: no failed SUFFICIENT test refutes. Supp D recounts the 78 exact refutations from the pinned store (`ASSURANCE_PIN.md`, per unit kind): 57 scheme units + 21 variational/kernel. All 57 rest on a NECESSARY or EQUIVALENT row (`claims._POLARITY` maps a failed SUFFICIENT test to UNKNOWN; `refutation_class` raises on a SUFFICIENT deciding row; the rejudge reproduced all 78). Of the 21: 19 replayed as the certificate's meaning theorem (a rational point where the claim fails; for discrete momentum it assumes local uniqueness of the step), 2 not replayed and not re-classified. Not done: separating "not replayed in Lean" from "not re-checked in Python" for the 24. "57" is kept away from the abstract's differential 57. |
+| W3 rejudge the pin | adopted | Section 4.3 prints the rejudge sentence of `research/next-paper/p1-rejudge/README.md` verbatim (278 through `p1.assure.total`); `test_the_rejudge_sentence_is_the_join_record` checks every count against `out/join.json`. Supp D gives the method and the caveat (same verdict on the same input; a wrong verdict no fix reached would survive). The open fault behind the 3 VERIFIED (FAULTS.md row of 2026-11-30, no strict-convexity check in `selects_entropy_solution_semidiscrete`) was not in Supp F (its log class is "label or assumption line"); now a paragraph there. |
+| W4 the 32 sufficient-test cases | not done | No cross-tabulation was made on main; Table 1 is unchanged. |
+| W5 rerun denominators | not done | No regeneration of Table 1 categories on main; unchanged. |
+| W9 isolation check of the flagship theorem | adopted | Section 3: the clean-room Codex target for part (i), with abs, max and the box lam abs(u_j) <= 1/3, follows from `u7_monotone3` by a 9-line Lean proof, standard axioms only. Supp B: inputs, audit (3 calls, none outside /work or on the network), the earlier unsandboxed run gives the same statement (`clean/Equiv.lean`, Iff.rfl), the chain is two Lean checks (`run.log`, `clean/equiv.log`) because composing them needs the ~1 h compile; part (ii) is not covered. The paper does not say the target is definitionally what `u7_monotone3` states. The Codex check that the all-n depth statements match the claims (neither blind nor sandboxed) is not cited. |
+| W10 distinct updates in the generated set | not done | No count of distinct updates was made. |
+| W11 per-cell level mapping | adopted (by the lifts) | The local maximum principle (2) and depth (3) verdicts left the per-cell level: their whole-domain theorems keep the pruned cells as leaves, and the claim itself is the accepted theorem (depth: at every step n; the one-step theorem never lifts, `test_depth_verdicts_lift_only_by_an_accepted_claim_over_every_step`). Only superbee TVD (2) stays per cell; Supp D says why (Harten's conditions proved on the whole domain, not composed with Harten's lemma). |
+
+### Changes, item by item
+
+- Section 4.3 (Paper l.349-368): rewritten as one sentence per row group (whole domain / whole statement / per cell /
+  refutations), "no sum of them counts Lean-proved verdicts" said once, the Lax-Friedrichs text ("the other half
+  needs lam < 0, no time step (nu < 0 if a = 1), and only the exact decision covers it"), the census sentence and the
+  rejudge sentence.
+- Table 2: "Lean, whole domain (cell theorems + cover): ... the claim itself (local max. principle, positive depth)"
+  -> "Lean, whole domain: ... the claim (local max. principle; depth, all n)"; "Lean, the statement writer's whole
+  statement: known restricted / domain matched by a census (43 only if lam > 0) / unchecked" -> "Lean, writer's whole
+  statement: known restricted / census-matched (43 need lam > 0) / unchecked"; caption shortened. No sub-row dropped.
+  Supp D's copy of the table follows ("of these, 43 need lam > 0"; "the writer's whole statement").
+- Section 3: the W9 sentence.
+- Section 4.4: "The 8 cell-and-cover files of the whole-domain level ... (median, max, host)" -> "The whole-domain
+  files came after the pin (all accepted; times: Supp C)"; the timing sentence moved to Supp G with "monotonicity"
+  added (the 8 files are the monotonicity ones; the LMP and depth files are timed in their own records). The
+  repeated acceptance definition and "We trust the statement writer" (both said elsewhere) cut.
+- Section 2: "Still trusted: that cells cover the domain, ..." -> "What stays trusted: Sections 4.3-5" (stale for
+  the whole-domain levels; the list is in 4.4 and 5); "Lean statements assume lambda > 0 (Section 4.3)" loses the
+  pointer.
+- Table 4: notes a-m moved verbatim to Supp G; the caption says "Notes: Supplement G".
+- Stale-number grep (abstract, intro, captions, conclusion, Supp): no "whole domain 12", "per cell 7", "one step"
+  for depth/LMP or "per cell" for LMP remained in either paper's prose; Supp C now says its Lean column counts only
+  the monotonicity files (its "--" for `local_max_principle_under_cfl` is "none in that column").
+- Placement only: the float blocks of Table 1 (to before "The sharp bound") and Table 3 (to the top of
+  `published_slot.tex`) moved earlier in the source so they stay on pages 3 and 4.
+
+### Builds and tests (this pass)
+
+See the end of the worker report in the commit that adds this section.

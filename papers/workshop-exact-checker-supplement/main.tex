@@ -405,9 +405,9 @@ Lean, whole domain (cell theorems + cover) & \rv{p1.assure.wholedomain} \\
 \quad a monotonicity certificate of the claim & \rv{p1.assure.wholedomain.monotone} \\
 \quad \emph{conditional}: its premise, through an implication not in Lean & \rv{p1.assure.wholedomain.conditional} \\
 \quad the claim itself (local maximum principle; positive depth at every step $n$) &\rv{p1.assure.wholedomain.claim} \\
-Lean, whole statement as the statement writer writes it & \rv{p1.assure.wholestatement} \\
+Lean, the writer's whole statement & \rv{p1.assure.wholestatement} \\
 \quad known restricted (Section~D) & \rv{p1.assure.wholestatement.restricted} \\
-\quad domain matched by the census (only if $\lambda > 0$: \rv{p1.assure.wholestatement.lamonly}) & \rv{p1.assure.wholestatement.match} \\
+\quad domain matched by the census (of these, \rv{p1.assure.wholestatement.lamonly} need $\lambda > 0$) & \rv{p1.assure.wholestatement.match} \\
 \quad domain unchecked & \rv{p1.assure.wholestatement.unchecked} \\
 Lean, per cell; cover in exact Python & \rv{p1.assure.percell} \\
 exact Python only & \rv{p1.assure.python} \\
@@ -426,7 +426,7 @@ total & \rv{p1.assure.total} \\
 
 \noindent The same verdicts by claim kind and verdict, as \code{tools/\allowbreak{}sign\_cover.py} writes them
 (the rows of \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE\_PIN.md}; the tool's level names
-``Lean, whole statement'' and ``exact rational counterexample'' are the rows ``as the statement writer writes it''
+``Lean, whole statement'' and ``exact rational counterexample'' are the rows ``the writer's whole statement''
 and ``exact refutation'' above):\par
 {\small
 \input{assurance_by_kind.tex}}
