@@ -261,15 +261,34 @@ reports. The long paper's main store, a larger set, has its own table
 here. Levels, as \code{tools/\allowbreak{}sign\_cover.py} assigns them from each stored label and the recorded Lean
 runs (no judgement per verdict):
 \begin{itemize}
-\item \emph{Lean, whole domain}: one Lean theorem over $\lambda > 0$ and the CFL region: at every point some sign
+\item \emph{Lean, whole domain}: for a verdict decided by monotonicity, one Lean theorem over $\lambda > 0$ and the
+  CFL region: at every point some sign
   cell holds (the split tree and \code{SignCover.cover}), $H$ with its square roots equals that cell's polynomial
   there, and the explicit polynomials Python computed as its partials are $\ge 0$ there (the check's per-cell
-  certificate): a whole-domain certificate for monotonicity, made after the pin and applied to its verdicts. The
-  level does not include the step to ``$H$ is monotone''; for each of the eight units at this level that step is a
+  certificate): a whole-domain certificate for monotonicity, made after the pin and applied to its verdicts. For
+  these verdicts the
+  level does not include the step to ``$H$ is monotone''; for each of the eight monotonicity units at this level that step is a
   separate Lean theorem, \code{<tag>\_monotone3} (for Rusanov \code{u7\_monotone3}, Section~B). The \code{monotone\_\allowbreak{}under\_\allowbreak{}cfl} verdicts at this level
   rest on the certificate directly; the \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} verdicts reuse a
   monotonicity certificate and also need conservation, consistency and the unformalised Crandall--Majda implication
   (there is no Lean proof of the entropy limit here).
+
+  For the other verdicts at this level the Lean theorem is the claim itself, and the level is assigned only when that
+  theorem is accepted for the unit's current text (\code{CLAIM\_LIFTS} in \code{tools/\allowbreak{}sign\_cover.py}).
+  The two \code{local\_\allowbreak{}max\_\allowbreak{}principle\_\allowbreak{}under\_\allowbreak{}cfl} verdicts
+  (minmod, \code{schemes/\allowbreak{}limiters/\allowbreak{}advection-\allowbreak{}minmod.json}, and the global
+  Lax--Friedrichs scheme,
+  \code{benchmark/\allowbreak{}outside/\allowbreak{}specs/\allowbreak{}lax-\allowbreak{}friedrichs-\allowbreak{}global-\allowbreak{}advection.json}):
+  a whole-domain theorem of the same cell-and-cover form gives Harten's two conditions on every half-cell, the cells
+  the check prunes as lower-dimensional restored, and from it Lean proves that $H$ lies between any bounds of its
+  five stencil values for every $\lambda$ in the closed claimed range, $\lambda = 0$ included. The three
+  \code{positive\_\allowbreak{}depth\_\allowbreak{}under\_\allowbreak{}cfl} verdicts (shallow water: Lax--Friedrichs,
+  Rusanov and a broken non-conservative scheme): from a whole-domain theorem over the depth cells, with each
+  $\sqrt{g h_j}$ the real square root, Lean proves the step (positive depths and the CFL condition at $i-1, i, i+1$
+  give $h_i^{n+1} > 0$) and from it, by induction over $n$ in Lean, the claim for every step: positive initial depth
+  stays positive at step $n$ whenever the CFL condition held at every cell of every earlier step of the orbit, for
+  the unit's full update on any grid whose ghost cells copy grid states. The one-step theorem alone does not lift a
+  verdict.
 \item \emph{Lean, whole statement} (the paper: ``as the statement writer writes it''): ``proven (Lean)'' on a \V{}
   or \NR{} verdict, where the Lean theorem is the statement writer's whole statement of the claim (or of its class
   statement). Its domain is the writer's, which can be narrower than the claim's. We checked this for the
@@ -308,9 +327,10 @@ runs (no judgement per verdict):
   level (\code{conservative}, \code{consistent}, \code{del\_\allowbreak{}equations},
   \code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved}).
 \item \emph{Lean, per cell; cover in exact Python}: the per-cell facts are Lean theorems; that the cells cover the
-  domain is argued in Python only. Verdicts decided by Harten's conditions (cells pruned when lower-dimensional, so
-  the leaves are not a full split tree) or by exact depth positivity (square roots of $gh$ kept as variables, so $H$
-  is only bounded through the cell polynomial) stay here.
+  domain is argued in Python only. The two \code{tvd\_\allowbreak{}under\_\allowbreak{}cfl} verdicts decided by
+  Harten's conditions (superbee, as its own unit and as its scheme-claims copy) stay here: the whole-domain theorem of
+  that unit proves Harten's conditions and the local maximum principle, not that the total variation does not
+  increase (Harten's lemma is proved in Lean, but not composed with the unit's theorem).
 \item \emph{exact Python only}: an exact (rational, symbolic) Python check, no Lean theorem.
 \item \emph{exact rational counterexample} (the paper: ``exact refutation''): an exact \R, assigned from the stored
   label without inspecting the witness, which is mostly a rational point but can be a family of steps or an
@@ -320,8 +340,9 @@ runs (no judgement per verdict):
   labels), \emph{\U}: as the store labels them.
 \end{itemize}
 The whole-domain theorems are stated from each unit's spec as it is now; the eight units with per-cell
-monotonicity proofs in the pinned run are those of the main store, and their spec files are byte for byte those of the pin's commits
-(\code{tests/\allowbreak{}test\_sign\_cover.py} checks both), so the same theorem texts apply to the pinned verdicts.
+monotonicity proofs in the pinned run are those of the main store, and their spec files, like those of the two
+local-maximum-principle units and the three depth units, are byte for byte those of the pin's commits
+(\code{tests/\allowbreak{}test\_sign\_cover.py} checks this), so the same theorem texts apply to the pinned verdicts.
 
 \begin{table}[h]\small\centering
 \caption{The pinned run's verdicts by level (the paper's Table~2).}\label{tab:assure}
