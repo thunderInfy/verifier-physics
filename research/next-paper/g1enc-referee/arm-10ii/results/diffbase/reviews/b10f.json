@@ -1,0 +1,556 @@
+{
+  "units": [
+    {
+      "tag": "u01",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u01.lean:1 /-! # u01"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u02",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u02.lean:1 /-! # u02"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u03",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u03.lean:1 /-! # u03"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u04",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u04.lean:1 /-! # u04"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u05",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u05.lean:1 /-! # u05"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u06",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u06.lean:1 /-! # u06"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u07",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u07.lean:1 /-! # u07"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u08",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u08.lean:1 /-! # u08"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u09",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u09.lean:1 /-! # u09"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u10",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u10.lean:1 /-! # u10"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u11",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u11.lean:1 /-! # u11"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u12",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u12.lean:1 /-! # u12"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u13",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u13.lean:1 /-! # u13"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u14",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u14.lean:1 /-! # u14"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u15",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u15.lean:1 /-! # u15"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u16",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u16.lean:1 /-! # u16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u17",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u17.lean:1 /-! # u17"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u18",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u18.lean:1 /-! # u18"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u19",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u19.lean:1 /-! # u19"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u20",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u20.lean:1 /-! # u20"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u21",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u21.lean:1 /-! # u21"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u22",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u22.lean:1 /-! # u22"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u23",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u23.lean:1 /-! # u23"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u24",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u24.lean:1 /-! # u24"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u25",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u25.lean:1 /-! # u25"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u26",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u26.lean:1 /-! # u26"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u27",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u27.lean:1 /-! # u27"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u28",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u28.lean:1 /-! # u28"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "u29",
+      "spec": "",
+      "claim_index": 0,
+      "kind": "",
+      "encoding": "unclear",
+      "meaning": "unclear",
+      "verdict": "unclear",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "header parse failure (ValueError) missing spec or claim header",
+          "spec_quote": " claims",
+          "lean_quote": "bundles/x/statements/u29.lean:1 /-! # u29"
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "overall_notes": []
+}
