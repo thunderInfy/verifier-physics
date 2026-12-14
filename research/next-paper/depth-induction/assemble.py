@@ -8,8 +8,8 @@ Per unit (tag d0, d1, d2 as in `tools/sign_cover.py emit-depth`):
   over n, with the unit's one-step theorem as the hypothesis `step`. Its statement is `sign_cover.depth_claim_statement`
   for the unit, the same text as the accepted `<tag>_positive_depth`; the depth and momentum updates are printed from
   the spec with the same printer (`sign_cover.real`).
-- closed_<tag>.lean: the source `sign_cover.depth_obligation` writes for the unit (the accepted one-step file,
-  byte for byte), then DepthInduction.lean without its imports, then `<tag>_positive_depth_all_n` and
+- closed_<tag>.lean: the one-step source of the unit (`one_step`: `sign_cover.depth_obligation` up to
+  `<tag>_positive_depth`, without the all-n theorem and its preamble; the accepted one-step file, byte for byte), then DepthInduction.lean without its imports, then `<tag>_positive_depth_all_n` and
   `..._any_momentum` with `step` discharged by `<tag>_positive_depth`, and `#print axioms`.
   d0 and d1 are committed; Rusanov's (about 0.9 MB, about 3000 s of Lean) is written only with `--rusanov DIR`.
 
@@ -51,10 +51,20 @@ def unit_texts(tag: str, path: str) -> dict:
     if len(upd) != 2:
         raise ValueError(f"{path}: expected the (h, m) update, got {len(upd)} components")
     depth, mom = (sc.real(e, names, set(sc.DPOS), []) for e in upd)
-    ob = sc.depth_obligation(spec, r, tag)
-    if ob[-1][0] != f"{tag}_positive_depth" or ob[-1][1] != sc.depth_claim_statement(M):
-        raise ValueError(f"{path}: the obligation's last theorem is not the claim")
+    ob = one_step(sc.depth_obligation(spec, r, tag), tag)
+    if ob[-1][1] != sc.depth_claim_statement(M):
+        raise ValueError(f"{path}: `{tag}_positive_depth` is not the one-step claim")
     return {"step": ob[-1][1], "depth": depth, "mom": mom, "c": lean_cert.rat(M["c"]), "ob": ob, "path": path}
+
+
+def one_step(ob: list, tag: str) -> list:
+    """The one-step obligation as it was accepted: the theorems of `ob` up to and including `<tag>_positive_depth`
+    (found by name), as a plain list, so `sc.source` writes it without the depth files' own preamble (DEPTH_INDUCTION)
+    and without `<tag>_positive_depth_all_n`, which the production obligation has carried since the gated lift."""
+    names = [n for n, _, _ in ob]
+    if f"{tag}_positive_depth" not in names:
+        raise ValueError(f"no theorem `{tag}_positive_depth` in the obligation")
+    return list(ob[:names.index(f"{tag}_positive_depth") + 1])
 
 
 def _cfl(c: str, h: str, m: str) -> str:

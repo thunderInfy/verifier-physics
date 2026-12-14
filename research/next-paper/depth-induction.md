@@ -3,13 +3,20 @@
 2026-12-13, worker w1355, branch `work/w1355-lean-depth-positivity-induction-over-n-s` from main `cda60e70`.
 Standalone: nothing under `lean/`, `physverify/`, `tools/`, `benchmark/` or `papers/` changes. No Codex output used.
 
+Since the gated lift (2026-12-14), the production depth obligation (`tools/sign_cover.py` `depth_obligation`) carries
+the claim over n itself, `<tag>_positive_depth_all_n`, and that theorem lifts the depth verdicts; the files here are
+the earlier standalone proof, kept as a record. `assemble.py` reads the one-step theorem `<tag>_positive_depth` by
+name and writes the obligation up to it without the production file's own preamble, so the one-step part is still
+the source accepted then, byte for byte.
+
 Files (all under `research/next-paper/depth-induction/`, force-added):
 
 - `DepthInduction.lean`: the generic lemmas and, per unit, the claim over n with the one-step theorem as a hypothesis.
   Imports `Mathlib.Data.Real.Sqrt` and `Mathlib.Data.ZMod.Defs` only.
 - `closed_d0.lean`, `closed_d1.lean`: the accepted one-step source of the unit (what `tools/sign_cover.py emit-depth`
-  writes, byte for byte; its sha256[:20] is the key of the accepted record in
-  `benchmark/sign_cover/lean_depth_results.json`), then `DepthInduction.lean` without its imports, then the closed
+  wrote then, byte for byte; its sha256[:20] was the key of the accepted record in
+  `benchmark/sign_cover/lean_depth_results.json` until the all-n run replaced those records, and is pinned in
+  `tests/test_depth_induction.py`), then `DepthInduction.lean` without its imports, then the closed
   claim theorems and `#print axioms`.
 - `assemble.py`: writes the three files above from the specs (`write`, plus `--rusanov DIR` for Rusanov's closed
   file) or checks they are current (`check`). It only reads `tools/sign_cover.py` and `physverify/`: the one-step
