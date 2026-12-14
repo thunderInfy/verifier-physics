@@ -674,3 +674,142 @@ def test_levels_of_the_store():
               {"verdict": "VERIFIED", "guarantee": S.lean_cert.LEAN_CELLS}):
         assert S.level(v, False) in S.LEVELS
     assert S.level({"verdict": "VERIFIED", "guarantee": S.lean_cert.LEAN_CELLS}, True) == "Lean, whole domain (new)"
+
+
+# ---------------------------------------------------------------- the split levels (what each Lean level proves)
+
+@pytest.fixture(scope="module")
+def split():
+    """{store name: (store, split_rows rows)} for the pinned run and MAIN_STORE."""
+    pn = S._paper_numbers()
+    return {name: S.split_rows(p)[1:] for name, p in (("pin", pn.PAPER_STORE), ("main", pn.MAIN_STORE))}
+
+
+def test_sub_rows_sum_to_their_level(split):
+    """Each split level's sub-rows sum to the level's count as level_rows gives it (the old row totals), in both
+    stores; no verdict lands in "other"; split_rows keeps level_rows' levels, verdict for verdict."""
+    from collections import Counter
+    pn = S._paper_numbers()
+    for name, p in (("pin", pn.PAPER_STORE), ("main", pn.MAIN_STORE)):
+        _, rows = split[name]
+        old = S.level_rows(p)[3]
+        assert [r[1:5] for r in rows] == [tuple(r) for r in old]
+        counts = S.split_counts(rows)
+        per = Counter(r[3] for r in old)
+        for lv in S.SUBLEVELS:
+            assert sum(counts[lv].values()) == per[lv], (name, lv)
+            assert counts[lv].get("other", 0) == 0, (name, lv)
+        assert all((r[5] is None) == (r[4] not in S.SUBLEVELS) for r in rows)
+        assert counts["lam"] <= counts[S.WHOLE_STATEMENT]["match"]
+
+
+def test_pinned_split_counts(split):
+    """The pinned run's split, as the paper prints it: 8 monotonicity + 4 conditional + 5 claim theorems (17 whole
+    domain: 2 local maximum principle + 3 positive depth at every step n); 11 known restricted + 80 census-matched + 0 unchecked (91), 43 of the 80 matched only if lam > 0; 47
+    negated claims at a witness + 7 failed necessary conditions (54 replayed refutations)."""
+    c = S.split_counts(split["pin"][1])
+    assert c[S.WHOLE_DOMAIN] == {"monotone": 8, "conditional": 4, "claim": 5, "other": 0}
+    assert c[S.WHOLE_STATEMENT] == {"restricted": 11, "match": 80, "unchecked": 0}
+    assert c[S.REPLAYED] == {"direct": 47, "necessary": 7, "other": 0}
+    assert c["lam"] == 43
+
+
+def test_the_entropy_verdicts_are_conditional(split):
+    """Every selects_entropy_solution verdict at the whole-domain level is CONDITIONAL (monotonicity is SUFFICIENT
+    for it through Crandall-Majda, an implication not in Lean), and nothing else is."""
+    for name in ("pin", "main"):
+        rows = [r for r in split[name][1] if r[4] == S.WHOLE_DOMAIN]
+        assert {r[5] for r in rows if r[2] == "selects_entropy_solution"} == {"conditional"}
+        assert {r[2] for r in rows if r[5] == "conditional"} == {"selects_entropy_solution"}
+        assert all("Crandall-Majda" in r[6] for r in rows if r[5] == "conditional")
+        assert {r[2] for r in rows if r[5] == "monotone"} == {"monotone_under_cfl"}
+        assert {r[2] for r in rows if r[5] == "claim"} <= set(S.CLAIM_LIFTS)
+
+
+def test_the_refutation_split_covers_every_replayed_refutation(split):
+    """All 54 replayed refutations of the pinned run are either a direct counterexample or a failed NECESSARY condition
+    with the row's premise cited; the necessary ones are exactly the steady-step ones."""
+    rows = [r for r in split["pin"][1] if r[4] == S.REPLAYED]
+    assert len(rows) == 54 and {r[5] for r in rows} == {"direct", "necessary"}
+    nec = [r for r in rows if r[5] == "necessary"]
+    assert {r[2] for r in nec} == {"selects_entropy_solution", "selects_entropy_solution_semidiscrete"}
+    assert all("(NECESSARY)" in r[6] and "converges, trivially, to that step" in r[6] for r in nec)
+
+
+def test_a_sufficient_deciding_row_is_never_a_refutation():
+    """A REFUTED verdict whose deciding check is SUFFICIENT for its claim raises JudgeBug (it is never counted), and
+    the judge itself never gives REFUTED from a failing SUFFICIENT row alone, for every claim with one."""
+    from physverify.schemes import claims as C
+    with pytest.raises(S.JudgeBug):
+        S.refutation_class({"claim": "selects_entropy_solution", "verdict": "REFUTED", "guarantee": "proven (Lean)",
+                            "lean_check": "monotonicity"})
+    with pytest.raises(S.JudgeBug):
+        S.refutation_class({"claim": "selects_entropy_solution_semidiscrete", "verdict": "REFUTED",
+                            "guarantee": "proven (Lean)", "lean_check": "entropy_stability"})
+    n = 0
+    for claim, (_, rows) in C.CLAIMS.items():
+        for check, relation, _, *req in rows:
+            if relation != C.SUFFICIENT:
+                continue
+            others = [{"check": c, "status": C.VERIFIED, "guarantee": "exact"} for c in (req[0] if req else ())]
+            v = C.judge_one(claim, [{"check": check, "status": C.REFUTED, "guarantee": "exact"}, *others])
+            assert v["verdict"] != C.REFUTED or check not in v["decided_by"], (claim, check, v)
+            n += 1
+    assert n >= 10
+
+
+def test_no_stored_refutation_rests_on_a_sufficient_row(split):
+    """In both stores, every REFUTED verdict that names its deciding check (`lean_check`) has a NECESSARY or EQUIVALENT
+    row for it (W2)."""
+    from physverify.schemes import claims as C
+    for name in ("pin", "main"):
+        store = split[name][0]
+        for rec in store["specs"].values():
+            for v in rec.get("claims", []):
+                if v["verdict"] == "REFUTED" and v.get("lean_check"):
+                    row = S._row(v["claim"], v["lean_check"])
+                    assert row is not None and row[1] in (C.NECESSARY, C.EQUIVALENT), (v, row)
+
+
+def test_an_unknown_whole_statement_kind_is_unchecked(tmp_path):
+    """A whole-statement verdict of a kind the census does not list, or a `consistent` one whose spec is not found
+    (no sub-case), lands in "unchecked", never in "match"."""
+    lean = "proven (Lean)"
+    store = {"specs": {
+        "nowhere/a.json": {"kind": "variational", "claims": [
+            {"claim": "x: made_up_kind", "kind": "made_up_kind", "verdict": "VERIFIED", "guarantee": lean},
+            {"claim": "x: update_conserves", "kind": "update_conserves", "verdict": "VERIFIED", "guarantee": lean}]},
+        "nowhere/b.json": {"kind": "schemes", "claims": [
+            {"claim": "consistent", "verdict": "VERIFIED", "guarantee": lean, "lean_check": "consistency"}]}}}
+    p = tmp_path / "store.json"
+    p.write_text(json.dumps(store))
+    rows = S.split_rows(p)[2]
+    assert [(r[2], r[4], r[5]) for r in rows] == [("made_up_kind", S.WHOLE_STATEMENT, "unchecked"),
+                                                 ("update_conserves", S.WHOLE_STATEMENT, "match"),
+                                                 ("consistent", S.WHOLE_STATEMENT, "unchecked")]
+    assert S.split_counts(rows)[S.WHOLE_STATEMENT] == {"restricted": 0, "match": 1, "unchecked": 2}
+
+
+def test_the_census_table_cites_real_lines():
+    """Every DOMAIN_CENSUS entry names a claim kind of the registry, and census, writer and domain citations whose
+    files exist and have the cited lines; it covers every kind the census and the supplement discuss."""
+    from physverify import claimkinds
+    for (kind, case), (verdict, line, writer, domain) in S.DOMAIN_CENSUS.items():
+        assert verdict in (S.MATCH, S.MATCH_LAM, S.RESTRICTED)
+        assert kind in claimkinds.KINDS, kind
+        for f, n in re.findall(r"([\w./-]+\.(?:py|md|json)):(\d+)", f"{line}; {writer}; {domain}"):
+            assert (ROOT / f).exists() and len((ROOT / f).read_text().splitlines()) >= int(n), (f, n)
+    assert {k for k, _ in S.DOMAIN_CENSUS} >= {"conservative", "consistent", "del_equations",
+                                               "discrete_momentum_conserved", "update_conserves",
+                                               "update_conserves_order_p", "positive_under_cfl", "tvd_under_cfl"}
+
+
+def test_split_numbers_are_the_generated_ones(split):
+    """numbers.tex's p1.assure.<level>.<sub> keys are split_counts of the pinned run (paper_numbers.p1_eval)."""
+    pn = S._paper_numbers()
+    numbers = dict(re.findall(r"^\\pnset\{p1\.assure\.(\w+\.\w+)\}\{(\d+)\}",
+                              (ROOT / "papers" / "scheme-claims" / "numbers.tex").read_text(), re.M))
+    c = S.split_counts(split["pin"][1])
+    want = {f"{i}.{s}": str(c[lv][s]) for lv, (i, subs) in pn.P1_SUBLEVELS.items() for s in subs}
+    want["wholestatement.lamonly"] = str(c["lam"])
+    assert numbers == want

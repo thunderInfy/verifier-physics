@@ -2461,6 +2461,239 @@ def level_rows(path: Path | None = None, records: dict | None = None) -> tuple[P
     return path, store, whole, rows
 
 
+# ---------------------------------------------------------------- what each Lean level proves (sub-rows)
+#
+# Three levels hold verdicts whose Lean theorems prove different things; adding them up as "Lean-proved verdicts" is
+# wrong. Each is split here by what the theorem behind the verdict concludes, derived from the verdict (its claim
+# kind, deciding check and that check's relation in physverify/schemes/claims.py), never from a count.
+
+WHOLE_DOMAIN, WHOLE_STATEMENT = "Lean, whole domain (new)", "Lean, whole statement"
+REPLAYED = "exact rational counterexample, Lean replays it"
+# {level: ((sub-row id, label), ...)}; "other" collects whatever no rule places and must stay empty (tests).
+SUBLEVELS = {
+    WHOLE_DOMAIN: (("monotone", "componentwise monotonicity certificate (cells + cover) of a claim it is equivalent to"),
+                   ("conditional", "CONDITIONAL: a monotonicity certificate used as the premise of an implication "
+                                   "not formalised in Lean (the row's premise, claims.py)"),
+                   ("claim", "the theorem is the claim itself (CLAIM_LIFTS)"),
+                   ("other", "other")),
+    WHOLE_STATEMENT: (("restricted", "known restricted: the writer's domain is narrower than the claim's (documented "
+                                     "range loss)"),
+                      ("match", "domain matched by the census (DOMAIN_CENSUS)"),
+                      ("unchecked", "unchecked: the kind (or its sub-case) is not in DOMAIN_CENSUS")),
+    REPLAYED: (("direct", "direct counterexample: the replayed theorem is the negated claim at a witness"),
+               ("necessary", "a NECESSARY condition fails at a witness; the implication to the negated claim is the "
+                             "row's premise (claims.py), cited, not in Lean"),
+               ("other", "other")),
+}
+
+# The domain census (research/next-paper/domain-census.md, written at commit aad1ea85; every cited line re-read at
+# this commit, none changed): how the statement writer's hypotheses compare with the claim's domain, for every claim
+# kind a verdict can have at `Lean, whole statement`. {(claim kind, sub-case or None): (verdict, census line, writer,
+# claim's domain)}. Verdicts: MATCH (the writer's domain is the claim's); MATCH_LAM (the statements assume 0 < lam:
+# the claim's domain if lam = dt/dx > 0, as checks.py:3 defines it; narrower by lam < 0 only, against the
+# conservation check's printed side condition "lam = dt/dx != 0", where the identity holds too); RESTRICTED (a
+# documented range loss: the claimed CFL range contains nu = 0, or half of it needs lam < 0). The census's scalar and
+# system rows of `conservative` have the same verdict and are one entry here. A kind or sub-case not listed is
+# "unchecked".
+MATCH, MATCH_LAM, RESTRICTED = "match", "match if lam > 0", "restricted"
+CENSUS_NOTE = "research/next-paper/domain-census.md"
+DOMAIN_CENSUS = {
+    ("conservative", None): (MATCH_LAM, f"{CENSUS_NOTE}:45-46", "physverify/schemes/lean_cert.py:142 "
+                             "(conservation_statement; head :122)", "physverify/claimkinds.py:51-54; side condition "
+                             "physverify/schemes/checks.py:263, :274; physverify/schemes/systems.py:219"),
+    ("consistent", "flux without lam"): (MATCH, f"{CENSUS_NOTE}:47", "physverify/schemes/lean_cert.py:151 "
+                                         "(consistency_statement)", "physverify/claimkinds.py:47-50; "
+                                         "physverify/schemes/systems.py:297-298"),
+    ("consistent", "flux with lam"): (MATCH_LAM, f"{CENSUS_NOTE}:48", "physverify/schemes/lean_cert.py:151 "
+                                      "(consistency_statement)", "physverify/claimkinds.py:47-50; "
+                                      "physverify/schemes/checks.py:310-337"),
+    ("tvd_monotone_class", None): (MATCH, f"{CENSUS_NOTE}:49", "physverify/schemes/lean_cert.py:394 (class_statement)",
+                                   "physverify/claimkinds.py:201-208; benchmark/classes/monotone-flux-class.json:4-5"),
+    ("del_equations", None): (MATCH, f"{CENSUS_NOTE}:50", "physverify/variational.py:237 (statement)",
+                              "physverify/claimkinds.py:374-377; physverify/variational.py:16-17"),
+    ("discrete_momentum_conserved", None): (MATCH, f"{CENSUS_NOTE}:51", "physverify/variational.py:237 (statement)",
+                                            "physverify/claimkinds.py:378-383"),
+    ("update_conserves", None): (MATCH, f"{CENSUS_NOTE}:52", "physverify/variational.py:836 (update_statement); "
+                                 "physverify/kernel.py:63", "physverify/claimkinds.py:384-388; "
+                                 "physverify/variational.py:572"),
+    ("update_conserves_order_p", None): (MATCH, f"{CENSUS_NOTE}:53", "physverify/variational.py:836; "
+                                         "physverify/kernel.py:63", "physverify/claimkinds.py:389-395"),
+    # done before the census (its line 6): the claimed range contains nu = 0, or (Lax-Friedrichs, nu in [-1, 1]) half
+    # of it needs lam < 0; papers/workshop-exact-checker-supplement/main.tex (Section D) and
+    # research/next-paper/p1-lift-options.md
+    ("positive_under_cfl", None): (RESTRICTED, f"{CENSUS_NOTE}:6", "physverify/schemes/lean_cert.py:162 "
+                                   "(positivity_statement)", "the spec's claims.positive_cfl range"),
+    ("tvd_under_cfl", None): (RESTRICTED, f"{CENSUS_NOTE}:6", "physverify/schemes/lean_cert.py:312, :320 "
+                              "(_tvd_head, harten_obligations: TVD through Harten's lemma)", "the spec's claims.tvd_cfl range"),
+}
+
+
+def lam_in_flux(spec: dict) -> bool:
+    """True if a numerical flux the consistency statement writes (lean_cert.layout's "nf", every component) mentions
+    lam: the census's sub-case of `consistent` (a flux without lam makes the statement's `0 < lam` vacuous)."""
+    from physverify import schemes
+    from physverify.expr import variables
+    nf = lean_cert.layout(schemes.exact_numbers(spec))["nf"] or []
+    return any("lam" in variables(F) for F in nf)
+
+
+def census_case(kind: str, spec: dict | None) -> str | None:
+    """The census sub-case of a verdict of claim kind `kind` on a unit with `spec` (None for kinds the census does not
+    split; for `consistent` without a spec, "no spec", which no census entry has)."""
+    if kind != "consistent":
+        return None
+    if spec is None:
+        return "no spec"
+    return "flux with lam" if lam_in_flux(spec) else "flux without lam"
+
+
+def census_entry(kind: str, case: str | None) -> tuple | None:
+    """The DOMAIN_CENSUS entry of (kind, case), or None (unchecked)."""
+    return DOMAIN_CENSUS.get((kind, case))
+
+
+# What the Lean theorem replayed for a REFUTED verdict concludes, by its deciding check (`lean_check`):
+# NEGATED: the negated claim, or the negation of the statement its EQUIVALENT check decides, at the witness
+# (lean_cert.obligations for conservation/consistency/positivity; lean_cert.refutation_obligations, l.433-496: `¬ (...
+# TVD ...)`, `¬ (... LocalMaxPrinciple ...)`, `¬ MonotoneOn3` / `¬ MonotoneVec`, `¬ (... 0 ≤ Q)`);
+# CONDITION: the check's own condition only (the steady-step identities with uL < uR and f'(uL) < f'(uR)), not the
+# claim. A check not listed here has no replayed refutation (classified "other").
+NEGATED, CONDITION = "negated claim", "check condition"
+REF_THEOREM = {"conservation": NEGATED, "consistency": NEGATED, "positivity": NEGATED, "monotonicity": NEGATED,
+               "entropy_stability": NEGATED, "tv_increase": NEGATED, "max_principle_violation": NEGATED,
+               "steady_nonentropy_step": CONDITION, "steady_nonentropy_step_semidiscrete": CONDITION}
+
+
+class JudgeBug(ValueError):
+    """A REFUTED verdict whose deciding row is SUFFICIENT: a failing sufficient test can never refute (claims.py)."""
+
+
+def _row(claim: str, check: str) -> tuple | None:
+    """The row (check, relation, premise[, requires]) of `check` under `claim` in claims.CLAIMS, or None."""
+    from physverify.schemes import claims as C
+    return next((r for r in C.CLAIMS.get(claim, ("", ()))[1] if r[0] == check), None)
+
+
+def _certificate_meaning(kind: str) -> str | None:
+    """For a variational or kernel kind (decided by its own Lean certificate, no lean_check): the name of the Lean
+    theorem giving a REFUTED certificate's meaning (variational.MEANING, kernel's MEANING), each a rational point at
+    which the claim fails; None if there is none."""
+    from physverify import kernel, variational
+    texts = [variational.MEANING.get((kind, "REFUTED")), kernel.Kernel.MEANING.get((kind, "REFUTED"))]
+    names = {t.split(":", 1)[0] for t in texts if t}
+    return ", ".join(sorted(names)) or None
+
+
+def refutation_class(v: dict) -> tuple[str, str]:
+    """(sub-row id, why) of a REFUTED verdict replayed in Lean. A scheme verdict: the relation of its deciding check
+    (`lean_check`) under its claim (claims.CLAIMS) and what the replayed theorem concludes (REF_THEOREM); a
+    SUFFICIENT relation raises JudgeBug (a sufficient test's failure gives UNKNOWN, never REFUTED). A variational or
+    kernel verdict: its REFUTED certificate's meaning theorem, the claim's failure at a rational point (direct)."""
+    from physverify.schemes import claims as C
+    kind, check = v.get("kind") or v["claim"], v.get("lean_check")
+    if check is None:
+        m = _certificate_meaning(kind)
+        return ("direct", f"{kind}: REFUTED certificate, {m}") if m else ("other", f"{kind}: no deciding check")
+    row = _row(v["claim"], check)
+    if row is None:
+        return "other", f"{check} has no row under {v['claim']}"
+    if row[1] == C.SUFFICIENT:
+        raise JudgeBug(f"{v['claim']} REFUTED by {check}, a SUFFICIENT row: its failure can never refute")
+    theorem = REF_THEOREM.get(check)
+    if theorem == NEGATED:
+        return "direct", f"{check} ({row[1]}): the negated claim at the witness"
+    if theorem == CONDITION:
+        return "necessary", f"{check} ({row[1]}): {row[2]}"
+    return "other", f"{check}: no replayed theorem kind"
+
+
+def whole_domain_class(store: dict, uid: str, v: dict) -> tuple[str, str]:
+    """(sub-row id, why) of a verdict at `Lean, whole domain (new)`: lifted by a claim theorem (CLAIM_LIFTS) -> "claim";
+    lifted by its unit's monotonicity theorem -> by the relation of monotonicity under its claim: EQUIVALENT ->
+    "monotone" (the certificate decides the claim itself), SUFFICIENT -> "conditional" (the row's premise, e.g.
+    Crandall-Majda for selects_entropy_solution, is an implication not formalised in Lean)."""
+    from physverify.schemes import claims as C
+    if claim_lift(store, uid, v) is not None:
+        return "claim", f"{v['claim']}: the accepted theorem is the claim ({CLAIM_LIFTS[v['claim']][3][1:]})"
+    row = _row(v["claim"], v.get("lean_check") or "")
+    if row is not None and lifted(store, uid, v):
+        if row[1] == C.EQUIVALENT:
+            return "monotone", f"{v['claim']}: monotonicity is EQUIVALENT to the claim"
+        if row[1] == C.SUFFICIENT:
+            return "conditional", f"{v['claim']}: monotonicity is SUFFICIENT through: {row[2]}"
+    return "other", f"{v['claim']}: no rule"
+
+
+def split_rows(path: Path | None = None, records: dict | None = None) -> tuple[Path, dict, list]:
+    """(path, store, rows) with one row (unit id, unit kind, claim kind, verdict, level, sub-row id or None, why) per
+    stored verdict, in `level_rows` order and with its levels; the sub-row for the levels of SUBLEVELS. A
+    whole-statement verdict's sub-row comes from DOMAIN_CENSUS (RESTRICTED -> "restricted", MATCH or MATCH_LAM ->
+    "match", not listed -> "unchecked"); its `why` starts with the census verdict."""
+    path, store, _, rows = level_rows(path, records)
+    verdicts = [(uid, v) for uid, rec in store["specs"].items() for v in rec.get("claims", [])]
+    need = {uid for (uid, v), r in zip(verdicts, rows) if r[3] == WHOLE_STATEMENT and r[1] == "consistent"}
+    specs = unit_specs(need) if need else {}
+    out = []
+    for (uid, v), (ukind, kind, verdict, lv) in zip(verdicts, rows):
+        sub, why = None, ""
+        if lv == WHOLE_DOMAIN:
+            sub, why = whole_domain_class(store, uid, v)
+        elif lv == REPLAYED:
+            sub, why = refutation_class(v)
+        elif lv == WHOLE_STATEMENT:
+            case = census_case(kind, specs.get(uid))
+            e = census_entry(kind, case)
+            sub = "unchecked" if e is None else ("restricted" if e[0] == RESTRICTED else "match")
+            why = ("unchecked" if e is None else e[0]) + f": {kind}" + (f", {case}" if case else "")
+        out.append((uid, ukind, kind, verdict, lv, sub, why))
+    return path, store, out
+
+
+def split_counts(rows: list) -> dict:
+    """{level: {sub-row id: count}} over SUBLEVELS (every id listed, zeros included), plus {"lam": n}: the
+    whole-statement verdicts the census matches only if lam = dt/dx > 0 (MATCH_LAM; part of "match")."""
+    out = {lv: {s: 0 for s, _ in subs} for lv, subs in SUBLEVELS.items()}
+    for r in rows:
+        if r[4] in out:
+            out[r[4]][r[5]] += 1
+    out["lam"] = sum(1 for r in rows if r[4] == WHOLE_STATEMENT and r[6].startswith(MATCH_LAM + ":"))
+    return out
+
+
+def _split_section(rows: list) -> list:
+    """The table section: each split level's sub-rows with their counts, the census table with its counts per entry,
+    and the rules."""
+    counts = split_counts(rows)
+    per_level = Counter(r[4] for r in rows)
+    out = ["", "## What the Lean levels prove (sub-rows)", "",
+           "Generated by `split_rows`: three levels hold verdicts whose Lean theorems prove different targets, so their "
+           "counts must not be added up as Lean-proved claims. Each is split by what the theorem behind the verdict "
+           "concludes, derived from the verdict's claim kind, its deciding check (`lean_check`) and that check's "
+           "relation in `physverify/schemes/claims.py`. The sub-rows of a level sum to its count above.", "",
+           "| level | sub-row | verdicts |", "|---|---|---:|"]
+    for lv, subs in SUBLEVELS.items():
+        for s, label in subs:
+            if s != "other" or counts[lv][s]:
+                out.append(f"| {lv} | {label} | {counts[lv][s]} |")
+        out.append(f"| {lv} | total | {per_level[lv]} |")
+    out += ["", f"Of the whole-statement verdicts the census matches, {counts['lam']} match only if lam = dt/dx > 0 "
+            "(`match if lam > 0`): their statements assume `0 < lam`, and against the conservation check's printed side "
+            "condition \"lam = dt/dx != 0\" they are narrower by lam < 0 (where the identity holds too; "
+            f"`{CENSUS_NOTE}`).", "",
+            "Refutations: a verdict whose deciding row is SUFFICIENT is never counted (`refutation_class` raises): a "
+            "sufficient test's failure gives UNKNOWN in `claims.judge_one`, never REFUTED.", "",
+            "### The domain census (`DOMAIN_CENSUS`)", "",
+            "| claim kind | sub-case | verdict | census | writer | claim's domain | verdicts here |",
+            "|---|---|---|---|---|---|---:|"]
+    here = Counter(r[6].split(": ", 1)[1] for r in rows if r[4] == WHOLE_STATEMENT)
+    for (kind, case), (verdict, line, writer, domain) in DOMAIN_CENSUS.items():
+        out.append(f"| {kind} | {case or ''} | {verdict} | `{line}` | {writer} | {domain} | "
+                   f"{here[kind + (f', {case}' if case else '')]} |")
+    unchecked = sorted({r[6] for r in rows if r[4] == WHOLE_STATEMENT and r[5] == "unchecked"})
+    out += ["", "Unchecked whole-statement kinds here: " + ("; ".join(unchecked) or "none") + "."]
+    return out
+
+
 # Stores other than MAIN_STORE that have a generated table here: the scheme-claims paper's pinned run (PAPER_STORE,
 # lean_measured_b2cafbe.json), the run every Lean number of the workshop paper (papers/workshop-exact-checker) is from.
 PIN_TABLE = OUT / "ASSURANCE_PIN.md"
@@ -2508,6 +2741,7 @@ def table_text(path: Path | None = None) -> str:
         out.append(f"| {kind} | " + " | ".join(str(by_unit[kind, lv]) for lv in LEVELS if per_level[lv]) + " |")
     out += ["", "## Counts per claim and verdict", "", "| claim | verdict | level | verdicts |", "|---|---|---|---:|"]
     out += [f"| {c} | {vd} | {lv} | {n} |" for (c, vd, lv), n in sorted(per_claim.items())]
+    out += _split_section(split_rows(path)[2])
     out += ["", "## The whole-domain theorems (monotonicity, per unit)", "",
             "| unit | cells | Lean | wall s |", "|---|---:|---|---:|"]
     for uid, (ok, secs, note) in sorted(whole.items()):
@@ -2576,11 +2810,25 @@ def _tex(s: str) -> str:
     return s.replace("_", r"\_\allowbreak{}")
 
 
+# The short form of each sub-row in the supplement's table (tex_table), after its level.
+TEX_SUB = {"monotone": "monotonicity certificate", "conditional": "CONDITIONAL on an unformalised implication",
+           "claim": "the claim itself", "restricted": "known restricted", "unchecked": "domain unchecked",
+           "direct": "the negated claim at a witness", "necessary": "a necessary condition fails (implication cited)"}
+
+
+def _tex_level(lv: str, sub: str | None, why: str) -> str:
+    if sub is None:
+        return lv
+    if sub == "match":
+        return lv + (r": domain matched if $\lambda > 0$" if why.startswith(MATCH_LAM + ":") else ": domain matched")
+    return f"{lv}: {TEX_SUB.get(sub, sub)}"
+
+
 def tex_table(path: Path) -> str:
-    """The store's verdicts per (claim kind, verdict, level), as a longtable for the workshop paper's supplement:
-    the rows of table_text's "Counts per claim and verdict", from the same `level_rows`."""
-    path, store, _, rows = level_rows(path)
-    per_claim = Counter((r[1], r[2], r[3]) for r in rows)
+    """The store's verdicts per (claim kind, verdict, level and sub-row), as a longtable for the workshop paper's
+    supplement: the rows of table_text's "Counts per claim and verdict", split by `split_rows`."""
+    path, store, rows = split_rows(path)
+    per_claim = Counter((r[2], r[3], _tex_level(r[4], r[5], r[6])) for r in rows)
     out = [f"% generated by `uv run python tools/sign_cover.py table --store {path.relative_to(ROOT)}` (sign_cover.tex_table);",
            f"% do not edit. {len(store['specs'])} units, {len(rows)} verdicts; tests/test_sign_cover.py regenerates it.",
            r"\begin{longtable}{@{}p{0.31\linewidth}p{0.2\linewidth}p{0.33\linewidth}r@{}}",

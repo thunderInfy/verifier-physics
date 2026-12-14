@@ -5280,12 +5280,19 @@ def p1_eval() -> dict:
     # the assurance level of every verdict of the pinned run (PAPER_STORE, the store of every Lean number the workshop
     # paper prints), by tools/sign_cover.py's own `level` (benchmark/sign_cover/ASSURANCE_PIN.md; MAIN_STORE's
     # levels are ASSURANCE.md's and are not printed here)
-    _, store, _, rows = T.sign_cover().level_rows(PAPER_STORE)
+    # and three levels split by what their Lean theorems prove (sign_cover.split_rows: same levels, plus a sub-row)
+    S = T.sign_cover()
+    _, store, rows = S.split_rows(PAPER_STORE)
     per = {lv: 0 for lv in P1_LEVELS}
     for r in rows:
-        per[r[3]] += 1
+        per[r[4]] += 1
     for lv, i in P1_LEVELS.items():
         out[f"assure {i}"] = str(per[lv])
+    split = S.split_counts(rows)
+    for lv, (i, subs) in P1_SUBLEVELS.items():
+        for s in subs:
+            out[f"assure {i} {s}"] = str(split[lv][s])
+    out["assure wholestatement lamonly"] = str(split["lam"])
     out["assure total"], out["assure units"] = str(len(rows)), str(len(store["specs"]))
     return out
 
@@ -5297,6 +5304,12 @@ P1_LEVELS = {"Lean, whole domain (new)": "wholedomain", "Lean, whole statement":
              "exact rational counterexample, not replayed in Lean": "cexpython",
              "coefficient identities Lean-checked": "coefficients", "empirical": "empirical", "UNKNOWN": "unknown",
              "other": "other"}
+# the levels sign_cover.split_rows splits -> (their id, the sub-rows with a key p1.assure.<id>.<sub>); a level's
+# sub-rows sum to it (tests/test_sign_cover.py), its "other" sub-row stays 0 and has no key. Plus
+# p1.assure.wholestatement.lamonly: of the census-matched ones, those matched only if lam = dt/dx > 0.
+P1_SUBLEVELS = {"Lean, whole domain (new)": ("wholedomain", ("monotone", "conditional", "claim")),
+                "Lean, whole statement": ("wholestatement", ("restricted", "match", "unchecked")),
+                "exact rational counterexample, Lean replays it": ("cexlean", ("direct", "necessary"))}
 
 
 def _p1_tables():
@@ -5326,6 +5339,9 @@ def _p1_keys() -> dict:
             keys[f"p1.lean.{i}.{f}"] = ("p1_eval", f"{i} lean {f}")
     for i in (*P1_LEVELS.values(), "total", "units"):
         keys[f"p1.assure.{i}"] = ("p1_eval", f"assure {i}")
+    for i, subs in P1_SUBLEVELS.values():
+        for s in (*subs, *(("lamonly",) if i == "wholestatement" else ())):
+            keys[f"p1.assure.{i}.{s}"] = ("p1_eval", f"assure {i} {s}")
     return keys
 
 
