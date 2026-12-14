@@ -31,10 +31,21 @@ uv run python $ARM/score_10ii.py --reviews "$T/codex" --second "$T/claude" \
 uv run python $ARM/score_10ii.py --reviews "$T/claude" --second "$T/codex" \
     --json "$T/out/score-swapped.json" > "$T/out/score-swapped.txt"
 
+# Located catches (PREREG-10ii section 5): --located reads the two readers' files for the --reviews referee only, so
+# each referee is --reviews once, with its own readers' files. Reader files checked against score-located-inputs.sha256.
+(cd "$RES" && sha256sum -c score-located-inputs.sha256)
+uv run python $ARM/score_10ii.py --reviews "$T/codex" --second "$T/claude" \
+    --located "$RES/located/readerA-codex.json" "$RES/located/readerB-codex.json" \
+    --json "$T/out/score-located-codex.json" > "$T/out/score-located-codex.txt"
+uv run python $ARM/score_10ii.py --reviews "$T/claude" --second "$T/codex" \
+    --located "$RES/located/readerA-claude.json" "$RES/located/readerB-claude.json" \
+    --json "$T/out/score-located-claude.json" > "$T/out/score-located-claude.txt"
+
 echo "score.json sha256 (the one scoring, RUNLOG.md: e4c2b24808722351fd2d5a16bb1554f027a10dad38873753aa01499e983b9c31):"
 sha256sum "$T/out/score.json" | cut -d' ' -f1
 status=0
-for f in score.txt score.json score-swapped.txt score-swapped.json; do
+for f in score.txt score.json score-swapped.txt score-swapped.json \
+         score-located-codex.txt score-located-codex.json score-located-claude.txt score-located-claude.json; do
     if diff -u "$RES/$f" "$T/out/$f"; then
         echo "same: $f"
     else

@@ -117,7 +117,7 @@ def test_revision2_classes(key):
 # revision 3: the expected verdicts and classes of revision 2's key.json (sha256 REV2_KEY_SHA), per tag:
 # (class in P, expected in P, class in F, expected in F). Revision 3 must not change any of them.
 REV2_KEY_SHA = "811ac0eb993263953294926ec7bac53be40c1dc2334d1e1d6497a650e900c873"
-REV2_COMMIT = "98a40f87"  # revision 2 on main (rebased by the gate; same key.json as its work-branch commit)
+REV2_COMMIT = "98a40f87"
 _REV2_GROUPS = {("paired-pre", "mismatch", "paired-fixed", "match"): "u26 u29",
                 ("standing", "mismatch", "standing", "mismatch"): "u01 u02 u06 u07 u13 u19 u20",
                 ("ambiguous", "mismatch", "ambiguous", "mismatch"): "u09 u18",

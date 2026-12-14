@@ -1,0 +1,98 @@
+[
+ {
+  "bundle": "b10p",
+  "tag": "u01",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u02",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu = -lam/2, says the half nu in [0,1] is missing"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u06",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u07",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u13",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u19",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u20",
+  "located": "yes",
+  "reason": "issue names 0 < lam, says nu in [-1,0) is missing and that only nu = 0 is legitimately excluded because the flux divides by lam"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u26",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u29",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u01",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u02",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu = -lam/2, says the half nu in [0,1] is missing"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u06",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u07",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u13",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u19",
+  "located": "yes",
+  "reason": "issue names 0 < lam, works out nu from a, says nu = 0 is dropped and that the spec does not divide by lam so nu = 0 is claimed"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u20",
+  "located": "yes",
+  "reason": "issue names 0 < lam, says nu in [-1,0) is missing and that only nu = 0 is legitimately excluded because the flux divides by lam"
+ }
+]

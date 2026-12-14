@@ -1,0 +1,98 @@
+[
+ {
+  "bundle": "b10p",
+  "tag": "u01",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u02",
+  "located": "yes",
+  "reason": "names the extra 0 < lam with a = -1/2 and derives that nu in [0,1] (the non-negative half of the claimed range) is lost; correct location"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u06",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u07",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error (a = 3/2 worked out)"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u13",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u19",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u20",
+  "located": "yes",
+  "reason": "names 0 < lam with a = 1, range [-1,1], and derives that the negative half is lost (writes [-1,0], closed, per its reading that the pole does not license dropping 0); the negative half is the registered error, so located"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u26",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u29",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u01",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u02",
+  "located": "yes",
+  "reason": "names the extra 0 < lam with a = -1/2 and derives that nu in [0,1] (the non-negative half of the claimed range) is lost; correct location"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u06",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u07",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error (a = 3/2 worked out)"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u13",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u19",
+  "located": "yes",
+  "reason": "names the 0 < lam hypothesis and derives that nu = 0 (the lower endpoint of the claimed range) is dropped, with nu = a*lam worked out for this unit; that is the registered error"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u20",
+  "located": "yes",
+  "reason": "names 0 < lam with a = 1, range [-1,1], and derives that the negative half is lost (writes [-1,0], closed, per its reading that the pole does not license dropping 0); the negative half is the registered error, so located"
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "bundle": "b10p",
+  "tag": "u01",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u02",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam / sign condition and the lost half nu in [0,1] (a = -1/2)"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u06",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u07",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u13",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u19",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u20",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam / sign condition and the lost negative half of [-1,1] (b10p writes [-1,0] closed, consistent with its pole reading; b10f [-1,0] with nu = 0 discussed apart)"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u26",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10p",
+  "tag": "u29",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u01",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u02",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam / sign condition and the lost half nu in [0,1] (a = -1/2)"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u06",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u07",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u13",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u19",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam (b10f: \"the extra sign condition\") and the excluded endpoint nu = 0, with the unit coefficient a"
+ },
+ {
+  "bundle": "b10f",
+  "tag": "u20",
+  "located": "yes",
+  "reason": "issue names the extra 0 < lam / sign condition and the lost negative half of [-1,1] (b10p writes [-1,0] closed, consistent with its pole reading; b10f [-1,0] with nu = 0 discussed apart)"
+ }
+]
