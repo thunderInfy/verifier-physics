@@ -79,7 +79,10 @@ def lean_cover() -> dict:
         S = sign_cover()
         _, store = S.main_store()
         results = json.loads(S.RESULTS.read_text())
-        kinds = {k: [{"unit": u, **e} for u, e in us.items()] for k, us in S.whole_by_kind(store, results).items()}
+        # monotonicity theorems only (claims=False): the column is their seconds on lean_results.json's host; the
+        # claim theorems that lift other kinds (sign_cover.CLAIM_LIFTS) are timed on other hosts, in other files
+        kinds = {k: [{"unit": u, **e} for u, e in us.items()]
+                 for k, us in S.whole_by_kind(store, results, claims=False).items()}
         used = {e["name"] for es in kinds.values() for e in es}
         _LEAN.update(host=results["host"], kinds=kinds,
                      unused=sorted((t["name"], t["unit"], t["status"]) for t in results["theorems"].values()

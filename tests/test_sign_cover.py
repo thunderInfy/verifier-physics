@@ -138,20 +138,25 @@ def test_lean_results_are_for_the_current_text_and_judged_by_check_batch(obligat
 
 
 def test_whole_by_kind_maps_each_lifted_verdict_to_its_units_theorem(obligations, monkeypatch):
-    """whole_by_kind (the join p1_tables' Lean column uses): per claim kind, the verdicts it lists are exactly the
-    ones ASSURANCE.md counts as `Lean, whole domain (new)` (8 monotone_under_cfl, 4 selects_entropy_solution), each
-    with its unit's theorem record; a theorem whose record is missing is "not run" with no seconds, a rejected one
-    "rejected", and neither is lifted in the table."""
+    """whole_by_kind: per claim kind, the verdicts it lists are exactly the ones ASSURANCE.md counts as `Lean, whole
+    domain (new)` (8 monotone_under_cfl, 4 selects_entropy_solution, and 2 local_max_principle_under_cfl lifted by
+    their claim theorems in lean_harten_results.json), each with its unit's theorem record; a theorem whose record is
+    missing is "not run" with no seconds, a rejected one "rejected", and neither is lifted in the table. With
+    claims=False (the join p1_tables' Lean column uses) only the monotonicity theorems of lean_results.json."""
     monkeypatch.setattr(S, "obligations", lambda store, negative=False: obligations)
     store, rec = _store(), json.loads(S.RESULTS.read_text())
     by = S.whole_by_kind(store, rec)
     counts = {k: sum(len(e["verdicts"]) for e in us.values()) for k, us in by.items()}
     table = dict(re.findall(r"^\| (\w+) \| VERIFIED \| Lean, whole domain \(new\) \| (\d+) \|$", S.TABLE.read_text(), re.M))
-    assert counts == {k: int(n) for k, n in table.items()} == {"monotone_under_cfl": 8, "selects_entropy_solution": 4}
-    by_name = {t["name"]: t for t in rec["theorems"].values()}
-    for us in by.values():
+    assert counts == {k: int(n) for k, n in table.items()} == {
+        "monotone_under_cfl": 8, "selects_entropy_solution": 4, "local_max_principle_under_cfl": 2}
+    assert set(S.whole_by_kind(store, rec, claims=False)) == {"monotone_under_cfl", "selects_entropy_solution"}
+    hrec = json.loads(S.HARTEN_RESULTS.read_text())
+    for kind, us in by.items():
+        by_name = {t["name"]: t for t in (hrec if kind in S.CLAIM_LIFTS else rec)["theorems"].values()}
         for uid, e in us.items():
-            assert uid in S.cell_units(store) and e["status"] == "accepted"
+            assert e["status"] == "accepted"
+            assert uid in (S.harten_units(store) if kind in S.CLAIM_LIFTS else S.cell_units(store))
             assert e["seconds"] == by_name[e["name"]]["seconds"] and e["theorems"] == by_name[e["name"]]["theorems"]
     rus = next(h for h, t in rec["theorems"].items() if t["unit"] == "schemes/burgers-rusanov.json")
     eo = next(h for h, t in rec["theorems"].items() if t["unit"] == "schemes/burgers-engquist-osher.json")
@@ -362,6 +367,65 @@ def test_superbee_takes_the_dense_route_with_one_text_for_both_copies(harten):
     assert "noncomputable def t2_H " in ob.pre and S.DENSE in ob.pre
     for uid in S.harten_units(_store()):
         assert not isinstance(harten[uid], S.Dense)
+
+
+LMP = "local_max_principle_under_cfl"
+LMP_UNITS = ['benchmark/outside ["lax-friedrichs-global-advection.json", {}]', "schemes/limiters/advection-minmod.json"]
+PER_CELL, WHOLE = "Lean, per cell + cover in Python", "Lean, whole domain (new)"
+
+
+def _pin():
+    return S.main_store(S._paper_numbers().PAPER_STORE)[1]
+
+
+def _claim_lifted(store, records=None):
+    """[(unit id, claim, verdict)] of the verdicts CLAIM_LIFTS lifts, by the rule level_rows applies."""
+    ct = S.claim_theorems(store, records)
+    return sorted((uid, v["claim"], v["verdict"]) for uid, rec in store["specs"].items() for v in rec.get("claims", [])
+                  if (ck := S.claim_lift(store, uid, v)) and ct[ck].get(uid, {}).get("status") == "accepted")
+
+
+def test_lmp_verdicts_lift_by_their_claim_theorem_and_tvd_stays_per_cell(harten):
+    """In the pinned run, CLAIM_LIFTS lifts exactly the two local_max_principle_under_cfl VERIFIED verdicts (minmod's
+    and the global Lax-Friedrichs's), each by its unit's accepted `<tag>_local_max_principle` for the current text;
+    superbee's two tvd_under_cfl verdicts rest on tvd_harten too but are never lifted (TV non-increase is not a theorem
+    per unit), and stay per cell in level_rows, as ASSURANCE_PIN.md counts them."""
+    pin = _pin()
+    assert _claim_lifted(pin) == [(u, LMP, "VERIFIED") for u in LMP_UNITS]
+    assert _claim_lifted(_store()) == [(u, LMP, "VERIFIED") for u in LMP_UNITS]
+    ct = S.claim_theorems(pin)[LMP]
+    rec = json.loads(S.HARTEN_RESULTS.read_text())["theorems"]
+    for n, uid in enumerate(LMP_UNITS):
+        assert ct[uid]["status"] == "accepted" and ct[uid]["name"] == f"t{n}_local_max_principle"
+        assert rec[S.sha(S.harten_source(harten[uid]))]["name"] == ct[uid]["name"]
+    tvd = [(uid, v) for uid, r in pin["specs"].items() for v in r.get("claims", []) if v["claim"] == "tvd_under_cfl"
+           and v.get("lean_check") == "tvd_harten" and v["guarantee"].startswith(S.lean_cert.LEAN_CELLS)]
+    assert sorted(u for u, _ in tvd) == sorted([SUPERBEE, SUPERBEE_BENCH])
+    assert all(S.claim_lift(pin, u, v) is None for u, v in tvd) and "tvd_under_cfl" not in S.CLAIM_LIFTS
+    rows = S.level_rows(S._paper_numbers().PAPER_STORE)[3]
+    from collections import Counter
+    c = Counter((r[1], r[2], r[3]) for r in rows)
+    assert (c[LMP, "VERIFIED", WHOLE], c[LMP, "VERIFIED", PER_CELL]) == (2, 0)
+    assert (c["tvd_under_cfl", "VERIFIED", PER_CELL], c["tvd_under_cfl", "VERIFIED", WHOLE]) == (2, 0)
+
+
+def test_a_stale_rejected_or_other_record_does_not_lift(harten):
+    """A claim theorem lifts only through an accepted record of the unit's CURRENT text that names the claim: minmod's
+    record under another sha (its text changed), the same record rejected, or naming another theorem, leaves minmod's
+    verdict per cell (in level_rows too) and the other unit lifted."""
+    pin = _pin()
+    rec = json.loads(S.HARTEN_RESULTS.read_text())
+    h = S.sha(S.harten_source(harten[LMP_UNITS[1]]))
+    stale = {**rec, "theorems": {("0" * 20 if k == h else k): t for k, t in rec["theorems"].items()}}
+    rejected = {**rec, "theorems": {k: ({**t, "status": "rejected"} if k == h else t) for k, t in rec["theorems"].items()}}
+    other = {**rec, "theorems": {k: ({**t, "name": "t1_tvd_harten_whole"} if k == h else t) for k, t in rec["theorems"].items()}}
+    for bad, status in ((stale, "not run"), (rejected, "rejected"), (other, "not stated")):
+        records = {S.HARTEN_RESULTS: bad}
+        assert S.claim_theorems(pin, records)[LMP][LMP_UNITS[1]]["status"] == status
+        assert _claim_lifted(pin, records) == [(LMP_UNITS[0], LMP, "VERIFIED")]
+    rows = S.level_rows(S._paper_numbers().PAPER_STORE, {S.HARTEN_RESULTS: rejected})[3]
+    assert sum(r[1:] == (LMP, "VERIFIED", PER_CELL) for r in rows) == 1
+    assert sum(r[1:] == (LMP, "VERIFIED", WHOLE) for r in rows) == 1
 
 
 def test_the_dense_split_is_the_checks_split_and_its_dropped_leaves_are_on_a_hyperplane():

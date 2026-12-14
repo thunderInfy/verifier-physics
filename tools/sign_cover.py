@@ -34,7 +34,8 @@ Here:
 - `harten_obligation`: the same for the per-cell verdicts of `limiters.tvd_harten`, whose split drops lower-dimensional
   cells: the split redone with nothing dropped (`harten_tree`), one theorem per half-cell, the whole-domain theorem
   through `whole`, and the local maximum principle claim from it (`emit-harten` / `ingest-harten`, records in
-  lean_harten_results.json; a section of the table, no level changed). A split too large to write out (superbee's
+  lean_harten_results.json; a section of the table; an accepted claim theorem lifts the unit's
+  local_max_principle_under_cfl verdicts, `CLAIM_LIFTS`). A split too large to write out (superbee's
   1444 half-cells) takes the dense route (`dense_obligation`): the check's own split, dropped cells excluded at points
   off finitely many hyperplanes, the conclusion extended to every state by continuity; emit-harten / ingest-harten
   also cover the pinned run's units (`harten_all`).
@@ -1831,9 +1832,23 @@ def harten_units(store: dict) -> list[str]:
                          for v in rec.get("claims", [])))
 
 
+_OBS: dict = {}          # (route, unit ids, negative) -> obligations: their texts depend on the unit ids only
+
+
+def _memo(key: tuple, build) -> dict:
+    """A copy of build()'s dict, built once per key (superbee's dense obligation takes about a minute)."""
+    if key not in _OBS:
+        _OBS[key] = build()
+    return dict(_OBS[key])
+
+
 def harten_obligations(store: dict, negative: bool = False) -> dict:
     """{unit id: [(name, statement, proof)]} (`harten_obligation`, tags t0, t1, ...) or {unit id: "not stated: ..."};
     with negative=True also {"<unit id> without half k": (...)} for NEGATIVE_HARTEN."""
+    return _memo(("harten", tuple(harten_units(store)), negative), lambda: _harten_obligations(store, negative))
+
+
+def _harten_obligations(store: dict, negative: bool) -> dict:
     from physverify import schemes
     from physverify.schemes import limiters as Lm
     ids = harten_units(store)
@@ -1912,7 +1927,8 @@ def harten_status(store: dict, results: dict) -> dict:
 
 def _harten_section(store: dict) -> tuple[list, dict]:
     """(lines, harten_status) for the units whose tvd_harten cells have a whole-domain theorem (`harten_obligation`)
-    and its Lean record (HARTEN_RESULTS, timed on its own host). It changes no level above."""
+    and its Lean record (HARTEN_RESULTS, timed on its own host). The levels above take its accepted claims through
+    `CLAIM_LIFTS`, not from this section."""
     results = json.loads(HARTEN_RESULTS.read_text()) if HARTEN_RESULTS.exists() else {"theorems": {}}
     st = harten_status(store, results)
     out = ["", "## Lean whole-domain theorems of tvd_harten (the local maximum principle)", "",
@@ -1935,8 +1951,11 @@ def _harten_section(store: dict) -> tuple[list, dict]:
            "Later reviews there found the closed-range statements to match their specs: minmod's and the global "
            "Lax-Friedrichs's (`harten-depth-statements-review.json`) and superbee's in ASSURANCE_PIN.md "
            "(`monotone3-superbee-statements-review.json`). "
-           "Harten's lemma (TV non-increasing) is not part of these theorems. The levels and counts above are not "
-           "changed by this section: the pinned run's counts are printed by a paper that is frozen.", "",
+           "This section lifts, in the counts above, the local_max_principle_under_cfl verdicts of the units whose "
+           "`<tag>_local_max_principle` is accepted for the current text (`CLAIM_LIFTS`): that theorem is the claim "
+           "itself. Harten's lemma (TV non-increasing) is not part of these theorems, so the tvd_under_cfl verdicts "
+           "that rest on tvd_harten (superbee's, in the pinned run) stay `Lean, per cell + cover in Python`: TV "
+           "non-increase is not proved per unit.", "",
            f"A split of more than {HARTEN_FULL_MAX} half-cells (superbee: 722 sign leaves, 1444 half-cells, of which "
            "the check keeps 50; written out as above the whole statement alone would be about 30 MB) takes the dense "
            "route (`dense_obligation`): its leaves are the check's own split, a dropped node or half a leaf with no "
@@ -2235,11 +2254,12 @@ def whole_status(store: dict, results: dict) -> dict:
     return {uid: (w["status"] == "accepted", w["seconds"], w["note"]) for uid, w in whole_theorems(store, results).items()}
 
 
-def _other_cell_checks(store: dict, uid: str, claim: str) -> bool:
-    """True if a check the verdict rests on, other than monotonicity, also carries the per-cell label."""
+def _other_cell_checks(store: dict, uid: str, claim: str, check: str = "monotonicity") -> bool:
+    """True if a check the verdict rests on, other than `check` (the one that decided it), also carries the per-cell
+    label."""
     from physverify.schemes import claims as C
     by = {r["check"]: r.get("guarantee", "") for r in store["specs"][uid].get("checks", [])}
-    return any(by.get(c, "").startswith(lean_cert.LEAN_CELLS) for c in C.rests_on(claim, ["monotonicity"]) if c != "monotonicity")
+    return any(by.get(c, "").startswith(lean_cert.LEAN_CELLS) for c in C.rests_on(claim, [check]) if c != check)
 
 
 def lifted(store: dict, uid: str, v: dict) -> bool:
@@ -2250,30 +2270,101 @@ def lifted(store: dict, uid: str, v: dict) -> bool:
             and v.get("lean_check") == "monotonicity" and not _other_cell_checks(store, uid, v["claim"]))
 
 
-def whole_by_kind(store: dict, results: dict) -> dict:
-    """{claim kind: {unit id: whole_theorems entry, plus "verdicts": that kind's verdicts on the unit}}: which
-    whole-domain theorem each lifted verdict rests on, by the verdict's claim kind (as the assurance table names it).
-    Verdicts of one kind on one unit share the unit's theorem, so it is listed once; one theorem may serve several
-    kinds (e.g. monotone_under_cfl and selects_entropy_solution on burgers-rusanov.json)."""
-    whole, out = whole_theorems(store, results), {}
-    for uid, rec in store["specs"].items():
-        for v in rec.get("claims", []):
-            if lifted(store, uid, v):
-                e = out.setdefault(v.get("kind") or v["claim"], {}).setdefault(uid, {**whole[uid], "verdicts": []})
-                e["verdicts"].append(v["verdict"])
+# The verdicts other than monotonicity's that a whole-domain theorem lifts to `Lean, whole domain (new)`, and only
+# these: claim -> (the check whose per-cell label the verdict has, the record file, the obligations of that check's
+# units, the suffix of the theorem that states the claim, the last theorem of the unit's file). tvd_under_cfl is not
+# here: its verdicts rest on tvd_harten too, but its claim (TV non-increasing) is not proved per unit; the theorems of
+# lean_harten_results.json state the local maximum principle only.
+CLAIM_LIFTS = {
+    "local_max_principle_under_cfl": ("tvd_harten", HARTEN_RESULTS, harten_obligations, "_local_max_principle"),
+}
+
+
+def claim_lift(store: dict, uid: str, v: dict) -> str | None:
+    """The claim of CLAIM_LIFTS under which the stored verdict v of unit uid is lifted when its unit's theorem is
+    accepted (`claim_theorems`): a decided verdict of that claim with the per-cell label of the entry's check and no
+    other per-cell check it rests on; None for every other verdict."""
+    lift = CLAIM_LIFTS.get(v["claim"])
+    if (lift is None or v["verdict"] == "UNKNOWN" or not v["guarantee"].startswith(lean_cert.LEAN_CELLS)
+            or v.get("lean_check") != lift[0] or _other_cell_checks(store, uid, v["claim"], lift[0])):
+        return None
+    return v["claim"]
+
+
+def claim_theorems(store: dict, records: dict | None = None) -> dict:
+    """{claim of CLAIM_LIFTS: {unit id: {"status", "seconds", "name", "theorems", "note", "record"}}} over the units of
+    the entry's obligations. status "accepted" only if the record file (`records[path]` if given, else the file)
+    has an accepted record for the unit's CURRENT text (by its sha, as `whole_theorems`) and that file's last theorem
+    is the claim's (`<tag><suffix>`); else "rejected", "not run" (no record for this text) or "not stated" (no
+    theorem, or the file does not end in the claim). Only "accepted" lifts."""
+    out = {}
+    for claim, (_, path, obligations_of, suffix) in CLAIM_LIFTS.items():
+        if records is not None and path in records:
+            res = records[path]
+        else:
+            res = json.loads(path.read_text()) if path.exists() else {"theorems": {}}
+        out[claim] = {}
+        for uid, ob in obligations_of(store).items():
+            e = {"status": "not stated", "seconds": None, "name": None, "theorems": None, "record": path.name}
+            if isinstance(ob, str):
+                out[claim][uid] = {**e, "note": ob}
+                continue
+            if not ob[-1][0].endswith(suffix):
+                out[claim][uid] = {**e, "note": f"the file ends in {ob[-1][0]}, not the claim (*{suffix})"}
+                continue
+            t = res["theorems"].get(sha(source(ob)))
+            e = {**e, "name": ob[-1][0], "theorems": len(ob)}
+            if t is None:
+                out[claim][uid] = {**e, "status": "not run", "note": "not run in Lean for this text"}
+            elif t["name"] != ob[-1][0]:
+                out[claim][uid] = {**e, "status": "not stated", "note": f"the record is of {t['name']}, not the claim"}
+            elif t["status"] == "accepted":
+                out[claim][uid] = {**e, "status": "accepted", "seconds": t["seconds"], "note": "accepted"}
+            else:
+                out[claim][uid] = {**e, "status": "rejected", "seconds": t["seconds"],
+                                   "note": "rejected: " + "; ".join(t.get("errors", []))[:300]}
     return out
 
 
-def level_rows(path: Path | None = None) -> tuple[Path, dict, dict, list]:
+def whole_by_kind(store: dict, results: dict, claims: bool = True) -> dict:
+    """{claim kind: {unit id: whole_theorems entry, plus "verdicts": that kind's verdicts on the unit}}: which
+    whole-domain theorem each lifted verdict rests on, by the verdict's claim kind (as the assurance table names it).
+    Verdicts of one kind on one unit share the unit's theorem, so it is listed once; one theorem may serve several
+    kinds (e.g. monotone_under_cfl and selects_entropy_solution on burgers-rusanov.json). With `claims`, also the
+    verdicts of CLAIM_LIFTS, each with its `claim_theorems` entry (whose "record" names the record file: another
+    host than lean_results.json's); without, the monotonicity theorems of `results` only."""
+    whole, out = whole_theorems(store, results), {}
+    ct = claim_theorems(store) if claims else {}
+    for uid, rec in store["specs"].items():
+        for v in rec.get("claims", []):
+            ck = claim_lift(store, uid, v) if claims else None
+            if lifted(store, uid, v):
+                entry = whole[uid]
+            elif ck is not None:
+                entry = ct[ck].get(uid) or {"status": "not stated", "seconds": None, "name": None, "theorems": None,
+                                            "note": "no theorem stated", "record": CLAIM_LIFTS[ck][1].name}
+            else:
+                continue
+            e = out.setdefault(v.get("kind") or v["claim"], {}).setdefault(uid, {**entry, "verdicts": []})
+            e["verdicts"].append(v["verdict"])
+    return out
+
+
+def level_rows(path: Path | None = None, records: dict | None = None) -> tuple[Path, dict, dict, list]:
     """(path, store, whole_status, rows) with one row (unit kind, claim kind, verdict, level) per stored verdict of
-    the store at `path` (default MAIN_STORE), levelled by `level` exactly as the table does."""
+    the store at `path` (default MAIN_STORE), levelled by `level` exactly as the table does: a per-cell verdict is
+    lifted by its unit's accepted monotonicity theorem (`lifted`) or by an accepted theorem of its claim
+    (`claim_lift`, `claim_theorems`; `records`: as there)."""
     path, store = main_store(path)
     results = json.loads(RESULTS.read_text()) if RESULTS.exists() else {"theorems": {}}
     whole = whole_status(store, results)
+    ct = claim_theorems(store, records)
     rows = []
     for uid, rec in store["specs"].items():
         for v in rec.get("claims", []):
-            ok = lifted(store, uid, v) and whole.get(uid, (False,))[0]
+            ck = claim_lift(store, uid, v)
+            ok = ((lifted(store, uid, v) and whole.get(uid, (False,))[0])
+                  or (ck is not None and ct[ck].get(uid, {}).get("status") == "accepted"))
             rows.append((rec["kind"], v.get("kind") or v["claim"], v["verdict"], level(v, ok)))
     return path, store, whole, rows
 
@@ -2301,11 +2392,13 @@ def table_text(path: Path | None = None) -> str:
            f"{len(store['specs'])} units, {len(rows)} verdicts) and `{RESULTS.relative_to(ROOT)}` (the Lean runs of the "
            "whole-domain theorems). Do not edit by hand; `tests/test_sign_cover.py` regenerates it.", "",
            "Levels:", "",
-           f"- **Lean, whole domain (new)**: `{LEAN_WHOLE}`. One Lean theorem over lam > 0 and the CFL region: at every point "
-           "some sign cell holds (the split tree and `SignCover.cover`), H with its square roots equals that cell's "
-           "polynomial there, and every partial of the polynomial is >= 0 there (the check's per-cell certificate). Not in "
-           "Lean: that this makes H non-decreasing (H is continuous and piecewise polynomial; the same step as for the "
-           "per-cell label).",
+           f"- **Lean, whole domain (new)**: `{LEAN_WHOLE}`. For a verdict decided by monotonicity: one Lean theorem over "
+           "lam > 0 and the CFL region: at every point some sign cell holds (the split tree and `SignCover.cover`), H with "
+           "its square roots equals that cell's polynomial there, and every partial of the polynomial is >= 0 there (the "
+           "check's per-cell certificate). Not in Lean for these: that this makes H non-decreasing (H is continuous and "
+           "piecewise polynomial; the same step as for the per-cell label). For a verdict of a claim in `CLAIM_LIFTS` ("
+           + ", ".join(sorted(CLAIM_LIFTS)) + "): the accepted Lean theorem, last in its unit's file, is the claim itself "
+           "(the sections below).",
            f"- **Lean, whole statement**: `proven (Lean)` on a VERIFIED or NOT_REFUTED verdict: the claim itself (or its "
            "class statement) is the Lean theorem.",
            f"- **Lean, per cell + cover in Python**: `{lean_cert.LEAN_CELLS}`.",
@@ -2338,11 +2431,42 @@ def table_text(path: Path | None = None) -> str:
     out += hlines + dlines
     open_ = [f"{uid} ({kind}: {w['status']})" for kind, st in (("tvd_harten", hst), ("depth_positivity_exact", dst))
              for uid, w in sorted(st.items()) if w["status"] != "accepted"]
-    out += ["", "Not covered: the per-cell labels of `tvd_harten` and `depth_positivity_exact` stay `Lean, per cell + cover "
-            "in Python` in the counts above (lifting them is not done here); their whole-domain theorems are the two "
-            "sections before this line." + (" Without an accepted whole-domain theorem: " + "; ".join(open_) + "."
-                                            if open_ else ""), ""]
+    up, stay = _claim_levels(store, whole)
+    out += ["", "Lifted by a theorem of the claim itself (`CLAIM_LIFTS`: an accepted record for the unit's current text, "
+            "whose file ends in the claim): " + ("; ".join(f"{c}: {n} verdict(s) on {', '.join(us)}"
+                                                         for c, (n, us) in sorted(up.items())) or "none") + ".",
+            "", "Not covered: these per-cell verdicts stay `Lean, per cell + cover in Python` in the counts above: "
+            + ("; ".join(f"{uid} ({c} {vd}: {why})" for uid, c, vd, why in stay) or "none") + ". "
+            "The tvd_under_cfl ones stay because TV non-increase is not proved per unit: the tvd_harten theorems state "
+            "the local maximum principle only (Harten's lemma, lean/PhysVerify/Harten.lean, is not composed with them "
+            "per unit). The depth_positivity_exact ones stay because `<tag>_positive_depth` is one step (the induction "
+            "step), not the claim over every step n." + (" Without an accepted whole-domain theorem: " + "; ".join(open_)
+                                                         + "." if open_ else ""), ""]
     return "\n".join(out)
+
+
+def _claim_levels(store: dict, whole: dict) -> tuple[dict, list]:
+    """({claim: (verdicts lifted, [unit ids])} by CLAIM_LIFTS, [(unit id, claim, verdict, why)] of the decided per-cell
+    verdicts lifted by nothing), as `level_rows` decides."""
+    ct, up, stay = claim_theorems(store), {}, []
+    for uid, rec in sorted(store["specs"].items()):
+        for v in rec.get("claims", []):
+            if v["verdict"] == "UNKNOWN" or not v["guarantee"].startswith(lean_cert.LEAN_CELLS):
+                continue
+            ck = claim_lift(store, uid, v)
+            if lifted(store, uid, v):
+                if not whole.get(uid, (False,))[0]:
+                    stay.append((uid, v["claim"], v["verdict"], "monotonicity theorem " + whole.get(uid, (0, 0, "none"))[2]))
+            elif ck is not None:
+                w = ct[ck].get(uid, {"status": "not stated", "note": "no theorem stated"})
+                if w["status"] == "accepted":
+                    n, us = up.get(ck, (0, []))
+                    up[ck] = (n + 1, us + ([uid] if uid not in us else []))
+                else:
+                    stay.append((uid, v["claim"], v["verdict"], f"{CLAIM_LIFTS[ck][1].name}: {w['note']}"))
+            else:
+                stay.append((uid, v["claim"], v["verdict"], f"no theorem of the claim per unit, decided by {v.get('lean_check')}"))
+    return up, stay
 
 
 # The supplement of the workshop paper prints the pinned run's levels per claim kind and verdict from this file.
