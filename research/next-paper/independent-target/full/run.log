@@ -1,0 +1,54 @@
+target.lean sha256 80420e329504c5fef901461154433707f0f5ea4a362bf1651c41e3d495c57a66 (manifest), pasted verbatim in RusanovFull.lean
+benchmark/scheme-claims ["../../schemes/burgers-rusanov.json", {}]: u1_monotone3 -> e980b3a6f34968fbd69e.lean (497237 chars, 38 theorems)
+schemes/burgers-rusanov.json: u7_monotone3 -> bbdf8f3c127850ddda07.lean (497237 chars, 38 theorems)
+s0_monotonicity_sharp, s0_monotonicity_sharp_sqrt -> /tmp/w1386-olean/emit/RusanovSharp.lean sha256 cb16dcec1cce2601d5ef9db6f711e5e569f2b767b398db0d49f39f28cc3edaa2
+/tmp/w1386-olean/emit/RusanovSharp.lean: OK
+compiling Generated.RusanovSharp (2026-12-14T11:39:41Z)
+'s0_monotonicity_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'s0_monotonicity_sharp_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Generated.RusanovSharp compiled in 174.366511638 s
+compiling Generated.U7Gluing (2026-12-14T11:42:36Z)
+'u7_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_leaf31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotone_um1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotone_u0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotone_up1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'u7_monotone3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Generated.U7Gluing compiled in 2827.350606231 s
+checking RusanovFull.lean (2026-12-14T12:29:43Z)
+'full_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'full_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+RusanovFull.lean accepted in 208.863276103 s
+[office detach] exit 0

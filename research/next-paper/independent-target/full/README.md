@@ -106,8 +106,13 @@ sha256 (`SHARP_SHA`) and compiles it unmodified to `Generated/RusanovSharp.olean
 
 ### Timings
 
-See `run.log` (office worker VM, 4 CPUs, shared). Compiling `Generated.RusanovSharp`, compiling
-`Generated.U7Gluing` and checking `RusanovFull.lean` are timed separately there. Before the real run, the proofs
+From `run.log` (office worker VM, 4 CPUs, shared, a pytest run alongside), 2026-12-14 UTC:
+- compiling `Generated.RusanovSharp`: 174.4 s (the record's ~90 s was on the lean-build VM);
+- compiling `Generated.U7Gluing`: 2827.4 s (W9: 3391.6 s; the record: 2291.7 s);
+- checking `RusanovFull.lean` with both imports: 208.9 s, mostly loading Mathlib and the modules.
+
+The log has 42 `#print axioms` lines (every theorem of both generated modules, then `full_i` and `full_ii`), all
+`[propext, Classical.choice, Quot.sound]`. Before the real run, the proofs
 were checked against a stub that states `u7_monotone3` and `s0_monotonicity_sharp` (their exact generated
 statements) as axioms over `PhysVerify.Scheme`; a development aid only, not committed.
 
