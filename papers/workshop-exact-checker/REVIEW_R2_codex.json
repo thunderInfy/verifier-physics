@@ -1,0 +1,322 @@
+{
+  "review": "Recommendation — 2/5, weak reject. Confidence — 4/5.\n\nSummary\nThe paper offers a vocabulary of numerical claims, a trusted Python judge that combines checks with different logical directions, and Lean replay for selected obligations. Its strongest example is the local-speed Rusanov flux for Burgers’ equation. The checker tests proposed CFL bounds. The authors separately prove that the sharp bound for componentwise monotonicity on the stated box is 1/3. They also compare generated cases with two solvers and apply the checker to their own readings of published sentences.\n\nStrengths\nThe Rusanov example is worth presenting at this workshop. Differentiating the state-dependent speed matters. The closed-cell argument deals with ties, and the finite ordered pair gives a strict drop of (c − 1/3)² at λ = 1 for every larger bound. I checked the two printed numerical witnesses. The supplement describes a genuine step beyond checking algebraic certificates. Lean checks the derivatives, joins the pieces and establishes the componentwise result at 1/3 for all positive λ. The authors clearly delimit the remaining hand argument and make no priority claim.\n\nI also value the explicit distinction between necessary and sufficient checks, the preservation of failed historical runs, and the demonstration that two solvers can confirm a vacuous universal sentence. The fault history and the domain census expose issues often hidden by aggregate replay counts.\n\nMain weaknesses\nMy decisive objection is that a user cannot tell how often the advertised claim, with its advertised quantifiers, has actually been proved. The 278 verdicts include 161 verifications. Of those, 12 carry whole-domain certificates, but four use monotonicity as a premise of an unformalised entropy implication. Of 91 whole writer statements, every one of the 11 with described range checks loses some domain. I cannot infer the status of the other 80. The refutation count also mixes different proof conclusions. Neither 596/598 files nor the later perfect file count answers the user’s question. The treatment of a flux undefined at zero versus its continuously extended update makes this a mathematical issue.\n\nThe differential test found no disagreement under its scoring rules. I count 428 agreements, one weaker comparison and 57 exclusions in the original 486, with 30 separate controls. The exercise is useful but covers eight of the then 27 scheme kinds, shares a parser and does not check the interpretation of the prose. I cannot reconstruct the TVD comparison or the denominators behind the rerun zeros. The vacuity checks target known faults. Evidence for broader reliability is correspondingly limited.\n\nThe published exercise demonstrates expressibility. Its predictions were frozen, the mapping for scoring was coded later, and the first section was chosen for Rusanov. The notes give no explicit 1/2 in the quoted claim. A second discrepancy is a convention. The remaining table discrepancy merits attention, but the supplement must identify which SSPRK(5,4) input yielded an enclosure when the printed tableau also appears as UNKNOWN.\n\nI would reconsider if the authors made the domain contract and proof targets inspectable, reconciled the solver counts, and presented the source comparisons as conditional case studies. The convincing contribution is the path from an explicit numerical claim to inspectable evidence. I would spend the revision window establishing that path for the reported cases before expanding the language.",
+  "score": 2,
+  "confidence": 4,
+  "weaknesses": [
+    {
+      "file": "main.tex",
+      "line": 161,
+      "quote": "``The checker verifies a claim'' means only that it returned \\V{} for the claim's formal statement, on the spec as\nwritten, under the printed premises. A check also reports \\emph{ill-posed} input: a claim about an empty set of\nstates (a reversed CFL range, a negative bound, restrictions on $\\lambda$ with no common point), a term with no value at some state of the claim, or data that are\nnot what the kind says (an invalid entropy pair).",
+      "objection": "The contract for zero time steps changes across the paper. Supplement D, lines 285–289, reports four decisions about an extended update whose flux divides by λ. Supplement G, lines 443–445, excludes such poles from the solver domain. Supplement F, lines 385–388, rejects [0,0] with such a denominator. A nonempty intersection does not establish definedness everywhere. Continuity can extend an inequality to zero without making the written flux defined there.",
+      "fix": "Specify which object each kind quantifies over, the written expression on admissible steps or the polynomial extension. Separate the existence of an admissible step from extension to endpoints. Explain why [0,0] can fail while an interval containing zero passes, using the Lax–Friedrichs average. Identify the pin, solver and current conventions.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 292,
+      "quote": "We have not checked the domains of the other kinds at this\n  level (\\code{conservative}, \\code{consistent}, \\code{del\\_\\allowbreak{}equations},\n  \\code{discrete\\_\\allowbreak{}momentum\\_\\allowbreak{}conserved}).",
+      "objection": "The largest Lean category has an incomplete audit. Of 91 writer statements, only 11 have a described domain comparison, all narrower. The four other kinds listed here sum to 63. The generated table also puts update_conserves (10) and update_conserves_order_p (7) here, leaving 17 unaccounted for in this description. Nothing establishes how many of the other 80 match the claim.",
+      "fix": "Enumerate the 91 IDs by actual writer including aliases. Compare hypotheses, conclusion and instantiated ranges with the named claim. Count matches, restrictions, premises only and unchecked cases. At minimum list all six remaining kinds and mark any unaudited groups explicitly.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 300,
+      "quote": "\\item \\emph{exact rational counterexample} (the paper: ``exact refutation''): an exact \\R, assigned from the stored\n  label without inspecting the witness, which is mostly a rational point but can be a family of steps or an\n  isolating interval; ``Lean replays it'' when the negated claim at that witness, or for an order refutation the step\n  identities, is a Lean theorem.",
+      "objection": "Counting 54 replayed refutations by label conceals the last inference. Which of the four update_conserves_order_p refutations use only step identities? Supplement D also reports four replayed selects_entropy_solution refutations and three semidiscrete ones. Failure of a sufficient test alone could never refute selection of the entropy solution. I cannot tell what necessary condition or actual counterexample these theorems establish.",
+      "fix": "Inspect the 54 recorded conclusions. Separate direct counterexamples, failures of necessary conditions with a cited implication, and step identities only. Print one entropy example with the exact direction of implication. Distinguish unreplayed in Lean from unrechecked in Python for the other 24.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "main.tex",
+      "line": 384,
+      "quote": "In the pinned run (pin \\code{\\rn{lean.pin.keycommit}}, whose Lean inputs match the run's, \\rn{lean.pin.date}; every\ntheorem the judge states for \\rn{lean.pin.specs} units, \\rn{lean.all.limit} each at first, one retry of\n\\rn{lean.all.retrylimit} after a timeout), Lean accepted \\rn{lean.pin.accepted} of \\rn{lean.pin.theorems} distinct\ngenerated theorem files.",
+      "objection": "The 278-verdict census is tied to 28 November, before at least the 29 November change to fault (1). The 18 vacuous inputs were found in a separate sweep. Neither an unchanged main store after a later patch nor a planner replay establishes that all 161 pinned VERIFIED verdicts still stand. The overlap is unknown.",
+      "fix": "Rejudge the pinned inputs on the final tree, joining by spec, kind and parameters. Count missing inputs, premise changes and surviving verifications. Preserve historical counts and flag stale labels. If time is tight, first intersect the pin with the sweep and fault regressions.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "main.tex",
+      "line": 280,
+      "quote": "Under the encoding's documented conventions we treat the sentence as\nequivalent to the claim, except for \\code{tvd\\_under\\_cfl}, where Harten's conditions are only sufficient and a\nfew-cell grid only necessary (``consistent on a weaker sentence''). A case the checker left at \\U{} is not compared.",
+      "objection": "Table 1 excludes 32 sufficient-condition failures. The only stated sufficient encoding is Harten, with 40 cases, 13 VERIFIED and 27 REFUTED. If all 32 belong there, at least five checker verifications coincide with a failed sufficient test. That can be sound via another route. Likewise the grid row has six verifications but only one case overall is weaker-only. Neither table shows how these cases were scored.",
+      "fix": "From the original rows cross-tabulate Harten versus grid, checker verdict and deciding rule, solver holds/fails/timeout and comparison category. Identify any other sources of the 32. Show why Harten success and grid failure are informative in opposite directions and which outcomes entered the 428.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "main.tex",
+      "line": 322,
+      "quote": "On head no verdict disagrees with the solvers (disagreements: \\rn{p1.feasibility.disagreements},\n\\rn{p1.full.disagreements}, \\rn{p1.fix1.disagreements}).",
+      "objection": "The three zeros lack comparison denominators. The full rerun totals are 187 VERIFIED, 290 REFUTED, zero UNKNOWN and 39 MALFORMED. The 477 decisions need not all have comparable solver answers. Further feasibility changes in §5 postdate tree 7d0ca010.",
+      "fix": "Regenerate Table 1 categories from the stored rerun outputs for each set. For the full set identify comparable cases among the 11 newly decided coverage losses. Give both-decided, one-decided, weaker, excluded and ill-posed counts. Use the tree name instead of ‘head’ and separate later patches.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 533,
+      "quote": "\\item \\emph{SSPRK(5,4), the monograph's Table~6.1} (p.~84): $C_{\\text{eff}} = \\pubSSPfourTable$. The checker's\n  exact enclosure gives $C \\approx \\pubSSPfourC$, so $C/5 \\approx \\pubSSPfourCfive$ (the value the same book gives on\n  p.~23, with $C_{\\text{eff}} = C/m$, $m$ the number of function evaluations, p.~19) and $C/4 \\approx \\pubSSPfourCfour$. The upper\n  conjunct of the reading is \\V; the lower one is \\R.",
+      "objection": "This is potentially the strongest source correction, yet §H also says the printed SSPRK(5,4) got UNKNOWN because a row sums to 1 + 10⁻¹⁵. Which coefficients produced the enclosure? Rounded C and two conjunct labels cannot identify the method, precision convention or threshold actually refuted.",
+      "fix": "Put the two reading IDs side by side. Give the exact tableau source and any modification, rational bounds on C and the rounded-value predicate for 0.377. Extract or regenerate the enclosure for the decided input and show the division by five. Keep the printed-input UNKNOWN visible and name the book in the paper.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 489,
+      "quote": "A claim has\none or more readings (spec plus kind): \\emph{alternatives} (two defensible readings), \\emph{conjuncts} (the sentence\nasserts every part) or \\emph{instances} (the spec fixes one member of a class the sentence is about; an instance\n\\R{} refutes a universal sentence, an instance \\V{} does not verify it). Consistency and conservation readings are\nidentities and are counted apart. Source agreement is decided only by \\V{} or \\R; \\U{} and \\textsf{MALFORMED} count\nas undecided. Which readings a claim's frozen ``intended'' text names, which kinds are identities, and the\nclassification of each mismatch were written after the run (\\code{score.py}: \\code{INTENDED}, \\code{TRIVIAL},\n\\code{NOTES}).",
+      "objection": "The readings, intention text and predictions were frozen, but the mapping from that text to reading IDs, identity split and classifications came later. The main table supplies no aggregation rule for mixed conjuncts, alternatives and instances. A successful instance can be compatible with a universal source without establishing it. The claim columns cover 63 of 64 for a disclosed reason.",
+      "fix": "Put the timing of scoring decisions in the main caption. State how each reading type and mixed outcome maps to a claim. Show 56 agreements, 3 disagreements, 4 undecided and 1 unassigned as descriptive counts. Distinguish compatible instances from proved universals. Keep 123/125 as prediction matches only.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 550,
+      "quote": "The section choice was not blind: we read more of the\nsources before fixing the sections, and the stage-1 section was chosen because it holds the Rusanov sentence.",
+      "objection": "The first section was chosen for the flagship example, the refutations were predicted and the authors supplied the only interpretations. The cap omitted 102 eligible FV rows. Frozen predictions cannot measure independent usability, discovery rate or prevalence of errors in the literature.",
+      "fix": "Call this a purposive demonstration on author-written readings in the main text. State the reason for selecting the Rusanov section and the cap exclusions there. Reserve blind selection and independent specialist adjudication for future work.",
+      "fix_class": "scope"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 455,
+      "quote": "the batch deny-list blocks the proof forms we tested, with no general isolation proof. The pinned run's\nfiles hold one theorem each; the later cover and gluing files hold many.",
+      "objection": "Fault (4) concerns one proof affecting a later declaration. The high-value cover and gluing files are precisely the multi-declaration case. A deny-list and two omitted-cell negatives test particular failures. They do not demonstrate that the final declaration has the intended type in an uncontaminated environment. There is no evidence here of an actual bad Rusanov proof.",
+      "fix": "For the flagship theorem, use a fresh file importing the generated module, with a separately written explicit target for H and the box. Require the named theorem to inhabit that type and report its transitive axioms, version and file hash. Run the known regression. Describe this as a check of those artifacts only, leaving general isolation open.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "main.tex",
+      "line": 272,
+      "quote": "A case is one claim kind applied to one generated spec and parameter set. A seeded generator\nwrote \\rn{diff.generated} cases in \\rn{diff.kinds} kinds: \\rn{diff.cases} to compare and \\rn{diff.empty} ill-posed\nones (\\rn{diff.empty.domain} empty the claim's domain by a reversed CFL range or a negative bound; \\rn{diff.undefined}\nmake a term undefined at $u_R = 0$).",
+      "objection": "Case and kind counts give no indication of how many different updates were exercised. A sweep over bounds on near-identical stencils and hundreds of structurally different fluxes support different conclusions. The 44/516/516 sets may also overlap. The paper discloses the shared parser, which leaves a common source of errors.",
+      "fix": "From the existing specs give distinct update counts ignoring claim parameters, template families and parameter ranges by kind, plus overlap across sets. Show one generated case and its independent solver predicate, including denominator guards. Keep unequal syntactic forms distinct unless equivalence is checked.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 295,
+      "quote": "\\item \\emph{Lean, per cell; cover in exact Python}: the per-cell facts are Lean theorems; that the cells cover the\n  domain is argued in Python only. Verdicts decided by Harten's conditions (cells pruned when lower-dimensional, so\n  the leaves are not a full split tree) or by exact depth positivity (square roots of $gh$ kept as variables, so $H$\n  is only bounded through the cell polynomial) stay here.",
+      "objection": "Of seven per-cell entries, two are local maximum principle, two TVD and three depth positivity. The description does not map them to the actual checks or explain how lower-dimensional faces are recovered after pruning. A list of retained full-dimensional cells alone cannot exclude a lost boundary case. A bound on H is also a different conclusion from a branch equality.",
+      "fix": "Map the three kinds to their deciding checks, state why any pruned faces lie in retained closed cells and why bounds hold there, or name this as an unchecked coverage assumption. Say precisely which depth inequality Lean proves and what Python supplies.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 437,
+      "quote": "Beyond the wrong empty-domain \\V{}s above, we know of no other wrong \\V{} or \\R{} in the audited runs that these\nfaults cause (their fixes also changed \\U{}s and errors).",
+      "objection": "‘Audited runs’ is undefined. Supplement F says a true amplification factor got REFUTED and replay caught it. A candidate failure caught before output differs materially from a wrong final verdict. The 12 selected families out of 46 rows include five Julia-reader faults outside this paper, while the consequences for the evaluated checker are hard to recover.",
+      "fix": "Match the relevant logged defects to the named runs and give counts of rejected candidates, wrong final verdicts and unexamined cases. State whether (3) ever escaped replay. Replace the unrelated 963-case Julia paragraph with these results.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "main.tex",
+      "line": 137,
+      "quote": "  \"gloss\": \"the update H is non-decreasing in each\n            stencil value under the claimed CFL bound\",\n  \"quantifier\": \"for all states with lam*|f'(u)| <= c:\n            H is non-decreasing in each argument\",\n  \"meaning\": None,",
+      "objection": "First two pages. The central example appears before λ, H or stencil values are defined. The single-state quantifier omits the second state, shared positive step ratio and requirement that all components of both states satisfy the bound. ‘None’ beside the flagship property can easily sound inconsistent with the later Lean theorem.",
+      "fix": "Before the listing define H as the next cell value, λ = Δt/Δx and CFL here as the largest λ|f′| on the stencil. Give the two-triple implication for all λ > 0. Explain that None concerns the generic registry link, while one instantiated formula later has a theorem.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 127,
+      "quote": "A \\emph{spec} is a file with an equation's flux and a scheme's numerical flux, written over\n$+,-,\\times,/$, powers and $\\sqrt{\\cdot}$; $|x|$ is $\\sqrt{x^2}$, and $\\max$, $\\min$ go through $|\\cdot|$. A\n\\emph{named claim} applies a \\emph{claim kind} to a spec: a named property (\\code{conservative},\n\\code{monotone\\_\\allowbreak{}under\\_\\allowbreak{}cfl}, \\code{entropy\\_\\allowbreak{}stable\\_\\allowbreak{}tadmor},\n\\code{ssp\\_\\allowbreak{}coefficient}, \\ldots) with its reading stated in the claim-kind registry, and its\nparameters, such as the bound $c$. The checker's layers have \\rn{families.kinds} kinds.",
+      "objection": "First two pages. The definition makes every spec sound like a flux pair with arbitrary division and roots. Later there are direct updates, Runge–Kutta tableaux and a limited algebraic fragment. It is unclear what the user must translate manually. The counts 47, 36 and 56 then look like competing language sizes.",
+      "fix": "Scope this definition to a flux-form example. Show M = max(|uL|,|uR|) alongside the square-root code. Mention direct updates and tableaux, supported operations versus parseable expressions, and 36 scheme kinds with 56 check rows inside 47 checker kinds. Expand SSP as strong stability preserving.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 168,
+      "quote": "\\paragraph{The relation table and the judge.} A \\emph{check} is \\emph{exact} (\\code{Fraction} arithmetic) or\n\\emph{empirical} (float64; never verifies). For each claim the relation table (\\rn{table.claims} claims,\n\\rn{table.rows} rows) lists its checks, each with the theorem it rests on and a relation. An exact test of a \\SUF{}\ncondition can establish the claim; failure of a \\NEC{} condition can refute it (a pass gives only \\NR: no\ncounterexample, nothing verified); an \\EQV{} test can do both. The \\emph{judge} is trusted code (\\rn{judge.lines}\ncode lines in \\rn{judge.functions} functions; tested, unproven) that combines these results into one verdict after\nchecking each row's prerequisites (Figure~\\ref{fig:arch}). It has further outcomes (\\NR, empirical refutation,\ninconsistent rows, \\textsf{MALFORMED}); \\V/\\R/\\U{} are those of exact decisions on supported, well-formed input.",
+      "objection": "First two pages. The relation labels do not say what happens when a sufficient test fails or when requirements are unavailable. The reader encounters NOT_REFUTED both as a necessary-pass result and in an empirical bucket later. The flagship EQUIVALENT label could suggest that failed certificate search is logically a refutation.",
+      "fix": "Give one worked judge trace. Define TVD as no increase of total variation. A failed Harten sufficient test alone leaves TVD unresolved, while a grid exhibiting increased variation refutes it. Show prerequisite and conflict handling and separate row outcomes from final verdicts. For Rusanov it is the evaluated ordered pair that refutes.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 220,
+      "quote": "Lean\naccepts both theorems, so the label is ``proven (Lean)''.",
+      "objection": "‘Both theorems’ has no antecedent that identifies their conclusions. The detailed supplement instead describes the c = 1/3 result and the parametric existential-in-λ refutation. A reader cannot tell whether the c = 1 replay proves the actual violation, denominator or radical side conditions, or a different predicate.",
+      "fix": "State the two c = 1 conclusions and give their record or names. Report the replay status for 334/1000 and 1/2 separately, keeping those checker witnesses distinct from the parametric theorem and published run.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 101,
+      "quote": "Many such claims concern one finite formula, the scheme's\nupdate: conservation is an identity, monotonicity or TVD under a CFL condition an inequality, and classical theorems\ncarry these to the limit of fine grids \\cite{laxwendroff1960,crandallmajda1980}.",
+      "objection": "First two pages. ‘Carry these to the limit’ obscures the key logical distinction. A local identity does not supply convergence. Lax–Wendroff identifies a suitable limit under additional hypotheses. The four entropy-selection verdicts show why this matters.",
+      "fix": "Give one explicit conditional result, including the relevant consistency, conservation, monotonicity, data and refinement hypotheses or a precise theorem reference. Mark which hypotheses the checker tests and which are assumed. Define the contribution as translating named claims into tests and exposing these dependencies.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 116,
+      "quote": "(2)~An exact checker whose\nanswer is \\V, \\R{} or \\U, printed with the premises it used, with exact evidence for each exact \\R{} and, for many\n\\V{}s, Farkas or other certificates that Lean replays.",
+      "objection": "The implementation gives three separate interpretations of the central kind, with a shared parser in the comparison and a trusted statement writer. A wrong translation can survive both experiments. The 75% trusted code figure is a useful disclosure but cannot supply a correctness argument for the language or judge.",
+      "fix": "State at the contribution list that exactness concerns arithmetic on a chosen encoding. General correspondence between source, registry, checks and proof statements remains a limitation. Use the explicit Rusanov formula as an inspectable instance and leave a verified translation or independent semantics audit for future work.",
+      "fix_class": "scope"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 395,
+      "quote": "$\\lambda|f'(u)| \\le c$ when $f'$ is a constant ($f'$ affine and not constant meets the bound at $f' = 0$ for every\n$\\lambda$, so it bounds nothing); $|\\nu| \\le c$; and, where the row assumes them, the denominators the spec writes. The\nbounds have rational ends, so they meet in an interval, decided exactly; if it is a single point, each denominator is\nevaluated there exactly.",
+      "objection": "For an affine nonconstant f′ the stated argument uses a root to satisfy the speed bound. That root must also be admissible under any other state constraints. A λ-only intersection is insufficient if, for example, at c = 0 the sole permitted Burgers state is zero but a written state denominator excludes zero. The text does not show whether an earlier guard always handles this combination. This is a test proposal, not a reported bug.",
+      "fix": "Add a paired regression combining the Burgers zero-bound case with a written u/u factor, alongside the existing well-defined control. Record whether the unsupported form is refused earlier or the joint domain is rejected. Check that no empty case verifies. State the independence condition required by the λ argument.",
+      "fix_class": "evidence"
+    },
+    {
+      "file": "supp_p1_eval_table.tex",
+      "line": 5,
+      "quote": "Lean s: median / max seconds (theorems) of the whole-domain Lean theorems of the paper's verdicts of that kind (not of these cases), run on another machine (\\rv{p1.lean.host}, \\rv{p1.lean.cpus} vCPUs), so not comparable with the other columns as a speed ratio; -- no whole-domain theorem for the kind.",
+      "objection": "An outsider can easily read the eight Lean timings next to 70 generated monotonicity cases as replays of those cases. The caption disclaims this, but Supplement A attributes the times to lean_results.json, while the final monotonicity result is in lean_gluing_results.json. The 22 s median and 709 s maximum are not shown to describe the full route to MonotoneOn3. The eight units also include a benchmark copy.",
+      "fix": "Move the Lean times into the pinned assurance paragraph. Call them eight post-pin cell-and-cover files including copies, state whether gluing was timed, and give its cost separately only if measured. Explicitly say that neither the differential table nor the published run reports a Lean replay rate.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 158,
+      "quote": "A universal \\emph{class kind} (bounded symbolic flux, limiter or Runge--Kutta coefficients) is verified by showing\nexactly that the bounds imply the hypotheses of a theorem proved in Lean (e.g.\\ Harten's lemma \\cite{harten1983}),\nand refuted only with one member of the class; an existential one is verified through one member and never refuted.",
+      "objection": "The universal class mechanism is presented alongside tested functionality. A theorem in Lean about Harten's lemma leaves the class encoding, nonemptiness of the coefficient constraints, entailment and binding to that theorem to justify. Supplement E says no class kind was in the differential run. A published instance cannot validate the universal machinery.",
+      "fix": "Mark these as additional capabilities outside the main differential evaluation and describe the quantifier and trusted implication. Keep claims about measured reliability confined to the tested kinds. Systematic class, system and limit validation is future work.",
+      "fix_class": "scope"
+    },
+    {
+      "file": "main.tex",
+      "line": 105,
+      "quote": "For Rusanov's scheme on Burgers' equation, the checker refutes the illustrative\nclaim of monotonicity at CFL~1 with an exact counterexample and verifies it at CFL~1/3 by cell-wise Farkas\ncertificates; Lean proves the update monotone (componentwise order) at 1/3, and we prove that 1/3 is sharp",
+      "objection": "First two pages. A reader from formal methods can reach ‘cell-wise Farkas’ before knowing that the cells are regions of state space, distinct from mesh cells. A numerical reader may expect the checker to derive the threshold. The checker tests a supplied constant. The parametric witness and hand scaling establish the general sharpness result.",
+      "fix": "Add a plain-language bridge in the introduction. The local wave speed changes when a state changes. Fixing signs and the larger speed splits state space into regions where derivatives are affine and can be bounded by adding inequalities with nonnegative weights. Say explicitly who supplied the bound and what proves sharpness.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 351,
+      "quote": "A verdict is only as strong as what backs it. Table~\\ref{tab:assure} counts the verdicts of the pinned run whose\nLean numbers Section~\\ref{sec:lean} reports (\\rn{p1.assure.units} specs, \\rn{p1.assure.total} verdicts), by the\nstrongest evidence each has (scheme, variational, kernel).",
+      "objection": "The prominent numbers come from different populations. The 47 kinds exclude the variational layer, yet the 278 verdicts include it. The 596/598 and later 600/600 count files, the 516 count cases, and the 125 count readings. There is no sampling description for the 107 units or crosswalk from those assurance levels to the two evaluations. Repeated units make a proof count especially easy to mistake for breadth.",
+      "fix": "Add a one-line population key, how the pin was selected, which layers it spans and that copies count separately. State explicitly that its evidence distribution does not estimate replay coverage on generated or published claims. For the latter, give the actual evidence type for each highlighted mismatch.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 282,
+      "quote": "With $\\lambda > 0$, $\\nu = a\\lambda$ has the sign of $a$, so Lean covers $(0, 1]$ for the first\n    two and $[-1, 0)$ for the third, about half the claimed range. The other half and $\\nu = 0$ need $\\lambda \\le 0$,\n    a time step that is not positive; there the exact decision is the only evidence.",
+      "objection": "The three Lax–Friedrichs positivity cases expose a substantive half-interval gap. Assuming λ > 0 for a fixed speed removes one sign of ν. Including the update at ν = 0 alone would still leave that gap. This is a good small proof target if a cycle remains.",
+      "fix": "Prove positivity in Lean directly for −1 ≤ ν ≤ 1 using weights (1+ν)/2 and (1−ν)/2 on nonnegative neighbours. Check the identity against each written update where defined and state the polynomial extension separately. Report the result as a later theorem with its precise target, leaving the pin unchanged.",
+      "fix_class": "evidence"
+    }
+  ],
+  "overclaims": [
+    {
+      "file": "main.tex",
+      "line": 368,
+      "quote": "Lean, whole domain (cell theorems + cover) & \\rv{p1.assure.wholedomain} \\\\\nLean, whole statement as the statement writer writes it & \\rv{p1.assure.wholestatement} \\\\\nLean, per cell; cover in exact Python & \\rv{p1.assure.percell} \\\\\nexact Python only & \\rv{p1.assure.python} \\\\\nexact refutation, Lean replays it & \\rv{p1.assure.cexlean} \\\\\nexact refutation, not replayed & \\rv{p1.assure.cexpython} \\\\",
+      "objection": "The table invites readers to add 12 + 91 + 7 + 54 as Lean-proved verdicts. These are evidence categories with different targets. Eight monotonicity units have later gluing theorems, four entropy verdicts reuse only a premise, 11 writer statements have documented range losses, and some refutation proofs may stop at step identities. The text acknowledges much of this but the labels erase it.",
+      "fix": "Split 12 into 8 monotonicity results and 4 conditional entropy inferences. Rename 91 as generated statements, indicating 11 known restricted and 80 with no reported domain comparison. Label 7 as cell facts only and 54 as refutation evidence with Lean components. Print 161 V, 78 R, 27 empirical and 12 unknown as the verdict totals.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 199,
+      "quote": "A scheme verdict is\nlabelled ``proven (Lean)'' only if one deciding check and all its requirements have accepted theorems, else\n``exact''.",
+      "objection": "‘Proven (Lean)’ sounds like a theorem of the named claim with all prerequisites discharged. The label is a rule about generated checks. Supplement G expressly allows per-cell facts with Python coverage, and Supplement D allows stronger hypotheses. The binary ‘else exact’ also needs its scope restricted to exact decisions.",
+      "fix": "Introduce the label as the tool's historical name for replay of specified generated obligations. Immediately name what can remain trusted, including coverage, range correspondence and external implications. Keep empirical and unknown outcomes outside this binary label.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 72,
+      "quote": "Against z3 and cvc5,\non \\rn{diff.cases} generated cases, no decided answer disagreed with the checker (\\rn{diff.notcompared} could not be\ncompared); yet on \\rn{diff.empty.domain.agree} claims over an empty domain the checker said \\V{} and both solvers\nagreed:",
+      "objection": "The abstract puts the 12 vacuous agreements next to 486 without saying they are outside that denominator. There were 516 total. Of 486, 428 had agreement under the scoring rule, one only weaker consistency and 57 no comparison. The 12 were among 24 deliberately empty controls, alongside six separate undefined-term controls. These tests addressed known fault classes.",
+      "fix": "Give the disjoint counts in the abstract. Say that the original checker verified 12 of 24 deliberately empty controls and both solvers validated the vacuous sentences. Describe this as a regression demonstration of the oracle's limits.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 76,
+      "quote": "Of \\pubRunClaims{} claims from published\nsources, read and predicted before the run, \\pubClaimsDis{} disagree with their source on the reading we intended.",
+      "objection": "The ‘three’ is a post-run mapping to frozen intention text, with one of 64 claims lacking an intended reading. It combines a disputed CFL interpretation, a table discrepancy and a change of mathematical convention. Reading it as three erroneous published claims or a preregistered accuracy statistic would be unjustified.",
+      "fix": "Say that 125 readings of 64 selected claims were frozen with predictions. Describe the later coding of 63 intended readings and name the three kinds of discrepancy. Label this analysis separately from the preregistered execution.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "supp_main.tex",
+      "line": 547,
+      "quote": "Of the claims that disagree, we classify only the Rusanov\nsentence and the table entry as errors of the source, and both rest on our readings; the reducible method is a\ndifference of conventions.",
+      "objection": "The quoted Rusanov sentence states no constant. ‘Like (4.10)’ can allow a smaller bound and the paper itself proves such a bound exists. A counterexample at 1/2 refutes the specific transplant of the earlier argument. It cannot establish that the unquantified source sentence is erroneous. The proof explanation is also an inference about omitted reasoning.",
+      "fix": "Classify this as a counterexample to one plausible reading and a missing qualification. State that the local speed varies with the data and that copying a constant-viscosity proof would miss this term. Keep the table discrepancy separate.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 165,
+      "quote": "This well-formedness layer is tested less than the checks; its known\ngaps are closed (Section~\\ref{sec:limits}).",
+      "objection": "‘Its known gaps are closed’ is broader than the documented repairs. Supplement F describes a guard on would-be VERIFIED rows under specified restrictions. Non-affine feasibility can remain unknown and an unread restriction can demote a verification. That prevents a particular unsafe output without classifying every malformed input. The main text also leaves ambiguous how many successive pairs of gaps there were.",
+      "fix": "Say the listed reproducers no longer yield vacuous verification. Distinguish detected emptiness (MALFORMED), proven or witnessed feasibility, and inconclusive checks (UNKNOWN). List the two λ regressions separately from contradictory identity domains and nonlinear SSP at zero.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 179,
+      "quote": "Up to the certificate it is exact Python (trusted; tested, unproven); a separate\nmodule re-evaluates point counterexamples; Lean replays certificate parts.",
+      "objection": "The figure includes empirical checks, and Supplement F warns that numeric JSON inputs can round before rational arithmetic begins. Thus even on an exact path a theorem may concern a different constant from the one typed. The supplement says no recorded verdict used the latent fault.",
+      "fix": "Qualify the caption as exact arithmetic after parsing on exact paths. In the spec example require strings for exact rational constants, including long decimals, and note the risk of numeric JSON input. Keep the empirical path explicitly separate.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 393,
+      "quote": "\\emph{Acceptance guarantees} that Lean elaborated our Python's declarations without error, on the standard axioms\nonly.",
+      "objection": "Acceptance is an observation under a particular harness and axiom-report policy. A blanket guarantee is hard to reconcile with fault (4), the absence of a general isolation proof and the multi-theorem files. This is a limitation of the evidence for the generated declarations, not a claim that Lean's kernel is unsound.",
+      "fix": "Report that Lean elaboration succeeded and the recorded axiom lists contained only the three allowed axioms under the stated harness. Explicitly assume trusted statement generation, declaration identification and faithful reporting. Move the batch caveat here.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "supp_rusanov_prop.tex",
+      "line": 70,
+      "quote": "The bound is attained by the branch $y \\ge |x|, |z|$ at $y = c$,\n$x = z = -c$, a tie where it is a one-sided derivative [S3].",
+      "objection": "The branch derivative 1 − 3c at (−c,c,−c) is the outward right derivative in y. With x and z fixed at −c the inward derivative is 1 − c, since M is c just to the left. The branch meets this axis inside the cube only at the endpoint. The text can be read as asserting a feasible slope attaining the bound. The finite-pair argument in (ii) remains valid.",
+      "fix": "Call this attainment by the polynomial on the closed cell, with the relevant one-sided slope outside the box. If a sharp feasible slope is wanted, use x = z = −c + ε at y = c for 0 < ε < c. The inward derivative is 1 − 3c + ε. Retain the exact finite pair for sharpness.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 464,
+      "quote": "Quantifier elimination decides the same sentences once they are written, and SMT solvers \\cite{z3,cvc5} do when\nthey finish; dReal \\cite{dreal2013} decides a $\\delta$-weakened sentence on bounded domains instead.",
+      "objection": "The comparison is too broad. Real quantifier elimination applies to the encoded real-algebraic fragment. A solver may terminate with unknown. A δ-complete procedure may return unsat for the original formula or δ-sat for a weakening, with overlap. This is different from a decision procedure for the weakened formula. The same shorthand recurs at lines 496–497.",
+      "fix": "Restrict the comparison to first-order real-algebraic encodings with domain guards and decisive solver answers. Describe the two δ-complete outcomes explicitly or omit that comparison.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 471,
+      "quote": "Wit.: a counterexample when the property fails.",
+      "objection": "‘A counterexample when the property fails’ paired with ‘yes’ for this checker at line 484 implies witness completeness. The budgeted search may give UNKNOWN on a false claim. Some evidence is an isolating interval or a family, and replay is partial. The same table gives this checker unconditional exactness while the footnote and figure include empirical checks.",
+      "fix": "Define the witness column as availability for returned exact refutations. Qualify the row as exact paths only, and distinguish checkable evidence from third-party validation of the full property.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 126,
+      "quote": "We describe the checker as it is in December 2026; each run of Section~\\ref{sec:eval} names\nthe commit or tree it ran on.",
+      "objection": "The published-claims subsection gives no visible execution revision. Supplement H points to RUN.md, and the supplied published_numbers.tex comment names checker tree 7d0ca010 and starting commit 43ce83c7. The artifact citation at 9118095f is a different identifier. Readers should not have to infer which later domain repairs apply to these numbers.",
+      "fix": "Print the published-run checker tree and starting commit in the caption or Supplement H. Add one line distinguishing the historical pin, differential rerun, published run and later fixes.",
+      "fix_class": "wording"
+    },
+    {
+      "file": "main.tex",
+      "line": 69,
+      "quote": "and a checker that, for the kinds it decides exactly, answers \\V, \\R{} or \\U{} in exact\nrational arithmetic, with exact evidence for each refutation and, for many verifications, a certificate that Lean\nreplays.",
+      "objection": "‘A certificate that Lean replays’ can be read as verification of the entire property, especially alongside the three-outcome summary. Exact arithmetic is also easy to confuse with a complete decision procedure. The paper allows budget exhaustion, ill-posed inputs, empirical outcomes and partial proofs.",
+      "fix": "Describe an incomplete exact checker for supported inputs with a separate ill-posed result. Say Lean checks selected generated obligations and identify the componentwise Rusanov theorem at 1/3 as a full instance. Reserve the three outcomes for the qualified path.",
+      "fix_class": "wording"
+    }
+  ],
+  "top5": [
+    "1. Relabel the assurance table and the opening Lean promise (main.tex 199, 351–375). High impact for about 30–45 minutes. Separate the eight monotonicity results, four conditional entropy uses, restricted and unaudited writer statements, cell facts and refutation components. This removes the main reason to distrust the headline without waiting for a new proof.",
+    "2. Correct the published-claims headline and caption (main.tex 76–77, published_slot.tex 6–17, supplement H). High impact for about 30 minutes. Distinguish frozen predictions from later scoring, identify the purposive selection and unassigned claim, and withdraw the source-error diagnosis for the unstated CFL constant.",
+    "3. Put the mathematical contract before the registry (main.tex 127–175, 358–361). High impact for roughly 45–60 minutes. Define the two-state CFL quantifier, the physical step versus polynomial ν range and the zero-step policy. Give the Lax–Friedrichs example. Reclaim space from the unrelated Julia-reader test.",
+    "4. Reconcile solver comparisons using the saved rows (main.tex 280–305, 314–323). High impact for one 1–2 hour analysis cycle. Separate the 30 controls in the abstract, explain the 32 sufficient-test failures and six grid verifications, and give the actual comparison denominators on 7d0ca010.",
+    "5. Audit the stored theorem targets (supp_main.tex 258–305). High impact for one or two 1–2 hour cycles. Start with the 17 omitted entries and the entropy and order refutations. Group the remaining statements by writer and compare hypotheses and conclusions. Report unchecked cases explicitly. This buys more credibility than another planner success count."
+  ],
+  "read_everything": true,
+  "notes": "I read all 14 supplied files, including the shared proposition, generated tables, figure, identity and bibliography. Locations are one-based starting lines. Quotes preserve literal LaTeX and line breaks for matching. I resolved the number macros in the analysis. The duplicated per-kind tables and published-number files agree. I recomputed the Rusanov updates using rational arithmetic. The decreases are 43/10000 for the c = 1 example and 43/20000 for the published c = 1/2 reading. I checked the table sums and the finite-pair algebra. I did not run the checker or Lean, inspect external records or consult the cited works. Missing evidence means missing from these texts. Proposed tests and conditional inferences are not findings of new software faults.\n\nScore and confidence use five-point scales, with 5 highest and 3 borderline for the score. The ranking uses estimated reviewer impact per hour. After those five changes, use spare cycles to identify the exact SSP enclosure input, check the pin against the fault regressions and independently type-check the flagship declaration. If a new numerical proof fits, the full signed-ν Lax–Friedrichs result closes a documented gap. A general verified translator, a proof of batch isolation and a blind literature study are outside this window."
+}
