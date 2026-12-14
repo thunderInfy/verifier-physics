@@ -218,24 +218,14 @@ PAPER_ITEMS = [
     # its number sources moved to the supplement (WSS). Re-traced by hand: the same sentence groups, the same groups
     # rested on; the end-to-end run cited is now J0b's on round 2, stored (all yes cases labelled EC).
     # Re-worded after the review of 2026-12-13 (fault families, J0b sentence in plain words); same groups rested on.
+    # Review round 2 (2026-12-14) cut the paper's J0b sentence; J0b is cited only in the supplement (the WSS item below).
     dict(file=WS, anchor=r"We list \\rn\{faults\.told\} fault families in the checking itself", kind="count",
          section="Known faults",
          text="We list \\rn{faults.told} fault families in the checking itself, selected from \\rn{faults.rows} "
-              "fault-log rows (the list and the log: Supplement F). ... Faults (8)--(12) are in a prototype reader of "
-              "Julia source outside this paper.",
+              "fault-log rows (the families: Supplement F; the log: docs/FAULTS.md). ... Faults (8)--(12) are in a "
+              "prototype reader of Julia source outside this paper (Supplement F).",
          macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
-    dict(file=WS, anchor=r"In a separate test of that reader, a runtime check kept all", kind="yes-true",
-         section="Known faults",
-         text="In a separate test of that reader, a runtime check kept all \\rn{ecj0b.rtwos.kept} of the "
-              "\\rn{ecj0b.rtwos.yes} cases it had accepted and refused \\rn{ecj0b.rtwos.refused}; all "
-              "\\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check "
-              "catches a false acceptance. Beyond the wrong empty-domain VERIFIEDs above, we know of no other wrong "
-              "VERIFIED or REFUTED in the audited runs that these faults cause.",
-         macros=["ecj0b.rtwos.kept", "ecj0b.rtwos.yes", "ecj0b.rtwos.refused", "ecj0b.rtwos.ec"],
-         rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
-         records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md",
-                  "benchmark/ec_s4/v4/out/a7/STEP2_A7.md", "benchmark/ec_s4/v4/out/r2_stored/j0b/j0b_r2.json"]),
     dict(file=WSS, anchor=r"We list \\rn\{faults\.told\} fault families in the checking itself", kind="count",
          section="F. Known faults",
          text="We list \\rn{faults.told} fault families in the checking itself, selected from the \\rn{faults.rows} "
