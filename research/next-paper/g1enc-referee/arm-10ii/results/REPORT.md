@@ -103,7 +103,8 @@ Two team readers each wrote a file of located readings before comparing (PREREG-
 targets, lam = 0 / nu = 0 left out by `0 < lam`; on u02 and u20, the part of [-1, 1] that `0 < lam` leaves out.
 `score_10ii.py --located` counts them over the catches on scored targets, 9 in b10p and the 7 standing in b10f: 16 per
 referee, 32 in all. It reads the files for the `--reviews` referee only, so each referee was scored as `--reviews`
-once, with its own readers' files (`reproduce.sh`).
+once, with its own readers' files (`reproduce.sh`). Reader B read each issue's what field cut to 260 characters, and
+reader A read the full issue text; neither opened the other's file before writing its own.
 
 - Codex (`score-located-codex.txt`): 16 catches, l = 16 located by both readers, l' = 16 by either. Disagreements
   between the readers: none. Catches not read by a reader: none.
@@ -111,8 +112,10 @@ once, with its own readers' files (`reproduce.sh`).
   none. Not read: none.
 
 The section 6 sentence counts l and l' over the k = 9 catches in the pre-fix bundle; with every one of the 16 catches
-located by both readers, that is 9 and 9 for each referee. Separately, we checked mechanically that all 32 caught units
-contain `0 < lam` in their `issues`.
+located by both readers, that is 9 and 9 for each referee. The preregistration is inconsistent here: section 5 defines
+l and l' over all catches on scored targets (16 per referee), while the section 6 template uses them over the k = 9
+pre-fix catches. We fill the template with the section 6 meaning (9 and 9) and report the section 5 counts (16 and 16)
+just above. Separately, we checked mechanically that all 32 caught units contain `0 < lam` in their `issues`.
 
 What the readers' files record, in the referees' own words:
 
