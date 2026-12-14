@@ -183,18 +183,23 @@ def test_ars443_krawczyk_when_witness_skipped():
     """Without the witness step: at p = 2 Krawczyk certifies (n = 28 >= m = 6, 6 free and 22 fixed). At p = 3 the
     coloured system is NOT regular at the exact table: c_E = c_I = (0, 1/2, 2/3, 1/2, 1) makes coupling conditions
     dependent, and the exact Jacobian of the 20 conditions has rank 14 there. Route (a2) needs a square REGULAR
-    system, so the verdict is UNKNOWN (only the witness (a1) decides ARS443 at order 3), inside the time limit."""
+    system, so the verdict is UNKNOWN (only the witness (a1) decides ARS443 at order 3), inside the time limit.
+
+    Timing: the reason check (search exhausted, not "limit:") is what shows the search ended inside its own wall-clock
+    budget. The CPU-time bound (process_time, which load from other processes does not inflate; the code under test
+    is in-process and spawns nothing) is a performance-regression guard: this search should cost well under
+    IMEX_MAX_SECONDS of CPU."""
     v = run(ars443(6), 2, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", 28, 6)
     assert len(v["certificate"]["search"]["free"]) == 6
     exact = {nm: x for nm, x in run(ars443(6), 3)["certificate"]["search"]["witness"].items()}
     assert _jacobian_rank(ars443(6), 3, exact) == (14, 20)
     assert _jacobian_rank(ars443(6), 2, exact) == (6, 6)
-    t = time.monotonic()
+    t = time.process_time()
     v = run(ars443(6), 3, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("UNKNOWN", None, 28, 20)
     assert v["reason"].startswith("no condition excluded over the box; ")
-    assert time.monotonic() - t < IB.IMEX_MAX_SECONDS
+    assert time.process_time() - t < IB.IMEX_MAX_SECONDS
 
 
 def test_wrong_digit_refuted_box_wide():
@@ -402,12 +407,16 @@ def test_refusals_and_limits():
 def test_timing_large_pairs_krawczyk(s, n):
     """Synthetic non-degenerate IMEX order-2 pairs over Q(sqrt 2) at 17 digits, 6 stages (n = 48) and 8 stages
     (n = 80), m = 6: VERIFIED by Krawczyk well inside IMEX_MAX_SECONDS; order 3 is refuted box-wide (the pairs are
-    not third order)."""
+    not third order).
+
+    Timing: a performance-regression guard, Krawczyk at n = 80 must cost under a quarter of IMEX_MAX_SECONDS. It is
+    measured as process CPU time, which load from other processes does not inflate (the code under test is in-process
+    and spawns nothing); the VERIFIED verdict already shows the module's own wall-clock budget was not hit."""
     AE, bE, AI, bI = imex_order2(s, seed=s)
     pair = printed(AE, bE) + printed(AI, bI)
-    t = time.monotonic()
+    t = time.process_time()
     v = run(pair, 2)
-    dt = time.monotonic() - t
+    dt = time.process_time() - t
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", n, 6), v["reason"]
     assert dt < IB.IMEX_MAX_SECONDS / 4, dt
     v = run(pair, 3)
@@ -417,11 +426,15 @@ def test_timing_large_pairs_krawczyk(s, n):
 def test_timing_degenerate_order3_six_stages():
     """The slow path: a 6-stage explicit order-3 table on both sides (A_I = A_E, b_I = b_E; n = 2 x (15 + 6) = 42,
     m = 20 at p = 3). The system is singular at every such pair (b_E = b_I, c_E = c_I), so no witness, every free set
-    fails, UNKNOWN; the whole search still ends well inside IMEX_MAX_SECONDS."""
+    fails, UNKNOWN; the whole search still ends well inside IMEX_MAX_SECONDS.
+
+    Timing: the "not limit" reason check is what shows the search ended inside the module's own wall-clock budget.
+    The CPU-time bound (half of IMEX_MAX_SECONDS, process_time, which load from other processes does not inflate; the
+    code under test is in-process and spawns nothing) is a performance-regression guard on this slow path."""
     A, b = printed(*explicit_order3(6, seed=6))
-    t = time.monotonic()
+    t = time.process_time()
     v = run((A, b, A, b), 3)
-    dt = time.monotonic() - t
+    dt = time.process_time() - t
     assert (v["verdict"], v["n"], v["m"]) == ("UNKNOWN", 42, 20)
     assert not v["reason"].startswith("limit")
     assert dt < IB.IMEX_MAX_SECONDS / 2, dt
