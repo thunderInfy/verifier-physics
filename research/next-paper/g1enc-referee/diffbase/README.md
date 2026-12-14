@@ -12,3 +12,6 @@ printed by the same code as the referee bundle v2 (writer statement, `build_v2.r
 `build_v2.redact_spec`), so the format is the benchmark's. `make_examples.py` writes them deterministically; `uv run
 python research/next-paper/g1enc-referee/diffbase/make_examples.py --check` checks that the files are up to date and
 that no example is a benchmark unit or shares a formula with one.
+
+`diffbase.py` is the checker written blind from these examples (frozen, never edited); its run on b0-b4 and its score
+are in `../results/diffbase/DIFFBASE.md` (not preregistered).

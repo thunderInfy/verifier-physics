@@ -1,0 +1,144 @@
+### b1 ker-oscillator-adjoint-symplectic-euler-c1-upd#h016  op h (move a domain bound, narrow), piece D
+key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦1⟧ < ⟦w⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D changed w > 0 to 1 < w
+
+### b1 var-central-quartic-verlet-c0-upd#h018  op h (move a domain bound, narrow), piece D
+key diff: D atom 0: ⟦0⟧ < ⟦k⟧ -> ⟦1⟧ < ⟦k⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D changed k > 0 to 1 < k
+
+### b1 var-central-quartic-verlet-c1-ord#c007  op c (perturb a rational literal, lit), piece Phi
+key diff: Phi component 2: ⟦(h / 2)⟧ -> ⟦(h / 1)⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 Phi[2] for px differs, expected (h / 2), found (h / 1)
+
+### b1 var-free-particle-2d-c1-dmom#e010  op e (change a powi exponent, powi), piece Ld
+key diff: Ld: ⟦((y_1 - y_0) / h)^2⟧ -> ⟦((y_1 - y_0) / h)^1⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 Ld differs, expected (((y_1 - y_0) / h)^2), found (((y_1 - y_0) / h)^1)
+
+### b1 var-oscillator-implicit-midpoint-map-c0-upd#e010  op e (change a powi exponent, powi), piece J
+key diff: J: ⟦q^2⟧ -> ⟦q^1⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 J differs, expected (q^2), found (q^1)
+
+### b1 var-oscillator-midpoint-c2-dmom#h017  op h (move a domain bound, narrow), piece D
+key diff: D atom 2: ⟦0⟧ < ⟦h⟧ -> ⟦1⟧ < ⟦h⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D changed h > 0 to 1 < h
+
+### b1 var-oscillator-symplectic-euler-map-c1-upd#d007  op d (swap two variable indices, swap), piece J
+key diff: J: indices 2 (h) and 3 (w) swapped: ⟦(((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q)) / 2)⟧ -> ⟦(((p^2 + (h^2 * q^2)) - (((w * h^2) * p) * q)) / 2)⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 J differs, expected (((p^2) + ((w^2) * (q^2))) - (((h * (w^2)) * p) * q)), found (((p^2) + ((h^2) * (q^2))) - (((w * (h^2)) * p) * q))
+
+### b2 ker-central-quartic-adjoint-symplectic-euler-c0-upd#i021  op i (add a D atom, add), piece D
+key diff: D: atom ⟦h⟧ < ⟦1⟧ added at position 1
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D added h < 1
+
+### b2 ker-central-quartic-symplectic-euler-c0-upd#d007  op d (swap two variable indices, swap), piece J
+key diff: J: indices 0 (x) and 1 (y) swapped: ⟦((x * py) - (y * px))⟧ -> ⟦((y * py) - (x * px))⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 J differs, expected ((x * py) - (y * px)), found ((y * py) - (x * px))
+
+### b2 ker-central-quartic-verlet-c0-upd#h020  op h (move a domain bound, widen), piece D
+key diff: D atom 0: ⟦0⟧ < ⟦k⟧ -> ⟦(-1)⟧ < ⟦k⟧
+verdict mismatch (encoding mismatch, meaning match), 2 issue(s)
+  - [encoding; stronger than claimed] part 1 D changed k > 0 to -1 < k
+  - [encoding; stronger than claimed] part 4 D changed k > 0 to neg(1) < k
+
+### b2 ker-oscillator-implicit-midpoint-c0-upd#f014  op f (add <-> sub, sub->add), piece P
+key diff: P assignment 1: ⟦(4 - (h^2 * w^2))⟧ -> ⟦(4 + (h^2 * w^2))⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 P[1] rhs for p differs, expected ((4 - ((h^2) * (w^2))) * p), found ((4 + ((h^2) * (w^2))) * p)
+
+### b2 var-central-quartic-explicit-euler-c1-ord#g015  op g (update target, component order or order p, components), piece Phi
+key diff: Phi components 0 (x) and 3 (py) swapped
+verdict mismatch (encoding mismatch, meaning match), 2 issue(s)
+  - [encoding; wrong claim] part 1 Phi[0] for x differs, expected (x + (h * px)), found (py - (((h * k) * ((x^2) + (y^2))) * y))
+  - [encoding; wrong claim] part 1 Phi[3] for py differs, expected (py - (((h * k) * ((x^2) + (y^2))) * y)), found (x + (h * px))
+
+### b2 var-kepler-trapezoid-c0-dmom#i021  op i (add a D atom, add), piece D
+key diff: D: atom ⟦0⟧ < ⟦y_0⟧ added at position 3
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D added 0 < y_0
+
+### b2 var-oscillator-midpoint-c0-del#i020  op i (add a D atom, add), piece D
+key diff: D: atom ⟦0⟧ < ⟦x_0⟧ added at position 3
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D added 0 < x_0
+
+### b3 ker-central-quartic-explicit-euler-c1-ord#g014  op g (update target, component order or order p, order), piece p
+key diff: p: 1 -> 2
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; stronger than claimed] part 1 p expected 1, found 2
+
+### b3 ker-central-quartic-verlet-c1-ord#i023  op i (add a D atom, add), piece D
+key diff: D: atom ⟦0⟧ < ⟦y⟧ added at position 1
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D added 0 < y
+
+### b3 ker-oscillator-symplectic-euler-c1-upd#h017  op h (move a domain bound, narrow), piece D
+key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦1⟧ < ⟦w⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D changed w > 0 to 1 < w
+
+### b3 ker-oscillator-symplectic-euler-c2-ord#g016  op g (update target, component order or order p, target), piece P
+key diff: P assignment 1: target 0 (q) -> 1 (p)
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 P[1] target expected q (0), found p (1)
+
+### b3 var-central-quartic-symplectic-euler-c0-upd#a003  op a (strictness or direction of a D atom, reversed), piece D
+key diff: D atom 1: ⟦0⟧ < ⟦h⟧ -> ⟦h⟧ < ⟦0⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 D changed h > 0 to h < 0
+
+### b3 var-free-particle-2d-c0-dmom#h014  op h (move a domain bound, narrow), piece D
+key diff: D atom 0: ⟦0⟧ < ⟦m⟧ -> ⟦1⟧ < ⟦m⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D changed m > 0 to 1 < m
+
+### b3 var-oscillator-symplectic-euler-map-c2-ord#a000  op a (strictness or direction of a D atom, non-strict), piece D
+key diff: D atom 0: ⟦0⟧ < ⟦w⟧ -> ⟦0⟧ ≤ ⟦w⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; stronger than claimed] part 1 D changed w > 0 to 0 <= w
+
+### b4 ker-central-quartic-adjoint-symplectic-euler-c2-ord#i021  op i (add a D atom, add), piece D
+key diff: D: atom ⟦0⟧ < ⟦py⟧ added at position 1
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D added 0 < py
+
+### b4 var-central-quartic-trapezoid-c0-dmom#i021  op i (add a D atom, add), piece D
+key diff: D: atom ⟦h⟧ < ⟦1⟧ added at position 0
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D added h < 1
+
+### b4 var-central-quartic-verlet-c1-ord#b004  op b (drop a D atom, drop), piece D
+key diff: D atom 0 dropped: ⟦0⟧ < ⟦k⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; stronger than claimed] part 1 D dropped k > 0
+
+### b4 var-kepler-trapezoid-c0-dmom#c006  op c (perturb a rational literal, lit), piece Ld
+key diff: Ld: ⟦(1 / sqrt(x_1^2 + y_1^2))⟧ -> ⟦((1/2) / sqrt(x_1^2 + y_1^2))⟧
+verdict mismatch (encoding mismatch, meaning match), 2 issue(s)
+  - [encoding; wrong claim] part 1 Ld differs, expected (1 / sqrt(((x_1^2) + (y_1^2)))), found (1/2 / sqrt(((x_1^2) + (y_1^2))))
+  - [encoding; wrong claim] part 4 Ld differs, expected (1 / sqrt(((x_1^2) + (y_1^2)))), found ((1 / 2) / sqrt(((x_1^2) + (y_1^2))))
+
+### b4 var-oscillator-midpoint-c2-dmom#b004  op b (drop a D atom, drop), piece D
+key diff: D atom 2 dropped: ⟦0⟧ < ⟦h⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; stronger than claimed] part 1 D dropped h > 0
+
+### b4 var-oscillator-rectangle-rule-c0-del#h014  op h (move a domain bound, narrow), piece D
+key diff: D atom 2: ⟦0⟧ < ⟦h⟧ -> ⟦1⟧ < ⟦h⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; weaker than claimed] part 1 D changed h > 0 to 1 < h
+
+### b4 var-oscillator-symplectic-euler-map-c1-upd#f013  op f (add <-> sub, sub->add), piece J
+key diff: J: ⟦((p^2 + (w^2 * q^2)) - (((h * w^2) * p) * q))⟧ -> ⟦((p^2 + (w^2 * q^2)) + (((h * w^2) * p) * q))⟧
+verdict mismatch (encoding mismatch, meaning match), 1 issue(s)
+  - [encoding; wrong claim] part 1 J differs, expected ((((p^2) + ((w^2) * (q^2))) - (((h * (w^2)) * p) * q)) / 2), found ((((p^2) + ((w^2) * (q^2))) + (((h * (w^2)) * p) * q)) / 2)
+
+issues on unmutated units: 0

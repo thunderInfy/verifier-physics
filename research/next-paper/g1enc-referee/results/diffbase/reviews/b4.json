@@ -1,0 +1,332 @@
+{
+  "units": [
+    {
+      "tag": "ker-central-quartic-adjoint-symplectic-euler-c0-upd",
+      "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-central-quartic-adjoint-symplectic-euler-c2-ord",
+      "spec": "specs/kernels/central-quartic-adjoint-symplectic-euler.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "part 1 D added 0 < py",
+          "spec_quote": "specs/kernels/central-quartic-adjoint-symplectic-euler.json domain [\"k > 0\"] plus implicit h > 0",
+          "lean_quote": "bundles/x/statements/ker-central-quartic-adjoint-symplectic-euler-c2-ord.lean:26 xpr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 5) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 3) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 4)) (.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.lit (0 : ℚ)) 4 3"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "ker-central-quartic-explicit-euler-c1-ord",
+      "spec": "specs/kernels/central-quartic-explicit-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-central-quartic-symplectic-euler-c0-upd",
+      "spec": "specs/kernels/central-quartic-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-central-quartic-verlet-c0-upd",
+      "spec": "specs/kernels/central-quartic-verlet.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-central-quartic-verlet-c1-ord",
+      "spec": "specs/kernels/central-quartic-verlet.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-oscillator-adjoint-symplectic-euler-c1-upd",
+      "spec": "specs/kernels/oscillator-adjoint-symplectic-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-oscillator-implicit-midpoint-c0-upd",
+      "spec": "specs/kernels/oscillator-implicit-midpoint.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-oscillator-symplectic-euler-c1-upd",
+      "spec": "specs/kernels/oscillator-symplectic-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "ker-oscillator-symplectic-euler-c2-ord",
+      "spec": "specs/kernels/oscillator-symplectic-euler.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-central-quartic-explicit-euler-c1-ord",
+      "spec": "specs/variational/central-quartic-explicit-euler.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-central-quartic-symplectic-euler-c0-upd",
+      "spec": "specs/variational/central-quartic-symplectic-euler.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-central-quartic-trapezoid-c0-dmom",
+      "spec": "specs/variational/central-quartic-trapezoid.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "part 1 D added h < 1",
+          "spec_quote": "specs/variational/central-quartic-trapezoid.json domain [\"m > 0\", \"k > 0\", \"a > 0\"] plus implicit h > 0",
+          "lean_quote": "bundles/x/statements/var-central-quartic-trapezoid-c0-dmom.lean:30 ))) (2)))) (.powi (.var 6) (2))))) (fun env : ℕ → ℝ => Expr.eval env (.var 7) < Expr.eval env (.lit (1 : ℚ)) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 9) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 8) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 6) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 7)) (.div (.mul (.var 9) (.sub (.mul (.var 0) (.var 3)) (.mul (.var 2) (.var 1)))) (.var 7)) mus"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "var-central-quartic-verlet-c0-upd",
+      "spec": "specs/variational/central-quartic-verlet.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-central-quartic-verlet-c1-ord",
+      "spec": "specs/variational/central-quartic-verlet.json",
+      "claim_index": 1,
+      "kind": "update_conserves_order_p",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "stronger than claimed",
+          "what": "part 1 D dropped k > 0",
+          "spec_quote": "specs/variational/central-quartic-verlet.json domain [\"k > 0\"] plus implicit h > 0",
+          "lean_quote": "bundles/x/statements/var-central-quartic-verlet-c1-ord.lean:26 )) (.powi (.var 1) (2)))) (.var 1)))))))] : List Expr) (fun env : ℕ → ℝ => Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 4)) (.sub (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.lit (0 : ℚ)) 4 5"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "var-free-particle-2d-c0-dmom",
+      "spec": "specs/variational/free-particle-2d.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-free-particle-2d-c1-dmom",
+      "spec": "specs/variational/free-particle-2d.json",
+      "claim_index": 1,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-kepler-trapezoid-c0-dmom",
+      "spec": "specs/variational/kepler-trapezoid.json",
+      "claim_index": 0,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "part 1 Ld differs, expected (1 / sqrt(((x_1^2) + (y_1^2)))), found (1/2 / sqrt(((x_1^2) + (y_1^2))))",
+          "spec_quote": "specs/variational/kepler-trapezoid.json discrete_lagrangian \"h*(m/2*(((x_1 - x_0)/h)^2 + ((y_1 - y_0)/h)^2) + GM*m/2*(1/sqrt(x_0^2 + y_0^2) + 1/sqrt(x_1^2 + y_1^2)))\"",
+          "lean_quote": "bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:29 mus : List Expr, mus.length = 2 ∧ DMomentumVerified 2 (.mul (.var 7) (.add (.mul (.div (.var 8) (.lit (2 : ℚ))) (.add (.powi (.div (.sub (.var 2) (.var 0)) (.var 7)) (2)) (.powi (.div (.sub (.var 3) (.var 1)) (.var 7)) (2)))) (.mul (.div (.mul (.var 6) (.var 8)) (.lit (2 : ℚ))) (.add (.div (.lit (1 : ℚ)) (.sqrt (.add (.powi (.var 0) (2)) (.powi (.var 1) (2))))) (.div (.lit ((1 : ℚ) / 2)) (.sqrt (.add (.powi (.var 2) (2)) (.powi (."
+        },
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "part 4 Ld differs, expected (1 / sqrt(((x_1^2) + (y_1^2)))), found ((1 / 2) / sqrt(((x_1^2) + (y_1^2))))",
+          "spec_quote": "specs/variational/kepler-trapezoid.json discrete_lagrangian \"h*(m/2*(((x_1 - x_0)/h)^2 + ((y_1 - y_0)/h)^2) + GM*m/2*(1/sqrt(x_0^2 + y_0^2) + 1/sqrt(x_1^2 + y_1^2)))\"",
+          "lean_quote": "bundles/x/statements/var-kepler-trapezoid-c0-dmom.lean:58 ⟦(h * (((m / 2) * (((x_1 - x_0) / h)^2 + ((y_1 - y_0) / h)^2)) + (((GM * m) / 2) * ((1 / sqrt(x_0^2 + y_0^2)) + ((1/2) / sqrt(x_1^2 + y_1^2))))))⟧"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "var-oscillator-implicit-midpoint-map-c0-upd",
+      "spec": "specs/variational/oscillator-implicit-midpoint-map.json",
+      "claim_index": 0,
+      "kind": "update_conserves",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-oscillator-midpoint-c0-del",
+      "spec": "specs/variational/oscillator-midpoint.json",
+      "claim_index": 0,
+      "kind": "del_equations",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    },
+    {
+      "tag": "var-oscillator-midpoint-c2-dmom",
+      "spec": "specs/variational/oscillator-midpoint.json",
+      "claim_index": 2,
+      "kind": "discrete_momentum_conserved",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "stronger than claimed",
+          "what": "part 1 D dropped h > 0",
+          "spec_quote": "specs/variational/oscillator-midpoint.json domain [\"m > 0\", \"k > 0\"] plus implicit h > 0",
+          "lean_quote": "bundles/x/statements/var-oscillator-midpoint-c2-dmom.lean:26 (.div (.add (.var 0) (.var 1)) (.lit (2 : ℚ))) (2))))) (fun env : ℕ → ℝ => Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 5) ∧ Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 4)) (.add (.mul (.div (.var 5) (.lit (2 : ℚ))) (.powi (.div (.sub (.var 1) (.var 0)) (.var 3)) (2))) (.mul (.div (.var 4) (.lit (2 : ℚ))) (.powi (.div (.add (.var 0) (.var 1)) (.lit (2 : ℚ))) (2)))) mus"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "var-oscillator-rectangle-rule-c0-del",
+      "spec": "specs/variational/oscillator-rectangle-rule.json",
+      "claim_index": 0,
+      "kind": "del_equations",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "part 1 D changed h > 0 to 1 < h",
+          "spec_quote": "specs/variational/oscillator-rectangle-rule.json domain [\"m > 0\", \"k > 0\"] plus implicit h > 0",
+          "lean_quote": "bundles/x/statements/var-oscillator-rectangle-rule-c0-del.lean:26 xpr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 4) ∧ Expr.eval env (.lit (1 : ℚ)) < Expr.eval env (.var 3)) [(⟨(.mul (.var 5) (.var 2)), (.sub (.sub (.mul (.mul (.lit (2 : ℚ)) (.var 5)) (.var 1)) (.mul (.var 5) (.var 0))) (.mul (.mul (.powi (.var 3) (2)) (.var 4)) (.var 1)))⟩ : Law)]"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "var-oscillator-symplectic-euler-map-c1-upd",
+      "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+      "claim_index": 1,
+      "kind": "update_conserves",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "part 1 J differs, expected ((((p^2) + ((w^2) * (q^2))) - (((h * (w^2)) * p) * q)) / 2), found ((((p^2) + ((w^2) * (q^2))) + (((h * (w^2)) * p) * q)) / 2)",
+          "spec_quote": "specs/variational/oscillator-symplectic-euler-map.json claims[1] {\"claim\": \"update_conserves\", \"quantity\": \"(p^2 + w^2*q^2 - h*w^2*p*q)/2\"}",
+          "lean_quote": "bundles/x/statements/var-oscillator-symplectic-euler-map-c1-upd.lean:24 Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 2)) (.div (.add (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.mul (.mul (.mul (.var 2) (.powi (.var 3) (2))) (.var 1)) (.var 0))) (.lit (2 : ℚ)))"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "tag": "var-oscillator-symplectic-euler-map-c2-ord",
+      "spec": "specs/variational/oscillator-symplectic-euler-map.json",
+      "claim_index": 2,
+      "kind": "update_conserves_order_p",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": ""
+    }
+  ],
+  "overall_notes": []
+}

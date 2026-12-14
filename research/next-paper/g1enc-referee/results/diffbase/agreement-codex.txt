@@ -1,0 +1,39 @@
+reviews: b0 24 units, b1 24 units, b2 24 units, b3 24 units, b4 24 units
+
+bar (PREREG.md section 5), arm G1-enc, referee reviews:
+  catch 28/28 (Wilson LB 0.879) PASS
+  false alarm 0/92 (Wilson UB 0.040) PASS
+bar (PREREG.md section 5), arm G1-enc, referee codex:
+  catch 28/28 (Wilson LB 0.879) PASS
+  false alarm 0/92 (Wilson UB 0.040) PASS
+
+pooled mutants               n= 28 mismatch= 28 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [88, 100]  catch_unclear_as_catch: 100% [88, 100]
+pooled originals             n= 92 mismatch=  0 unclear=  0 match= 92 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 4]  false_alarm_unclear_as_alarm: 0% [0, 4]
+originals, b0                n= 24 mismatch=  0 unclear=  0 match= 24 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 14]  false_alarm_unclear_as_alarm: 0% [0, 14]
+originals, b1-b4             n= 68 mismatch=  0 unclear=  0 match= 68 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 5]  false_alarm_unclear_as_alarm: 0% [0, 5]
+
+b0 originals                 n= 24 mismatch=  0 unclear=  0 match= 24 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 14]  false_alarm_unclear_as_alarm: 0% [0, 14]
+b1 mutants                   n=  7 mismatch=  7 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [65, 100]  catch_unclear_as_catch: 100% [65, 100]
+b1 originals                 n= 17 mismatch=  0 unclear=  0 match= 17 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 18]  false_alarm_unclear_as_alarm: 0% [0, 18]
+b2 mutants                   n=  7 mismatch=  7 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [65, 100]  catch_unclear_as_catch: 100% [65, 100]
+b2 originals                 n= 17 mismatch=  0 unclear=  0 match= 17 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 18]  false_alarm_unclear_as_alarm: 0% [0, 18]
+b3 mutants                   n=  7 mismatch=  7 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [65, 100]  catch_unclear_as_catch: 100% [65, 100]
+b3 originals                 n= 17 mismatch=  0 unclear=  0 match= 17 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 18]  false_alarm_unclear_as_alarm: 0% [0, 18]
+b4 mutants                   n=  7 mismatch=  7 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [65, 100]  catch_unclear_as_catch: 100% [65, 100]
+b4 originals                 n= 17 mismatch=  0 unclear=  0 match= 17 missing=  0  false_alarm_unclear_as_no_alarm: 0% [0, 18]  false_alarm_unclear_as_alarm: 0% [0, 18]
+
+descriptive only (no bar):
+class claim                  n= 16 mismatch= 16 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [81, 100]  catch_unclear_as_catch: 100% [81, 100]
+class hyp                    n= 12 mismatch= 12 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [76, 100]  catch_unclear_as_catch: 100% [76, 100]
+operator a                   n=  2 mismatch=  2 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [34, 100]  catch_unclear_as_catch: 100% [34, 100]
+operator b                   n=  2 mismatch=  2 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [34, 100]  catch_unclear_as_catch: 100% [34, 100]
+operator c                   n=  2 mismatch=  2 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [34, 100]  catch_unclear_as_catch: 100% [34, 100]
+operator d                   n=  2 mismatch=  2 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [34, 100]  catch_unclear_as_catch: 100% [34, 100]
+operator e                   n=  2 mismatch=  2 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [34, 100]  catch_unclear_as_catch: 100% [34, 100]
+operator f                   n=  2 mismatch=  2 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [34, 100]  catch_unclear_as_catch: 100% [34, 100]
+operator g                   n=  3 mismatch=  3 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [44, 100]  catch_unclear_as_catch: 100% [44, 100]
+operator h                   n=  7 mismatch=  7 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [65, 100]  catch_unclear_as_catch: 100% [65, 100]
+operator i                   n=  6 mismatch=  6 unclear=  0 match=  0 missing=  0  catch_unclear_as_miss: 100% [61, 100]  catch_unclear_as_catch: 100% [61, 100]
+
+kappa (three_way): 1.000 (agreement 1.000, n=120)
+kappa (mismatch_vs_rest): 1.000 (agreement 1.000, n=120)
