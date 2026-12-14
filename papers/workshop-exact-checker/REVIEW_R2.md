@@ -210,4 +210,10 @@ deleted (the re-pin is a separate step).
 
 ### Builds and tests (this pass)
 
-See the end of the worker report in the commit that adds this section.
+- `papers/workshop-exact-checker/build.sh`: 6 pages, 0.01 pages free (as at 25ed2116).
+- `papers/workshop-exact-checker-supplement/build.sh`: 17 pages (16 before; it takes the moved Table 4 notes, the
+  Lean times, the W9 detail, the refutation recount, the rejudge paragraph and the open convexity fault).
+- `uv run pytest -q tests/ --ignore=tests/test_lean.py`: everything passes except the two ANUGA fresh-build tests
+  (`test_anuga_ct_r7.py::test_helpers_fresh_build_matches`,
+  `test_anuga_ct_r7_phase_a.py::test_phase_a_fresh_run_against_shipped_wheel`), the environment failure recorded
+  above that also fails on main; this pass touches no ANUGA file. With `-x` the run stops at the first of them.
