@@ -13,6 +13,16 @@ and F on 27 of the 27 statements the two bundles share (unclear every time). All
 checker cannot read the 10.ii statements, so this run says nothing about how much of 10.ii term comparison could
 reach.
 
+## Predictions written before the run
+
+`PREDICTIONS.md` (sha256 `e2e834089f391fcdd3faaf24131081c3174c536307f1aad3637ee9d8007b3e72`) holds two predictions
+of this run's outcome, written at 16:28 UTC on 2026-12-14, before any output of the run had been read; the run was
+committed at 16:32:31 UTC the same day. Reader B predicted that the checker would land on one of two cheap rules: 9/9
+with about 7/11 false alarms, or roughly 0/9. Reader A predicted 9/9, with each decoy flagged according to whether its
+spec carries the `lam > 0` atom (3/11 or 7/11), and named a parse failure (`unclear` everywhere) as a possible
+outcome. The run reached no hypothesis, so neither main forecast was tested. Reader A's fallback case is what
+happened.
+
 ## What was run
 
 - Checker: `research/next-paper/g1enc-referee/diffbase/diffbase.py`, frozen at sha256
@@ -126,11 +136,11 @@ the headers or write a wrapper, because the checker is frozen. A new checker wou
 blind authoring and provenance.
 
 An untested remark on what such a checker would face. Each target differs from its spec by an added `0 < lam` next
-to a closed range from the spec's `claims`. But all 11 decoys also carry the hypothesis `0 < lam` (the 4 negations inside the negated claim), and whether that atom counts as
-"added" depends on the spec format's per-kind rule (the monotone CFL condition includes lam > 0; a consistency claim
-has no range). A term-diff checker for 10.ii would need that per-kind rule. That is the narrower rule of
-PREREG-10ii section 6, which the arm's counts already cannot tell apart from a full reading. We have not checked
-this by running anything.
+to a closed range from the spec's `claims`. But all 11 decoys also carry the hypothesis `0 < lam` (the 4 negations
+inside the negated claim), and whether that atom counts as "added" depends on the spec format's per-kind rule (the
+monotone CFL condition includes lam > 0; a consistency claim has no range). A term-diff checker for 10.ii would need
+that per-kind rule. That is the narrower rule of PREREG-10ii section 6, which the arm's counts already cannot tell
+apart from a full reading. We have not checked this by running anything.
 
 ## Files
 

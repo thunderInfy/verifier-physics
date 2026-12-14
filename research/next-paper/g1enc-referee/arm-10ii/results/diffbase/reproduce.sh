@@ -16,6 +16,8 @@ FROZEN=44d9c152f57eff67149d1af852d41e83d9eb258d43f51a86986dbf07e5a4bb1d
 CHK=$G1/diffbase/diffbase.py
 [ -f "$CHK" ] || CHK=/tmp/diffbase-commit/diffbase.py
 echo "$FROZEN  $CHK" | sha256sum -c -
+# The predictions written before the run (DIFFBASE-10ii.md) are kept byte-identical.
+echo "e2e834089f391fcdd3faaf24131081c3174c536307f1aad3637ee9d8007b3e72  $D/PREDICTIONS.md" | sha256sum -c -
 
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
