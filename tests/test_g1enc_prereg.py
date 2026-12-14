@@ -269,3 +269,100 @@ def test_score_cli_writes_report_and_json(tmp_path, capsys):
     assert "pooled mutants" in text and "descriptive only (no bar)" in text
     assert "catch 1/2 (Wilson LB" in text and "false alarm 1/6 (Wilson UB" in text
     assert json.loads(out.read_text())["pooled"]["mutants"]["n"] == 2
+
+
+# ---------------------------------------------------------------- (d) stage_run.py on a synthetic held tree
+
+REL = "research/next-paper/g1enc-referee"
+
+
+def _stage_module():
+    spec = importlib.util.spec_from_file_location("g1enc_stage_run", HERE / "stage_run.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _synthetic(tmp_path: Path, plant: dict[str, bytes] | None = None, prompt: bytes = b"Review each statement.\n"):
+    """A tiny made-up held tree (two bundles) and a PREREG.md whose section 9 matches it. `plant` overwrites files
+    under v2/ BEFORE the hashes are taken (so verification passes and the scan must catch them)."""
+    v2 = tmp_path / "held" / REL / "v2"
+    files = {"MANIFEST.json": b'{"n": 1}\n', "prompt.md": prompt,
+             "common/notes.md": b"shared notes\n", "common/lib/L.lean": b"def foo : Nat := 1\n"}
+    for b, body in (("b0", b"theorem u2 : foo = 1\n"), ("b1", b"theorem u2 : foo = 2\n")):
+        files[f"bundles/{b}/statements/u1.lean"] = b"theorem u1 : foo = foo\n"
+        files[f"bundles/{b}/statements/u2.lean"] = body
+        files[f"bundles/{b}/files.txt"] = f"{REL}/v2/bundles/{b}/statements/u1.lean\n".encode()
+    files.update(plant or {})
+    for rel, data in files.items():
+        (v2 / rel).parent.mkdir(parents=True, exist_ok=True)
+        (v2 / rel).write_bytes(data)
+    (tmp_path / "prompt-v2.md").write_bytes(prompt)
+    prereg = tmp_path / "PREREG.md"
+    prereg.write_text(
+        "## 9. Fixed inputs and held material\n\n"
+        f"- Referee brief: `prompt-v2.md` on main, byte-identical to the held `v2/prompt.md`, sha256\n"
+        f"  `{_sha(prompt)}`\n\n| held path | sha256 |\n|---|---|\n"
+        f"| `v2/MANIFEST.json` | `{_sha(files['MANIFEST.json'])}` |\n"
+        f"| `v2/` (synthetic, listing hash) | `{_dir_listing_sha(v2.parent, 'v2/')}` |\n")
+    return v2, ["--held", str(tmp_path / "held"), "--prereg", str(prereg), "--prompt", str(tmp_path / "prompt-v2.md")]
+
+
+def test_bundle_id_regex():
+    S = _stage_module()
+    for s in (b"b0", b"see bundles/b3/statements", b"(b4)", b"x_b2", b"b1.lean"):
+        assert S.BUNDLE_ID.search(s), s
+    for s in (b"b10", b"ab0", b"b0x", b"b5", b"B0", b"bundles/x/"):
+        assert not S.BUNDLE_ID.search(s), s
+
+
+def test_stage_writes_the_neutral_layout(tmp_path, capsys):
+    S = _stage_module()
+    v2, args = _synthetic(tmp_path)
+    out = tmp_path / "stage" / "run1"
+    assert S.main(args + ["--bundle", "b1", "--out", str(out)]) == 0
+    assert S.files_under(out) == ["bundles/x/statements/u1.lean", "bundles/x/statements/u2.lean",
+                                  "common/lib/L.lean", "common/notes.md"]
+    assert (out / "bundles/x/statements/u2.lean").read_bytes() == (v2 / "bundles/b1/statements/u2.lean").read_bytes()
+    text = capsys.readouterr().out
+    files = f"--file {out}/common --file {out}/bundles"
+    assert ("office spawn --clean --codex --codex-model gpt-6.3-astra --codex-effort high --title "
+            f"'G1-enc statement review' --output review.json --task-file {tmp_path}/prompt-v2.md {files}") in text
+    assert "office spawn --clean --title 'G1-enc statement review' --output review.json" in text
+    assert "--save-as" not in text
+    # the same listing for every bundle
+    assert S.main(args + ["--check-all"]) == 0
+    assert "listings identical across 2 bundles: sorted True, walk order True" in capsys.readouterr().out
+    # a non-empty --out, and a --out inside the repository, are refused
+    assert S.main(args + ["--bundle", "b0", "--out", str(out)]) == 1
+    assert S.main(args + ["--bundle", "b0", "--out", str(ROOT / "tmp-stage")]) == 1
+    assert not (ROOT / "tmp-stage").exists()
+
+
+def test_stage_refuses_on_hash_mismatch(tmp_path, capsys):
+    S = _stage_module()
+    v2, args = _synthetic(tmp_path)
+    (v2 / "bundles/b1/statements/u1.lean").write_bytes(b"theorem u1 : foo = 3\n")    # after PREREG was written
+    out = tmp_path / "stage" / "run1"
+    assert S.main(args + ["--bundle", "b1", "--out", str(out)]) == 1
+    text = capsys.readouterr().out
+    assert "REFUSED" in text and "v2/ listing hash" in text
+    assert not out.exists()
+    assert S.main(args + ["--check-all"]) == 1
+
+
+def test_stage_refuses_on_a_planted_bundle_id(tmp_path, capsys):
+    S = _stage_module()
+    _, args = _synthetic(tmp_path, plant={"bundles/b1/statements/u2.lean": b"theorem u2 (b2 : Nat) : foo = 2\n"})
+    out = tmp_path / "stage" / "run1"
+    assert S.main(args + ["--bundle", "b1", "--out", str(out)]) == 1
+    text = capsys.readouterr().out
+    assert "bundles/x/statements/u2.lean:1: bundle id 'b2'" in text
+    assert not out.exists()
+    assert S.main(args + ["--bundle", "b0", "--out", str(out)]) == 0      # b0 has no planted token
+    capsys.readouterr()
+    assert S.main(args + ["--check-all"]) == 1
+    # the brief is scanned too
+    _, args = _synthetic(tmp_path / "p", prompt=b"Read bundles/b0/ first.\n")
+    assert S.main(args + ["--bundle", "b1", "--out", str(tmp_path / "stage" / "run2")]) == 1
+    assert "brief prompt-v2.md:1: bundle id 'b0'" in capsys.readouterr().out

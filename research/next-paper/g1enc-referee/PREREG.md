@@ -74,8 +74,12 @@ the held `v2/prompt.md`), `build_v2.py` and the sha256 of every held file.
   model or effort is not a run of this registration). The report copies from each manifest the model, the effort,
   the codex CLI version and the prompt's sha256.
 - Every session gets the same title, "G1-enc statement review", and `--output review.json`. What a session sees
-  besides the files is the office's clean-room template, the title and the brief; the file listing in it differs
-  between bundles only in the bundle directory name (`b0`..`b4`).
+  besides the files is the office's clean-room template, the title and the brief. Every session is staged by
+  `stage_run.py` (in this folder; not v1's `stage.py`) outside the repository as `common/` and `bundles/x/` (the same
+  id `x` for all five bundles), copied byte-identical from the held files and checked against section 9, so the five
+  sessions differ only in the content of the statement files; no staged byte, and no staged path, names a bundle id
+  (`stage_run.py` scans for `b0`..`b4` as tokens and refuses on a hit). The run-id -> bundle map is written by the
+  team to a private run log before each spawn and published with the held files after the runs.
 - No prompt edit after the first run of either referee. If a prompt defect is found, it is reported, and any rerun
   with a changed prompt is a new arm with its own numbers.
 

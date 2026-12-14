@@ -29,6 +29,8 @@ machine, one of them `~/office-persist/`. Every member was checked against secti
 - `prompt-v2.md`: the referee brief, byte-identical to the held `v2/prompt.md` (the same for every bundle and both
   referees).
 - `build_v2.py`: writes the brief, `v2/common/` and b0 from public inputs; it picks no mutant (see below).
+- `stage_run.py`: stages one referee session from the held files under the neutral name `bundles/x/`, after checking
+  them against PREREG.md section 9 and scanning for bundle ids (see "To run it").
 - `tests/test_g1enc_prereg.py` (repository root): PREREG lists a sha256 for each held path; a held path that is
   present must match it; `score.py` scores a made-up key and reviews; the bar's integer thresholds, the pinned
   models and the status line are in PREREG.md; `--located` counts on two made-up reader files.
@@ -157,29 +159,42 @@ i 6.
 
 ### To run it (not done here)
 
-From a physics checkout that has the held files (the held commit, or main with the held files restored and their
-sha256 checked against PREREG.md section 9), one session per bundle and referee, all with the same title (the clean
-room shows the title to the session):
+Every session is staged by `stage_run.py` (this folder; v1's `stage.py` is a different script) from the held files,
+outside the repository, under a neutral name: `<out>/common/` and `<out>/bundles/x/statements/`, with the same id `x`
+for every bundle. The clean room copies an absolute `--file` to `/work/<basename>`, so every session sees
+`/work/common/...` and `/work/bundles/x/statements/<tag>.lean`: the five sessions differ only in the content of the
+statement files. `<held>` is a directory holding `research/next-paper/g1enc-referee/v2` (the held commit, or the
+held tar unpacked under /tmp). The run id must be neutral (not `b0`..`b4`); the team writes the run-id -> bundle
+map to a private run log BEFORE each spawn, and publishes it with the held files after the runs.
 
-    for b in b0 b1 b2 b3 b4; do
-      office spawn --clean --codex --codex-model gpt-6.3-astra --codex-effort high \
-          --title "G1-enc statement review" --output review.json \
-          --save-as research/next-paper/g1enc-referee/runs/codex/$b.json \
-          --task-file research/next-paper/g1enc-referee/v2/prompt.md \
-          $(sed 's/^/--file /' research/next-paper/g1enc-referee/v2/bundles/$b/files.txt)
-    done
-    # second rater, same bundles and brief, Claude engine (model claude-opus-5-5, effort high: the office's session
+    uv run python research/next-paper/g1enc-referee/stage_run.py --held <held> --check-all   # all five, in a temp dir
+    uv run python research/next-paper/g1enc-referee/stage_run.py --held <held> --bundle bN --out /tmp/g1enc-stage/<run>
+
+`stage_run.py` refuses (exit 1, and removes `<out>`) unless the `v2/` listing hash and `v2/MANIFEST.json` equal
+PREREG.md section 9 (read from PREREG.md), the brief `prompt-v2.md` has its registered sha256 and equals the held
+`v2/prompt.md`, every staged file is byte-identical to its held source, and no staged path, no staged byte and no
+byte of the brief holds a bundle id `b0`..`b4` as a token or one of `build_v2.py`'s forbidden tokens (outside the
+Lean library's own identifiers). `--check-all` also checks that the staged listing (sorted, and in directory-walk
+order, which is the order the clean room lists files in) is the same for all five bundles. On success it prints the
+two spawn commands for that directory, one per referee:
+
+    office spawn --clean --codex --codex-model gpt-6.3-astra --codex-effort high \
+        --title 'G1-enc statement review' --output review.json --task-file <repo>/research/next-paper/g1enc-referee/prompt-v2.md \
+        --file /tmp/g1enc-stage/<run>/common --file /tmp/g1enc-stage/<run>/bundles
+    # second rater, same staging and brief, Claude engine (model claude-opus-5-5, effort high: the office's session
     # setting, which has no per-run flag; check it before each run, and the manifest must record these):
-    #   office spawn --clean --title "G1-enc statement review" --output review.json \
-    #       --save-as research/next-paper/g1enc-referee/runs/claude/$b.json --task-file ... $(sed ... $b/files.txt)
+    office spawn --clean --title 'G1-enc statement review' --output review.json --task-file ... --file ... --file ...
+
+There is no `--save-as`: each `review.json` comes back through the team, which files it by the run log as
+`runs/codex/<bN>.json` or `runs/claude/<bN>.json`. Then:
+
     uv run python research/next-paper/g1enc-referee/score.py --reviews research/next-paper/g1enc-referee/runs/codex \
         --second research/next-paper/g1enc-referee/runs/claude [--located readerA.json readerB.json]
 
 Models and efforts are pinned in PREREG.md section 3 (Codex `gpt-6.3-astra` / `high`, Claude `claude-opus-5-5` /
 `high`). `score.py` prints the bar (PREREG.md section 5) per referee; `--located` reads the two readers' located
 files for the catches of the `--reviews` referee (run it again with the other referee's reviews as `--reviews` for
-its l). The clean room lists the staged paths to the session; they differ between bundles only in the bundle
-directory name (`b0`..`b4`). Nothing in v2 was written with Codex's help.
+its l). Nothing in v2 was written with Codex's help.
 
 Caution: the clean room shares the network, and this repository is public. The key and the bundles are held, but
 main holds the original statements (v1's `statements/`, whose part 1 equals b0's) and v1's answer fields. A referee
