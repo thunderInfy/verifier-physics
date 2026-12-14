@@ -152,3 +152,18 @@ definitionally equal. The axioms are `[propext, Classical.choice, Quot.sound]`; 
 definitions, since `Iff.rfl` adds none. With `flagship_independent` above, `u7_monotone3` therefore also proves
 the clean-room target. We did not write the composition `clean_iff_first.mpr flagship_independent` as one Lean file,
 because that file would also have to import the generated module (`run.sh`, ~1 h compile).
+
+## Both parts, every c and every λ (W9-full, 2026-12-14)
+
+Folder `independent-target/full/` (README there; test `tests/test_independent_target_full.py`). A second clean-room
+session (Codex CLI 0.177.3, `gpt-6.3-astra`, effort high, the same `paper.tex`, new `INSTRUCTIONS.md` asking for
+both parts) stated `IndependentTargetFull.target_i` (every 0 < c ≤ 1/3, every λ > 0) and `target_ii` (every
+c > 1/3, every λ > 0, ∃ u ≤ v in the box with H(v) < H(u)); its audit shows 3 tool calls, none outside `/work`.
+`full/RusanovFull.lean` pastes that target verbatim and proves both, with the standard axioms only (`full/run.log`):
+
+- `full_i` from the generated `u7_monotone3` (box of c inside the box of 1/3, then the W9 bridge).
+- `full_ii` from the generated `s0_monotonicity_sharp` (a violation at some λ₀), moved to every λ by our scaling
+  lemma: F is homogeneous of degree 2, so H_λ(s·w) = s·H_{λs}(w) and λ|s x| = λ₀|x| with s = λ₀/λ.
+
+This covers the two things the workshop paper calls "by hand only" (c < 1/3, and the scaling in part (ii)). The
+scaling and box-inclusion lemmas are ours, checked by Lean; the paper is frozen and was not edited.
