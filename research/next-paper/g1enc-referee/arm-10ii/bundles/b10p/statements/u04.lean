@@ -1,6 +1,6 @@
 /-! # u04
 
-spec: specs/u04.json, claim kind `consistent`
+spec: common/specs/u04.json, claim kind `consistent`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.

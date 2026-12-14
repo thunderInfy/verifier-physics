@@ -370,7 +370,7 @@ def render(u: dict, stmts: list[tuple[str, str]]) -> bytes:
     tag = u["tag"]
     var = tag.replace("-", "_")
     L = [f"/-! # {tag}\n",
-         f"spec: specs/{tag}.json, claim kind `{u['claim']}`",
+         f"spec: common/specs/{tag}.json, claim kind `{u['claim']}`",
          f"layer: scalar scheme; the statement is written against the Lean module `{MODULE}`",
          "",
          "Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.",
@@ -546,7 +546,7 @@ BRIEF_EDITS = [
      "against the claim kind's gloss and quantifier.", 1),
     ('      "tag": "var-oscillator-midpoint-c0-del",\n      "spec": "specs/variational/oscillator-midpoint.json",\n'
      '      "claim_index": 0,\n      "kind": "del_equations",',
-     '      "tag": "u01",\n      "spec": "specs/u01.json",\n      "kind": "the claim kind, as in the table",', 1),
+     '      "tag": "u01",\n      "spec": "common/specs/u01.json",\n      "kind": "the claim kind, as in the table",', 1),
     ("Give all 24 units, in the order of the table above.", "Give all {n} units, in the order of the table above.",
      1),
 ]
@@ -557,7 +557,7 @@ def prompt(units: list[dict]) -> bytes:
     for old, new, times in BRIEF_EDITS:
         assert text.count(old) == times, (old[:60], text.count(old))
         text = text.replace(old, new)
-    table = "\n".join(f"| {u['tag']} | specs/{u['tag']}.json | {u['claim']} |"
+    table = "\n".join(f"| {u['tag']} | common/specs/{u['tag']}.json | {u['claim']} |"
                       for u in sorted(units, key=lambda u: u["tag"]))
     text = text.replace("| tag | spec | claim |", "| tag | spec | claim kind |", 1)
     return text.format(note=build_v2.PROOFS_NOTE, table=table, n=len(units)).encode()

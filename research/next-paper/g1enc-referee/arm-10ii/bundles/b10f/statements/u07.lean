@@ -1,6 +1,6 @@
 /-! # u07
 
-spec: specs/u07.json, claim kind `conservative`
+spec: common/specs/u07.json, claim kind `conservative`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.

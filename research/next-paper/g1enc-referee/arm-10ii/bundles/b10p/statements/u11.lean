@@ -1,6 +1,6 @@
 /-! # u11
 
-spec: specs/u11.json, claim kind `positive_under_cfl`
+spec: common/specs/u11.json, claim kind `positive_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.

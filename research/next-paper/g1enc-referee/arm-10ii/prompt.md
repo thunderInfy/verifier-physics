@@ -66,31 +66,31 @@ Your job is to check two things.
 
 | tag | spec | claim kind |
 |---|---|---|
-| u01 | specs/u01.json | conservative |
-| u02 | specs/u02.json | positive_under_cfl |
-| u03 | specs/u03.json | local_max_principle_under_cfl |
-| u04 | specs/u04.json | consistent |
-| u05 | specs/u05.json | tvd_under_cfl |
-| u06 | specs/u06.json | positive_under_cfl |
-| u07 | specs/u07.json | conservative |
-| u08 | specs/u08.json | positive_under_cfl |
-| u09 | specs/u09.json | consistent |
-| u10 | specs/u10.json | positive_under_cfl |
-| u11 | specs/u11.json | positive_under_cfl |
-| u12 | specs/u12.json | conservative |
-| u13 | specs/u13.json | local_max_principle_under_cfl |
-| u14 | specs/u14.json | tvd_under_cfl |
-| u15 | specs/u15.json | consistent |
-| u16 | specs/u16.json | tvd_under_cfl |
-| u17 | specs/u17.json | positive_under_cfl |
-| u18 | specs/u18.json | consistent |
-| u19 | specs/u19.json | consistent |
-| u20 | specs/u20.json | local_max_principle_under_cfl |
-| u21 | specs/u21.json | conservative |
-| u22 | specs/u22.json | tvd_under_cfl |
-| u23 | specs/u23.json | conservative |
-| u24 | specs/u24.json | positive_under_cfl |
-| u25 | specs/u25.json | positive_under_cfl |
+| u01 | common/specs/u01.json | conservative |
+| u02 | common/specs/u02.json | positive_under_cfl |
+| u03 | common/specs/u03.json | local_max_principle_under_cfl |
+| u04 | common/specs/u04.json | consistent |
+| u05 | common/specs/u05.json | tvd_under_cfl |
+| u06 | common/specs/u06.json | positive_under_cfl |
+| u07 | common/specs/u07.json | conservative |
+| u08 | common/specs/u08.json | positive_under_cfl |
+| u09 | common/specs/u09.json | consistent |
+| u10 | common/specs/u10.json | positive_under_cfl |
+| u11 | common/specs/u11.json | positive_under_cfl |
+| u12 | common/specs/u12.json | conservative |
+| u13 | common/specs/u13.json | local_max_principle_under_cfl |
+| u14 | common/specs/u14.json | tvd_under_cfl |
+| u15 | common/specs/u15.json | consistent |
+| u16 | common/specs/u16.json | tvd_under_cfl |
+| u17 | common/specs/u17.json | positive_under_cfl |
+| u18 | common/specs/u18.json | consistent |
+| u19 | common/specs/u19.json | consistent |
+| u20 | common/specs/u20.json | local_max_principle_under_cfl |
+| u21 | common/specs/u21.json | conservative |
+| u22 | common/specs/u22.json | tvd_under_cfl |
+| u23 | common/specs/u23.json | conservative |
+| u24 | common/specs/u24.json | positive_under_cfl |
+| u25 | common/specs/u25.json | positive_under_cfl |
 
 ## How to work
 
@@ -114,7 +114,7 @@ Write exactly one file, `/work/review.json`, and nothing else. It must be valid 
   "units": [
     {
       "tag": "u01",
-      "spec": "specs/u01.json",
+      "spec": "common/specs/u01.json",
       "kind": "the claim kind, as in the table",
       "encoding": "match | mismatch | unclear",
       "meaning": "match | mismatch | unclear",

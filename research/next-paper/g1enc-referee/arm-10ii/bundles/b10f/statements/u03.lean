@@ -1,6 +1,6 @@
 /-! # u03
 
-spec: specs/u03.json, claim kind `local_max_principle_under_cfl`
+spec: common/specs/u03.json, claim kind `local_max_principle_under_cfl`
 layer: scalar scheme; the statement is written against the Lean module `PhysVerify.Scheme`
 
 Variable layout (Lean term ↦ spec symbol), as the statement writer assigns it.
