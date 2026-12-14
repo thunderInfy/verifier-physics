@@ -40,6 +40,9 @@
 \newcommand{\R}{\textsf{REFUTED}}
 \newcommand{\U}{\textsf{UNKNOWN}}
 \newcommand{\NR}{\textsf{NOT\_REFUTED}}
+\newcommand{\SUF}{\textsf{SUFFICIENT}}
+\newcommand{\NEC}{\textsf{NECESSARY}}
+\newcommand{\EQV}{\textsf{EQUIVALENT}}
 
 \title{Supplement to ``Claim Kinds: A Small Specification Language and an Exact Checker for Properties of Numerical
 Schemes''}
@@ -63,7 +66,11 @@ paragraphs of ``the paper'' are those of the paper. Paths are relative to the re
 Every reported result the paper and this supplement print is a generated value, printed through a key of
 \code{numbers.tex}. Literal numbers in worked examples are not keys: the coefficients of the generated Farkas
 display (written by \code{farkas\_identity}), the cell and algebraic constants of the proof in Section~B, and the
-two test bounds $c = 334/1000$ and $c = 1/2$ of the paper's Section~3 (from \code{rusanov\_bounds}). That file is copied line by line from the long manuscript's (\code{sync\_numbers.py}), which
+two test bounds $c = 334/1000$ and $c = 1/2$ of the paper's Section~3 (from \code{rusanov\_bounds}). Also typed,
+each compared with its record by \code{tests/\allowbreak{}test\_workshop\_exact\_checker\_numbers.py}: the counts of
+the rejudge sentence of the paper's Section~4.3 (\code{research/\allowbreak{}next-\allowbreak{}paper/\allowbreak{}p1-\allowbreak{}rejudge/\allowbreak{}out/\allowbreak{}join.json}),
+of the independent target of its Section~3 (the proof's lines, the audit's calls), the refutation recount of
+Section~D (the pinned run) and the before/after recount of Section~F. That file is copied line by line from the long manuscript's (\code{sync\_numbers.py}), which
 \code{papers/\allowbreak{}scheme-claims/\allowbreak{}paper\_numbers.py} writes. Each key is produced by a function
 of that file, which reads the record named below; \code{tests/\allowbreak{}test\_paper\_numbers.py} runs every
 function again and compares its value with the printed one. The one exception is the table of
@@ -211,6 +218,22 @@ with per-cell monotonicity proofs (Section~D). \code{uv run python tools/\allowb
 record holds each file's hash, Lean's output and the wall time. Two negative files, each with one cell left out of the
 statement, are rejected, as they must be.
 
+\emph{An independently written target} (the paper's Section~3; files in
+\code{research/\allowbreak{}next-\allowbreak{}paper/\allowbreak{}independent-\allowbreak{}target/}, write-up
+\code{research/\allowbreak{}next-\allowbreak{}paper/\allowbreak{}independent-\allowbreak{}target.md}). The Codex
+model, in the clean-room sandbox (no home directory, repository or git; web search off), had only two files: the
+paper's Rusanov setting and proposition with the macros removed, and the instructions; its audited log
+(\code{clean/\allowbreak{}audit.txt}) shows three calls, reading those two files and writing the target, none
+outside the sandbox's work directory or on the network. An earlier run of the same step outside the sandbox gave
+the same statement: \code{clean/\allowbreak{}Equiv.lean} pastes both targets verbatim and proves them equivalent by
+\code{Iff.rfl} (\code{clean/\allowbreak{}equiv.log}). The bridge \code{RusanovFlagship.lean} imports the generated
+module unchanged, pastes the earlier target verbatim (between \code{noncomputable section} and \code{end}, which
+changes no statement) and proves it from \code{u7\_monotone3}: two lemmas ($||x| - |y|| = 2\max(|x|,|y|) - |x| -
+|y|$, and the box $\lambda|u| \le 1/3$ gives the generated box) and a 9-line main proof (\code{run.log}, standard
+axioms only). The chain is two Lean checks, the bridge in \code{run.log} and the equivalence in
+\code{equiv.log}, not one file, because composing them needs the generated module's compile, about an hour. The
+target covers part~(i) at $c = 1/3$ only; sharpness, part~(ii), is not covered by it.
+
 \emph{Not in Lean}: part~(i) for $c < 1/3$ (a smaller box, so it follows by inclusion); the symbolic bounds $\partial_y G \ge 1 - 3c$ for every $c$ (checked by the script, [S3]); and the
 scaling to every $\lambda$ in the proof of part~(ii). Lean checks the $\lambda = 1$ witness of part~(ii) for every
 real $c > 1/3$; the scaling argument above gives part~(ii) for each $\lambda > 0$.
@@ -247,7 +270,10 @@ cell-and-cover files made after the pin (one per unit, the benchmark's copy of R
 unit), from \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_\allowbreak{}results.json}. The gluing files that prove
 \code{MonotoneOn3} from them (Section~B) are timed in
 \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_\allowbreak{}gluing\_\allowbreak{}results.json}, not in this column. Neither the
-differential runs nor the published run used Lean, so neither has a Lean replay rate.
+differential runs nor the published run used Lean, so neither has a Lean replay rate. The Lean column counts the
+monotonicity files only; the local-maximum-principle and depth theorems of Section~D are not in it, so its -- for \code{local\_\allowbreak{}max\_\allowbreak{}principle\_\allowbreak{}under\_\allowbreak{}cfl}
+means none in that column, not none at all (their records: \code{lean\_\allowbreak{}harten\_\allowbreak{}results.json}
+and \code{lean\_\allowbreak{}depth\_\allowbreak{}results.json} in \code{benchmark/\allowbreak{}sign\_cover/}).
 
 \input{p1_eval_table.tex}
 
@@ -287,9 +313,12 @@ runs (no judgement per verdict):
   $\sqrt{g h_j}$ the real square root, Lean proves the step (positive depths and the CFL condition at $i-1, i, i+1$
   give $h_i^{n+1} > 0$) and from it, by induction over $n$ in Lean, the claim for every step: positive initial depth
   stays positive at step $n$ whenever the CFL condition held at every cell of every earlier step of the orbit, for
-  the unit's full update on any grid whose ghost cells copy grid states. The one-step theorem alone does not lift a
-  verdict.
-\item \emph{Lean, whole statement} (the paper: ``as the statement writer writes it''): ``proven (Lean)'' on a \V{}
+  the unit's full update on any grid whose ghost cells copy grid states. Only an accepted
+  \code{<tag>\_\allowbreak{}positive\_\allowbreak{}depth\_\allowbreak{}all\_n} for the unit's current text lifts a
+  verdict; the one-step theorem \code{<tag>\_\allowbreak{}positive\_\allowbreak{}depth} alone never does
+  (\code{test\_depth\_verdicts\_lift\_only\_by\_an\_accepted\_claim\_over\_every\_step} in
+  \code{tests/\allowbreak{}test\_sign\_cover.py}).
+\item \emph{Lean, whole statement} (the paper: ``writer's whole statement''): ``proven (Lean)'' on a \V{}
   or \NR{} verdict, where the Lean theorem is the statement writer's whole statement of the claim (or of its class
   statement). Its domain is the writer's, which can be narrower than the claim's. We checked this for the
   positivity and TVD verdicts at this level: eleven, eight \code{positive\_\allowbreak{}under\_\allowbreak{}cfl} and
@@ -342,8 +371,24 @@ runs (no judgement per verdict):
 \item \emph{exact Python only}: an exact (rational, symbolic) Python check, no Lean theorem.
 \item \emph{exact rational counterexample} (the paper: ``exact refutation''): an exact \R, assigned from the stored
   label without inspecting the witness, which is mostly a rational point but can be a family of steps or an
-  isolating interval; ``Lean replays it'' when the negated claim at that witness, or for an order refutation the step
-  identities, is a Lean theorem.
+  isolating interval; ``Lean replays it'' when the negated claim at that witness, or for a refutation by a necessary
+  condition the step identities, is a Lean theorem.
+  The sub-rows (\code{refutation\_class} in \code{tools/\allowbreak{}sign\_cover.py}): \emph{the negated claim at a
+  witness} when the replayed theorem is the claim's negation at the witness; \emph{a necessary condition fails} for
+  the steady non-entropy step of \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution} and its semi-discrete
+  form, where Lean proves only the step identities (a non-entropy step $u_L \mid u_R$ is a steady state of the scheme) and
+  the implication to the claim's failure is the row's cited premise, not in Lean. Of the 78 exact refutations
+  (\rn{p1.assure.cexlean} replayed + \rn{p1.assure.cexpython} not), 57 are of scheme units (benchmark, outside and
+  \code{schemes/} specs) and 21 of variational and kernel units (the per-unit-kind table of
+  \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE\_PIN.md}). All 57 scheme-unit refutations rest on a
+  \NEC{} or \EQV{} row: the judge maps a failed \SUF{} test to \U, never to \R{}
+  (\code{claims.\_POLARITY}), \code{refutation\_class} raises on a replayed refutation whose deciding row is
+  \SUF{}, and the rejudge on the current tree (Section~D, end) reproduced all 78. The other 21 are decided by their
+  own certificates, not by the relation table: 19 are replayed in Lean as the certificate's meaning theorem
+  (\code{variational.MEANING}, the kernel layer's \code{MEANING}), a rational point in the domain at which the claim
+  fails (for \code{discrete\_\allowbreak{}momentum\_\allowbreak{}conserved} that theorem assumes the local
+  uniqueness of the step, by the implicit function theorem); these count as direct. The 2 not replayed
+  (\code{exact\_order\_p} and \code{consistent\_order\_p} of variational specs) were not re-classified.
 \item \emph{coefficient identities Lean-checked}, \emph{empirical} (\NR, empirical refutations and empirical
   labels), \emph{\U}: as the store labels them.
 \end{itemize}
@@ -385,6 +430,20 @@ total & \rv{p1.assure.total} \\
 and ``exact refutation'' above):\par
 {\small
 \input{assurance_by_kind.tex}}
+
+\paragraph{The pinned verdicts on the current tree.} The paper's rejudge sentence (Section~4.3) is from
+\code{research/\allowbreak{}next-\allowbreak{}paper/\allowbreak{}p1-\allowbreak{}rejudge/} (\code{README.md}; the
+per-verdict join in \code{out/\allowbreak{}join.json}). The pinned run's units were judged again at
+\code{db1a91b9} through the checker's own path, joined to the pin by unit, claim kind, label, parameters and
+occurrence, with every input file compared by git blob id and every premise field as parsed JSON. Lean was not run:
+each Lean call was answered from recorded measurements (the pin's and a run of 2026-12-11 on the same \code{lean/}
+tree), looked up by the hash of the exact theorem file. Run with no Lean answer at all, 144 of the 161 \V{} stay
+\V; the other 17 (11 variational, 6 kernel) need Lean, and their theorem files are byte-identical to the pinned ones.
+Three pinned labels are weaker than the labels on main (the verdicts stand). ``Survived'' means the same verdict on
+the same input: a wrong verdict that no fix has reached would survive too. The known case is the open fault of
+Section~F on \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution\_\allowbreak{}semidiscrete}: its 3 pinned \V{}
+have the flux $u^2/2$, which is strictly convex, so the premise the checker skips holds for them, but the checker
+did not establish it.
 
 % ====================================================================================================
 \section*{E. Why the claim-kind counts read \rv{diff.schemekinds}, \rv{table.claims} and \rv{families.kinds}}\label{app:kinds}
@@ -433,6 +492,15 @@ more (see the long paper). For each fault the log's column ``Seen by a user'' re
 fault was there; beyond the wrong \V{}s of the empty-domain family of the paper's Section~5 (faults (6), (1), (2)),
 it records no wrong final \V{} or \R{} from these faults: (3) was caught by the replay before any output, and their
 fixes also changed \U{}s and errors (Section~C). We have not re-run every earlier run after each fix.
+
+\paragraph{Open: a premise the checker could check and does not.} Not one of the families above (the log classes it
+as an assumption line), and still open: the row of 2026-11-30. \code{selects\_\allowbreak{}entropy\_\allowbreak{}solution\_\allowbreak{}semidiscrete}
+takes Tadmor's inequality for one entropy pair as sufficient, and nothing checks that the flux is strictly convex
+(decidable by form, $f'' > 0$), though one entropy inequality singles out the entropy solution only then. The
+premise is printed with the verdict (\code{\_TADMOR} in \code{physverify/\allowbreak{}schemes/\allowbreak{}claims.py});
+a strict expected failure (\code{tests/\allowbreak{}test\_convexity\_assumption.py}) records that a non-convex flux is
+still verified. The pinned run has 3 \V{} of this kind, all with the flux $u^2/2$, and a test pins that every
+committed spec naming the claim has a strictly convex flux; the paper's rejudge sentence (Section~4.3) names them.
 
 \paragraph{Restrictions on $\lambda$, and the domain of a stated identity.} The range check refuses reversed and
 negative CFL bounds. Two inputs found while reviewing this paper (not benchmark cases) showed that a range together
@@ -513,7 +581,23 @@ files hold one theorem each; the later cover and gluing files hold many. Some ch
 replayed. In the pinned run the planner failed on \rn{lean.pin.notaccepted} theorems (\rn{lean.pin.tactic} tactic
 error, \rn{lean.pin.heartbeat} heartbeat cap, superbee's TVD theorem, on its retry); no verdict changed, and after two planner fixes the run at
 \code{\rn{lean.fixed.commit}} accepted \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the pin's
-specs.
+specs. The \rv{p1.lean.mono.n} monotonicity cell-and-cover files of the whole-domain level came after the pin (one
+per unit, a benchmark copy of Rusanov's spec included; all accepted; median \rn{p1.lean.mono.med}\,s, max
+\rn{p1.lean.mono.max}\,s per file with imports, on \rn{p1.lean.host}); the gluing files are timed apart
+(Section~B), the local-maximum-principle and depth files in their own records (Section~C).
+
+\paragraph{Notes to the paper's Table~4.} $^a$~Three fixed finite-difference schemes; the user supplies the flux.
+$^b$~Real arithmetic, not floating-point sound. $^c$~Symbolic rewriting; constants are floating-point literals.
+$^d$~Racket code re-run on the same rewriting system, not a proof-assistant kernel. $^e$~Proofs over Coq's reals;
+nothing is computed. $^f$~Checked by Coq, with a few stated axioms or hypotheses. $^g$~Abstracts only: FSTAB derives
+amplification matrices of schemes built in its own algebra; Ganzha--Vorozhtsov analyse given Euler schemes,
+rationals in numeric stages, output not stated. $^h$~Levandovskyy--Martin: linear constant-coefficient schemes as
+polynomials in shift operators, exact rationals and CAD, the stable region, no certificate; Hong--Liska--Steinberg
+read in abstract only. $^i$~cvc5 uses exact rationals; the z3 paper does not say; dReal's $\delta$-sat models witness
+only a weakened formula. $^j$~cvc5 emits unsat proofs (Alethe, Lean~4, LFSC); dReal has its own proof checker; the
+z3 paper describes none. $^k$~Runge--Kutta and multistep coefficients; exact for SymPy input, floating point for
+NumPy. $^l$~Exact checks use rationals; float64 checks never give \V. $^m$~Lean checks selected obligations (the
+paper's Section~4.4); many verdicts have none.
 
 % ====================================================================================================
 \section*{H. Published sentences, read before the run}\label{app:published}

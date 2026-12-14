@@ -276,3 +276,91 @@ def test_the_whole_statement_domain_census_in_supplement_d():
 def test_build_checks_six_pages_and_the_slot():
     sh = (PAPER / "build.sh").read_text(encoding="utf-8")
     assert "pages > 6" in sh and "MIN_FREE" in sh and "/tmp/" in sh and "sync_numbers.py --check" in sh
+
+
+REJUDGE = ROOT / "research" / "next-paper" / "p1-rejudge"
+TARGET = ROOT / "research" / "next-paper" / "independent-target"
+
+
+def test_the_rejudge_sentence_is_the_join_record():
+    """Section 4.3's rejudge sentence types its counts (no numbers.tex key holds them); each is the record's: the 161
+    pinned VERIFIED all VERIFIED again on unchanged inputs, no verdict of the 278 moved, 144 VERIFIED with no Lean
+    answer, the other 17 on Lean files identical to the pin's, no pinned spec with a swept emptying value, and 3
+    VERIFIED of selects_entropy_solution_semidiscrete, all on the flux u^2/2."""
+    j = json.loads((REJUDGE / "out" / "join.json").read_text(encoding="utf-8"))
+    assert j["head"].startswith("db1a91b9") and j["claims_pinned"] == j["claims_joined"]
+    v = j["verified_pinned"]
+    assert v == j["verified_joined"] == j["verified_survived_input_unchanged"] == j["table_verified"]["survived"]
+    assert all(a.split(" -> ")[0] == a.split(" -> ")[1] for a in j["all_verdicts_transition"])
+    assert sum(j["all_verdicts_transition"].values()) == j["claims_pinned"]
+    nolean = j["verified_still_verified_with_no_lean"]
+    total = re.search(r"\\pnset\{p1\.assure\.total\}\{(\d+)\}", (PAPER / "numbers.tex").read_text()).group(1)
+    assert int(total) == j["claims_pinned"]
+    scan = json.loads((REJUDGE / "out" / "sweep_scan.json").read_text(encoding="utf-8"))
+    assert "0 of the 107 pinned specs carry an emptying value" in (REJUDGE / "README.md").read_text(encoding="utf-8")
+    assert scan, "sweep scan record missing"
+    semi = [r for r in j["rows"] if r["claim_kind"] == "selects_entropy_solution_semidiscrete"
+            and r["pinned"]["verdict"] == "VERIFIED"]
+    assert semi and all(r["head"]["verdict"] == "VERIFIED" for r in semi)
+    for r in semi:
+        spec = json.loads((ROOT / r["spec_path"]).read_text(encoding="utf-8"))
+        assert spec["pde"]["flux"].replace(" ", "") == "u^2/2", r["spec_path"]
+    paper = _flat(PAPER / "main.tex")
+    said = (f"all {v} \\V{{}} of the pinned run are \\V{{}} again on byte-identical inputs, and none of the "
+            f"\\rn{{p1.assure.total}} verdicts changed; {nolean} of the {v} are reached by the Python judge alone, the "
+            f"other {v - nolean} rest on Lean files identical to the pinned ones; no pinned input is one of the sweep's "
+            f"vacuous inputs, and {len(semi)} \\V{{}} (one claim kind) rest on a convexity premise the checker does not "
+            "yet check, which holds for their flux $u^2/2$.")
+    assert said in paper
+    assert "Lean answered from recorded measurements, not re-run" in paper and "all 161 are correct" not in paper
+
+
+def test_the_independent_target_sentence_is_the_record():
+    """Section 3's sentence on the clean-room target: the audit's three calls (two reads, one write) touch nothing
+    outside /work and no network; the bridge's main proof is 9 lines; the run and the equivalence were accepted with
+    the standard axioms; the clean target is Iff.rfl-equal to the first one, which the bridge proves (Supplement B says
+    the chain is two checks)."""
+    audit = (TARGET / "clean" / "audit.txt").read_text(encoding="utf-8")
+    assert audit.startswith("Clean-room audit for w1369: 3 tool calls; 0 touch a path outside /work, 0 use the network")
+    calls = re.findall(r"^\s+\d+\. Bash: (.*)$", audit, re.M)
+    assert [c.split()[:2] for c in calls] == [["cat", "INSTRUCTIONS.md"], ["cat", "paper.tex"], ["cat", ">"]]
+    lean = (TARGET / "RusanovFlagship.lean").read_text(encoding="utf-8")
+    proof = lean.split("theorem flagship_independent : IndependentTarget.target := by\n", 1)[1]
+    proof = proof.split("\n\n", 1)[0].splitlines()
+    assert len(proof) == 9 and "Real.sqrt_sq_eq_abs" in proof[6] and proof[-1].rstrip().endswith("ring")
+    assert "'flagship_independent' depends on axioms: [propext, Classical.choice, Quot.sound]" in (
+        TARGET / "run.log").read_text(encoding="utf-8")
+    assert "theorem clean_iff_first : CleanTarget.target ↔ IndependentTarget.target := Iff.rfl" in (
+        TARGET / "clean" / "Equiv.lean").read_text(encoding="utf-8")
+    manifest = json.loads((TARGET / "clean" / "manifest.json").read_text(encoding="utf-8"))
+    assert "gpt-6.3-astra" in json.dumps(manifest)
+    paper, supp = _flat(PAPER / "main.tex"), _flat(SUPPLEMENT / "main.tex")
+    assert ("(its audited command log: two reads, one write, no network), wrote a Lean target for part~(i) "
+            "independently") in paper
+    assert "by a 9-line Lean proof (rewriting $\\sqrt{x^2}$ as $|x|$, then \\code{ring}), with the standard axioms only" in paper
+    assert "definitionally" not in paper
+    for said in ("\\code{Iff.rfl}", "The chain is two Lean checks", "sharpness, part~(ii), is not covered by it",
+                 "a 9-line main proof"):
+        assert said in supp, said
+
+
+def test_the_refutation_recount_in_supplement_d():
+    """Supplement D: the exact refutations of the pinned run are 57 of scheme units and 21 of variational and kernel
+    units; of these 21, 19 are replayed in Lean (their certificate's meaning theorem) and 2 not; the totals are the
+    keys cexlean + cexpython."""
+    store = json.loads((ROOT / "papers" / "scheme-claims" / "lean_measured_b2cafbe.json").read_text(encoding="utf-8"))
+    refuted = [(u["kind"], c.get("guarantee") or "") for u in store["specs"].values() for c in u.get("claims", [])
+               if c.get("verdict") == "REFUTED"]
+    other = [g for k, g in refuted if k in ("variational", "kernels")]
+    scheme = len(refuted) - len(other)
+    replayed = sum(g.startswith("proven (Lean)") for g in other)
+    keys = dict(re.findall(r"\\pnset\{(p1\.assure\.cex\w+)\}\{(\d+)\}",
+                           (SUPPLEMENT / "numbers.tex").read_text(encoding="utf-8")))
+    assert len(refuted) == int(keys["p1.assure.cexlean"]) + int(keys["p1.assure.cexpython"])
+    supp = _flat(SUPPLEMENT / "main.tex")
+    for said in (f"Of the {len(refuted)} exact refutations", f"{scheme} are of scheme units",
+                 f"{len(other)} of variational and kernel units", f"All {scheme} scheme-unit refutations rest on a",
+                 f"The other {len(other)} are decided by their own certificates",
+                 f"{replayed} are replayed in Lean as the certificate's meaning theorem",
+                 f"The {len(other) - replayed} not replayed", "were not re-classified"):
+        assert said in supp, said

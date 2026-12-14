@@ -1,19 +1,6 @@
 % Published sentences, preregistered (benchmark/published/). Every count and evidence number is a macro of
 % published_numbers.tex, written by benchmark/published/score.py --tex; tests/test_published_stage2.py checks it.
 \ifdefined\pubOneClaims\else\input{published_numbers.tex}\fi
-\subsection{Published sentences, read before the run}\label{sec:published}
-
-A purposive demonstration on our own readings, not a sample: we took whole sections of \pubAllSourcesSeen{}
-sources on finite-volume schemes and SSP Runge--Kutta methods, the first chosen because it holds the Rusanov
-sentence. A fixed rule kept every sentence whose property a claim kind states and that a spec can express without
-additions; a cap fixed in advance picked the run set (leaving \pubFVCandNotRun{} in-scope textbook rows out):
-\pubRunClaims{} claims from \pubRunSources{} sources (lecture notes~\cite{mishranotes2023}, papers, textbooks
-including~\cite{leveque2002}, an SSP monograph and a review; \supp{H}). Hashed and committed before any check ran
-(12 Dec 2026): the readings (spec plus kind), a predicted verdict for each and each claim's ``intended'' text. Coded
-after the run: which readings that text names, which kinds are identities, and each mismatch's class. Each command
-ran once. The readings are ours, not the authors' stated intent; the section choice was not blind (the
-preregistration says so), and the run set is small.
-
 \begin{table}[t]
 \caption{Published sentences per block of sources (number of sources). A/D/U: the checker's verdict agrees with the
 source, disagrees, or leaves it undecided (\U{} or ill-posed). Identity readings (consistency, conservation) are
@@ -33,6 +20,19 @@ SSP sources (\pubSSPSources) & \pubSSPClaims & \pubSSPSubst: \pubSSPSubstSrcAgre
   & \pubSSPTrivial & \pubSSPClaimsAgree/\pubSSPClaimsDis/\pubSSPClaimsUnd \\ \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Published sentences, read before the run}\label{sec:published}
+
+A purposive demonstration on our own readings, not a sample: we took whole sections of \pubAllSourcesSeen{}
+sources on finite-volume schemes and SSP Runge--Kutta methods, the first chosen because it holds the Rusanov
+sentence. A fixed rule kept every sentence whose property a claim kind states and that a spec can express without
+additions; a cap fixed in advance picked the run set (leaving \pubFVCandNotRun{} in-scope textbook rows out):
+\pubRunClaims{} claims from \pubRunSources{} sources (lecture notes~\cite{mishranotes2023}, papers, textbooks
+including~\cite{leveque2002}, an SSP monograph and a review; \supp{H}). Hashed and committed before any check ran
+(12 Dec 2026): the readings (spec plus kind), a predicted verdict for each and each claim's ``intended'' text. Coded
+after the run: which readings that text names, which kinds are identities, and each mismatch's class. Each command
+ran once. The readings are ours, not the authors' stated intent; the section choice was not blind (the
+preregistration says so), and the run set is small.
 
 All but \pubPredMismatches{} of the \pubRunReadings{} verdicts matched our predictions; the exceptions are \U{} (an
 unsimplified square root; a row printed to sum to $1+10^{-15}$). On the intended reading, \pubClaimsDis{} claims
