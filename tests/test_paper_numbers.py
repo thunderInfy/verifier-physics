@@ -5320,11 +5320,14 @@ def test_j0_counts_cases_and_round_two_is_stored():
     work = (ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text()
     wab = work[work.index("\\begin{abstract}"):work.index("\\end{abstract}")]
     assert "round" not in wab.lower() and "Julia" not in wab
-    # the workshop paper cites J0b's run on round 2, stored (not J0's 162), with the EC caveat in the same sentence
-    assert ("a runtime check kept all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} cases it had accepted and "
-            "refused \\rn{ecj0b.rtwos.refused}; all \\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this "
-            "set cannot show how often the check catches a false acceptance.") in " ".join(work.split())
-    assert "ecj0.rtwos.kept" not in work
+    # since review round 2 the workshop paper cites no J0b count (the reader is outside it); its supplement cites
+    # J0b's run on round 2, stored (not J0's 162), with the EC caveat in the same sentence
+    assert "ecj0b." not in work and "ecj0.rtwos.kept" not in work
+    supp = " ".join((ROOT / "papers" / "workshop-exact-checker-supplement" / "main.tex").read_text().split())
+    assert ("keeps all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} yes cases and refuses "
+            "\\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run "
+            "measures J0b's coverage, not its power to refuse a false yes") in supp
+    assert "ecj0.rtwos.kept" not in supp
 
 
 def test_j0b_counts_next_to_j0_alone():
