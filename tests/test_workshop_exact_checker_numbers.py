@@ -135,9 +135,9 @@ def test_the_caveats_that_must_stay_in_the_paper():
             "\\textsf{MALFORMED} (decided exactly in $\\mathbb{Q}$ for affine conditions, else \\U;",
             "a $\\nu$ range for a non-linear flux, reachable only as SSP at CFL $0$ ($\\lambda = 0$), is read exactly "
             "there and gives \\U{} elsewhere (\\code{ee4debb8})",
-            # the Julia reader's runtime check: all its yes cases are entropy-conservative, so coverage, not power
-            "all \\rn{ecj0b.rtwos.ec} were labelled entropy-conservative, so this set cannot show how often the check "
-            "catches a false acceptance.",
+            # the Julia reader is outside this paper; its J0b caveat (coverage, not power) lives in Supplement F since
+            # review round 2 cut the paragraph (test_cut_caveats_survive_in_the_supplement checks it there)
+            "Faults (8)--(12) are in a prototype reader of Julia source outside this paper (\\supp{F})",
             # the lecture-notes sentence: Section 3 points to Section 4.5, which reads it under (4.10), our reading
             "We found no source that states this constant for the local-speed flux. That search (December 2026) was "
             "narrow: the lecture notes \\cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a "

@@ -3,17 +3,16 @@
 \ifdefined\pubOneClaims\else\input{published_numbers.tex}\fi
 \subsection{Published sentences, read before the run}\label{sec:published}
 
-This is a purposive demonstration on our own readings, not a sample. We took whole sections of
-\pubAllSourcesSeen{} sources on finite-volume schemes and SSP Runge--Kutta methods; the first section was chosen
-because it holds the Rusanov sentence. A fixed rule kept every sentence whose property a claim kind states and that
-a spec can express without additions, and a cap fixed in advance picked the run set (it left
-\pubFVCandNotRun{} in-scope textbook rows out): \pubRunClaims{} claims from \pubRunSources{} sources (lecture
-notes~\cite{mishranotes2023}, papers, textbooks including~\cite{leveque2002}, an SSP monograph and a review;
-\supp{H}). Frozen before any check ran (hashed and committed on 12 Dec 2026): the readings (spec plus kind), a
-predicted verdict for each and the text naming each claim's intended reading. Coded after the run: which reading
-ids that text names, which kinds count as identities, and the class of each mismatch. Each command ran once, on
-the checker tree of Section~\ref{sec:perkind}. The readings are ours, not the authors' stated intent; the section
-choice was not blind (the preregistration says so), and the run set is small.
+A purposive demonstration on our own readings, not a sample: we took whole sections of \pubAllSourcesSeen{}
+sources on finite-volume schemes and SSP Runge--Kutta methods, the first chosen because it holds the Rusanov
+sentence. A fixed rule kept every sentence whose property a claim kind states and that a spec can express without
+additions; a cap fixed in advance picked the run set (leaving \pubFVCandNotRun{} in-scope textbook rows out):
+\pubRunClaims{} claims from \pubRunSources{} sources (lecture notes~\cite{mishranotes2023}, papers, textbooks
+including~\cite{leveque2002}, an SSP monograph and a review; \supp{H}). Hashed and committed before any check ran
+(12 Dec 2026): the readings (spec plus kind), a predicted verdict for each and each claim's ``intended'' text. Coded
+after the run: which readings that text names, which kinds are identities, and each mismatch's class. Each command
+ran once. The readings are ours, not the authors' stated intent; the section choice was not blind (the
+preregistration says so), and the run set is small.
 
 \begin{table}[t]
 \caption{Published sentences per block of sources (number of sources). A/D/U: the checker's verdict agrees with the
@@ -41,15 +40,12 @@ disagree with their source, each in a different way. (1)~A counterexample to one
 ``The Rusanov scheme (4.32) is monotone. The proof follows as above'' (Sec.~4.4.4, p.~50). The sentence states no
 bound; we read it for Burgers' equation under the CFL bound we read from the notes' (4.10),
 $\lambda\max|u|\le\pubRusCfl$, which the Lax--Friedrichs proof ``above'' uses. This reading is the case
-$c = \pubRusCfl$ of part~(ii) of the Proposition of Section~\ref{sec:rusanov}; the run's witness: $H$ falls from
-\pubRusHBefore{} to \pubRusHAfter{} as $u_0$ grows by \pubRusDu{} at $(\pubRusState)$, $\lambda=\pubRusLam$,
-rechecked in exact arithmetic. Our preregistered account of the gap: the computation ``above'' has a constant
+$c = \pubRusCfl$ of part~(ii) of the Proposition (witness: \supp{H}). Our preregistered account of the gap: the computation ``above'' has a constant
 viscosity coefficient, while in (4.32) it is the local wave speed, which varies with the data and whose derivative
-that computation lacks. The sentence lacks that qualification; a smaller constant (1/3) does hold.
+that computation lacks. The sentence lacks that qualification; the smaller constant 1/3 holds.
 (2)~A table entry: the SSP monograph's Table~6.1 (p.~84) gives $C_{\text{eff}}=\pubSSPfourTable$ for SSPRK(5,4);
 on its printed coefficients with the last one lowered by $10^{-15}$ (\supp{H}), the checker's $C\approx\pubSSPfourC$
 gives $C/5\approx\pubSSPfourCfive$, the value the same book gives on p.~23 (its $C_{\text{eff}}=C/m$, $m$ function
 evaluations); the table's value is $C/4\approx\pubSSPfourCfour$. (3)~A convention: for a reducible method the book
-assigns the reduced method's coefficient, while the tableau has $C=\pubRedC$. Other readings that disagree are not
-intended ones (\supp{H}). A refuted reading does not mean the source is wrong, and an instance that holds does not
+assigns the reduced method's coefficient, while the tableau has $C=\pubRedC$. A refuted reading does not mean the source is wrong, and an instance that holds does not
 verify a universal sentence.
