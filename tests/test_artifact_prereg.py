@@ -27,6 +27,10 @@ PIN_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$")
 VALUE_ROW = re.compile(r"^\| `([^`]+)` \| `([^`]+)` \| .* \|$")
 PIN_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) PIN `([^`]+)` sha256 `([0-9a-f]{64})`: \S")
 VALUE_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) VALUE `([^`]+)` = `([^`]+)`: \S")
+# A RETIRE line takes a value name out of the live set (the code no longer has it); the row of section 9 and the
+# earlier VALUE lines stay in the documents as history. A later VALUE line may add the name again. Retiring a name
+# that is not live fails; a line that does not match the form is ignored, like a malformed PIN or VALUE line.
+RETIRE_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) RETIRE `([^`]+)`: \S")
 # An AMEND line re-pins one already pinned file, named by its file name: "... Re-pinned: <name> sha256 <hex>."
 # It supersedes the earlier pins of that file; the earlier PIN line stays in the document. A later AMEND of the same
 # file may follow the name with ", <ordinal>" ("AMEND f.py, second (...)"); the latest one in document order counts.
@@ -68,6 +72,10 @@ def pins(text: str, directory: Path | None = None) -> tuple[dict, dict, dict]:
         elif (m := VALUE_LINE.match(line)):
             values[m[2]] = m[3]
             dates.append(m[1])
+        elif (m := RETIRE_LINE.match(line)):
+            assert m[2] in values, f"RETIRE names {m[2]!r}, which is not a live value"
+            del values[m[2]]
+            dates.append(m[1])
         elif (m := AMEND_LINE.match(line)):
             assert m[2] == m[3], f"AMEND line re-pins {m[3]} but amends {m[2]}"
             latest[amended_path(m[3], latest)] = m[4]
@@ -101,7 +109,7 @@ def _rk_box(name):
 GETTERS = {
     "typed_entry.S": _typed_entry_s,
     "rk_box.MAX_WITNESS_POINTS": lambda: _rk_box("MAX_WITNESS_POINTS"),
-    "rk_box.MAX_SECONDS": lambda: _rk_box("MAX_SECONDS"),
+    "rk_box.MAX_STEPS": lambda: _rk_box("MAX_STEPS"),     # rk_box.MAX_SECONDS retired 2026-12-14
     "second_method.TIMEOUT_SECONDS": _second_timeout,
 }
 
@@ -168,6 +176,53 @@ def test_repin_lines_override_the_table(tmp_path):
     assert latest == {"f.py": "6" * 64} and values == {"typed_entry.S": "8"}
     (entries / "20261217T000000Z-pin-f.md").write_text("- 2026-12-17 PIN `f.py` sha256 `" + "7" * 64 + "`: later\n")
     assert pins(second, entries)[1] == {"f.py": "7" * 64}
+
+
+def _values_doc(dated):
+    return ("x\n\n## 9. Pins\n\n| path | sha256 |\n|---|---|\n| `f.py` | `" + "0" * 64 + "` |\n\n"
+            "| name | value | read from |\n|---|---|---|\n| `typed_entry.S` | `6` | here |\n"
+            "| `m.SECONDS` | `120.0` | here |\n\n" + DATED_HEADING + "\n" + dated)
+
+
+def test_retire_line_removes_a_value_and_keeps_the_table(tmp_path):
+    none = tmp_path / "none"
+    doc = _values_doc("- 2026-12-14 RETIRE `m.SECONDS`: now a step budget\n"
+                      "- 2026-12-14 VALUE `m.STEPS` = `2500`: the new limit\n")
+    assert pins(doc, none)[2] == {"typed_entry.S": "6", "m.STEPS": "2500"}
+    assert "| `m.SECONDS` | `120.0` | here |" in split(doc)[0]          # the frozen row stays as history
+    # retire then add again: the later VALUE line counts
+    again = doc + "- 2026-12-15 VALUE `m.SECONDS` = `60.0`: back\n"
+    assert pins(again, none)[2] == {"typed_entry.S": "6", "m.STEPS": "2500", "m.SECONDS": "60.0"}
+    # a value set after the table and then retired is gone too
+    assert pins(doc + "- 2026-12-15 RETIRE `m.STEPS`: gone\n", none)[2] == {"typed_entry.S": "6"}
+
+
+def test_retire_line_of_an_unknown_or_retired_name_fails(tmp_path):
+    none = tmp_path / "none"
+    with pytest.raises(AssertionError):
+        pins(_values_doc("- 2026-12-14 RETIRE `no.SUCH`: never pinned\n"), none)
+    with pytest.raises(AssertionError):
+        pins(_values_doc("- 2026-12-14 RETIRE `m.SECONDS`: once\n- 2026-12-14 RETIRE `m.SECONDS`: twice\n"), none)
+
+
+def test_malformed_retire_line_is_ignored(tmp_path):
+    none = tmp_path / "none"
+    for bad in ("- 2026-12-14 RETIRE m.SECONDS: no backticks\n", "- 2026-12-14 RETIRE `m.SECONDS`\n",
+                "- 2026-12-14 RETIRE `m.SECONDS`:\n", "  - 2026-12-14 RETIRE `m.SECONDS`: indented\n"):
+        assert pins(_values_doc(bad), none)[2] == {"typed_entry.S": "6", "m.SECONDS": "120.0"}, bad
+
+
+def test_retire_line_in_an_entry_file(tmp_path):
+    entries = tmp_path / "prereg"
+    entries.mkdir()
+    (entries / "20261214T120000Z-step-budget.md").write_text(
+        "- 2026-12-14 RETIRE `m.SECONDS`: now a step budget\n- 2026-12-14 VALUE `m.STEPS` = `2500`: new\n")
+    assert pins(_values_doc(""), entries)[2] == {"typed_entry.S": "6", "m.STEPS": "2500"}
+    # dated lines stay in date order across RETIRE lines too
+    (entries / "20261214T130000Z-late.md").write_text("- 2026-12-14 RETIRE `m.STEPS`: gone\n")
+    assert pins(_values_doc("- 2026-12-13 VALUE `typed_entry.S` = `7`: c\n"), entries)[2] == {"typed_entry.S": "7"}
+    with pytest.raises(AssertionError):
+        pins(_values_doc("- 2026-12-20 VALUE `typed_entry.S` = `7`: after the entries' date\n"), entries)
 
 
 HARVEST = ROOT / "benchmark" / "artifact_harvest"

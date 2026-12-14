@@ -22,6 +22,22 @@ Never edit, rename or delete an entry file once it is committed (tests/test_prer
 each entry has exactly one commit, the one that adds it). To correct an entry, add a new entry that says so
 (a CORRECTION or AMEND line), as before.
 
+## Pin, value and retire lines
+
+`tests/test_artifact_prereg.py` reads these dated lines (from the frozen file and from every entry here), each
+exactly in this form and at the start of a line (an entry file may hold several, each a top-level `- ` line):
+
+    - YYYY-MM-DD PIN `<path>` sha256 `<64 lowercase hex>`: <reason>
+    - YYYY-MM-DD VALUE `<name>` = `<value>`: <reason>
+    - YYYY-MM-DD RETIRE `<name>`: <reason>
+
+plus the AMEND re-pin form of the frozen file (`... Re-pinned: <file> sha256 <hex>.`). PIN and VALUE are the
+re-pin form of ARTIFACT_PREREG.md section 9. RETIRE (since 2026-12-14) takes a value name out of the live set when
+the code no longer has it: the section 9 row and earlier VALUE lines stay in the documents as history, the test stops
+reading the name, and a later VALUE line may add it again. Retiring a name that is not live fails the test. As
+with PIN and VALUE, a line not in the exact form is not read as one (a malformed line is ignored, so copy the form).
+The live value names must equal the test's GETTERS. Dated lines must be in date order.
+
 ## Order
 
 Entries are ordered by the dated lines of ARTIFACT_PREREG.md (in document order), then by file name: timestamp, ties

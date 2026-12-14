@@ -39,12 +39,21 @@ RUN = json.loads(ladder.RUN_JSON.read_text(encoding="utf-8"))
 # residual moved), so that file's sha256 at HEAD is no longer the recorded one. The record keeps the plan-time sha;
 # every other field of a rebuilt plan must still equal the stored one.
 PLAN_IRK_IMEX_SHA256 = "aead0517cd8ee1c6723d60e03a00f9c03f0582189d2b21242dcf1a93ad3c2f66"
+# physverify/rk_box.py and physverify/imex_box.py as the plan was made with them. On 2026-12-14/15 their per-verdict
+# wall-clock limits (MAX_SECONDS = 120 s, IMEX_MAX_SECONDS = 60 s) became step budgets (MAX_STEPS = IMEX_MAX_STEPS =
+# 2500; research/notes/box-step-budget.md), so a verdict no longer depends on machine load. No stored verdict or reason
+# moved (crosscheck_rk, the ikraw ladder and the IMEX stage 2 reruns), and the rebuilt plan below is otherwise equal.
+PLAN_RK_BOX_SHA256 = "b03820ac613ae019f6a5c9cd8e73ba35158f33f6c74376c5bee85353500b4547"
+PLAN_IMEX_BOX_SHA256 = "caded8976b460e15bd7433fab2d0552d7ed1331b31998b484258371162ed7af8"
+PLAN_TIME_SHA256 = {"irk_imex.py": PLAN_IRK_IMEX_SHA256, "rk_box.py": PLAN_RK_BOX_SHA256,
+                    "imex_box.py": PLAN_IMEX_BOX_SHA256}
 
 
 def test_plan_matches_a_rerun_exactly():
     new = ladder_plan.build()
-    assert PLAN["record"]["modules_sha256"]["irk_imex.py"] == PLAN_IRK_IMEX_SHA256
-    new["record"]["modules_sha256"]["irk_imex.py"] = PLAN_IRK_IMEX_SHA256
+    for name, sha in PLAN_TIME_SHA256.items():
+        assert PLAN["record"]["modules_sha256"][name] == sha
+        new["record"]["modules_sha256"][name] = sha
     assert new == PLAN
     assert ladder_plan.PLAN_MD.read_text(encoding="utf-8") == ladder_plan.render(PLAN)
 
