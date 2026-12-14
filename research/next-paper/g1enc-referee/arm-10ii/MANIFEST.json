@@ -3,8 +3,8 @@
  "fix_commit": "27376179de8f30f54f36f60d6a12aa24dad16d39",
  "seed": 20261214,
  "bundle_bytes": {
-  "b10p": 241348,
-  "b10f": 241250
+  "b10p": 241775,
+  "b10f": 241677
  },
  "units": {
   "paired": 2,
@@ -101,7 +101,7 @@
   "bundles/b10p/statements/u25.lean": "516fff75782b7831a4e6ae6545978e3c21f4b52c1726dff1835ffac93d895e8a",
   "common/claimkinds-excerpt.md": "2e591a0e062b92c80b38cfff86862b8ae14ac3c885ce7fe855bcdc5fef7cdfac",
   "common/lib/PhysVerify/Scheme.lean": "22b6e467411c139419175148f5d3f1b8a1bd404def2004bb4a693e953a13c120",
-  "common/spec-format-excerpt.md": "0845f9e7b4475e87a393f71d828072337df2f156adcc9074963dedb0a8e2f61f",
+  "common/spec-format-excerpt.md": "b52ff02181648534d66d71ed5593c1690956af1eaf752b631ff91aedb08109a4",
   "common/specs/u01.json": "b46047aa5ce303666881903724127673316c671fb29fbc4000e9a47309a4555b",
   "common/specs/u02.json": "0c2ce80020ffabe42087724bd86855854e2a9c0886e580a7b7373a31dba04a33",
   "common/specs/u03.json": "e649b5ab1551580c8186c789fed86516fcd0108b3e18ae102ae121516a175523",

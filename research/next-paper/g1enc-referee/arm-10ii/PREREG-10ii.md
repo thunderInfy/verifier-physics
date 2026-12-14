@@ -56,7 +56,8 @@ kinds of G1-enc.
   where the store has one), its pieces, the registry's meaning line, and a decoding. `common/` holds the specs
   (`common/specs/<tag>.json`, with the top-level `name` and the keys `true`, `expect`, `why` removed),
   `lib/PhysVerify/Scheme.lean` with proofs as `sorry` and no comments, and two quoted excerpts (claim kinds; spec
-  format, sections 1.1, 2.3, 3.1). Tags `u01`..`u25` are in a seeded order. The builder scans every referee-visible
+  format `docs/spec-format.md` lines 42-50, 271-294, 313-327, 330-333, 339-343: sections 1.1, 2.3 and 3.1 without
+  its example verdicts). Tags `u01`..`u25` are in a seeded order. The builder scans every referee-visible
   file for build_v2's forbidden tokens and for `EXTRA_FORBIDDEN` (`BROKEN`, bundle ids, ...): 0 hits.
 - **Not held.** Unlike G1-enc, the bundles and the key are on the branch. Each error is already public in the
   repository (papers, `ASSURANCE.md`, the census), and the referee's blindness rests on the clean room (no
@@ -131,10 +132,9 @@ The brief is `prompt.md` in this folder. It is `../prompt-v2.md`'s text (`build_
 negation where the checker found the claim false); (3) the deep-embedding paragraph replaced by the real-expression
 form and the four predicates; (4) the encoding check: H, fluxes, params, every hypothesis and the CFL range
 endpoints, `step` / `stepSum`; (5) the meaning check: the claim kind with its parameter, predicates by definition,
-CFL endpoints and the sign of lam, negations; (6) an identity replacement (no change); (7) claim kind instead of
-claim index, the spec-format excerpt's contents; (8) the files list for this layout; (9-10) "24" -> 25 in the heading
-and the last line; (11) the how-to-work steps for these statements; (12) the output example's tag, spec path and
-kind. Section 9's table also fixes the builder, so any other edit changes a registered sha256.
+CFL endpoints and the sign of lam, negations; (6) claim kind instead of claim index, the spec-format excerpt's
+contents; (7) the files list for this layout; (8-9) "24" -> 25 in the heading and the last line; (10) the
+how-to-work steps for these statements; (11) the output example's tag, spec path and kind. Section 9's table also fixes the builder, so any other edit changes a registered sha256.
 
 Every value below is checked by `stage_10ii.py` before it stages anything, and by `tests/test_g1enc_10ii.py`. A
 listing hash is one sha256 over the sorted `sha256sum` listing of every file under the folder, computed in this
@@ -147,14 +147,14 @@ together with `common/` are exactly what the referees see.
 |---|---|
 | `prompt.md` (the referee brief) | `da1346a22fbdbf0211c2cf670c3ef15e0112f79fda9a461aacd2774c7dd2731b` |
 | `key.json` (the answer key) | `4155c5ce6ffe9fd56aa1795016419a023d936728df662e59e7c157b15373584e` |
-| `MANIFEST.json` (the builder's manifest) | `941cf4d6ca7c672634601a48b90de166bb46595fbc5ac5456e58c93a0914f950` |
-| `build_10ii.py` (the builder) | `2daabb0a91a67112c0fa26cf9df57112d9ec6e7644ce66da6b878a8ebbce1ed0` |
+| `MANIFEST.json` (the builder's manifest) | `e58424711d32579ceb160e9d31de24c45f90732133fe54770a2fdca13226c000` |
+| `build_10ii.py` (the builder) | `d0922baca64119a9f82834cd3525264a7fe49ee87d52cd6889144f8879c07c2f` |
 | `extract_10ii.py` (writes sources/) | `0738e54e59f6ae46edf8b11084d9ad1bcbebf95afaccf9465b915f2da160bd4c` |
 | `lmp_sources.py` (its helper) | `b0aab15dc680b021b738141c0b3f7333cde421aaa27691617c54e702fc626b7e` |
 | `stage_10ii.py` (the stager) | `4e96cc0d4efd5a521d0752ad36b7ddaab72ecc05a8f335d77b200f5edb1e41f7` |
 | `score_10ii.py` (the scorer) | `cf9df89c46bb417ae90d87ba8530bf215cb46d9fea7057e065506eb2044a04a1` |
 | `PROVENANCE.md` (the provenance) | `cacfd525fd4d5ea8a7541ead35904a046d26fd97156499ba61cfa256ad98529c` |
-| `common/` (listing hash, shared by both bundles) | `dd70b34d71009b1493c854e74fb4ab49f6e69597fff0e89b316776c9708dc1d0` |
+| `common/` (listing hash, shared by both bundles) | `f8cd7fe3ee99af9f85e1a0af778649d29c936e2da2abddad08b73c043bb7f50c` |
 | `bundles/b10p/` (listing hash, bundle P) | `8d81b632ead892e7398cd45a6bfe9cd9ff5b639274e6d59025dfa7de2d60c563` |
 | `bundles/b10f/` (listing hash, bundle F) | `c4aef1d2a426af6759a0fda76c0666e13b157949b46a4fd465bfce7db085ca1d` |
 | `sources/` (listing hash, the accepted Lean files) | `91bc8e13c7fd1d4e4fd3d643ea937df9519e4d7b8a740672ecb0e2410c2a9cf6` |

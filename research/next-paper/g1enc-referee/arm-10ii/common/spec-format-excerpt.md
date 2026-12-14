@@ -65,17 +65,21 @@ range. So, for a > 0:
 
 ```
 
-## CFL keys and the sign of lam (continued): `docs/spec-format.md:332-333`
+## CFL keys and the sign of lam (continued): `docs/spec-format.md:330-333`
 
 ```text
+- "CFL number at most 1" is `["0", "1"]` for each of the three keys; for a < 0 it is `["-1", "0"]`. The blocks
+  of this document use a > 0 and a range that starts at `"0"`, except those of this subsection.
 - nu = 0 belongs to a range that contains it and is tested (dt = 0). A refutation whose witness is at nu = 0 is
   not counted for a spec that divides by `lam`: the row is `UNKNOWN`.
 ```
 
-## CFL keys and the sign of lam (continued): `docs/spec-format.md:339-341`
+## CFL keys and the sign of lam (continued): `docs/spec-format.md:339-343`
 
 ```text
 The other keys assume lam > 0 where the table says so (the verdict lists "lam = dt/dx > 0") and say nothing
 about the sign of nu. `ssp.cfl` does not: for a < 0 its range is dt/dx <= 0, so an SSP spec needs a > 0 (third
 block). `claims.tvd_limiter_class.nu_max` is the range 0 <= nu <= nu_max. In
+`claims.tvd_monotone_class.conditions`, `lam` is a symbol without a sign: `"lam >= 0"` has to be one of the
+conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu) <= nu0, for either sign of a.
 ```

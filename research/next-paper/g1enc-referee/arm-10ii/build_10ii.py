@@ -429,8 +429,8 @@ SPECFORMAT = ("The spec language: how a scheme spec is read",
               [("docs/spec-format.md", 42, 50, "text", "Scalar schemes"),
                ("docs/spec-format.md", 271, 294, "text", "Variables with a fixed meaning"),
                ("docs/spec-format.md", 313, 327, "text", "CFL keys and the sign of lam"),
-               ("docs/spec-format.md", 332, 333, "text", "CFL keys and the sign of lam (continued)"),
-               ("docs/spec-format.md", 339, 341, "text", "CFL keys and the sign of lam (continued)")])
+               ("docs/spec-format.md", 330, 333, "text", "CFL keys and the sign of lam (continued)"),
+               ("docs/spec-format.md", 339, 343, "text", "CFL keys and the sign of lam (continued)")])
 
 
 def lib_files() -> dict[str, bytes]:
@@ -496,8 +496,6 @@ BRIEF_EDITS = [
      "hypotheses, the range\n  of the CFL number (its endpoints, the sign of `lam`), side conditions such as \"no "
      "junk values\" (division by 0,\n  square roots), and whether the statement says less or more than the kind. "
      "For a negation: does it say that the\n  spec's claim fails?", 1),
-    ("- Trust the Lean definitions (the code in `common/lib/`) and the statement text in part 1 of each file.",
-     "- Trust the Lean definitions (the code in `common/lib/`) and the statement text in part 1 of each file.", 1),
     ("- Each spec may make several claims; judge only the one named by the unit (`claims[i]`, counted from 0).\n"
      "- `spec-format-excerpt.md` defines how a spec file is read: time levels `x_0, x_1, x_2`, `h > 0` added to "
      "every\n  domain, update-map steps and kernel assignments run in order, and the expression grammar. Use it to "
