@@ -1,4 +1,183 @@
-# G1-enc referee bundle (staged, not run)
+# G1-enc referee bundles (staged, not run)
+
+Use **v2** (below). v1 (further down) showed the referee that every statement had been accepted by Lean and gave it
+the spec authors' answers; it is kept because v2 is built from it, and must not be given to a referee.
+
+Nothing here has been run by a referee yet.
+
+## v2: blind bundles with seeded errors
+
+The measurement plan is `PREREG.md` (draft, to be frozen before the first run). In short: five bundles of the same 24
+units. b0 holds the 24 originals; b1..b4 each hold 7 mutants among the 24 (28 in all, 12 hyp-strengthening, 16
+claim-changing), and the referee is told only that "some bundles may contain errors, possibly none". `score.py` gives
+the catch rate on mutants and the false-alarm rate on originals.
+
+The bundles, the answer key and the mutant generator are **held** until the referee runs are done: this repository
+is public, and each of them shows which units are mutated (b1..b4 by a diff against b0 or the v1 statements; the
+generator by being run). They are at commit `e2c7d117` on an unmerged, unpushed branch; `PREREG.md` section 9 gives
+the sha256 of each, and they are published here unchanged after the runs.
+
+### Files on main
+
+- `PREREG.md`: the measurement plan, with the sha256 of every held file (section 9).
+- `score.py`: the scoring rule (reads `mutants/key.json` and one `review.json` per bundle).
+- `prompt-v2.md`: the referee brief, byte-identical to the held `v2/prompt.md` (the same for every bundle and both
+  referees).
+- `build_v2.py`: writes the brief, `v2/common/` and b0 from public inputs; it picks no mutant (see below).
+- `tests/test_g1enc_prereg.py` (repository root): PREREG lists a sha256 for each held path; a held path that is
+  present must match it; `score.py` scores a made-up key and reviews.
+
+### Held files (listed by path, not present on main)
+
+- `v2/prompt.md`: the brief (= `prompt-v2.md`).
+- `v2/common/`: what every bundle shares, byte for byte: `specs/` (redacted), `lib/PhysVerify/` (proofs and
+  comments removed), `claimkinds-excerpt.md`, `spec-format-excerpt.md`.
+- `v2/bundles/b0..b4/statements/<tag>.lean`: the 24 statement files of the bundle (same file names in every
+  bundle); `v2/bundles/<b>/files.txt`: the bundle's `--file` list (repo-relative; common/ plus its statements;
+  the brief is passed separately).
+- `v2/MANIFEST.json`: per spec the source and redacted sha256, proofs removed per library file, bundle sizes, the
+  scan's token list and allowed identifiers, and the sha256 of every file `build_v2.py` writes.
+- `mutants/key.json` (the answer key: per bundle and unit, mutated or not, operator, class, diff, and for each
+  mutant the Lean text before and after), `mutants/rejects.json` (every rejected candidate and why),
+  `mutants/elab.json` (Lean results). Not referee-visible and in no `files.txt`.
+- `mutate.py`: builds the candidate pool, runs Lean on it, selects the 28 mutants and writes b1..b4 and `mutants/`.
+  Held because its seed is a constant in the file and its selection runs on public inputs, so running it would
+  rebuild the key.
+- `tests/test_g1enc_referee_v2.py` (repository root): needs the held files; it comes with them.
+
+### How it is made (with the held files present)
+
+    uv run python research/next-paper/g1enc-referee/build_v2.py            # v2/prompt.md, v2/common/, b0, files.txt
+    uv run --with sympy==1.13.3 python research/next-paper/g1enc-referee/mutate.py   # pool, Lean, b1..b4, mutants/
+    uv run python research/next-paper/g1enc-referee/build_v2.py            # again: files.txt and MANIFEST of b1..b4
+    uv run python research/next-paper/g1enc-referee/build_v2.py --check    # writes nothing; exit 1 on any problem
+    uv run --with sympy==1.13.3 python research/next-paper/g1enc-referee/mutate.py --check   # same, no Lean
+
+On main alone, the first `build_v2.py` line still works (it writes the brief, `v2/common/`, b0 and its `files.txt`
+from public inputs); `--check` compares against the held `v2/`, so it fails until they are published.
+
+`mutate.py` needs sympy (not a dependency of the package, hence `--with`) and, without `--check`, the built Lean
+library (`lake exe cache get && lake build PhysVerify.UpdateOrder PhysVerify.Discrete PhysVerify.Kernel
+PhysVerify.Update` in `lean/`: 240 s + 98 s on the 4-CPU worker VM). Times measured there: pool of 538 candidates
+with the equality checks, 606 s; Lean, one file with all 545 statements (24 originals + 521 candidates that passed the
+equality checks), 120 s; each stripped library file, 7-10 s.
+
+**What v2 changes against v1** (the three ways v1 showed the answer, plus two found while building it):
+
+1. Statement files: no "accepted by Lean as theorem `cert_i` (status ...; axioms ...)" line; part 1 is "the
+   certificate statement", part 3 "the claim, as the meaning theorem states it"; no repository path of the spec.
+   Parts 2-4 as in v1. `build_v2.load_units` checks that each v1 part 1 equals the writer's statement on this commit.
+2. `lib/`: every `theorem` / `lemma` body is replaced by `:= by sorry` (`strip_proofs`: 49 in the five complete files;
+   the two excerpts hold definitions only) and every comment and docstring is removed (`strip_comments`): the
+   library's docstrings say "What a `VERIFIED` ... certificate proves". Definitions are kept whole. Each of the five
+   complete stripped files elaborates against the real library (`mutants/elab.json`, `lib_files`: return code 0, one
+   `sorry` warning per removed proof).
+3. `specs/`: `redact_spec` parses each spec, drops the keys `true`, `expect` and `why` from every JSON object, keeps
+   every other key in its order, and prints `json.dumps(obj, indent=2, ensure_ascii=False) + "\n"`. Sources and
+   results:
+
+| spec copy | source sha256 | redacted sha256 | keys removed |
+|---|---|---|---|
+| `specs/kernels/central-quartic-adjoint-symplectic-euler.json` | `d868dffb40a4c34d…` | `a5fd3809d4257248…` | 9 |
+| `specs/kernels/central-quartic-explicit-euler.json` | `61391ea28e1f0851…` | `3e1c9aa6bb428c95…` | 9 |
+| `specs/kernels/central-quartic-symplectic-euler.json` | `2f2bf7a85d4f888e…` | `ddc82f2f533a9505…` | 6 |
+| `specs/kernels/central-quartic-verlet.json` | `780ac909366185a6…` | `9a539c66e3350d2b…` | 6 |
+| `specs/kernels/oscillator-adjoint-symplectic-euler.json` | `38e7e6cc5d4dee9a…` | `82daec14d57d8607…` | 6 |
+| `specs/kernels/oscillator-implicit-midpoint.json` | `e8bac58c73cf627f…` | `7193c66b64a9c7f1…` | 9 |
+| `specs/kernels/oscillator-symplectic-euler.json` | `69b72a414a17bfc9…` | `4a3726a514243e22…` | 12 |
+| `specs/variational/central-quartic-explicit-euler.json` | `04b26076c5053b18…` | `0cbce88c4cc1111d…` | 9 |
+| `specs/variational/central-quartic-symplectic-euler.json` | `1b93dd1bd179ee79…` | `9f447906e7bf81d8…` | 6 |
+| `specs/variational/central-quartic-trapezoid.json` | `0c080ca673271906…` | `1b26dbe91dab8d37…` | 12 |
+| `specs/variational/central-quartic-verlet.json` | `a7ed616eac872c93…` | `a83faab021e23700…` | 6 |
+| `specs/variational/free-particle-2d.json` | `a3b570e38c3c541d…` | `9efea5926186806f…` | 9 |
+| `specs/variational/kepler-trapezoid.json` | `6ab5e10875732f6f…` | `02eb7e00cb94b8ec…` | 6 |
+| `specs/variational/oscillator-implicit-midpoint-map.json` | `0fb28e01ab9fced2…` | `1545a15f29c568d3…` | 9 |
+| `specs/variational/oscillator-midpoint.json` | `ef5ac0d92677ed61…` | `839717dfd0e81087…` | 9 |
+| `specs/variational/oscillator-rectangle-rule.json` | `6f1e12b309d9156a…` | `4f736025f4204432…` | 15 |
+| `specs/variational/oscillator-symplectic-euler-map.json` | `8f9a1609e7583479…` | `52085e82e1260fbd…` | 12 |
+
+   (full hashes in `v2/MANIFEST.json`; the source hashes equal v1's `SHA256SUMS`.)
+4. The brief: v1's "Lean accepted a proof of it ... Assume each statement ... is a theorem" and "Lean proved the
+   identity drift = h^(p+1)·R" are gone, as is the paragraph about the spec fields. It says that every proof was
+   removed on purpose and nothing says whether a statement has a proof, adds exactly "Some bundles may contain
+   errors, possibly none. Judge each unit on its own.", and gives no rate or count.
+5. `claimkinds-excerpt.md` keeps only section 1 (the registry entries); v1's section 2, the printed meaning texts,
+   is keyed by `VERIFIED` / `REFUTED`. In `spec-format-excerpt.md`, the quoted format descriptions mentioned the
+   removed fields; `QUOTE_EDITS` in `build_v2.py` lists the four cuts (each applied an exact, asserted number of
+   times) and one shortened parser error message, and the excerpt's intro says so.
+
+### The forbidden-token scan (`build_v2.py --check`)
+
+Scanned: `v2/prompt.md` and every file in every bundle's `files.txt` (147 files: the brief, 26 common files, 5 × 24
+statement files). Tokens, case-sensitive substrings: `accepted`, `verified`, `proved`, `cert_`, `axiom`,
+`sorry-free`, `expect`, `"true":`, `why`, `VERIFIED`, `REFUTED`, `TRAP`, and (added) `Accepted`, `Proved`,
+`refuted`, `Refuted`, `status`. A hit is allowed only inside the uniform note on removed proofs (which in fact holds
+none of the tokens) or inside an identifier that the real Lean library declares; result: 0 forbidden hits. The
+allowed identifier hits are the library's own names, the same in every bundle: `del_verified_meaning` (12: the
+part-3 comment of the two `del_equations` units in each bundle, and the library), `*_verified_nonempty`,
+`*_refuted_meaning`, `DELRefuted`, `DMomentumRefuted`, `UpdateRefuted`, `KernelRefuted`, `OrderRefuted`,
+`UpdateOrderRefuted`, `KernelOrderRefuted`, `order_refuted_lower`. Not scanned for (they cannot be removed without
+renaming the library): the certificate predicates `DELVerified`, `UpdateVerified`, ... in every statement; they are
+the same in originals and mutants.
+
+`--check` also fails if a bundle does not hold exactly the 24 units, if a statement file differs from b0's where the
+key says original (or equals it where the key says mutated), if a `files.txt` is not what it should be or names
+anything under `mutants/`, or if a bundle is over 300 KB. Every bundle (files.txt contents plus the brief) is about
+196 KB; the exact sizes are in the held `v2/MANIFEST.json`.
+
+### The mutants
+
+This section describes the held generator in general terms; the per-mutant list (bundle, unit, operator, diff) is
+in the held `mutants/key.json` and is not on main.
+
+`mutate.py` (held; its docstring) gives the operators, the classes, and how equality and difference are decided;
+summary:
+each operator changes one piece (D, J, Ld, cs, Phi, P or p) as a parsed Lean term; the statement is re-composed from
+the pieces with the writer's templates and parts 2-4 are re-rendered by the same `render` as the originals, so the
+copies of a piece inside part 1 and parts 2-4 always agree. The parser/printer round-trips every original piece, and
+`compose` reproduces every original statement byte for byte (both asserted on each run). For order claims whose
+map, J or p changed, R is recomputed with the writer's polynomial printer (which reproduces every original R); where
+no polynomial h^(p+1) remainder exists, R is kept and the key says the statement is false.
+
+Pool: 538 candidates (all sites, at most 2 per unit, operator and variant, seeded). Rejected: 17 `equal` (for
+example J -> 2J, or swaps that only reorder a product; listed in `mutants/rejects.json`), 0 `undecided`, 0
+`does-not-elaborate`. All 521 others, and the 24 originals, elaborate as `def ... : Prop := <statement>` in a file
+importing `PhysVerify.UpdateOrder` and `PhysVerify.Discrete` (Lean 4.30.0-rc1). The design (seeded, `select`): per
+bundle 3 hyp + 4 claim, each unit at most twice over b1..b4, no unit twice in a bundle, least-used units and
+least-used diff shapes first.
+
+Per operator (totals only, as in PREREG.md section 2): a 2, b 2, c 2, d 2, e 2, f 2, g 3, h 7 (6 narrow, 1 wide),
+i 6.
+
+### To run it (not done here)
+
+From a physics checkout that has the held files (the held commit, or main with the held files restored and their
+sha256 checked against PREREG.md section 9), one session per bundle and referee, all with the same title (the clean
+room shows the title to the session):
+
+    for b in b0 b1 b2 b3 b4; do
+      office spawn --clean --codex --codex-model <MODEL> --codex-effort <EFFORT> \
+          --title "G1-enc statement review" --output review.json \
+          --save-as research/next-paper/g1enc-referee/runs/codex/$b.json \
+          --task-file research/next-paper/g1enc-referee/v2/prompt.md \
+          $(sed 's/^/--file /' research/next-paper/g1enc-referee/v2/bundles/$b/files.txt)
+    done
+    # second rater, same bundles and brief, Claude engine:
+    #   office spawn --clean --title "G1-enc statement review" --output review.json \
+    #       --save-as research/next-paper/g1enc-referee/runs/claude/$b.json --task-file ... $(sed ... $b/files.txt)
+    uv run python research/next-paper/g1enc-referee/score.py --reviews research/next-paper/g1enc-referee/runs/codex \
+        --second research/next-paper/g1enc-referee/runs/claude
+
+`<MODEL>` / `<EFFORT>` are fixed in PREREG.md before the first run (office defaults on 2026-12-12: gpt-6.3-astra,
+medium). The clean room lists the staged paths to the session; they differ between bundles only in the bundle
+directory name (`b0`..`b4`). Nothing in v2 was written with Codex's help.
+
+Caution: the clean room shares the network, and this repository is public. The key and the bundles are held, but
+main holds the original statements (v1's `statements/`, whose part 1 equals b0's) and v1's answer fields. A referee
+that fetched them could diff its bundle against the originals and would be unblinded; PREREG.md section 8 makes any
+network call in the audit a failed run.
+
+## v1 (superseded)
 
 Inputs for a blind referee of the deep-embedding Lean statements behind 24 VERIFIED verdicts on main: every
 VERIFIED verdict in MAIN_STORE (`papers/scheme-claims/lean_measured_key_60c39062c670.json`) whose claim kind is
@@ -7,9 +186,7 @@ See `research/next-paper/inventory.md`, the note "G1 through a meaning theorem".
 session in the clean room. It sees only the files in `files.txt`. Its brief is `prompt.md`, and its output is one
 file, `review.json`.
 
-Nothing here has been run by a referee yet.
-
-## How it was made
+### How it was made (v1)
 
 `stage.py` (in this folder) writes everything except this README's prose and `prompt.md`:
 
@@ -37,7 +214,7 @@ statement. It is our transcription, not something Lean checked, and the referee 
 printed by the script's own reader of the Lean `Expr` syntax (`Dec`, written from the Lean constructors, not from
 the Python writer's data). It too is an aid that the referee is told not to trust.
 
-## Files
+### Files (v1)
 
 - `statements/<tag>.lean` (24): tag = `{ker|var}-<spec stem>-c<claim index>-{del|dmom|upd|ord}`.
 - `specs/{variational,kernels}/*.json` (12): byte-identical copies of `benchmark/{variational,kernels}/*.json`.
@@ -57,7 +234,7 @@ the Python writer's data). It too is an aid that the referee is told not to trus
 - `units.json`: the unit list with the store's theorem sha per unit (not given to the referee).
 - `SHA256SUMS`, `stage.py`, this README: not given to the referee.
 
-## To run it (not done here)
+### To run it (v1: do not)
 
 After merge, something like:
 
@@ -68,7 +245,7 @@ After merge, something like:
 The clean room places repo-relative files at `/work/<path>`, which is what `prompt.md` assumes. `--save-as` would
 commit `review.json` to the worker's branch.
 
-## Checksums
+### Checksums (v1)
 
 <!-- sha256 begin -->
 Referee bundle (files.txt): 50 files, 236301 bytes. SHA-256 of every file in this folder but README.md and SHA256SUMS (the same list is in SHA256SUMS):
