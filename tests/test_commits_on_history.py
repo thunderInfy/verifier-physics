@@ -92,6 +92,9 @@ OFF_HISTORY = {
     "19cbaf9": ("benchmark/published/build_1b_fv.py SCOPE_COMMIT and claims_1b_FV.json scope_commit (both pinned in "
                 "SHA256SUMS_1B_FV): the commit that fixed the stage-1b FV scope and run cap, on its work branch; "
                 "carried onto main by cherry-pick (same message and author date; it adds ADDENDUM_1B_FV.md)"),
+    "e2c7d11": ("research/next-paper/g1enc-referee/PREREG.md section 9: the held commit of the G1-enc referee bundles, "
+                "answer key and generator, on an unmerged branch until the referee runs are done; PREREG.md pins every "
+                "held file by sha256 and tests/test_g1enc_prereg.py checks those, never this commit"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
