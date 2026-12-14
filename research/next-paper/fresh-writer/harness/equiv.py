@@ -76,10 +76,10 @@ def plan(i: int, fresh: str, ref: dict, ref_true: bool) -> dict:
                        "\n".join(body_proof)))
     for kind, point in sorted(W.domain_witnesses(names, hf, hr).items()):
         name = f"wd_{tag}_{kind}"
-        ins, outs = (hr, hf) if kind == "ref_only" else (hf, hr)
+        ins, outs = (hr, hf) if kind.startswith("ref_only") else (hf, hr)
         p["items"].append(W.domain_obligation(name, names, ins, outs, point))
         p["witnesses"].append({"name": name, "on": "domain", "kind": kind, "point": _pt(point),
-                               "evidence": "weaker" if kind == "ref_only" else "stronger"})
+                               "evidence": "weaker" if kind.startswith("ref_only") else "stronger"})
     if leaves:
         w = W.body_witness(names, hf, hr, fs.body, rs.body, ref_true and not rs.neg)
         if w and "python_only" in w:

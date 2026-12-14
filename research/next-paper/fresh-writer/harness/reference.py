@@ -137,8 +137,9 @@ def reference(u: dict, spec: dict | None) -> dict:
     sp = S.split(stmt)
     out = {"key": u["key"], "lean_check": check, "claim": u["claim"], "verdict": u["verdict"],
            "source_statement": stmt, "statement": stmt, "changes": [], "flags": [], "problems": []}
-    if check not in RANGE or u["claim"] == "local_max_principle_under_cfl":
-        # local maximum principle (sign_cover): the text at this commit already states the closed range
+    if check not in RANGE or (u["claim"] == "local_max_principle_under_cfl" and check == "tvd_harten"):
+        # the local-maximum-principle claim theorems (tools/sign_cover.py): the text at this commit already states
+        # the closed range (the fix); their refutations (max_principle_violation, lean_cert) are in RANGE
         return out
     lo, hi, a = range_of(spec, check)
     out["range"], out["a"] = [str(lo), str(hi)], str(a)
@@ -289,7 +290,7 @@ def sanity_item(i: int, u: dict, ref: dict, spec: dict | None) -> tuple[tuple | 
     return None, f"no sanity proof for {u['lean_check']}"
 
 
-def sanity(heartbeats: int) -> dict:
+def sanity(heartbeats: int, errors: Path) -> dict:
     us = units()
     refs = json.loads(REFS.read_text())["references"]
     sp = specs([u for u in us if u["lean_check"] in RANGE])
@@ -299,7 +300,6 @@ def sanity(heartbeats: int) -> dict:
         how[u["key"]] = {"how": why, "theorem": item[0] if item else None}
         if item:
             items.append(item)
-    errors = DATA / "sanity-errors.json"
     res = leanrun.run(items, heartbeats=heartbeats, log=errors)
     for k, h in how.items():
         h["accepted"] = res.get(h["theorem"]) if h["theorem"] else None
@@ -321,7 +321,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=SANITY)
     a = ap.parse_args(argv)
     if a.sanity:
-        out = sanity(a.heartbeats)
+        out = sanity(a.heartbeats, a.out.with_name(a.out.stem + "-errors.json"))
         a.out.write_bytes(dump(out))
         s = out["summary"]
         print(f"sanity: {s['accepted']} of {s['stated']} accepted; rejected {s['rejected']}; not stated "

@@ -170,6 +170,16 @@ def test_body_witness_needs_the_reference_or_a_proof():
     assert w["fresh"] is False and w["proof_ref"] is None
 
 
+def test_mutants_reach_ascribed_literals_and_powers():
+    import mutants as M
+    ms = M.mutants("k", "∀ lam : ℝ, (0 : ℝ) ≤ lam → lam ≤ ((3 : ℝ) / 2) → "
+                        "NonnegComb (fun w : Fin 5 → ℝ => (w 2) - ((1 : ℝ) / 2) * lam ^ (2 : ℕ) * ((w 2) - (w 1)))")
+    ops = {m["operator"] for m in ms}
+    assert {"a", "b", "c", "d", "e", "f", "h", "i"} <= ops
+    for m in ms:
+        assert T.parse(m["statement"]) and m["statement"] != ""
+
+
 # ---------------------------------------------------------------- stager
 
 def test_scan_refuses_a_leaky_folder(tmp_path):
@@ -180,6 +190,9 @@ def test_scan_refuses_a_leaky_folder(tmp_path):
     for leak in ("∀ lam : ℝ, 0 < lam → ...", "see lean_cert.py", "bundle b10p", "the store's statement: S", "BROKEN"):
         clean.write_text(leak + "\n")
         assert SW.scan(tmp_path, ["common/a.md"], ["the store's statement: S"]), leak
+    for doc in ("docs/lean-certificates.md", "physverify/schemes/lean_cert.py"):
+        clean.write_bytes((HERE.parents[3] / doc).read_bytes())
+        assert SW.scan(tmp_path, ["common/a.md"], []), doc
 
 
 def test_stage_refuses_and_leaves_nothing(tmp_path, monkeypatch):

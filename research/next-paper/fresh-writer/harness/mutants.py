@@ -142,7 +142,7 @@ def literal_bound_sites(hyps):
 
 def _value(t):
     try:
-        if T.free(t):
+        if T.free(t) - S.CONSTANTS:
             return None
         v = T.ev(t, {})
         return v if isinstance(v, Fraction) else None

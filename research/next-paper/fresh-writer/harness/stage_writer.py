@@ -51,7 +51,9 @@ TITLE = "Lean statement writing"
 OUTPUT = "statements.json"
 WRITER_FORBIDDEN = ["0 < lam", "0<lam", "lean_cert", "lean-certificates", "sign_cover", "lean_measured", "lean_readback",
                     "(fun w : Fin 5 → ℝ =>", "Scheme.NonnegComb (fun", "Scheme.TVD (fun", "Conserves (fun q",
-                    "LocalMaxPrinciple (fun w", "MonotoneOn3 (fun", "known restricted", "reference statement"]
+                    "LocalMaxPrinciple (fun w", "MonotoneOn3 (fun", "known restricted", "reference statement",
+                    # the statement table of docs/lean-certificates.md (its positivity and conservation rows)
+                    "for every lam > 0", "nu = a lam in", "Conserves D (H - u_i)"]
 CLAIM_KEYS = {"positive_under_cfl": "claims.positive_cfl", "tvd_under_cfl": "claims.tvd_cfl",
               "local_max_principle_under_cfl": "claims.tvd_cfl", "monotone_under_cfl": "claims.monotone_cfl"}
 

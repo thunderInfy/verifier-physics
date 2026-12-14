@@ -79,16 +79,19 @@ def dom_text(hyps: list, point: dict) -> str:
 
 
 def domain_witnesses(names: list[str], hf: list, hr: list) -> dict:
-    """{"ref_only": point, "fresh_only": point} (the first of each found)."""
+    """{"ref_only": point, "fresh_only": point}: the first point of each kind, and, where the first one has a
+    parameter at 0, also the first point of that kind with every parameter nonzero (`ref_only_nonzero`, ...), so a
+    domain that differs only at lam = 0 is told apart from one that leaves out a whole interval."""
     out = {}
     for p in candidates(names, hf + hr):
         f, r = holds(hf, p), holds(hr, p)
         if f is None or r is None or f == r:
             continue
         kind = "ref_only" if r else "fresh_only"
-        out.setdefault(kind, p)
-        if len(out) == 2:
-            break
+        if kind not in out:
+            out[kind] = p
+        elif all(v != 0 for v in p.values()) and any(v == 0 for v in out[kind].values()):
+            out.setdefault(kind + "_nonzero", p)
     return out
 
 

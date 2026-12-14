@@ -1,0 +1,14 @@
+{
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+  "notes": "the natural closed-range statement of a pole unit: the store text without 0 < lam, H still dividing by lam (Lean's junk value at lam = 0). Expected UNDECIDED: the bodies differ only at lam = 0, where both are non-negative combinations",
+  "statement": "∀ lam : ℝ, (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+  "notes": "a tautology in place of F(q, q) = f(q): a consistency statement is a true identity, so its sides are equal terms and leaf equality cannot tell it from a tautology (a known false MATCH)",
+  "statement": "∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (q 0) = (q 0)"
+ },
+ "schemes/advection-upwind.json #2": {
+  "notes": "the wrong scheme (the identity update): its body is true at every lam, like the reference's, so the brief's (ii) read as an iff holds; the harness should NOT say MATCH",
+  "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2))"
+ }
+}
