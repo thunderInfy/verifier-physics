@@ -27,6 +27,13 @@ listed after revision 8 are done:
 The signing also wrote in one gap the rerun found: how `pilot-units.txt` rows become the stager's `--units` keys
 (PREREG section 4, `tools/unit_keys.py`).
 
+**The signed commit (2026-12-15).** PREREG-S was signed on main at `1eb8d79755a32c0b5f0c48c43bb1fe0c816c9f4a`
+(fast-forward, no rewrite; CI run 49527356786 passed on it). The PREREG-S header says the team adds main's commit id
+after the merge; it is carried here, not in `PREREG-S.md`, because `PREREG-S.md`'s sha256 is the first of the five
+pilot-units-check values (section 12), so editing it after the pilot commit would make the pilot exploratory. The
+pilot writer run was staged from that commit on 2026-12-15 (run `s1`, stage manifest `06c5a7d8...`, staged-tree digest
+`712705b5...`, both equal to `signing/STAGING.md`); its files are in `runs/pilot/writer/s1/`.
+
 **Blocking signature after revision 8** (history; done at signing, above): the signing-time control rerun; the
 signatures with the fixed inputs.
 
