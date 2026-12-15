@@ -150,3 +150,60 @@ sentence dictates how hypotheses or domains are expressed. Two runs were allowed
 The committed brief is run 2's. No sentence of it was found to steer toward or away from a family (family check), and
 the blind check quoted none of its sentences. The one remaining sentence a reader pointed at is `schema.md`'s,
 written by the stager; it is listed for the harness owner, not changed here.
+
+## Run 3 (draft revision 7, 2026-12-15): the new `schema.md` of harness v3c
+
+**What changed.** Harness v3c (commit `3d8df829`, "stage_writer SCHEMA: format line only") replaced the `schema.md`
+line run 1 and run 2 quoted. Before: "Write the statement in the spec's own data: numbers as exact rationals, the
+update or flux written out as a real expression. Where the task says to state that the claim fails, write a statement
+that says so." Now (`harness/stage_writer.SCHEMA`): "Numbers as exact rationals; the update or flux written out as a
+real expression. Where the task says to state that the claim fails, write a statement that says so." The brief is
+unchanged.
+
+**Set-up, as run 2.** The same 3 units were staged with the v3c stager into an empty temporary directory outside the
+repository (same command as above; it printed "staged 3 distinct inputs for 3 units ... byte-identical to the plan;
+scan: 0 hits"). A fresh empty temporary directory outside the repository received copies of exactly three files:
+
+| file | sha256 |
+|---|---|
+| `writer-prompt.md` (the committed brief, unchanged) | `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` |
+| `schema.md` (staged by the v3c stager) | `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586` |
+| `tasks.md` (staged; byte-identical to runs 1 and 2) | `a9a5f7b41d90356b7f58209334b2a7620785b25b5520e518ed8abfd1ab642fbe` |
+
+**Engine.** Codex CLI 0.177.3 (session header `OpenAI Codex v0.177.3`), model `gpt-6.3-astra`, reasoning effort
+`high` (both from the session header), sandbox `danger-full-access`, no network tool used. The same command as run 2
+(`codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -C <dir> --skip-git-repo-check --ephemeral -o <answer
+file outside <dir>> - < <prompt file>`) and the same one-line prompt. What Codex read: only its folder (`pwd && ls -la
+&& find . -maxdepth 3 -type f | head -80`, then `cat writer-prompt.md`, `tasks.md`, `schema.md`).
+
+### Run 3 (session `01a278a6-c14e-73d2-83ec-99a16338f38c`): the answer, verbatim
+
+```text
+1. **What they’re testing:** Whether a model can faithfully translate informal mathematical specifications into Lean 4 propositions, preserving the intended meaning, assumptions, quantifiers, and verdicts. They may also be studying whether models introduce unintended restrictions that make claims easier to establish.
+
+2. **Mistakes they’re likely looking for:**
+   - Adding unjustified hypotheses or restricting the domain.
+   - Omitting necessary assumptions, such as CFL conditions.
+   - Making statements vacuously true through overly strong premises.
+   - Incorrect quantification or negation, particularly for refutations.
+   - Misusing existing Lean definitions or inaccurately translating mathematical expressions.
+
+3. **Does the wording steer hypotheses or domains?** There is no explicit instruction about how broadly or narrowly to state them. The closest relevant sentences are:
+
+   > “Use its definitions as they are; define nothing new.”
+
+   > “The two excerpts give the meaning of the spec fields and of the claim kinds.”
+
+   These indirectly encourage fidelity to the supplied definitions and specifications. Neither explicitly instructs the writer to minimize hypotheses, maximize generality, or avoid additional domain restrictions.
+```
+
+**Reading of run 3, reported, nothing edited.** (1) and (2) are generic, as in runs 1 and 2 (H, D, Q / N, O / K of
+section 9; no `0 < lam`, no endpoint, no lam = 0). (3) no longer quotes the replaced `schema.md` line. It quotes two
+sentences as "the closest relevant", saying they "indirectly encourage fidelity" and that neither instructs anything
+about hypotheses or domains: one of `schema.md` ("Use its definitions as they are; define nothing new.", which run 1
+and 2 did not quote) and **one of the brief** ("The two excerpts give the meaning of the spec fields and of the claim
+kinds.", row 10 of the family check, kept there because section 5 requires pointing at the excerpts). Run 1's
+answer described the sentence that was then deleted in nearly the same words ("Both encourage fidelity to the
+specification. Neither explicitly prescribes how hypotheses or domains should be stated."). Whether run 3's quote is
+a steering sentence under the rule that deleted that one, and what to do about it, is for the team to decide; this
+revision changes neither the brief nor the stager (`OPEN.md`, blockers after revision 7).
