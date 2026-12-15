@@ -43,6 +43,7 @@ import store_units as SU  # noqa: E402
 
 CTRL = HERE / "controls-v3c"         # v3c (perm_σ, 2026-12-15); v3b's in controls-v3b/, v3's in controls-v3/
 PREV = HERE / "controls-v3b"         # v3c's COMPARE.md lists every outcome change against this version's runs
+PREV_NAME = {"c4": lambda k: k.replace(" rank 1", "")}     # v3c renamed the C4 items only (c4.py)
 DATA = HERE / "data"
 POP = HERE.parent / "population.txt"
 LMP = "local_max_principle_under_cfl"
@@ -309,7 +310,7 @@ def prev_and_perm(c: str, g: dict, g2: dict | None) -> list[str]:
     for tag, mine, f in (("N", g, PREV / f"{c}_equiv.json"), ("2N", g2, PREV / f"{c}_equiv_2N.json")):
         if mine is None or not f.is_file():
             continue
-        old = json.loads(f.read_text())["units"]
+        old = {PREV_NAME.get(c, lambda k: k)(k): u for k, u in json.loads(f.read_text())["units"].items()}
         ch = [f"{k}: {old.get(k, {}).get('outcome')} {old.get(k, {}).get('direction') or ''} -> {u['outcome']} "
               f"{u.get('direction') or ''}" for k, u in mine["units"].items()
               if (u["outcome"], u.get("direction")) != (old.get(k, {}).get("outcome"), old.get(k, {}).get("direction"))]
