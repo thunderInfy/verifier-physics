@@ -464,7 +464,8 @@ point by point, with the conclusion's predicate left uninterpreted.
    (`equiv.plan`, `equiv.outcome`; NOTES v3b "The rule"): for every unit whose reference has k ≥ 2 parameters, the
    harness also states `incA_σ`, `incB_σ` and `eqA_σ`, the three obligations of step 3 with fresh parameter i renamed
    to the reference's parameter σ[i], for every non-identity permutation σ of the k (k! - 1 triples: 1 for k = 2, 5
-   for k = 3), with the same batteries in the same batch, and records Lean's answer for every σ. They are used only
+   for k = 3), with the same batteries in the same batch, and, since v3c, `perm_σ` for each such σ (below); it
+   records Lean's answer to all four for every σ. They are used only
    when the unit's label would be MISMATCH. **The rule [revision 6; in the harness since v3c, revision 7; `OPEN.md`
    item 30, closed]:** the unit is labelled BINDER-ORDER iff some non-identity permutation σ of the fresh parameters
    makes `perm_σ`, `incA_σ`, `incB_σ` and `eqA_σ` all four hold in Lean, for that one σ; it is recorded with the first
