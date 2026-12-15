@@ -1,0 +1,15 @@
+Clean-room audit for w1463: 11 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1463.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$f"; nl -ba "$f"; done; wc -lc common/specs/*.json bundles/x/statements/*.lean
+   3. Bash: for t in s014669 s023383 s276627 s362484; do echo "common/specs/$t.json"; nl -ba common/specs/$t.json; echo "bundles/x/statements/$t.lean"; nl -ba bundles/x/statements/$t.lean; done
+   4. Bash: for t in s509874 s537049 s563750; do echo "common/specs/$t.json"; nl -ba common/specs/$t.json; echo "bundles/x/statements/$t.lean"; nl -ba bundles/x/statements/$t.lean; done
+   5. Bash: for t in s619023 s695722 s904961; do echo "common/specs/$t.json"; nl -ba common/specs/$t.json; echo "bundles/x/statements/$t.lean"; nl -ba bundles/x/statements/$t.lean; done
+   6. Bash: nl -ba common/spec-format-excerpt.md | sed -n '10,16p;48,85p'; nl -ba common/claimkinds-excerpt.md | sed -n '23,36p'; for t in s563750 s619023; do nl -ba common/specs/$t.json | head -n 18; nl -ba bundles/x/statements/$t.lean | grep '∀' | head -n 1; done
+   7. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ import re ⏎ def mm(x,y): ⏎     return f'(max 0 (min {x} {y}) + min 0 (max {x} {y}))' ⏎ def flux(q,l,r,t,single): ⏎     x,y=f'({r} - {l})',f'({l} - {q})' ⏎     if single: ⏎         lim=mm(x,y) ⏎     else: ⏎         a,b=mm(f'(2 * {x})',y), mm
+   8. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import re ⏎ for tag in 's014669 s023383 s276627 s362484 s509874 s537049 s563750 s619023 s695722 s904961'.split(): ⏎     content=Path('bundles/x/statements/'+tag+'.lean').read_text().splitlines() ⏎     stmt=next(line.strip() for line in content if line.st
+   9. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json, ast, re ⏎ def idast(s): ⏎     return ast.dump(ast.parse(s.replace('^','**'),mode='eval')) ⏎ for t in ['s014669','s023383','s276627','s563750','s619023','s695722']: ⏎     data=json.loads(Path('common/specs/'+t+'.json').read_text()) ⏎     line
+  10. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ lib='common/lib/PhysVerify/Scheme.lean' ⏎ fmt='common/spec-format-excerpt.md' ⏎ reg='common/claimkinds-excerpt.md' ⏎ fn='common/functions.md' ⏎ def spec(t): ⏎     return f'common/specs/{t}.json' ⏎ def lean(t): ⏎     return f'bundles/x/state
+  11. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json,re ⏎ d=json.loads(Path('review.json').read_text()) ⏎ tags='s014669 s023383 s276627 s362484 s509874 s537049 s563750 s619023 s695722 s904961'.split() ⏎ kinds='consistent monotone_under_cfl consistent conservative tvd_under_cfl monotone_under_cf

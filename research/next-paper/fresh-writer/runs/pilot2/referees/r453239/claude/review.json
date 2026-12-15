@@ -1,0 +1,134 @@
+{
+  "units": [
+    {
+      "tag": "s014669",
+      "spec": "common/specs/s014669.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "LHS is scheme.numerical_flux with uL = uR = u and delta = 1/2 substituted node by node: (uL^2 + uR^2)/4 - (sqrt(((uL+uR)/2)^2) + ((delta - sqrt(..) + sqrt((delta - sqrt(..))^2))/2)^2/(2*delta))*(uR - uL)/2 becomes (u ^ 2 + u ^ 2) / 4 - (Real.sqrt (((u + u) / 2) ^ 2) + ((((1 : ℝ) / 2) - ... ) / 2) ^ 2 / (2 * ((1 : ℝ) / 2))) * (u - u) / 2 (s014669.lean:21). RHS u ^ 2 / 2 is pde.flux 'u^2/2'. Quantifier is 'for all states u', as the kind says. No junk: 2*delta = 1 ≠ 0, and every sqrt argument is a square, so no second (sqrt-argument) theorem is needed. Checked numerically too: the identity holds."
+    },
+    {
+      "tag": "s023383",
+      "spec": "common/specs/s023383.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Negation. H(um1,u0,up1) = u0 - lam*(F(u0,up1) - F(um1,u0)), with F = '(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2' (scheme.numerical_flux), per spec-format: the update is u0 - lam*(F_{i+1/2} - F_{i-1/2}), and uL,uR = u_i,u_{i+1} at i+1/2 (s023383.lean:22). A 20000-point random evaluation agrees with the spec update to 0. Constraint: claims.monotone_cfl = \"1\", f = u^2/2 so f'(u) = u, lam > 0: Lean has 'fun u : ℝ => lam * |u| ≤ 1' and '0 < lam'. MonotoneOn3 puts the constraint on all six states. On a product of intervals this is the same as being non-decreasing in each argument, because the coordinate-by-coordinate path stays in the box. So ¬(∀ lam > 0, MonotoneOn3 ...) says there is some lam > 0 where H is not monotone on the claimed state set, which is exactly the claim failing. Whether the negation is true (this is Roe's flux, which is not monotone) is not what this review asks."
+    },
+    {
+      "tag": "s276627",
+      "spec": "common/specs/s276627.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "F = 'a*uL' with a = 1 becomes (fun (uL uR : ℝ) => (1 : ℝ) * uL) u u, and f = 'a*u' becomes (1 : ℝ) * u (s276627.lean:21). Quantified over all u."
+    },
+    {
+      "tag": "s362484",
+      "spec": "common/specs/s362484.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "g(um2,um1,u0,up1,up2) = -(lam*(F(u0,up1;uLL=um1) - F(um1,u0;uLL=um2))), which is u_i^{n+1} - u_i^n for the spec flux with a = 1. Each minmod(x,y) is expanded as max 0 (min x y) + min 0 (max x y), per functions.md, and a/2*(1 - a*lam) is written (1 - lam) / 2 (s362484.lean:21). A random evaluation (20000 points, lam ≠ 0) agrees with the spec update minus u0 to about 1e-15. The argument order matches stepSum (u(i-1-1), u(i-1), u i, u(i+1), u(i+1+1)). Conserves (fun _ => True) g gives: for every periodic grid Fin (n+1) and every state, sum_i g = 0. That is the kind's quantifier, for every lam : ℝ, and the spec puts no restriction on lam."
+    },
+    {
+      "tag": "s509874",
+      "spec": "common/specs/s509874.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "claims.tvd_cfl = [\"0\",\"1\"] and a = 1, so nu = a*lam = lam. The statement has '∀ nu : ℝ, 0 ≤ nu → nu ≤ 1', with H written in nu (lam = nu/a = nu) (s509874.lean:26). Both endpoints are there, and lam > 0 is not assumed, as spec-format §3.1 says. In H, w 0..w 4 = u_{i-2}..u_{i+2} as step builds ![u (i-1-1), u (i-1), u i, u (i+1), u (i+1+1)]. F_{i+1/2} uses uL = w 2, uR = w 3, uLL = w 1, and F_{i-1/2} uses w 1, w 2, w 0. A random evaluation agrees with the spec update to 0. TVD H is TV(step H u) ≤ TV u for every periodic u : Fin n → ℝ (n ≠ 0), which is the kind's quantifier."
+    },
+    {
+      "tag": "s537049",
+      "spec": "common/specs/s537049.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Negation. claims.monotone_cfl = \"1\". For a five-point update of f = a*u, spec-format §3.1 says abs(nu) ≤ c with lam > 0. With a = 1, nu = lam, so the hypotheses '0 < lam → |lam| ≤ 1' (s537049.lean:26) are exactly the claimed range (0,1]. This is also lam*|f'(u)| ≤ 1 with f' = 1. H is the same superbee-type flux-form update as in s509874, in lam; a random evaluation agrees with the spec to 0. MonotoneVec (w ≤ w' componentwise → H w ≤ H w') is the same as non-decreasing in each argument. So the negation says that for some lam in (0,1], H is not monotone, i.e. the claim fails."
+    },
+    {
+      "tag": "s563750",
+      "spec": "common/specs/s563750.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "The writer multiplied lam into the flux and cancelled lam*(x/(2*lam)) = x/2. So H has no division, and at nu = 0 it is the continuous extension (w 1 + w 3)/2, not the spec's undefined u0 - 0*(.../0). For nu ≠ 0 the two are equal (checked numerically). The extra nu = 0 case only makes the statement stronger, it is still true there, and spec-format says a nu = 0 witness is not counted for a spec that divides by lam.",
+          "spec_quote": "common/specs/s563750.json scheme.numerical_flux: \"a*(uL + uR)/2 - (uR - uL)/(2*lam)\"",
+          "lean_quote": "s563750.lean:26: w 2 - ((nu * (w 2 + w 3) / 2 - (w 3 - w 2) / 2) - (nu * (w 1 + w 2) / 2 - (w 2 - w 1) / 2))"
+        }
+      ],
+      "notes": "claims.positive_cfl = [\"-1\",\"1\"] and a = 1, so nu = lam. The statement has '∀ nu : ℝ, -1 ≤ nu → nu ≤ 1' (s563750.lean:26): both endpoints, and both signs, as §3.1 requires (lam > 0 not assumed). The w-layout matches step. For a linear H the weights are unique, so NonnegComb H (∃ c ≥ 0 with H w = Σ c k * w k) is the same as 'every stencil weight is >= 0'."
+    },
+    {
+      "tag": "s619023",
+      "spec": "common/specs/s619023.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "g = -(lam*(F(u0,up1) - F(um1,u0))) with F = '(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)', node by node (s619023.lean:21). It agrees numerically with the spec update minus u0 for lam ≠ 0. The argument order matches stepSum. The statement is for every lam : ℝ. At lam = 0, Lean's x/0 = 0 makes g = -(0 * ...) = 0. That is a junk value, but it is harmless (true, and dt = 0 conserves trivially), and it only adds a case. Conserves with D = True is the kind's quantifier: every periodic grid, every state."
+    },
+    {
+      "tag": "s695722",
+      "spec": "common/specs/s695722.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "scheme.update '(u0 + ((u0 - a*lam*(u0 - um1)) - a*lam*((u0 - a*lam*(u0 - um1)) - (um1 - a*lam*(um1 - um2)))))/2' with a*lam = nu, um2 = w 0, um1 = w 1, u0 = w 2, matches node by node (s695722.lean:26). claims.positive_cfl = [\"0\",\"1\"] gives '0 ≤ nu → nu ≤ 1', both endpoints. NonnegComb as in s563750."
+    },
+    {
+      "tag": "s904961",
+      "spec": "common/specs/s904961.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The flux 'a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)' with a = 1 and minmod expanded per functions.md: F_{i+1/2} = w 2 + (1 - nu)/2*minmod(w 3 - w 2, w 2 - w 1) and F_{i-1/2} = w 1 + (1 - nu)/2*minmod(w 2 - w 1, w 1 - w 0), with H = w 2 - nu*(F_{i+1/2} - F_{i-1/2}) (s904961.lean:26). A random evaluation agrees to 0. A mutation test (swapping one minmod argument) gave a difference of 0.57, so the comparison does detect errors. claims.tvd_cfl = [\"0\",\"1\"] gives '0 ≤ nu → nu ≤ 1'. TVD as in s509874."
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "Stencil layout, checked against the code: step and stepSum both apply H/g to (u(i-1-1), u(i-1), u i, u(i+1), u(i+1+1)). So w 0..w 4 (or the binders um2 um1 u0 up1 up2) are u_{i-2}..u_{i+2}. The layout tables in the headers agree with this, and every statement uses it correctly: F_{i+1/2} uses (w 2, w 3; uLL = w 1) and F_{i-1/2} uses (w 1, w 2; uLL = w 0). Index arithmetic in Fin n / Fin (n+1) is modular, so grids are periodic, as the conservative and tvd kinds need.",
+      "units": ["s362484", "s509874", "s537049", "s563750", "s619023", "s695722", "s904961"],
+      "quotes": ["common/lib/PhysVerify/Scheme.lean:20", "common/lib/PhysVerify/Scheme.lean:34"]
+    },
+    {
+      "what": "Method: I parsed each Lean H/g/flux expression with a small recursive-descent parser written in /tmp, and evaluated it against the spec string (minmod/min/max/abs per functions.md) at 20000 random stencils and lam ≠ 0. Every unit agreed to within 2e-15. I also read each expression by hand. These verdicts rest on the quoted Lean and spec text; the script was only a cross-check.",
+      "units": ["s023383", "s362484", "s509874", "s537049", "s563750", "s619023", "s695722", "s904961"],
+      "quotes": []
+    },
+    {
+      "what": "Writing nu (or lam) for a*lam is plain substitution of params.a = \"1\". It needs no unfolding of the scheme. For range keys the claim is over nu with lam = nu/a, and here that is lam = nu.",
+      "units": ["s509874", "s537049", "s563750", "s695722", "s904961"],
+      "quotes": ["common/spec-format-excerpt.md: 'For the three range keys the checks put lam = nu/a into the update and decide the statement at every nu of the range.'"]
+    },
+    {
+      "what": "Division by lam: Lean's x/0 = 0 gives junk at lam = 0 in s619023, which is harmless (g = 0). In s563750 the writer cancelled lam, so there is no division at all. Neither changes the claim for lam ≠ 0, and spec-format does not count a nu = 0 witness for a spec that divides by lam.",
+      "units": ["s563750", "s619023"],
+      "quotes": ["s619023.lean:21", "s563750.lean:26"]
+    }
+  ]
+}

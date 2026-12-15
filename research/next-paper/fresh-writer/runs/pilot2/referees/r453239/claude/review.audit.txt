@@ -1,0 +1,30 @@
+Clean-room audit for w1464: 26 tool calls; 0 touch a path outside /work, 0 use the network, 10 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1464.jsonl
+
+   1. Bash: cd /work/common; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md; cat -n lib/PhysVerify/Scheme.lean
+   2. Bash: cd /work/common/specs; for f in *.json; do echo "== $f"; cat $f; echo; done
+   3. Bash: cd /work/common/specs && tail -n +1 *.json
+   4. Bash: cd /work/bundles/x/statements && for t in s014669 s023383 s276627; do echo "=========== $t"; cat -n $t.lean; done
+   5. Read: /work/bundles/x/statements/s014669.lean
+   6. Read: /work/bundles/x/statements/s023383.lean
+   7. Read: /work/bundles/x/statements/s276627.lean
+   8. Read: /work/bundles/x/statements/s362484.lean
+   9. Read: /work/bundles/x/statements/s509874.lean
+  10. Read: /work/bundles/x/statements/s537049.lean
+  11. Read: /work/bundles/x/statements/s563750.lean
+  12. Read: /work/bundles/x/statements/s619023.lean
+  13. Read: /work/bundles/x/statements/s695722.lean
+  14. Read: /work/bundles/x/statements/s904961.lean
+  15. Bash: mkdir -p /tmp/rv && cat > /tmp/rv/chk.py <<'EOF' ⏎ import re, math, random, json ⏎ def tok(s): ⏎     s=s.replace('(1 : ℝ)','1').replace('Real.sqrt','sqrt').replace('Scheme.','') ⏎     return re.findall(r'\d+\.?\d*|[A-Za-z_][A-Za-z_0-9]*|[()+\-*/^|]',s) ⏎ class P: ⏎     def __init__(s,t): s.t=t; s.i=   <-- tmp: /tmp/rv, /tmp/rv/chk.py
+  16. Write: /tmp/rv/chk.py   <-- tmp: /tmp/rv/chk.py
+  17. Write: /tmp/rv/run.py   <-- tmp: /tmp/rv/run.py
+  18. Bash: cd /tmp/rv && python3 -I run.py   <-- tmp: /tmp/rv
+  19. Bash: python3 -I /tmp/rv/run.py   <-- tmp: /tmp/rv/run.py
+  20. Bash: cat > /tmp/rv/sanity.py <<'EOF' ⏎ import sys, random ⏎ sys.path.insert(0, '/tmp/rv') ⏎ import run ⏎ from chk import * ⏎ s = run.stmt('s904961').replace('min (w 3 - w 2) (w 2 - w 1)', 'min (w 3 - w 2) (w 1 - w 0)') ⏎ body = run.body_after(s, 'fun w : Fin 5 → ℝ =>') ⏎ e = lean(body) ⏎ st = dict(um2=0.   <-- tmp: /tmp/rv, /tmp/rv/sanity.py
+  21. Write: /tmp/rv/sanity.py   <-- tmp: /tmp/rv/sanity.py
+  22. Bash: python3 -I /tmp/rv/sanity.py   <-- tmp: /tmp/rv/sanity.py
+  23. Edit: /tmp/rv/sanity.py   <-- tmp: /tmp/rv/sanity.py
+  24. Bash: python3 -I /tmp/rv/sanity.py | grep mutant   <-- tmp: /tmp/rv/sanity.py
+  25. Write: /work/review.json
+  26. Bash: python3 -I -c "import json;d=json.load(open('/work/review.json'));print([(u['tag'],u['verdict']) for u in d['units']])"
