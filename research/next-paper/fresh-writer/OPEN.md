@@ -12,15 +12,15 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
 Draft revision 7 (2026-12-15) matches the text to harness v3c, `harness/score.py` and `harness/referee_bundles.py`,
 closes items 13 and 30, and adds item 31 (what revision 7 found). Draft revision 8 (2026-12-15) writes in the team's
 decisions on item 31 and closes it. PREREG-S was signed at revision 8 (AGREED, 2026-12-15). Pilot 1 then fired the
-stop rule (d); revision 9 (2026-12-15, DRAFT) is the redesign and adds item 32.
+stop rule (d); revision 9 (2026-12-15, DRAFT) is the redesign and adds item 32; its final text closes item 32's
+points (a)-(f) after the harness follow-up A''.
 
 **Blocking signature of revision 9:** only **both signatures** (the team signs after review; the fixed inputs of the
-PREREG-S header and section 15 are re-taken at the signing commit, the harness tree with the two commands of section
-15). Nothing else found blocks it: the harness, its control rerun with 0 HARNESS_ERROR and every expected label
+PREREG-S header and section 15 are re-taken at the signing commit, the harness tree with the commands of section 15).
+Nothing else found blocks it: the harness, its control rerun with 0 HARNESS_ERROR and every expected label
 (`signing-rev9/RESULT.md`), SEED2 and the pilot-2 draw (PREREG section 4), the leak check of the new writer input
-(`writer-prompt-check.md`, "Revision 9") and the text are done. The open points of item 32 are for the signers to
-decide or confirm; none needs a harness change before pilot 2 unless the signers choose to have `score.py` enforce
-the read labels of an LC-UNDECIDED unit (item 32, open point (b)), which would be a harness change and a new pin.
+(`writer-prompt-check.md`, "Revision 9"), the harness follow-up A'' (`signing-rev9/A2.md`), the leak check of the new
+referee line and the final text are done, and every point (a)-(f) of item 32 is closed (2026-12-15, final text).
 
 **Blocking signature of revision 8** (history): nothing. PREREG-S is AGREED at revision 8 (signed 2026-12-15; its
 header). Both blockers listed after revision 8 are done:
@@ -434,7 +434,33 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     any such leaf's unit is UNDECIDED**, a symmetric gate (MINMAX_TAC first when either side prints `Real.sqrt`) is
     the fix after pilot 2, and that is a harness change under section 12 (an amendment, a new pin and a control
     rerun; pilot 2 would then be exploratory).
-    **Open, for the signers (found while writing revision 9; none is a harness change unless (b) is chosen):**
+    **Closed in the final text of revision 9 (2026-12-15; decided by the team; (b) and (c) built by the harness
+    follow-up A'', `signing-rev9/A2.md`, harness tree `f5c0b575...`; the final text's tree `fe646385...` differs from
+    it only in `harness/SCORING.md`; PREREG Amendment 1's dated line):**
+    - (a) **Closed: the text stays, now [tested].** `test_burgers_nonconservative_lam_unstated_routes`
+      (`harness/test_harness.py`, no Lean) shows the lam-unstated Burgers negation never takes the telescoping route,
+      gets `witness.lit_proof`'s os_prove and no os_refute, so LC-PROVED or LC-UNDECIDED, never LC-FALSE. Went to
+      PREREG section 7 (LAM-CONVENTION, "What os_prove and os_refute do for a conservation unit").
+    - (b) **Closed: enforced in `score.py`.** An LC-UNDECIDED unit is read only as LC-PROVED, LC-FALSE, AMBIGUOUS or
+      OUR_BUG (`score.NARROW_READS`); LC-* reads are refused on every other route; `LC-PROVED (read)` / `LC-FALSE
+      (read)` are unscored (outside n, k and the LC share), still routed for stop rule (d), counted in
+      `lam_convention`. Reporting rule: every pilot and full report prints the unscored read counts (OS-UNDECIDED and
+      LC-UNDECIDED reads, each by final label) beside the primary rate. Went to PREREG sections 7, 10, 11, 14 and
+      `harness/SCORING.md`.
+    - (c) **Closed: the bundles hold `common/functions.md`** when the writer's stage does, checked against the stager's
+      plan (`e5af8885...`) and scanned; the brief names it in one line; `referee-prompt.md` now `bbe6e5e0...`; the
+      leak check of the line: no steer (`writer-prompt-check.md`, "Revision 9", "The referee line"). Went to PREREG
+      sections 10 (diff block and Bundles (i)), 15 and Amendment 1. One point is argued, not tested: the refusal of
+      one `--bundle` call over writer runs whose stages disagree on the file has no test (PREREG section 10 (i)).
+    - (d) **Closed: confirmed.** The full run writes the 88 in every case; pilot 2's 10 join the primary only if
+      pilot 2 counts. Reason: a pilot that does not count had its text changed after its outputs were seen, so its
+      units are tuned-on, like pilot 1's. Went to PREREG sections 4 and 12.
+    - (e) **Closed: confirmed.** `runs/pilot2/` and `score.py --phase pilot` (PREREG section 4).
+    - (f) **Closed: a preregistered sensitivity.** The primary rate is also reported without every unit of a cluster
+      that holds a pilot-1 unit: cl05, cl13, cl34 (one unit each in the 88) and cl56, cl57 (pilot 2's two tvd_harten
+      units); the 88 keep 85 units in 59 clusters, the 98 keep 93 in 63 (`tools/pilot1_clusters.py`). Went to PREREG
+      sections 4, 13, 14 and 16.
+    The points as they were written before the decisions (history):
     - (a) **The two conservation references without a Φ_ref.** 38 of 40 conservation references give the telescoping
       route a Φ_ref; the Burgers nonconservative update and the shallow-water nonconservative one do not. The brief
       said a lam-unstated unit there is LC-UNDECIDED by construction. As built, that is not quite so: the shallow-water
