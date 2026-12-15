@@ -109,8 +109,8 @@ Lean tests deselected and no skip allowed. The frozen arm S harness stays outsid
     obligation, pol_eq), no longer `(a)`; every other label keeps its source.
 5.4 `score.py:22-24`, `score.py:52-53`: `POPMAP` is `fresh-writer/harness/controls-v3c/population_map.json`, the
     comparator's (byte-identical to v3b's, `POPMAP_SHA256` c40cd830...); `SCORING.md:10`, `:60` say so.
-5.5 `controls.py:1-11`, `controls.py:45-47`: `CTRL` is this tree's `controls-v4/` (none exists yet; no control was
-    run), `PREV` arm S's `controls-v3c/` (read only), `PREV_NAME` empty (v3c already has the C4 names c4.py writes).
+5.5 `controls.py:1-11`, `controls.py:45-47`: `CTRL` is this tree's `controls-v4/` (no control was run; it holds only
+    the Lean check of 5.8, in a subfolder), `PREV` arm S's `controls-v3c/` (read only), `PREV_NAME` empty (v3c already has the C4 names c4.py writes).
     `c3.py:3-5`, `:33`, `c4.py:1`, `:25`: `CTRL` likewise `controls-v4/`.
 5.6 Copy-in source (OPEN 34 follow-up): `SCORING.md:142-173` ("Referee copy-in", steps 2-3): every file comes from the
     office's `state/clean/<id>/` (`review.json`, `manifest.json` -> public form `review.clean.json`, `audit.txt`);
@@ -125,4 +125,8 @@ Lean tests deselected and no skip allowed. The frozen arm S harness stays outsid
     never the worktree), `:447` (SCORING.md's copy-in text and the worked example's six sha256s, checked against the
     committed pilot-2 files), `:468` (POPMAP and its sha256 = v3b's bytes), `:476` (CTRL / PREV), `:496`
     (`source_of`).
-5.8 Real Lean (not committed; outputs under /tmp): see the commit message of the C3 check and the final report.
+5.8 Real Lean: `controls-v4/c3-polarity-check/` (README.md there). C3 (arm S's v3c statements) at N and 2N: N1 and
+    N3 are MISMATCH polarity, each with `pol_dom` and `pol_eq` proved. There is no outcome or direction change
+    against the revision-9 signing run of the same statements. Against arm S's `controls-v3c` (which predates
+    revision 9) the one change is L1 LAM-CONVENTION -> LC-PROVED, revision 9's LC split. The demo pairs are
+    STRUCTURE_DIFFERS in Lean, and the literal-negation control is MISMATCH polarity with its certificate.

@@ -1,0 +1,24 @@
+{
+ "references": {
+  "demo #0": {
+   "statement": "∀ x : ℝ, 0 ≤ x → (0 ≤ x ∧ 0 ≤ x + 1)",
+   "lean_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "demo #1": {
+   "statement": "∀ x : ℝ, 0 ≤ x → x < 0",
+   "lean_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "demo #2": {
+   "statement": "∀ x : ℝ, 0 ≤ x → ¬ (x < 0)",
+   "lean_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "demo #3": {
+   "statement": "∀ x : ℝ, 0 ≤ x → 0 ≤ x",
+   "lean_check": "positivity",
+   "verdict": "VERIFIED"
+  }
+ }
+}

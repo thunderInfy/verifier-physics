@@ -1,0 +1,171 @@
+{
+ "counts": {
+  "MATCH": 1,
+  "MISMATCH": 1,
+  "STRUCTURE_DIFFERS": 2
+ },
+ "heartbeats": 4000000,
+ "inputs": {
+  "refs_sha256": "cb02edf4ed5c8ffcd870c9c3e3b9ce2990681bf264f68152c26dd02e7b1eff2e",
+  "skipped": [],
+  "statements_sha256": "7ea53751d6389bfb4af366dc56e28ba36adacfc3e175d73643adfbbc21379f1c"
+ },
+ "lean_files": 1,
+ "normalizer": {
+  "applied": 0,
+  "certified": 0,
+  "escapes": [
+   "de Morgan",
+   "the brief's example"
+  ],
+  "uncertified": []
+ },
+ "obligations": 17,
+ "scoring": "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)",
+ "units": {
+  "de Morgan": {
+   "detail": "StructureError: connective ∨ vs ∧ at ((0 ≤ x) ∧ (0 ≤ (x + 1))) (the literal signs differ, but the bodies do not align: no polarity certificate can be stated, so no MISMATCH polarity)",
+   "elab": true,
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "outcome": "STRUCTURE_DIFFERS",
+   "params": {
+    "fresh": [
+     "x"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "x"
+    ]
+   },
+   "ref": "demo #0"
+  },
+  "literal negation (certificate control)": {
+   "detail": "the literal is B in one statement and ¬ B in the other; certificate: pol_dom (the point is in both domains) and pol_eq (the bodies are equivalent there) proved in Lean",
+   "direction": "polarity",
+   "elab": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "pol_dom": true,
+    "pol_eq": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "x"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "x"
+    ]
+   },
+   "polarity_point": {
+    "x": "0"
+   },
+   "ref": "demo #1",
+   "witnesses": [
+    {
+     "lean": true,
+     "on": "polarity",
+     "point": {
+      "x": "0"
+     },
+     "role": "P"
+    }
+   ]
+  },
+  "same literal (control)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "x"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "x"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "demo #2",
+   "witnesses": []
+  },
+  "the brief's example": {
+   "detail": "StructureError: connective < vs ≤ at (0 ≤ x) (the literal signs differ, but the bodies do not align: no polarity certificate can be stated, so no MISMATCH polarity)",
+   "elab": true,
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "outcome": "STRUCTURE_DIFFERS",
+   "params": {
+    "fresh": [
+     "x"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "x"
+    ]
+   },
+   "ref": "demo #3"
+  }
+ }
+}

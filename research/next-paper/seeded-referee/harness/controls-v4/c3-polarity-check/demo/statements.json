@@ -1,0 +1,14 @@
+{
+ "the brief's example": {
+  "statement": "∀ x : ℝ, 0 ≤ x → ¬ (x < 0)"
+ },
+ "de Morgan": {
+  "statement": "∀ x : ℝ, 0 ≤ x → ¬ (x < 0 ∨ x + 1 < 0)"
+ },
+ "same literal (control)": {
+  "statement": "∀ x : ℝ, 0 ≤ x → ¬ (x < 0)"
+ },
+ "literal negation (certificate control)": {
+  "statement": "∀ x : ℝ, 0 ≤ x → ¬ (x < 0)"
+ }
+}
