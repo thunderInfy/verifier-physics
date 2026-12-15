@@ -418,7 +418,7 @@ it cannot change the value of the term. None is a harness miss, so there is no f
 ## v3 (2026-12-15)
 
 Five changes the team decided before signature, then every control rerun. Commits, in this order: the code and tests
-(`42ea036d`), the expected labels of every control (`c6270986`, before any v3 control run), the runs (`a2793b09`), these notes. v2's inputs and
+(`6136d177`), the expected labels of every control (`ed113100`, before any v3 control run), the runs (`8ca79d16`), these notes. v2's inputs and
 outputs stay in `controls/`; v3's are in `controls-v3/` (`controls.py`, `c3.py`, `c4.py` now write there). Items 1, 6
 and 8 of the list above ("Where the brief, PREREG-S ... disagree") and the second and third "Known limits of the
 normal form" are resolved by (a)-(e) below; item 4 is resolved by (a).
@@ -601,8 +601,8 @@ MATCH. Share to the reads: C3 2 / 30 (K1 STRUCTURE_DIFFERS by design, Q3 UNDECID
 ## v3b: BINDER-ORDER (2026-12-15)
 
 Parameters are still matched by position. On top of that there is one preregistered guard. Commits, in this order:
-code and tests (`53fce5bd`), C3 rows B1-B4 with their expected labels (`4022b995`, before any v3b run), the runs
-(`2a6bccd0`), these notes. v3's files stay in `controls-v3/`.
+code and tests (`af4d3301`), C3 rows B1-B4 with their expected labels (`92546667`, before any v3b run), the runs
+(`882bcef6`), these notes. v3's files stay in `controls-v3/`.
 
 ### The rule [code; tested; run]
 
