@@ -7,7 +7,8 @@ Usage (from the repository root):
 Deterministic: the same inputs give byte-identical files. It reads, and never writes, MAIN_STORE at the pin, the spec
 files (through `tools/sign_cover.py`'s `unit_specs`, as arm 10.ii's builder does), `benchmark/sign_cover/
 lean_harten_results.json` (through `sign_cover.claim_theorems`) and arm 10.ii's `key.json`. It refuses to run if the
-store's sha256 is not the pinned one, or (where git history is present) if any input path differs from the pin commit.
+store's sha256 is not the pinned one, or (where git history is present) if any input path differs from the pin commit
+(apart from the files PINNED_EXCLUDE names one by one, which it does not read).
 
 A statement unit (PREREG-S.md section 3) is the Lean statement behind the claim verdicts of one scalar spec unit of
 MAIN_STORE that carry the whole-statement label `proven (Lean)` (with or without a caveat) and are decided by one check
@@ -48,6 +49,12 @@ KEY_10II_SHA256 = "e73806694dd00abbd58c326b6767eea7387a77358d3c53ead6659180774a1
 # input paths that must equal the pin (checked with git where history is present)
 PINNED_PATHS = ("physverify", "tools/sign_cover.py", "schemes", "benchmark", "lean/PhysVerify/Scheme.lean", STORE,
                 KEY_10II)
+# files under PINNED_PATHS that may differ from the pin, named one by one (git pathspecs; the broad pins stay).
+# 2026-12-15: aa12f986 regenerated the report of benchmark/differential/fix1/partial_domain.py (its spec count
+# 189 -> 191). Nothing this script reads uses these two files (not select_pilot.py, harness/, tools/sign_cover.py or
+# physverify/), so the pin 0974ca76 still means what it says.
+PINNED_EXCLUDE = (":(exclude)benchmark/differential/fix1/PARTIAL_DOMAIN.md",
+                  ":(exclude)benchmark/differential/fix1/partial_domain.json")
 SEED = "P2 arm S pilot, 2026-12-14"
 PER_STRATUM = 2
 MIN_TARGETS = 3
@@ -90,7 +97,7 @@ def check_inputs() -> None:
     has_pin = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{PIN}^{{commit}}"],
                              capture_output=True).returncode == 0
     if has_pin:
-        diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", PIN, "--", *PINNED_PATHS])
+        diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", PIN, "--", *PINNED_PATHS, *PINNED_EXCLUDE])
         if diff.returncode != 0:
             sys.exit(f"refused: an input path differs from the pin {PIN[:8]} ({' '.join(PINNED_PATHS)})")
 
