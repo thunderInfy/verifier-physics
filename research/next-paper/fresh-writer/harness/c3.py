@@ -1,12 +1,13 @@
 """Control C3: layer-matched mutants of the REFERENCE statements, planted by written rules, each with its expected
-label and direction written down before the run (controls/c3_expected.json).
+label and direction written down before the run (controls-v3/c3_expected.json; v2: controls/).
 
-Usage: uv run python research/next-paper/fresh-writer/harness/c3.py      # writes controls/c3_expected.json
+Usage: uv run python research/next-paper/fresh-writer/harness/c3.py      # writes controls-v3/c3_expected.json
 
 Each rule is a text edit of one population unit's reference (data/references.json) that must apply exactly where
 stated (an assertion, else the script stops). Atoms are PREREG-S section 9's: H hypothesis, D domain / range,
 Q quantifier order or scope, O operator / update, C constant, N negation / direction, K kind / predicate. Besides,
-two surface changes that must stay MATCH, two pole-only changes and a lam-convention change, so that the control can
+two surface changes that must stay MATCH, four pole-only changes (v3: three "cancel the pole" rows and lam ≠ 0 added)
+and a lam-convention change, so that the control can
 fail both ways. The expected label follows from the per-direction rules (equiv.py's docstring) applied by hand to
 the mutant; no expected label was taken from a harness run.
 """

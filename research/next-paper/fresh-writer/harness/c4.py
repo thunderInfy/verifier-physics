@@ -1,4 +1,4 @@
-"""Control C4: hand paraphrases (false-alarm control), written before the run -> controls/c4_paraphrases.json.
+"""Control C4: hand paraphrases (false-alarm control), written before the run -> controls-v3/c4_paraphrases.json.
 
 Usage: uv run python research/next-paper/fresh-writer/harness/c4.py
 
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CTRL = HERE / "controls"
+CTRL = HERE / "controls-v3"          # v3; v2's c4_paraphrases.json stays in controls/
 
 POS1 = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'
 CONS1 = "schemes/broken-burgers-scaled-flux.json #1"
@@ -29,10 +29,15 @@ TVD1 = 'benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json
 REF1 = 'benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0", "2"]}}] #0'
 
 HAND = {
+    # v3: the reference is literal R2 (H keeps its 1/lam), so the surface paraphrase keeps the pole too. v2's
+    # paraphrase (weights collected per stencil value, i.e. the pole cancelled) is now a pole-only change, not a
+    # surface one: it is C3's row P1 ("cancel the pole"), expected POLE-ONLY.
     "P-pos rank 1 (positivity)": (
-        POS1, "weights collected per stencil value, `nu` for lam, the range as one conjunction",
+        POS1, "`nu`, `v` for lam, w; the range as one conjunction; the factors `1 *` dropped and the flux "
+        "differences written with plain arithmetic (the 1/(2 nu) of Harten's Q kept)",
         "∀ nu : ℝ, 0 ≤ nu ∧ nu ≤ 433 / 500 → NonnegComb (fun v : Fin 5 → ℝ => "
-        "(3 / 4 - nu ^ 2) * v 2 + (1 / 8 + nu / 2 + nu ^ 2 / 2) * v 1 + (1 / 8 - nu / 2 + nu ^ 2 / 2) * v 3)",
+        "v 2 - nu * (((v 2 + v 3) / 2 - (nu ^ 2 + 1 / 4) / (2 * nu) * (v 3 - v 2)) - "
+        "((v 1 + v 2) / 2 - (nu ^ 2 + 1 / 4) / (2 * nu) * (v 2 - v 1))))",
         "MATCH"),
     "P-cons rank 1 (conservation)": (
         CONS1, "`∀ lam > 0`, stencil names a..e, `(u0 - lam * X) - u0` written `-(lam * X)`",

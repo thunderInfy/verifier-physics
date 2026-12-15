@@ -1,0 +1,9 @@
+{
+ "N-exists rank 1, ∃ form (refutation)": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+ "N-instance rank 1, concrete instance (refutation)": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+ "P-cons rank 1 (conservation)": "schemes/broken-burgers-scaled-flux.json #1",
+ "P-cst rank 1 (consistency)": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+ "P-pos rank 1 (positivity)": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+ "P-ref rank 1, ¬ ∀ form (refutation)": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+ "P-tvd rank 1 (tvd_harten)": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0"
+}
