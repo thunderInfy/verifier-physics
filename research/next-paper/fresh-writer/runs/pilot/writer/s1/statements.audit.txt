@@ -1,0 +1,9 @@
+Clean-room audit for w1445: 5 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1445.jsonl
+
+   1. Bash: cat tasks.md schema.md common/spec-format-excerpt.md common/claimkinds-excerpt.md; wc -l common/lib/PhysVerify/Scheme.lean common/specs/*.json
+   2. Bash: cat common/lib/PhysVerify/Scheme.lean; for spec in common/specs/*.json; do printf '\n%s\n' "$spec"; cat "$spec"; done
+   3. Bash: cat schema.md common/claimkinds-excerpt.md common/spec-format-excerpt.md
+   4. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ rows = {} ⏎ def put(key, statement, notes=""): ⏎     rows[key] = dict(statement=statement, notes=notes) ⏎  ⏎ def minmod(x,y): ⏎     return f"(max 0 (min ({x}) ({y})) + min 0 (max ({x}) ({y})))" ⏎  ⏎ def tvd_flux(i, superbee): ⏎     x, y = f
+   5. Bash: python3 - <<'PY' ⏎ import json,re,random ⏎ from fractions import Fraction as Q ⏎ from pathlib import Path ⏎ rows=json.loads(Path('statements.json').read_text()) ⏎ tasks=[[part.strip() for part in line.strip('|').split('|')] for line in Path('tasks.md').read_text().splitlines() if line.startswith('| 

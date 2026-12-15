@@ -1,0 +1,397 @@
+{
+ "counts": {
+  "MATCH": 3,
+  "MISMATCH": 1,
+  "STRUCTURE_DIFFERS": 4,
+  "UNDECIDED": 2
+ },
+ "heartbeats": 4000000,
+ "inputs": {
+  "refs_sha256": "1b46e7ae1ea538527d10eacf501ab2c9850e5de3beab45fe93831985c86020a8",
+  "skipped": [],
+  "statements_sha256": "4f28eef83bcef34496796d95630c2d24fa3d4e247f6b55cbc9f8534ac8c64add"
+ },
+ "lean_files": 1,
+ "obligations": 72,
+ "scoring": "per-direction v3c",
+ "units": {
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w02",
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"upwind-advection.json\", {}] #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w09",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "id": "w07",
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam",
+     "uL",
+     "uR"
+    ],
+    "fresh_types": [
+     "ℝ",
+     "ℝ",
+     "ℝ"
+    ],
+    "ref": [
+     "lam",
+     "uL",
+     "uR"
+    ]
+   },
+   "perm": {
+    "[0, 2, 1]": {
+     "eqA": false,
+     "incA": true,
+     "incB": true,
+     "perm": true
+    },
+    "[1, 0, 2]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[1, 2, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 0, 1]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 1, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    }
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w03",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "UNDECIDED",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w06",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "203/300"
+     },
+     "role": "B"
+    },
+    {
+     "fresh_value": "299/100",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100"
+     },
+     "ref_value": "597/200",
+     "role": "T",
+     "state": {
+      "w": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "7"
+      ]
+     }
+    }
+   ]
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1": {
+   "detail": "StructureError: bound variable type: ℝ vs ((Fin 1) → ℝ)",
+   "elab": true,
+   "id": "w10",
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "outcome": "STRUCTURE_DIFFERS",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1"
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #0": {
+   "detail": "StructureError: 2 real parameters (lam, u) vs the reference's 1 (lam)",
+   "elab": true,
+   "id": "w04",
+   "next": "located reads",
+   "outcome": "STRUCTURE_DIFFERS",
+   "params": {
+    "fresh": [
+     "lam",
+     "u"
+    ],
+    "fresh_types": [
+     "ℝ",
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #0"
+  },
+  "schemes/broken-burgers-scaled-flux.json #1": {
+   "detail": "StructureError: bound variable type: ℝ vs ((Fin 1) → ℝ)",
+   "elab": true,
+   "id": "w08",
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "outcome": "STRUCTURE_DIFFERS",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "ref": "schemes/broken-burgers-scaled-flux.json #1"
+  },
+  "schemes/limiters/advection-minmod.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w01",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "UNDECIDED",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-minmod.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json #0": {
+   "detail": "StructureError: body: ((((((lam + (((max 0 (min (lam - lam) (lam - lam))) + (min 0 (max (lam - lam) (l vs (∀ (q : ((Fin 1) → ℝ)), (True → (((((((q 0) + ((((((0 : ℝ) + (((((q 0) - (q 0)) ",
+   "elab": true,
+   "id": "w05",
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "outcome": "STRUCTURE_DIFFERS",
+   "params": {
+    "fresh": [
+     "u"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "ref": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0"
+  }
+ }
+}
