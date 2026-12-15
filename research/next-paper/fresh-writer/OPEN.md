@@ -17,7 +17,10 @@ the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 
    main at revision 2, so its unit-by-unit check against this list has not been made. (Context only: the harness's
    early count over its unfolded store keys, 15 weaker / 12 stronger / 96 match, is consistent with this list: the 13
    weaker plus the 2 domain-only pole units u09 and u18 give 15; the 10 OS-PROVED plus the REFUTED pole unit plus the
-   folded superbee-wide-cfl copy give 12. Not checked unit by unit.)
+   folded superbee-wide-cfl copy give 12. Not checked unit by unit.) Revision 3: the harness's control runs reached
+   main while revision 3 was written (`b5d5a2c0`); `harness/controls/COMPARE.md` there reports C1 counts 82 / 13 / 10
+   / 3 (the same as this list) and "Agree: 108 of 108" against the harness's own rule-derived list. Revision 3 did
+   not compare that list with PREREG section 8 unit by unit, so the item stays PENDING on that check only.
 2. **`lmp_claim` stratum: decided (accepted as drafted).** 2 units, full run only, not in the pilot. sign_cover's
    other whole statements are excluded: the `_monotone3` gluing statements (the source of 10.ii's 4 monotone decoys)
    and `_positive_depth_all_n` (systems). What is lost: the population has no `monotone_under_cfl` VERIFIED statement

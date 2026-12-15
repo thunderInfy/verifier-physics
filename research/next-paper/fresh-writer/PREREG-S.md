@@ -507,9 +507,11 @@ before the run.
     unit: R1 = R3, no change). In all 9 + 8 + 3 + 53 = 73 clusters.
 
   The harness's run must agree with this list UNIT BY UNIT (label and direction); any disagreement blocks the writer
-  run. The harness's own dry run over the unfolded store keys (`harness/dryrun/d1_equiv.json`) is not on main at the
-  time of this revision (revision 3: `git log main -- research/next-paper/fresh-writer/harness` is empty); its
-  unit-by-unit check against this list is PENDING (`OPEN.md` item 1).
+  run. The harness's own dry run over the unfolded store keys (`harness/dryrun/d1_equiv.json`) was not on main at the
+  time of revision 2. (Revision 3: the harness reached main while this revision was written, `b5d5a2c0`; its
+  `harness/controls/COMPARE.md` reports C1 counts MATCH 82, MISMATCH 13, OS-PROVED 10, POLE-ONLY 3, the same as this
+  list, and "Agree: 108 of 108" against its own rule-derived expected list. This revision did not compare that list
+  with the one above unit by unit.) That unit-by-unit check against this list is PENDING (`OPEN.md` item 1).
 - **C2, reference-as-fresh.** Fresh = the reference. Expected: MATCH on every unit with a reference.
 - **C3, layer-matched mutants [decided, replaces revision 1's G1-enc mutants].** Mutants of THIS arm's references,
   planted by a written rule (the C3 rule file, sha256 in section 15) before any writer run; the harness owner builds
