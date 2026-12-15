@@ -842,3 +842,49 @@ state the same definition is now a test outside the writer input (`tests/test_fr
 The pilot zero-error rule and the rates line print `score.ERRORS_TEXT` (the labels of ERRORS joined by " + ":
 MISMATCH + OS-FALSE + LC-FALSE), so the printed rule names every label k counts. Test:
 `test_printed_error_rule_names_every_error_label` (`test_scoring.py`).
+
+## Revision 9, A'' (2026-12-15): reads of an LC-UNDECIDED unit; functions.md in the referee bundles
+
+Two changes the team decided before signing revision 9 (`OPEN.md` item 32 (b), (c)), and a test for 32 (a). Neither
+touches the equivalence path (`equiv.py`, `structure.py`, `witness.py`, the normalizers, `leanrun.py`,
+`stage_writer.py` are byte-identical), so no equivalence label can move; the controls are not rerun. The evidence
+for the new pin is `../signing-rev9/A2.md`.
+
+### The read rule on LC-UNDECIDED (`score.py`) [code; tested]
+
+Before, `read_label` restricted only the OS-UNDECIDED route: a read MATCH on an LC-UNDECIDED unit was scored as
+MATCH, so a reader could put a unit Lean did not decide into n. Now LC-UNDECIDED behaves as OS-UNDECIDED
+(`score.NARROW_READS`): it accepts only LC-PROVED, LC-FALSE, AMBIGUOUS and OUR_BUG (anything else refused), and an
+LC-PROVED / LC-FALSE read is refused on every other route. The final labels `LC-PROVED (read)` / `LC-FALSE (read)`
+are unscored (not in `SCORED`: not in n, k or the LC share), in `REFEREE_UNSCORED`, counted in `lam_convention`
+(`lc_summary`), and the unit keeps its route, so it stays counted in stop rule (d). Why: a read is not a proof; the
+OS-UNDECIDED rule already says so, and the LC split is the same kind of question (does the lam-unstated statement
+hold?). OS-PROVED / OS-FALSE reads on STRUCTURE_DIFFERS and UNDECIDED stay allowed, as before (SCORING.md choice 4).
+Tests (`test_scoring.py`): MATCH, MISMATCH, OS-PROVED, OS-FALSE on LC-UNDECIDED refused; LC-PROVED / LC-FALSE reads
+unscored, routed, in `lam_convention`; LC-* reads refused on OS-UNDECIDED, STRUCTURE_DIFFERS, UNDECIDED; an
+OS-PROVED read on STRUCTURE_DIFFERS unchanged.
+
+### `common/functions.md` in the referee bundles (`referee_bundles.py`) [code; tested]
+
+The referee must see the definitions the writer saw. Each bundle's `common/` now holds `common/functions.md` when
+the writer's stage does; `check_stage` requires its bytes to equal `stage_writer.functions_md()` (sha256
+`e5af8885...`). A stage without it (before revision 9: pilot 1) gives bundles without it and the build succeeds.
+The writer runs of one build must agree (all with or all without; else refused). `bundles.json` records it
+(`functions_md`: present and sha256 at the top level, a flag per bundle); `scan_bundle` scans it like every staged
+file. The brief names the file in one line, added by `DIFF` after line 7 of 10.ii's `prompt.md` (the end of the
+paragraph that lists `/work/common/`): "`/work/common/functions.md` gives the functions a spec may use, `abs`,
+`min` / `max` and `minmod`, as the spec format defines them." `referee-prompt.md` regenerated with `--prompt`, and
+PREREG-S section 10's diff block holds the new hunk (`test_prompt_diff_is_section_10s`). The match-rule paragraph is
+byte-identical. One file serves every bundle, so a pre-revision-9 bundle's brief also names the file it lacks; no
+referee run of such a bundle is planned (pilot 1 stopped before its referees). Tests (`test_scoring.py`): a revision
+9 stage's bundles hold the plan's bytes; a changed `functions.md` is reported by `check_stage` and refused by
+`build`; a stage without it builds bundles without it, otherwise byte-identical; the scan finds a planted label,
+writer id, forbidden token or reference text in it; the brief names it once.
+
+### OPEN 32 (a), tested [test only]
+
+`test_burgers_nonconservative_lam_unstated_routes` (`test_harness.py`, no Lean): for the nonconservative Burgers
+unit (the one REFUTED conservation unit, no Φ_ref) with the lam range dropped, `equiv.plan` never calls the
+telescoping route (patched to fail if called), states the old os_prove (`witness.lit_proof`: lam = -1/2 and a state)
+and no os_refute; `equiv.outcome` then gives LC-PROVED or LC-UNDECIDED, never LC-FALSE, whatever Lean answers. As
+OPEN 32 (a) argued.
