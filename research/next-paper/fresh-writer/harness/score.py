@@ -21,11 +21,12 @@ And from the pinned tree: population.txt (stratum, cluster), harness/controls-v3
 key and copies), harness/data/references.json (reference texts, checked against equiv's refs sha) and
 harness/data/store_units.json (each unit's resolved spec file, for families).
 
-The scoring unit (PREREG-S section 3): one writer input = one stage-manifest id. Its statement is scored against
-every unit key of its group by equiv.py; the unit's label is the label of its representative key (the manifest's
-`ids` entry, the first key of the group, which is the population row; section 3's "the first by unit id is kept").
-Every other key of the group is a folded copy: listed with its label, never counted (a copy whose label differs is
-flagged).
+A unit is a unit key (the team's decision, 2026-12-15). A stage-manifest id is one writer input (PREREG-S section 3):
+equiv.py scores its one statement against every unit key of its group, and this script copies everything about the
+id to every key of the group: its statement, MISSING (an absent or blank statement makes every key of the group
+MISSING) and each referee's verdict on its statement file. Each key keeps its own equiv record and so its own label.
+With the population's 108 row keys staged, every group has one key; a folded copy (population_map.json `copies`) is
+a unit only if it was staged.
 """
 
 from __future__ import annotations
@@ -358,7 +359,8 @@ class WriterRun:
 
 
 def resolve_run(run: WriterRun, pop: dict, refs: dict, reads: dict) -> tuple[list[dict], list[dict]]:
-    """(units, extra): one dict per stage-manifest id with its final label, and the EXTRA ids of statements.json."""
+    """(units, extra): one dict per unit key of the stage manifest with its final label (the id's one statement is
+    copied to every unit key of its group, and so is MISSING), and the EXTRA ids of statements.json."""
     if run.equiv.get("inputs", {}).get("refs_sha256") != sha256(REFS.read_bytes()):
         raise Refused(f"{run.dir}/equiv.json was computed against another references.json (refs_sha256)")
     recs = record_index(run.equiv)
@@ -370,76 +372,74 @@ def resolve_run(run: WriterRun, pop: dict, refs: dict, reads: dict) -> tuple[lis
              for i in sorted(set(run.statements) - set(ids))]
     units = []
     for pos, wid in enumerate(sorted(ids), 1):
-        keys = run.manifest["duplicates"][wid]
-        rep = ids[wid]
-        if rep not in pop or pop[rep]["copy_of"]:
-            raise Refused(f"{run.name}/{wid}: {rep} is not a population row (population.txt / population_map.json)")
+        group = run.manifest["duplicates"][wid]
         fresh = statement_text(run.statements.get(wid))
-        u = {"run": run.name, "id": wid, "position": pos, "key": rep, "row": pop[rep]["row"],
-             "stratum": pop[rep]["stratum"], "cluster": pop[rep]["cluster"], "statement": fresh,
-             "reference": refs[rep]["statement"] if rep in refs else None, "copies": [], "route": None,
-             "narrowed": False, "direction": None, "notes": []}
-        if run.failed:
-            u.update(label="RUN_FAILED", source="writer manifest", base=None)
-            u["notes"].append("writer run FAILED (" + "; ".join(run.failed) + "): left out")
-            units.append(u)
-            continue
-        if fresh is None:
-            v = run.statements.get(wid)
-            u.update(label="MISSING", source="stage manifest vs statements.json", base=None)
-            u["notes"].append("no entry" if v is None else "empty or blank statement" if isinstance(v, dict) and
-                              isinstance(v.get("statement"), str) else "no statement string")
-            units.append(u)
-            continue
-        rec = recs.get(rep)
-        if rec is None:
-            if any(rep in s and "no reference" in s for s in skipped) or rep not in refs:
-                u.update(label="NO_REFERENCE", source="references.json", base=None)
-                units.append(u)
-                continue
-            raise Refused(f"{run.name}/{wid}: a statement but no equiv record for {rep}")
-        for ck in keys:
-            if ck != rep:
-                crec = recs.get(ck)
-                u["copies"].append({"key": ck, "outcome": crec["outcome"] if crec else None,
-                                    "direction": crec.get("direction") if crec else None})
-                if crec and (crec["outcome"], crec.get("direction")) != (rec["outcome"], rec.get("direction")):
-                    u["notes"].append(f"copy {ck} has another label ({crec['outcome']}): flagged, not counted")
-        u["equiv"] = rec
-        if recs2 is not None and rep in recs2:
-            u["label_2N"] = [recs2[rep]["outcome"], recs2[rep].get("direction")]
-        u["base"] = rec["outcome"]
-        u["direction"] = rec.get("direction")
-        trig = harness_triggers(rec)
-        if trig:
-            u.update(label="HARNESS_ERROR", source="harness", harness_error=trig,
-                     obligations=rec.get("obligations", {}), normal_form=rec.get("normal_form", {}))
-            units.append(u)
-            continue
-        if rec["outcome"] == "ELAB_FAIL":
-            u.update(label="ELAB_FAIL", source="(a)")
-            tag = f"elab_u{names.index(rec['_name']):03d}"
-            if run.errors is not None:
-                u["lean_errors"] = run.errors.get(tag, [])
-            units.append(u)
-            continue
-        read = reads.get(rep)
-        if rec["outcome"] in ROUTES:
-            u["route"] = rec["outcome"]
-            u["narrowed"] = rec["outcome"] == "UNDECIDED" and "mix_point" in rec
-            if read is None:
-                u.update(label="PENDING_READS", source="(d), not yet read")
-            else:
-                u.update(read_label(u, read))
-            units.append(u)
-            continue
-        u.update(label=rec["outcome"], source=source_of(rec))
-        if read and read.get("label") == "OUR_BUG":
-            u.update(label="OUR_BUG", source="(d)")
-        if read:
-            u["atoms"] = atoms_of(read)
-        units.append(u)
+        for key in group:
+            if key not in pop:
+                raise Refused(f"{run.name}/{wid}: {key} is not a population unit (population.txt and "
+                              "population_map.json, rows and folded copies)")
+            u = {"run": run.name, "id": wid, "position": pos, "key": key, "group": group, "row": pop[key]["row"],
+                 "copy_of": pop[key]["copy_of"], "stratum": pop[key]["stratum"], "cluster": pop[key]["cluster"],
+                 "statement": fresh, "reference": refs[key]["statement"] if key in refs else None, "route": None,
+                 "narrowed": False, "direction": None, "notes": []}
+            units.append(resolve_unit(u, run, recs, recs2, skipped, names, reads))
     return units, extra
+
+
+def resolve_unit(u: dict, run: WriterRun, recs: dict, recs2: dict | None, skipped: list, names: list,
+                 reads: dict) -> dict:
+    key, wid = u["key"], u["id"]
+    if run.failed:
+        u.update(label="RUN_FAILED", source="writer manifest", base=None)
+        u["notes"].append("writer run FAILED (" + "; ".join(run.failed) + "): left out")
+        return u
+    if u["statement"] is None:
+        v = run.statements.get(wid)
+        u.update(label="MISSING", source="stage manifest vs statements.json", base=None)
+        u["notes"].append("no entry" if v is None else "empty or blank statement" if isinstance(v, dict) and
+                          isinstance(v.get("statement"), str) else "no statement string")
+        return u
+    rec = recs.get(key)
+    if rec is None:
+        if any(key in s and "no reference" in s for s in skipped) or key not in refs_keys(u):
+            u.update(label="NO_REFERENCE", source="references.json", base=None)
+            return u
+        raise Refused(f"{run.name}/{wid}: a statement but no equiv record for {key}")
+    u["equiv"] = rec
+    if recs2 is not None and key in recs2:
+        u["label_2N"] = [recs2[key]["outcome"], recs2[key].get("direction")]
+    u["base"] = rec["outcome"]
+    u["direction"] = rec.get("direction")
+    trig = harness_triggers(rec)
+    if trig:
+        u.update(label="HARNESS_ERROR", source="harness", harness_error=trig,
+                 obligations=rec.get("obligations", {}), normal_form=rec.get("normal_form", {}))
+        return u
+    if rec["outcome"] == "ELAB_FAIL":
+        u.update(label="ELAB_FAIL", source="(a)")
+        tag = f"elab_u{names.index(rec['_name']):03d}"
+        if run.errors is not None:
+            u["lean_errors"] = run.errors.get(tag, [])
+        return u
+    read = reads.get(key)
+    if rec["outcome"] in ROUTES:
+        u["route"] = rec["outcome"]
+        u["narrowed"] = rec["outcome"] == "UNDECIDED" and "mix_point" in rec
+        if read is None:
+            u.update(label="PENDING_READS", source="(d), not yet read")
+        else:
+            u.update(read_label(u, read))
+        return u
+    u.update(label=rec["outcome"], source=source_of(rec))
+    if read and read.get("label") == "OUR_BUG":
+        u.update(label="OUR_BUG", source="(d)")
+    if read:
+        u["atoms"] = atoms_of(read)
+    return u
+
+
+def refs_keys(u: dict) -> set:
+    return {u["key"]} if u["reference"] is not None else set()
 
 
 def read_label(u: dict, read: dict) -> dict:
@@ -472,10 +472,10 @@ def scored(u: dict) -> bool:
     return u["label"] in SCORED and not u["narrowed"]
 
 
-def rate(units: list[dict], event, m_fail: int | None = None) -> dict:
+def rate(units: list[dict], event, n_skip: int | None = None) -> dict:
     """A rate over S = units: per unit k/n with its Clopper-Pearson interval, per cluster (each cluster that meets S
     weight 1, score = the mean of its units' outcomes) with the cluster-bootstrap interval (the headline), and the
-    zero-event bounds of section 12; with m_fail, the worst case (k + m) / (n + m)."""
+    zero-event bounds of section 12; with n_skip, the worst case (k + n_skip) / (n + n_skip)."""
     n, k = len(units), sum(1 for u in units if event(u))
     out = {"n": n, "k": k}
     if n == 0:
@@ -493,9 +493,9 @@ def rate(units: list[dict], event, m_fail: int | None = None) -> dict:
     if k == 0:
         out["zero_event"] = {"per_unit_one_sided": one_sided_zero(n), "rule_of_three": 3 / n,
                              "per_cluster_one_sided": one_sided_zero(bs["m"])}
-    if m_fail is not None:
-        out["worst_case"] = {"m": m_fail, "rate": num(Fraction(k + m_fail, n + m_fail)),
-                             "note": "(k + m) / (n + m), m = ELAB_FAIL + MISSING"}
+    if n_skip is not None:
+        out["worst_case"] = {"n_skip": n_skip, "rate": num(Fraction(k + n_skip, n + n_skip)),
+                             "note": "(k + n_skip) / (n + n_skip), n_skip = MISSING + ELAB_FAIL"}
     return out
 
 
@@ -542,10 +542,13 @@ def writer_side(units: list[dict], spec_of: dict, control: bool) -> dict:
     is_mm = lambda u: u["label"] == "MISMATCH"  # noqa: E731
     out = {"staged": len(units), "label_counts": dict(sorted(counts.items())),
            "coverage": {"n": len(sc), "staged": len(units),
+                        "n_skip": sum(u["label"] in ("ELAB_FAIL", "MISSING") for u in units),
                         "ELAB_FAIL": sum(u["label"] == "ELAB_FAIL" for u in units),
                         "MISSING": sum(u["label"] == "MISSING" for u in units),
                         "RUN_FAILED": sum(u["label"] == "RUN_FAILED" for u in units)},
-           "harness_errors": {"count": len(he), "beside_denominator": f"n = {len(sc)}, HARNESS_ERROR = {len(he)}",
+           "harness_errors": {"count": len(he),
+                              "beside_denominator": f"n = {len(sc)}; HARNESS_ERROR = {len(he)} (outside n, not in "
+                                                    "n_skip)",
                               "units": [{"run": u["run"], "id": u["id"], "key": u["key"],
                                          "why": u["harness_error"], "obligations": u.get("obligations"),
                                          "normal_form": u.get("normal_form")} for u in he]}}
@@ -564,7 +567,7 @@ def writer_side(units: list[dict], spec_of: dict, control: bool) -> dict:
 
     def block(us_all: list[dict]) -> dict:
         s = [u for u in us_all if scored(u)]
-        mf = sum(u["label"] in ("ELAB_FAIL", "MISSING") for u in us_all)
+        n_skip = sum(u["label"] in ("ELAB_FAIL", "MISSING") for u in us_all)
         dirs: dict[str, int] = {}
         for u in s:
             if u["label"] == "MISMATCH":
@@ -575,8 +578,8 @@ def writer_side(units: list[dict], spec_of: dict, control: bool) -> dict:
                 "OS-PROVED": sum(u["label"] == "OS-PROVED" for u in s),
                 "MISMATCH": sum(u["label"] == "MISMATCH" for u in s), "OS-FALSE": sum(u["label"] == "OS-FALSE"
                                                                                      for u in s),
-                "ELAB_FAIL+MISSING": mf, "mismatch_by_direction": dict(sorted(dirs.items())),
-                "errors": rate(s, is_err, mf), "mismatch": rate(s, is_mm, mf)}
+                "n_skip": n_skip, "mismatch_by_direction": dict(sorted(dirs.items())),
+                "errors": rate(s, is_err, n_skip), "mismatch": rate(s, is_mm, n_skip)}
 
     out["all"] = block(live)
     if no_primary:
@@ -705,12 +708,13 @@ def load_reviews(run_dir: Path, mp: dict) -> tuple[dict, list[dict]]:
 
 
 def referee_side(units: list[dict], mp: dict, verdicts: dict) -> dict:
-    by_ident = {(u["run"], u["id"]): u for u in units}
+    by_ident: dict[tuple, list[str]] = {}
+    for u in units:
+        by_ident.setdefault((u["run"], u["id"]), []).append(u["key"])
     for b in mp["bundles"].values():
         for f in b["files"].values():
-            u = by_ident.get((f["run"], f["writer_id"]))
-            if u is None or f["unit_keys"][0] != u["key"]:
-                raise Refused(f"map entry {f} names no unit of these writer runs")
+            if by_ident.get((f["run"], f["writer_id"])) != f["unit_keys"]:
+                raise Refused(f"map entry {f} is not a stage-manifest id of these writer runs with its group")
     out = {}
     targets_all = [u for u in units if u["label"] == "MISMATCH" and not u["narrowed"]]
     for rater in RATERS:
@@ -826,7 +830,7 @@ def score(run_dir: Path, phase: str | None = None, control: bool = False) -> dic
 def unit_report(u: dict) -> dict:
     rec = u.get("equiv") or {}
     out = {k: u.get(k) for k in ("run", "id", "position", "key", "row", "stratum", "cluster", "label", "source",
-                                 "route", "narrowed", "direction", "statement", "reference", "copies", "notes",
+                                 "route", "narrowed", "direction", "statement", "reference", "group", "copy_of", "notes",
                                  "atoms", "lean_errors", "harness_error", "label_2N", "base")}
     out["scored_as"] = "MATCH" if u["label"] == "BINDER-ORDER" else u["label"]
     out["witnesses"] = witness_summary(rec)
@@ -849,7 +853,8 @@ def _rate_md(r: dict) -> str:
          f"{fmt(pu['cp95'][1]['value'])}], per unit); per cluster {fmt(pc['rate']['value'])} over m = {pc['m']} "
          f"(95% [{fmt(lo)}, {fmt(hi)}], {pc['method'].split(':')[0]})")
     if "worst_case" in r:
-        s += f"; worst case (k+m)/(n+m) = {fmt(r['worst_case']['rate']['value'])} (m = {r['worst_case']['m']})"
+        s += (f"; worst case (k+n_skip)/(n+n_skip) = {fmt(r['worst_case']['rate']['value'])} "
+              f"(n_skip = {r['worst_case']['n_skip']})")
     if "zero_event" in r:
         z = r["zero_event"]
         s += (f"; no event: one-sided {fmt(z['per_unit_one_sided'])} per unit (rule of three "
@@ -876,11 +881,11 @@ def markdown(rep: dict) -> str:
           f"Coverage: n = {c['n']} scored of {c['staged']} staged; ELAB_FAIL {c['ELAB_FAIL']}, MISSING "
           f"{c['MISSING']}, writer run FAILED {c['RUN_FAILED']}. {w['harness_errors']['beside_denominator']}.", "",
           "Label counts: " + ", ".join(f"{k} {v}" for k, v in w["label_counts"].items()), "",
-          "| set | n | m | MATCH | BINDER-ORDER | OS-PROVED | MISMATCH | OS-FALSE | ELAB_FAIL+MISSING | "
+          "| set | n | m | MATCH | BINDER-ORDER | OS-PROVED | MISMATCH | OS-FALSE | n_skip | "
           "MISMATCH by direction |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for name, b in [("all", w["all"])] + list(w["by_stratum"].items()):
         L.append(f"| {name} | {b['n']} | {b['m']} | {b['MATCH']} | {b['BINDER-ORDER']} | {b['OS-PROVED']} | "
-                 f"{b['MISMATCH']} | {b['OS-FALSE']} | {b['ELAB_FAIL+MISSING']} | "
+                 f"{b['MISMATCH']} | {b['OS-FALSE']} | {b['n_skip']} | "
                  f"{', '.join(f'{d} {x}' for d, x in b['mismatch_by_direction'].items()) or '-'} |")
     L += ["", "Rates (k = MISMATCH + OS-FALSE; then MISMATCH alone). The per-cluster interval is the headline.", ""]
     for name, b in [("all", w["all"])] + list(w["by_stratum"].items()):

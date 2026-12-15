@@ -21,7 +21,8 @@ Not bundled, and listed in the bundle manifest with their label: MISSING, ELAB_F
 the units of a FAILED writer run. Units are put in the order of sha256(SEED_R + "\\n" + <run> + "/" + <writer id>)
 (the writer id qualified by its run: ids restart at w01 in every writer run, OPEN 28) and cut, in that order, into
 bundles of at most build_10ii.SIZE_LIMIT bytes (every staged byte plus the brief). A duplicate group (one statement,
-several unit keys) is one statement file; the map lists all its keys.
+several unit keys) is one statement file; the map lists all its keys, and the scorer copies the verdict to
+each of them. A file is bundled if any key of its group has a bundled label; the keys that do not are listed.
 
 Each bundle, staged at <out>/<bundle id>/ (outside the repository): common/ = the writer's library and two excerpts,
 and the spec of each bundled unit as common/specs/<file id>.json; bundles/x/statements/<file id>.lean =
@@ -355,9 +356,15 @@ def build(run_dir: Path, stages: dict[str, Path]) -> dict:
     stage0 = stages[runs[0].name]
     common = {rel: (stage0 / rel).read_bytes() for rel in
               ("common/lib/PhysVerify/Scheme.lean", "common/claimkinds-excerpt.md", "common/spec-format-excerpt.md")}
-    keep = [u for u in units if u["label"] not in SC.NOT_BUNDLED + ("RUN_FAILED",)]
-    left = [{"run": u["run"], "writer_id": u["id"], "unit_keys": [u["key"]] + [c["key"] for c in u["copies"]],
-             "label": u["label"], "notes": u["notes"]} for u in units if u not in keep]
+    ok = lambda u: u["label"] not in SC.NOT_BUNDLED + ("RUN_FAILED",)  # noqa: E731
+    keep, seen = [], set()
+    for u in units:                        # one statement file per stage-manifest id: bundled if any key of it is
+        ident = (u["run"], u["id"])
+        if ident not in seen and any(ok(x) for x in units if (x["run"], x["id"]) == ident):
+            seen.add(ident)
+            keep.append(u)
+    left = [{"run": u["run"], "writer_id": u["id"], "unit_key": u["key"], "label": u["label"], "notes": u["notes"]}
+            for u in units if not ok(u)]
     keep.sort(key=lambda u: order_key(u["run"], u["id"]))
     fids = file_ids(keep)
     secrets = sorted({r[f] for r in refs.values() for f in ("statement", "source_statement") if r.get(f)})
@@ -395,7 +402,7 @@ def build(run_dir: Path, stages: dict[str, Path]) -> dict:
             bad.append(f"{bid}: {size} bytes > {SIZE_LIMIT}")
         mp["bundles"][bid] = {"brief_sha256": sha256(brief), "files": {
             fids[(u["run"], u["id"])]: {"run": u["run"], "writer_id": u["id"],
-                                        "unit_keys": [u["key"]] + [c["key"] for c in u["copies"]],
+                                        "unit_keys": list(u["group"]),
                                         "order": order[(u["run"], u["id"])]} for u in g}}
         out.append({"id": bid, "files": files, "brief": brief, "members": g, "bytes": size})
     if bad:
