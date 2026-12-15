@@ -33,8 +33,14 @@ Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanru
   lc_*       (conservation and consistency units) incA, incB, eqA with `0 < lam` on both sides, and lc_cover
              `∀ p, Dom_ref ∧ 0 < lam → Dom_fresh`;
   os_prove / os_refute (when Python finds a wB point) the fresh statement itself, or its negation, in normal form,
-             with a proof the harness writes (witness.exists_failing, witness.forall_proof).
-Labels, in this order:
+             with a proof the harness writes (witness.exists_failing, witness.forall_proof);
+  incA_σ, incB_σ, eqA_σ (v3b) for a reference with k ≥ 2 parameters, for every non-identity permutation σ of the
+             fresh parameters (k = 2: 1, k = 3: 5): exactly the incA / incB / eqA text with fresh parameter i renamed
+             to the reference's parameter σ[i] instead of i (positionally), same batteries, same batch. Planned for
+             every such unit whose plan states incA / incB / eqA (same polarity and quantifier, alignment, the fresh
+             statement has all k parameters: not padded or pinned), whatever its base outcome; used only when the
+             base outcome is MISMATCH. Parameters are otherwise matched by position (structure.fit_params).
+Labels, in this order (the base outcome):
   ELAB_FAIL; STRUCTURE_DIFFERS when the split or the parameters fail (no normal form);
   HARNESS_ERROR      rnf not proved (the reference is not shown equal to its normal form);
   STRUCTURE_DIFFERS  fnf not proved (reason "normal form"), or fbt not proved (reason "binder types");
@@ -52,6 +58,16 @@ Labels, in this order:
                      witnesses and eqA proved, else `incomparable`;
   UNDECIDED          anything else; goes straight to the located reads (no read-back step). A witness found by
                      Python only is listed, never counted.
+Then the BINDER-ORDER guard (v3b), checked only after the base outcome is MISMATCH (any direction): a MISMATCH unit
+is BINDER-ORDER if some non-identity permutation of the fresh parameters makes incA, incB and eqA hold in Lean
+(incA_σ, incB_σ, eqA_σ all proved). The record keeps `binder_order: {"perm": σ (the first in lexicographic order),
+"fresh_to_ref", "proved": every such σ, "base": the MISMATCH outcome and direction}`. BINDER-ORDER is reported apart
+and is not a MISMATCH; no other label is ever changed by the guard (a polarity or quantifier MISMATCH has no
+incA / incB / eqA, so it cannot become BINDER-ORDER). Every unit record has `params` ({"fresh": names as written,
+"fresh_types": written type or null, "ref": the reference's names}; absent if the split failed) and, when planned,
+`perm` ({"<σ as a JSON list>": {"incA": bool, "incB": bool, "eqA": bool}}, every σ tried, whatever the outcome; a σ
+whose alignment fails is recorded all false with `not_stated`), else, for k ≥ 2, `perm_note` (why not planned).
+Not covered: a reordering of binders inside the body (e.g. `∀ q w`), and parameters of different counts.
 The wall-clock limit of the batch is a crash guard: if it is hit the run fails (exit 2) and nothing is written.
 """
 
@@ -59,6 +75,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import json
 import sys
 from dataclasses import replace
@@ -119,7 +136,11 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None) -> dict:
          "structure": None, "step2": None, "witnesses": [], "python_only": None, "ob": {}, "fresh": fresh, "nf": {}}
     try:
         rs = S.split(ref["statement"])
-        fs = S.fit_params(S.split_against(fresh, rs), rs, pin=W.pin_point)
+        f0 = S.split_against(fresh, rs)
+        p["params"] = params_record(f0, rs)
+        if len(rs.names) >= 2:
+            p["perm_note"] = PERM_NOT_PLANNED
+        fs = S.fit_params(f0, rs, pin=W.pin_point)
     except (T.ParseError, S.StructureError) as ex:
         p["structure"] = f"{type(ex).__name__}: {ex}"
         return p
@@ -179,6 +200,8 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None) -> dict:
     add("incA", _inc(f"incA_{tag}", names, A, B))
     add("incB", _inc(f"incB_{tag}", names, B, A))
     add("eqA", _eq(f"eqA_{tag}", names, A, fs.body, rs.body))
+    if len(names) >= 2:
+        perm_items(p, tag, f0, rs)
     for kind_, point in sorted(W.domain_witnesses(names, hf, hr).items()):
         in_ref = kind_.startswith("ref_only")
         role = ("A" if in_ref else "B") if rq == "forall" else ("B" if in_ref else "A")
@@ -209,6 +232,76 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None) -> dict:
     if any(w["role"] == "B" for w in p["witnesses"]):
         overstrong_items()
     return p
+
+
+PERM_NOT_PLANNED = ("not planned: the plan states no incA / incB / eqA for this unit (polarity, quantifier, mixed "
+                    "quantifiers, a structure difference, or a failed fit)")
+
+
+def params_record(f0, rs) -> dict:
+    """The fresh parameters as written (names, written types; null: untyped) and the reference's names."""
+    return {"fresh": f0.names, "fresh_types": [None if ty is None else T.pr(ty) for _, ty in f0.params],
+            "ref": rs.names}
+
+
+def perm_items(p: dict, tag: str, f0, rs) -> None:
+    """(v3b) BINDER-ORDER: for every non-identity permutation σ of the k ≥ 2 fresh parameters, incA_σ, incB_σ,
+    eqA_σ: the incA / incB / eqA text with fresh parameter i renamed to the reference's parameter σ[i] (instead of
+    i), the same batteries, in the same batch. Planned whenever the unit's plan states incA / incB / eqA and the fresh
+    statement has the reference's k parameters; used by `outcome` only when the base outcome is MISMATCH."""
+    k = len(rs.names)
+    if len(f0.params) != k:
+        p["perm_note"] = "not planned: the fresh statement has fewer parameters than the reference (padded or pinned)"
+        return
+    p.pop("perm_note", None)
+    p["perm"] = {}
+    rq = rq_of(rs)
+    for sigma in itertools.permutations(range(k)):
+        if list(sigma) == list(range(k)):
+            continue
+        key = json.dumps(list(sigma))
+        sfx = "p" + "".join(map(str, sigma))
+        try:
+            fsig = S._rename(f0, rs, f0.names, [rs.names[j] for j in sigma], list(rs.params))
+            S.align(fsig.body, rs.body)
+            S.body_iff_proof(rs.names, len(rs.hyps), fsig.body, rs.body)
+            body = S.annotate(fsig.body, rs.body)
+        except (T.ParseError, S.StructureError) as ex:
+            p["perm"][key] = {"not_stated": f"{type(ex).__name__}: {ex}"}
+            continue
+        A, B = (rs.hyps, fsig.hyps) if rq == "forall" else (fsig.hyps, rs.hyps)
+        obs = {}
+        for ob, item in (("incA", _inc(f"incA_{tag}_{sfx}", rs.names, A, B)),
+                         ("incB", _inc(f"incB_{tag}_{sfx}", rs.names, B, A)),
+                         ("eqA", _eq(f"eqA_{tag}_{sfx}", rs.names, A, body, rs.body))):
+            obs[ob] = item[0]
+            p["items"].append(item)
+        p["perm"][key] = obs
+
+
+def binder_order(p: dict, res: dict, out: dict) -> dict:
+    """(v3b) The unit record with `params`, `perm` (every σ tried and Lean's answer for each obligation, whatever the
+    outcome) and, if the base outcome is MISMATCH and some σ proves incA, incB and eqA, the outcome BINDER-ORDER."""
+    if "params" in p:
+        out["params"] = p["params"]
+    if "perm" not in p:
+        if "perm_note" in p:
+            out["perm_note"] = p["perm_note"]
+        return out
+    perm = {}
+    for key, obs in p["perm"].items():
+        perm[key] = ({o: False for o in ("incA", "incB", "eqA")} | {"not_stated": obs["not_stated"]}
+                     if "not_stated" in obs else {o: res[n] for o, n in obs.items()})
+    out["perm"] = perm
+    proved = [key for key, v in perm.items() if v["incA"] and v["incB"] and v["eqA"]]
+    if out["outcome"] != "MISMATCH" or not proved:
+        return out
+    sigma = json.loads(proved[0])
+    fresh, ref = p["params"]["fresh"], p["params"]["ref"]
+    base = {"outcome": out.pop("outcome"), "direction": out.pop("direction", None)}
+    return {**out, "outcome": "BINDER-ORDER",
+            "binder_order": {"perm": sigma, "fresh_to_ref": {fresh[i]: ref[j] for i, j in enumerate(sigma)},
+                             "proved": [json.loads(x) for x in proved], "base": base}}
 
 
 def nf_items(p: dict, tag: str, fresh: str, ref_text: str, fs, rs, typed_body) -> None:
@@ -269,6 +362,11 @@ def os_label(p: dict, ok: dict, accepted: set) -> dict:
 
 
 def outcome(p: dict, res: dict, accepted: set = frozenset()) -> dict:
+    """The unit's label: the base outcome (the order in the module docstring), then the BINDER-ORDER guard."""
+    return binder_order(p, res, base_outcome(p, res, accepted))
+
+
+def base_outcome(p: dict, res: dict, accepted: set = frozenset()) -> dict:
     out = {"elab": res[p["elab"]]}
     if not out["elab"]:
         return {**out, "outcome": "ELAB_FAIL"}
@@ -359,7 +457,7 @@ def run(statements: dict, refs: dict, heartbeats: int, errors: Path | None = Non
     counts = {}
     for u in units.values():
         counts[u["outcome"]] = counts.get(u["outcome"], 0) + 1
-    return {"scoring": "per-direction v3", "heartbeats": heartbeats, "obligations": len(items),
+    return {"scoring": "per-direction v3b", "heartbeats": heartbeats, "obligations": len(items),
             "lean_files": stats["lean_files"], "counts": dict(sorted(counts.items())), "units": units}
 
 

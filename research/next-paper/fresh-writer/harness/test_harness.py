@@ -605,3 +605,141 @@ def test_reference_parameters_are_real():
     this population "binder types from elaboration" coincides with "refuse a non-ℝ parameter"."""
     for k, r in _refs().items():
         assert all(ty == S.REAL for _, ty in S.split(r["statement"]).params), k
+
+
+# ---------------------------------------------------------------- v3b: the BINDER-ORDER guard
+
+SW_CONS = "schemes/systems/shallow-water-lax-friedrichs.json #1"          # ∀ (lam g : ℝ), conservation
+BLW_ENT = 'benchmark/scheme-claims ["specs/burgers-lax-wendroff.json", {}] #0'   # ¬ ∀ lam, 0 < lam → ∀ uL uR
+SW_SWAP = ("∀ (lam g : ℝ)", "∀ (g lam : ℝ)")
+ENT_SWAP = ("∀ uL uR : ℝ", "∀ uR uL : ℝ")
+# a k = 2 reference with an asymmetric domain and a body in one parameter (no data reference gives a k = 2
+# MISMATCH: the shallow-water ones have no findable witness, test below)
+K2_REF = ("∀ (lam a : ℝ), (0 : ℝ) ≤ lam → lam ≤ (1 : ℝ) → (0 : ℝ) < a → PhysVerify.Scheme.NonnegComb "
+          "(fun w : Fin 5 → ℝ => ((w 2) - (lam * ((w 2) - (w 1)))))")
+K2_SWAP = ("∀ (lam a : ℝ)", "∀ (a lam : ℝ)")
+
+
+def _k2_ref() -> dict:
+    return {"statement": K2_REF, "source_statement": K2_REF, "lean_check": "positivity", "claim": "x",
+            "verdict": "VERIFIED"}
+
+
+def _swap(text: str, swap: tuple[str, str]) -> str:
+    assert text.count(swap[0]) == 1
+    return text.replace(*swap)
+
+
+def _first(s: str, old: str, new: str) -> str:
+    i = s.index(old)
+    return s[:i] + new + s[i + len(old):]
+
+
+def _exactly(*names):
+    """Simulated Lean answers: elab and the normal-form obligations proved, and exactly the named obligations."""
+    return lambda n: n.startswith(("elab", "fnf", "fbt", "rnf")) or n in names
+
+
+def _texts(p) -> dict:
+    return {n: (s, pr) for n, s, pr in p["items"]}
+
+
+def _same_sides(stmt: str) -> bool:
+    """`∀ (...), (X) → (X)`: an inclusion between one domain text and itself."""
+    left, right = stmt.split(", ", 1)[1].split(") → (", 1)
+    return left[1:] == right[:-1]
+
+
+def test_binder_order_k2_swap_is_binder_order():
+    """v3b positive (k = 2): the reference with its two parameters swapped in the binder list, otherwise identical,
+    is MISMATCH positionally (domain and term witnesses); the one non-identity σ restates it as the reference
+    (eqA_σ by `Iff.rfl`, incA_σ / incB_σ the reference's domain on both sides) -> BINDER-ORDER, σ recorded."""
+    import equiv
+    p = equiv.plan(0, _swap(K2_REF, K2_SWAP), _k2_ref())
+    assert p["params"] == {"fresh": ["a", "lam"], "fresh_types": ["ℝ", "ℝ"], "ref": ["lam", "a"]}
+    assert list(p["perm"]) == ["[1, 0]"]
+    tx = _texts(p)
+    assert "exact Iff.rfl" in tx["eqA_u000_p10"][1] and "exact Iff.rfl" not in tx["eqA_u000"][1]
+    assert _same_sides(tx["incA_u000_p10"][0]) and _same_sides(tx["incB_u000_p10"][0])
+    assert not _same_sides(tx["incA_u000"][0])
+    wits = [w["name"] for w in p["witnesses"]]
+    assert any(n.startswith("wT") for n in wits)
+    res = {n: _exactly("incA_u000_p10", "incB_u000_p10", "eqA_u000_p10", *wits)(n) for n in tx}
+    assert equiv.base_outcome(p, res)["outcome"] == "MISMATCH"
+    out = equiv.outcome(p, res)
+    assert out["outcome"] == "BINDER-ORDER" and "direction" not in out
+    assert out["binder_order"]["perm"] == [1, 0] and out["binder_order"]["base"]["outcome"] == "MISMATCH"
+    assert out["binder_order"]["fresh_to_ref"] == {"a": "a", "lam": "lam"}
+    assert out["perm"] == {"[1, 0]": {"incA": True, "incB": True, "eqA": True}}
+
+
+def test_binder_order_swap_plus_term_change_stays_mismatch():
+    """v3b negative: the same swap plus a term change; eqA_σ now compares different terms (not `Iff.rfl`), and with
+    it not proved the unit stays MISMATCH, σ and its answers recorded."""
+    import equiv
+    p = equiv.plan(0, _swap(K2_REF, K2_SWAP).replace("(w 1)", "(w 3)"), _k2_ref())
+    tx = _texts(p)
+    assert "exact Iff.rfl" not in tx["eqA_u000_p10"][1]
+    wits = [w["name"] for w in p["witnesses"]]
+    res = {n: _exactly("incA_u000_p10", "incB_u000_p10", *wits)(n) for n in tx}
+    out = equiv.outcome(p, res)
+    assert out["outcome"] == "MISMATCH" and "binder_order" not in out
+    assert out["perm"] == {"[1, 0]": {"incA": True, "incB": True, "eqA": False}}
+
+
+def test_binder_order_shallow_water_swap_is_not_a_mismatch():
+    """v3b: the shallow-water reference with lam and g swapped. σ = [1, 0] restates the reference exactly (eqA_σ by
+    `Iff.rfl`); with a coefficient change as well it does not. But the witness search finds no term witness for a
+    `Conserves` over `Fin 2` with the domain `0 < q 0` (no probe state has q 0 > 0 at all five stencil points), so
+    the positional outcome is UNDECIDED, not MISMATCH, and the guard (MISMATCH only) leaves it UNDECIDED even with
+    every σ obligation proved. The reference itself is MATCH, its σ answers recorded as well."""
+    import equiv
+    ref = _refs()[SW_CONS]
+    fresh = _swap(ref["statement"], SW_SWAP)
+    p = equiv.plan(0, fresh, ref)
+    assert p["params"]["fresh"] == ["g", "lam"] and p["params"]["ref"] == ["lam", "g"]
+    tx = _texts(p)
+    assert "exact Iff.rfl" in tx["eqA_u000_p10"][1] and not p["witnesses"] and not p["python_only"]
+    acc = _exactly("incA_u000", "incB_u000", "incA_u000_p10", "incB_u000_p10", "eqA_u000_p10")
+    res = {n: acc(n) or n.startswith(("pole_inc", "lc_inc", "lc_cover")) for n in tx}
+    out = equiv.outcome(p, res)
+    assert out["outcome"] == "UNDECIDED" and out["perm"]["[1, 0]"] == {"incA": True, "incB": True, "eqA": True}
+    p = equiv.plan(0, _first(fresh, "(2 : ℝ)", "(3 : ℝ)"), ref)
+    assert "exact Iff.rfl" not in _texts(p)["eqA_u000_p10"][1]
+    p = equiv.plan(0, ref["statement"], ref)
+    acc = _exactly("incA_u000", "incB_u000", "eqA_u000", "incA_u000_p10", "incB_u000_p10")
+    out = equiv.outcome(p, {n: acc(n) for n in _texts(p)})
+    assert out["outcome"] == "MATCH" and out["perm"] == {"[1, 0]": {"incA": True, "incB": True, "eqA": False}}
+
+
+def test_binder_order_not_planned_for_k1():
+    """v3b negative: a k = 1 unit has no permutation obligations (and no perm record); params are recorded."""
+    out, p = _label(_units()[U13_KEY]["statement"], U13_KEY, _accept(("incB", "eqA", "wA")))
+    assert "perm" not in p and "perm_note" not in p and not any("_p" in n for n, _, _ in p["items"])
+    assert out["params"] == {"fresh": ["lam"], "fresh_types": ["ℝ"], "ref": ["lam"]} and "perm" not in out
+    assert out["outcome"] == "MISMATCH"
+
+
+def test_binder_order_entropy_swap():
+    """v3b positive (k = 3): the entropy reference with uL / uR swapped. Five σ are planned; only [0, 2, 1] restates
+    the reference (eqA_σ by `Iff.rfl`; the others move `0 < lam` onto uL or uR). Positionally MISMATCH terms
+    differ (a term witness) -> BINDER-ORDER with perm [0, 2, 1]. A polarity MISMATCH (the swap, un-negated) has no
+    incA / incB / eqA, so no σ and no BINDER-ORDER."""
+    import equiv
+    ref = _refs()[BLW_ENT]
+    fresh = _swap(ref["statement"], ENT_SWAP)
+    p = equiv.plan(0, fresh, ref)
+    assert p["params"] == {"fresh": ["lam", "uR", "uL"], "fresh_types": ["ℝ", "ℝ", "ℝ"], "ref": ["lam", "uL", "uR"]}
+    assert sorted(p["perm"]) == ["[0, 2, 1]", "[1, 0, 2]", "[1, 2, 0]", "[2, 0, 1]", "[2, 1, 0]"]
+    tx = _texts(p)
+    assert [k for k in p["perm"] if "exact Iff.rfl" in tx[p["perm"][k]["eqA"]][1]] == ["[0, 2, 1]"]
+    wt = [w["name"] for w in p["witnesses"] if w["role"] == "T"]
+    assert wt
+    acc = _exactly("incA_u000", "incB_u000", *wt, "incA_u000_p021", "incB_u000_p021", "eqA_u000_p021")
+    out = equiv.outcome(p, {n: acc(n) for n in tx})
+    assert out["outcome"] == "BINDER-ORDER" and out["binder_order"]["perm"] == [0, 2, 1]
+    assert out["binder_order"]["base"] == {"outcome": "MISMATCH", "direction": "terms differ"}
+    assert len(out["perm"]) == 5 and sum(all(v.values()) for v in out["perm"].values()) == 1
+    out, p = _label(fresh[len("¬ ("):-1], BLW_ENT, _accept(("incA", "incB", "eqA")))
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "polarity"
+    assert "perm" not in p and "not planned" in out["perm_note"]
