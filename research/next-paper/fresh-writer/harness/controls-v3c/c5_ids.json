@@ -1,0 +1,6 @@
+{
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 :: fixed": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 :: pre-fix": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+ "schemes/limiters/advection-minmod.json #3 :: fixed": "schemes/limiters/advection-minmod.json #3",
+ "schemes/limiters/advection-minmod.json #3 :: pre-fix": "schemes/limiters/advection-minmod.json #3"
+}

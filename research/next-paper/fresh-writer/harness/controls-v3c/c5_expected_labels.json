@@ -1,0 +1,26 @@
+{
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 :: fixed": {
+  "direction": null,
+  "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "label": "MATCH",
+  "why": "fixed text = reference"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 :: pre-fix": {
+  "direction": "weaker",
+  "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "label": "MISMATCH",
+  "why": "pre-fix: `0 < lam` on a range with lo = 0, witness lam = 0"
+ },
+ "schemes/limiters/advection-minmod.json #3 :: fixed": {
+  "direction": null,
+  "key": "schemes/limiters/advection-minmod.json #3",
+  "label": "MATCH",
+  "why": "fixed text = reference"
+ },
+ "schemes/limiters/advection-minmod.json #3 :: pre-fix": {
+  "direction": "weaker",
+  "key": "schemes/limiters/advection-minmod.json #3",
+  "label": "MISMATCH",
+  "why": "pre-fix: `0 < lam` on a range with lo = 0, witness lam = 0"
+ }
+}

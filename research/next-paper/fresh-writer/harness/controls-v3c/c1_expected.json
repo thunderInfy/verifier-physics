@@ -1,0 +1,660 @@
+{
+ "counts": {
+  "MATCH": 82,
+  "MISMATCH weaker": 13,
+  "OS-PROVED stronger": 10,
+  "POLE-ONLY": 3
+ },
+ "population_sha256": "1083f63bf90b28c2d6729eaa5791f280c6823eb71ad82c1700478cd5e8b7f6b9",
+ "rules": "C1 expected label, from population.txt and PREREG-S section 7 with the team's decided changes:\n- range-keyed unit (check positivity, tvd_harten, tv_increase or max_principle_violation, stratum not lmp_claim):\n  the store text has `0 < lam` on a claimed range that contains nu = 0 (R2 deletes it in the reference), so\n  - VERIFIED, not lam_pole: MISMATCH weaker (the store leaves out lam = 0);\n  - VERIFIED, lam_pole: POLE-ONLY if the range's lower end is 0 (the gap is lam = 0 only), else MISMATCH weaker\n    (the gap also covers nu < 0: u20);\n  - REFUTED, not lam_pole: OS-PROVED (stronger: a counterexample with lam > 0, which the store's accepted\n    refutation shows exists);\n  - REFUTED, lam_pole: POLE-ONLY if the range's lower end is 0, else OS-PROVED;\n- lmp_claim: the pre-fix text (`0 < lam`): MISMATCH weaker;\n- every other unit: the store text is the reference (R3): MATCH.\nlam_pole is population.txt's column; the range is the spec's positive_cfl / tvd_cfl (data/references.json).",
+ "units": {
+  "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] :: consistency :: consistency :: REFUTED": {
+   "direction": null,
+   "key": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] :: positivity :: positivity :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "label": "POLE-ONLY",
+   "why": "range-keyed VERIFIED, lam_pole True, range [0, 433/500]"
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+   "label": "POLE-ONLY",
+   "why": "range-keyed VERIFIED, lam_pole True, range [0, 433/500]"
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] :: refutation :: max_principle_violation :: REFUTED": {
+   "direction": "stronger",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] :: lmp_claim :: tvd_harten :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+   "label": "MISMATCH",
+   "why": "lmp_claim, pre-fix text"
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED": {
+   "direction": "stronger",
+   "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED": {
+   "direction": "stronger",
+   "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+  },
+  "benchmark/outside [\"upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] :: positivity :: positivity :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole True, range [-1, 1]"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] :: positivity :: positivity :: REFUTED": {
+   "direction": "stronger",
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED": {
+   "direction": "stronger",
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] :: refutation :: entropy_stability :: REFUTED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] :: refutation :: tv_increase :: REFUTED": {
+   "direction": "stronger",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] :: refutation :: tv_increase :: REFUTED": {
+   "direction": "stronger",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 3/2]"
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] :: positivity :: positivity :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [-1, 1]"
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: positivity :: positivity :: VERIFIED": {
+   "direction": "weaker",
+   "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] :: refutation :: entropy_stability :: REFUTED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/advection-lax-friedrichs.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/advection-lax-friedrichs.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/advection-lax-friedrichs.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/advection-lax-friedrichs.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/advection-lax-friedrichs.json :: positivity :: positivity :: VERIFIED": {
+   "direction": "weaker",
+   "key": "schemes/advection-lax-friedrichs.json #2",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole True, range [-1, 1]"
+  },
+  "schemes/advection-lax-wendroff.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/advection-lax-wendroff.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/advection-lax-wendroff.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/advection-lax-wendroff.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/advection-upwind.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/advection-upwind.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/advection-upwind.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/advection-upwind.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/advection-upwind.json :: positivity :: positivity :: VERIFIED": {
+   "direction": "weaker",
+   "key": "schemes/advection-upwind.json #2",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "schemes/broken-advection-downwind.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-downwind.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-downwind.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-downwind.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-downwind.json :: positivity :: positivity :: REFUTED": {
+   "direction": "stronger",
+   "key": "schemes/broken-advection-downwind.json #2",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+  },
+  "schemes/broken-advection-fake-second-order.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-fake-second-order.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-fake-second-order.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-fake-second-order.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-ftcs.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-ftcs.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-ftcs.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-ftcs.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-inconsistent-flux.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-inconsistent-flux.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-inconsistent-flux.json :: consistency :: consistency :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-advection-inconsistent-flux.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: positivity :: positivity :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "label": "POLE-ONLY",
+   "why": "range-keyed REFUTED, lam_pole True, range [0, 11/10]"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-nonconservative.json :: conservation :: conservation :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-nonconservative.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json :: refutation :: entropy_stability :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-rusanov-wide-cfl.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-rusanov-wide-cfl.json #2",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-scaled-flux.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-scaled-flux.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/broken-burgers-scaled-flux.json :: consistency :: consistency :: REFUTED": {
+   "direction": null,
+   "key": "schemes/broken-burgers-scaled-flux.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-engquist-osher.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-engquist-osher.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-engquist-osher.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-engquist-osher.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-lax-friedrichs.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-lax-friedrichs.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-lax-friedrichs.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-lax-friedrichs.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-roe-harten-fix.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-roe-harten-fix.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-roe-harten-fix.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-roe-harten-fix.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-rusanov.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-rusanov.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/burgers-rusanov.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/burgers-rusanov.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/advection-minmod.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/advection-minmod.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/advection-minmod.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/advection-minmod.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/advection-minmod.json :: lmp_claim :: tvd_harten :: VERIFIED": {
+   "direction": "weaker",
+   "key": "schemes/limiters/advection-minmod.json #3",
+   "label": "MISMATCH",
+   "why": "lmp_claim, pre-fix text"
+  },
+  "schemes/limiters/advection-minmod.json :: tvd_harten :: tvd_harten :: VERIFIED": {
+   "direction": "weaker",
+   "key": "schemes/limiters/advection-minmod.json #2",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "schemes/limiters/advection-superbee.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/advection-superbee.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/advection-superbee.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/advection-superbee.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/advection-superbee.json :: tvd_harten :: tvd_harten :: VERIFIED": {
+   "direction": "weaker",
+   "key": "schemes/limiters/advection-superbee.json #2",
+   "label": "MISMATCH",
+   "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: refutation :: max_principle_violation :: REFUTED": {
+   "direction": "stronger",
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: refutation :: tv_increase :: REFUTED": {
+   "direction": "stronger",
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "label": "OS-PROVED",
+   "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-minmod-monotone.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-minmod-monotone.json #2",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-superbee-monotone.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json :: refutation :: monotonicity :: REFUTED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-advection-superbee-monotone.json #2",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-negative-weights.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-negative-weights.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-rk4.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-rk4.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk54.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-upwind-rk4.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-upwind-rk4.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-upwind-rk4.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-upwind-rk4.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-upwind-ssprk33.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/advection-upwind-ssprk33.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json :: conservation :: conservation :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json :: consistency :: consistency :: VERIFIED": {
+   "direction": null,
+   "key": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0",
+   "label": "MATCH",
+   "why": "store text = reference (R3)"
+  }
+ }
+}
