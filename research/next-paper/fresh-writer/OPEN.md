@@ -508,3 +508,18 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
       MINMAX_TAC's placement was set. It is the draw's rule (3 tvd_harten clusters, 5 units, pilot 1 took one unit of
       cl56 and one of cl57), not a choice; PREREG section 4 reports it, and the pilot-2 report should show it beside
       the tvd_harten results.
+33. **Arm S stopped after pilot 2 (2026-12-15): closed (NO-GO).** PREREG-S section 12's first stop rule fired: 0
+    errors (MISMATCH + OS-FALSE + LC-FALSE) among pilot 2's 9 scored units. Both referee runs on bundle r453239 ran
+    (w1463 Codex, w1464 Claude; neither FAILED) and were scored; the section 12 five-sha check agrees at the staging
+    commit and at the stop commit. No full writer run of the 88, and no second (Claude) writer: its rule is
+    conditioned on the full run's family count. The record: `runs/pilot2/GO-NO-GO.md`.
+34. **Harness gap, the referee copy-in: open (fix only if the harness is used again).** The clean room's save-as
+    commit failed for both pilot-2 referee runs (the repo's root `.gitignore` lists `research/`; its `git add` has no
+    `-f`). `harness/SCORING.md` documents the copy-in of the writer run's output and manifest (as
+    `statements.clean.json`, public form) but not the referee runs': `referee_bundles.py`'s printed spawn commands
+    have no save path, and `score.py` reads `review.clean.json`, a name the clean room's save-as does not produce (it
+    writes `<output>.clean.json`, i.e. `review.json.clean.json`). Pilot 2's step E used the writer-run procedure
+    (`runs/pilot2/GO-NO-GO.md`, "Harness gap"). Options: document the referee copy-in (the public-form
+    `review.clean.json`) in `SCORING.md`, or make the scorer accept `review.json.clean.json`. To be fixed only if the
+    harness is used again (e.g. the seeded-mutant referee work); not an amendment of revision 9 (the harness is
+    frozen under it).
