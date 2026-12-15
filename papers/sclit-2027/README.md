@@ -2,6 +2,10 @@
 
 Aditya Rastogi, Quetic · SCLIT 2027
 
+[Read the supplementary material (PDF, 16 pages)](claim_kinds_supplement.pdf) · [LaTeX source](supplement.tex)
+
+The paper links to the checker on page 1 and to this edition of the supplement on page 2. A local build writes `supplement.pdf` separately so it preserves the published copy.
+
 ## Compile the paper and supplement
 
 For Overleaf, upload the contents of `papers/sclit-2027/` as a project, choose **XeLaTeX**, and select `paper.tex` as the main document. Select `supplement.tex` to build the supplement separately.
