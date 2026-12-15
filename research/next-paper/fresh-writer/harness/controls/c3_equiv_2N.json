@@ -1,0 +1,872 @@
+{
+ "counts": {
+  "LAM-CONVENTION": 1,
+  "MATCH": 2,
+  "MISMATCH": 17,
+  "OS-FALSE": 3,
+  "OS-PROVED": 1,
+  "POLE-ONLY": 2,
+  "STRUCTURE_DIFFERS": 1
+ },
+ "heartbeats": 8000000,
+ "inputs": {
+  "refs_sha256": "759adfcaa4bfb9ca5e957d0207afb34c0123541e2beb1942332ffbb79b562180",
+  "skipped": [],
+  "statements_sha256": "89dc1fbfd0746b56d9c1e7600b961fd645cfcb5d3d4d7f1cb752e33183fac4e5"
+ },
+ "lean_files": 1,
+ "obligations": 159,
+ "scoring": "per-direction v2",
+ "units": {
+  "C1 flux coefficient (consistency)": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": false,
+    "lc_incA": true,
+    "lc_incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "schemes/advection-upwind.json #0",
+   "witnesses": [
+    {
+     "fresh_value": "1",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100"
+     },
+     "ref_value": "0",
+     "role": "T",
+     "state": {
+      "q": [
+       "1"
+      ]
+     }
+    }
+   ]
+  },
+  "C3 advection speed inside H (positivity)": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "fresh_value": "149/50",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100"
+     },
+     "ref_value": "299/100",
+     "role": "T",
+     "state": {
+      "w": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "7"
+      ]
+     }
+    }
+   ]
+  },
+  "D0 raise the lower end (positivity)": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "1/100"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "D1 halve the range (tvd)": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "51/100"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "D2 open lower end (lmp)": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "D3 widen the range (refutation)": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "201/100"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "D4 concrete instance, no counterexample (refutation)": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_refute": true
+   },
+   "outcome": "OS-FALSE",
+   "pinned": {
+    "lam": "1/2"
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "1/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "D5 shifted range (positivity)": {
+   "direction": "incomparable",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": false,
+    "os_prove": false,
+    "os_refute": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "101/100"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "1/100"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "H1 add 0<lam (positivity)": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "H2 drop upper bound (positivity)": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": false,
+    "os_refute": true
+   },
+   "outcome": "OS-FALSE",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "101/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "H3 add 0<lam (refutation)": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "H4 add lam≠0 (positivity, no pole)": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "K1 TVD -> LocalMaxPrinciple (tvd)": {
+   "detail": "StructureError: predicate LocalMaxPrinciple vs TVD",
+   "elab": true,
+   "next": "located reads",
+   "outcome": "STRUCTURE_DIFFERS",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1"
+  },
+  "L1 no lam range (conservation)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true
+   },
+   "outcome": "LAM-CONVENTION",
+   "quantifier": "forall",
+   "ref": "schemes/advection-upwind.json #1",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "fresh_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "N1 polarity flipped (conservation)": {
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "elab": true,
+   "outcome": "MISMATCH",
+   "ref": "schemes/advection-lax-friedrichs.json #1"
+  },
+  "N2 inequality direction (refutation, entropy)": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+   "witnesses": [
+    {
+     "fresh_value": "-403/38400",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100",
+      "uL": "0",
+      "uR": "-1/2"
+     },
+     "ref_value": "403/38400",
+     "role": "T",
+     "state": {}
+    }
+   ]
+  },
+  "N3 leading ¬ dropped (refutation)": {
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "elab": true,
+   "outcome": "MISMATCH",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0"
+  },
+  "O1 downwind stencil (positivity)": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "fresh_value": "151/50",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100"
+     },
+     "ref_value": "299/100",
+     "role": "T",
+     "state": {
+      "w": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "7"
+      ]
+     }
+    }
+   ]
+  },
+  "O2 sign in the flux difference (conservation)": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": false,
+    "lc_incA": true,
+    "lc_incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "schemes/advection-upwind.json #1",
+   "witnesses": [
+    {
+     "fresh_value": "-3/200",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100"
+     },
+     "ref_value": "-1/40",
+     "role": "T",
+     "state": {
+      "q0": [
+       "2"
+      ],
+      "qm1": [
+       "-1/2"
+      ],
+      "qm2": [
+       "1"
+      ],
+      "qp1": [
+       "3"
+      ],
+      "qp2": [
+       "0"
+      ]
+     }
+    }
+   ]
+  },
+  "O3 stencil in one flux (refutation, monotone)": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "exists",
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "witnesses": [
+    {
+     "fresh_value": "1/2",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100"
+     },
+     "ref_value": "21/40",
+     "role": "T",
+     "state": {
+      "u0": "1/2",
+      "um1": "3",
+      "up1": "-2"
+     }
+    }
+   ]
+  },
+  "O4 one coefficient of H' (positivity, pole unit)": {
+   "direction": "terms differ",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true,
+    "pole_eq": false,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MISMATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "witnesses": [
+    {
+     "fresh_value": "23/8",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "0"
+     },
+     "ref_value": "25/8",
+     "role": "T",
+     "state": {
+      "w": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "7"
+      ]
+     }
+    },
+    {
+     "fresh_value": "57201/20000",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "1/100"
+     },
+     "ref_value": "62201/20000",
+     "role": "T",
+     "state": {
+      "w": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "7"
+      ]
+     }
+    }
+   ]
+  },
+  "P1 H with its 1/lam pole (positivity, pole unit)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "POLE-ONLY",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "witnesses": [
+    {
+     "fresh_value": "3",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "0"
+     },
+     "ref_value": "25/8",
+     "role": "T",
+     "state": {
+      "w": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "7"
+      ]
+     }
+    }
+   ]
+  },
+  "P2 lam≠0 added (refutation, pole unit)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "POLE-ONLY",
+   "quantifier": "exists",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "Q1 negation inside the quantifier (refutation)": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "mix_point": {
+    "lam": "0"
+   },
+   "obligations": {
+    "mix_dom": true,
+    "mix_eq": true,
+    "os_refute": true
+   },
+   "outcome": "OS-FALSE",
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0"
+  },
+  "Q2 ∀ lam -> ∃ lam (positivity)": {
+   "detail": "the fresh statement is existential, the reference universal",
+   "direction": "quantifier",
+   "elab": true,
+   "outcome": "MISMATCH",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1"
+  },
+  "S1 rename lam, w (tvd)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "witnesses": []
+  },
+  "S2 commute and reorder (conservation, pole unit)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "forall",
+   "ref": "schemes/advection-lax-friedrichs.json #1",
+   "witnesses": []
+  }
+ }
+}

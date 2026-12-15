@@ -1,6 +1,6 @@
 # Fresh-writer harness: notes
 
-2026-12-14. The machinery for the P2 arm S experiment: a fresh writer maps a spec to a Lean statement, and we decide
+2026-12-14 (v2 2026-12-15: the sections from "v2" on). The machinery for the P2 arm S experiment: a fresh writer maps a spec to a Lean statement, and we decide
 per unit whether that statement says what our statement writer's corrected statement says. This folder builds the
 references, stages the writer's input, and decides equivalence; it runs no writer and no referee. Labels below:
 **[tested]** shown by a dry run, a Lean run or a test in this folder; **[code]** read from the code, not run;
@@ -17,10 +17,13 @@ references, stages the writer's input, and decides equivalence; it runs no write
 | `witness.py` | rational witness search and the Lean obligations that check a witness |
 | `equiv.py` | statements.json + references -> `equiv.json`, one Lean batch per run |
 | `leanrun.py` | the one Lean batch (`lean_backend.check_batch`), heartbeat preamble, error extraction |
-| `stage_writer.py` | the writer's clean-room folder, scanned; refuses a leaky one; prints the spawn command |
+| `stage_writer.py` | the writer's clean-room folder, scanned; refuses a leaky one; prints the spawn command; stages each distinct writer input once (v2) |
 | `mutants.py`, `dryrun.py`, `report.py` | D3's planted errors; the dry runs; `dryrun/TABLES.md` |
-| `test_harness.py` | 28 pure-Python tests (parser, split, alignment, witnesses, stager refusal) |
-| `dryrun/` | dry-run inputs and outputs (`dryrun/README.md`) |
+| `test_harness.py` | pure-Python tests (parser, split, alignment, witnesses, stager, v2 rules) |
+| `controls.py` | v2: population map, rule-derived C1 list, C1-C5 inputs, runs, `controls/COMPARE.md` |
+| `c3.py`, `c4.py` | v2: C3 mutant rules with expected labels; C4 hand paraphrases (`controls/`) |
+| `dryrun/` | first-version dry-run inputs and outputs (`dryrun/README.md`) |
+| `controls/` | v2 control inputs, expected lists (committed before the runs) and outputs |
 
 ## The pin and the units
 
@@ -327,3 +330,84 @@ recorded in each `dryrun/` file); every control is repeated at 2N = 8000000 (`co
   trusted for that (tests: parser round trip, the four negation forms, the order literals).
 - A fresh existential against a universal reference is MISMATCH `quantifier` by structure; PREREG-S asks for a
   witness (two points of the reference's domain with different term values), which is not written.
+
+### Controls C1-C5 and the self-test (`controls.py`, `c3.py`, `c4.py`, items 5-9) [run]
+
+All at N = 4000000 and 2N = 8000000, on the population of main at bbf70288 (108 units), after the rebase. Order of
+the commits: the C3 rule file and its expected labels first, then the population map, the rule-derived C1 list, C4,
+C2, C5 and self-test inputs, then the runs. (A development run of the same code in a scratch copy came first; no
+expected label was changed after it.) Unit-by-unit tables: `controls/COMPARE.md`; sha256 of every file:
+`controls/SHA256SUMS`.
+
+| control | units | outcome counts (N) | agree with the list written before | 2N changes |
+|---|---:|---|---:|---:|
+| C1 store-as-fresh | 108 | 82 MATCH, 13 MISMATCH weaker, 10 OS-PROVED, 3 POLE-ONLY | 108 / 108 | 0 |
+| C2 reference-as-fresh | 108 | 108 MATCH | 108 / 108 | 0 |
+| C3 layer-matched mutants | 27 | 17 MISMATCH, 3 OS-FALSE, 1 OS-PROVED, 2 POLE-ONLY, 1 LAM-CONVENTION, 2 MATCH, 1 STRUCTURE_DIFFERS | 27 / 27 | 0 |
+| C4 paraphrases | 7 | 6 MATCH, 1 OS-PROVED (the concrete instance) | 7 / 7 | 0 |
+| C5 LMP pre-fix / fixed | 4 | 2 MISMATCH weaker (lam = 0), 2 MATCH | 4 / 4 | 0 |
+| self-test (the 123 units of D1) | 123 | 96 MATCH, 13 MISMATCH weaker, 11 OS-PROVED, 3 POLE-ONLY | 123 / 123 | 0 |
+
+- **Population map** (item 5): every one of the 108 rows maps to exactly one harness unit key
+  (`controls/population_map.json`). None of the 6 left-out shallow-water units is in population.txt (it has no
+  system spec).
+- **C1, the rule-derived list** (`controls/c1_expected.json`, from population.txt's verdict and lam_pole columns and
+  the spec ranges): 13 weaker (u01, u02, u06, u07, u13, u19, u20, u26, u29 and the root files
+  `schemes/advection-upwind.json`, `schemes/advection-lax-friedrichs.json`, `schemes/limiters/advection-minmod.json`,
+  `schemes/limiters/advection-superbee.json`, which input dedup unfolds), 10 OS-PROVED, 3 POLE-ONLY (u09, u18, the
+  REFUTED wide-CFL Lax-Friedrichs positivity unit), 82 MATCH: the same units as PREREG-S revision 2 section 8. The
+  brief's draft numbers (9 / 8 / 3 / 53; weaker 10 with root upwind) were for the 73-unit population of 231af42b; on
+  that population the rules give exactly 9 / 8 / 3 / 53 (development run, 73 / 73 agree).
+- C1's witnesses: lam = 0 for every weaker unit, plus lam = -1/100 (nu < 0) for u02, u20 and
+  `schemes/advection-lax-friedrichs.json` (so u20 and the LF root file, both lam_pole, are not POLE-ONLY); the 10
+  OS-PROVED were all proved in Lean in the batch (a counterexample inside the store's `0 < lam` domain), none by the
+  store record.
+- **Share to the reads** (STRUCTURE_DIFFERS, UNDECIDED, OS-UNDECIDED): C1 0 / 108, C2 0, C3 1 / 27 (K1, by
+  design), C4 0, C5 0.
+- C3 covers each atom H, D, Q, O, C, N, K at least once (PREREG-S rev. 2's table rows included: D0, D5, O4, C3, N3,
+  H1, H3, K1, Q2, S1/S2), over positivity, conservation, consistency, tvd_harten, refutation and lmp_claim; it can fail
+  both ways (2 surface mutants must MATCH; 2 pole-only mutants must not be MISMATCH).
+
+### The 12 first-version D3 mutants that came out MATCH (item 10)
+
+Each was a MATCH because Lean proved the leaf equations of the congruence (the old (ii)); in each the edit sits where
+it cannot change the value of the term. None is a harness miss, so there is no fix.
+
+| unit (check) | mutation | why the term is unchanged |
+|---|---|---|
+| bsc LW, positive_cfl [0, 1] (positivity, REFUTED) | power 2 -> 1 | `(1 : ℝ) ^ 2` -> `(1 : ℝ) ^ 1`: a power of a = 1 |
+| bsc broken-burgers-roe #0 (steady_nonentropy_step) | literal 2 -> 3 | `√(((1 + 1) / 2)²) · (1 - 1) / 2`: the edited `(1 + 1) / 2` is multiplied by `1 - 1 = 0` (uL = uR at that term of the witness) |
+| same | power 2 -> 1 | `(1 : ℝ) ^ 2` -> `^ 1` (u = 1 at the witness point) |
+| bsc broken-burgers-roe #1 (steady_nonentropy_step_semidiscrete) | literal 2 -> 3 | `√(((-1 + 1) / 2)²) · (1 - (-1)) / 2` -> `/ 3`: the factor `√0 = 0` |
+| same | power 2 -> 1 | `(1 : ℝ) ^ 2` -> `^ 1` |
+| broken-advection-fake-second-order #1 (conservation) | power 2 -> 1 | `(1 : ℝ) ^ 2` -> `^ 1` (a² with a = 1) |
+| broken-advection-lax-wendroff-monotone #1 (conservation) | power 2 -> 1 | the same |
+| broken-advection-lax-friedrichs-wide-cfl #0 (consistency) | literal 2 -> 3 | `(q 0 - q 0) / (2 lam)` -> `/ (3 lam)`: the numerator is 0 on the diagonal F(q, q) |
+| limiters/broken-advection-minmod-monotone #0 (consistency) | literal 2 -> 3 | the minmod of the two differences `q 0 - q 0 = 0`, divided by 2 -> 3: 0 either way |
+| same | power 2 -> 3 | `(0 - minmod(0, 0) / 2) ^ 2` -> `^ 3`: 0 either way |
+| same | `-` -> `+` | `√((d1 - d2)²)` -> `√((d1 + d2)²)` with d1 = d2 = 0 on the diagonal |
+| ssp/advection-muscl-minmod-ssprk54 #1 (conservation) | `-` -> `+` | `√((0 - X)²)` -> `√((0 + X)²)`: equal for every state (a square) |
+
+### Where the brief, PREREG-S (rev. 2, on main) and the harness disagree (reported, not resolved here)
+
+1. **Input dedup** (above): the brief expected the LF, minmod and superbee pairs to collapse; under the decided key
+   they do not. Kept the key. Same partition as population.txt; other sha strings (task-line format).
+2. **C4's concrete instance**: the brief says all C4 items must MATCH; under the brief's own per-direction rule a
+   single point inside a closed range is strictly stronger than the range, so it is OVERSTRONG. PREREG-S rev. 2
+   expects OS-PROVED, which is the label written before the run and obtained.
+3. **Direction names**: the brief lists weaker | incomparable; PREREG-S rev. 2 has weaker, incomparable (domain
+   witnesses both ways), terms differ, polarity, quantifier. The harness uses PREREG-S's.
+4. **Pole references**: PREREG-S R2 says "delete `0 < lam →` and add nothing"; the first version's references
+   (reference.py) also rewrite H of the 5 range-keyed lam_pole units in its cancelled form H'. C1 is the same either
+   way (POLE-ONLY / weaker), but a fresh statement that cancels the pole MATCHes the harness's reference where
+   PREREG-S's literal R2 reference would make it POLE-ONLY; and PREREG-S's C3 pole row ("cancel the pole") is the
+   identity on the harness's references, so C3 uses the converse edit (P1: the pole put back -> POLE-ONLY). The team
+   should pick one reference form; not changed here (outside the brief's items).
+5. **The pole rule's wording**: PREREG-S retries each failing obligation with `lam ≠ 0`; the harness proves
+   pole_incA, pole_incB, pole_eq and requires every accepted witness at lam = 0 and at least one witness. Same
+   outcome on every unit run; stated so the text and the code can be matched at signature.
+6. **MISMATCH quantifier** is decided by structure; PREREG-S asks for a witness pair, not written (above).
+7. **Heartbeats**: the first version used 400000; PREREG-S (draft and rev. 2) says 4000000. v2 uses 4000000.
+8. **The stager's task line** is not PREREG-S section 5's (no conclusion predicate); not changed (item 4 keys on
+   the stager's line, as the brief says).
+9. C3 names its units by key, not "by population order" as PREREG-S rev. 2 section 8 says.

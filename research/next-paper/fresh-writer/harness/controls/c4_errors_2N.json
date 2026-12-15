@@ -1,0 +1,5 @@
+{
+ "incB_u001": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ]
+}

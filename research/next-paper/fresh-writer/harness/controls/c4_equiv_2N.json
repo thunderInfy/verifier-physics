@@ -1,0 +1,182 @@
+{
+ "counts": {
+  "MATCH": 6,
+  "OS-PROVED": 1
+ },
+ "heartbeats": 8000000,
+ "inputs": {
+  "refs_sha256": "759adfcaa4bfb9ca5e957d0207afb34c0123541e2beb1942332ffbb79b562180",
+  "skipped": [],
+  "statements_sha256": "8d318260243bd18df1e6f175a2f37215bf74dbb42880211d422d22d7f3c89285"
+ },
+ "lean_files": 1,
+ "obligations": 45,
+ "scoring": "per-direction v2",
+ "units": {
+  "N-exists rank 1, ∃ form (refutation)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "N-instance rank 1, concrete instance (refutation)": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "pinned": {
+    "lam": "2"
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "1/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "P-cons rank 1 (conservation)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-scaled-flux.json #1",
+   "witnesses": []
+  },
+  "P-cst rank 1 (consistency)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "forall",
+   "ref": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "witnesses": []
+  },
+  "P-pos rank 1 (positivity)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "witnesses": []
+  },
+  "P-ref rank 1, ¬ ∀ form (refutation)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "P-tvd rank 1 (tvd_harten)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "witnesses": []
+  }
+ }
+}
