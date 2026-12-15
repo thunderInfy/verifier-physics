@@ -61,20 +61,30 @@ separate; this file is what the scorer reads.
 
 **Labels.** From equiv (`outcome`), then: HARNESS_ERROR also when the record shows `rnf` not proved, `os_prove` and
 `os_refute` both proved, or an inclusion / eqA proved with an accepted witness against it (a second look at
-equiv's own rule). A unit with outcome STRUCTURE_DIFFERS, UNDECIDED or OS-UNDECIDED is routed to the reads: label
-PENDING_READS until `reads.json` gives one. A read OS-PROVED / OS-FALSE becomes `OS-PROVED (read)` / `OS-FALSE
+equiv's own rule). Revision 9 (PREREG-S section 7): equiv's LAM-CONVENTION is split by Lean into LC-PROVED
+(faithful), LC-FALSE (an error, with its refuting point `lc_witness`) and LC-UNDECIDED (a route); an older record's
+LAM-CONVENTION stays what it was (unscored, not routed). A unit with outcome STRUCTURE_DIFFERS, UNDECIDED,
+OS-UNDECIDED or LC-UNDECIDED (`score.ROUTES`) is routed to the reads: label PENDING_READS until `reads.json` gives
+one. A read OS-PROVED / OS-FALSE becomes `OS-PROVED (read)` / `OS-FALSE
 (read)`. An UNDECIDED record with a `mix_point` field is the narrowed quantifier branch (F universal, R
 existential, no common point): its read label is reported apart, unscored on both sides.
 
-**Writer side** (section 11): n = MATCH + BINDER-ORDER + OS-PROVED + MISMATCH + OS-FALSE, never a narrowed-branch
-unit; k = MISMATCH + OS-FALSE; n_skip = MISSING + ELAB_FAIL. HARNESS_ERROR is outside n and not in n_skip: printed
+**Writer side** (section 11): n = MATCH + BINDER-ORDER + OS-PROVED + LC-PROVED + MISMATCH + OS-FALSE + LC-FALSE
+(`score.SCORED`), never a narrowed-branch unit; k = MISMATCH + OS-FALSE + LC-FALSE (`score.ERRORS`, printed as
+`score.ERRORS_TEXT` in the zero-error rule and the rates line); n_skip = MISSING + ELAB_FAIL. HARNESS_ERROR is outside n and not in n_skip: printed
 beside n, unit by unit with its obligations. Every rate, in all and per stratum, for k and for MISMATCH alone: k/n
 with its exact two-sided 95% Clopper-Pearson interval (per unit), the cluster rate with the cluster-bootstrap interval
 (per cluster, the headline), the worst case (k + n_skip) / (n + n_skip), and for k = 0 the one-sided bounds of
 section 12 (units and clusters, and the rule of three). Also: MISMATCH by direction, the OVERSTRONG counts, the
 routes, BINDER-ORDER with each permutation (scored as MATCH, counted beside it), the narrowed branch, ELAB_FAIL and
 MISSING with their Lean errors, OUR_BUG, families (section 9), errors by position in the writer run, labels that
-change at 2N, and EXTRA ids (in statements.json, never staged: logged, never scored).
+change at 2N, and EXTRA ids (in statements.json, never staged: logged, never scored). Revision 9: the LC-PROVED and
+LC-FALSE counts in all and per stratum; `errors_without_lc`, the same error rate with LC-PROVED and LC-FALSE taken
+out of n (a sensitivity, always printed); `lc_share` = LC-PROVED / n and `lc_share_over_third` (true when over 1/3);
+`lam_convention` (the LC counts, the LC-UNDECIDED route count, each LC-FALSE unit's refuting lam and
+`every_lc_false_lam_le_0`); and `normalizer`, the two miss counters side by side: `escapes` (no normalizer rewrote
+the statement and the outcome is STRUCTURE_DIFFERS) and `uncertified` (rewritten, `F ↔ N(F)` not proved, decided on
+the raw text), with their units.
 
 **HARNESS_ERROR** (OPEN 26): (i) never scored, listed; (ii) `--control`: any HARNESS_ERROR "blocks signing"; (iii)
 more than 2 over all the writer runs of the phase together: "NO PRIMARY NUMBER" printed in place of the in-all rates;
@@ -91,12 +101,12 @@ denominator); the 250th and 9751st of the sorted replicates; all scores 0: [0, 1
 [0.05^(1/m), 1].
 
 **Referee side** (section 10), per rater, read only through the map: a catch = `mismatch` on a MISMATCH unit; a false
-alarm = `mismatch` on MATCH, BINDER-ORDER or OS-PROVED (each also in its own column). S = the units of the bundles
+alarm = `mismatch` on MATCH, BINDER-ORDER, OS-PROVED or LC-PROVED (each also in its own column). S = the units of the bundles
 the rater's valid runs reviewed; `unclear` and a missing verdict count as "not mismatch" in S and are shown in their
 own columns. Catch rates in all, per stratum, per direction and per family; false-alarm rates over the faithful units
-and over OS-PROVED alone. OS-FALSE is listed beside "caught by the prover"; the unscored labels (OS-FALSE, the
-`(read)` labels, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG, the narrowed branch, units still pending reads) in
-a table of their own. Agreement: raw and Cohen's kappa (exact) on mismatch vs the rest over the units both raters
+and over OS-PROVED alone. OS-FALSE and LC-FALSE are listed beside "caught by the prover"; the unscored labels
+(OS-FALSE, LC-FALSE, the `(read)` labels, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG, the narrowed branch, units
+still pending reads; `score.REFEREE_UNSCORED`) in a table of their own. Agreement: raw and Cohen's kappa (exact) on mismatch vs the rest over the units both raters
 gave a verdict, and raw agreement per cluster. A rater run is FAILED when its `review.clean.json` is missing or
 shows another engine, model or effort than section 10's (codex: gpt-6.3-astra, high; claude: claude-opus-5-5, high)
 or another brief sha256 than the bundle's; then `<rater>-rerun/` is used if valid, else the bundle is left out for
@@ -198,7 +208,8 @@ Paths `runs/...` above are under `research/next-paper/fresh-writer/`. The writer
 1. Order key: `<writer run>/<writer id>`, not the writer id alone: ids restart at `w01` in every writer run, so the
    id alone gives ties across runs (OPEN 28). Section 10 (a) now states this SEED_R-keyed order, in place of "in run
    order (section 4)"; the builder cuts the bundles in it.
-2. Units routed to the reads (STRUCTURE_DIFFERS, UNDECIDED, OS-UNDECIDED, the narrowed branch) are bundled: section
+2. Units routed to the reads (STRUCTURE_DIFFERS, UNDECIDED, OS-UNDECIDED, LC-UNDECIDED since revision 9, the narrowed
+   branch) are bundled: section
    10 bundles every elaborated statement with a reference and lists the narrowed branch's read labels with each
    referee's verdict, which needs them reviewed. The task brief had UNDECIDED among the unbundled labels.
 3. The stager's WRITER_FORBIDDEN and the store/reference texts are not looked for inside the fresh statement itself
