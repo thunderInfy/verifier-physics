@@ -102,6 +102,17 @@ shows another engine, model or effort than section 10's (codex: gpt-6.3-astra, h
 or another brief sha256 than the bundle's; then `<rater>-rerun/` is used if valid, else the bundle is left out for
 that rater.
 
+**Referee sensitivity rows.** Beside every referee rate (catches in all, per stratum, per direction and per family;
+false alarms over the faithful units and over OS-PROVED), score.json has `"sensitivity_excl_unclear_missing"` next to
+`"rate"`: the same rate with the unclear and missing units taken out of S. The numerator is unchanged (an unclear or
+missing verdict is never a catch or a false alarm); the denominator is S - unclear - missing
+(`dropped_unclear_missing` gives the difference). Same treatment as the primary rate (`rate`: exact Fraction,
+Clopper-Pearson per unit, cluster bootstrap over the clusters left). A reduced S of 0 gets `"no_rate"` and no
+division. score.md prints it on the line under each rate, labelled "excluding unclear+missing (sensitivity)". The
+primary number stays the one with unclear and missing in S; the sensitivity row only shows how much folding them in
+as "not flagged" lowers both the catch rate and the false-alarm rate (e.g. catches 6/10 primary, 6/7 sensitivity with
+2 unclear and 1 missing).
+
 **Bundle map** (`bundle-map.json`, `score.MAP_FORMAT`):
 
 ```json
@@ -195,7 +206,7 @@ Paths `runs/...` above are under `research/next-paper/fresh-writer/`. The writer
 5. A referee run whose manifest names another brief sha than its bundle's is FAILED (section 10 names engine, model
    and effort only).
 6. In the referee rates, `unclear` and missing verdicts are in S (not caught / not flagged) and shown in their own
-   columns.
+   columns; each rate also has a sensitivity row without them (above).
 7. A duplicate group is one statement file (section 10 says "one statement file per unit"); every key gets its
    verdict. A file is bundled if any key of its group is bundleable.
 8. Each bundle is staged in a folder named by its bundle id; the clean room shows that host path in the session

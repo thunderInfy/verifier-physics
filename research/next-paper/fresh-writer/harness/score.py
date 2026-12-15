@@ -707,6 +707,18 @@ def load_reviews(run_dir: Path, mp: dict) -> tuple[dict, list[dict]]:
     return verdicts, runs
 
 
+def sensitivity(units: list[dict], verdict, event) -> dict:
+    """The referee sensitivity row: the same rate with the unclear and missing units taken out of S (the primary
+    rate keeps them in S as not flagged). Neither is ever a catch or a false alarm, so k is unchanged and n drops by
+    unclear + missing; a reduced S of 0 gets no rate."""
+    kept = [u for u in units if verdict(u) in ("match", "mismatch")]
+    out = {**rate(kept, event), "dropped_unclear_missing": len(units) - len(kept),
+           "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged"}
+    if not kept:
+        out["no_rate"] = "S - unclear - missing = 0: no rate"
+    return out
+
+
 def referee_side(units: list[dict], mp: dict, verdicts: dict) -> dict:
     by_ident: dict[tuple, list[str]] = {}
     for u in units:
@@ -731,6 +743,11 @@ def referee_side(units: list[dict], mp: dict, verdicts: dict) -> dict:
             return {"n": len(us), "mismatch": sum(v(u) == "mismatch" for u in us),
                     "match": sum(v(u) == "match" for u in us), "unclear": sum(v(u) == "unclear" for u in us),
                     "missing": sum(v(u) is None for u in us)}
+
+        def row(us):
+            # the primary rate (unclear and missing count as not flagged, in S) and its sensitivity row
+            return {**cols(us), "rate": rate(us, caught),
+                    "sensitivity_excl_unclear_missing": sensitivity(us, v, caught)}
         fam_of = {}
         for u in tg:
             at = (u.get("atoms") or {}).get("atom")
@@ -739,18 +756,15 @@ def referee_side(units: list[dict], mp: dict, verdicts: dict) -> dict:
                               []).append(u)
         out[rater] = {
             "reviewed": len(reviewed), "targets_not_reviewed": [u["key"] for u in targets_all if u not in tg],
-            "catches": {"all": {**cols(tg), "rate": rate(tg, caught)},
-                        "by_stratum": {st: {**cols(x), "rate": rate(x, caught)} for st in STRATA
-                                       if (x := [u for u in tg if u["stratum"] == st])},
-                        "by_direction": {d: {**cols(x), "rate": rate(x, caught)} for d in
-                                         sorted({u.get("direction") or "?" for u in tg})
+            "catches": {"all": row(tg),
+                        "by_stratum": {st: row(x) for st in STRATA if (x := [u for u in tg if u["stratum"] == st])},
+                        "by_direction": {d: row(x) for d in sorted({u.get("direction") or "?" for u in tg})
                                          if (x := [u for u in tg if (u.get("direction") or "?") == d])},
-                        "by_family": {g: {**cols(x), "rate": rate(x, caught)} for g, x in sorted(fam_of.items())}},
-            "false_alarms": {"faithful": {**cols(fa), "rate": rate(fa, caught)},
+                        "by_family": {g: row(x) for g, x in sorted(fam_of.items())}},
+            "false_alarms": {"faithful": row(fa),
                              "MATCH": cols([u for u in fa if u["label"] == "MATCH"]),
                              "BINDER-ORDER": cols([u for u in fa if u["label"] == "BINDER-ORDER"]),
-                             "OS-PROVED": {**cols(x := [u for u in fa if u["label"] == "OS-PROVED"]),
-                                           "rate": rate(x, caught)}},
+                             "OS-PROVED": row([u for u in fa if u["label"] == "OS-PROVED"])},
             "caught_by_prover": [{"key": u["key"], "verdict": v(u)} for u in reviewed if u["label"] == "OS-FALSE"],
             "unscored": [{"key": u["key"], "label": u["label"], "narrowed": u["narrowed"], "verdict": v(u)}
                          for u in reviewed if (u["label"] in REFEREE_UNSCORED or u["narrowed"]
@@ -862,6 +876,13 @@ def _rate_md(r: dict) -> str:
     return s
 
 
+def _sens_md(row: dict) -> str:
+    s = row["sensitivity_excl_unclear_missing"]
+    body = s["no_rate"] if "no_rate" in s else _rate_md(s)
+    return (f"- excluding unclear+missing (sensitivity): {body} (S minus {s['dropped_unclear_missing']} unclear or "
+            f"missing)")
+
+
 def markdown(rep: dict) -> str:
     w = rep["writer"]
     L = [f"# Score report: {rep['run']}" + (f" ({rep['phase']})" if rep["phase"] else "") +
@@ -933,18 +954,21 @@ def markdown(rep: dict) -> str:
         for rater in RATERS:
             r = rep["referee"][rater]
             ca, fa = r["catches"]["all"], r["false_alarms"]["faithful"]
+            op = r["false_alarms"]["OS-PROVED"]
             L += ["", f"### {rater}", "",
                   f"Reviewed {r['reviewed']} units. Catches (mismatch on a MISMATCH unit): {_rate_md(ca['rate'])}; "
-                  f"unclear {ca['unclear']}, missing {ca['missing']}.",
+                  f"unclear {ca['unclear']}, missing {ca['missing']}.", _sens_md(ca),
                   f"False alarms (mismatch on MATCH / BINDER-ORDER / OS-PROVED): {_rate_md(fa['rate'])}; unclear "
                   f"{fa['unclear']}, missing {fa['missing']}. MATCH {r['false_alarms']['MATCH']['mismatch']}/"
                   f"{r['false_alarms']['MATCH']['n']}, BINDER-ORDER {r['false_alarms']['BINDER-ORDER']['mismatch']}/"
-                  f"{r['false_alarms']['BINDER-ORDER']['n']}, OS-PROVED {r['false_alarms']['OS-PROVED']['mismatch']}/"
-                  f"{r['false_alarms']['OS-PROVED']['n']}."]
+                  f"{r['false_alarms']['BINDER-ORDER']['n']}, OS-PROVED {op['mismatch']}/{op['n']}.", _sens_md(fa),
+                  f"- false alarms OS-PROVED: {_rate_md(op['rate'])}; unclear {op['unclear']}, missing "
+                  f"{op['missing']}", "  " + _sens_md(op)]
             for part in ("by_stratum", "by_direction", "by_family"):
                 for g, x in r["catches"][part].items():
                     L.append(f"- catches {part[3:]} {g}: {_rate_md(x['rate'])}; unclear {x['unclear']}, missing "
                              f"{x['missing']}")
+                    L.append("  " + _sens_md(x))
             if r["caught_by_prover"]:
                 L.append("- OS-FALSE (caught by the prover, unscored): " + ", ".join(
                     f"{x['key']}: {x['verdict']}" for x in r["caught_by_prover"]))

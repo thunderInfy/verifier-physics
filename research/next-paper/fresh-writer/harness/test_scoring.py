@@ -489,8 +489,13 @@ def test_review_pair_scores_by_hand(bundled):
                                     f(DUP[0]): "unclear", f(K_HE3): "match"}, b["brief_sha256"])
     put_review(root, bid, "claude", {f(K_MM): "mismatch", f(K_MATCH): "match", f(K_BO): "mismatch",
                                      f(K_HE3): "match"}, b["brief_sha256"])
-    r = SC.score(root)["referee"]
+    rep = SC.score(root)
+    r = rep["referee"]
     cx, cl = r["codex"], r["claude"]
+    md = SC.markdown(rep).split("### claude")[0]
+    assert "- excluding unclear+missing (sensitivity): 1/3 = 0.3333" in md          # false alarms 1/5, 2 unclear
+    assert md.count("excluding unclear+missing (sensitivity)") == 3 + sum(
+        len(cx["catches"][p]) for p in ("by_stratum", "by_direction", "by_family"))
     assert (cx["catches"]["all"]["mismatch"], cx["catches"]["all"]["n"]) == (1, 1)
     fa = cx["false_alarms"]
     assert (fa["faithful"]["mismatch"], fa["faithful"]["n"], fa["faithful"]["unclear"]) == (1, 5, 2)
@@ -500,6 +505,43 @@ def test_review_pair_scores_by_hand(bundled):
     assert (cl["catches"]["all"]["mismatch"], cl["catches"]["all"]["n"]) == (1, 1)
     a = r["agreement"]
     assert a["n"] == 4 and a["raw"]["exact"] == "1/2" and a["kappa"]["exact"] == "0"
+
+
+def test_referee_sensitivity_rows_by_hand():
+    # 10 targets: 6 caught, 2 unclear, 1 missing, 1 not flagged (the unclear and missing ones alone in one stratum);
+    # 8 faithful: 6 MATCH (1 false alarm), 2 OS-PROVED (1 unclear, 1 match)
+    verdicts = ["mismatch"] * 6 + ["match"] + ["unclear", "unclear", None]
+    units, vs = [], {}
+    for i, x in enumerate(verdicts):
+        units.append({"run": "r1", "id": f"t{i}", "key": f"t{i}", "label": "MISMATCH", "narrowed": False,
+                      "stratum": "refutation" if i >= 7 else "positivity", "cluster": f"c{i}"})
+        vs[("r1", f"t{i}")] = {"verdict": x}
+    for i, (lab, x) in enumerate([("MATCH", "mismatch")] + [("MATCH", "match")] * 5 +
+                                 [("OS-PROVED", "unclear"), ("OS-PROVED", "match")]):
+        units.append({"run": "r1", "id": f"f{i}", "key": f"f{i}", "label": lab, "narrowed": False,
+                      "stratum": "positivity", "cluster": f"d{i}"})
+        vs[("r1", f"f{i}")] = {"verdict": x}
+    r = SC.referee_side(units, {"bundles": {}}, {"codex": vs, "claude": {}})["codex"]
+    S = "sensitivity_excl_unclear_missing"
+
+    def ex(x):
+        return Fraction(x["per_unit"]["rate"]["exact"])
+    ca, fa, op = r["catches"]["all"], r["false_alarms"]["faithful"], r["false_alarms"]["OS-PROVED"]
+    assert (ca["unclear"], ca["missing"], ex(ca["rate"]), ex(ca[S])) == (2, 1, Fraction(6, 10), Fraction(6, 7))
+    assert (ca[S]["k"], ca[S]["n"], ca[S]["dropped_unclear_missing"]) == (6, 7, 3)
+    assert ca[S]["per_unit"]["cp95"] == [SC.num(x) for x in SC.clopper_pearson(6, 7)]
+    assert (fa["unclear"], ex(fa["rate"]), ex(fa[S]), fa[S]["n"]) == (1, Fraction(1, 8), Fraction(1, 7), 7)
+    assert fa[S]["per_unit"]["cp95"] == [SC.num(x) for x in SC.clopper_pearson(1, 7)]
+    assert (ex(op["rate"]), ex(op[S]), op[S]["n"]) == (0, 0, 1)
+    pos, ref = r["catches"]["by_stratum"]["positivity"], r["catches"]["by_stratum"]["refutation"]
+    assert ex(pos["rate"]) == ex(pos[S]) == Fraction(6, 7)                 # nothing to drop: the two agree
+    assert ex(ref["rate"]) == 0 and ref[S]["n"] == 0 and "no_rate" in ref[S] and "per_unit" not in ref[S]
+    assert "excluding unclear+missing (sensitivity): 6/7 = 0.8571" in SC._sens_md(ca)
+    assert "S - unclear - missing = 0: no rate" in SC._sens_md(ref)
+    assert r["catches"]["all"]["rate"] == SC.rate([u for u in units if u["label"] == "MISMATCH"],
+                                                  lambda u: vs[("r1", u["id"])]["verdict"] == "mismatch")
+    cl = SC.referee_side(units, {"bundles": {}}, {"codex": vs, "claude": {}})["claude"]
+    assert "no_rate" in cl["catches"]["all"][S] and "no_rate" in cl["false_alarms"]["faithful"][S]
 
 
 def test_rater_model_mismatch_fails_the_run(bundled):
