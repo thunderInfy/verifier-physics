@@ -8,8 +8,8 @@ rescore, pilot 2) and no dry run has a polarity MISMATCH, and no paper under `pa
 The defect is real, though: the code path gives the label with no certificate, and it fires on equivalent pairs
 (`demo.py`, below). It has just never fired on a committed pair that was equivalent.
 
-- Commit audited: main `4c3b0b7527b95453c8291a4e9a4d789a7f744a02` (this branch's base). Harness tree at that commit:
-  `fe6463855cf81508c7635931d0a457c62c7080b5`, the frozen rev-9 tree (`OPEN.md`, signing of revision 9).
+- Commit audited: main `4c3b0b7527b95453c8291a4e9a4d789a7f744a02` (this branch's base). Harness tree at that commit
+  (`git rev-parse HEAD:research/next-paper/fresh-writer/harness`): `fe646385...`, the frozen rev-9 tree (`OPEN.md`, signing of revision 9).
 - Counts: **1 code path of kind (a)** (`equiv.py`), **0 affected records** (24 polarity records, every one correct).
 - Scripts in this folder rerun every step: `scan.py`, `equiv_counts.py`, `verify.py`, `demo.py`, `Polarity.lean`.
   No harness file was changed.
