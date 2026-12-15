@@ -14,6 +14,8 @@ What it writes into --out (which must be empty, outside the repository and free 
   common/lib/PhysVerify/Scheme.lean   the library with proofs as `sorry` and comments removed (build_10ii.lib_files);
   common/claimkinds-excerpt.md, common/spec-format-excerpt.md   the excerpts arm 10.ii quotes (its CLAIMKINDS,
                              SPECFORMAT line ranges, through build_v2.md_excerpt);
+  common/functions.md        (revision 9) the spec language's functions, abs, min, max and minmod, quoted from
+                             docs/spec-format.md and physverify/expr.py (FUNCTIONS, through build_v2.md_excerpt);
   tasks.md                   one line per unit, PREREG-S section 5 (v3): neutral id, spec file, claim kind (registry
                              name), verdict ("holds" / "fails"), statement kind (the stratum), the conclusion to use
                              (select_pilot.conclusion: the predicate, "an identity" or "an inequality 0 ≤ Q");
@@ -171,10 +173,35 @@ TASKS_HEAD = ("# Tasks\n\nFor each row: read the spec, and write ONE Lean statem
               "| id | spec | claim kind | verdict | statement kind | conclusion |\n|---|---|---|---|---|---|\n")
 
 
+# Revision 9: the spec language's functions (`minmod` above all: the specs use it and no other staged file defines
+# it), quoted from the repository with file:line, the same for every run. Not in schema.md, whose staged sha256 is
+# pinned (PREREG-S section 15). ANCHORS must be in the quoted lines, else the stager refuses (a moved line range).
+FUNCTIONS = ("The functions of the spec language",
+             "Quoted verbatim from the repository, with file:line: the functions a spec may use in its flux or update, "
+             "and how each is read.",
+             [("docs/spec-format.md", 234, 238, "text", "Functions"),
+              ("physverify/expr.py", 151, 155, "python", "abs, min, max and minmod")])
+FUNCTIONS_ANCHORS = ("| `abs` | 1 | sqrt(x^2) |", "| `min`, `max` | 2 | (a + b -/+ abs(a - b))/2 |",
+                     "| `minmod` | 2 | max(0, min(a, b)) + min(0, max(a, b)) |",
+                     "minmod(a, b) = max(0, min(a, b)) + min(0, max(a, b)) (the argument of smaller magnitude if a and",
+                     "b have the same sign, else 0).")
+
+
+def functions_md() -> bytes:
+    """common/functions.md: FUNCTIONS quoted through the same excerpt builder as the other two excerpts."""
+    return B.build_v2.md_excerpt(*FUNCTIONS)
+
+
+def functions_problems(text: bytes) -> list[str]:
+    return [f"common/functions.md: the quoted lines no longer contain {a!r}" for a in FUNCTIONS_ANCHORS
+            if a not in text.decode()]
+
+
 def plan(ids: dict[str, str], refs: dict, specs: dict) -> dict[str, bytes]:
     files = {f"common/{k}": v for k, v in B.lib_files().items()}
     files["common/claimkinds-excerpt.md"] = B.build_v2.md_excerpt(*CLAIMKINDS)
     files["common/spec-format-excerpt.md"] = B.build_v2.md_excerpt(*B.SPECFORMAT)
+    files["common/functions.md"] = functions_md()
     rows = []
     for nid, key in sorted(ids.items()):
         ref = refs[key]
@@ -235,6 +262,7 @@ def stage(keys: list[str], out: Path, seed: int = SEED) -> tuple[dict, list[str]
     files = plan(ids, refs, specs)
     bad += line_problems(ids, refs, specs)
     bad += claim_quoted(refs, ids, files["common/claimkinds-excerpt.md"])
+    bad += functions_problems(files["common/functions.md"])
     for rel, data in sorted(files.items()):
         p = out / rel
         p.parent.mkdir(parents=True, exist_ok=True)

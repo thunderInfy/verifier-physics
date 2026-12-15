@@ -269,6 +269,86 @@ def test_stage_refuses_and_leaves_nothing(tmp_path, monkeypatch):
     assert any("0 < lam" in x for x in bad) and not out.exists()
 
 
+# ---------------------------------------------------------------- revision 9: common/functions.md (writer input)
+
+FUNCTIONS_MD = '''# The functions of the spec language
+
+Quoted verbatim from the repository, with file:line: the functions a spec may use in its flux or update, and how each is read.
+
+## Functions: `docs/spec-format.md:234-238`
+
+```text
+| Function | Arguments | Read as | In the exact checks |
+|---|---|---|---|
+| `abs` | 1 | sqrt(x^2) | exact: the state space is split into the cells x >= 0 and x <= 0 |
+| `min`, `max` | 2 | (a + b -/+ abs(a - b))/2 | exact, through `abs` |
+| `minmod` | 2 | max(0, min(a, b)) + min(0, max(a, b)) | exact, through `abs` |
+```
+
+## abs, min, max and minmod: `physverify/expr.py:151-155`
+
+```python
+    """abs, min, max and minmod, written with |x| = sqrt(x^2) so the AST (and its Lean mirror) needs
+    no new node: |x| = sqrt(x^2), max(a, b) = (a + b + |a - b|)/2, min(a, b) = (a + b - |a - b|)/2,
+    minmod(a, b) = max(0, min(a, b)) + min(0, max(a, b)) (the argument of smaller magnitude if a and
+    b have the same sign, else 0). Each |x| is later split into the closed cells x >= 0 and x <= 0
+    (`schemes.checks.sign_cells`), where the expression is a polynomial."""
+```
+'''
+SCHEMA_SHA256 = "37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586"     # PREREG-S section 15
+
+
+def _pilot1_keys() -> tuple[list[str], dict]:
+    """The pilot-1 unit keys (pilot-units.txt through controls-v3c/population_map.json, as tools/unit_keys.py does)
+    and {key: population.txt's writer-input column}."""
+    fw = HERE.parent
+    units = json.loads((HERE / "controls-v3c" / "population_map.json").read_text())["units"]
+    pop = {r.split(" | ")[0]: r.split(" | ") for r in (fw / "population.txt").read_text().splitlines()
+           if r.strip() and not r.startswith("#")}
+    keys, want = [], {}
+    for line in (fw / "pilot-units.txt").read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            uid = line.split(" | ")[0]
+            for k in [units[uid]["key"], *units[uid]["copies"].values()]:
+                keys.append(k)
+                want[k] = pop[uid][10]
+    return sorted(keys), want
+
+
+def test_stager_emits_functions_md_on_any_unit_list(tmp_path):
+    keys, _ = _pilot1_keys()
+    assert len(keys) == 10
+    for name, ks in (("a", keys), ("b", keys[:1]), ("c", [UPWIND_PAIR[0]])):
+        out = tmp_path / name
+        man, bad = SW.stage(ks, out)
+        assert bad == [], bad
+        assert (out / "common" / "functions.md").read_text() == FUNCTIONS_MD
+        assert (out / "schema.md").read_bytes() == SW.SCHEMA.encode()
+    assert SW.functions_md().decode() == FUNCTIONS_MD
+
+
+def test_staged_schema_sha_is_unchanged():
+    import hashlib
+    assert hashlib.sha256(SW.SCHEMA.encode()).hexdigest() == SCHEMA_SHA256
+
+
+def test_pilot1_input_sha_still_population_column(tmp_path):
+    """The functions file is a common file: the per-unit writer-input hash (spec bytes + task line) must not cover
+    it, so the stage manifest's input_sha256 of every pilot-1 key still equals population.txt's column."""
+    keys, want = _pilot1_keys()
+    man, bad = SW.stage(keys, tmp_path / "p1")
+    assert bad == []
+    got = {k: man["input_sha256"][i] for i, ks in man["duplicates"].items() for k in ks}
+    assert got == want
+
+
+def test_stager_refuses_moved_function_lines(tmp_path, monkeypatch):
+    monkeypatch.setattr(SW, "FUNCTIONS", (SW.FUNCTIONS[0], SW.FUNCTIONS[1],
+                                          [("docs/spec-format.md", 233, 237, "text", "Functions")]))
+    man, bad = SW.stage([UPWIND_PAIR[0]], tmp_path / "x")
+    assert any("functions.md" in x for x in bad) and not (tmp_path / "x").exists()
+
+
 # ---------------------------------------------------------------- v2: per-direction scoring (items 1-3)
 
 REFS_PATH = HERE / "data" / "references.json"
