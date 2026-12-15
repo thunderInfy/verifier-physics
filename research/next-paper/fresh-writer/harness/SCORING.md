@@ -54,7 +54,8 @@ every group has one key.
 
 **reads.json** (the located reads, written before any referee run): `{"units": {unit key: {...}}}` (or the inner
 object alone). Per key, any of: `label` (the agreed read label of a unit routed to the reads: MATCH, MISMATCH,
-OS-PROVED, OS-FALSE, AMBIGUOUS, OUR_BUG; OUR_BUG also on any unit), `direction` (for a read MISMATCH), `atom_a`,
+OS-PROVED, OS-FALSE, LC-PROVED, LC-FALSE, AMBIGUOUS, OUR_BUG, `score.READ_LABELS`, each only on the routes Labels
+below allows; OUR_BUG also on any unit), `direction` (for a read MISMATCH), `atom_a`,
 `atom_b` (each reader's atom, one of H D Q O C N K X, for every MISMATCH and OS-FALSE), `replicated` (true for an H
 atom whose added hypothesis is `0 < lam` on a range containing nu = 0), `note`. The readers' own files stay
 separate; this file is what the scorer reads.
@@ -66,7 +67,11 @@ equiv's own rule). Revision 9 (PREREG-S section 7): equiv's LAM-CONVENTION is sp
 LAM-CONVENTION stays what it was (unscored, not routed). A unit with outcome STRUCTURE_DIFFERS, UNDECIDED,
 OS-UNDECIDED or LC-UNDECIDED (`score.ROUTES`) is routed to the reads: label PENDING_READS until `reads.json` gives
 one. A read OS-PROVED / OS-FALSE becomes `OS-PROVED (read)` / `OS-FALSE
-(read)`. An UNDECIDED record with a `mix_point` field is the narrowed quantifier branch (F universal, R
+(read)`, and a read LC-PROVED / LC-FALSE becomes `LC-PROVED (read)` / `LC-FALSE (read)`: read, not proved, so
+unscored (not in n, k or the LC share), unscored for the referees, and still routed in stop rule (d). Two routes
+restrict their reads (`score.NARROW_READS`, revision 9, A''): an OS-UNDECIDED unit is read only as OS-PROVED,
+OS-FALSE, AMBIGUOUS or OUR_BUG, an LC-UNDECIDED unit only as LC-PROVED, LC-FALSE, AMBIGUOUS or OUR_BUG (any other
+read label refused), and an LC-PROVED / LC-FALSE read is refused on every other route. An UNDECIDED record with a `mix_point` field is the narrowed quantifier branch (F universal, R
 existential, no common point): its read label is reported apart, unscored on both sides.
 
 **Writer side** (section 11): n = MATCH + BINDER-ORDER + OS-PROVED + LC-PROVED + MISMATCH + OS-FALSE + LC-FALSE
@@ -81,7 +86,8 @@ MISSING with their Lean errors, OUR_BUG, families (section 9), errors by positio
 change at 2N, and EXTRA ids (in statements.json, never staged: logged, never scored). Revision 9: the LC-PROVED and
 LC-FALSE counts in all and per stratum; `errors_without_lc`, the same error rate with LC-PROVED and LC-FALSE taken
 out of n (a sensitivity, always printed); `lc_share` = LC-PROVED / n and `lc_share_over_third` (true when over 1/3);
-`lam_convention` (the LC counts, the LC-UNDECIDED route count, each LC-FALSE unit's refuting lam and
+`lam_convention` (the LC counts, the LC-UNDECIDED route count, the `LC-PROVED (read)` and `LC-FALSE (read)`
+counts, each LC-FALSE unit's refuting lam and
 `every_lc_false_lam_le_0`); and `normalizer`, the two miss counters side by side: `escapes` (no normalizer rewrote
 the statement and the outcome is STRUCTURE_DIFFERS) and `uncertified` (rewritten, `F ↔ N(F)` not proved, decided on
 the raw text), with their units.
@@ -146,7 +152,8 @@ referee runs' manifest data) and `score.md` (the same, as tables).
 ## The referee brief and the bundles
 
 - `referee_bundles.py --prompt` writes `fresh-writer/referee-prompt.md`: 10.ii's `prompt.md` (sha256 checked,
-  `27d360c3...`) with section 10's diff (lines 11-13 and 18-23; the diff is a constant of the script, and a test
+  `27d360c3...`) with section 10's diff (one line after line 7 naming `common/functions.md`, revision 9, A''; lines
+  11-13 and 18-23; the diff is a constant of the script, and a test
   checks it equals the block in PREREG-S section 10). It refuses unless the input's match-rule paragraph, unwrapped and
   without its `**Match rule** (both parts, and the verdict). ` head, is `build_10ii.MATCH_RULE`, whose sha256 is
   section 10's `8671ad85...` (computed over the one-line rule, as 10.ii's `key.json` `design.match_rule_sha256`), and
@@ -158,7 +165,9 @@ referee runs' manifest data) and `score.md` (the same, as tables).
   section 10's list, and the units routed to the reads (their final label is always on that list). Not bundled
   (listed in `bundles.json`): MISSING, ELAB_FAIL, HARNESS_ERROR, NO_REFERENCE, a FAILED writer run's units. One
   statement file per id (a duplicate group's keys all in the map). Staged at `<out>/<bundle id>/`: `common/` (the
-  writer's library and two excerpts, checked against the stager's plan; the spec of each bundled id renamed
+  writer's library and two excerpts, and `common/functions.md` when the writer's stage holds it, revision 9, A''; all
+  checked against the stager's plan; the writer runs of one `--bundle` call must all have it or all lack it, else
+  refused; the spec of each bundled id renamed
   `common/specs/<file id>.json`) and `bundles/x/statements/<file id>.lean` (`build_10ii.render`, imported).
 - File ids `s` + 6 digits, bundle ids `r` + 6 digits, from sha256 of SEED_R with the unit's run and writer id (or
   the bundle's file ids); they match neither `stage_10ii.BUNDLE_ID` nor `stage_run.BUNDLE_ID`.
@@ -215,6 +224,8 @@ Paths `runs/...` above are under `research/next-paper/fresh-writer/`. The writer
 3. The stager's WRITER_FORBIDDEN and the store/reference texts are not looked for inside the fresh statement itself
    (see the scan above).
 4. A read OVERSTRONG label is `(read)` on every route, not only OS-UNDECIDED (section 7 states it for OS-UNDECIDED).
+   Only OS-* stays allowed off its route (on STRUCTURE_DIFFERS and UNDECIDED); a read LC-PROVED / LC-FALSE is refused
+   on every route but LC-UNDECIDED (revision 9, A'').
 5. A referee run whose manifest names another brief sha than its bundle's is FAILED (section 10 names engine, model
    and effort only).
 6. In the referee rates, `unclear` and missing verdicts are in S (not caught / not flagged) and shown in their own
