@@ -319,7 +319,9 @@ toolchain and Mathlib, `import PhysVerify.Scheme`, `open PhysVerify PhysVerify.S
 opens it; since revision 5's output is a bare term, the check is the obligation `elab`, `(F) → (F)` proved by
 `intro h; exact h`, `equiv.plan`). A statement that does not elaborate, or a unit with no statement, is
 **ELAB_FAIL** / **MISSING**: reported with the Lean error, never an error family, never shown to a referee, never
-"caught" or missed [decided; `OPEN.md` item 8 for the stop rule].
+"caught" or missed [decided; `OPEN.md` item 8 for the stop rule]. (`equiv.py` scores only the ids present in
+`statements.json`, so an id of the stage manifest with no entry gets no record; labelling it MISSING is left to the
+scoring script, `OPEN.md` item 29.)
 
 ## 6. The reference
 
@@ -1330,6 +1332,7 @@ None.
   6. Scoring (sections 7, 10, 11, 13): BINDER-ORDER scored as MATCH, flagged, both sides, with the reason; the
      narrowed quantifier branch's read labels unscored on the writer side too, in their own column; the "for the
      signers to confirm" notes on these two removed.
-  7. `OPEN.md`: items 23, 24 and 25 closed; new item 28 (referee bundles and per-run ids). Also found: the decision's
+  7. `OPEN.md`: items 23, 24 and 25 closed; new items 28 (referee bundles and per-run ids) and 29 (the harness
+     does not label MISSING; the scoring script must). Also found: the decision's
      "positional MATCH already trusts the same rename" does not hold in the harness (`fnf` checks the positional
      fit), so the text names the one step BINDER-ORDER adds (section 7, Outcomes).
