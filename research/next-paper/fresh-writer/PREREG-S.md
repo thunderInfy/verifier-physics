@@ -1,15 +1,19 @@
 # Preregistration, P2 arm S: a fresh blind writer, spec -> Lean statement
 
-Status: **revision 9, DRAFT, not signed** until both reviewers sign it. Revision 8 was AGREED by the team on
-2026-12-15 (signed on main at `1eb8d797`; `OPEN.md`, "The signed commit"). Pilot 1 (writer run `s1`, `runs/pilot/`)
-fired section 12's stop rule (d): 6 of its 10 units went to the reads. As section 12 requires, we report it and
-redesign: revision 9 is the redesign (Amendment 1, at the end; draft revisions 1-8 and revision 9 in "Revisions of
-the draft"). No referee has run for this arm; the only writer run is pilot 1's, and pilot 1 is out of the primary
-analysis for good (section 4, "Pilot 2").
+Status: **revision 9, AGREED by the team on 2026-12-15.** Signed text: the commit that adds this header (a commit
+cannot name its own id, and the merge gate rebases it; main's id is added by the team after the merge, in `OPEN.md`,
+as revision 8's was, since this file's sha256 is the first value of section 12's five-sha check). Revision 8 was
+AGREED by the team on 2026-12-15 (signed on main at `1eb8d797`; `OPEN.md`, "The signed commit") and is superseded by
+Amendment 1. Pilot 1 (writer run `s1`, `runs/pilot/`) fired section 12's stop rule (d): 6 of its 10 units went to the
+reads. As section 12 requires, we report it and redesign: revision 9 is the redesign (Amendment 1, at the end; draft
+revisions 1-8, revision 8's signature and revision 9 with its signature in "Revisions of the draft"). No referee had
+run for this arm and no writer had run on pilot 2 when revision 9 was agreed; the only writer run is pilot 1's, and
+pilot 1 is out of the primary analysis for good (section 4, "Pilot 2").
 
-The fixed inputs of revision 9 (section 15 has every row, with revision 8's values kept beside them for reference):
-harness tree (`git rev-parse <commit>:research/next-paper/fresh-writer/harness`)
-`fe6463855cf81508c7635931d0a457c62c7080b5` at the commit of this text. The controls ran at the harness tree
+The fixed inputs of revision 9, each recomputed at the signing commit and equal to section 15's (which has every row,
+with revision 8's values kept beside them for reference): harness tree (`git rev-parse
+<commit>:research/next-paper/fresh-writer/harness`) `fe6463855cf81508c7635931d0a457c62c7080b5`, the tree of the
+final text pass and of the signing commit. The controls ran at the harness tree
 `6a880e8eedce90047f7539af186b2c1e66d26bde` (`signing-rev9/RESULT.md`). The harness follow-up A'' (the read rule of an
 LC-UNDECIDED unit and `common/functions.md` in the referee bundles; Amendment 1) gave the tree
 `f5c0b575989736d613b7db35ab7642bc088ea7e3`, which differs from the controls' only in `NOTES.md`, `SCORING.md`,
@@ -26,13 +30,21 @@ line added by A'', naming `common/functions.md`; section 10), the staged `schema
 `f8a052e4796f584623f44295dd5c3279d693004b13f8fe40bef6726220c13bfa`, `population.txt`
 `01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94`, `pilot-units.txt`
 `83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189`, `pilot2-units.txt`
-`a747d0a9c97281efc15cf094a6bdda679dcdc50def1165a84aa59900242455c5`; the pilot-1 dry staging at the controls' tree:
+`a747d0a9c97281efc15cf094a6bdda679dcdc50def1165a84aa59900242455c5`, `tools/pilot1_clusters.py`
+`3b1cdcc70cac0f10d8ae1222bd8f33d18ce7b34b052a50db569b46452f9e321c`, `signing-rev9/RESULT.md`
+`ae3e83a6e863804c4c25b35d8b0235d79f1e5102c770e65ecc5cc6d23098dc1b`, `signing-rev9/controls/COMPARE.md`
+`ae77e399eb9da382d24dc7a3d4903b57510ef8d8469fb96092c868e92f3b006f`, `signing-rev9/A2.md`
+`f9c08e422b2d8e5507574eaed826583ff4ec3d88b3ce395283b6b96617d3bb3a` and `signing-rev9/STAGING.md`
+`3a1b3cfd9e8ade6606d924b7aa36596e6b3ae060432d84bcb1bc6e8f7c07c8ce`; the pilot-1 dry staging at the controls' tree:
 stage manifest sha256 `06c5a7d8e9b9412fba1b1f390db07e78c94b70ed07d98c0110a9129f63cb1da7` (unchanged from revision 8)
 and staged-tree digest `a83a353fb34fcb5ad630d59acdf00e022a3543d54dc729271ea00d4b928ffa13` (revision 8: `712705b5...`;
-it moves only by `common/functions.md`). Later changes go in Amendments, dated, with the reason.
+it moves only by `common/functions.md`); the pilot-2 staging check at the tree `fe646385...` (`signing-rev9/STAGING.md`,
+two runs byte-identical): stage manifest sha256 `0ac19c94b0ba0c688efa3649675df622a50009dd1de94e42307fdbfa46f9d689`,
+staged-tree digest `e256e1c269a0d0d16d2a3938c77227802a00ca4d0adafbe72d861f63217efbf2` (16 files). Later changes go
+in Amendments, dated, with the reason.
 
 This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
-(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is revision 9 (see the end): the text
+(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is revision 9, as signed (see the end): the text
 matched to the harness as it is on main after revision 9's harness work (`harness/NOTES.md` sections "v3", "v3b:
 BINDER-ORDER", "v3c: perm_σ", "Revision 9 follow-up" and "Revision 9, A''"; `signing-rev9/RESULT.md` and
 `signing-rev9/A2.md`), to its scoring script
@@ -1316,6 +1328,21 @@ RESULT.md was rewritten in place for this pin and supersedes its first version (
 git history keeps it). This rerun is the one revision 9 relies on; nothing in this text changes harness code (the
 only change under `harness/` is `SCORING.md`, section 15), so it is not rerun.
 
+**What revision 9's signature rests on [signed, 2026-12-15].** (1) The controls (`signing-rev9/RESULT.md`, sha256
+`ae3e83a6...`; `signing-rev9/controls/COMPARE.md`, `ae77e399...`, every line of `signing-rev9/controls/SHA256SUMS`
+checks, 26 of 26, rechecked at signing): every expected label obtained in C1-C5 and D1 at N and 2N, **0
+HARNESS_ERROR**, `perm_σ` proved on **63 of 63** planned σ at N and at 2N, and one label change against v3c, C3 L1
+(LAM-CONVENTION -> LC-PROVED, explained above). (2) The harness follow-up A'' (`signing-rev9/A2.md`, `f9c08e42...`):
+the stored control and pilot-1 records rescored with A'''s `score.py`, **labels identical** (380 units; the only
+differing lines are the `score.py` sha256 and the two new read counters, 0 everywhere), and the Lean-path blobs of
+`fe646385...` are those of the controls' tree (section 15). (3) The pilot-2 staging check (`signing-rev9/STAGING.md`,
+sha256 `3a1b3cfd...`; section 15): pilot 2's 10 unit keys (section 4's rule) staged twice at the tree `fe646385...`
+into two fresh directories outside the repository, in two processes, the two stage manifests and the two staged trees
+byte-identical: **yes** (manifest sha256 `0ac19c94...`, staged-tree digest `e256e1c2...`, 10 inputs in 16 files,
+seed 20261215, every manifest `input_sha256` equal to `population.txt`'s for its row, 10 of 10, the staged
+`common/functions.md` `e5af8885...`, byte-identical to `stage_writer.functions_md()` written on its own). Nothing here
+blocks signing.
+
 A control passes iff every expected label (and direction) is obtained. **Every control failure blocks the writer
 run** until fixed (a fix after signature is an amendment). Reported for each control: the label counts, and the
 share of comparisons that went to STRUCTURE_DIFFERS, UNDECIDED or OS-UNDECIDED: the first read on the stop rule "more
@@ -1753,9 +1780,11 @@ sha256, audit summary); failed runs; the per-referee tables of section 10.
 - **The pilot-1-cluster sensitivity (section 13)** beside the primary rate in the full run's report, labelled as a
   sensitivity, with its n and m.
 
-## 15. Fixed inputs (revision 9; revision 8's values, confirmed at signing 2026-12-15, kept beside them)
+## 15. Fixed inputs (revision 9, confirmed at signing 2026-12-15; revision 8's values, confirmed at its signing, kept beside them)
 
-Revision 9 values to be confirmed at revision 9's signing; revision 8's are history, for reference.
+Revision 9 values confirmed at signing (2026-12-15): each recomputed at the signing commit and equal to the value
+below (the commands in section 16; `common/functions.md` also against the staged copy of `signing-rev9/STAGING.md`);
+revision 8's are history, for reference.
 
 | path | sha256 |
 |---|---|
@@ -1770,6 +1799,7 @@ Revision 9 values to be confirmed at revision 9's signing; revision 8's are hist
 | `signing-rev9/RESULT.md` (revision 9's pin, control rerun, pilot-1 rescore and dry staging, section 8) [revision 9] | `ae3e83a6e863804c4c25b35d8b0235d79f1e5102c770e65ecc5cc6d23098dc1b` |
 | `signing-rev9/controls/COMPARE.md` (revision 9's control rerun; every file in `signing-rev9/controls/SHA256SUMS`, 26 of 26) [revision 9] | `ae77e399eb9da382d24dc7a3d4903b57510ef8d8469fb96092c868e92f3b006f` |
 | `signing-rev9/A2.md` (the harness follow-up A'': its tree, the rescore of the stored records, the referee bundles dry-built twice, the new sha256s; Amendment 1) [revision 9] | `f9c08e422b2d8e5507574eaed826583ff4ec3d88b3ce395283b6b96617d3bb3a` |
+| `signing-rev9/STAGING.md` (revision 9's signing-time staging check: pilot 2 staged twice at the tree `fe646385...`, sections 8 and 15) [revision 9] | `3a1b3cfd9e8ade6606d924b7aa36596e6b3ae060432d84bcb1bc6e8f7c07c8ce` (git blob `cfda1a09b6947794861601579de621d89e274a84`; manifests and staged trees byte-identical, yes: manifest `0ac19c94b0ba0c688efa3649675df622a50009dd1de94e42307fdbfa46f9d689`, staged-tree digest `e256e1c269a0d0d16d2a3938c77227802a00ca4d0adafbe72d861f63217efbf2`, 16 files, staged `common/functions.md` `e5af8885...`) |
 | `tools/pilot1_clusters.py` (the pilot-1 clusters and the counts of section 13's sensitivity; read-only) [revision 9] | `3b1cdcc70cac0f10d8ae1222bd8f33d18ce7b34b052a50db569b46452f9e321c` |
 | stage manifest sha256 and staged-tree digest of the pilot-1 keys (dry staging; digest as `signing/STAGING.md` defines it) | revision 9, at the harness tree `6a880e8e...` (`signing-rev9/RESULT.md`, runs A and B byte-identical): manifest **`06c5a7d8e9b9412fba1b1f390db07e78c94b70ed07d98c0110a9129f63cb1da7`** (unchanged: it lists ids, groups and per-unit input hashes, and the input hash covers the spec bytes and the task line only), staged-tree digest **`a83a353fb34fcb5ad630d59acdf00e022a3543d54dc729271ea00d4b928ffa13`** (16 files). Revision 8 / pilot 1's run `s1` (`signing/STAGING.md`): `06c5a7d8...` and `712705b5ae329e5e359bf365d0da0e073d305c1eb8d014c5c33ef9e6e6dfe7eb` (15 files). The digest moves only by `common/functions.md` (without it, `712705b5...`) |
 | staged `common/functions.md` (section 5; the same bytes for every writer run) [revision 9] | `e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58` (pinned with the harness tree, which holds `stage_writer.FUNCTIONS`; quoted from `docs/spec-format.md` at the pin, `f385fc7c...` below) |
@@ -1788,7 +1818,7 @@ Revision 9 values to be confirmed at revision 9's signing; revision 8's are hist
 | `writer-prompt.md` (writer brief, section 5; `writer-prompt-check.md` holds its family and leak checks) | revision 9: **`1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf`** (one line added, naming `common/functions.md`; leak check "Revision 9" in `writer-prompt-check.md`). Revision 8: `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` (written, revision 6; unchanged at revisions 7 and 8, kept after leak run 3 by the team's decision, section 5; confirmed at signing; the brief pilot 1 ran with) |
 | staged `schema.md` (the stager's `SCHEMA`, v3c format line, section 5; the same bytes for every writer run) | `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586` (revision 7: the file the stager staged for leak run 3; pinned with the harness tree, which holds `SCHEMA`; confirmed at signing by `tools/schema_sha.py`) |
 | writer stager (`harness/stage_writer.py`, with its per-unit input hash) and referee bundle builder (`harness/referee_bundles.py`: SEED_R order, opaque ids, the scan, the map under `runs/`, section 10) | both pinned by the harness tree sha (row below) [revision 7]. For reference only, file sha256 at revision 7: stager `0411044fc09d8629a0fdac17489e8f573c1f81056db1318552e0c76e5955ca2f`, builder `2b780b2ead1133f4a1c3a934b188a33dc600ea8237f879f2cf949b3fb5edad1d`; at revision 9 (`signing-rev9/RESULT.md`): stager `aa9160dcb08f086ca94071ea12d76205d8a6c3da70c88a1477efd1c630116b32`, builder `e1db35844bea727d002a58c06d20199ea3c9e378594bf856bbde145c7509f032` (after the harness follow-up A'', with `common/functions.md` in the bundles: `7124e63873ce371afca08da4a8fc8880b6805b01c05176d33f0e5326169456c3`, `signing-rev9/A2.md`; the stager unchanged), and the other files revision 9 changed: `normalize.py` `748142ed...`, `structure.py` `d97f66d0...`, `leanrun.py` `d64fecaa...`, `equiv.py` `16a60e4c...`, `witness.py` `48a62154...` (full values in RESULT.md, "The pin") |
-| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA` and, revision 9, `FUNCTIONS`); revision 9's normalizers N1 / N2 with their certificates (`normalize.py`), MINMAX_TAC and its placement (`structure.py`, the `leanrun.py` preamble), the LAM-CONVENTION split and the Conserves os_prove route (`equiv.py`, `witness.py`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`; at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits") `83c26fab26cc301ccf6a08426b6841b5b7b762c9`. | **Revision 9: `fe6463855cf81508c7635931d0a457c62c7080b5`**, the tree at the commit of this text (the final text pass, after the harness follow-up A''). Its history: the controls (section 8) ran at **`6a880e8e...`** (below); A'' (Amendment 1's dated line: the LC-UNDECIDED read rule in `score.py`, `common/functions.md` in the referee bundles, the test of `OPEN.md` item 32 (a)) gave **`f5c0b575989736d613b7db35ab7642bc088ea7e3`**, which differs from the controls' tree only in `NOTES.md`, `SCORING.md`, `referee_bundles.py`, `score.py`, `test_harness.py`, `test_scoring.py` (`git diff --raw`, no entry added or removed), and a rescore of the stored control and pilot-1 records with it gives byte-identical labels (`signing-rev9/A2.md` sections 1-2); this text's tree differs from A'''s only in `SCORING.md` (the stale lines A2.md lists: the LC read labels and route rules, `lam_convention`'s two read counts, the brief's new line, `common/functions.md` in the bundles; no code). Checked at the commit of this text: `git diff --stat 2fc41941 HEAD -- research/next-paper/fresh-writer/harness`, where `2fc41941` is main's commit whose harness tree is `f5c0b575...`, gives one file, `SCORING.md` (16 insertions, 5 deletions); `git ls-tree -r` of the three trees (`6a880e8e...`, `f5c0b575...`, this one; compared by a scratch script, not committed): 239 entries each; against `f5c0b575...` one line differs, `SCORING.md` (blob `5c4971d8...` -> `fa525bc7...`); against `6a880e8e...` six lines, the six files above; the Lean-path blobs are identical in all three: `equiv.py` `cbf77fcd8c0734be866aa8503357198c55b67d4a`, `structure.py` `cabc8929969dcbb68c1ce3ab3f5f3c7e66c5ddae`, `witness.py` `2da71cd51400807ed14cf79d66f48d43d80dd32e`, `normalize.py` `eef17889b2240ab5eb67937b013610b9e5abf9e8`, `leanrun.py` `4d23a01ad3171034a5337faaf2cb66d1843d0d36`, `stage_writer.py` `ed64636a3744ee1706bd3da622a67818868359e8` (and `leanterm.py`, `reference.py`, `store_units.py`). Nothing in harness code reads `SCORING.md`. Before A'', revision 9's text was at the tree `00761223d0e365046bad4c3d91d07abab1a67eba` (the controls' tree plus `SCORING.md`), never signed. The controls (section 8) ran at **`6a880e8eedce90047f7539af186b2c1e66d26bde`**, the tree after revision 9's harness commits (N1/N2 with their certificates and tests, MINMAX_TAC, the LAM-CONVENTION split, the Conserves os_prove route, the stager with `common/functions.md`, `score.py`'s LC rows, counters and printed error rule; `signing-rev9/RESULT.md`, "The pin"; its first version's pin was `5abe8f585cdad7d1f52cf5ac0ee9663263218c7c`, never signed). That `00761223...` differed from it only in `SCORING.md` was checked by `git diff --stat c6258832 HEAD -- research/next-paper/fresh-writer/harness` at that text's commit (one file: `SCORING.md`, 21 insertions, 10 deletions) and by comparing `git ls-tree -r` of the two trees (239 entries each; the one differing line was `SCORING.md`'s blob), where `c6258832` is main's commit whose harness tree is `6a880e8e...`. Neither A'''s changes nor this text's touch a Lean-path file, so the controls are not rerun for them (`signing-rev9/A2.md`). To be re-taken at revision 9's signing. Revision 8 (history): **`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`**: at revision 8's harness commit, "Fresh-writer SCORING.md: two stale lines (3 measured bundles, SEED_R-keyed order); tools/schema_sha.py (staged schema.md sha256 at a commit)", whose only change under `harness/` is those two lines of `SCORING.md` (a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). **Confirmed at signing**: the same tree at main `b6c135c8` and at the commit that adds the AGREED header, and the tree of the signing-time control rerun and staging check (section 8). |
+| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA` and, revision 9, `FUNCTIONS`); revision 9's normalizers N1 / N2 with their certificates (`normalize.py`), MINMAX_TAC and its placement (`structure.py`, the `leanrun.py` preamble), the LAM-CONVENTION split and the Conserves os_prove route (`equiv.py`, `witness.py`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`; at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits") `83c26fab26cc301ccf6a08426b6841b5b7b762c9`. | **Revision 9: `fe6463855cf81508c7635931d0a457c62c7080b5`**, the tree at the commit of this text (the final text pass, after the harness follow-up A''). Its history: the controls (section 8) ran at **`6a880e8e...`** (below); A'' (Amendment 1's dated line: the LC-UNDECIDED read rule in `score.py`, `common/functions.md` in the referee bundles, the test of `OPEN.md` item 32 (a)) gave **`f5c0b575989736d613b7db35ab7642bc088ea7e3`**, which differs from the controls' tree only in `NOTES.md`, `SCORING.md`, `referee_bundles.py`, `score.py`, `test_harness.py`, `test_scoring.py` (`git diff --raw`, no entry added or removed), and a rescore of the stored control and pilot-1 records with it gives byte-identical labels (`signing-rev9/A2.md` sections 1-2); this text's tree differs from A'''s only in `SCORING.md` (the stale lines A2.md lists: the LC read labels and route rules, `lam_convention`'s two read counts, the brief's new line, `common/functions.md` in the bundles; no code). Checked at the commit of this text: `git diff --stat 2fc41941 HEAD -- research/next-paper/fresh-writer/harness`, where `2fc41941` is main's commit whose harness tree is `f5c0b575...`, gives one file, `SCORING.md` (16 insertions, 5 deletions); `git ls-tree -r` of the three trees (`6a880e8e...`, `f5c0b575...`, this one; compared by a scratch script, not committed): 239 entries each; against `f5c0b575...` one line differs, `SCORING.md` (blob `5c4971d8...` -> `fa525bc7...`); against `6a880e8e...` six lines, the six files above; the Lean-path blobs are identical in all three: `equiv.py` `cbf77fcd8c0734be866aa8503357198c55b67d4a`, `structure.py` `cabc8929969dcbb68c1ce3ab3f5f3c7e66c5ddae`, `witness.py` `2da71cd51400807ed14cf79d66f48d43d80dd32e`, `normalize.py` `eef17889b2240ab5eb67937b013610b9e5abf9e8`, `leanrun.py` `4d23a01ad3171034a5337faaf2cb66d1843d0d36`, `stage_writer.py` `ed64636a3744ee1706bd3da622a67818868359e8` (and `leanterm.py`, `reference.py`, `store_units.py`). Nothing in harness code reads `SCORING.md`. Before A'', revision 9's text was at the tree `00761223d0e365046bad4c3d91d07abab1a67eba` (the controls' tree plus `SCORING.md`), never signed. The controls (section 8) ran at **`6a880e8eedce90047f7539af186b2c1e66d26bde`**, the tree after revision 9's harness commits (N1/N2 with their certificates and tests, MINMAX_TAC, the LAM-CONVENTION split, the Conserves os_prove route, the stager with `common/functions.md`, `score.py`'s LC rows, counters and printed error rule; `signing-rev9/RESULT.md`, "The pin"; its first version's pin was `5abe8f585cdad7d1f52cf5ac0ee9663263218c7c`, never signed). That `00761223...` differed from it only in `SCORING.md` was checked by `git diff --stat c6258832 HEAD -- research/next-paper/fresh-writer/harness` at that text's commit (one file: `SCORING.md`, 21 insertions, 10 deletions) and by comparing `git ls-tree -r` of the two trees (239 entries each; the one differing line was `SCORING.md`'s blob), where `c6258832` is main's commit whose harness tree is `6a880e8e...`. Neither A'''s changes nor this text's touch a Lean-path file, so the controls are not rerun for them (`signing-rev9/A2.md`). **Confirmed at signing** (2026-12-15): the same tree at main after the final text pass, at the commit that adds the AGREED header, and the tree of the pilot-2 staging check (`signing-rev9/STAGING.md`, section 8). Revision 8 (history): **`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`**: at revision 8's harness commit, "Fresh-writer SCORING.md: two stale lines (3 measured bundles, SEED_R-keyed order); tools/schema_sha.py (staged schema.md sha256 at a commit)", whose only change under `harness/` is those two lines of `SCORING.md` (a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). **Confirmed at signing**: the same tree at main `b6c135c8` and at the commit that adds the AGREED header, and the tree of the signing-time control rerun and staging check (section 8). |
 | C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | under `harness/` (`c3.py`, `controls-v3c/c3_expected.json`, `c3_statements.json`, the same 34 rows as `controls-v3b/`; v3's 30 rows also in `controls-v3/`): pinned by the harness tree sha (row above); confirmed with it at signing |
 | C4 paraphrases (7) | under `harness/` (`c4.py`, `controls-v3/c4_paraphrases.json`; in `controls-v3c/` with the item names " rank 1" dropped): pinned by the harness tree sha |
 | C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | under `harness/` (`controls-v3/c5_statements.json`): pinned by the harness tree sha |
@@ -1845,7 +1875,9 @@ into a fresh empty directory outside the repository with its own `--map` file, a
 manifests are byte-identical and that the two staged trees are byte-identical (the same file list and the same bytes
 in every file). Only the sha256 of each manifest, a sha256 of each staged tree (of its sorted `sha256sum` listing)
 and the yes/no are committed, in `research/next-paper/fresh-writer/signing/STAGING.md`; neither the manifest nor
-the staged files are committed then. A "no" blocks signing.
+the staged files are committed then. A "no" blocks signing. At revision 9's signing the same check was made on pilot
+2's keys at the tree `fe646385...`, recorded in `research/next-paper/fresh-writer/signing-rev9/STAGING.md`: yes
+(section 8).
 
 ## 16. Commands behind the counts
 
@@ -2441,3 +2473,27 @@ now [tested]), the final text (sections 4, 7, 10, 11, 12, 13, 14, 15, 16 and `ha
   (f) The pilot-1-cluster sensitivity, its 5 clusters enumerated, n for the 88 (85 units, 59 clusters) and the 98 (93,
       63) and their bounds (sections 4, 13, 14, 16; `tools/pilot1_clusters.py`).
   Harness tree `fe646385...` (section 15). Signatures: none yet.
+- **Signed, 2026-12-15 (revision 9).** Revision 9 agreed by the team; no referee has run for this arm and no writer
+  has run on pilot 2 (the only writer run is pilot 1's). Nothing under `harness/` changed; the harness tree is
+  `fe646385...` at the signing commit. One line per edit:
+  1. Header: AGREED at revision 9; the signed text is the commit that adds the header (main's id added by the team
+     after the merge, in `OPEN.md`, as for revision 8); revision 8 kept as signed and superseded by Amendment 1;
+     harness tree `fe646385...` and the sha256 of `writer-prompt.md`, `referee-prompt.md`, the staged `schema.md`, the
+     staged `common/functions.md`, `select_pilot.py`, `tools/select_pilot2.py`, `tools/unit_keys.py`,
+     `population.txt`, `pilot-units.txt`, `pilot2-units.txt`, `tools/pilot1_clusters.py`, `signing-rev9/RESULT.md`,
+     `signing-rev9/controls/COMPARE.md`, `signing-rev9/A2.md` and `signing-rev9/STAGING.md`, each recomputed at that
+     commit and equal to section 15's; the pilot-2 staging values added.
+  2. Opening paragraphs: "DRAFT, not signed" replaced by the header; "This is revision 9, as signed"; the rest kept.
+  3. Section 8: a paragraph "What revision 9's signature rests on": the controls (`signing-rev9/RESULT.md`, 0
+     HARNESS_ERROR, 63 of 63 `perm_σ`, the one change against v3c, C3 L1 -> LC-PROVED), `signing-rev9/A2.md`'s rescore
+     (labels identical) and the pilot-2 staging check (`signing-rev9/STAGING.md`: identical, yes).
+  4. Section 15: heading and lead "to be confirmed at revision 9's signing" -> "confirmed at signing"; the harness
+     tree row's "To be re-taken at revision 9's signing" -> "Confirmed at signing"; a row added for
+     `signing-rev9/STAGING.md` (sha256 `3a1b3cfd...`); the staging paragraph names revision 9's check.
+  5. `signing-rev9/STAGING.md` (new): pilot 2's keys by section 4's rule, staged twice at the tree `fe646385...` into
+     two fresh directories outside the repository; manifests and staged trees byte-identical, yes (manifest
+     `0ac19c94...`, staged-tree digest `e256e1c2...`, 16 files, `common/functions.md` `e5af8885...`); hashes, counts
+     and yes/no only.
+  6. `OPEN.md`: the "blocks signing" list of revision 9 emptied (the list before signing kept as history); item 32's
+     header says closed in revision 9.
+  7. This entry. Amendments: Amendment 1 only, unchanged.
