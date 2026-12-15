@@ -588,6 +588,46 @@ NF_TAC = (f"first | exact Iff.rfl | (simp only [{NF_SIMP}]; done) | "
           f"(push_neg; first | exact Iff.rfl | (simp only [{NF_SIMP}]; done))")
 
 
+# `NF ↔ NF_σ` (equiv.py's `perm_σ`, v3c), NF_σ the normal form with fresh parameter i bound as the reference's
+# parameter σ[i] instead of i: the two differ only in the order of one block of k binders of one quantifier. The proof
+# is fixed (the same for every unit; it depends on σ, k and the quantifier only): first an anonymous-constructor term
+# written from σ (`perm_term`), then, if Lean does not accept it, the one fallback PERM_FALLBACK. Development check
+# before any control run (23 perm_σ obligations: the entropy swap and the entropy reference, k = 2 ∀ / ∃ swaps, k = 3
+# ∀ / ∃ 3-cycles, the shallow-water swap): the term alone proved 23 of 23; `simp only [forall_comm, exists_comm];
+# done` alone 0 of 23, so it is not the fallback; this one alone 23 of 23. Whatever closes it, perm_σ is the Lean
+# theorem `NF ↔ NF_σ`.
+PERM_FALLBACK = "(constructor <;> intro h <;> aesop)"
+
+
+def perm_term(sigma: list[int], quant: str) -> str:
+    """The proof term of `NF ↔ NF_σ`. With P(a0, .., ak-1) the statement under the binders (`Dom → L`, resp.
+    `Dom ∧ L`), NF = Q x, P(x0, .., xk-1) and NF_σ = Q y, P(yσ[0], .., yσ[k-1]); inv = σ⁻¹.
+      ∀: ⟨fun h x0 .. hd => h xσ[0] .. hd, fun h x0 .. hd => h xinv[0] .. hd⟩
+      ∃: ⟨fun ⟨x0, .., hd⟩ => ⟨xinv[0], .., hd⟩, fun ⟨x0, .., hd⟩ => ⟨xσ[0], .., hd⟩⟩"""
+    k = len(sigma)
+    if sorted(sigma) != list(range(k)):
+        raise ValueError(f"not a permutation: {sigma}")
+    inv = [sigma.index(j) for j in range(k)]
+    xs = [f"x{i}" for i in range(k)]
+
+    def pick(order):
+        return [xs[j] for j in order]
+    if quant == "forall":
+        fwd = f"fun h {' '.join(xs)} hd => h {' '.join(pick(sigma))} hd"
+        bwd = f"fun h {' '.join(xs)} hd => h {' '.join(pick(inv))} hd"
+    elif quant == "exists":
+        fwd = f"fun ⟨{', '.join(xs)}, hd⟩ => ⟨{', '.join(pick(inv))}, hd⟩"
+        bwd = f"fun ⟨{', '.join(xs)}, hd⟩ => ⟨{', '.join(pick(sigma))}, hd⟩"
+    else:
+        raise ValueError(f"quantifier {quant!r}")
+    return f"⟨{fwd}, {bwd}⟩"
+
+
+def perm_proof(sigma: list[int], quant: str) -> str:
+    """The fixed tactic of `perm_σ`: the generated term, else PERM_FALLBACK."""
+    return f"first | exact {perm_term(sigma, quant)} | {PERM_FALLBACK}"
+
+
 def nf_text(s: Split, typed: bool) -> str:
     """The normal form as a Lean proposition: `∀ params, (Dom) → L` or `∃ params, (Dom) ∧ L`, L the literal
     (`(B)` or `¬ (B)`), exactly the pieces the obligations restate. typed: every parameter as ℝ (the harness's

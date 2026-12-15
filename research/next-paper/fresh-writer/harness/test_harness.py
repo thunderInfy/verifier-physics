@@ -664,13 +664,13 @@ def test_binder_order_k2_swap_is_binder_order():
     assert not _same_sides(tx["incA_u000"][0])
     wits = [w["name"] for w in p["witnesses"]]
     assert any(n.startswith("wT") for n in wits)
-    res = {n: _exactly("incA_u000_p10", "incB_u000_p10", "eqA_u000_p10", *wits)(n) for n in tx}
+    res = {n: _exactly("perm_u000_p10", "incA_u000_p10", "incB_u000_p10", "eqA_u000_p10", *wits)(n) for n in tx}
     assert equiv.base_outcome(p, res)["outcome"] == "MISMATCH"
     out = equiv.outcome(p, res)
     assert out["outcome"] == "BINDER-ORDER" and "direction" not in out
     assert out["binder_order"]["perm"] == [1, 0] and out["binder_order"]["base"]["outcome"] == "MISMATCH"
     assert out["binder_order"]["fresh_to_ref"] == {"a": "a", "lam": "lam"}
-    assert out["perm"] == {"[1, 0]": {"incA": True, "incB": True, "eqA": True}}
+    assert out["perm"] == {"[1, 0]": {"perm": True, "incA": True, "incB": True, "eqA": True}}
 
 
 def test_binder_order_swap_plus_term_change_stays_mismatch():
@@ -681,10 +681,10 @@ def test_binder_order_swap_plus_term_change_stays_mismatch():
     tx = _texts(p)
     assert "exact Iff.rfl" not in tx["eqA_u000_p10"][1]
     wits = [w["name"] for w in p["witnesses"]]
-    res = {n: _exactly("incA_u000_p10", "incB_u000_p10", *wits)(n) for n in tx}
+    res = {n: _exactly("perm_u000_p10", "incA_u000_p10", "incB_u000_p10", *wits)(n) for n in tx}
     out = equiv.outcome(p, res)
     assert out["outcome"] == "MISMATCH" and "binder_order" not in out
-    assert out["perm"] == {"[1, 0]": {"incA": True, "incB": True, "eqA": False}}
+    assert out["perm"] == {"[1, 0]": {"perm": True, "incA": True, "incB": True, "eqA": False}}
 
 
 def test_binder_order_shallow_water_swap_is_not_a_mismatch():
@@ -700,16 +700,18 @@ def test_binder_order_shallow_water_swap_is_not_a_mismatch():
     assert p["params"]["fresh"] == ["g", "lam"] and p["params"]["ref"] == ["lam", "g"]
     tx = _texts(p)
     assert "exact Iff.rfl" in tx["eqA_u000_p10"][1] and not p["witnesses"] and not p["python_only"]
-    acc = _exactly("incA_u000", "incB_u000", "incA_u000_p10", "incB_u000_p10", "eqA_u000_p10")
+    acc = _exactly("incA_u000", "incB_u000", "perm_u000_p10", "incA_u000_p10", "incB_u000_p10", "eqA_u000_p10")
     res = {n: acc(n) or n.startswith(("pole_inc", "lc_inc", "lc_cover")) for n in tx}
     out = equiv.outcome(p, res)
-    assert out["outcome"] == "UNDECIDED" and out["perm"]["[1, 0]"] == {"incA": True, "incB": True, "eqA": True}
+    assert out["outcome"] == "UNDECIDED"
+    assert out["perm"]["[1, 0]"] == {"perm": True, "incA": True, "incB": True, "eqA": True}
     p = equiv.plan(0, _first(fresh, "(2 : ℝ)", "(3 : ℝ)"), ref)
     assert "exact Iff.rfl" not in _texts(p)["eqA_u000_p10"][1]
     p = equiv.plan(0, ref["statement"], ref)
-    acc = _exactly("incA_u000", "incB_u000", "eqA_u000", "incA_u000_p10", "incB_u000_p10")
+    acc = _exactly("incA_u000", "incB_u000", "eqA_u000", "perm_u000_p10", "incA_u000_p10", "incB_u000_p10")
     out = equiv.outcome(p, {n: acc(n) for n in _texts(p)})
-    assert out["outcome"] == "MATCH" and out["perm"] == {"[1, 0]": {"incA": True, "incB": True, "eqA": False}}
+    assert out["outcome"] == "MATCH"
+    assert out["perm"] == {"[1, 0]": {"perm": True, "incA": True, "incB": True, "eqA": False}}
 
 
 def test_binder_order_not_planned_for_k1():
@@ -735,7 +737,8 @@ def test_binder_order_entropy_swap():
     assert [k for k in p["perm"] if "exact Iff.rfl" in tx[p["perm"][k]["eqA"]][1]] == ["[0, 2, 1]"]
     wt = [w["name"] for w in p["witnesses"] if w["role"] == "T"]
     assert wt
-    acc = _exactly("incA_u000", "incB_u000", *wt, "incA_u000_p021", "incB_u000_p021", "eqA_u000_p021")
+    acc = _exactly("incA_u000", "incB_u000", *wt, "perm_u000_p021", "incA_u000_p021", "incB_u000_p021",
+                   "eqA_u000_p021")
     out = equiv.outcome(p, {n: acc(n) for n in tx})
     assert out["outcome"] == "BINDER-ORDER" and out["binder_order"]["perm"] == [0, 2, 1]
     assert out["binder_order"]["base"] == {"outcome": "MISMATCH", "direction": "terms differ"}
@@ -743,3 +746,91 @@ def test_binder_order_entropy_swap():
     out, p = _label(fresh[len("¬ ("):-1], BLW_ENT, _accept(("incA", "incB", "eqA")))
     assert out["outcome"] == "MISMATCH" and out["direction"] == "polarity"
     assert "perm" not in p and "not planned" in out["perm_note"]
+
+
+# ---------------------------------------------------------------- v3c: perm_σ, the σ normal form checked in Lean
+
+def _perm_sides(p, key: str) -> tuple[str, str]:
+    stmt = _texts(p)[p["perm"][key]["perm"]][0]
+    left, right = stmt.split(") ↔ (", 1)
+    return left[1:], right[:-1]
+
+
+def _rnf_right(p) -> str:
+    return _texts(p)[p["nf"]["rnf"]][0].split(") ↔ (", 1)[1][:-1]
+
+
+def test_perm_sigma_entropy_swap():
+    """v3c (B2-like): the entropy reference with uL / uR swapped. Every planned σ has perm_σ `NF_typed ↔ NF_σ`, the
+    left side exactly the text fbt proves F equivalent to, the right side the σ-renamed normal form, by the fixed
+    proof. For σ [0, 2, 1] NF_σ is the reference's own normal form (the right side of rnf). With all four σ
+    obligations proved -> BINDER-ORDER, perm recorded; with perm_σ not proved -> MISMATCH, blocked σ recorded."""
+    import equiv
+    ref = _refs()[BLW_ENT]
+    fresh = _swap(ref["statement"], ENT_SWAP)
+    p = equiv.plan(0, fresh, ref)
+    tx = _texts(p)
+    assert tx[p["nf"]["fbt"]][0] == f"({fresh}) ↔ ({p['fbt_text']})"
+    for key, obs in p["perm"].items():
+        sigma = json.loads(key)
+        assert set(obs) == {"perm", "incA", "incB", "eqA"}
+        assert obs["perm"] == "perm_u000_p" + "".join(map(str, sigma))
+        left, right = _perm_sides(p, key)
+        assert left == p["fbt_text"] and right != left
+        assert right.startswith("∃ (lam : ℝ), ∃ (uL : ℝ), ∃ (uR : ℝ), ")
+        assert tx[obs["perm"]][1] == S.perm_proof(sigma, "exists")
+    assert _perm_sides(p, "[0, 2, 1]")[1] == _rnf_right(p)
+    assert S.perm_proof([0, 2, 1], "exists") == ("first | exact ⟨fun ⟨x0, x1, x2, hd⟩ => ⟨x0, x2, x1, hd⟩, "
+                                                 "fun ⟨x0, x1, x2, hd⟩ => ⟨x0, x2, x1, hd⟩⟩ | " + S.PERM_FALLBACK)
+    wt = [w["name"] for w in p["witnesses"] if w["role"] == "T"]
+    three = ("incA_u000_p021", "incB_u000_p021", "eqA_u000_p021")
+    out = equiv.outcome(p, {n: _exactly("incA_u000", "incB_u000", *wt, "perm_u000_p021", *three)(n) for n in tx})
+    assert out["outcome"] == "BINDER-ORDER" and out["binder_order"]["perm"] == [0, 2, 1]
+    assert out["perm"]["[0, 2, 1]"] == {"perm": True, "incA": True, "incB": True, "eqA": True}
+    assert "binder_order_blocked" not in out
+    out = equiv.outcome(p, {n: _exactly("incA_u000", "incB_u000", *wt, *three)(n) for n in tx})
+    assert (out["outcome"], out["direction"]) == ("MISMATCH", "terms differ") and "binder_order" not in out
+    assert out["perm"]["[0, 2, 1]"] == {"perm": False, "incA": True, "incB": True, "eqA": True}
+    assert out["binder_order_blocked"]["sigmas"] == [[0, 2, 1]] and "perm_σ" in out["binder_order_blocked"]["detail"]
+
+
+def test_perm_term_follows_sigma():
+    """v3c: the generated proof term depends on σ, k and the quantifier only. A 3-cycle tells σ from σ⁻¹: for ∀ the
+    forward direction feeds h the arguments in σ order and the converse in σ⁻¹ order; for ∃ the other way round."""
+    assert S.perm_term([1, 2, 0], "forall") == ("⟨fun h x0 x1 x2 hd => h x1 x2 x0 hd, "
+                                                "fun h x0 x1 x2 hd => h x2 x0 x1 hd⟩")
+    assert S.perm_term([1, 2, 0], "exists") == ("⟨fun ⟨x0, x1, x2, hd⟩ => ⟨x2, x0, x1, hd⟩, "
+                                                "fun ⟨x0, x1, x2, hd⟩ => ⟨x1, x2, x0, hd⟩⟩")
+    assert S.perm_term([1, 0], "forall") == "⟨fun h x0 x1 hd => h x1 x0 hd, fun h x0 x1 hd => h x1 x0 hd⟩"
+    with pytest.raises(ValueError):
+        S.perm_term([0, 0], "forall")
+
+
+def test_perm_sigma_k2_forall_and_exists():
+    """v3c: the k = 2 synthetic swap (∀) and its negation (∃): perm_σ stated with the fixed proof of its quantifier,
+    NF_σ the reference's own normal form; all four σ obligations proved -> BINDER-ORDER. Without perm_σ -> MISMATCH."""
+    import equiv
+    for neg in (False, True):
+        ref_text = f"¬ ({K2_REF})" if neg else K2_REF
+        ref = {**_k2_ref(), "statement": ref_text, "source_statement": ref_text}
+        p = equiv.plan(0, _swap(ref_text, K2_SWAP), ref)
+        assert list(p["perm"]) == ["[1, 0]"]
+        tx = _texts(p)
+        assert tx["perm_u000_p10"][1] == S.perm_proof([1, 0], "exists" if neg else "forall")
+        left, right = _perm_sides(p, "[1, 0]")
+        assert left == p["fbt_text"] and left.startswith("∃ (lam : ℝ)" if neg else "∀ (lam : ℝ)")
+        assert right == _rnf_right(p) and right != left
+        wits = [w["name"] for w in p["witnesses"]]
+        assert wits
+        four = ("perm_u000_p10", "incA_u000_p10", "incB_u000_p10", "eqA_u000_p10")
+        out = equiv.outcome(p, {n: _exactly(*four, *wits)(n) for n in tx})
+        assert out["outcome"] == "BINDER-ORDER" and out["binder_order"]["perm"] == [1, 0], neg
+        out = equiv.outcome(p, {n: _exactly(*four[1:], *wits)(n) for n in tx})
+        assert out["outcome"] == "MISMATCH" and out["binder_order_blocked"]["sigmas"] == [[1, 0]], neg
+
+
+def test_perm_sigma_not_planned_for_k1():
+    """v3c negative: a k = 1 unit states no perm_σ (nor any σ obligation)."""
+    import equiv
+    p = equiv.plan(0, _units()[U13_KEY]["statement"], _refs()[U13_KEY])
+    assert "perm" not in p and not any(n.startswith("perm_") for n, _, _ in p["items"])

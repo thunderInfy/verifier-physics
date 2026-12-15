@@ -40,6 +40,15 @@ Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanru
              every such unit whose plan states incA / incB / eqA (same polarity and quantifier, alignment, the fresh
              statement has all k parameters: not padded or pinned), whatever its base outcome; used only when the
              base outcome is MISMATCH. Parameters are otherwise matched by position (structure.fit_params).
+  perm_σ     (v3c) for the same σ: `NF_typed ↔ NF_σ`, NF_typed the text fbt proves F equivalent to (fnf's text when
+             the two coincide) and NF_σ the same typed normal form of F's split with parameter i renamed to the
+             reference's σ[i] (the split incA_σ / incB_σ / eqA_σ restate), so that those three are checked to be
+             about F. Both are `∀ params, (Dom) → L` / `∃ params, (Dom) ∧ L`, differing only in the order of the
+             parameter binders. Fixed proof (structure.perm_proof; σ, k and the quantifier only, the same for every
+             unit): `first | exact <term> | (constructor <;> intro h <;> aesop)`, the term written from σ
+             (∀: ⟨fun h x0 .. hd => h xσ[0] .. hd, fun h x0 .. hd => h xσ⁻¹[0] .. hd⟩; ∃: anonymous-constructor
+             destructuring and rebuilding, ⟨fun ⟨x0, .., hd⟩ => ⟨xσ⁻¹[0], .., hd⟩, fun ⟨x0, .., hd⟩ => ⟨xσ[0], ..,
+             hd⟩⟩). A σ whose alignment fails states none of the four.
 Labels, in this order (the base outcome):
   ELAB_FAIL; STRUCTURE_DIFFERS when the split or the parameters fail (no normal form);
   HARNESS_ERROR      rnf not proved (the reference is not shown equal to its normal form);
@@ -58,15 +67,18 @@ Labels, in this order (the base outcome):
                      witnesses and eqA proved, else `incomparable`;
   UNDECIDED          anything else; goes straight to the located reads (no read-back step). A witness found by
                      Python only is listed, never counted.
-Then the BINDER-ORDER guard (v3b), checked only after the base outcome is MISMATCH (any direction): a MISMATCH unit
-is BINDER-ORDER if some non-identity permutation of the fresh parameters makes incA, incB and eqA hold in Lean
-(incA_σ, incB_σ, eqA_σ all proved). The record keeps `binder_order: {"perm": σ (the first in lexicographic order),
-"fresh_to_ref", "proved": every such σ, "base": the MISMATCH outcome and direction}`. BINDER-ORDER is reported apart
-and is not a MISMATCH; no other label is ever changed by the guard (a polarity or quantifier MISMATCH has no
-incA / incB / eqA, so it cannot become BINDER-ORDER). Every unit record has `params` ({"fresh": names as written,
-"fresh_types": written type or null, "ref": the reference's names}; absent if the split failed) and, when planned,
-`perm` ({"<σ as a JSON list>": {"incA": bool, "incB": bool, "eqA": bool}}, every σ tried, whatever the outcome; a σ
-whose alignment fails is recorded all false with `not_stated`), else, for k ≥ 2, `perm_note` (why not planned).
+Then the BINDER-ORDER guard (v3b; v3c adds perm_σ), checked only after the base outcome is MISMATCH (any
+direction): a MISMATCH unit is BINDER-ORDER if some non-identity permutation σ of the fresh parameters makes perm_σ
+(the normal form is equivalent to its σ-permuted form), incA_σ, incB_σ and eqA_σ hold in Lean (all four proved, for
+the same σ). The record keeps `binder_order: {"perm": σ (the first in lexicographic order), "fresh_to_ref",
+"proved": every such σ, "base": the MISMATCH outcome and direction}`. A MISMATCH unit where some σ proves incA_σ,
+incB_σ and eqA_σ but not perm_σ (and no σ proves all four) stays MISMATCH, with `binder_order_blocked` ({"sigmas",
+"detail"}). BINDER-ORDER is reported apart and is not a MISMATCH; no other label is ever changed by the guard (a
+polarity or quantifier MISMATCH has no incA / incB / eqA, so it cannot become BINDER-ORDER). Every unit record has
+`params` ({"fresh": names as written, "fresh_types": written type or null, "ref": the reference's names}; absent if
+the split failed) and, when planned, `perm` ({"<σ as a JSON list>": {"perm": bool, "incA": bool, "incB": bool,
+"eqA": bool}}, every σ tried, whatever the outcome; a σ whose alignment fails is recorded all false with
+`not_stated`), else, for k ≥ 2, `perm_note` (why not planned).
 Not covered: a reordering of binders inside the body (e.g. `∀ q w`), and parameters of different counts.
 The wall-clock limit of the batch is a crash guard: if it is hit the run fails (exit 2) and nothing is written.
 """
@@ -244,11 +256,17 @@ def params_record(f0, rs) -> dict:
             "ref": rs.names}
 
 
+SIGMA_OBS = ("perm", "incA", "incB", "eqA")      # every one proved, for one σ: BINDER-ORDER (v3c)
+
+
 def perm_items(p: dict, tag: str, f0, rs) -> None:
-    """(v3b) BINDER-ORDER: for every non-identity permutation σ of the k ≥ 2 fresh parameters, incA_σ, incB_σ,
+    """(v3b, v3c) BINDER-ORDER: for every non-identity permutation σ of the k ≥ 2 fresh parameters, incA_σ, incB_σ,
     eqA_σ: the incA / incB / eqA text with fresh parameter i renamed to the reference's parameter σ[i] (instead of
-    i), the same batteries, in the same batch. Planned whenever the unit's plan states incA / incB / eqA and the fresh
-    statement has the reference's k parameters; used by `outcome` only when the base outcome is MISMATCH."""
+    i), the same batteries, in the same batch; and (v3c) perm_σ: `NF_typed ↔ NF_σ`, NF_typed the text `fbt` proves
+    F equivalent to and NF_σ the same normal form of the σ-renamed split, so the σ obligations are checked to restate
+    F, by the fixed proof `structure.perm_proof` (σ, k and the quantifier only). Planned whenever the unit's plan
+    states incA / incB / eqA and the fresh statement has the reference's k parameters; used by `outcome` only when
+    the base outcome is MISMATCH."""
     k = len(rs.names)
     if len(f0.params) != k:
         p["perm_note"] = "not planned: the fresh statement has fewer parameters than the reference (padded or pinned)"
@@ -270,8 +288,11 @@ def perm_items(p: dict, tag: str, f0, rs) -> None:
             p["perm"][key] = {"not_stated": f"{type(ex).__name__}: {ex}"}
             continue
         A, B = (rs.hyps, fsig.hyps) if rq == "forall" else (fsig.hyps, rs.hyps)
+        nf_sigma = S.nf_text(replace(fsig, body=body), typed=True)
         obs = {}
-        for ob, item in (("incA", _inc(f"incA_{tag}_{sfx}", rs.names, A, B)),
+        for ob, item in (("perm", (f"perm_{tag}_{sfx}", f"({p['fbt_text']}) ↔ ({nf_sigma})",
+                                   S.perm_proof(list(sigma), fsig.quant or "forall"))),
+                         ("incA", _inc(f"incA_{tag}_{sfx}", rs.names, A, B)),
                          ("incB", _inc(f"incB_{tag}_{sfx}", rs.names, B, A)),
                          ("eqA", _eq(f"eqA_{tag}_{sfx}", rs.names, A, body, rs.body))):
             obs[ob] = item[0]
@@ -280,8 +301,10 @@ def perm_items(p: dict, tag: str, f0, rs) -> None:
 
 
 def binder_order(p: dict, res: dict, out: dict) -> dict:
-    """(v3b) The unit record with `params`, `perm` (every σ tried and Lean's answer for each obligation, whatever the
-    outcome) and, if the base outcome is MISMATCH and some σ proves incA, incB and eqA, the outcome BINDER-ORDER."""
+    """(v3b, v3c) The unit record with `params`, `perm` (every σ tried and Lean's answer for each obligation, whatever
+    the outcome) and, if the base outcome is MISMATCH and some σ proves perm, incA, incB and eqA, the outcome
+    BINDER-ORDER. A MISMATCH unit where some σ proves incA, incB and eqA but not perm stays MISMATCH and says so
+    (`binder_order_blocked`)."""
     if "params" in p:
         out["params"] = p["params"]
     if "perm" not in p:
@@ -290,11 +313,19 @@ def binder_order(p: dict, res: dict, out: dict) -> dict:
         return out
     perm = {}
     for key, obs in p["perm"].items():
-        perm[key] = ({o: False for o in ("incA", "incB", "eqA")} | {"not_stated": obs["not_stated"]}
+        perm[key] = ({o: False for o in SIGMA_OBS} | {"not_stated": obs["not_stated"]}
                      if "not_stated" in obs else {o: res[n] for o, n in obs.items()})
     out["perm"] = perm
-    proved = [key for key, v in perm.items() if v["incA"] and v["incB"] and v["eqA"]]
-    if out["outcome"] != "MISMATCH" or not proved:
+    proved = [key for key, v in perm.items() if all(v[o] for o in SIGMA_OBS)]
+    if out["outcome"] != "MISMATCH":
+        return out
+    blocked = [key for key, v in perm.items() if v["incA"] and v["incB"] and v["eqA"] and not v["perm"]]
+    if blocked and not proved:
+        out["binder_order_blocked"] = {
+            "sigmas": [json.loads(x) for x in blocked],
+            "detail": "incA_σ, incB_σ and eqA_σ proved but perm_σ (the normal form equivalent to its σ-permuted "
+                      "form) not proved: not BINDER-ORDER, the unit stays MISMATCH"}
+    if not proved:
         return out
     sigma = json.loads(proved[0])
     fresh, ref = p["params"]["fresh"], p["params"]["ref"]
@@ -314,6 +345,7 @@ def nf_items(p: dict, tag: str, fresh: str, ref_text: str, fs, rs, typed_body) -
     p["nf_text"] = own
     p["items"].append((f"fnf_{tag}", f"({fresh}) ↔ ({own})", S.NF_TAC))
     p["nf"]["fnf"] = f"fnf_{tag}"
+    p["fbt_text"] = typed                 # the normal form `fbt` proves F equivalent to (fnf's when the two coincide)
     if typed != own:
         p["nf_typed_text"] = typed
         p["items"].append((f"fbt_{tag}", f"({fresh}) ↔ ({typed})", S.NF_TAC))
@@ -457,7 +489,7 @@ def run(statements: dict, refs: dict, heartbeats: int, errors: Path | None = Non
     counts = {}
     for u in units.values():
         counts[u["outcome"]] = counts.get(u["outcome"], 0) + 1
-    return {"scoring": "per-direction v3b", "heartbeats": heartbeats, "obligations": len(items),
+    return {"scoring": "per-direction v3c", "heartbeats": heartbeats, "obligations": len(items),
             "lean_files": stats["lean_files"], "counts": dict(sorted(counts.items())), "units": units}
 
 

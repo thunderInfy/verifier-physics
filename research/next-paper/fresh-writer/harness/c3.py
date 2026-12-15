@@ -1,7 +1,8 @@
 """Control C3: layer-matched mutants of the REFERENCE statements, planted by written rules, each with its expected
-label and direction written down before the run (controls-v3b/c3_expected.json; v3: controls-v3/; v2: controls/).
+label and direction written down before the run (controls-v3c/c3_expected.json, v3b's rows unchanged; v3b:
+controls-v3b/; v3: controls-v3/; v2: controls/).
 
-Usage: uv run python research/next-paper/fresh-writer/harness/c3.py      # writes controls-v3b/c3_expected.json
+Usage: uv run python research/next-paper/fresh-writer/harness/c3.py      # writes controls-v3c/c3_expected.json
 
 Each rule is a text edit of one population unit's reference (data/references.json) that must apply exactly where
 stated (an assertion, else the script stops). Atoms are PREREG-S section 9's: H hypothesis, D domain / range,
@@ -29,7 +30,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-CTRL = HERE / "controls-v3b"         # v3b; v3's c3_expected.json stays in controls-v3/, v2's in controls/
+CTRL = HERE / "controls-v3c"         # v3c (rows unchanged); v3b's in controls-v3b/, v3's in controls-v3/
 
 U13 = 'benchmark/outside ["upwind-advection.json", {}] #1'                        # positivity VERIFIED [0, 1]
 UPW_REF = 'benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0'  # REFUTED [0, 2]
