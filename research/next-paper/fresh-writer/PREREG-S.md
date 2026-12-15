@@ -269,6 +269,18 @@ staged 10 distinct inputs in 15 files, and the stage manifest's `input_sha256` e
 column for its row, 10 of 10; the manifest sha256 (`06c5a7d8...`) and the staged-tree digest (`712705b5...`) are
 those of `signing/STAGING.md`, whose rerun used the same rule; on `population.txt` it gives 109 keys from 108 rows.]
 
+### Pilot 2 (revision 9)
+
+**Seed and exclusions, fixed before the draw [decided, revision 9].** SEED2 = `P2 arm S pilot 2, 2026-12-15`. The
+second pilot is drawn by `tools/select_pilot2.py` (sha256
+`e2d622011bb5d9da46808bb8ef496f6fb9f0af98fae9986f92fbec12a1c84184`), which applies `select_pilot.py`'s own pilot
+rule (`select_pilot.pilot`, imported, not copied; section 4's rule above: 10 units, 2 in each of positivity,
+conservation, consistency, refutation, tvd_harten, up to 3 10.ii scored targets first) to the population rows that are
+not rows of the first pilot, with rank = `sha256(SEED2 + "\n" + unit id)`. The seed is its required `--seed`
+argument (no default). The first pilot's units are read from `pilot-units.txt` (sha256
+`83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189`; column 1 of its 10 rows), and the selector refuses
+if any unit key that could be drawn is a pilot-1 key. This paragraph is committed before the selector is run.
+
 ## 5. The writer
 
 **Engine [decided].** Codex in the clean room: `office spawn --clean --codex --codex-model gpt-6.3-astra
