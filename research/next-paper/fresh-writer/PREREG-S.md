@@ -318,7 +318,9 @@ pilot-1 key"]. Rank in stratum is among the 98 units not in pilot 1, by SEED2; c
 | refutation | `schemes/limiters/broken-advection-superbee-monotone.json`, monotonicity, REFUTED | 1 | no | no | cl71 |
 | refutation | `schemes/broken-burgers-roe-no-entropy-fix.json`, monotonicity, REFUTED | 2 | no | no | cl65 |
 
-Step (1) took u20, u06 and u01 (3 10.ii scored targets); step (2) filled each stratum in SEED2's rank order. The 10
+Step (1) took u20, u06 and u01 (3 10.ii scored targets); step (2) filled each stratum in SEED2's rank order. As in
+pilot 1, the template's spurious `0 < lam` is in the store text of 4 of the 10 units (the three targets and the
+superbee spec file, whose store text is u19's), in 4 clusters (cl07, cl11, cl56, cl57). The 10
 units are in 10 clusters, so every pilot-2 rate is the same per unit and per cluster (section 11). **Two clusters
 are shared with pilot 1 [tested: cluster column of `population.txt`]:** the tvd_harten stratum has 5 units in 3
 clusters, pilot 1 took the minmod spec file (cl56) and u19 (cl57), and pilot 2's two tvd_harten units are the other
