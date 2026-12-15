@@ -1,7 +1,7 @@
 """Control C3: layer-matched mutants of the REFERENCE statements, planted by written rules, each with its expected
-label and direction written down before the run (controls-v3/c3_expected.json; v2: controls/).
+label and direction written down before the run (controls-v3b/c3_expected.json; v3: controls-v3/; v2: controls/).
 
-Usage: uv run python research/next-paper/fresh-writer/harness/c3.py      # writes controls-v3/c3_expected.json
+Usage: uv run python research/next-paper/fresh-writer/harness/c3.py      # writes controls-v3b/c3_expected.json
 
 Each rule is a text edit of one population unit's reference (data/references.json) that must apply exactly where
 stated (an assertion, else the script stops). Atoms are PREREG-S section 9's: H hypothesis, D domain / range,
@@ -10,6 +10,15 @@ two surface changes that must stay MATCH, four pole-only changes (v3: three "can
 and a lam-convention change, so that the control can
 fail both ways. The expected label follows from the per-direction rules (equiv.py's docstring) applied by hand to
 the mutant; no expected label was taken from a harness run.
+
+v3b (BINDER-ORDER): four binder-order rows B1-B4, the only change to the list. B1 / B3 are on a shallow-water
+reference (k = 2: lam, g), which is not a population unit (population.txt has no system spec); B2 / B4 on a
+population entropy reference (k = 3: lam, uL, uR). For B1 / B3 the rule alone does not settle the base outcome: the
+guard applies only to a MISMATCH, and a MISMATCH needs a Lean-checked witness. The Python witness search (equiv.plan,
+no Lean) finds none for these two (a `Conserves` over `Fin 2` with the domain `0 < q 0` at five stencil points: no
+probe state has q 0 > 0 at all five), so they are expected UNDECIDED, against the brief's BINDER-ORDER (B1) and
+MISMATCH (B3). B4 (an entropy swap with a coefficient change) was added so that the negative case is run on a unit
+that reaches MISMATCH.
 """
 
 from __future__ import annotations
@@ -20,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-CTRL = HERE / "controls-v3"          # v3; v2's c3_expected.json stays in controls/
+CTRL = HERE / "controls-v3b"         # v3b; v3's c3_expected.json stays in controls-v3/, v2's in controls/
 
 U13 = 'benchmark/outside ["upwind-advection.json", {}] #1'                        # positivity VERIFIED [0, 1]
 UPW_REF = 'benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0'  # REFUTED [0, 2]
@@ -34,6 +43,7 @@ BLW_ENT = 'benchmark/scheme-claims ["specs/burgers-lax-wendroff.json", {}] #0'  
 HQ_POS = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'          # positivity VERIFIED, pole (u09)
 HQ_TVD = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #1'          # tvd_harten VERIFIED, pole (u18)
 LFW_POS = "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2"                # positivity REFUTED, pole
+SW_CONS = "schemes/systems/shallow-water-lax-friedrichs.json #1"                    # conservation, k = 2 (v3b)
 
 UPPER1 = "((1 : ℝ) * lam) ≤ (1 : ℝ) → "
 UPPER2 = "((1 : ℝ) * lam) ≤ (2 : ℝ) → "
@@ -168,6 +178,24 @@ def mutants(refs: dict, units: dict) -> dict:
     # the lam convention
     add("L1 no lam range (conservation)", UPW_CONS, "lam-convention", "delete `0 < lam → `",
         once(R[UPW_CONS], "0 < lam → ", ""), "LAM-CONVENTION", None)
+    # v3b: binder order (the BINDER-ORDER guard: checked only when the base outcome is MISMATCH)
+    swapped_sw = once(R[SW_CONS], "∀ (lam g : ℝ)", "∀ (g lam : ℝ)")
+    swapped_ent = once(R[BLW_ENT], "∀ uL uR : ℝ", "∀ uR uL : ℝ")
+    add("B1 lam/g swapped (shallow-water conservation)", SW_CONS, "binder order",
+        "`∀ (lam g : ℝ)` -> `∀ (g lam : ℝ)`, otherwise identical; σ = [1, 0] restates the reference, but positionally "
+        "no witness is found (Conserves over Fin 2 with 0 < q 0), so the base is UNDECIDED and the guard does not "
+        "apply (the brief expected BINDER-ORDER)", swapped_sw, "UNDECIDED", None)
+    add("B2 uL/uR swapped (refutation, entropy)", BLW_ENT, "binder order",
+        "`∀ uL uR : ℝ` -> `∀ uR uL : ℝ`, otherwise identical: positionally MISMATCH terms differ (a term witness); "
+        "σ = [0, 2, 1] proves incA, incB, eqA", swapped_ent, "BINDER-ORDER", None)
+    add("B3 lam/g swapped + a coefficient (shallow-water conservation)", SW_CONS, "binder order",
+        "B1 and the first `(2 : ℝ)` -> `(3 : ℝ)` (the 1/2 of the first average); no σ proves eqA, and as in B1 no "
+        "witness is found: UNDECIDED (the brief expected MISMATCH)",
+        nth(swapped_sw, "(2 : ℝ)", "(3 : ℝ)", 0), "UNDECIDED", None)
+    add("B4 uL/uR swapped + a coefficient (refutation, entropy)", BLW_ENT, "binder order",
+        "B2 and the first `/ (3 : ℝ)` -> `/ (4 : ℝ)` (the first uR ^ 3 / 3); no σ proves eqA: MISMATCH terms differ "
+        "(added to the brief's rows: the negative case on a unit that reaches MISMATCH)",
+        once(swapped_ent, "((uR ^ (3 : ℕ)) / (3 : ℝ))", "((uR ^ (3 : ℕ)) / (4 : ℝ))"), "MISMATCH", "terms differ")
     return M
 
 

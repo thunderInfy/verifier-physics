@@ -1,5 +1,6 @@
 """Harness controls C1-C5 of PREREG-S section 8 (with the team's decided changes), on the population of
-`../population.txt`. Since v3 everything goes to controls-v3/ (CTRL); v2's files stay in controls/.
+`../population.txt`. Since v3b everything goes to controls-v3b/ (CTRL); v3's files stay in controls-v3/, v2's in
+controls/.
 
 Usage (from the repository root):
   uv run python research/next-paper/fresh-writer/harness/controls.py map        # controls-v3/population_map.json
@@ -40,7 +41,7 @@ sys.path.insert(0, str(HERE))
 import leanrun  # noqa: E402
 import store_units as SU  # noqa: E402
 
-CTRL = HERE / "controls-v3"          # v3 (2026-12-15); v2's inputs and outputs stay in controls/
+CTRL = HERE / "controls-v3b"         # v3b (BINDER-ORDER, 2026-12-15); v3's stay in controls-v3/, v2's in controls/
 DATA = HERE / "data"
 POP = HERE.parent / "population.txt"
 LMP = "local_max_principle_under_cfl"

@@ -1,4 +1,5 @@
-"""Control C4: hand paraphrases (false-alarm control), written before the run -> controls-v3/c4_paraphrases.json.
+"""Control C4: hand paraphrases (false-alarm control), written before the run -> controls-v3b/c4_paraphrases.json
+(v3b: the v3 file, copied unchanged).
 
 Usage: uv run python research/next-paper/fresh-writer/harness/c4.py
 
@@ -20,7 +21,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CTRL = HERE / "controls-v3"          # v3; v2's c4_paraphrases.json stays in controls/
+CTRL = HERE / "controls-v3b"         # v3b (unchanged items, copied from controls-v3/); v2's stay in controls/
 
 POS1 = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'
 CONS1 = "schemes/broken-burgers-scaled-flux.json #1"
