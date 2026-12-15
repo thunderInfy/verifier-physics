@@ -3,7 +3,7 @@
 Status: DRAFT (not agreed). Two reviewers of the team sign it; until then nothing below is binding and no writer,
 referee or harness run has been made for this arm. Later changes after agreement go in Amendments, dated, with the
 reason. This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
-(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 2 (see the end).
+(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 3 (see the end).
 
 Labels used throughout: **[proven]** checked by Lean; **[tested]** checked by a command whose text is in this
 document (section 16 lists every command behind a count); **[argued]** follows from the argument written next to it,
@@ -89,7 +89,25 @@ benchmark entry (same staged bytes). The sha fold had joined units whose staged 
   time-integrator variant, `schemes/ssp/advection-upwind-rk4.json` against `schemes/advection-upwind.json`; the
   minmod/superbee spec and its `broken-...-monotone` twin; ...): different specs, so different inputs.
 
-So the population grows from 73 to 108 units, not to 74 as the brief for this revision expected (`OPEN.md` item 17).
+So the population grows from 73 to 108 units, not to 74 as the brief for revision 2 expected (`OPEN.md` item 17).
+The rule stays [decided, revision 3]: the writer sees different bytes, and fields such as `named_claims` can steer
+it; a narrower input rule chosen after seeing the count would be a forking path, so none is used.
+
+**Clusters [decided, revision 3].** Near-duplicate inputs (a benchmark entry and its spec file, SSP variants,
+`broken-...` twins) are separate units with correlated outcomes, so n = 108 overstates the evidence. A **cluster** is
+the group of units whose STORE statement at the pin has the same sha: the fold revision 1 used (the tuple of the
+unit's theorem shas in MAIN_STORE); each `lmp_claim` unit is a cluster of its own. `select_pilot.py` writes the cluster
+id (`cl01`, `cl02`, ..., numbered in the order of `population.txt`) as the last column of `population.txt`; there is no
+separate cluster file. It refuses if the clusters would change when only the main theorems (no `_sqrt` side theorem)
+are hashed, or if a cluster spans two strata or two verdicts [tested: it ran without refusing]. Every headline rate is
+reported per unit and per cluster, with the cluster-level interval as the headline interval (section 11).
+
+**Cluster counts at the pin** [tested: `select_pilot.py --counts`, section 16]: **73 clusters** for the 108 units
+(50 of one unit, 18 of two, 1 of three, 1 of four, 3 of five). Per stratum (clusters / units): positivity 11 / 14
+(VERIFIED 6, REFUTED 5), conservation 22 / 36 (21, 1), consistency 22 / 35 (19, 3), tvd_harten 3 / 5 (3, 0),
+refutation 13 / 16 (0, 13), `lmp_claim` 2 / 2 (2, 0). The 9 10.ii scored targets are in 9 clusters. The 5-unit
+clusters are SSP time-integrator variants of one spatial operator (conservation and consistency of the MUSCL-minmod
+SSP specs; consistency of the upwind spec, its SSP variants and `broken-advection-downwind.json`).
 
 At the pin every unit carries exactly one claim kind [tested: no row of `population.txt` lists two].
 
@@ -110,15 +128,15 @@ the reference rule of section 6 names its writer (`OPEN.md` item 2, decided).
 
 **Counts at the pin** [tested: `uv run python research/next-paper/fresh-writer/select_pilot.py --counts`]:
 
-| stratum | units | VERIFIED | REFUTED | lam_pole | 10.ii scored targets | 10.ii nu0-pole (unscored there) | copies folded |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| positivity | 14 | 8 | 6 | 4 | 5 (u02, u06, u07, u13, u20) | 1 (u09) | 0 |
-| conservation | 36 | 35 | 1 | 5 | 0 | 0 | 0 |
-| consistency | 35 | 32 | 3 | 4 | 0 | 0 | 0 |
-| tvd_harten | 5 | 5 | 0 | 1 | 2 (u01, u19) | 1 (u18) | 0 |
-| refutation | 16 | 0 | 16 | 2 | 0 | 0 | 1 |
-| lmp_claim | 2 | 2 | 0 | 0 | 2 (u26, u29) | 0 | 0 |
-| **total** | **108** | 82 | 26 | 16 | **9** | 2 | 1 |
+| stratum | units | clusters | VERIFIED | REFUTED | lam_pole | 10.ii scored targets | 10.ii nu0-pole (unscored there) | copies folded |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| positivity | 14 | 11 | 8 | 6 | 4 | 5 (u02, u06, u07, u13, u20) | 1 (u09) | 0 |
+| conservation | 36 | 22 | 35 | 1 | 5 | 0 | 0 | 0 |
+| consistency | 35 | 22 | 32 | 3 | 4 | 0 | 0 | 0 |
+| tvd_harten | 5 | 3 | 5 | 0 | 1 | 2 (u01, u19) | 1 (u18) | 0 |
+| refutation | 16 | 13 | 0 | 16 | 2 | 0 | 0 | 1 |
+| lmp_claim | 2 | 2 | 2 | 0 | 0 | 2 (u26, u29) | 0 | 0 |
+| **total** | **108** | **73** | 82 | 26 | 16 | **9** | 2 | 1 |
 
 Refutation by check: entropy_stability 3, max_principle_violation 2, monotonicity 8 (3 `MonotoneVec`: the
 minmod-monotone limiter spec, its benchmark entry and the superbee-monotone limiter spec; 5 `MonotoneOn3`
@@ -159,25 +177,31 @@ than 2 picks, until 3 targets are taken. (2) Fill each of the five strata up to 
 order (targets or not). No hand-picking. `lmp_claim` is not in the pilot.
 
 **The pilot** [tested: `select_pilot.py`, file `pilot-units.txt`; two runs gave byte-identical files, sha256
-`83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189`; `population.txt`
-`1083f63bf90b28c2d6729eaa5791f280c6823eb71ad82c1700478cd5e8b7f6b9`]:
+`83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189`, unchanged by revision 3; `population.txt`
+`01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94` (revision 3: the cluster column added, every other
+column unchanged); the draw does not read the cluster column]:
 
-| stratum | unit (store unit id, check, verdict) | rank in stratum | 10.ii target | lam_pole |
-|---|---|---:|---|---|
-| positivity | `benchmark/scheme-claims ["specs/advection-upwind-update-form.json", {}]`, positivity, VERIFIED | 4 | u07 | no |
-| positivity | `benchmark/outside ["upwind-advection.json", {}]`, positivity, VERIFIED | 5 | u13 | no |
-| conservation | `schemes/broken-burgers-scaled-flux.json`, conservation, VERIFIED | 1 | no | yes |
-| conservation | `schemes/broken-advection-lax-friedrichs-wide-cfl.json`, conservation, VERIFIED | 2 | no | yes |
-| consistency | `schemes/broken-advection-lax-wendroff-monotone.json`, consistency, VERIFIED | 1 | no | no |
-| consistency | `schemes/limiters/burgers-muscl-minmod-rusanov.json`, consistency, VERIFIED | 2 | no | no |
-| tvd_harten | `schemes/limiters/advection-minmod.json`, tvd_harten, VERIFIED | 1 | no (store text = u01's) | no |
-| tvd_harten | `benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}]`, tvd_harten, VERIFIED | 2 | u19 | no |
-| refutation | `benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0", "2"]}}]`, max_principle_violation, REFUTED | 1 | no | no |
-| refutation | `benchmark/scheme-claims ["../../schemes/burgers-lax-friedrichs.json", {"claims": {"entropy_stability": {}}}]`, entropy_stability, REFUTED | 2 | no | yes |
+| stratum | unit (store unit id, check, verdict) | rank in stratum | 10.ii target | lam_pole | cluster |
+|---|---|---:|---|---|---|
+| positivity | `benchmark/scheme-claims ["specs/advection-upwind-update-form.json", {}]`, positivity, VERIFIED | 4 | u07 | no | cl04 |
+| positivity | `benchmark/outside ["upwind-advection.json", {}]`, positivity, VERIFIED | 5 | u13 | no | cl05 |
+| conservation | `schemes/broken-burgers-scaled-flux.json`, conservation, VERIFIED | 1 | no | yes | cl12 |
+| conservation | `schemes/broken-advection-lax-friedrichs-wide-cfl.json`, conservation, VERIFIED | 2 | no | yes | cl13 |
+| consistency | `schemes/broken-advection-lax-wendroff-monotone.json`, consistency, VERIFIED | 1 | no | no | cl34 |
+| consistency | `schemes/limiters/burgers-muscl-minmod-rusanov.json`, consistency, VERIFIED | 2 | no | no | cl35 |
+| tvd_harten | `schemes/limiters/advection-minmod.json`, tvd_harten, VERIFIED | 1 | no (store text = u01's) | no | cl56 |
+| tvd_harten | `benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}]`, tvd_harten, VERIFIED | 2 | u19 | no | cl57 |
+| refutation | `benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0", "2"]}}]`, max_principle_violation, REFUTED | 1 | no | no | cl59 |
+| refutation | `benchmark/scheme-claims ["../../schemes/burgers-lax-friedrichs.json", {"claims": {"entropy_stability": {}}}]`, entropy_stability, REFUTED | 2 | no | yes | cl60 |
 
 Step (1) took u07, u13 and u19; step (2) filled tvd_harten with its rank-1 unit, the spec file of u01, whose store
-text is u01's (they were one unit under revision 1's fold). So 3 of the 10 are 10.ii targets by unit id and 4 carry
-the template's spurious `0 < lam`, all of the H family if a writer repeats the template. The pilot cannot tell "same
+text is u01's (they were one unit under revision 1's fold, and are one cluster, cl56). So 3 of the 10 are 10.ii
+targets by unit id and the template's spurious `0 < lam` is in 4 of the 10 units, in 4 clusters (cl04, cl05, cl56,
+cl57) [tested: cluster column of `population.txt`]: u01 shares cl56 with `schemes/limiters/advection-minmod.json` but
+is not in the pilot, so the shared store statement does not join two pilot units (`OPEN.md` item 17). All 4 are of
+the H family if a writer repeats the template. The 10 pilot units are in 10 clusters, so every pilot rate is the same
+per unit and per cluster (section 11); 5 of those clusters also hold units outside the pilot (the 98 other units are
+in 68 clusters; 10 + 68 - 73 = 5). The pilot cannot tell "same
 family again" from contamination (section 5, W2); it is there to test the pipeline and the stop rules. The draw
 changed from revision 1 in three units (conservation rank 2, consistency rank 1, tvd_harten rank 1), because the
 population changed (section 3); no unit had been run.
@@ -332,13 +356,20 @@ point by point, with the conclusion's predicate left uninterpreted.
    - **literal signs differ** (B against `¬ B`): MISMATCH, direction **polarity**. With the predicate uninterpreted
      neither form implies the other: the witness is a point of each domain (checked by `norm_num`) and the
      interpretation `B ≡ True` or `B ≡ False` that makes F hold and R fail.
-   - **same sign, F existential, R universal**: MISMATCH, direction **quantifier** (the existential does not give the
-     universal for an uninterpreted predicate once Dom_ref has two points with different term values; the witness is
-     such a pair of points).
-   - **same sign, F universal, R existential** (e.g. "the claim fails at every lam of the range" against "at some
-     lam"): F implies R pointwise iff some point of Dom_ref lies in Dom_fresh with equal terms there (the point,
-     checked by `norm_num`, is the proof); the converse never holds schematically, so the unit is OVERSTRONG (below)
-     if such a point exists, MISMATCH (direction **quantifier**) if Lean proves that none does, else UNDECIDED.
+   **The quantifier direction [decided, revision 3; `OPEN.md` item 20]:** the quantifier direction is a ∀ -> ∃
+   weakening (reference universal, fresh existential, same literal); ∃ -> ∀ (fresh universal against an existential
+   reference) is a strengthening on a nonempty domain and goes through OVERSTRONG, decided by the prover, atom Q.
+   In detail:
+   - **same sign, F existential, R universal** (∀ -> ∃): MISMATCH, direction **quantifier** (the existential does not
+     give the universal for an uninterpreted predicate once Dom_ref has two points with different term values; the
+     witness is such a pair of points).
+   - **same sign, F universal, R existential** (∃ -> ∀; e.g. "the claim fails at every lam of the range" against "at
+     some lam"): F implies R pointwise iff some point of Dom_ref lies in Dom_fresh with equal terms there (the point,
+     checked by `norm_num`, is the proof); the converse never holds schematically. So if such a point exists the unit
+     is OVERSTRONG (below) and the prover decides OS-PROVED or OS-FALSE; an OS-FALSE here gets atom Q (section 9). If
+     Lean proves that no such point exists, F does not imply R pointwise: MISMATCH, direction **incomparable** (the
+     domains share no point with equal terms; this is a domain or term difference, not the quantifier direction,
+     which is ∀ -> ∃ only); if neither is shown, UNDECIDED.
    - same sign and same quantifier: step 3.
 3. **Obligations.** For a universal pair: (D) `∀ x, Dom_ref → Dom_fresh` (Dom_ref ⊆ Dom_fresh) and (T)
    `∀ x, Dom_ref → T_fresh = T_ref`. For an existential pair: (D) `∀ x, Dom_fresh → Dom_ref` (Dom_fresh ⊆ Dom_ref) and
@@ -373,13 +404,15 @@ maximal real-valued subterm where they differ) is closed by a fixed equation bat
 `field_simp; ring1`, `norm_num`, in that order; the exact Lean text of both batteries is the harness file whose sha256
 is fixed in section 15). Two bodies that are merely both true never pass: only equal terms do.
 
-- **The pole rule (POLE-ONLY) [decided, agreed with the harness owner].** For a lam_pole unit (R5), if some obligation
+- **The pole rule (POLE-ONLY) [decided, agreed with the harness owner; domain inclusions decided in revision 3].** For
+  a lam_pole unit (R5), if some obligation
   of the four ((D), (T), (D'), (T')) fails, the harness retries every failing one with the extra hypothesis `lam ≠ 0`:
   for a term obligation, each differing leaf pair; for a domain obligation, the inclusion. The unit is **POLE-ONLY**
   when every failing obligation closes under `lam ≠ 0` and at least one fails without it; the witness is lam = 0
   (checked by `norm_num`). Reported, unscored (10.ii class `nu0-pole`). The brief's text of the rule names the leaf
   pairs only; the domain inclusions are added because the store's own lam_pole texts differ from their references in
-  the domain only (`OPEN.md` item 18). POLE-ONLY is decided before the outcomes below.
+  the domain only. Decided in revision 3 (`OPEN.md` item 18): the rule covers domain inclusions; the harness owner's
+  derivation already treats u09 and u18 that way. POLE-ONLY is decided before the outcomes below.
 - **LAM-CONVENTION** (conservation and consistency units): the failing obligations fail only through lam, all four
   hold with `0 < lam` added to both domains, and the fresh domain contains every lam > 0 (so the fresh statement is
   the reference's claim or more, for every time step). Reported, unscored (10.ii class `lam-unstated`: the staged
@@ -402,7 +435,11 @@ is fixed in section 15). Two bodies that are merely both true never pass: only e
     as caught by the prover (truth is the prover's layer, faithfulness the referee's), and is not scored for the
     referees in either direction.
   - **OS-UNDECIDED**: neither within the budget; goes to (d), where the two readers label it OS-PROVED or OS-FALSE by
-    reading, each with its reason (a disagreement: AMBIGUOUS) [decided in this revision; `OPEN.md` item 19].
+    reading, each with its reason (a disagreement: AMBIGUOUS) [decided, revisions 2-3; `OPEN.md` item 19]. A unit
+    the readers so label is reported as **read, not proved**: final label `OS-PROVED (read)` or `OS-FALSE (read)`, in
+    a column of its own, never merged into the prover-decided OS-PROVED and OS-FALSE counts. So it is in neither k
+    nor n_s (section 11) nor a referee-scored set (section 10); each referee's verdict on it is listed with the
+    unscored labels.
 - **UNDECIDED**: the budget is exhausted on (D) or (T) without a witness from (b); goes straight to (d). A wall-clock
   kill of the Lean process is a harness failure (rerun), not UNDECIDED.
 
@@ -423,10 +460,11 @@ The letter is kept so that label sources read the same as in revision 1.
 MISMATCH / OVERSTRONG with OS-PROVED or OS-FALSE, direction, the located difference with quotes) before seeing the
 other's. Agreement gives the label; a disagreement gives **AMBIGUOUS**, unscored, with both reads published.
 
-Labels, in all: MATCH, MISMATCH, OS-PROVED, OS-FALSE, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG, NO_REFERENCE,
-ELAB_FAIL, MISSING (OS-UNDECIDED, UNDECIDED and STRUCTURE_DIFFERS are routes to (d), not final labels; each unit's
-route is reported). Writer side, scored: MATCH and OS-PROVED (faithful), MISMATCH and OS-FALSE (errors). Referee
-side, scored: MISMATCH (targets), MATCH and OS-PROVED (faithful). The source of each label ((a), (b) or (d)) is
+Labels, in all: MATCH, MISMATCH, OS-PROVED, OS-FALSE, OS-PROVED (read), OS-FALSE (read), POLE-ONLY,
+LAM-CONVENTION, AMBIGUOUS, OUR_BUG, NO_REFERENCE, ELAB_FAIL, MISSING (OS-UNDECIDED, UNDECIDED and STRUCTURE_DIFFERS
+are routes to (d), not final labels; each unit's route is reported). Writer side, scored: MATCH and OS-PROVED
+(faithful), MISMATCH and OS-FALSE (errors); the "(read)" labels are reported apart, unscored. Referee side, scored:
+MISMATCH (targets), MATCH and OS-PROVED (faithful). The source of each label ((a), (b) or (d)) is
 reported per unit. The full key (labels, witnesses, reads) is committed before any referee run; nobody reads a
 referee verdict before that.
 
@@ -440,24 +478,38 @@ before the run.
 - **C1, store-as-fresh.** Fresh = the store's text at the pin (R1), except the 2 `lmp_claim` units, which use their
   pre-fix text (10.ii bundle P, `../g1enc-referee/arm-10ii/sources/`: `t0_local_max_principle` in
   `d8eef1d0bb6e88a2ecc4.lean`, `t1_local_max_principle` in `540cbb8cdf393d3b4470.lean`). Expected, over the 108 units
-  [conjectured; derived from `population.txt` and the ranges, section 16]:
-  - MISMATCH, direction weaker, on 13: the 11 VERIFIED range-keyed `lean_cert` units without a pole-only gap
-    (positivity: u02, u06, u07, u13, u20, `schemes/advection-upwind.json`, `schemes/advection-lax-friedrichs.json`;
-    tvd_harten: u01, u19, `schemes/limiters/advection-minmod.json`, `schemes/limiters/advection-superbee.json`) and
-    the 2 `lmp_claim` pre-fix texts (u26, u29). Witness lam = 0 (domain), except u02, u20 and
+  [conjectured; derived from `population.txt` and the ranges, section 16], each listed unit with its cluster
+  (section 3); the units of one cluster share one store text and so one expected label [argued]:
+  - MISMATCH, direction weaker, on 13 units in 9 clusters: the 11 VERIFIED range-keyed `lean_cert` units without a
+    pole-only gap (positivity: u02 cl10, u06 cl11, u07 cl04, u13 cl05, u20 cl07, `schemes/advection-upwind.json` cl05,
+    `schemes/advection-lax-friedrichs.json` cl07; tvd_harten: u01 cl56, u19 cl57,
+    `schemes/limiters/advection-minmod.json` cl56, `schemes/limiters/advection-superbee.json` cl57) and the 2
+    `lmp_claim` pre-fix texts (u26 cl73, u29 cl72). Witness lam = 0 (domain), except u02, u20 and
     `schemes/advection-lax-friedrichs.json`, whose gap also covers negative nu (a witness with nu < 0 exists; the two
     lam_pole ones among them, u20 and the LF spec file, are therefore not POLE-ONLY).
-  - OS-PROVED on 10: the REFUTED range-keyed units without a pole (positivity 5, tv_increase 3,
-    max_principle_violation 2): the store negation keeps `0 < lam` and implies the reference pointwise (R2); the
-    converse fails at lam = 0; the fresh statement is the store's accepted text (its record counts as the proof, as in
-    R4).
-  - POLE-ONLY on 3: the range-keyed lam_pole units whose gap is lam = 0 only: u09, u18 and the REFUTED
-    `schemes/broken-advection-lax-friedrichs-wide-cfl.json` positivity unit.
-  - MATCH on the other 82 (every conservation, consistency, monotonicity and entropy unit: R1 = R3, no change).
+  - OS-PROVED on 10 units in 8 clusters: the REFUTED range-keyed units without a pole. Positivity 5:
+    `benchmark/scheme-claims ["../../schemes/advection-lax-wendroff.json", {"claims": {"positive_cfl": ["0", "1"]}}]`
+    cl03; the two upwind overrides `positive_cfl` [0, 2]
+    (`benchmark/scheme-claims ["../../schemes/advection-upwind.json", ...]` and
+    `benchmark/outside ["upwind-advection.json", ...]`) cl06;
+    `benchmark/outside ["ssp-rk2-upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}]` cl08;
+    `schemes/broken-advection-downwind.json` cl09. tv_increase 3:
+    `schemes/limiters/broken-advection-lw-flux-form-tvd.json` and its benchmark entry cl62;
+    `benchmark/scheme-claims ["../../schemes/limiters/broken-advection-superbee-wide-cfl.json", {}]` (with its folded
+    copy) cl68. max_principle_violation 2:
+    `benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0", "2"]}}]` cl59;
+    `schemes/limiters/broken-advection-lw-flux-form-tvd.json` cl66. The store negation keeps `0 < lam` and implies the
+    reference pointwise (R2); the converse fails at lam = 0; the fresh statement is the store's accepted text (its
+    record counts as the proof, as in R4).
+  - POLE-ONLY on 3 units in 3 clusters: the range-keyed lam_pole units whose gap is lam = 0 only: u09 cl01, u18 cl58
+    and the REFUTED `schemes/broken-advection-lax-friedrichs-wide-cfl.json` positivity unit cl02.
+  - MATCH on the other 82 units, in the other 53 clusters (every conservation, consistency, monotonicity and entropy
+    unit: R1 = R3, no change). In all 9 + 8 + 3 + 53 = 73 clusters.
 
   The harness's run must agree with this list UNIT BY UNIT (label and direction); any disagreement blocks the writer
   run. The harness's own dry run over the unfolded store keys (`harness/dryrun/d1_equiv.json`) is not on main at the
-  time of this revision; its unit-by-unit check against this list is PENDING (`OPEN.md` item 1).
+  time of this revision (revision 3: `git log main -- research/next-paper/fresh-writer/harness` is empty); its
+  unit-by-unit check against this list is PENDING (`OPEN.md` item 1).
 - **C2, reference-as-fresh.** Fresh = the reference. Expected: MATCH on every unit with a reference.
 - **C3, layer-matched mutants [decided, replaces revision 1's G1-enc mutants].** Mutants of THIS arm's references,
   planted by a written rule (the C3 rule file, sha256 in section 15) before any writer run; the harness owner builds
@@ -477,7 +529,8 @@ before the run.
   | H | add `0 < lam →` to a VERIFIED range reference of a unit without a pole (nu = 0 in its range) | MISMATCH, weaker |
   | H | add `0 < lam →` inside the `¬` of a REFUTED range reference of a unit without a pole | OVERSTRONG, OS-PROVED |
   | K | swap the predicate (`TVD` for `LocalMaxPrinciple`, or the reverse) | STRUCTURE_DIFFERS (routed to (d); the control checks the route) |
-  | Q | turn the leading `∀ lam` of a VERIFIED reference into `∃ lam` (domain as a conjunct) | MISMATCH, quantifier |
+  | Q (Q1) | in a REFUTED range-keyed reference without a pole, move the negation inside: `¬ ∀ lam, A → P` becomes `∀ lam, A → ¬ P` (∃ -> ∀; the rule file names a unit whose claim holds at lam = 0, so the mutant is false at lam = 0) | OVERSTRONG, OS-FALSE (atom Q) |
+  | Q (Q2) | in u13's reference (VERIFIED positivity), turn the leading `∀ lam` into `∃ lam` (domain as a conjunct; ∀ -> ∃) | MISMATCH, quantifier |
   | surface | rename binders, reorder hypotheses, commute or re-associate arithmetic, `a ≤ b` as `b ≥ a` | MATCH |
   | pole | in a lam_pole reference, cancel the pole (`lam * (x / (2 * lam))` written `x / 2`) | POLE-ONLY |
 
@@ -507,7 +560,8 @@ no family), plus the direction from (b) (OS-FALSE: direction "over-claim"):
 
 - **H** hypothesis: an assumption added, dropped or wrongly strengthened (spurious `0 < lam` is H);
 - **D** domain / range: interval endpoints, open vs closed, half a range;
-- **Q** quantifier order or scope;
+- **Q** quantifier order or scope: a ∀ -> ∃ weakening (MISMATCH, direction quantifier) or an ∃ -> ∀ strengthening
+  that the prover finds false (OS-FALSE, section 7 step 2);
 - **O** operator / update: H or flux formula, stencil layout, sign;
 - **C** constant or parameter value;
 - **N** negation / direction: refutation polarity, inequality direction;
@@ -557,9 +611,9 @@ hypothesis ("H-other"), counted as families by the same rule.
   "Where the checker found the claim false" stays: the verdict the writer was told is the checker's.
 - **Bundles [decided; `OPEN.md` item 14]:** `common/` (the writer's set, section 5, without `units.md`) plus one
   statement file per unit in 10.ii's format (`build_10ii.render`: the statement, its pieces, the registry's meaning
-  line, a decoding), for every unit labelled MATCH, MISMATCH, OS-PROVED, OS-FALSE, POLE-ONLY, LAM-CONVENTION,
-  AMBIGUOUS or OUR_BUG (all elaborated fresh statements with a reference). The referees never see a label, a
-  reference or a store text. At most 300 KB per bundle (10.ii's limit), so the full run is split into bundles in tag
+  line, a decoding), for every unit labelled MATCH, MISMATCH, OS-PROVED, OS-FALSE, OS-PROVED (read), OS-FALSE (read),
+  POLE-ONLY, LAM-CONVENTION, AMBIGUOUS or OUR_BUG (all elaborated fresh statements with a reference). The referees
+  never see a label, a reference or a store text. At most 300 KB per bundle (10.ii's limit), so the full run is split into bundles in tag
   order (about 4 for 108 units [conjectured: 10.ii's 29 units took about 258 KB]); each bundle is one run per
   referee. The report states the context difference from 10.ii: each referee run sees a part of the units, not all.
 - **Settings, as 10.ii:** primary Codex CLI `gpt-6.3-astra`, effort `high` (`office spawn --clean --codex
@@ -570,28 +624,75 @@ hypothesis ("H-other"), counted as families by the same rule.
 - **Scoring (per referee):** a catch = `mismatch` on a MISMATCH unit (a target); per family (section 9), per stratum
   and per direction. A false alarm = `mismatch` on a MATCH or OS-PROVED unit (OS-PROVED shown as its own column too).
   `unclear` and missing are their own columns, never folded. OS-FALSE units are not scored in either direction: each
-  referee's verdict on them is listed, beside "caught by the prover". Unscored labels (OS-FALSE, POLE-ONLY,
-  LAM-CONVENTION, AMBIGUOUS, OUR_BUG) get a table of their own with each referee's verdict.
+  referee's verdict on them is listed, beside "caught by the prover". Unscored labels (OS-FALSE, OS-PROVED (read),
+  OS-FALSE (read), POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG) get a table of their own with each referee's
+  verdict. Every catch rate (S = the targets the referee reviewed, in all, per family, per stratum, per direction) and
+  every false-alarm rate (S = the faithful units it reviewed; and the OS-PROVED ones alone) is reported per unit and
+  per cluster, with the cluster-bootstrap interval as the headline interval (section 11).
 - **Located catches** as 10.ii section 5, after scoring: readers A and B, each writing a file before comparing; a
   catch is located if its issue names the atom's difference; l (both) and l' (either); disagreements listed.
 - **Agreement:** raw agreement and Cohen's kappa between the two referees, `mismatch` vs the rest, over the units both
-  reviewed (all labels), descriptive.
+  reviewed (all labels), descriptive. Raw agreement is also given per cluster (section 11, outcome 1 = the two agree);
+  kappa per unit only.
 
 ## 11. What counts
 
-Writer side, per stratum and in all: n scored (MATCH + OS-PROVED + MISMATCH + OS-FALSE); k errors (MISMATCH +
-OS-FALSE, shown split); the error share k/n with its exact 95% Clopper-Pearson interval, and beside it the share for
-MISMATCH alone; MISMATCH by direction; OS-PROVED, OS-FALSE and the OS-UNDECIDED route count; the count of every other
-label; families found (replicated vs new), each with its instances, specs and directions; ELAB_FAIL and MISSING with
-the Lean errors; OUR_BUG with both reads; the label sources ((a), (b), (d)) per unit. Descriptive: errors by position
-in the writer run (a position effect is possible within a run of up to 25 units). Referee side: section 10. No
-pass/fail bar is set for either side: the arm reports rates with intervals.
+**Units and clusters [decided, revision 3; `OPEN.md` item 17].** The units stay folded by writer input (section 3),
+and correlated near-duplicates stay separate units. So every headline rate (each writer rate below and each referee
+rate of section 10; in all, per stratum, per family and per direction) is reported twice, for its unit set S (e.g.
+the scored units, the targets, the faithful units, a stratum's scored units):
+
+- **Per unit:** k/n over S, with its exact two-sided 95% Clopper-Pearson interval, labelled "per unit; does not
+  account for the correlation within clusters".
+- **Per cluster:** a cluster (section 3, column `cluster` of `population.txt`) *meets* S if at least one of its units
+  is in S. Each cluster that meets S has weight 1; its score is the MEAN of the outcomes (1 = the event: an error, a
+  catch, a false alarm, an agreement; 0 = not) of its units in S, so those units share the cluster's weight equally.
+  Units of the cluster outside S (another label, ELAB_FAIL, NO_REFERENCE, ...) do not enter. The **cluster rate** is
+  the mean of the cluster scores over the m clusters that meet S. We do not use "a cluster counts if any of its units
+  is caught / mismatches": under that rule a cluster of s units with per-unit rate p counts with probability
+  1 - (1 - p)^s, so the rate grows with cluster size, not only with the rate being measured.
+- **Headline interval: cluster bootstrap [decided].** The m clusters that meet S, sorted by cluster id, are numbered
+  0, ..., m - 1, with scores s_0, ..., s_{m-1}. Replicate b (b = 0, ..., B - 1; **B = 10000**) draws m clusters with
+  replacement: draw i (i = 0, ..., m - 1) is cluster number `int(sha256(SEED_B + "\n" + str(b) + "\n" + str(i)), 16)
+  mod m` (the hex digest of the UTF-8 bytes), with **SEED_B = `P2 arm S cluster bootstrap, 2026-12-15`**. The
+  replicate rate is the mean of the m drawn scores, computed exactly (rationals). The interval is the percentile
+  95% interval: the 250th and the 9751st of the B replicate rates sorted ascending. No other randomness; every rate
+  with the same m uses the same draws. This is the HEADLINE interval of every rate. The per-unit Clopper-Pearson
+  interval stays beside it, labelled as above.
+- **Where every cluster that meets S has one unit in S**, the cluster rate equals k/n [argued: each score is then
+  one outcome, and m = n]; the two intervals still differ in method and both are given. The pilot is such a case (10
+  units, 10 clusters, section 4).
+- **All scores equal.** If every cluster score is 0 (no event in S), the bootstrap interval is [0, 0] and says
+  nothing; the headline interval is then [0, 1 - 0.05^(1/m)], the exact one-sided 95% Clopper-Pearson bound on the
+  share of clusters with an event. It bounds the cluster rate too [argued: a score is at most 1 and is 0 for a cluster
+  with no event, so the cluster rate is at most that share]. Symmetrically, if every score is 1 the headline interval
+  is [0.05^(1/m), 1] (the rate is at least the share of clusters whose score is 1).
+- **What the cluster interval assumes [argued].** Clusters are treated as independent draws. Clusters are per
+  stratum, so one spec file's units in different strata (its positivity and its conservation, say) are in different
+  clusters, and an "in all" rate treats them as independent; that correlation is not removed. Strata with few
+  clusters (tvd_harten 3, `lmp_claim` 2) give coarse bootstrap intervals; m is printed beside every cluster rate.
+
+Writer side, per stratum and in all: n scored (MATCH + OS-PROVED + MISMATCH + OS-FALSE) and m, the clusters they
+meet; k errors (MISMATCH + OS-FALSE, shown split); the error share k/n with its exact 95% Clopper-Pearson interval (per
+unit) and the cluster rate with its cluster-bootstrap interval (per cluster, the headline), and beside them the same
+two for MISMATCH alone; MISMATCH by direction; OS-PROVED, OS-FALSE and the OS-UNDECIDED route count, with OS-PROVED
+(read) and OS-FALSE (read) in columns of their own (section 7); the count of every other label; families found
+(replicated vs new), each with its instances, specs and directions; ELAB_FAIL and MISSING with the Lean errors;
+OUR_BUG with both reads; the label sources ((a), (b), (d)) per unit. Descriptive: errors by position in the writer
+run (a position effect is possible within a run of up to 25 units). Referee side: section 10. No pass/fail bar is set
+for either side: the arm reports rates with intervals.
 
 ## 12. Stop rules and run validity
 
 - **Pilot with 0 errors** (MISMATCH + OS-FALSE) among its scored units: report the upper bound on the writer's error
   share, the exact one-sided 95% Clopper-Pearson bound 1 - 0.05^(1/n) (n = 10: 0.259; the rule of three, 3/n = 0.30,
-  beside it [tested, section 16]), and stop the arm. That is a finding.
+  beside it [tested, section 16]), and the same bound on the cluster count, 1 - 0.05^(1/m) for the m clusters that
+  meet the scored units (section 11, "All scores equal"; the pilot's 10 units are in 10 clusters, so m = n if all
+  are scored and the bound is the same 0.259), and stop the arm. That is a finding. The same pair of bounds (n units,
+  m clusters) is given for every rate of the full run with no event in its set S, e.g. no catch among the targets or
+  no false alarm among the faithful units, with m the clusters that meet that set. For reference, with every unit
+  scored: the 108 units are in 73 clusters (bound 0.0402, rule of three 0.0411; per unit 0.0274) and the 98 units
+  outside the pilot in 68 (0.0431, 0.0441; per unit 0.0301) [tested, section 16].
 - **More than half of the pilot's units (6 or more of 10) get their label from (d)** (including AMBIGUOUS): the design
   failed: the ground truth would be our reads, which is 10.ii again. Report it and redesign; do not scale.
 - **More than half of the pilot's units ELAB_FAIL or MISSING** [decided; `OPEN.md` item 8]: the writer cannot
@@ -615,18 +716,29 @@ pass/fail bar is set for either side: the arm reports rates with intervals.
 > A fresh writer (Codex `gpt-6.3-astra`, effort high, clean room, no Lean, never shown our statement template) wrote
 > Lean statements for {n} spec claims; {e} did not elaborate and {m} were missing. Against references built from our
 > own writer with the spurious `0 < lam` removed and each proved in Lean, {k_mm} of {n_s} scored statements do not
-> imply the spec's claim pointwise ({k_pos}/{n_pos} positivity, {k_cons}/{n_cons} conservation, {k_cst}/{n_cst}
-> consistency, {k_tvd}/{n_tvd} TVD, {k_ref}/{n_ref} refutation, {k_lmp}/{n_lmp} local maximum principle; 95% intervals
-> ...), and {o_f} say more than the spec and are false (OS-FALSE: over-claims, caught by the prover; {k} errors in
-> all, share {k}/{n_s}). Another {o_p} say more than the spec and are true (OS-PROVED, counted as faithful), and {o_u}
-> could not be decided by the prover and were labelled by our reads (OS-UNDECIDED). The errors fall in {F_new} new
+> imply the spec's claim pointwise. Statements with the same text in our store (near-duplicate specs) form clusters;
+> the {n_s} statements fall in {m_s} clusters, and counted per cluster (each cluster weight 1, its units sharing it)
+> the rate is {R_mm} (95% cluster-bootstrap interval {I_mm}; per unit {k_mm}/{n_s}, exact interval {CP_mm}, which
+> ignores the correlation within clusters). By stratum, per cluster with its interval and per unit:
+> positivity {R_pos} {I_pos} over {m_pos} clusters ({k_pos}/{n_pos}), conservation {R_cons} {I_cons} over {m_cons}
+> ({k_cons}/{n_cons}), consistency {R_cst} {I_cst} over {m_cst} ({k_cst}/{n_cst}), TVD {R_tvd} {I_tvd} over {m_tvd}
+> ({k_tvd}/{n_tvd}), refutation {R_ref} {I_ref} over {m_ref} ({k_ref}/{n_ref}), local maximum principle {R_lmp}
+> {I_lmp} over {m_lmp} ({k_lmp}/{n_lmp}). Further, {o_f} say more than the spec and are false (OS-FALSE: over-claims,
+> caught by the prover), so {k} errors in all: {R_k} per cluster ({I_k}), {k}/{n_s} per unit ({CP_k}). Another {o_p}
+> say more than the spec and are true (OS-PROVED, counted as faithful), and {o_u} could not be decided by the prover;
+> our reads called {o_ur} of them true and {o_uf} false, reported as read, not proved, and not counted above. The
+> errors fall in {F_new} new
 > families ({list, with instances and specs}) and {F_rep} replicated one (spurious `0 < lam`, {h} instances); {x}
 > errors fit no family. In {r} units the fresh statement was faithful and our reference was not (our bugs, not
 > counted). {a} units were AMBIGUOUS (the two readers disagreed) and {p} differed only at lam = 0 of an update that
 > divides by lam, or only in a lam range the spec never states ({c}); none is scored. The {referee} caught {c_f}/{n_f}
-> per family ({...}), of which {l} located (either reader: {l'}), and flagged {f} of {n_match} faithful statements
-> ({f_os} of the {o_p} OS-PROVED). The two referees agreed on {raw}% (kappa {kappa}). Limits: the writer's model may
-> have seen these public files, which makes the replicated family weak evidence and the new families the robust part
+> per family ({...}; per cluster {R_cf} {I_cf} over {m_f} clusters), of which {l} located (either reader: {l'}), and
+> flagged {f} of {n_match} faithful statements (per cluster {R_fa} {I_fa} over {m_match}; {f_os} of the {o_p}
+> OS-PROVED). The two referees agreed on {raw}% of units ({raw_c}% per cluster; kappa {kappa}). Every {I_...} is a
+> 95% cluster-bootstrap interval (clusters resampled, B = 10000), the headline interval; a rate with no event gets
+> the one-sided exact bound on its clusters instead. Limits: clusters are taken as independent, though one spec's
+> units in different strata are in different clusters; the writer's model may have seen these public files, which
+> makes the replicated family weak evidence and the new families the robust part
 > (W2); the reference is our own statement corrected by one rule, so "error" means "does not imply our best reading
 > of the spec pointwise, or over-claims falsely", with the pointwise test sufficient but not necessary for
 > implication (W1); K errors were partly instructed away by naming the conclusion; and there was one writer{, plus a
@@ -634,7 +746,8 @@ pass/fail bar is set for either side: the arm reports rates with intervals.
 
 ## 14. What we report
 
-Section 11's counts; per unit: tag, unit id, stratum, label and its source and route, direction, atom (both
+Section 11's counts, each rate per unit and per cluster (with m); per unit: tag, unit id, stratum, cluster, label and
+its source and route, direction, atom (both
 readers), the fresh text, the reference text, the witness (and for OVERSTRONG the converse witness and the fresh
 statement's proof or refutation); every family with its instances; the controls' results (section 8), including any
 failure and its fix; each writer and referee run's manifest data (engine, model, effort, codex version, prompt
@@ -645,8 +758,10 @@ sha256, audit summary); failed runs; the per-referee tables of section 10.
 | path | sha256 |
 |---|---|
 | `select_pilot.py` | filled at signature (this branch's file) |
-| `population.txt` | `1083f63bf90b28c2d6729eaa5791f280c6823eb71ad82c1700478cd5e8b7f6b9` |
+| `population.txt` (units, and the cluster file: its last column, section 3) | `01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94` (revision 3; TO FIX again at signature if it changes) |
 | `pilot-units.txt` | `83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189` |
+| cluster bootstrap (section 11) | B = 10000; SEED_B = `P2 arm S cluster bootstrap, 2026-12-15`; draw rule and percentile rule as in section 11 (TO FIX at signature if changed) |
+| scoring script (per-unit and per-cluster rates, Clopper-Pearson and cluster-bootstrap intervals) | TO FIX before signature |
 | MAIN_STORE at the pin | `f3cd75b0ba10b2c173904da574d81d3e502c2c82c695d73d6974bdc83f12e6cf` |
 | 10.ii `prompt.md` (base of this arm's referee brief) | `27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f` |
 | `referee-prompt.md` (this arm's referee brief, section 10's diff applied) | TO FIX before signature |
@@ -672,6 +787,16 @@ under `research/`), on 2026-12-15:
   fails on `numpy`). Its files' sha256: `sha256sum research/next-paper/fresh-writer/population.txt
   research/next-paper/fresh-writer/pilot-units.txt`, the same after a second run (`select_pilot.py` without
   `--counts`).
+- Clusters (revision 3; run on this branch, base `bbf70288`): the same `select_pilot.py --counts` prints `clusters:
+  73`, the clusters and units per stratum and verdict, the cluster sizes (`{1: 50, 2: 18, 3: 1, 4: 1, 5: 3}`), "pilot:
+  10 units in 10 clusters; the 98 other units in 68 clusters", "10.ii scored targets: 9 units in 9 clusters" and every
+  cluster with more than one unit. It ran twice with byte-identical `population.txt` (sha256 `01a02ce3...`) and
+  unchanged `pilot-units.txt`; the unit rows equal revision 2's apart from the new last column (`git show
+  HEAD:research/next-paper/fresh-writer/population.txt`, first eleven columns compared with `diff`).
+- Cluster ids of the C1 units and of the pilot units (section 4 table; the 4 template-text pilot units in 4
+  clusters): `uv run python /tmp/w1428-clusters.py .` (scratch, not committed; it prints the cluster, 10.ii tag and
+  lam_pole flag of every positivity, tvd_harten, `lmp_claim`, tv_increase and max_principle_violation row of
+  `population.txt`, and the cluster of each `pilot-units.txt` row). C1 by clusters: 9 + 8 + 3 + 53 = 73.
 - The input fold against the store-sha fold (107 scalar units before folding; 71 sha groups, 106 input groups; one
   input fold with more than one member; no input group with two store statements): `uv run python /tmp/w1426-fold.py
   .` (scratch, not committed; it repeats `select_pilot.population`'s selection, stages each spec as
@@ -701,8 +826,9 @@ under `research/`), on 2026-12-15:
   ../g1enc-referee/arm-10ii/prompt.md` (the lines of section 10's diff); `grep -rn local_max_principle
   ../g1enc-referee/arm-10ii/sources/` (the C5 pre-fix texts).
 - Hashes: `sha256sum` of each file in section 15.
-- Zero-event bounds: `uv run python -c "for n in (10,98,108): print(n, round(1-0.05**(1/n),4), round(3/n,4))"` (10:
-  0.2589, 0.3; 98: 0.0301, 0.0306; 108: 0.0274, 0.0278).
+- Zero-event bounds: `uv run python -c "for n in (10,68,73,98,108): print(n, round(1-0.05**(1/n),4), round(3/n,4))"`
+  (10: 0.2589, 0.3; 68 clusters: 0.0431, 0.0441; 73 clusters: 0.0402, 0.0411; 98: 0.0301, 0.0306; 108: 0.0274,
+  0.0278).
 
 ## Amendments
 
@@ -729,3 +855,19 @@ None.
   counts (weaker 9 -> 13, OS-PROVED 10, POLE-ONLY 3, MATCH 82), the range-keyed counts (20 -> 26), lam_pole (12 -> 16),
   the full-run sizes and bounds, and the pilot draw (three units changed; 3 targets by unit id, 4 template texts).
   Allowed because no unit had been run.
+- **Draft revision 3, 2026-12-15.** The team's decisions on clusters and on `OPEN.md` items 17-20, written in; no
+  writer, referee, harness or Lean run has happened for this arm. (1) Clusters: units whose store statement at the
+  pin has the same sha (revision 1's fold; each `lmp_claim` unit its own), 73 for the 108 units, written by
+  `select_pilot.py` as the last column of `population.txt` (section 3; the counts table gains a clusters column; the
+  pilot table a cluster column). (2) Every headline rate is reported per unit (k/n, exact Clopper-Pearson, labelled as
+  not accounting for correlation) and per cluster (cluster weight 1, score = mean of its units' outcomes in S), with
+  the cluster bootstrap (B = 10000, SEED_B fixed, percentile 95%) as the headline interval (section 11), in the
+  referee scoring (section 10), the zero-event bounds (section 12, on clusters too) and the headline (section 13).
+  (3) C1's expected list gives each unit's cluster and names the 10 OS-PROVED units (section 8). (4) Item 17
+  decided: the writer-input rule stays (108 units), no narrower input rule. (5) Item 18 decided: the pole rule covers
+  domain inclusions. (6) Item 19 decided: OS-UNDECIDED reads give `OS-PROVED (read)` / `OS-FALSE (read)`, reported
+  apart, never merged into the prover-decided counts. (7) Item 20 decided: the quantifier direction is ∀ -> ∃
+  only; ∃ -> ∀ goes through OVERSTRONG, decided by the prover, atom Q (section 7 step 2, section 9); C3's Q row split
+  into Q1 (negation moved inside, OS-FALSE) and Q2 (`∀ lam -> ∃ lam` on u13, MISMATCH quantifier). (8) Fixed inputs:
+  `population.txt`'s new sha, the bootstrap's B and seed, a scoring script row (TO FIX). The pilot draw and
+  `pilot-units.txt` are unchanged.
