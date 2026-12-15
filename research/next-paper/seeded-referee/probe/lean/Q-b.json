@@ -1,0 +1,188 @@
+{
+ "equiv": {
+  "counts": {
+   "OS-FALSE": 1,
+   "OS-UNDECIDED": 2,
+   "STRUCTURE_DIFFERS": 1
+  },
+  "heartbeats": 4000000,
+  "lean_files": 1,
+  "normalizer": {
+   "applied": 1,
+   "certified": 1,
+   "escapes": [
+    "Qb01"
+   ],
+   "uncertified": []
+  },
+  "obligations": 23,
+  "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
+  "units": {
+   "Qb01": {
+    "detail": "StructureError: 1 real parameters (lam) vs the reference's 3 (lam, uL, uR)",
+    "elab": true,
+    "next": "located reads",
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "STRUCTURE_DIFFERS",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam",
+      "uL",
+      "uR"
+     ]
+    },
+    "perm_note": "not planned: the plan states no incA / incB / eqA for this unit (polarity, quantifier, mixed quantifiers, a structure difference, or a failed fit)",
+    "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0"
+   },
+   "Qb02": {
+    "certificates": {
+     "n2_u001": true
+    },
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": true,
+    "mix_point": {
+     "lam": "0"
+    },
+    "next": "located reads",
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 2) → (¬ (Scheme.LocalMaxPrinciple (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((((w 2) + (w 3)) / 2) - (((w 3) - (w 2)) / 2)) - ((((w 1) + (w 2)) / 2) - (((w 2) - (w 1)) / 2)))))))))))",
+    "obligations": {
+     "mix_dom": true,
+     "mix_eq": true
+    },
+    "outcome": "OS-UNDECIDED",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0"
+   },
+   "Qb03": {
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 0,
+    "literal_negated": true,
+    "mix_point": {
+     "lam": "0"
+    },
+    "next": "located reads",
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "mix_dom": true,
+     "mix_eq": true
+    },
+    "outcome": "OS-UNDECIDED",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2"
+   },
+   "Qb04": {
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": true
+    },
+    "leaves_differ": 0,
+    "literal_negated": true,
+    "mix_point": {
+     "lam": "0"
+    },
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "mix_dom": true,
+     "mix_eq": true,
+     "os_refute": true
+    },
+    "outcome": "OS-FALSE",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2"
+   }
+  }
+ },
+ "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+ "heartbeats": 4000000,
+ "input_sha256": "9c3c649397832f5005feddd5eac3a7c3f19bbfdbff50e3dd06584dcbeb52d5b2",
+ "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+}

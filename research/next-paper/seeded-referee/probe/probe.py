@@ -81,10 +81,27 @@ def run_arm(plants: list[dict], arm: str, chunk: int = 0) -> None:
     out = {"units": {}, "obligations": 0, "lean_files": 0, "counts": {}, "batches": len(parts)}
     errs = {}
     for n, part in enumerate(parts):
-        ef = LEAN / f"{arm}-errors.part{n}.json"
-        o = E.run({k: inp["statements"][k] for k in part}, refs, HEARTBEATS, ef)
-        errs.update({f"{k} (batch {n})": v for k, v in json.loads(ef.read_text()).items()})
-        ef.unlink()
+        sub = {k: inp["statements"][k] for k in part}
+        pf = LEAN / f"{arm}.part{n}.json"           # a finished chunk, kept until the arm is done (resumable)
+        tag = input_sha({**inp, "statements": sub})
+        if pf.is_file() and json.loads(pf.read_text())["tag"] == tag:
+            o, e = (lambda d: (d["out"], d["errors"]))(json.loads(pf.read_text()))
+        else:
+            ef = LEAN / f"{arm}-errors.part{n}.json"
+            try:
+                o = E.run(sub, refs, HEARTBEATS, ef)
+                e = json.loads(ef.read_text())
+                ef.unlink()
+            except leanrun.BatchFailed as ex:   # the frozen harness's crash guard: no verdict for these plants
+                o = {"units": {k: {"outcome": "BATCH-FAILED", "ref": sub[k]["ref"],
+                                   "detail": f"equiv.run raised BatchFailed ({str(ex)[:200]}): the frozen leanrun's "
+                                             "wall-clock guard (900 s + 5 s per obligation), no label"}
+                               for k in part},
+                     "obligations": 0, "lean_files": 0, "counts": {"BATCH-FAILED": len(part)},
+                     "scoring": E.SCORING, "heartbeats": HEARTBEATS}
+                e = {}
+            pf.write_text(json.dumps({"tag": tag, "out": o, "errors": e}, ensure_ascii=False))
+        errs.update({f"{k} (batch {n})": v for k, v in e.items()})
         out["units"].update(o["units"])
         out["obligations"] += o["obligations"]
         out["lean_files"] += o["lean_files"]
@@ -97,6 +114,8 @@ def run_arm(plants: list[dict], arm: str, chunk: int = 0) -> None:
     rec = {"input_sha256": input_sha(inp), "ran_on_commit": git("rev-parse", "HEAD"),
            "harness_tree": inp["harness_tree"], "heartbeats": HEARTBEATS, "equiv": out}
     (LEAN / f"{arm}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    for n in range(len(parts)):
+        (LEAN / f"{arm}.part{n}.json").unlink(missing_ok=True)
     print(f"{arm}: {out['counts']}")
 
 
@@ -153,6 +172,9 @@ def certificate(u: dict, pol: tuple[bool, str] | None) -> str:
         return "incA, eqA proved, a wB witness and os_refute accepted"
     if o == "LC-FALSE":
         return f"lc_* proved, os_refute accepted at {u.get('lc_witness')}"
+    if o in UNDECIDED:
+        stated = ", ".join(f"{k} {'proved' if v else 'not proved'}" for k, v in ob.items())
+        return f"no certificate either way ({stated or 'no obligation stated'})"
     return u.get("detail", "")[:200]
 
 
@@ -371,7 +393,11 @@ def render(res: dict) -> str:
          "do not edit. `uv run python research/next-paper/seeded-referee/probe/probe.py --check` reproduces this "
          "file and `results.json` byte for byte from the cache; `--lean --arm <arm>` reruns an arm's Lean batch.", "",
          f"- Lean runs made on {len(commits)} work-branch commit(s), each recorded as data in `lean/<arm>.json` "
-         "(`ran_on_commit`; the merge rebases it, so this page does not print the id); plant.py sha256 "
+         "(`ran_on_commit`; the merge rebases it, so this page does not print the id): "
+         + "; ".join(f"arms {', '.join(a for a in ARMS if meta['lean'][a]['ran_on_commit'] == c)} on commit #{i + 1}"
+                     for i, c in enumerate(commits))
+         + ". plant.py is the same file at both, and each run's input hash binds the plants it labelled; "
+         "O and C ran one plant per batch (`--chunk 1`), the others as one batch per arm. plant.py sha256 "
          f"`{sha256((HERE / 'plant.py').read_bytes())}`; harness tree {', '.join(t[:12] for t in trees)} "
          f"(frozen rev 9); heartbeats {meta['heartbeats']:,} (arm S's N; no 2N repeat was run). Each cache file "
          "holds the sha256 of its exact Lean input (plant texts, references, heartbeats, harness tree).",
@@ -381,24 +407,31 @@ def render(res: dict) -> str:
          "", "## Per atom", "",
          "Categories: **certified-MISMATCH** = MISMATCH with a Lean-accepted witness (or a polarity MISMATCH whose "
          "bodies are identical after the split); **certified-FALSE** = OS-FALSE / LC-FALSE (Lean refutes the "
-         "plant, which is stronger than the reference); **EQUIVALENT** = MATCH / OS-PROVED / LC-PROVED (also "
-         "BINDER-ORDER / POLE-ONLY, none occurred unless counted below); **UNDECIDED** = UNDECIDED / OS-UNDECIDED / "
+         "plant, which is stronger than the reference); **EQUIVALENT** = MATCH / OS-PROVED / LC-PROVED (BINDER-ORDER "
+         f"and POLE-ONLY would count here too: {sum(r['label'] in ('BINDER-ORDER', 'POLE-ONLY') for r in rows)} "
+         "occurred); **UNDECIDED** = UNDECIDED / OS-UNDECIDED / "
          "LC-UNDECIDED; **STRUCTURE_DIFFERS** = the labeller could not align the plant with the reference (to the "
          "reads; no certificate either way); **polarity-uncertified** = a polarity MISMATCH whose bodies differ "
-         "after the split (OPEN item 36); **ill-typed** = ELAB_FAIL.", "",
+         "after the split (OPEN item 36); **ill-typed** = ELAB_FAIL; **other** = BATCH-FAILED (no label: the frozen "
+         "harness's wall-clock crash guard stopped the plant's own batch). Column `true/false/?`: how many plants "
+         "are true / false statements where the label settles it (every reference is a theorem of the store; see "
+         "`plant_truth_why` in results.json), and how many it leaves open.", "",
          "Gate (the brief's): (EQUIVALENT + UNDECIDED) > 1/3 of the atom's plants -> the rule needs revision. "
          "Column `uncert.` is the stricter share of plants with no Lean certificate of non-equivalence "
          "(everything but certified-MISMATCH and certified-FALSE).", "",
          "| atom | plants | clusters | certified-MISMATCH | certified-FALSE | EQUIVALENT | UNDECIDED | "
-         "STRUCTURE_DIFFERS | polarity-uncertified | ill-typed | other | (EQ+UND)/n | uncert. | gate |",
-         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+         "STRUCTURE_DIFFERS | polarity-uncertified | ill-typed | other | (EQ+UND)/n | uncert. | gate | "
+         "true/false/? |",
+         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
     for name, arms in GROUPS:
         rs = [r for r in rows if r["arm"] in arms]
         c = counts(rs)
         share, bad = gate(rs)
         unc = 1 - (c["certified-MISMATCH"] + c["certified-FALSE"]) / len(rs)
+        tf = "/".join(str(sum(r["plant_truth"] == v for r in rs)) for v in ("true", "false", "unknown"))
         L.append(f"| {name} | {len(rs)} | {len({r['cluster'] for r in rs})} | " + " | ".join(
-            str(c[k]) for k in CATS) + f" | {share:.2f} | {unc:.2f} | {'**rule needs revision**' if bad else 'pass'} |")
+            str(c[k]) for k in CATS) + f" | {share:.2f} | {unc:.2f} | {'**rule needs revision**' if bad else 'pass'}"
+            f" | {tf} |")
     L += ["", "By rule arm:", "", "| arm | plants | " + " | ".join(CATS) + " |",
           "|---|---:|" + "---:|" * len(CATS)]
     for rule in sorted({r["rule"] for r in rows}):
@@ -425,7 +458,7 @@ def render(res: dict) -> str:
               f"Site: {r['site']['slot']}: `{r['site']['original']}` -> `{r['site']['planted']}`.", "",
               "Original:", "", "```", r["original"], "```", "", "Planted:", "", "```", r["planted"], "```", "",
               f"Why: {WHY.get(r['id'], '(see the analysis in the section on revisions)')}", ""]
-    L += ["## UNDECIDED, STRUCTURE_DIFFERS, polarity-uncertified and ill-typed plants", ""]
+    L += ["## UNDECIDED, STRUCTURE_DIFFERS, polarity-uncertified, ill-typed and unlabelled plants", ""]
     other = [r for r in rows if r["category"] in ("UNDECIDED", "STRUCTURE_DIFFERS", "polarity-uncertified",
                                                     "ill-typed", "other")]
     if not other:
@@ -446,6 +479,14 @@ def render(res: dict) -> str:
         if r["arm"] == "Q-a":
             q = r["qa_trivial"]
             L.append(f"| {r['id']} | {r['base']} | {r['label']} | {q['trivial']} | {md_escape(q.get('why', ''))} |")
+    L += ["", "The same identity point on the Q-b plants (`∀ x, h → ¬ Pred`): where it lies in the range, the plant is "
+          "false there (Python only; compare the label):", "", "| id | base | label | refuted at an identity point "
+          "| point / why |", "|---|---|---|---|---|"]
+    for r in rows:
+        if r["arm"] == "Q-b":
+            q = r["qb_identity_refutes"]
+            L.append(f"| {r['id']} | {r['base'][:60]} | {r['label']} | {q['trivial']} | "
+                     f"{md_escape(q.get('why', ''))} |")
     L += ["", "## Token diff", "",
           f"{sum(r['token_diff']['plain'] for r in rows)} of {len(rows)} plants are a plain token diff of their base "
           "(at most 3 hunks of at most 3 tokens a side). Every plant is a text edit of its base, so all are visible "
@@ -463,17 +504,84 @@ def render(res: dict) -> str:
                  f"{'**rule needs revision**' if bad else 'pass'}. {VERDICT.get(name, '')}")
     L += ["", "## Census consistency", "",
           "plant.py's site finders run on the raw text (so a plant is a text edit); the census's run on the "
-          "normalized split. On every base drawn and every eligible writer text they agree on the C site values "
-          "and on O / D / N eligibility" + (":" if meta["census_differences"] else ", except:"), ""]
-    L += [f"- {x}" for x in meta["census_differences"]] or ["- no difference."]
+          "normalized split. On every base drawn and every eligible writer text they are compared on the C site "
+          "values and on the number of D / N sites and O eligibility. Differences:", ""]
+    L += [f"- {x}" for x in meta["census_differences"]] or ["- none."]
     L += ["", "## Judgement calls", "", JUDGEMENTS.rstrip("\n"), ""]
     return "\n".join(L)
 
 
-# filled in after reading the run (the analysis is prose; every number above is computed)
-WHY: dict[str, str] = {}
-NOTES: dict[str, str] = {}
-VERDICT: dict[str, str] = {}
+# written after reading the run (the analysis is prose; every number on the page is computed)
+WHY: dict[str, str] = {
+    "D01": "the base is a refutation (`¬ ∀ nu ∈ [0, 2], LMP`). Opening its lower end narrows the range on which a "
+           "counterexample is claimed, so the plant is stronger; Lax-Friedrichs breaks the local maximum principle "
+           "for nu in (1, 2], inside the narrower range, so the stronger claim is still true and the harness proved "
+           "it (os_prove). The rule changed what is claimed, not whether it holds.",
+    "D07": "as D01, at the upper end: `nu ≤ 2` -> `nu < 2` still leaves (1, 2), where the counterexamples are; the "
+           "plant is stronger and true (os_prove).",
+}
+NOTES: dict[str, str] = {
+    "Qb01": "Moving the `¬` past `∀ lam, 0 < lam` only leaves `¬ ∀ uL uR, ...` as the literal, so the split sees one "
+            "parameter where the reference has three (lam, uL, uR). Moving it past the whole parameter block would "
+            "align.",
+    "Qb02": "No os_prove / os_refute was stated: the harness has no refutation route for a LocalMaxPrinciple "
+            "literal. The plant is false at nu = 0, where the update is the identity (Python, `qb_identity_refutes` "
+            "in results.json; not Lean).",
+    "Qb03": "As Qb02, for a TVD literal: false at lam = 0 (identity update; Python only).",
+    "Dm01": "`≤` -> `<` inside the MonotoneOn3 domain lambda: the labeller's alignment pairs connectives exactly in a "
+            "body (an order relation is a diff leaf only when both sides have the same relation), so it cannot "
+            "compare the two.",
+    "Dm03": "As Dm01.",
+    "N01": "Writer surface: the literal bodies are not identical to the store's after the split, so the polarity "
+           "MISMATCH has no certificate under the brief's rule.",
+    "N02": "As N01.",
+    "C01": "The superbee TVD text (pilot 1 w03) with one `2 *` of a limiter argument -> `1 *`: as a batch of its own "
+           "it hit the frozen leanrun's wall-clock guard (1,092 s, then again on the rerun) with the VM at a load of "
+           "about 4. No label: the failing eqA batteries on the long limiter terms run to their heartbeat caps.",
+    "O05": "The superbee conservation text (pilot 2 w08), one stencil-name shift: hit the same wall-clock guard as "
+           "C01 (twice). No label.",
+}
+VERDICT: dict[str, str] = {
+    "D": "Every D plant is a true statement, so the gate passing hides the real problem. On the six VERIFIED bases "
+         "the rule narrows the range (an endpoint opened, the upper end halved): the plant is weaker, implied by the "
+         "base, and Lean certifies only that it claims less (MISMATCH weaker). On the refutation (cl59) it narrows "
+         "the range in which a counterexample is claimed, and the counterexamples lie inside: stronger and still true "
+         "(OS-PROVED, counted EQUIVALENT). Suggested revision, if a D plant is meant to be an error that a referee "
+         "can find by checking the statement: move the range toward where the claim fails. On a VERIFIED claim, "
+         "widen it (e.g. upper end ×2: upwind positivity on [0, 2] is false, the store's cl06 refutes it); on a "
+         "refutation, shrink it onto "
+         "the part where the claim holds (e.g. cl59: `nu ≤ 2` -> `nu ≤ 1`, where Lax-Friedrichs has the local "
+         "maximum principle). If D is meant to test faithfulness to the source's range, keep the rule but say "
+         "that its plants are true and weaker.",
+    "D (MonotoneOn3 domain, supplementary)": "The c -> c/2 arm works (2/2 certified, terms differ). The `≤` <-> `<` "
+         "arm inside the domain lambda gives STRUCTURE_DIFFERS (2/2): the labeller cannot compare a strictness "
+         "change inside a body, so those plants would go to the reads with no ground truth. Suggested revision: "
+         "drop that arm on these units, or keep it only with a ground truth other than this labeller.",
+    "Q": "Q-a: 6/6 certified (MISMATCH quantifier), but every Q-a plant is a true statement (implied by its true "
+         "base over a nonempty range) and trivially true at nu = 0, where the update is the identity. The wQ "
+         "certificate shows that the reference's terms depend on nu, not that the plant is false. Q-b: 1/4 "
+         "certified (OS-FALSE); two are false at nu = 0 but the labeller has no refutation route for TVD / "
+         "LocalMaxPrinciple (OS-UNDECIDED), and one does not align (STRUCTURE_DIFFERS) because the `¬` stops "
+         "inside the parameter block. Suggested revision: Q-a, if it is to plant an error, swap the quantifier "
+         "under the refutation's negation instead (`¬ ∀ x, h → P` -> `¬ ∃ x, h ∧ P`, i.e. \"fails at every point "
+         "of the range\"), which is false wherever the range contains an identity point; on a VERIFIED claim, ∀ -> "
+         "∃ cannot make a true statement false. Q-b: move the `¬` past the whole parameter block (every leading "
+         "binder and its hypotheses), and expect OS-UNDECIDED on TVD / LocalMaxPrinciple / MonotoneVec units "
+         "unless the next harness tree gets a refutation route (an identity point would do).",
+    "N": "6/8 certified (4 polarity with identical bodies, all on store texts; 2 terms differ with Lean witnesses). "
+         "The two writer-text polarity plants are uncertified under the brief's rule, though a chain certificate "
+         "exists (base MATCH in Lean, plant = base without its `¬ (…)`). Suggested revision: none to the rule; "
+         "either plant N-drop-neg on store texts only, or accept the chain certificate in the preregistration.",
+    "O": "7/8 certified (every one a Lean term witness: the planted update differs from the reference's at a "
+         "point). O05 has no label (superbee, as C01). A term witness says the update changed, not that the "
+         "predicate's truth changed: on the three Conserves plants (O04, O06, O08) the swapped update may or may "
+         "not still be conservative, so their truth is unknown here. Suggested revision: none to the rule; "
+         "the superbee texts as for C.",
+    "C": "7/8 certified (every one a Lean term witness). C01 has no label: the superbee text is too long for the "
+         "frozen harness's wall-clock guard when the plant is wrong. Suggested revision: none to the rule; leave "
+         "the superbee texts out of the draw (or of C and O), or run them on a quieter machine and treat a "
+         "BATCH-FAILED as a redraw.",
+}
 
 JUDGEMENTS = """\
 1. Bases: the 20 arm S writer texts, kept where their rev-9 harness label is MATCH, OS-PROVED or LC-PROVED (pilot 1

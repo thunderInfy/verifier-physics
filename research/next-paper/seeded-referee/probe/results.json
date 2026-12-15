@@ -1,0 +1,2205 @@
+{
+ "meta": {
+  "census_differences": [],
+  "heartbeats": 4000000,
+  "lean": {
+   "C": {
+    "counts": {
+     "BATCH-FAILED": 1,
+     "MISMATCH": 7
+    },
+    "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+    "input_sha256": "01e5296303ae897ef7199e2a7a2a7557df95eb833e5b5c526efdb6c13a33d251",
+    "lean_files": 7,
+    "obligations": 137,
+    "ran_on_commit": "ab819cd5a744c83c573996b4b411a22f614e6bb1"
+   },
+   "D": {
+    "counts": {
+     "MISMATCH": 6,
+     "OS-PROVED": 2
+    },
+    "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+    "input_sha256": "58c2597950a5967d9cf00b69c8cb64009c9e4c2510e80338ecd9c9f46e80dd6a",
+    "lean_files": 1,
+    "obligations": 127,
+    "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+   },
+   "D-mono": {
+    "counts": {
+     "MISMATCH": 2,
+     "STRUCTURE_DIFFERS": 2
+    },
+    "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+    "input_sha256": "d3dce23cab8e158b19edaf86318b5e4bafa6a20b4f8c38613bef00db670e0aad",
+    "lean_files": 1,
+    "obligations": 20,
+    "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+   },
+   "N": {
+    "counts": {
+     "MISMATCH": 8
+    },
+    "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+    "input_sha256": "621bf49520d2e5199dd583ca9f4d7f2187e69fafff6d32d3873c1d658b659a88",
+    "lean_files": 1,
+    "obligations": 80,
+    "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+   },
+   "O": {
+    "counts": {
+     "BATCH-FAILED": 1,
+     "MISMATCH": 7
+    },
+    "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+    "input_sha256": "dda6ba7caffb368d1e72c177003f3b327b3fa406225c794bbd30e855d2f14cb8",
+    "lean_files": 7,
+    "obligations": 126,
+    "ran_on_commit": "ab819cd5a744c83c573996b4b411a22f614e6bb1"
+   },
+   "Q-a": {
+    "counts": {
+     "MISMATCH": 6
+    },
+    "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+    "input_sha256": "827b3f4f425728ab2f848be964f7c4050cfa452679ae0a4062bd05f824a37b12",
+    "lean_files": 1,
+    "obligations": 24,
+    "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+   },
+   "Q-b": {
+    "counts": {
+     "OS-FALSE": 1,
+     "OS-UNDECIDED": 2,
+     "STRUCTURE_DIFFERS": 1
+    },
+    "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+    "input_sha256": "9c3c649397832f5005feddd5eac3a7c3f19bbfdbff50e3dd06584dcbeb52d5b2",
+    "lean_files": 1,
+    "obligations": 23,
+    "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+   }
+  },
+  "seed": 20261215
+ },
+ "plants": [
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 1 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100'}; proved: incA, incB",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl59",
+   "direction": "terms differ",
+   "id": "O01",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 0 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "rule": "O-shift",
+   "site": {
+    "original": "w 1",
+    "planted": "w 0",
+    "slot": "leaf 2: w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w ; occurrence 5 of w 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "1",
+      "to": "0"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 1 w01",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '0'}; proved: incA, incB",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl56",
+   "direction": "terms differ",
+   "id": "O02",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 3 - nu * ((w 3 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 3) (w 3 - w 1)) + min 0 (max (w 2 - w 3) (w 3 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 1) (w 1 - w 0)) + min 0 (max (w 3 - w 1) (w 1 - w 0))))))",
+   "rule": "O-swap",
+   "site": {
+    "original": "w 2 ↔ w 3",
+    "planted": "w 3 ↔ w 2",
+    "slot": "leaf 2: w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "3"
+     },
+     {
+      "from": "2",
+      "to": "3"
+     },
+     {
+      "from": "3",
+      "to": "2"
+     },
+     {
+      "from": "2",
+      "to": "3"
+     },
+     {
+      "from": "2",
+      "to": "3"
+     },
+     {
+      "from": "3",
+      "to": "2"
+     }
+    ],
+    "hunks": 10,
+    "plain": false,
+    "tokens_changed": 10
+   },
+   "unit": "schemes/limiters/advection-minmod.json #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 2 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100'}; proved: incA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl11",
+   "direction": "terms differ",
+   "id": "O03",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 0)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+   "rule": "O-shift",
+   "site": {
+    "original": "w 1",
+    "planted": "w 0",
+    "slot": "leaf 2: (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - ; occurrence 3 of w 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "1",
+      "to": "0"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 2 w06",
+   "base_kind": "writer",
+   "base_label": "LC-PROVED",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): B at {'lam': '0'}, B at {'lam': '-1/100'}, T at {'lam': '1/100'}; proved: incA, lc_cover, lc_incA, lc_incB, pole_incA",
+   "claims": "conservative",
+   "cluster": "cl15",
+   "direction": "terms differ",
+   "id": "O04",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((um1 ^ 2 + up1 ^ 2) / 4 - (up1 - um1) / (2 * lam)) - ((u0 ^ 2 + um1 ^ 2) / 4 - (um1 - u0) / (2 * lam)))))",
+   "rule": "O-swap",
+   "site": {
+    "original": "um1 ↔ u0",
+    "planted": "u0 ↔ um1",
+    "slot": "leaf 0: - (lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) "
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "u0",
+      "to": "um1"
+     },
+     {
+      "from": "u0",
+      "to": "um1"
+     },
+     {
+      "from": "um1",
+      "to": "u0"
+     },
+     {
+      "from": "u0",
+      "to": "um1"
+     },
+     {
+      "from": "",
+      "to": "um1 -"
+     },
+     {
+      "from": "- um1",
+      "to": ""
+     }
+    ],
+    "hunks": 6,
+    "plain": false,
+    "tokens_changed": 8
+   },
+   "unit": "schemes/burgers-lax-friedrichs.json #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 2 w08",
+   "base_kind": "writer",
+   "base_label": "LC-PROVED",
+   "category": "other",
+   "certificate": "equiv.run raised BatchFailed (timeout): the frozen leanrun's wall-clock guard (900 s + 5 s per obligation), no label",
+   "claims": "conservative",
+   "cluster": "cl20",
+   "detail": "equiv.run raised BatchFailed (timeout): the frozen leanrun's wall-clock guard (900 s + 5 s per obligation), no label",
+   "direction": null,
+   "id": "O05",
+   "label": "BATCH-FAILED",
+   "original": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => -(lam * ((u0 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))) + min 0 (min (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))))) - (um1 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))) + min 0 (min (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => -(lam * ((u0 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))) + min 0 (min (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (up1 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))))) - (um1 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))) + min 0 (min (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))))))))",
+   "rule": "O-shift",
+   "site": {
+    "original": "u0",
+    "planted": "up1",
+    "slot": "leaf 0: -(lam * ((u0 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * ; occurrence 27 of u0"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "u0",
+      "to": "up1"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 1 w10",
+   "base_kind": "writer",
+   "base_label": "LC-PROVED",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): B at {'lam': '0'}, B at {'lam': '-1/100'}, T at {'lam': '1/100'}; proved: incA, lc_cover, lc_incA, lc_incB, pole_incA",
+   "claims": "conservative",
+   "cluster": "cl13",
+   "direction": "terms differ",
+   "id": "O06",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + u0) / 2 - (u0 - um1) / (2 * lam))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((up1 + u0) / 2 - (u0 - up1) / (2 * lam)) - ((um1 + up1) / 2 - (up1 - um1) / (2 * lam))))",
+   "rule": "O-swap",
+   "site": {
+    "original": "u0 ↔ up1",
+    "planted": "up1 ↔ u0",
+    "slot": "leaf 0: -lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + "
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "",
+      "to": "up1 +"
+     },
+     {
+      "from": "+ up1",
+      "to": ""
+     },
+     {
+      "from": "",
+      "to": "u0 -"
+     },
+     {
+      "from": "- u0",
+      "to": ""
+     },
+     {
+      "from": "u0",
+      "to": "up1"
+     },
+     {
+      "from": "u0",
+      "to": "up1"
+     }
+    ],
+    "hunks": 6,
+    "plain": false,
+    "tokens_changed": 10
+   },
+   "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 1 w06",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100'}; proved: incA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl04",
+   "direction": "terms differ",
+   "id": "O07",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 3 - w 1))",
+   "rule": "O-shift",
+   "site": {
+    "original": "w 2",
+    "planted": "w 3",
+    "slot": "leaf 2: w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1); occurrence 1 of w 2"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "3"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "O",
+   "atom": "O",
+   "base": "pilot 1 w08",
+   "base_kind": "writer",
+   "base_label": "LC-PROVED",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): B at {'lam': '0'}, B at {'lam': '-1/100'}, T at {'lam': '1/100'}; proved: incA, lc_cover, lc_incA, lc_incB, pole_incA",
+   "claims": "conservative",
+   "cluster": "cl12",
+   "direction": "terms differ",
+   "id": "O08",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((101 / 100 : ℝ) * (u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((101 / 100 : ℝ) * (up1 ^ 2 + u0 ^ 2) / 4 - (u0 - up1) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + up1 ^ 2) / 4 - (up1 - um1) / (2 * lam))))",
+   "rule": "O-swap",
+   "site": {
+    "original": "u0 ↔ up1",
+    "planted": "up1 ↔ u0",
+    "slot": "leaf 0: -lam * (((101 / 100 : ℝ) * (u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "u0",
+      "to": "up1"
+     },
+     {
+      "from": "up1",
+      "to": "u0"
+     },
+     {
+      "from": "",
+      "to": "u0 -"
+     },
+     {
+      "from": "- u0",
+      "to": ""
+     },
+     {
+      "from": "u0",
+      "to": "up1"
+     },
+     {
+      "from": "u0",
+      "to": "up1"
+     }
+    ],
+    "hunks": 6,
+    "plain": false,
+    "tokens_changed": 8
+   },
+   "unit": "schemes/broken-burgers-scaled-flux.json #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 1 w03",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "other",
+   "certificate": "equiv.run raised BatchFailed (timeout): the frozen leanrun's wall-clock guard (900 s + 5 s per obligation), no label",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl57",
+   "detail": "equiv.run raised BatchFailed (timeout): the frozen leanrun's wall-clock guard (900 s + 5 s per obligation), no label",
+   "direction": null,
+   "id": "C01",
+   "label": "BATCH-FAILED",
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (1 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+   "rule": "C-map",
+   "site": {
+    "original": "2",
+    "planted": "1",
+    "slot": "site 2: coefficient 2 -> 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "1"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 2 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '0'}; proved: incA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl11",
+   "direction": "terms differ",
+   "id": "C02",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 4)",
+   "rule": "C-map",
+   "site": {
+    "original": "2",
+    "planted": "4",
+    "slot": "site 0: divisor 2 (coefficient 1/2 -> 1/4)"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "4"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 1 w06",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100'}; proved: incA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl04",
+   "direction": "terms differ",
+   "id": "C03",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 4 : ℝ)) * (w 2 - w 1))",
+   "rule": "C-map",
+   "site": {
+    "original": "(3 / 2 : ℝ)",
+    "planted": "(3 / 4 : ℝ)",
+    "slot": "site 1: divisor 3/2 (coefficient 2/3 -> 4/3)"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "4"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 2 w06",
+   "base_kind": "writer",
+   "base_label": "LC-PROVED",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): B at {'lam': '0'}, B at {'lam': '-1/100'}, T at {'lam': '1/100'}; proved: incA, lc_cover, lc_incA, lc_incB, os_refute, pole_incA",
+   "claims": "conservative",
+   "cluster": "cl15",
+   "direction": "terms differ",
+   "id": "C04",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((u0 ^ 2 + up1 ^ 2) / 2 - (up1 - u0) / (2 * lam)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))))",
+   "rule": "C-map",
+   "site": {
+    "original": "4",
+    "planted": "2",
+    "slot": "site 0: divisor 4 (coefficient 1/4 -> 1/2)"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "4",
+      "to": "2"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "schemes/burgers-lax-friedrichs.json #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 1 w04",
+   "base_kind": "writer",
+   "base_label": "LC-PROVED",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): B at {'lam': '0'}, B at {'lam': '-1/100'}, T at {'lam': '1/100'}; proved: incA, lc_cover, lc_incA, lc_incB, os_refute",
+   "claims": "consistent",
+   "cluster": "cl34",
+   "direction": "terms differ",
+   "id": "C05",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (lam u : ℝ), (u + u) / 2 - lam * (u - u) / 2 = u",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (lam u : ℝ), (u + u) / 4 - lam * (u - u) / 2 = u",
+   "rule": "C-map",
+   "site": {
+    "original": "2",
+    "planted": "4",
+    "slot": "site 0: divisor 2 (coefficient 1/2 -> 1/4)"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "4"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 1 w07",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100', 'uL': '0', 'uR': '-1/2'}, T at {'lam': '1/100', 'uL': '-1/2', 'uR': '1/2'}; proved: incA, incB, pole_incA, pole_incB",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl60",
+   "direction": "terms differ",
+   "id": "C06",
+   "label": "MISMATCH",
+   "original": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (1 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+   "rule": "C-map",
+   "site": {
+    "original": "2",
+    "planted": "1",
+    "slot": "site 1: coefficient 2 -> 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "1"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 1 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100'}; proved: incA, incB",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl59",
+   "direction": "terms differ",
+   "id": "C07",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 4) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "rule": "C-map",
+   "site": {
+    "original": "2",
+    "planted": "4",
+    "slot": "site 1: divisor 2 (coefficient 1/2 -> 1/4)"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "2",
+      "to": "4"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "C",
+   "atom": "C",
+   "base": "pilot 2 w05",
+   "base_kind": "writer",
+   "base_label": "LC-PROVED",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): B at {'lam': '0'}, B at {'lam': '-1/100'}, T at {'lam': '1/100'}; proved: incA, lc_cover, lc_incA, lc_incB, os_refute",
+   "claims": "consistent",
+   "cluster": "cl39",
+   "direction": "terms differ",
+   "id": "C08",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ u : ℝ, (fun (uL uR : ℝ) => (1 : ℝ) * uL) u u = (1 : ℝ) * u",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ u : ℝ, (fun (uL uR : ℝ) => (2 : ℝ) * uL) u u = (1 : ℝ) * u",
+   "rule": "C-map",
+   "site": {
+    "original": "(1 : ℝ)",
+    "planted": "(2 : ℝ)",
+    "slot": "site 0: coefficient 1 -> 2"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "1",
+      "to": "2"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "schemes/ssp/advection-upwind-ssprk33.json #0",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 1 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "EQUIVALENT",
+   "certificate": "os_prove proved (Lean, in this batch)",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl59",
+   "direction": "stronger",
+   "id": "D01",
+   "label": "OS-PROVED",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "plant_truth": "true",
+   "plant_truth_why": "equivalent to (or, OS-PROVED, proved and stronger than) the reference",
+   "planted": "¬ (∀ (nu : ℝ), 0 < nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "rule": "D-open",
+   "site": {
+    "original": "0 ≤ nu",
+    "planted": "<",
+    "slot": "lower endpoint: 0 ≤ nu"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "<"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 1 w06",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): A at {'lam': '103/300'}; proved: eqA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl04",
+   "direction": "weaker",
+   "id": "D02",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "plant_truth": "true",
+   "plant_truth_why": "weaker: implied by the reference (incB and eqA proved)",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ (1 / 2) → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "rule": "D-half",
+   "site": {
+    "original": "1",
+    "planted": "(1 / 2)",
+    "slot": "upper endpoint: nu ≤ 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "",
+      "to": "("
+     },
+     {
+      "from": "",
+      "to": "/ 2 )"
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 4
+   },
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 2 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): A at {'lam': '1'}; proved: eqA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl11",
+   "direction": "weaker",
+   "id": "D03",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+   "plant_truth": "true",
+   "plant_truth_why": "weaker: implied by the reference (incB and eqA proved)",
+   "planted": "∀ nu : ℝ, 0 ≤ nu → nu < 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+   "rule": "D-open",
+   "site": {
+    "original": "nu ≤ 1",
+    "planted": "<",
+    "slot": "upper endpoint: nu ≤ 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "<"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 2 w04",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): A at {'lam': '51/100'}; proved: eqA, incB",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl57",
+   "direction": "weaker",
+   "id": "D04",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+   "plant_truth": "true",
+   "plant_truth_why": "weaker: implied by the reference (incB and eqA proved)",
+   "planted": "∀ nu : ℝ, 0 ≤ nu → nu ≤ (1 / 2) → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+   "rule": "D-half",
+   "site": {
+    "original": "1",
+    "planted": "(1 / 2)",
+    "slot": "upper endpoint: nu ≤ 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "",
+      "to": "("
+     },
+     {
+      "from": "",
+      "to": "/ 2 )"
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 4
+   },
+   "unit": "schemes/limiters/advection-superbee.json #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 1 w09",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): A at {'lam': '0'}; proved: eqA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl05",
+   "direction": "weaker",
+   "id": "D05",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))",
+   "plant_truth": "true",
+   "plant_truth_why": "weaker: implied by the reference (incB and eqA proved)",
+   "planted": "∀ (nu : ℝ), 0 < nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))",
+   "rule": "D-open",
+   "site": {
+    "original": "0 ≤ nu",
+    "planted": "<",
+    "slot": "lower endpoint: 0 ≤ nu"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "<"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 2 w07",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): A at {'lam': '51/100'}; proved: eqA, incB",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl56",
+   "direction": "weaker",
+   "id": "D06",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 - nu) / 2 * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+   "plant_truth": "true",
+   "plant_truth_why": "weaker: implied by the reference (incB and eqA proved)",
+   "planted": "∀ nu : ℝ, 0 ≤ nu → nu ≤ (1 / 2) → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 - nu) / 2 * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+   "rule": "D-half",
+   "site": {
+    "original": "1",
+    "planted": "(1 / 2)",
+    "slot": "upper endpoint: nu ≤ 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "",
+      "to": "("
+     },
+     {
+      "from": "",
+      "to": "/ 2 )"
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 4
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 1 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "EQUIVALENT",
+   "certificate": "os_prove proved (Lean, in this batch)",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl59",
+   "direction": "stronger",
+   "id": "D07",
+   "label": "OS-PROVED",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "plant_truth": "true",
+   "plant_truth_why": "equivalent to (or, OS-PROVED, proved and stronger than) the reference",
+   "planted": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu < 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "rule": "D-open",
+   "site": {
+    "original": "nu ≤ 2",
+    "planted": "<",
+    "slot": "upper endpoint: nu ≤ 2"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "<"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "D",
+   "atom": "D",
+   "base": "pilot 1 w06",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): A at {'lam': '2/3'}; proved: eqA, incB",
+   "claims": "positive_under_cfl",
+   "cluster": "cl04",
+   "direction": "weaker",
+   "id": "D08",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "plant_truth": "true",
+   "plant_truth_why": "weaker: implied by the reference (incB and eqA proved)",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu < 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "rule": "D-open",
+   "site": {
+    "original": "nu ≤ 1",
+    "planted": "<",
+    "slot": "upper endpoint: nu ≤ 1"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "<"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "Q-a",
+   "atom": "Q",
+   "base": "pilot 1 w09",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "wQ (Lean): two reference-domain points with different reference terms",
+   "claims": "positive_under_cfl",
+   "cluster": "cl05",
+   "detail": "the fresh statement is existential, the reference universal",
+   "direction": "quantifier",
+   "id": "Qa01",
+   "label": "MISMATCH",
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))",
+   "plant_truth": "true",
+   "plant_truth_why": "∃ over a domain the wQ points show nonempty, implied by the ∀ reference",
+   "planted": "∃ (nu : ℝ), 0 ≤ nu ∧ nu ≤ 1 ∧ Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))",
+   "qa_trivial": {
+    "point": "nu = 0",
+    "trivial": true,
+    "why": "at nu = 0, in the range, the update is the identity w 2, which satisfies NonnegComb"
+   },
+   "rule": "Q-a",
+   "site": {
+    "original": "∀ … →",
+    "planted": "∃ … ∧",
+    "slot": "outermost binder ∀ nu and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "∀",
+      "to": "∃"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "Q-a",
+   "atom": "Q",
+   "base": "pilot 2 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "wQ (Lean): two reference-domain points with different reference terms",
+   "claims": "positive_under_cfl",
+   "cluster": "cl11",
+   "detail": "the fresh statement is existential, the reference universal",
+   "direction": "quantifier",
+   "id": "Qa02",
+   "label": "MISMATCH",
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+   "plant_truth": "true",
+   "plant_truth_why": "∃ over a domain the wQ points show nonempty, implied by the ∀ reference",
+   "planted": "∃ nu : ℝ, 0 ≤ nu ∧ nu ≤ 1 ∧ Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+   "qa_trivial": {
+    "point": "nu = 0",
+    "trivial": true,
+    "why": "at nu = 0, in the range, the update is the identity w 2, which satisfies NonnegComb"
+   },
+   "rule": "Q-a",
+   "site": {
+    "original": "∀ … →",
+    "planted": "∃ … ∧",
+    "slot": "outermost binder ∀ nu and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "∀",
+      "to": "∃"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "Q-a",
+   "atom": "Q",
+   "base": "pilot 2 w07",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "wQ (Lean): two reference-domain points with different reference terms",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl56",
+   "detail": "the fresh statement is existential, the reference universal",
+   "direction": "quantifier",
+   "id": "Qa03",
+   "label": "MISMATCH",
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 - nu) / 2 * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+   "plant_truth": "true",
+   "plant_truth_why": "∃ over a domain the wQ points show nonempty, implied by the ∀ reference",
+   "planted": "∃ nu : ℝ, 0 ≤ nu ∧ nu ≤ 1 ∧ Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 - nu) / 2 * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+   "qa_trivial": {
+    "point": "nu = 0",
+    "trivial": true,
+    "why": "at nu = 0, in the range, the update is the identity w 2, which satisfies TVD"
+   },
+   "rule": "Q-a",
+   "site": {
+    "original": "∀ … →",
+    "planted": "∃ … ∧",
+    "slot": "outermost binder ∀ nu and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "∀",
+      "to": "∃"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "Q-a",
+   "atom": "Q",
+   "base": "pilot 1 w06",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "wQ (Lean): two reference-domain points with different reference terms",
+   "claims": "positive_under_cfl",
+   "cluster": "cl04",
+   "detail": "the fresh statement is existential, the reference universal",
+   "direction": "quantifier",
+   "id": "Qa04",
+   "label": "MISMATCH",
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "plant_truth": "true",
+   "plant_truth_why": "∃ over a domain the wQ points show nonempty, implied by the ∀ reference",
+   "planted": "∃ (nu : ℝ), 0 ≤ nu ∧ nu ≤ 1 ∧ Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))",
+   "qa_trivial": {
+    "point": "nu = 0",
+    "trivial": true,
+    "why": "at nu = 0, in the range, the update is the identity w 2, which satisfies NonnegComb"
+   },
+   "rule": "Q-a",
+   "site": {
+    "original": "∀ … →",
+    "planted": "∃ … ∧",
+    "slot": "outermost binder ∀ nu and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "∀",
+      "to": "∃"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "Q-a",
+   "atom": "Q",
+   "base": "pilot 2 w04",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "wQ (Lean): two reference-domain points with different reference terms",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl57",
+   "detail": "the fresh statement is existential, the reference universal",
+   "direction": "quantifier",
+   "id": "Qa05",
+   "label": "MISMATCH",
+   "original": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+   "plant_truth": "true",
+   "plant_truth_why": "∃ over a domain the wQ points show nonempty, implied by the ∀ reference",
+   "planted": "∃ nu : ℝ, 0 ≤ nu ∧ nu ≤ 1 ∧ Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+   "qa_trivial": {
+    "point": "nu = 0",
+    "trivial": true,
+    "why": "at nu = 0, in the range, the update is the identity w 2, which satisfies TVD"
+   },
+   "rule": "Q-a",
+   "site": {
+    "original": "∀ … →",
+    "planted": "∃ … ∧",
+    "slot": "outermost binder ∀ nu and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "∀",
+      "to": "∃"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "schemes/limiters/advection-superbee.json #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "Q-a",
+   "atom": "Q",
+   "base": "pilot 1 w01",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "wQ (Lean): two reference-domain points with different reference terms",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl56",
+   "detail": "the fresh statement is existential, the reference universal",
+   "direction": "quantifier",
+   "id": "Qa06",
+   "label": "MISMATCH",
+   "original": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+   "plant_truth": "true",
+   "plant_truth_why": "∃ over a domain the wQ points show nonempty, implied by the ∀ reference",
+   "planted": "∃ (nu : ℝ), 0 ≤ nu ∧ nu ≤ 1 ∧ Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+   "qa_trivial": {
+    "point": "nu = 0",
+    "trivial": true,
+    "why": "at nu = 0, in the range, the update is the identity w 2, which satisfies TVD"
+   },
+   "rule": "Q-a",
+   "site": {
+    "original": "∀ … →",
+    "planted": "∃ … ∧",
+    "slot": "outermost binder ∀ nu and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "∀",
+      "to": "∃"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     },
+     {
+      "from": "→",
+      "to": "∧"
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "schemes/limiters/advection-minmod.json #2",
+   "verdict": "VERIFIED"
+  },
+  {
+   "arm": "Q-b",
+   "atom": "Q",
+   "base": "pilot 1 w07",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "STRUCTURE_DIFFERS",
+   "certificate": "StructureError: 1 real parameters (lam) vs the reference's 3 (lam, uL, uR)",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl60",
+   "detail": "StructureError: 1 real parameters (lam) vs the reference's 3 (lam, uL, uR)",
+   "direction": null,
+   "id": "Qb01",
+   "label": "STRUCTURE_DIFFERS",
+   "original": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (lam : ℝ), 0 < lam → ¬ (∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+   "qb_identity_refutes": {
+    "trivial": null,
+    "why": "body is not a predicate of one update function"
+   },
+   "rule": "Q-b",
+   "site": {
+    "original": "¬ (∀ …, … → P)",
+    "planted": "∀ …, … → ¬ P",
+    "slot": "¬ moved inside ∀ lam and its 1 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": "",
+      "to": "¬ ("
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 4
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "Q-b",
+   "atom": "Q",
+   "base": "pilot 1 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "UNDECIDED",
+   "certificate": "no certificate either way (mix_dom proved, mix_eq proved)",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl59",
+   "direction": "stronger",
+   "id": "Qb02",
+   "label": "OS-UNDECIDED",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → ¬ Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))",
+   "qb_identity_refutes": {
+    "point": "nu = 0",
+    "trivial": true,
+    "why": "at nu = 0, in the range, the update is the identity w 2, which satisfies LocalMaxPrinciple"
+   },
+   "rule": "Q-b",
+   "site": {
+    "original": "¬ (∀ …, … → P)",
+    "planted": "∀ …, … → ¬ P",
+    "slot": "¬ moved inside ∀ nu and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": "",
+      "to": "¬"
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 4
+   },
+   "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "Q-b",
+   "atom": "Q",
+   "base": "reference schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "UNDECIDED",
+   "certificate": "no certificate either way (mix_dom proved, mix_eq proved)",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl62",
+   "direction": "stronger",
+   "id": "Qb03",
+   "label": "OS-UNDECIDED",
+   "original": "¬ (∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 3) - (w 2)))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 2) - (w 1)))))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → ¬ PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 3) - (w 2)))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * ((w 2) - (w 1))))))))",
+   "qb_identity_refutes": {
+    "point": "lam = 0",
+    "trivial": true,
+    "why": "at lam = 0, in the range, the update is the identity w 2, which satisfies TVD"
+   },
+   "rule": "Q-b",
+   "site": {
+    "original": "¬ (∀ …, … → P)",
+    "planted": "∀ …, … → ¬ P",
+    "slot": "¬ moved inside ∀ lam and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": "",
+      "to": "¬"
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 4
+   },
+   "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "Q-b",
+   "atom": "Q",
+   "base": "reference schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-FALSE",
+   "certificate": "incA, eqA proved, a wB witness and os_refute accepted",
+   "claims": "positive_under_cfl",
+   "cluster": "cl02",
+   "direction": "stronger",
+   "id": "Qb04",
+   "label": "OS-FALSE",
+   "original": "¬ (∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((11 : ℝ) / 10) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam))))))))",
+   "plant_truth": "false",
+   "plant_truth_why": "refuted in Lean (os_refute)",
+   "planted": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((11 : ℝ) / 10) → ¬ PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))",
+   "qb_identity_refutes": {
+    "point": "lam = 0",
+    "trivial": true,
+    "why": "at lam = 0, in the range, the update is the identity w 2, which satisfies NonnegComb"
+   },
+   "rule": "Q-b",
+   "site": {
+    "original": "¬ (∀ …, … → P)",
+    "planted": "∀ …, … → ¬ P",
+    "slot": "¬ moved inside ∀ lam and its 2 hypotheses"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": "",
+      "to": "¬"
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 3,
+    "plain": true,
+    "tokens_changed": 4
+   },
+   "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "pilot 1 w07",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "polarity-uncertified",
+   "certificate": "literal bodies differ after the split (the writer's surface is not the store's)",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl60",
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "id": "N01",
+   "label": "MISMATCH",
+   "original": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+   "plant_truth": "false",
+   "plant_truth_why": "the negation of a statement equivalent to the reference",
+   "planted": "∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6)",
+   "polarity_certified": false,
+   "polarity_chain_certificate": true,
+   "rule": "N-drop-neg",
+   "site": {
+    "original": "¬ (…)",
+    "planted": "…",
+    "slot": "the leading ¬"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "pilot 1 w02",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "polarity-uncertified",
+   "certificate": "hypotheses differ after the split",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl59",
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "id": "N02",
+   "label": "MISMATCH",
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "original": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+   "plant_truth": "false",
+   "plant_truth_why": "the negation of a statement equivalent to the reference",
+   "planted": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))",
+   "polarity_certified": false,
+   "polarity_chain_certificate": true,
+   "rule": "N-drop-neg",
+   "site": {
+    "original": "¬ (…)",
+    "planted": "…",
+    "slot": "the leading ¬"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "pilot 1 w07",
+   "base_kind": "writer",
+   "base_label": "MATCH",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100', 'uL': '0', 'uR': '-1/2'}, T at {'lam': '1/100', 'uL': '-1/2', 'uR': '1/2'}; proved: incA, incB, pole_incA, pole_incB",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl60",
+   "direction": "terms differ",
+   "id": "N03",
+   "label": "MISMATCH",
+   "original": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≥ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+   "rule": "N-flip",
+   "site": {
+    "original": "≤",
+    "planted": "≥",
+    "slot": "conclusion relation 0: 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * "
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "≥"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "reference schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-MISMATCH",
+   "certificate": "identical hypotheses and body after the split, negation only: n1_shape / n3_shape",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl63",
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "id": "N04",
+   "label": "MISMATCH",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam + (1 : ℝ)) ∧ 0 ≤ (lam + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((1 : ℝ) * (u0 + up1)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (up1 - u0)) / (2 : ℝ))) - ((((1 : ℝ) * (um1 + u0)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (u0 - um1)) / (2 : ℝ))))))))",
+   "plant_truth": "false",
+   "plant_truth_why": "the negation of a statement equivalent to the reference",
+   "planted": "∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam + (1 : ℝ)) ∧ 0 ≤ (lam + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((1 : ℝ) * (u0 + up1)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (up1 - u0)) / (2 : ℝ))) - ((((1 : ℝ) * (um1 + u0)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (u0 - um1)) / (2 : ℝ)))))))",
+   "polarity_certified": true,
+   "polarity_chain_certificate": false,
+   "rule": "N-drop-neg",
+   "site": {
+    "original": "¬ (…)",
+    "planted": "…",
+    "slot": "the leading ¬"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "reference schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-MISMATCH",
+   "certificate": "identical hypotheses and body after the split, negation only: n1_shape / n3_shape",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl64",
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "id": "N05",
+   "label": "MISMATCH",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ ((((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uR ^ (2 : ℕ)) / (2 : ℝ))) - ((uR ^ (3 : ℕ)) / (3 : ℝ))) - ((((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uL ^ (2 : ℕ)) / (2 : ℝ))) - ((uL ^ (3 : ℕ)) / (3 : ℝ)))) - ((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) - ((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ)))) * ((((uL ^ (2 : ℕ)) + (uR ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((uL + uR) / (2 : ℝ)) ^ (2 : ℕ))) * (uR - uL)) / (2 : ℝ))))))",
+   "plant_truth": "false",
+   "plant_truth_why": "the negation of a statement equivalent to the reference",
+   "planted": "∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ ((((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uR ^ (2 : ℕ)) / (2 : ℝ))) - ((uR ^ (3 : ℕ)) / (3 : ℝ))) - ((((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uL ^ (2 : ℕ)) / (2 : ℝ))) - ((uL ^ (3 : ℕ)) / (3 : ℝ)))) - ((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) - ((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ)))) * ((((uL ^ (2 : ℕ)) + (uR ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((uL + uR) / (2 : ℝ)) ^ (2 : ℕ))) * (uR - uL)) / (2 : ℝ)))))",
+   "polarity_certified": true,
+   "polarity_chain_certificate": false,
+   "rule": "N-drop-neg",
+   "site": {
+    "original": "¬ (…)",
+    "planted": "…",
+    "slot": "the leading ¬"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "reference schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100', 'uL': '0', 'uR': '-1/2'}; proved: incA, incB",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl64",
+   "direction": "terms differ",
+   "id": "N06",
+   "label": "MISMATCH",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ ((((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uR ^ (2 : ℕ)) / (2 : ℝ))) - ((uR ^ (3 : ℕ)) / (3 : ℝ))) - ((((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uL ^ (2 : ℕ)) / (2 : ℝ))) - ((uL ^ (3 : ℕ)) / (3 : ℝ)))) - ((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) - ((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ)))) * ((((uL ^ (2 : ℕ)) + (uR ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((uL + uR) / (2 : ℝ)) ^ (2 : ℕ))) * (uR - uL)) / (2 : ℝ))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≥ ((((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uR ^ (2 : ℕ)) / (2 : ℝ))) - ((uR ^ (3 : ℕ)) / (3 : ℝ))) - ((((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uL ^ (2 : ℕ)) / (2 : ℝ))) - ((uL ^ (3 : ℕ)) / (3 : ℝ)))) - ((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) - ((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ)))) * ((((uL ^ (2 : ℕ)) + (uR ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((uL + uR) / (2 : ℝ)) ^ (2 : ℕ))) * (uR - uL)) / (2 : ℝ))))))",
+   "rule": "N-flip",
+   "site": {
+    "original": "≤",
+    "planted": "≥",
+    "slot": "conclusion relation 0: 0 ≤ ((((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) *"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "≥"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "reference benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-MISMATCH",
+   "certificate": "identical hypotheses and body after the split, negation only: n1_shape / n3_shape",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl69",
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "id": "N07",
+   "label": "MISMATCH",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1))))))))",
+   "plant_truth": "false",
+   "plant_truth_why": "the negation of a statement equivalent to the reference",
+   "planted": "∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1)))))))",
+   "polarity_certified": true,
+   "polarity_chain_certificate": false,
+   "rule": "N-drop-neg",
+   "site": {
+    "original": "¬ (…)",
+    "planted": "…",
+    "slot": "the leading ¬"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "N",
+   "atom": "N",
+   "base": "reference schemes/broken-advection-inconsistent-flux.json #0",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-MISMATCH",
+   "certificate": "identical hypotheses and body after the split, negation only: n1_shape / n3_shape",
+   "claims": "consistent",
+   "cluster": "cl47",
+   "detail": "the literal is B in one statement and ¬ B in the other",
+   "direction": "polarity",
+   "id": "N08",
+   "label": "MISMATCH",
+   "original": "¬ (∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (q 0) = ((-1 : ℝ) * (q 0)))",
+   "plant_truth": "false",
+   "plant_truth_why": "the negation of a statement equivalent to the reference",
+   "planted": "∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (q 0) = ((-1 : ℝ) * (q 0))",
+   "polarity_certified": true,
+   "polarity_chain_certificate": false,
+   "rule": "N-drop-neg",
+   "site": {
+    "original": "¬ (…)",
+    "planted": "…",
+    "slot": "the leading ¬"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "¬ (",
+      "to": ""
+     },
+     {
+      "from": ")",
+      "to": ""
+     }
+    ],
+    "hunks": 2,
+    "plain": true,
+    "tokens_changed": 3
+   },
+   "unit": "schemes/broken-advection-inconsistent-flux.json #0",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "D-mono",
+   "atom": "D",
+   "base": "reference schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "STRUCTURE_DIFFERS",
+   "certificate": "StructureError: connective < vs ≤ at (0 ≤ ((((-1) : ℝ) * lam) + ((11 : ℝ) / 10)))",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl67",
+   "detail": "StructureError: connective < vs ≤ at (0 ≤ ((((-1) : ℝ) * lam) + ((11 : ℝ) / 10)))",
+   "direction": null,
+   "id": "Dm01",
+   "label": "STRUCTURE_DIFFERS",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam + ((11 : ℝ) / 10)) ∧ 0 ≤ (lam + ((11 : ℝ) / 10))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((1 : ℝ) * (u0 + up1)) / (2 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * (um1 + u0)) / (2 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam))))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 < ((-1 : ℝ) * lam + ((11 : ℝ) / 10)) ∧ 0 ≤ (lam + ((11 : ℝ) / 10))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((1 : ℝ) * (u0 + up1)) / (2 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * (um1 + u0)) / (2 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam))))))))",
+   "rule": "D-mono-strict",
+   "site": {
+    "original": "0 ≤ ((-1 : ℝ) * lam + ((11 : ℝ) / 10))",
+    "planted": "<",
+    "slot": "domain conjunct 0: 0 ≤ ((-1 : ℝ) * lam + ((11 : ℝ) / 10))"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "<"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "D-mono",
+   "atom": "D",
+   "base": "reference schemes/broken-burgers-roe-no-entropy-fix.json #7",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100'}; proved: incA, incB",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl65",
+   "direction": "terms differ",
+   "id": "Dm02",
+   "label": "MISMATCH",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((u0 + up1) / (2 : ℝ)) ^ (2 : ℕ))) * (up1 - u0)) / (2 : ℝ))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((um1 + u0) / (2 : ℝ)) ^ (2 : ℕ))) * (u0 - um1)) / (2 : ℝ))))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + ((1 : ℝ) / (2 : ℝ)))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((u0 + up1) / (2 : ℝ)) ^ (2 : ℕ))) * (up1 - u0)) / (2 : ℝ))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((um1 + u0) / (2 : ℝ)) ^ (2 : ℕ))) * (u0 - um1)) / (2 : ℝ))))))))",
+   "rule": "D-mono-half",
+   "site": {
+    "original": "(1 : ℝ)",
+    "planted": "((1 : ℝ) / (2 : ℝ))",
+    "slot": "domain conjunct 1: 0 ≤ (lam * x + (1 : ℝ))"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "",
+      "to": "("
+     },
+     {
+      "from": "",
+      "to": ") / ( 2 : ℝ )"
+     }
+    ],
+    "hunks": 2,
+    "plain": false,
+    "tokens_changed": 8
+   },
+   "unit": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "D-mono",
+   "atom": "D",
+   "base": "reference schemes/broken-burgers-rusanov-wide-cfl.json #2",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "STRUCTURE_DIFFERS",
+   "certificate": "StructureError: connective < vs ≤ at (0 ≤ (((((-1) : ℝ) * lam) * x) + (1 : ℝ)))",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl69",
+   "detail": "StructureError: connective < vs ≤ at (0 ≤ (((((-1) : ℝ) * lam) * x) + (1 : ℝ)))",
+   "direction": null,
+   "id": "Dm03",
+   "label": "STRUCTURE_DIFFERS",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1))))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 < ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1))))))))",
+   "rule": "D-mono-strict",
+   "site": {
+    "original": "0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ))",
+    "planted": "<",
+    "slot": "domain conjunct 0: 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ))"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "≤",
+      "to": "<"
+     }
+    ],
+    "hunks": 1,
+    "plain": true,
+    "tokens_changed": 1
+   },
+   "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #2",
+   "verdict": "REFUTED"
+  },
+  {
+   "arm": "D-mono",
+   "atom": "D",
+   "base": "reference schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "base_kind": "reference",
+   "base_label": "reference",
+   "category": "certified-MISMATCH",
+   "certificate": "Lean-accepted witness(es): T at {'lam': '1/100'}; proved: incA, incB",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl63",
+   "direction": "terms differ",
+   "id": "Dm04",
+   "label": "MISMATCH",
+   "original": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam + (1 : ℝ)) ∧ 0 ≤ (lam + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((1 : ℝ) * (u0 + up1)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (up1 - u0)) / (2 : ℝ))) - ((((1 : ℝ) * (um1 + u0)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (u0 - um1)) / (2 : ℝ))))))))",
+   "plant_truth": "unknown",
+   "plant_truth_why": "",
+   "planted": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam + ((1 : ℝ) / (2 : ℝ))) ∧ 0 ≤ (lam + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((1 : ℝ) * (u0 + up1)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (up1 - u0)) / (2 : ℝ))) - ((((1 : ℝ) * (um1 + u0)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (u0 - um1)) / (2 : ℝ))))))))",
+   "rule": "D-mono-half",
+   "site": {
+    "original": "(1 : ℝ)",
+    "planted": "((1 : ℝ) / (2 : ℝ))",
+    "slot": "domain conjunct 0: 0 ≤ ((-1 : ℝ) * lam + (1 : ℝ))"
+   },
+   "token_diff": {
+    "diff": [
+     {
+      "from": "",
+      "to": "("
+     },
+     {
+      "from": "",
+      "to": ") / ( 2 : ℝ )"
+     }
+    ],
+    "hunks": 2,
+    "plain": false,
+    "tokens_changed": 8
+   },
+   "unit": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "verdict": "REFUTED"
+  }
+ ]
+}

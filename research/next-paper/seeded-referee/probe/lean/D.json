@@ -1,0 +1,476 @@
+{
+ "equiv": {
+  "counts": {
+   "MISMATCH": 6,
+   "OS-PROVED": 2
+  },
+  "heartbeats": 4000000,
+  "lean_files": 1,
+  "normalizer": {
+   "applied": 8,
+   "certified": 8,
+   "escapes": [],
+   "uncertified": []
+  },
+  "obligations": 127,
+  "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
+  "units": {
+   "D01": {
+    "certificates": {
+     "n2_u000": true
+    },
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(¬ (∀ (lam : ℝ), ((0 < ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 2) → (Scheme.LocalMaxPrinciple (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((((w 2) + (w 3)) / 2) - (((w 3) - (w 2)) / 2)) - ((((w 1) + (w 2)) / 2) - (((w 2) - (w 1)) / 2)))))))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": true,
+     "incB": false,
+     "os_prove": true
+    },
+    "os_proof": "Lean, in this batch",
+    "outcome": "OS-PROVED",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "0"
+      },
+      "role": "B"
+     }
+    ]
+   },
+   "D02": {
+    "certificates": {
+     "n2_u001": true
+    },
+    "direction": "weaker",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": false,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "3/2",
+    "normalized_text": "(∀ (lam : ℝ), ((0 ≤ (((3 : ℝ) / 2) * lam)) → (((((3 : ℝ) / 2) * lam) ≤ (1 / 2)) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => ((w 2) - ((((3 / 2) : ℝ) * ((((3 : ℝ) / 2) * lam) / ((3 / 2) : ℝ))) * ((w 2) - (w 1)))))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": false,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "forall",
+    "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "103/300"
+      },
+      "role": "A"
+     }
+    ]
+   },
+   "D03": {
+    "certificates": {
+     "n2_u002": true
+    },
+    "direction": "weaker",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": false,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) < 1) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => (((w 2) + (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - (((1 : ℝ) * lam) * (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - ((w 1) - (((1 : ℝ) * lam) * ((w 1) - (w 0)))))))) / 2))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": false,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "forall",
+    "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "1"
+      },
+      "role": "A"
+     }
+    ]
+   },
+   "D04": {
+    "certificates": {
+     "n2_u003": true
+    },
+    "direction": "weaker",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": false,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ (1 / 2)) → (Scheme.TVD (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((w 2) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (max ((max 0 (min (2 * ((w 3) - (w 2))) ((w 2) - (w 1)))) + (min 0 (max (2 * ((w 3) - (w 2))) ((w 2) - (w 1))))) ((max 0 (min ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))) + (min 0 (max ((w 3) - (w 2)) (2 * ((w 2) - (w 1)))))))) + (min 0 (min ((max 0 (min (2 * ((w 3) - (w 2))) ((w 2) - (w 1)))) + (min 0 (max (2 * ((w 3) - (w 2))) ((w 2) - (w 1))))) ((max 0 (min ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))) + (min 0 (max ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))))))))) - ((w 1) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (max ((max 0 (min (2 * ((w 2) - (w 1))) ((w 1) - (w 0)))) + (min 0 (max (2 * ((w 2) - (w 1))) ((w 1) - (w 0))))) ((max 0 (min ((w 2) - (w 1)) (2 * ((w 1) - (w 0))))) + (min 0 (max ((w 2) - (w 1)) (2 * ((w 1) - (w 0)))))))) + (min 0 (min ((max 0 (min (2 * ((w 2) - (w 1))) ((w 1) - (w 0)))) + (min 0 (max (2 * ((w 2) - (w 1))) ((w 1) - (w 0))))) ((max 0 (min ((w 2) - (w 1)) (2 * ((w 1) - (w 0))))) + (min 0 (max ((w 2) - (w 1)) (2 * ((w 1) - (w 0)))))))))))))))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": false,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "forall",
+    "ref": "schemes/limiters/advection-superbee.json #2",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "51/100"
+      },
+      "role": "A"
+     }
+    ]
+   },
+   "D05": {
+    "certificates": {
+     "n2_u004": true
+    },
+    "direction": "weaker",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": false,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(∀ (lam : ℝ), ((0 < ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": false,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "forall",
+    "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "0"
+      },
+      "role": "A"
+     }
+    ]
+   },
+   "D06": {
+    "certificates": {
+     "n2_u005": true
+    },
+    "direction": "weaker",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": false,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ (1 / 2)) → (Scheme.TVD (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((w 2) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (min ((w 3) - (w 2)) ((w 2) - (w 1)))) + (min 0 (max ((w 3) - (w 2)) ((w 2) - (w 1))))))) - ((w 1) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (min ((w 2) - (w 1)) ((w 1) - (w 0)))) + (min 0 (max ((w 2) - (w 1)) ((w 1) - (w 0)))))))))))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": false,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "forall",
+    "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "51/100"
+      },
+      "role": "A"
+     }
+    ]
+   },
+   "D07": {
+    "certificates": {
+     "n2_u006": true
+    },
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(¬ (∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) < 2) → (Scheme.LocalMaxPrinciple (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((((w 2) + (w 3)) / 2) - (((w 3) - (w 2)) / 2)) - ((((w 1) + (w 2)) / 2) - (((w 2) - (w 1)) / 2)))))))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": true,
+     "incB": false,
+     "os_prove": true
+    },
+    "os_proof": "Lean, in this batch",
+    "outcome": "OS-PROVED",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "2"
+      },
+      "role": "B"
+     }
+    ]
+   },
+   "D08": {
+    "certificates": {
+     "n2_u007": true
+    },
+    "direction": "weaker",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": false,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "3/2",
+    "normalized_text": "(∀ (lam : ℝ), ((0 ≤ (((3 : ℝ) / 2) * lam)) → (((((3 : ℝ) / 2) * lam) < 1) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => ((w 2) - ((((3 / 2) : ℝ) * ((((3 : ℝ) / 2) * lam) / ((3 / 2) : ℝ))) * ((w 2) - (w 1)))))))))",
+    "obligations": {
+     "eqA": true,
+     "incA": false,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "forall",
+    "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+    "witnesses": [
+     {
+      "kind": "ref_only",
+      "lean": true,
+      "on": "domain",
+      "point": {
+       "lam": "2/3"
+      },
+      "role": "A"
+     }
+    ]
+   }
+  }
+ },
+ "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+ "heartbeats": 4000000,
+ "input_sha256": "58c2597950a5967d9cf00b69c8cb64009c9e4c2510e80338ecd9c9f46e80dd6a",
+ "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+}

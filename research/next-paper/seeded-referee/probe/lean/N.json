@@ -1,0 +1,421 @@
+{
+ "equiv": {
+  "counts": {
+   "MISMATCH": 8
+  },
+  "heartbeats": 4000000,
+  "lean_files": 1,
+  "normalizer": {
+   "applied": 1,
+   "certified": 1,
+   "escapes": [],
+   "uncertified": []
+  },
+  "obligations": 80,
+  "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
+  "units": {
+   "N01": {
+    "detail": "the literal is B in one statement and ¬ B in the other",
+    "direction": "polarity",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam",
+      "uL",
+      "uR"
+     ],
+     "fresh_types": [
+      "ℝ",
+      "ℝ",
+      "ℝ"
+     ],
+     "ref": [
+      "lam",
+      "uL",
+      "uR"
+     ]
+    },
+    "perm_note": "not planned: the plan states no incA / incB / eqA for this unit (polarity, quantifier, mixed quantifiers, a structure difference, or a failed fit)",
+    "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0"
+   },
+   "N02": {
+    "certificates": {
+     "n2_u001": true
+    },
+    "detail": "the literal is B in one statement and ¬ B in the other",
+    "direction": "polarity",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": true,
+     "certified": true,
+     "fallback": false
+    },
+    "normalized_a": "1",
+    "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 2) → (Scheme.LocalMaxPrinciple (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((((w 2) + (w 3)) / 2) - (((w 3) - (w 2)) / 2)) - ((((w 1) + (w 2)) / 2) - (((w 2) - (w 1)) / 2))))))))))",
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0"
+   },
+   "N03": {
+    "direction": "terms differ",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": true
+    },
+    "leaves_differ": 1,
+    "literal_negated": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "eqA": false,
+     "incA": true,
+     "incB": true,
+     "pole_eq": false,
+     "pole_incA": true,
+     "pole_incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam",
+      "uL",
+      "uR"
+     ],
+     "fresh_types": [
+      "ℝ",
+      "ℝ",
+      "ℝ"
+     ],
+     "ref": [
+      "lam",
+      "uL",
+      "uR"
+     ]
+    },
+    "perm": {
+     "[0, 2, 1]": {
+      "eqA": false,
+      "incA": true,
+      "incB": true,
+      "perm": true
+     },
+     "[1, 0, 2]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     },
+     "[1, 2, 0]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     },
+     "[2, 0, 1]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     },
+     "[2, 1, 0]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     }
+    },
+    "quantifier": "exists",
+    "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+    "witnesses": [
+     {
+      "fresh_value": "-1201/96",
+      "leaf": 0,
+      "lean": true,
+      "on": "term",
+      "point": {
+       "lam": "1/100",
+       "uL": "0",
+       "uR": "-1/2"
+      },
+      "ref_value": "1201/96",
+      "role": "T",
+      "state": {}
+     },
+     {
+      "fresh_value": "-599/12",
+      "leaf": 0,
+      "lean": true,
+      "on": "term",
+      "point": {
+       "lam": "1/100",
+       "uL": "-1/2",
+       "uR": "1/2"
+      },
+      "ref_value": "599/12",
+      "role": "T",
+      "state": {}
+     }
+    ]
+   },
+   "N04": {
+    "detail": "the literal is B in one statement and ¬ B in the other",
+    "direction": "polarity",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "schemes/broken-advection-lax-wendroff-monotone.json #2"
+   },
+   "N05": {
+    "detail": "the literal is B in one statement and ¬ B in the other",
+    "direction": "polarity",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam",
+      "uL",
+      "uR"
+     ],
+     "fresh_types": [
+      "ℝ",
+      "ℝ",
+      "ℝ"
+     ],
+     "ref": [
+      "lam",
+      "uL",
+      "uR"
+     ]
+    },
+    "perm_note": "not planned: the plan states no incA / incB / eqA for this unit (polarity, quantifier, mixed quantifiers, a structure difference, or a failed fit)",
+    "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #4"
+   },
+   "N06": {
+    "direction": "terms differ",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "eqA": false,
+     "incA": true,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam",
+      "uL",
+      "uR"
+     ],
+     "fresh_types": [
+      "ℝ",
+      "ℝ",
+      "ℝ"
+     ],
+     "ref": [
+      "lam",
+      "uL",
+      "uR"
+     ]
+    },
+    "perm": {
+     "[0, 2, 1]": {
+      "eqA": false,
+      "incA": true,
+      "incB": true,
+      "perm": true
+     },
+     "[1, 0, 2]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     },
+     "[1, 2, 0]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     },
+     "[2, 0, 1]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     },
+     "[2, 1, 0]": {
+      "eqA": false,
+      "incA": false,
+      "incB": false,
+      "perm": true
+     }
+    },
+    "quantifier": "exists",
+    "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+    "witnesses": [
+     {
+      "fresh_value": "-1/24",
+      "leaf": 0,
+      "lean": true,
+      "on": "term",
+      "point": {
+       "lam": "1/100",
+       "uL": "0",
+       "uR": "-1/2"
+      },
+      "ref_value": "1/24",
+      "role": "T",
+      "state": {}
+     }
+    ]
+   },
+   "N07": {
+    "detail": "the literal is B in one statement and ¬ B in the other",
+    "direction": "polarity",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0"
+   },
+   "N08": {
+    "detail": "the literal is B in one statement and ¬ B in the other",
+    "direction": "polarity",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "schemes/broken-advection-inconsistent-flux.json #0"
+   }
+  }
+ },
+ "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+ "heartbeats": 4000000,
+ "input_sha256": "621bf49520d2e5199dd583ca9f4d7f2187e69fafff6d32d3873c1d658b659a88",
+ "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+}

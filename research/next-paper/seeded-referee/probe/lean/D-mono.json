@@ -1,0 +1,197 @@
+{
+ "equiv": {
+  "counts": {
+   "MISMATCH": 2,
+   "STRUCTURE_DIFFERS": 2
+  },
+  "heartbeats": 4000000,
+  "lean_files": 1,
+  "normalizer": {
+   "applied": 0,
+   "certified": 0,
+   "escapes": [
+    "Dm01",
+    "Dm03"
+   ],
+   "uncertified": []
+  },
+  "obligations": 20,
+  "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
+  "units": {
+   "Dm01": {
+    "detail": "StructureError: connective < vs ≤ at (0 ≤ ((((-1) : ℝ) * lam) + ((11 : ℝ) / 10)))",
+    "elab": true,
+    "next": "located reads",
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "STRUCTURE_DIFFERS",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3"
+   },
+   "Dm02": {
+    "direction": "terms differ",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "eqA": false,
+     "incA": true,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+    "witnesses": [
+     {
+      "fresh_value": "53/100",
+      "leaf": 0,
+      "lean": true,
+      "on": "term",
+      "point": {
+       "lam": "1/100"
+      },
+      "ref_value": "103/100",
+      "role": "T",
+      "state": {
+       "x": "3"
+      }
+     }
+    ]
+   },
+   "Dm03": {
+    "detail": "StructureError: connective < vs ≤ at (0 ≤ (((((-1) : ℝ) * lam) * x) + (1 : ℝ)))",
+    "elab": true,
+    "next": "located reads",
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "STRUCTURE_DIFFERS",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "schemes/broken-burgers-rusanov-wide-cfl.json #2"
+   },
+   "Dm04": {
+    "direction": "terms differ",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 1,
+    "literal_negated": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "eqA": false,
+     "incA": true,
+     "incB": true
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+    "witnesses": [
+     {
+      "fresh_value": "49/100",
+      "leaf": 0,
+      "lean": true,
+      "on": "term",
+      "point": {
+       "lam": "1/100"
+      },
+      "ref_value": "99/100",
+      "role": "T",
+      "state": {
+       "x": "3"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "harness_tree": "fe6463855cf81508c7635931d0a457c62c7080b5",
+ "heartbeats": 4000000,
+ "input_sha256": "d3dce23cab8e158b19edaf86318b5e4bafa6a20b4f8c38613bef00db670e0aad",
+ "ran_on_commit": "3faa16c2c9e7999a9be75e7fd14a034b8cb956e7"
+}
