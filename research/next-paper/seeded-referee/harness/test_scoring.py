@@ -1,6 +1,6 @@
 """Tests of the scoring script and the referee bundle builder (score.py, referee_bundles.py; SCORING.md).
 
-Run: uv run pytest -q research/next-paper/fresh-writer/harness/test_scoring.py   (no Lean, no writer, no referee)
+Run: uv run pytest -q research/next-paper/seeded-referee/harness/test_scoring.py   (no Lean, no writer, no referee)
 """
 
 from __future__ import annotations
@@ -22,8 +22,9 @@ sys.path.insert(0, str(HERE))
 import referee_bundles as RB  # noqa: E402
 import score as SC  # noqa: E402
 
-CTRL = HERE / "controls-v3b"
-PREREG = HERE.parent / "PREREG-S.md"
+FW = HERE.parents[1] / "fresh-writer"            # the frozen arm S tree: its controls and PREREG-S, read only
+CTRL = FW / "harness" / "controls-v3b"
+PREREG = FW / "PREREG-S.md"
 WRITER_OK = {"engine": "codex", "model": "gpt-6.3-astra", "effort": "high", "codex_version": "codex-cli test"}
 
 
@@ -328,6 +329,12 @@ def test_scorer_refuses_to_write_inside_harness(tmp_path):
     assert SC.main(["--run", str(HERE / "controls-v3b")]) == 1
     with pytest.raises(SC.Refused):
         SC.write_outside_harness(HERE / "x.json", b"{}")
+    # this tree reads the frozen arm S tree and never writes into it
+    assert SC.main(["--run", str(CTRL)]) == 1
+    for p in (FW / "runs" / "x" / "score.json", FW / "referee-prompt.md"):
+        with pytest.raises(SC.Refused):
+            SC.write_outside_harness(p, b"{}")
+    assert RB.main(["--prompt"]) == 1                    # its default out is arm S's referee-prompt.md: refused
 
 
 # ---------------------------------------------------------------- the referee brief (--prompt)

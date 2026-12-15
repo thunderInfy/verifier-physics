@@ -5,6 +5,13 @@
 `referee_bundles.py` (the referee brief and the referee bundles, section 10); `test_scoring.py` tests both. Neither
 script writes inside `harness/` (both refuse); scored-run outputs live under `fresh-writer/runs/<run>/`.
 
+**This copy (`seeded-referee/harness/`, see `PROVENANCE.md` and `CHANGES.md`).** The text below is arm S's, with
+the changes `CHANGES.md` lists. Here the run folder is `research/next-paper/seeded-referee/runs/<run>/`. The
+population (`population.txt`), the population map (`harness/controls-v3b/population_map.json`), the reference data
+(`harness/data/`), `select_pilot.py` and arm S's referee brief (`referee-prompt.md`) are read from the frozen
+`research/next-paper/fresh-writer/` tree, read only: neither script writes anywhere under it (both refuse), so
+`referee_bundles.py --prompt` needs `--out`.
+
 ## The run folder: `research/next-paper/fresh-writer/runs/<run>/`
 
 `<run>` is one scored phase: `pilot`, or the full run (`full`), or a second writer's run. A phase has one or more
@@ -185,31 +192,31 @@ referee runs' manifest data) and `score.md` (the same, as tables).
 
 ```
 # once, before signature (its sha256 goes in PREREG-S section 15)
-uv run python research/next-paper/fresh-writer/harness/referee_bundles.py --prompt
+uv run python research/next-paper/seeded-referee/harness/referee_bundles.py --prompt --out <file outside fresh-writer/>
 
 # after each writer run <name> of phase <run> (staged at /tmp/fw/<name>, manifest /tmp/fw/<name>.ids.json):
 #   copy the manifest, statements.json and the run's .clean.json into runs/<run>/writer/<name>/, then
-uv run python research/next-paper/fresh-writer/harness/equiv.py --statements runs/<run>/writer/<name>/statements.json \
+uv run python research/next-paper/seeded-referee/harness/equiv.py --statements runs/<run>/writer/<name>/statements.json \
     --ids runs/<run>/writer/<name>/stage-manifest.json --out runs/<run>/writer/<name>/equiv.json \
     --errors runs/<run>/writer/<name>/equiv-errors.json
 
 # the writer side and the key (reads.json committed first): no referee data yet
-uv run python research/next-paper/fresh-writer/harness/score.py --run runs/<run> --phase pilot|full
+uv run python research/next-paper/seeded-referee/harness/score.py --run runs/<run> --phase pilot|full
 
 # the referee bundles (prints the two `office spawn --clean` commands per bundle; runs nothing)
-uv run python research/next-paper/fresh-writer/harness/referee_bundles.py --bundle --run runs/<run> \
+uv run python research/next-paper/seeded-referee/harness/referee_bundles.py --bundle --run runs/<run> \
     --stage <name>=/tmp/fw/<name> [--stage ...] --out /tmp/rb/<neutral>
 
 # after the referee runs (review.json + review.clean.json under referees/<bundle id>/<rater>/)
-uv run python research/next-paper/fresh-writer/harness/score.py --run runs/<run> --phase pilot|full
+uv run python research/next-paper/seeded-referee/harness/score.py --run runs/<run> --phase pilot|full
 
 # a control output as a run (no writer manifest; HARNESS_ERROR blocks signing)
-uv run python research/next-paper/fresh-writer/harness/score.py --run /tmp/<c> --control
+uv run python research/next-paper/seeded-referee/harness/score.py --run /tmp/<c> --control
 
-uv run pytest -q research/next-paper/fresh-writer/harness/test_scoring.py
+uv run pytest -q research/next-paper/seeded-referee/harness/test_scoring.py
 ```
 
-Paths `runs/...` above are under `research/next-paper/fresh-writer/`. The writer brief
+Paths `runs/...` above are under `research/next-paper/seeded-referee/` (in this copy). The writer brief
 (`research/next-paper/fresh-writer/writer-prompt.md`) is not read by either script.
 
 ## Choices made where PREREG-S or the brief left room (for the team)

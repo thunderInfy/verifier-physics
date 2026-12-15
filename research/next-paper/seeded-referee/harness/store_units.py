@@ -1,8 +1,8 @@
 """The statement units at the pinned store, with the text of every statement Lean accepted for them.
 
 Usage:
-  uv run python research/next-paper/fresh-writer/harness/store_units.py           # write data/store_units.json
-  uv run python research/next-paper/fresh-writer/harness/store_units.py --check   # exit 1 if it would differ
+  uv run python research/next-paper/seeded-referee/harness/store_units.py           # write data/store_units.json
+  uv run python research/next-paper/seeded-referee/harness/store_units.py --check   # exit 1 if it would differ
 
 The pin: the store `build_10ii.STORE` (MAIN_STORE of arm 10.ii; the checker at this commit writes exactly the files
 it measured, which `replay` asserts). The store keeps only the sha of each theorem file, so the text is recovered as
@@ -29,8 +29,20 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 ARM = ROOT / "research" / "next-paper" / "g1enc-referee" / "arm-10ii"
-OUT = HERE / "data" / "store_units.json"
+# arm S's tree, frozen under PREREG-S revision 9: its data/ (store units, references) is read from there, read only
+FW = HERE.parents[1] / "fresh-writer"
+FW_HARNESS = FW / "harness"
+OUT = FW_HARNESS / "data" / "store_units.json"
 sys.path.insert(0, str(ROOT))
+
+
+def refuse_frozen(p: Path) -> bool:
+    """True (and says so) if p is in the frozen fresh-writer/ tree: this tree only reads it."""
+    p = p.resolve()
+    if p == FW.resolve() or FW.resolve() in p.parents:
+        print(f"REFUSED: {p} is in the frozen fresh-writer/ tree (read only here); --check compares against it")
+        return True
+    return False
 
 
 def _load(name: str, path: Path):
@@ -151,6 +163,8 @@ def main(argv=None) -> int:
         same = OUT.is_file() and OUT.read_bytes() == data
         print("ok" if same else f"differs: {OUT.relative_to(ROOT)}")
         return 0 if same else 1
+    if refuse_frozen(OUT):
+        return 1
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_bytes(data)
     print(f"wrote {OUT.relative_to(ROOT)}")

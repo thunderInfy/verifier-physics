@@ -2,7 +2,7 @@
 (v3b: the v3 file, copied unchanged; v3c: the same items, named by stratum only, " rank 1" dropped from every
 name, since the consistency and tvd_harten units are rank 2 in their strata, PREREG-S section 8).
 
-Usage: uv run python research/next-paper/fresh-writer/harness/c4.py
+Usage: uv run python research/next-paper/seeded-referee/harness/c4.py
 
 PREREG-S section 8: one paraphrase per pilot stratum, of the stratum's unit that section names, the reference
 with only its surface changed (binder names, hypothesis form and order, commuted or re-associated arithmetic,
@@ -22,7 +22,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CTRL = HERE / "controls-v3c"         # v3c (v3b's items, renamed only); v2's stay in controls/
+CTRL = HERE / "controls-v3c"         # this tree's own outputs; arm S's stay in the frozen fresh-writer/harness/
+DATA = HERE.parents[1] / "fresh-writer" / "harness" / "data"   # the frozen arm S data, read only
 
 POS1 = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'
 CONS1 = "schemes/broken-burgers-scaled-flux.json #1"
@@ -70,7 +71,7 @@ def rename(s: str, pairs) -> str:
 
 
 def main() -> int:
-    refs = json.loads((HERE / "data" / "references.json").read_text())["references"]
+    refs = json.loads((DATA / "references.json").read_text())["references"]
     items = {}
     for k, (key, rule, stmt, label) in HAND.items():
         if stmt is None:                   # the superbee TVD reference is long: rename and rewrite the range only

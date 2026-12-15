@@ -2,7 +2,7 @@
 "Per-direction scoring (v2)").
 
 Usage:
-  uv run python research/next-paper/fresh-writer/harness/equiv.py --statements statements.json --out equiv.json
+  uv run python research/next-paper/seeded-referee/harness/equiv.py --statements statements.json --out equiv.json
       [--ids ids.json] [--refs data/references.json] [--heartbeats N] [--errors errors.json]
 
 statements.json: {unit_id: {"statement": "<Lean text>", "notes": "..."}}. A unit id is a reference key (`uid #ci`,
@@ -121,7 +121,7 @@ import normalize as NZ  # noqa: E402
 import structure as S  # noqa: E402
 import witness as W  # noqa: E402
 
-DATA = HERE / "data"
+DATA = HERE.parents[1] / "fresh-writer" / "harness" / "data"   # the frozen fresh-writer/ tree's data, read only
 LAM = "lam"
 NE0 = ("bin", "≠", ("id", LAM), ("num", "0"))
 POS = ("bin", "<", ("num", "0"), ("id", LAM))

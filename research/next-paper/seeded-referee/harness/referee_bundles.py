@@ -1,12 +1,13 @@
 """Build the referee brief and the referee bundles of P2 arm S (PREREG-S section 10), or refuse.
 
 Usage:
-  uv run python research/next-paper/fresh-writer/harness/referee_bundles.py --prompt [--out referee-prompt.md]
-  uv run python research/next-paper/fresh-writer/harness/referee_bundles.py --bundle
-      --run research/next-paper/fresh-writer/runs/<run> --stage <writer run>=<its staged folder> [...]
+  uv run python research/next-paper/seeded-referee/harness/referee_bundles.py --prompt --out <file>
+  uv run python research/next-paper/seeded-referee/harness/referee_bundles.py --bundle
+      --run research/next-paper/seeded-referee/runs/<run> --stage <writer run>=<its staged folder> [...]
       --out /tmp/rb/<neutral name>
 
---prompt writes `fresh-writer/referee-prompt.md`: arm 10.ii's `prompt.md` (sha256 checked: PROMPT_SHA256) with section
+--prompt writes <file> (never under the frozen fresh-writer/ tree, whose `referee-prompt.md` --bundle checks the
+brief against, read only): arm 10.ii's `prompt.md` (sha256 checked: PROMPT_SHA256) with section
 10's diff applied (DIFF: one line added after line 7, naming common/functions.md (revision 9, A''); lines 11-13 and
 18-23; nothing else), after checking that the input's match rule is
 `build_10ii.MATCH_RULE`, whose sha256 is section 10's (MATCH_RULE_SHA256; the sha of the rule's one-line text, as
@@ -71,9 +72,9 @@ B = SW.B                                   # arm 10.ii's build_10ii.py (render, 
 STAGE10 = SW.STAGE10
 stage_run = SW.stage_run
 ROOT = SW.ROOT
-FW = HERE.parent
+FW = SC.FW                                 # the frozen arm S tree (read only; CHANGES.md)
 PROMPT_IN = B.HERE / "prompt.md"
-PROMPT_OUT = FW / "referee-prompt.md"
+PROMPT_OUT = FW / "referee-prompt.md"      # arm S's committed brief, read only: --prompt needs --out outside FW
 PROMPT_SHA256 = "27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f"     # PREREG-S sections 10, 15
 MATCH_RULE_SHA256 = "8671ad85c65b3b625ab585fcbd5231240dc15bcff29a9316a21a70d4818ee822"  # section 10
 MATCH_RULE_HEAD = "**Match rule** (both parts, and the verdict). "

@@ -1,9 +1,9 @@
 """Dry runs D1-D4 of the harness (the positive and negative controls; NOTES.md, "Dry runs").
 
 Usage:
-  uv run python research/next-paper/fresh-writer/harness/dryrun.py build              # write the D1-D3 inputs
-  uv run python research/next-paper/fresh-writer/harness/dryrun.py run D1 [--heartbeats N]
-  uv run python research/next-paper/fresh-writer/harness/dryrun.py report             # dryrun/TABLES.md
+  uv run python research/next-paper/seeded-referee/harness/dryrun.py build              # write the D1-D3 inputs
+  uv run python research/next-paper/seeded-referee/harness/dryrun.py run D1 [--heartbeats N]
+  uv run python research/next-paper/seeded-referee/harness/dryrun.py report             # dryrun/TABLES.md
 
   D1  store-as-fresh: the statement the store holds for every unit (and the two pre-fix local-maximum-principle
       texts), fed as if a fresh writer wrote it. Expected: MISMATCH exactly where the reference differs from the
@@ -32,7 +32,7 @@ import mutants as M  # noqa: E402
 import store_units as SU  # noqa: E402
 
 DRY = HERE / "dryrun"
-DATA = HERE / "data"
+DATA = SU.FW_HARNESS / "data"           # the frozen arm S data, read only; DRY is this tree's own
 KEY = SU.ARM / "key.json"
 
 

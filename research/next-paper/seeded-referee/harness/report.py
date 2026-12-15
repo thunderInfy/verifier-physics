@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DRY = HERE / "dryrun"
-DATA = HERE / "data"
+DATA = HERE.parents[1] / "fresh-writer" / "harness" / "data"   # the frozen arm S data, read only; DRY is this tree's own
 ARM = HERE.parents[1] / "g1enc-referee" / "arm-10ii"
 OUTCOMES = ("MATCH", "MISMATCH", "STRUCTURE_DIFFERS", "UNDECIDED", "ELAB_FAIL", "HARNESS_ERROR")
 

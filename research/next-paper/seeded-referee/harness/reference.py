@@ -1,9 +1,9 @@
 """The reference statement of every unit, and the Lean sanity run that checks them.
 
 Usage:
-  uv run python research/next-paper/fresh-writer/harness/reference.py              # write data/references.json
-  uv run python research/next-paper/fresh-writer/harness/reference.py --check      # exit 1 if it would differ
-  uv run python research/next-paper/fresh-writer/harness/reference.py --sanity [--heartbeats N]
+  uv run python research/next-paper/seeded-referee/harness/reference.py              # write data/references.json
+  uv run python research/next-paper/seeded-referee/harness/reference.py --check      # exit 1 if it would differ
+  uv run python research/next-paper/seeded-referee/harness/reference.py --sanity [--heartbeats N]
                                                                                    # one Lean batch -> data/sanity.json
 
 The reference of a unit is the statement the store holds for it (`store_units.py`: what lean_cert.py, or
@@ -44,7 +44,7 @@ import store_units as SU  # noqa: E402
 import structure as S  # noqa: E402
 
 ROOT = SU.ROOT
-DATA = HERE / "data"
+DATA = SU.FW_HARNESS / "data"           # the frozen fresh-writer/ tree's data, read only (--check, or --out elsewhere)
 REFS = DATA / "references.json"
 SANITY = DATA / "sanity.json"
 RANGE = {"positivity": "positive_cfl", "tvd_harten": "tvd_cfl", "tv_increase": "tvd_cfl",
@@ -335,6 +335,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=SANITY)
     a = ap.parse_args(argv)
     if a.sanity:
+        if SU.refuse_frozen(a.out):
+            return 1
         out = sanity(a.heartbeats, a.out.with_name(a.out.stem + "-errors.json"))
         a.out.write_bytes(dump(out))
         s = out["summary"]
@@ -346,6 +348,8 @@ def main(argv=None) -> int:
         same = REFS.is_file() and REFS.read_bytes() == data
         print("ok" if same else f"differs: {REFS.relative_to(ROOT)}")
         return 0 if same else 1
+    if SU.refuse_frozen(REFS):
+        return 1
     REFS.write_bytes(data)
     refs = json.loads(data)["references"]
     changed = sorted(k for k, r in refs.items() if r["changes"])

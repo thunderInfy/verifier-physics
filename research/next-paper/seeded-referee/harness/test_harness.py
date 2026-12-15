@@ -1,6 +1,6 @@
 """Pure-Python tests of the harness: parser, split and alignment, witness search, stager refusal.
 
-Run: uv run pytest -q research/next-paper/fresh-writer/harness/   (not part of tests/: no Lean is run here)
+Run: uv run pytest -q research/next-paper/seeded-referee/harness/   (not part of tests/: no Lean is run here)
 """
 
 from __future__ import annotations
@@ -21,6 +21,8 @@ import structure as S  # noqa: E402
 import witness as W  # noqa: E402
 
 ARM = HERE.parents[1] / "g1enc-referee" / "arm-10ii"
+FW = HERE.parents[1] / "fresh-writer"            # the frozen arm S tree: its data and controls, read only
+FWH = FW / "harness"
 UPWIND = ("∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb "
           "(fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))")
 UPWIND_REF = UPWIND.replace("0 < lam → ", "")
@@ -219,7 +221,7 @@ UPWIND_PAIR = ('benchmark/outside ["upwind-advection.json", {}] #1', 'schemes/ad
 
 
 def _dedup(pairs):
-    refs = json.loads((HERE / "data" / "references.json").read_text())["references"]
+    refs = json.loads((FWH / "data" / "references.json").read_text())["references"]
     keys = [k for p in pairs for k in p]
     specs = SW.B.sign_cover().unit_specs({SW.ref_uid(k) for k in keys})
     return SW.dedup(keys, refs, specs), refs, specs
@@ -256,7 +258,7 @@ def test_stage_refuses_and_leaves_nothing(tmp_path, monkeypatch):
     out = tmp_path / "run"
     ids, bad = SW.stage(["no such unit #0"], out)
     assert bad and not out.exists()
-    keys = json.loads((HERE / "data" / "references.json").read_text())["references"]
+    keys = json.loads((FWH / "data" / "references.json").read_text())["references"]
     key = sorted(k for k in keys if not k.endswith("pre-fix"))[0]
     real_plan = SW.plan
 
@@ -291,8 +293,8 @@ SCHEMA_SHA256 = "37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a0858
 def _pilot1_keys() -> tuple[list[str], dict]:
     """The pilot-1 unit keys (pilot-units.txt through controls-v3c/population_map.json, as tools/unit_keys.py does)
     and {key: population.txt's writer-input column}."""
-    fw = HERE.parent
-    units = json.loads((HERE / "controls-v3c" / "population_map.json").read_text())["units"]
+    fw = FW
+    units = json.loads((FWH / "controls-v3c" / "population_map.json").read_text())["units"]
     pop = {r.split(" | ")[0]: r.split(" | ") for r in (fw / "population.txt").read_text().splitlines()
            if r.strip() and not r.startswith("#")}
     keys, want = [], {}
@@ -353,7 +355,7 @@ def test_stager_refuses_moved_function_lines(tmp_path, monkeypatch):
 
 # ---------------------------------------------------------------- v2: per-direction scoring (items 1-3)
 
-REFS_PATH = HERE / "data" / "references.json"
+REFS_PATH = FWH / "data" / "references.json"
 UPW_REF_KEY = 'benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0'
 U13_KEY = 'benchmark/outside ["upwind-advection.json", {}] #1'
 
@@ -363,7 +365,7 @@ def _refs():
 
 
 def _units():
-    return {u["key"]: u for u in json.loads((HERE / "data" / "store_units.json").read_text())["units"]}
+    return {u["key"]: u for u in json.loads((FWH / "data" / "store_units.json").read_text())["units"]}
 
 
 def _label(fresh: str, key: str, accept, elig=None) -> tuple[dict, dict]:

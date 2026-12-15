@@ -1,9 +1,9 @@
 """Stage the fresh writer's clean-room input for a list of units, or refuse.
 
 Usage:
-  uv run python research/next-paper/fresh-writer/harness/stage_writer.py --units units.json --out /tmp/fw/<run>
+  uv run python research/next-paper/seeded-referee/harness/stage_writer.py --units units.json --out /tmp/fw/<run>
       --map /tmp/fw/<run>.ids.json [--brief brief.md] [--seed N]
-  uv run python research/next-paper/fresh-writer/harness/stage_writer.py --tenii --out ... --map ...
+  uv run python research/next-paper/seeded-referee/harness/stage_writer.py --tenii --out ... --map ...
 
 units.json is a JSON list of unit keys (`uid #ci`, as in data/references.json). --tenii takes the arm-10.ii units
 (their store statements' keys). Nothing here spawns anything: the `office spawn` command is printed.
@@ -107,7 +107,7 @@ def neutral_ids(keys: list[str], seed: int) -> dict[str, str]:
     return {f"w{i + 1:02d}": k for i, k in enumerate(order)}
 
 
-SP = B._load("harness_select_pilot", HERE.parent / "select_pilot.py")   # the population's own code (one implementation)
+SP = B._load("harness_select_pilot", SU.FW / "select_pilot.py")   # the population's own code (one implementation; frozen fresh-writer/, read only)
 # PREREG-S section 5: 10.ii's lines of physverify/claimkinds.py plus 61-67 (`entropy_stable_tadmor`, the claim of
 # the entropy refutations); without them the 3 entropy units are refused (claim kind not quoted)
 _T, _I, _P = B.CLAIMKINDS
@@ -252,7 +252,7 @@ def stage(keys: list[str], out: Path, seed: int = SEED) -> tuple[dict, list[str]
     if out.exists() and any(out.iterdir()):
         return {}, [f"{out} exists and is not empty"]
     bad = [f"arm 10.ii: {x}" for x in STAGE10.verify()]
-    refs = json.loads((HERE / "data" / "references.json").read_text())["references"]
+    refs = json.loads((SU.FW_HARNESS / "data" / "references.json").read_text())["references"]
     missing = [k for k in keys if k not in refs]
     outside = [k for k in keys if k in refs and refs[k]["lean_check"] not in BY_CHECK]
     if bad or missing or outside:

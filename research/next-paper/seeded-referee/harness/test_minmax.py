@@ -14,8 +14,9 @@ import leanrun  # noqa: E402
 import leanterm as T  # noqa: E402
 import structure as S  # noqa: E402
 
-PILOT = HERE.parent / "runs" / "pilot" / "writer" / "s1"
-REFS = json.loads((HERE / "data" / "references.json").read_text())["references"]
+FW = HERE.parents[1] / "fresh-writer"            # the frozen arm S tree: its pilot run and data, read only
+PILOT = FW / "runs" / "pilot" / "writer" / "s1"
+REFS = json.loads((FW / "harness" / "data" / "references.json").read_text())["references"]
 
 
 def test_batteries():

@@ -17,9 +17,9 @@ import equiv  # noqa: E402
 import leanterm as T  # noqa: E402
 import normalize as N  # noqa: E402
 
-FW = HERE.parent
+FW = HERE.parents[1] / "fresh-writer"            # the frozen arm S tree: its pilot run and data, read only
 PILOT = FW / "runs" / "pilot" / "writer" / "s1"
-REFS = json.loads((HERE / "data" / "references.json").read_text())["references"]
+REFS = json.loads((FW / "harness" / "data" / "references.json").read_text())["references"]
 
 # the pilot writer's w10 statement (curried scalars) and the w10 reference's stencil form
 W10 = ("∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((u0 + up1) / 2 "

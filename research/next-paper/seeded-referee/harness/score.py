@@ -1,7 +1,7 @@
 """Score a P2 arm S phase (pilot or full run): writer error rates and referee catches, PREREG-S sections 10-14.
 
 Usage:
-  uv run python research/next-paper/fresh-writer/harness/score.py --run research/next-paper/fresh-writer/runs/<run>
+  uv run python research/next-paper/seeded-referee/harness/score.py --run research/next-paper/seeded-referee/runs/<run>
       [--phase pilot|full] [--control] [--json OUT.json] [--md OUT.md]
 
 The run folder's layout, every input and output format and the commands are in SCORING.md (next to this file).
@@ -17,9 +17,10 @@ What it reads (all under <run>/, nothing else from the run):
   reads.json                          optional: the located reads (section 7 (d), section 9 atoms), SCORING.md;
   bundle-map.json, referees/<bundle id>/<rater>/review.json (+ review.clean.json): the referee side, read ONLY
                                       through the map (referee_bundles.py writes it).
-And from the pinned tree: population.txt (stratum, cluster), harness/controls-v3b/population_map.json (row -> unit
-key and copies), harness/data/references.json (reference texts, checked against equiv's refs sha) and
-harness/data/store_units.json (each unit's resolved spec file, for families).
+And from the frozen arm S tree (research/next-paper/fresh-writer/, read only): population.txt (stratum, cluster),
+harness/controls-v3b/population_map.json (row -> unit key and copies), harness/data/references.json (reference
+texts, checked against equiv's refs sha) and harness/data/store_units.json (each unit's resolved spec file, for
+families).
 
 A unit is a unit key (the team's decision, 2026-12-15). A stage-manifest id is one writer input (PREREG-S section 3):
 equiv.py scores its one statement against every unit key of its group, and this script copies everything about the
@@ -41,12 +42,15 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FW = HERE.parent
+# arm S's tree (research/next-paper/fresh-writer), frozen under PREREG-S revision 9: its population, population map
+# and reference data are read from there, explicitly and read only; nothing is ever written under it (CHANGES.md)
+FW = HERE.parents[1] / "fresh-writer"
+FW_HARNESS = FW / "harness"
 ROOT = HERE.parents[3]
 POPULATION = FW / "population.txt"
-POPMAP = HERE / "controls-v3b" / "population_map.json"
-REFS = HERE / "data" / "references.json"
-STORE_UNITS = HERE / "data" / "store_units.json"
+POPMAP = FW_HARNESS / "controls-v3b" / "population_map.json"
+REFS = FW_HARNESS / "data" / "references.json"
+STORE_UNITS = FW_HARNESS / "data" / "store_units.json"
 
 # PREREG-S section 11 (and section 15's fixed-inputs row): the cluster bootstrap
 SEED_B = "P2 arm S cluster bootstrap, 2026-12-15"
@@ -91,13 +95,15 @@ def sha256(b: bytes) -> str:
 
 
 def inside_harness(p: Path) -> bool:
+    """True inside this harness/ or anywhere in the frozen arm S tree (fresh-writer/, read only)."""
     p = p.resolve()
-    return p == HERE or HERE in p.parents
+    return any(p == d or d in p.parents for d in (HERE, FW.resolve()))
 
 
 def write_outside_harness(p: Path, data: bytes) -> None:
     if inside_harness(p):
-        raise Refused(f"{p} is inside harness/ (scored-run outputs go under fresh-writer/runs/<run>/, PREREG-S s15)")
+        raise Refused(f"{p} is inside harness/ or the frozen fresh-writer/ tree (scored-run outputs go under the "
+                      f"study's runs/<run>/)")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(data)
 
@@ -1105,7 +1111,8 @@ def main(argv=None) -> int:
     try:
         for p in (run, js, md):
             if inside_harness(p):
-                raise Refused(f"{p} is inside harness/; scored runs live under fresh-writer/runs/<run>/")
+                raise Refused(f"{p} is inside harness/ or the frozen fresh-writer/ tree; scored runs live under the "
+                              f"study's runs/<run>/")
         rep = score(run, a.phase, a.control)
         write_outside_harness(js, dump(rep))
         write_outside_harness(md, markdown(rep).encode())

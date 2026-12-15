@@ -2,7 +2,7 @@
 label and direction written down before the run (controls-v3c/c3_expected.json, v3b's rows unchanged; v3b:
 controls-v3b/; v3: controls-v3/; v2: controls/).
 
-Usage: uv run python research/next-paper/fresh-writer/harness/c3.py      # writes controls-v3c/c3_expected.json
+Usage: uv run python research/next-paper/seeded-referee/harness/c3.py      # writes controls-v3c/c3_expected.json
 
 Each rule is a text edit of one population unit's reference (data/references.json) that must apply exactly where
 stated (an assertion, else the script stops). Atoms are PREREG-S section 9's: H hypothesis, D domain / range,
@@ -30,7 +30,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-CTRL = HERE / "controls-v3c"         # v3c (rows unchanged); v3b's in controls-v3b/, v3's in controls-v3/
+CTRL = HERE / "controls-v3c"         # this tree's own outputs; arm S's stay in the frozen fresh-writer/harness/
+DATA = HERE.parents[1] / "fresh-writer" / "harness" / "data"   # the frozen arm S data, read only
 
 U13 = 'benchmark/outside ["upwind-advection.json", {}] #1'                        # positivity VERIFIED [0, 1]
 UPW_REF = 'benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0'  # REFUTED [0, 2]
@@ -252,8 +253,8 @@ def _cancel_pole(ref: dict) -> str:
 
 
 def main() -> int:
-    refs = json.loads((HERE / "data" / "references.json").read_text())["references"]
-    units = {u["key"]: u for u in json.loads((HERE / "data" / "store_units.json").read_text())["units"]}
+    refs = json.loads((DATA / "references.json").read_text())["references"]
+    units = {u["key"]: u for u in json.loads((DATA / "store_units.json").read_text())["units"]}
     M = mutants(refs, units)
     import leanterm as T
     for mid, m in M.items():

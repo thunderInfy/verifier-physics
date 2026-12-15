@@ -1,13 +1,13 @@
 """Harness controls C1-C5 of PREREG-S section 8 (with the team's decided changes), on the population of
-`../population.txt`. Since v3c everything goes to controls-v3c/ (CTRL); v3b's files stay in controls-v3b/, v3's in
-controls-v3/, v2's in controls/.
+`fresh-writer/population.txt` (the frozen arm S tree, read only, as its data/ and controls-v3b/). In this tree
+everything goes to this tree's controls-v3c/ (CTRL); arm S's v3c, v3b, v3 and v2 runs stay in fresh-writer/harness/.
 
 Usage (from the repository root):
-  uv run python research/next-paper/fresh-writer/harness/controls.py map        # controls-v3/population_map.json
-  uv run python research/next-paper/fresh-writer/harness/controls.py expect     # controls-v3/c1_expected.json
-  uv run python research/next-paper/fresh-writer/harness/controls.py build      # controls-v3/c*_statements.json
-  uv run python research/next-paper/fresh-writer/harness/controls.py run C1 [--heartbeats N]
-  uv run python research/next-paper/fresh-writer/harness/controls.py compare    # controls-v3/COMPARE.md
+  uv run python research/next-paper/seeded-referee/harness/controls.py map        # controls-v3/population_map.json
+  uv run python research/next-paper/seeded-referee/harness/controls.py expect     # controls-v3/c1_expected.json
+  uv run python research/next-paper/seeded-referee/harness/controls.py build      # controls-v3/c*_statements.json
+  uv run python research/next-paper/seeded-referee/harness/controls.py run C1 [--heartbeats N]
+  uv run python research/next-paper/seeded-referee/harness/controls.py compare    # controls-v3/COMPARE.md
 
 map      Each row of population.txt (`<store unit id> :: <stratum> :: <check> :: <verdict>`) to the one harness unit
          key (`uid #ci`, data/store_units.json) with that uid, check and verdict, stratum lmp_claim iff the claim is
@@ -41,11 +41,11 @@ sys.path.insert(0, str(HERE))
 import leanrun  # noqa: E402
 import store_units as SU  # noqa: E402
 
-CTRL = HERE / "controls-v3c"         # v3c (perm_σ, 2026-12-15); v3b's in controls-v3b/, v3's in controls-v3/
-PREV = HERE / "controls-v3b"         # v3c's COMPARE.md lists every outcome change against this version's runs
+CTRL = HERE / "controls-v3c"         # this tree's own outputs (arm S's v3c, v3b, v3 stay in the frozen fresh-writer/)
+PREV = SU.FW_HARNESS / "controls-v3b"  # (frozen, read only) COMPARE.md lists every outcome change against these runs
 PREV_NAME = {"c4": lambda k: k.replace(" rank 1", "")}     # v3c renamed the C4 items only (c4.py)
-DATA = HERE / "data"
-POP = HERE.parent / "population.txt"
+DATA = SU.FW_HARNESS / "data"          # (frozen, read only)
+POP = SU.FW / "population.txt"         # (frozen, read only)
 LMP = "local_max_principle_under_cfl"
 RANGE_CHECKS = ("positivity", "tvd_harten", "tv_increase", "max_principle_violation")
 
