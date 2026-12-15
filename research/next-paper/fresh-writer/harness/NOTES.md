@@ -784,3 +784,61 @@ history test (`tests/test_commits_on_history.py`) rejects them. No other file un
 As v3b (body-binder reorderings, padded or pinned statements, a reorder whose base outcome is not MISMATCH). The
 trusted list of v3 still applies. The σ renaming is no longer on it: what remains is that the σ obligations are
 planned and read as the code says (`equiv.perm_items`, `equiv.binder_order`).
+
+## Revision 9 follow-up (2026-12-15): Conserves os_prove, stager trim, label text
+
+Three review findings, put in before the harness is frozen for the second pilot. The pin, the control rerun and the
+pilot-1 rescore at the new tree are in `../signing-rev9/RESULT.md` (it supersedes the earlier record there).
+
+### os_prove for a Conserves statement [code; tested; run]
+
+Before this, os_prove / os_refute had no route that could prove a universal `Conserves D g`, so a conservation unit
+whose writer drops the lam range ended LC-UNDECIDED even when its statement is true (control C3 L1; pilot 1 w08,
+w10). Conservation of a flux-form update telescopes for every lam, so the library lemma `conserves_of_telescoping`
+proves it once its potential Φ is given.
+
+- **The route** (`witness.conserves_proof`, called by `equiv.plan` when `witness.lit_proof` has no proof of a
+  universal, un-negated fresh literal): the statement is the fresh normal form (`∀ params, (Dom) → (Conserves D g)`,
+  the parameters already renamed to the reference's by the fit, after N1/N2), and the proof is one fixed tactic,
+  `exact conserves_of_telescoping Φ_ref (by intros; <EQ battery>)`, after the usual intro / domain / `≠ 0` lines.
+  The battery is `structure.eq_for(X)`: EQ, or EQ_SQRT (MINMAX_TAC first) when the flux prints `Real.sqrt`.
+- **Φ_ref** (`witness.telescoping_flux`) is read off the reference's increment, which lean_cert writes as
+  `fun qm2 qm1 q0 qp1 qp2 => (u0 - c * (X - Y)) - u0`: Φ_ref = `fun qm1 q0 qp1 qp2 => -(c * X)`, given only when Y
+  is X shifted one cell left (simultaneous renaming) and X does not use qm2, i.e. when the reference's own increment
+  is Φ_ref's telescoping difference. 38 of the 40 conservation references give one; the nonconservative Burgers
+  update (Y is not X shifted) and the shallow-water nonconservative one (not of that form) do not, and those units
+  keep the old behaviour. The plan and an LC-PROVED / OS-PROVED label proved by this route keep `os_prove_route`
+  (`by`, `phi`).
+- **Soundness.** os_prove is a Lean proof of the fresh statement itself, so it is sound whatever Φ_ref is; a wrong
+  or unsuitable Φ_ref only fails to prove (the unit then stays LC-UNDECIDED, routed to the reads, never an error).
+  The consistency guard (os_prove and os_refute both proved: HARNESS_ERROR) is untouched.
+- **No os_refute route was added for Conserves.** But the os_refute the harness already had (`witness.lit_proof` on
+  the negated literal: a parameter point and a searched periodic state where one step changes the sum,
+  `witness._conserves`) does apply to a Conserves. So a false fresh Conserves without the lam range is LC-FALSE when
+  that search finds a state (tested: `FALSE_TEXT` in `test_harness.py`, refuted at lam = -1/2 in Lean) and
+  LC-UNDECIDED (to the reads) when it does not. The brief's sentence "LC-FALSE cannot arise for conservation" does
+  not hold for this harness and is not written here as a rule; no control or pilot unit reaches LC-FALSE.
+- Tests (`test_harness.py`): Φ_ref read from the references (upwind; update-form upwind, which is a flux difference
+  too; a 4-point MUSCL flux; none for the two nonconservative ones); the rules with simulated Lean answers (os_prove
+  proved -> LC-PROVED with the route; not proved -> LC-UNDECIDED; FALSE_TEXT's os_refute -> LC-FALSE; both ->
+  HARNESS_ERROR; no telescoping route for a negated Conserves); and in Lean (`test_conserves_os_prove_in_lean`,
+  skipped without Mathlib): C3 L1's statement proved; a true variant with increment `-|lam| * (q0 0 - qm1 0)` (equal
+  to the reference's for lam > 0, not Φ_ref's difference for lam < 0) not proved; FALSE_TEXT not proved, refuted.
+- Development check before the control run (`/tmp`, one Lean batch at N): the tactic as written proved the os_prove
+  of C3 L1 and of pilot 1 w08 and w10 (their N1-normalized texts) on the first try, 3 of 3, 5 s in all. Not tuned
+  after that; the control and pilot runs are in `../signing-rev9/RESULT.md`.
+
+### The staged definitions file (stager)
+
+`common/functions.md` quotes only `docs/spec-format.md:234-238`: the function table's header (with its separator
+line) and the `abs`, `min` / `max`, `minmod` rows. The `physverify/expr.py:151-155` docstring is no longer staged
+(it named the checker's AST, its Lean mirror and `sign_cells`). The anchor refusal covers the header and the three
+rows (a range moved one line up or down is refused; tested). That the staged minmod row and `piecewise`'s docstring
+state the same definition is now a test outside the writer input (`tests/test_fresh_writer_tools.py`,
+`test_staged_minmod_agrees_with_the_checker`).
+
+### score.py label text
+
+The pilot zero-error rule and the rates line print `score.ERRORS_TEXT` (the labels of ERRORS joined by " + ":
+MISMATCH + OS-FALSE + LC-FALSE), so the printed rule names every label k counts. Test:
+`test_printed_error_rule_names_every_error_label` (`test_scoring.py`).
