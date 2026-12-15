@@ -343,11 +343,13 @@ def test_prompt_is_deterministic_and_committed():
     assert a == b == RB.PROMPT_OUT.read_bytes()
 
 
-def test_prompt_changes_only_the_two_ranges_and_keeps_the_match_rule():
+def test_prompt_changes_only_the_three_ranges_and_keeps_the_match_rule():
     old = RB.PROMPT_IN.read_text().split("\n")
     new = RB.referee_prompt().decode().split("\n")
     ops = [op for op in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if op[0] != "equal"]
-    assert [(i1, i2) for _, i1, i2, _, _ in ops] == [(11, 13), (20, 22)]    # 0-based: lines 12-13 and 21-22
+    # 0-based: one line inserted after line 7 (revision 9, A'': common/functions.md), lines 12-13 and 21-22
+    assert [(i1, i2) for _, i1, i2, _, _ in ops] == [(7, 7), (11, 13), (20, 22)]
+    assert ops[0][0] == "insert" and ops[0][4] - ops[0][3] == 1
     para = RB.match_rule_paragraph(RB.referee_prompt().decode())
     assert para == RB.match_rule_paragraph(RB.PROMPT_IN.read_text())
     assert sha(" ".join(para.split("\n"))[len(RB.MATCH_RULE_HEAD):].encode()) == RB.MATCH_RULE_SHA256
@@ -475,6 +477,82 @@ def test_builder_refuses_out_inside_repo(staged, tmp_path):
         RB.write_bundles(root, {"r1": stage}, HERE.parent / "runs-tmp")
     with pytest.raises(SC.Refused):
         RB.write_bundles(HERE / "controls-v3b", {"r1": stage}, tmp_path / "o")
+
+
+# ---------------------------------------------------------------- common/functions.md in the bundles (rev 9, A'')
+
+def test_rev9_stage_bundles_hold_functions_md(bundled):
+    """A revision 9 stage holds common/functions.md; every bundle built from it holds the same bytes, the stager's
+    plan (stage_writer.functions_md, sha256 e5af8885...), and the manifest records it."""
+    import stage_writer as SW
+    root, out, _, _ = bundled
+    assert sha(SW.functions_md()) == "e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58"
+    man = json.loads((root / "bundles.json").read_text())
+    assert man["functions_md"]["present"] is True and man["functions_md"]["sha256"] == sha(SW.functions_md())
+    for b in man["bundles"]:
+        assert b["functions_md"] is True and b["staged_sha256"][RB.FUNCTIONS] == sha(SW.functions_md())
+        assert (out / b["id"] / RB.FUNCTIONS).read_bytes() == SW.functions_md()
+
+
+def copy_stage(stage: Path, dst: Path) -> Path:
+    shutil.copytree(stage, dst)
+    return dst
+
+
+def test_stage_with_another_functions_md_is_refused(staged, tmp_path):
+    stage, man = staged
+    bad = copy_stage(stage, tmp_path / "stage" / "s1")
+    p = bad / RB.FUNCTIONS
+    p.write_bytes(p.read_bytes().replace(b"minmod", b"minmod2", 1))
+    stm, recs = fabricated(man)
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    problems = RB.check_stage(SC.WriterRun(root / "writer" / "r1"), bad)
+    assert problems == [f"{bad}: {RB.FUNCTIONS} is not the stager's (stage_writer.functions_md)"]
+    with pytest.raises(SC.Refused, match="functions.md is not the stager's"):
+        RB.build(root, {"r1": bad})
+
+
+def test_pre_rev9_stage_gives_bundles_without_functions_md(staged, tmp_path):
+    """A stage without common/functions.md (before revision 9, e.g. pilot 1): no file in any bundle, the build
+    succeeds, and the rest of each bundle is byte-identical to the revision 9 build."""
+    stage, man = staged
+    old = copy_stage(stage, tmp_path / "stage" / "s1")
+    (old / RB.FUNCTIONS).unlink()
+    stm, recs = fabricated(man)
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    assert RB.check_stage(SC.WriterRun(root / "writer" / "r1"), old) == []
+    RB.write_bundles(root, {"r1": old}, tmp_path / "out")
+    bm = json.loads((root / "bundles.json").read_text())
+    assert bm["functions_md"]["present"] is False and bm["functions_md"]["sha256"] is None
+    root9 = write_run(tmp_path / "run9", "r1", man, stm, recs)
+    RB.write_bundles(root9, {"r1": stage}, tmp_path / "out9")
+    for b in bm["bundles"]:
+        assert b["functions_md"] is False and RB.FUNCTIONS not in b["staged_sha256"]
+        assert not (tmp_path / "out" / b["id"] / RB.FUNCTIONS).exists()
+        with9 = staged_bytes(tmp_path / "out9" / b["id"])
+        assert staged_bytes(tmp_path / "out" / b["id"]) == {k: v for k, v in with9.items() if k != RB.FUNCTIONS}
+
+
+def test_scan_covers_functions_md(bundled):
+    root, out, _, _ = bundled
+    bid = next(iter(json.loads((root / "bundle-map.json").read_text())["bundles"]))
+    files = staged_bytes(out / bid)
+    brief = (root / "briefs" / f"{bid}.md").read_bytes()
+    ref = next(iter(json.loads(SC.REFS.read_text())["references"].values()))["statement"]
+    assert RB.FUNCTIONS in files
+    for plant, what in ((ref, "store or reference"), ("MISMATCH", "label"), (" w03 ", "writer id"),
+                        ("0 < lam", "forbidden")):
+        bad = dict(files)
+        bad[RB.FUNCTIONS] = files[RB.FUNCTIONS] + plant.encode()
+        hits = RB.scan_bundle(bad, brief, {}, [ref], ["r1"], [], set())
+        assert any(h.startswith(f"{RB.FUNCTIONS}: ") and what in h for h in hits), (plant, hits)
+
+
+def test_referee_brief_names_functions_md_once():
+    text = RB.referee_prompt().decode()
+    (line,) = [x for x in text.split("\n") if "functions.md" in x]
+    assert line == ("`/work/common/functions.md` gives the functions a spec may use, `abs`, `min` / `max` and "
+                    "`minmod`, as the spec format defines them.")
 
 
 # ---------------------------------------------------------------- referee scoring

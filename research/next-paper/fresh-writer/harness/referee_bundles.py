@@ -7,14 +7,16 @@ Usage:
       --out /tmp/rb/<neutral name>
 
 --prompt writes `fresh-writer/referee-prompt.md`: arm 10.ii's `prompt.md` (sha256 checked: PROMPT_SHA256) with section
-10's diff applied (DIFF: lines 11-13 and 18-23, nothing else), after checking that the input's match rule is
+10's diff applied (DIFF: one line added after line 7, naming common/functions.md (revision 9, A''); lines 11-13 and
+18-23; nothing else), after checking that the input's match rule is
 `build_10ii.MATCH_RULE`, whose sha256 is section 10's (MATCH_RULE_SHA256; the sha of the rule's one-line text, as
 10.ii's key.json `design.match_rule_sha256`), and that the output's match-rule paragraph is byte-identical to the
 input's. Prints the output's sha256.
 
 --bundle reads each writer run of <run>/writer/<name>/ (stage-manifest.json, statements.json, equiv.json; see
 SCORING.md) and its staged folder (the stager's --out: common/, tasks.md, schema.md; the spec bytes and task line of
-every id are checked against the manifest's input sha, and the library and excerpts against the stager's plan). Every
+every id are checked against the manifest's input sha, the library and excerpts against the stager's plan, and
+common/functions.md, when the stage holds it, against the stager's plan too: stage_writer.functions_md()). Every
 unit (one stage-manifest id: one writer input, PREREG-S section 3) that has an elaborated statement with a reference
 is bundled: section 10's labels, and the units routed to the located reads, whose final label is always one of them.
 Not bundled, and listed in the bundle manifest with their label: MISSING, ELAB_FAIL, HARNESS_ERROR, NO_REFERENCE and
@@ -25,13 +27,20 @@ several unit keys) is one statement file; the map lists all its keys, and the sc
 each of them. A file is bundled if any key of its group has a bundled label; the keys that do not are listed.
 
 Each bundle, staged at <out>/<bundle id>/ (outside the repository): common/ = the writer's library and two excerpts,
-and the spec of each bundled unit as common/specs/<file id>.json; bundles/x/statements/<file id>.lean =
+common/functions.md if the writer's stage holds it (revision 9, A''), and the spec of each bundled unit as
+common/specs/<file id>.json; bundles/x/statements/<file id>.lean =
 build_10ii.render of the fresh statement (10.ii's format). Its brief, referee-prompt.md with the count and the table
 of this bundle, is written to <run>/briefs/<bundle id>.md. Bundle ids `r` + 6 digits and file ids `s` + 6 digits come
 from sha256 of SEED_R with the unit's run and writer id (file) or the bundle's file ids (bundle): they carry neither
 the run, the writer id nor the stage order, and never match a 10.ii or G1-enc bundle id.
 
-The scan (refusal on any hit), over every staged path and byte and the brief: 10.ii's (stage_10ii.BUNDLE_ID and
+The referee sees the definitions the writer saw, no more: a revision 9 stage holds common/functions.md and so does
+each bundle built from it; a stage without it (before revision 9, e.g. pilot 1) gives bundles without it, and the
+build still succeeds (the brief names the file either way: it is one file for every bundle). The writer runs of one
+--bundle call must agree on it (all with or all without; else refused). The bundle manifest records it
+(`functions_md`, at the top level and per bundle).
+
+The scan (refusal on any hit), over every staged path and byte and the brief (common/functions.md included): 10.ii's (stage_10ii.BUNDLE_ID and
 stage_run.BUNDLE_ID, build_v2.FORBIDDEN outside a library identifier, build_10ii.EXTRA_FORBIDDEN), the harness labels
 (LABEL_TOKENS), writer ids, the run names and every bundle id; and, on every byte except the fresh statement itself
 and the parts render derives from it (which are what the referee must read), stage_writer.WRITER_FORBIDDEN and the
@@ -78,9 +87,14 @@ LABEL_TOKENS = ["MISMATCH", "MATCH", "OS-PROVED", "OS-FALSE", "OS-UNDECIDED", "B
                 "NO_REFERENCE", "AMBIGUOUS"]
 WRITER_ID = re.compile(r"(?<![A-Za-z0-9])w\d{2,3}(?![A-Za-z0-9])")
 OUR_ID = re.compile(r"(?<![A-Za-z0-9])[rs]\d{6}(?![A-Za-z0-9])")
+COMMON = ("common/lib/PhysVerify/Scheme.lean", "common/claimkinds-excerpt.md", "common/spec-format-excerpt.md")
+FUNCTIONS = "common/functions.md"          # revision 9, A'': bundled when the writer's stage holds it
 
 # PREREG-S section 10, the whole diff against 10.ii's prompt.md (verbatim; test_scoring checks it against PREREG-S)
 DIFF = """\
+@@ prompt.md l.7-7 @@
+ the files, and you must quote the lines it rests on.
++`/work/common/functions.md` gives the functions a spec may use, `abs`, `min` / `max` and `minmod`, as the spec format defines them.
 @@ prompt.md l.11-13 @@
  A physics checker reads a spec file (JSON) that describes a numerical scheme for a scalar conservation law and makes
 -claims about it. For each of the 29 units below, the checker wrote a Lean 4 statement which is supposed to say
@@ -229,7 +243,14 @@ def check_stage(run: SC.WriterRun, stage: Path) -> list[str]:
     for rel, data in plan.items():
         if not (stage / rel).is_file() or (stage / rel).read_bytes() != data:
             bad.append(f"{stage}: {rel} is not the stager's")
+    if has_functions(stage) and (stage / FUNCTIONS).read_bytes() != SW.functions_md():
+        bad.append(f"{stage}: {FUNCTIONS} is not the stager's (stage_writer.functions_md)")
     return bad
+
+
+def has_functions(stage: Path) -> bool:
+    """Whether the writer's stage holds common/functions.md (revision 9 on; absent before, e.g. pilot 1)."""
+    return (stage / FUNCTIONS).is_file()
 
 
 def order_key(run: str, wid: str) -> str:
@@ -354,8 +375,11 @@ def build(run_dir: Path, stages: dict[str, Path]) -> dict:
         raise Refused(f"{PROMPT_OUT} is not what --prompt writes; run --prompt and commit it first")
     runs, units, specs, refs = load_runs(run_dir, stages)
     stage0 = stages[runs[0].name]
-    common = {rel: (stage0 / rel).read_bytes() for rel in
-              ("common/lib/PhysVerify/Scheme.lean", "common/claimkinds-excerpt.md", "common/spec-format-excerpt.md")}
+    with_fn = {r.name: has_functions(stages[r.name]) for r in runs}
+    if len(set(with_fn.values())) != 1:
+        raise Refused(f"the writer runs' stages disagree on {FUNCTIONS} (present: {with_fn}); bundle them apart")
+    functions = with_fn[runs[0].name]
+    common = {rel: (stage0 / rel).read_bytes() for rel in COMMON + ((FUNCTIONS,) if functions else ())}
     ok = lambda u: u["label"] not in SC.NOT_BUNDLED + ("RUN_FAILED",)  # noqa: E731
     keep, seen = [], set()
     for u in units:                        # one statement file per stage-manifest id: bundled if any key of it is
@@ -422,8 +446,10 @@ def build(run_dir: Path, stages: dict[str, Path]) -> dict:
         "inputs": {r.name: {**r.input_shas(), "stage_listing": stage_run.listing_sha(stages[r.name].parent,
                                                                                      stages[r.name].name)}
                    for r in runs},
+        "functions_md": {"present": functions, "sha256": sha256(common[FUNCTIONS]) if functions else None,
+                         "rule": "bundled iff the writer's stage holds it (revision 9, A'')"},
         "bundles": [{"id": b["id"], "files": len(b["members"]), "bytes": b["bytes"],
-                     "brief_sha256": sha256(b["brief"]),
+                     "brief_sha256": sha256(b["brief"]), "functions_md": FUNCTIONS in b["files"],
                      "staged_sha256": {rel: sha256(d) for rel, d in sorted(b["files"].items())}} for b in out],
         "not_bundled": left}
     return {"bundles": out, "map": mp_bytes, "manifest": SC.dump(manifest)}

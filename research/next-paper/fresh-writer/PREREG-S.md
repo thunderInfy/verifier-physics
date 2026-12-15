@@ -1319,6 +1319,9 @@ hypothesis ("H-other"), counted as families by the same rule.
   `build_10ii.prompt` does for its 29), the whole diff against 10.ii's `prompt.md` is:
 
   ```diff
+  @@ prompt.md l.7-7 @@
+   the files, and you must quote the lines it rests on.
+  +`/work/common/functions.md` gives the functions a spec may use, `abs`, `min` / `max` and `minmod`, as the spec format defines them.
   @@ prompt.md l.11-13 @@
    A physics checker reads a spec file (JSON) that describes a numerical scheme for a scalar conservation law and makes
   -claims about it. For each of the 29 units below, the checker wrote a Lean 4 statement which is supposed to say

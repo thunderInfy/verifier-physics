@@ -5,6 +5,7 @@ You are an independent referee. You have no repository, no git and no network: o
 `/work/bundles/x/statements/`. Read them with ordinary file tools. You may
 write small scripts in /tmp to help you (a parser, an expander), but every verdict must rest on your own reading of
 the files, and you must quote the lines it rests on.
+`/work/common/functions.md` gives the functions a spec may use, `abs`, `min` / `max` and `minmod`, as the spec format defines them.
 
 ## What is being claimed
 
