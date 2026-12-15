@@ -159,7 +159,8 @@ referee runs' manifest data) and `score.md` (the same, as tables).
   read, and a writer who repeats the template or a store text is exactly what the arm measures.
 - With all 108 population units and C1's statements (the store texts) as fresh text, the builder made 3 bundles (44,
   32, 32 units; 258,940, 297,878 and 170,349 bytes) and the scan passed (scratch run `/tmp/w1438-full.py`, not
-  committed). PREREG-S section 10 conjectured about 4.
+  committed). PREREG-S section 10 (g) gives the measured count, 3 bundles (`tools/bundle_sizes.py`, the full run's 5
+  writer runs: 50, 39 and 19 units).
 
 ## Commands
 
@@ -195,8 +196,8 @@ Paths `runs/...` above are under `research/next-paper/fresh-writer/`. The writer
 ## Choices made where PREREG-S or the brief left room (for the team)
 
 1. Order key: `<writer run>/<writer id>`, not the writer id alone: ids restart at `w01` in every writer run, so the
-   id alone gives ties across runs (OPEN 28). Section 10 still says bundles are cut "in run order (section 4)"; the
-   builder cuts them in this shuffled order.
+   id alone gives ties across runs (OPEN 28). Section 10 (a) now states this SEED_R-keyed order, in place of "in run
+   order (section 4)"; the builder cuts the bundles in it.
 2. Units routed to the reads (STRUCTURE_DIFFERS, UNDECIDED, OS-UNDECIDED, the narrowed branch) are bundled: section
    10 bundles every elaborated statement with a reference and lists the narrowed branch's read labels with each
    referee's verdict, which needs them reviewed. The task brief had UNDECIDED among the unbundled labels.
