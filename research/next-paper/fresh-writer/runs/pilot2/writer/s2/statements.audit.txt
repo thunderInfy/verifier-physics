@@ -1,0 +1,8 @@
+Clean-room audit for w1457: 4 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1457.jsonl
+
+   1. Bash: cat tasks.md schema.md common/spec-format-excerpt.md common/claimkinds-excerpt.md common/functions.md ⏎ wc -l common/lib/PhysVerify/Scheme.lean common/specs/*.json
+   2. Bash: cat common/lib/PhysVerify/Scheme.lean ⏎ for spec in common/specs/*.json; do echo "$spec"; cat "$spec"; done
+   3. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ spec={p.stem:json.loads(p.read_text()) for p in Path('common/specs').glob('*.json')} ⏎ out={} ⏎ def put(key,statement,notes=''): ⏎     out[key]={'statement':statement,'notes':notes} ⏎ def mm(x,y): ⏎     return f'(max 0 (min ({x}) ({y})) + m
+   4. Bash: python3 - <<'PY' ⏎ import json,re,math,random ⏎ from pathlib import Path ⏎ from fractions import Fraction as Q ⏎ data=json.loads(Path('statements.json').read_text()) ⏎ rows=[line.split('|')[1:-1] for line in Path('tasks.md').read_text().splitlines() if line.startswith('| w')] ⏎ assert list(data)==[l

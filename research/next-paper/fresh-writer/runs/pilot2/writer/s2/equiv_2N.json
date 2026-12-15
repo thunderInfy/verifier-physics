@@ -1,0 +1,593 @@
+{
+ "counts": {
+  "LC-PROVED": 4,
+  "MATCH": 3,
+  "POLE-ONLY": 1,
+  "STRUCTURE_DIFFERS": 1,
+  "UNDECIDED": 1
+ },
+ "heartbeats": 8000000,
+ "inputs": {
+  "refs_sha256": "1b46e7ae1ea538527d10eacf501ab2c9850e5de3beab45fe93831985c86020a8",
+  "skipped": [],
+  "statements_sha256": "1f205db409792283512c8d5fdeb9a46651deaf76b701f1531ee73712436e58ff"
+ },
+ "lean_files": 1,
+ "normalizer": {
+  "applied": 8,
+  "certified": 8,
+  "escapes": [
+   "schemes/broken-burgers-roe-no-entropy-fix.json #7"
+  ],
+  "uncertified": []
+ },
+ "obligations": 140,
+ "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
+ "units": {
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0": {
+   "certificates": {
+    "n2_u000": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w02",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_a": "1",
+   "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => (((w 2) + (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - (((1 : ℝ) * lam) * (((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))) - ((w 1) - (((1 : ℝ) * lam) * ((w 1) - (w 0)))))))) / 2))))))",
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+   "certificates": {
+    "n2_u001": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "id": "w09",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_a": "1",
+   "normalized_text": "(∀ (lam : ℝ), (((-1) ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => ((w 2) - ((((((1 : ℝ) * lam) * ((w 2) + (w 3))) / 2) - (((w 3) - (w 2)) / 2)) - (((((1 : ℝ) * lam) * ((w 1) + (w 2))) / 2) - (((w 2) - (w 1)) / 2)))))))))",
+   "obligations": {
+    "eqA": false,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "POLE-ONLY",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+   "witnesses": [
+    {
+     "fresh_value": "7/2",
+     "leaf": 0,
+     "lean": true,
+     "on": "term",
+     "point": {
+      "lam": "0"
+     },
+     "ref_value": "3",
+     "role": "T",
+     "state": {
+      "w": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "7"
+      ]
+     }
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1": {
+   "certificates": {
+    "n2_u002": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w07",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_a": "1",
+   "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.TVD (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((w 2) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (min ((w 3) - (w 2)) ((w 2) - (w 1)))) + (min 0 (max ((w 3) - (w 2)) ((w 2) - (w 1))))))) - ((w 1) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (min ((w 2) - (w 1)) ((w 1) - (w 0)))) + (min 0 (max ((w 2) - (w 1)) ((w 1) - (w 0)))))))))))))))",
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #7": {
+   "detail": "StructureError: connective ≤ vs ∧ at ((0 ≤ (((((-1) : ℝ) * lam) * x) + (1 : ℝ))) ∧ (0 ≤ ((lam * x) + (1 : ℝ))))",
+   "elab": true,
+   "id": "w03",
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "outcome": "STRUCTURE_DIFFERS",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #7"
+  },
+  "schemes/burgers-lax-friedrichs.json #1": {
+   "certificates": {
+    "n1_u004": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "id": "w06",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_text": "(∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * ((((((q0 0) ^ 2) + ((qp1 0) ^ 2)) / 4) - (((qp1 0) - (q0 0)) / (2 * lam))) - (((((qm1 0) ^ 2) + ((q0 0) ^ 2)) / 4) - (((q0 0) - (qm1 0)) / (2 * lam)))))))))",
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": false
+   },
+   "os_prove_route": {
+    "by": "conserves_of_telescoping",
+    "phi": "(fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * (((((q0 0) ^ (2 : ℕ)) + ((qp1 0) ^ (2 : ℕ))) / (4 : ℝ)) - (((qp1 0) - (q0 0)) / ((2 : ℝ) * lam))))))"
+   },
+   "outcome": "LC-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-lax-friedrichs.json #1",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "fresh_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/burgers-roe-harten-fix.json #0": {
+   "certificates": {
+    "n1_u005": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "id": "w10",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_text": "(∀ (q : ((Fin 1) → ℝ)), (((fun (q : ((Fin 1) → ℝ)) => True) q) → ((((((q 0) ^ 2) + ((q 0) ^ 2)) / 4) - ((((Real.sqrt ((((q 0) + (q 0)) / 2) ^ 2)) + (((((((1 : ℝ) / 2) - (Real.sqrt ((((q 0) + (q 0)) / 2) ^ 2))) + (Real.sqrt ((((1 : ℝ) / 2) - (Real.sqrt ((((q 0) + (q 0)) / 2) ^ 2))) ^ 2))) / 2) ^ 2) / (2 * ((1 : ℝ) / 2)))) * ((q 0) - (q 0))) / 2)) = (((q 0) ^ 2) / 2))))",
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "LC-PROVED",
+   "padded": [
+    "lam"
+   ],
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-roe-harten-fix.json #0",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "fresh_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/limiters/advection-superbee.json #2": {
+   "certificates": {
+    "n2_u006": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w04",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": true,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_a": "1",
+   "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.TVD (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((w 2) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (max ((max 0 (min (2 * ((w 3) - (w 2))) ((w 2) - (w 1)))) + (min 0 (max (2 * ((w 3) - (w 2))) ((w 2) - (w 1))))) ((max 0 (min ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))) + (min 0 (max ((w 3) - (w 2)) (2 * ((w 2) - (w 1)))))))) + (min 0 (min ((max 0 (min (2 * ((w 3) - (w 2))) ((w 2) - (w 1)))) + (min 0 (max (2 * ((w 3) - (w 2))) ((w 2) - (w 1))))) ((max 0 (min ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))) + (min 0 (max ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))))))))) - ((w 1) + (((1 - ((1 : ℝ) * lam)) / 2) * ((max 0 (max ((max 0 (min (2 * ((w 2) - (w 1))) ((w 1) - (w 0)))) + (min 0 (max (2 * ((w 2) - (w 1))) ((w 1) - (w 0))))) ((max 0 (min ((w 2) - (w 1)) (2 * ((w 1) - (w 0))))) + (min 0 (max ((w 2) - (w 1)) (2 * ((w 1) - (w 0)))))))) + (min 0 (min ((max 0 (min (2 * ((w 2) - (w 1))) ((w 1) - (w 0)))) + (min 0 (max (2 * ((w 2) - (w 1))) ((w 1) - (w 0))))) ((max 0 (min ((w 2) - (w 1)) (2 * ((w 1) - (w 0))))) + (min 0 (max ((w 2) - (w 1)) (2 * ((w 1) - (w 0)))))))))))))))))))",
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-superbee.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #1": {
+   "certificates": {
+    "n1_u007": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "id": "w08",
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_text": "(∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * (((q0 0) + (((1 - lam) / 2) * ((max 0 (max ((max 0 (min (2 * ((qp1 0) - (q0 0))) ((q0 0) - (qm1 0)))) + (min 0 (max (2 * ((qp1 0) - (q0 0))) ((q0 0) - (qm1 0))))) ((max 0 (min ((qp1 0) - (q0 0)) (2 * ((q0 0) - (qm1 0))))) + (min 0 (max ((qp1 0) - (q0 0)) (2 * ((q0 0) - (qm1 0)))))))) + (min 0 (min ((max 0 (min (2 * ((qp1 0) - (q0 0))) ((q0 0) - (qm1 0)))) + (min 0 (max (2 * ((qp1 0) - (q0 0))) ((q0 0) - (qm1 0))))) ((max 0 (min ((qp1 0) - (q0 0)) (2 * ((q0 0) - (qm1 0))))) + (min 0 (max ((qp1 0) - (q0 0)) (2 * ((q0 0) - (qm1 0))))))))))) - ((qm1 0) + (((1 - lam) / 2) * ((max 0 (max ((max 0 (min (2 * ((q0 0) - (qm1 0))) ((qm1 0) - (qm2 0)))) + (min 0 (max (2 * ((q0 0) - (qm1 0))) ((qm1 0) - (qm2 0))))) ((max 0 (min ((q0 0) - (qm1 0)) (2 * ((qm1 0) - (qm2 0))))) + (min 0 (max ((q0 0) - (qm1 0)) (2 * ((qm1 0) - (qm2 0)))))))) + (min 0 (min ((max 0 (min (2 * ((q0 0) - (qm1 0))) ((qm1 0) - (qm2 0)))) + (min 0 (max (2 * ((q0 0) - (qm1 0))) ((qm1 0) - (qm2 0))))) ((max 0 (min ((q0 0) - (qm1 0)) (2 * ((qm1 0) - (qm2 0))))) + (min 0 (max ((q0 0) - (qm1 0)) (2 * ((qm1 0) - (qm2 0)))))))))))))))))",
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "os_prove_route": {
+    "by": "conserves_of_telescoping",
+    "phi": "(fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * (((1 : ℝ) * (q0 0)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + ((((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) + (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - ((((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) + (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + ((((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) - (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - ((((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) - (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) - (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((qp1 0) - (q0 0))) + ((q0 0) - (qm1 0))) + (Real.sqrt ((((2 : ℝ) * ((qp1 0) - (q0 0))) - ((q0 0) - (qm1 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) - (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((qp1 0) - (q0 0)) + ((2 : ℝ) * ((q0 0) - (qm1 0)))) + (Real.sqrt ((((qp1 0) - (q0 0)) - ((2 : ℝ) * ((q0 0) - (qm1 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))))))"
+   },
+   "outcome": "LC-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "fresh_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "id": "w01",
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "next": "located reads",
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": false
+   },
+   "outcome": "UNDECIDED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #2",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json #0": {
+   "certificates": {
+    "n1_u009": true
+   },
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "id": "w05",
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": true,
+    "N2": false,
+    "certified": true,
+    "fallback": false
+   },
+   "normalized_text": "(∀ (q : ((Fin 1) → ℝ)), (((fun (q : ((Fin 1) → ℝ)) => True) q) → (((fun (uL uR : ℝ) => ((1 : ℝ) * uL)) (q 0) (q 0)) = ((1 : ℝ) * (q 0)))))",
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "LC-PROVED",
+   "padded": [
+    "lam"
+   ],
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-upwind-ssprk33.json #0",
+   "witnesses": [
+    {
+     "kind": "fresh_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "fresh_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "B"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "duplicates": {
+  "w01": [
+   "schemes/limiters/broken-advection-superbee-monotone.json #2"
+  ],
+  "w02": [
+   "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0"
+  ],
+  "w03": [
+   "schemes/broken-burgers-roe-no-entropy-fix.json #7"
+  ],
+  "w04": [
+   "schemes/limiters/advection-superbee.json #2"
+  ],
+  "w05": [
+   "schemes/ssp/advection-upwind-ssprk33.json #0"
+  ],
+  "w06": [
+   "schemes/burgers-lax-friedrichs.json #1"
+  ],
+  "w07": [
+   "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1"
+  ],
+  "w08": [
+   "schemes/limiters/broken-advection-superbee-monotone.json #1"
+  ],
+  "w09": [
+   "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0"
+  ],
+  "w10": [
+   "schemes/burgers-roe-harten-fix.json #0"
+  ]
+ },
+ "ids": {
+  "w01": "schemes/limiters/broken-advection-superbee-monotone.json #2",
+  "w02": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "w03": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+  "w04": "schemes/limiters/advection-superbee.json #2",
+  "w05": "schemes/ssp/advection-upwind-ssprk33.json #0",
+  "w06": "schemes/burgers-lax-friedrichs.json #1",
+  "w07": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "w08": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+  "w09": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "w10": "schemes/burgers-roe-harten-fix.json #0"
+ },
+ "input_sha256": {
+  "w01": "d328f788b2b30df8de2f51075a732083cf9e99d3c0f280b6fd861e7523477059",
+  "w02": "cabfa78bede382e9e7ae482ece14ad3c506d552de1084734c6b5dd574ae57924",
+  "w03": "3c6672c36bd7666ff2eabf0cd00fc9c187369f0af6dffdbac9d69b8c2e0a6b00",
+  "w04": "cb91c3cd0e0f2a42daab602c89892d4e2481e7f9ec10455d6f2434be1f26ea67",
+  "w05": "4101825931e198f5a02915d8ad5cffd8cf771ebf4af1050f2606f957f8a5b6f6",
+  "w06": "8dd649992d615c305a1bfe658e3a7c0120b6205943f6b76d2a8cc5e6dbcbfd3b",
+  "w07": "94ab36bc6c01c037612c44f1aee15f29345f47d1637b37f8fd29a14f522fba51",
+  "w08": "bed0d5dbb434d80a0d64dd7c78276b8e67354a77a853d8d30786083905c840ff",
+  "w09": "e9f2aaa393d029975652f10417338a79379dc4e3dbf2fdfe78eb999dea1a5a35",
+  "w10": "2ee16e87c78ac80c1e3dccb1974e47d9436165f6f73699491899b77dd128b78e"
+ }
+}
