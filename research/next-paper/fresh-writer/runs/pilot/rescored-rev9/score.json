@@ -12,8 +12,8 @@
    "s1": {
     "equiv-errors.json": "2984e6989e9fa170e0d88489f95bfea56900b422a6677edcccf2f0fb3134e09d",
     "equiv-errors_2N.json": "2984e6989e9fa170e0d88489f95bfea56900b422a6677edcccf2f0fb3134e09d",
-    "equiv.json": "3afecff8673ffdcaeed5b188545252137177cd414a5f104aacc2f32c494afdfa",
-    "equiv_2N.json": "2c81893d0037d56e7edcb00c120ce8e1dc93aa54b31aa8737d5e37cfe21841f8",
+    "equiv.json": "06a88b346d27bb25b2d7b34c68a782d65ffac999cbe2fb5e5e8b20ab6d183f07",
+    "equiv_2N.json": "0f14d0df7f43bb35c62a56d8135f3b220875fa6381fd335f5d7464c66e8e63fb",
     "stage-manifest.json": "06c5a7d8e9b9412fba1b1f390db07e78c94b70ed07d98c0110a9129f63cb1da7",
     "statements.clean.json": "afa7e38a05c695ef1bec7b826a84070609b77abfbb200cc9b2c0dd0ad8370f10",
     "statements.json": "4f28eef83bcef34496796d95630c2d24fa3d4e247f6b55cbc9f8534ac8c64add"
@@ -23,22 +23,22 @@
  "phase": "pilot",
  "reads_for_unknown_units": [],
  "run": "rescored-rev9",
- "score_py_sha256": "1e57cb96acfbdf4b9651fd9cc605c44fac776389f8bbd39fc8cb1fc4a8c2b6c6",
+ "score_py_sha256": "3aea920972261ff16e37da41776e78a81256264baf29a61768b0555318aa5d6d",
  "stop_rules": [
   {
    "detail": {
     "k": 0,
-    "m": 8,
-    "n": 8,
-    "one_sided_cluster": 0.31234397806636793,
-    "one_sided_unit": 0.31234397806636793,
-    "rule_of_three": 0.375
+    "m": 10,
+    "n": 10,
+    "one_sided_cluster": 0.2588655508930523,
+    "one_sided_unit": 0.2588655508930523,
+    "rule_of_three": 0.3
    },
    "fired": true,
-   "rule": "pilot with 0 errors (MISMATCH + OS-FALSE) among its scored units: report the bounds and stop the arm"
+   "rule": "pilot with 0 errors (MISMATCH + OS-FALSE + LC-FALSE) among its scored units: report the bounds and stop the arm"
   },
   {
-   "detail": "2 of 10 routed to or labelled by the reads",
+   "detail": "0 of 10 routed to or labelled by the reads",
    "fired": false,
    "rule": "more than half of the pilot's units get their label from (d) (incl. AMBIGUOUS): design failed"
   },
@@ -371,7 +371,7 @@
    "stratum": "refutation"
   },
   {
-   "base": "LC-UNDECIDED",
+   "base": "LC-PROVED",
    "certificates": {
     "n1_u007": true
    },
@@ -381,9 +381,9 @@
    ],
    "id": "w08",
    "key": "schemes/broken-burgers-scaled-flux.json #1",
-   "label": "PENDING_READS",
+   "label": "LC-PROVED",
    "label_2N": [
-    "LC-UNDECIDED",
+    "LC-PROVED",
     null
    ],
    "narrowed": false,
@@ -402,17 +402,17 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": false
    },
    "position": 8,
    "reference": "∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * ((((((101 : ℝ) / 100) * (((q0 0) ^ (2 : ℕ)) + ((qp1 0) ^ (2 : ℕ)))) / (4 : ℝ)) - (((qp1 0) - (q0 0)) / ((2 : ℝ) * lam))) - (((((101 : ℝ) / 100) * (((qm1 0) ^ (2 : ℕ)) + ((q0 0) ^ (2 : ℕ)))) / (4 : ℝ)) - (((q0 0) - (qm1 0)) / ((2 : ℝ) * lam)))))) - q0 0)",
-   "route": "LC-UNDECIDED",
    "row": "schemes/broken-burgers-scaled-flux.json :: conservation :: conservation :: VERIFIED",
    "run": "s1",
-   "scored_as": "PENDING_READS",
-   "source": "(d), not yet read",
+   "scored_as": "LC-PROVED",
+   "source": "(a)",
    "statement": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((101 / 100 : ℝ) * (u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam))))",
    "stratum": "conservation",
    "witnesses": [
@@ -473,7 +473,7 @@
    "stratum": "positivity"
   },
   {
-   "base": "LC-UNDECIDED",
+   "base": "LC-PROVED",
    "certificates": {
     "n1_u005": true
    },
@@ -483,9 +483,9 @@
    ],
    "id": "w10",
    "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
-   "label": "PENDING_READS",
+   "label": "LC-PROVED",
    "label_2N": [
-    "LC-UNDECIDED",
+    "LC-PROVED",
     null
    ],
    "narrowed": false,
@@ -504,17 +504,17 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": false
    },
    "position": 10,
    "reference": "∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((qp1 0) - (q0 0)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ)) - (((q0 0) - (qm1 0)) / ((2 : ℝ) * lam)))))) - q0 0)",
-   "route": "LC-UNDECIDED",
    "row": "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: conservation :: conservation :: VERIFIED",
    "run": "s1",
-   "scored_as": "PENDING_READS",
-   "source": "(d), not yet read",
+   "scored_as": "LC-PROVED",
+   "source": "(a)",
    "statement": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + u0) / 2 - (u0 - um1) / (2 * lam))))",
    "stratum": "conservation",
    "witnesses": [
@@ -541,14 +541,14 @@
   "all": {
    "BINDER-ORDER": 0,
    "LC-FALSE": 0,
-   "LC-PROVED": 2,
+   "LC-PROVED": 4,
    "MATCH": 6,
    "MISMATCH": 0,
    "OS-FALSE": 0,
    "OS-PROVED": 0,
    "errors": {
     "k": 0,
-    "n": 8,
+    "n": 10,
     "per_cluster": {
      "headline": true,
      "interval": [
@@ -556,9 +556,9 @@
        "exact": "0",
        "value": 0.0
       },
-      0.31234397806636793
+      0.2588655508930523
      ],
-     "m": 8,
+     "m": 10,
      "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
      "rate": {
       "exact": "0",
@@ -572,8 +572,8 @@
        "value": 0.0
       },
       {
-       "exact": "1663704676263335/4503599627370496",
-       "value": 0.36941664755281933
+       "exact": "1389347459817447/4503599627370496",
+       "value": 0.30849710781876083
       }
      ],
      "note": "per unit; does not account for the correlation within clusters",
@@ -591,9 +591,9 @@
      }
     },
     "zero_event": {
-     "per_cluster_one_sided": 0.31234397806636793,
-     "per_unit_one_sided": 0.31234397806636793,
-     "rule_of_three": 0.375
+     "per_cluster_one_sided": 0.2588655508930523,
+     "per_unit_one_sided": 0.2588655508930523,
+     "rule_of_three": 0.3
     }
    },
    "errors_without_lc": {
@@ -633,7 +633,7 @@
       "value": 0.0
      }
     },
-    "removed": 2,
+    "removed": 4,
     "worst_case": {
      "n_skip": 0,
      "note": "(k + n_skip) / (n + n_skip), n_skip = MISSING + ELAB_FAIL",
@@ -649,14 +649,14 @@
     }
    },
    "lc_share": {
-    "exact": "1/4",
-    "value": 0.25
+    "exact": "2/5",
+    "value": 0.4
    },
-   "lc_share_over_third": false,
-   "m": 8,
+   "lc_share_over_third": true,
+   "m": 10,
    "mismatch": {
     "k": 0,
-    "n": 8,
+    "n": 10,
     "per_cluster": {
      "headline": true,
      "interval": [
@@ -664,9 +664,9 @@
        "exact": "0",
        "value": 0.0
       },
-      0.31234397806636793
+      0.2588655508930523
      ],
-     "m": 8,
+     "m": 10,
      "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
      "rate": {
       "exact": "0",
@@ -680,8 +680,8 @@
        "value": 0.0
       },
       {
-       "exact": "1663704676263335/4503599627370496",
-       "value": 0.36941664755281933
+       "exact": "1389347459817447/4503599627370496",
+       "value": 0.30849710781876083
       }
      ],
      "note": "per unit; does not account for the correlation within clusters",
@@ -699,13 +699,13 @@
      }
     },
     "zero_event": {
-     "per_cluster_one_sided": 0.31234397806636793,
-     "per_unit_one_sided": 0.31234397806636793,
-     "rule_of_three": 0.375
+     "per_cluster_one_sided": 0.2588655508930523,
+     "per_unit_one_sided": 0.2588655508930523,
+     "rule_of_three": 0.3
     }
    },
    "mismatch_by_direction": {},
-   "n": 8,
+   "n": 10,
    "n_skip": 0
   },
   "binder_order": [],
@@ -716,37 +716,132 @@
    },
    "6-10": {
     "k": 0,
-    "n": 3
+    "n": 5
    }
   },
   "by_stratum": {
    "conservation": {
     "BINDER-ORDER": 0,
     "LC-FALSE": 0,
-    "LC-PROVED": 0,
+    "LC-PROVED": 2,
     "MATCH": 0,
     "MISMATCH": 0,
     "OS-FALSE": 0,
     "OS-PROVED": 0,
     "errors": {
      "k": 0,
-     "n": 0
+     "n": 2,
+     "per_cluster": {
+      "headline": true,
+      "interval": [
+       {
+        "exact": "0",
+        "value": 0.0
+       },
+       0.7763932022500211
+      ],
+      "m": 2,
+      "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+      "rate": {
+       "exact": "0",
+       "value": 0.0
+      }
+     },
+     "per_unit": {
+      "cp95": [
+       {
+        "exact": "0",
+        "value": 0.0
+       },
+       {
+        "exact": "3791518002771679/4503599627370496",
+        "value": 0.8418861169915812
+       }
+      ],
+      "note": "per unit; does not account for the correlation within clusters",
+      "rate": {
+       "exact": "0",
+       "value": 0.0
+      }
+     },
+     "worst_case": {
+      "n_skip": 0,
+      "note": "(k + n_skip) / (n + n_skip), n_skip = MISSING + ELAB_FAIL",
+      "rate": {
+       "exact": "0",
+       "value": 0.0
+      }
+     },
+     "zero_event": {
+      "per_cluster_one_sided": 0.7763932022500211,
+      "per_unit_one_sided": 0.7763932022500211,
+      "rule_of_three": 1.5
+     }
     },
     "errors_without_lc": {
      "k": 0,
      "n": 0,
      "note": "sensitivity: LC-PROVED and LC-FALSE taken out of n (revision 9)",
-     "removed": 0
+     "removed": 2
     },
-    "lc_share": null,
-    "lc_share_over_third": false,
-    "m": 0,
+    "lc_share": {
+     "exact": "1",
+     "value": 1.0
+    },
+    "lc_share_over_third": true,
+    "m": 2,
     "mismatch": {
      "k": 0,
-     "n": 0
+     "n": 2,
+     "per_cluster": {
+      "headline": true,
+      "interval": [
+       {
+        "exact": "0",
+        "value": 0.0
+       },
+       0.7763932022500211
+      ],
+      "m": 2,
+      "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+      "rate": {
+       "exact": "0",
+       "value": 0.0
+      }
+     },
+     "per_unit": {
+      "cp95": [
+       {
+        "exact": "0",
+        "value": 0.0
+       },
+       {
+        "exact": "3791518002771679/4503599627370496",
+        "value": 0.8418861169915812
+       }
+      ],
+      "note": "per unit; does not account for the correlation within clusters",
+      "rate": {
+       "exact": "0",
+       "value": 0.0
+      }
+     },
+     "worst_case": {
+      "n_skip": 0,
+      "note": "(k + n_skip) / (n + n_skip), n_skip = MISSING + ELAB_FAIL",
+      "rate": {
+       "exact": "0",
+       "value": 0.0
+      }
+     },
+     "zero_event": {
+      "per_cluster_one_sided": 0.7763932022500211,
+      "per_unit_one_sided": 0.7763932022500211,
+      "rule_of_three": 1.5
+     }
     },
     "mismatch_by_direction": {},
-    "n": 0,
+    "n": 2,
     "n_skip": 0
    },
    "consistency": {
@@ -1417,7 +1512,7 @@
    "ELAB_FAIL": 0,
    "MISSING": 0,
    "RUN_FAILED": 0,
-   "n": 8,
+   "n": 10,
    "n_skip": 0,
    "staged": 10
   },
@@ -1432,20 +1527,19 @@
    "replicated": []
   },
   "harness_errors": {
-   "beside_denominator": "n = 8; HARNESS_ERROR = 0 (outside n, not in n_skip)",
+   "beside_denominator": "n = 10; HARNESS_ERROR = 0 (outside n, not in n_skip)",
    "count": 0,
    "units": []
   },
   "label_counts": {
-   "LC-PROVED": 2,
-   "MATCH": 6,
-   "PENDING_READS": 2
+   "LC-PROVED": 4,
+   "MATCH": 6
   },
   "lam_convention": {
    "LAM-CONVENTION (old record)": 0,
    "LC-FALSE": 0,
-   "LC-PROVED": 2,
-   "LC-UNDECIDED route": 2,
+   "LC-PROVED": 4,
+   "LC-UNDECIDED route": 0,
    "every_lc_false_lam_le_0": null,
    "lc_false_witnesses": []
   },
@@ -1470,12 +1564,9 @@
    "OS-PROVED (read)": 0,
    "OS-UNDECIDED route": 0
   },
-  "pending_reads": [
-   "schemes/broken-burgers-scaled-flux.json #1",
-   "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1"
-  ],
+  "pending_reads": [],
   "routes": {
-   "LC-UNDECIDED": 2,
+   "LC-UNDECIDED": 0,
    "OS-UNDECIDED": 0,
    "STRUCTURE_DIFFERS": 0,
    "UNDECIDED": 0

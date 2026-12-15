@@ -16,7 +16,7 @@
   "escapes": [],
   "uncertified": []
  },
- "obligations": 87,
+ "obligations": 88,
  "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
  "units": {
   "N-exists, ∃ form (refutation)": {
@@ -147,6 +147,7 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": true

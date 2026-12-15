@@ -57,9 +57,10 @@
       "lc_cover": true,
       "lc_eq": true,
       "lc_incA": true,
-      "lc_incB": true
+      "lc_incB": true,
+      "os_prove": true
      },
-     "rev9": "LC-UNDECIDED",
+     "rev9": "LC-PROVED",
      "unit": "L1 no lam range (conservation)",
      "v3c": "LAM-CONVENTION"
     }
@@ -93,9 +94,10 @@
       "lc_cover": true,
       "lc_eq": true,
       "lc_incA": true,
-      "lc_incB": true
+      "lc_incB": true,
+      "os_prove": true
      },
-     "rev9": "LC-UNDECIDED",
+     "rev9": "LC-PROVED",
      "unit": "L1 no lam range (conservation)",
      "v3c": "LAM-CONVENTION"
     }

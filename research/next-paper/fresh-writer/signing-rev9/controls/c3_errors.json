@@ -209,6 +209,12 @@
  "lc_eq_u022": [
   "line 9: `simp` made no progress"
  ],
+ "os_prove_u000": [
+  "line 8: ring failed, ring expressions not equal"
+ ],
+ "os_prove_u002": [
+  "line 8: ring failed, ring expressions not equal"
+ ],
  "os_prove_u004": [
   "line 8: `simp` made no progress"
  ],
@@ -217,6 +223,9 @@
  ],
  "os_prove_u013": [
   "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "os_prove_u022": [
+  "line 7: ring failed, ring expressions not equal"
  ],
  "os_refute_u014": [
   "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"

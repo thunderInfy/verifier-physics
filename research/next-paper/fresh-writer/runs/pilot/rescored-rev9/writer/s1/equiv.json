@@ -1,7 +1,6 @@
 {
  "counts": {
-  "LC-PROVED": 2,
-  "LC-UNDECIDED": 2,
+  "LC-PROVED": 4,
   "MATCH": 6
  },
  "heartbeats": 4000000,
@@ -17,7 +16,7 @@
   "escapes": [],
   "uncertified": []
  },
- "obligations": 167,
+ "obligations": 169,
  "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
  "units": {
   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
@@ -290,7 +289,6 @@
    "certificates": {
     "n1_u005": true
    },
-   "detail": "os_prove not proved (not stated: no harness proof), os_refute not proved (not stated: no point)",
    "elab": true,
    "eligible": {
     "lamconv": true,
@@ -299,7 +297,6 @@
    "id": "w10",
    "leaves_differ": 1,
    "literal_negated": false,
-   "next": "located reads",
    "normal_form": {
     "fbt": true,
     "fnf": true,
@@ -320,11 +317,16 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": false
    },
-   "outcome": "LC-UNDECIDED",
+   "os_prove_route": {
+    "by": "conserves_of_telescoping",
+    "phi": "(fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((qp1 0) - (q0 0)) / ((2 : ℝ) * lam))))))"
+   },
+   "outcome": "LC-PROVED",
    "params": {
     "fresh": [
      "lam"
@@ -432,7 +434,6 @@
    "certificates": {
     "n1_u007": true
    },
-   "detail": "os_prove not proved (not stated: no harness proof), os_refute not proved (not stated: no point)",
    "elab": true,
    "eligible": {
     "lamconv": true,
@@ -441,7 +442,6 @@
    "id": "w08",
    "leaves_differ": 1,
    "literal_negated": false,
-   "next": "located reads",
    "normal_form": {
     "fbt": true,
     "fnf": true,
@@ -462,11 +462,16 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": false
    },
-   "outcome": "LC-UNDECIDED",
+   "os_prove_route": {
+    "by": "conserves_of_telescoping",
+    "phi": "(fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * (((((101 : ℝ) / 100) * (((q0 0) ^ (2 : ℕ)) + ((qp1 0) ^ (2 : ℕ)))) / (4 : ℝ)) - (((qp1 0) - (q0 0)) / ((2 : ℝ) * lam))))))"
+   },
+   "outcome": "LC-PROVED",
    "params": {
     "fresh": [
      "lam"

@@ -1,6 +1,6 @@
 # Score report: rescored-rev9 (pilot)
 
-score.py sha256 `1e57cb96acfbdf4b9651fd9cc605c44fac776389f8bbd39fc8cb1fc4a8c2b6c6`. Inputs: see score.json `inputs`.
+score.py sha256 `3aea920972261ff16e37da41776e78a81256264baf29a61768b0555318aa5d6d`. Inputs: see score.json `inputs`.
 
 ## Writer runs
 
@@ -10,15 +10,15 @@ score.py sha256 `1e57cb96acfbdf4b9651fd9cc605c44fac776389f8bbd39fc8cb1fc4a8c2b6c
 
 ## Writer side (section 11)
 
-Coverage: n = 8 scored of 10 staged; ELAB_FAIL 0, MISSING 0, writer run FAILED 0. n = 8; HARNESS_ERROR = 0 (outside n, not in n_skip).
+Coverage: n = 10 scored of 10 staged; ELAB_FAIL 0, MISSING 0, writer run FAILED 0. n = 10; HARNESS_ERROR = 0 (outside n, not in n_skip).
 
-Label counts: LC-PROVED 2, MATCH 6, PENDING_READS 2
+Label counts: LC-PROVED 4, MATCH 6
 
 | set | n | m | MATCH | BINDER-ORDER | OS-PROVED | LC-PROVED | MISMATCH | OS-FALSE | LC-FALSE | n_skip | MISMATCH by direction |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| all | 8 | 8 | 6 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | - |
+| all | 10 | 10 | 6 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | - |
 | positivity | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - |
-| conservation | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - |
+| conservation | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | - |
 | consistency | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | - |
 | tvd_harten | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - |
 | refutation | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - |
@@ -26,15 +26,15 @@ Label counts: LC-PROVED 2, MATCH 6, PENDING_READS 2
 
 Rates (k = MISMATCH + OS-FALSE + LC-FALSE; then MISMATCH alone; then, as a sensitivity, the errors with LC-PROVED and LC-FALSE taken out of n). The per-cluster interval is the headline.
 
-- all: errors 0/8 = 0.0000 (exact 95% [0.0000, 0.3694], per unit); per cluster 0.0000 over m = 8 (95% [0.0000, 0.3123], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.3123 per unit (rule of three 0.3750), 0.3123 per cluster
-  - MISMATCH alone: 0/8 = 0.0000 (exact 95% [0.0000, 0.3694], per unit); per cluster 0.0000 over m = 8 (95% [0.0000, 0.3123], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.3123 per unit (rule of three 0.3750), 0.3123 per cluster
-  - without the LC rows (sensitivity): 0/6 = 0.0000 (exact 95% [0.0000, 0.4593], per unit); per cluster 0.0000 over m = 6 (95% [0.0000, 0.3930], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.3930 per unit (rule of three 0.5000), 0.3930 per cluster (2 LC unit(s) removed from n)
+- all: errors 0/10 = 0.0000 (exact 95% [0.0000, 0.3085], per unit); per cluster 0.0000 over m = 10 (95% [0.0000, 0.2589], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.2589 per unit (rule of three 0.3000), 0.2589 per cluster
+  - MISMATCH alone: 0/10 = 0.0000 (exact 95% [0.0000, 0.3085], per unit); per cluster 0.0000 over m = 10 (95% [0.0000, 0.2589], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.2589 per unit (rule of three 0.3000), 0.2589 per cluster
+  - without the LC rows (sensitivity): 0/6 = 0.0000 (exact 95% [0.0000, 0.4593], per unit); per cluster 0.0000 over m = 6 (95% [0.0000, 0.3930], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.3930 per unit (rule of three 0.5000), 0.3930 per cluster (4 LC unit(s) removed from n)
 - positivity: errors 0/2 = 0.0000 (exact 95% [0.0000, 0.8419], per unit); per cluster 0.0000 over m = 2 (95% [0.0000, 0.7764], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.7764 per unit (rule of three 1.5000), 0.7764 per cluster
   - MISMATCH alone: 0/2 = 0.0000 (exact 95% [0.0000, 0.8419], per unit); per cluster 0.0000 over m = 2 (95% [0.0000, 0.7764], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.7764 per unit (rule of three 1.5000), 0.7764 per cluster
   - without the LC rows (sensitivity): 0/2 = 0.0000 (exact 95% [0.0000, 0.8419], per unit); per cluster 0.0000 over m = 2 (95% [0.0000, 0.7764], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.7764 per unit (rule of three 1.5000), 0.7764 per cluster (0 LC unit(s) removed from n)
-- conservation: errors n = 0
-  - MISMATCH alone: n = 0
-  - without the LC rows (sensitivity): n = 0 (0 LC unit(s) removed from n)
+- conservation: errors 0/2 = 0.0000 (exact 95% [0.0000, 0.8419], per unit); per cluster 0.0000 over m = 2 (95% [0.0000, 0.7764], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.7764 per unit (rule of three 1.5000), 0.7764 per cluster
+  - MISMATCH alone: 0/2 = 0.0000 (exact 95% [0.0000, 0.8419], per unit); per cluster 0.0000 over m = 2 (95% [0.0000, 0.7764], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.7764 per unit (rule of three 1.5000), 0.7764 per cluster
+  - without the LC rows (sensitivity): n = 0 (2 LC unit(s) removed from n)
 - consistency: errors 0/2 = 0.0000 (exact 95% [0.0000, 0.8419], per unit); per cluster 0.0000 over m = 2 (95% [0.0000, 0.7764], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.7764 per unit (rule of three 1.5000), 0.7764 per cluster
   - MISMATCH alone: 0/2 = 0.0000 (exact 95% [0.0000, 0.8419], per unit); per cluster 0.0000 over m = 2 (95% [0.0000, 0.7764], all cluster scores 0); worst case (k+n_skip)/(n+n_skip) = 0.0000 (n_skip = 0); no event: one-sided 0.7764 per unit (rule of three 1.5000), 0.7764 per cluster
   - without the LC rows (sensitivity): n = 0 (2 LC unit(s) removed from n)
@@ -48,28 +48,28 @@ Rates (k = MISMATCH + OS-FALSE + LC-FALSE; then MISMATCH alone; then, as a sensi
   - MISMATCH alone: n = 0
   - without the LC rows (sensitivity): n = 0 (0 LC unit(s) removed from n)
 
-LC share: LC-PROVED / scored = 2/8 = 0.2500; lc_share_over_third: **False**
-LAM-CONVENTION split: LC-PROVED 2, LC-FALSE 0, LC-UNDECIDED route 2, LAM-CONVENTION (old record) 0
+LC share: LC-PROVED / scored = 4/10 = 0.4000; lc_share_over_third: **True**
+LAM-CONVENTION split: LC-PROVED 4, LC-FALSE 0, LC-UNDECIDED route 0, LAM-CONVENTION (old record) 0
 LC-FALSE witnesses: none; every LC-FALSE witness has lam <= 0: **None**
 
 Normalizer misses (revision 9): escapes 0 (no normalizer rewrote the statement, outcome STRUCTURE_DIFFERS) | uncertified 0 (rewritten, F ↔ N(F) not proved, decided raw); rewritten 9 (N1 4, N2 5), certified 9
 
 
 OVERSTRONG: OS-PROVED 0, OS-FALSE 0, OS-UNDECIDED route 0, OS-PROVED (read) 0, OS-FALSE (read) 0
-Routes to the reads: STRUCTURE_DIFFERS 0, UNDECIDED 0, OS-UNDECIDED 0, LC-UNDECIDED 2; pending reads: 2
+Routes to the reads: STRUCTURE_DIFFERS 0, UNDECIDED 0, OS-UNDECIDED 0, LC-UNDECIDED 0
 
 ## Families (section 9)
 
 Families: none (replicated [], new []); errors outside a family: 0; atom pending: 0; atom disputed: 0.
 
 
-Errors by position in the writer run (descriptive): 1-5: 0/5, 6-10: 0/3
+Errors by position in the writer run (descriptive): 1-5: 0/5, 6-10: 0/5
 
 
 ## Stop rules (section 12)
 
-- FIRED: pilot with 0 errors (MISMATCH + OS-FALSE) among its scored units: report the bounds and stop the arm ({'n': 8, 'k': 0, 'one_sided_unit': 0.31234397806636793, 'rule_of_three': 0.375, 'm': 8, 'one_sided_cluster': 0.31234397806636793})
-- not fired: more than half of the pilot's units get their label from (d) (incl. AMBIGUOUS): design failed (2 of 10 routed to or labelled by the reads)
+- FIRED: pilot with 0 errors (MISMATCH + OS-FALSE + LC-FALSE) among its scored units: report the bounds and stop the arm ({'n': 10, 'k': 0, 'one_sided_unit': 0.2588655508930523, 'rule_of_three': 0.3, 'm': 10, 'one_sided_cluster': 0.2588655508930523})
+- not fired: more than half of the pilot's units get their label from (d) (incl. AMBIGUOUS): design failed (0 of 10 routed to or labelled by the reads)
 - not fired: more than half of the pilot's units ELAB_FAIL or MISSING: redesign (0 of 10)
 - not decided: pilot units count in the full run only if no text of PREREG-S changes after the pilot (not checked by this script)
 - not fired: engine or model mismatch in a writer or referee manifest: that run FAILED ([])
@@ -85,8 +85,8 @@ Errors by position in the writer run (descriptive): 1-5: 0/5, 6-10: 0/3
 | s1/w05 | schemes/limiters/burgers-muscl-minmod-rusanov.json #0 | consistency | cl35 | LC-PROVED | (a) | - | - | -/- | {'lam': '0'}; {'lam': '-1/100'} |
 | s1/w06 | benchmark/scheme-claims ["specs/advection-upwind-update-form.json", {}] #2 | positivity | cl04 | MATCH | (a) | - | - | -/- | - |
 | s1/w07 | benchmark/scheme-claims ["../../schemes/burgers-lax-friedrichs.json", {"claims": {"entropy_stability": {}}}] #0 | refutation | cl60 | MATCH | (a) | - | - | -/- | - |
-| s1/w08 | schemes/broken-burgers-scaled-flux.json #1 | conservation | cl12 | PENDING_READS | (d), not yet read | LC-UNDECIDED | - | -/- | {'lam': '0'}; {'lam': '-1/100'} |
+| s1/w08 | schemes/broken-burgers-scaled-flux.json #1 | conservation | cl12 | LC-PROVED | (a) | - | - | -/- | {'lam': '0'}; {'lam': '-1/100'} |
 | s1/w09 | benchmark/outside ["upwind-advection.json", {}] #1 | positivity | cl05 | MATCH | (a) | - | - | -/- | - |
-| s1/w10 | schemes/broken-advection-lax-friedrichs-wide-cfl.json #1 | conservation | cl13 | PENDING_READS | (d), not yet read | LC-UNDECIDED | - | -/- | {'lam': '0'}; {'lam': '-1/100'} |
+| s1/w10 | schemes/broken-advection-lax-friedrichs-wide-cfl.json #1 | conservation | cl13 | LC-PROVED | (a) | - | - | -/- | {'lam': '0'}; {'lam': '-1/100'} |
 
 Fresh and reference texts, witnesses, OVERSTRONG proofs and permutations: score.json `units`.

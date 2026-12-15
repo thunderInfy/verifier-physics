@@ -18,7 +18,7 @@
   "escapes": [],
   "uncertified": []
  },
- "obligations": 1125,
+ "obligations": 1160,
  "scoring": "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)",
  "units": {
   "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] :: consistency :: consistency :: REFUTED": {
@@ -630,7 +630,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -850,6 +851,7 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": true
@@ -1144,7 +1146,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -1293,7 +1296,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -1557,6 +1561,7 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": true
@@ -1714,7 +1719,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -1803,7 +1809,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -1943,7 +1950,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -2086,7 +2094,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -2175,7 +2184,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -2264,7 +2274,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -2355,6 +2366,7 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": true
@@ -2547,7 +2559,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -2721,7 +2734,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -2928,7 +2942,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -3058,6 +3073,7 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": true
@@ -3153,7 +3169,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -3243,6 +3260,7 @@
     "lc_eq": true,
     "lc_incA": true,
     "lc_incB": true,
+    "os_prove": true,
     "pole_eq": true,
     "pole_incA": true,
     "pole_incB": true
@@ -3337,7 +3355,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -3426,7 +3445,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -3515,7 +3535,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -3706,7 +3727,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -3846,7 +3868,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4041,7 +4064,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4170,7 +4194,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4299,7 +4324,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4388,7 +4414,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4477,7 +4504,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4566,7 +4594,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4655,7 +4684,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4744,7 +4774,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4833,7 +4864,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -4922,7 +4954,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -5011,7 +5044,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
@@ -5100,7 +5134,8 @@
     "lc_cover": true,
     "lc_eq": true,
     "lc_incA": true,
-    "lc_incB": true
+    "lc_incB": true,
+    "os_prove": true
    },
    "outcome": "MATCH",
    "params": {
