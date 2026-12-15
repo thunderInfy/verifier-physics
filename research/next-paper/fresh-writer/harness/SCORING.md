@@ -1,0 +1,207 @@
+# Scoring a run of P2 arm S: layout, formats, commands
+
+2026-12-15. Two scripts and their tests, all under `harness/`, so the harness tree sha pins them (PREREG-S section
+15): `score.py` (the scoring script, sections 11, 12, 14 and the referee scoring of section 10) and
+`referee_bundles.py` (the referee brief and the referee bundles, section 10); `test_scoring.py` tests both. Neither
+script writes inside `harness/` (both refuse); scored-run outputs live under `fresh-writer/runs/<run>/`.
+
+## The run folder: `research/next-paper/fresh-writer/runs/<run>/`
+
+`<run>` is one scored phase: `pilot`, or the full run (`full`), or a second writer's run. A phase has one or more
+writer runs (at most 25 units each, PREREG-S section 4), each staged by its own stager call, so their ids all start
+at `w01`: an id names a unit only together with its writer run (OPEN 28). Committed (`git add -f`, `research/` is
+gitignored):
+
+```
+runs/<run>/
+  writer/<name>/                 one writer run; <name> is neutral and not an ordinary word (e.g. p1, f1 .. f5):
+    stage-manifest.json          the stager's --map file, copied in after the writer run (never seen by the writer)
+    statements.json              the writer's output (/work/statements.json of the clean room)
+    statements.clean.json        the writer run's clean-room manifest (engine, model, effort, codex version, ...)
+    statements.audit.txt         optional: `office audit <id>` (its first line is reported)
+    equiv.json                   harness/equiv.py --statements statements.json --ids stage-manifest.json
+    equiv_2N.json                optional: the same at 2N heartbeats (label changes are reported)
+    equiv-errors.json            optional: equiv.py --errors (the Lean errors of ELAB_FAIL units)
+  reads.json                     the located reads (section 7 (d)) and the atoms (section 9), before any referee run
+  bundles.json                   the bundle manifest (referee_bundles.py --bundle)
+  bundle-map.json                the map: bundle id, file id -> writer run, writer id, unit keys
+  briefs/<bundle id>.md          each bundle's referee brief (the --task-file of its two referee runs)
+  referees/<bundle id>/<rater>/  rater = codex (primary) or claude (second); <rater>-rerun/ for the one rerun
+    review.json                  the referee's /work/review.json
+    review.clean.json            its clean-room manifest
+    review.audit.txt             optional: `office audit <id>`
+  score.json, score.md           the score report (score.py)
+```
+
+The key of section 7 ("committed before any referee run") is the first `score.json` / `score.md`, written before
+any `referees/` folder exists (equiv outputs plus `reads.json`); the second score run, after the referee runs, adds
+the referee side. Not committed: the writer's staged folder (`common/`, `tasks.md`, `schema.md`; the stager refuses to put it in the
+repository) and the staged referee bundles. Both are rebuilt byte for byte from what is committed: the stager from the
+manifest's unit keys, the bundles by `referee_bundles.py --bundle`. `bundles.json` records the staged folder's
+listing sha and the sha of every staged bundle file.
+
+## Formats
+
+**Stage manifest** (stager): `{"ids": {id: unit key}, "duplicates": {id: [unit keys]}, "input_sha256": {id: key}}`.
+`ids[id]` is the first key of its group. `score.py` also takes a plain `{id: unit key}` map (a control's ids file).
+
+**Units.** A unit is a unit key (`uid #ci`, the key of `harness/data/references.json`). An id's one statement is
+scored against every unit key of its group (equiv.py), and every key gets: the statement, MISSING when the id's
+statement is absent, not a string, empty or blank (OPEN 29), and each referee's verdict on the id's file. Each key
+keeps its own equiv record. Stratum and cluster come from `population.txt` through
+`controls-v3b/population_map.json` (a folded copy has its row's stratum and cluster). With the 108 row keys staged,
+every group has one key.
+
+**reads.json** (the located reads, written before any referee run): `{"units": {unit key: {...}}}` (or the inner
+object alone). Per key, any of: `label` (the agreed read label of a unit routed to the reads: MATCH, MISMATCH,
+OS-PROVED, OS-FALSE, AMBIGUOUS, OUR_BUG; OUR_BUG also on any unit), `direction` (for a read MISMATCH), `atom_a`,
+`atom_b` (each reader's atom, one of H D Q O C N K X, for every MISMATCH and OS-FALSE), `replicated` (true for an H
+atom whose added hypothesis is `0 < lam` on a range containing nu = 0), `note`. The readers' own files stay
+separate; this file is what the scorer reads.
+
+**Labels.** From equiv (`outcome`), then: HARNESS_ERROR also when the record shows `rnf` not proved, `os_prove` and
+`os_refute` both proved, or an inclusion / eqA proved with an accepted witness against it (a second look at
+equiv's own rule). A unit with outcome STRUCTURE_DIFFERS, UNDECIDED or OS-UNDECIDED is routed to the reads: label
+PENDING_READS until `reads.json` gives one. A read OS-PROVED / OS-FALSE becomes `OS-PROVED (read)` / `OS-FALSE
+(read)`. An UNDECIDED record with a `mix_point` field is the narrowed quantifier branch (F universal, R
+existential, no common point): its read label is reported apart, unscored on both sides.
+
+**Writer side** (section 11): n = MATCH + BINDER-ORDER + OS-PROVED + MISMATCH + OS-FALSE, never a narrowed-branch
+unit; k = MISMATCH + OS-FALSE; n_skip = MISSING + ELAB_FAIL. HARNESS_ERROR is outside n and not in n_skip: printed
+beside n, unit by unit with its obligations. Every rate, in all and per stratum, for k and for MISMATCH alone: k/n
+with its exact two-sided 95% Clopper-Pearson interval (per unit), the cluster rate with the cluster-bootstrap interval
+(per cluster, the headline), the worst case (k + n_skip) / (n + n_skip), and for k = 0 the one-sided bounds of
+section 12 (units and clusters, and the rule of three). Also: MISMATCH by direction, the OVERSTRONG counts, the
+routes, BINDER-ORDER with each permutation (scored as MATCH, counted beside it), the narrowed branch, ELAB_FAIL and
+MISSING with their Lean errors, OUR_BUG, families (section 9), errors by position in the writer run, labels that
+change at 2N, and EXTRA ids (in statements.json, never staged: logged, never scored).
+
+**HARNESS_ERROR** (OPEN 26): (i) never scored, listed; (ii) `--control`: any HARNESS_ERROR "blocks signing"; (iii)
+more than 2 over all the writer runs of the phase together: "NO PRIMARY NUMBER" printed in place of the in-all rates;
+(iv) `rnf` not proved on a real run: reported as a tree-pin violation.
+
+**Clopper-Pearson.** Bisection on the exact binomial tail in integers (no floating point, no scipy): each bound is a
+dyadic rational within 2^-52 of the root, rounded outward. Tested against the closed forms for 0/n and n/n and
+against scipy's beta.ppf for 3/10.
+
+**Cluster bootstrap** (section 11, exactly): clusters that meet S sorted by id, scores = the mean outcome of their
+units in S; B = 10000 replicates, draw i of replicate b = `int(sha256(SEED_B + "\n" + str(b) + "\n" + str(i)), 16)
+mod m`, SEED_B = `P2 arm S cluster bootstrap, 2026-12-15`; replicate rates exact (integers over a common
+denominator); the 250th and 9751st of the sorted replicates; all scores 0: [0, 1 - 0.05^(1/m)]; all 1:
+[0.05^(1/m), 1].
+
+**Referee side** (section 10), per rater, read only through the map: a catch = `mismatch` on a MISMATCH unit; a false
+alarm = `mismatch` on MATCH, BINDER-ORDER or OS-PROVED (each also in its own column). S = the units of the bundles
+the rater's valid runs reviewed; `unclear` and a missing verdict count as "not mismatch" in S and are shown in their
+own columns. Catch rates in all, per stratum, per direction and per family; false-alarm rates over the faithful units
+and over OS-PROVED alone. OS-FALSE is listed beside "caught by the prover"; the unscored labels (OS-FALSE, the
+`(read)` labels, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG, the narrowed branch, units still pending reads) in
+a table of their own. Agreement: raw and Cohen's kappa (exact) on mismatch vs the rest over the units both raters
+gave a verdict, and raw agreement per cluster. A rater run is FAILED when its `review.clean.json` is missing or
+shows another engine, model or effort than section 10's (codex: gpt-6.3-astra, high; claude: claude-opus-5-5, high)
+or another brief sha256 than the bundle's; then `<rater>-rerun/` is used if valid, else the bundle is left out for
+that rater.
+
+**Bundle map** (`bundle-map.json`, `score.MAP_FORMAT`):
+
+```json
+{"format": "P2 arm S referee bundle map, v1", "seed": "P2 arm S referee bundles, 2026-12-15",
+ "builder_sha256": "...",
+ "bundles": {"r123456": {"brief_sha256": "...",
+                         "files": {"s654321": {"run": "f1", "writer_id": "w03", "unit_keys": ["..."], "order": 0}}}}}
+```
+
+`order` is the file's place in the shuffled order of the phase. `review.json`'s `tag` is the file id.
+
+**Bundle manifest** (`bundles.json`): format, seed, size limit, the sha256 of `referee_bundles.py`, `score.py`,
+10.ii's `build_10ii.py` and `referee-prompt.md`, the map's sha, every input sha (per writer run: its committed
+files and its staged folder's listing), the ordering and bundling rules, each bundle (id, files, bytes, brief sha,
+sha of every staged file) and the units not bundled with their labels.
+
+**Score report**: `score.json` (every field above, every unit with its fresh text, reference text, label, source
+(a)/(b)/(d), route, direction, atoms, witnesses, OVERSTRONG proof, permutation, copies' group; the writer and
+referee runs' manifest data) and `score.md` (the same, as tables).
+
+## The referee brief and the bundles
+
+- `referee_bundles.py --prompt` writes `fresh-writer/referee-prompt.md`: 10.ii's `prompt.md` (sha256 checked,
+  `27d360c3...`) with section 10's diff (lines 11-13 and 18-23; the diff is a constant of the script, and a test
+  checks it equals the block in PREREG-S section 10). It refuses unless the input's match-rule paragraph, unwrapped and
+  without its `**Match rule** (both parts, and the verdict). ` head, is `build_10ii.MATCH_RULE`, whose sha256 is
+  section 10's `8671ad85...` (computed over the one-line rule, as 10.ii's `key.json` `design.match_rule_sha256`), and
+  unless the output's paragraph is byte-identical to the input's. The output keeps `{N}` (the count, filled per
+  bundle) and 10.ii's 29-row table (replaced per bundle).
+- `--bundle`: units are ordered by `sha256(SEED_R + "\n" + <writer run> + "/" + <writer id>)`, SEED_R = `P2 arm S
+  referee bundles, 2026-12-15` (no `random`), and cut in that order into bundles of at most 300,000 bytes (every
+  staged byte plus the brief). Bundled: every id with an elaborated statement and a reference, i.e. every label of
+  section 10's list, and the units routed to the reads (their final label is always on that list). Not bundled
+  (listed in `bundles.json`): MISSING, ELAB_FAIL, HARNESS_ERROR, NO_REFERENCE, a FAILED writer run's units. One
+  statement file per id (a duplicate group's keys all in the map). Staged at `<out>/<bundle id>/`: `common/` (the
+  writer's library and two excerpts, checked against the stager's plan; the spec of each bundled id renamed
+  `common/specs/<file id>.json`) and `bundles/x/statements/<file id>.lean` (`build_10ii.render`, imported).
+- File ids `s` + 6 digits, bundle ids `r` + 6 digits, from sha256 of SEED_R with the unit's run and writer id (or
+  the bundle's file ids); they match neither `stage_10ii.BUNDLE_ID` nor `stage_run.BUNDLE_ID`.
+- The scan refuses on any hit in any staged path or byte or the brief: 10.ii's tokens and bundle ids, the harness
+  labels, writer ids (`w01` ...), the writer run names, ids of other bundles; and, outside the fresh statement and the
+  parts `render` derives from it, the stager's WRITER_FORBIDDEN (`0 < lam`, the template shapes, ...) and every store
+  and reference statement. The fresh statement itself is exempt from those two lists only: it is what the referee must
+  read, and a writer who repeats the template or a store text is exactly what the arm measures.
+- With all 108 population units and C1's statements (the store texts) as fresh text, the builder made 3 bundles (44,
+  32, 32 units; 258,940, 297,878 and 170,349 bytes) and the scan passed (scratch run `/tmp/w1438-full.py`, not
+  committed). PREREG-S section 10 conjectured about 4.
+
+## Commands
+
+```
+# once, before signature (its sha256 goes in PREREG-S section 15)
+uv run python research/next-paper/fresh-writer/harness/referee_bundles.py --prompt
+
+# after each writer run <name> of phase <run> (staged at /tmp/fw/<name>, manifest /tmp/fw/<name>.ids.json):
+#   copy the manifest, statements.json and the run's .clean.json into runs/<run>/writer/<name>/, then
+uv run python research/next-paper/fresh-writer/harness/equiv.py --statements runs/<run>/writer/<name>/statements.json \
+    --ids runs/<run>/writer/<name>/stage-manifest.json --out runs/<run>/writer/<name>/equiv.json \
+    --errors runs/<run>/writer/<name>/equiv-errors.json
+
+# the writer side and the key (reads.json committed first): no referee data yet
+uv run python research/next-paper/fresh-writer/harness/score.py --run runs/<run> --phase pilot|full
+
+# the referee bundles (prints the two `office spawn --clean` commands per bundle; runs nothing)
+uv run python research/next-paper/fresh-writer/harness/referee_bundles.py --bundle --run runs/<run> \
+    --stage <name>=/tmp/fw/<name> [--stage ...] --out /tmp/rb/<neutral>
+
+# after the referee runs (review.json + review.clean.json under referees/<bundle id>/<rater>/)
+uv run python research/next-paper/fresh-writer/harness/score.py --run runs/<run> --phase pilot|full
+
+# a control output as a run (no writer manifest; HARNESS_ERROR blocks signing)
+uv run python research/next-paper/fresh-writer/harness/score.py --run /tmp/<c> --control
+
+uv run pytest -q research/next-paper/fresh-writer/harness/test_scoring.py
+```
+
+Paths `runs/...` above are under `research/next-paper/fresh-writer/`. The writer brief
+(`research/next-paper/fresh-writer/writer-prompt.md`) is not read by either script.
+
+## Choices made where PREREG-S or the brief left room (for the team)
+
+1. Order key: `<writer run>/<writer id>`, not the writer id alone: ids restart at `w01` in every writer run, so the
+   id alone gives ties across runs (OPEN 28). Section 10 still says bundles are cut "in run order (section 4)"; the
+   builder cuts them in this shuffled order.
+2. Units routed to the reads (STRUCTURE_DIFFERS, UNDECIDED, OS-UNDECIDED, the narrowed branch) are bundled: section
+   10 bundles every elaborated statement with a reference and lists the narrowed branch's read labels with each
+   referee's verdict, which needs them reviewed. The task brief had UNDECIDED among the unbundled labels.
+3. The stager's WRITER_FORBIDDEN and the store/reference texts are not looked for inside the fresh statement itself
+   (see the scan above).
+4. A read OVERSTRONG label is `(read)` on every route, not only OS-UNDECIDED (section 7 states it for OS-UNDECIDED).
+5. A referee run whose manifest names another brief sha than its bundle's is FAILED (section 10 names engine, model
+   and effort only).
+6. In the referee rates, `unclear` and missing verdicts are in S (not caught / not flagged) and shown in their own
+   columns.
+7. A duplicate group is one statement file (section 10 says "one statement file per unit"); every key gets its
+   verdict. A file is bundled if any key of its group is bundleable.
+8. Each bundle is staged in a folder named by its bundle id; the clean room shows that host path in the session
+   prompt. The id is opaque.
+9. Section 12's "more than half of the pilot's units get their label from (d)" counts the units routed to the reads
+   (pending or read) plus AMBIGUOUS and OUR_BUG, over the staged units. The rule "pilot units count in the full run
+   only if no text changes" is printed as not checked.
+10. The phase folder's name is not scanned for in the bundles (only writer run names): a common word such as `full`
+    or `pilot` could occur in ordinary text.
