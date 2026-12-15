@@ -751,7 +751,8 @@ before the run.
   `harness/controls-v3/c3_expected.json`, committed before any v3 C3 run); **revision 5: harness v3b's**, v3's 30
   rows unchanged plus the four BINDER-ORDER rows B1-B4 (expected labels `harness/controls-v3b/c3_expected.json`,
   `"written": "before any C3 run"`, committed on main in `92546667` before the v3b runs in `882bcef6`; NOTES v3b
-  quotes the same commit by its id before the rebase onto main, `4022b995`), rows named by the rule file's key and
+  quotes these commits by their ids from before the rebase onto main, which are not on main's history), rows named by
+  the rule file's key and
   units by their harness unit key (`harness/data/references.json`; `#n` is the claim's index in the spec), not by
   population order. Short names: **u13** = `benchmark/outside ["upwind-advection.json", {}] #1` (VERIFIED positivity);
   **R-up** = `benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0` (REFUTED
@@ -1230,8 +1231,9 @@ Revision 5 (run on this branch, base `77707a3e`, on 2026-12-15; the only changes
   every v3b output. `sha256sum harness/controls-v3b/COMPARE.md` (`6152d166...8439553`); every line of
   `controls-v3b/SHA256SUMS` checks (44 of 44).
 - C3 commits: `git log -- harness/controls-v3b/c3_expected.json harness/controls-v3b/c3_equiv.json` (`92546667`
-  then `882bcef6`); `git cat-file -t 4022b995` (a commit, not an ancestor of main; its tree differs from `92546667`'s
-  only in `PREREG-S.md` and `OPEN.md`, `git diff --stat 4022b995 92546667`).
+  then `882bcef6`). The pre-rebase commit NOTES v3b names for the expected labels was compared with `92546667` by
+  `git diff --stat` in a local clone that still holds it: the two trees differ only in `PREREG-S.md` and `OPEN.md`
+  (revision 4, the base the rebase moved onto), so the C3 rows and expected labels are the same bytes.
 - The stager (section 5): `harness/stage_writer.py` read at `77707a3e` (`SEED`, `OUTPUT`, `SCHEMA`, `TASKS_HEAD`,
   `neutral_ids`, `plan`, `main`'s refusals) and `harness/equiv.py`'s `load_statements` and `plan` (the `elab`
   obligation).
