@@ -530,3 +530,20 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     prints "per cluster" before `_rate_md`, which prints the per-unit rate and then the per-cluster one, so the
     per-unit rate is labelled per cluster. Counts are right; only labels are wrong. Pilot 2's record
     (`runs/pilot2/GO-NO-GO.md`) notes both. Not an amendment of revision 9 (the harness is frozen under it).
+36. **Polarity is not a certificate: open (fix only if the harness is used again); no past label affected.**
+    `harness/equiv.py:189-191` sets `step2 = ("polarity", ...)` when `fs.neg != rs.neg`, i.e. one statement's literal
+    has a leading `¬` and the other's doesn't (`structure.literal`, a syntactic count). It runs before the alignment
+    check, and `base_outcome` (`:470-471`) then returns MISMATCH direction `polarity` with only `elab`, `fnf` and
+    `rnf` behind it: no witness, no `¬ (F ↔ R)`. Every other MISMATCH direction rests on a Lean-accepted witness
+    (`:472-479`, `:492-519`). PREREG-S section 7's argument for the rule (`PREREG-S.md:738-743`) needs the same body B
+    on both sides, which the harness never checks. Equivalent pairs do get the label: `∀ x : ℝ, 0 ≤ x → ¬ (x < 0)`
+    against `∀ x : ℝ, 0 ≤ x → 0 ≤ x` (a bare `x` is not arithmetic, so `x < 0` is not flipped), and a de Morgan pair
+    (`audits/polarity/demo.py`, Lean answers simulated). **No past label is affected**
+    (`research/next-paper/audits/polarity/REPORT.md`, audited at main `4c3b0b75`, harness tree `fe646385...`). The
+    only committed polarity MISMATCH records are C3's N1 and N3 (24 records: six control sets at N and 2N). In each,
+    F is `¬ (R)` or R is `¬ (F)` character for character, so the label rests on `¬ ((¬ B) ↔ B)`, proved in core Lean
+    with no axioms (`audits/polarity/Polarity.lean`). No scored run (pilot 1, its rev-9 rescore, pilot 2) has a
+    polarity MISMATCH, and no paper under `papers/` cites one. The fix is a polarity certificate obligation in the
+    next harness tree: align the bodies and prove `B_fresh ↔ B_ref` by the EQ battery, or state `¬ (F ↔ R)` with a
+    witness; otherwise UNDECIDED, to the reads. `score.source_of` should also stop filing polarity under "(a) the Lean
+    obligations". The arm S rev-9 tree stays frozen; this is not an amendment of revision 9.
