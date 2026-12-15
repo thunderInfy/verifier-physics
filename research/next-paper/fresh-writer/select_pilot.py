@@ -207,6 +207,7 @@ def population() -> tuple[list[dict], dict]:
                 "theorems": theorem_names(rec, lc)})
             u["claims"].append(v["claim"])
             u["shas"] = tuple(h for n, h in rec["theorems"] if n in u["theorems"])
+            u["main_shas"] = tuple(h for n, h in rec["theorems"] if n in u["theorems"] and not n.endswith("_sqrt"))
     raw = list(raw.values())
     specs = sc.unit_specs({u["uid"] for u in raw})
     missing = sorted({u["uid"] for u in raw} - set(specs))
@@ -227,7 +228,8 @@ def population() -> tuple[list[dict], dict]:
                 sys.exit(f"refused: same writer input, different store statements: {k['uid']} / {u['uid']}")
             k["copies"].append(u["uid"])
             continue
-        u = {**u, "copies": [], "lam_pole": lam_divides(specs[u["uid"]]), "input": key}
+        u = {**u, "copies": [], "lam_pole": lam_divides(specs[u["uid"]]), "input": key,
+             "cluster_key": ("store",) + u["shas"]}
         seen[key] = u
         units.append(u)
     # sign_cover's local maximum principle claim theorems: accepted for the current text
@@ -239,7 +241,7 @@ def population() -> tuple[list[dict], dict]:
         spec = specs.get(uid) or sc.unit_specs({uid})[uid]
         u = {"uid": uid, "check": "tvd_harten", "status": "VERIFIED", "stratum": LMP,
              "claims": ["local_max_principle_under_cfl"], "theorems": [e["name"]], "shas": (), "copies": [],
-             "lam_pole": lam_divides(spec)}
+             "lam_pole": lam_divides(spec), "cluster_key": (LMP, uid)}   # an lmp_claim unit is its own cluster
         u["input"] = input_sha256(u, spec)
         if u["input"] in seen:
             sys.exit(f"refused: an lmp_claim unit has the writer input of another unit: {uid}")
@@ -282,6 +284,28 @@ def pilot(units: list[dict]) -> list[dict]:
     return [u for s in PILOT_STRATA for u in sorted(picks[s], key=lambda u: u["rank"])]
 
 
+def assign_clusters(units: list[dict]) -> None:
+    """Cluster ids (PREREG-S.md section 11, draft revision 3): units whose store statement at the pin has the same sha
+    (revision 1's fold: the tuple of the unit's theorem shas) are one cluster; each lmp_claim unit is its own. Ids
+    `cl01`, `cl02`, ... in order of first appearance in `units` (the order of population.txt). Refuses if the clusters
+    would differ when only the main theorems (no `_sqrt` side theorem) are hashed, or if a cluster spans two strata or
+    two verdicts."""
+    ids: dict[tuple, str] = {}
+    by_main: dict[tuple, str] = {}
+    for u in units:
+        cid = ids.setdefault(u["cluster_key"], f"cl{len(ids) + 1:02d}")
+        u["cluster"] = cid
+        if u["stratum"] != LMP:
+            if by_main.setdefault(u["main_shas"], cid) != cid:
+                sys.exit(f"refused: the cluster of {u['id']} depends on its _sqrt side theorem")
+    for cid in ids.values():
+        members = [u for u in units if u["cluster"] == cid]
+        if len({(u["stratum"], u["status"]) for u in members}) != 1:
+            sys.exit(f"refused: cluster {cid} spans two strata or verdicts")
+    if len(set(by_main.values())) != len(by_main):
+        sys.exit("refused: two clusters share their main theorem shas")
+
+
 def stratum_rank(units: list[dict], u: dict) -> int:
     return sorted(x["rank"] for x in units if x["stratum"] == u["stratum"]).index(u["rank"]) + 1
 
@@ -290,13 +314,15 @@ def main() -> int:
     check_inputs()
     units, excluded = population()
     units.sort(key=lambda u: (list(STRATA).index(u["stratum"]) if u["stratum"] in STRATA else len(STRATA), u["rank"]))
+    assign_clusters(units)
     head = (f"# arm S statement units at {PIN[:8]} ({STORE}); written by select_pilot.py, do not edit\n"
             "# columns: unit id | stratum | rank in stratum | sha256 rank key | is_10ii_target (tag) | "
-            "lam_pole | 10ii nu0-pole (tag) | claims | theorems | copies (same writer input) | writer input sha256\n")
+            "lam_pole | 10ii nu0-pole (tag) | claims | theorems | copies (same writer input) | writer input sha256 | "
+            "cluster (same store statement sha)\n")
     rows = [" | ".join([u["id"], u["stratum"], str(stratum_rank(units, u)), u["rank"], u["target"] or "no",
                         "yes" if u["lam_pole"] else "no", u["pole_10ii"] or "no", " ".join(u["claims"]),
                         " ".join(u["theorems"]),
-                        " ; ".join(u["copies"]) or "-", u["input"]]) for u in units]
+                        " ; ".join(u["copies"]) or "-", u["input"], u["cluster"]]) for u in units]
     (HERE / "population.txt").write_text(head + "\n".join(rows) + "\n")
     p = pilot(units)
     head = (f"# arm S pilot units at {PIN[:8]}; seed {SEED!r}; written by select_pilot.py, do not edit\n"
@@ -322,6 +348,26 @@ def main() -> int:
             print(f"  {len(xs)}: {why}")
         print(f"pilot: {len(p)} units, 10.ii targets {sum(bool(u['target']) for u in p)}, "
               f"lam_pole {sum(u['lam_pole'] for u in p)}")
+
+        def ncl(us):
+            return len({u["cluster"] for u in us})
+        print(f"clusters: {ncl(units)}")
+        for s in [*STRATA, LMP]:
+            us = [u for u in units if u["stratum"] == s]
+            print(f"  {s}: {ncl(us)} clusters of {len(us)} units "
+                  f"(VERIFIED {ncl([u for u in us if u['status'] == 'VERIFIED'])}, "
+                  f"REFUTED {ncl([u for u in us if u['status'] == 'REFUTED'])})")
+        sizes = Counter(u["cluster"] for u in units)
+        print("  cluster sizes (size: clusters):", dict(sorted(Counter(sizes.values()).items())))
+        print(f"  pilot: {len(p)} units in {ncl(p)} clusters; the {len(units) - len(p)} other units in "
+              f"{ncl([u for u in units if u not in p])} clusters")
+        tg = [u for u in units if u["target"]]
+        print(f"  10.ii scored targets: {len(tg)} units in {ncl(tg)} clusters")
+        print("  clusters with more than one unit:")
+        for cid, n in sorted(sizes.items()):
+            if n > 1:
+                print(f"    {cid} ({n}): " + " ; ".join(f"{u['id']}" + (f" [{u['target']}]" if u["target"] else "")
+                                                   for u in units if u["cluster"] == cid))
     return 0
 
 
