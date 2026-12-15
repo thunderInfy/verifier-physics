@@ -547,3 +547,7 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     next harness tree: align the bodies and prove `B_fresh ↔ B_ref` by the EQ battery, or state `¬ (F ↔ R)` with a
     witness; otherwise UNDECIDED, to the reads. `score.source_of` should also stop filing polarity under "(a) the Lean
     obligations". The arm S rev-9 tree stays frozen; this is not an amendment of revision 9.
+    The reading-agreement scores the papers cite were checked record by record at main `eaefdf49`, and none is
+    affected: of their disagreements, three differ in polarity and all three are genuine (one reader states a
+    negative claim the other does not state), none an equivalent polarity form
+    (`research/next-paper/audits/polarity/READING_AGREEMENT.md`).
