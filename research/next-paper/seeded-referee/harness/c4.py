@@ -1,4 +1,4 @@
-"""Control C4: hand paraphrases (false-alarm control), written before the run -> controls-v3c/c4_paraphrases.json
+"""Control C4: hand paraphrases (false-alarm control), written before the run -> controls-v4/c4_paraphrases.json
 (v3b: the v3 file, copied unchanged; v3c: the same items, named by stratum only, " rank 1" dropped from every
 name, since the consistency and tvd_harten units are rank 2 in their strata, PREREG-S section 8).
 
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CTRL = HERE / "controls-v3c"         # this tree's own outputs; arm S's stay in the frozen fresh-writer/harness/
+CTRL = HERE / "controls-v4"          # this tree's own outputs; arm S's stay in the frozen fresh-writer/harness/
 DATA = HERE.parents[1] / "fresh-writer" / "harness" / "data"   # the frozen arm S data, read only
 
 POS1 = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'

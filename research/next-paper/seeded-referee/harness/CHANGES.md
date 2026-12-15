@@ -3,7 +3,8 @@
 This tree is a copy of `research/next-paper/fresh-writer/harness/` at main 4c3b0b75 (`PROVENANCE.md`: the source,
 and the sha256 of every copied file). The frozen tree is not edited. Every change made here since the copy is
 listed below, with the file:line where it now sits (lines as of this file's commit) and the reason. Labelling logic
-(equiv.py and the modules it calls) is unchanged: equiv.py's only change is the path of its data (1.4).
+(equiv.py and the modules it calls) was unchanged through section 4 (equiv.py's only change there is the path of
+its data, 1.4); section 5 (v4) changes it for one rule only, the polarity MISMATCH (OPEN 36).
 
 ## 1. Paths (the copy sits in `seeded-referee/`, not `fresh-writer/`)
 
@@ -13,7 +14,8 @@ population map, select_pilot.py, PREREG-S, arm S's referee brief, the pilot-1 wr
 frozen tree explicitly (`FW = next-paper/fresh-writer`, `FW_HARNESS = FW/harness`) and are only read.
 `HERE.parents[1]` (next-paper) and `HERE.parents[3]` (the repository root) are unchanged by the move and stay.
 
-1.1 `score.py:48-54`: `FW`, `FW_HARNESS`; `POPULATION`, `POPMAP` (controls-v3b/population_map.json), `REFS`,
+1.1 `score.py:48-54`: `FW`, `FW_HARNESS`; `POPULATION`, `POPMAP` (controls-v3b/population_map.json; v4: v3c's, 5.4),
+    `REFS`,
     `STORE_UNITS` read from the frozen tree. The docstring (`score.py:18-24`) and usage line say so.
 1.2 `score.py:98-106`, `score.py:1138`: `inside_harness` / `write_outside_harness` and `main` refuse this
     `harness/` and, new, anywhere under `fresh-writer/`: this copy never writes into the frozen tree, its
@@ -24,7 +26,8 @@ frozen tree explicitly (`FW = next-paper/fresh-writer`, `FW_HARNESS = FW/harness
     `reference.py:47`: `DATA` is the frozen `data/` (equiv.py builds the path itself: it imports store_units only
     lazily). `reference.py:338`, `reference.py:351`: `--sanity` with its default `--out` and the write mode refuse
     the frozen tree (`--check` still compares).
-1.5 `controls.py:44-48`: `PREV` (controls-v3b, the previous control runs), `POP` (population.txt) read from the
+1.5 `controls.py:44-48` (v4: CTRL controls-v4, PREV controls-v3c, 5.5): `PREV` (controls-v3b, the previous control
+    runs), `POP` (population.txt) read from the
     frozen tree. `CTRL` (`controls.py:44`, `c3.py:33`, `c4.py:25`) and `DRY` (dryrun.py, report.py) stay `HERE/...`:
     control and dry-run outputs of this tree go to its own `controls-v3c/` and `dryrun/` (none exist yet; arm S's
     stay in the frozen tree). Docstring of controls.py says so.
@@ -77,3 +80,49 @@ The clean room's save-as commit fails (the root `.gitignore` lists `research/`; 
 `tests/test_seeded_referee_harness.py` runs this tree's tests in the merge gate, in a separate pytest process (the
 harness's modules `score`, `report`, `structure`, ... would clash with same-named modules of `tests/`), with its two
 Lean tests deselected and no skip allowed. The frozen arm S harness stays outside the gate.
+
+## 5. v4: the polarity certificate (OPEN 36), the copy-in source, the comparator version
+
+5.1 Polarity (`equiv.py:194-200`, `equiv.py:285-317` `polarity_items`, `equiv.py:507-519` in `base_outcome`;
+    docstring `equiv.py:27-30`, `:65-67`; `SCORING` `equiv.py:697` now says v4). Arm S gave MISMATCH direction
+    `polarity` whenever the split's leading-`¬` flags differed, before the alignment was looked at, with no
+    certificate (`audits/polarity/REPORT.md`; it fired on equivalent pairs, `demo.py`). Now:
+    - the alignment comes first: if the bodies do not align the unit is STRUCTURE_DIFFERS (to the located reads),
+      its detail saying that the literal signs differ (`POLARITY_UNALIGNED`). The demo pairs (`¬ (x < 0)` vs `0 ≤ x`,
+      the de Morgan pair) go there. Folding the `¬` into the body and running the ordinary path would give the same:
+      `align` is syntactic and a `not` node never aligns with a non-`not` one (the split strips every leading `¬`),
+      so the EQ battery is never reached; a MATCH there would need a new normal form (e.g. `¬ (a < b)` read as
+      `b ≤ a` for a bare identifier, de Morgan), which is a new semantics, not done;
+    - aligned bodies with literal signs that differ: the certificate, the common-point pair of the mixed-quantifier
+      route (`mix_dom` / `mix_eq`) with the same search (`witness.common_point`; for a pole unit every parameter
+      nonzero, as the `_nonzero` term witness, R5): `pol_dom_<tag>` (the point is in Dom_ref and Dom_fresh, by
+      norm_num, `witness.conj_obligation`) and `pol_eq_<tag>` (`∀ p, (p = point) → (Body_fresh ↔ Body_ref)`, by
+      `structure.body_iff_proof`, the EQ battery). Both proved: MISMATCH polarity; the record has `obligations`,
+      `polarity_point` and a witness of role `P` (`on: polarity`). Otherwise (no point, or one not proved):
+      UNDECIDED, `next: located reads`, the detail saying which. Nothing else is planned for such a unit (as before:
+      no incA / incB / eqA, no σ, so no BINDER-ORDER).
+    Why this is a MISMATCH in PREREG-S's sense (section 7: "F does not imply R pointwise, shown by a witness accepted
+    by Lean"): at the point both domains hold and B_fresh ↔ B_ref, so one literal is ¬ B and the other B there, for
+    every reading of the predicate; the pointwise condition fails at a Lean-accepted point, as for a wT / wA witness.
+5.2 `witness.py:677-683` (`common_point`): new keyword `nonzero` (default False: the mixed route is unchanged).
+5.3 `score.py:332-342` (`source_of`): a polarity MISMATCH is `(a)+(b)` (a witness point, pol_dom, and an EQ-battery
+    obligation, pol_eq), no longer `(a)`; every other label keeps its source.
+5.4 `score.py:22-24`, `score.py:52-53`: `POPMAP` is `fresh-writer/harness/controls-v3c/population_map.json`, the
+    comparator's (byte-identical to v3b's, `POPMAP_SHA256` c40cd830...); `SCORING.md:10`, `:60` say so.
+5.5 `controls.py:1-11`, `controls.py:45-47`: `CTRL` is this tree's `controls-v4/` (none exists yet; no control was
+    run), `PREV` arm S's `controls-v3c/` (read only), `PREV_NAME` empty (v3c already has the C4 names c4.py writes).
+    `c3.py:3-5`, `:33`, `c4.py:1`, `:25`: `CTRL` likewise `controls-v4/`.
+5.6 Copy-in source (OPEN 34 follow-up): `SCORING.md:142-173` ("Referee copy-in", steps 2-3): every file comes from the
+    office's `state/clean/<id>/` (`review.json`, `manifest.json` -> public form `review.clean.json`, `audit.txt`);
+    the clean worker's worktree route is dropped. Worked example: pilot 2's step E (w1463 codex, w1464 claude), with
+    each source, destination and sha256. `referee_bundles.py:471-484` (`COPY_IN_SOURCE`): the printed copy-in step
+    names `state/clean/<id>/` in every case.
+5.7 Tests. `test_harness.py:663` (the u13 literal negation: MISMATCH polarity only with pol_*, else UNDECIDED),
+    `:694` (the demo pairs: STRUCTURE_DIFFERS whatever Lean answers, no pol_* stated), `:708` (the certificate's
+    obligations, texts and proofs), `:723` (both proved / one missing / no common point for a pole unit), `:748` (C3's
+    N1 and N3 as v3c ran them: certificate planned, MISMATCH polarity with it), `:1043` (the entropy swap's
+    un-negated form: MISMATCH polarity with pol_*). `test_scoring.py:428` (the copy-in step names state/clean/<id>/,
+    never the worktree), `:447` (SCORING.md's copy-in text and the worked example's six sha256s, checked against the
+    committed pilot-2 files), `:468` (POPMAP and its sha256 = v3b's bytes), `:476` (CTRL / PREV), `:496`
+    (`source_of`).
+5.8 Real Lean (not committed; outputs under /tmp): see the commit message of the C3 check and the final report.

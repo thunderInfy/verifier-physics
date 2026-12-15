@@ -427,7 +427,8 @@ def test_spawn_commands_give_save_path_and_copy_in(bundled):
 
 def test_spawn_commands_save_as_inside_repo(tmp_path):
     """OPEN 34: a run folder in the repository gets --save-as <run>/referees/<bid>/<rater>/review.json (repository
-    path), and the copy-in names the save-as manifest `<save path>.clean.json`. Nothing is written."""
+    path), and (v4) the copy-in's source is the office's state/clean/<id>/, never the clean worker's worktree.
+    Nothing is written."""
     run = RB.ROOT / "research" / "next-paper" / "seeded-referee" / "runs" / "x"
     lines = RB.spawn_commands(tmp_path / "o", "r000001", run / "briefs" / "r000001.md", run)
     assert len(lines) == 6
@@ -436,9 +437,66 @@ def test_spawn_commands_save_as_inside_repo(tmp_path):
         sp = f"research/next-paper/seeded-referee/runs/x/referees/r000001/{rater}/review.json"
         assert cmd.endswith(f"--save-as {sp}") and RB.RATER_FLAGS[rater] in cmd
         assert save == f"#   save path: {sp}"
-        assert f"{sp}.clean.json from the clean worker's worktree" in copy and "git add -f" in copy
+        assert "copy state/clean/<id>/review.json (<id> = the clean worker's id) and the public form of " \
+            "state/clean/<id>/manifest.json" in copy and "git add -f" in copy
+        assert "clean worker's worktree" not in copy and ".clean.json from" not in copy
     assert "--codex" in lines[0] and "--codex" not in lines[3]
     assert not run.exists()
+
+
+def test_scoring_md_copy_in_source_is_state_clean():
+    """(v4) SCORING.md's referee copy-in takes every file from the office's state/clean/<id>/ (the worktree route is
+    dropped), with pilot 2's step E as the worked example: each source path, destination and sha256 as committed."""
+    text = (HERE / "SCORING.md").read_text()
+    sec = text.split("## Referee copy-in (OPEN 34)", 1)[1].split("\n## ", 1)[0]
+    assert "That folder is the one\n   source of the copy-in" in sec and "copy in, from `state/clean/<id>/`" in sec
+    assert "from the save path in the clean worker's worktree" not in sec and "If the\n     worktree copy" not in sec
+    pilot2 = FW / "runs" / "pilot2"
+    rows = re.findall(r"\| `state/clean/(w\d+)/([a-z.]+)`[^|]*\| `(referees/r453239/(codex|claude)/[a-z.]+)` \| "
+                      r"`([0-9a-f]{64})`", sec)
+    assert len(rows) == 6
+    assert {(w, r) for w, _, _, r, _ in rows} == {("w1463", "codex"), ("w1464", "claude")}
+    for _, src, dest, _, digest in rows:
+        assert sha((pilot2 / dest).read_bytes()) == digest
+        assert {"review.json": "review.json", "manifest.json": "review.clean.json",
+                "audit.txt": "review.audit.txt"}[src] == dest.rsplit("/", 1)[1]
+        if dest.endswith("review.clean.json"):
+            m = json.loads((pilot2 / dest).read_text())
+            assert m["output_sha256"] == sha((pilot2 / dest.replace(".clean.json", ".json")).read_bytes())
+
+
+def test_popmap_is_v3c_and_byte_identical_to_v3b():
+    """(v4) The comparator's population map: controls-v3c's, byte-identical to v3b's (the one arm S scored with)."""
+    assert SC.POPMAP == FW / "harness" / "controls-v3c" / "population_map.json"
+    assert sha(SC.POPMAP.read_bytes()) == SC.POPMAP_SHA256 == \
+        "c40cd830d0aa0d2fc3da5bcfa46c3116998720a99167d3ca5d85041c196fd421"
+    assert SC.POPMAP.read_bytes() == (FW / "harness" / "controls-v3b" / "population_map.json").read_bytes()
+
+
+def test_controls_write_v4_and_compare_against_v3c():
+    """(v4) This tree's control outputs go to its own controls-v4/; COMPARE.md's previous runs are arm S's v3c."""
+    import c3
+    import c4
+    import controls
+    assert controls.CTRL == c3.CTRL == c4.CTRL == HERE / "controls-v4"
+    assert controls.PREV == FW / "harness" / "controls-v3c" and (controls.PREV / "c3_equiv.json").is_file()
+    assert controls.PREV_NAME == {}
+    c4_names = set(json.loads((controls.PREV / "c4_equiv.json").read_text())["units"])
+    assert c4_names and not any(" rank 1" in k for k in c4_names)
+
+
+@pytest.mark.parametrize("rec,src", [
+    ({"outcome": "MISMATCH", "direction": "polarity"}, "(a)+(b)"),
+    ({"outcome": "MISMATCH", "direction": "terms differ"}, "(b)"),
+    ({"outcome": "MISMATCH", "direction": "quantifier"}, "(b)"),
+    ({"outcome": "MISMATCH", "direction": "weaker"}, "(b)"),
+    ({"outcome": "MATCH"}, "(a)"),
+    ({"outcome": "OS-FALSE", "direction": "stronger"}, "(a)+(b)"),
+])
+def test_source_of_polarity(rec, src):
+    """(v4, OPEN 36) A polarity MISMATCH rests on a witness point (pol_dom) and an EQ-battery obligation (pol_eq):
+    (a)+(b), no longer (a) alone; the other labels keep their source."""
+    assert SC.source_of(rec) == src
 
 
 def test_bundles_under_size_and_free_of_labels_and_secrets(bundled):

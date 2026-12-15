@@ -674,11 +674,13 @@ def conserves_proof(names: list[str], dom: list, body, ref_body) -> dict | None:
                                + [f"exact {TELESCOPE_LEMMA} {text} (by intros; {S.eq_for(X)})"])}
 
 
-def common_point(names: list[str], hf: list, hr: list, leaves: list) -> dict | None:
+def common_point(names: list[str], hf: list, hr: list, leaves: list, nonzero: bool = False) -> dict | None:
     """A parameter point in both domains where every aligned leaf pair agrees at the probe states (Python), for a
-    universal fresh statement against an existential reference (PREREG-S section 7, step 2)."""
+    universal fresh statement against an existential reference (PREREG-S section 7, step 2), and (v4) for the
+    polarity certificate (equiv.polarity_items; nonzero: every parameter nonzero, as term_witness's, for a pole
+    unit)."""
     for p in candidates(names, hf + hr):
-        if not (holds(hf, p) and holds(hr, p)):
+        if not (holds(hf, p) and holds(hr, p)) or (nonzero and any(v == 0 for v in p.values())):
             continue
         ok = True
         for leaf in leaves:

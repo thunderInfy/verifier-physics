@@ -24,6 +24,10 @@ Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanru
   rnf        (v3) `R ↔ NR`, the reference and its own normal form;
   wQ         (v3) for a fresh existential against a universal reference: two points of Dom_ref and a state where
              a reference term differs, by norm_num (PREREG-S section 7 step 2);
+  pol_dom, pol_eq  (v4, OPEN 36) when the literal signs differ and the bodies align, the polarity certificate
+             (polarity_items): a point of Dom_ref and Dom_fresh (witness.common_point, nonzero for a pole unit), by
+             norm_num, and `∀ p, (p = point) → (Body_fresh ↔ Body_ref)` by congruence and the EQ battery (as mix_dom,
+             mix_eq). Nothing else is stated for such a unit;
   incA       `∀ p, A → B`;          incB  `∀ p, B → A`;
   eqA        `∀ p, A → (Body_fresh ↔ Body_ref)` by congruence from term equality of the aligned leaves (the leaf
              alignment plus the EQ battery, structure.py), never by proving both bodies true;
@@ -58,8 +62,9 @@ Labels, in this order (the base outcome):
   ELAB_FAIL; STRUCTURE_DIFFERS when the split or the parameters fail (no normal form);
   HARNESS_ERROR      rnf not proved (the reference is not shown equal to its normal form);
   STRUCTURE_DIFFERS  fnf not proved (reason "normal form"), or fbt not proved (reason "binder types");
-  STRUCTURE_DIFFERS  the alignment fails (unless the polarity differs);
-  MISMATCH direction `polarity` (exactly one statement is a negation: PREREG-S section 7 (a));
+  STRUCTURE_DIFFERS  the alignment fails (v4: also when the literal signs differ; v3c gave MISMATCH polarity there);
+  MISMATCH direction `polarity` (the literal is B in one statement and ¬ B in the other, the bodies aligned) when
+                     its certificate is proved (v4, OPEN 36): pol_dom and pol_eq, else UNDECIDED (to the reads);
   MISMATCH direction `quantifier` (fresh ∃, reference ∀) when wQ is accepted, else UNDECIDED (to the reads);
   HARNESS_ERROR      an inclusion or eqA proved and a witness against it accepted;
   MATCH              incA, incB and eqA proved;
@@ -186,13 +191,13 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None, tag: str | Non
     except (T.ParseError, S.StructureError) as ex:
         leaves, typed_body, struct_err = None, fs.body, f"{type(ex).__name__}: {ex}"
     nf_items(p, tag, fresh, ref["statement"], fs, rs, typed_body)
-    if fs.neg != rs.neg:
-        p["step2"] = ("polarity", "the literal is B in one statement and ¬ B in the other")
-        return p
-    if struct_err:
-        p["structure"] = struct_err
+    if struct_err:                         # (v4) also when the literal signs differ: no certificate, to the reads
+        p["structure"] = struct_err + (POLARITY_UNALIGNED if fs.neg != rs.neg else "")
         return p
     fs = replace(fs, body=typed_body)      # every obligation restates the normal form `fbt` shows equal to F
+    if fs.neg != rs.neg:
+        polarity_items(p, tag, fs, rs, leaves, elig["pole"] and LAM in rs.names)
+        return p
     if fq == "exists" and rq == "forall":
         p["step2"] = ("quantifier", "the fresh statement is existential, the reference universal")
         pair = W.quantifier_pair(rs.names, rs.hyps, S.align(rs.body, rs.body, keep=True))
@@ -275,6 +280,38 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None, tag: str | Non
     if p["lamconv"] or any(w["role"] == "B" for w in p["witnesses"]):   # (rev 9) the LC split reads os_prove/refute
         overstrong_items()
     return p
+
+
+POLARITY = "the literal is B in one statement and ¬ B in the other"
+POLARITY_UNALIGNED = (" (the literal signs differ, but the bodies do not align: no polarity certificate can be "
+                      "stated, so no MISMATCH polarity)")
+
+
+def polarity_items(p: dict, tag: str, fs, rs, leaves: list, pole: bool) -> None:
+    """(v4, OPEN 36) The polarity certificate, for aligned bodies whose literals differ in sign (B against ¬ B). The
+    common-point pair of the mixed-quantifier route (`mix_dom`, `mix_eq`), with the same search
+    (witness.common_point: a point of Dom_ref and Dom_fresh where every aligned leaf pair agrees at the probe states;
+    for a pole unit every parameter nonzero, as the `_nonzero` term witness, R5):
+      pol_dom  the point is in both domains, by norm_num (W.conj_obligation, like wT / wQ / mix_dom);
+      pol_eq   `∀ params, (params = point) → (Body_fresh ↔ Body_ref)` by congruence from the aligned leaves and the EQ
+               battery (structure.body_iff_proof, like eqA / mix_eq).
+    Both proved: at that point of the reference's domain (and the fresh one's) one literal is ¬ B and the other B with
+    B_fresh ↔ B_ref there, so the two literals have opposite truth values there, for every reading of the predicate:
+    F does not say what R says at that point (the pointwise condition fails, as for a wT / wA witness). No point, or
+    either not proved: UNDECIDED, to the located reads (equiv.base_outcome)."""
+    p["step2"] = ("polarity", POLARITY)
+    names, hf, hr = rs.names, fs.hyps, rs.hyps
+    pt = W.common_point(names, hf, hr, leaves, nonzero=pole)
+    if pt is None:
+        p["pol_note"] = ("no point of both domains where the aligned terms agree at the probe states"
+                         + (" (every parameter nonzero: pole unit)" if pole else ""))
+        return
+    p["pol_point"] = _pt(pt)
+    for key, item in (("pol_dom", W.conj_obligation(f"pol_dom_{tag}", [W.dom_text(hr, pt), W.dom_text(hf, pt)])),
+                      ("pol_eq", _eq(f"pol_eq_{tag}", names, [("bin", "=", ("id", n), T.num(v)) for n, v in pt.items()],
+                                     fs.body, rs.body))):
+        p["ob"][key] = item[0]
+        p["items"].append(item)
 
 
 PERM_NOT_PLANNED = ("not planned: the plan states no incA / incB / eqA for this unit (polarity, quantifier, mixed "
@@ -467,8 +504,19 @@ def base_outcome(p: dict, res: dict, accepted: set = frozenset()) -> dict:
         return {**out, **lab}
     if p["structure"]:
         return {**out, "outcome": "STRUCTURE_DIFFERS", "detail": p["structure"], "next": "located reads"}
-    if p["step2"] and p["step2"][0] == "polarity":
-        return {**out, "outcome": "MISMATCH", "direction": "polarity", "detail": p["step2"][1]}
+    if p["step2"] and p["step2"][0] == "polarity":     # (v4) only with its certificate (polarity_items)
+        ok = {k: res[n] for k, n in p["ob"].items()}
+        out["obligations"] = ok
+        if "pol_point" in p:
+            out["polarity_point"] = p["pol_point"]
+            out["witnesses"] = [{"on": "polarity", "role": "P", "point": p["pol_point"], "lean": ok["pol_dom"]}]
+        if ok.get("pol_dom") and ok.get("pol_eq"):
+            return {**out, "outcome": "MISMATCH", "direction": "polarity",
+                    "detail": f"{p['step2'][1]}; certificate: pol_dom (the point is in both domains) and pol_eq "
+                              "(the bodies are equivalent there) proved in Lean"}
+        why = p.get("pol_note") or ", ".join(f"{k} not proved" for k in ("pol_dom", "pol_eq") if not ok.get(k))
+        return {**out, "outcome": "UNDECIDED", "next": "located reads",
+                "detail": f"polarity: {p['step2'][1]}, no certificate ({why})"}
     if p["step2"]:                        # quantifier: a pair of Dom_ref points with different reference terms
         wits = [{**{k: v for k, v in w.items() if k != "name"}, "lean": res[w["name"]]} for w in p["witnesses"]]
         out["witnesses"] = wits
@@ -646,7 +694,7 @@ def run(statements: dict, refs: dict, heartbeats: int, errors: Path | None = Non
             "normalizer": normalizer_counts(units), "units": units}
 
 
-SCORING = "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)"
+SCORING = "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)"
 
 
 def normalizer_counts(units: dict) -> dict:

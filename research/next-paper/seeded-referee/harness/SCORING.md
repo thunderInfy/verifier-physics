@@ -7,7 +7,7 @@ script writes inside `harness/` (both refuse); scored-run outputs live under `fr
 
 **This copy (`seeded-referee/harness/`, see `PROVENANCE.md` and `CHANGES.md`).** The text below is arm S's, with
 the changes `CHANGES.md` lists. Here the run folder is `research/next-paper/seeded-referee/runs/<run>/`. The
-population (`population.txt`), the population map (`harness/controls-v3b/population_map.json`), the reference data
+population (`population.txt`), the population map (`harness/controls-v3c/population_map.json`), the reference data
 (`harness/data/`), `select_pilot.py` and arm S's referee brief (`referee-prompt.md`) are read from the frozen
 `research/next-paper/fresh-writer/` tree, read only: neither script writes anywhere under it (both refuse), so
 `referee_bundles.py --prompt` needs `--out`.
@@ -57,8 +57,8 @@ listing sha and the sha of every staged bundle file.
 scored against every unit key of its group (equiv.py), and every key gets: the statement, MISSING when the id's
 statement is absent, not a string, empty or blank (OPEN 29), and each referee's verdict on the id's file. Each key
 keeps its own equiv record. Stratum and cluster come from `population.txt` through
-`controls-v3b/population_map.json` (a folded copy has its row's stratum and cluster). With the 108 row keys staged,
-every group has one key.
+`controls-v3c/population_map.json` (v4: byte-identical to v3b's; a folded copy has its row's stratum and
+cluster). With the 108 row keys staged, every group has one key.
 
 **reads.json** (the located reads, written before any referee run): `{"units": {unit key: {...}}}` (or the inner
 object alone). Per key, any of: `label` (the agreed read label of a unit routed to the reads: MATCH, MISMATCH,
@@ -139,22 +139,38 @@ output in by hand is therefore the procedure, for every referee run:
 1. `referee_bundles.py --bundle` prints, per bundle and rater, the spawn command with
    `--save-as <run>/referees/<bundle id>/<rater>/review.json` (a repository path; omitted if the run folder is
    outside the repository), then its save path and its copy-in step. Run each command as printed.
-2. When the run ends, the office keeps the output and the raw manifest under its `state/clean/<id>/` (`review.json`,
-   `manifest.json`, `audit.txt`) and, because of `--save-as`, writes into the clean worker's worktree the output at
-   the save path and the public-form manifest beside it as `<save path>.clean.json`, i.e. `review.json.clean.json`
-   (prompt and owner dropped, team first, `files[].from` -> `local:<basename>`, `session_log` -> basename, the
-   clean-room directory -> `<clean-room>/`, the home directory -> `~`). Then its commit fails (above).
+2. When the run ends, the office copies the clean room's output, its raw manifest and its audit to
+   `state/clean/<id>/` (`<id>` the clean worker's id, the manifest's `worker` field): `review.json`, `manifest.json`
+   (its `save_as` is the save path, its `output_sha256` the output's sha256) and `audit.txt`. That folder is the one
+   source of the copy-in. (Its save-as commit fails, above; whatever the save-as step leaves elsewhere, e.g. a
+   `<save path>.clean.json` in the clean worker's worktree, is not used: worktrees are removed, and `state/clean/<id>/`
+   holds everything the copy-in needs.)
 3. On the branch that holds the run folder, create `runs/<run>/referees/<bundle id>/<rater>/` (`<rater>-rerun/` for
-   the one rerun) and copy in:
-   - `review.json`, byte for byte (from the save path in the clean worker's worktree, or `state/clean/<id>/`);
-     check that its sha256 equals the manifest's `output_sha256`;
-   - the public-form manifest, from `<save path>.clean.json`, saved as `review.clean.json` (keeping the name
-     `review.json.clean.json` also works: the scorer reads either; never keep both with different bytes). If the
-     worktree copy is gone, build the public form from `state/clean/<id>/manifest.json` with the replacements of
-     step 2; the raw manifest names local paths and never goes into the repository;
-   - optional: `review.audit.txt`, the audit (`office audit <id>`) with the same two path replacements.
-   Where `cp` from another worktree or from the office state is refused, read the file and write it (then re-check
-   the sha256).
+   the one rerun) and copy in, from `state/clean/<id>/`:
+   - `review.json`, byte for byte; check that its sha256 equals the manifest's `output_sha256`;
+   - `review.clean.json`: the public form of `manifest.json`, built as the office's save-as builds it (prompt and
+     owner dropped, team first, `files[].from` -> `local:<basename>`, `session_log` -> basename, the clean-room
+     directory -> `<clean-room>/`, the home directory -> `~`); check that it holds no line with `/home/`. The raw
+     manifest names local paths and never goes into the repository. (The scorer also reads the save-as name
+     `review.json.clean.json`; keep one name only, never both with different bytes.)
+   - optional: `review.audit.txt`, `audit.txt` with the same two path replacements.
+   Where `cp` from the office state is refused, read the file and write it (then re-check the sha256).
+
+   Worked example, pilot 2's step E (arm S, bundle r453239; the copy-in commit on main is "P2 arm S pilot 2: referee
+   outputs copied in from the clean room (w1463 Codex, w1464 Claude), public-form manifests", made by worker w1465;
+   `runs/pilot2/GO-NO-GO.md`, "Copy-in" and "Files"). Under `research/next-paper/fresh-writer/runs/pilot2/`:
+
+   | source (office) | copied to | sha256 |
+   |---|---|---|
+   | `state/clean/w1463/review.json` | `referees/r453239/codex/review.json` | `9bb9f5799a24e9d6921e2020f66d01ead2430dba5a9e6a1928d8695705857487` (= w1463's `output_sha256`) |
+   | `state/clean/w1463/manifest.json`, public form | `referees/r453239/codex/review.clean.json` | `4015ff343f1dd1b3d47d7325d50b4a92c32659882beeeb8b9749b4ad3caa35ea` |
+   | `state/clean/w1463/audit.txt`, paths replaced | `referees/r453239/codex/review.audit.txt` | `2614fddfdfc69d15e23d55550ed61b5fabd732a790831478b33de3459046d840` |
+   | `state/clean/w1464/review.json` | `referees/r453239/claude/review.json` | `94fce305b5678a995b9cabbce0e9b88826f00e5b48c23da84a75ac0895a18776` (= w1464's `output_sha256`) |
+   | `state/clean/w1464/manifest.json`, public form | `referees/r453239/claude/review.clean.json` | `881fa5ebe78402139d0f87b8e61071470d517148e712406f71004006dd870929` |
+   | `state/clean/w1464/audit.txt`, paths replaced | `referees/r453239/claude/review.audit.txt` | `0ae781eceecc796f9daff5745fc4649ef07ea7f14e1cf271ff3ef5831aaf1416` |
+
+   Each manifest's `save_as` was `research/next-paper/fresh-writer/runs/pilot2/referees/r453239/<rater>/review.json`,
+   the folder the files went to.
 4. `git add -f runs/<run>/referees/<bundle id>/<rater>/` (`-f`: `research/` is gitignored) and commit, the message
    naming the clean worker id and the output sha256.
 5. Score again (`score.py --run runs/<run> ...`): the referee table shows each run's engine, model, effort and brief

@@ -662,8 +662,10 @@ def test_os_proved_by_the_store_record():
 
 def test_rules_step2_polarity_quantifier_terms():
     refs = _refs()
-    out, _ = _label("¬ (" + refs[U13_KEY]["statement"] + ")", U13_KEY, _accept())
+    out, _ = _label("¬ (" + refs[U13_KEY]["statement"] + ")", U13_KEY, _accept(("pol_",)))   # v4: its certificate
     assert out["outcome"] == "MISMATCH" and out["direction"] == "polarity"
+    out, _ = _label("¬ (" + refs[U13_KEY]["statement"] + ")", U13_KEY, _accept())
+    assert out["outcome"] == "UNDECIDED" and out["next"] == "located reads"
     ex = "∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))"
     out, _ = _label(ex, U13_KEY, _accept(("wQ",)))           # v3: the quantifier needs its checked pair
     assert out["outcome"] == "MISMATCH" and out["direction"] == "quantifier"
@@ -672,6 +674,90 @@ def test_rules_step2_polarity_quantifier_terms():
     assert out["outcome"] == "MISMATCH" and out["direction"] == "terms differ"
     out, _ = _label(refs[U13_KEY]["statement"], U13_KEY, _accept())
     assert out["outcome"] == "UNDECIDED" and out["next"] == "located reads"
+
+
+# ---------------------------------------------------------------- v4: the polarity certificate (OPEN 36)
+
+POL_POS = {"pole": False, "lamconv": False}
+DEMO_PAIRS = {      # research/next-paper/audits/polarity/demo.py: equivalent pairs that v3c labelled MISMATCH polarity
+    "the brief's example": ("∀ x : ℝ, 0 ≤ x → ¬ (x < 0)", "∀ x : ℝ, 0 ≤ x → 0 ≤ x"),
+    "de Morgan": ("∀ x : ℝ, 0 ≤ x → ¬ (x < 0 ∨ x + 1 < 0)", "∀ x : ℝ, 0 ≤ x → (0 ≤ x ∧ 0 ≤ x + 1)"),
+}
+
+
+def _plan_pair(f: str, r: str):
+    import equiv
+    return equiv.plan(0, f, {"statement": r, "lean_check": "positivity"}, elig=POL_POS)
+
+
+@pytest.mark.parametrize("name", sorted(DEMO_PAIRS))
+def test_polarity_demo_pairs_are_not_mismatch(name):
+    """The audit's equivalent pairs: the literal signs differ but the bodies do not align, so no certificate is
+    stated, and whatever Lean answers the unit is STRUCTURE_DIFFERS (to the located reads), never MISMATCH."""
+    import equiv
+    p = _plan_pair(*DEMO_PAIRS[name])
+    assert p["step2"] is None and "no polarity certificate" in p["structure"]
+    assert not any(n.startswith("pol_") for n, _, _ in p["items"])
+    for answer in (True, False):
+        res = {n: True for n, _, _ in p["items"]}
+        res.update({n: answer for n in res if n.startswith(("fnf", "fbt"))})
+        out = equiv.outcome(p, res)
+        assert out["outcome"] == "STRUCTURE_DIFFERS" and out["next"] == "located reads"
+
+
+def test_polarity_certificate_obligations():
+    """A literal negation with a domain point: pol_dom states the point in both domains (by norm_num, as wT / mix_dom),
+    pol_eq the bodies' equivalence at that point (structure.body_iff_proof, as mix_eq); nothing else is planned."""
+    p = _plan_pair("∀ x : ℝ, 0 ≤ x → ¬ (x < 0)", "∀ x : ℝ, 0 ≤ x → x < 0")
+    assert p["step2"][0] == "polarity" and p["structure"] is None and p["pol_point"] == {"x": "0"}
+    tx = _texts(p)
+    assert sorted(tx) == ["elab_u000", "fnf_u000", "pol_dom_u000", "pol_eq_u000", "rnf_u000"]
+    assert p["ob"] == {"pol_dom": "pol_dom_u000", "pol_eq": "pol_eq_u000"}
+    stmt, proof = tx["pol_dom_u000"]
+    assert stmt == "((0 ≤ (0 : ℝ))) ∧ ((0 ≤ (0 : ℝ)))" and proof.count("norm_num") == 2
+    stmt, proof = tx["pol_eq_u000"]
+    assert stmt == "∀ (x : ℝ), ((x = (0 : ℝ))) → (((x < 0)) ↔ ((x < 0)))"
+    assert proof.startswith("intro x hd") and proof.endswith("exact Iff.rfl")
+
+
+def test_polarity_certificate_decides():
+    """Both certificate obligations proved: MISMATCH polarity, with its point as a P witness; either one not proved:
+    UNDECIDED, next located reads; no common point (a pole unit with lam = 0 the only common point): no obligation,
+    UNDECIDED."""
+    import equiv
+    p = _plan_pair("∀ x : ℝ, 0 ≤ x → ¬ (x < 0)", "∀ x : ℝ, 0 ≤ x → x < 0")
+    names = [n for n, _, _ in p["items"]]
+    out = equiv.outcome(p, {n: True for n in names})
+    assert (out["outcome"], out["direction"]) == ("MISMATCH", "polarity")
+    assert out["obligations"] == {"pol_dom": True, "pol_eq": True} and out["polarity_point"] == {"x": "0"}
+    assert out["witnesses"] == [{"on": "polarity", "role": "P", "point": {"x": "0"}, "lean": True}]
+    for missing in ("pol_dom", "pol_eq"):
+        out = equiv.outcome(p, {n: not n.startswith(missing) for n in names})
+        assert out["outcome"] == "UNDECIDED" and out["next"] == "located reads" and "direction" not in out
+        assert f"{missing} not proved" in out["detail"]
+    lam0 = ("∀ lam : ℝ, lam = 0 → ¬ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))",
+            "∀ lam : ℝ, lam = 0 → NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))")
+    p = equiv.plan(0, lam0[0], {"statement": lam0[1], "lean_check": "positivity"}, elig={"pole": True, "lamconv": False})
+    assert "pol_point" not in p and not p["ob"] and "pole unit" in p["pol_note"]
+    out = equiv.outcome(p, {n: True for n, _, _ in p["items"]})
+    assert out["outcome"] == "UNDECIDED" and "no certificate" in out["detail"]
+    p = equiv.plan(0, lam0[0], {"statement": lam0[1], "lean_check": "positivity"}, elig=POL_POS)
+    assert p["pol_point"] == {"lam": "0"}            # not a pole unit: lam = 0 is a point like any other
+
+
+def test_polarity_c3_rows_get_a_certificate():
+    """C3's N1 (the VERIFIED conservation statement negated) and N3 (the REFUTED statement without its ¬), as the
+    v3c control ran them: the certificate is planned at a point of both domains, the bodies are the same text (pol_eq
+    by Iff.rfl), and with it proved the label stays MISMATCH polarity."""
+    import equiv
+    st = json.loads((FWH / "controls-v3c" / "c3_statements.json").read_text())
+    ids = json.loads((FWH / "controls-v3c" / "c3_ids.json").read_text())
+    for k, pt in (("N1 polarity flipped (conservation)", {"lam": "1/100"}),
+                  ("N3 leading ¬ dropped (refutation)", {"lam": "0"})):
+        p = equiv.plan(0, st[k]["statement"], _refs()[ids[k]])
+        assert p["pol_point"] == pt and _texts(p)["pol_eq_u000"][1].endswith("exact Iff.rfl")
+        out = equiv.outcome(p, {n: True for n, _, _ in p["items"]})
+        assert (out["outcome"], out["direction"]) == ("MISMATCH", "polarity")
 
 
 def test_universal_fresh_against_existential_reference():
@@ -975,7 +1061,7 @@ def test_binder_order_entropy_swap():
     assert out["outcome"] == "BINDER-ORDER" and out["binder_order"]["perm"] == [0, 2, 1]
     assert out["binder_order"]["base"] == {"outcome": "MISMATCH", "direction": "terms differ"}
     assert len(out["perm"]) == 5 and sum(all(v.values()) for v in out["perm"].values()) == 1
-    out, p = _label(fresh[len("¬ ("):-1], BLW_ENT, _accept(("incA", "incB", "eqA")))
+    out, p = _label(fresh[len("¬ ("):-1], BLW_ENT, _accept(("incA", "incB", "eqA", "pol_")))
     assert out["outcome"] == "MISMATCH" and out["direction"] == "polarity"
     assert "perm" not in p and "not planned" in out["perm_note"]
 

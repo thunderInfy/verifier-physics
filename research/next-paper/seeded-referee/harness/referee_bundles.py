@@ -468,6 +468,10 @@ def save_path(run_dir: Path, bid: str, rater: str) -> str | None:
     return str(p.relative_to(ROOT)) if ROOT in p.parents else None
 
 
+COPY_IN_SOURCE = (f"state/clean/<id>/{OUTPUT} (<id> = the clean worker's id) and the public form of "
+                  "state/clean/<id>/manifest.json (optional: state/clean/<id>/audit.txt as review.audit.txt)")
+
+
 def spawn_commands(out: Path, bid: str, brief: Path, run_dir: Path) -> list[str]:
     """Per rater: the spawn command (with --save-as when the run folder is in the repository), its save path and its
     copy-in step (OPEN 34; SCORING.md, "Referee copy-in")."""
@@ -477,8 +481,7 @@ def spawn_commands(out: Path, bid: str, brief: Path, run_dir: Path) -> list[str]
     for rater, flags in RATER_FLAGS.items():
         sp = save_path(run_dir, bid, rater)
         dest = run_dir / "referees" / bid / rater
-        src = (f"{sp} and {sp}.clean.json from the clean worker's worktree" if sp else
-               f"state/clean/<id>/{OUTPUT} and the public form of state/clean/<id>/manifest.json")
+        src = COPY_IN_SOURCE      # (v4) always the office's state/clean/<id>/, never the clean worker's worktree
         lines += [f"office spawn {flags} {tail}" + (f" --save-as {shlex.quote(sp)}" if sp else ""),
                   f"#   save path: {sp or '(none: the run folder is outside the repository; no --save-as)'}",
                   f"#   copy-in (the office's save-as commit fails: research/ is gitignored): copy {src} to "

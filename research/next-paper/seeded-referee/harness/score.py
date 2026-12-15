@@ -19,9 +19,9 @@ What it reads (all under <run>/, nothing else from the run):
                                       review.json.clean.json; both, differing: HARNESS_ERROR): the referee side,
                                       read ONLY through the map (referee_bundles.py writes it).
 And from the frozen arm S tree (research/next-paper/fresh-writer/, read only): population.txt (stratum, cluster),
-harness/controls-v3b/population_map.json (row -> unit key and copies), harness/data/references.json (reference
-texts, checked against equiv's refs sha) and harness/data/store_units.json (each unit's resolved spec file, for
-families).
+harness/controls-v3c/population_map.json (row -> unit key and copies; v4: the v3c comparator's, byte-identical to
+v3b's, POPMAP_SHA256), harness/data/references.json (reference texts, checked against equiv's refs sha) and
+harness/data/store_units.json (each unit's resolved spec file, for families).
 
 A unit is a unit key (the team's decision, 2026-12-15). A stage-manifest id is one writer input (PREREG-S section 3):
 equiv.py scores its one statement against every unit key of its group, and this script copies everything about the
@@ -49,7 +49,8 @@ FW = HERE.parents[1] / "fresh-writer"
 FW_HARNESS = FW / "harness"
 ROOT = HERE.parents[3]
 POPULATION = FW / "population.txt"
-POPMAP = FW_HARNESS / "controls-v3b" / "population_map.json"
+POPMAP = FW_HARNESS / "controls-v3c" / "population_map.json"   # (v4) = v3b's bytes, sha256 c40cd830...
+POPMAP_SHA256 = "c40cd830d0aa0d2fc3da5bcfa46c3116998720a99167d3ca5d85041c196fd421"
 REFS = FW_HARNESS / "data" / "references.json"
 STORE_UNITS = FW_HARNESS / "data" / "store_units.json"
 
@@ -329,12 +330,14 @@ def harness_triggers(rec: dict) -> list[str]:
 
 
 def source_of(rec: dict) -> str:
-    """Which step of section 7 gives the label: (a) the Lean obligations, (b) the witnesses, (a)+(b) both."""
+    """Which step of section 7 gives the label: (a) the Lean obligations, (b) the witnesses, (a)+(b) both.
+    (v4, OPEN 36) A polarity MISMATCH rests on its certificate: a witness point accepted by Lean (pol_dom, (b)) and
+    the bodies' equivalence there by the EQ battery (pol_eq, (a)), as the mixed route's mix_dom / mix_eq: (a)+(b).
+    Arm S filed it under (a), with no certificate behind it."""
     o, d = rec["outcome"], rec.get("direction")
-    if o in ("MATCH", "BINDER-ORDER", "LAM-CONVENTION", "LC-PROVED", "LC-FALSE", "ELAB_FAIL") or \
-            (o == "MISMATCH" and d == "polarity"):
+    if o in ("MATCH", "BINDER-ORDER", "LAM-CONVENTION", "LC-PROVED", "LC-FALSE", "ELAB_FAIL"):
         return "(a)"
-    if o == "MISMATCH":
+    if o == "MISMATCH" and d != "polarity":
         return "(b)"
     return "(a)+(b)"
 

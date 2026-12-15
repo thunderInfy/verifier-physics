@@ -1,8 +1,8 @@
 """Control C3: layer-matched mutants of the REFERENCE statements, planted by written rules, each with its expected
 label and direction written down before the run (controls-v3c/c3_expected.json, v3b's rows unchanged; v3b:
-controls-v3b/; v3: controls-v3/; v2: controls/).
+controls-v3b/; v3: controls-v3/; v2: controls/). This tree (v4) writes its copy to its own controls-v4/.
 
-Usage: uv run python research/next-paper/seeded-referee/harness/c3.py      # writes controls-v3c/c3_expected.json
+Usage: uv run python research/next-paper/seeded-referee/harness/c3.py      # writes controls-v4/c3_expected.json
 
 Each rule is a text edit of one population unit's reference (data/references.json) that must apply exactly where
 stated (an assertion, else the script stops). Atoms are PREREG-S section 9's: H hypothesis, D domain / range,
@@ -30,7 +30,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-CTRL = HERE / "controls-v3c"         # this tree's own outputs; arm S's stay in the frozen fresh-writer/harness/
+CTRL = HERE / "controls-v4"          # this tree's own outputs; arm S's stay in the frozen fresh-writer/harness/
 DATA = HERE.parents[1] / "fresh-writer" / "harness" / "data"   # the frozen arm S data, read only
 
 U13 = 'benchmark/outside ["upwind-advection.json", {}] #1'                        # positivity VERIFIED [0, 1]
