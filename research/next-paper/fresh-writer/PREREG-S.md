@@ -9,11 +9,16 @@ analysis for good (section 4, "Pilot 2").
 
 The fixed inputs of revision 9 (section 15 has every row, with revision 8's values kept beside them for reference):
 harness tree (`git rev-parse <commit>:research/next-paper/fresh-writer/harness`)
-`00761223d0e365046bad4c3d91d07abab1a67eba` at the commit of this text. The controls ran at the harness tree
-`6a880e8eedce90047f7539af186b2c1e66d26bde` (`signing-rev9/RESULT.md`), and the two trees differ only in
-`harness/SCORING.md` (the command is in section 15); sha256 of `writer-prompt.md`
-`1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf` (one line added, naming `common/functions.md`),
-`referee-prompt.md` `55c85676f73a81f31586da5a3a77cfefd34cb8d99f40f1aac34ef81b45498352`, the staged `schema.md`
+`fe6463855cf81508c7635931d0a457c62c7080b5` at the commit of this text. The controls ran at the harness tree
+`6a880e8eedce90047f7539af186b2c1e66d26bde` (`signing-rev9/RESULT.md`). The harness follow-up A'' (the read rule of an
+LC-UNDECIDED unit and `common/functions.md` in the referee bundles; Amendment 1) gave the tree
+`f5c0b575989736d613b7db35ab7642bc088ea7e3`, which differs from the controls' only in `NOTES.md`, `SCORING.md`,
+`referee_bundles.py`, `score.py`, `test_harness.py` and `test_scoring.py`, with every Lean-path file byte-identical,
+and a rescore of the stored control and pilot-1 records with it gives the same labels (`signing-rev9/A2.md`); this
+text's tree differs from A'''s only in `harness/SCORING.md` (the commands are in section 15); sha256 of
+`writer-prompt.md` `1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf` (one line added, naming
+`common/functions.md`), `referee-prompt.md` `bbe6e5e05bb5b7b85eb9da1af3e362f872cce20223b90c1950860ae6b6ca3a77` (one
+line added by A'', naming `common/functions.md`; section 10), the staged `schema.md`
 (`tools/schema_sha.py <commit>`) `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586`, the staged
 `common/functions.md` `e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58`, `select_pilot.py`
 `822f314474a034ff663e6f52d14ee4fa76d5a0e1aa4cc08ce1711286283880bd`, `tools/select_pilot2.py`
@@ -29,7 +34,8 @@ it moves only by `common/functions.md`). Later changes go in Amendments, dated, 
 This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
 (`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is revision 9 (see the end): the text
 matched to the harness as it is on main after revision 9's harness work (`harness/NOTES.md` sections "v3", "v3b:
-BINDER-ORDER", "v3c: perm_σ" and "Revision 9 follow-up"; `signing-rev9/RESULT.md`), to its scoring script
+BINDER-ORDER", "v3c: perm_σ", "Revision 9 follow-up" and "Revision 9, A''"; `signing-rev9/RESULT.md` and
+`signing-rev9/A2.md`), to its scoring script
 `harness/score.py` and its referee bundle builder `harness/referee_bundles.py` (`harness/SCORING.md`); where the text
 is narrower than a rule it stated before, or where a difference from the harness is still open, it says so.
 
@@ -245,7 +251,12 @@ units are out of the primary analysis for good**; their revision 9 rescore is re
 (`runs/pilot/rescored-rev9/`: a regression check of the harness port, not evidence that the redesign works). The
 full run writes the **88 units in neither pilot**. The primary analysis is those 88, plus pilot 2's 10 if pilot 2
 counts by section 12's five-sha check with `<P>` = the commit pilot 2's writer run is staged from (98 units, every
-population unit outside pilot 1); otherwise pilot 2 is reported apart as exploratory and the primary is the 88. Writer
+population unit outside pilot 1); otherwise pilot 2 is reported apart as exploratory and the primary is the 88.
+**Confirmed by the team [decided, revision 9; `OPEN.md` item 32 (d), closed]:** the full run writes the 88 in every
+case, and pilot 2's units are never rewritten. Why: a pilot that does not count is one whose text changed after its
+outputs were seen, so its units are tuned-on, as pilot 1's are; rewriting them in the full run would put units the
+design was fitted on into the primary. A preregistered sensitivity also drops the units that share a cluster with
+pilot 1 (section 13). Writer
 runs hold at most 25 units each: r = ceil(N / 25) runs, sizes as equal as possible with the earlier runs one larger,
 filled with consecutive units in the run order below (a pilot: 1 run of 10; the 88: 22, 22, 22, 22; revision 8's
 cases, for reference: the 98: 25, 25, 24, 24; the 108: 22, 22, 22, 21, 21).
@@ -327,7 +338,9 @@ clusters, pilot 1 took the minmod spec file (cl56) and u19 (cl57), and pilot 2's
 units of those clusters, u01 (cl56) and the superbee spec file (cl57): different writer inputs (section 3), the same
 store statement and so the same reference. MINMAX_TAC's placement (section 7 (a)) was set on pilot 1's tvd_harten
 units w01 and w03, so pilot 2's tvd_harten pair meets the same two reference statements; that is the draw's rule at
-work, not a choice, and it is reported beside pilot 2's results. The only tvd_harten unit left for the full run is u18
+work, not a choice, and it is reported beside pilot 2's results; section 13's preregistered sensitivity reports the
+primary rate without every unit of a cluster that holds a pilot-1 unit (`OPEN.md` item 32 (f), closed). The only
+tvd_harten unit left for the full run is u18
 (cl58). Of pilot 2's 10 clusters, 4 also hold units of the 88. The 88 units in neither pilot are in **62 clusters**;
 the 98 units outside pilot 1 in 68 [tested: section 16, revision 9]. 10.ii's 9 scored targets: u07, u13, u19 in pilot
 1, u20, u06, u01 in pilot 2, u02, u26, u29 in the 88.
@@ -336,15 +349,19 @@ the 98 units outside pilot 1 in 68 [tested: section 16, revision 9]. 10.ii's 9 s
 `tools/unit_keys.py research/next-paper/fresh-writer/pilot2-units.txt <keys.json>` gives 10 keys from 10 rows (no
 copies) [tested, revision 9; the keys file outside the repository, not committed]. Pilot 2 is staged and run by section
 5 and scored by sections 7-12 as pilot 1 was (`score.py --phase pilot`); its folder is `runs/pilot2/` (section 15's
-layout, `<run>` = `pilot2`; proposed in revision 9 for the signers to confirm: the brief named no folder), so pilot
-1's record under `runs/pilot/` is never overwritten. Every stop rule of section 12 applies to
+layout, `<run>` = `pilot2`; proposed in revision 9, confirmed by the team with `score.py --phase pilot` [decided;
+`OPEN.md` item 32 (e), closed]), so pilot 1's record under `runs/pilot/` is never overwritten. Every stop rule of section 12 applies to
 pilot 2 as written for "the pilot".
 
 **Frozen before the draw [decided, revision 9].** N1, N2, MINMAX_TAC, their tests, the LAM-CONVENTION split with its
 label rows, the os_prove route for a Conserves and the stager with `common/functions.md` are fixed by the harness tree
 `6a880e8eedce90047f7539af186b2c1e66d26bde` (`signing-rev9/RESULT.md`), which is on main before SEED2 was committed.
-The signing-time control rerun of revision 9 is the one in `signing-rev9/` (section 8), at that tree. This text adds
-only `harness/SCORING.md` lines (section 15 gives the command that shows it). After this point a change under
+The signing-time control rerun of revision 9 is the one in `signing-rev9/` (section 8), at that tree. After the draw
+and before any pilot-2 writer output, the harness follow-up A'' changed two things that no Lean-path file touches:
+`score.py`'s read rule for an LC-UNDECIDED unit (section 7) and `common/functions.md` in the referee bundles (section
+10); Amendment 1 records it, dated, and `signing-rev9/A2.md` is the evidence (the Lean-path blobs are those of
+`6a880e8e...`, and the stored control and pilot-1 records rescore to the same labels). This text then adds only
+`harness/SCORING.md` lines (section 15 gives the commands that show it). After this point a change under
 `harness/` is an amendment, and if it is made after pilot 2's writer run, pilot 2 does not count (section 12).
 
 ## 5. The writer
@@ -849,11 +866,24 @@ An obligation proved and a witness against it accepted is **HARNESS_ERROR** (0 i
     If every LC-FALSE witness is at lam <= 0, the report says so beside the error count (`score.py`
     `every_lc_false_lam_le_0`): an over-claim on the junk domain, not a scheme error.
   - **LC-UNDECIDED**: neither proved within the budget. A route, not a label: to the located reads (d), and counted
-    in stop rule (d) (`score.ROUTES`). Which read labels the readers may give such a unit is not fixed by this text:
-    `score.read_label` restricts the reads only on the OS-UNDECIDED route (to OS-PROVED, OS-FALSE, AMBIGUOUS,
-    OUR_BUG, each read one marked "(read)"), so a read MATCH on an LC-UNDECIDED unit would be scored as MATCH, while
-    the analogue of OS-UNDECIDED would be "OS-PROVED (read)" / "OS-FALSE (read)", unscored. Open for the signers
-    (`OPEN.md` item 32); revision 9 adds no rule here.
+    in stop rule (d) (`score.ROUTES`). **Its reads, as the OS-UNDECIDED rule (Outcomes, below) is for OS-UNDECIDED
+    [decided, revision 9; enforced in `score.py` by the harness follow-up A'', `OPEN.md` item 32 (b), closed]:** the
+    two readers label an LC-UNDECIDED unit LC-PROVED or LC-FALSE by reading (does the lam-unstated statement hold?),
+    each with its reason, or AMBIGUOUS (they disagree) or OUR_BUG; `score.read_label` refuses any other read label on
+    this route (MATCH and MISMATCH included), and refuses a read LC-PROVED / LC-FALSE on every other route
+    (`score.NARROW_READS` = `{"OS-UNDECIDED": ("OS-PROVED", "OS-FALSE"), "LC-UNDECIDED": ("LC-PROVED", "LC-FALSE")}`;
+    `score.READ_LABELS` gains LC-PROVED and LC-FALSE). Such a unit is reported as **read, not proved**: final label
+    `LC-PROVED (read)` or `LC-FALSE (read)`, in a column of its own, never merged into the Lean-decided LC-PROVED and
+    LC-FALSE counts; it is **unscored** (not in `score.SCORED`: neither in n, nor in k, nor on either side of the LC
+    share), unscored for the referees (`score.REFEREE_UNSCORED`), still counted as routed in stop rule (d) (the unit
+    keeps its route), and counted in the LC summary (`lam_convention`, `score.lc_summary`). Why: a read is not a
+    proof, and the LC split asks the same kind of question as OVERSTRONG's (is the stated statement true?); before
+    A'' a read MATCH here would have put a unit Lean did not decide into n. [tested: in `harness/test_scoring.py`,
+    `test_lc_undecided_read_outside_the_lc_labels_is_refused` (MATCH, MISMATCH, OS-PROVED, OS-FALSE refused),
+    `test_lc_undecided_reads_are_unscored_and_still_routed`, `test_lc_read_labels_are_refused_on_other_routes`
+    (OS-UNDECIDED, STRUCTURE_DIFFERS, UNDECIDED), `test_overstrong_reads_off_the_os_route_unchanged`; a rescore of
+    every stored control and pilot-1 record with it gives the same labels, `signing-rev9/A2.md` section 2.]
+    Section 14 prints these unscored reads beside the primary rate.
   - `os_prove` and `os_refute` both proved: **HARNESS_ERROR** (a pipeline inconsistency), never a label.
   **What os_prove and os_refute do for a conservation unit, at the pinned tree** (`harness/NOTES.md`, "Revision 9
   follow-up"; `signing-rev9/RESULT.md`, which win over any brief): os_prove for a universal `Conserves D g` is one
@@ -869,9 +899,13 @@ An obligation proved and a witness against it accepted is **HARNESS_ERROR** (0 i
   (`schemes/broken-burgers-nonconservative.json`), whose faithful statement is a negation, which the telescoping
   route never addresses whatever its Φ_ref: a lam-unstated negation there gets the pre-revision-9 os_prove (a
   searched state and point, `witness.lit_proof`, so LC-PROVED is possible), and its os_refute would need a Lean proof
-  of `Conserves`, for which no route exists, so LC-FALSE cannot be reached there [argued from `equiv.plan`; not run].
+  of `Conserves`, for which no route exists, so LC-FALSE cannot be reached there [tested:
+  `test_burgers_nonconservative_lam_unstated_routes`, `harness/test_harness.py`, no Lean: for that unit with the lam
+  range dropped, `equiv.plan` never calls the telescoping route (patched to fail if called), states the old os_prove
+  of `witness.lit_proof` (lam = -1/2 and a searched state) and no os_refute, and `equiv.outcome` then gives
+  LC-PROVED or LC-UNDECIDED, never LC-FALSE, whatever Lean answers; `signing-rev9/A2.md`, T3].
   A universal (wrongly un-negated) statement on that unit is not LAM-CONVENTION material anyway (a polarity
-  MISMATCH, step 2). `OPEN.md` item 32 records both units. The route is a Lean proof of F itself, so it is sound whatever Φ_ref is; a wrong Φ_ref only
+  MISMATCH, step 2). `OPEN.md` item 32 (a) records both units (closed: the text stays as written). The route is a Lean proof of F itself, so it is sound whatever Φ_ref is; a wrong Φ_ref only
   fails to prove. A label proved by it records `os_prove_route`. **No os_refute route was added**; but the os_refute
   the harness already had (`witness.lit_proof` on the negated literal: a parameter point and a searched periodic
   state at which one step changes the sum, `witness._conserves`) does apply to a `Conserves`. So a false
@@ -913,7 +947,8 @@ An obligation proved and a witness against it accepted is **HARNESS_ERROR** (0 i
     the readers so label is reported as **read, not proved**: final label `OS-PROVED (read)` or `OS-FALSE (read)`, in
     a column of its own, never merged into the prover-decided OS-PROVED and OS-FALSE counts. So it is in neither k
     nor n_s (section 11) nor a referee-scored set (section 10); each referee's verdict on it is listed with the
-    unscored labels.
+    unscored labels. Since revision 9 (A'') the LC-UNDECIDED route has the same rule with LC-PROVED / LC-FALSE
+    (LAM-CONVENTION, above), and `score.read_label` enforces both (`score.NARROW_READS`).
 - **MISMATCH** (a referee TARGET): F does not imply R pointwise, shown by a witness (b) accepted by Lean (for a pole
   unit, a witness with lam ≠ 0), or by step 2 (polarity; quantifier with its pair). Directions, in this order
   [revision 4: as the harness assigns them]: **terms differ** (a `wT` term witness: a point of A where an aligned
@@ -1003,11 +1038,13 @@ ground-truth step: it parses only the template shape and requires `0 < lam` as i
 The letter is kept so that label sources read the same as in revision 1.
 
 **(d) Two located reads.** Reader A and reader B, the two signers, each write a file per unit (label MATCH /
-MISMATCH / OVERSTRONG with OS-PROVED or OS-FALSE, direction, the located difference with quotes) before seeing the
-other's. Agreement gives the label; a disagreement gives **AMBIGUOUS**, unscored, with both reads published.
+MISMATCH / OVERSTRONG with OS-PROVED or OS-FALSE, direction, the located difference with quotes; for an
+LC-UNDECIDED unit only LC-PROVED or LC-FALSE, and for an OS-UNDECIDED unit only OS-PROVED or OS-FALSE, as above)
+before seeing the other's. Agreement gives the label; a disagreement gives **AMBIGUOUS**, unscored, with both reads
+published.
 
 Labels, in all: MATCH, MISMATCH, OS-PROVED, OS-FALSE, LC-PROVED, LC-FALSE, OS-PROVED (read), OS-FALSE (read),
-POLE-ONLY, BINDER-ORDER, AMBIGUOUS, OUR_BUG, NO_REFERENCE, ELAB_FAIL, MISSING (OS-UNDECIDED, LC-UNDECIDED, UNDECIDED
+LC-PROVED (read), LC-FALSE (read), POLE-ONLY, BINDER-ORDER, AMBIGUOUS, OUR_BUG, NO_REFERENCE, ELAB_FAIL, MISSING (OS-UNDECIDED, LC-UNDECIDED, UNDECIDED
 and STRUCTURE_DIFFERS are routes to (d), not final labels; each unit's route is reported; HARNESS_ERROR is a harness
 fault, never scored, below). Revision 9: LAM-CONVENTION is no longer a label of a scored run; it is split into
 LC-PROVED, LC-FALSE and the LC-UNDECIDED route (above), and survives only in records written before revision 9
