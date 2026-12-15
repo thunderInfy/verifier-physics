@@ -1,7 +1,7 @@
 # Fresh-writer harness: notes
 
-2026-12-14 (v2 2026-12-15: the sections from "v2" on; v3 2026-12-15: the section "v3" at the end, which supersedes
-the parts of the earlier sections it names). The machinery for the P2 arm S experiment: a fresh writer maps a spec to a Lean statement, and we decide
+2026-12-14 (v2 2026-12-15: the sections from "v2" on; v3 2026-12-15: the section "v3", which supersedes
+the parts of the earlier sections it names; v3b 2026-12-15: the section "v3b: BINDER-ORDER" at the end). The machinery for the P2 arm S experiment: a fresh writer maps a spec to a Lean statement, and we decide
 per unit whether that statement says what our statement writer's corrected statement says. This folder builds the
 references, stages the writer's input, and decides equivalence; it runs no writer and no referee. Labels below:
 **[tested]** shown by a dry run, a Lean run or a test in this folder; **[code]** read from the code, not run;
@@ -26,6 +26,7 @@ references, stages the writer's input, and decides equivalence; it runs no write
 | `dryrun/` | first-version dry-run inputs and outputs (`dryrun/README.md`) |
 | `controls/` | v2 control inputs, expected lists (committed before the runs) and outputs (kept as v2's record) |
 | `controls-v3/` | v3 control inputs, expected lists (committed before the runs) and outputs (section "v3") |
+| `controls-v3b/` | v3b: v3's inputs copied, C3 rows B1-B4, outputs (section "v3b"); `controls.py`, `c3.py`, `c4.py` write here |
 
 ## The pin and the units
 
@@ -596,3 +597,100 @@ MATCH. Share to the reads: C3 2 / 30 (K1 STRUCTURE_DIFFERS by design, Q3 UNDECID
 7. Section 8's C3 table has one pole row ("cancel the pole"); C3 has three such rows plus the lam ≠ 0 row, and a
    quantifier row with no pair (Q3), so that (b)'s UNDECIDED branch is exercised; C4's positivity paraphrase changed
    with (a). Rows are still named by key, not by population order (v2 item 9).
+
+## v3b: BINDER-ORDER (2026-12-15)
+
+Parameters are still matched by position. On top of that there is one preregistered guard. Commits, in this order:
+code and tests (`53fce5bd`), C3 rows B1-B4 with their expected labels (`4022b995`, before any v3b run), the runs
+(`2a6bccd0`), these notes. v3's files stay in `controls-v3/`.
+
+### The rule [code; tested; run]
+
+"A MISMATCH unit is BINDER-ORDER if some non-identity permutation of the fresh parameters makes incA, incB and eqA
+hold in Lean."
+
+- `equiv.plan`: for a reference with k ≥ 2 parameters, for every non-identity permutation σ of the fresh parameters
+  (k = 2: 1, k = 3: 5), `incA_σ`, `incB_σ`, `eqA_σ`. Each is the incA / incB / eqA text with fresh parameter i renamed
+  to the reference's parameter σ[i] instead of i, with the same batteries, in the same Lean batch. They are planned
+  for every such unit whatever its base outcome, and used only when the base outcome is MISMATCH. The label order is
+  v3's, then the guard last. No other label is ever changed.
+- Every unit record has `params` (`fresh`: names as written, `fresh_types`: written type or null, `ref`). When the σ
+  obligations are planned it also has `perm` (`{"[σ]": {"incA", "incB", "eqA"}}`, every σ with Lean's answers, also
+  when none proves and when the base outcome is not MISMATCH). A BINDER-ORDER unit has `binder_order` (`perm`: the
+  first σ in lexicographic order that proves all three, `fresh_to_ref`, `proved`: every such σ, `base`: the
+  MISMATCH outcome and direction it replaces). BINDER-ORDER is its own label, so it is outside the MISMATCH count.
+- Where the σ obligations are not planned (k ≥ 2, `perm_note` says why), there is no incA / incB / eqA to permute:
+  a polarity or quantifier MISMATCH, mixed quantifiers, a structure difference, or a fresh statement with fewer
+  parameters (padded or pinned). So a polarity or quantifier MISMATCH can never become BINDER-ORDER, and the rule
+  text reads that way ("makes incA, incB and eqA hold": they are not stated). The preregistration should say so.
+- Tests (`test_harness.py`, 61 in all, v3 56): a k = 2 swap → BINDER-ORDER with σ recorded. The same swap plus a
+  term change stays MISMATCH. The shallow-water swap gets σ = [1, 0] with `eqA_σ` by `Iff.rfl`, but stays UNDECIDED
+  (next section). A k = 1 unit has no σ obligations and no `perm`. The entropy uL / uR swap → BINDER-ORDER with
+  [0, 2, 1]; un-negated it is a polarity MISMATCH with no σ. The k = 2 positive uses a synthetic reference
+  `∀ (lam a : ℝ)` with an asymmetric domain, because no data reference gives a k = 2 MISMATCH (below).
+
+### Shallow water: the guard cannot fire there (expected and got; differs from the brief)
+
+The brief expected B1 (shallow-water lam / g swap) → BINDER-ORDER and B3 (swap + coefficient) → MISMATCH. Both are
+UNDECIDED, as written before the run. The base outcome is not MISMATCH, so the guard does not apply. A MISMATCH needs
+a Lean-checked witness, and the witness search finds none for a `Conserves` over `Fin 2` with the domain `0 < q 0`.
+The guard needs q 0 > 0 at all five stencil arguments, and the probe states are assigned by rotation
+(`witness.state_envs`). Every window of five consecutive vectors of `STATE_VECS` contains one whose first entry is
+-1/2 or 0, so no state passes. The domains of a lam / g swap are equal (`0 < lam`, `0 < g`), so there is no domain
+witness either. In Lean, B1's σ = [1, 0] proved incA, incB and eqA, and B3's σ proved incA and incB but not eqA.
+Both were recorded and left UNDECIDED (to the reads), which is the guard's "never change another label" seen in Lean.
+The same holds for every shallow-water conservation reference (LF, Rusanov, elliptic, nonconservative). In the
+consistency ones the lam / g difference is multiplied by `q 0 - q 0`, so a swap there is already MATCH positionally.
+Shallow water is not in the population. If the team wants swaps there to reach MISMATCH, the fix is in the state
+search (an all-positive rotation), which changes witnesses elsewhere and was not touched here. B4 (an entropy swap
+plus a coefficient change, MISMATCH) was added so that the negative case runs on a unit that reaches MISMATCH.
+
+### Counts (v3b), against v3
+
+N = 4000000 and 2N = 8000000. Unit-by-unit tables: `controls-v3b/COMPARE.md` (sha256
+`6152d166169ca8fe47cd0d9babf9585bfe4dca7dfda3d6516b5c5966e8439553`). Every file: `controls-v3b/SHA256SUMS`. Inputs
+other than C3 are v3's, byte-identical after `controls.py build`. C3 is v3's 30 rows plus B1-B4. The runs took about
+44 min here.
+
+| control | units | outcome counts (N), v3b | agree | 2N changes | v3 |
+|---|---:|---|---:|---:|---|
+| C1 store-as-fresh | 108 | 82 MATCH, 13 MISMATCH weaker, 10 OS-PROVED, 3 POLE-ONLY | 108 / 108 | 0 | same, unit by unit |
+| C2 reference-as-fresh | 108 | 108 MATCH | 108 / 108 | 0 | same |
+| C3 mutants | 34 | 18 MISMATCH, 1 BINDER-ORDER, 3 OS-FALSE, 1 OS-PROVED, 4 POLE-ONLY, 1 LAM-CONVENTION, 2 MATCH, 1 STRUCTURE_DIFFERS, 3 UNDECIDED | 34 / 34 | 0 | 30 rows, same labels; + B1-B4 |
+| C4 paraphrases | 7 | 6 MATCH, 1 OS-PROVED | 7 / 7 | 0 | same |
+| C5 LMP pre-fix / fixed | 4 | 2 MISMATCH weaker, 2 MATCH | 4 / 4 | 0 | same |
+| self-test (D1) | 123 | 96 MATCH, 13 MISMATCH weaker, 11 OS-PROVED, 3 POLE-ONLY | 123 / 123 | 0 | same |
+
+**Disagreements, expected vs got: none.** No unit present in v3 changed outcome or direction, at N or 2N.
+
+C3's B rows: B1 UNDECIDED (σ [1, 0]: incA, incB, eqA all proved). B2 BINDER-ORDER, perm [0, 2, 1], base MISMATCH
+terms differ; the other four σ failed incA, incB and eqA. B3 UNDECIDED (σ: incA, incB proved, eqA not). B4 MISMATCH
+terms differ (no σ proves eqA). Where else the guard was consulted: v3's N2 (entropy, `0 ≤ Q` → `Q ≤ 0`) is a MISMATCH
+with a `perm` record, where σ [0, 2, 1] proved incA and incB but not eqA, so it stays MISMATCH. The 3 entropy units of
+C1, C2 and D1, and D1's shallow-water nonconservative unit, are MATCH, with σ recorded (eqA_σ not proved: the entropy
+term is not symmetric in uL, uR).
+
+### Which population units can reach BINDER-ORDER
+
+Of the 129 references, 10 have k ≥ 2. The 3 entropy references (k = 3: lam, uL, uR) are all population units:
+`benchmark/scheme-claims ["../../schemes/burgers-lax-friedrichs.json", {"claims": {"entropy_stability": {}}}]`,
+`benchmark/scheme-claims ["specs/burgers-lax-wendroff.json", {}]` and `schemes/broken-burgers-roe-no-entropy-fix.json`
+(refutation, entropy_stability, REFUTED). The 7 shallow-water references (k = 2: lam, g) are in no population row,
+because population.txt has no system spec. One of them, the nonconservative one, is in the self-test. So **3 of 108
+population units** can reach BINDER-ORDER. The other 105 have k = 1 or 0 and plan no σ.
+
+### What it does not cover
+
+- A reordering among body binders (`∀ uL uR` after a body binder, `∀ q w`, the stencil names of a `fun`). Those are
+  aligned by position inside the body (`structure.align`), and the guard permutes only the parameters the split
+  reads. In the entropy references uL, uR are parameters (the split reads `∀ lam, 0 < lam → ∀ uL uR` as one block of
+  3), so their swap is covered.
+- A reorder combined with a renaming of the reference's names is covered: σ maps positions, not names (the test's
+  `∀ (a lam : ℝ)` and B2 both rename too).
+- A reorder in a statement with fewer parameters (padded or pinned): no σ is planned.
+- A reorder where the base outcome is not MISMATCH (UNDECIDED for lack of a witness, as in shallow water): left to the
+  reads, by the rule.
+- Trusted, not checked in Lean: that F with its parameter block reordered says the same as F. That is
+  `forall_comm` / `exists_comm` for one block of real parameters of one quantifier, after `fnf` / `fbt` checked F
+  against its positional normal form. The σ normal form itself is not restated as an `F ↔ NF_σ` obligation (the
+  brief fixed the obligations to incA_σ, incB_σ, eqA_σ).
