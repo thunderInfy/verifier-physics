@@ -518,7 +518,8 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     `-f`). `harness/SCORING.md` documents the copy-in of the writer run's output and manifest (as
     `statements.clean.json`, public form) but not the referee runs': `referee_bundles.py`'s printed spawn commands
     have no save path, and `score.py` reads `review.clean.json`, a name the clean room's save-as does not produce (it
-    writes `<output>.clean.json`, i.e. `review.json.clean.json`). Pilot 2's step E used the writer-run procedure
+    writes `<output>.clean.json`, i.e. `review.json.clean.json`). Without a `review.clean.json` the scorer marks the
+    referee run FAILED, so the copy-in is required. Pilot 2's step E used the writer-run procedure
     (`runs/pilot2/GO-NO-GO.md`, "Harness gap"). Options: document the referee copy-in (the public-form
     `review.clean.json`) in `SCORING.md`, or make the scorer accept `review.json.clean.json`. To be fixed only if the
     harness is used again (e.g. the seeded-mutant referee work); not an amendment of revision 9 (the harness is

@@ -104,7 +104,9 @@ to relaunch with the clean room's `--save-as` option; their audits list 6 and 4 
 flagged. No verdict was produced or seen. They are not section 10 runs and the `<rater>-rerun/` slot is unused. The
 relaunched runs (w1463, w1464) were identical apart from that option, which changes only what the office does after
 the session ends (not the prompt or the staged files). The office's save-as commit then failed, so the outputs were
-copied in by this step, as step B did for the writer run.
+copied in by this step, as step B did for the writer run. The office's worker list shows w1463 and w1464 as "failed"
+only because that commit step failed; both manifests record `session_ok: true`, and neither is a FAILED run in the
+sense of section 10 (`score.md`: no FAILED run).
 
 Copy-in (the commit "P2 arm S pilot 2: referee outputs copied in from the clean room ..."): each `review.json` verbatim, its sha256 equal to the manifest's `output_sha256`;
 `review.clean.json` built from the raw manifest as the office's save-as builds its public form (prompt and owner
@@ -152,7 +154,8 @@ The clean room's own save-as commit failed for both runs because the repo's root
 `statements.clean.json`, public form) but not the referee runs': `referee_bundles.py`'s printed spawn commands have
 no save path, and the scorer reads `review.clean.json`, a name the clean room's own save-as does not produce (it
 writes `<output>.clean.json`). This step used the writer-run procedure. The harness is frozen under revision 9; not
-fixed here (see `OPEN.md`).
+fixed here (see `OPEN.md`). This copy-in is required, not optional: with no `review.clean.json`, `score.py` records
+the run as FAILED (no clean-room manifest), so a referee run saved only by the clean room's save-as would score FAILED.
 
 ## Files
 
