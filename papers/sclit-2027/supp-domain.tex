@@ -1,0 +1,68 @@
+\partpage{Domain checks and known faults}{sec:faults}
+\subsection{Controls for well-formedness}\label{sec:guards}
+The original experiment kept controls separate from the 486 comparisons. The 24 empty domains consisted of reversed intervals or a negative upper bound. The remaining six inputs had a nonempty domain on which a term was undefined. Each row below accounts for six cases.
+
+\begin{widecompact}
+\begin{tabularx}{\linewidth}{@{}lYYl@{}}
+\toprule
+Claim template & Defect & First response & Solver result\\
+\midrule
+Monotonicity & Negative bound & 6 verified & Holds\\
+Positivity & Reversed interval & 6 verified & Holds\\
+Local maximum principle & Reversed interval & 2 unknown, 4 errors & Holds\\
+von Neumann stability & Reversed interval & 6 unknown & Holds\\
+Positivity & Factor \(u_R/u_R\) & 6 unknown & Undefined\\
+\bottomrule
+\end{tabularx}
+\end{widecompact}
+The solvers found the universal formula valid on all 24 empty domains. A separate feasibility check rejected each of those inputs. For the other six, each solver found a rational state with a zero denominator. Exact substitution confirmed the witnesses, and the harness skipped the property queries. The revised checker returns \M{} on all 30 inputs.
+
+\subsection{Simultaneous restrictions on the step}
+A nonempty interval alone need not admit a step. At commit \code{742a2b37}, the checker began intersecting the restrictions used by each prospective positive verdict. For \(f(u)=au\), the interval for \(\nu\) constrains \(\lambda\) through \(a\lambda\). Further restrictions come from \(\lambda>0\), \(\lambda\ne0\), \(|\nu|\le c\), the bound on \(\lambda\abs{f'(u)}\) and denominators in the written formula. A nonconstant affine \(f'\) has a real zero and hence by itself puts no upper bound on the step when \(c\ge0\). Constant \(f'\) can impose a bound.
+
+The rational interval computation handles strict endpoints and tests denominators separately on singleton intervals. A contradiction produces \M{} with the conflicting restrictions. An unsupported restriction with no established contradiction yields \U{}. For nonlinear fluxes there is no constant \(a\) to interpret a general \(\nu\) range. The reachable special case is an SSP bound of zero, interpreted as \(\lambda=0\) since \code{ee4debb8}. The \record{benchmark/nu_range_recount.json}{before-and-after record} covers 227 specifications and 471 previously verified rows. None changed. No committed input in that set exercised SSP at zero.
+
+\tabletitle{Boundary cases exercised by the domain tests}
+\begin{widecompact}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Input & Deciding fact & Result\\
+\midrule
+Linear flux \(f(u)=u\), bound 0 & \(\lambda>0\) conflicts with \(\lambda\le0\). & Malformed\\
+Lax--Friedrichs, \([0,0]\), \(a=1\) & The sole step makes \(2\lambda=0\) in the flux denominator. & Malformed\\
+Upwind positivity, \([0,0]\) & The written update is defined at zero. & Verified\\
+Lax--Friedrichs positivity, \([1,1]\), \(a=1\) & The single admissible step is defined. & Verified\\
+Burgers--Rusanov, bound 0 & The zero stencil is admissible for every positive step. & Verified\\
+\bottomrule
+\end{tabularx}
+\end{widecompact}
+A separate \record{benchmark/later_readings/empty_set_sweep.json}{parameter sweep} found 18 vacuous successes before repair. They belong to a different collection from the 12 successes in the controls. Later, three minmod cases requiring both \(\lambda>0\) and \(|\nu|\le0\) became malformed. The regression tests cover \record{tests/test_empty_domain.py}{step restrictions} and \record{tests/test_empty_set_sweep.py}{empty sets}.
+
+\contpage{Identities and domain witnesses}
+For a stated identity, the checker looks for a point satisfying the stated conditions, any positive-step restriction and all denominator guards. A candidate point is checked again by exact substitution. Where the conditions are affine, the checker separates signs of quotients and denominators and applies Fourier--Motzkin elimination with strict and non-strict inequalities. A proved contradiction produces \M{} with a minimal conflicting set. Failure to find a point in a nonlinear domain can only support \U{}.
+
+For example, the upwind amplification identity used to pass under the simultaneous constraints \(\nu-1>0\) and \(-\nu>0\), and also under \(\nu>0\) and \(-\nu>0\). The revised checker reports both constraints in each case. The changes are in \code{2387d424} and \code{45f5fb39}, with the unresolved residual path handled in \code{4dc72c96} and the reported premises in \code{baf856ff}.
+
+\subsection{A premise still left to the user}
+The rule for \code{selects\_entropy\_solution\_semidiscrete} uses Tadmor's inequality for one entropy pair as a sufficient test under stated hypotheses. It reports strict convexity of the flux as a premise without checking it. The \record{tests/test_convexity_assumption.py}{regression test} records an expected failure for a nonconvex flux. All three positive benchmark cases for this template have \(f(u)=u^2/2\) and hence \(f''=1\). This verifies that premise for those cases only.
+
+\subsection{Twelve families from the fault log}
+The \record{docs/FAULTS.md}{fault log} contains 46 entries at the archived revision. We selected twelve families involving the checker or its evidence. The log describes observed behavior during development. Later changes also affected exceptions and unknowns. The historical experiments were not all rerun after each repair.
+
+\begin{widecompact}
+\begin{tabularx}{\linewidth}{@{}r>{\RaggedRight\arraybackslash}p{.34\linewidth}Y@{}}
+\toprule
+ID & Failure & Consequence and change\\
+\midrule
+1 & Slope undefined at every state & Originally verified. From 29 November it gave unknown, and the revised checker rejects the input.\\
+2 & Cancellation of \(u_L/u_L\) & Cancelling the quotient erased the zero denominator. The checker now requires definedness over the stated domain.\\
+3 & Rejection of a valid amplification factor & Exact replay caught the bad refutation before output. The corrected response is unknown.\\
+4 & Proof text influenced a later Lean declaration & The batch harness rejects the forms tested. We still trust its identification of the checked declaration and its report.\\
+5 & Interval \(\exp\) and \(\log\) in a separate component rounded inward & The implementation pads the endpoints outward. Regression tests cover the observed cases.\\
+6 & Vacuous verification & Empty domains passed universal obligations. Section~\ref{sec:guards} separates feasibility from validity.\\
+7 & Decimal parsing & Conversion through binary floating point can lose digits. Exact strings avoid this. No recorded verdict used the problematic input.\\
+8--12 & Prototype Julia reader accepted code with a different meaning & The failures involved rebinding an argument, skipping statements, rebinding an index, resolving the wrong method, and unchecked types or package code. These cases now default to refusal.\\
+\bottomrule
+\end{tabularx}
+\end{widecompact}
+The Julia reader is separate from the formula checker. In a regenerated, stored test set, its later \code{J0b} check retained all 963 positive cases and refused none. All 963 had positive reference labels. That experiment measures retention on this set and cannot measure rejection of false positives.

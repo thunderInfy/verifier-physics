@@ -1,0 +1,143 @@
+\section{A sharp bound for the Rusanov update}\label{sec:rus}
+
+The example in Section~1 rules out a CFL bound of \(1/2\).
+How far must we reduce the bound to guarantee monotonicity?
+For Burgers' equation, \(f(u)=u^2/2\), the local-speed Rusanov
+flux~\cite{rusanov1961} is
+\begin{equation}
+ F(p,q)=\frac{p^2+q^2}{4}-\frac{M(p,q)}{2}(q-p),
+ \quad M(p,q)=\max\{\abs p,\abs q\}.
+ \label{eq:rus}
+\end{equation}
+
+With both neighbors at \(-0.4\) and \(\lambda=1\), the update is
+\[
+ H_1(-0.4,b,-0.4)=b-\max\{0.4,\abs b\}(b+0.4).
+\]
+As \(b\) rises from \(0.4\) to \(0.5\), the subtracted term rises from
+\(0.32\) to \(0.45\). It grows by \(0.13\) while \(b\) grows by only
+\(0.10\), so the update falls by \(0.03\).
+
+\subsection{Checking a proposed CFL bound}
+
+NumSpec checks the bound \(c\) supplied in the specification.
+The checker finds counterexamples at \(c=1\), \(1/2\) and
+\(0.334\). At \(c=1/3\), it verifies monotonicity. Figure~\ref{fig:rusanov-bounds} contrasts the proof at \(1/3\) with the counterexample at \(1/2\). The proof
+must cover every admissible triple and every \(\lambda>0\).
+
+For Burgers' equation, the domain \(D_{\lambda,c}\) is the box
+\(B_{\lambda,c}=[-c/\lambda,c/\lambda]^3\). Scaling the inputs
+by \(\lambda\) maps every such box to \([-c,c]^3\). Since the flux
+is homogeneous of degree two under positive scaling,
+\(\lambda H_\lambda(a,b,d)=G(\lambda a,\lambda b,\lambda d)\), where
+\begin{align*}
+ G(x,y,z)={}&y+(x^2-z^2)/4\\
+ &+\tfrac12 M(y,z)(z-y)-\tfrac12 M(x,y)(y-x).
+\end{align*}
+Positive scaling preserves order, so it suffices to check \(G\)
+on this single box.
+
+The absolute values and maxima in \(G\) determine where its
+formula changes. Each of the three coordinates has two possible
+signs, and each interface has two choices for the larger magnitude.
+These choices give \(2^3\cdot 2^2=32\) closed cells. On each cell,
+\(G\) agrees with a quadratic polynomial.
+
+At \(c=1/3\), the checker certifies that all three partial
+derivatives of each cell polynomial are nonnegative. For each
+of these 96 inequalities, a Farkas certificate expresses the
+derivative as a nonnegative constant plus a nonnegative linear
+combination of the cell constraints~\cite{farkas1902}.
+
+For example, on the cell \(0\le x,z\le y\le 1/3\), the derivative
+with respect to the central value has the certificate
+\[
+  1-2y+\frac{x+z}{2}
+   =\frac13+\frac{x}{2}+\frac{z}{2}+2\left(\frac13-y\right).
+\]
+Every term on the right is nonnegative on this cell. To establish
+monotonicity on the whole box, we also need to show what happens
+when an input crosses a cell boundary.
+
+\subsection{Sharpness of the CFL Bound}
+
+The following argument gives a common derivative bound for all
+32 cells and constructs a counterexample for every \(c>1/3\).
+We make no claim of priority for the bound.
+
+\begin{proposition}\label{prop:sharp}
+For \(\lambda>0\) and \(c\ge0\), the Rusanov update
+\(H_\lambda\) is componentwise nondecreasing on
+\(B_{\lambda,c}\) if and only if \mbox{\(c\le1/3\)}.
+\end{proposition}
+
+\begin{proof}
+We first show that the two neighbors impose no restriction
+on \(c\). On each cell, \(\sigma_t\in\{-1,1\}\) denotes the
+chosen sign of \(t\), so \(\abs t=\sigma_t t\). All derivatives
+below are those of the polynomial on that cell.
+
+When \(M(x,y)=\abs y\) is the chosen branch, the derivative
+with respect to \(x\) is \((x+\abs y)/2\ge0\). On the other
+branch it is
+\[
+ x/2+\abs x-\sigma_x y/2\ge(\abs x-\abs y)/2\ge0.
+\]
+The same conclusion holds for \(z\) by the symmetry
+\(G(x,y,z)=-G(-z,-y,-x)\).
+
+The restriction on \(c\) comes from the central value \(y\),
+which affects both interface speeds. The derivative of
+\(M(y,z)(z-y)\) with respect to \(y\) is either \(-\abs z\) or
+\(\sigma_y z-2\abs y\), both at least \(-3c\). The derivative
+of \(M(x,y)(y-x)\) is either \(\abs x\) or
+\(2\abs y-\sigma_y x\), both at most \(3c\). Hence
+\[
+ \partial_yG\ge 1+\tfrac12(-3c)-\tfrac12(3c)=1-3c.
+\]
+
+For \(c\le1/3\), all three derivatives are therefore nonnegative
+on each cell. If we hold two coordinates fixed, the third ranges
+over finitely many intervals on each of which one polynomial
+applies. The mean value theorem gives monotonicity on each
+interval. Adjacent polynomials agree at their common endpoint
+because both evaluate to \(G\) there. Thus \(G\) is nondecreasing
+along each coordinate line. Increasing the coordinates in turn
+proves the claim for any two ordered triples.
+
+For \(c>1/3\), we choose \(a=(3c+1)/6\), halfway between
+\(1/3\) and \(c\). The triples \((-a,a,-a)\) and \((-a,c,-a)\)
+are ordered and both lie in \([-c,c]^3\). Throughout
+\(a\le y\le c\), both interface speeds equal \(y\), so
+\(G(-a,y,-a)=y-y(y+a)\). The change in the update is
+\begin{align*}
+ G(-a,c,-a)-G(-a,a,-a)
+   &=(c-a)(1-c-2a)\\
+   &=-(c-1/3)^2<0.
+\end{align*}
+For any \(\lambda>0\), dividing both triples by \(\lambda\)
+gives an ordered pair in \(B_{\lambda,c}\) for which \(H_\lambda\)
+decreases by \((c-1/3)^2/\lambda\).
+\end{proof}
+
+\subsection{Formal Verification in Lean}
+
+At \(c=1/3\), Lean checks that the 32 closed cells cover the box
+and that each cell polynomial agrees with the Rusanov update
+on its cell. Along each coordinate line, Lean checks the supplied
+derivatives against the derivatives of the corresponding
+univariate polynomials and joins the intervals. The resulting
+theorem, \texttt{u7\_monotone3}, establishes~\eqref{eq:mon} for
+every \(\lambda>0\). Monotonicity for \(0\le c<1/3\) then
+follows by inclusion, since
+\(B_{\lambda,c}\subseteq B_{\lambda,1/3}\).
+
+A second theorem, \texttt{s0\_monotonicity\_sharp}, establishes
+that for every real \(c>1/3\), monotonicity fails at
+\(\lambda=1\). This single step ratio suffices to refute the
+universal claim~\eqref{eq:mon}. The scaling argument in the
+proof above extends the counterexample to every \(\lambda>0\).
+
+Lean also checked that the generated theorem at \(c=1/3\)
+implies an independently written statement using \(\max\) and
+absolute values (Section~B of the supplement).

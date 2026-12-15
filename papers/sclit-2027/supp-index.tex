@@ -1,0 +1,50 @@
+\newcommand{\readingrows}[1]{%
+\par\begingroup\fontsize{9.3}{11.35}\selectfont
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrllccccr@{}}
+\toprule
+Reading ID & Page & Claim template & Role & Used & Pred. & Target & Result & Match\\
+\midrule
+\rows{#1}
+\bottomrule
+\end{tabular*}\par\endgroup}
+\partpage{Index of the 125 readings}{sec:ledger}
+\subsection{Lecture notes and research papers}
+\begin{plaincaption}
+A, C and I mean alternative, conjunct and instance. \emph{Used} marks the readings selected for the claim-level comparison. \emph{Pred.} is the prediction, \emph{Target} the result consistent with the source, and \emph{Match} compares the target with the result. V, R, U and M mean verified, refuted, unknown and malformed. Bold results differ from the prediction. Page numbers follow the printed sources.
+\end{plaincaption}
+\readingrows{stage1}
+
+\contpage{Finite-volume textbooks}
+\readingrows{stage1b_fv}
+\begin{plaincaption}
+The 27 readings cover 20 claims. All agree with the source on the chosen interpretation or instance. This block includes eight identities. The sampling rule left 102 other eligible textbook entries unevaluated.
+\end{plaincaption}
+
+\subsection{Source key for the three tables}
+\begin{widecompact}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+ID prefix & Source and edition used for the page references\\
+\midrule
+MFA & S.~Mishra, U.~S.~Fjordholm and R.~Abgrall. \emph{Numerical Methods for Conservation Laws and Related Equations}. MAT4301, University of Oslo, autumn 2023 course copy, Section 4.4.\\
+GS & S.~Gottlieb and C.-W.~Shu. Total variation diminishing Runge--Kutta schemes. \emph{Mathematics of Computation} 67 (1998), 73--85.\\
+T84 & E.~Tadmor. Numerical viscosity and the entropy condition for conservative difference schemes. \emph{Mathematics of Computation} 43 (1984), 369--381.\\
+LV92 & R.~J.~LeVeque. \emph{Numerical Methods for Conservation Laws}. 2nd edition, 1992.\\
+LV02 & R.~J.~LeVeque. \emph{Finite Volume Methods for Hyperbolic Problems}. Cambridge University Press, 2002.\\
+TORO & E.~F.~Toro. \emph{Riemann Solvers and Numerical Methods for Fluid Dynamics}. 3rd edition, Springer, 2009.\\
+HES & J.~S.~Hesthaven. \emph{Numerical Methods for Conservation Laws: From Analysis to Algorithms}. SIAM, 2018.\\
+GKS & S.~Gottlieb, D.~I.~Ketcheson and C.-W.~Shu. \emph{Strong Stability Preserving Runge--Kutta and Multistep Time Discretizations}. World Scientific, 2011.\\
+GST & S.~Gottlieb, C.-W.~Shu and E.~Tadmor. Strong stability-preserving high-order time discretization methods. \emph{SIAM Review} 43 (2001), 89--112.\\
+\bottomrule
+\end{tabularx}
+\end{widecompact}
+\contpage{Strong stability preserving methods}
+\begin{plaincaption}
+Of 22 claims in the SSP group, 17 agree on the selected readings, two differ, and two are open. Neither reading of \code{GKS-10} was selected. In the table, \emph{Match} always refers to the individual reading, including unselected alternatives. See Section~\ref{sec:sources} for the interpretation of the differences.
+\end{plaincaption}
+\readingrows{stage1b_ssp}
+
+\begin{plaincaption}
+To inspect a particular decision, locate its reading ID in the \runrecord{results.json}{machine-readable record}. The fields \code{spec}, \code{decided\_by} and \code{evidence} identify the input, deciding checks and reported reason. A negative source assertion can agree with a refutation.
+\end{plaincaption}

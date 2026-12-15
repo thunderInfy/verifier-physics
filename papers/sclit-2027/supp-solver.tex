@@ -1,0 +1,65 @@
+\partpage{Differential testing}{sec:solvers}
+The \diffrecord{PREREG_FULL.md}{original protocol} fixes the generator, seed 20261201 and comparison rules. A Fable 5.2 session conducted the 44-case feasibility study. An Opus 5.5 session wrote the full protocol and generator and ran the full study on checker tree \code{8c5a3dd} on 1 December 2026. A case consists of a formula, the property to be checked and its parameters. Distinct cases can share the same scheme.
+
+\subsection{Comparison by claim template}
+\begin{widecompact}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Claim template or test & Cases & Z3 & cvc5 & Agree & Weaker & Open & Timeout\\
+\midrule
+\rows{solver}
+\bottomrule
+\end{tabular*}
+\end{widecompact}
+\begin{plaincaption}
+The solver columns count decisions. The last column counts cases in which at least one solver timed out and overlaps the other columns. The two TVD rows encode different tests of one claim template. The 30 controls in Section~\ref{sec:guards} are excluded.
+\end{plaincaption}
+
+For each formula the solvers seek a model of its negation. The encoder imports the expression parser from the checker and implements the quantified statements separately. A common parsing error would pass undetected. In the \diffrecord{ENCODING.md}{encoding}, a denominator involving only \(\lambda\) restricts the steps under consideration. A denominator involving a state variable triggers a separate search for a point where it vanishes. The linear positivity test assumes a linear update. For the interval tests, the encoding does not impose a blanket restriction to positive \(\lambda\).
+
+For TVD, the sufficient test writes \(D=u_i-u_{i-1}\) and \(B=u_i-H\). The conditions
+\(0\le BD\le D^2\) and \(D=0\Rightarrow B=0\) express an upwind Harten form with a coefficient in \([0,1]\). The necessary test checks the variation on a periodic grid of fixed size. A failure on one grid suffices to refute TVD. Success on that grid leaves the universal statement open.
+
+The 410 agreements on equivalent encodings comprise 161 true and 249 false statements. Eight passes of the sufficient test and ten failures of the necessary test bring the count to 428. Both solvers decided 414 of them. Seven agreements rely on \code{sat} without a rational model that could be substituted exactly. The checker supplied its own exact witnesses.
+
+\subsection{Where comparison stopped}
+Of the 57 cases without a comparison, 32 failed the sufficient test and five timed out in both solvers. Among the 20 cases the checker left open, nine used an entropy inequality whose intermediate expression required division by a sum. Two positivity searches started at an undefined point. The final nine were invalid entropy pairs. In six, \(q'\ne\eta'f'\). In three, \(\eta''\ge0\) failed. Our encoder asserted these prerequisites in the conclusion. This post-run classification leaves the original outcomes unchanged.
+
+At case \code{g224} the run stopped because the Harten test used \(u_{i-1}\) even when the update omitted it. The encoder had left the variable free. The correction quantified it before any affected query reached a solver. The previous 224 formulas were unchanged. The \diffrecord{RESULTS_FULL.md}{run record} lists the correction and timeouts. Of the 21 cases with a timeout, 11 received retries under a 300-second query limit and a shared time budget. No case classification changed.
+
+\contpage{Responses after the changes}
+A \record{benchmark/prereg/20261212T170451Z-p1-rerun-on-head.md}{second protocol} fixed a rerun on tree \code{7d0ca010}. The feasibility set changed in 7 of 44 cases, the original set in 50 of 516, and the set collected after the first fix in 6 of 516. These sets overlap. Re-executing the original versions reproduced all stored verdicts. The \diffrecord{rerun_20261212T170849Z/RERUN.md}{change log} identifies the first responsible change for each response. There were no unexplained changes or disagreements with a decisive solver comparison.
+
+\tabletitle{Responses on the original 516 cases}
+\begin{widecompact}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+ & &\multicolumn{4}{c}{Original run}&\multicolumn{4}{c}{Rerun}&\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Template or test & \(n\) &V&R&U&E&V&R&U&M&Changed\\
+\midrule
+\rows{rerun}
+\bottomrule
+\end{tabular*}
+\end{widecompact}
+\begin{plaincaption}
+V, R and U denote verified, refuted and unknown. E records an exception on an empty interval and M a malformed input. In the full set the 50 changes consist of 30 controls, nine invalid entropy pairs, two successful witness searches and nine decisions by the revised entropy procedure.
+\end{plaincaption}
+
+\subsection{Time by claim template}
+The rerun used Z3 5.4.1 and cvc5 1.4.2-modified with a 60-second limit and 2\,GB per solver process. The host record lists four Intel Xeon vCPUs at 2.20\,GHz and Python 3.12.15. The plan had described two CPUs. The VM carried other work. The checker phase took 25.3 minutes and the solver phase 76.8 minutes over all three sets.
+
+\tabletitle{Observed wall time in seconds, median / maximum}
+\begin{widecompact}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Template or test & Checker & Z3 & cvc5\\
+\midrule
+\rows{timings}
+\bottomrule
+\end{tabular*}
+\end{widecompact}
+\begin{plaincaption}
+Checker times cover \code{check()} alone. Solver times cover decided property queries only. In the controls row each solver decided 24 property queries. Six ended at the denominator check. The table excludes timeouts from solver timings and cannot support an end-to-end speed comparison.
+\end{plaincaption}
+

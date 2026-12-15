@@ -1,0 +1,122 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmathfont[Scale=MatchUppercase]{LibertinusMath-Regular.otf}
+\usepackage[tt=false]{libertine}
+\setmonofont[StylisticSet=3,Scale=0.94]{inconsolata}
+\usepackage{booktabs,tabularx,array,ragged2e}
+\usepackage{fancyhdr,titlesec,xcolor,enumitem}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\input{settings}
+\input{common}
+\definecolor{ink}{HTML}{203B4C}
+\definecolor{link}{HTML}{155B72}
+\hypersetup{colorlinks,linkcolor=link,urlcolor=link,pdftitle={Supplement to \papertitle},pdfauthor={\authorname}}
+\newcommand{\recordbase}{https://github.com/thunderInfy/verifier-physics/blob/d95dd93238ca7dce9dbd975f4f0ad31a95df5534}
+\newcommand{\record}[2]{\href{\recordbase/#1}{#2}}
+\newcommand{\listing}[2]{\record{#1}{\texttt{#2}}}
+\newcommand{\runrecord}[2]{\record{benchmark/published/run/#1}{#2}}
+\newcommand{\scfile}[2]{\record{benchmark/sign_cover/#1}{#2}}
+\newcommand{\diffrecord}[2]{\record{benchmark/differential/#1}{#2}}
+\newcommand{\pubrecord}[2]{\record{benchmark/published/#1}{#2}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\topichdr}[1]{\markboth{#1}{#1}}
+\newcommand{\partpage}[2]{\clearpage\topichdr{#1}\section{#1}\label{#2}}
+\newcommand{\contpage}[1]{\clearpage\subsection{#1}}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Supplementary material}
+\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\color{ink}\href{\artifactbase}{\code{verifier-physics}}\enspace\code{\artifactid}}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\LARGE\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .6pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=1.5em}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\tabletitle}[1]{\par\smallskip{\bfseries #1}\par\nopagebreak}
+\newenvironment{plaincaption}{\par\begingroup\small\RaggedRight}{\par\endgroup}
+\newenvironment{widecompact}{\par\begingroup\small\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.11}}{\par\endgroup}
+\newcommand{\onpage}[1]{\hyperref[#1]{\pageref*{#1}}}
+\newcommand{\monoapp}{\texttt{monotone\_under\_cfl}}
+\makeatletter
+\newcommand{\rows}[1]{\@@input tables/#1.tex }
+\makeatother
+\begin{document}
+\lefthyphenmin=2\righthyphenmin=3
+\thispagestyle{start}
+\pdfbookmark[0]{Supplementary material}{sup}
+{\large\bfseries\color{link}Supplementary material for\par}
+{\fontsize{17.4}{21}\selectfont\bfseries\papertitle\par}
+\authorname\enspace\textperiodcentered\enspace\authorinstitute,
+\authorcity, \authorcountry\enspace\textperiodcentered\enspace
+\href{mailto:\authoremail}{\texttt{\authoremail}}
+\par\smallskip\hrule\medskip
+\topichdr{Monotonicity of the local-speed update}
+\section{Monotonicity of the local-speed update}\label{sec:proof}
+For Burgers' equation \(f(u)=u^2/2\), let \(M(p,q)=\max(\abs p,\abs q)\).
+The numerical flux and the update of one cell are
+\begin{equation}
+ F(p,q)=\frac{p^2+q^2}{4}-\frac12 M(p,q)(q-p),\qquad
+ H_\lambda(l,b,r)=b-\lambda\bigl(F(b,r)-F(l,b)\bigr).
+\end{equation}
+Here \(\lambda=\Delta t/\Delta x>0\). For \(c\ge0\), put \(B_{\lambda,c}=[-c/\lambda,c/\lambda]^3\).
+Monotonicity means that \(u\le v\) componentwise implies \(H_\lambda(u)\le H_\lambda(v)\) whenever both stencils belong to \(B_{\lambda,c}\).
+
+\textbf{Proposition.} For each \(\lambda>0\), the map \(H_\lambda\) is monotone on \(B_{\lambda,c}\) exactly when \(0\le c\le1/3\). For each \(c>1/3\), an ordered pair in the box gives an exact decrease of \((c-1/3)^2/\lambda\).
+
+\subsection{Reduction to polynomial branches}
+Since \(M(\lambda p,\lambda q)=\lambda M(p,q)\), we have \(F(\lambda p,\lambda q)=\lambda^2 F(p,q)\).
+Scale the stencil to \((x,y,z)=\lambda(l,b,r)\). Then \(\lambda H_\lambda(l,b,r)=G(x,y,z)\), where
+\begin{equation}
+ G(x,y,z)=y+\frac{x^2-z^2}{4}
+ +\frac{M(y,z)(z-y)}2-\frac{M(x,y)(y-x)}2 . \label{eq:G}
+\end{equation}
+Scaling preserves order and sends \(B_{\lambda,c}\) onto \(Q_c=[-c,c]^3\). Because \(Q_c\) is a product of intervals, we may move between ordered points by increasing one coordinate at a time without leaving the box.
+
+Fix two coordinates and vary the third, \(t\), over \([-c,c]\). Its sign changes at zero. A maximum involving \(t\) can switch at \(\pm|y|\) when \(t=x\) or \(z\), and at \(\pm|x|\) or \(\pm|z|\) when \(t=y\).
+The distinct breakpoints divide the axis into finitely many closed intervals. On each, every maximum has a fixed polynomial expression. The two expressions agree at a tie.
+
+\textbf{Gluing lemma.} Suppose \(h\) agrees with a polynomial \(P_i\) on each closed interval
+\([t_{i-1},t_i]\) of a finite partition. If \(P_i'\ge0\) on the interior of each interval, then \(h\) is nondecreasing. Indeed, the mean value theorem gives \(h(b)-h(a)=P_i'(\xi)(b-a)\ge0\) on one interval. For points in different intervals, insert the intervening breakpoints and add the increments. No derivative of \(h\) at a breakpoint is required.
+
+The proof continues on page~\onpage{sec:deriv}.
+
+\medskip
+\begin{widecompact}
+\begin{tabularx}{\linewidth}{@{}Yr@{\qquad}Yr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{Contents}}\\
+\midrule
+\hyperref[sec:proof]{A\quad Monotonicity proof} & \onpage{sec:proof} &
+\hyperref[sec:faults]{E\quad Domain checks and faults} & \onpage{sec:faults}\\
+\hyperref[sec:lean]{B\quad Lean statements} & \onpage{sec:lean} &
+\hyperref[sec:sources]{F\quad Published claims} & \onpage{sec:sources}\\
+\hyperref[sec:solvers]{C\quad Solver comparisons} & \onpage{sec:solvers} &
+\hyperref[sec:ledger]{G\quad Index of all 125 readings} & \onpage{sec:ledger}\\
+\hyperref[sec:audit]{D\quad Evidence for 278 verdicts} & \onpage{sec:audit} &
+\hyperref[sec:repro]{H\quad Reproduction guide} & \onpage{sec:repro}\\
+\bottomrule
+\end{tabularx}
+\end{widecompact}
+\input{supp-proof}
+\input{supp-solver}
+\input{supp-audit}
+\input{supp-domain}
+\input{supp-literature}
+\input{supp-index}
+\input{supp-reproduce}
+\end{document}

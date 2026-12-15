@@ -1,0 +1,12 @@
+*.aux
+*.bbl
+*.biblog
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.pdf
+*.stdout
+*.synctex.gz
+*.xdv

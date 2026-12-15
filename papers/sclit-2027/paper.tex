@@ -1,0 +1,320 @@
+\documentclass[sigconf]{acmart}
+\input{settings}
+\settopmatter{printacmref=false,printfolios=true}
+\setcopyright{none}
+\acmYear{2027}
+\acmDOI{}
+\acmISBN{}
+\acmConference[SCLIT '27]{11th Symposium on Computer Languages, Implementations and Tools}{March 2027}{Kyoto, Japan}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\usepackage{tabularx}
+\usepackage{tikz}
+\input{figures/common}
+\input{common}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\lefthyphenmin=2\righthyphenmin=3}
+\fancypagestyle{codefooter}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize Code available at \url{https://github.com/thunderInfy/verifier-physics}}%
+  \fancyfoot[C]{\footnotesize\thepage}%
+}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title[\shorttitle]{\papertitle}
+\author{\authorname}
+\affiliation{\institution{\authorinstitute}\city{\authorcity}\country{\authorcountry}}
+\email{\authoremail}
+
+\begin{abstract}
+We present a specification language for claims about numerical
+schemes. A \emph{claim template} fixes the quantifiers, parameters
+and admissible inputs for a named property. Given an update
+formula, our checker uses exact rational arithmetic to verify
+or refute a claim and reports when it cannot decide. We consider
+a universal claim verified only if its domain is nonempty and
+the claim holds for every admissible input. Lean checks
+selected proofs. For the local-speed Rusanov flux on Burgers'
+equation, we prove that the largest Courant bound for
+componentwise monotonicity is \(1/3\). In a comparison with Z3
+and cvc5, 428 of 486 generated cases agreed, one agreed only
+on a weaker statement and 57 were inconclusive.
+We evaluated the checker against 63 published claims under
+selected interpretations. The checker agreed with the sources
+in 56 cases and left four undecided. The three discrepancies
+concerned an unstated Courant bound, conflicting values of a
+strong stability preserving (SSP) coefficient and the choice of representation of a Runge--Kutta
+method.
+\end{abstract}
+\begin{CCSXML}
+<ccs2012><concept><concept_id>10011007.10011074.10011099.10011692</concept_id>
+<concept_desc>Software and its engineering~Formal software verification</concept_desc>
+<concept_significance>500</concept_significance></concept></ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Software and its engineering~Formal software verification}
+\keywords{specification languages, numerical schemes, exact arithmetic, certificates, Lean}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{codefooter}
+\hypersetup{pdfauthor={\authorname},pdftitle={\papertitle}}
+
+\section{Introduction}
+
+A proof that a numerical scheme is monotone for sufficiently
+small time steps leaves a practical question for anyone
+implementing the scheme. How small is sufficiently small?
+
+Consider a scheme that updates each grid cell using its value
+and those of its two neighbors. The update is \emph{monotone}
+if increasing any one of these three inputs while holding the
+others fixed cannot decrease the updated value. To check this
+claim mechanically, we need to specify which inputs are
+admissible and which quantities the scheme recomputes when
+an input changes.
+
+Mishra, Fjordholm and Abgrall describe the Rusanov scheme as
+monotone and refer to an earlier proof for Lax--Friedrichs
+\cite[Sec.~4.4.4]{mishranotes2023}. They give no explicit bound
+for Rusanov. The earlier proof holds the viscosity fixed,
+whereas the Rusanov flux recomputes it from the local wave
+speed at each interface.
+
+For Burgers' equation, carrying over the earlier
+Courant--Friedrichs--Lewy (CFL) bound~\cite[p.~39, Eq.~(4.10)]{mishranotes2023}
+would give
+\(\lambda\max_j |u_j|\le 1/2\), where \(u_j\) is the value in
+cell \(j\) and \(\lambda=\Delta t/\Delta x\).
+If we fix the two neighbors of a grid cell at \(-0.4\) and set
+\(\lambda=1\), both input triples \((-0.4, 0.4, -0.4)\) and
+\((-0.4, 0.5, -0.4)\) satisfy the CFL bound of \(1/2\).
+After one time step, the Rusanov scheme updates the central
+cell from \(0.4\) to \(0.08\) in the first case and from \(0.5\) to
+\(0.05\) in the second. Thus, increasing the initial value of the
+central cell decreases its value at the next time step, violating
+monotonicity.
+
+For Burgers' equation, the Rusanov scheme takes the larger
+absolute value of the two neighboring states as the wave
+speed at each interface. Increasing the central value therefore
+raises the speed at both interfaces from \(0.4\) to \(0.5\).
+If we instead hold the speed fixed at \(0.4\), the updated central
+value rises from \(0.08\) to \(0.14\).
+
+This example illustrates a difficulty in verifying claims about
+numerical schemes. A seemingly straightforward statement about
+monotonicity depends on the precise update formula, the admissible
+inputs and the quantities held fixed during the comparison.
+These details are often left implicit in mathematical prose, yet
+each can affect the validity of the claim.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/statement}}
+\caption{From a statement to a checkable claim. The author chooses the local-speed Rusanov flux and a CFL bound of \(1/2\). NumSpec finds two admissible inputs whose updates reverse their order, refuting this interpretation.}
+\Description{The author specifies monotonicity for Burgers with a chosen wave speed rule and bound. At a step ratio of one, increasing the central input from 0.4 to 0.5 lowers its update from 0.08 to 0.05.}
+\label{fig:statement}
+\end{figure*}
+
+To make these assumptions explicit, we introduce \emph{NumSpec},
+a specification language for claims about numerical schemes,
+together with a checker that uses exact rational arithmetic to
+verify or refute them. A user supplies the update
+formula and selects a claim template. For the Rusanov update
+above, the checker returns a counterexample at \(1/2\) (Figure~\ref{fig:statement}) and
+verifies monotonicity at \(1/3\). Only the bound in \mono{}
+changes. Section~\ref{sec:rus} proves that \(1/3\) is sharp.
+
+The language provides 47 claim templates for schemes,
+reconstructions and iterated updates. We follow one claim from
+its specification to a proof in Lean, compare the checker with
+two SMT solvers, audit 278 benchmark verdicts and examine how
+alternative readings of published claims affect the results.
+
+\section{Claim templates and their semantics}\label{sec:lang}
+
+\subsection{Expressing Claims in NumSpec}
+
+Consider a scalar conservation law \(u_t+f(u)_x=0\). A
+three-point finite-volume scheme~\cite{leveque2002} with numerical flux \(F\) maps
+the left, central and right cell values to
+\begin{equation}
+ H_\lambda(a,b,d)=b-\lambda\bigl(F(b,d)-F(a,b)\bigr),
+ \qquad \lambda=\Delta t/\Delta x .
+ \label{eq:update}
+\end{equation}
+In NumSpec, the user specifies a numerical scheme once and lists
+the properties they wish to verify. For example, the following
+specification describes the Rusanov scheme for Burgers' equation
+and asks whether it is consistent with the physical flux and
+monotone under a CFL bound of \(1/3\).
+\begin{verbatim}
+{"name": "Burgers", "pde": {"flux": "u^2/2"},
+ "scheme": {"numerical_flux":
+ "(uL^2+uR^2)/4-max(abs(uL),abs(uR))*(uR-uL)/2"},
+ "named_claims": ["consistent", "monotone_under_cfl"],
+ "claims": {"monotone_cfl": "1/3"}}
+\end{verbatim}
+The expression grammar includes rational constants, arithmetic,
+powers and square roots. The encoding of \(\abs{x}\) is
+\(\sqrt{x^2}\), and maxima and minima reduce to absolute values.
+Rational parameters are supplied as strings (e.g., \texttt{"1/3"})
+to preserve their exact values and avoid rounding errors during
+JSON parsing.
+
+A numerical flux is consistent if it reproduces the physical
+flux whenever the states on both sides of an interface are
+identical~\cite[Def.~4.6]{mishranotes2023}. Accordingly, NumSpec
+checks whether \(F(u,u)=f(u)\) for every admissible \(u\).
+
+For a given step ratio
+\(\lambda\) and CFL bound \(c\), the set of admissible input triples is
+\[
+  D_{\lambda,c}=\{u\in\real^3:\lambda\abs{f'(u_j)}\le c
+                              \text{ for }j=1,2,3\}.
+\]
+The monotonicity claim requires the update to preserve the
+componentwise ordering of any two admissible input triples.
+The template \mono{} with parameter \(c\) expresses
+this requirement as
+\begin{equation}
+ \forall\lambda>0,\ \forall u,v\in D_{\lambda,c},\quad
+ u\le v\ \Longrightarrow\ H_\lambda(u)\le H_\lambda(v).
+ \label{eq:mon}
+\end{equation}
+Both triples must satisfy the same bound at the same step ratio. Any speed that occurs in
+the formula for \(F\) is evaluated afresh at each argument.
+
+A registry specifies each template's quantifiers and where to
+find its parameters. For \mono{}, the CFL bound \(c\) comes
+from the field \texttt{claims.monotone\_cfl}.
+
+The Python checker, SMT encoder and Lean statement generator
+each implement the registry's prose definition separately.
+A new template requires a definition and at least one check
+whose condition is necessary, sufficient or both.
+
+\subsection{Domains and undefined expressions}\label{sec:domain}
+
+If no input satisfies the assumptions of a universal claim, the
+claim holds vacuously. NumSpec therefore verifies a universal claim only
+when at least one admissible input exists and every such input
+satisfies the property \(P\). The predicate \(D(x)\) captures the
+claim's assumptions and any additional restrictions the check
+imposes on the time step. The verification condition is
+\[
+   \bigl(\exists x\,D(x)\bigr) \;\land\;
+   \forall x\,\bigl(D(x)\Rightarrow P(x)\bigr).
+\]
+
+For linear advection with speed \(a\), the Lax--Friedrichs
+update preserves nonnegative cell values when both weights
+\((1\pm\nu)/2\) are nonnegative. This holds for every Courant
+number \(\nu=a\lambda\) in \([-1,1]\). The interval includes
+zero, yet the flux contains \(1/\lambda\).
+
+For \(\lambda\ne0\), the factor \(\lambda\) in~\eqref{eq:update}
+cancels the denominator. The resulting polynomial extends to
+zero, where the update averages the neighbors. NumSpec checks
+the polynomial on the full interval and requires at least one
+step at which the original flux is defined. For \(a\ne0\), the
+interval \([0,0]\) thus fails for Lax--Friedrichs but is
+admissible for an upwind flux defined at zero.
+
+NumSpec reports \M{} if it establishes that the domain is
+empty or that a required expression is undefined at an admissible
+input. If it cannot determine whether an admissible input
+exists, it reports \U{}. Section~\ref{sec:controls} describes
+the controls that motivated these rules.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/rusanov-bounds}}
+\caption{NumSpec checks monotonicity of the local-speed Rusanov update at two CFL bounds. At \(c=1/3\), the proof covers all admissible inputs. At \(c=1/2\), increasing the central value lowers its update for the pair shown.}
+\Description{The upper branch verifies three derivative inequalities on each of 32 cells and joins the intervals. The lower branch gives two ordered triples whose outputs are in reverse order.}
+\label{fig:rusanov-bounds}
+\end{figure*}
+
+\section{Checking a claim}\label{sec:checker}
+
+\subsection{Logical relationships between checks and claims}
+
+Each check tests a condition \(Q\) that is necessary, sufficient
+or both for the claim \(P\) (Table~\ref{tab:rule}). Passing a
+necessary test alone yields \nr{}. Failure of a sufficient
+test alone yields \U{}.
+
+\begin{table}[t]
+\caption{What an exact check establishes once its prerequisites
+hold. A necessary condition can hold while the claim fails.}
+\label{tab:rule}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Condition \(Q\) for claim \(P\) & \(Q\) holds & \(Q\) fails\\
+\midrule
+Sufficient, \(Q\Rightarrow P\) & \V & \U\\
+Necessary, \(P\Rightarrow Q\) & \nr & \R\\
+Equivalent, \(P\Leftrightarrow Q\) & \V & \R\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For example, a total variation diminishing (TVD) scheme never
+increases the sum of the absolute differences between neighboring
+values. On a periodic grid this sum is
+\(\operatorname{TV}(u)=\sum_i|u_{i+1}-u_i|\).
+The claim requires \(\operatorname{TV}(u^{n+1})\le
+\operatorname{TV}(u^n)\) for every admissible grid and step.
+
+Harten's conditions suffice to establish TVD
+\cite{harten1983,sweby1984}. If they fail, a second check can
+still refute TVD by finding a single periodic grid on which
+variation increases. Conversely, observing no increase on one
+grid settles only that instance.
+
+\subsection{Determining the verdict}
+
+The \emph{judge} combines results using a table that records
+each check's logical relation to the claim, its prerequisites
+and the supporting theorem. For example, monotonicity can
+support convergence to the entropy solution only if the checker
+also establishes conservation and consistency.
+
+One exact check can settle a claim even if others are inconclusive.
+The judge flags conflicting verdicts and gives \M{} precedence
+over all other results. The report names the decisive checks
+and lists any remaining assumptions.
+
+The judge reports empirical evidence separately. Observing the
+expected convergence rate on a smooth test problem cannot
+establish it for every admissible input.
+
+\subsection{Checking counterexamples and proofs}
+
+Most exact refutations supply a rational counterexample. A
+separate module substitutes the proposed values into the
+original specification using exact arithmetic to confirm the
+violation. This separates the search for a witness from its
+validation~\cite{mcconnell2011}. Other refutations use an
+isolating interval or a family of steps.
+
+For selected proof obligations, a Python module generates a
+theorem statement and a proof planner constructs a candidate
+proof. Lean~4 with Mathlib~\cite{lean4,mathlib2020} checks
+the resulting declaration. The program running Lean also
+checks which axioms the proof uses.
+
+For numerical schemes, the judge determines the verdict.
+A Lean proof supports it only as far as the theorem extends.
+For Rusanov, proving monotonicity on each polynomial branch
+still leaves the boundaries between branches to check
+(Section~\ref{sec:rus}).
+
+\input{rusanov}
+\input{evaluation}
+\input{discussion}
+\AddToHook{cmd/bibitem/before}{\widowpenalty=10000}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

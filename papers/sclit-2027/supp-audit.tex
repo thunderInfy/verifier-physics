@@ -1,0 +1,59 @@
+\partpage{Evidence for the benchmark verdicts}{sec:audit}
+The benchmark at \code{b2cafbe} has 107 inputs. Its runs were collected at \code{1d73a80} on 28 November 2026 and last updated at \code{b2cafbe} after retrying a theorem. The Lean input key is identical at the two commits. There are 278 verdicts. Repeated inputs in different suites have separate entries. The later \scfile{ASSURANCE_PIN.md}{classification} combines the stored labels with proof records for the same input text.
+
+\subsection{How far the positive proofs go}
+\textbf{Full domain, 17.} Eight monotonicity verdicts have cell and coverage theorems plus separate proofs that the update preserves order. Four further verdicts reuse monotonicity as a premise for selecting the entropy solution. They also require conservation, consistency and the Crandall--Majda implication. Lean does not prove that limiting result.
+
+Of the remaining five, two concern the local maximum principle for minmod and global Lax--Friedrichs advection. The Harten proof restores lower-dimensional cells discarded by the search and covers the closed step range, including zero. Three concern positive depth for shallow water, with Lax--Friedrichs, Rusanov and a nonconservative test scheme. The proof assumes positive initial depths, ghost cells copied from the grid and the CFL condition at every cell of each earlier step. Induction gives positivity at every step \(n\). The classifier requires an accepted \code{positive\_depth\_all\_n} theorem for the exact input. A one-step theorem alone cannot promote the verdict.
+
+\textbf{Generated statement, 91.} A \record{research/next-paper/domain-census.md}{comparison of hypotheses} found that 37 statements matched directly. A further 43 match under the physical convention \(\lambda>0\). These comprise 30 conservation checks and 13 consistency checks with \(\lambda\) in the flux. The conservation side condition \(\lambda\ne0\) alone would also admit negative values. Eleven statements have narrower domains even after accounting for the difference between step and interval semantics.
+
+\begin{widecompact}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Inputs with narrower statements & Verdicts & Claimed \(\nu\) & Lean covers\\
+\midrule
+Upwind (three forms) and SSPRK2 upwind, positivity &4&\([0,\nu_{\max}]\)&\((0,\nu_{\max}]\)\\
+Minmod TVD, two copies &2&\([0,\nu_{\max}]\)&\((0,\nu_{\max}]\)\\
+Harten \(Q(\nu)=\nu^2+1/4\), positivity and TVD &2&\([0,\nu_{\max}]\)&\((0,\nu_{\max}]\)\\
+Lax--Friedrichs flux, \(a=1\), two copies &2&\([-1,1]\)&\((0,1]\)\\
+Lax--Friedrichs update, \(a=-1/2\) &1&\([-1,1]\)&\([-1,0)\)\\
+\bottomrule
+\end{tabularx}
+\end{widecompact}
+
+At zero the upwind and minmod updates here are identities. For the two Harten verdicts and the two flux-form Lax--Friedrichs verdicts, a written \(1/\lambda\) requires polynomial extension. The Harten extension is \(u_j+(u_{j+1}-2u_j+u_{j-1})/8\), and the Lax--Friedrichs extension averages the two neighbors. The decision over the omitted part of each interval rests on exact Python arithmetic.
+
+\textbf{Per-cell or Python evidence, 53.} Two superbee TVD verdicts use Lean facts on individual cells, with coverage left to Python for this claim. The check retains 50 full-dimensional cells. The separate maximum-principle theorem was never composed with Harten's TVD lemma for these verdicts. The other 51 positive verdicts rely on exact Python alone.
+
+\subsection{Recomputing the verdicts}
+The batch harness checks that Lean elaborates each generated declaration. It accepts a proof only if the axiom report lists no axioms beyond \mbox{\code{propext}}, \mbox{\code{Classical.choice}} and \mbox{\code{Quot.sound}}.
+
+At \code{db1a91b9} we matched input blobs, claim templates, labels, parameters, occurrences and premises. Recorded results keyed by theorem hash supplied the Lean answers. All 278 verdicts persisted. Three evidence labels strengthened. Of 161 successes, 144 survived without Lean records. The other 17 used identical files for 11 variational and six kernel checks. Persistence does not rule out a shared mistake.
+
+\contpage{Every verdict by claim template}
+The first eight columns partition the 161 positive verdicts. The next three partition the 78 exact refutations. The last three distinguish the 27 empirical results from the 12 unknowns. Blank entries mean zero.
+
+{\fontsize{9.25}{11.4}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{15}{r}@{}}
+\toprule
+ &\multicolumn{8}{c}{Verified}&\multicolumn{3}{c}{Refuted}&\multicolumn{3}{c}{Other}&\\
+\cmidrule(lr){2-9}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+Template & M & L & A & S & P & N & C & X & W & I & R & T & F & U & \(n\)\\
+\midrule
+\rows{assurance}
+\bottomrule
+\end{tabular*}\par}
+\begin{plaincaption}
+\textbf{M} monotonicity, \textbf{L} monotonicity plus a limit theorem, \textbf{A} maximum principle or all-step depth,
+\textbf{S} matched statement, \textbf{P} matched with \(\lambda>0\), \textbf{N} narrower statement, \textbf{C} cell proofs,
+\textbf{X} exact Python only. \textbf{W} Lean proof at a witness, \textbf{I} Lean step identities, \textbf{R} no Lean replay.
+\textbf{T} empirical test without refutation, \textbf{F} empirical failure, \textbf{U} unknown.
+\end{plaincaption}
+
+\subsection{What a refutation establishes}
+All 57 exact scheme refutations rely on necessary or equivalent tests. For seven steady non-entropy examples, Lean checks the step identities. A cited implication supplies the contradiction. Of the 21 variational and kernel refutations, 19 have a theorem at a witness. For discrete momentum, that theorem assumes local uniqueness of the step. The two unreplayed refutations concern exact order and consistency order. Altogether 47 refutations have a direct theorem, seven have step identities, and 24 have no Lean replay.
+
+\subsection{Proof runs}
+The run used Lean 4.30.0-rc1 and Mathlib revision \code{f369f66e}, allowing 20 minutes per file and a 60-minute retry after timeout. Lean accepted 596 of 598 files. The planner hit a tactic error and, for superbee TVD, a heartbeat limit. At \code{fee9d14} all 598 succeeded, as did all 600 files for the enlarged collection of 115 inputs. These counts exclude later coverage and axis files.
+

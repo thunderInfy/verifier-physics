@@ -1,0 +1,73 @@
+\contpage{Derivative bounds on a closed cell}\label{sec:deriv}
+Choose \(\sigma_t\in\{-1,1\}\) so that \(|t|=\sigma_t t\) on the cell. At a tie, either branch gives the correct value. Each derivative below belongs to the chosen branch polynomial.
+
+\begin{widecompact}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Variable & Active magnitude & Branch derivative & Lower bound\\
+\midrule
+\(x\)& \(\abs x\le\abs y\) & \((x+\abs y)/2\) & \(0\)\\
+\(x\)& \(\abs x\ge\abs y\) & \(x/2+\abs x-\sigma_x y/2\) & \((\abs x-\abs y)/2\)\\
+\(z\)& \(\abs z\le\abs y\) & \((\abs y-z)/2\) & \(0\)\\
+\(z\)& \(\abs z\ge\abs y\) & \(-z/2+\abs z-\sigma_z y/2\) & \((\abs z-\abs y)/2\)\\
+\bottomrule
+\end{tabular*}
+\end{widecompact}
+Both outer derivatives are nonnegative for every \(c\). For the central coordinate, write \(R=M(y,z)(z-y)\) and \(L=M(x,y)(y-x)\). The possible derivatives are
+\[
+ R_y=\begin{cases}-\abs z &\abs y\le\abs z,\\
+ \sigma_y z-2\abs y&\abs y\ge\abs z,\end{cases}
+ \qquad
+ L_y=\begin{cases}\abs x &\abs y\le\abs x,\\
+ 2\abs y-\sigma_y x&\abs y\ge\abs x.\end{cases}
+\]
+On \(Q_c\), \(R_y\ge-3c\) and \(L_y\le3c\), whence \(\partial_yG=1+(R_y-L_y)/2\ge1-3c\).
+For \(c\le1/3\), apply the gluing lemma to each coordinate segment. At \(c=0\) the box is a singleton. This proves sufficiency.
+
+\subsection{What happens at the corner}
+On the cell \(y\ge\max(\abs x,\abs z)\), the middle derivative is \(1-2y+(x+z)/2\).
+At \((-c,c,-c)\) it equals \(1-3c\) as a derivative of this polynomial. Along the line \(x=z=-c\), however, that branch meets the box at the endpoint \(y=c\) alone. The slope from within the box is \(1-c\). Setting \(x=z=-c+\varepsilon\), \(0<\varepsilon<c\), gives the branch a nonzero interval \(c-\varepsilon\le y\le c\). Its derivative at \(y=c\) is \(1-3c+\varepsilon\). A finite pair removes any need to interpret an outward slope as a violation.
+
+\subsection{An ordered pair for every larger bound}
+Set \(s=c-1/3>0\) and \(a=1/3+s/2=(3c+1)/6\). Take \(w=(-a,a,-a)\) and \(w'=(-a,c,-a)\).
+Both belong to \(Q_c\), and \(w\le w'\). For \(a\le y\le c\), both maxima equal \(y\), giving
+\[
+ G(-a,y,-a)=y-y(y+a),\qquad
+ G(w')-G(w)=(c-a)(1-c-2a)=-s^2 .
+\]
+Thus \(H_\lambda(w'/\lambda)-H_\lambda(w/\lambda)=-s^2/\lambda<0\), proving necessity.\hfill\(\square\)
+
+\subsection{Four counterexamples at unit step ratio}
+\begin{widecompact}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+Origin & \(c\) & Fixed neighbors \((x,z)\) & Central value & Update, before and after\\
+\midrule
+Zero neighbors & \(1\) & \((0,0)\) & \(1/2\to1\) & \(1/4\to0\)\\
+Paper, Sec.~1 & \(1/2\) & \((-2/5,-2/5)\) & \(2/5\to1/2\) & \(2/25\to1/20\)\\
+\code{MFA-10.R1} & \(1/2\) & \((-47/100,1/50)\) & \(49/100\to1/2\) & \(7791/40000\to1541/8000\)\\
+\code{MFA-10.R2} & \(1\) & \((39/40,1/40)\) & \(19/20\to24/25\) & \(2433/3200\to60481/80000\)\\
+\bottomrule
+\end{tabular*}
+\end{widecompact}
+The first pair uses \(G(0,y,0)=y-y\abs y\). This slice is nondecreasing for \(|y|\le1/2\), so a search confined to zero neighbors misses all violations with \(1/3<c\le1/2\).
+
+\partpage{What Lean proves for Rusanov}{sec:lean}
+The input \listing{schemes/burgers-rusanov.json}{schemes/burgers-rusanov.json} writes \(\abs t\) as \(\sqrt{t^2}\) and \(2\max(p,q)\) as \(p+q+\abs{p-q}\) for the two magnitudes. The generated formalization uses the original stencil and \(\lambda>0\). The scaled coordinates appear in the arithmetic of the proofs.
+
+\subsection{From one cell to the whole box}
+\textbf{Local identity.} Each of the 32 cells specifies three signs and two comparisons between adjacent magnitudes. For each cell \(C_k\), a Lean theorem assumes its sign conditions and the six inequalities \(1/3\pm\lambda u_j\ge0\). It establishes \(H_\lambda(u)=P_k(u)\) and nonnegativity of three explicit polynomial expressions computed by Python. The statements at this stage contain no derivative operator.
+
+\textbf{Coverage.} The generator rebuilds a binary tree of sign splits. The lemma \code{SignCover.cover} uses totality of the real order at each split. The resulting disjunction in \code{SignCover.whole} supplies a valid cell at every admissible point. Two negative tests that omit a cell from their statements were rejected. These files are distinct from those that prove monotonicity on a line.
+
+\textbf{Axis proof.} On each axis the generator supplies coefficients in Horner form. Lean proves the derivative formula using \code{SignCover.hasDerivAt\_horner} and checks by ring normalization that it agrees with the polynomial used in the cell theorem. At each point short of the right endpoint, \code{SplitTree.right\_cell} supplies a branch on a right neighborhood. The gluing lemmas use continuity and these local derivatives to obtain \code{u7\_monotone} on every admissible axis interval. Finally, \code{monotoneOn3\_of\_axes} yields \code{u7\_monotone3} for the componentwise order. All eight benchmark units with these axis proofs have accepted theorems.
+
+\subsection{An alternative statement}
+A separate Codex session (\code{gpt-6.3-astra}) received the mathematical setting and proposition, with instructions to write a Lean target. In the isolated run, the audit records two reads and one write, with no network access. The resulting target uses \(\max\), \(\abs{\cdot}\) and \(\lambda\abs{u_j}\le1/3\). A first run outside isolation had produced a definitionally equivalent statement. Lean checked the equivalence in \code{clean/Equiv.lean}. A separate file, \code{RusanovFlagship.lean}, imports the generated theorem and proves the first target using two conversion lemmas and a nine-line proof. The \record{research/next-paper/independent-target.md}{audit and proof logs} document both checks. This exercise compares formal statements at \(c=1/3\). It provides no independent judgment about the wording in the lecture notes.
+
+\subsection{Sharpness and exact arithmetic}
+The \record{parametric/burgers-rusanov-monotone-sharp.record.json}{parametric record} contains \code{s0\_monotonicity\_sharp} and a theorem on the square-root arguments. For every real \(c>1/3\) the former instantiates the universal claim at \(\lambda=1\) and derives a contradiction. It does not state the exact size of the drop. The extension to every step ratio and the inclusion argument for smaller boxes are in Section~\ref{sec:proof}.
+
+The separate parametric checker verifies eleven polynomial inequalities in \(c-1/3\), including the step, six box constraints, three coordinate comparisons and the decrease. The eleven rational test bounds exercise that checker. The \record{papers/workshop-exact-checker/proofs/rusanov_check.py}{proof script} independently expands~\eqref{eq:G}, checks the drop symbolically, and enumerates vertices of the 32 normalized cells. The outer derivatives and \(\partial_yG-1\) scale linearly with \(c\). Their minima at \(c=1\) are \(0,0,-3\), respectively. The scaling identity itself is proved on page~\onpage{sec:proof} and sampled at four step ratios by the script.
+\subsection{Cost of the separate Lean proofs}
+The eight cell-and-coverage files took a median of 22 seconds and a maximum of 709 seconds on eight vCPUs, including imports. On four vCPUs the separate axis proof for \code{u7\_monotone3} took 2,291.7 seconds. These timings concern the benchmark in Section~\ref{sec:audit}.

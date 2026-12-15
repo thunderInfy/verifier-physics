@@ -1,0 +1,76 @@
+\partpage{Reproducing the results}{sec:repro}
+
+\subsection{Changing the Courant bound}
+The \href{\artifactbase}{repository snapshot} includes the checker, inputs and stored results. The historical runs used the revisions identified in Sections~\ref{sec:solvers}, \ref{sec:audit} and~\ref{sec:sources}. Use Python 3.11 or later and \code{uv} for the following commands. Run them from the root of the checkout after the first two lines.
+\begin{small}
+\begin{verbatim}
+git clone https://github.com/thunderInfy/verifier-physics.git
+cd verifier-physics
+git checkout --detach d95dd93238ca7dce9dbd975f4f0ad31a95df5534
+uv sync
+uv run python -m physverify.schemes schemes/burgers-rusanov.json
+\end{verbatim}
+\end{small}
+The file requests eight properties. The line for \monoapp{} uses \(c=1/3\).
+For a single-property test, save the following as \code{local.json}. It expresses the same flux with the parser's \code{max} and \code{abs} operators and changes the bound to \(1/2\).
+\begin{small}
+\begin{verbatim}
+{
+  "name": "Local Rusanov flux for Burgers",
+  "pde": {"flux": "u^2/2"},
+  "scheme": {
+    "numerical_flux": "(uL^2+uR^2)/4-max(abs(uL),abs(uR))*(uR-uL)/2"
+  },
+  "named_claims": ["monotone_under_cfl"],
+  "claims": {"monotone_cfl": "1/2"}
+}
+\end{verbatim}
+\end{small}
+Run \code{uv run python -m physverify.schemes local.json}. A refutation gives exit status 1. Check that the witness obeys the bound on both stencils, then substitute each into the flux and update on page~\onpage{sec:proof}. Changing just the string \code{"1/2"} to \code{"1/3"} switches the result to verified. The archived inputs for \pubrecord{specs/mfa-rusanov-burgers-monotone-1_2.json}{\code{MFA-10.R1}} and \pubrecord{specs/mfa-rusanov-burgers-monotone-1.json}{\code{MFA-10.R2}} use \(1/2\) and \(1\), respectively.
+
+\subsection{Checking the calculation independently}
+\begin{small}
+\begin{verbatim}
+p=papers/workshop-exact-checker/proofs
+uv run --with sympy python "$p/rusanov_check.py"
+\end{verbatim}
+\end{small}
+The script makes 2,976 checks. Its grid experiment compares adjacent values along each coordinate of the box. At \(c=1/3\) it finds no decrease on \(25^3\) points for \(\lambda=1,2,1/3\). Just above the threshold, the scale of the drop explains why a uniform grid can miss it.
+
+At \(c=103/300\), the two central values in Section~\ref{sec:proof} differ by \(1/200\) in scaled coordinates. The uniform spacing is \(c/12=103/3600\). The decrease in the original update is \(1/(10{,}000\lambda)\). Adding \(\pm a/\lambda\) to each axis reveals six decreasing steps apiece for \(\lambda=1\) and \(2\), where the uniform grid found none. Evidence for the entire box comes from the derivative argument.
+
+\contpage{From the records to the tables}
+The following commands score the stored checker outputs and reconstruct the evidence classification. They do not invoke the SMT solvers or Lean.
+\begin{small}
+\begin{verbatim}
+uv run python benchmark/published/score.py --check
+store=papers/scheme-claims/lean_measured_b2cafbe.json
+uv run python tools/sign_cover.py table --store "$store"
+\end{verbatim}
+\end{small}
+
+\begin{widecompact}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.225\linewidth}Y@{}}
+\toprule
+Result & Data and procedure at revision \code{\artifactid}\\
+\midrule
+Local monotonicity & The \record{papers/scheme-claims/paper_numbers.py}{paper calculations} include \code{rusanov\_bounds} and \code{farkas\_identity}. The \record{tests/test_monotone_sharp.py}{parametric tests} exercise the refutation for \(c>1/3\).\\[3pt]
+Lean for Rusanov & The \scfile{lean_results.json}{cell and coverage records} and \scfile{lean_gluing_results.json}{axis records} separate algebraic facts from the monotonicity theorem. The \record{lean/PhysVerify/Scheme.lean}{Lean definitions} specify the componentwise order.\\[3pt]
+First comparison & The \diffrecord{results_full.json}{case records} distinguish 486 comparisons from 30 controls. The \diffrecord{UNKNOWN_INVESTIGATION.md}{follow-up analysis} examines the 20 cases the checker left open.\\[3pt]
+Revised comparison & The \diffrecord{rerun_20261212T170849Z/rerun.json}{rerun data} and \diffrecord{rerun_20261212T170849Z/RERUN.md}{timing tables} preserve all three sets. Section~\ref{sec:solvers} reports timings for the original full set.\\[3pt]
+Evidence by template & The \record{papers/scheme-claims/lean_measured_b2cafbe.json}{original measurements} and the \record{papers/scheme-claims/lean_measured_fee9d14.json}{later run} count theorem files. The \scfile{ASSURANCE_PIN.md}{verdict classification} uses \record{tools/sign_cover.py}{\code{level\_rows}}. The \record{research/next-paper/p1-rejudge/out/join.json}{matched records} compare the 278 verdicts across revisions.\\[3pt]
+Source readings & The \pubrecord{score.py}{scoring script} reads three streams of \artifactlink{benchmark/published/run}{checker reports}. The \runrecord{results.json}{scored readings} contain both the predictions and the directions expected from the sources.\\[3pt]
+Faults & The \record{docs/FAULTS.md}{fault log} describes the original symptoms and repairs. The Julia figures use the \record{benchmark/ec_s4/v4/out/r2_stored/j0b/j0b_r2.json}{stored second round} and the \record{benchmark/ec_s4/v4/out/j0b/j0b_results.json}{later run}.\\
+\bottomrule
+\end{tabularx}
+\end{widecompact}
+The accompanying LaTeX source includes \code{refresh\_tables.py}. It checks the four exact pairs and recomputes the tables in Sections~\ref{sec:solvers}, \ref{sec:audit} and~\ref{sec:ledger} from the records. For the evidence matrix it compares the archived classifications with the verdict counts for each template.
+
+\subsection{Which claim templates and which code are counted?}
+The \record{docs/claim-kind-counts.md}{registry history} records 27 claim templates for schemes at the first solver run. Seven class claims and two claims about incremental form brought the count to 36. The \record{physverify/schemes/claims.py}{relation table} gives 56 ways of checking these claims. Adding seven templates for reconstructions and four for iterated updates gives the 47 discussed in the paper. The \record{physverify/claimkinds.py}{full registry} also contains eleven templates in other parts of the verifier.
+
+The \record{docs/TRUST.md}{code inventory} classifies a function as trusted if its answer can affect a verdict without a separate check. It counts 18,744 of 25,111 code lines (75\%) as trusted. The judge occupies 86 lines in eleven functions. The \record{physverify/schemes/replay.py}{149-line replay module} checks witnesses without importing the rest of the package. The parser and the code that constructs its inputs remain trusted.
+
+\begin{plaincaption}
+\textbf{Use of language models.} \modelnote
+\end{plaincaption}

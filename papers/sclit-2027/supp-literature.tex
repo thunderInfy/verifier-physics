@@ -1,0 +1,65 @@
+\partpage{Formalizing published claims}{sec:sources}
+
+\subsection{Selection and timing}
+We examined sections of 14 sources on finite-volume methods and strong stability preserving (SSP) time integration. A sentence qualified if a claim template could state its property and an input could express the method under the source's conventions. We kept negative claims and cases expected to be ambiguous or undecidable. The first selection included the section containing the Rusanov sentence by design. Neither the sections nor the resulting sample were chosen at random.
+
+Language-model sessions helped classify candidate sentences, transcribe formulas, construct specifications and predict verdicts. The \pubrecord{PREREG.md}{initial protocol}, \pubrecord{ADDENDUM_1B_FV.md}{finite-volume addendum} and \pubrecord{ADDENDUM_1B_SSP.md}{SSP addendum} describe how the source material was read. No independent specialist checked which interpretation best represented the authors' intent. A valid proof about a transcription can coexist with a mistake in that transcription.
+
+\begin{widecompact}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrl@{}}
+\toprule
+Source group & Sources used & Outside scope & Omitted by cap & Claims & Readings & Fixed (UTC)\\
+\midrule
+Notes and papers &3&49&0&22&48&16:04:15\\
+Finite-volume texts &4&558&102&20&27&18:59:39\\
+SSP sources &2&334&0&22&50&19:08:11\\
+\bottomrule
+\end{tabular*}
+\end{widecompact}
+\begin{plaincaption}
+All times are on 12 December 2026. Outside-scope counts refer to candidate rows, which can span several sentences. The finite-volume rule selected at most five claims per source, taking the first eligible sentence of each section in order, then the second, and so on. Five sources contributed no distinct eligible claim to the run.
+\end{plaincaption}
+
+The fixed files include specifications, predictions, reasons and a description of the intended reading for each claim. The first block used base \code{e24e692b} and the other two used \code{2e2c6cc2}. The three commands ran once each between 23:54:26 and 23:54:59 UTC at \code{43ce83c7}. All three commits share checker tree \code{7d0ca010}. The \pubrecord{CORRECTIONS.md}{checksum corrections} and \runrecord{RUN.md}{execution record} document changes to candidate files and the checks before execution. The code mapping descriptions to reading identifiers, flagging identities and classifying discrepancies was first committed at 00:01 UTC on 13 December, after the run. The later domain repairs in Section~\ref{sec:faults} postdate these results.
+
+\subsection{How readings contribute to a claim}
+Of 125 readings, 53 represent alternatives, 48 state conjuncts and 24 test instances. For a negative assertion the source may agree with a refutation. A single counterexample can disprove a universal claim, while one successful instance establishes compatibility only for that member. Among the selected readings of a claim, one disagreement determines the result. Otherwise every selected reading must agree for the claim to count as an agreement. An unresolved reading leaves it open.
+
+\begin{widecompact}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+ & Other properties & Identities & Selected claims\\
+ & agree / differ / open & agree / differ / open & agree / differ / open\\
+\midrule
+Notes and papers & 26 / 2 / 1 & 18 / 0 / 1 & 19 / 1 / 2\\
+Finite-volume texts & 19 / 0 / 0 & 8 / 0 / 0 & 20 / 0 / 0\\
+SSP sources & 40 / 6 / 4 & 0 / 0 / 0 & 17 / 2 / 2\\
+\midrule
+Total & 85 / 8 / 5 & 26 / 0 / 1 & 56 / 3 / 4\\
+\bottomrule
+\end{tabular*}
+\end{widecompact}
+\begin{plaincaption}
+The first two columns count readings. The last column counts 63 claims. One SSP sentence, \code{GKS-10}, lacks a selected reading because it provides no tolerance. The 27 identities concern consistency or conservation.
+\end{plaincaption}
+
+\contpage{Where the readings diverge}
+The checker returned 91 verified, 28 refuted and six unknown results. Two verdicts differed from the predictions. Eight decided readings disagreed with the direction of their source. The two sets are disjoint. The \runrecord{RESULTS.md}{full results} give the corresponding input paths and evidence.
+
+\subsubsection{Two unexpected verdicts}
+\code{MFA-05.godunov} tests consistency of the Godunov flux for Burgers' equation. The residual
+\(\frac12\sqrt{u^4/4}-u^2/4\) is identically zero because \(\sqrt{u^4/4}=u^2/2\). The normalizer did not reduce it, so the predicted verification became unknown. In \code{GKS-09.printed}, the final row of the printed SSPRK(5,4) tableau sums to \(1+10^{-15}\). We predicted malformed input. The checker returned unknown.
+
+\subsubsection{Three discrepancies on selected readings}
+\textbf{The bound for a local wave speed.} Mishra, Fjordholm and Abgrall, Section 4.4.4, p.~50, write “The Rusanov scheme (4.32) is monotone. The proof follows as above.” The sentence gives no constant. The selected \code{MFA-10.R1} applies the bound in (4.10) on p.~39 to Burgers' equation, giving \(\lambda\max_j |u_j|\le1/2\). Reading \code{MFA-10.R2} instead uses the footnote bound of one. Both fail on the ordered pairs in Section~\ref{sec:proof}. Under linear advection the same flux reduces to upwind, for which the tested claim holds. The qualification on p.~51 permits a different CFL constant. Our calculation rules out two bounds, and the proof gives the largest admissible one for this Burgers update.
+
+\textbf{A table entry for SSPRK(5,4).} Table 6.1, p.~84, of Gottlieb, Ketcheson and Shu gives \(C_{\rm eff}=0.377\). The book defines \(C_{\rm eff}=C/m\), where \(m\) counts function evaluations. Under ordinary rounding the printed value requires
+\[
+ 0.3765\le C/5<0.3775,\qquad\text{equivalently}\qquad 1.8825\le C<1.8875 .
+\]
+Reducing the last \(\alpha\) of the last row by \(10^{-15}\) restores the unit sum. On this adjusted input, \code{GKS-16.lo} is refuted and \code{GKS-16.hi} is verified. The exact enclosure gives \(C\approx1.5082\), so \(C/5\approx0.302\), consistent with p.~23. The value \(C/4\approx0.377\) reproduces the table entry numerically. This does not establish how the entry was calculated. The printed input above is a distinct reading.
+
+\textbf{Reducing a tableau.} In Example 3.2, p.~26, the book associates a reducible scheme with forward Euler. The unreduced tableau in \code{GKS-13.R1} has radius of absolute monotonicity zero. The first stage contains a backward step. Reading \code{GKS-13.R2} evaluates forward Euler itself and obtains one. The two coefficients refer to different representations.
+
+\subsubsection{The other five source disagreements}
+In addition to \code{MFA-10.R2}, four readings differ from their sources. \code{GKS-02.R2} omits a unit-row-sum assumption stated immediately before a theorem. Restoring it changes the verdict. The printed SSPRK(5,3) formula in \code{GKS-07.T1.lo} and \code{GKS-07.T1.cmp} uses \(F(u^{(1)})\) in the final term and gives \(C\approx0.9734\). Using \(F(u^{(4)})\) gives \(C\approx2.6506\), and all three selected conjuncts hold. Finally, \code{GKS-10.R1} interprets a doubling literally. SSPRK(10,4) gives \(6/10=0.6\), below \(2(0.302)=0.604\). The source specifies no tolerance.
