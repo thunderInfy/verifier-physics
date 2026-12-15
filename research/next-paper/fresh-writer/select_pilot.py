@@ -12,8 +12,12 @@ store's sha256 is not the pinned one, or (where git history is present) if any i
 A statement unit (PREREG-S.md section 3) is the Lean statement behind the claim verdicts of one scalar spec unit of
 MAIN_STORE that carry the whole-statement label `proven (Lean)` (with or without a caveat) and are decided by one check
 in STRATA (`lean_check`), with one verdict: claims decided by the same theorem share the unit. Or it is one accepted
-`<tag>_local_max_principle` claim theorem of sign_cover (stratum `lmp_claim`). Units whose theorem files are the same
-(same store shas) are one unit: the first by unit id is kept and the others are listed as its copies.
+`<tag>_local_max_principle` claim theorem of sign_cover (stratum `lmp_claim`). Units with the same WRITER INPUT are one
+unit (draft revision 2): the first by unit id is kept and the others are listed as its copies. The writer input is
+`input_sha256` below: the staged spec bytes (the spec as `sign_cover.unit_specs` returns it, top-level `name` dropped,
+then `build_v2.redact_spec`, as arm 10.ii's `build_10ii.spec_file`) and the task line without its tag and spec-path
+columns (claim kinds, verdict, statement kind, conclusion). Units with different inputs stay separate even when their
+store statements are identical. The binding hash is the stager's; it must give the same partition as this one.
 
 Pilot rule (PREREG-S.md section 4): rank = sha256(SEED + "\\n" + unit id), ascending hex. (1) Take 10.ii scored targets
 of the pilot strata in rank order, each only while its stratum has fewer than PER_STRATUM picks, until MIN_TARGETS are
@@ -94,6 +98,43 @@ def _load(name: str, path: Path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+_BUILD_V2 = None
+
+
+def staged_spec(spec: dict) -> bytes:
+    """The spec file the writer gets (`common/specs/<tag>.json`): as `build_10ii.spec_file` writes it."""
+    global _BUILD_V2
+    if _BUILD_V2 is None:
+        _BUILD_V2 = _load("build_v2_ro", ROOT / "research" / "next-paper" / "g1enc-referee" / "build_v2.py")
+    spec = {k: v for k, v in spec.items() if k != "name"}
+    return _BUILD_V2.redact_spec(json.dumps(spec, ensure_ascii=False).encode())
+
+
+# statement kind -> the conclusion the task line names (PREREG-S.md section 3 table, section 5 `units.md`)
+CONCLUSION = {"positivity": "Scheme.NonnegComb", "conservation": "Scheme.Conserves", "consistency": "an identity",
+              "tvd_harten": "Scheme.TVD", LMP: "Scheme.LocalMaxPrinciple", "tv_increase": "Scheme.TVD",
+              "max_principle_violation": "Scheme.LocalMaxPrinciple", "entropy_stability": "an inequality 0 ≤ Q"}
+
+
+def conclusion(stratum: str, check: str, spec: dict) -> str:
+    if stratum != "refutation":
+        return CONCLUSION[stratum]
+    if check != "monotonicity":
+        return CONCLUSION[check]
+    from physverify import schemes
+    from physverify.expr import variables
+    from physverify.schemes import checks
+    e = checks.update(schemes.exact_numbers(spec))         # the test lean_cert.refutation_obligations uses
+    return "Scheme.MonotoneVec" if checks.stencil_of(variables(e)) != checks.STENCIL else "Scheme.MonotoneOn3"
+
+
+def input_sha256(u: dict, spec: dict) -> str:
+    """sha256 of the writer's input for a unit: staged spec bytes, a newline, the task line without tag and path."""
+    line = " | ".join([" ".join(sorted(u["claims"])), "holds" if u["status"] == "VERIFIED" else "fails",
+                       u["stratum"], conclusion(u["stratum"], u["check"], spec)])
+    return hashlib.sha256(staged_spec(spec) + b"\n" + line.encode()).hexdigest()
 
 
 def theorem_names(rec: dict, check: str) -> list[str]:
@@ -179,13 +220,15 @@ def population() -> tuple[list[dict], dict]:
             continue
         if not u["shas"]:
             sys.exit(f"refused: no theorems for {u['uid']} {u['check']}")
-        if u["shas"] in seen:
-            k = seen[u["shas"]]
+        key = input_sha256(u, specs[u["uid"]])
+        if key in seen:                                 # same writer input: a copy (claims are part of the key)
+            k = seen[key]
+            if k["shas"] != u["shas"]:
+                sys.exit(f"refused: same writer input, different store statements: {k['uid']} / {u['uid']}")
             k["copies"].append(u["uid"])
-            k["claims"] = sorted(set(k["claims"]) | set(u["claims"]))
             continue
-        u = {**u, "copies": [], "lam_pole": lam_divides(specs[u["uid"]])}
-        seen[u["shas"]] = u
+        u = {**u, "copies": [], "lam_pole": lam_divides(specs[u["uid"]]), "input": key}
+        seen[key] = u
         units.append(u)
     # sign_cover's local maximum principle claim theorems: accepted for the current text
     ct = sc.claim_theorems(st)["local_max_principle_under_cfl"]
@@ -193,9 +236,15 @@ def population() -> tuple[list[dict], dict]:
         if e["status"] != "accepted":
             excluded.setdefault(f"lmp claim theorem {e['status']}", []).append(uid)
             continue
-        units.append({"uid": uid, "check": "tvd_harten", "status": "VERIFIED", "stratum": LMP,
-                      "claims": ["local_max_principle_under_cfl"], "theorems": [e["name"]], "shas": (), "copies": [],
-                      "lam_pole": lam_divides(specs.get(uid) or sc.unit_specs({uid})[uid])})
+        spec = specs.get(uid) or sc.unit_specs({uid})[uid]
+        u = {"uid": uid, "check": "tvd_harten", "status": "VERIFIED", "stratum": LMP,
+             "claims": ["local_max_principle_under_cfl"], "theorems": [e["name"]], "shas": (), "copies": [],
+             "lam_pole": lam_divides(spec)}
+        u["input"] = input_sha256(u, spec)
+        if u["input"] in seen:
+            sys.exit(f"refused: an lmp_claim unit has the writer input of another unit: {uid}")
+        seen[u["input"]] = u
+        units.append(u)
     t = targets_10ii()
     for u in units:
         ids = [u["uid"], *u["copies"]]
@@ -243,11 +292,11 @@ def main() -> int:
     units.sort(key=lambda u: (list(STRATA).index(u["stratum"]) if u["stratum"] in STRATA else len(STRATA), u["rank"]))
     head = (f"# arm S statement units at {PIN[:8]} ({STORE}); written by select_pilot.py, do not edit\n"
             "# columns: unit id | stratum | rank in stratum | sha256 rank key | is_10ii_target (tag) | "
-            "lam_pole | 10ii nu0-pole (tag) | claims | theorems | copies\n")
+            "lam_pole | 10ii nu0-pole (tag) | claims | theorems | copies (same writer input) | writer input sha256\n")
     rows = [" | ".join([u["id"], u["stratum"], str(stratum_rank(units, u)), u["rank"], u["target"] or "no",
                         "yes" if u["lam_pole"] else "no", u["pole_10ii"] or "no", " ".join(u["claims"]),
                         " ".join(u["theorems"]),
-                        " ; ".join(u["copies"]) or "-"]) for u in units]
+                        " ; ".join(u["copies"]) or "-", u["input"]]) for u in units]
     (HERE / "population.txt").write_text(head + "\n".join(rows) + "\n")
     p = pilot(units)
     head = (f"# arm S pilot units at {PIN[:8]}; seed {SEED!r}; written by select_pilot.py, do not edit\n"

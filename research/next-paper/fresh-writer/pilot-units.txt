@@ -3,10 +3,10 @@
 benchmark/scheme-claims ["specs/advection-upwind-update-form.json", {}] :: positivity :: positivity :: VERIFIED | positivity | 4 | 415538452464cff9c9bcc4377668ad56b0902703ae92641df121232124710950 | u07 | no
 benchmark/outside ["upwind-advection.json", {}] :: positivity :: positivity :: VERIFIED | positivity | 5 | 4951111562d35b78189bb97976e843d59b35754a0cbf971c0f1e4640b38940b8 | u13 | no
 schemes/broken-burgers-scaled-flux.json :: conservation :: conservation :: VERIFIED | conservation | 1 | 0a5b671adc2e2261c94f6217698c171200d2d8e9a8e269e3a93f876149b07cb7 | no | yes
-schemes/limiters/burgers-muscl-minmod-rusanov.json :: conservation :: conservation :: VERIFIED | conservation | 2 | 185782c04ae13f919fee362dae5ff417964ec1c556415c1a0825968529c4e4fb | no | no
-schemes/limiters/burgers-muscl-minmod-rusanov.json :: consistency :: consistency :: VERIFIED | consistency | 1 | 0ea9519f7abc449908170d7f89dcd38a1c458e36056585640a25a77cb72e62f7 | no | no
-schemes/limiters/advection-minmod.json :: consistency :: consistency :: VERIFIED | consistency | 2 | 220a84535799649e6ea29af567094af7d49d5687dbebd9eb696e0ffc95e1d09d | no | no
-benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 1 | 5e8662e8e13333e366839b9c81adf215ff33b882ae449906117333b1f3c820e9 | u19 | no
-benchmark/scheme-claims ["../../schemes/limiters/advection-minmod.json", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 2 | 866c45d51d86817ca54b9544fa1d897d50beab5bc5efe4f2181e2a4cb9e29160 | u01 | no
+schemes/broken-advection-lax-friedrichs-wide-cfl.json :: conservation :: conservation :: VERIFIED | conservation | 2 | 118321a68f03cbd06210e72c8d5029dac1233bada712e42356608fb8fb8b8f85 | no | yes
+schemes/broken-advection-lax-wendroff-monotone.json :: consistency :: consistency :: VERIFIED | consistency | 1 | 040e4e9d8b0193293d1ddbf174ec16e02c3881776fe97c74ec0321db72df0d1e | no | no
+schemes/limiters/burgers-muscl-minmod-rusanov.json :: consistency :: consistency :: VERIFIED | consistency | 2 | 0ea9519f7abc449908170d7f89dcd38a1c458e36056585640a25a77cb72e62f7 | no | no
+schemes/limiters/advection-minmod.json :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 1 | 08b78ec96896d6721f4871ca562ec61faebbf0616f606d8789ebe528b60a1bf3 | no | no
+benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 2 | 5e8662e8e13333e366839b9c81adf215ff33b882ae449906117333b1f3c820e9 | u19 | no
 benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0", "2"]}}] :: refutation :: max_principle_violation :: REFUTED | refutation | 1 | 0cd853e459a2a8473b0ee19639029fd7e9a3e7f0d2508e048985563b84f44f30 | no | no
 benchmark/scheme-claims ["../../schemes/burgers-lax-friedrichs.json", {"claims": {"entropy_stability": {}}}] :: refutation :: entropy_stability :: REFUTED | refutation | 2 | 15035eec95a79f2f7cb3a747519de9a4b3d99b21d7b84327a291b7723fc42c6c | no | yes
