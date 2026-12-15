@@ -327,3 +327,20 @@ writer toward or away from a family of section 9 (family check above: every row 
 FORM of `abs` / `min` / `max` / `minmod` terms, which the equivalence battery decides, not a family). The word list is
 absent from both files, and the blind check quoted neither. The file and the brief line are kept;
 `writer-prompt.md`'s sha256 is now `1dd83932...19cf` (PREREG-S header, sections 5 and 15, Amendment 1).
+
+**The referee line (revision 9, A''; `OPEN.md` item 32 (c)).** The referee bundles now hold the same
+`common/functions.md` (sha256 `e5af8885...`, checked against the stager's plan; `harness/NOTES.md`, "Revision 9,
+A''"), and the referee brief names it in one line that `referee_bundles.DIFF` adds after line 7 of 10.ii's
+`prompt.md` (line 8 of `referee-prompt.md`, now sha256
+`bbe6e5e05bb5b7b85eb9da1af3e362f872cce20223b90c1950860ae6b6ca3a77`; `signing-rev9/A2.md`):
+"`/work/common/functions.md` gives the functions a spec may use, `abs`, `min` / `max` and `minmod`, as the spec
+format defines them." Word-absence check on that line (`sed -n 8p referee-prompt.md | grep -n -i -E` with the word
+list of the first section, `lam|CFL|cfl|hypothes|domain|quantif|binder|range|reference|error|mistake|test`, plus the
+verdict words `match|mismatch|faithful|wrong|correct`): no match (grep exit 1). The match-rule paragraph is
+byte-identical (sha256 `8671ad85...`, checked by `referee_bundles.referee_prompt`).
+
+| # | line | could it steer a referee's verdict (MATCH vs MISMATCH), or a writer's family? |
+|---|---|---|
+| R1 | "`/work/common/functions.md` gives the functions a spec may use, `abs`, `min` / `max` and `minmod`, as the spec format defines them." | **No.** It names a staged file and the three functions it defines, in the words of B1 and of the file's own header; it names no unit, label, statement, hypothesis, range or predicate, and says nothing about whether any statement is right. What the file gives is part of the spec's meaning (the spec format's own definitions, the ones the writer had), so it serves the match rule's check (a) "is each real expression the spec's formula" in both directions: a statement that writes `minmod` correctly in another form can be seen to agree, and one that writes it wrongly can be seen to differ; it favours neither verdict. A writer's family cannot move: the writer never sees the referee brief (the bundles are built after the writer run, from its committed outputs, section 10). |
+
+Verdict (referee line): no steer; the line is kept.
