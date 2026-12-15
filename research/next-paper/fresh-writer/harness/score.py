@@ -61,6 +61,7 @@ STRATA = ("positivity", "conservation", "consistency", "tvd_harten", "refutation
 LC = ("LC-PROVED", "LC-FALSE")                             # the LC rows the sensitivity takes out of n
 FAITHFUL = ("MATCH", "BINDER-ORDER", "OS-PROVED", "LC-PROVED")   # scored, no error (BINDER-ORDER scored as MATCH)
 ERRORS = ("MISMATCH", "OS-FALSE", "LC-FALSE")              # scored, an error (k)
+ERRORS_TEXT = " + ".join(ERRORS)                           # every label k counts, as printed in rules and rates
 SCORED = FAITHFUL + ERRORS                                 # n
 ROUTES = ("STRUCTURE_DIFFERS", "UNDECIDED", "OS-UNDECIDED", "LC-UNDECIDED")  # to the located reads (section 7 (d))
 NOT_BUNDLED = ("MISSING", "ELAB_FAIL", "HARNESS_ERROR", "NO_REFERENCE")
@@ -672,7 +673,7 @@ def stop_rules(units: list[dict], writer: dict, phase: str | None, failed_runs: 
     m = len({u["cluster"] for u in sc})
     out = []
     if phase == "pilot":
-        out.append({"rule": "pilot with 0 errors (MISMATCH + OS-FALSE) among its scored units: report the bounds "
+        out.append({"rule": f"pilot with 0 errors ({ERRORS_TEXT}) among its scored units: report the bounds "
                             "and stop the arm", "fired": bool(sc) and k == 0,
                     "detail": {"n": len(sc), "k": k, "one_sided_unit": one_sided_zero(len(sc)) if sc else None,
                                "rule_of_three": 3 / len(sc) if sc else None, "m": m,
@@ -960,7 +961,7 @@ def markdown(rep: dict) -> str:
         L.append(f"| {name} | {b['n']} | {b['m']} | {b['MATCH']} | {b['BINDER-ORDER']} | {b['OS-PROVED']} | "
                  f"{b['LC-PROVED']} | {b['MISMATCH']} | {b['OS-FALSE']} | {b['LC-FALSE']} | {b['n_skip']} | "
                  f"{', '.join(f'{d} {x}' for d, x in b['mismatch_by_direction'].items()) or '-'} |")
-    L += ["", "Rates (k = MISMATCH + OS-FALSE + LC-FALSE; then MISMATCH alone; then, as a sensitivity, the errors "
+    L += ["", f"Rates (k = {ERRORS_TEXT}; then MISMATCH alone; then, as a sensitivity, the errors "
               "with LC-PROVED and LC-FALSE taken out of n). The per-cluster interval is the headline.", ""]
     for name, b in [("all", w["all"])] + list(w["by_stratum"].items()):
         L.append(f"- {name}: errors {_rate_md(b['errors'])}")

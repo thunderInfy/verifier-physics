@@ -289,6 +289,20 @@ def test_pilot_zero_errors_stop_rule(staged, tmp_path):
     assert rule["fired"] and abs(rule["detail"]["one_sided_unit"] - (1 - 0.05 ** (1 / 6))) < 1e-15
 
 
+def test_printed_error_rule_names_every_error_label(staged, tmp_path):
+    """(revision 9 follow-up) The zero-error rule and the rates line name every label k counts (ERRORS), LC-FALSE
+    included; k itself counts an LC-FALSE unit."""
+    assert SC.ERRORS_TEXT == "MISMATCH + OS-FALSE + LC-FALSE"
+    _, man = staged
+    stm, recs = fabricated(man)
+    recs[K_MM] = {**recs[K_MM], "outcome": "LC-FALSE", "direction": None}
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs), phase="pilot")
+    (rule,) = [s for s in rep["stop_rules"] if s["rule"].startswith("pilot with 0 errors")]
+    assert all(lab in rule["rule"] for lab in SC.ERRORS)
+    assert f"({SC.ERRORS_TEXT})" in rule["rule"] and rule["detail"]["k"] >= 1 and not rule["fired"]
+    assert f"Rates (k = {SC.ERRORS_TEXT};" in SC.markdown(rep)
+
+
 def test_routes_and_reads(staged, tmp_path):
     _, man = staged
     stm, recs = fabricated(man)
