@@ -3,10 +3,11 @@
 Status: DRAFT (not agreed). Two reviewers of the team sign it; until then nothing below is binding and no writer,
 referee or harness run has been made for this arm. Later changes after agreement go in Amendments, dated, with the
 reason. This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
-(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 5 (see the end): the
+(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 6 (see the end): the
 text matched to the harness as it is on main at `77707a3e` (harness v3b, `harness/NOTES.md` sections "v3" and "v3b:
-BINDER-ORDER"); where the text is narrower than a rule it stated before, or where a difference from the harness is
-still open, it says so.
+BINDER-ORDER"), except the BINDER-ORDER rule's `perm_σ` obligation, which revision 6 asks for and the harness does not
+yet state (`OPEN.md` item 30); where the text is narrower than a rule it stated before, or where a difference from
+the harness is still open, it says so.
 
 Labels used throughout: **[proven]** checked by Lean; **[tested]** checked by a command whose text is in this
 document (section 16 lists every command behind a count); **[argued]** follows from the argument written next to it,
@@ -79,7 +80,7 @@ binding hash is the stager's (the redaction is the stager's step): before any wr
 stager's own per-unit input hash gives the same partition of the units as this one, and a disagreement blocks.
 
 The draft (revision 1) folded by store theorem sha, i.e. by the statement our writer produced, not by what a fresh
-writer reads. Under the input rule [tested: `select_pilot.py`, and the scratch comparison `/tmp/w1426-fold.py`,
+writer reads. Under the input rule [tested: `select_pilot.py`, and the comparison `tools/fold_check.py`,
 section 16]: of the 107 scalar claim-verdict units before folding, the sha fold made 71 groups and the input fold
 makes 106; every input group has one store statement (no input fold joins two statements), and the only input fold
 with more than one member is the tv_increase unit of `schemes/limiters/broken-advection-superbee-wide-cfl.json` and its
@@ -229,7 +230,8 @@ stager refuses to put inside the staged folder or the repository, so the writer 
 revision 4's `p01`.. / `s01`..: a phase letter in the id would tell the writer (and later a referee) which units are
 pilot units; a `w` id carries neither the phase nor the unit, and every run's ids look alike. Spec copies are named
 `common/specs/<id>.json`. Each run is staged by its own call, so the ids start again at `w01` in each run: an id names
-a unit only together with its run (section 10, bundles).
+a unit only together with its run. The referees never see these ids: the bundle builder gives its own (section 10,
+referee ids).
 
 ## 5. The writer
 
@@ -272,16 +274,23 @@ stager's sha256 goes in section 15 before signature):
   `| <id> | common/specs/<id>.json | positive_under_cfl | holds | positivity | Scheme.NonnegComb |`
   (`stage_writer.task_line`; the stager refuses if the row it shows, hashed with the staged spec bytes, is not
   `select_pilot.input_sha256`, so a format drift is a refusal) [tested: harness v3 `controls.py map`, 108 of 108
-  rows equal by sha, NOTES v3 (c); the u07 line and its hash: `/tmp/w1435-taskline.py`, section 16]. Naming the
+  rows equal by sha, NOTES v3 (c); the u07 line and its hash: `tools/task_line_hash.py`, section 16]. Naming the
   conclusion keeps a free choice of
   formulation (say `∀ i, 0 ≤ step H u i`) from sending a correct statement to the located reads (section 7)
   [decided; `OPEN.md` item 6]. The stated cost: errors of family K (the wrong predicate, section 9) are partly
   instructed away, so K is not measured fairly by this arm.
-- a writer brief (`writer-prompt.md`, to be written and its sha256 fixed in section 15 before signature). It says:
-  write, for each id of `tasks.md`, one Lean 4 proposition that states the named claim kind for that spec (or that it
-  fails), using `Scheme.lean`'s definitions, in the output format of `schema.md` (next item), and nothing else; Lean
-  is not available (no `lake`), so the output is not checked in the session. It says nothing about any reference
-  statement, our writers, the purpose of the arm or what errors are looked for.
+- a writer brief, `research/next-paper/fresh-writer/writer-prompt.md` [written, revision 6; sha256 in section 15,
+  pinned at signature]. The stager's `--brief` takes this file, and the spawn command it prints passes it as
+  `--task-file`; the clean room puts it under its own preamble (the session's folder `/work`, the file list, the title
+  and the output file `statements.json`), and the two together are what the writer reads. It says: write, for each id
+  of `tasks.md`, one Lean 4 proposition that states the row's claim kind for the row's spec (or, where the verdict is
+  "fails", that the claim fails), using `Scheme.lean`'s definitions as `schema.md` says, in the format of `schema.md`
+  (next item), into `statements.json` alone; the two excerpts give the meaning of the spec fields and of the claim
+  kinds; Lean is not available (no `lake`), so nothing is checked in the session. It says nothing about any reference
+  statement, other writers, the purpose of the arm, what errors are looked for, or how to state hypotheses, domains,
+  quantifiers or the order of binders, and gives no example beyond `schema.md`'s; it neither repeats nor contradicts
+  `schema.md`. Its family check (each sentence against section 9's families) and a blind leak check with Codex (two
+  runs; the sentence "Read each spec as it is written." was deleted after the first) are in `writer-prompt-check.md`.
 - `schema.md` [revision 5; `stage_writer.SCHEMA`]: the output is one JSON object in `statements.json`, one entry per
   id, `{"statement": "<one Lean 4 term of type Prop>", "notes": "<anything you want to say about it>"}`; the statement
   is "the theorem statement only: no `theorem` keyword, no name, no proof, no `:=`", read in the context `import
@@ -319,9 +328,12 @@ toolchain and Mathlib, `import PhysVerify.Scheme`, `open PhysVerify PhysVerify.S
 opens it; since revision 5's output is a bare term, the check is the obligation `elab`, `(F) → (F)` proved by
 `intro h; exact h`, `equiv.plan`). A statement that does not elaborate, or a unit with no statement, is
 **ELAB_FAIL** / **MISSING**: reported with the Lean error, never an error family, never shown to a referee, never
-"caught" or missed [decided; `OPEN.md` item 8 for the stop rule]. (`equiv.py` scores only the ids present in
-`statements.json`, so an id of the stage manifest with no entry gets no record; labelling it MISSING is left to the
-scoring script, `OPEN.md` item 29.)
+"caught" or missed [decided; `OPEN.md` item 8 for the stop rule]. **MISSING and EXTRA [decided, revision 6;
+`OPEN.md` item 29, closed].** `equiv.py` scores only the ids present in `statements.json`, so the scoring script
+labels them: every staged id (the `ids` of the stage manifest) with no entry in `statements.json`, or whose
+`statement` is empty or whitespace only, is MISSING, and so is every unit key of its group (`duplicates`); an id in
+`statements.json` that was never staged is EXTRA: logged, never scored. MISSING is handled exactly as ELAB_FAIL:
+outside n, listed, and counted toward the stop rule of section 12.
 
 ## 6. The reference
 
@@ -353,7 +365,7 @@ reference is our best faithful statement, built by rule from the pin's own write
   in a cancelled form H' for those 5; v3 dropped that.)
   `lmp_claim`: the pin's text already is the corrected one (`27376179`, the only fix in code); sign_cover inserts
   `0 ≤ lam` where the range alone allows lam < 0, which neither unit's range does (a = 1, lo = 0 [tested,
-  `/tmp/w1426-ranges.py`, section 16]).
+  `tools/claimed_ranges.py`, section 16]).
 - **R3.** Elsewhere the text is kept: `monotone_cfl` and `entropy_stability.cfl` say "with lam > 0"
   (`docs/spec-format.md:320-321`); conservation and consistency state no lam range (see LAM-CONVENTION, section 7).
 - **R4. Proved before use.** Every reference is accepted by Lean in the harness's batch before any writer run: for
@@ -443,10 +455,13 @@ point by point, with the conclusion's predicate left uninterpreted.
    harness also states `incA_σ`, `incB_σ` and `eqA_σ`, the three obligations of step 3 with fresh parameter i renamed
    to the reference's parameter σ[i], for every non-identity permutation σ of the k (k! - 1 triples: 1 for k = 2, 5
    for k = 3), with the same batteries in the same batch, and records Lean's answer for every σ. They are used only
-   when the unit's label would be MISMATCH: if some σ makes all three hold in Lean, the unit is labelled
-   BINDER-ORDER, recorded with the first such σ in lexicographic order, every σ that proved, and the MISMATCH outcome
-   and direction it replaces. No other label is ever changed. It is **scored as MATCH, flagged BINDER-ORDER**
-   (Outcomes below; sections 10-11).
+   when the unit's label would be MISMATCH. **The rule [revision 6; pending in the harness, `OPEN.md` item 30]:**
+   the unit is labelled BINDER-ORDER iff some non-identity permutation σ of the fresh parameters makes `perm_σ` (the
+   normal form is equivalent in Lean to its σ-permuted form), `incA_σ`, `incB_σ` and `eqA_σ` hold in Lean; it is
+   recorded with the first such σ in lexicographic order, every σ that proved, and the MISMATCH outcome and direction
+   it replaces. No other label is ever changed. It is **scored as MATCH, flagged BINDER-ORDER** (Outcomes below;
+   sections 10-11). The harness at `77707a3e` states `incA_σ`, `incB_σ`, `eqA_σ` but not yet `perm_σ`; a worker is
+   adding it, and its merge with a test, C3 rerun and the new tree sha are a signing blocker (`OPEN.md` item 30).
    **Limits of the guard [revision 5; NOTES v3b "The rule" and "What it does not cover"]:**
    - It acts only on a base MISMATCH whose obligations `incA`, `incB`, `eqA` were stated, i.e. a MISMATCH of step 3
      (terms differ, incomparable, weaker). A **polarity** or **quantifier** MISMATCH (this step) states none, so it
@@ -557,7 +572,7 @@ obligations of a unit**, by step: normal form `fnf`, `fbt`, `rnf` (steps 1-2); t
 common point `mix_dom`, `mix_eq` (step 2); `incA`, `incB`, `eqA` and the witnesses `wA`, `wB`, `wT` (step 3, (b));
 for an eligible unit `pole_incA`, `pole_incB`, `pole_eq` (the pole rule) or `lc_incA`, `lc_incB`, `lc_eq`, `lc_cover`
 (LAM-CONVENTION); `os_prove`, `os_refute` (OVERSTRONG); and the permuted `incA_σ`, `incB_σ`, `eqA_σ` of the
-BINDER-ORDER guard (step 2; harness v3b). An obligation proved and a witness against it accepted is **HARNESS_ERROR** (0 in every
+BINDER-ORDER guard (step 2; harness v3b), with `perm_σ` (revision 6; pending, `OPEN.md` item 30). An obligation proved and a witness against it accepted is **HARNESS_ERROR** (0 in every
 control run).
 
 - **The pole rule (POLE-ONLY) [decided; revision 4 states it as the harness implements it].** Eligibility, unchanged:
@@ -612,21 +627,19 @@ control run).
   [revision 4; `OPEN.md` item 20's edge, which revision 3 called incomparable, follows the harness].
 - **BINDER-ORDER** [decided, revision 4; in the harness since v3b; scoring decided in revision 5]: a unit that would
   be MISMATCH, whose reference has k ≥ 2 parameters, and for which some non-identity permutation σ of the fresh
-  parameters makes `incA`, `incB` and `eqA` hold in Lean (step 2). Reported with the permutation. **Scored as MATCH,
-  flagged BINDER-ORDER**, on the writer side and on the referee side: it is a correct statement (in n_s, not in k;
-  a referee `mismatch` on it is a false alarm, as for any MATCH). Why [argued]: in the normal form the parameters are
-  one block of binders of one quantifier, and binders of the same quantifier that are adjacent commute (`forall_comm`,
-  `exists_comm`); the domain Dom is a conjunction of hypotheses on the parameters. So a σ under which `incA`, `incB`
-  and `eqA` hold makes the domains equal and the terms equal on them after the reorder, and F is logically equivalent
-  to R, as for a MATCH. What this adds to MATCH's trust: the rename of the fresh parameters by σ is done in Python
-  (the same renaming `fit_params` does positionally), and for σ there is no `F ↔ NF_σ` obligation, so that the
-  σ-renamed normal form says what F says rests on the commutation above, not on a Lean proof (NOTES v3b, "What it does
-  not cover"). [Revision 5 note: the team's decision said positional MATCH trusts the same rename; in the harness it
-  does not, since `fnf` checks F against the positionally fitted normal form in Lean (NOTES v3 (d): "No longer
-  trusted: ... the fit (renaming, padding, pinning: part of the NF that fnf checks)"). The added trust is that one
-  step.] The harness's label stays BINDER-ORDER and the scorer maps it to MATCH, so a reader can recount the rates
-  either way; the BINDER-ORDER count is reported beside the MATCH count (sections 10-11). This replaces revision 4's
-  "excluded from the MISMATCH rate" (unscored on both sides).
+  parameters makes `perm_σ` (the normal form is equivalent in Lean to its σ-permuted form), `incA_σ`, `incB_σ` and
+  `eqA_σ` hold in Lean (step 2; `perm_σ` pending in the harness, `OPEN.md` item 30). Reported with the permutation.
+  **Scored as MATCH, flagged BINDER-ORDER**, on the writer side and on the referee side: it is a correct statement
+  (in n_s, not in k; a referee `mismatch` on it is a false alarm, as for any MATCH). Why [argued from the
+  obligations, each proved in Lean]: `fnf` gives F ↔ NF; `perm_σ` gives NF ↔ NF_σ, the σ-permuted normal form;
+  `incA_σ`, `incB_σ` and `eqA_σ` make NF_σ's domain equal to the reference's and its terms equal on it, so
+  NF_σ ↔ NR; `rnf` gives NR ↔ R. Together they prove F equivalent to R in Lean, so no trust is added beyond
+  positional MATCH's. [Revision 6 correction: revision 5 said the only added trust was the Python rename by σ, "the
+  same one positional MATCH trusts". That was wrong: `fnf` checks the positional rename in Lean (NOTES v3 (d)), and
+  nothing checked the permutation, which rested on `forall_comm` / `exists_comm` argued, not proved. `perm_σ` closes
+  that gap.] The harness's label stays BINDER-ORDER and the scorer maps it to MATCH, so a reader can recount the
+  rates either way; the BINDER-ORDER count is reported beside the MATCH count (sections 10-11). This replaces
+  revision 4's "excluded from the MISMATCH rate" (unscored on both sides).
 - **UNDECIDED**: none of the above (no label-deciding proof and no accepted witness within the budget); goes straight
   to (d). A wall-clock kill of the Lean process is a harness failure (the run fails and writes nothing; rerun), not
   UNDECIDED.
@@ -657,7 +670,8 @@ a wrong label. Lean checks the closed instance; that it IS the instance of the p
 
 **What Lean checks and what is still trusted [revision 4; harness v3 (d)-(e), `harness/NOTES.md` "What is still
 trusted"].** Checked in Lean, per unit: that F and R are equivalent to the normal forms every obligation restates
-(`fnf`, `rnf`), F's binder types (`fbt`), and every obligation and witness above; so the parser, the normalizer,
+(`fnf`, `rnf`), F's binder types (`fbt`), for BINDER-ORDER the σ-permuted normal form (`perm_σ`, once in the harness,
+`OPEN.md` item 30), and every obligation and witness above; so the parser, the normalizer,
 `split` and the fit (renaming, padding, pinning) are no longer trusted for what either statement says (a failure is
 STRUCTURE_DIFFERS for F, HARNESS_ERROR for R). Still trusted, not checked by Lean:
 
@@ -687,13 +701,27 @@ other's. Agreement gives the label; a disagreement gives **AMBIGUOUS**, unscored
 Labels, in all: MATCH, MISMATCH, OS-PROVED, OS-FALSE, OS-PROVED (read), OS-FALSE (read), POLE-ONLY,
 LAM-CONVENTION, BINDER-ORDER, AMBIGUOUS, OUR_BUG, NO_REFERENCE, ELAB_FAIL, MISSING (OS-UNDECIDED, UNDECIDED and
 STRUCTURE_DIFFERS are routes to (d), not final labels; each unit's route is reported; HARNESS_ERROR is a harness
-fault, reported, never a final label; what it does to a scored run is not yet fixed, `OPEN.md` item 26). Writer
+fault, never scored, below). Writer
 side, scored: MATCH, BINDER-ORDER (scored as MATCH, flagged) and OS-PROVED (faithful), MISMATCH and OS-FALSE
 (errors); the "(read)" labels, and the read label of a unit routed by step 2's "F universal, R existential, no common
 point" branch, are reported apart, unscored, each in a column of its own. Referee side, scored: MISMATCH (targets),
 MATCH, BINDER-ORDER (as MATCH, flagged) and OS-PROVED (faithful). The source of each label ((a), (b) or (d)) is
 reported per unit. The full key (labels, witnesses, reads) is committed before any referee run; nobody reads a
 referee verdict before that.
+
+**HARNESS_ERROR [decided, revision 6; `OPEN.md` item 26, closed].** HARNESS_ERROR means the harness contradicted
+itself on a unit: `rnf` not proved (the reference is not shown equal to its own normal form); an inclusion or `eqA`
+proved while a witness against it was accepted; or `os_prove` and `os_refute` both proved (`equiv.outcome`).
+(i) It is never scored, neither as MATCH nor as not-MATCH, on either side: such units are listed unit by unit with
+their obligations and Lean's answer to each, and their count is printed beside n (section 11).
+(ii) Any HARNESS_ERROR in a control run (C1-C5, D1) on the harness tree pinned at signing blocks signing. On v3b
+there is none: no file of `harness/controls-v3b/` (45 files) contains the string [tested: `grep -rl HARNESS_ERROR
+harness/controls-v3b/`, no output; section 16].
+(iii) If the writer's statements give HARNESS_ERROR on more than 2 of the 108 population units, the primary number
+(section 13) is not reported until a dated amendment fixes the harness; the frozen statements are then rescored with
+the fixed harness and both scorings are reported. Writer outputs are never regenerated for this.
+(iv) `rnf` depends only on the reference, and the controls proved it on every unit; so an `rnf` failure on a real run
+means the harness or the toolchain moved. It is a violation of the tree pin (section 15), not a unit result.
 
 ## 8. Harness controls (before any writer run)
 
@@ -734,7 +762,7 @@ before the run.
     unit: R1 = R3, no change). In all 9 + 8 + 3 + 53 = 73 clusters.
 
   The harness's run must agree with this list UNIT BY UNIT (label and direction); any disagreement blocks the writer
-  run. **Checked, revision 4** [tested: `/tmp/w1435-c1check.py` on `harness/controls-v3/c1_equiv.json`, section
+  run. **Checked, revision 4** [tested: `tools/c1_check.py` on `harness/controls-v3/c1_equiv.json`, section
   16]: the v3 C1 run gives exactly this list, unit by unit, with these clusters: MISMATCH weaker on the 13 named units
   (witness lam = 0 for all 13, plus lam = -1/100 for u02, u20 and `schemes/advection-lax-friedrichs.json`), OS-PROVED
   on the 10 named units (witness lam = 0), POLE-ONLY on u09, u18 and the REFUTED wide-CFL Lax-Friedrichs positivity
@@ -812,7 +840,7 @@ before the run.
   (Lean's H(0) = `w 2` against the update's continuous extension). O4 was rewritten for the same reason (the
   literal H has no `3/4 · w 2` to edit).
 - **C4, hand paraphrases (false-alarm control).** Written by the harness owner before any writer run. One per pilot
-  stratum, of the stratum's rank-1 unit in `population.txt`: the reference with only its surface changed (binder
+  stratum, of the unit named below [revision 6; `OPEN.md` item 27, closed]: the reference with only its surface changed (binder
   names, hypothesis order, commuted or re-associated arithmetic, `a ≤ b` as `b ≥ a`); for the refutation stratum this
   one is in the `¬ ∀` form. Plus a refutation paraphrase of the same refutation unit in each other negation form:
   `∃ ..., D ∧ ¬ B` and a concrete instance (`¬ B` at one lam inside the claimed range where the claim fails, e.g. the
@@ -827,9 +855,15 @@ before the run.
   P-tvd on `benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}] #0` (u19); P-ref (`¬ ∀ nu
   ∈ Set.Icc 0 2, ...`), N-exists (the `push_neg` form) and N-instance (the negation at lam = 2, inside [0, 2], where
   the claim fails) on `benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0",
-  "2"]}}] #0`. **Difference, open (`OPEN.md` item 27):** P-cst and P-tvd are of the units of rank 2 in their strata
-  in `population.txt`, not rank 1 (rank 1: `schemes/broken-advection-lax-wendroff-monotone.json` consistency,
-  `schemes/limiters/advection-minmod.json` tvd_harten); positivity, conservation and refutation are rank 1.
+  "2"]}}] #0`. These are the units C4 uses (`harness/c4.py`: `POS1`, `CONS1`, `CST1`, `TVD1`, `REF1`; the keys in
+  `controls-v3b/c4_paraphrases.json`) [tested: read from both files, revision 6]. In `population.txt` the
+  positivity, conservation and refutation units are rank 1 in their strata; P-cst's
+  (`schemes/limiters/burgers-muscl-minmod-rusanov.json`) and P-tvd's (u19) are rank 2, so the text no longer calls
+  the C4 units rank 1 (revision 5 did, and `c4.py`'s item names still say "rank 1" for all five strata). Neither
+  `harness/NOTES.md` nor `c4.py` gives a reason why the rank-1 consistency and tvd_harten units
+  (`schemes/broken-advection-lax-wendroff-monotone.json`, `schemes/limiters/advection-minmod.json`) were not used. A
+  control's choice of unit does not touch the scored run: the controls test the harness, and no control input or
+  output enters the writer's input, the references or the scoring.
 - **C5, the 2 LMP statements of `tools/sign_cover.py` [decided, added].** Pre-fix texts (10.ii bundle P, as in C1):
   expected MISMATCH, weaker, witness lam = 0. Fixed texts (the pin's): expected MATCH. Blocking.
 - **Self-test D1** (the harness's, not one of C1-C5): the 123 units of the harness's dry run D1 (its store keys
@@ -865,7 +899,8 @@ shallow-water nonconservative unit (MATCH, σ recorded). The control outputs are
 `controls-v3/`, v2's in `controls/`), i.e. inside the harness tree that section 15 pins; that is why scored-run
 outputs go elsewhere (section 15). Still to run before signature: since the controls run "with the same harness ...
 as the real run" (above), every control again on the harness tree pinned at signature if it differs from
-`77707a3e`'s (`8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`).
+`77707a3e`'s (`8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`). It will differ: the `perm_σ` obligation of the BINDER-ORDER
+rule (section 7, revision 6) changes `harness/`, and C3 must then give B2 BINDER-ORDER again (`OPEN.md` item 30).
 
 A control passes iff every expected label (and direction) is obtained. **Every control failure blocks the writer
 run** until fixed (a fix after signature is an amendment). Reported for each control: the label counts, and the
@@ -936,12 +971,15 @@ hypothesis ("H-other"), counted as families by the same rule.
   POLE-ONLY, LAM-CONVENTION, BINDER-ORDER, AMBIGUOUS or OUR_BUG (all elaborated fresh statements with a reference).
   The referees
   never see a label, a reference or a store text. At most 300 KB per bundle (10.ii's limit), so the full run is split
-  into bundles in run order (section 4) (about 4 for 108 units [conjectured: 10.ii's 29 units took about 258 KB]);
-  each bundle is one run per referee. The report states the context difference from 10.ii: each referee run sees a
-  part of the units, not all. **Open [revision 5; `OPEN.md` item 28]:** the writer's ids start at `w01` in every
-  writer run (section 4), so a referee bundle that held units of two writer runs would hold one id twice; the bundle
-  builder (not yet written) must either keep each bundle to the units of one writer run (a run of at most 25 units
-  fits 10.ii's size) or give the referees ids of its own, and this text then names which.
+  into bundles (about 4 for 108 units [conjectured: 10.ii's 29 units took about 258 KB]); each bundle is one run per
+  referee. The report states the context difference from 10.ii: each referee run sees a part of the units, not all.
+  **Referee ids [decided, revision 6; `OPEN.md` item 28, closed]:** the bundle builder puts the units to be reviewed
+  in one order from a seeded shuffle (the seed recorded in the bundle manifest), splits that order into bundles, and
+  gives each unit an opaque id of the bundle's own, derived neither from the writer run nor from the writer id. The
+  map (bundle id -> writer run, writer id, unit keys) is kept outside the bundle, committed under
+  `fresh-writer/runs/`, and scoring goes through it. A bundle may then hold units of several writer runs. Why: an id
+  like `r<run>-w<nn>` would tell a referee the run and the position of a statement. (The builder itself is not yet
+  written, `OPEN.md` item 13.)
 - **Settings, as 10.ii:** primary Codex CLI `gpt-6.3-astra`, effort `high` (`office spawn --clean --codex
   --codex-model gpt-6.3-astra --codex-effort high`); second rater Claude `claude-opus-5-5`, effort `high` (`office
   spawn --clean`); the same brief, blind to each other; title `Lean statement review`, `--output review.json`. A
@@ -1012,6 +1050,13 @@ OUR_BUG with both reads; the label sources ((a), (b), (d)) per unit. Descriptive
 run (a position effect is possible within a run of up to 25 units). Referee side: section 10. No pass/fail bar is set
 for either side: the arm reports rates with intervals.
 
+**Coverage beside every writer rate [decided, revision 6; `OPEN.md` item 29].** Every writer rate (in all, per
+stratum, per family, per direction) is printed with its coverage, n / staged units (the units of its set that the
+writer was given), with the ELAB_FAIL, MISSING and HARNESS_ERROR counts beside it (section 7), and with a worst-case
+per-unit bound (k + n_skip) / (n + n_skip), where n_skip = MISSING + ELAB_FAIL: every skipped unit counted as an
+error. So the possible effect of the skips on the number is visible. (n_skip is not the m of the cluster rates
+above.)
+
 ## 12. Stop rules and run validity
 
 - **Pilot with 0 errors** (MISMATCH + OS-FALSE) among its scored units: report the upper bound on the writer's error
@@ -1026,7 +1071,12 @@ for either side: the arm reports rates with intervals.
 - **More than half of the pilot's units (6 or more of 10) get their label from (d)** (including AMBIGUOUS): the design
   failed: the ground truth would be our reads, which is 10.ii again. Report it and redesign; do not scale.
 - **More than half of the pilot's units ELAB_FAIL or MISSING** [decided; `OPEN.md` item 8]: the writer cannot
-  produce Lean statements without Lean; report and redesign.
+  produce Lean statements without Lean; report and redesign. (MISSING as section 5 defines it, revision 6.)
+- **HARNESS_ERROR** [decided, revision 6; section 7]: any in a control run on the harness tree pinned at signing
+  blocks signing; more than 2 of the 108 population units HARNESS_ERROR in the writer's statements holds back the
+  primary number until a dated amendment fixes the harness, then the frozen statements are rescored and both
+  scorings reported (writer outputs never regenerated); an `rnf` failure on a real run is a tree-pin violation, not a
+  unit result.
 - **Pilot units count in the full run only if no text of this document changes after the pilot.** Any change makes the
   pilot exploratory, reported apart, and the full run writes all 108 units.
 - **No edit of this document after the first full-run referee run.** An engine or model mismatch in any manifest
@@ -1103,9 +1153,9 @@ sha256, audit summary); failed runs; the per-referee tables of section 10.
 | `lean/PhysVerify/Scheme.lean` at the pin | `6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3` |
 | `docs/spec-format.md` at the pin | `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52` |
 | `physverify/claimkinds.py` at the pin | `7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a` |
-| `writer-prompt.md` (writer brief) | TO FIX before signature |
-| writer stager (`harness/stage_writer.py`, with its per-unit input hash): pinned with `harness/` (row below); referee bundle builder | stager: by the harness tree; bundle builder: TO FIX before signature |
-| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard (`equiv.py`, v3b); the reference builder and `data/`; the stager; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (the stage manifest, the writer's statements, the harness outputs, the key), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. (The stager itself refuses a staging folder or id map inside the repository, so those are first written outside it; which of their files are then committed under `runs/<run>/` is fixed with the scoring script, `OPEN.md` item 13.) For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b, with the BINDER-ORDER guard) it is `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`. | TO FIX at signature |
+| `writer-prompt.md` (writer brief, section 5; `writer-prompt-check.md` holds its family and leak checks) | `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` (written, revision 6; pinned at signature) |
+| writer stager (`harness/stage_writer.py`, with its per-unit input hash): pinned with `harness/` (row below); referee bundle builder (seeded shuffle, opaque ids, the id map under `runs/`, section 10) | stager: by the harness tree; bundle builder: TO FIX before signature |
+| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard (`equiv.py`, v3b; with `perm_σ` once merged, `OPEN.md` item 30); the reference builder and `data/`; the stager; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (the stage manifest, the writer's statements, the harness outputs, the key), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. (The stager itself refuses a staging folder or id map inside the repository, so those are first written outside it; which of their files are then committed under `runs/<run>/` is fixed with the scoring script, `OPEN.md` item 13.) For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b, with the BINDER-ORDER guard) it is `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`. | TO FIX at signature |
 | C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | under `harness/` (`c3.py`, `controls-v3b/c3_expected.json`, `c3_statements.json`; v3's 30 rows also in `controls-v3/`): pinned by the harness tree sha (row above); TO FIX with it |
 | C4 paraphrases (7) | under `harness/` (`c4.py`, `controls-v3/c4_paraphrases.json`): pinned by the harness tree sha |
 | C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | under `harness/` (`controls-v3/c5_statements.json`): pinned by the harness tree sha |
@@ -1127,24 +1177,28 @@ under `research/`), on 2026-12-15:
   unchanged `pilot-units.txt`; the unit rows equal revision 2's apart from the new last column (`git show
   HEAD:research/next-paper/fresh-writer/population.txt`, first eleven columns compared with `diff`).
 - Cluster ids of the C1 units and of the pilot units (section 4 table; the 4 template-text pilot units in 4
-  clusters): `uv run python /tmp/w1428-clusters.py .` (scratch, not committed; it prints the cluster, 10.ii tag and
+  clusters): `uv run python research/next-paper/fresh-writer/tools/cluster_ids.py .` (revision 3's script, committed
+  in revision 6; it prints the cluster, 10.ii tag and
   lam_pole flag of every positivity, tvd_harten, `lmp_claim`, tv_increase and max_principle_violation row of
   `population.txt`, and the cluster of each `pilot-units.txt` row). C1 by clusters: 9 + 8 + 3 + 53 = 73.
 - The input fold against the store-sha fold (107 scalar units before folding; 71 sha groups, 106 input groups; one
-  input fold with more than one member; no input group with two store statements): `uv run python /tmp/w1426-fold.py
-  .` (scratch, not committed; it repeats `select_pilot.population`'s selection, stages each spec as
-  `build_10ii.spec_file` does and groups both ways). What differs between two staged specs: `uv run python
-  /tmp/w1426-diffspec.py . '<unit id>' '<unit id>'` (scratch; a unified diff of the two staged files), run for u13 /
+  input fold with more than one member; no input group with two store statements): `uv run python
+  research/next-paper/fresh-writer/tools/fold_check.py .` (committed in revision 6; it repeats
+  `select_pilot.population`'s selection, stages each spec as `build_10ii.spec_file` does and groups both ways). What
+  differs between two staged specs: `uv run python research/next-paper/fresh-writer/tools/diff_staged_specs.py .
+  '<unit id>' '<unit id>'` (committed in revision 6; a unified diff of the two staged files), run for u13 /
   `schemes/advection-upwind.json`, u01 / `schemes/limiters/advection-minmod.json` and `schemes/advection-upwind.json` /
   `schemes/ssp/advection-upwind-rk4.json`.
 - One claim per unit: the claims column of `population.txt` counted by value (one claim kind in every row).
 - Claimed ranges of the 26 range-keyed units (all contain nu = 0; u02, u20 and `schemes/advection-lax-friedrichs.json`
   positivity also negative nu; the two `lmp_claim` units a = 1, lo = 0; the 5 range-keyed lam_pole units):
-  `uv run python /tmp/w1426-ranges.py` (scratch, a copy of revision 1's `/tmp/w1422-ranges.py`; it reads
+  `uv run python research/next-paper/fresh-writer/tools/claimed_ranges.py` (committed in revision 6; byte for byte
+  revision 1's script apart from its docstring; it reads
   `population.txt`, loads each unit's spec with `sign_cover.unit_specs` and `schemes.exact_numbers`, and prints
   `positive_cfl` or `tvd_cfl`, a and the lam_pole flag).
-- Monotonicity refutations by predicate (3 `MonotoneVec`, 5 `MonotoneOn3`): `uv run python /tmp/w1426-monovec.py`
-  (scratch, a copy of `/tmp/w1422-monovec.py`; `checks.stencil_of` of each unit's update, the test
+- Monotonicity refutations by predicate (3 `MonotoneVec`, 5 `MonotoneOn3`): `uv run python
+  research/next-paper/fresh-writer/tools/monotone_predicate.py` (committed in revision 6; byte for byte revision 1's
+  script apart from its docstring; `checks.stencil_of` of each unit's update, the test
   `lean_cert.refutation_obligations` uses; `select_pilot.conclusion` applies the same test).
 - C1's expected list: from the range output above and `population.txt` columns 2, 6 and 1 (verdict), by the rules of
   sections 6-7 (13 + 10 + 3 + 82 = 108).
@@ -1163,8 +1217,8 @@ under `research/`), on 2026-12-15:
   (10: 0.2589, 0.3; 68 clusters: 0.0431, 0.0441; 73 clusters: 0.0402, 0.0411; 98: 0.0301, 0.0306; 108: 0.0274,
   0.0278).
 
-Revision 4 (run on this branch, base `00d2cdc1`, on 2026-12-15; scratch scripts in `/tmp`, not committed, all
-read-only on the repository):
+Revision 4 (run on this branch, base `00d2cdc1`, on 2026-12-15; scripts read-only on the repository, committed in
+revision 6 under `tools/`, revision 6's run of each below):
 
 - `select_pilot.py` rerun: at `00d2cdc1` it **refuses** ("an input path differs from the pin"), because a later commit
   on main (`aa12f986`, a README / paper-count change) edited two pinned files that it does not read the units from,
@@ -1181,14 +1235,17 @@ read-only on the repository):
   with k ≥ 2 (7 shallow-water `lam g`, 3 entropy `lam uL uR`); the 108 units: 26 existential references, all REFUTED,
   82 universal, all VERIFIED; 3 units with k ≥ 2 (k = 3). Parameter binder types: 114 over the 108 units and 135 over
   the 129 records, all ℝ (the same split, a one-line count).
-- Item-10 check, the mixed branch and "incomparable" in every control output: `uv run python /tmp/w1435-mixed.py .`
+- Item-10 check, the mixed branch and "incomparable" in every control output: `uv run python
+  research/next-paper/fresh-writer/tools/branch_reach.py .`
   (reads `controls-v3/<c>_equiv[_2N].json`): C1, C2, C4, C5, D1: no unit through the mixed branch, none
   `incomparable`, none through the quantifier branch; C3: Q1 mixed (common point lam = 0, OS-FALSE), Q2 and Q3
   quantifier, D5 incomparable.
-- C1 unit by unit against section 8: `uv run python /tmp/w1435-c1check.py .` (C1 v3 outcomes with `population.txt`'s
+- C1 unit by unit against section 8: `uv run python research/next-paper/fresh-writer/tools/c1_check.py .` (C1 v3
+  outcomes with `population.txt`'s
   10.ii tags, clusters and the accepted witnesses' lam); `grep -o '"os_proof": "[^"]*"'
   harness/controls-v3/c1_equiv.json | sort | uniq -c` (10 "Lean, in this batch").
-- The task line of u07 and its hash: `uv run python /tmp/w1435-taskline.py .` (`stage_writer.task_fields` and
+- The task line of u07 and its hash: `uv run python research/next-paper/fresh-writer/tools/task_line_hash.py .`
+  (`stage_writer.task_fields` and
   `task_line` on u07's harness unit, hashed with `select_pilot.staged_spec`; equal to `population.txt`'s
   `24c6d9ef...`).
 - C3 rows and C4 units: `harness/controls-v3/c3_expected.json` and `c4_paraphrases.json`, read with `json.load`; the
@@ -1238,6 +1295,30 @@ Revision 5 (run on this branch, base `77707a3e`, on 2026-12-15; the only changes
   `neutral_ids`, `plan`, `main`'s refusals) and `harness/equiv.py`'s `load_statements` and `plan` (the `elab`
   obligation).
 - Harness tree sha: `git rev-parse HEAD:research/next-paper/fresh-writer/harness` at `77707a3e`.
+
+Revision 6 (run on this branch, base `34fe7b0a`, on 2026-12-15; nothing under `harness/` or `select_pilot.py`
+changed):
+
+- The eight scripts sections 3-8 and 16 cited until revision 5 as uncommitted files outside the repository are
+  committed under `tools/` with a
+  neutral name, a two-line docstring and no other change: `fold_check.py`, `claimed_ranges.py`,
+  `diff_staged_specs.py`, `monotone_predicate.py`, `cluster_ids.py`, `c1_check.py`, `branch_reach.py`,
+  `task_line_hash.py` (`claimed_ranges.py` and `monotone_predicate.py` were byte-identical to revision 1's originals
+  apart from the docstring). Each was rerun with the command given above and reproduces every number the text cites
+  from it: 107 scalar units, 71 store-sha groups, 106 input groups, one input fold (the superbee wide-CFL tv_increase
+  pair), no input group with two store statements; the 26 range-keyed rows, all with nu = 0 in range, negative nu
+  for u02, u20 and `schemes/advection-lax-friedrichs.json`, a = 1 and lo = 0 for both `lmp_claim` units, 5 of them
+  lam_pole; the three staged-spec diffs; 3 `MonotoneVec`, 5 `MonotoneOn3`; C1's clusters (13 units in 9, 10 in 8, 3
+  in 3, 82 in 53; 73 in all) and the pilot's 10 clusters; C1 v3 unit by unit (82 MATCH, 13 MISMATCH weaker, 10
+  OS-PROVED, 3 POLE-ONLY, witnesses as in section 8); the mixed branch (C3's Q1 only, common point lam = 0,
+  OS-FALSE), the quantifier branch (Q2, Q3) and incomparable (D5), none elsewhere; u07's task line and its hash
+  `24c6d9ef...`, equal to `population.txt`'s. No difference was found.
+- HARNESS_ERROR in the v3b controls: `grep -rl HARNESS_ERROR research/next-paper/fresh-writer/harness/controls-v3b/`
+  prints nothing (45 files).
+- C4's units: `harness/c4.py` (`POS1` ... `REF1`) and the `key` of each item of `controls-v3b/c4_paraphrases.json`;
+  their ranks: column 3 of `population.txt`.
+- The writer brief: `sha256sum research/next-paper/fresh-writer/writer-prompt.md`; the stager run and the two Codex
+  leak-check runs as recorded in `writer-prompt-check.md`.
 
 ## Amendments
 
@@ -1338,3 +1419,30 @@ None.
      does not label MISSING; the scoring script must). Also found: the decision's
      "positional MATCH already trusts the same rename" does not hold in the harness (`fnf` checks the positional
      fit), so the text names the one step BINDER-ORDER adds (section 7, Outcomes).
+- **Draft revision 6, 2026-12-15 (still DRAFT).** The writer brief, and the team's decisions on `OPEN.md` items 26-29
+  and on the BINDER-ORDER rule, written in; no writer or referee run has happened for this arm. One line per item:
+  - A. Writer brief written, `writer-prompt.md` (section 5, sha256 `ee86f486...` in section 15); family check and two
+    Codex leak checks in `writer-prompt-check.md`; "Read each spec as it is written." deleted after the first check
+    quoted it.
+  - B1. HARNESS_ERROR (sections 7, 11, 12): never scored, listed and counted beside n; any in a control at signing
+    blocks signing (0 in v3b); more than 2 of the 108 units holds back the primary number until an amendment, then a
+    rescoring of the frozen statements, both reported; an `rnf` failure on a real run is a tree-pin violation.
+    `OPEN.md` item 26 closed.
+  - B2. C4 (section 8): the text names the units C4 uses (P-cst `schemes/limiters/burgers-muscl-minmod-rusanov.json`,
+    P-tvd u19, both rank 2) and drops "rank-1"; no reason is given in NOTES or `c4.py`; a control's unit choice does
+    not touch the scored run. `OPEN.md` item 27 closed.
+  - B3. Referee ids (sections 4, 10, 15): opaque ids from the bundle builder's seeded shuffle, the map under `runs/`,
+    bundles may mix writer runs; "split into bundles in run order" replaced. `OPEN.md` item 28 closed.
+  - B4. MISSING (sections 5, 11, 12): the scoring script labels absent or blank staged ids MISSING (handled as
+    ELAB_FAIL) and unstaged ids EXTRA (logged, never scored); every writer rate printed with its coverage, its
+    ELAB_FAIL / MISSING / HARNESS_ERROR counts and the worst-case bound (k + n_skip) / (n + n_skip). `OPEN.md` item 29
+    closed.
+  - B5. BINDER-ORDER (section 7): the rule now needs `perm_σ` (the normal form equivalent in Lean to its σ-permuted
+    form) besides `incA_σ`, `incB_σ`, `eqA_σ`, and the reason for MATCH is that these with `fnf` and `rnf` prove F ↔ R
+    in Lean. **Error of revision 5, recorded:** its reason said the only added trust was the Python rename by σ, "the
+    same one positional MATCH trusts"; that was wrong, since `fnf` checks the positional rename in Lean and nothing
+    checked the permutation. New `OPEN.md` item 30 (signing blocker): `perm_σ` merged with its test, C3 rerun (B2
+    still BINDER-ORDER), harness tree sha updated.
+  - B6. Count scripts (sections 3, 5, 6, 8, 16; `OPEN.md` items 1, 17): the eight uncommitted scripts the text cited
+    are committed under `tools/` with neutral names, each rerun and reproducing every cited number; every citation
+    now names the repository path.

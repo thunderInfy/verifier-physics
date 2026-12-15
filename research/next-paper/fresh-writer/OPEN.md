@@ -7,13 +7,22 @@ the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 
 Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`): it closes item 1, updates items 4,
 13, 18 and 20, and adds items 23-27. Draft revision 5 (2026-12-15) writes in the team's decisions after harness v3b
 (main at `77707a3e`): it closes items 23, 24 and 25, settles the two "for the signers to confirm" readings of items
-20 and 23, and adds items 28 and 29.
+20 and 23, and adds items 28 and 29. Draft revision 6 (2026-12-15) writes the writer brief (`writer-prompt.md`, item
+13), closes items 26, 27, 28 and 29 with the team's decisions, and adds item 30 (the BINDER-ORDER rule's `perm_σ`).
 
-**Blocking signature after revision 5** (details in the items): `writer-prompt.md`, `referee-prompt.md`, the referee
-bundle builder, the scoring script and the layout of `runs/<run>/` (item 13); the referee bundles against the
-per-run ids (item 28); who labels MISSING (item 29); what HARNESS_ERROR does to a scored run (item 26); C4's consistency and tvd paraphrases on
-rank-2 units (item 27); and the harness tree sha and `select_pilot.py`'s sha confirmed in section 15 at the signing
-commit, with every control rerun on that tree if it is not `77707a3e`'s (`8cdb3f93...`, PREREG section 8).
+**Blocking signature after revision 6** (details in the items):
+- item 13, the parts still not written: `referee-prompt.md`, the referee bundle builder (seeded shuffle and opaque
+  ids, item 28), the scoring script (MISSING / EXTRA, coverage and the worst-case bound, item 29; HARNESS_ERROR
+  handling, item 26; BINDER-ORDER mapped to MATCH) and the layout of `runs/<run>/`;
+- item 30: `perm_σ` merged in the harness with its test, C3 rerun (B2 still BINDER-ORDER), the harness tree sha in
+  PREREG section 15 updated;
+- every control rerun on the harness tree pinned at signing (it will not be `77707a3e`'s `8cdb3f93...` once item 30
+  lands), with 0 HARNESS_ERROR (item 26 (ii)); the harness tree sha and `select_pilot.py`'s sha confirmed in section
+  15 at the signing commit;
+- `writer-prompt.md`'s sha256 (`ee86f486...`, written in revision 6) confirmed at signing, and the one sentence the
+  leak check pointed at that is not in the brief but in the stager's `schema.md` ("Write the statement in the spec's
+  own data: ...") looked at by the harness owner (`writer-prompt-check.md`; not changed here: `harness/` is out of
+  this revision's scope).
 
 1. **Store-as-fresh (control C1): decided, recast; one check PENDING.** Revision 1 expected "MISMATCH on exactly the
    9 10.ii targets", which did not hold as stated (the 2 LMP units' store text is already fixed; the negated
@@ -33,7 +42,7 @@ commit, with every control rerun on that tree if it is not `77707a3e`'s (`8cdb3f
    not compare that list with PREREG section 8 unit by unit, so the item stays PENDING on that check only.
    **Closed in revision 4:** the v3 C1 run (`harness/controls-v3/c1_equiv.json`) gives PREREG section 8's list unit by
    unit, with its clusters and witnesses (lam = 0 everywhere, plus lam = -1/100 for u02, u20 and the LF root file);
-   the 10 OS-PROVED were all proved in the batch, none by the store record [tested: `/tmp/w1435-c1check.py`, PREREG
+   the 10 OS-PROVED were all proved in the batch, none by the store record [tested: `tools/c1_check.py`, PREREG
    section 16]. Context only: `controls-v3/population_map.json` records the sha256 of revision 2's `population.txt`
    (`1083f63b...`), not revision 3's (`01a02ce3...`); the two differ only in the cluster column, which the map does
    not read, and the map's 108 input shas equal the current file's last-but-one column.
@@ -87,6 +96,10 @@ commit, with every control rerun on that tree if it is not `77707a3e`'s (`8cdb3f
     `harness/`). **Revision 5:** unchanged; the harness is now v3b (`77707a3e`, tree `8cdb3f93...`, with the
     BINDER-ORDER guard). The scoring script must map the harness label BINDER-ORDER to MATCH (flagged) and keep the
     narrowed quantifier branch's read labels out of k and n (PREREG sections 7, 11).
+    **Revision 6:** `writer-prompt.md` is written (PREREG section 5; sha256 `ee86f486...` in section 15; its checks in
+    `writer-prompt-check.md`). Still not written: `referee-prompt.md`, the referee bundle builder (now with item 28's
+    seeded shuffle, opaque ids and the id map under `runs/`), the scoring script (now also items 26 and 29) and the
+    layout of `runs/<run>/`.
 14. **Referee bundles are split: decided (accepted).** 108 units need about four bundles per referee (10.ii: 29
     units, about 258 KB, limit 300 KB). Each referee run sees a part of the units; the report states this context
     difference from 10.ii.
@@ -122,7 +135,7 @@ commit, with every control rerun on that tree if it is not `77707a3e`'s (`8cdb3f
     units, 3 clusters", since `schemes/limiters/advection-minmod.json` and u01 share one store statement. They do
     (cl56), but u01 is not in the pilot: the 4 template-text pilot units (u07, u13, the minmod spec file, u19) are in
     4 clusters (cl04, cl05, cl56, cl57), and the 10 pilot units are in 10 clusters [tested:
-    `select_pilot.py --counts`, `/tmp/w1428-clusters.py`]. The draft says "4 of 10 units, 4 clusters".
+    `select_pilot.py --counts`, `tools/cluster_ids.py`]. The draft says "4 of 10 units, 4 clusters".
 18. **The pole rule covers domain inclusions: decided (revision 3, as drafted).** The rule agreed with the harness
     owner names the body's differing leaf pairs; the store's own lam_pole texts (u09, u18, the REFUTED wide-CFL LF
     positivity unit) differ from their references only in the domain (`0 < lam` against `0 ≤ lam`), so failing domain
@@ -216,24 +229,61 @@ commit, with every control rerun on that tree if it is not `77707a3e`'s (`8cdb3f
     --statements ... --ids <stage manifest>` reads. Why the `w` ids: `p01` / `s01` tags would tell the writer (and a
     referee) which units are pilot units. The sha256 order of revision 4's tags now only splits a phase into writer
     runs (PREREG sections 4-5). Consequence left open: item 28.
-26. **HARNESS_ERROR in a scored run: open.** The harness labels a unit HARNESS_ERROR when an obligation and a
-    witness against it are both accepted, when `os_prove` and `os_refute` are both proved, or when `rnf` fails (0 in
-    every control run). The draft does not say what it does to a scored run (block the run until fixed, or report
-    the unit and leave it out). PREREG section 7 calls it a harness fault, never a final label.
-27. **C4's consistency and tvd paraphrases are not of the rank-1 units: open.** PREREG section 8 says each C4
+26. **HARNESS_ERROR in a scored run: closed in revision 6.** The harness labels a unit HARNESS_ERROR when an
+    obligation and a witness against it are both accepted, when `os_prove` and `os_refute` are both proved, or when
+    `rnf` fails (0 in every control run). Revision 5 did not say what it does to a scored run.
+    **Revision 6 (decided by the team), PREREG sections 7, 11, 12:** HARNESS_ERROR means the harness contradicted
+    itself. (i) Never scored, neither MATCH nor not-MATCH; listed unit by unit with its obligations; counted beside n.
+    (ii) Any HARNESS_ERROR in a control at signing blocks signing; the v3b control outputs have none (`grep -rl
+    HARNESS_ERROR harness/controls-v3b/`: no file of 45). (iii) More than 2 of the 108 population units HARNESS_ERROR
+    in the writer's statements: the primary number is not reported until a dated amendment fixes the harness; the
+    frozen statements are then rescored and both scorings reported; writer outputs are never regenerated for this.
+    (iv) An `rnf` failure on a real run means the harness or toolchain moved (rnf depends only on the reference, and
+    the controls proved it): a tree-pin violation, not a unit result. Wording note: the decision said "if a writer
+    run gives more than 2 of the 108 population units"; since one writer run holds at most 25 units and the threshold
+    is out of 108, the text counts over the writer's statements of the arm, all runs together. The signers confirm
+    or change that reading.
+27. **C4's consistency and tvd paraphrases are not of the rank-1 units: closed in revision 6.** PREREG section 8 said each C4
     paraphrase is of its stratum's rank-1 unit in `population.txt`. Harness v3's P-cst is of
     `schemes/limiters/burgers-muscl-minmod-rusanov.json` (consistency rank 2; rank 1 is
     `schemes/broken-advection-lax-wendroff-monotone.json`) and P-tvd of u19 (tvd_harten rank 2; rank 1 is
     `schemes/limiters/advection-minmod.json`); positivity (u09), conservation and refutation are rank 1. Either the
     text names these units, or the two paraphrases are rewritten on the rank-1 units and C4 rerun.
-28. **Referee bundles against the per-run writer ids: open (revision 5), SIGNING BLOCKER with item 13.** Since
+    **Revision 6 (decided by the team):** the text names the units C4 uses (`harness/c4.py`'s `POS1` ... `REF1`, the
+    same keys in `controls-v3b/c4_paraphrases.json`) and no longer calls them rank 1; P-cst and P-tvd are rank 2 in
+    `population.txt` column 3. Neither `harness/NOTES.md` nor `c4.py` gives a reason for not using the rank-1 units,
+    and `c4.py`'s item names still say "rank 1" for all seven items (a label only; not changed, `harness/` is out of
+    scope). A control's unit choice does not touch the scored run (PREREG section 8).
+28. **Referee bundles against the per-run writer ids: closed in revision 6 (the builder stays in item 13).** Since
     revision 5 the writer's ids are the stager's, and each writer run is staged by its own call, so the ids start again
     at `w01` in every run (PREREG section 4). A referee bundle that held units of two writer runs would then hold one
     id twice. The referee bundle builder (not yet written, item 13) must either keep each bundle to the units of one
     writer run (at most 25 units, within 10.ii's 300 KB if its 29 units took about 258 KB) or give the referees ids of
     its own; PREREG section 10 then names which. Not decided by the team; found while writing item 25 in.
-29. **MISSING is not produced by the harness: open (revision 5), for the scoring script (item 13).** `equiv.py`'s
+    **Revision 6 (decided by the team), PREREG sections 4, 10, 15:** the bundle builder gives each bundle opaque ids
+    from a seeded shuffle (the seed in the bundle manifest); the map (bundle id -> writer run, writer id, unit keys)
+    is kept outside the bundle, committed under `fresh-writer/runs/`, and scoring goes through it. Bundles may then
+    hold units of several writer runs; "split into bundles in run order" is replaced by the builder's shuffled
+    order. Why: an id like `r<run>-w<nn>` would tell a referee the run and position of a statement.
+29. **MISSING is not produced by the harness: closed in revision 6 (the scoring script stays in item 13).** `equiv.py`'s
     `load_statements` scores the ids present in `statements.json`; an id of the stage manifest with no entry there gets
     no unit record at all (no `MISSING` anywhere under `harness/`, by grep). PREREG section 5 counts such a unit as
     MISSING; so the scoring script must compare the manifest's ids with the statements and label the absent ones
     MISSING, or the harness must. Found while checking item 25 against the code.
+    **Revision 6 (decided by the team), PREREG sections 5, 11, 12:** the scoring script labels MISSING every staged id
+    (the stage manifest's `ids`) with no entry in `statements.json` or an empty / whitespace-only statement; an id in
+    `statements.json` that was never staged is EXTRA: logged, never scored. MISSING is handled exactly as ELAB_FAIL:
+    outside n, listed, counted toward section 12's stop rule. Every writer rate is printed with its coverage (n /
+    staged units), its ELAB_FAIL, MISSING and HARNESS_ERROR counts, and a worst-case bound (k + n_skip) / (n + n_skip),
+    n_skip = MISSING + ELAB_FAIL (every skip counted as an error). Two choices of the text, for the signers: the
+    decision called the skips m; the text says n_skip, because m is the number of clusters in section 11; and a
+    MISSING id makes every unit key of its group (`duplicates`) MISSING, as one statement scores the whole group.
+30. **BINDER-ORDER needs a Lean-checked permutation (`perm_σ`): open (revision 6), SIGNING BLOCKER.** Revision 5's
+    reason for scoring BINDER-ORDER as MATCH said the only added trust was the Python rename by σ, the same one
+    positional MATCH trusts. That was wrong: `fnf` checks the positional rename in Lean, and nothing checked the
+    permutation. **Decided by the team, PREREG section 7:** BINDER-ORDER iff some non-identity permutation σ of the
+    fresh parameters makes `perm_σ` (the normal form is equivalent in Lean to its σ-permuted form), `incA_σ`,
+    `incB_σ` and `eqA_σ` hold in Lean; with `fnf` and `rnf` they prove F ↔ R in Lean, so no trust is added beyond
+    positional MATCH's. Blocks signing until: the `perm_σ` check is merged in the harness with its test, C3 is rerun
+    (B2 still BINDER-ORDER), and the harness tree sha in PREREG section 15 is updated (another worker is adding the
+    check to `harness/`).
