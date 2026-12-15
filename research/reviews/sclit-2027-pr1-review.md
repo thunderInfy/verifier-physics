@@ -67,6 +67,11 @@ author field). The commit hook will reject the PR as it stands. We don't quote t
 
 (Item 0 is in addition to the five; we list it first because it blocks the merge.)
 
+Note added at the end of the review: while it ran, the PR reached main together with two follow-ups, `4dd3467d`
+(publishes the compiled supplement) and `c5b59c05` (link changes in paper.tex). On main the root README is shorter
+and `PARTIAL_DOMAIN.md` / `partial_domain.json` are regenerated, which addresses item 0. We did not review those
+follow-ups. The 21 changed lines of paper.tex may move the page count discussed in item 1.
+
 ## Build
 
 | item | result | status |
