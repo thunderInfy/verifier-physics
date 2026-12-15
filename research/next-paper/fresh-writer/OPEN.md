@@ -9,8 +9,25 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
 (main at `77707a3e`): it closes items 23, 24 and 25, settles the two "for the signers to confirm" readings of items
 20 and 23, and adds items 28 and 29. Draft revision 6 (2026-12-15) writes the writer brief (`writer-prompt.md`, item
 13), closes items 26, 27, 28 and 29 with the team's decisions, and adds item 30 (the BINDER-ORDER rule's `perm_σ`).
+Draft revision 7 (2026-12-15) matches the text to harness v3c, `harness/score.py` and `harness/referee_bundles.py`,
+closes items 13 and 30, and adds item 31 (what revision 7 found).
 
-**Blocking signature after revision 6** (details in the items):
+**Blocking signature after revision 7** (details in the items):
+- **the signing-time control rerun**: every control (C1-C5, D1) rerun after the last harness change, on the harness
+  tree pinned at signing (PREREG sections 8, 15), at N and 2N, every expected label obtained and 0 HARNESS_ERROR
+  (item 26 (ii)). The v3c runs are the latest; the tree has changed since (outputs, NOTES), so this is still to do;
+- **the signatures**, with the fixed inputs confirmed at the signing commit (PREREG section 15): the harness tree sha
+  (`83c26fab...` at revision 7), `select_pilot.py` (blob `b5c71906...`), `writer-prompt.md` (`ee86f486...`),
+  `referee-prompt.md` (`55c85676...`), the staged `schema.md` (`37d3d04d...`), `population.txt`, `pilot-units.txt`,
+  and the points marked "for the signers to confirm" in items 17, 19, 26 and 29;
+- **for the team to decide before signing** (item 31): leak check run 3 quotes one sentence of the brief as "closest"
+  (nothing edited); if the brief changes, its sha256 moves and the leak check reruns. Also item 31's smaller points
+  (stage-manifest commit timing, three choices of `SCORING.md` not yet in the text). None of these changes code.
+
+Nothing else found blocks signing: the harness, the scorer, the bundle builder, `referee-prompt.md` and the
+`runs/<run>/` layout are on main (item 13), and `perm_σ` is merged, tested and run (item 30).
+
+**Blocking signature after revision 6** (history; superseded by the list above):
 - item 13, the parts still not written: `referee-prompt.md`, the referee bundle builder (seeded shuffle and opaque
   ids, item 28), the scoring script (MISSING / EXTRA, coverage and the worst-case bound, item 29; HARNESS_ERROR
   handling, item 26; BINDER-ORDER mapped to MATCH) and the layout of `runs/<run>/`;
@@ -100,9 +117,18 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
     `writer-prompt-check.md`). Still not written: `referee-prompt.md`, the referee bundle builder (now with item 28's
     seeded shuffle, opaque ids and the id map under `runs/`), the scoring script (now also items 26 and 29) and the
     layout of `runs/<run>/`.
+    **Closed in revision 7.** Every part is on main: `referee-prompt.md` (sha256 `55c85676...`, written by
+    `referee_bundles.py --prompt`), the bundle builder `harness/referee_bundles.py` (item 28: SEED_R order, opaque
+    `s`/`r` ids, the map `runs/<run>/bundle-map.json`), the scoring script `harness/score.py` (items 26 and 29,
+    BINDER-ORDER mapped to MATCH, the narrowed branch outside k and n, the referee sensitivity rows), both tested in
+    `harness/test_scoring.py` and pinned by the harness tree sha, and the layout of `runs/<run>/` (proposed in
+    `harness/SCORING.md`, now in PREREG section 15 with what is committed when). The folder `runs/` itself does not
+    exist yet: the first scored run creates it, as the layout says.
 14. **Referee bundles are split: decided (accepted).** 108 units need about four bundles per referee (10.ii: 29
     units, about 258 KB, limit 300 KB). Each referee run sees a part of the units; the report states this context
-    difference from 10.ii.
+    difference from 10.ii. **Revision 7:** measured with the builder, 3 bundles for the 108 units with C1's statements
+    (50, 39, 19 units; `tools/bundle_sizes.py`, PREREG section 10 (g)); a fresh writer's statements will give other
+    sizes.
 15. **Second writer's settings: decided (accepted):** `claude-opus-5-5`, effort `high`.
 16. **Readers: decided (accepted):** "reader A and reader B, the two signers".
 17. **Dedup by writer input, 108 units: decided (revision 3).** Keep the writer-input rule (fold by the sha256 of the
@@ -287,3 +313,38 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
     positional MATCH's. Blocks signing until: the `perm_σ` check is merged in the harness with its test, C3 is rerun
     (B2 still BINDER-ORDER), and the harness tree sha in PREREG section 15 is updated (another worker is adding the
     check to `harness/`).
+    **Closed in revision 7; all three hold.** (1) Merged with its test: `perm_σ` = `NF_typed ↔ NF_sigma` is stated in
+    `harness/equiv.py` (`perm_items`) and closed by the fixed `structure.perm_proof` (`first | exact <term from σ, k
+    and the quantifier> | (constructor <;> intro h <;> aesop)`); a σ needs all four of `perm_σ`, `incA_σ`, `incB_σ`,
+    `eqA_σ`, and three without `perm_σ` stays MISMATCH with `binder_order_blocked` (`equiv.binder_order`); tests
+    `test_perm_sigma_entropy_swap`, `test_perm_term_follows_sigma`, `test_perm_sigma_k2_forall_and_exists`,
+    `test_perm_sigma_not_planned_for_k1` (`harness/test_harness.py`). (2) C3 rerun: B2 is BINDER-ORDER with σ [0, 2,
+    1] at N and 2N (`controls-v3c/c3_equiv*.json`); `perm_σ` proved on 63 of 63 planned σ at N and at 2N, 0 outcome
+    changes against v3b, every control as `controls-v3c/EXPECTED.md` (written before the runs); COMPARE.md sha256
+    `c7fcff6a...24881`. (3) The harness tree sha in PREREG section 15 is updated (`83c26fab...`, after this revision's
+    NOTES id remap; re-taken at signing). The planned simp-only fallback proved 0 of 23 in the pre-run development
+    check and was replaced by `aesop` (23 of 23); Lean does not report which branch of `first` closed a goal, which
+    does not matter for soundness (PREREG section 7).
+31. **Found in revision 7, for the team (none changes code; none was edited here).**
+    - **Leak check run 3** (`writer-prompt-check.md`, on the v3c `schema.md`, sha256 `37d3d04d...8586`): Codex no
+      longer quotes the replaced `schema.md` line. It quotes two sentences as "the closest relevant", which
+      "indirectly encourage fidelity" and of which "neither explicitly instructs" anything on hypotheses or domains:
+      `schema.md`'s "Use its definitions as they are; define nothing new." and the brief's "The two excerpts give the
+      meaning of the spec fields and of the claim kinds." (family check row 10; section 5 requires the pointer to the
+      excerpts). Run 1's sentence that was deleted was described in nearly the same words. Whether this is a steering
+      sentence under that rule is a team decision. If the brief changes, its sha256 (PREREG section 15) moves and the
+      leak check reruns.
+    - **Stage-manifest commit timing:** the task brief for revision 7 said the stage manifest and map are committed
+      before the writer runs; `harness/SCORING.md` copies the manifest into `runs/<run>/writer/<name>/` after the
+      writer run. PREREG section 15 follows the file and says so. (A commit on main is public and the clean room
+      shares the network, which argues for "after"; the manifest is deterministic from the unit keys and the seed.)
+    - **`SCORING.md`'s choices not yet in PREREG** ("Choices made where PREREG-S or the brief left room"): 8, each
+      bundle is staged in a folder named by its (opaque) bundle id, and the clean room shows that host path in the
+      session prompt; 9, section 12's "more than half of the pilot's units get their label from (d)" is counted as the
+      units routed to the reads (pending or read) plus AMBIGUOUS and OUR_BUG, over the staged units (PREREG section 12
+      names AMBIGUOUS only), and "pilot units count in the full run only if no text changes" is printed as not
+      checked; 10, the phase folder's name is not scanned for in the bundles. Choices 1-7 are now in PREREG sections
+      7, 10, 11.
+    - **Stale text under `harness/`, not edited (out of scope):** `SCORING.md` choice 1 still says section 10 cuts
+      bundles "in run order" and its bundle paragraph that section 10 "conjectured about 4"; both are now replaced in
+      PREREG section 10.
