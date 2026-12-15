@@ -3,13 +3,15 @@
 # Lean project (lean/, Mathlib built: `lake exe cache get && lake build PhysVerify.Scheme` there first).
 # Usage, from the repository root:
 #   bash research/next-paper/fresh-writer/runs/pilot/diagnostic/rerun.sh [FILE.lean ...]
-# With no argument it checks every lean/*.lean of the diagnostic. Prints one line per file: OK or FAIL, the
-# wall time, and Lean's messages for a failure. Exit status: the number of files that failed.
+# With no argument it checks lean/Normalize.lean and lean/TvdEqA.lean (both expected OK, under a minute).
+# lean/TvdEqASplit.lean is a recorded negative (expected FAIL: heartbeat cap at 2N after ~38 min); pass it
+# explicitly to recheck it. Prints one line per file: OK or FAIL, the wall time, and Lean's messages for a failure.
+# Exit status: the number of files that failed.
 set -u
 root="$(git rev-parse --show-toplevel)"
 diag="$root/research/next-paper/fresh-writer/runs/pilot/diagnostic"
 if [ "$#" -eq 0 ]; then
-  set -- "$diag"/lean/*.lean
+  set -- "$diag"/lean/Normalize.lean "$diag"/lean/TvdEqA.lean
 fi
 fails=0
 for f in "$@"; do
