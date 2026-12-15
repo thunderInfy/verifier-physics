@@ -69,12 +69,31 @@ def input_sha(inp: dict) -> str:
     return sha256(json.dumps(inp, sort_keys=True, ensure_ascii=False).encode())
 
 
-def run_arm(plants: list[dict], arm: str) -> None:
+def run_arm(plants: list[dict], arm: str, chunk: int = 0) -> None:
+    """One equiv.run batch for the arm, or (chunk > 0) one batch per `chunk` plants, merged: a unit's label depends
+    only on its own obligations, and the frozen leanrun's crash guard (900 s + 5 s per obligation for the whole
+    batch) fails a batch of several long superbee plants before Lean is done with it."""
     refs = refs_all()
     inp = arm_input(plants, arm, refs)
     LEAN.mkdir(exist_ok=True)
-    errors = LEAN / f"{arm}-errors.json"
-    out = E.run(inp["statements"], refs, HEARTBEATS, errors)
+    keys = sorted(inp["statements"])
+    parts = [keys[i:i + chunk] for i in range(0, len(keys), chunk)] if chunk else [keys]
+    out = {"units": {}, "obligations": 0, "lean_files": 0, "counts": {}, "batches": len(parts)}
+    errs = {}
+    for n, part in enumerate(parts):
+        ef = LEAN / f"{arm}-errors.part{n}.json"
+        o = E.run({k: inp["statements"][k] for k in part}, refs, HEARTBEATS, ef)
+        errs.update({f"{k} (batch {n})": v for k, v in json.loads(ef.read_text()).items()})
+        ef.unlink()
+        out["units"].update(o["units"])
+        out["obligations"] += o["obligations"]
+        out["lean_files"] += o["lean_files"]
+        out["scoring"], out["heartbeats"] = o["scoring"], o["heartbeats"]
+        for k, v in o["counts"].items():
+            out["counts"][k] = out["counts"].get(k, 0) + v
+        print(f"{arm} batch {n}: {o['counts']}", flush=True)
+    out["counts"] = dict(sorted(out["counts"].items()))
+    (LEAN / f"{arm}-errors.json").write_text(json.dumps(errs, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
     rec = {"input_sha256": input_sha(inp), "ran_on_commit": git("rev-parse", "HEAD"),
            "harness_tree": inp["harness_tree"], "heartbeats": HEARTBEATS, "equiv": out}
     (LEAN / f"{arm}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
@@ -208,6 +227,22 @@ def qa_trivial(planted: str) -> dict:
     sp = S.split(planted)
     if sp.quant != "exists" or len(sp.params) != 1 or sp.neg:
         return {"trivial": None, "why": "not a one-parameter ∃ statement"}
+    return identity_point(sp)
+
+
+def qb_false_at(planted: str) -> dict:
+    """For a Q-b plant `∀ x, h → ¬ Pred (fun w => U)`: the same identity point refutes it (Pred holds for the
+    identity update), so the plant is false for a reason any checker can see. Python only (no Lean)."""
+    try:
+        sp = S.split(planted)
+    except (T.ParseError, S.StructureError) as ex:
+        return {"trivial": None, "why": f"no split ({ex})"}
+    if sp.quant != "forall" or len(sp.params) != 1 or not sp.neg:
+        return {"trivial": None, "why": "not `∀ x, h → ¬ Pred (fun w => U)` with one parameter"}
+    return identity_point(sp)
+
+
+def identity_point(sp) -> dict:
     x = sp.names[0]
     pts = {Fraction(0)}
     for h in sp.hyps:
@@ -290,6 +325,8 @@ def assemble() -> dict:
             row["polarity_chain_certificate"] = chain
         if p["arm"] == "Q-a":
             row["qa_trivial"] = qa_trivial(p["planted"])
+        if p["arm"] == "Q-b":
+            row["qb_identity_refutes"] = qb_false_at(p["planted"])
         if u.get("detail"):
             row["detail"] = u["detail"][:300]
         if (u.get("normalized") or {}).get("N1") or (u.get("normalized") or {}).get("N2"):
@@ -333,8 +370,11 @@ def render(res: dict) -> str:
          "Written by `probe.py` (same directory) from `results.json`'s inputs and the cached Lean results in `lean/`; "
          "do not edit. `uv run python research/next-paper/seeded-referee/probe/probe.py --check` reproduces this "
          "file and `results.json` byte for byte from the cache; `--lean --arm <arm>` reruns an arm's Lean batch.", "",
-         f"- Lean runs made on commit(s) {', '.join(commits)}; harness tree {', '.join(t[:12] for t in trees)} "
-         f"(frozen rev 9); heartbeats {meta['heartbeats']:,} (arm S's N; no 2N repeat was run).",
+         f"- Lean runs made on {len(commits)} work-branch commit(s), each recorded as data in `lean/<arm>.json` "
+         "(`ran_on_commit`; the merge rebases it, so this page does not print the id); plant.py sha256 "
+         f"`{sha256((HERE / 'plant.py').read_bytes())}`; harness tree {', '.join(t[:12] for t in trees)} "
+         f"(frozen rev 9); heartbeats {meta['heartbeats']:,} (arm S's N; no 2N repeat was run). Each cache file "
+         "holds the sha256 of its exact Lean input (plant texts, references, heartbeats, harness tree).",
          f"- Seed {meta['seed']} (plant.py `SEED`); every choice of base, site and rule arm is drawn from "
          "`random.Random(f\"{SEED}:{arm}\")`.",
          f"- {len(rows)} plants: " + ", ".join(f"{a} {sum(r['arm'] == a for r in rows)}" for a in ARMS) + ".",
@@ -494,12 +534,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lean", action="store_true", help="run the Lean batch of --arm and cache it")
     ap.add_argument("--arm", choices=ARMS)
+    ap.add_argument("--chunk", type=int, default=0, help="with --lean: one Lean batch per CHUNK plants")
     ap.add_argument("--check", action="store_true", help="exit 1 if results.json or PROBE.md would differ")
     a = ap.parse_args(argv)
     if a.lean:
         if not a.arm:
             ap.error("--lean needs --arm")
-        run_arm(P.draw(), a.arm)
+        run_arm(P.draw(), a.arm, a.chunk)
         return 0
     js, md = write(assemble())
     if a.check:
