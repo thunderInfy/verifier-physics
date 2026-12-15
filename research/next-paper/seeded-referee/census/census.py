@@ -375,6 +375,10 @@ def load() -> dict:
                       "spec_file": store[key]["spec_file"]})
     if len(units) != len(mp["units"]):
         sys.exit("refused: population.txt and population_map.json have different rows")
+    kinds: dict = {}
+    for u in units:
+        if kinds.setdefault(u["cluster"], u["claims"]) != u["claims"]:
+            sys.exit(f"refused: cluster {u['cluster']} spans two claim kinds")
     return {"units": units, "writer": writer_texts(mp, units)}
 
 
@@ -474,8 +478,8 @@ def input_commit() -> str:
 
 JUDGEMENTS = """\
 1. Statement read: the reference statement the arm S harness compares against (`harness/data/references.json`,
-   `statement`; for a positivity / TVD / limiter-refutation unit the store's text with `0 < lam` dropped, PREREG-S
-   R2), reached from each population row through `harness/controls-v3c/population_map.json`. The terms are parsed by
+   `statement`; for a positivity / TVD / limiter-refutation unit whose store text had `0 < lam`, that text with it
+   dropped, PREREG-S R2), reached from each population row through `harness/controls-v3c/population_map.json`. The terms are parsed by
    the harness's `leanterm.parse` + `normalize` (so `(fun q => True) q` is `True`, `a > b` is `b < a`) and split by
    `structure.split` (parameter block, parameter hypotheses, body). No new parser.
 2. The CFL parameter is the first real parameter named `lam` or `nu`. A writer text with no such parameter (pilot 1
@@ -483,7 +487,7 @@ JUDGEMENTS = """\
 3. O: "distinguishable left/right arguments or stencil indices" is read as: one maximal real-valued term (a leaf of
    `structure.align`, e.g. the update inside `TVD (fun w => ...)`, the Conserves update, the entropy expression)
    reads at least two distinct states. A state is a stencil value (a bound function applied to numerals: `w 1`, `q0
-   0`; the pair name+index) or a bound real variable other than the parameters' (uL, uR, um1, u0, up1). The CFL
+   0`; the pair name+index) or a bound real variable other than the CFL parameter (uL, uR, um1, u0, up1). The CFL
    parameter is a parameter, never a state. Consistency statements read one state (`q 0`, or `u` for a writer text
    whose flux is applied to `u u`), so they have no O site: swapping the flux's two arguments there changes nothing.
 4. C: a site is a closed numeric subterm (numerals, ascriptions, arithmetic, √/abs/max/min of numerals) in an
@@ -514,8 +518,8 @@ JUDGEMENTS = """\
    parameter); read as D instead, D would gain cl63 and cl67 (24 clusters) and H would keep 2.
 7. Q: an `∃` written in the text (after `normalize`; a leading `¬ ∀` is not counted as an `∃`), or a `∀` binder
    whose body, after further `∀` binders, is an implication (or that block has a Prop-typed binder) whose antecedent
-   mentions one of its names. `∀ lam, 0 < lam → ...` is a site by this rule, so Q is near-universal on the
-   references; the arm table below shows it.
+   mentions one of its names. `∀ lam, 0 < lam → ...` is a site by this rule, so Q is universal on the
+   references (each has `∀ lam` followed by a hypothesis on lam); the arm tables in sections 1 and 2 show it.
 8. N: structure.split's negated literal (a leading `¬` over the parameter block; also `x < y` and `x ≠ y` as the
    literal, read as `¬ (y ≤ x)` / `¬ (x = y)`), or an order relation `<` / `≤` in the propositional skeleton (through
    `∧`, `∨`, `↔`, `¬`) of the conclusion (the body with its `∀`s and premises peeled off). Inequalities hidden in a
