@@ -2009,8 +2009,8 @@ new files `pilot2-units.txt` and `tools/pilot2_clusters.py`). In this order:
   `normalizer_summary`, `stop_rules`, `referee_side`), `harness/referee_bundles.py` (the files of `common/` it
   stages); the test names: `grep -n "^def test" harness/test_normalize.py harness/test_minmax.py
   tests/test_fresh_writer_tools.py` and the LC tests of `harness/test_harness.py` and `harness/test_scoring.py`.
-- Harness trees (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` after the `SCORING.md`
-  commit (`00761223...`); `git diff --stat c6258832 HEAD -- research/next-paper/fresh-writer/harness` (only
+- Harness trees (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` once the `SCORING.md`
+  edit is in, which prints the tree `00761223...`; `git diff --stat c6258832 HEAD -- research/next-paper/fresh-writer/harness` (only
   `SCORING.md`); `git ls-tree -r` of both trees compared (239 entries each, one line differs: `SCORING.md`).
 - Section 15's other values: `sha256sum` of `signing-rev9/RESULT.md`, `signing-rev9/controls/COMPARE.md`,
   `tools/unit_keys.py`, `tests/test_fresh_writer_tools.py`, `harness/score.py`, `harness/stage_writer.py`,
