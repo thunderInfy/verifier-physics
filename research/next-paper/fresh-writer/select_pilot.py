@@ -18,6 +18,8 @@ unit (draft revision 2): the first by unit id is kept and the others are listed 
 then `build_v2.redact_spec`, as arm 10.ii's `build_10ii.spec_file`) and the task line without its tag and spec-path
 columns (claim kinds, verdict, statement kind, conclusion). Units with different inputs stay separate even when their
 store statements are identical. The binding hash is the stager's; it must give the same partition as this one.
+The last column of population.txt is the unit's cluster (draft revision 3, `assign_clusters`): units whose store
+statement at the pin has the same sha; every headline rate is also reported per cluster (PREREG-S.md section 11).
 
 Pilot rule (PREREG-S.md section 4): rank = sha256(SEED + "\\n" + unit id), ascending hex. (1) Take 10.ii scored targets
 of the pilot strata in rank order, each only while its stratum has fewer than PER_STRATUM picks, until MIN_TARGETS are
