@@ -698,9 +698,9 @@ population units** can reach BINDER-ORDER. The other 105 have k = 1 or 0 and pla
 
 ## v3c: perm_σ (2026-12-15)
 
-v3b's one unchecked step is now a Lean obligation. Commits, in this order: the code and tests (`3cdad87d`), two edits
-the team added to the brief (`233a0b2c`: stage_writer SCHEMA, format line only; `9f411db7`: C4 items named by stratum
-only), the control inputs and `controls-v3c/EXPECTED.md` (`d3940f24`, before any v3c run), the runs (`a6af9329`),
+v3b's one unchecked step is now a Lean obligation. Commits, in this order: the code and tests (`6412fa56`), two edits
+the team added to the brief (`3d8df829`: stage_writer SCHEMA, format line only; `9a63d19c`: C4 items named by stratum
+only), the control inputs and `controls-v3c/EXPECTED.md` (`60410e2f`, before any v3c run), the runs (`00979c66`),
 these notes. Scoring version "per-direction v3c". v3b's files stay in `controls-v3b/`.
 
 ### The rule [code; tested; run]
@@ -771,10 +771,13 @@ units (C1, C2, D1, 5 σ each) and D1's shallow-water nonconservative unit (1 σ)
 
 ### Commit ids in this file
 
-Pre-rebase ids replaced by main's, matched by commit subject (`41222585`), after checking every id cited under
-`harness/` with `git merge-base --is-ancestor <id> HEAD`: v3b `53fce5bd` -> `af4d3301`, `4022b995` -> `92546667`,
-`2a6bccd0` -> `882bcef6`; v3 `42ea036d` -> `6136d177`, `c6270986` -> `ed113100`, `a2793b09` -> `8ca79d16`. Already on
-history: `0603a916`, `231af42b`, `bbf70288`. No other file under `harness/` cites a commit id.
+Pre-rebase ids replaced by main's, matched by commit subject (`4072df6b`), after checking every id cited under
+`harness/` with `git merge-base --is-ancestor <id> HEAD`: v3b's code, C3 rows and runs are now cited as `af4d3301`,
+`92546667`, `882bcef6`; v3's as `6136d177`, `ed113100`, `8ca79d16`. Already on history: `0603a916`, `231af42b`,
+`bbf70288`. The v3c commits above were cited by their pre-rebase ids too; they are now main's ids, matched by
+subject the same way (code and tests, SCHEMA line, C4 names, inputs and EXPECTED.md, runs: `6412fa56`, `3d8df829`,
+`9a63d19c`, `60410e2f`, `00979c66`). The pre-rebase ids are not written here: they are in no clone of main, and the
+history test (`tests/test_commits_on_history.py`) rejects them. No other file under `harness/` cites a commit id.
 
 ### What it still does not cover
 
