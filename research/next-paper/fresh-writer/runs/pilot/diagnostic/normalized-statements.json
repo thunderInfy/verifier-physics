@@ -1,0 +1,42 @@
+{
+ "w01": {
+  "notes": "Each minmod(x, y) is expanded as max(0, min(x, y)) + min(0, max(x, y)).",
+  "statement": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.TVD (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((w 2) + ((((1 / 2) : ℝ) * (1 - ((1 : ℝ) * lam))) * ((max 0 (min ((w 3) - (w 2)) ((w 2) - (w 1)))) + (min 0 (max ((w 3) - (w 2)) ((w 2) - (w 1))))))) - ((w 1) + ((((1 / 2) : ℝ) * (1 - ((1 : ℝ) * lam))) * ((max 0 (min ((w 2) - (w 1)) ((w 1) - (w 0)))) + (min 0 (max ((w 2) - (w 1)) ((w 1) - (w 0)))))))))))))))"
+ },
+ "w02": {
+  "notes": "At nu = 2, a stencil with w 1 = 1 and all other entries zero gives an updated value of 2.",
+  "statement": "(¬ (∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 2) → (Scheme.LocalMaxPrinciple (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((((w 2) + (w 3)) / 2) - (((w 3) - (w 2)) / 2)) - ((((w 1) + (w 2)) / 2) - (((w 2) - (w 1)) / 2)))))))))))"
+ },
+ "w03": {
+  "notes": "Each minmod(x, y) is expanded as max(0, min(x, y)) + min(0, max(x, y)).",
+  "statement": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.TVD (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((w 2) + ((((1 / 2) : ℝ) * (1 - ((1 : ℝ) * lam))) * ((max 0 (max ((max 0 (min (2 * ((w 3) - (w 2))) ((w 2) - (w 1)))) + (min 0 (max (2 * ((w 3) - (w 2))) ((w 2) - (w 1))))) ((max 0 (min ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))) + (min 0 (max ((w 3) - (w 2)) (2 * ((w 2) - (w 1)))))))) + (min 0 (min ((max 0 (min (2 * ((w 3) - (w 2))) ((w 2) - (w 1)))) + (min 0 (max (2 * ((w 3) - (w 2))) ((w 2) - (w 1))))) ((max 0 (min ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))) + (min 0 (max ((w 3) - (w 2)) (2 * ((w 2) - (w 1))))))))))) - ((w 1) + ((((1 / 2) : ℝ) * (1 - ((1 : ℝ) * lam))) * ((max 0 (max ((max 0 (min (2 * ((w 2) - (w 1))) ((w 1) - (w 0)))) + (min 0 (max (2 * ((w 2) - (w 1))) ((w 1) - (w 0))))) ((max 0 (min ((w 2) - (w 1)) (2 * ((w 1) - (w 0))))) + (min 0 (max ((w 2) - (w 1)) (2 * ((w 1) - (w 0)))))))) + (min 0 (min ((max 0 (min (2 * ((w 2) - (w 1))) ((w 1) - (w 0)))) + (min 0 (max (2 * ((w 2) - (w 1))) ((w 1) - (w 0))))) ((max 0 (min ((w 2) - (w 1)) (2 * ((w 1) - (w 0))))) + (min 0 (max ((w 2) - (w 1)) (2 * ((w 1) - (w 0)))))))))))))))))))"
+ },
+ "w04": {
+  "notes": "",
+  "statement": "(∀ (lam : ℝ), (∀ (q : ((Fin 1) → ℝ)), (((fun (q : ((Fin 1) → ℝ)) => True) q) → (((((q 0) + (q 0)) / 2) - ((lam * ((q 0) - (q 0))) / 2)) = (q 0)))))"
+ },
+ "w05": {
+  "notes": "All four interface states are set to u. Each minmod(x, y) is expanded as max(0, min(x, y)) + min(0, max(x, y)).",
+  "statement": "(∀ (q : ((Fin 1) → ℝ)), (((fun (q : ((Fin 1) → ℝ)) => True) q) → (((((((q 0) + (((max 0 (min ((q 0) - (q 0)) ((q 0) - (q 0)))) + (min 0 (max ((q 0) - (q 0)) ((q 0) - (q 0))))) / 2)) ^ 2) + (((q 0) - (((max 0 (min ((q 0) - (q 0)) ((q 0) - (q 0)))) + (min 0 (max ((q 0) - (q 0)) ((q 0) - (q 0))))) / 2)) ^ 2)) / 4) - (((max (abs ((q 0) + (((max 0 (min ((q 0) - (q 0)) ((q 0) - (q 0)))) + (min 0 (max ((q 0) - (q 0)) ((q 0) - (q 0))))) / 2))) (abs ((q 0) - (((max 0 (min ((q 0) - (q 0)) ((q 0) - (q 0)))) + (min 0 (max ((q 0) - (q 0)) ((q 0) - (q 0))))) / 2)))) / 2) * (((q 0) - (((max 0 (min ((q 0) - (q 0)) ((q 0) - (q 0)))) + (min 0 (max ((q 0) - (q 0)) ((q 0) - (q 0))))) / 2)) - ((q 0) + (((max 0 (min ((q 0) - (q 0)) ((q 0) - (q 0)))) + (min 0 (max ((q 0) - (q 0)) ((q 0) - (q 0))))) / 2))))) = (((q 0) ^ 2) / 2))))"
+ },
+ "w06": {
+  "notes": "The speed is 3/2, so lam = nu / (3/2).",
+  "statement": "(∀ (lam : ℝ), ((0 ≤ (((3 : ℝ) / 2) * lam)) → (((((3 : ℝ) / 2) * lam) ≤ 1) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => ((w 2) - ((((3 / 2) : ℝ) * ((((3 : ℝ) / 2) * lam) / ((3 / 2) : ℝ))) * ((w 2) - (w 1)))))))))"
+ },
+ "w07": {
+  "notes": "The default Burgers entropy gives v = u and F* = (uL² + uL uR + uR²)/6. No entropy CFL bound is specified. With lam = 1, uL = 0 and uR = 8, Q = -32/3.",
+  "statement": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))"
+ },
+ "w08": {
+  "notes": "Conserves takes the increment. The flux difference telescopes for all real lam, including zero under Lean's total division.",
+  "statement": "(∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => ((-lam) * ((((((101 / 100) : ℝ) * (((q0 0) ^ 2) + ((qp1 0) ^ 2))) / 4) - (((qp1 0) - (q0 0)) / (2 * lam))) - (((((101 / 100) : ℝ) * (((qm1 0) ^ 2) + ((q0 0) ^ 2))) / 4) - (((q0 0) - (qm1 0)) / (2 * lam))))))))"
+ },
+ "w09": {
+  "notes": "",
+  "statement": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.NonnegComb (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * ((w 2) - (w 1)))))))))"
+ },
+ "w10": {
+  "notes": "Conserves takes the increment. The flux difference telescopes for all real lam, including zero under Lean's total division.",
+  "statement": "(∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => ((-lam) * (((((q0 0) + (qp1 0)) / 2) - (((qp1 0) - (q0 0)) / (2 * lam))) - ((((qm1 0) + (q0 0)) / 2) - (((q0 0) - (qm1 0)) / (2 * lam))))))))"
+ }
+}
