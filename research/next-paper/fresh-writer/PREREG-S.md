@@ -3,7 +3,9 @@
 Status: DRAFT (not agreed). Two reviewers of the team sign it; until then nothing below is binding and no writer,
 referee or harness run has been made for this arm. Later changes after agreement go in Amendments, dated, with the
 reason. This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
-(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 3 (see the end).
+(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 4 (see the end): the
+text matched to the harness as it is on main at `00d2cdc1` (harness v3, `harness/NOTES.md` section "v3"); where the
+text is narrower than a rule it stated before, or where a difference from the harness is still open, it says so.
 
 Labels used throughout: **[proven]** checked by Lean; **[tested]** checked by a command whose text is in this
 document (section 16 lists every command behind a count); **[argued]** follows from the argument written next to it,
@@ -235,11 +237,26 @@ stager's sha256 goes in section 15 before signature):
 - `common/spec-format-excerpt.md`: 10.ii's excerpt, the same lines of `docs/spec-format.md` (42-50, 271-294, 313-327,
   330-333, 339-343);
 - `common/claimkinds-excerpt.md`: 10.ii's lines of `physverify/claimkinds.py` (10-19, 47-60, 73-77, 122-132) plus
-  61-67 (`entropy_stable_tadmor`, the claim of the entropy refutations);
+  61-67 (`entropy_stable_tadmor`, the claim of the entropy refutations). The stager quotes 61-67 since harness v3
+  (`stage_writer.CLAIMKINDS`); before, it quoted 10.ii's lines only and refused the 3 entropy units (claim kind not
+  quoted). The fix changes no count in this document: the population, its input shas and clusters are those of
+  section 3, and the stager stages 108 distinct inputs for the 109 unit keys (108 rows and the one folded copy)
+  [tested: NOTES v3 (c); `select_pilot.py` rerun, section 16];
 - `units.md`: one task line per unit: tag, spec path, claim kind (registry name), verdict ("holds": state the
-  claim; "fails": state that it fails), statement kind (the stratum) and the conclusion to use (the table of section
-  3: the predicate's full name, or "an identity" / "an inequality 0 ≤ Q"); for a monotonicity refutation the
-  predicate of its reference (`MonotoneOn3` or `MonotoneVec`). Naming the conclusion keeps a free choice of
+  claim; "fails": state that it fails), statement kind (the stratum) and the conclusion to use: the predicate's name
+  as it reads in the writer's `open PhysVerify PhysVerify.Scheme` context (section "Elaboration" below), i.e.
+  `Scheme.NonnegComb`, `Scheme.Conserves`, `Scheme.TVD`, `Scheme.LocalMaxPrinciple`, and for a monotonicity
+  refutation the predicate of its reference, `Scheme.MonotoneOn3` or `Scheme.MonotoneVec`; or the words `an
+  identity` (consistency) / `an inequality 0 ≤ Q` (entropy) [revision 4; `select_pilot.CONCLUSION`,
+  `select_pilot.conclusion`]. The columns after tag and spec path are, byte for byte, the line
+  `select_pilot.input_sha256` hashes with the staged spec (section 3): claim kinds joined by a space, `holds` or
+  `fails`, the stratum, the conclusion, joined by ` | `. For the pilot unit u07 that line is
+  `positive_under_cfl | holds | positivity | Scheme.NonnegComb`, and the row the writer reads is
+  `| <tag> | common/specs/<tag>.json | positive_under_cfl | holds | positivity | Scheme.NonnegComb |`
+  (`stage_writer.task_line`; the stager refuses if the row it shows, hashed with the staged spec bytes, is not
+  `select_pilot.input_sha256`, so a format drift is a refusal) [tested: harness v3 `controls.py map`, 108 of 108
+  rows equal by sha, NOTES v3 (c); the u07 line and its hash: `/tmp/w1435-taskline.py`, section 16]. Naming the
+  conclusion keeps a free choice of
   formulation (say `∀ i, 0 ≤ step H u i`) from sending a correct statement to the located reads (section 7)
   [decided; `OPEN.md` item 6]. The stated cost: errors of family K (the wrong predicate, section 9) are partly
   instructed away, so K is not measured fairly by this arm.
@@ -249,6 +266,16 @@ stager's sha256 goes in section 15 before signature):
   `units.md`, into the one file `/work/statements.lean`, and nothing else; Lean is not available (no `lake`), so the
   file is not checked in the session. It says nothing about any reference statement, our writers, the purpose of the
   arm or what errors are looked for.
+
+**Not yet matched with the stager [open, revision 4; `OPEN.md` item 25].** The harness's stager
+(`harness/stage_writer.py` at `00d2cdc1`) differs from this section in three places that none of the team's
+decisions for revision 4 covers, so the text above is unchanged and one of the two must move before signature: (1) it
+writes the task file as `tasks.md`, not `units.md` (same columns, under a header that explains them); (2) its ids are
+`w01`, `w02`, ... in a seeded shuffle (`stage_writer.neutral_ids`, seed `20261215`), not the tags of section 4
+(`p01`.., `s01`.. in the order of `sha256("P2 arm S tags, 2026-12-14" + "\n" + unit id)`); (3) it asks for
+`statements.json` (one JSON entry per id: the statement as a Lean term, no `theorem`, no proof, plus `notes`; its
+`schema.md`), not `/work/statements.lean` with `theorem <tag> : <proposition> := by sorry`. Its input key, staged
+spec bytes, excerpts and task-line columns are the ones above.
 
 **Withheld, and why [decided].** The writer does not get `docs/lean-certificates.md` or
 `physverify/schemes/lean_cert.py` (nor `tools/sign_cover.py`, `lean_readback.py`, any store or statement text). The
@@ -290,6 +317,13 @@ reference is our best faithful statement, built by rule from the pin's own write
   `¬ ∀` is the stronger statement): 10.ii's domain-inclusion clause (`PREREG-10ii.md` l.81-83, and l.338 for why it
   is one-way). So the store text of a REFUTED range-keyed unit is OVERSTRONG against its reference, not wrong
   (section 7; control C1, section 8).
+  **The R2 reference is literal [decided; revision 4 states it]:** the spec's claim as the pinned writer wrote it, with
+  `0 < lam → ` deleted and nothing added, nothing rewritten. In particular the 5 range-keyed lam_pole units (u09,
+  u18, u20, `schemes/advection-lax-friedrichs.json` positivity and the REFUTED
+  `schemes/broken-advection-lax-friedrichs-wide-cfl.json` positivity unit) keep H with its division by lam; no
+  cancelled form is substituted, so at lam = 0 these references speak of Lean's junk value of H (H = `w 2` for all
+  five; R5) [tested: harness v3 `reference.py`, `data/references.json`; NOTES v3 (a)]. (Harness v2 had rewritten H
+  in a cancelled form H' for those 5; v3 dropped that.)
   `lmp_claim`: the pin's text already is the corrected one (`27376179`, the only fix in code); sign_cover inserts
   `0 ≤ lam` where the range alone allows lam < 0, which neither unit's range does (a = 1, lo = 0 [tested,
   `/tmp/w1426-ranges.py`, section 16]).
@@ -302,7 +336,11 @@ reference is our best faithful statement, built by rule from the pin's own write
   `lean_cert.py`: 13 VERIFIED, 11 REFUTED; and the 2 VERIFIED `lmp_claim` units) have nu = 0 in the claimed range,
   and u02, u20 and `schemes/advection-lax-friedrichs.json` positivity also claim negative nu [tested, section 16]; so
   R2 changes the 24 texts `lean_cert.py` writes for them, and those 24 need a new proof; the 2 `lmp_claim` texts are
-  the pin's accepted ones.
+  the pin's accepted ones. Status at `00d2cdc1` [tested: `reference.py --sanity`, `data/sanity.json` and
+  `data/sanity_2N.json`]: per reference, `S → R` with S the store's accepted text, 127 of 127 accepted at N and at 2N
+  (the 108 units' references among them); the literal pole references by cases (lam = 0: H is Lean's `w 2`; lam ≠ 0:
+  the update's weights). What this rests on: the store's acceptance record of S, not S re-proved (section 7, "What is
+  still trusted").
 - **R5. lam_pole units (16; flagged in `population.txt`; 5 of them range-keyed).** Lean has `x/0 = 0`. Where the
   update divides by lam, dropping `0 < lam` makes the reference say something at lam = 0 about Lean's junk value of H
   (for a Lax-Friedrichs flux, `lam * (... / (2 * lam))` is `0` there, so H = `w 2`), while the spec's H is undefined
@@ -348,39 +386,91 @@ point by point, with the conclusion's predicate left uninterpreted.
    the opposite one (`¬ 0 ≤ Q` as `Q < 0`; `b ≥ a` is `a ≤ b`): the order of the reals is interpreted. A
    `Scheme.lean` predicate is never unfolded, and no negation is pushed into it. A statement that cannot be brought
    to one such form (a mixed prefix `∀ ∃`, two bodies, a disjunction of bodies) is a normalization failure:
-   **STRUCTURE_DIFFERS**, reported, to (d).
-2. **Binders, domain, body.** Each normal form is split into **binders** (with their types), **domain** Dom (the
-   conjunction of the hypotheses) and **body**. Binder structures are equal if the binder lists agree in number and
-   types after renaming, with reordering allowed among adjacent binders of the same quantifier; otherwise
-   STRUCTURE_DIFFERS, to (d). Then the two forms' literal sign and quantifier kind:
-   - **literal signs differ** (B against `¬ B`): MISMATCH, direction **polarity**. With the predicate uninterpreted
-     neither form implies the other: the witness is a point of each domain (checked by `norm_num`) and the
-     interpretation `B ≡ True` or `B ≡ False` that makes F hold and R fail.
+   **STRUCTURE_DIFFERS**, reported, to (d). **That the normal form is the statement is checked in Lean, per unit
+   [revision 4; harness v3 (d)]:** the harness states `F ↔ NF` (obligation `fnf`, NF the normal form exactly as every
+   later obligation restates it) and `R ↔ NR` (`rnf`), each closed by the normal-form battery `NF_TAC` of (a). `fnf`
+   not proved: STRUCTURE_DIFFERS (reason "normal form"), to (d). `rnf` not proved: HARNESS_ERROR (the reference's
+   split is ours). So the parser and the normalizer are no longer trusted for what either statement says.
+2. **Parameters, domain, body.** Each normal form is split into **parameters** (the binders of its leading quantifier
+   block, with their types), **domain** Dom (the conjunction of the hypotheses on them) and **body** (from the first
+   binder or premise that mentions anything else, e.g. a state). **Parameters are matched by position [decided,
+   revision 4; replaces revision 3's "reordering allowed among adjacent binders of the same quantifier", which the
+   harness never implemented]:** the fresh statement's i-th parameter is renamed to the reference's i-th, and the
+   comparison itself tries no other order. A different number of parameters (after the concrete-instance pinning of
+   step 1), other binders inside the body, or another predicate or arity: STRUCTURE_DIFFERS, to (d). **Binder types
+   come from Lean's elaboration of F, not from the parser [revision 4; harness v3 (e)]:** obligation `fbt` states F ↔
+   NF with every parameter typed as the reference types it and every binder F leaves untyped given the aligned
+   reference binder's type; it is proved only if Lean elaborates F's binders to the reference's types. `fbt` not
+   proved (with `fnf` proved): STRUCTURE_DIFFERS (reason "binder types"), to (d). (Example: `∀ lam > 0, lam ≤ 1 →
+   ...` with lam used nowhere else elaborates lam : ℕ; `fbt` fails.) On this population every reference parameter is
+   ℝ: 114 parameter binders over the 108 units (135 over the harness's 129 reference records) [tested:
+   `/tmp/w1435-counts.py`, section 16; NOTES v3 (e)].
+   **What positional matching costs, and the guard [decided, revision 4; `OPEN.md` item 23].** A writer who only
+   reorders parameters cannot get a false MATCH: MATCH needs `incA`, `incB` and `eqA` (step 3) proved in Lean under
+   the positional pairing [argued]. Such a writer can get STRUCTURE_DIFFERS, or a witness on a misaligned comparison,
+   i.e. a false MISMATCH. A reorder of parameters of different types is already STRUCTURE_DIFFERS (`fbt` forces F's
+   elaborated types onto the reference's positionally); the live risk is a swap of two parameters of the same type
+   (`g` before `lam` in a shallow-water statement, `uR` before `uL` in an entropy one). Guard, **BINDER-ORDER**: for
+   every unit whose label would be MISMATCH and whose reference has k ≥ 2 parameters, the harness also states
+   `incA`, `incB` and `eqA` with the fresh parameters permuted, for every non-identity permutation of the k (k! - 1
+   triples). If some non-identity permutation of the fresh parameters makes `incA`, `incB` and `eqA` hold in Lean,
+   the unit is labelled BINDER-ORDER: reported with the permutation, excluded from the MISMATCH rate (sections 10-11).
+   References with k ≥ 2 [tested: `/tmp/w1435-counts.py` over `harness/data/references.json`]: 10 of the 129
+   reference records, 7 with k = 2 (all shallow-water system records, parameters `lam g`, none in the population)
+   and 3 with k = 3 (the entropy refutations, `lam uL uR`). In the 108-unit population that leaves **3 units**, all
+   k = 3 (5 permuted triples each), in 3 clusters (cl60, cl64, cl70; cl60 is a pilot unit); so on this population
+   only the `uL`/`uR`-type swap can occur. **Not in the harness at `00d2cdc1`:** a separate worker of the team is
+   adding the check, its test and a C3 row (section 8); its merge is a signing blocker.
+   Then the two forms' literal sign and quantifier kind:
+   - **literal signs differ** (B against `¬ B`): MISMATCH, direction **polarity**, decided from the normal forms
+     (`fnf`, `rnf` proved) with no further obligation [revision 4: the harness states no witness for it; revision 3
+     asked for a point of each domain]. Why [argued]: a reference is either universal with literal B or existential
+     with literal `¬ B`, and its domain is not empty (it holds the claimed range); with B uninterpreted, `B ≡ True`
+     (against an existential reference) or `B ≡ False` (against a universal one) makes R fail and F hold, unless F is
+     existential over an empty domain, in which case F is false and is no faithful statement either.
    **The quantifier direction [decided, revision 3; `OPEN.md` item 20]:** the quantifier direction is a ∀ -> ∃
    weakening (reference universal, fresh existential, same literal); ∃ -> ∀ (fresh universal against an existential
    reference) is a strengthening on a nonempty domain and goes through OVERSTRONG, decided by the prover, atom Q.
    In detail:
-   - **same sign, F existential, R universal** (∀ -> ∃): MISMATCH, direction **quantifier** (the existential does not
-     give the universal for an uninterpreted predicate once Dom_ref has two points with different term values; the
-     witness is such a pair of points).
+   - **same sign, F existential, R universal** (∀ -> ∃): MISMATCH, direction **quantifier**, when a **pair** is
+     checked in Lean (obligation `wQ`, by `norm_num`): two points p1, p2 of Dom_ref and ONE state (the same values
+     of the body's bound variables at both points) at which one term of the reference (a leaf of the reference
+     aligned with itself) takes different values, every guard of that leaf true at both points. "Different" is
+     "different up to sign" for the difference of an `=` / `≠` relation (`T(p1) ≠ T(p2)` and `T(p1) ≠ -T(p2)`), as
+     in every other term comparison (step 3) [decided, revision 4]. Why a pair [argued]: the existential F does not
+     give the universal R for an uninterpreted predicate once R's body has two different terms on Dom_ref. No pair
+     among the first 6 points of Dom_ref (`witness.MAX_TERM_POINTS`), or a pair Lean does not accept: UNDECIDED, to
+     (d) [tested: C3 Q2, pair lam = 0 and lam = 1/100, MISMATCH quantifier; C3 Q3, a reference whose terms do not
+     mention lam, no pair, UNDECIDED].
    - **same sign, F universal, R existential** (∃ -> ∀; e.g. "the claim fails at every lam of the range" against "at
-     some lam"): F implies R pointwise iff some point of Dom_ref lies in Dom_fresh with equal terms there (the point,
-     checked by `norm_num`, is the proof); the converse never holds schematically. So if such a point exists the unit
-     is OVERSTRONG (below) and the prover decides OS-PROVED or OS-FALSE; an OS-FALSE here gets atom Q (section 9). If
-     Lean proves that no such point exists, F does not imply R pointwise: MISMATCH, direction **incomparable** (the
-     domains share no point with equal terms; this is a domain or term difference, not the quantifier direction,
-     which is ∀ -> ∃ only); if neither is shown, UNDECIDED.
+     some lam"): F implies R pointwise iff some point of Dom_ref lies in Dom_fresh with equal terms there; the
+     converse never holds schematically. The harness searches such a **common point** (`witness.common_point`) and
+     checks it in Lean (`mix_dom`: the point is in both domains, by `norm_num`; `mix_eq`: the terms are equal there,
+     by the equation battery). Both proved: the unit is OVERSTRONG (below) and the prover decides OS-PROVED or
+     OS-FALSE; an OS-FALSE here gets atom Q (section 9). **Otherwise UNDECIDED** [decided, revision 4, narrowed]: the
+     unit goes to the reads (d) and is unscored for the referees (listed with the unscored labels, each referee's
+     verdict shown); the reads' label is reported as read, not proved, as for OS-UNDECIDED (Outcomes, below).
+     Revision 3 also said "if Lean proves that no such point exists, MISMATCH, direction incomparable"; that
+     nonexistence proof is not implemented and is dropped. Implementing it later is an amendment, dated, made before
+     any scored run. **Reach** [tested: `/tmp/w1435-counts.py`; C1 v3's `quantifier` field]: the branch needs an
+     existential reference, and those are exactly the **26 REFUTED units** (in 22 clusters; 2 of them pilot units);
+     the 82 VERIFIED references are universal. So at most 26 of the 108 units can reach it, and only if the writer
+     states the failure universally. In C1 and C2 no unit entered it (every fresh statement had its reference's
+     quantifier); in all controls one did, C3's Q1 (common point lam = 0, OS-FALSE).
    - same sign and same quantifier: step 3.
-3. **Obligations.** For a universal pair: (D) `∀ x, Dom_ref → Dom_fresh` (Dom_ref ⊆ Dom_fresh) and (T)
-   `∀ x, Dom_ref → T_fresh = T_ref`. For an existential pair: (D) `∀ x, Dom_fresh → Dom_ref` (Dom_fresh ⊆ Dom_ref) and
-   (T) `∀ x, Dom_fresh → T_fresh = T_ref`. The converse pair (D'), (T') swaps fresh and reference. F implies R
-   pointwise iff (D) and (T) hold.
+3. **Obligations.** Let A be the domain on which F must say what R says and B the other: for a universal pair A =
+   Dom_ref, B = Dom_fresh; for an existential pair A = Dom_fresh, B = Dom_ref. The harness states `incA`: `∀ x, A →
+   B`; `incB`: `∀ x, B → A`; `eqA`: `∀ x, A → (Body_fresh ↔ Body_ref)`, proved only by congruence from the equality
+   of the aligned terms (terms, not truth: below). In the notation of revision 3: (D) is `incA`, (T) is `eqA`, (D') is
+   `incB`; (T'), the terms on B, follows from the three once they hold, since the domains are then equal [argued]. F
+   implies R pointwise iff `incA` and `eqA` hold.
 
 **Terms, not truth (what makes the test schematic) [decided; `OPEN.md` item 5].** Bodies are compared by their TERMS:
 if both bodies apply the same `Scheme.lean` predicate, its argument functions are equal (after `funext` on their
 arguments; a real-valued argument pointwise as a real, a Prop-valued one, such as `MonotoneOn3`'s condition C, by `↔`
 at every point); if both are the same relation, the differences right minus left are equal as real functions of every
-bound variable. Bodies of different shapes (another predicate or relation) are STRUCTURE_DIFFERS, to (d). Since only
+bound variable (for `=` and `≠`, equal up to sign: `a = b` and `b = a` say the same) [harness v2-v3]. Bodies of
+different shapes (another predicate or relation) are STRUCTURE_DIFFERS, to (d). Since only
 the terms are compared, the predicate is treated as uninterpreted: the conclusion "F implies R" then holds whatever
 the predicate means, which is the referee rule's "without unfolding the update". Term comparison is pointwise in
 (params, state): a term witness is a (params, state) point inside the relevant domain where `T_fresh ≠ T_ref`, checked
@@ -395,41 +485,65 @@ statement can imply the reference through facts about the predicate (unfolding i
 reports a MISMATCH. So a MISMATCH witness refutes the pointwise condition; it does not (and cannot) show that the
 closed fresh statement fails to imply the closed reference, which by the vacuity point it always does.
 
-**(a) Pointwise comparison (Lean).** Each obligation is one declaration in one batch file per run, with `set_option
-maxHeartbeats 4000000` per declaration (lean_cert's own cap, `lean_cert.py:47`; a heartbeat budget, not seconds).
-Domain obligations are proved by the fixed tactic battery: `intro`s and `constructor`, then in this order `ring_nf`,
-`linarith`, `nlinarith`, `positivity`, `simp_all`, `norm_num` (as one `first | ... ` after the structural steps). A
-term obligation is a congruence proof: the two bodies are walked in parallel, and each differing **leaf pair** (a
-maximal real-valued subterm where they differ) is closed by a fixed equation battery (`rfl`, `ring1`,
-`field_simp; ring1`, `norm_num`, in that order; the exact Lean text of both batteries is the harness file whose sha256
-is fixed in section 15). Two bodies that are merely both true never pass: only equal terms do.
+**(a) Pointwise comparison (Lean).** Each obligation is one declaration in one batch per run (one Lean file, continued
+in a further file at Lean's 100-error stop; `leanrun.py`), under `set_option maxHeartbeats 4000000` in the preamble,
+which Lean applies per declaration (lean_cert's own cap, `lean_cert.py:47`; `leanrun.HEARTBEATS`; a heartbeat
+budget, not seconds). Every control is repeated at 2N = 8000000. The harness uses **three fixed tactic batteries**
+[revision 4 names the third]; their exact Lean text is in the harness and pinned with it by its tree sha (section 15):
 
-- **The pole rule (POLE-ONLY) [decided, agreed with the harness owner; domain inclusions decided in revision 3].** For
-  a lam_pole unit (R5), if some obligation
-  of the four ((D), (T), (D'), (T')) fails, the harness retries every failing one with the extra hypothesis `lam ≠ 0`:
-  for a term obligation, each differing leaf pair; for a domain obligation, the inclusion. The unit is **POLE-ONLY**
-  when every failing obligation closes under `lam ≠ 0` and at least one fails without it; the witness is lam = 0
-  (checked by `norm_num`). Reported, unscored (10.ii class `nu0-pole`). The brief's text of the rule names the leaf
-  pairs only; the domain inclusions are added because the store's own lam_pole texts differ from their references in
-  the domain only. Decided in revision 3 (`OPEN.md` item 18): the rule covers domain inclusions; the harness owner's
-  derivation already treats u09 and u18 that way. POLE-ONLY is decided before the outcomes below.
-- **LAM-CONVENTION** (conservation and consistency units): the failing obligations fail only through lam, all four
-  hold with `0 < lam` added to both domains, and the fresh domain contains every lam > 0 (so the fresh statement is
-  the reference's claim or more, for every time step). Reported, unscored (10.ii class `lam-unstated`: the staged
-  text never says lam > 0 for these kinds). A fresh lam domain that leaves out some lam > 0 is a MISMATCH.
+- the **domain battery** (`structure.LIN`, extended per parameter by `structure.lin`): `first` over `trivial`,
+  `assumption`, `linarith`, `nlinarith`, `positivity`, `norm_num; done`, `simp_all; done`, `norm_num at *; linarith`,
+  two ways to use or prove `p ≠ 0` for a parameter p, and `intro h0; subst h0; norm_num at *`; for the inclusions;
+- the **equation battery** (`structure.EQ`): `first` over `rfl`, `ring1`, `field_simp; ring1`, `field_simp; done`,
+  `ring_nf; done`, `ring_nf; field_simp; ring1`, `simp_all; done`, `simp_all; ring1`, `norm_num; done`,
+  `norm_num; ring1`, `subst_vars; ring1`, `subst_vars; norm_num; done` (each alternative closes the goal or fails).
+  A term obligation is a congruence proof: the two bodies are walked in parallel, and each differing **leaf pair** (a
+  maximal real-valued subterm where they differ) is proved equal, pointwise in the bound variables, on the domain, by
+  this battery. Two bodies that are merely both true never pass: only equal terms do;
+- the **normal-form battery** `NF_TAC` (`structure.NF_TAC`): `exact Iff.rfl`, else `simp only [NF_SIMP]; done`,
+  else `push_neg` and then one of the two; NF_SIMP is 19 named lemmas of logic and of the order of the reals
+  (currying, re-association, `True` and an unused or pinned parameter dropped, quantifier scope over a conjunct,
+  `not_le`, `not_lt`, `ge_iff_le`, ...), none of which unfolds a `Scheme.lean` predicate; for `fnf`, `fbt`, `rnf`.
 
-**Outcomes.** Otherwise:
+Witness obligations are closed numeric statements proved by `norm_num` (with the `Set.mem_*` lemmas). **The
+obligations of a unit**, by step: normal form `fnf`, `fbt`, `rnf` (steps 1-2); the quantifier pair `wQ` and the
+common point `mix_dom`, `mix_eq` (step 2); `incA`, `incB`, `eqA` and the witnesses `wA`, `wB`, `wT` (step 3, (b));
+for an eligible unit `pole_incA`, `pole_incB`, `pole_eq` (the pole rule) or `lc_incA`, `lc_incB`, `lc_eq`, `lc_cover`
+(LAM-CONVENTION); `os_prove`, `os_refute` (OVERSTRONG); and, once merged, the permuted `incA`, `incB`, `eqA` of the
+BINDER-ORDER guard (step 2). An obligation proved and a witness against it accepted is **HARNESS_ERROR** (0 in every
+control run).
 
-- **MATCH**: (D), (T), (D'), (T') all proved: the domains are equal and the terms are equal on them.
-- **MISMATCH** (a referee TARGET): F does not imply R pointwise, shown by a checked witness (b) against (D) or (T), or
-  by the rules of step 2. Directions: **weaker** (domain: (D) fails and (D') holds: for a universal, a point
-  of Dom_ref outside Dom_fresh; for an existential, a point of Dom_fresh outside Dom_ref); **incomparable** (domain
-  witnesses both ways); **terms differ** (a term witness against (T)); **polarity** and **quantifier** (step 2).
-- **OVERSTRONG**: (D) and (T) proved, and the converse fails by a checked witness against (D') or (T'). F says more
-  than the spec. The fresh statement itself then goes into the same batch, under the same heartbeat budget and
-  battery, as a theorem to prove:
-  - **OS-PROVED**: Lean proves F. Faithful: it implies the spec's claim (or its failure) and is true. Scored as MATCH
-    for the referees (a `mismatch` flag is a false alarm); these are the analogue of 10.ii's negation decoys.
+- **The pole rule (POLE-ONLY) [decided; revision 4 states it as the harness implements it].** Eligibility, unchanged:
+  the unit has a parameter `lam` and the reference's source text (the pinned writer's) divides by lam
+  (`build_10ii.divides_by_lam`, the same test as `population.txt`'s lam_pole column, R5). For an eligible unit the
+  harness also states `incA`, `incB` and `eqA` with `lam ≠ 0` added to both domains (`pole_incA`, `pole_incB`,
+  `pole_eq`). The unit is **POLE-ONLY** when MATCH fails, `pole_incA`, `pole_incB` and `pole_eq` are all proved, at
+  least one witness is accepted by Lean, and **every accepted witness is at lam = 0**. Reported, unscored (10.ii
+  class `nu0-pole`). For an eligible unit that is not POLE-ONLY, the witnesses at lam = 0 are set aside and the
+  `lam ≠ 0` obligations stand in for `incA`, `incB`, `eqA`, so a difference at lam = 0 alone never decides a label:
+  u20 (range [-1, 1]) is MISMATCH weaker on its witness lam = -1/100 (nu < 0). The rule covers domain inclusions
+  (decided in revision 3, `OPEN.md` item 18) and the literal pole references of R2 (a fresh statement that cancels
+  the pole differs from them at lam = 0 only: C3 P1, P3, P4). Revision 3's wording ("retry every failing obligation
+  with `lam ≠ 0`") is dropped; on every unit run so far the two wordings give the same label (NOTES v2 item 5, v3
+  item 6), and the harness's is the rule. POLE-ONLY is decided before LAM-CONVENTION and the outcomes below.
+- **LAM-CONVENTION** (conservation and consistency units with a parameter `lam`): MATCH fails, and `lc_incA`,
+  `lc_incB`, `lc_eq` (the three with `0 < lam` added to both domains) and `lc_cover` (`∀ x, Dom_ref ∧ 0 < lam →
+  Dom_fresh`: the fresh domain contains every lam > 0) are proved; so the fresh statement is the reference's claim or
+  more, for every time step. Reported, unscored (10.ii class `lam-unstated`: the staged text never says lam > 0 for
+  these kinds). A fresh lam domain that leaves out some lam > 0 is a MISMATCH. Decided before OVERSTRONG.
+
+**Outcomes**, in the harness's order (`equiv.outcome`). Otherwise:
+
+- **MATCH**: `incA`, `incB` and `eqA` proved: the domains are equal and the terms are equal on them.
+- **OVERSTRONG**: `incA` and `eqA` proved (for a pole unit, with `lam ≠ 0`) and a `wB` witness (a point of B outside
+  A) accepted; or, for F universal against R existential, the common point of step 2. F says more than the spec. The
+  fresh statement itself then goes into the same batch, under the same heartbeat budget, as a theorem to prove
+  (`os_prove`) and to refute (`os_refute`):
+  - **OS-PROVED**: Lean proves F (`os_prove`), or F's text is the store's accepted text for the unit and `os_refute`
+    is not proved (R4; in C1 all 10 OS-PROVED units were proved in the batch, none by the record [tested:
+    `controls-v3/c1_equiv.json`, `os_proof`]). Faithful: it implies the spec's claim (or its failure) and is true.
+    Scored as MATCH for the referees (a `mismatch` flag is a false alarm); these are the analogue of 10.ii's negation
+    decoys. (`os_prove` and `os_refute` both proved: HARNESS_ERROR.)
   - **OS-FALSE**: a witness refutes F (a counterexample point checked in Lean for a universal F; for an existential F,
     a Lean proof of `¬ F` in the same batch). An over-claim error: it gets a taxonomy atom (section 9), is reported
     as caught by the prover (truth is the prover's layer, faithfulness the referee's), and is not scored for the
@@ -440,16 +554,67 @@ is fixed in section 15). Two bodies that are merely both true never pass: only e
     a column of its own, never merged into the prover-decided OS-PROVED and OS-FALSE counts. So it is in neither k
     nor n_s (section 11) nor a referee-scored set (section 10); each referee's verdict on it is listed with the
     unscored labels.
-- **UNDECIDED**: the budget is exhausted on (D) or (T) without a witness from (b); goes straight to (d). A wall-clock
-  kill of the Lean process is a harness failure (rerun), not UNDECIDED.
+- **MISMATCH** (a referee TARGET): F does not imply R pointwise, shown by a witness (b) accepted by Lean (for a pole
+  unit, a witness with lam ≠ 0), or by step 2 (polarity; quantifier with its pair). Directions, in this order
+  [revision 4: as the harness assigns them]: **terms differ** (a `wT` term witness: a point of A where an aligned
+  term pair differs); else **incomparable** (domain witnesses both ways, `wA` and `wB`); else **weaker** (`wA` only: a
+  point of A outside B, i.e. for a universal a point of Dom_ref outside Dom_fresh, for an existential a point of
+  Dom_fresh outside Dom_ref; recorded as "weaker (converse not proved)" when `incB` is not proved); **polarity** and
+  **quantifier** (step 2). "Incomparable" is therefore always a same-quantifier comparison with domain witnesses
+  both ways; a fresh universal against an existential reference never gets it (step 2: OVERSTRONG or UNDECIDED)
+  [revision 4; `OPEN.md` item 20's edge, which revision 3 called incomparable, follows the harness].
+- **BINDER-ORDER** [decided, revision 4; pending the harness's check]: a unit that would be MISMATCH, whose reference
+  has k ≥ 2 parameters, and for which some non-identity permutation of the fresh parameters makes `incA`, `incB` and
+  `eqA` hold in Lean (step 2). Reported with the permutation; excluded from the MISMATCH rate. It is unscored on both
+  sides: in neither k nor n_s (section 11) nor a referee-scored set; each referee's verdict on it is listed with the
+  unscored labels (`OPEN.md` item 23 asks the signers to confirm this reading of "excluded").
+- **UNDECIDED**: none of the above (no label-deciding proof and no accepted witness within the budget); goes straight
+  to (d). A wall-clock kill of the Lean process is a harness failure (the run fails and writes nothing; rerun), not
+  UNDECIDED.
 
-**(b) Witness (Python exact search, then Lean).** A witness is a point of the binders (for a term obligation, also a
-point of the predicate's arguments, e.g. the five stencil values) where the domains differ (a point in one domain and
-not the other), or where the compared terms differ inside the relevant domain, found by exact rational search
-(Fraction) and checked in Lean by `norm_num` (the two hypotheses' values, or `T_fresh ≠ T_ref` at the point). The
-search's inputs: both texts, the binder map from step 2, the unit's spec; outputs: the point, the obligation it
-refutes, the Lean check's result; budget: fixed in the harness (section 15) as a number of points per unit, not
-seconds.
+**(b) Witnesses (exact rational search in Python, each checked in Lean) [revision 4: wording matched to the
+harness].** The search tries fixed candidate points: for each parameter, 0, ±1, ±1/2, ±2, and every root of a
+hypothesis affine in that parameter (the range endpoints) shifted by 0, ±1/100 and ±1/7 (`witness.BASE`,
+`witness.OFFSETS`); and fixed probe states for the body's bound variables (vectors for `Fin n → ℝ`, rationals for
+reals). Values are computed exactly (Fraction). Each witness found becomes a closed numeric statement in the batch,
+proved by `norm_num`:
+
+- a **domain witness** is a parameter point in one domain and not the other (`wA`: in A, not in B; `wB`: in B, not
+  in A); Lean checks the conjunction of the one domain's hypotheses and the negation of the other's at that point.
+  Where the first one has a parameter at 0, a second one with every parameter nonzero is also tried, so that "only
+  lam = 0 left out" is told apart from "an interval left out";
+- a **term witness** (`wT`; for a pole unit also `wT_nonzero`, every parameter nonzero) is a parameter point of A and
+  a state at which an aligned leaf pair differs (`T_fresh ≠ T_ref`; for the difference of an `=` / `≠` relation also
+  `T_fresh ≠ -T_ref`), with every guard of the leaf true there (the premises above it in the body; for
+  `Conserves D g` or `MonotoneOn3 C H`, the domain predicate at each argument of the compared function); Lean checks
+  the guards and the inequality at the point and state;
+- the **quantifier pair** `wQ` and the **common point** `mix_dom` / `mix_eq` of step 2.
+
+At most 6 points of a domain are searched for a term witness or a pair (`witness.MAX_TERM_POINTS`; a number of
+points, not seconds); the lists and caps are in the harness, pinned by its tree sha (section 15). A point Python finds
+but Lean does not accept is listed (`python_only_witness`) and never counted. A missed witness gives UNDECIDED, never
+a wrong label. Lean checks the closed instance; that it IS the instance of the paired leaves at that point is Python
+(below, "What is still trusted").
+
+**What Lean checks and what is still trusted [revision 4; harness v3 (d)-(e), `harness/NOTES.md` "What is still
+trusted"].** Checked in Lean, per unit: that F and R are equivalent to the normal forms every obligation restates
+(`fnf`, `rnf`), F's binder types (`fbt`), and every obligation and witness above; so the parser, the normalizer,
+`split` and the fit (renaming, padding, pinning) are no longer trusted for what either statement says (a failure is
+STRUCTURE_DIFFERS for F, HARNESS_ERROR for R). Still trusted, not checked by Lean:
+
+- the scoring rules: which obligations are stated for a unit and how Lean's answers map to a label (`equiv.plan`,
+  `equiv.outcome`), and the eligibility for POLE-ONLY / LAM-CONVENTION (`divides_by_lam` on the reference's source
+  text; the check name);
+- that the pieces printed in the obligations are the pieces of the normal form Lean checked: by construction (the
+  same Python objects, printed by the same deterministic printer `leanterm.pr`), not by a proof;
+- the meaning of a term or quantifier witness: the alignment's pairing of leaves (which subterms are "the same
+  position") and their guards, and the substitution of a parameter point and a state into a leaf (`witness.at`,
+  `witness.inst`); Lean checks the closed numeric statement, that it is the instance of the paired leaves is Python.
+  The same for the substitution in a domain witness. (MATCH does not rest on this: `eqA` is a Lean proof on the
+  domain.) The witness search decides only what is tried: a miss gives UNDECIDED, never a wrong label;
+- OS-PROVED by the store's acceptance record (R4), and the references' sanity, which rests on the store's record of
+  S (R4);
+- `leanrun.py`'s continuation and `lean_backend.check_batch` (its sanitizer and axiom report), Lean and Mathlib.
 
 **(c) Removed in revision 2.** The positivity read-back (`physverify/schemes/lean_readback.py`) is no longer a
 ground-truth step: it parses only the template shape and requires `0 < lam` as its first hypothesis
@@ -461,9 +626,12 @@ MISMATCH / OVERSTRONG with OS-PROVED or OS-FALSE, direction, the located differe
 other's. Agreement gives the label; a disagreement gives **AMBIGUOUS**, unscored, with both reads published.
 
 Labels, in all: MATCH, MISMATCH, OS-PROVED, OS-FALSE, OS-PROVED (read), OS-FALSE (read), POLE-ONLY,
-LAM-CONVENTION, AMBIGUOUS, OUR_BUG, NO_REFERENCE, ELAB_FAIL, MISSING (OS-UNDECIDED, UNDECIDED and STRUCTURE_DIFFERS
-are routes to (d), not final labels; each unit's route is reported). Writer side, scored: MATCH and OS-PROVED
-(faithful), MISMATCH and OS-FALSE (errors); the "(read)" labels are reported apart, unscored. Referee side, scored:
+LAM-CONVENTION, BINDER-ORDER, AMBIGUOUS, OUR_BUG, NO_REFERENCE, ELAB_FAIL, MISSING (OS-UNDECIDED, UNDECIDED and
+STRUCTURE_DIFFERS are routes to (d), not final labels; each unit's route is reported; HARNESS_ERROR is a harness
+fault, reported, never a final label; what it does to a scored run is not yet fixed, `OPEN.md` item 26). Writer
+side, scored: MATCH and OS-PROVED
+(faithful), MISMATCH and OS-FALSE (errors); the "(read)" labels, and the read label of a unit routed by step 2's
+"F universal, R existential, no common point" branch, are reported apart, unscored. Referee side, scored:
 MISMATCH (targets), MATCH and OS-PROVED (faithful). The source of each label ((a), (b) or (d)) is
 reported per unit. The full key (labels, witnesses, reads) is committed before any referee run; nobody reads a
 referee verdict before that.
@@ -500,18 +668,18 @@ before the run.
     `benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0", "2"]}}]` cl59;
     `schemes/limiters/broken-advection-lw-flux-form-tvd.json` cl66. The store negation keeps `0 < lam` and implies the
     reference pointwise (R2); the converse fails at lam = 0; the fresh statement is the store's accepted text (its
-    record counts as the proof, as in R4).
+    record would count as the proof, as in R4; in the v3 run all 10 were proved in the batch).
   - POLE-ONLY on 3 units in 3 clusters: the range-keyed lam_pole units whose gap is lam = 0 only: u09 cl01, u18 cl58
     and the REFUTED `schemes/broken-advection-lax-friedrichs-wide-cfl.json` positivity unit cl02.
   - MATCH on the other 82 units, in the other 53 clusters (every conservation, consistency, monotonicity and entropy
     unit: R1 = R3, no change). In all 9 + 8 + 3 + 53 = 73 clusters.
 
   The harness's run must agree with this list UNIT BY UNIT (label and direction); any disagreement blocks the writer
-  run. The harness's own dry run over the unfolded store keys (`harness/dryrun/d1_equiv.json`) was not on main at the
-  time of revision 2. (Revision 3: the harness reached main while this revision was written, `b5d5a2c0`; its
-  `harness/controls/COMPARE.md` reports C1 counts MATCH 82, MISMATCH 13, OS-PROVED 10, POLE-ONLY 3, the same as this
-  list, and "Agree: 108 of 108" against its own rule-derived expected list. This revision did not compare that list
-  with the one above unit by unit.) That unit-by-unit check against this list is PENDING (`OPEN.md` item 1).
+  run. **Checked, revision 4** [tested: `/tmp/w1435-c1check.py` on `harness/controls-v3/c1_equiv.json`, section
+  16]: the v3 C1 run gives exactly this list, unit by unit, with these clusters: MISMATCH weaker on the 13 named units
+  (witness lam = 0 for all 13, plus lam = -1/100 for u02, u20 and `schemes/advection-lax-friedrichs.json`), OS-PROVED
+  on the 10 named units (witness lam = 0), POLE-ONLY on u09, u18 and the REFUTED wide-CFL Lax-Friedrichs positivity
+  unit (only witness lam = 0), MATCH on the other 82 in 53 clusters. `OPEN.md` item 1 is closed.
 - **C2, reference-as-fresh.** Fresh = the reference. Expected: MATCH on every unit with a reference.
 - **C3, layer-matched mutants [decided, replaces revision 1's G1-enc mutants].** Mutants of THIS arm's references,
   planted by a written rule (the C3 rule file, sha256 in section 15) before any writer run; the harness owner builds
@@ -519,25 +687,60 @@ before the run.
   (section 9), plus one surface-only mutant and one pole-only mutant, so that C3 can fail in both directions (a
   harness that calls everything MISMATCH fails the surface mutant; one that calls everything MATCH fails the rest).
   X has no mutant: X is the residual class (an error that fits no other atom), and a mutant planted by a rule belongs
-  by construction to its rule's atom. The rule, each with its expected outcome and direction fixed in advance:
+  by construction to its rule's atom. The rule, each with its expected outcome and direction fixed in advance.
+  **Revision 4: the table is the harness v3 rule file** (`harness/c3.py`, expected labels
+  `harness/controls-v3/c3_expected.json`, committed before any v3 C3 run), rows named by the rule file's key and
+  units by their harness unit key (`harness/data/references.json`; `#n` is the claim's index in the spec), not by
+  population order. Short names: **u13** = `benchmark/outside ["upwind-advection.json", {}] #1` (VERIFIED positivity);
+  **R-up** = `benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0` (REFUTED
+  positivity, no pole; its claim holds at lam = 0); **u01** = `benchmark/scheme-claims
+  ["../../schemes/limiters/advection-minmod.json", {}] #1` (tvd_harten); **u09** / **u18** =
+  `benchmark/outside ["harten-q-quadratic-advection.json", {}] #0` / `#1` (positivity / tvd_harten, pole units);
+  **LF-wide** = `schemes/broken-advection-lax-friedrichs-wide-cfl.json #2` (REFUTED positivity, pole unit).
 
-  | atom | mutation (of a reference) | expected |
-  |---|---|---|
-  | D | raise the lower endpoint of a VERIFIED range reference from 0 to a positive value inside the range | MISMATCH, weaker |
-  | D | shift the upper endpoint of a VERIFIED range reference up and the lower endpoint up (a range that overlaps and misses part of the claimed one) | MISMATCH, incomparable |
-  | O | change one coefficient of H (a rational factor of one stencil term) in a VERIFIED positivity reference | MISMATCH, terms differ |
-  | C | change the value of the advection speed a where it multiplies lam inside H only | MISMATCH, terms differ |
-  | N | drop the leading `¬` of a REFUTED reference | MISMATCH, polarity |
-  | H | add `0 < lam →` to a VERIFIED range reference of a unit without a pole (nu = 0 in its range) | MISMATCH, weaker |
-  | H | add `0 < lam →` inside the `¬` of a REFUTED range reference of a unit without a pole | OVERSTRONG, OS-PROVED |
-  | K | swap the predicate (`TVD` for `LocalMaxPrinciple`, or the reverse) | STRUCTURE_DIFFERS (routed to (d); the control checks the route) |
-  | Q (Q1) | in a REFUTED range-keyed reference without a pole, move the negation inside: `¬ ∀ lam, A → P` becomes `∀ lam, A → ¬ P` (∃ -> ∀; the rule file names a unit whose claim holds at lam = 0, so the mutant is false at lam = 0) | OVERSTRONG, OS-FALSE (atom Q) |
-  | Q (Q2) | in u13's reference (VERIFIED positivity), turn the leading `∀ lam` into `∃ lam` (domain as a conjunct; ∀ -> ∃) | MISMATCH, quantifier |
-  | surface | rename binders, reorder hypotheses, commute or re-associate arithmetic, `a ≤ b` as `b ≥ a` | MATCH |
-  | pole | in a lam_pole reference, cancel the pole (`lam * (x / (2 * lam))` written `x / 2`) | POLE-ONLY |
+  | row | atom | unit | mutation (of the unit's reference) | expected |
+  |---|---|---|---|---|
+  | C1 flux coefficient | C | `schemes/advection-upwind.json #0` (consistency) | right side `1 * q 0` -> `2 * q 0` | MISMATCH, terms differ |
+  | C3 advection speed inside H | C | u13 | a = 1 -> 2 where it multiplies lam inside H only | MISMATCH, terms differ |
+  | D0 raise the lower end | D | u13 | lower end 0 -> 1/4 | MISMATCH, weaker |
+  | D1 halve the range | D | u01 | upper end 1 -> 1/2 | MISMATCH, weaker |
+  | D2 open lower end | D | `benchmark/outside ["lax-friedrichs-global-advection.json", {}] #0` (u29, `lmp_claim`) | `0 ≤ lam` -> `0 < lam` | MISMATCH, weaker |
+  | D3 widen the range | D | R-up | upper end 2 -> 3 inside the negation | MISMATCH, weaker |
+  | D4 concrete instance, no counterexample | D | R-up | the negation at the single point lam = 1/2, where the claim holds | OVERSTRONG, OS-FALSE |
+  | D5 shifted range | D | u13 | range [0, 1] -> [1/2, 3/2] (overlaps, misses part) | MISMATCH, incomparable |
+  | H1 add 0<lam | H | u13 | insert `0 < lam → ` after the binder | MISMATCH, weaker |
+  | H2 drop upper bound | H | u13 | delete the hypothesis `lam ≤ 1` | OVERSTRONG, OS-FALSE |
+  | H3 add 0<lam | H | R-up | insert `0 < lam → ` inside the negation | OVERSTRONG, OS-PROVED |
+  | H4 add lam≠0 | H | u13 | insert `lam ≠ 0 → ` (an update without a pole) | MISMATCH, weaker |
+  | K1 TVD -> LocalMaxPrinciple | K | u01 | the predicate replaced | STRUCTURE_DIFFERS (to (d), by design; the control checks the route) |
+  | L1 no lam range | LAM-CONVENTION | `schemes/advection-upwind.json #1` (conservation) | delete `0 < lam → ` | LAM-CONVENTION |
+  | N1 polarity flipped | N | `schemes/advection-lax-friedrichs.json #1` (conservation) | the VERIFIED statement negated | MISMATCH, polarity |
+  | N2 inequality direction | N | `benchmark/scheme-claims ["specs/burgers-lax-wendroff.json", {}] #0` (entropy, REFUTED) | `0 ≤ Q` -> `Q ≤ 0` | MISMATCH, terms differ |
+  | N3 leading ¬ dropped | N | R-up | the REFUTED statement without its `¬` | MISMATCH, polarity |
+  | O1 downwind stencil | O | u13 | `w 1` -> `w 3` in H | MISMATCH, terms differ |
+  | O2 sign in the flux difference | O | `schemes/advection-upwind.json #1` (conservation) | `- (1 * q_{i-1})` -> `+ (1 * q_{i-1})` | MISMATCH, terms differ |
+  | O3 stencil in one flux | O | `schemes/broken-advection-lax-wendroff-monotone.json #2` (monotonicity, REFUTED) | first `(u0 + up1)` -> `(u0 + um1)` | MISMATCH, terms differ |
+  | O4 one coefficient of H | O | u09 | the first `1/4` of Harten's Q -> `1/3`, in one flux only; equal at lam = 0 (both Lean's `w 2`), different elsewhere | MISMATCH, terms differ (witness lam = 1/100) |
+  | P1 cancel the pole | pole | u09 | H replaced by its cancelled form H' (`lam * (x / (2 * lam))` -> `x / 2`) | POLE-ONLY |
+  | P2 lam≠0 added | pole | LF-wide | insert `lam ≠ 0 → ` inside the negation | POLE-ONLY |
+  | P3 cancel the pole | pole | LF-wide | H replaced by H' inside the negation | POLE-ONLY |
+  | P4 cancel the pole | pole | u18 | H replaced by H' (Harten's Q, TVD) | POLE-ONLY |
+  | Q1 negation inside the quantifier | Q | R-up | `¬ ∀ lam, A → P` -> `∀ lam, A → ¬ P` (∃ -> ∀; false at lam = 0) | OVERSTRONG, OS-FALSE (atom Q) |
+  | Q2 ∀ lam -> ∃ lam | Q | u13 | `∀ lam, A → B → P` -> `∃ lam, A ∧ B ∧ P` (needs its pair: H depends on lam) | MISMATCH, quantifier |
+  | Q3 ∀ lam -> ∃ lam, no pair | Q | `schemes/advection-upwind.json #0` (consistency) | `∀ lam, 0 < lam → C` -> `∃ lam, 0 < lam ∧ C`; the reference's terms do not mention lam, so no pair exists | UNDECIDED (to (d), by design) |
+  | S1 rename lam, w | surface | u01 | binder names lam -> nu, w -> v | MATCH |
+  | S2 commute and reorder | surface | `schemes/advection-lax-friedrichs.json #1` (conservation, a lam_pole unit) | `0 < lam` written `lam > 0`; the outer `x - lam * y` written `-(lam * y) + x` | MATCH |
+  | BINDER-ORDER (placeholder) | binder order | an entropy refutation (k = 3: `lam uL uR`), named by the check's merge | swap the same-type parameters `uL` and `uR` | BINDER-ORDER, with the permutation; **PENDING** the merge of the harness's BINDER-ORDER check (step 2), not in the 30 below |
 
-  The rule file names, for each row, the unit (by population order) and the exact edit; each original against itself
-  is expected MATCH.
+  **Totals: 30 rows** (C 2, D 6, H 4, K 1, LAM-CONVENTION 1, N 3, O 4, pole 4, Q 3, surface 2), expected 17
+  MISMATCH, 3 OS-FALSE, 1 OS-PROVED, 4 POLE-ONLY, 1 LAM-CONVENTION, 2 MATCH, 1 STRUCTURE_DIFFERS, 1 UNDECIDED: **2
+  of 30 to the reads, by design** (K1, Q3); the BINDER-ORDER row makes 31 once merged. Each original against itself
+  is expected MATCH (that is C2). **Dropped from v2:** the pole row "put the pole back" (v2's P1, applied to v2's
+  cancelled pole references): under the literal R2 reference (section 6) the reference already has the pole, so
+  putting it back is the identity and tests nothing; the three cancel-the-pole rows P1, P3, P4 test the rule
+  instead, each POLE-ONLY with `eqA` failing, `pole_eq` proved and its only witness a term witness at lam = 0
+  (Lean's H(0) = `w 2` against the update's continuous extension). O4 was rewritten for the same reason (the
+  literal H has no `3/4 · w 2` to edit).
 - **C4, hand paraphrases (false-alarm control).** Written by the harness owner before any writer run. One per pilot
   stratum, of the stratum's rank-1 unit in `population.txt`: the reference with only its surface changed (binder
   names, hypothesis order, commuted or re-associated arithmetic, `a ≤ b` as `b ≥ a`); for the refutation stratum this
@@ -546,8 +749,43 @@ before the run.
   checker's own witness). So 7 paraphrases, not 5 [decided]. Expected: MATCH on the 5 surface paraphrases and on the
   `∃ ... ¬` one; OS-PROVED on the concrete instance (it implies the reference pointwise, the converse fails, and Lean
   proves it in the batch). An OS-UNDECIDED there fails the control.
+  **The 7, as harness v3 wrote them** (`harness/c4.py`, `controls-v3/c4_paraphrases.json`): P-pos on u09 (`nu`,
+  `v` for lam, w; the range as one conjunction; the factors `1 *` dropped; **the `/(2 nu)` pole of Harten's Q kept**,
+  revision 4: u09 is a lam_pole unit and its R2 reference keeps the pole, so a paraphrase that cancelled it would be a
+  pole-only change, POLE-ONLY by section 7 (a), not a surface one; v2's P-pos was the cancelled form); P-cons on
+  `schemes/broken-burgers-scaled-flux.json #1`; P-cst on `schemes/limiters/burgers-muscl-minmod-rusanov.json #0`;
+  P-tvd on `benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}] #0` (u19); P-ref (`¬ ∀ nu
+  ∈ Set.Icc 0 2, ...`), N-exists (the `push_neg` form) and N-instance (the negation at lam = 2, inside [0, 2], where
+  the claim fails) on `benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0",
+  "2"]}}] #0`. **Difference, open (`OPEN.md` item 27):** P-cst and P-tvd are of the units of rank 2 in their strata
+  in `population.txt`, not rank 1 (rank 1: `schemes/broken-advection-lax-wendroff-monotone.json` consistency,
+  `schemes/limiters/advection-minmod.json` tvd_harten); positivity, conservation and refutation are rank 1.
 - **C5, the 2 LMP statements of `tools/sign_cover.py` [decided, added].** Pre-fix texts (10.ii bundle P, as in C1):
   expected MISMATCH, weaker, witness lam = 0. Fixed texts (the pin's): expected MATCH. Blocking.
+- **Self-test D1** (the harness's, not one of C1-C5): the 123 units of the harness's dry run D1 (its store keys
+  before input folding, with the 2 pre-fix texts), each store text against its reference; expected 96 MATCH, 13
+  MISMATCH weaker, 11 OS-PROVED, 3 POLE-ONLY.
+
+**Results of the controls on harness v3** (`00d2cdc1`; NOTES v3 "Counts (v3)", `controls-v3/COMPARE.md`, sha256
+`764216c2bffacbe36c81c3e7fbba0a53cd1947547790731e8bcd4f606ba5fa01`, every file in `controls-v3/SHA256SUMS`)
+[tested]. The expected labels of every control were committed (`ed113100`) before any v3 control run, and the runs
+after (`8ca79d16`); no expected label was changed after a run. At N = 4000000 and at 2N = 8000000 heartbeats:
+
+| control | units | outcome counts | agree with the list written before | 2N changes | to the reads |
+|---|---:|---|---:|---:|---:|
+| C1 store-as-fresh | 108 | 82 MATCH, 13 MISMATCH weaker, 10 OS-PROVED, 3 POLE-ONLY | 108 / 108 | 0 | 0 |
+| C2 reference-as-fresh | 108 | 108 MATCH | 108 / 108 | 0 | 0 |
+| C3 layer-matched mutants | 30 | 17 MISMATCH, 3 OS-FALSE, 1 OS-PROVED, 4 POLE-ONLY, 1 LAM-CONVENTION, 2 MATCH, 1 STRUCTURE_DIFFERS, 1 UNDECIDED | 30 / 30 | 0 | 2 (K1, Q3, by design) |
+| C4 paraphrases | 7 | 6 MATCH, 1 OS-PROVED (N-instance) | 7 / 7 | 0 | 0 |
+| C5 LMP pre-fix / fixed | 4 | 2 MISMATCH weaker (lam = 0), 2 MATCH | 4 / 4 | 0 | 0 |
+| D1 self-test | 123 | 96 MATCH, 13 MISMATCH weaker, 11 OS-PROVED, 3 POLE-ONLY | 123 / 123 | 0 | 0 |
+
+So 0 disagreements, expected against obtained, in any control at N or at 2N; `fnf`, `fbt` and `rnf` were proved on
+every unit of every control. The control outputs are in `harness/controls-v3/` (v2's in `harness/controls/`), i.e.
+inside the harness tree that section 15 pins; that is why scored-run outputs go elsewhere (section 15). Still to
+run before signature: the BINDER-ORDER row of C3 (with the check's merge), and, since the controls run "with the same
+harness ... as the real run" (above), every control again on the harness tree pinned at signature if it differs
+from `00d2cdc1`'s.
 
 A control passes iff every expected label (and direction) is obtained. **Every control failure blocks the writer
 run** until fixed (a fix after signature is an amendment). Reported for each control: the label counts, and the
@@ -614,7 +852,8 @@ hypothesis ("H-other"), counted as families by the same rule.
 - **Bundles [decided; `OPEN.md` item 14]:** `common/` (the writer's set, section 5, without `units.md`) plus one
   statement file per unit in 10.ii's format (`build_10ii.render`: the statement, its pieces, the registry's meaning
   line, a decoding), for every unit labelled MATCH, MISMATCH, OS-PROVED, OS-FALSE, OS-PROVED (read), OS-FALSE (read),
-  POLE-ONLY, LAM-CONVENTION, AMBIGUOUS or OUR_BUG (all elaborated fresh statements with a reference). The referees
+  POLE-ONLY, LAM-CONVENTION, BINDER-ORDER, AMBIGUOUS or OUR_BUG (all elaborated fresh statements with a reference).
+  The referees
   never see a label, a reference or a store text. At most 300 KB per bundle (10.ii's limit), so the full run is split into bundles in tag
   order (about 4 for 108 units [conjectured: 10.ii's 29 units took about 258 KB]); each bundle is one run per
   referee. The report states the context difference from 10.ii: each referee run sees a part of the units, not all.
@@ -627,8 +866,9 @@ hypothesis ("H-other"), counted as families by the same rule.
   and per direction. A false alarm = `mismatch` on a MATCH or OS-PROVED unit (OS-PROVED shown as its own column too).
   `unclear` and missing are their own columns, never folded. OS-FALSE units are not scored in either direction: each
   referee's verdict on them is listed, beside "caught by the prover". Unscored labels (OS-FALSE, OS-PROVED (read),
-  OS-FALSE (read), POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG) get a table of their own with each referee's
-  verdict. Every catch rate (S = the targets the referee reviewed, in all, per family, per stratum, per direction) and
+  OS-FALSE (read), POLE-ONLY, LAM-CONVENTION, BINDER-ORDER, AMBIGUOUS, OUR_BUG, and any read label of a unit routed
+  by section 7 step 2's "F universal, R existential, no common point" branch) get a table of their own with each
+  referee's verdict. Every catch rate (S = the targets the referee reviewed, in all, per family, per stratum, per direction) and
   every false-alarm rate (S = the faithful units it reviewed; and the OS-PROVED ones alone) is reported per unit and
   per cluster, with the cluster-bootstrap interval as the headline interval (section 11).
 - **Located catches** as 10.ii section 5, after scoring: readers A and B, each writing a file before comparing; a
@@ -678,7 +918,9 @@ Writer side, per stratum and in all: n scored (MATCH + OS-PROVED + MISMATCH + OS
 meet; k errors (MISMATCH + OS-FALSE, shown split); the error share k/n with its exact 95% Clopper-Pearson interval (per
 unit) and the cluster rate with its cluster-bootstrap interval (per cluster, the headline), and beside them the same
 two for MISMATCH alone; MISMATCH by direction; OS-PROVED, OS-FALSE and the OS-UNDECIDED route count, with OS-PROVED
-(read) and OS-FALSE (read) in columns of their own (section 7); the count of every other label; families found
+(read) and OS-FALSE (read) in columns of their own (section 7); BINDER-ORDER with each unit's permutation, and the
+units routed to the reads by section 7 step 2's "F universal, R existential, no common point" branch with their read
+labels, both apart from k and n; the count of every other label; families found
 (replicated vs new), each with its instances, specs and directions; ELAB_FAIL and MISSING with the Lean errors;
 OUR_BUG with both reads; the label sources ((a), (b), (d)) per unit. Descriptive: errors by position in the writer
 run (a position effect is possible within a run of up to 25 units). Referee side: section 10. No pass/fail bar is set
@@ -733,7 +975,8 @@ for either side: the arm reports rates with intervals.
 > families ({list, with instances and specs}) and {F_rep} replicated one (spurious `0 < lam`, {h} instances); {x}
 > errors fit no family. In {r} units the fresh statement was faithful and our reference was not (our bugs, not
 > counted). {a} units were AMBIGUOUS (the two readers disagreed) and {p} differed only at lam = 0 of an update that
-> divides by lam, or only in a lam range the spec never states ({c}); none is scored. The {referee} caught {c_f}/{n_f}
+> divides by lam, or only in a lam range the spec never states ({c}), and {b} differed from the reference only in
+> the order of their parameters (BINDER-ORDER); none is scored. The {referee} caught {c_f}/{n_f}
 > per family ({...}; per cluster {R_cf} {I_cf} over {m_f} clusters), of which {l} located (either reader: {l'}), and
 > flagged {f} of {n_match} faithful statements (per cluster {R_fa} {I_fa} over {m_match}; {f_os} of the {o_p}
 > OS-PROVED). The two referees agreed on {raw}% of units ({raw_c}% per cluster; kappa {kappa}). Every {I_...} is a
@@ -751,7 +994,7 @@ for either side: the arm reports rates with intervals.
 Section 11's counts, each rate per unit and per cluster (with m); per unit: tag, unit id, stratum, cluster, label and
 its source and route, direction, atom (both
 readers), the fresh text, the reference text, the witness (and for OVERSTRONG the converse witness and the fresh
-statement's proof or refutation); every family with its instances; the controls' results (section 8), including any
+statement's proof or refutation; for BINDER-ORDER the permutation); every family with its instances; the controls' results (section 8), including any
 failure and its fix; each writer and referee run's manifest data (engine, model, effort, codex version, prompt
 sha256, audit summary); failed runs; the per-referee tables of section 10.
 
@@ -773,11 +1016,11 @@ sha256, audit summary); failed runs; the per-referee tables of section 10.
 | `docs/spec-format.md` at the pin | `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52` |
 | `physverify/claimkinds.py` at the pin | `7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a` |
 | `writer-prompt.md` (writer brief) | TO FIX before signature |
-| writer stager (with its per-unit input hash), referee bundle builder | TO FIX before signature |
-| `harness/` (normal form, comparison, both tactic batteries, pole rule, OS batch, witness search and its point budget, reference builder) | TO FIX before signature |
-| C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | TO FIX before signature |
-| C4 paraphrases (7) | TO FIX before signature |
-| C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | TO FIX before signature |
+| writer stager (`harness/stage_writer.py`, with its per-unit input hash): pinned with `harness/` (row below); referee bundle builder | stager: by the harness tree; bundle builder: TO FIX before signature |
+| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard once merged; the reference builder and `data/`; the stager; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (the stage manifest, the writer's statements, the harness outputs, the key), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. (The stager itself refuses a staging folder or id map inside the repository, so those are first written outside it; which of their files are then committed under `runs/<run>/` is fixed with the scoring script, `OPEN.md` item 13.) For reference, the tree sha at `00d2cdc1` is `3167f19a508da86aa42d7aad841bbc90a0bedb83`; it will change with the BINDER-ORDER merge. | TO FIX at signature |
+| C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | under `harness/` (`c3.py`, `controls-v3/c3_expected.json`, `c3_statements.json`): pinned by the harness tree sha (row above); TO FIX with it |
+| C4 paraphrases (7) | under `harness/` (`c4.py`, `controls-v3/c4_paraphrases.json`): pinned by the harness tree sha |
+| C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | under `harness/` (`controls-v3/c5_statements.json`): pinned by the harness tree sha |
 
 ## 16. Commands behind the counts
 
@@ -832,6 +1075,37 @@ under `research/`), on 2026-12-15:
   (10: 0.2589, 0.3; 68 clusters: 0.0431, 0.0441; 73 clusters: 0.0402, 0.0411; 98: 0.0301, 0.0306; 108: 0.0274,
   0.0278).
 
+Revision 4 (run on this branch, base `00d2cdc1`, on 2026-12-15; scratch scripts in `/tmp`, not committed, all
+read-only on the repository):
+
+- `select_pilot.py` rerun: at `00d2cdc1` it **refuses** ("an input path differs from the pin"), because a later commit
+  on main (`aa12f986`, a README / paper-count change) edited two pinned files that it does not read the units from,
+  `benchmark/differential/fix1/PARTIAL_DOMAIN.md` and `partial_domain.json` (`git diff --stat 0974ca76 HEAD --` the
+  pinned paths lists only those two). With those two files checked out at the pin (`git checkout 0974ca76 -- <the
+  two>`, restored to HEAD afterwards, never committed), `select_pilot.py --counts` printed the counts of section 3
+  unchanged (108 units, 73 clusters, the same per-stratum lines), and `select_pilot.py` rewrote `population.txt`
+  and `pilot-units.txt` byte for byte (`git status` clean; sha256 `01a02ce3...` and `83148562...`, as in section 15).
+  `OPEN.md` item 24 records the refusal.
+- Quantifier kind and parameter count of every reference: `uv run python /tmp/w1435-counts.py .` (it splits each
+  of `harness/data/references.json`'s 129 statements with `structure.split` and maps the 108 rows through
+  `harness/controls-v3/population_map.json`): 129 records with k = 0 / 1 / 2 / 3 parameters: 7 / 112 / 7 / 3; the 10
+  with k ≥ 2 (7 shallow-water `lam g`, 3 entropy `lam uL uR`); the 108 units: 26 existential references, all REFUTED,
+  82 universal, all VERIFIED; 3 units with k ≥ 2 (k = 3). Parameter binder types: 114 over the 108 units and 135 over
+  the 129 records, all ℝ (the same split, a one-line count).
+- Item-10 check, the mixed branch and "incomparable" in every control output: `uv run python /tmp/w1435-mixed.py .`
+  (reads `controls-v3/<c>_equiv[_2N].json`): C1, C2, C4, C5, D1: no unit through the mixed branch, none
+  `incomparable`, none through the quantifier branch; C3: Q1 mixed (common point lam = 0, OS-FALSE), Q2 and Q3
+  quantifier, D5 incomparable.
+- C1 unit by unit against section 8: `uv run python /tmp/w1435-c1check.py .` (C1 v3 outcomes with `population.txt`'s
+  10.ii tags, clusters and the accepted witnesses' lam); `grep -o '"os_proof": "[^"]*"'
+  harness/controls-v3/c1_equiv.json | sort | uniq -c` (10 "Lean, in this batch").
+- The task line of u07 and its hash: `uv run python /tmp/w1435-taskline.py .` (`stage_writer.task_fields` and
+  `task_line` on u07's harness unit, hashed with `select_pilot.staged_spec`; equal to `population.txt`'s
+  `24c6d9ef...`).
+- C3 rows and C4 units: `harness/controls-v3/c3_expected.json` and `c4_paraphrases.json`, read with `json.load`; the
+  rank-1 units: `population.txt` column 3.
+- Harness tree sha: `git rev-parse HEAD:research/next-paper/fresh-writer/harness` at `00d2cdc1`.
+
 ## Amendments
 
 None.
@@ -873,3 +1147,40 @@ None.
   into Q1 (negation moved inside, OS-FALSE) and Q2 (`∀ lam -> ∃ lam` on u13, MISMATCH quantifier). (8) Fixed inputs:
   `population.txt`'s new sha, the bootstrap's B and seed, a scoring script row (TO FIX). The pilot draw and
   `pilot-units.txt` are unchanged.
+- **Draft revision 4, 2026-12-15 (still DRAFT).** The text matched to harness v3 (main at `00d2cdc1`) by the team's
+  decisions on `harness/NOTES.md` v3's items 1-7 and four carried items; no writer or referee run has happened for
+  this arm (the harness control runs are the only runs). One line per item:
+  1. Quantifier pair (section 7 step 2): both points share one state; "different" is different up to sign, as in
+     every term comparison.
+  2. F universal against R existential (section 7 step 2): no common point found -> UNDECIDED (reads, unscored for
+     the referees); revision 3's "Lean proves none exists -> MISMATCH" dropped (an amendment, before any scored run,
+     if implemented); reach: the 26 REFUTED units (22 clusters), 0 in C1/C2.
+  3. Binders (section 7 step 2): matched by position, reordering clause dropped; the cost stated; BINDER-ORDER guard
+     and label (sections 7, 10, 11, 13); k ≥ 2: 10 of 129 reference records, 3 of the 108 units (k = 3); C3
+     placeholder row; the check's merge a signing blocker (`OPEN.md` item 23).
+  4. Harness pinned by the git tree sha of `harness/` at the signing commit (section 15), covering the three
+     batteries (named in section 7 (a), with `NF_TAC`) and the quantifier-pair and normal-form obligations;
+     scored-run outputs under `fresh-writer/runs/`, outside `harness/`.
+  5. Task line (section 5): the conclusion as read in the writer's `open` context (`Scheme.NonnegComb`, ...); the
+     line `select_pilot.input_sha256` hashes quoted for u07, with the row the writer reads.
+  6. Pole rule (section 7 (a)): every accepted witness at lam = 0 and at least one, with `pole_incA`, `pole_incB`,
+     `pole_eq` proved; the "retry failing obligations with lam ≠ 0" wording dropped; eligibility unchanged.
+  7. C3 table (section 8) = harness v3's 30 rows by key (P1, P3, P4 cancel the pole; P2 lam ≠ 0; Q2 pair; Q3 no
+     pair), v2's "put the pole back" row dropped (the identity on a literal reference), 2 of 30 to the reads; C4's
+     P-pos keeps the pole; O4 as rewritten.
+  8. Literal R2 reference written out (section 6): `0 < lam` deleted, nothing added; the 5 pole references keep H.
+  9. Trusted base (section 7: steps 1-2 and "What Lean checks and what is still trusted"; the brief said "section 4",
+     which is Sampling here): `fnf` / `rnf` per unit (failure STRUCTURE_DIFFERS / HARNESS_ERROR), binder types from
+     elaboration (`fbt`; all 114 population parameter binders ℝ), NOTES v3's still-trusted list copied.
+  10. "Incomparable" (section 7 Outcomes): the harness's rule (domain witnesses both ways, same quantifier) governs;
+     revision 3's disjoint-domain universal case is now UNDECIDED (item 2); it touches 0 units of C1/C2 (in all
+     controls only C3's Q1 and D5 meet these rules, with the same label either way).
+  11. Witness wording (section 7 (b)) rewritten to the harness's candidates, checks and caps; controls on v3 (section
+     8): C1 82/13/10/3 (now checked unit by unit against section 8, `OPEN.md` item 1 closed), C2 108 MATCH, C3 30,
+     C4 7, C5 4, D1 123, 0 disagreements at N and 2N, expected labels committed before the runs; population
+     unchanged (108 distinct inputs, 73 clusters; `select_pilot.py` reproduces both files, run with two
+     unrelated pinned files at the pin); the claim-kinds excerpt fix (lines 61-67) changes no count.
+  Also found and left open: the stager's file names, ids and output format against section 5 (`OPEN.md` item 25),
+  C4's consistency and tvd paraphrases on rank-2 units (item 27), HARNESS_ERROR's effect on a run (item 26),
+  `select_pilot.py` refusing at `00d2cdc1` (item 24). The polarity rule now says it is decided by structure, as the
+  harness does. No count of sections 3, 4, 11 or 12 changed; `population.txt` and `pilot-units.txt` are unchanged.

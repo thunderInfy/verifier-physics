@@ -4,6 +4,15 @@ Every place where the code or data did not match a task brief for `PREREG-S.md`,
 a brief did not make. Nothing here was worked around silently. Since draft revision 2 (2026-12-15) each item is
 marked **decided** (with the decision, now written into `PREREG-S.md`) or **open** (with why). The signers confirm
 the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 and adds clusters (item 17).
+Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`): it closes item 1, updates items 4,
+13, 18 and 20, and adds items 23-27.
+
+**Blocking signature after revision 4** (details in the items): the BINDER-ORDER check merged in the harness with its
+test and C3 row (item 23); the stager and PREREG section 5 agreeing on the task file, the ids and the output format
+(item 25); `writer-prompt.md`, `referee-prompt.md`, the referee bundle builder and the scoring script (item 13); the
+harness tree sha and `select_pilot.py`'s sha filled in section 15 at the signing commit, with every control rerun on
+that tree if it is not `00d2cdc1`'s (PREREG section 8); and the signers' answers on items 23 (unscored reading of
+"excluded"), 20 (the narrowed branch's read labels), 24, 26 and 27.
 
 1. **Store-as-fresh (control C1): decided, recast; one check PENDING.** Revision 1 expected "MISMATCH on exactly the
    9 10.ii targets", which did not hold as stated (the 2 LMP units' store text is already fixed; the negated
@@ -21,6 +30,12 @@ the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 
    main while revision 3 was written (`b5d5a2c0`); `harness/controls/COMPARE.md` there reports C1 counts 82 / 13 / 10
    / 3 (the same as this list) and "Agree: 108 of 108" against the harness's own rule-derived list. Revision 3 did
    not compare that list with PREREG section 8 unit by unit, so the item stays PENDING on that check only.
+   **Closed in revision 4:** the v3 C1 run (`harness/controls-v3/c1_equiv.json`) gives PREREG section 8's list unit by
+   unit, with its clusters and witnesses (lam = 0 everywhere, plus lam = -1/100 for u02, u20 and the LF root file);
+   the 10 OS-PROVED were all proved in the batch, none by the store record [tested: `/tmp/w1435-c1check.py`, PREREG
+   section 16]. Context only: `controls-v3/population_map.json` records the sha256 of revision 2's `population.txt`
+   (`1083f63b...`), not revision 3's (`01a02ce3...`); the two differ only in the cluster column, which the map does
+   not read, and the map's 108 input shas equal the current file's last-but-one column.
 2. **`lmp_claim` stratum: decided (accepted as drafted).** 2 units, full run only, not in the pilot. sign_cover's
    other whole statements are excluded: the `_monotone3` gluing statements (the source of 10.ii's 4 monotone decoys)
    and `_positive_depth_all_n` (systems). What is lost: the population has no `monotone_under_cfl` VERIFIED statement
@@ -31,7 +46,9 @@ the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 
    layer-matched mutants of this arm's references, planted by a written rule before any writer run: at least one per
    atom D, O, C, N, H, K, Q, a surface-only mutant (expected MATCH) and a pole-only mutant (expected POLE-ONLY),
    each with its expected outcome and direction (PREREG section 8). X has no mutant (the residual class). The
-   harness owner builds them; the rule file's sha goes in section 15.
+   harness owner builds them; the rule file's sha goes in section 15. Revision 4: PREREG section 8's table is now
+   harness v3's 30 rows by key (`harness/c3.py`), pinned with the harness tree; v2's "put the pole back" row is
+   dropped (the identity on a literal R2 reference); a BINDER-ORDER row is a placeholder until item 23's merge.
 5. **(ii) compares terms, not truth: decided (kept).** It is what makes the test schematic: the predicate is left
    uninterpreted, so the test holds whatever it means, which is the referee rule's "without unfolding the update".
    The criterion itself is now pointwise implication, fresh => reference, not equivalence (PREREG section 7), because
@@ -61,6 +78,11 @@ the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 
     the C3 rule file and mutants (item 4); the 7 C4 paraphrases (item 21); the extracted C5 texts; the scoring
     script (per-unit and per-cluster rates with both intervals, item 17). Their sha256 go in
     the fixed-inputs table. Open because they do not exist yet.
+    **Revision 4 status:** the harness (v3, with the stager, the C3 rule file and mutants, the 7 C4 paraphrases and the
+    C5 texts) is on main and is pinned by its tree sha at signature (PREREG section 15). Still not written:
+    `writer-prompt.md`, `referee-prompt.md`, the referee bundle builder, the scoring script, and the layout of
+    `fresh-writer/runs/<run>/` (which staged files, maps and outputs are committed there; it must stay outside
+    `harness/`).
 14. **Referee bundles are split: decided (accepted).** 108 units need about four bundles per referee (10.ii: 29
     units, about 258 KB, limit 300 KB). Each referee run sees a part of the units; the report states this context
     difference from 10.ii.
@@ -101,7 +123,10 @@ the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 
     owner names the body's differing leaf pairs; the store's own lam_pole texts (u09, u18, the REFUTED wide-CFL LF
     positivity unit) differ from their references only in the domain (`0 < lam` against `0 ≤ lam`), so failing domain
     inclusions are retried under `lam ≠ 0` as well. Agreed: the harness owner's derivation already treats u09 and u18
-    that way. (PREREG section 7 (a), referenced from R5.)
+    that way. (PREREG section 7 (a), referenced from R5.) Revision 4: the rule is now worded as the harness implements
+    it: `pole_incA`, `pole_incB`, `pole_eq` (with `lam ≠ 0` on both sides) proved, at least one witness accepted, every
+    accepted witness at lam = 0; for a pole unit that is not POLE-ONLY the lam = 0 witnesses are set aside. The
+    "retry each failing obligation" wording is gone; eligibility (`divides_by_lam`) is unchanged.
 19. **OS-UNDECIDED in the reads: decided (revision 3, as drafted, with one addition).** Each reader labels an
     OS-UNDECIDED unit OS-PROVED or OS-FALSE by reading, with the reason; a disagreement is AMBIGUOUS. Prover-decided
     OS-FALSE counts as a writer error (in k, shown split from MISMATCH), since it gets a taxonomy atom; it is never
@@ -119,8 +144,54 @@ the open ones before signing. Draft revision 3 (2026-12-15) decides items 17-20 
     confirm: a fresh universal whose domain shares no point (with equal terms) with the existential reference's does
     not imply it; revision 2 called that MISMATCH quantifier; the draft now calls it MISMATCH, direction incomparable,
     since the quantifier direction is ∀ -> ∃ only.
+    **Revision 4 (decided by the team):** that edge is narrowed to what the harness does. The "Lean proves no common
+    point exists -> MISMATCH" branch is not implemented and is dropped; a fresh universal against an existential
+    reference with no common point found (or none accepted) is UNDECIDED, goes to the reads, and is unscored for the
+    referees; implementing the nonexistence proof later is a dated amendment before any scored run. "Incomparable" is
+    the harness's rule only (domain witnesses both ways, same quantifier). Reach: the 26 REFUTED units (all the
+    existential references; 22 clusters; 2 pilot units); in C1 and C2 no unit entered the branch, so the change
+    touches 0 units there (in all controls only C3's Q1, common point lam = 0, OS-FALSE either way). Also decided: the
+    quantifier pair shares one state and "different" is different up to sign. **For the signers to confirm:** the
+    draft reports the reads' label of such a unit as read, not proved, apart from k and n on the writer side too (as
+    for OS-UNDECIDED, item 19); the decision named only the referee side.
 21. **C4 has 7 paraphrases, not 5: decided.** The requirement of one refutation paraphrase per negation form
     (`¬ ∀`, `∃ ... ¬`, a concrete instance) adds two to the five per-stratum ones; the concrete instance is expected
     OS-PROVED, the others MATCH.
 22. **C5 added: decided.** The 2 LMP statements of `tools/sign_cover.py`: pre-fix texts MISMATCH weaker (witness
     lam = 0), fixed texts MATCH; blocking.
+23. **Binder order: decided (revision 4); SIGNING BLOCKER: "BINDER-ORDER check merged in the harness with its test and
+    C3 row".** Parameters are matched by position (revision 3's "reordering allowed among adjacent binders" was never
+    implemented and is dropped). A pure reorder cannot give a false MATCH but can give STRUCTURE_DIFFERS or a false
+    MISMATCH; mixed-type reorders are STRUCTURE_DIFFERS already (`fbt`). Guard: for a MISMATCH unit whose reference
+    has k ≥ 2 parameters, `incA`, `incB`, `eqA` are restated for every non-identity permutation of the fresh
+    parameters; if one makes all three hold in Lean, the unit is BINDER-ORDER, reported with the permutation and
+    excluded from the MISMATCH rate (PREREG sections 7, 8, 10, 11, 13). Counts [tested, `/tmp/w1435-counts.py`]: 10
+    of the 129 reference records have k ≥ 2 (7 with k = 2, the shallow-water `lam g` records, none in the population;
+    3 with k = 3, the entropy refutations `lam uL uR`), the count the decision was made on; in the 108-unit population only those 3
+    (cl60, cl64, cl70; cl60 in the pilot), so here only a `uL`/`uR`-type swap can occur. A separate worker is adding
+    the check; at `00d2cdc1` it is not in the harness, and C3 has a placeholder row. **For the signers to confirm:**
+    the draft reads "excluded from the MISMATCH rate" as unscored on both sides (not in k, not in n_s, not
+    referee-scored; listed with the unscored labels).
+24. **`select_pilot.py` refuses at `00d2cdc1`: open.** Its pin check (`git diff --quiet 0974ca76 -- <pinned paths>`)
+    fails because a later commit on main (`aa12f986`) edited `benchmark/differential/fix1/PARTIAL_DOMAIN.md` and
+    `partial_domain.json`, which are under the pinned `benchmark/` but which it does not read the units from. With
+    those two files checked out at the pin (in the worktree only, restored after), it reproduced `population.txt` and
+    `pilot-units.txt` byte for byte (PREREG section 16). Every further commit under the pinned paths will do the same.
+    For the owner of `select_pilot.py` to decide before signature: narrow `PINNED_PATHS` to what it reads, or pin the
+    contents it reads by sha256 instead of by git diff, or keep the refusal and document the checkout.
+25. **The stager against PREREG section 5: open, SIGNING BLOCKER.** Not covered by the revision-4 decisions; the text
+    of section 5 is unchanged and flags it. `harness/stage_writer.py` writes `tasks.md` (section 5: `units.md`),
+    uses ids `w01`, `w02`, ... in a seeded shuffle (section 4: tags `p01`.. / `s01`.. in a sha256 order), and asks
+    for `statements.json` with the statement as a term plus `notes` (section 5: `/work/statements.lean` with `theorem
+    <tag> : ... := by sorry`). The task-line columns, the input key, the staged spec bytes and the excerpts agree. One
+    of the two must move; the output format also decides what `equiv.py` reads.
+26. **HARNESS_ERROR in a scored run: open.** The harness labels a unit HARNESS_ERROR when an obligation and a
+    witness against it are both accepted, when `os_prove` and `os_refute` are both proved, or when `rnf` fails (0 in
+    every control run). The draft does not say what it does to a scored run (block the run until fixed, or report
+    the unit and leave it out). PREREG section 7 calls it a harness fault, never a final label.
+27. **C4's consistency and tvd paraphrases are not of the rank-1 units: open.** PREREG section 8 says each C4
+    paraphrase is of its stratum's rank-1 unit in `population.txt`. Harness v3's P-cst is of
+    `schemes/limiters/burgers-muscl-minmod-rusanov.json` (consistency rank 2; rank 1 is
+    `schemes/broken-advection-lax-wendroff-monotone.json`) and P-tvd of u19 (tvd_harten rank 2; rank 1 is
+    `schemes/limiters/advection-minmod.json`); positivity (u09), conservation and refutation are rank 1. Either the
+    text names these units, or the two paraphrases are rewritten on the rank-1 units and C4 rerun.
