@@ -54,3 +54,27 @@ HARNESS_ERROR 0; the same at 2N.
   did not.
 - Scored n = 8 (6 MATCH + 2 LC-PROVED), errors k = 0; LC share 2/8 = 1/4, not over 1/3; the sensitivity without
   the LC rows has n = 6, k = 0.
+
+## Revision 9 follow-up (2026-12-15), written before the rerun at the new harness tree
+
+The harness now has one fixed os_prove route for a universal `Conserves` statement (`exact conserves_of_telescoping
+Φ_ref (by intros; <EQ battery>)`, Φ_ref the reference's numerical flux; `harness/NOTES.md`, section "Revision 9
+follow-up"). A development check at N (one Lean batch, not a rescore) proved that os_prove for the N1-normalized
+texts of w08 and w10. The stager trim and the label text change nothing here (the rescore stages nothing; only
+`score.md`'s printed rule text changes).
+
+| id | expected label | change from the table above |
+|---|---|---|
+| w08 | LC-PROVED | was LC-UNDECIDED: os_prove now stated and expected proved |
+| w10 | LC-PROVED | the same |
+| every other id | as in the table above | none |
+
+Counts: MATCH 6, LC-PROVED 4; LC-UNDECIDED 0, LC-FALSE 0, MISMATCH 0, UNDECIDED 0, STRUCTURE_DIFFERS 0,
+HARNESS_ERROR 0; the same at 2N, with every obligation result the same at N and 2N.
+
+- Scored n = 10 (6 MATCH + 4 LC-PROVED), errors k = 0; the zero-error rule fires (exploratory, reported only).
+- Routed to the reads: 0 of 10, so stop rule (d) does not fire.
+- LC share: LC-PROVED / scored = 4/10 = 2/5, over 1/3, so `lc_share_over_third` is expected TRUE. (The brief said
+  4/8 = 1/2; score.py's denominator is the scored n, which becomes 10 once w08 and w10 are scored. TRUE either way.)
+- Sensitivity without the LC rows: n = 6, k = 0.
+- Normalizers and certificates as above: 9 rewrites, 9 certified, 0 escapes, 0 uncertified.
