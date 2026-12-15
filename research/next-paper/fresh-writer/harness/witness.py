@@ -338,3 +338,302 @@ def body_obligation(name: str, names: list[str], hf: list, hr: list, bf, br, ref
 def _block(proof: str) -> list[str]:
     ls = proof.split("\n")
     return ["· " + ls[0]] + ["  " + x for x in ls[1:]]
+
+
+# ---------------------------------------------------------------- term witnesses (v2)
+
+STATE_VECS = [[1, 2, 3, 5, 7], [Fraction(-1, 2), 3, -2, 1, 4], [2, 0, 1, 1, 3], [3, 1, 4, 1, 5], [0, 1, 0, 0, 0],
+              [1, 1, 1, 1, 1], [Fraction(1, 3), 2, Fraction(5, 2), 0, 1]]
+STATE_REALS = [Fraction(3), Fraction(1, 2), Fraction(-2), Fraction(5, 3), Fraction(1), Fraction(7, 4)]
+MAX_TERM_POINTS = 6
+PIN_VALUES = sorted({Fraction(n, d) for d in range(1, 13) for n in range(-48, 49)}, key=lambda v: (abs(v), v))
+
+
+def fin_dim(ty) -> int | None:
+    """n for a type `Fin n → ℝ` (printed `((Fin n) → ℝ)`), else None."""
+    if ty is not None and ty[0] == "bin" and ty[1] == "→" and ty[2][0] == "app" and T.head(ty[2]) == "Fin" \
+            and ty[2][2] and ty[2][2][0][0] == "num" and ty[3] == ("id", "ℝ"):
+        return int(ty[2][2][0][1])
+    return None
+
+
+def state_envs(scope: tuple) -> list[dict] | None:
+    """Exact assignments of the bound variables (vectors for `Fin n → ℝ`, rationals for ℝ), or None if a variable
+    has another type (a grid size, a state of another shape)."""
+    kinds = []
+    for name, ty in scope:
+        n = fin_dim(ty)
+        if n is not None:
+            kinds.append((name, n))
+        elif ty is None or ty == ("id", "ℝ"):
+            kinds.append((name, 0))
+        else:
+            return None
+    out = []
+    for s in range(max(len(STATE_VECS), len(STATE_REALS))):
+        env = {}
+        for j, (name, n) in enumerate(kinds):
+            if n:
+                vec = [Fraction(x) for x in STATE_VECS[(s + j) % len(STATE_VECS)]][:n]
+                vec += [Fraction(1)] * (n - len(vec))
+                env[name] = ("vec", vec)
+            else:
+                env[name] = ("num", STATE_REALS[(s + j) % len(STATE_REALS)])
+        out.append(env)
+    return out
+
+
+def _callable(env: dict) -> dict:
+    return {k: (lambda i, v=v[1]: v[int(i) % len(v)]) if v[0] == "vec" else v[1] for k, v in env.items()}
+
+
+def inst(t, env: dict):
+    """t with each bound variable replaced by its value: `w k` by the k-th entry, a real by its numeral. None if a
+    vector variable occurs other than applied to a numeral."""
+    k = t[0]
+    if k == "id":
+        v = env.get(t[1])
+        if v is None:
+            return t
+        return T.num(v[1]) if v[0] == "num" else None
+    if k == "num":
+        return t
+    if k == "app" and t[1][0] == "id" and t[1][1] in env and env[t[1][1]][0] == "vec":
+        if len(t[2]) == 1 and t[2][0][0] == "num":
+            vec = env[t[1][1]][1]
+            return T.num(vec[int(t[2][0][1]) % len(vec)])
+        return None
+    if k == "bind":
+        inner = {a: b for a, b in env.items() if a not in set(T.bound_names(t))}
+        body = inst(t[3], inner)
+        return None if body is None else ("bind", t[1], t[2], body)
+    parts = []
+    for x in t[1:]:
+        if isinstance(x, tuple) and x and isinstance(x[0], str):
+            y = inst(x, env)
+            if y is None:
+                return None
+            parts.append(y)
+        elif isinstance(x, tuple):
+            ys = [inst(y, env) for y in x]
+            if any(y is None for y in ys):
+                return None
+            parts.append(tuple(ys))
+        else:
+            parts.append(x)
+    return (k,) + tuple(parts)
+
+
+def leaf_values(leaf, point: dict, env: dict):
+    """(fresh value, reference value) of a leaf at a parameter point and a state, or None (unusable point: a guard
+    fails or a value is not exact)."""
+    full = {**point, **_callable(env)}
+    try:
+        if not all(T.ev(g, full) is True for g in leaf.guards):
+            return None
+        a, b = T.ev(leaf.f, full), T.ev(leaf.r, full)
+    except (T.Undecidable, TypeError, ZeroDivisionError, IndexError, KeyError):
+        return None
+    if not (isinstance(a, Fraction) and isinstance(b, Fraction)):
+        return None
+    return a, b
+
+
+def differs(leaf, a, b) -> bool:
+    return a != b and not (leaf.mode == "diff±" and a == -b)
+
+
+def term_witness(names: list[str], dom: list, leaves: list, nonzero: bool = False) -> dict | None:
+    """The first point of dom (a parameter point and a state) where a pair of leaves differs, and its Lean
+    obligation `dom(p) ∧ guards ∧ f ≠ r` (and `f ≠ -r` for an = / ≠ difference); {"python_only": ...} when the
+    difference cannot be written as a closed statement; None if none is found within MAX_TERM_POINTS points."""
+    tried, python_only = 0, None
+    for p in candidates(names, dom):
+        if not holds(dom, p) or (nonzero and any(v == 0 for v in p.values())):
+            continue
+        tried += 1
+        if tried > MAX_TERM_POINTS:
+            break
+        for li, leaf in enumerate(leaves):
+            envs = state_envs(leaf.scope)
+            if envs is None:
+                continue
+            for env in envs:
+                v = leaf_values(leaf, p, env)
+                if v is None or not differs(leaf, *v):
+                    continue
+                parts = [at(g, p) for g in leaf.guards]
+                f, r = inst(at(leaf.f, p), env), inst(at(leaf.r, p), env)
+                gs = [inst(g, env) for g in parts]
+                if f is None or r is None or any(g is None for g in gs):
+                    python_only = python_only or {"point": p, "leaf": li, "why": "the state cannot be written"}
+                    continue
+                conj = [dom_text(dom, p)] + [T.pr(g) for g in gs] + [f"{T.pr(f)} ≠ {T.pr(r)}"]
+                if leaf.mode == "diff±":
+                    conj.append(f"{T.pr(f)} ≠ -({T.pr(r)})")
+                state = {k: [str(x) for x in val[1]] if val[0] == "vec" else str(val[1]) for k, val in env.items()}
+                return {"point": p, "state": state, "leaf": li, "fresh_value": str(v[0]), "ref_value": str(v[1]),
+                        "conjuncts": conj}
+    return {"python_only": python_only} if python_only else None
+
+
+def conj_obligation(name: str, conj: list[str]):
+    """A closed conjunction of numeric facts, each by norm_num."""
+    stmt = " ∧ ".join(f"({c})" for c in conj)
+    if len(conj) == 1:
+        return name, stmt, f"norm_num [{S.SETMEM}]"
+    lines = ["refine ⟨" + ", ".join("?_" for _ in conj) + "⟩"] + [f"· norm_num [{S.SETMEM}]" for _ in conj]
+    return name, stmt, "\n".join(lines)
+
+
+def pin_point(s, ref, used: list[str]) -> dict | None:
+    """For a concrete instance s (no parameter): the point of the reference's used parameters (one only) at which
+    every aligned leaf of the reference equals the fresh one at the probe states, or None."""
+    if len(used) != 1:
+        return None
+    try:
+        leaves = S.align(s.body, ref.body)
+    except S.StructureError:
+        return None
+    if not leaves:
+        return None
+    name = used[0]
+    vals = [p[name] for p in candidates(ref.names, ref.hyps)] + PIN_VALUES
+    seen = set()
+    for v in vals:
+        if v in seen:
+            continue
+        seen.add(v)
+        ok, n = True, 0
+        for leaf in leaves:
+            for env in state_envs(leaf.scope) or []:
+                got = leaf_values(leaf, {name: v}, env)
+                if got is None:
+                    continue
+                n += 1
+                if differs(leaf, *got):
+                    ok = False
+                    break
+            if not ok:
+                break
+        if ok and n:
+            return {name: v}
+    return None
+
+
+# ---------------------------------------------------------------- an overstrong statement: proved or refuted
+
+def binder_text(names: list[str], kind: str) -> str:
+    return f"{'∀' if kind == 'forall' else '∃'} ({' '.join(names)} : ℝ), " if names else ""
+
+
+def _holds_lit(v, neg: bool) -> bool:
+    return v is (False if neg else True)
+
+
+def lit_proof(names: list[str], dom: list, body, neg: bool, quant: str, budget: int = 12) -> dict | None:
+    """`∀ params, dom → L` or `∃ params, dom ∧ L` (L = body, or ¬ body if neg) with a proof the harness can write, or
+    None. Existential: a point of dom where decide() settles L in Lean. Universal: every parameter pinned (`p = c`)
+    and L settled at the point; or, for L = body, NonnegComb of an H linear in the stencil (its weights, by the
+    battery), or an identity (intros, then the leaf battery)."""
+    L = f"¬ ({T.pr(body)})" if neg else f"({T.pr(body)})"
+    D = T.pr(T.conj(dom))
+    if quant == "exists":
+        tried = 0
+        for p in candidates(names, dom):
+            if not holds(dom, p):
+                continue
+            tried += 1
+            if tried > budget:
+                break
+            v, proof = decide(body, p)
+            if _holds_lit(v, neg) and proof:
+                vals = [T.pr(T.num(p[n])) for n in names]
+                head = "refine ⟨" + ", ".join(vals + ["?_", "?_"]) + "⟩"
+                return {"point": p, "statement": f"{binder_text(names, 'exists')}({D}) ∧ {L}",
+                        "proof": "\n".join([head, f"· norm_num [{S.SETMEM}]"] + _block(proof))}
+        return None
+    stmt = f"{binder_text(names, 'forall')}({D}) → {L}"
+    pins = {}
+    for h in dom:
+        if h[0] == "bin" and h[1] == "=" and h[2][0] == "id" and h[2][1] in names and not T.free(h[3]):
+            try:
+                pins[h[2][1]] = Fraction(T.ev(h[3], {}))
+            except (T.Undecidable, TypeError):
+                pass
+    head = [S.intro_line(names, "hd")] + S.destruct("hd", len(dom), "hr")
+    if dom:
+        head += [f"try simp only [{S.SETMEM}] at {' '.join(f'hr{i + 1}' for i in range(len(dom)))}",
+                 "try casesm* _ ∧ _"]
+    if names and set(pins) == set(names):
+        v, proof = decide(body, pins)
+        if _holds_lit(v, neg) and proof:
+            return {"statement": stmt, "proof": "\n".join(head + ["subst_vars"] + proof.split("\n"))}
+        return None
+    if neg:
+        return None
+    ws = linear_weights(body)
+    if ws is not None:
+        close = ("first | (norm_num; done) | positivity | linarith | nlinarith | "
+                 "(intro w; beta_reduce; ring1) | (intro w; beta_reduce; field_simp; ring1)")
+        return {"statement": stmt, "proof": "\n".join(
+            head + S.nonzero_lines(names)
+            + [f"refine nonnegComb_of {' '.join('(' + T.pr(c) + ')' for c in ws)} ?_ ?_ ?_ ?_ ?_ ?_",
+               f"all_goals {close}"])}
+    if kind(body) == "identity":
+        qs = T.bound_names(body)
+        return {"statement": stmt, "proof": "\n".join(
+            head + S.nonzero_lines(names) + [f"intro {' '.join(qs)}" + " _" * _arrows(body[3]), S.EQ])}
+    return None
+
+
+def common_point(names: list[str], hf: list, hr: list, leaves: list) -> dict | None:
+    """A parameter point in both domains where every aligned leaf pair agrees at the probe states (Python), for a
+    universal fresh statement against an existential reference (PREREG-S section 7, step 2)."""
+    for p in candidates(names, hf + hr):
+        if not (holds(hf, p) and holds(hr, p)):
+            continue
+        ok = True
+        for leaf in leaves:
+            for env in state_envs(leaf.scope) or []:
+                v = leaf_values(leaf, p, env)
+                if v is not None and differs(leaf, *v):
+                    ok = False
+                    break
+            if not ok:
+                break
+        if ok:
+            return p
+    return None
+
+
+def forall_statement(names: list[str], dom: list, body) -> str:
+    return f"{binder_text(names, 'forall')}({T.pr(T.conj(dom))}) → ({T.pr(body)})"
+
+
+def linear_weights(body):
+    """For `NonnegComb (fun w => H)` with H linear in w: the five weights H(unit k) as terms in the parameters,
+    or None."""
+    if kind(body) != "NonnegComb":
+        return None
+    fn = body[2][0]
+    if fn[0] != "bind" or fn[1] != "fun" or len(T.bound_names(fn)) != 1:
+        return None
+    w = T.bound_names(fn)[0]
+    h = fn[3]
+    ws = [inst(h, {w: ("vec", [Fraction(int(j == k)) for j in range(5)])}) for k in range(5)]
+    if any(x is None for x in ws):
+        return None
+    others = T.free(h) - {w} - S.CONSTANTS
+    for val in (Fraction(3, 7), Fraction(-5, 3)):
+        env = {n: val for n in others}
+        for vec in STATE_VECS[:3]:
+            vv = [Fraction(x) for x in vec]
+            try:
+                lhs = T.ev(h, {**env, w: lambda i, v=vv: v[int(i) % 5]})
+                rhs = sum(T.ev(c, env) * x for c, x in zip(ws, vv))
+            except (T.Undecidable, TypeError, ZeroDivisionError):
+                return None
+            if lhs != rhs:
+                return None
+    return ws

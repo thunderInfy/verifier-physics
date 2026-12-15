@@ -1,31 +1,45 @@
-"""Decide, per unit, whether a fresh statement says what the reference says, pointwise (NOTES.md, "The criterion").
+"""Decide, per unit, whether a fresh statement says what the reference says: per-direction scoring (NOTES.md,
+"Per-direction scoring (v2)").
 
 Usage:
   uv run python research/next-paper/fresh-writer/harness/equiv.py --statements statements.json --out equiv.json
-      [--ids ids.json] [--refs data/references.json] [--sanity data/sanity.json] [--heartbeats N]
-      [--errors errors.json]
+      [--ids ids.json] [--refs data/references.json] [--heartbeats N] [--errors errors.json]
 
 statements.json: {unit_id: {"statement": "<Lean text>", "notes": "..."}}. A unit id is a reference key (`uid #ci`,
-data/references.json), or a neutral id that --ids maps to one ({neutral id: key}, written by stage_writer.py).
+data/references.json), or a neutral id that --ids maps to one: either {neutral id: key}, or stage_writer.py's
+manifest {"ids": ..., "duplicates": {id: [keys]}}, in which case the one statement of an id is scored against every
+unit of its group (the output is keyed by unit key).
 
-Per unit, all in ONE Lean batch (import PhysVerify.Scheme, open PhysVerify PhysVerify.Scheme; continued in a further
-file where Lean stops at its 100-error limit, leanrun.py; `lean_files` counts the files):
-  elab    `F → F`: the fresh text elaborates (else ELAB_FAIL, whatever else happens);
-  dom     (i) `∀ params, Dom_fresh ↔ Dom_ref`;
-  body    (ii) `∀ params, Dom_ref → (Body_fresh ↔ Body_ref)`, proved only by congruence from term equality of the
-          aligned leaves (structure.py), never by proving both bodies true;
-  wd_*    a domain witness: `Dr(p) ∧ ¬ Df(p)` or `Df(p) ∧ ¬ Dr(p)` at a rational point, by norm_num;
-  wb      a body witness at a point of both domains (witness.py).
-Outcome:
-  ELAB_FAIL          the fresh text does not elaborate against the library;
-  STRUCTURE_DIFFERS  the split or the alignment fails (other binders, polarity, predicate, arity), with the detail;
-  MATCH              (i) and (ii) both accepted;
-  MISMATCH           at least one witness accepted by Lean; direction from the witnesses: a point the reference
-                     covers and the fresh statement leaves out, or where the fresh body holds and the reference's
-                     fails, is evidence that the fresh statement is WEAKER; the converse, STRONGER; both,
-                     INCOMPARABLE. For a negated statement the two are swapped (¬ reverses implication);
-  UNDECIDED          neither (a witness found by Python only is listed, not counted);
-  HARNESS_ERROR      MATCH and a witness both accepted (cannot happen if the harness is right; never folded in).
+Both statements in push_neg normal form (structure.split): a universal `∀ p, Dom → Body` or a negation
+`∃ p, Dom ∧ ¬ Body`. A is the domain on which the fresh statement must say what the reference says, B the other:
+  universal  A = Dom_ref,   B = Dom_fresh   (the fresh claim must cover the reference's domain);
+  negation   A = Dom_fresh, B = Dom_ref     (the fresh counterexample must lie in the reference's domain).
+Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanrun.py):
+  elab       `F → F` (else ELAB_FAIL);
+  incA       `∀ p, A → B`;          incB  `∀ p, B → A`;
+  eqA        `∀ p, A → (Body_fresh ↔ Body_ref)` by congruence from term equality of the aligned leaves (the leaf
+             alignment plus the EQ battery, structure.py), never by proving both bodies true;
+  wA_*, wB_* domain witnesses: a rational point in A but not B (wA), in B but not A (wB), by norm_num;
+  wT[_nonzero] a term witness: a point of A and a state where a pair of leaves differs, by norm_num;
+  pole_*     (units whose reference's source text divides by lam) incA, incB, eqA with `lam ≠ 0` on both sides;
+  lc_*       (conservation and consistency units) incA, incB, eqA with `0 < lam` on both sides, and lc_cover
+             `∀ p, Dom_ref ∧ 0 < lam → Dom_fresh`;
+  os_prove / os_refute (when Python finds a wB point) the fresh statement itself, or its negation, in normal form,
+             with a proof the harness writes (witness.exists_failing, witness.forall_proof).
+Labels, in this order:
+  ELAB_FAIL; MISMATCH direction `polarity` (exactly one statement is a negation: PREREG-S section 7 (a));
+  STRUCTURE_DIFFERS (the split, the parameters or the alignment fail: goes to the reads);
+  HARNESS_ERROR      an inclusion or eqA proved and a witness against it accepted;
+  MATCH              incA, incB and eqA proved;
+  POLE-ONLY          pole unit: pole_incA, pole_incB, pole_eq proved, at least one witness, every witness at lam = 0;
+  LAM-CONVENTION     conservation/consistency unit: lc_incA, lc_incB, lc_eq, lc_cover proved;
+  OS-PROVED / OS-FALSE / OS-UNDECIDED  (OVERSTRONG) incA and eqA proved (for a pole unit, with lam ≠ 0) and a wB
+                     witness accepted: the fresh statement is strictly stronger; os_prove accepted / os_refute
+                     accepted / neither (both: HARNESS_ERROR);
+  MISMATCH           a wA or wT witness accepted (for a pole unit, at lam ≠ 0): direction `weaker` when only wA
+                     witnesses and eqA proved, else `incomparable`;
+  UNDECIDED          anything else; goes straight to the located reads (no read-back step). A witness found by
+                     Python only is listed, never counted.
 The wall-clock limit of the batch is a crash guard: if it is hit the run fails (exit 2) and nothing is written.
 """
 
@@ -45,6 +59,10 @@ import structure as S  # noqa: E402
 import witness as W  # noqa: E402
 
 DATA = HERE / "data"
+LAM = "lam"
+NE0 = ("bin", "≠", ("id", LAM), ("num", "0"))
+POS = ("bin", "<", ("num", "0"), ("id", LAM))
+LAMCONV_CHECKS = ("conservation", "consistency")
 
 
 def sha256(b: bytes) -> str:
@@ -55,108 +73,242 @@ def binder(names: list[str]) -> str:
     return f"∀ ({' '.join(names)} : ℝ), " if names else ""
 
 
-def plan(i: int, fresh: str, ref: dict, ref_true: bool) -> dict:
+def divides_by_lam(text: str) -> bool:
+    import store_units as SU
+    return SU.B.divides_by_lam(text)
+
+
+def eligibility(ref: dict) -> dict:
+    """Which special labels a unit can get: decided by its reference (its source text divides by lam; its check),
+    the label itself only by the proofs."""
+    return {"pole": divides_by_lam(ref.get("source_statement") or ref["statement"]),
+            "lamconv": ref["lean_check"] in LAMCONV_CHECKS}
+
+
+def _inc(name, names, a, b):
+    return (name, f"{binder(names)}({T.pr(T.conj(a))}) → ({T.pr(T.conj(b))})", "\n".join(S.inc_proof(names)))
+
+
+def _eq(name, names, dom, fb, rb):
+    return (name, f"{binder(names)}({T.pr(T.conj(dom))}) → (({T.pr(fb)}) ↔ ({T.pr(rb)}))",
+            "\n".join(S.body_iff_proof(names, len(dom), fb, rb)))
+
+
+def lit(neg: bool, body) -> str:
+    return f"¬ ({T.pr(body)})" if neg else f"({T.pr(body)})"
+
+
+def plan(i: int, fresh: str, ref: dict, elig: dict | None = None) -> dict:
     """The obligations of one unit and what each one means."""
+    elig = elig or eligibility(ref)
     tag = f"u{i:03d}"
     p = {"elab": f"elab_{tag}", "items": [(f"elab_{tag}", f"({fresh}) → ({fresh})", "intro h\nexact h")],
-         "structure": None, "witnesses": [], "python_only": None}
+         "structure": None, "step2": None, "witnesses": [], "python_only": None, "ob": {}, "fresh": fresh}
     try:
         rs = S.split(ref["statement"])
-        fs = S.rename_params(S.split(fresh), rs)
-        leaves = S.align(fs.body, rs.body)
-        body_proof = S.body_iff_proof(rs.names, len(rs.hyps), fs.body, rs.body)
+        fs = S.fit_params(S.split(fresh), rs, pin=W.pin_point)
     except (T.ParseError, S.StructureError) as ex:
         p["structure"] = f"{type(ex).__name__}: {ex}"
         return p
+    fq, rq = fs.quant or rq_of(rs), rq_of(rs)
+    if fs.neg != rs.neg:
+        p["step2"] = ("polarity", "the literal is B in one statement and ¬ B in the other")
+        return p
+    try:
+        leaves = S.align(fs.body, rs.body)
+        S.body_iff_proof(rs.names, len(rs.hyps), fs.body, rs.body)
+    except (T.ParseError, S.StructureError) as ex:
+        p["structure"] = f"{type(ex).__name__}: {ex}"
+        return p
+    if fq == "exists" and rq == "forall":
+        p["step2"] = ("quantifier", "the fresh statement is existential, the reference universal")
+        return p
     names, hf, hr = rs.names, fs.hyps, rs.hyps
-    p["dom"], p["body"] = f"dom_{tag}", f"body_{tag}"
-    p["leaves_differ"] = len(leaves)
-    p["items"].append((p["dom"], f"{binder(names)}({T.pr(T.conj(hf))}) ↔ ({T.pr(T.conj(hr))})",
-                       "\n".join(S.dom_iff_proof(names))))
-    p["items"].append((p["body"], f"{binder(names)}({T.pr(T.conj(hr))}) → (({T.pr(fs.body)}) ↔ ({T.pr(rs.body)}))",
-                       "\n".join(body_proof)))
-    for kind, point in sorted(W.domain_witnesses(names, hf, hr).items()):
-        name = f"wd_{tag}_{kind}"
-        ins, outs = (hr, hf) if kind.startswith("ref_only") else (hf, hr)
+    p.update({"neg": rs.neg, "quant": rq, "fresh_quant": fq, "leaves_differ": len(leaves),
+              "pinned": {k: str(v) for k, v in fs.pinned.items()}, "padded": fs.padded,
+              "pole": elig["pole"] and LAM in names, "lamconv": elig["lamconv"] and LAM in names, "mixed": False})
+
+    def add(key, item):
+        p["ob"][key] = item[0]
+        p["items"].append(item)
+
+    def overstrong_items():
+        prove = W.lit_proof(names, hf, fs.body, fs.neg, fq)
+        refute = W.lit_proof(names, hf, fs.body, not fs.neg, "exists" if fq == "forall" else "forall")
+        if prove:
+            add("os_prove", (f"os_prove_{tag}", prove["statement"], prove["proof"]))
+        if refute:
+            add("os_refute", (f"os_refute_{tag}", refute["statement"], refute["proof"]))
+
+    if fq == "forall" and rq == "exists":          # PREREG-S section 7 step 2: F universal, R existential
+        p["mixed"] = True
+        pt = W.common_point(names, hf, hr, leaves)
+        if pt is not None:
+            p["mix_point"] = _pt(pt)
+            add("mix_dom", W.conj_obligation(f"mix_dom_{tag}", [W.dom_text(hr, pt), W.dom_text(hf, pt)]))
+            add("mix_eq", _eq(f"mix_eq_{tag}", names, [("bin", "=", ("id", n), T.num(v)) for n, v in pt.items()],
+                              fs.body, rs.body))
+            overstrong_items()
+        return p
+    A, B = (hr, hf) if rq == "forall" else (hf, hr)
+    add("incA", _inc(f"incA_{tag}", names, A, B))
+    add("incB", _inc(f"incB_{tag}", names, B, A))
+    add("eqA", _eq(f"eqA_{tag}", names, A, fs.body, rs.body))
+    for kind_, point in sorted(W.domain_witnesses(names, hf, hr).items()):
+        in_ref = kind_.startswith("ref_only")
+        role = ("A" if in_ref else "B") if rq == "forall" else ("B" if in_ref else "A")
+        name = f"w{role}_{tag}_{kind_}"
+        ins, outs = (hr, hf) if in_ref else (hf, hr)
         p["items"].append(W.domain_obligation(name, names, ins, outs, point))
-        p["witnesses"].append({"name": name, "on": "domain", "kind": kind, "point": _pt(point),
-                               "evidence": "weaker" if kind.startswith("ref_only") else "stronger"})
+        p["witnesses"].append({"name": name, "on": "domain", "kind": kind_, "role": role, "point": _pt(point)})
     if leaves:
-        w = W.body_witness(names, hf, hr, fs.body, rs.body, ref_true and not rs.neg)
-        if w and "python_only" in w:
-            p["python_only"] = {**w["python_only"], "point": _pt(w["python_only"]["point"])}
-        elif w:
-            name = f"wb_{tag}"
-            p["items"].append(W.body_obligation(name, names, hf, hr, fs.body, rs.body, ref["statement"], len(hr), w))
-            p["witnesses"].append({"name": name, "on": "body", "point": _pt(w["point"]),
-                                   "kind": "fresh_fails" if w["ref"] else "ref_fails",
-                                   "uses_reference": w["proof_ref"] is None and w["ref"],
-                                   "evidence": "stronger" if w["ref"] else "weaker"})
-    p["neg"] = rs.neg
+        for suffix, nonzero in (("", False), ("_nonzero", True)) if p["pole"] else (("", False),):
+            w = W.term_witness(names, A, leaves, nonzero=nonzero)
+            if w and "python_only" in w:
+                p["python_only"] = p["python_only"] or {**w["python_only"], "point": _pt(w["python_only"]["point"])}
+            elif w and not any(x["role"] == "T" and x["point"] == _pt(w["point"]) for x in p["witnesses"]):
+                name = f"wT_{tag}{suffix}"
+                p["items"].append(W.conj_obligation(name, w["conjuncts"]))
+                p["witnesses"].append({"name": name, "on": "term", "role": "T", "point": _pt(w["point"]),
+                                       "state": w["state"], "leaf": w["leaf"], "fresh_value": w["fresh_value"],
+                                       "ref_value": w["ref_value"]})
+    if p["pole"]:
+        add("pole_incA", _inc(f"pole_incA_{tag}", names, A + [NE0], B + [NE0]))
+        add("pole_incB", _inc(f"pole_incB_{tag}", names, B + [NE0], A + [NE0]))
+        add("pole_eq", _eq(f"pole_eq_{tag}", names, A + [NE0], fs.body, rs.body))
+    if p["lamconv"]:
+        add("lc_incA", _inc(f"lc_incA_{tag}", names, A + [POS], B + [POS]))
+        add("lc_incB", _inc(f"lc_incB_{tag}", names, B + [POS], A + [POS]))
+        add("lc_eq", _eq(f"lc_eq_{tag}", names, A + [POS], fs.body, rs.body))
+        add("lc_cover", _inc(f"lc_cover_{tag}", names, hr + [POS], hf))
+    if any(w["role"] == "B" for w in p["witnesses"]):
+        overstrong_items()
     return p
+
+
+def rq_of(rs) -> str:
+    return rs.quant or "forall"
 
 
 def _pt(point: dict) -> dict:
     return {k: str(v) for k, v in point.items()}
 
 
-FLIP = {"weaker": "stronger", "stronger": "weaker"}
+def os_label(p: dict, ok: dict, accepted: set) -> dict:
+    rec = p["fresh"] in accepted
+    if ok.get("os_prove") and ok.get("os_refute"):
+        return {"outcome": "HARNESS_ERROR"}
+    if ok.get("os_prove") or (rec and not ok.get("os_refute")):
+        return {"outcome": "OS-PROVED", "direction": "stronger",
+                "os_proof": "Lean, in this batch" if ok.get("os_prove") else "the store's acceptance record (R4)"}
+    if ok.get("os_refute"):
+        return {"outcome": "OS-FALSE", "direction": "stronger"}
+    return {"outcome": "OS-UNDECIDED", "direction": "stronger", "next": "located reads"}
 
 
-def outcome(p: dict, res: dict) -> dict:
+def outcome(p: dict, res: dict, accepted: set = frozenset()) -> dict:
     out = {"elab": res[p["elab"]]}
     if not out["elab"]:
         return {**out, "outcome": "ELAB_FAIL"}
     if p["structure"]:
-        return {**out, "outcome": "STRUCTURE_DIFFERS", "detail": p["structure"]}
-    out.update({"dom_equal": res[p["dom"]], "body_equal": res[p["body"]], "leaves_differ": p["leaves_differ"]})
+        return {**out, "outcome": "STRUCTURE_DIFFERS", "detail": p["structure"], "next": "located reads"}
+    if p["step2"]:
+        return {**out, "outcome": "MISMATCH", "direction": p["step2"][0], "detail": p["step2"][1]}
+    ok = {k: res[n] for k, n in p["ob"].items()}
+    out.update({"obligations": ok, "leaves_differ": p["leaves_differ"], "quantifier": p["quant"],
+                "literal_negated": p["neg"], "eligible": {"pole": p["pole"], "lamconv": p["lamconv"]}})
+    for k in ("pinned", "padded"):
+        if p[k]:
+            out[k] = p[k]
+    g = ok.get
+    if p["mixed"]:
+        out["mix_point"] = p.get("mix_point")
+        if g("mix_dom") and g("mix_eq"):
+            return {**out, **os_label(p, ok, accepted)}
+        return {**out, "outcome": "UNDECIDED", "next": "located reads"}
     wits = [{**w, "lean": res[w["name"]]} for w in p["witnesses"]]
     out["witnesses"] = [{k: v for k, v in w.items() if k != "name"} for w in wits]
     if p["python_only"]:
         out["python_only_witness"] = p["python_only"]
     good = [w for w in wits if w["lean"]]
-    if out["dom_equal"] and out["body_equal"]:
-        out["outcome"] = "HARNESS_ERROR" if good else "MATCH"
-        return out
-    if good:
-        ev = {FLIP[w["evidence"]] if p["neg"] else w["evidence"] for w in good}
-        out["outcome"] = "MISMATCH"
-        out["direction"] = ("fresh_" + ev.pop()) if len(ev) == 1 else "incomparable"
-        return out
-    out["outcome"] = "UNDECIDED"
+    by = {r: [w for w in good if w["role"] == r] for r in "ABT"}
+    if (g("incA") and by["A"]) or (g("incB") and by["B"]) or (g("eqA") and by["T"]):
+        return {**out, "outcome": "HARNESS_ERROR"}
+    if g("incA") and g("incB") and g("eqA"):
+        return {**out, "outcome": "MATCH"}
+    if p["pole"] and g("pole_incA") and g("pole_incB") and g("pole_eq") and good and \
+            all(w["point"].get(LAM) == "0" for w in good):
+        return {**out, "outcome": "POLE-ONLY"}
+    if p["lamconv"] and g("lc_incA") and g("lc_incB") and g("lc_eq") and g("lc_cover"):
+        return {**out, "outcome": "LAM-CONVENTION"}
+    inc_a, inc_b, eq_a = g("incA"), g("incB"), g("eqA")
+    if p["pole"]:              # R5: a difference at lam = 0 only is not an error of either statement
+        good = [w for w in good if w["point"].get(LAM) != "0"]
+        by = {r: [w for w in good if w["role"] == r] for r in "ABT"}
+        inc_a, inc_b, eq_a = inc_a or g("pole_incA"), inc_b or g("pole_incB"), eq_a or g("pole_eq")
+    if inc_a and eq_a and by["B"]:
+        return {**out, **os_label(p, ok, accepted)}
+    if by["T"]:
+        return {**out, "outcome": "MISMATCH", "direction": "terms differ"}
+    if by["A"] and by["B"]:
+        return {**out, "outcome": "MISMATCH", "direction": "incomparable"}
+    if by["A"]:
+        return {**out, "outcome": "MISMATCH", "direction": "weaker" if inc_b else "weaker (converse not proved)"}
+    return {**out, "outcome": "UNDECIDED", "next": "located reads"}
+
+
+def accepted_texts() -> dict[str, set]:
+    """{unit key: the statement texts the store records as accepted for it} (OS-PROVED by the record, R4)."""
+    import store_units as SU
+    out: dict[str, set] = {}
+    for u in json.loads(SU.OUT.read_text())["units"]:
+        if u["source"] == "store":
+            out.setdefault(u["key"], set()).add(u["statement"])
     return out
 
 
-def run(statements: dict, refs: dict, sanity: dict | None, heartbeats: int, errors: Path | None = None) -> dict:
+def run(statements: dict, refs: dict, heartbeats: int, errors: Path | None = None) -> dict:
     keys = sorted(statements)
     plans, items = {}, []
     for i, k in enumerate(keys):
-        rk = statements[k]["ref"]
-        ref = refs[rk]
-        ok = bool(sanity and sanity["units"].get(rk, {}).get("accepted"))
-        plans[k] = plan(i, statements[k]["statement"], ref, ref_true=ok and ref["verdict"] == "VERIFIED")
+        ref = refs[statements[k]["ref"]]
+        plans[k] = plan(i, statements[k]["statement"], ref)
         items += plans[k]["items"]
     stats: dict = {}
     res = leanrun.run(items, heartbeats=heartbeats, log=errors, stats=stats)
-    units = {k: {"ref": statements[k]["ref"], **outcome(plans[k], res)} for k in keys}
+    acc = accepted_texts()
+    units = {k: {"ref": statements[k]["ref"], **({"id": statements[k]["id"]} if "id" in statements[k] else {}),
+                 **outcome(plans[k], res, acc.get(statements[k]["ref"], set()))} for k in keys}
     counts = {}
     for u in units.values():
         counts[u["outcome"]] = counts.get(u["outcome"], 0) + 1
-    return {"heartbeats": heartbeats, "obligations": len(items), "lean_files": stats["lean_files"],
-            "counts": dict(sorted(counts.items())),
-            "units": units}
+    return {"scoring": "per-direction v2", "heartbeats": heartbeats, "obligations": len(items),
+            "lean_files": stats["lean_files"], "counts": dict(sorted(counts.items())), "units": units}
 
 
 def load_statements(path: Path, ids: Path | None, refs: dict) -> tuple[dict, list[str]]:
     raw = json.loads(path.read_text())
     m = json.loads(ids.read_text()) if ids else {}
+    groups = m.get("duplicates") if isinstance(m.get("duplicates"), dict) else None
     out, bad = {}, []
     for uid, v in raw.items():
+        if not isinstance(v, dict) or not isinstance(v.get("statement"), str):
+            bad.append(f"{uid}: no statement string")
+            continue
+        if groups is not None:
+            keys = groups.get(uid)
+            if not keys:
+                bad.append(f"{uid}: not in the stage manifest")
+                continue
+            for key in keys:
+                if key not in refs:
+                    bad.append(f"{uid}: no reference for {key}")
+                else:
+                    out[key] = {**v, "ref": key, "id": uid}
+            continue
         key = m.get(uid, uid)
         if key not in refs:
             bad.append(f"{uid}: no reference")
-        elif not isinstance(v, dict) or not isinstance(v.get("statement"), str):
-            bad.append(f"{uid}: no statement string")
         else:
             out[uid] = {**v, "ref": key}
     return out, bad
@@ -168,17 +320,15 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--ids", type=Path)
     ap.add_argument("--refs", type=Path, default=DATA / "references.json")
-    ap.add_argument("--sanity", type=Path, default=DATA / "sanity.json")
     ap.add_argument("--heartbeats", type=int, default=leanrun.HEARTBEATS)
     ap.add_argument("--errors", type=Path)
     a = ap.parse_args(argv)
     refs = json.loads(a.refs.read_text())["references"]
-    sanity = json.loads(a.sanity.read_text()) if a.sanity.is_file() else None
     statements, bad = load_statements(a.statements, a.ids, refs)
     for x in bad:
         print("skipped:", x)
     try:
-        out = run(statements, refs, sanity, a.heartbeats, a.errors)
+        out = run(statements, refs, a.heartbeats, a.errors)
     except leanrun.BatchFailed as ex:
         print(f"FAILED RUN (the Lean batch did not finish; no verdicts): {ex}")
         return 2

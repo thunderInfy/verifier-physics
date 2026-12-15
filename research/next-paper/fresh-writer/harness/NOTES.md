@@ -163,9 +163,9 @@ obligation's outcome changed, so no unit's outcome or direction changed (D1-D4: 
 127/127 at both, `dryrun/sanity_2N.json`) [tested]. The harness's own obligations are small (mostly `Iff.rfl`,
 linarith on a few atoms, ring on one leaf, norm_num at a point); N is twice Lean's default.
 
-## Dry runs
+## Dry runs (first version)
 
-DRYRUN_RESULTS
+`dryrun/TABLES.md` (generated). D1 123 units: 96 MATCH, 27 MISMATCH; D2 121/121 MATCH; D3 283 mutants: 12 MATCH, 199 MISMATCH, 72 UNDECIDED; D4 8/8 MATCH; the same at 2N. (The table the previous worker left uncommitted said D3 197 / 74; its own d3_equiv.json already said 199 / 72: the table was older than the run.)
 
 ## Where the code or the data did not match the brief
 
@@ -254,3 +254,76 @@ the group in sorted order; the `--map` file is now the stage manifest `{ids, dup
   section 5's task line (claims, holds / fails, stratum, conclusion), the stager its own `tasks.md` line (claim
   field, claim kind with its registry gloss, task). The stager's task line is not yet the PREREG's (it does not name
   the conclusion predicate, `OPEN.md` item 6): to be aligned when the writer stager is fixed for signature.
+
+### Per-direction scoring (`structure.py`, `equiv.py`, item 1) [code; tested in test_harness.py; run in C1-C5]
+
+- **Normal form** (`structure.split`): one block of one quantifier over the real parameters, a domain, a literal.
+  `¬ ∀ x, D → B` and `∃ x, D ∧ ¬ B` are one form (quantifier `exists`, literal `¬ B`); a leading `¬` flips the
+  quantifier and the literal. Order literals are read with the order of the reals: `a < b` is `¬ (b ≤ a)`, `a ≠ b` is
+  `¬ (a = b)`, so `¬ 0 ≤ Q` and `Q < 0` are one literal (PREREG-S revision 2, section 7 step 1).
+- **Step 2** (the literal and the quantifier): literal signs differ -> MISMATCH `polarity`; fresh existential against
+  a universal reference -> MISMATCH `quantifier` (both decided by structure, no Lean obligation); fresh universal
+  against an existential reference -> OVERSTRONG if a common point of the two domains with equal terms is checked in
+  Lean (`mix_dom`, `mix_eq`), else UNDECIDED.
+- **Obligations** (same quantifier). A is the domain on which the fresh statement must say what the reference says:
+  universal `A = Dom_ref`, existential `A = Dom_fresh`; B the other. `incA: A ⊆ B`, `incB: B ⊆ A`, `eqA`: the bodies'
+  terms equal on A, by the leaf alignment and the EQ battery (congruence; never "both bodies true"). A relation
+  `l R r` between real terms is one leaf, `r - l` (up to sign for `=` / `≠`), closed by an equation of the two
+  differences and linarith.
+- **Witnesses**: domain points in A \ B (wA) and B \ A (wB), and a **term witness** (wT, new): a parameter point of A
+  and a state (vectors for `Fin n → ℝ`, rationals for reals) where a leaf pair differs, with every guard of the leaf
+  true there (the premises above it; for `Conserves D g` / `MonotoneOn3 C H`, the domain predicate at each argument
+  of the compared function), checked by `norm_num` on the closed instance. The old body witness (one body true, the
+  other false) is gone: a term witness is what the term criterion needs.
+- **Labels**, in this order: ELAB_FAIL; MISMATCH polarity / quantifier; STRUCTURE_DIFFERS (to the reads);
+  HARNESS_ERROR (an inclusion or eqA proved and a witness against it); MATCH (incA, incB, eqA); POLE-ONLY;
+  LAM-CONVENTION; OVERSTRONG (incA and eqA proved, a wB witness accepted) -> OS-PROVED (the fresh statement proved
+  in the batch, or, PREREG-S rev. 2 C1, its text is the store's accepted text for the unit: R4) / OS-FALSE (its
+  negation proved in the batch) / OS-UNDECIDED (to the reads); MISMATCH with a witness: `terms differ` (wT),
+  `incomparable` (wA and wB), `weaker` (wA, incB proved); else UNDECIDED, which goes straight to the reads (no
+  read-back step).
+- **The fresh statement proved or refuted** (`witness.lit_proof`): an existential by a point of its domain where the
+  body's decider settles the literal in Lean (NonnegComb weights, TVD / LMP / Conserves / MonotoneOn3 / identity
+  refutations by searched states); a universal when every parameter is pinned (a concrete point), or for NonnegComb of
+  an update linear in the stencil (its weights, `nonnegComb_of`, the battery), or for an identity (intros, EQ). Any
+  other universal stays OS-UNDECIDED.
+
+### Concrete instances (item 2) [code; tested]
+
+A fresh statement with no parameter where the reference has some: parameters the reference's body never uses are
+added with no hypothesis (`∀ lam, B` with lam not in B says B: a consistency statement without lam); a used
+parameter is pinned at the point where every aligned leaf of the reference equals the fresh one at the probe states
+(`witness.pin_point`: the reference's candidate points and every p/q with q <= 12, |p/q| <= 4). The concrete
+instance is then the statement over the domain `lam = c`, with the reference's quantifier (at one point ∀ and ∃ say
+the same): a concrete negation is an existential at a point. No such point: STRUCTURE_DIFFERS.
+
+### POLE-ONLY and LAM-CONVENTION (item 3) [code; tested; run in C1, C3]
+
+Decided by the proofs; eligibility only from the reference: POLE-ONLY needs a parameter `lam` and a reference whose
+source text (the pinned writer's) divides by lam (`build_10ii.divides_by_lam`, the same test as population.txt's
+lam_pole column); LAM-CONVENTION a conservation or consistency reference with a parameter `lam`.
+
+- POLE-ONLY: MATCH fails, `pole_incA`, `pole_incB`, `pole_eq` (the three with `lam ≠ 0` added to both domains) are all
+  proved, at least one witness is accepted, and every accepted witness has lam = 0. For a pole unit that is not
+  POLE-ONLY, the witnesses at lam = 0 are set aside and the lam ≠ 0 obligations stand in for incA, incB, eqA (R5: a
+  difference at lam = 0 only is not an error), so u20 (range [-1, 1]) is MISMATCH weaker on its nu < 0 witness.
+- LAM-CONVENTION: MATCH fails and `lc_incA`, `lc_incB`, `lc_eq` (with `0 < lam` added to both domains) and
+  `lc_cover` (`Dom_ref ∧ 0 < lam → Dom_fresh`: the fresh domain holds every lam > 0) are proved. Checked before
+  OVERSTRONG: a conservation statement with no lam range is LAM-CONVENTION, not OS.
+- Tests: u09's store text with the pole obligations proved -> POLE-ONLY; u20's store text with `pole_incA` failing ->
+  MISMATCH weaker; u09 with eligibility off -> MISMATCH (test_rules_pole_only_vs_u20).
+
+### Heartbeats (v2)
+
+N = 4000000 (`leanrun.HEARTBEATS`), PREREG-S section 7 (a) (lean_cert's own cap; the first version used 400000,
+recorded in each `dryrun/` file); every control is repeated at 2N = 8000000 (`controls.py run <C> --heartbeats
+8000000`, outputs `_2N`).
+
+### Known limits of the normal form [code]
+
+- Untyped binders count as ℝ. Lean elaborates the fresh text itself (`elab`), but the obligations restate it from the
+  split: a parameter Lean infers as ℕ (`∀ lam > 0, ...` with lam used nowhere else) would be compared as a real.
+- No obligation checks that the split's normal form is the fresh text (`F ↔ NF`): the parser and `split` are
+  trusted for that (tests: parser round trip, the four negation forms, the order literals).
+- A fresh existential against a universal reference is MISMATCH `quantifier` by structure; PREREG-S asks for a
+  witness (two points of the reference's domain with different term values), which is not written.

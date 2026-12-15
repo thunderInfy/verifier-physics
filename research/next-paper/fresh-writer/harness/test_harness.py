@@ -113,8 +113,8 @@ def test_structure_differs():
     r = S.split(UPWIND_REF)
     with pytest.raises(S.StructureError):
         S.rename_params(S.split("∀ lam g : ℝ, NonnegComb (fun w : Fin 5 → ℝ => w 2)"), r)
-    with pytest.raises(S.StructureError):
-        S.rename_params(S.split("¬ (" + UPWIND_REF + ")"), r)
+    neg = S.split("¬ (" + UPWIND_REF + ")")          # v2: the literal's sign is compared in equiv.py (step 2)
+    assert neg.neg and neg.quant == "exists" and not r.neg and r.quant == "forall"
     f = S.rename_params(S.split("∀ nu : ℝ, 0 ≤ nu → TVD (fun w : Fin 5 → ℝ => w 2)"), r)
     with pytest.raises(S.StructureError):
         S.align(f.body, r.body)
@@ -125,7 +125,7 @@ def test_align_pairs_leaves_and_renames():
     f = S.rename_params(S.split("∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → NonnegComb (fun v : Fin 5 → ℝ => (1 - nu) * v 2 + nu * v 1)"), r)
     leaves = S.align(f.body, r.body)
     assert len(leaves) == 1
-    lf, lr, scope = leaves[0]
+    lf, lr, scope = leaves[0].f, leaves[0].r, leaves[0].scope
     assert "nu" not in T.free(lf) and "lam" in T.free(lf) and [n for n, _ in scope] == ["w"]
     assert S.align(r.body, r.body) == []
 
@@ -267,3 +267,198 @@ def test_stage_refuses_and_leaves_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(SW, "plan", leaky)
     ids, bad = SW.stage([key], out)
     assert any("0 < lam" in x for x in bad) and not out.exists()
+
+
+# ---------------------------------------------------------------- v2: per-direction scoring (items 1-3)
+
+REFS_PATH = HERE / "data" / "references.json"
+UPW_REF_KEY = 'benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0'
+U13_KEY = 'benchmark/outside ["upwind-advection.json", {}] #1'
+
+
+def _refs():
+    return json.loads(REFS_PATH.read_text())["references"]
+
+
+def _units():
+    return {u["key"]: u for u in json.loads((HERE / "data" / "store_units.json").read_text())["units"]}
+
+
+def _label(fresh: str, key: str, accept, elig=None) -> tuple[dict, dict]:
+    """equiv.outcome on a plan whose Lean answers are given by accept(name) (no Lean run here: this checks the
+    rules that map Lean's answers to a label)."""
+    import equiv
+    p = equiv.plan(0, fresh, _refs()[key], elig)
+    res = {name: bool(accept(name)) for name, _, _ in p["items"]}
+    return equiv.outcome(p, res), p
+
+
+def _accept(true_prefixes=(), false_prefixes=()):
+    def f(name):
+        if any(name.startswith(x) for x in false_prefixes):
+            return False
+        return name.startswith("elab") or any(name.startswith(x) for x in true_prefixes)
+    return f
+
+
+@pytest.mark.parametrize("text", [
+    "∃ lam : ℝ, (0 : ℝ) ≤ lam ∧ lam ≤ 2 ∧ ¬ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))",
+    "∃ lam : ℝ, ((0 : ℝ) ≤ lam ∧ lam ≤ 2) ∧ ¬ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))",
+    "¬ ∀ lam ∈ Set.Icc (0 : ℝ) 2, NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))",
+    "∃ lam > (0 : ℝ), lam ≤ 2 ∧ ¬ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))",
+])
+def test_negation_normal_form(text):
+    """Item 1: `¬ ∀ x, D → B` and `∃ x, D ∧ ¬ B` are one normal form."""
+    sp = S.split(text)
+    assert sp.neg and sp.quant == "exists" and sp.names == ["lam"] and T.head(sp.body) == "NonnegComb"
+    assert 1 <= len(sp.hyps) <= 2
+
+
+def test_normal_form_quantifier_sign_and_order_literals():
+    sp = S.split("∃ lam : ℝ, 0 ≤ lam ∧ NonnegComb (fun w : Fin 5 → ℝ => w 2)")
+    assert sp.quant == "exists" and not sp.neg
+    sp = S.split("∀ lam : ℝ, 0 ≤ lam → ¬ NonnegComb (fun w : Fin 5 → ℝ => w 2)")
+    assert sp.quant == "forall" and sp.neg
+    a = S.split("¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ uL * uR - 1)")
+    b = S.split("∃ lam uL uR : ℝ, 0 < lam ∧ uL * uR - 1 < 0")
+    assert (a.quant, a.neg, a.body, a.hyps) == (b.quant, b.neg, b.body, b.hyps) == \
+        ("exists", True, T.normalize(T.parse("0 ≤ uL * uR - 1")), [T.normalize(T.parse("0 < lam"))])
+    with pytest.raises(S.StructureError):
+        S.split("∃ lam : ℝ, 0 ≤ lam ∧ TVD (fun w : Fin 5 → ℝ => w 2) ∧ NonnegComb (fun w : Fin 5 → ℝ => w 2)")
+
+
+def test_concrete_instance_is_an_existential_at_a_point():
+    """Item 2: `¬ P(H at lam = 2)` is read as `∃ lam, lam = 2 ∧ ¬ P(H)` against the reference's parameters."""
+    rs = S.split(_refs()[UPW_REF_KEY]["statement"])
+    fs = S.fit_params(S.split("¬ NonnegComb (fun w : Fin 5 → ℝ => w 2 - 2 * (w 2 - w 1))"), rs, pin=W.pin_point)
+    assert fs.neg and fs.quant == "exists" and fs.pinned == {"lam": Fraction(2)} and fs.names == ["lam"]
+    assert fs.hyps == [("bin", "=", ("id", "lam"), T.num(Fraction(2)))]
+    with pytest.raises(S.StructureError):        # no parameter point gives these terms
+        S.fit_params(S.split("¬ NonnegComb (fun w : Fin 5 → ℝ => w 3)"), rs, pin=W.pin_point)
+    import equiv
+    p = equiv.plan(0, "¬ NonnegComb (fun w : Fin 5 → ℝ => w 2 - 2 * (w 2 - w 1))", _refs()[UPW_REF_KEY])
+    assert "os_prove" in p["ob"] and p["pinned"] == {"lam": "2"}
+
+
+def test_unused_parameter_is_padded():
+    r = S.split("∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → q 0 = q 0")
+    f = S.fit_params(S.split("∀ q : Fin 1 → ℝ, True → q 0 = q 0"), r)
+    assert f.names == ["lam"] and f.hyps == [] and f.padded == ["lam"]
+
+
+def test_relation_leaf_is_the_difference_up_to_sign():
+    r = T.normalize(T.parse("∀ q : Fin 1 → ℝ, q 0 + 1 = 2 * q 0"))
+    f = T.normalize(T.parse("∀ q : Fin 1 → ℝ, 2 * q 0 = 1 + q 0"))
+    (leaf,) = S.align(f, r)
+    assert leaf.mode == "diff±"
+    assert not any(W.differs(leaf, *W.leaf_values(leaf, {}, env)) for env in W.state_envs(leaf.scope))
+    proof = "\n".join(S.iff_proof(f, r, S.Names()))
+    assert "= (-(" in proof and "linarith" in proof
+
+
+def test_term_witness_on_a_changed_stencil():
+    ref = _refs()[U13_KEY]["statement"]
+    rs = S.split(ref)
+    fs = S.rename_params(S.split(ref.replace("(w 1)", "(w 3)")), rs)
+    w = W.term_witness(rs.names, rs.hyps, S.align(fs.body, rs.body))
+    assert w and "python_only" not in w and w["fresh_value"] != w["ref_value"]
+    assert w["conjuncts"][-1].count("≠") == 1 and "w " not in w["conjuncts"][-1]
+
+
+def test_term_witness_respects_guards():
+    """A difference only where the guard (a premise over the state) fails is no witness."""
+    r = T.normalize(T.parse("∀ q : Fin 1 → ℝ, q 0 < 0 → q 0 = q 0"))
+    f = T.normalize(T.parse("∀ q : Fin 1 → ℝ, q 0 < 0 → q 0 = |q 0| * (-1)"))
+    assert W.term_witness([], [], S.align(f, r)) is None
+    f2 = T.normalize(T.parse("∀ q : Fin 1 → ℝ, q 0 < 0 → q 0 = |q 0|"))
+    assert W.term_witness([], [], S.align(f2, r)) is not None
+
+
+def test_rules_store_text_is_weaker_at_lam0():
+    out, _ = _label(_units()[U13_KEY]["statement"], U13_KEY, _accept(("incB", "eqA", "wA")))
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "weaker"
+
+
+def test_rules_pole_only_vs_u20():
+    """Item 3. u09 (Harten Q, range [0, hi]): the store differs from the reference only at lam = 0 -> POLE-ONLY when
+    the lam ≠ 0 obligations are proved. u20 (Lax-Friedrichs, range [-1, 1]): its gap covers nu < 0, so the
+    lam ≠ 0 inclusion cannot be proved and the nonzero domain witness stands -> MISMATCH weaker, not POLE-ONLY."""
+    us = _units()
+    u09 = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'
+    out, p = _label(us[u09]["statement"], u09, _accept(("incB", "pole_", "wA", "wT")))
+    assert p["pole"] and p["witnesses"] and all(w["point"]["lam"] == "0" for w in p["witnesses"])
+    assert out["outcome"] == "POLE-ONLY"
+    u20 = 'benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}] #0'
+    out, p = _label(us[u20]["statement"], u20,
+                    _accept(("incB", "pole_incB", "pole_eq", "wA", "wT")), None)
+    assert p["pole"] and any(w["point"]["lam"] != "0" for w in p["witnesses"] if w["role"] == "A")
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "weaker"
+    # the same Lean answers without eligibility (no pole in the reference's source text) never give POLE-ONLY
+    out, _ = _label(us[u09]["statement"], u09, _accept(("incB", "wA", "wT")), {"pole": False, "lamconv": False})
+    assert out["outcome"] == "MISMATCH"
+
+
+def test_rules_lam_convention_and_overstrong():
+    refs = _refs()
+    cons = "schemes/advection-upwind.json #1"
+    out, p = _label(refs[cons]["statement"].replace("0 < lam → ", ""), cons, _accept(("incA", "eqA", "wB", "lc_")))
+    assert p["lamconv"] and out["outcome"] == "LAM-CONVENTION"
+    neg = refs[UPW_REF_KEY]["statement"].replace("∀ lam : ℝ, ", "∀ lam : ℝ, 0 < lam → ")
+    out, p = _label(neg, UPW_REF_KEY, _accept(("incA", "eqA", "wB", "os_prove")))
+    assert "os_prove" in p["ob"] and out["outcome"] == "OS-PROVED" and out["direction"] == "stronger"
+    out, _ = _label(neg, UPW_REF_KEY, _accept(("incA", "eqA", "wB")))
+    assert out["outcome"] == "OS-UNDECIDED"
+    out, _ = _label(neg, UPW_REF_KEY, _accept(("incA", "eqA", "wB", "os_refute")))
+    assert out["outcome"] == "OS-FALSE"
+    out, _ = _label(neg, UPW_REF_KEY, _accept(("incA", "eqA", "incB", "wB")))
+    assert out["outcome"] == "HARNESS_ERROR"
+
+
+def test_os_proved_by_the_store_record():
+    """C1 (PREREG-S rev. 2): the store's accepted text of the unit counts as the proof of an overstrong statement."""
+    import equiv
+    us = _units()
+    k = UPW_REF_KEY
+    p = equiv.plan(0, us[k]["statement"], _refs()[k])
+    res = {n: _accept(("incA", "eqA", "wB"))(n) for n, _, _ in p["items"]}
+    out = equiv.outcome(p, res, {us[k]["statement"]})
+    assert out["outcome"] == "OS-PROVED" and "record" in out["os_proof"]
+    assert equiv.outcome(p, res, set())["outcome"] == "OS-UNDECIDED"
+
+
+def test_rules_step2_polarity_quantifier_terms():
+    refs = _refs()
+    out, _ = _label("¬ (" + refs[U13_KEY]["statement"] + ")", U13_KEY, _accept())
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "polarity"
+    ex = "∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))"
+    out, _ = _label(ex, U13_KEY, _accept())
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "quantifier"
+    out, p = _label(refs[U13_KEY]["statement"].replace("(w 1)", "(w 3)"), U13_KEY, _accept(("incA", "incB", "wT")))
+    assert any(w["role"] == "T" for w in p["witnesses"])
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "terms differ"
+    out, _ = _label(refs[U13_KEY]["statement"], U13_KEY, _accept())
+    assert out["outcome"] == "UNDECIDED" and out["next"] == "located reads"
+
+
+def test_universal_fresh_against_existential_reference():
+    """PREREG-S section 7 step 2: `∀ lam ∈ range, ¬ P` against `∃ lam ∈ range, ¬ P` is OVERSTRONG when a common
+    point with equal terms is checked; here the fresh claim is false (P holds at lam = 0): OS-FALSE."""
+    import equiv
+    ref = _refs()[UPW_REF_KEY]["statement"]
+    inner = ref[len("¬ ("):-1]
+    i = inner.index("PhysVerify.Scheme.")
+    fresh = inner[:i] + "¬ " + inner[i:]
+    p = equiv.plan(0, fresh, _refs()[UPW_REF_KEY])
+    assert p["mixed"] and "mix_dom" in p["ob"] and "os_refute" in p["ob"]
+    res = {n: _accept(("mix_", "os_refute"))(n) for n, _, _ in p["items"]}
+    assert equiv.outcome(p, res)["outcome"] == "OS-FALSE"
+
+
+def test_overstrong_proofs_are_written():
+    rs = S.split(_refs()[UPW_REF_KEY]["statement"])
+    ex = W.lit_proof(rs.names, rs.hyps, rs.body, True, "exists")
+    assert ex and ex["point"]["lam"] > 1 and "not_nonnegComb" in ex["proof"]
+    pinned = [("bin", "=", ("id", "lam"), T.num(Fraction(1, 2)))]
+    assert W.lit_proof(["lam"], pinned, rs.body, False, "forall")
+    assert "nonnegComb_of" in W.lit_proof(["lam"], S.split(_refs()[U13_KEY]["statement"]).hyps, rs.body, False,
+                                          "forall")["proof"]

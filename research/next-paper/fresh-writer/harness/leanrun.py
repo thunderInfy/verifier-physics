@@ -18,7 +18,8 @@ import json
 import re
 from pathlib import Path
 
-HEARTBEATS = 400_000          # N; the dry runs are repeated at 2N (NOTES.md, "Heartbeats")
+HEARTBEATS = 4_000_000        # N, PREREG-S section 7 (a) (lean_cert's cap); every control is repeated at 2N.
+                              # The first version's dry runs (dryrun/) used 400000 (recorded in each file).
 MODULE = "PhysVerify.Scheme"
 OPENS = "PhysVerify PhysVerify.Scheme"
 STOPPED = "maximum number of errors"

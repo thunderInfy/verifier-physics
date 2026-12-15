@@ -1,4 +1,6 @@
-# Dry runs of the fresh-writer harness
+# Dry runs of the fresh-writer harness (first version)
+
+These are the first version's runs (w1421's scorer, heartbeats 400000 and 800000), regenerated from its code at the salvage commit; v2 (per-direction scoring) replaces them by the controls in `../controls/` (NOTES.md, "v2"). `dryrun.py` now runs the v2 scorer.
 
 The positive and negative controls of `../equiv.py` (the harness's definition of done). Nothing here was written by a
 fresh writer: every input is a statement the team already has, a planted change of one, or a hand-written paraphrase.
