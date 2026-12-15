@@ -595,6 +595,41 @@ def test_conserves_os_prove_rules():
     assert "os_prove_route" not in p
 
 
+def test_burgers_nonconservative_lam_unstated_routes(monkeypatch):
+    """(revision 9, A''; OPEN 32 (a), tested from the plan, no Lean) The population's one REFUTED conservation unit
+    (the nonconservative Burgers update, no Φ_ref): its faithful statement with the lam range dropped is a negated,
+    LAM-CONVENTION-eligible literal. The telescoping route is never tried for it (it is tried only for a universal,
+    un-negated literal); its os_prove is the old one (witness.lit_proof: a point and a searched state); no os_refute is
+    stated, so LC-FALSE is not reachable there (os_prove proved: LC-PROVED; not proved: LC-UNDECIDED)."""
+    import equiv
+
+    def never(*a, **k):
+        raise AssertionError("conserves_proof (the telescoping route) called for a negated literal")
+    monkeypatch.setattr(W, "conserves_proof", never)
+    ref = _refs()[NONCONS_KEY]
+    assert ref["verdict"] == "REFUTED" and ref["statement"].startswith("¬ (∀ (lam : ℝ), 0 < lam → ")
+    assert W.telescoping_flux(S.split(ref["statement"]).body) is None
+    fresh = ref["statement"].replace("0 < lam → ", "", 1)
+    p = equiv.plan(0, fresh, ref)
+    assert p["neg"] and p["lamconv"] and p["structure"] is None and p["step2"] is None
+    assert "os_prove" in p["ob"] and "os_refute" not in p["ob"] and "os_prove_route" not in p
+    assert {k for k in p["ob"] if k.startswith("lc_")} == {"lc_incA", "lc_incB", "lc_eq", "lc_cover"}
+    (item,) = [it for it in p["items"] if it[0] == "os_prove_u000"]
+    assert item[1].startswith("∃ (lam : ℝ), (True) ∧ ¬ ((PhysVerify.Scheme.Conserves")
+    # lit_proof's proof: a point (lam = -1/2) and a state where one step changes the sum; no telescoping lemma
+    assert item[2].startswith("refine ⟨(((-1) : ℝ) / 2), ?_, ?_⟩") and "conserves_of_telescoping" not in item[2]
+    assert "stepSum" in item[2]
+    base = ("incA", "eqA", "wB", "lc_")
+    out = equiv.outcome(p, {n: _accept(base + ("os_prove",))(n) for n, _, _ in p["items"]})
+    assert out["outcome"] == "LC-PROVED" and "os_prove_route" not in out
+    out = equiv.outcome(p, {n: _accept(base)(n) for n, _, _ in p["items"]})
+    assert out["outcome"] == "LC-UNDECIDED"
+    # LC-FALSE not reachable: whatever Lean answers, no os_refute obligation exists to be proved
+    for extra in ((), ("os_prove",), ("incB",), ("os_prove", "incB")):
+        out = equiv.outcome(p, {n: _accept(base + extra)(n) for n, _, _ in p["items"]})
+        assert out["outcome"] != "LC-FALSE"
+
+
 LEAN_READY = (HERE.parents[3] / "lean" / ".lake" / "packages" / "mathlib").is_dir()
 
 
