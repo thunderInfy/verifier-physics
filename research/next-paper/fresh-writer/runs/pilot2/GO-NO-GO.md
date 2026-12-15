@@ -9,8 +9,8 @@ Signed text: PREREG-S revision 9 (signed commit b6ad1274). Sources: `score.md` /
 NO-GO: the arm stops (PREREG-S section 12, first stop rule: 0 errors among the pilot's scored units). No full writer
 run of the 88.
 
-The signers of revision 9 are named here as the two reviewers. Section 12's second-writer rule is conditioned on the
-full run's family count; with no full run it does not apply, and no Claude writer runs.
+Revision 9 was signed by the two reviewers. Section 12's second-writer rule is conditioned on the full run's family
+count; with no full run it does not apply, and no Claude writer runs.
 
 The other stop rules, as `score.md` prints them: (d) not fired (2 of 10 routed to or labelled by the reads);
 ELAB_FAIL / MISSING not fired (0 of 10); engine or model mismatch not fired (no FAILED run, writer or referee). The
@@ -95,7 +95,13 @@ out of S) equal the primary rows (0 unclear, 0 missing).
 
 **Agreement** (mismatch vs the rest, 10 units both reviewed): raw 0.9000, kappa 0.0000; per cluster 9/10 = 0.9000
 (exact 95% [0.5550, 0.9975], per unit); per cluster 0.9000 over m = 10 (95% [0.7000, 1.0000], cluster bootstrap,
-B = 10000, SEED_B, percentile (the 250th and 9751st of the sorted replicates)).
+B = 10000, SEED_B, percentile (the 250th and 9751st of the sorted replicates)). Kappa is 0 by construction here, not
+a sign of chance-level agreement: the claude rater gave `mismatch` on 0 of the 10 units, so the expected agreement
+(0.9 x 1 + 0.1 x 0 = 0.9000) equals the observed (0.9000). The one split is s2/w09, which is unscored.
+
+`score.md`'s agreement line labels its first rate 'per cluster' although that rate is per unit (`harness/score.py`,
+the line building 'Agreement (mismatch vs the rest' prints `per cluster` before `_rate_md`, which prints both grains);
+the counts are right. See `OPEN.md`.
 
 ## Aborted launches (disclosure)
 

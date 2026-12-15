@@ -524,3 +524,9 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     `review.clean.json`) in `SCORING.md`, or make the scorer accept `review.json.clean.json`. To be fixed only if the
     harness is used again (e.g. the seeded-mutant referee work); not an amendment of revision 9 (the harness is
     frozen under it).
+35. **Harness labels in `score.md` that do not match what is counted: open (fix only if the harness is used again).**
+    (i) The referee false-alarm line is headed "mismatch on MATCH / BINDER-ORDER / OS-PROVED" but its count includes
+    LC-PROVED (pilot 2: 0/9 = MATCH 0/5 + LC-PROVED 0/4, which is section 10's faithful set). (ii) The agreement line
+    prints "per cluster" before `_rate_md`, which prints the per-unit rate and then the per-cluster one, so the
+    per-unit rate is labelled per cluster. Counts are right; only labels are wrong. Pilot 2's record
+    (`runs/pilot2/GO-NO-GO.md`) notes both. Not an amendment of revision 9 (the harness is frozen under it).
