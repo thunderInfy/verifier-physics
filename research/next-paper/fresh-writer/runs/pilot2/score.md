@@ -65,6 +65,38 @@ Families: none (replicated [], new []); errors outside a family: 0; atom pending
 
 Errors by position in the writer run (descriptive): 1-5: 0/5, 6-10: 0/4
 
+## Referee side (section 10)
+
+| bundle | rater | run | failed | engine | model | effort | brief |
+|---|---|---|---|---|---|---|---|
+| r453239 | codex | codex | no | codex | gpt-6.3-astra | high | 51198a78b072f996 |
+| r453239 | claude | claude | no | claude | claude-opus-5-5 | high | 51198a78b072f996 |
+
+### codex
+
+Reviewed 10 units. Catches (mismatch on a MISMATCH unit): n = 0; unclear 0, missing 0.
+- excluding unclear+missing (sensitivity): S - unclear - missing = 0: no rate (S minus 0 unclear or missing)
+False alarms (mismatch on MATCH / BINDER-ORDER / OS-PROVED): 0/9 = 0.0000 (exact 95% [0.0000, 0.3363], per unit); per cluster 0.0000 over m = 9 (95% [0.0000, 0.2831], all cluster scores 0); no event: one-sided 0.2831 per unit (rule of three 0.3333), 0.2831 per cluster; unclear 0, missing 0. MATCH 0/5, BINDER-ORDER 0/0, OS-PROVED 0/0, LC-PROVED 0/4.
+- excluding unclear+missing (sensitivity): 0/9 = 0.0000 (exact 95% [0.0000, 0.3363], per unit); per cluster 0.0000 over m = 9 (95% [0.0000, 0.2831], all cluster scores 0); no event: one-sided 0.2831 per unit (rule of three 0.3333), 0.2831 per cluster (S minus 0 unclear or missing)
+- false alarms OS-PROVED: n = 0; unclear 0, missing 0
+  - excluding unclear+missing (sensitivity): S - unclear - missing = 0: no rate (S minus 0 unclear or missing)
+- false alarms LC-PROVED: 0/4 = 0.0000 (exact 95% [0.0000, 0.6024], per unit); per cluster 0.0000 over m = 4 (95% [0.0000, 0.5271], all cluster scores 0); no event: one-sided 0.5271 per unit (rule of three 0.7500), 0.5271 per cluster; unclear 0, missing 0
+  - excluding unclear+missing (sensitivity): 0/4 = 0.0000 (exact 95% [0.0000, 0.6024], per unit); per cluster 0.0000 over m = 4 (95% [0.0000, 0.5271], all cluster scores 0); no event: one-sided 0.5271 per unit (rule of three 0.7500), 0.5271 per cluster (S minus 0 unclear or missing)
+- unscored labels: benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}] #0 [POLE-ONLY]: mismatch
+
+### claude
+
+Reviewed 10 units. Catches (mismatch on a MISMATCH unit): n = 0; unclear 0, missing 0.
+- excluding unclear+missing (sensitivity): S - unclear - missing = 0: no rate (S minus 0 unclear or missing)
+False alarms (mismatch on MATCH / BINDER-ORDER / OS-PROVED): 0/9 = 0.0000 (exact 95% [0.0000, 0.3363], per unit); per cluster 0.0000 over m = 9 (95% [0.0000, 0.2831], all cluster scores 0); no event: one-sided 0.2831 per unit (rule of three 0.3333), 0.2831 per cluster; unclear 0, missing 0. MATCH 0/5, BINDER-ORDER 0/0, OS-PROVED 0/0, LC-PROVED 0/4.
+- excluding unclear+missing (sensitivity): 0/9 = 0.0000 (exact 95% [0.0000, 0.3363], per unit); per cluster 0.0000 over m = 9 (95% [0.0000, 0.2831], all cluster scores 0); no event: one-sided 0.2831 per unit (rule of three 0.3333), 0.2831 per cluster (S minus 0 unclear or missing)
+- false alarms OS-PROVED: n = 0; unclear 0, missing 0
+  - excluding unclear+missing (sensitivity): S - unclear - missing = 0: no rate (S minus 0 unclear or missing)
+- false alarms LC-PROVED: 0/4 = 0.0000 (exact 95% [0.0000, 0.6024], per unit); per cluster 0.0000 over m = 4 (95% [0.0000, 0.5271], all cluster scores 0); no event: one-sided 0.5271 per unit (rule of three 0.7500), 0.5271 per cluster; unclear 0, missing 0
+  - excluding unclear+missing (sensitivity): 0/4 = 0.0000 (exact 95% [0.0000, 0.6024], per unit); per cluster 0.0000 over m = 4 (95% [0.0000, 0.5271], all cluster scores 0); no event: one-sided 0.5271 per unit (rule of three 0.7500), 0.5271 per cluster (S minus 0 unclear or missing)
+- unscored labels: benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}] #0 [POLE-ONLY]: match
+
+Agreement (mismatch vs the rest, 10 units both reviewed): raw 0.9000, kappa 0.0000; per cluster 9/10 = 0.9000 (exact 95% [0.5550, 0.9975], per unit); per cluster 0.9000 over m = 10 (95% [0.7000, 1.0000], cluster bootstrap, B = 10000, SEED_B, percentile (the 250th and 9751st of the sorted replicates)).
 
 ## Stop rules (section 12)
 

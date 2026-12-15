@@ -4,6 +4,7 @@
  "extra": [],
  "format": "P2 arm S score report, v1",
  "inputs": {
+  "bundle_map": "d9bf285699c12e9f71100377cc41af8308babb042f25c771eb2d257b1b3bb6f8",
   "population_map": "c40cd830d0aa0d2fc3da5bcfa46c3116998720a99167d3ca5d85041c196fd421",
   "population_txt": "01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94",
   "reads": "aa4c7bece2eff5eba0cc8bcaa7f64c3404896be4467ec47710bf54b5b9e4bf49",
@@ -22,6 +23,618 @@
  },
  "phase": "pilot",
  "reads_for_unknown_units": [],
+ "referee": {
+  "agreement": {
+   "kappa": {
+    "exact": "0",
+    "value": 0.0
+   },
+   "n": 10,
+   "note": "mismatch vs the rest, over the units both raters gave a verdict (all labels); descriptive; kappa per unit only",
+   "per_cluster": {
+    "k": 9,
+    "n": 10,
+    "per_cluster": {
+     "headline": true,
+     "interval": [
+      {
+       "exact": "7/10",
+       "value": 0.7
+      },
+      {
+       "exact": "1",
+       "value": 1.0
+      }
+     ],
+     "m": 10,
+     "method": "cluster bootstrap, B = 10000, SEED_B, percentile (the 250th and 9751st of the sorted replicates)",
+     "rate": {
+      "exact": "9/10",
+      "value": 0.9
+     }
+    },
+    "per_unit": {
+     "cp95": [
+      {
+       "exact": "1249712604274225/2251799813685248",
+       "value": 0.5549838829718046
+      },
+      {
+       "exact": "4492211921979881/4503599627370496",
+       "value": 0.9974714214555382
+      }
+     ],
+     "note": "per unit; does not account for the correlation within clusters",
+     "rate": {
+      "exact": "9/10",
+      "value": 0.9
+     }
+    }
+   },
+   "raw": {
+    "exact": "9/10",
+    "value": 0.9
+   }
+  },
+  "claude": {
+   "catches": {
+    "all": {
+     "match": 0,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 0,
+     "rate": {
+      "k": 0,
+      "n": 0
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 0,
+      "no_rate": "S - unclear - missing = 0: no rate",
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged"
+     },
+     "unclear": 0
+    },
+    "by_direction": {},
+    "by_family": {},
+    "by_stratum": {}
+   },
+   "caught_by_prover": [],
+   "false_alarms": {
+    "BINDER-ORDER": {
+     "match": 0,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 0,
+     "unclear": 0
+    },
+    "LC-PROVED": {
+     "match": 4,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 4,
+     "rate": {
+      "k": 0,
+      "n": 4,
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.5271291954984121
+       ],
+       "m": 4,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "84775285890735/140737488355328",
+         "value": 0.6023646356164747
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.5271291954984121,
+       "per_unit_one_sided": 0.5271291954984121,
+       "rule_of_three": 0.75
+      }
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 4,
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged",
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.5271291954984121
+       ],
+       "m": 4,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "84775285890735/140737488355328",
+         "value": 0.6023646356164747
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.5271291954984121,
+       "per_unit_one_sided": 0.5271291954984121,
+       "rule_of_three": 0.75
+      }
+     },
+     "unclear": 0
+    },
+    "MATCH": {
+     "match": 5,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 5,
+     "unclear": 0
+    },
+    "OS-PROVED": {
+     "match": 0,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 0,
+     "rate": {
+      "k": 0,
+      "n": 0
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 0,
+      "no_rate": "S - unclear - missing = 0: no rate",
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged"
+     },
+     "unclear": 0
+    },
+    "faithful": {
+     "match": 9,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 9,
+     "rate": {
+      "k": 0,
+      "n": 9,
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.2831288355631135
+       ],
+       "m": 9,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "757206231138731/2251799813685248",
+         "value": 0.33626711687994293
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.2831288355631135,
+       "per_unit_one_sided": 0.2831288355631135,
+       "rule_of_three": 0.3333333333333333
+      }
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 9,
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged",
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.2831288355631135
+       ],
+       "m": 9,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "757206231138731/2251799813685248",
+         "value": 0.33626711687994293
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.2831288355631135,
+       "per_unit_one_sided": 0.2831288355631135,
+       "rule_of_three": 0.3333333333333333
+      }
+     },
+     "unclear": 0
+    }
+   },
+   "reviewed": 10,
+   "targets_not_reviewed": [],
+   "unscored": [
+    {
+     "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+     "label": "POLE-ONLY",
+     "narrowed": false,
+     "verdict": "match"
+    }
+   ]
+  },
+  "codex": {
+   "catches": {
+    "all": {
+     "match": 0,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 0,
+     "rate": {
+      "k": 0,
+      "n": 0
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 0,
+      "no_rate": "S - unclear - missing = 0: no rate",
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged"
+     },
+     "unclear": 0
+    },
+    "by_direction": {},
+    "by_family": {},
+    "by_stratum": {}
+   },
+   "caught_by_prover": [],
+   "false_alarms": {
+    "BINDER-ORDER": {
+     "match": 0,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 0,
+     "unclear": 0
+    },
+    "LC-PROVED": {
+     "match": 4,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 4,
+     "rate": {
+      "k": 0,
+      "n": 4,
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.5271291954984121
+       ],
+       "m": 4,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "84775285890735/140737488355328",
+         "value": 0.6023646356164747
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.5271291954984121,
+       "per_unit_one_sided": 0.5271291954984121,
+       "rule_of_three": 0.75
+      }
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 4,
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged",
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.5271291954984121
+       ],
+       "m": 4,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "84775285890735/140737488355328",
+         "value": 0.6023646356164747
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.5271291954984121,
+       "per_unit_one_sided": 0.5271291954984121,
+       "rule_of_three": 0.75
+      }
+     },
+     "unclear": 0
+    },
+    "MATCH": {
+     "match": 5,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 5,
+     "unclear": 0
+    },
+    "OS-PROVED": {
+     "match": 0,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 0,
+     "rate": {
+      "k": 0,
+      "n": 0
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 0,
+      "no_rate": "S - unclear - missing = 0: no rate",
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged"
+     },
+     "unclear": 0
+    },
+    "faithful": {
+     "match": 9,
+     "mismatch": 0,
+     "missing": 0,
+     "n": 9,
+     "rate": {
+      "k": 0,
+      "n": 9,
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.2831288355631135
+       ],
+       "m": 9,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "757206231138731/2251799813685248",
+         "value": 0.33626711687994293
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.2831288355631135,
+       "per_unit_one_sided": 0.2831288355631135,
+       "rule_of_three": 0.3333333333333333
+      }
+     },
+     "sensitivity_excl_unclear_missing": {
+      "dropped_unclear_missing": 0,
+      "k": 0,
+      "n": 9,
+      "note": "sensitivity: S minus the unclear and missing units; the primary rate counts them as not flagged",
+      "per_cluster": {
+       "headline": true,
+       "interval": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        0.2831288355631135
+       ],
+       "m": 9,
+       "method": "all cluster scores 0: exact one-sided 95% bound on the share of clusters with an event",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "per_unit": {
+       "cp95": [
+        {
+         "exact": "0",
+         "value": 0.0
+        },
+        {
+         "exact": "757206231138731/2251799813685248",
+         "value": 0.33626711687994293
+        }
+       ],
+       "note": "per unit; does not account for the correlation within clusters",
+       "rate": {
+        "exact": "0",
+        "value": 0.0
+       }
+      },
+      "zero_event": {
+       "per_cluster_one_sided": 0.2831288355631135,
+       "per_unit_one_sided": 0.2831288355631135,
+       "rule_of_three": 0.3333333333333333
+      }
+     },
+     "unclear": 0
+    }
+   },
+   "reviewed": 10,
+   "targets_not_reviewed": [],
+   "unscored": [
+    {
+     "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+     "label": "POLE-ONLY",
+     "narrowed": false,
+     "verdict": "mismatch"
+    }
+   ]
+  }
+ },
+ "referee_runs": [
+  {
+   "bundle": "r453239",
+   "dir": "codex",
+   "duplicate_tags": [],
+   "failed": [],
+   "manifest": {
+    "audit": "Clean-room audit for w1463: 11 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.",
+    "brief_sha256": "51198a78b072f9964d47173c8322f5c20d84be546f6a0f6c447111ed3a76b4b4",
+    "codex_version": "codex-cli 0.177.3",
+    "effort": "high",
+    "engine": "codex",
+    "model": "gpt-6.3-astra",
+    "prompt_sha256": "e471ef42b4b1e2dcc292cf8353cc012b28e1d409d80a07304dde852f308f334f",
+    "session_ok": true,
+    "tool_calls": 11,
+    "tool_calls_naming_outside_paths": 0,
+    "worker": "w1463"
+   },
+   "rater": "codex",
+   "review_sha256": "9bb9f5799a24e9d6921e2020f66d01ead2430dba5a9e6a1928d8695705857487",
+   "unknown_tags": []
+  },
+  {
+   "bundle": "r453239",
+   "dir": "claude",
+   "duplicate_tags": [],
+   "failed": [],
+   "manifest": {
+    "audit": "Clean-room audit for w1464: 26 tool calls; 0 touch a path outside /work, 0 use the network, 10 use the sandbox's private /tmp.",
+    "brief_sha256": "51198a78b072f9964d47173c8322f5c20d84be546f6a0f6c447111ed3a76b4b4",
+    "codex_version": null,
+    "effort": "high",
+    "engine": "claude",
+    "model": "claude-opus-5-5",
+    "prompt_sha256": "e471ef42b4b1e2dcc292cf8353cc012b28e1d409d80a07304dde852f308f334f",
+    "session_ok": true,
+    "tool_calls": 26,
+    "tool_calls_naming_outside_paths": 0,
+    "worker": "w1464"
+   },
+   "rater": "claude",
+   "review_sha256": "94fce305b5678a995b9cabbce0e9b88826f00e5b48c23da84a75ac0895a18776",
+   "unknown_tags": []
+  }
+ ],
  "run": "pilot2",
  "score_py_sha256": "5c674e2911e0b8c4e815db4fe248b12711ee3470fac0959289754e0443b3393f",
  "stop_rules": [
