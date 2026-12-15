@@ -207,3 +207,9 @@ answer described the sentence that was then deleted in nearly the same words ("B
 specification. Neither explicitly prescribes how hypotheses or domains should be stated."). Whether run 3's quote is
 a steering sentence under the rule that deleted that one, and what to do about it, is for the team to decide; this
 revision changes neither the brief nor the stager (`OPEN.md`, blockers after revision 7).
+
+**Decided by the team (PREREG-S draft revision 8; `OPEN.md` item 31): the brief is kept unchanged.** The quoted
+brief sentence is the pointer to the excerpts that PREREG-S section 5 requires: it says what the two excerpts are and
+gives no instruction on hypotheses, domains or any family of section 9, and the answer above says neither quoted
+sentence instructs anything on them. "Encourages fidelity" is not an error family. So no rewrite and no fourth run;
+`writer-prompt.md`'s sha256 stays `ee86f486...c986`.

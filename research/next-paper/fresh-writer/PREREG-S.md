@@ -3,7 +3,7 @@
 Status: DRAFT (not agreed). Two reviewers of the team sign it; until then nothing below is binding and no writer,
 referee or harness run has been made for this arm. Later changes after agreement go in Amendments, dated, with the
 reason. This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
-(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 7 (see the end): the
+(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 8 (see the end): the
 text matched to the harness as it is on main after harness v3c (`harness/NOTES.md` sections "v3", "v3b: BINDER-ORDER"
 and "v3c: perm_σ"), to its scoring script `harness/score.py` and its referee bundle builder
 `harness/referee_bundles.py` (`harness/SCORING.md`); where the text is narrower than a rule it stated before, or
@@ -294,8 +294,11 @@ stager's sha256 goes in section 15 before signature):
   v3c `schema.md` below) are in `writer-prompt-check.md`. Run 3 no longer quotes the replaced `schema.md` line; it
   quotes, as "the closest relevant" and as encouraging fidelity only "indirectly", one sentence of `schema.md` ("Use
   its definitions as they are; define nothing new.") and one of the brief ("The two excerpts give the meaning of the
-  spec fields and of the claim kinds."). Reported, nothing edited: whether that is a steering sentence is a team
-  decision (`OPEN.md`).
+  spec fields and of the claim kinds."). **Decided [revision 8; `OPEN.md` item 31]: the brief is kept unchanged.**
+  The quoted brief sentence is the pointer to the excerpts this section requires: it says what the two excerpts are
+  and gives no instruction on hypotheses, domains or any family of section 9, and Codex's own answer says neither
+  quoted sentence instructs anything on them; "encourages fidelity" is not an error family. So no rewrite and no
+  fourth leak run; `writer-prompt.md`'s sha256 (section 15) stays.
 - `schema.md` [revision 5; `stage_writer.SCHEMA`]: the output is one JSON object in `statements.json`, one entry per
   id, `{"statement": "<one Lean 4 term of type Prop>", "notes": "<anything you want to say about it>"}`; the statement
   is "the theorem statement only: no `theorem` keyword, no name, no proof, no `:=`", read in the context `import
@@ -968,7 +971,8 @@ that is why scored-run outputs go elsewhere (section 15). **Still to run before 
 controls run "with the same harness ... as the real run" (above), every control again, after the last harness
 change, on the harness tree pinned at signing (section 15), with 0 HARNESS_ERROR and every expected label obtained.
 The v3c runs are the latest; the tree has changed since (their outputs, NOTES and its commit-id fix were committed
-after them), so the signing-time rerun is still needed.
+after them, and revision 8 edited two lines of `SCORING.md`), so the signing-time rerun is still needed. It also
+stages the pilot twice and checks that the stager is deterministic [revision 8; section 15, `signing/STAGING.md`].
 
 A control passes iff every expected label (and direction) is obtained. **Every control failure blocks the writer
 run** until fixed (a fix after signature is an amendment). Reported for each control: the label counts, and the
@@ -1079,7 +1083,12 @@ hypothesis ("H-other"), counted as families by the same rule.
     135,401 bytes), and the scan passes. `harness/SCORING.md` reports 3 bundles from its own scratch run (44, 32 and
     32 units; 258,940, 297,878 and 170,349 bytes; its split into writer runs is not recorded); the cut depends on the
     run names and on the statements' lengths, so a fresh writer's statements will give other sizes. This replaces
-    "about 4 [conjectured]".
+    "about 4 [conjectured]". (Revision 8: `SCORING.md` now cites this measured count.)
+  - **(h) Folder and phase names [decided, revision 8; `harness/SCORING.md` choices 8 and 10; `OPEN.md` item 31].**
+    Each bundle is staged in a folder named by its opaque bundle id (`<out>/<bundle id>/`), and the clean room shows
+    that host path in the referee's session prompt (as it shows every `--file` path). The phase folder's name
+    (`pilot`, `full`) is not among the scanned tokens; the writer run names are. Both are accepted because they can
+    tell a referee at most the phase or a bundle id, and neither tells it which statement is wrong.
 - **Settings, as 10.ii:** primary Codex CLI `gpt-6.3-astra`, effort `high` (`office spawn --clean --codex
   --codex-model gpt-6.3-astra --codex-effort high`); second rater Claude `claude-opus-5-5`, effort `high` (`office
   spawn --clean`); the same brief, blind to each other; title `Lean statement review`, `--output review.json`. A
@@ -1183,6 +1192,11 @@ above.)
   outside the pilot in 68 (0.0431, 0.0441; per unit 0.0301) [tested, section 16].
 - **More than half of the pilot's units (6 or more of 10) get their label from (d)** (including AMBIGUOUS): the design
   failed: the ground truth would be our reads, which is 10.ii again. Report it and redesign; do not scale.
+  **How it is counted [decided, revision 8; `harness/SCORING.md` choice 9; `score.stop_rules`]:** the units routed
+  to the reads (STRUCTURE_DIFFERS, UNDECIDED, OS-UNDECIDED, the narrowed branch of section 7 step 2), whether still
+  pending or already read, plus every AMBIGUOUS and OUR_BUG unit, over the staged units. This counts more than the
+  rule above names (a routed unit not yet read, and OUR_BUG, are in it), so the rule fires sooner, which is the
+  cautious direction.
 - **More than half of the pilot's units ELAB_FAIL or MISSING** [decided; `OPEN.md` item 8]: the writer cannot
   produce Lean statements without Lean; report and redesign. (MISSING as section 5 defines it, revision 6.)
 - **HARNESS_ERROR** [decided, revision 6; section 7]: any in a control run on the harness tree pinned at signing
@@ -1191,7 +1205,23 @@ above.)
   scorings reported (writer outputs never regenerated); an `rnf` failure on a real run is a tree-pin violation, not a
   unit result.
 - **Pilot units count in the full run only if no text of this document changes after the pilot.** Any change makes the
-  pilot exploratory, reported apart, and the full run writes all 108 units.
+  pilot exploratory, reported apart, and the full run writes all 108 units. **The check [decided, revision 8;
+  `OPEN.md` item 31]**, run by both reviewers at the full-run go/no-go, with `<P>` the pilot commit, the commit the
+  pilot's writer run was staged from (its id is written in the message of the commit that adds `runs/pilot/writer/`,
+  section 15, step 2), and `<F>` the full-run commit, the commit the full run is staged from:
+
+  ```
+  git show <P>:research/next-paper/fresh-writer/PREREG-S.md | sha256sum
+  git show <P>:research/next-paper/fresh-writer/writer-prompt.md | sha256sum
+  git show <P>:research/next-paper/fresh-writer/referee-prompt.md | sha256sum
+  uv run python research/next-paper/fresh-writer/tools/schema_sha.py <P>
+  git rev-parse <P>:research/next-paper/fresh-writer/harness
+  ```
+
+  and the same five with `<F>`. The fourth is the sha256 of the staged `schema.md` (the stager's `SCHEMA`, read from
+  `harness/stage_writer.py` at that commit). Any of the five that differs means the pilot units do not count. Both
+  reviewers write the ten values and the yes/no into the go/no-go record. `score.py` prints this rule as "not checked
+  by this script"; this command is its check.
 - **No edit of this document after the first full-run referee run.** An engine or model mismatch in any manifest
   (writer or referee) makes that run FAILED (sections 5, 10).
 - **Second writer, conditional, preregistered now [decided; `OPEN.md` item 15]:** if the full run yields fewer than 2
@@ -1266,10 +1296,10 @@ sha256, audit summary); failed runs; the per-referee tables of section 10.
 | `lean/PhysVerify/Scheme.lean` at the pin | `6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3` |
 | `docs/spec-format.md` at the pin | `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52` |
 | `physverify/claimkinds.py` at the pin | `7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a` |
-| `writer-prompt.md` (writer brief, section 5; `writer-prompt-check.md` holds its family and leak checks) | `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` (written, revision 6; unchanged at revision 7; pinned at signature) |
+| `writer-prompt.md` (writer brief, section 5; `writer-prompt-check.md` holds its family and leak checks) | `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` (written, revision 6; unchanged at revisions 7 and 8, kept after leak run 3 by the team's decision, section 5; pinned at signature) |
 | staged `schema.md` (the stager's `SCHEMA`, v3c format line, section 5; the same bytes for every writer run) | `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586` (revision 7: the file the stager staged for leak run 3; pinned with the harness tree, which holds `SCHEMA`) |
 | writer stager (`harness/stage_writer.py`, with its per-unit input hash) and referee bundle builder (`harness/referee_bundles.py`: SEED_R order, opaque ids, the scan, the map under `runs/`, section 10) | both pinned by the harness tree sha (row below) [revision 7]. For reference only, file sha256 at revision 7: stager `0411044fc09d8629a0fdac17489e8f573c1f81056db1318552e0c76e5955ca2f`, builder `2b780b2ead1133f4a1c3a934b188a33dc600ea8237f879f2cf949b3fb5edad1d` |
-| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`. | **`83c26fab26cc301ccf6a08426b6841b5b7b762c9`** [revision 7]: at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits", the only change under `harness/` since `22238863`; a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). Re-taken at signing. |
+| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`; at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits") `83c26fab26cc301ccf6a08426b6841b5b7b762c9`. | **`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`** [revision 8]: at revision 8's harness commit, "Fresh-writer SCORING.md: two stale lines (3 measured bundles, SEED_R-keyed order); tools/schema_sha.py (staged schema.md sha256 at a commit)", whose only change under `harness/` is those two lines of `SCORING.md` (a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). **Re-taken at signing.** |
 | C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | under `harness/` (`c3.py`, `controls-v3c/c3_expected.json`, `c3_statements.json`, the same 34 rows as `controls-v3b/`; v3's 30 rows also in `controls-v3/`): pinned by the harness tree sha (row above); TO FIX with it |
 | C4 paraphrases (7) | under `harness/` (`c4.py`, `controls-v3/c4_paraphrases.json`; in `controls-v3c/` with the item names " rank 1" dropped): pinned by the harness tree sha |
 | C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | under `harness/` (`controls-v3/c5_statements.json`): pinned by the harness tree sha |
@@ -1307,7 +1337,8 @@ When each is committed, in the order of section 12:
    stage manifest) outside the repository and refuses a path inside it (section 4).
 2. **After each writer run:** `writer/<name>/stage-manifest.json` (copied in after the run, as SCORING.md says),
    `statements.json`, `statements.clean.json` (and the audit); then the harness output `equiv.json` (and `equiv_2N.json`,
-   `equiv-errors.json`).
+   `equiv-errors.json`). For the pilot, that commit's message names the commit the run was staged from (section 12,
+   the pilot-units check).
 3. **Before any referee run:** `reads.json`, then the first `score.json` / `score.md` (the writer side and the key of
    section 7, written while no `referees/` folder exists); `bundles.json`, `bundle-map.json` and `briefs/`.
 4. **After the referee runs:** `referees/<bundle id>/<rater>/` (`review.json`, `review.clean.json`, the audit), then
@@ -1316,12 +1347,16 @@ When each is committed, in the order of section 12:
 Not committed: the writer's staged folder (`common/`, `tasks.md`, `schema.md`) and the staged referee bundles; both
 are rebuilt byte for byte from what is committed (the stager from the manifest's unit keys, the bundles by
 `referee_bundles.py --bundle`), and `bundles.json` records the staged folder's listing sha and the sha256 of every
-staged bundle file. **Difference from the task brief of revision 7, reported:** the brief put the stage manifest
-(and the map) among the files committed *before* the writer runs; `harness/SCORING.md` copies the manifest in
-*after* the writer run, and this text follows the file. A reason for that order (ours; SCORING.md states none): a
-commit on main is public, and the clean room's network is shared, so a manifest committed before the run would be reachable while the
-writer works. The manifest is a deterministic function of the run's unit keys and the stager's seed, so committing
-it after the run loses no check. The team decides whether to change it.
+staged bundle file. **The stage manifest is committed after the writer run [decided, revision 8; `OPEN.md` item
+31]**, as `harness/SCORING.md` has it. Why: a commit on main is public and the clean room shares the network, so a
+manifest committed before the run would be reachable while the writer works. Committing it after loses no check only
+if the stager is deterministic (the manifest and the staged folder a function of the run's unit keys and the
+stager's seed), so that is tested, not assumed: **the signing-time control rerun stages the pilot twice**, each time
+into a fresh empty directory outside the repository with its own `--map` file, and checks that the two stage
+manifests are byte-identical and that the two staged trees are byte-identical (the same file list and the same bytes
+in every file). Only the sha256 of each manifest, a sha256 of each staged tree (of its sorted `sha256sum` listing)
+and the yes/no are committed, in `research/next-paper/fresh-writer/signing/STAGING.md`; neither the manifest nor
+the staged files are committed then. A "no" blocks signing.
 
 ## 16. Commands behind the counts
 
@@ -1515,6 +1550,19 @@ commit-id remap; `select_pilot.py` unchanged):
   `harness/score.py`, `harness/referee_bundles.py`, `harness/stage_writer.py`; `git rev-parse
   HEAD:research/next-paper/fresh-writer/select_pilot.py` for the blob.
 
+Revision 8 (run on this branch, base `21970904`, on 2026-12-15; the only change under `harness/` is two lines of
+`SCORING.md`; `select_pilot.py` unchanged):
+
+- The section 12 check, run once with `<P>` = `<F>` = this branch's base (a dry run of the commands, not a go/no-go):
+  `git show <commit>:<path> | sha256sum` gave `writer-prompt.md` `ee86f486...c986` and `referee-prompt.md`
+  `55c85676...8352` (section 15); `uv run python research/next-paper/fresh-writer/tools/schema_sha.py <commit>`
+  (committed in revision 8) gave `37d3d04d...8586`, the staged `schema.md` of section 15 and of leak run 3; `git
+  rev-parse <commit>:research/next-paper/fresh-writer/harness` gave `83c26fab...`, revision 7's tree sha.
+- The scorer's count for the "(d)" stop rule: `harness/score.py`, `stop_rules` (`reads_d`: a unit with a route, or
+  labelled AMBIGUOUS or OUR_BUG, over all unit keys of the phase).
+- Harness tree sha (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` after the `SCORING.md`
+  commit (`c1b16b51...`).
+
 ## Amendments
 
 None.
@@ -1671,3 +1719,20 @@ None.
      committed after the writer run (SCORING.md), not before as the task brief said (reported). `OPEN.md` item 13
      closed.
   8. `OPEN.md`: items 13 and 30 closed; the blockers to signing listed (section 15, `OPEN.md`).
+- **Draft revision 8, 2026-12-15 (still DRAFT).** The team's decisions on `OPEN.md` item 31, written in; no writer or
+  referee run has happened for this arm. One line per item:
+  1. Section 5: leak run 3 decided, the brief kept unchanged (the quoted sentence is the required pointer to the
+     excerpts, instructs nothing on hypotheses, domains or a section 9 family; "encourages fidelity" is no family);
+     no rewrite, no rerun, `writer-prompt.md`'s sha256 stays.
+  2. Section 15 (and 8): the stage manifest committed after the writer run is the decided rule; the signing-time
+     control rerun stages the pilot twice and checks manifest and staged tree byte-identical, shas and yes/no in
+     `signing/STAGING.md`; the "difference from the task brief" wording removed.
+  3. Sections 10 (h) and 12: `SCORING.md` choices 8 (bundle folder named by its id, path shown) and 10 (phase name
+     not scanned) accepted with the reason; choice 9 (the "(d)" count, wider than named, fires sooner) written in;
+     "pilot units count only if no text changes" made a command (five shas at the pilot and full-run commits;
+     `tools/schema_sha.py`).
+  4. `harness/SCORING.md`: "conjectured about 4" -> the measured 3 bundles of section 10 (g); "in run order" -> the
+     SEED_R-keyed order of section 10 (a). Nothing else under `harness/` changed.
+  5. Section 15: harness tree sha `c1b16b51...` at revision 8's `SCORING.md` commit (named by subject), re-taken at
+     signing; `83c26fab...` (revision 7) kept for reference.
+  6. `OPEN.md`: item 31 closed; what still blocks signing listed there.

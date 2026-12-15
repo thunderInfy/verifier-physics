@@ -10,22 +10,27 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
 20 and 23, and adds items 28 and 29. Draft revision 6 (2026-12-15) writes the writer brief (`writer-prompt.md`, item
 13), closes items 26, 27, 28 and 29 with the team's decisions, and adds item 30 (the BINDER-ORDER rule's `perm_σ`).
 Draft revision 7 (2026-12-15) matches the text to harness v3c, `harness/score.py` and `harness/referee_bundles.py`,
-closes items 13 and 30, and adds item 31 (what revision 7 found).
+closes items 13 and 30, and adds item 31 (what revision 7 found). Draft revision 8 (2026-12-15) writes in the team's
+decisions on item 31 and closes it.
 
-**Blocking signature after revision 7** (details in the items):
-- **the signing-time control rerun**: every control (C1-C5, D1) rerun after the last harness change, on the harness
-  tree pinned at signing (PREREG sections 8, 15), at N and 2N, every expected label obtained and 0 HARNESS_ERROR
-  (item 26 (ii)). The v3c runs are the latest; the tree has changed since (outputs, NOTES), so this is still to do;
+**Blocking signature after revision 8** (details in the items):
+- **the signing-time control rerun** (by one of the team; it writes only under `fresh-writer/signing/`): every
+  control (C1-C5, D1) rerun after the last harness change, on the harness tree pinned at signing (PREREG sections 8,
+  15), at N and 2N, every expected label obtained and 0 HARNESS_ERROR (item 26 (ii)); and the pilot staged twice,
+  stage manifest and staged tree byte-identical, shas and yes/no in `signing/STAGING.md` (PREREG section 15,
+  revision 8). The v3c runs are the latest; the tree has changed since (outputs, NOTES, revision 8's two
+  `SCORING.md` lines), so this is still to do;
 - **the signatures**, with the fixed inputs confirmed at the signing commit (PREREG section 15): the harness tree sha
-  (`83c26fab...` at revision 7), `select_pilot.py` (blob `b5c71906...`), `writer-prompt.md` (`ee86f486...`),
+  (`c1b16b51...` at revision 8), `select_pilot.py` (blob `b5c71906...`), `writer-prompt.md` (`ee86f486...`),
   `referee-prompt.md` (`55c85676...`), the staged `schema.md` (`37d3d04d...`), `population.txt`, `pilot-units.txt`,
-  and the points marked "for the signers to confirm" in items 17, 19, 26 and 29;
-- **for the team to decide before signing** (item 31): leak check run 3 quotes one sentence of the brief as "closest"
-  (nothing edited); if the brief changes, its sha256 moves and the leak check reruns. Also item 31's smaller points
-  (stage-manifest commit timing, three choices of `SCORING.md` not yet in the text). None of these changes code.
+  and the points marked "for the signers to confirm" in items 17, 19, 26 and 29.
 
 Nothing else found blocks signing: the harness, the scorer, the bundle builder, `referee-prompt.md` and the
-`runs/<run>/` layout are on main (item 13), and `perm_σ` is merged, tested and run (item 30).
+`runs/<run>/` layout are on main (item 13), `perm_σ` is merged, tested and run (item 30), and item 31's points are
+decided and written in (revision 8).
+
+**Blocking signature after revision 7** (history; superseded by the list above): the signing-time control rerun;
+the signatures with the fixed inputs (harness tree `83c26fab...` then); and item 31 for the team to decide.
 
 **Blocking signature after revision 6** (history; superseded by the list above):
 - item 13, the parts still not written: `referee-prompt.md`, the referee bundle builder (seeded shuffle and opaque
@@ -325,7 +330,7 @@ Nothing else found blocks signing: the harness, the scorer, the bundle builder, 
     NOTES id remap; re-taken at signing). The planned simp-only fallback proved 0 of 23 in the pre-run development
     check and was replaced by `aesop` (23 of 23); Lean does not report which branch of `first` closed a goal, which
     does not matter for soundness (PREREG section 7).
-31. **Found in revision 7, for the team (none changes code; none was edited here).**
+31. **Found in revision 7, for the team (none changes code; none was edited here): closed in revision 8.**
     - **Leak check run 3** (`writer-prompt-check.md`, on the v3c `schema.md`, sha256 `37d3d04d...8586`): Codex no
       longer quotes the replaced `schema.md` line. It quotes two sentences as "the closest relevant", which
       "indirectly encourage fidelity" and of which "neither explicitly instructs" anything on hypotheses or domains:
@@ -348,3 +353,22 @@ Nothing else found blocks signing: the harness, the scorer, the bundle builder, 
     - **Stale text under `harness/`, not edited (out of scope):** `SCORING.md` choice 1 still says section 10 cuts
       bundles "in run order" and its bundle paragraph that section 10 "conjectured about 4"; both are now replaced in
       PREREG section 10.
+
+    **Closed in revision 8 (decided by the team), point by point:**
+    - Leak check run 3 (PREREG section 5): the brief is kept unchanged. The quoted brief sentence is the pointer to
+      the excerpts that section 5 requires; it says what the excerpts are and gives no instruction on hypotheses,
+      domains or any section 9 family, and Codex's own answer says neither quoted sentence instructs anything on them.
+      "Encourages fidelity" is not an error family. No rewrite, no rerun; `writer-prompt.md`'s sha256 stays
+      (`ee86f486...`). `writer-prompt-check.md` records the decision under run 3.
+    - Stage-manifest timing (PREREG section 15): committed after the writer run, as `SCORING.md` has it (the repo is
+      public and the clean room shares the network). The signing-time control rerun stages the pilot twice and checks
+      that the manifest and the staged tree are byte-identical; only the shas and the yes/no are committed, in
+      `fresh-writer/signing/STAGING.md`. The "difference from the task brief" wording is removed.
+    - `SCORING.md` choices 8-10 (PREREG sections 10 (h) and 12): 8 and 10 accepted (they can tell a referee the phase
+      or a bundle id, neither tells it which statement is wrong); 9 written in, with the note that it counts more than
+      section 12 named, so the rule fires sooner. "Pilot units count only if no text changes" is now a command both
+      reviewers run at the full-run go/no-go: the sha256 of `PREREG-S.md`, `writer-prompt.md`, `referee-prompt.md`,
+      the staged `schema.md` (`tools/schema_sha.py`) and the harness tree sha, at the pilot commit and at the
+      full-run commit (PREREG section 12).
+    - Stale `SCORING.md` lines: fixed (the one edit under `harness/`): the measured 3 bundles of PREREG section 10 (g),
+      and the SEED_R-keyed order of section 10 (a). Harness tree sha after it: `c1b16b51...` (PREREG section 15).
