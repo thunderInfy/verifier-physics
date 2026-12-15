@@ -1560,8 +1560,8 @@ Revision 8 (run on this branch, base `21970904`, on 2026-12-15; the only change 
   rev-parse <commit>:research/next-paper/fresh-writer/harness` gave `83c26fab...`, revision 7's tree sha.
 - The scorer's count for the "(d)" stop rule: `harness/score.py`, `stop_rules` (`reads_d`: a unit with a route, or
   labelled AMBIGUOUS or OUR_BUG, over all unit keys of the phase).
-- Harness tree sha (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` after the `SCORING.md`
-  commit (`c1b16b51...`).
+- Harness tree sha (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness`, run once the
+  `SCORING.md` edit was committed, gave `c1b16b51...`.
 
 ## Amendments
 
