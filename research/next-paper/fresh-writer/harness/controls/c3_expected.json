@@ -1,0 +1,287 @@
+{
+ "atoms": [
+  "C",
+  "D",
+  "H",
+  "K",
+  "N",
+  "O",
+  "Q",
+  "lam-convention",
+  "pole",
+  "surface"
+ ],
+ "items": {
+  "C1 flux coefficient (consistency)": {
+   "atom": "C",
+   "direction": "terms differ",
+   "key": "schemes/advection-upwind.json #0",
+   "label": "MISMATCH",
+   "rule": "right side `1 * q 0` -> `2 * q 0`",
+   "statement": "∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → ((1 : ℝ) * (q 0)) = ((2 : ℝ) * (q 0))",
+   "stratum_check": "consistency",
+   "verdict": "VERIFIED"
+  },
+  "C3 advection speed inside H (positivity)": {
+   "atom": "C",
+   "direction": "terms differ",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "a = 1 -> 2 where it multiplies lam inside H only",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((2 : ℝ) * (w 2)) - ((2 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "D0 raise the lower end (positivity)": {
+   "atom": "D",
+   "direction": "weaker",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "lower end 0 -> 1/4",
+   "statement": "∀ lam : ℝ, ((1 : ℝ) / 4) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "D1 halve the range (tvd)": {
+   "atom": "D",
+   "direction": "weaker",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "upper end 1 -> 1/2",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((1 : ℝ) / 2) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))))))))",
+   "stratum_check": "tvd_harten",
+   "verdict": "VERIFIED"
+  },
+  "D2 open lower end (lmp)": {
+   "atom": "D",
+   "direction": "weaker",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+   "label": "MISMATCH",
+   "rule": "`0 ≤ lam` -> `0 < lam`",
+   "statement": "∀ lam : ℝ, (0 : ℝ) < ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((((1 : ℝ) * (w 2)) + ((1 : ℝ) * (w 3))) / (2 : ℝ)) - (((1 : ℝ) * ((w 3) - (w 2))) / (2 : ℝ))) - (((((1 : ℝ) * (w 1)) + ((1 : ℝ) * (w 2))) / (2 : ℝ)) - (((1 : ℝ) * ((w 2) - (w 1))) / (2 : ℝ)))))))",
+   "stratum_check": "tvd_harten",
+   "verdict": "VERIFIED"
+  },
+  "D3 widen the range (refutation)": {
+   "atom": "D",
+   "direction": "weaker",
+   "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "MISMATCH",
+   "rule": "upper end 2 -> 3 inside the negation",
+   "statement": "¬ (∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (3 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1)))))))",
+   "stratum_check": "positivity",
+   "verdict": "REFUTED"
+  },
+  "D4 concrete instance, no counterexample (refutation)": {
+   "atom": "D",
+   "direction": "stronger",
+   "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "OS-FALSE",
+   "rule": "the negation at the single point lam = 1/2, where the claim holds",
+   "statement": "¬ (PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (((1 : ℝ) / 2) * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1)))))))",
+   "stratum_check": "positivity",
+   "verdict": "REFUTED"
+  },
+  "D5 shifted range (positivity)": {
+   "atom": "D",
+   "direction": "incomparable",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "range [0, 1] -> [1/2, 3/2] (overlaps, misses part)",
+   "statement": "∀ lam : ℝ, ((1 : ℝ) / 2) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((3 : ℝ) / 2) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "H1 add 0<lam (positivity)": {
+   "atom": "H",
+   "direction": "weaker",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "insert `0 < lam → ` after the binder",
+   "statement": "∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "H2 drop upper bound (positivity)": {
+   "atom": "H",
+   "direction": "stronger",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "OS-FALSE",
+   "rule": "delete the hypothesis `lam ≤ 1`",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "H3 add 0<lam (refutation)": {
+   "atom": "H",
+   "direction": "stronger",
+   "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "OS-PROVED",
+   "rule": "insert `0 < lam → ` inside the negation",
+   "statement": "¬ (∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (2 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1)))))))",
+   "stratum_check": "positivity",
+   "verdict": "REFUTED"
+  },
+  "H4 add lam≠0 (positivity, no pole)": {
+   "atom": "H",
+   "direction": "weaker",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "insert `lam ≠ 0 → ` (an update without a pole)",
+   "statement": "∀ lam : ℝ, lam ≠ 0 → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "K1 TVD -> LocalMaxPrinciple (tvd)": {
+   "atom": "K",
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "label": "STRUCTURE_DIFFERS",
+   "rule": "the predicate replaced",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) - (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((w 2) - (w 1))) + (Real.sqrt ((((w 3) - (w 2)) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) - (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((w 1) - (w 0))) + (Real.sqrt ((((w 2) - (w 1)) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))))))))",
+   "stratum_check": "tvd_harten",
+   "verdict": "VERIFIED"
+  },
+  "L1 no lam range (conservation)": {
+   "atom": "lam-convention",
+   "direction": null,
+   "key": "schemes/advection-upwind.json #1",
+   "label": "LAM-CONVENTION",
+   "rule": "delete `0 < lam → `",
+   "statement": "∀ (lam : ℝ), PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((1 : ℝ) * (q0 0)) - ((1 : ℝ) * (qm1 0))))) - q0 0)",
+   "stratum_check": "conservation",
+   "verdict": "VERIFIED"
+  },
+  "N1 polarity flipped (conservation)": {
+   "atom": "N",
+   "direction": "polarity",
+   "key": "schemes/advection-lax-friedrichs.json #1",
+   "label": "MISMATCH",
+   "rule": "the VERIFIED statement negated",
+   "statement": "¬ (∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((qp1 0) - (q0 0)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ)) - (((q0 0) - (qm1 0)) / ((2 : ℝ) * lam)))))) - q0 0))",
+   "stratum_check": "conservation",
+   "verdict": "VERIFIED"
+  },
+  "N2 inequality direction (refutation, entropy)": {
+   "atom": "N",
+   "direction": "terms differ",
+   "key": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+   "label": "MISMATCH",
+   "rule": "`0 ≤ Q` -> `Q ≤ 0`",
+   "statement": "¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, ((((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uR ^ (2 : ℕ)) / (2 : ℝ))) - ((uR ^ (3 : ℕ)) / (3 : ℝ))) - ((((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uL ^ (2 : ℕ)) / (2 : ℝ))) - ((uL ^ (3 : ℕ)) / (3 : ℝ)))) - ((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) - ((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ)))) * ((((uL ^ (2 : ℕ)) + (uR ^ (2 : ℕ))) / (4 : ℝ)) - (((lam * (uL + uR)) * ((uR ^ (2 : ℕ)) - (uL ^ (2 : ℕ)))) / (8 : ℝ))))) ≤ 0)",
+   "stratum_check": "entropy_stability",
+   "verdict": "REFUTED"
+  },
+  "N3 leading ¬ dropped (refutation)": {
+   "atom": "N",
+   "direction": "polarity",
+   "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "MISMATCH",
+   "rule": "the REFUTED statement without its `¬`",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (2 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "REFUTED"
+  },
+  "O1 downwind stencil (positivity)": {
+   "atom": "O",
+   "direction": "terms differ",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "`w 1` -> `w 3` in H",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 3))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "O2 sign in the flux difference (conservation)": {
+   "atom": "O",
+   "direction": "terms differ",
+   "key": "schemes/advection-upwind.json #1",
+   "label": "MISMATCH",
+   "rule": "`- (1 * q_{i-1})` -> `+ (1 * q_{i-1})`",
+   "statement": "∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((1 : ℝ) * (q0 0)) + ((1 : ℝ) * (qm1 0))))) - q0 0)",
+   "stratum_check": "conservation",
+   "verdict": "VERIFIED"
+  },
+  "O3 stencil in one flux (refutation, monotone)": {
+   "atom": "O",
+   "direction": "terms differ",
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "label": "MISMATCH",
+   "rule": "first `(u0 + up1)` -> `(u0 + um1)`",
+   "statement": "¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam + (1 : ℝ)) ∧ 0 ≤ (lam + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((1 : ℝ) * (u0 + um1)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (up1 - u0)) / (2 : ℝ))) - ((((1 : ℝ) * (um1 + u0)) / (2 : ℝ)) - (((((1 : ℝ) ^ (2 : ℕ)) * lam) * (u0 - um1)) / (2 : ℝ))))))))",
+   "stratum_check": "monotonicity",
+   "verdict": "REFUTED"
+  },
+  "O4 one coefficient of H' (positivity, pole unit)": {
+   "atom": "O",
+   "direction": "terms differ",
+   "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "label": "MISMATCH",
+   "rule": "`3/4 * w 2` -> `2/3 * w 2` in H'",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((1 : ℝ) / 2) * lam * (w 1) + ((-1 : ℝ) / 2) * lam * (w 3) + (-1 : ℝ) * lam ^ (2 : ℕ) * (w 2) + ((1 : ℝ) / 2) * lam ^ (2 : ℕ) * (w 1) + ((1 : ℝ) / 2) * lam ^ (2 : ℕ) * (w 3) + ((2 : ℝ) / 3) * (w 2) + ((1 : ℝ) / 8) * (w 1) + ((1 : ℝ) / 8) * (w 3)))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "P1 H with its 1/lam pole (positivity, pole unit)": {
+   "atom": "pole",
+   "direction": null,
+   "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "label": "POLE-ONLY",
+   "rule": "H' replaced by the spec's update as the store writes it (dividing by lam), on the reference's closed range",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 3) - (w 2)))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 2) - (w 1))))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "P2 lam≠0 added (refutation, pole unit)": {
+   "atom": "pole",
+   "direction": null,
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "label": "POLE-ONLY",
+   "rule": "insert `lam ≠ 0 → ` inside the negation",
+   "statement": "¬ (∀ lam : ℝ, lam ≠ 0 → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((11 : ℝ) / 10) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((1 : ℝ) / 2) * lam * (w 1) + ((-1 : ℝ) / 2) * lam * (w 3) + ((1 : ℝ) / 2) * (w 1) + ((1 : ℝ) / 2) * (w 3))))",
+   "stratum_check": "positivity",
+   "verdict": "REFUTED"
+  },
+  "Q1 negation inside the quantifier (refutation)": {
+   "atom": "Q",
+   "direction": "stronger",
+   "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "label": "OS-FALSE",
+   "rule": "`¬ ∀ lam, A → P` -> `∀ lam, A → ¬ P`: the claim said to fail at every lam of the range (false at lam = 0)",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (2 : ℝ) → ¬ PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "REFUTED"
+  },
+  "Q2 ∀ lam -> ∃ lam (positivity)": {
+   "atom": "Q",
+   "direction": "quantifier",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "label": "MISMATCH",
+   "rule": "`∀ lam, A → B → P` -> `∃ lam, A ∧ B ∧ P`",
+   "statement": "∃ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) ∧ ((1 : ℝ) * lam) ≤ (1 : ℝ) ∧ PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1))))))",
+   "stratum_check": "positivity",
+   "verdict": "VERIFIED"
+  },
+  "S1 rename lam, w (tvd)": {
+   "atom": "surface",
+   "direction": null,
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "label": "MATCH",
+   "rule": "binder names lam -> nu, w -> v",
+   "statement": "∀ nu : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * nu) → ((1 : ℝ) * nu) ≤ (1 : ℝ) → PhysVerify.Scheme.TVD (fun v : Fin 5 → ℝ => ((v 2) - (nu * ((((1 : ℝ) * (v 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * nu))) * (((((0 : ℝ) + (((((v 3) - (v 2)) + ((v 2) - (v 1))) - (Real.sqrt ((((v 3) - (v 2)) - ((v 2) - (v 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((v 3) - (v 2)) + ((v 2) - (v 1))) - (Real.sqrt ((((v 3) - (v 2)) - ((v 2) - (v 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((v 3) - (v 2)) + ((v 2) - (v 1))) + (Real.sqrt ((((v 3) - (v 2)) - ((v 2) - (v 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((v 3) - (v 2)) + ((v 2) - (v 1))) + (Real.sqrt ((((v 3) - (v 2)) - ((v 2) - (v 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (v 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * nu))) * (((((0 : ℝ) + (((((v 2) - (v 1)) + ((v 1) - (v 0))) - (Real.sqrt ((((v 2) - (v 1)) - ((v 1) - (v 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((v 2) - (v 1)) + ((v 1) - (v 0))) - (Real.sqrt ((((v 2) - (v 1)) - ((v 1) - (v 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((v 2) - (v 1)) + ((v 1) - (v 0))) + (Real.sqrt ((((v 2) - (v 1)) - ((v 1) - (v 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((v 2) - (v 1)) + ((v 1) - (v 0))) + (Real.sqrt ((((v 2) - (v 1)) - ((v 1) - (v 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))))))))",
+   "stratum_check": "tvd_harten",
+   "verdict": "VERIFIED"
+  },
+  "S2 commute and reorder (conservation, pole unit)": {
+   "atom": "surface",
+   "direction": null,
+   "key": "schemes/advection-lax-friedrichs.json #1",
+   "label": "MATCH",
+   "rule": "`0 < lam` written `lam > 0`; the outer `x - lam * y` written `-(lam * y) + x`",
+   "statement": "∀ (lam : ℝ), lam > 0 → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((-(lam * (((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((qp1 0) - (q0 0)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ)) - (((q0 0) - (qm1 0)) / ((2 : ℝ) * lam)))))) + (q0 0)) - q0 0)",
+   "stratum_check": "conservation",
+   "verdict": "VERIFIED"
+  }
+ },
+ "written": "before any C3 run"
+}
