@@ -53,9 +53,40 @@ DIFF_RELATIONS = ("=", "≠", "<", "≤")
 SETMEM = "Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio"
 # the leaf battery (brief: ring_nf, linarith, nlinarith, positivity, simp_all, norm_num; field_simp for 1/lam;
 # subst_vars for a parameter pinned by `lam = c`)
-EQ = ("first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) | (ring_nf; done) | "
-      "(ring_nf; field_simp; ring1) | (simp_all; done) | (simp_all; ring1) | (norm_num; done) | (norm_num; ring1) | "
-      "(subst_vars; ring1) | (subst_vars; norm_num; done)")
+EQ_V3C = ("first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) | (ring_nf; done) | "
+          "(ring_nf; field_simp; ring1) | (simp_all; done) | (simp_all; ring1) | (norm_num; done) | (norm_num; ring1) | "
+          "(subst_vars; ring1) | (subst_vars; norm_num; done)")
+# (revision 9) MINMAX_TAC: the reference prints min / max / abs through square roots (min x y = ((x + y) -
+# √((x - y)^2)) / 2, max likewise with +, |x| = √(x^2)). simp rewrites bottom-up, so √(t^2) becomes |t|
+# (Real.sqrt_sq_eq_abs) before its parent is visited; the two harness-side identities MINMAX_LEMMAS (stated with
+# |x - y| for that reason; leanrun.py's preamble) then turn the reference's forms into min / max, innermost first,
+# and ring1 closes the rest with max / min as atoms. From the pilot diagnostic (runs/pilot/diagnostic/DIAGNOSTIC.md,
+# lean/TvdEqA.lean, where it replaced the battery); here it is the last alternative of EQ.
+MINMAX_TAC = ("simp only [Real.sqrt_sq_eq_abs, abs_min, abs_max] <;> "
+              "first | rfl | ring1 | (simp only [sub_self, add_zero, zero_add, mul_zero, zero_div, max_self, "
+              "min_self, abs_abs]; ring1) | (simp; done) | (simp; ring1)")
+MINMAX_LEMMAS = """
+theorem abs_min (x y : ℝ) : ((x + y) - |x - y|) / (2 : ℝ) = min x y := by
+  rcases le_total x y with h | h
+  · rw [min_eq_left h, abs_of_nonpos (by linarith)]; ring
+  · rw [min_eq_right h, abs_of_nonneg (by linarith)]; ring
+
+theorem abs_max (x y : ℝ) : ((x + y) + |x - y|) / (2 : ℝ) = max x y := by
+  rcases le_total x y with h | h
+  · rw [max_eq_right h, abs_of_nonpos (by linarith)]; ring
+  · rw [max_eq_left h, abs_of_nonneg (by linarith)]; ring
+"""
+EQ = f"{EQ_V3C} | ({MINMAX_TAC})"
+# Placement (revision 9): appended last (EQ) MINMAX_TAC did not close the pilot's w03 eqA at N: an earlier
+# alternative's simp hit the heartbeat cap first (heartbeats are counted per declaration, and the timeout ends the
+# `first`). So for a leaf equation whose REFERENCE side prints `Real.sqrt` (the only form MINMAX_TAC rewrites) it goes
+# first (EQ_SQRT), decided syntactically when the proof text is written (eq_for); every other leaf keeps EQ.
+EQ_SQRT = f"first | ({MINMAX_TAC}) | {EQ_V3C.removeprefix('first | ')}"
+
+
+def eq_for(r) -> str:
+    """The leaf battery for an equation whose reference side is the term r: EQ_SQRT if r prints `Real.sqrt`."""
+    return EQ_SQRT if "Real.sqrt" in T.pr(r) else EQ
 # every alternative closes the goal or fails: `ring`, `norm_num`, `simp_all` and `field_simp` may succeed without
 # closing it (`ring` falls back to `ring_nf`), which would end a `first` with the goal still open
 # the domain battery
@@ -466,7 +497,7 @@ def iff_proof(f, r, nm: Names) -> list[str]:
         e = nm("e")
         close = ("constructor <;> intro h h' <;> apply h <;> linarith" if f[1] == "≠"
                  else "constructor <;> intro h <;> linarith")
-        return [f"have {e} : {T.pr(df)} = {rhs} := by {EQ}", close]
+        return [f"have {e} : {T.pr(df)} = {rhs} := by {eq_for(dr)}", close]
     if k == "bin" and f[1] in LOGIC:
         lemma = {"→": "imp_congr", "∧": "and_congr", "∨": "or_congr", "↔": "iff_congr"}[f[1]]
         return ([f"refine {lemma} ?_ ?_", "·"] + _bullet(iff_proof(f[2], r[2], nm)) + ["·"]
@@ -476,8 +507,8 @@ def iff_proof(f, r, nm: Names) -> list[str]:
     if k == "bin" and f[1] in T.RELATIONS:
         rel = {"=": "(· = ·)", "≠": "(· ≠ ·)", "<": "(· < ·)", "≤": "(· ≤ ·)", "∈": "(· ∈ ·)"}[f[1]]
         a, b = nm("e"), nm("e")
-        return ([f"have {a} : {T.pr(f[2])} = {T.pr(r[2])} := by {EQ}",
-                 f"have {b} : {T.pr(f[3])} = {T.pr(r[3])} := by {EQ}",
+        return ([f"have {a} : {T.pr(f[2])} = {T.pr(r[2])} := by {eq_for(r[2])}",
+                 f"have {b} : {T.pr(f[3])} = {T.pr(r[3])} := by {eq_for(r[3])}",
                  f"exact Iff.of_eq (congrArg₂ {rel} {a} {b})"])
     if k == "app":
         lines, names = [], []
@@ -505,9 +536,9 @@ def fun_eq_proof(a, b, nm: Names) -> list[str]:
         ab = T.rename_bound(a[3], dict(zip(T.bound_names(a), bn)))
         head = f"funext {' '.join(bn)}"
         if T.is_arith(ab) and T.is_arith(b[3]):
-            return [head, EQ]
+            return [head, eq_for(b[3])]
         return [head, "apply propext"] + iff_proof(ab, b[3], nm)
-    return [EQ]
+    return [eq_for(b)]
 
 
 def fix_bullets(lines: list[str]) -> list[str]:

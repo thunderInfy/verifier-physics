@@ -31,10 +31,13 @@ class BatchFailed(Exception):
 
 def preamble(heartbeats: int) -> str:
     """The options, then the harness-side lemmas (revision 9): the normalizers' certificate lemmas
-    (normalize.LEMMAS). They are checked in every batch under the same cap; if one fails, its error lies outside
-    every obligation's lines and check_batch rejects every theorem of the file."""
+    (normalize.LEMMAS) and MINMAX_TAC's two identities (structure.MINMAX_LEMMAS). They are checked in every batch
+    under the same cap; if one fails, its error lies outside every obligation's lines and check_batch rejects every
+    theorem of the file."""
     import normalize
-    return f"set_option linter.all false\nset_option maxHeartbeats {heartbeats}\n{normalize.LEMMAS}"
+    import structure
+    return (f"set_option linter.all false\nset_option maxHeartbeats {heartbeats}\n{normalize.LEMMAS}"
+            f"{structure.MINMAX_LEMMAS}")
 
 
 def run(items: list[tuple[str, str, str]], heartbeats: int = HEARTBEATS, timeout: int | None = None,
