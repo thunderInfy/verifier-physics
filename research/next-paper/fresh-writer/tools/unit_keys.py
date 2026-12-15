@@ -25,7 +25,10 @@ def main(argv: list[str]) -> int:
     units = json.loads(MAP.read_text())["units"]
     pop = {r[0]: r for r in rows(POP)}
     # The map was written from population.txt before its last column (cluster) was added; every row must still agree.
-    bad = [uid for uid in pop if uid not in units] + [uid for uid in units if uid not in pop]
+    bad = [f"{uid}: a population.txt row of {len(r)} columns (12 expected)" for uid, r in pop.items() if len(r) < 11]
+    pop = {uid: r for uid, r in pop.items() if len(r) >= 11}
+    bad += [f"{uid}: in population.txt, not in the population map" for uid in pop if uid not in units]
+    bad += [f"{uid}: in the population map, not in population.txt" for uid in units if uid not in pop]
     bad += [f"{uid}: input sha differs" for uid, r in pop.items()
             if uid in units and units[uid]["input_sha256"] != r[10]]
     keys, want = [], {}
@@ -33,6 +36,9 @@ def main(argv: list[str]) -> int:
         uid = r[0]
         if uid not in units:
             bad.append(f"{uid}: not in the population map")
+            continue
+        if uid not in pop:
+            bad.append(f"{uid}: not in population.txt")
             continue
         u = units[uid]
         for k in [u["key"], *u["copies"].values()]:
