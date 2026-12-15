@@ -74,7 +74,7 @@ TITLE = STAGE10.TITLE                      # "Lean statement review"
 OUTPUT = STAGE10.OUTPUT                    # "review.json"
 NEUTRAL = stage_run.NEUTRAL                # "x": the bundle folder every session sees
 LABEL_TOKENS = ["MISMATCH", "MATCH", "OS-PROVED", "OS-FALSE", "OS-UNDECIDED", "BINDER-ORDER", "POLE-ONLY",
-                "LAM-CONVENTION", "HARNESS_ERROR", "ELAB_FAIL", "STRUCTURE_DIFFERS", "UNDECIDED", "OUR_BUG",
+                "LAM-CONVENTION", "LC-PROVED", "LC-FALSE", "LC-UNDECIDED", "HARNESS_ERROR", "ELAB_FAIL", "STRUCTURE_DIFFERS", "UNDECIDED", "OUR_BUG",
                 "NO_REFERENCE", "AMBIGUOUS"]
 WRITER_ID = re.compile(r"(?<![A-Za-z0-9])w\d{2,3}(?![A-Za-z0-9])")
 OUR_ID = re.compile(r"(?<![A-Za-z0-9])[rs]\d{6}(?![A-Za-z0-9])")

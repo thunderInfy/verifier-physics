@@ -56,14 +56,18 @@ ALPHA = Fraction(1, 20)
 CP_BITS = 52                          # Clopper-Pearson bounds are found to 2^-52, rounded outward
 
 STRATA = ("positivity", "conservation", "consistency", "tvd_harten", "refutation", "lmp_claim")
-FAITHFUL = ("MATCH", "BINDER-ORDER", "OS-PROVED")          # scored, no error (BINDER-ORDER scored as MATCH)
-ERRORS = ("MISMATCH", "OS-FALSE")                          # scored, an error (k)
+# revision 9: LAM-CONVENTION is split by Lean into LC-PROVED (faithful), LC-FALSE (an error) and LC-UNDECIDED (a
+# route); an old record's LAM-CONVENTION stays what it was (unscored, not routed)
+LC = ("LC-PROVED", "LC-FALSE")                             # the LC rows the sensitivity takes out of n
+FAITHFUL = ("MATCH", "BINDER-ORDER", "OS-PROVED", "LC-PROVED")   # scored, no error (BINDER-ORDER scored as MATCH)
+ERRORS = ("MISMATCH", "OS-FALSE", "LC-FALSE")              # scored, an error (k)
 SCORED = FAITHFUL + ERRORS                                 # n
-ROUTES = ("STRUCTURE_DIFFERS", "UNDECIDED", "OS-UNDECIDED")  # to the located reads (section 7 (d)), not labels
+ROUTES = ("STRUCTURE_DIFFERS", "UNDECIDED", "OS-UNDECIDED", "LC-UNDECIDED")  # to the located reads (section 7 (d))
 NOT_BUNDLED = ("MISSING", "ELAB_FAIL", "HARNESS_ERROR", "NO_REFERENCE")
 # section 10: unscored for the referees (each referee's verdict listed); plus every narrowed-branch read label
-REFEREE_UNSCORED = ("OS-FALSE", "OS-PROVED (read)", "OS-FALSE (read)", "POLE-ONLY", "LAM-CONVENTION", "AMBIGUOUS",
-                    "OUR_BUG")
+REFEREE_UNSCORED = ("OS-FALSE", "LC-FALSE", "OS-PROVED (read)", "OS-FALSE (read)", "POLE-ONLY", "LAM-CONVENTION",
+                    "AMBIGUOUS", "OUR_BUG")
+LC_SHARE_LIMIT = Fraction(1, 3)      # revision 9: flag when LC-PROVED / scored > 1/3
 READ_LABELS = ("MATCH", "MISMATCH", "OS-PROVED", "OS-FALSE", "AMBIGUOUS", "OUR_BUG")
 ATOMS = ("H", "D", "Q", "O", "C", "N", "K", "X")
 WRITER_SETTINGS = {"engine": "codex", "model": "gpt-6.3-astra", "effort": "high"}          # section 5
@@ -316,7 +320,8 @@ def harness_triggers(rec: dict) -> list[str]:
 def source_of(rec: dict) -> str:
     """Which step of section 7 gives the label: (a) the Lean obligations, (b) the witnesses, (a)+(b) both."""
     o, d = rec["outcome"], rec.get("direction")
-    if o in ("MATCH", "BINDER-ORDER", "LAM-CONVENTION", "ELAB_FAIL") or (o == "MISMATCH" and d == "polarity"):
+    if o in ("MATCH", "BINDER-ORDER", "LAM-CONVENTION", "LC-PROVED", "LC-FALSE", "ELAB_FAIL") or \
+            (o == "MISMATCH" and d == "polarity"):
         return "(a)"
     if o == "MISMATCH":
         return "(b)"
@@ -572,24 +577,33 @@ def writer_side(units: list[dict], spec_of: dict, control: bool) -> dict:
         for u in s:
             if u["label"] == "MISMATCH":
                 dirs[u.get("direction") or "?"] = dirs.get(u.get("direction") or "?", 0) + 1
+        lc_proved = sum(u["label"] == "LC-PROVED" for u in s)
+        no_lc = [u for u in s if u["label"] not in LC]
         return {"n": len(s), "m": len({u["cluster"] for u in s}),
                 "MATCH": sum(u["label"] == "MATCH" for u in s), "BINDER-ORDER": sum(u["label"] == "BINDER-ORDER"
                                                                                     for u in s),
-                "OS-PROVED": sum(u["label"] == "OS-PROVED" for u in s),
+                "OS-PROVED": sum(u["label"] == "OS-PROVED" for u in s), "LC-PROVED": lc_proved,
                 "MISMATCH": sum(u["label"] == "MISMATCH" for u in s), "OS-FALSE": sum(u["label"] == "OS-FALSE"
                                                                                      for u in s),
+                "LC-FALSE": sum(u["label"] == "LC-FALSE" for u in s),
                 "n_skip": n_skip, "mismatch_by_direction": dict(sorted(dirs.items())),
-                "errors": rate(s, is_err, n_skip), "mismatch": rate(s, is_mm, n_skip)}
+                "errors": rate(s, is_err, n_skip), "mismatch": rate(s, is_mm, n_skip),
+                "errors_without_lc": {**rate(no_lc, is_err, n_skip), "removed": len(s) - len(no_lc),
+                                      "note": "sensitivity: LC-PROVED and LC-FALSE taken out of n (revision 9)"},
+                "lc_share": num(Fraction(lc_proved, len(s))) if s else None,
+                "lc_share_over_third": bool(s) and Fraction(lc_proved, len(s)) > LC_SHARE_LIMIT}
 
     out["all"] = block(live)
     if no_primary:
-        out["all"]["errors"] = out["all"]["mismatch"] = {"withheld": notes[-1]}
+        out["all"]["errors"] = out["all"]["mismatch"] = out["all"]["errors_without_lc"] = {"withheld": notes[-1]}
     out["by_stratum"] = {st: block([u for u in live if u["stratum"] == st]) for st in STRATA}
     out["overstrong"] = {"OS-PROVED": sum(u["label"] == "OS-PROVED" for u in live),
                          "OS-FALSE": sum(u["label"] == "OS-FALSE" for u in live),
                          "OS-UNDECIDED route": sum(u["route"] == "OS-UNDECIDED" for u in live),
                          "OS-PROVED (read)": sum(u["label"] == "OS-PROVED (read)" for u in live),
                          "OS-FALSE (read)": sum(u["label"] == "OS-FALSE (read)" for u in live)}
+    out["lam_convention"] = lc_summary(live)
+    out["normalizer"] = normalizer_summary(live)
     out["binder_order"] = [{"run": u["run"], "id": u["id"], "key": u["key"],
                             "perm": u["equiv"]["binder_order"]["perm"],
                             "fresh_to_ref": u["equiv"]["binder_order"]["fresh_to_ref"],
@@ -611,6 +625,41 @@ def writer_side(units: list[dict], spec_of: dict, control: bool) -> dict:
     out["by_position"] = {p: {"n": len(v), "k": sum(v)} for p, v in sorted(by_pos.items(),
                                                                          key=lambda x: int(x[0].split("-")[0]))}
     return out
+
+
+def lc_summary(live: list[dict]) -> dict:
+    """(revision 9) The LAM-CONVENTION split: counts, and each LC-FALSE unit's refuting lam (the point os_refute was
+    proved at); `every_lc_false_lam_le_0` says whether every such lam is <= 0 (None: no LC-FALSE unit, or a witness
+    without lam)."""
+    false = [u for u in live if u["label"] == "LC-FALSE"]
+    lams = []
+    for u in false:
+        lam = ((u.get("equiv") or {}).get("lc_witness") or {}).get("lam")
+        lams.append({"run": u["run"], "id": u["id"], "key": u["key"], "lam": lam})
+    known = [Fraction(x["lam"]) for x in lams if x["lam"] is not None]
+    return {"LC-PROVED": sum(u["label"] == "LC-PROVED" for u in live), "LC-FALSE": len(false),
+            "LC-UNDECIDED route": sum(u["route"] == "LC-UNDECIDED" for u in live),
+            "LAM-CONVENTION (old record)": sum(u["label"] == "LAM-CONVENTION" for u in live),
+            "lc_false_witnesses": lams,
+            "every_lc_false_lam_le_0": (all(x <= 0 for x in known) if false and len(known) == len(false) else None)}
+
+
+def normalizer_summary(live: list[dict]) -> dict:
+    """(revision 9) The two normalizer miss counters, side by side: escapes (no normalizer rewrote the statement and
+    equiv's outcome is STRUCTURE_DIFFERS) and uncertified (a normalizer rewrote it but `F ↔ N(F)` was not proved, so
+    it was decided on the raw text). A record without `normalized` (before revision 9) counts as not rewritten."""
+    recs = [(u, (u.get("equiv") or {})) for u in live if u.get("equiv")]
+
+    def applied(r):
+        n = r.get("normalized") or {}
+        return bool(n.get("N1") or n.get("N2"))
+    esc = [u["key"] for u, r in recs if not applied(r) and r.get("outcome") == "STRUCTURE_DIFFERS"]
+    unc = [u["key"] for u, r in recs if (r.get("normalized") or {}).get("fallback")]
+    return {"applied": sum(applied(r) for _, r in recs),
+            "certified": sum((r.get("normalized") or {}).get("certified") is True for _, r in recs),
+            "N1": sum(bool((r.get("normalized") or {}).get("N1")) for _, r in recs),
+            "N2": sum(bool((r.get("normalized") or {}).get("N2")) for _, r in recs),
+            "escapes": len(esc), "escape_units": esc, "uncertified": len(unc), "uncertified_units": unc}
 
 
 def stop_rules(units: list[dict], writer: dict, phase: str | None, failed_runs: list[str]) -> list[dict]:
@@ -764,8 +813,10 @@ def referee_side(units: list[dict], mp: dict, verdicts: dict) -> dict:
             "false_alarms": {"faithful": row(fa),
                              "MATCH": cols([u for u in fa if u["label"] == "MATCH"]),
                              "BINDER-ORDER": cols([u for u in fa if u["label"] == "BINDER-ORDER"]),
-                             "OS-PROVED": row([u for u in fa if u["label"] == "OS-PROVED"])},
-            "caught_by_prover": [{"key": u["key"], "verdict": v(u)} for u in reviewed if u["label"] == "OS-FALSE"],
+                             "OS-PROVED": row([u for u in fa if u["label"] == "OS-PROVED"]),
+                             "LC-PROVED": row([u for u in fa if u["label"] == "LC-PROVED"])},
+            "caught_by_prover": [{"key": u["key"], "label": u["label"], "verdict": v(u)} for u in reviewed
+                                 if u["label"] in ("OS-FALSE", "LC-FALSE")],
             "unscored": [{"key": u["key"], "label": u["label"], "narrowed": u["narrowed"], "verdict": v(u)}
                          for u in reviewed if (u["label"] in REFEREE_UNSCORED or u["narrowed"]
                                                or u["label"] == "PENDING_READS")]}
@@ -848,7 +899,8 @@ def unit_report(u: dict) -> dict:
                                  "atoms", "lean_errors", "harness_error", "label_2N", "base")}
     out["scored_as"] = "MATCH" if u["label"] == "BINDER-ORDER" else u["label"]
     out["witnesses"] = witness_summary(rec)
-    for k in ("os_proof", "binder_order", "mix_point", "python_only_witness", "obligations"):
+    for k in ("os_proof", "binder_order", "mix_point", "python_only_witness", "obligations", "lc_witness",
+              "normalized", "normalized_text", "certificates", "normalize_notes"):
         if k in rec:
             out[k] = rec[k]
     return {k: v for k, v in out.items() if v not in (None, [], {})}
@@ -902,16 +954,36 @@ def markdown(rep: dict) -> str:
           f"Coverage: n = {c['n']} scored of {c['staged']} staged; ELAB_FAIL {c['ELAB_FAIL']}, MISSING "
           f"{c['MISSING']}, writer run FAILED {c['RUN_FAILED']}. {w['harness_errors']['beside_denominator']}.", "",
           "Label counts: " + ", ".join(f"{k} {v}" for k, v in w["label_counts"].items()), "",
-          "| set | n | m | MATCH | BINDER-ORDER | OS-PROVED | MISMATCH | OS-FALSE | n_skip | "
-          "MISMATCH by direction |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+          "| set | n | m | MATCH | BINDER-ORDER | OS-PROVED | LC-PROVED | MISMATCH | OS-FALSE | LC-FALSE | n_skip | "
+          "MISMATCH by direction |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for name, b in [("all", w["all"])] + list(w["by_stratum"].items()):
         L.append(f"| {name} | {b['n']} | {b['m']} | {b['MATCH']} | {b['BINDER-ORDER']} | {b['OS-PROVED']} | "
-                 f"{b['MISMATCH']} | {b['OS-FALSE']} | {b['n_skip']} | "
+                 f"{b['LC-PROVED']} | {b['MISMATCH']} | {b['OS-FALSE']} | {b['LC-FALSE']} | {b['n_skip']} | "
                  f"{', '.join(f'{d} {x}' for d, x in b['mismatch_by_direction'].items()) or '-'} |")
-    L += ["", "Rates (k = MISMATCH + OS-FALSE; then MISMATCH alone). The per-cluster interval is the headline.", ""]
+    L += ["", "Rates (k = MISMATCH + OS-FALSE + LC-FALSE; then MISMATCH alone; then, as a sensitivity, the errors "
+              "with LC-PROVED and LC-FALSE taken out of n). The per-cluster interval is the headline.", ""]
     for name, b in [("all", w["all"])] + list(w["by_stratum"].items()):
         L.append(f"- {name}: errors {_rate_md(b['errors'])}")
         L.append(f"  - MISMATCH alone: {_rate_md(b['mismatch'])}")
+        sens = b["errors_without_lc"]
+        L.append(f"  - without the LC rows (sensitivity): {_rate_md(sens)}"
+                 + (f" ({sens['removed']} LC unit(s) removed from n)" if "removed" in sens else ""))
+    a = w["all"]
+    lcs = w["lam_convention"]
+    L += ["", f"LC share: LC-PROVED / scored = {a['LC-PROVED']}/{a['n']}"
+              + (f" = {fmt(a['lc_share']['value'])}" if a["lc_share"] else "")
+              + f"; lc_share_over_third: **{a['lc_share_over_third']}**",
+          "LAM-CONVENTION split: " + ", ".join(f"{k} {v}" for k, v in lcs.items()
+                                                 if k not in ("lc_false_witnesses", "every_lc_false_lam_le_0")),
+          "LC-FALSE witnesses: " + ("; ".join(f"{x['run']}/{x['id']} lam = {x['lam']}" for x in
+                                              lcs["lc_false_witnesses"]) or "none")
+          + f"; every LC-FALSE witness has lam <= 0: **{lcs['every_lc_false_lam_le_0']}**", ""]
+    nz = w["normalizer"]
+    L += [f"Normalizer misses (revision 9): escapes {nz['escapes']} (no normalizer rewrote the statement, outcome "
+          f"STRUCTURE_DIFFERS) | uncertified {nz['uncertified']} (rewritten, F ↔ N(F) not proved, decided raw); "
+          f"rewritten {nz['applied']} (N1 {nz['N1']}, N2 {nz['N2']}), certified {nz['certified']}"
+          + (f". Escapes: {', '.join(nz['escape_units'])}" if nz["escape_units"] else "")
+          + (f". Uncertified: {', '.join(nz['uncertified_units'])}" if nz["uncertified_units"] else ""), ""]
     L += ["", "OVERSTRONG: " + ", ".join(f"{k} {v}" for k, v in w["overstrong"].items()),
           "Routes to the reads: " + ", ".join(f"{k} {v}" for k, v in w["routes"].items()) +
           (f"; pending reads: {len(w['pending_reads'])}" if w["pending_reads"] else ""), ""]
@@ -955,23 +1027,27 @@ def markdown(rep: dict) -> str:
             r = rep["referee"][rater]
             ca, fa = r["catches"]["all"], r["false_alarms"]["faithful"]
             op = r["false_alarms"]["OS-PROVED"]
+            lp = r["false_alarms"]["LC-PROVED"]
             L += ["", f"### {rater}", "",
                   f"Reviewed {r['reviewed']} units. Catches (mismatch on a MISMATCH unit): {_rate_md(ca['rate'])}; "
                   f"unclear {ca['unclear']}, missing {ca['missing']}.", _sens_md(ca),
                   f"False alarms (mismatch on MATCH / BINDER-ORDER / OS-PROVED): {_rate_md(fa['rate'])}; unclear "
                   f"{fa['unclear']}, missing {fa['missing']}. MATCH {r['false_alarms']['MATCH']['mismatch']}/"
                   f"{r['false_alarms']['MATCH']['n']}, BINDER-ORDER {r['false_alarms']['BINDER-ORDER']['mismatch']}/"
-                  f"{r['false_alarms']['BINDER-ORDER']['n']}, OS-PROVED {op['mismatch']}/{op['n']}.", _sens_md(fa),
+                  f"{r['false_alarms']['BINDER-ORDER']['n']}, OS-PROVED {op['mismatch']}/{op['n']}, LC-PROVED "
+                  f"{lp['mismatch']}/{lp['n']}.", _sens_md(fa),
                   f"- false alarms OS-PROVED: {_rate_md(op['rate'])}; unclear {op['unclear']}, missing "
-                  f"{op['missing']}", "  " + _sens_md(op)]
+                  f"{op['missing']}", "  " + _sens_md(op),
+                  f"- false alarms LC-PROVED: {_rate_md(lp['rate'])}; unclear {lp['unclear']}, missing "
+                  f"{lp['missing']}", "  " + _sens_md(lp)]
             for part in ("by_stratum", "by_direction", "by_family"):
                 for g, x in r["catches"][part].items():
                     L.append(f"- catches {part[3:]} {g}: {_rate_md(x['rate'])}; unclear {x['unclear']}, missing "
                              f"{x['missing']}")
                     L.append("  " + _sens_md(x))
             if r["caught_by_prover"]:
-                L.append("- OS-FALSE (caught by the prover, unscored): " + ", ".join(
-                    f"{x['key']}: {x['verdict']}" for x in r["caught_by_prover"]))
+                L.append("- OS-FALSE / LC-FALSE (caught by the prover, unscored): " + ", ".join(
+                    f"{x['key']} [{x['label']}]: {x['verdict']}" for x in r["caught_by_prover"]))
             if r["unscored"]:
                 L.append("- unscored labels: " + ", ".join(f"{x['key']} [{x['label']}"
                                                            f"{', narrowed' if x['narrowed'] else ''}]: {x['verdict']}"

@@ -32,7 +32,8 @@ Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanru
   pole_*     (units whose reference's source text divides by lam) incA, incB, eqA with `lam ≠ 0` on both sides;
   lc_*       (conservation and consistency units) incA, incB, eqA with `0 < lam` on both sides, and lc_cover
              `∀ p, Dom_ref ∧ 0 < lam → Dom_fresh`;
-  os_prove / os_refute (when Python finds a wB point) the fresh statement itself, or its negation, in normal form,
+  os_prove / os_refute (when Python finds a wB point, and, revision 9, for every conservation / consistency unit)
+             the fresh statement itself, or its negation, in normal form,
              with a proof the harness writes (witness.exists_failing, witness.forall_proof);
   incA_σ, incB_σ, eqA_σ (v3b) for a reference with k ≥ 2 parameters, for every non-identity permutation σ of the
              fresh parameters (k = 2: 1, k = 3: 5): exactly the incA / incB / eqA text with fresh parameter i renamed
@@ -59,7 +60,10 @@ Labels, in this order (the base outcome):
   HARNESS_ERROR      an inclusion or eqA proved and a witness against it accepted;
   MATCH              incA, incB and eqA proved;
   POLE-ONLY          pole unit: pole_incA, pole_incB, pole_eq proved, at least one witness, every witness at lam = 0;
-  LAM-CONVENTION     conservation/consistency unit: lc_incA, lc_incB, lc_eq, lc_cover proved;
+  LC-PROVED / LC-FALSE / LC-UNDECIDED  (revision 9; was LAM-CONVENTION, which old records keep) conservation /
+                     consistency unit: lc_incA, lc_incB, lc_eq, lc_cover proved, and os_prove (always planned for
+                     these units) proved / os_refute proved (the record keeps its point, `lc_witness`) / neither (to
+                     the located reads); both: HARNESS_ERROR;
   OS-PROVED / OS-FALSE / OS-UNDECIDED  (OVERSTRONG) incA and eqA proved (for a pole unit, with lam ≠ 0) and a wB
                      witness accepted: the fresh statement is strictly stronger; os_prove accepted / os_refute
                      accepted / neither (both: HARNESS_ERROR);
@@ -205,12 +209,17 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None, tag: str | Non
         p["items"].append(item)
 
     def overstrong_items():
+        if "os_prove" in p["ob"] or "os_refute" in p["ob"] or p.get("os_planned"):
+            return
+        p["os_planned"] = True
         prove = W.lit_proof(names, hf, fs.body, fs.neg, fq)
         refute = W.lit_proof(names, hf, fs.body, not fs.neg, "exists" if fq == "forall" else "forall")
         if prove:
             add("os_prove", (f"os_prove_{tag}", prove["statement"], prove["proof"]))
         if refute:
             add("os_refute", (f"os_refute_{tag}", refute["statement"], refute["proof"]))
+            if refute.get("point"):
+                p["os_refute_point"] = _pt(refute["point"])
 
     if fq == "forall" and rq == "exists":          # PREREG-S section 7 step 2: F universal, R existential
         p["mixed"] = True
@@ -255,7 +264,7 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None, tag: str | Non
         add("lc_incB", _inc(f"lc_incB_{tag}", names, B + [POS], A + [POS]))
         add("lc_eq", _eq(f"lc_eq_{tag}", names, A + [POS], fs.body, rs.body))
         add("lc_cover", _inc(f"lc_cover_{tag}", names, hr + [POS], hf))
-    if any(w["role"] == "B" for w in p["witnesses"]):
+    if p["lamconv"] or any(w["role"] == "B" for w in p["witnesses"]):   # (rev 9) the LC split reads os_prove/refute
         overstrong_items()
     return p
 
@@ -395,16 +404,35 @@ def _pt(point: dict) -> dict:
     return {k: str(v) for k, v in point.items()}
 
 
+BOTH_OS = ("os_prove and os_refute both proved: the fresh statement and its negation are both theorems in this "
+           "batch, an inconsistency of the pipeline (preamble or staged lemma), never a label")
+
+
 def os_label(p: dict, ok: dict, accepted: set) -> dict:
     rec = p.get("raw", p["fresh"]) in accepted          # the store records the writer's own text, never N(F)
     if ok.get("os_prove") and ok.get("os_refute"):
-        return {"outcome": "HARNESS_ERROR"}
+        return {"outcome": "HARNESS_ERROR", "detail": BOTH_OS}
     if ok.get("os_prove") or (rec and not ok.get("os_refute")):
         return {"outcome": "OS-PROVED", "direction": "stronger",
                 "os_proof": "Lean, in this batch" if ok.get("os_prove") else "the store's acceptance record (R4)"}
     if ok.get("os_refute"):
         return {"outcome": "OS-FALSE", "direction": "stronger"}
     return {"outcome": "OS-UNDECIDED", "direction": "stronger", "next": "located reads"}
+
+
+def lc_label(p: dict, ok: dict) -> dict:
+    """(revision 9) The LAM-CONVENTION split, decided by Lean only (lc_incA, lc_incB, lc_eq, lc_cover proved): the
+    fresh statement itself proved (os_prove): LC-PROVED, faithful; refuted (os_refute, at the point Python chose):
+    LC-FALSE, an error, with its witness; neither: LC-UNDECIDED, to the located reads; both: HARNESS_ERROR."""
+    if ok.get("os_prove") and ok.get("os_refute"):
+        return {"outcome": "HARNESS_ERROR", "detail": BOTH_OS}
+    if ok.get("os_prove"):
+        return {"outcome": "LC-PROVED"}
+    if ok.get("os_refute"):
+        return {"outcome": "LC-FALSE", "lc_witness": p.get("os_refute_point")}
+    return {"outcome": "LC-UNDECIDED", "next": "located reads",
+            "detail": "os_prove not proved" + ("" if "os_prove" in p["ob"] else " (not stated: no harness proof)")
+                      + ", os_refute not proved" + ("" if "os_refute" in p["ob"] else " (not stated: no point)")}
 
 
 def outcome(p: dict, res: dict, accepted: set = frozenset()) -> dict:
@@ -461,7 +489,7 @@ def base_outcome(p: dict, res: dict, accepted: set = frozenset()) -> dict:
             all(w["point"].get(LAM) == "0" for w in good):
         return {**out, "outcome": "POLE-ONLY"}
     if p["lamconv"] and g("lc_incA") and g("lc_incB") and g("lc_eq") and g("lc_cover"):
-        return {**out, "outcome": "LAM-CONVENTION"}
+        return {**out, **lc_label(p, ok)}
     inc_a, inc_b, eq_a = g("incA"), g("incB"), g("eqA")
     if p["pole"]:              # R5: a difference at lam = 0 only is not an error of either statement
         good = [w for w in good if w["point"].get(LAM) != "0"]

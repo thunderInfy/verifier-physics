@@ -494,7 +494,8 @@ def test_review_pair_scores_by_hand(bundled):
     cx, cl = r["codex"], r["claude"]
     md = SC.markdown(rep).split("### claude")[0]
     assert "- excluding unclear+missing (sensitivity): 1/3 = 0.3333" in md          # false alarms 1/5, 2 unclear
-    assert md.count("excluding unclear+missing (sensitivity)") == 3 + sum(
+    # catches, false alarms, OS-PROVED, LC-PROVED (revision 9), and one per catch breakdown
+    assert md.count("excluding unclear+missing (sensitivity)") == 4 + sum(
         len(cx["catches"][p]) for p in ("by_stratum", "by_direction", "by_family"))
     assert (cx["catches"]["all"]["mismatch"], cx["catches"]["all"]["n"]) == (1, 1)
     fa = cx["false_alarms"]
@@ -554,3 +555,114 @@ def test_rater_model_mismatch_fails_the_run(bundled):
     rep = SC.score(root)
     assert rep["referee"]["claude"]["reviewed"] == 0 and rep["referee"]["codex"]["reviewed"] == 6
     assert any(s["fired"] for s in rep["stop_rules"] if "engine or model" in s["rule"])
+
+
+# ---------------------------------------------------------------- revision 9: the LC split and the normalizer counters
+# Synthetic records on the fabricated run (scored there: DUP x2 OS-PROVED, K_BO, K_MM MISMATCH, K_MATCH, K_HE3 MATCH;
+# n = 6). The controls may never take some of these paths, so each is tested here.
+
+def lc(recs: dict, key: str, outcome: str, **extra) -> None:
+    recs[key] = {**recs[key], "outcome": outcome, "direction": None, "witnesses": [], **extra}
+
+
+LC_OBS = {"lc_incA": True, "lc_incB": True, "lc_eq": True, "lc_cover": True}
+
+
+def test_lc_proved_is_faithful_in_its_own_row(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    lc(recs, K_MATCH, "LC-PROVED", obligations={**LC_OBS, "os_prove": True, "incA": True, "eqA": True,
+                                                "incB": False})
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs), phase="pilot")
+    w = rep["writer"]
+    assert unit(rep, K_MATCH)["label"] == "LC-PROVED" and unit(rep, K_MATCH)["source"] == "(a)"
+    a = w["all"]
+    assert (a["n"], a["LC-PROVED"], a["MATCH"], a["errors"]["k"]) == (6, 1, 1, 1)
+    s = a["errors_without_lc"]                       # the sensitivity: LC rows taken out of n
+    assert (s["n"], s["k"], s["removed"]) == (5, 1, 1)
+    assert w["lam_convention"]["LC-PROVED"] == 1 and w["lam_convention"]["every_lc_false_lam_le_0"] is None
+    md = SC.markdown(rep)
+    assert "| LC-PROVED |" in md and "without the LC rows (sensitivity): 1/5" in md
+
+
+@pytest.mark.parametrize("lams, every", [(["0", "-1/100"], True), (["-1/100", "1/2"], False)])
+def test_lc_false_is_an_error_with_its_witness(staged, tmp_path, lams, every):
+    _, man = staged
+    stm, recs = fabricated(man)
+    want = dict(zip((K_MATCH, K_HE3), lams))
+    for key, lam in want.items():
+        lc(recs, key, "LC-FALSE", lc_witness={"lam": lam}, obligations={**LC_OBS, "os_refute": True})
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs), phase="pilot")
+    w = rep["writer"]
+    a = w["all"]
+    assert (a["n"], a["LC-FALSE"], a["errors"]["k"], a["mismatch"]["k"]) == (6, 2, 3, 1)
+    assert (a["errors_without_lc"]["n"], a["errors_without_lc"]["k"]) == (4, 1)
+    lcs = w["lam_convention"]
+    assert {x["key"]: x["lam"] for x in lcs["lc_false_witnesses"]} == want
+    assert lcs["every_lc_false_lam_le_0"] is every
+    assert f"every LC-FALSE witness has lam <= 0: **{every}**" in SC.markdown(rep)
+    assert unit(rep, K_MATCH)["lc_witness"] == {"lam": lams[0]}
+
+
+def test_lc_undecided_is_routed_and_counted_in_stop_rule_d(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    for key in (K_MATCH, K_HE3, K_MM, K_BO):
+        lc(recs, key, "LC-UNDECIDED", next="located reads")
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs), phase="pilot")
+    w = rep["writer"]
+    assert {unit(rep, k)["label"] for k in (K_MATCH, K_HE3, K_MM, K_BO)} == {"PENDING_READS"}
+    assert unit(rep, K_MATCH)["route"] == "LC-UNDECIDED" and w["routes"]["LC-UNDECIDED"] == 4
+    assert w["all"]["n"] == 2 and w["lam_convention"]["LC-UNDECIDED route"] == 4
+    (d,) = [s for s in rep["stop_rules"] if s["rule"].startswith("more than half of the pilot's units get")]
+    assert d["detail"].startswith("4 of 10") and d["fired"] is False
+    lc(recs, DUP[0], "LC-UNDECIDED")                  # the group's two keys: 6 of 10 routed, (d) fires
+    recs[DUP[1]] = dict(recs[DUP[0]])
+    rep = SC.score(write_run(tmp_path / "run2", "r1", man, stm, recs), phase="pilot")
+    (d,) = [s for s in rep["stop_rules"] if s["rule"].startswith("more than half of the pilot's units get")]
+    assert d["detail"].startswith("6 of 10") and d["fired"] is True
+
+
+def test_lc_share_over_third_boundary(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    for key in (K_MATCH, K_HE3):                      # 2 of 6 scored: exactly 1/3, not over
+        lc(recs, key, "LC-PROVED")
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs))
+    a = rep["writer"]["all"]
+    assert (a["LC-PROVED"], a["n"]) == (2, 6) and a["lc_share"]["exact"] == "1/3"
+    assert a["lc_share_over_third"] is False
+    lc(recs, K_MM, "LC-PROVED")                       # 3 of 6: over
+    rep = SC.score(write_run(tmp_path / "run2", "r1", man, stm, recs))
+    a = rep["writer"]["all"]
+    assert a["lc_share"]["exact"] == "1/2" and a["lc_share_over_third"] is True
+    assert "lc_share_over_third: **True**" in SC.markdown(rep)
+
+
+def test_lc_unit_with_os_prove_and_os_refute_is_harness_error(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    lc(recs, K_MATCH, "LC-PROVED", obligations={**LC_OBS, "os_prove": True, "os_refute": True})
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs))
+    u = unit(rep, K_MATCH)
+    assert u["label"] == "HARNESS_ERROR" and "os_prove and os_refute both proved" in u["harness_error"]
+    assert rep["writer"]["all"]["LC-PROVED"] == 0
+
+
+def test_normalizer_counters(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    recs[K_MATCH] = {**recs[K_MATCH], "outcome": "STRUCTURE_DIFFERS", "direction": None,
+                     "normalized": {"N1": False, "N2": False, "certified": None, "fallback": False}}
+    recs[K_HE3] = {**recs[K_HE3], "outcome": "STRUCTURE_DIFFERS", "direction": None,
+                   "normalized": {"N1": True, "N2": False, "certified": False, "fallback": True}}
+    recs[K_MM] = {**recs[K_MM], "normalized": {"N1": False, "N2": True, "certified": True, "fallback": False}}
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs))
+    nz = rep["writer"]["normalizer"]
+    # escapes: no rewrite and STRUCTURE_DIFFERS (K_MATCH); uncertified: rewritten, not certified (K_HE3, which is
+    # STRUCTURE_DIFFERS too but not an escape: a normalizer fired)
+    assert (nz["escapes"], nz["escape_units"]) == (1, [K_MATCH])
+    assert (nz["uncertified"], nz["uncertified_units"]) == (1, [K_HE3])
+    assert (nz["applied"], nz["certified"], nz["N1"], nz["N2"]) == (2, 1, 1, 1)
+    md = SC.markdown(rep)
+    assert "escapes 1" in md and "uncertified 1" in md

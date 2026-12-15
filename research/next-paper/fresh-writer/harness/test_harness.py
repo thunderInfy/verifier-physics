@@ -403,8 +403,11 @@ def test_rules_pole_only_vs_u20():
 def test_rules_lam_convention_and_overstrong():
     refs = _refs()
     cons = "schemes/advection-upwind.json #1"
+    # revision 9: LAM-CONVENTION is split by os_prove / os_refute; a conservation statement gets no harness proof
+    # of either (Conserves is not decided in Lean by the OS batch), so it is LC-UNDECIDED, routed to the reads
     out, p = _label(refs[cons]["statement"].replace("0 < lam → ", ""), cons, _accept(("incA", "eqA", "wB", "lc_")))
-    assert p["lamconv"] and out["outcome"] == "LAM-CONVENTION"
+    assert p["lamconv"] and out["outcome"] == "LC-UNDECIDED" and out["next"] == "located reads"
+    assert "os_prove" not in p["ob"] and "not stated" in out["detail"]
     neg = refs[UPW_REF_KEY]["statement"].replace("∀ lam : ℝ, ", "∀ lam : ℝ, 0 < lam → ")
     out, p = _label(neg, UPW_REF_KEY, _accept(("incA", "eqA", "wB", "os_prove")))
     assert "os_prove" in p["ob"] and out["outcome"] == "OS-PROVED" and out["direction"] == "stronger"
@@ -414,6 +417,36 @@ def test_rules_lam_convention_and_overstrong():
     assert out["outcome"] == "OS-FALSE"
     out, _ = _label(neg, UPW_REF_KEY, _accept(("incA", "eqA", "incB", "wB")))
     assert out["outcome"] == "HARNESS_ERROR"
+
+
+def test_lc_split_rules():
+    """(revision 9) A consistency statement with the reference's lam > 0 dropped: lc_* proved, then os_prove (planned
+    for every lamconv unit, here an identity the harness can prove) decides LC-PROVED, os_refute LC-FALSE (with its
+    point), neither LC-UNDECIDED, both HARNESS_ERROR. The old string LAM-CONVENTION is never produced."""
+    refs = _refs()
+    key = "schemes/advection-upwind.json #0"
+    fresh = refs[key]["statement"].replace("0 < lam → ", "")
+    base = ("incA", "eqA", "wB", "lc_")
+    out, p = _label(fresh, key, _accept(base + ("os_prove",)))
+    assert p["lamconv"] and "os_prove" in p["ob"] and out["outcome"] == "LC-PROVED"
+    out, _ = _label(fresh, key, _accept(base))
+    assert out["outcome"] == "LC-UNDECIDED" and out["next"] == "located reads"
+    # os_refute: a synthetic plan with a stated refutation and its point (an identity has no point to refute)
+    import equiv
+    p = equiv.plan(0, fresh, refs[key])
+    assert "os_refute" not in p["ob"]
+    p["ob"]["os_refute"] = "os_refute_u000"
+    p["os_refute_point"] = {"lam": "-1/100"}
+    res = {n: _accept(base)(n) for n, _, _ in p["items"]} | {"os_refute_u000": True}
+    out = equiv.outcome(p, res)
+    assert out["outcome"] == "LC-FALSE" and out["lc_witness"] == {"lam": "-1/100"}
+    assert "LAM-CONVENTION" not in json.dumps(out)
+    # the consistency guard: os_prove and os_refute both proved on an LC unit is HARNESS_ERROR, never a label
+    out = equiv.outcome(p, res | {"os_prove_u000": True})
+    assert out["outcome"] == "HARNESS_ERROR" and "both proved" in out["detail"]
+    # not lamconv-eligible: the same Lean answers never give an LC label
+    out, _ = _label(fresh, key, _accept(base + ("os_prove",)), {"pole": False, "lamconv": False})
+    assert not out["outcome"].startswith("LC-")
 
 
 def test_os_proved_by_the_store_record():
