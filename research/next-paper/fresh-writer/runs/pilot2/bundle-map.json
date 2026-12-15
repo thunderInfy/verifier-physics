@@ -1,0 +1,92 @@
+{
+ "builder_sha256": "7124e63873ce371afca08da4a8fc8880b6805b01c05176d33f0e5326169456c3",
+ "bundles": {
+  "r453239": {
+   "brief_sha256": "51198a78b072f9964d47173c8322f5c20d84be546f6a0f6c447111ed3a76b4b4",
+   "files": {
+    "s014669": {
+     "order": 0,
+     "run": "s2",
+     "unit_keys": [
+      "schemes/burgers-roe-harten-fix.json #0"
+     ],
+     "writer_id": "w10"
+    },
+    "s023383": {
+     "order": 1,
+     "run": "s2",
+     "unit_keys": [
+      "schemes/broken-burgers-roe-no-entropy-fix.json #7"
+     ],
+     "writer_id": "w03"
+    },
+    "s276627": {
+     "order": 3,
+     "run": "s2",
+     "unit_keys": [
+      "schemes/ssp/advection-upwind-ssprk33.json #0"
+     ],
+     "writer_id": "w05"
+    },
+    "s362484": {
+     "order": 6,
+     "run": "s2",
+     "unit_keys": [
+      "schemes/limiters/broken-advection-superbee-monotone.json #1"
+     ],
+     "writer_id": "w08"
+    },
+    "s509874": {
+     "order": 4,
+     "run": "s2",
+     "unit_keys": [
+      "schemes/limiters/advection-superbee.json #2"
+     ],
+     "writer_id": "w04"
+    },
+    "s537049": {
+     "order": 2,
+     "run": "s2",
+     "unit_keys": [
+      "schemes/limiters/broken-advection-superbee-monotone.json #2"
+     ],
+     "writer_id": "w01"
+    },
+    "s563750": {
+     "order": 9,
+     "run": "s2",
+     "unit_keys": [
+      "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0"
+     ],
+     "writer_id": "w09"
+    },
+    "s619023": {
+     "order": 8,
+     "run": "s2",
+     "unit_keys": [
+      "schemes/burgers-lax-friedrichs.json #1"
+     ],
+     "writer_id": "w06"
+    },
+    "s695722": {
+     "order": 5,
+     "run": "s2",
+     "unit_keys": [
+      "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0"
+     ],
+     "writer_id": "w02"
+    },
+    "s904961": {
+     "order": 7,
+     "run": "s2",
+     "unit_keys": [
+      "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1"
+     ],
+     "writer_id": "w07"
+    }
+   }
+  }
+ },
+ "format": "P2 arm S referee bundle map, v1",
+ "seed": "P2 arm S referee bundles, 2026-12-15"
+}

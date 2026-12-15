@@ -1,0 +1,65 @@
+{
+ "build_10ii_sha256": "f044d54224eb57e51b626a00bf41eb7b0e3fc6428b9e58657087246c0b596cf6",
+ "builder_sha256": "7124e63873ce371afca08da4a8fc8880b6805b01c05176d33f0e5326169456c3",
+ "bundled": "every unit with an elaborated statement and a reference (PREREG-S section 10's labels and the units routed to the located reads); not bundled: MISSING, ELAB_FAIL, HARNESS_ERROR, NO_REFERENCE and the units of a FAILED writer run",
+ "bundles": [
+  {
+   "brief_sha256": "51198a78b072f9964d47173c8322f5c20d84be546f6a0f6c447111ed3a76b4b4",
+   "bytes": 52898,
+   "files": 10,
+   "functions_md": true,
+   "id": "r453239",
+   "staged_sha256": {
+    "bundles/x/statements/s014669.lean": "faee26f9267a297fa0742c3b32f26d128524c87ff576bd44cb92829fd294047a",
+    "bundles/x/statements/s023383.lean": "1187446d25549f6cf2a855af6b53aaef22d1476c99ac065098d6ba9f6ebeb3ac",
+    "bundles/x/statements/s276627.lean": "2cf07c7e2702b01e610fe73df74d81028b6e222f5b35913923428cf864a525a6",
+    "bundles/x/statements/s362484.lean": "349060ffe670dfab593054b81b368329b8565ee8a4054f36b9bc5571d216deef",
+    "bundles/x/statements/s509874.lean": "f3aeef9c8f15784729c9d4ccbaf6126c50c0117483e95f0746dd5185dac5c44d",
+    "bundles/x/statements/s537049.lean": "f40934136c6d81b40eaed9071528c4e8096258a921dcd9e2a41771cc4d1ee35b",
+    "bundles/x/statements/s563750.lean": "cadcd3bd01502a4aaae23718e76fb76aa387472c6fc14a14e8bf4171da099302",
+    "bundles/x/statements/s619023.lean": "4c39985363138331ab7885a56d63b62e89e40342ca888c6edd004f2570775d12",
+    "bundles/x/statements/s695722.lean": "66703ec11f9b7949986dddaa56b5d81f516a266f36e9459bd19b7af20e3da461",
+    "bundles/x/statements/s904961.lean": "4946f4b71b73120b7b3cf582d93cdbe59d59fc98c6bf190a5d452cfe13f5aa6d",
+    "common/claimkinds-excerpt.md": "b3c8bfe698b36aa6551087101f3df1d0b1f46c9ceb0b51b2f2e22e9b09f9feab",
+    "common/functions.md": "e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58",
+    "common/lib/PhysVerify/Scheme.lean": "22b6e467411c139419175148f5d3f1b8a1bd404def2004bb4a693e953a13c120",
+    "common/spec-format-excerpt.md": "6512cc81260cc59197be3dba4dfbf2ef91d59d7ff2f059560e884721e4cb3fe0",
+    "common/specs/s014669.json": "0f07a744fcb444587cee539b0fc3ccf2d7d532361748a1f626e755dc25f59cb7",
+    "common/specs/s023383.json": "1bf672c9532fb0ef005878f029567c9874dfea8657b8ae89f4d4bb51bc0deac1",
+    "common/specs/s276627.json": "558279503635f856716fae20d4a9825c262c96bea10762d792ebd7dcaaec4188",
+    "common/specs/s362484.json": "703035fc07e0285add4e02201b8a524f3dfa3fc4fcd4d76ad37da93eb3f0c43a",
+    "common/specs/s509874.json": "cca1fb5f0e606bfdcf8bdf24a9c3a1cd81189a3af4924f6458e93e6fc3058bbb",
+    "common/specs/s537049.json": "703035fc07e0285add4e02201b8a524f3dfa3fc4fcd4d76ad37da93eb3f0c43a",
+    "common/specs/s563750.json": "5113f748e57a76dbe3c34ff4becf281206a2e5477790c4b3ebae6fda00956cfe",
+    "common/specs/s619023.json": "f762a411ec8b3acd0e3323e121370071ac4e01edeaad7e38236dcb4fbf99ee87",
+    "common/specs/s695722.json": "309d393d635ca3e60e5b68d348890655ed99d0085c2f59e86320f6e4f4efdf69",
+    "common/specs/s904961.json": "830a3aa583a6f699aaa6959585b63cbc755382f8e1f06f3a54920dceeb93f81f"
+   }
+  }
+ ],
+ "format": "P2 arm S referee bundle manifest, v1",
+ "functions_md": {
+  "present": true,
+  "rule": "bundled iff the writer's stage holds it (revision 9, A'')",
+  "sha256": "e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58"
+ },
+ "inputs": {
+  "s2": {
+   "equiv-errors.json": "cd4af6ee7ae137a45748e0072672a860dfe154c217bda174d07a20938a8f5b24",
+   "equiv.json": "a7e4901fbf8056607b682305beecbba087d75f725703414f700f47b1fc2d397d",
+   "equiv_2N.json": "0272a5daa9f21a69362de2284cdceeffec75f32c7e63fa0fad649c0bb9dc3242",
+   "stage-manifest.json": "0ac19c94b0ba0c688efa3649675df622a50009dd1de94e42307fdbfa46f9d689",
+   "stage_listing": "c5d2e570110ea0da4fa58dd2106c6364cc9701168be34026e846892965ee68dd",
+   "statements.audit.txt": "188187b5092183f6845e4236631c40699701a05840faacabe70a2d167df3a3a5",
+   "statements.clean.json": "8d39a5b322821299d3a39d9721f356d5ae28f8fb8012fae05b4c28949bf06566",
+   "statements.json": "1f205db409792283512c8d5fdeb9a46651deaf76b701f1531ee73712436e58ff"
+  }
+ },
+ "map_sha256": "d9bf285699c12e9f71100377cc41af8308babb042f25c771eb2d257b1b3bb6f8",
+ "not_bundled": [],
+ "order": "sha256(SEED_R + '\\n' + <run> + '/' + <writer id>), ascending; cut greedily at the size limit",
+ "referee_prompt_sha256": "bbe6e5e05bb5b7b85eb9da1af3e362f872cce20223b90c1950860ae6b6ca3a77",
+ "score_py_sha256": "5c674e2911e0b8c4e815db4fe248b12711ee3470fac0959289754e0443b3393f",
+ "seed": "P2 arm S referee bundles, 2026-12-15",
+ "size_limit": 300000
+}
