@@ -11,21 +11,26 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
 13), closes items 26, 27, 28 and 29 with the team's decisions, and adds item 30 (the BINDER-ORDER rule's `perm_σ`).
 Draft revision 7 (2026-12-15) matches the text to harness v3c, `harness/score.py` and `harness/referee_bundles.py`,
 closes items 13 and 30, and adds item 31 (what revision 7 found). Draft revision 8 (2026-12-15) writes in the team's
-decisions on item 31 and closes it.
+decisions on item 31 and closes it. PREREG-S was signed at revision 8 (AGREED, 2026-12-15).
 
-**Blocking signature after revision 8** (details in the items):
-- **the signing-time control rerun** (by one of the team; it writes only under `fresh-writer/signing/`): every
-  control (C1-C5, D1) rerun after the last harness change, on the harness tree pinned at signing (PREREG sections 8,
-  15), at N and 2N, every expected label obtained and 0 HARNESS_ERROR (item 26 (ii)); and the pilot staged twice,
-  stage manifest and staged tree byte-identical, shas and yes/no in `signing/STAGING.md` (PREREG section 15,
-  revision 8). The v3c runs are the latest; the tree has changed since (outputs, NOTES, revision 8's two
-  `SCORING.md` lines), so this is still to do;
-- **the signatures**, with the fixed inputs confirmed at the signing commit (PREREG section 15): the harness tree sha
-  (`c1b16b51...` at revision 8), `select_pilot.py` (blob `b5c71906...`), `writer-prompt.md` (`ee86f486...`),
-  `referee-prompt.md` (`55c85676...`), the staged `schema.md` (`37d3d04d...`), `population.txt`, `pilot-units.txt`,
-  and the points marked "for the signers to confirm" in items 17, 19, 26 and 29.
+**Blocking signature:** nothing. PREREG-S is AGREED at revision 8 (signed 2026-12-15; its header). Both blockers
+listed after revision 8 are done:
+- **the signing-time control rerun**: done. Every control (C1-C5, D1) rerun on the harness tree pinned at signing
+  (`c1b16b51...`), at N and 2N: every expected label obtained (C1 108/108, C2 108/108, C3 34/34, C4 7/7, C5 4/4, D1
+  123/123), 0 HARNESS_ERROR, 0 changes against v3c (`signing/controls/COMPARE.md`); the pilot staged twice, stage
+  manifest and staged tree byte-identical, yes (`signing/STAGING.md`);
+- **the signatures**: done, with the fixed inputs confirmed at the signing commit (PREREG header and section 15:
+  harness tree `c1b16b51...`, `select_pilot.py`, `writer-prompt.md`, `referee-prompt.md`, the staged `schema.md`,
+  `population.txt`, `pilot-units.txt`, `signing/STAGING.md`); the readings marked "for the signers to confirm" in
+  items 17, 19, 26 and 29 are signed as PREREG-S states them.
 
-Nothing else found blocks signing: the harness, the scorer, the bundle builder, `referee-prompt.md` and the
+The signing also wrote in one gap the rerun found: how `pilot-units.txt` rows become the stager's `--units` keys
+(PREREG section 4, `tools/unit_keys.py`).
+
+**Blocking signature after revision 8** (history; done at signing, above): the signing-time control rerun; the
+signatures with the fixed inputs.
+
+Nothing else found blocked signing: the harness, the scorer, the bundle builder, `referee-prompt.md` and the
 `runs/<run>/` layout are on main (item 13), `perm_σ` is merged, tested and run (item 30), and item 31's points are
 decided and written in (revision 8).
 
@@ -46,7 +51,8 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
   own data: ...") looked at by the harness owner (`writer-prompt-check.md`; not changed here: `harness/` is out of
   this revision's scope).
 
-1. **Store-as-fresh (control C1): decided, recast; one check PENDING.** Revision 1 expected "MISMATCH on exactly the
+1. **Store-as-fresh (control C1): decided, recast; closed in revision 4** (the one check once PENDING is done,
+   below). Revision 1 expected "MISMATCH on exactly the
    9 10.ii targets", which did not hold as stated (the 2 LMP units' store text is already fixed; the negated
    range-keyed refutations are not wrong). Decided: C1 uses the 2 LMP units' pre-fix text and is stated in the new
    outcomes (PREREG section 8). On the 108 units after item 17's dedup: MISMATCH weaker on 13 (the 11 VERIFIED
@@ -105,7 +111,8 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     tvd_harten fill now takes `schemes/limiters/advection-minmod.json`, whose store text is u01's. So 4 of the 10
     still carry the template's `0 < lam`, as before.
 12. **Units are claim verdicts, not check results: decided (accepted).**
-13. **Open: not yet written, needed before signature** (PREREG section 15): `writer-prompt.md`; the writer stager
+13. **Closed in revision 7: every part written and on main** (was "Open: not yet written, needed before signature";
+    PREREG section 15): `writer-prompt.md`; the writer stager
     (with its per-unit input hash, item 17) and the referee bundle builder; `referee-prompt.md` (item 7); the harness
     (`harness/`, worker w1421: normal form, both batteries, pole rule, OS batch, witness search and its point budget);
     the C3 rule file and mutants (item 4); the 7 C4 paraphrases (item 21); the extracted C5 texts; the scoring

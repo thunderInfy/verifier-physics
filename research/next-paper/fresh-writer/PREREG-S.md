@@ -1,9 +1,21 @@
 # Preregistration, P2 arm S: a fresh blind writer, spec -> Lean statement
 
-Status: DRAFT (not agreed). Two reviewers of the team sign it; until then nothing below is binding and no writer,
-referee or harness run has been made for this arm. Later changes after agreement go in Amendments, dated, with the
-reason. This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
-(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 8 (see the end): the
+Status: AGREED by the team, 2026-12-15, at revision 8 (draft revisions 1-8: see the revision list at the end,
+"Revisions of the draft"). Signed text: the commit that adds this header (a commit cannot name its own id, and the
+merge gate rebases it; the team adds main's commit id after the merge). The fixed inputs, each recomputed at that
+commit: harness tree (`git rev-parse <commit>:research/next-paper/fresh-writer/harness`)
+`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`; sha256 of `writer-prompt.md`
+`ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986`, `referee-prompt.md`
+`55c85676f73a81f31586da5a3a77cfefd34cb8d99f40f1aac34ef81b45498352`, the staged `schema.md` (`tools/schema_sha.py
+<commit>`) `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586`, `select_pilot.py`
+`822f314474a034ff663e6f52d14ee4fa76d5a0e1aa4cc08ce1711286283880bd`, `population.txt`
+`01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94`, `pilot-units.txt`
+`83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189` and `signing/STAGING.md`
+`3bd7229456bcbf94f7b22c217169fd450de6dd0b518df66ef6b01aa63990bd23` (section 15). No writer or referee had run for
+this arm when it was agreed. Later changes go in Amendments, dated, with the reason.
+
+This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
+(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is revision 8, as signed (see the end): the
 text matched to the harness as it is on main after harness v3c (`harness/NOTES.md` sections "v3", "v3b: BINDER-ORDER"
 and "v3c: perm_σ"), to its scoring script `harness/score.py` and its referee bundle builder
 `harness/referee_bundles.py` (`harness/SCORING.md`); where the text is narrower than a rule it stated before, or
@@ -233,6 +245,30 @@ pilot units; a `w` id carries neither the phase nor the unit, and every run's id
 a unit only together with its run. The referees never see these ids: the bundle builder gives its own (section 10,
 referee ids).
 
+**Unit keys of a writer run [decided at signing, 2026-12-15].** The stager takes harness unit keys (`--units`, a JSON
+list), not `population.txt` rows. The rule, the same for the pilot and the full run: for each row of the writer run
+(for the pilot, every row of `pilot-units.txt`; for a full-run writer run, its rows of `population.txt`, in the run
+order above), its column 1 (the unit id) gives `units[<unit id>].key` in
+`harness/controls-v3c/population_map.json`, plus the keys of its copies (`units[<unit id>].copies`; the pilot has
+none, the population one: the folded superbee wide-CFL tv_increase copy, which the stager puts in its unit's
+`duplicates` group). The keys go, sorted, as a JSON list to a file outside the repository, and that file is the
+stager's `--units`:
+
+```
+uv run python research/next-paper/fresh-writer/tools/unit_keys.py research/next-paper/fresh-writer/pilot-units.txt <keys.json>
+uv run python research/next-paper/fresh-writer/harness/stage_writer.py --units <keys.json> --out <dir>/stage --map <dir>/stage-map.json
+```
+
+(`<keys.json>`, `<dir>` and the map outside the repository, `<dir>` neutral; no `--seed`; for a full-run writer
+run, the first argument is a file holding that run's rows of `population.txt`, of which only column 1 is read.)
+`tools/unit_keys.py` reads the repository only; it refuses unless every one of the 108 rows of `population.txt` is in
+the map, with the map's `input_sha256` equal to the row's writer-input column (the map records revision 2's
+`population.txt`, `1083f63b...`, which differs from the pinned file only in the cluster column; `OPEN.md` item 1).
+[tested, at signing: on `pilot-units.txt` it gave 10 keys (map rows agree 108 of 108); `stage_writer.py` with them
+staged 10 distinct inputs in 15 files, and the stage manifest's `input_sha256` equals `population.txt`'s writer-input
+column for its row, 10 of 10; the manifest sha256 (`06c5a7d8...`) and the staged-tree digest (`712705b5...`) are
+those of `signing/STAGING.md`, whose rerun used the same rule; on `population.txt` it gives 109 keys from 108 rows.]
+
 ## 5. The writer
 
 **Engine [decided].** Codex in the clean room: `office spawn --clean --codex --codex-model gpt-6.3-astra
@@ -243,7 +279,8 @@ value makes the run FAILED (section 12). A failed run is rerun once, unchanged; 
 reported. Audit as 10.ii (`office audit <id>`: no read outside /work, no network client call).
 
 **Input set** (staged outside the repository by a stager, like `../g1enc-referee/arm-10ii/stage_10ii.py`; the
-stager's sha256 goes in section 15 before signature):
+stager's sha256 goes in section 15 before signature; its `--units` keys by the rule of section 4, "Unit keys of a
+writer run"):
 
 - `common/specs/<id>.json`: the spec as the checker reads it for this unit (override applied, as
   `sign_cover.unit_specs` returns it), top-level `name` dropped and `true`, `expect`, `why` removed
@@ -967,12 +1004,21 @@ other four none). All four as committed beforehand. The guard was also consulted
 (MISMATCH; σ [0, 2, 1] proved `incA` and `incB`, not `eqA`) and on the entropy units of C1, C2 and D1 and D1's
 shallow-water nonconservative unit (MATCH, σ recorded). The control outputs are in `harness/controls-v3c/` (v3b's in
 `controls-v3b/`, v3's in `controls-v3/`, v2's in `controls/`), i.e. inside the harness tree that section 15 pins;
-that is why scored-run outputs go elsewhere (section 15). **Still to run before signature [revision 7]:** since the
-controls run "with the same harness ... as the real run" (above), every control again, after the last harness
-change, on the harness tree pinned at signing (section 15), with 0 HARNESS_ERROR and every expected label obtained.
-The v3c runs are the latest; the tree has changed since (their outputs, NOTES and its commit-id fix were committed
-after them, and revision 8 edited two lines of `SCORING.md`), so the signing-time rerun is still needed. It also
-stages the pilot twice and checks that the stager is deterministic [revision 8; section 15, `signing/STAGING.md`].
+that is why scored-run outputs go elsewhere (section 15). **The signing-time rerun [signed, 2026-12-15; tested:
+`signing/controls/COMPARE.md`, sha256 `3df63d2c42671a918d117170cad1c5d43a640cb0aca82583cf62a99feccbe57c`, written
+by `signing/compare.py`; every line of `signing/controls/SHA256SUMS` checks, 25 of 25].** Since the controls run
+"with the same harness ... as the real run" (above), every control was run again after the last harness change, on
+main `e203d754` (`e203d7549684bbd5365ce4cea84a448a1b666358`), whose harness tree is the one pinned at signing
+(`c1b16b51...`, section 15), from the committed v3c inputs, at N = 4000000 and 2N = 8000000. Expected labels (and
+directions) obtained, at N and at 2N: C1 108/108, C2 108/108, C3 34/34, C4 7/7, C5 4/4, D1 123/123, so every
+expected label obtained: **yes**. HARNESS_ERROR: **0** in every control at N and 2N. Against `controls-v3c/`: 0
+outcome or direction changes at N and at 2N (and 0 between N and 2N); `perm_σ` proved on 63 of 63 planned σ at N and
+63 of 63 at 2N; all 24 equiv / errors files byte-identical to `controls-v3c/`'s (for information; the comparison is
+the check). The staging check (`signing/STAGING.md`, sha256 `3bd72294...`; section 15): the pilot staged twice at the
+same tree, the two stage manifests and the two staged trees byte-identical: **yes** (manifest sha256 `06c5a7d8...`,
+staged-tree digest `712705b5...`, 10 inputs in 15 files, seed 20261215, the staged `schema.md` equal to
+`tools/schema_sha.py`'s value, every manifest `input_sha256` equal to `population.txt`'s for its row, 10 of 10; unit
+keys by section 4's rule). Nothing here blocks signing.
 
 A control passes iff every expected label (and direction) is obtained. **Every control failure blocks the writer
 run** until fixed (a fix after signature is an amendment). Reported for each control: the label counts, and the
@@ -1279,28 +1325,31 @@ statement's proof or refutation; for BINDER-ORDER the permutation); every family
 failure and its fix; each writer and referee run's manifest data (engine, model, effort, codex version, prompt
 sha256, audit summary); failed runs; the per-referee tables of section 10.
 
-## 15. Fixed inputs (to be completed before signature)
+## 15. Fixed inputs (confirmed at signing, 2026-12-15)
 
 | path | sha256 |
 |---|---|
-| `select_pilot.py` | revision 5 (the pin check with the two named exclusions, section 3): git blob `b5c71906498662760e6c4bd0a7e5324cc48e51c8`, sha256 `822f314474a034ff663e6f52d14ee4fa76d5a0e1aa4cc08ce1711286283880bd` (unchanged at revision 7; TO CONFIRM at signature) |
-| `population.txt` (units, and the cluster file: its last column, section 3) | `01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94` (revision 3; TO FIX again at signature if it changes) |
-| `pilot-units.txt` | `83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189` |
-| cluster bootstrap (section 11) | B = 10000; SEED_B = `P2 arm S cluster bootstrap, 2026-12-15`; draw rule and percentile rule as in section 11 (TO FIX at signature if changed) |
+| `select_pilot.py` | revision 5 (the pin check with the two named exclusions, section 3): git blob `b5c71906498662760e6c4bd0a7e5324cc48e51c8`, sha256 `822f314474a034ff663e6f52d14ee4fa76d5a0e1aa4cc08ce1711286283880bd` (unchanged at revisions 7 and 8; confirmed at signing) |
+| `population.txt` (units, and the cluster file: its last column, section 3) | `01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94` (revision 3; confirmed at signing) |
+| `pilot-units.txt` | `83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189` (confirmed at signing) |
+| `signing/STAGING.md` (the signing-time staging check, sections 8 and 15) | `3bd7229456bcbf94f7b22c217169fd450de6dd0b518df66ef6b01aa63990bd23` (git blob `0c1312804505c27b29d4fba8b3157ea4e3acd7fe`; signed) |
+| `signing/controls/COMPARE.md` (the signing-time control rerun, section 8; every file in `signing/controls/SHA256SUMS`) | `3df63d2c42671a918d117170cad1c5d43a640cb0aca82583cf62a99feccbe57c` (signed) |
+| `tools/unit_keys.py` (the stager's `--units` keys, section 4) | `e07ace0f0adbafb74bf47b563d061d697f70002eb97bd59dce5e44f58f2c008a` (written at signing) |
+| cluster bootstrap (section 11) | B = 10000; SEED_B = `P2 arm S cluster bootstrap, 2026-12-15`; draw rule and percentile rule as in section 11 (unchanged at signing) |
 | scoring script `harness/score.py` (per-unit and per-cluster rates, Clopper-Pearson and cluster-bootstrap intervals, MISSING / EXTRA, HARNESS_ERROR, referee scoring with the sensitivity rows; `harness/SCORING.md`, tests `harness/test_scoring.py`) | pinned by the harness tree sha (row `harness/` below) [revision 7]. For reference only, its file sha256 at revision 7: `e70c300adc9dd7a821731da7fc2757e9dfea7b053e4b6c32466628ff97b2bb88` |
 | MAIN_STORE at the pin | `f3cd75b0ba10b2c173904da574d81d3e502c2c82c695d73d6974bdc83f12e6cf` |
 | 10.ii `prompt.md` (base of this arm's referee brief) | `27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f` |
-| `referee-prompt.md` (this arm's referee brief, section 10's diff applied; written by `referee_bundles.py --prompt`) | `55c85676f73a81f31586da5a3a77cfefd34cb8d99f40f1aac34ef81b45498352` (revision 7; pinned at signature) |
+| `referee-prompt.md` (this arm's referee brief, section 10's diff applied; written by `referee_bundles.py --prompt`) | `55c85676f73a81f31586da5a3a77cfefd34cb8d99f40f1aac34ef81b45498352` (revision 7; confirmed at signing) |
 | 10.ii `key.json` (target identities, match rule) | `e73806694dd00abbd58c326b6767eea7387a77358d3c53ead6659180774a1c37` |
 | 10.ii `build_10ii.py` (brief edits, render, redaction) | `f044d54224eb57e51b626a00bf41eb7b0e3fc6428b9e58657087246c0b596cf6` |
 | `lean/PhysVerify/Scheme.lean` at the pin | `6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3` |
 | `docs/spec-format.md` at the pin | `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52` |
 | `physverify/claimkinds.py` at the pin | `7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a` |
-| `writer-prompt.md` (writer brief, section 5; `writer-prompt-check.md` holds its family and leak checks) | `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` (written, revision 6; unchanged at revisions 7 and 8, kept after leak run 3 by the team's decision, section 5; pinned at signature) |
-| staged `schema.md` (the stager's `SCHEMA`, v3c format line, section 5; the same bytes for every writer run) | `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586` (revision 7: the file the stager staged for leak run 3; pinned with the harness tree, which holds `SCHEMA`) |
+| `writer-prompt.md` (writer brief, section 5; `writer-prompt-check.md` holds its family and leak checks) | `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` (written, revision 6; unchanged at revisions 7 and 8, kept after leak run 3 by the team's decision, section 5; confirmed at signing) |
+| staged `schema.md` (the stager's `SCHEMA`, v3c format line, section 5; the same bytes for every writer run) | `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586` (revision 7: the file the stager staged for leak run 3; pinned with the harness tree, which holds `SCHEMA`; confirmed at signing by `tools/schema_sha.py`) |
 | writer stager (`harness/stage_writer.py`, with its per-unit input hash) and referee bundle builder (`harness/referee_bundles.py`: SEED_R order, opaque ids, the scan, the map under `runs/`, section 10) | both pinned by the harness tree sha (row below) [revision 7]. For reference only, file sha256 at revision 7: stager `0411044fc09d8629a0fdac17489e8f573c1f81056db1318552e0c76e5955ca2f`, builder `2b780b2ead1133f4a1c3a934b188a33dc600ea8237f879f2cf949b3fb5edad1d` |
-| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`; at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits") `83c26fab26cc301ccf6a08426b6841b5b7b762c9`. | **`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`** [revision 8]: at revision 8's harness commit, "Fresh-writer SCORING.md: two stale lines (3 measured bundles, SEED_R-keyed order); tools/schema_sha.py (staged schema.md sha256 at a commit)", whose only change under `harness/` is those two lines of `SCORING.md` (a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). **Re-taken at signing.** |
-| C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | under `harness/` (`c3.py`, `controls-v3c/c3_expected.json`, `c3_statements.json`, the same 34 rows as `controls-v3b/`; v3's 30 rows also in `controls-v3/`): pinned by the harness tree sha (row above); TO FIX with it |
+| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`; at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits") `83c26fab26cc301ccf6a08426b6841b5b7b762c9`. | **`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`** [revision 8]: at revision 8's harness commit, "Fresh-writer SCORING.md: two stale lines (3 measured bundles, SEED_R-keyed order); tools/schema_sha.py (staged schema.md sha256 at a commit)", whose only change under `harness/` is those two lines of `SCORING.md` (a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). **Confirmed at signing**: the same tree at main `b6c135c8` and at the commit that adds the AGREED header, and the tree of the signing-time control rerun and staging check (section 8). |
+| C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | under `harness/` (`c3.py`, `controls-v3c/c3_expected.json`, `c3_statements.json`, the same 34 rows as `controls-v3b/`; v3's 30 rows also in `controls-v3/`): pinned by the harness tree sha (row above); confirmed with it at signing |
 | C4 paraphrases (7) | under `harness/` (`c4.py`, `controls-v3/c4_paraphrases.json`; in `controls-v3c/` with the item names " rank 1" dropped): pinned by the harness tree sha |
 | C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | under `harness/` (`controls-v3/c5_statements.json`): pinned by the harness tree sha |
 
@@ -1333,7 +1382,7 @@ runs/<run>/
 
 When each is committed, in the order of section 12:
 
-1. **Before a writer run:** nothing under `runs/`. The stager writes the staged folder and its `--map` file (the
+1. **Before a writer run:** nothing under `runs/`. The stager (its `--units` keys by section 4's rule) writes the staged folder and its `--map` file (the
    stage manifest) outside the repository and refuses a path inside it (section 4).
 2. **After each writer run:** `writer/<name>/stage-manifest.json` (copied in after the run, as SCORING.md says),
    `statements.json`, `statements.clean.json` (and the audit); then the harness output `equiv.json` (and `equiv_2N.json`,
@@ -1563,6 +1612,26 @@ Revision 8 (run on this branch, base `21970904`, on 2026-12-15; the only change 
 - Harness tree sha (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness`, run once the
   `SCORING.md` edit was committed, gave `c1b16b51...`.
 
+Signing (run on this branch, base `b6c135c8`, on 2026-12-15; nothing under `harness/` changed, `select_pilot.py`
+unchanged; the only new file is `tools/unit_keys.py`):
+
+- Harness tree sha: `git rev-parse <commit>:research/next-paper/fresh-writer/harness` at the base and at the commit
+  that adds the AGREED header: `c1b16b51...` both.
+- The header's and section 15's file shas: `sha256sum` of `writer-prompt.md`, `referee-prompt.md`, `select_pilot.py`,
+  `population.txt`, `pilot-units.txt`, `signing/STAGING.md`, `signing/controls/COMPARE.md` and `tools/unit_keys.py`
+  (and `git show <commit>:<path> | sha256sum` at the signing commit); the staged `schema.md`: `uv run python
+  research/next-paper/fresh-writer/tools/schema_sha.py <commit>`; blobs: `git rev-parse <commit>:<path>`.
+- The signing-time rerun (section 8): `sha256sum -c SHA256SUMS` in `signing/controls/` (25 of 25); the per-control
+  lines of `signing/controls/COMPARE.md` (`grep -n "Agree with\|HARNESS_ERROR: \|Byte-identical"`: 12 runs, each
+  agreeing in full, HARNESS_ERROR 0, equiv and errors byte-identical to `controls-v3c/`'s) and its verdict line.
+- No run of a writer or referee for this arm: there is no `research/next-paper/fresh-writer/runs/` folder.
+- Unit keys (section 4): `uv run python research/next-paper/fresh-writer/tools/unit_keys.py
+  research/next-paper/fresh-writer/pilot-units.txt <keys.json>`, then the stager command of section 4 into an empty
+  directory outside the repository, then a scratch read (not committed) of the stage manifest: its sha256, the
+  staged-tree digest computed as `signing/STAGING.md` says, and each id's `input_sha256` against `population.txt`'s
+  writer-input column for the row whose map key is the id's key (10 of 10). The same script on `population.txt`: 109
+  keys from 108 rows.
+
 ## Amendments
 
 None.
@@ -1736,3 +1805,23 @@ None.
   5. Section 15: harness tree sha `c1b16b51...` at revision 8's `SCORING.md` commit (named by subject), re-taken at
      signing; `83c26fab...` (revision 7) kept for reference.
   6. `OPEN.md`: item 31 closed; what still blocks signing listed there.
+- **Signed, 2026-12-15.** Revision 8 agreed by the team; no writer or referee run has happened for this arm. One
+  line per edit:
+  1. Header: AGREED at revision 8; the signed text is the commit that adds the header (main's id added by the team
+     after the merge); harness tree `c1b16b51...` and the sha256 of `writer-prompt.md`, `referee-prompt.md`, the
+     staged `schema.md`, `select_pilot.py`, `population.txt`, `pilot-units.txt` and `signing/STAGING.md`, each
+     recomputed at that commit and equal to section 15's.
+  2. Opening paragraph: the DRAFT / not binding wording replaced by the header; the rest kept.
+  3. Section 8: "Still to run before signature" replaced by what the signing-time rerun found (`signing/controls/
+     COMPARE.md`): every expected label obtained in C1-C5 and D1 at N and 2N, 0 HARNESS_ERROR, 0 changes against
+     v3c, 63 of 63 `perm_σ`; the staging check (`signing/STAGING.md`) identical, yes.
+  4. Section 15: the harness tree row confirmed at signing ("Re-taken at signing" dropped); the other "TO CONFIRM /
+     TO FIX / pinned at signature" notes confirmed; rows added for `signing/STAGING.md`,
+     `signing/controls/COMPARE.md` and `tools/unit_keys.py` (`select_pilot.py` and `population.txt` already had
+     rows).
+  5. `OPEN.md`: the headers of items 1 and 13 say closed, in revisions 4 and 7; the "blocks signing" list emptied.
+  6. Section 4 (with pointers from sections 5 and 15): how the rows of `pilot-units.txt` (and of a full-run writer
+     run) become the stager's `--units` keys, through `controls-v3c/population_map.json`, with the command
+     (`tools/unit_keys.py`, new); reproduced at signing, 10 of 10 input shas equal to `population.txt`'s. Section 16:
+     the commands behind the signing values.
+  7. This entry. Amendments: none.
