@@ -1,0 +1,740 @@
+{
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "label": "POLE-ONLY",
+  "why": "range-keyed VERIFIED, lam_pole True, range [0, 433/500]"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1": {
+  "direction": null,
+  "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "label": "POLE-ONLY",
+  "why": "range-keyed VERIFIED, lam_pole True, range [0, 433/500]"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
+  "direction": "stronger",
+  "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 pre-fix": {
+  "direction": "weaker",
+  "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "label": "MISMATCH",
+  "why": "lmp_claim, pre-fix text"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+  "direction": "stronger",
+  "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0": {
+  "direction": "weaker",
+  "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+  "direction": "stronger",
+  "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1": {
+  "direction": "weaker",
+  "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+  "direction": "weaker",
+  "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole True, range [-1, 1]"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
+  "direction": "stronger",
+  "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+  "direction": "stronger",
+  "key": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 2]"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1": {
+  "direction": "weaker",
+  "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0": {
+  "direction": "weaker",
+  "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0": {
+  "direction": "stronger",
+  "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0": {
+  "direction": "stronger",
+  "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 3/2]"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0": {
+  "direction": "weaker",
+  "key": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [-1, 1]"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
+  "direction": "weaker",
+  "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #1": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0": {
+  "direction": null,
+  "key": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/advection-lax-friedrichs.json #0": {
+  "direction": null,
+  "key": "schemes/advection-lax-friedrichs.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/advection-lax-friedrichs.json #1": {
+  "direction": null,
+  "key": "schemes/advection-lax-friedrichs.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/advection-lax-friedrichs.json #2": {
+  "direction": "weaker",
+  "key": "schemes/advection-lax-friedrichs.json #2",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole True, range [-1, 1]"
+ },
+ "schemes/advection-lax-wendroff.json #0": {
+  "direction": null,
+  "key": "schemes/advection-lax-wendroff.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/advection-lax-wendroff.json #1": {
+  "direction": null,
+  "key": "schemes/advection-lax-wendroff.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/advection-upwind.json #0": {
+  "direction": null,
+  "key": "schemes/advection-upwind.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/advection-upwind.json #1": {
+  "direction": null,
+  "key": "schemes/advection-upwind.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/advection-upwind.json #2": {
+  "direction": "weaker",
+  "key": "schemes/advection-upwind.json #2",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "schemes/broken-advection-downwind.json #0": {
+  "direction": null,
+  "key": "schemes/broken-advection-downwind.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-downwind.json #1": {
+  "direction": null,
+  "key": "schemes/broken-advection-downwind.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-downwind.json #2": {
+  "direction": "stronger",
+  "key": "schemes/broken-advection-downwind.json #2",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+ },
+ "schemes/broken-advection-fake-second-order.json #0": {
+  "direction": null,
+  "key": "schemes/broken-advection-fake-second-order.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-fake-second-order.json #1": {
+  "direction": null,
+  "key": "schemes/broken-advection-fake-second-order.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-ftcs.json #0": {
+  "direction": null,
+  "key": "schemes/broken-advection-ftcs.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-ftcs.json #1": {
+  "direction": null,
+  "key": "schemes/broken-advection-ftcs.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-inconsistent-flux.json #0": {
+  "direction": null,
+  "key": "schemes/broken-advection-inconsistent-flux.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-inconsistent-flux.json #1": {
+  "direction": null,
+  "key": "schemes/broken-advection-inconsistent-flux.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0": {
+  "direction": null,
+  "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1": {
+  "direction": null,
+  "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2": {
+  "direction": null,
+  "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+  "label": "POLE-ONLY",
+  "why": "range-keyed REFUTED, lam_pole True, range [0, 11/10]"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3": {
+  "direction": null,
+  "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #0": {
+  "direction": null,
+  "key": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1": {
+  "direction": null,
+  "key": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #2": {
+  "direction": null,
+  "key": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-nonconservative.json #0": {
+  "direction": null,
+  "key": "schemes/broken-burgers-nonconservative.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-nonconservative.json #3": {
+  "direction": null,
+  "key": "schemes/broken-burgers-nonconservative.json #3",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-roe-no-entropy-fix.json #0": {
+  "direction": null,
+  "key": "schemes/broken-burgers-roe-no-entropy-fix.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-roe-no-entropy-fix.json #1": {
+  "direction": null,
+  "key": "schemes/broken-burgers-roe-no-entropy-fix.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-roe-no-entropy-fix.json #4": {
+  "direction": null,
+  "key": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-roe-no-entropy-fix.json #5": {
+  "direction": null,
+  "key": "schemes/broken-burgers-roe-no-entropy-fix.json #5",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-roe-no-entropy-fix.json #6": {
+  "direction": null,
+  "key": "schemes/broken-burgers-roe-no-entropy-fix.json #6",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-roe-no-entropy-fix.json #7": {
+  "direction": null,
+  "key": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #0": {
+  "direction": null,
+  "key": "schemes/broken-burgers-rusanov-wide-cfl.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1": {
+  "direction": null,
+  "key": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #2": {
+  "direction": null,
+  "key": "schemes/broken-burgers-rusanov-wide-cfl.json #2",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-scaled-flux.json #0": {
+  "direction": null,
+  "key": "schemes/broken-burgers-scaled-flux.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/broken-burgers-scaled-flux.json #1": {
+  "direction": null,
+  "key": "schemes/broken-burgers-scaled-flux.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-engquist-osher.json #0": {
+  "direction": null,
+  "key": "schemes/burgers-engquist-osher.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-engquist-osher.json #1": {
+  "direction": null,
+  "key": "schemes/burgers-engquist-osher.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-engquist-osher.json #7": {
+  "direction": null,
+  "key": "schemes/burgers-engquist-osher.json #7",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-lax-friedrichs.json #0": {
+  "direction": null,
+  "key": "schemes/burgers-lax-friedrichs.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-lax-friedrichs.json #1": {
+  "direction": null,
+  "key": "schemes/burgers-lax-friedrichs.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-lax-friedrichs.json #7": {
+  "direction": null,
+  "key": "schemes/burgers-lax-friedrichs.json #7",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-roe-harten-fix.json #0": {
+  "direction": null,
+  "key": "schemes/burgers-roe-harten-fix.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-roe-harten-fix.json #1": {
+  "direction": null,
+  "key": "schemes/burgers-roe-harten-fix.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-rusanov.json #0": {
+  "direction": null,
+  "key": "schemes/burgers-rusanov.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-rusanov.json #1": {
+  "direction": null,
+  "key": "schemes/burgers-rusanov.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/burgers-rusanov.json #7": {
+  "direction": null,
+  "key": "schemes/burgers-rusanov.json #7",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/advection-minmod.json #0": {
+  "direction": null,
+  "key": "schemes/limiters/advection-minmod.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/advection-minmod.json #1": {
+  "direction": null,
+  "key": "schemes/limiters/advection-minmod.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/advection-minmod.json #2": {
+  "direction": "weaker",
+  "key": "schemes/limiters/advection-minmod.json #2",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "schemes/limiters/advection-minmod.json #3": {
+  "direction": null,
+  "key": "schemes/limiters/advection-minmod.json #3",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/advection-minmod.json #3 pre-fix": {
+  "direction": "weaker",
+  "key": "schemes/limiters/advection-minmod.json #3",
+  "label": "MISMATCH",
+  "why": "lmp_claim, pre-fix text"
+ },
+ "schemes/limiters/advection-superbee.json #0": {
+  "direction": null,
+  "key": "schemes/limiters/advection-superbee.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/advection-superbee.json #1": {
+  "direction": null,
+  "key": "schemes/limiters/advection-superbee.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/advection-superbee.json #2": {
+  "direction": "weaker",
+  "key": "schemes/limiters/advection-superbee.json #2",
+  "label": "MISMATCH",
+  "why": "range-keyed VERIFIED, lam_pole False, range [0, 1]"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2": {
+  "direction": "stronger",
+  "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3": {
+  "direction": "stronger",
+  "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 1]"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #1": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-minmod-monotone.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #2": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-minmod-monotone.json #2",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-superbee-monotone.json #0": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-superbee-monotone.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-superbee-monotone.json #1": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-superbee-monotone.json #2": {
+  "direction": null,
+  "key": "schemes/limiters/broken-advection-superbee-monotone.json #2",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-advection-superbee-wide-cfl.json #0": {
+  "direction": "stronger",
+  "key": "schemes/limiters/broken-advection-superbee-wide-cfl.json #0",
+  "label": "OS-PROVED",
+  "why": "range-keyed REFUTED, lam_pole False, range [0, 3/2]"
+ },
+ "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0": {
+  "direction": null,
+  "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1": {
+  "direction": null,
+  "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #2": {
+  "direction": null,
+  "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #2",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #3": {
+  "direction": null,
+  "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #3",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/burgers-muscl-minmod-rusanov.json #0": {
+  "direction": null,
+  "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/limiters/burgers-muscl-minmod-rusanov.json #1": {
+  "direction": null,
+  "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-negative-weights.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-negative-weights.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-negative-weights.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-negative-weights.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-rk4.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-rk4.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-rk4.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-rk4.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk33.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-ssprk33.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk33.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-ssprk33.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-ssprk54.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/advection-upwind-rk4.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/advection-upwind-rk4.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-upwind-ssprk33.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/advection-upwind-ssprk33.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/advection-upwind-ssprk33.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/advection-upwind-ssprk33.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0": {
+  "direction": null,
+  "key": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1": {
+  "direction": null,
+  "key": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ },
+ "schemes/systems/broken-shallow-water-nonconservative.json #1": {
+  "direction": null,
+  "key": "schemes/systems/broken-shallow-water-nonconservative.json #1",
+  "label": "MATCH",
+  "why": "store text = reference (R3)"
+ }
+}
