@@ -66,10 +66,13 @@ SCORED = FAITHFUL + ERRORS                                 # n
 ROUTES = ("STRUCTURE_DIFFERS", "UNDECIDED", "OS-UNDECIDED", "LC-UNDECIDED")  # to the located reads (section 7 (d))
 NOT_BUNDLED = ("MISSING", "ELAB_FAIL", "HARNESS_ERROR", "NO_REFERENCE")
 # section 10: unscored for the referees (each referee's verdict listed); plus every narrowed-branch read label
-REFEREE_UNSCORED = ("OS-FALSE", "LC-FALSE", "OS-PROVED (read)", "OS-FALSE (read)", "POLE-ONLY", "LAM-CONVENTION",
-                    "AMBIGUOUS", "OUR_BUG")
+REFEREE_UNSCORED = ("OS-FALSE", "LC-FALSE", "OS-PROVED (read)", "OS-FALSE (read)", "LC-PROVED (read)",
+                    "LC-FALSE (read)", "POLE-ONLY", "LAM-CONVENTION", "AMBIGUOUS", "OUR_BUG")
 LC_SHARE_LIMIT = Fraction(1, 3)      # revision 9: flag when LC-PROVED / scored > 1/3
-READ_LABELS = ("MATCH", "MISMATCH", "OS-PROVED", "OS-FALSE", "AMBIGUOUS", "OUR_BUG")
+READ_LABELS = ("MATCH", "MISMATCH", "OS-PROVED", "OS-FALSE", "LC-PROVED", "LC-FALSE", "AMBIGUOUS", "OUR_BUG")
+# the read labels a route restricts its reads to, besides AMBIGUOUS and OUR_BUG (LC-UNDECIDED: revision 9, A''); an
+# LC-* read on any other route is refused too. Each of them becomes "<label> (read)", unscored.
+NARROW_READS = {"OS-UNDECIDED": ("OS-PROVED", "OS-FALSE"), "LC-UNDECIDED": ("LC-PROVED", "LC-FALSE")}
 ATOMS = ("H", "D", "Q", "O", "C", "N", "K", "X")
 WRITER_SETTINGS = {"engine": "codex", "model": "gpt-6.3-astra", "effort": "high"}          # section 5
 RATER_SETTINGS = {"codex": {"engine": "codex", "model": "gpt-6.3-astra", "effort": "high"},  # section 10, primary
@@ -449,14 +452,26 @@ def refs_keys(u: dict) -> set:
 
 
 def read_label(u: dict, read: dict) -> dict:
-    """The final label of a unit routed to the located reads (section 7 (d)). An OVERSTRONG read is `(read)`: read,
-    not proved (section 7, OS-UNDECIDED; applied to every route, see SCORING.md)."""
+    """The final label of a unit routed to the located reads (section 7 (d)).
+
+    Two routes restrict their reads (NARROW_READS): an OS-UNDECIDED unit is read only as OS-PROVED, OS-FALSE,
+    AMBIGUOUS or OUR_BUG, and (revision 9, A'') an LC-UNDECIDED unit only as LC-PROVED, LC-FALSE, AMBIGUOUS or
+    OUR_BUG; any other read label on them (MATCH, MISMATCH, the other route's labels) is refused. Conversely an
+    LC-PROVED / LC-FALSE read is refused on every route but LC-UNDECIDED. An OVERSTRONG read (OS-PROVED / OS-FALSE)
+    stays allowed on STRUCTURE_DIFFERS and UNDECIDED, as before (SCORING.md). An OS-* or LC-* read is
+    `<label> (read)`: read, not proved, so unscored (not in SCORED: neither in n, nor in k, nor in the LC share),
+    unscored for the referees (REFEREE_UNSCORED), and still counted as routed in stop rule (d) (the unit keeps its
+    route)."""
     lab = read.get("label")
     if lab not in READ_LABELS:
         raise Refused(f"{u['key']}: read label {lab!r} is not one of {READ_LABELS}")
-    if u["route"] == "OS-UNDECIDED" and lab not in ("OS-PROVED", "OS-FALSE", "AMBIGUOUS", "OUR_BUG"):
-        raise Refused(f"{u['key']}: an OS-UNDECIDED unit is read as OS-PROVED or OS-FALSE (or AMBIGUOUS), not {lab}")
-    final = f"{lab} (read)" if lab in ("OS-PROVED", "OS-FALSE") else lab
+    route = u["route"]
+    if route in NARROW_READS and lab not in NARROW_READS[route] + ("AMBIGUOUS", "OUR_BUG"):
+        a, b = NARROW_READS[route]
+        raise Refused(f"{u['key']}: an {route} unit is read as {a} or {b} (or AMBIGUOUS), not {lab}")
+    if lab in NARROW_READS["LC-UNDECIDED"] and route != "LC-UNDECIDED":
+        raise Refused(f"{u['key']}: read label {lab} is only for an LC-UNDECIDED unit, not route {route}")
+    final = f"{lab} (read)" if any(lab in xs for xs in NARROW_READS.values()) else lab
     out = {"label": final, "source": "(d)", "atoms": atoms_of(read)}
     if lab == "MISMATCH":
         out["direction"] = read.get("direction")
@@ -629,7 +644,8 @@ def writer_side(units: list[dict], spec_of: dict, control: bool) -> dict:
 
 
 def lc_summary(live: list[dict]) -> dict:
-    """(revision 9) The LAM-CONVENTION split: counts, and each LC-FALSE unit's refuting lam (the point os_refute was
+    """(revision 9) The LAM-CONVENTION split: counts (with the read labels of the LC-UNDECIDED route, LC-PROVED (read)
+    and LC-FALSE (read), unscored; revision 9, A''), and each LC-FALSE unit's refuting lam (the point os_refute was
     proved at); `every_lc_false_lam_le_0` says whether every such lam is <= 0 (None: no LC-FALSE unit, or a witness
     without lam)."""
     false = [u for u in live if u["label"] == "LC-FALSE"]
@@ -640,6 +656,8 @@ def lc_summary(live: list[dict]) -> dict:
     known = [Fraction(x["lam"]) for x in lams if x["lam"] is not None]
     return {"LC-PROVED": sum(u["label"] == "LC-PROVED" for u in live), "LC-FALSE": len(false),
             "LC-UNDECIDED route": sum(u["route"] == "LC-UNDECIDED" for u in live),
+            "LC-PROVED (read)": sum(u["label"] == "LC-PROVED (read)" for u in live),
+            "LC-FALSE (read)": sum(u["label"] == "LC-FALSE (read)" for u in live),
             "LAM-CONVENTION (old record)": sum(u["label"] == "LAM-CONVENTION" for u in live),
             "lc_false_witnesses": lams,
             "every_lc_false_lam_le_0": (all(x <= 0 for x in known) if false and len(known) == len(false) else None)}

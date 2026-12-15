@@ -637,6 +637,69 @@ def test_lc_undecided_is_routed_and_counted_in_stop_rule_d(staged, tmp_path):
     assert d["detail"].startswith("6 of 10") and d["fired"] is True
 
 
+def lc_undecided_run(staged, tmp_path, reads: dict) -> Path:
+    """The fabricated run with K_MATCH and K_HE3 on the LC-UNDECIDED route and these reads."""
+    _, man = staged
+    stm, recs = fabricated(man)
+    for key in (K_MATCH, K_HE3):
+        lc(recs, key, "LC-UNDECIDED", next="located reads")
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    (root / "reads.json").write_text(json.dumps(reads))
+    return root
+
+
+@pytest.mark.parametrize("lab", ["MATCH", "MISMATCH", "OS-PROVED", "OS-FALSE"])
+def test_lc_undecided_read_outside_the_lc_labels_is_refused(staged, tmp_path, lab):
+    """(revision 9, A'') An LC-UNDECIDED unit is read only as LC-PROVED, LC-FALSE, AMBIGUOUS or OUR_BUG."""
+    root = lc_undecided_run(staged, tmp_path, {K_MATCH: {"label": lab, "direction": "terms differ"}})
+    with pytest.raises(SC.Refused, match="an LC-UNDECIDED unit is read as LC-PROVED or LC-FALSE"):
+        SC.score(root, phase="pilot")
+
+
+def test_lc_undecided_reads_are_unscored_and_still_routed(staged, tmp_path):
+    """(revision 9, A'') LC-PROVED / LC-FALSE reads give `(read)` labels: not in n, k or the LC share, unscored for
+    the referees, counted in lc_summary and, as routed units, in stop rule (d)."""
+    root = lc_undecided_run(staged, tmp_path, {K_MATCH: {"label": "LC-PROVED"}, K_HE3: {"label": "LC-FALSE"}})
+    rep = SC.score(root, phase="pilot")
+    w = rep["writer"]
+    assert unit(rep, K_MATCH)["label"] == "LC-PROVED (read)" and unit(rep, K_HE3)["label"] == "LC-FALSE (read)"
+    assert unit(rep, K_MATCH)["route"] == "LC-UNDECIDED" and unit(rep, K_MATCH)["source"] == "(d)"
+    for lab in ("LC-PROVED (read)", "LC-FALSE (read)"):
+        assert lab not in SC.SCORED and lab not in SC.ERRORS and lab in SC.REFEREE_UNSCORED
+    a = w["all"]
+    assert (a["n"], a["errors"]["k"], a["LC-PROVED"], a["LC-FALSE"]) == (4, 1, 0, 0)   # K_MM's MISMATCH only
+    assert a["lc_share"]["exact"] == "0" and a["errors_without_lc"]["removed"] == 0
+    lcs = w["lam_convention"]
+    assert (lcs["LC-PROVED (read)"], lcs["LC-FALSE (read)"], lcs["LC-UNDECIDED route"]) == (1, 1, 2)
+    assert (lcs["LC-PROVED"], lcs["LC-FALSE"], lcs["lc_false_witnesses"]) == (0, 0, [])
+    assert w["routes"]["LC-UNDECIDED"] == 2
+    (d,) = [s for s in rep["stop_rules"] if s["rule"].startswith("more than half of the pilot's units get")]
+    assert d["detail"].startswith("2 of 10")
+    assert "LC-PROVED (read) 1, LC-FALSE (read) 1" in SC.markdown(rep)
+
+
+@pytest.mark.parametrize("route, lab", [("OS-UNDECIDED", "LC-PROVED"), ("OS-UNDECIDED", "LC-FALSE"),
+                                        ("STRUCTURE_DIFFERS", "LC-PROVED"), ("UNDECIDED", "LC-FALSE")])
+def test_lc_read_labels_are_refused_on_other_routes(staged, tmp_path, route, lab):
+    _, man = staged
+    stm, recs = fabricated(man)
+    recs[K_HE3] = {**recs[K_HE3], "outcome": route, "direction": None}
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    (root / "reads.json").write_text(json.dumps({K_HE3: {"label": lab}}))
+    with pytest.raises(SC.Refused, match=f"(an {route} unit is read as|only for an LC-UNDECIDED unit)"):
+        SC.score(root)
+
+
+def test_overstrong_reads_off_the_os_route_unchanged(staged, tmp_path):
+    """An OS-PROVED / OS-FALSE read on STRUCTURE_DIFFERS stays allowed, as before A''."""
+    _, man = staged
+    stm, recs = fabricated(man)
+    recs[K_HE3] = {**recs[K_HE3], "outcome": "STRUCTURE_DIFFERS", "direction": None}
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    (root / "reads.json").write_text(json.dumps({K_HE3: {"label": "OS-PROVED"}}))
+    assert unit(SC.score(root), K_HE3)["label"] == "OS-PROVED (read)"
+
+
 def test_lc_share_over_third_boundary(staged, tmp_path):
     _, man = staged
     stm, recs = fabricated(man)
