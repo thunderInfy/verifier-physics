@@ -1079,11 +1079,11 @@ def markdown(rep: dict) -> str:
             L += ["", f"### {rater}", "",
                   f"Reviewed {r['reviewed']} units. Catches (mismatch on a MISMATCH unit): {_rate_md(ca['rate'])}; "
                   f"unclear {ca['unclear']}, missing {ca['missing']}.", _sens_md(ca),
-                  f"False alarms (mismatch on MATCH / BINDER-ORDER / OS-PROVED): {_rate_md(fa['rate'])}; unclear "
-                  f"{fa['unclear']}, missing {fa['missing']}. MATCH {r['false_alarms']['MATCH']['mismatch']}/"
-                  f"{r['false_alarms']['MATCH']['n']}, BINDER-ORDER {r['false_alarms']['BINDER-ORDER']['mismatch']}/"
-                  f"{r['false_alarms']['BINDER-ORDER']['n']}, OS-PROVED {op['mismatch']}/{op['n']}, LC-PROVED "
-                  f"{lp['mismatch']}/{lp['n']}.", _sens_md(fa),
+                  # OPEN 35 (i): header and breakdown from FAITHFUL, the tuple the false-alarm count uses
+                  f"False alarms (mismatch on {' / '.join(FAITHFUL)}): {_rate_md(fa['rate'])}; unclear "
+                  f"{fa['unclear']}, missing {fa['missing']}. " + ", ".join(
+                      f"{lab} {r['false_alarms'][lab]['mismatch']}/{r['false_alarms'][lab]['n']}"
+                      for lab in FAITHFUL) + ".", _sens_md(fa),
                   f"- false alarms OS-PROVED: {_rate_md(op['rate'])}; unclear {op['unclear']}, missing "
                   f"{op['missing']}", "  " + _sens_md(op),
                   f"- false alarms LC-PROVED: {_rate_md(lp['rate'])}; unclear {lp['unclear']}, missing "
@@ -1103,7 +1103,8 @@ def markdown(rep: dict) -> str:
         a = rep["referee"]["agreement"]
         L += ["", f"Agreement (mismatch vs the rest, {a['n']} units both reviewed): raw "
                   f"{fmt(a['raw']['value']) if a['raw'] else '-'}, kappa "
-                  f"{fmt(a['kappa']['value']) if a['kappa'] else '-'}; per cluster {_rate_md(a['per_cluster'])}."]
+                  # OPEN 35 (ii): _rate_md labels its own grains (per unit, then per cluster)
+                  f"{fmt(a['kappa']['value']) if a['kappa'] else '-'}; agreement {_rate_md(a['per_cluster'])}."]
     L += ["", "## Stop rules (section 12)", ""]
     for s in rep["stop_rules"]:
         state = {True: "FIRED", False: "not fired", None: "not decided"}[s["fired"]]

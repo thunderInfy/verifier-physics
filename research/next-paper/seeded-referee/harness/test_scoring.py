@@ -696,6 +696,56 @@ def test_review_pair_scores_by_hand(bundled):
     assert a["n"] == 4 and a["raw"]["exact"] == "1/2" and a["kappa"]["exact"] == "0"
 
 
+def _scored_pair(bundled):
+    root, bid, b, f = _one_bundle(bundled)
+    put_review(root, bid, "codex", {f[K_MM]: "mismatch", f[K_MATCH]: "mismatch", f[K_BO]: "match",
+                                    f[DUP[0]]: "unclear", f[K_HE3]: "match"}, b["brief_sha256"])
+    put_review(root, bid, "claude", {f[K_MM]: "mismatch", f[K_MATCH]: "match", f[K_BO]: "mismatch",
+                                     f[K_HE3]: "match"}, b["brief_sha256"])
+    return SC.score(root)
+
+
+def test_false_alarm_header_names_exactly_the_counted_labels(bundled):
+    """OPEN 35 (i): the score.md false-alarm header lists exactly the labels whose units the count takes (found
+    label by label from referee_side, not from FAITHFUL), and its breakdown gives each of them."""
+    labels = sorted(set(SC.SCORED) | set(SC.REFEREE_UNSCORED) | {"PENDING_READS", "MISSING", "HARNESS_ERROR"})
+    counted = []
+    for lab in labels:
+        u = {"run": "r1", "id": "w01", "key": "k", "label": lab, "narrowed": False, "stratum": "positivity",
+             "cluster": "c1"}
+        r = SC.referee_side([u], {"bundles": {}}, {"codex": {("r1", "w01"): {"verdict": "mismatch"}}, "claude": {}})
+        if r["codex"]["false_alarms"]["faithful"]["n"]:
+            counted.append(lab)
+    assert "LC-PROVED" in counted
+    rep = _scored_pair(bundled)
+    md = SC.markdown(rep)
+    for rater in SC.RATERS:
+        sec = md.split(f"### {rater}")[1].split("\n### ")[0]
+        (line,) = [x for x in sec.split("\n") if x.startswith("False alarms (mismatch on ")]
+        head = re.match(r"False alarms \(mismatch on (.*?)\): ", line).group(1)
+        assert sorted(head.split(" / ")) == sorted(counted)
+        fa = rep["referee"][rater]["false_alarms"]
+        for lab in counted:
+            assert f"{lab} {fa[lab]['mismatch']}/{fa[lab]['n']}" in line
+        assert sum(fa[lab]["n"] for lab in counted) == fa["faithful"]["n"]
+
+
+def test_agreement_line_labels_each_grain(bundled):
+    """OPEN 35 (ii): the agreement line's per-unit rate is labelled per unit and its per-cluster rate per cluster;
+    no "per cluster" label before the per-unit number."""
+    rep = _scored_pair(bundled)
+    a = rep["referee"]["agreement"]
+    (line,) = [x for x in SC.markdown(rep).split("\n") if x.startswith("Agreement (")]
+    pu, pc = a["per_cluster"]["per_unit"], a["per_cluster"]["per_cluster"]
+    m = re.search(r"; agreement (\d+)/(\d+) = (\S+) \(exact 95% \[[^\]]*\], per unit\); per cluster (\S+) over "
+                  r"m = (\d+) ", line)
+    assert m, line
+    assert (int(m.group(1)), int(m.group(2))) == (a["per_cluster"]["k"], a["n"])
+    assert m.group(3) == SC.fmt(pu["rate"]["value"]) == SC.fmt(a["raw"]["value"])
+    assert (m.group(4), int(m.group(5))) == (SC.fmt(pc["rate"]["value"]), pc["m"])
+    assert line[:m.start()].count("per cluster") == 0 and line.count("per unit") == 1
+
+
 def test_referee_sensitivity_rows_by_hand():
     # 10 targets: 6 caught, 2 unclear, 1 missing, 1 not flagged (the unclear and missing ones alone in one stratum);
     # 8 faithful: 6 MATCH (1 false alarm), 2 OS-PROVED (1 unclear, 1 match)
