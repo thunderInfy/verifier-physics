@@ -11,10 +11,19 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
 13), closes items 26, 27, 28 and 29 with the team's decisions, and adds item 30 (the BINDER-ORDER rule's `perm_σ`).
 Draft revision 7 (2026-12-15) matches the text to harness v3c, `harness/score.py` and `harness/referee_bundles.py`,
 closes items 13 and 30, and adds item 31 (what revision 7 found). Draft revision 8 (2026-12-15) writes in the team's
-decisions on item 31 and closes it. PREREG-S was signed at revision 8 (AGREED, 2026-12-15).
+decisions on item 31 and closes it. PREREG-S was signed at revision 8 (AGREED, 2026-12-15). Pilot 1 then fired the
+stop rule (d); revision 9 (2026-12-15, DRAFT) is the redesign and adds item 32.
 
-**Blocking signature:** nothing. PREREG-S is AGREED at revision 8 (signed 2026-12-15; its header). Both blockers
-listed after revision 8 are done:
+**Blocking signature of revision 9:** only **both signatures** (the team signs after review; the fixed inputs of the
+PREREG-S header and section 15 are re-taken at the signing commit, the harness tree with the two commands of section
+15). Nothing else found blocks it: the harness, its control rerun with 0 HARNESS_ERROR and every expected label
+(`signing-rev9/RESULT.md`), SEED2 and the pilot-2 draw (PREREG section 4), the leak check of the new writer input
+(`writer-prompt-check.md`, "Revision 9") and the text are done. The open points of item 32 are for the signers to
+decide or confirm; none needs a harness change before pilot 2 unless the signers choose to have `score.py` enforce
+the read labels of an LC-UNDECIDED unit (item 32, open point (b)), which would be a harness change and a new pin.
+
+**Blocking signature of revision 8** (history): nothing. PREREG-S is AGREED at revision 8 (signed 2026-12-15; its
+header). Both blockers listed after revision 8 are done:
 - **the signing-time control rerun**: done. Every control (C1-C5, D1) rerun on the harness tree pinned at signing
   (`c1b16b51...`), at N and 2N: every expected label obtained (C1 108/108, C2 108/108, C3 34/34, C4 7/7, C5 4/4, D1
   123/123), 0 HARNESS_ERROR, 0 changes against v3c (`signing/controls/COMPARE.md`); the pilot staged twice, stage
@@ -386,3 +395,72 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
       full-run commit (PREREG section 12).
     - Stale `SCORING.md` lines: fixed (the one edit under `harness/`): the measured 3 bundles of PREREG section 10 (g),
       and the SEED_R-keyed order of section 10 (a). Harness tree sha after it: `c1b16b51...` (PREREG section 15).
+32. **Revision 9: pilot 1's stop rule and the redesign (2026-12-15; DRAFT).** Pilot 1 (run `s1`) gave MATCH 3,
+    MISMATCH 1, UNDECIDED 2, STRUCTURE_DIFFERS 4: 6 of 10 routed, so stop rule (d) fired (PREREG section 12). The
+    exploratory diagnostic (`runs/pilot/diagnostic/DIAGNOSTIC.md`) found every non-MATCH unit a comparator gap
+    (ENCODING w04, w05, w06, w08, w10; DECIDER w01, w03), none a writer error. The harness side of the redesign is on
+    main (`signing-rev9/RESULT.md`, harness tree `6a880e8e...`); the text is PREREG-S revision 9 (Amendment 1).
+    **Closed in revision 9 (decided by the team; decision numbers as in PREREG's revision 9 entry):**
+    - (1) N1 / N2 normalizers, certificate per instance, raw-route fallback, "a normalizer can change a unit's route,
+      never manufacture a MATCH" (PREREG section 7 step 0).
+    - (2) The two miss counters, escapes and fired-but-uncertified, in every pilot and full report (sections 7, 11,
+      14; `score.py` `normalizer`).
+    - (3) MINMAX_TAC in the equation battery, placed as RESULT.md records (EQ_SQRT when the reference prints
+      `Real.sqrt`, else last); re-printing the references without `Real.sqrt` stays closed until after the full run.
+    - (4) `common/functions.md` staged as a new writer input; the brief names it in one line (sha256 `1dd83932...`);
+      the leak check rerun on both (`writer-prompt-check.md`, "Revision 9": no family steer; Codex run 4 quotes
+      neither).
+    - (5) LAM-CONVENTION split by Lean into LC-PROVED (faithful), LC-FALSE (error), LC-UNDECIDED (reads); the
+      Conserves os_prove route as built; primary with LC-PROVED, sensitivity always, both in the abstract over 1/3;
+      the forewarning (pilot 1's rescore 4/10); inspection of any non-conservation LC-PROVED (sections 7, 13, 14).
+    - (6) Frozen before the draw at the harness tree `6a880e8e...`, with its control rerun (0 HARNESS_ERROR; one
+      label change, C3 L1 -> LC-PROVED).
+    - (7) Pilot 2: SEED2 and the selector's sha committed before the draw; `pilot2-units.txt` committed after;
+      pilot 1 out of the primary for good; full-run primary the 88 (+ pilot 2's 10 if it counts); bounds for 88 and 98.
+    - (8) **`tools/unit_keys.py` KeyError: closed.** Fixed on main ("rev 9 tools (A3b)"): a uid missing from
+      `population.txt` (or a short row) is now refused with `REFUSED:` instead of raising a KeyError; tests
+      `test_unit_keys_refuses_uid_absent_from_both`, `test_unit_keys_refuses_uid_absent_from_population_txt` and
+      `test_unit_keys_pilot_still_gives_its_ten_keys` (`tests/test_fresh_writer_tools.py`). sha256 now `f8a052e4...`
+      (PREREG section 15; was `e07ace0f...`).
+    - (9) The printed error rule names LC-FALSE ("MISMATCH + OS-FALSE + LC-FALSE", `score.ERRORS_TEXT`; test
+      `test_printed_error_rule_names_every_error_label`); PREREG sections 11-12 and `harness/SCORING.md` now say so.
+    **Watch item for pilot 2 (no change now): fresh `sqrt` against an ungated reference leaf.** The MINMAX gate keys
+    on the REFERENCE side printing `Real.sqrt` (`structure.eq_for`), so a fresh statement written through `sqrt`
+    (which the staged `abs` row, "Read as sqrt(x^2)", may invite) against a reference leaf that does not print it
+    meets the ungated EQ battery (MINMAX_TAC last). Worst case: a timeout, UNDECIDED, the reads; never a wrong label,
+    so it shows in stop rule (d), not in the error count. **Measurable:** the pilot-2 report counts the equation
+    leaves where the fresh side prints `Real.sqrt` and the reference side does not, each with its unit's label,
+    counted from the run records (`equiv.json`'s obligations and texts) at report time, with no harness change. **If
+    any such leaf's unit is UNDECIDED**, a symmetric gate (MINMAX_TAC first when either side prints `Real.sqrt`) is
+    the fix after pilot 2, and that is a harness change under section 12 (an amendment, a new pin and a control
+    rerun; pilot 2 would then be exploratory).
+    **Open, for the signers (found while writing revision 9; none is a harness change unless (b) is chosen):**
+    - (a) **The two conservation references without a Φ_ref.** 38 of 40 conservation references give the telescoping
+      route a Φ_ref; the Burgers nonconservative update and the shallow-water nonconservative one do not. The brief
+      said a lam-unstated unit there is LC-UNDECIDED by construction. As built, that is not quite so: the shallow-water
+      one is outside the population (system spec); the Burgers one (`schemes/broken-burgers-nonconservative.json`) is
+      the population's one REFUTED conservation unit, whose faithful statement is a negation, which the telescoping
+      route never addresses (it is tried only for a universal, un-negated literal, `equiv.plan`); its lam-unstated
+      negation gets the old os_prove (`witness.lit_proof`, a searched point and state), so LC-PROVED is possible there,
+      and LC-FALSE is not reachable (no route proves a `Conserves`) [argued from the code; not run]. PREREG section 7
+      states this. Nothing to change; listed so the signers see it.
+    - (b) **Read labels of an LC-UNDECIDED unit.** `score.read_label` restricts the reads only on the OS-UNDECIDED
+      route. A read MATCH on an LC-UNDECIDED unit is scored as MATCH (not as LC-PROVED, and not "(read)"); the
+      analogue of OS-UNDECIDED would be `OS-PROVED (read)` / `OS-FALSE (read)`, unscored. PREREG section 7 says the
+      text fixes no rule. Options: write the OS-UNDECIDED rule for LC-UNDECIDED into PREREG (the readers then follow
+      it; `score.py` does not check it), or also enforce it in `score.py` (a harness change: new pin, controls rerun).
+    - (c) **The referee bundles do not hold `common/functions.md`.** `referee_bundles.py` stages the library and the
+      two excerpts only (PREREG section 10, Bundles). A referee sees `minmod` in a spec with no staged definition, as
+      pilot 1's writer did. The referee brief (`referee-prompt.md`) and the match rule are unchanged by revision 9.
+      Adding it would change the bundles and the builder (a harness change).
+    - (d) **A non-counting pilot's units are not rewritten.** Revision 8: if the pilot did not count, the full run
+      wrote all 108 (the pilot's units again). Revision 9, as decided: the full run writes the 88 in every case, and
+      pilot 2's 10 join the primary only if pilot 2 counts; otherwise the primary is the 88. PREREG sections 4 and 12
+      say so; the signers confirm that this is the intended reading.
+    - (e) **Pilot 2's folder name** `runs/pilot2/` (PREREG section 4; the brief named none) and `score.py --phase
+      pilot` for it: for the signers to confirm.
+    - (f) **Pilot 2's tvd_harten units share clusters with pilot 1's** (u01 with the minmod spec file in cl56, the
+      superbee spec file with u19 in cl57): the same store statements and references as pilot 1's w01 / w03, on which
+      MINMAX_TAC's placement was set. It is the draw's rule (3 tvd_harten clusters, 5 units, pilot 1 took one unit of
+      cl56 and one of cl57), not a choice; PREREG section 4 reports it, and the pilot-2 report should show it beside
+      the tvd_harten results.
