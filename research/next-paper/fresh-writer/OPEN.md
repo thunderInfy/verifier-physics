@@ -12,15 +12,25 @@ Draft revision 4 (2026-12-15) matches the text to harness v3 (main at `00d2cdc1`
 Draft revision 7 (2026-12-15) matches the text to harness v3c, `harness/score.py` and `harness/referee_bundles.py`,
 closes items 13 and 30, and adds item 31 (what revision 7 found). Draft revision 8 (2026-12-15) writes in the team's
 decisions on item 31 and closes it. PREREG-S was signed at revision 8 (AGREED, 2026-12-15). Pilot 1 then fired the
-stop rule (d); revision 9 (2026-12-15, DRAFT) is the redesign and adds item 32; its final text closes item 32's
-points (a)-(f) after the harness follow-up A''.
+stop rule (d); revision 9 (2026-12-15) is the redesign and adds item 32; its final text closes item 32's points
+(a)-(f) after the harness follow-up A''. PREREG-S was signed at revision 9 (AGREED, 2026-12-15).
 
-**Blocking signature of revision 9:** only **both signatures** (the team signs after review; the fixed inputs of the
-PREREG-S header and section 15 are re-taken at the signing commit, the harness tree with the commands of section 15).
-Nothing else found blocks it: the harness, its control rerun with 0 HARNESS_ERROR and every expected label
-(`signing-rev9/RESULT.md`), SEED2 and the pilot-2 draw (PREREG section 4), the leak check of the new writer input
-(`writer-prompt-check.md`, "Revision 9"), the harness follow-up A'' (`signing-rev9/A2.md`), the leak check of the new
-referee line and the final text are done, and every point (a)-(f) of item 32 is closed (2026-12-15, final text).
+**Blocking signature of revision 9:** nothing. PREREG-S is AGREED at revision 9 (signed 2026-12-15; its header). The
+one blocker listed before signing is done:
+- **both signatures**: done, with the fixed inputs of the PREREG-S header and section 15 recomputed at the signing
+  commit and equal to the text's (harness tree `fe646385...`, `writer-prompt.md`, `referee-prompt.md`, the staged
+  `schema.md`, the staged `common/functions.md`, `select_pilot.py`, `tools/select_pilot2.py`, `tools/unit_keys.py`,
+  `tools/pilot1_clusters.py`, `population.txt`, `pilot-units.txt`, `pilot2-units.txt`, `signing-rev9/RESULT.md`,
+  `signing-rev9/controls/COMPARE.md`, `signing-rev9/A2.md`); and pilot 2 staged twice at that tree, stage manifest
+  and staged tree byte-identical, yes (`signing-rev9/STAGING.md`, PREREG sections 8 and 15).
+
+Main's id of the revision 9 signing commit is added here by the team after the merge, as for revision 8 (below).
+
+**Blocking signature of revision 9 before signing** (history; done at signing, above): only both signatures; the
+harness, its control rerun with 0 HARNESS_ERROR and every expected label (`signing-rev9/RESULT.md`), SEED2 and the
+pilot-2 draw (PREREG section 4), the leak check of the new writer input (`writer-prompt-check.md`, "Revision 9"), the
+harness follow-up A'' (`signing-rev9/A2.md`), the leak check of the new referee line and the final text were done,
+and every point (a)-(f) of item 32 was closed (2026-12-15, final text).
 
 **Blocking signature of revision 8** (history): nothing. PREREG-S is AGREED at revision 8 (signed 2026-12-15; its
 header). Both blockers listed after revision 8 are done:
@@ -395,7 +405,8 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
       full-run commit (PREREG section 12).
     - Stale `SCORING.md` lines: fixed (the one edit under `harness/`): the measured 3 bundles of PREREG section 10 (g),
       and the SEED_R-keyed order of section 10 (a). Harness tree sha after it: `c1b16b51...` (PREREG section 15).
-32. **Revision 9: pilot 1's stop rule and the redesign (2026-12-15; DRAFT).** Pilot 1 (run `s1`) gave MATCH 3,
+32. **Revision 9: pilot 1's stop rule and the redesign (2026-12-15): closed in revision 9** (every point decided and
+    written in, (1)-(9) and (a)-(f) below; PREREG-S signed at revision 9, 2026-12-15). Pilot 1 (run `s1`) gave MATCH 3,
     MISMATCH 1, UNDECIDED 2, STRUCTURE_DIFFERS 4: 6 of 10 routed, so stop rule (d) fired (PREREG section 12). The
     exploratory diagnostic (`runs/pilot/diagnostic/DIAGNOSTIC.md`) found every non-MATCH unit a comparator gap
     (ENCODING w04, w05, w06, w08, w10; DECIDER w01, w03), none a writer error. The harness side of the redesign is on
