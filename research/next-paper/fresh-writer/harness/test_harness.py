@@ -284,16 +284,6 @@ Quoted verbatim from the repository, with file:line: the functions a spec may us
 | `min`, `max` | 2 | (a + b -/+ abs(a - b))/2 | exact, through `abs` |
 | `minmod` | 2 | max(0, min(a, b)) + min(0, max(a, b)) | exact, through `abs` |
 ```
-
-## abs, min, max and minmod: `physverify/expr.py:151-155`
-
-```python
-    """abs, min, max and minmod, written with |x| = sqrt(x^2) so the AST (and its Lean mirror) needs
-    no new node: |x| = sqrt(x^2), max(a, b) = (a + b + |a - b|)/2, min(a, b) = (a + b - |a - b|)/2,
-    minmod(a, b) = max(0, min(a, b)) + min(0, max(a, b)) (the argument of smaller magnitude if a and
-    b have the same sign, else 0). Each |x| is later split into the closed cells x >= 0 and x <= 0
-    (`schemes.checks.sign_cells`), where the expression is a polynomial."""
-```
 '''
 SCHEMA_SHA256 = "37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586"     # PREREG-S section 15
 
@@ -327,6 +317,17 @@ def test_stager_emits_functions_md_on_any_unit_list(tmp_path):
     assert SW.functions_md().decode() == FUNCTIONS_MD
 
 
+def test_functions_md_quotes_no_checker_internals():
+    """(revision 9 follow-up) Only the spec-format.md table: no physverify/ file, no word about the checker's AST,
+    its Lean mirror or sign_cells, and no line of the table beyond the header and the three rows."""
+    text = SW.functions_md().decode()
+    for word in ("physverify", "expr.py", "AST", "Lean mirror", "sign_cells", "`sqrt` |", "`sin`"):
+        assert word not in text, word
+    assert [src for src, *_ in SW.FUNCTIONS[2]] == ["docs/spec-format.md"]
+    rows = [x for x in text.splitlines() if x.startswith("|")]
+    assert len(rows) == 5
+
+
 def test_staged_schema_sha_is_unchanged():
     import hashlib
     assert hashlib.sha256(SW.SCHEMA.encode()).hexdigest() == SCHEMA_SHA256
@@ -343,10 +344,11 @@ def test_pilot1_input_sha_still_population_column(tmp_path):
 
 
 def test_stager_refuses_moved_function_lines(tmp_path, monkeypatch):
-    monkeypatch.setattr(SW, "FUNCTIONS", (SW.FUNCTIONS[0], SW.FUNCTIONS[1],
-                                          [("docs/spec-format.md", 233, 237, "text", "Functions")]))
-    man, bad = SW.stage([UPWIND_PAIR[0]], tmp_path / "x")
-    assert any("functions.md" in x for x in bad) and not (tmp_path / "x").exists()
+    for lo, hi in ((233, 237), (235, 239)):         # one line up (minmod lost), one down (the header lost)
+        monkeypatch.setattr(SW, "FUNCTIONS", (SW.FUNCTIONS[0], SW.FUNCTIONS[1],
+                                              [("docs/spec-format.md", lo, hi, "text", "Functions")]))
+        man, bad = SW.stage([UPWIND_PAIR[0]], tmp_path / f"x{lo}")
+        assert any("functions.md" in x for x in bad) and not (tmp_path / f"x{lo}").exists()
 
 
 # ---------------------------------------------------------------- v2: per-direction scoring (items 1-3)

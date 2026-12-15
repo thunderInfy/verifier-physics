@@ -14,8 +14,9 @@ What it writes into --out (which must be empty, outside the repository and free 
   common/lib/PhysVerify/Scheme.lean   the library with proofs as `sorry` and comments removed (build_10ii.lib_files);
   common/claimkinds-excerpt.md, common/spec-format-excerpt.md   the excerpts arm 10.ii quotes (its CLAIMKINDS,
                              SPECFORMAT line ranges, through build_v2.md_excerpt);
-  common/functions.md        (revision 9) the spec language's functions, abs, min, max and minmod, quoted from
-                             docs/spec-format.md and physverify/expr.py (FUNCTIONS, through build_v2.md_excerpt);
+  common/functions.md        (revision 9) the spec language's functions, abs, min, max and minmod: the header and
+                             those rows of the function table of docs/spec-format.md, nothing else (FUNCTIONS,
+                             through build_v2.md_excerpt);
   tasks.md                   one line per unit, PREREG-S section 5 (v3): neutral id, spec file, claim kind (registry
                              name), verdict ("holds" / "fails"), statement kind (the stratum), the conclusion to use
                              (select_pilot.conclusion: the predicate, "an identity" or "an inequality 0 ≤ Q");
@@ -176,15 +177,16 @@ TASKS_HEAD = ("# Tasks\n\nFor each row: read the spec, and write ONE Lean statem
 # Revision 9: the spec language's functions (`minmod` above all: the specs use it and no other staged file defines
 # it), quoted from the repository with file:line, the same for every run. Not in schema.md, whose staged sha256 is
 # pinned (PREREG-S section 15). ANCHORS must be in the quoted lines, else the stager refuses (a moved line range).
+# Revision 9 follow-up: only the spec-format.md table (its header and the abs, min / max, minmod rows); the
+# physverify/expr.py docstring quoted before named the checker's internals (the AST, its Lean mirror, sign_cells) and
+# is no writer input. That the two state the same minmod is a test (tests/test_fresh_writer_tools.py), not staged.
 FUNCTIONS = ("The functions of the spec language",
              "Quoted verbatim from the repository, with file:line: the functions a spec may use in its flux or update, "
              "and how each is read.",
-             [("docs/spec-format.md", 234, 238, "text", "Functions"),
-              ("physverify/expr.py", 151, 155, "python", "abs, min, max and minmod")])
-FUNCTIONS_ANCHORS = ("| `abs` | 1 | sqrt(x^2) |", "| `min`, `max` | 2 | (a + b -/+ abs(a - b))/2 |",
-                     "| `minmod` | 2 | max(0, min(a, b)) + min(0, max(a, b)) |",
-                     "minmod(a, b) = max(0, min(a, b)) + min(0, max(a, b)) (the argument of smaller magnitude if a and",
-                     "b have the same sign, else 0).")
+             [("docs/spec-format.md", 234, 238, "text", "Functions")])
+FUNCTIONS_ANCHORS = ("| Function | Arguments | Read as | In the exact checks |", "| `abs` | 1 | sqrt(x^2) |",
+                     "| `min`, `max` | 2 | (a + b -/+ abs(a - b))/2 |",
+                     "| `minmod` | 2 | max(0, min(a, b)) + min(0, max(a, b)) |")
 
 
 def functions_md() -> bytes:

@@ -112,3 +112,16 @@ def test_select_pilot_is_still_the_signed_file():
     import hashlib
     assert hashlib.sha256((FW / "select_pilot.py").read_bytes()).hexdigest() == \
         "822f314474a034ff663e6f52d14ee4fa76d5a0e1aa4cc08ce1711286283880bd"          # PREREG-S section 15
+
+
+MINMOD = "max(0, min(a, b)) + min(0, max(a, b))"
+
+
+def test_staged_minmod_agrees_with_the_checker():
+    """(revision 9 follow-up) The writer is shown only docs/spec-format.md's minmod row (stage_writer.FUNCTIONS); the
+    checker's definition is physverify/expr.py's `piecewise` docstring, which is not staged. Both state one formula."""
+    rows = [x for x in (ROOT / "docs/spec-format.md").read_text().splitlines() if x.startswith("| `minmod` |")]
+    assert len(rows) == 1 and rows[0].split(" | ")[2] == MINMOD
+    import physverify.expr as X
+    doc = " ".join(X.piecewise.__doc__.split())
+    assert f"minmod(a, b) = {MINMOD} (" in doc
