@@ -368,16 +368,18 @@ def build(run_dir: Path, stages: dict[str, Path]) -> dict:
     keep.sort(key=lambda u: order_key(u["run"], u["id"]))
     fids = file_ids(keep)
     secrets = sorted({r[f] for r in refs.values() for f in ("statement", "source_statement") if r.get(f)})
-    names = sorted({r.name for r in runs} | {run_dir.name})
+    names = sorted(r.name for r in runs)          # the writer run names (SCORING.md: not ordinary words)
     groups, cur = [], []
     ptext = prompt.decode()
+    def fits(us):
+        files, brief, _ = plan_bundle(us, fids, common, specs, refs, ptext)
+        return sum(map(len, files.values())) + len(brief) <= SIZE_LIMIT
+
     for u in keep:
-        trial = cur + [u]
-        files, brief, _ = plan_bundle(trial, fids, common, specs, refs, ptext)
-        if sum(map(len, files.values())) + len(brief) <= SIZE_LIMIT:
-            cur = trial
+        if fits(cur + [u]):
+            cur = cur + [u]
             continue
-        if not cur:
+        if not fits([u]):
             raise Refused(f"{u['run']}/{u['id']} alone exceeds {SIZE_LIMIT} bytes")
         groups.append(cur)
         cur = [u]

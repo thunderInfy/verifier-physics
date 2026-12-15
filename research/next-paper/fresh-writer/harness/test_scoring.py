@@ -1,0 +1,514 @@
+"""Tests of the scoring script and the referee bundle builder (score.py, referee_bundles.py; SCORING.md).
+
+Run: uv run pytest -q research/next-paper/fresh-writer/harness/test_scoring.py   (no Lean, no writer, no referee)
+"""
+
+from __future__ import annotations
+
+import difflib
+import hashlib
+import json
+import math
+import re
+import shutil
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import referee_bundles as RB  # noqa: E402
+import score as SC  # noqa: E402
+
+CTRL = HERE / "controls-v3b"
+PREREG = HERE.parent / "PREREG-S.md"
+WRITER_OK = {"engine": "codex", "model": "gpt-6.3-astra", "effort": "high", "codex_version": "codex-cli test"}
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+# ---------------------------------------------------------------- statistics
+
+@pytest.mark.parametrize("n", [1, 5, 10, 73, 108])
+def test_clopper_pearson_closed_forms(n):
+    lo, hi = SC.clopper_pearson(0, n)
+    assert lo == 0 and abs(float(hi) - (1 - 0.025 ** (1 / n))) < 1e-12
+    lo, hi = SC.clopper_pearson(n, n)
+    assert hi == 1 and abs(float(lo) - 0.025 ** (1 / n)) < 1e-12
+
+
+def test_clopper_pearson_3_of_10_independent():
+    """3/10 against scipy's beta.ppf when scipy is installed (it is not a dependency of the repository); else
+    against the values scipy 1.x gave for beta.ppf(0.025, 3, 8) and beta.ppf(0.975, 4, 7) on 2026-12-15."""
+    try:
+        from scipy.stats import beta
+        want = (beta.ppf(0.025, 3, 8), beta.ppf(0.975, 4, 7))
+    except ImportError:
+        want = (0.06673951117773447, 0.6524528500599973)
+    lo, hi = SC.clopper_pearson(3, 10)
+    assert abs(float(lo) - want[0]) < 1e-12 and abs(float(hi) - want[1]) < 1e-12
+    assert lo <= Fraction(want[0]) + Fraction(1, 2 ** 50) and hi >= Fraction(want[1]) - Fraction(1, 2 ** 50)
+
+
+def test_clopper_pearson_bounds_bracket_the_tail():
+    """The bounds are the roots of the exact tails, rounded outward by at most 2^-52."""
+    k, n = 3, 10
+    lo, hi = SC.clopper_pearson(k, n)
+    d = 1 << SC.CP_BITS
+
+    def ge(p):  # P(X >= k; p), exact
+        return sum(math.comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(k, n + 1))
+    assert ge(lo) <= Fraction(1, 40) < ge(lo + Fraction(1, d))
+    le = lambda p: 1 - sum(math.comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(k + 1, n + 1))  # noqa: E731
+    assert le(hi) <= Fraction(1, 40) < le(hi - Fraction(1, d))
+
+
+def test_bootstrap_draw_rule_and_determinism():
+    big = SC.draws(7)
+    for b, i in ((0, 0), (17, 3), (9999, 6)):
+        want = int(hashlib.sha256(f"{SC.SEED_B}\n{b}\n{i}".encode()).hexdigest(), 16) % 7
+        assert big[b][i] == want
+    scores = [Fraction(0), Fraction(1, 2), Fraction(1), Fraction(1, 3), Fraction(0), Fraction(2, 3), Fraction(1)]
+    one, two = SC.bootstrap(scores), SC.bootstrap(list(scores))
+    assert one == two
+    assert one["rate"] == sum(scores, Fraction(0)) / 7
+
+
+def test_bootstrap_against_a_direct_recomputation():
+    """A small case recomputed here from the rule of section 11 alone (exact rationals, sorted, 250th / 9751st)."""
+    scores = [Fraction(0), Fraction(1), Fraction(1, 2)]
+    reps = sorted(sum((scores[int(hashlib.sha256(f"{SC.SEED_B}\n{b}\n{i}".encode()).hexdigest(), 16) % 3]
+                       for i in range(3)), Fraction(0)) / 3 for b in range(10000))
+    bs = SC.bootstrap(scores)
+    assert bs["interval"] == (reps[249], reps[9750])
+    assert bs["rate"] == Fraction(1, 2) and bs["m"] == 3
+
+
+def test_bootstrap_two_clusters_by_hand():
+    """Scores 0 and 1: a replicate is 0, 1/2 or 1 with probabilities 1/4, 1/2, 1/4, so about 2500 replicates are 0
+    and 2500 are 1: the 250th is 0 and the 9751st is 1."""
+    bs = SC.bootstrap([Fraction(0), Fraction(1)])
+    assert bs["interval"] == (0, 1) and bs["rate"] == Fraction(1, 2)
+
+
+@pytest.mark.parametrize("m", [1, 4, 73])
+def test_bootstrap_all_equal_closed_forms(m):
+    z = SC.bootstrap([Fraction(0)] * m)
+    assert z["interval"][0] == 0 and abs(z["interval"][1] - (1 - 0.05 ** (1 / m))) < 1e-15
+    o = SC.bootstrap([Fraction(1)] * m)
+    assert o["interval"][1] == 1 and abs(o["interval"][0] - 0.05 ** (1 / m)) < 1e-15
+
+
+def test_kappa_by_hand():
+    k = SC.cohen_kappa([True, True, False, False], [True, False, True, False])
+    assert k["raw"] == Fraction(1, 2) and k["kappa"] == 0
+    k = SC.cohen_kappa([True, True, False], [True, False, True])
+    assert k["raw"] == Fraction(1, 3) and k["kappa"] == Fraction(-1, 2)
+
+
+# ---------------------------------------------------------------- C1 as a run (section 8)
+
+def layout_c1(tmp: Path) -> Path:
+    d = tmp / "c1run" / "writer" / "c1"
+    d.mkdir(parents=True)
+    for src, dst in (("c1_ids.json", "stage-manifest.json"), ("c1_statements.json", "statements.json"),
+                     ("c1_equiv.json", "equiv.json"), ("c1_equiv_2N.json", "equiv_2N.json")):
+        shutil.copy(CTRL / src, d / dst)
+    return tmp / "c1run"
+
+
+def test_c1_counts_equal_section_8(tmp_path):
+    rep = SC.score(layout_c1(tmp_path), control=True)
+    w = rep["writer"]
+    assert w["label_counts"] == {"MATCH": 82, "MISMATCH": 13, "OS-PROVED": 10, "POLE-ONLY": 3}
+    assert w["all"]["mismatch_by_direction"] == {"weaker": 13}
+    assert w["coverage"]["n"] == 105 and w["all"]["errors"]["k"] == 13 and w["harness_errors"]["count"] == 0
+    clusters = {}
+    for u in rep["units"]:
+        clusters.setdefault(u["label"], set()).add(u["cluster"])
+    assert {k: len(v) for k, v in clusters.items()} == {"MISMATCH": 9, "OS-PROVED": 8, "POLE-ONLY": 3, "MATCH": 53}
+    expected = json.loads((CTRL / "c1_expected.json").read_text())["units"]
+    got = {u["row"]: (u["label"], u.get("direction")) for u in rep["units"]}
+    assert got == {row: (e["label"], e["direction"]) for row, e in expected.items()}
+    assert rep["changes_at_2N"] == [] and w["notes"] == []
+
+
+# ---------------------------------------------------------------- a fabricated run
+
+DUP = ['benchmark/scheme-claims ["../../schemes/limiters/broken-advection-superbee-wide-cfl.json", {}] #0',
+       "schemes/limiters/broken-advection-superbee-wide-cfl.json #0"]
+K_BO = 'benchmark/scheme-claims ["specs/burgers-lax-wendroff.json", {}] #0'
+K_MM = 'benchmark/outside ["upwind-advection.json", {}] #1'
+
+
+def c1_by_key() -> tuple[dict, dict]:
+    ids = json.loads((CTRL / "c1_ids.json").read_text())
+    st = json.loads((CTRL / "c1_statements.json").read_text())
+    eq = json.loads((CTRL / "c1_equiv.json").read_text())["units"]
+    return ({ids[r]: rec for r, rec in eq.items()}, {ids[r]: v["statement"] for r, v in st.items()})
+
+
+def conservation_matches(n: int) -> list[str]:
+    recs, _ = c1_by_key()
+    pop = SC.population()
+    out, seen = [], {pop[k]["cluster"] for k in DUP + [K_BO, K_MM]}
+    for k in sorted(recs):
+        if recs[k]["outcome"] == "MATCH" and pop[k]["stratum"] == "conservation" and pop[k]["cluster"] not in seen:
+            seen.add(pop[k]["cluster"])
+            out.append(k)
+    return out[:n]
+
+
+K_MATCH, K_HE, K_OS2, K_MISS, K_EMPTY, K_HE3 = conservation_matches(6)
+KEYS = DUP + [K_BO, K_MM, K_MATCH, K_HE, K_OS2, K_MISS, K_EMPTY, K_HE3]
+
+
+@pytest.fixture(scope="module")
+def staged(tmp_path_factory):
+    import stage_writer as SW
+    out = tmp_path_factory.mktemp("stage") / "s1"
+    man, bad = SW.stage(KEYS, out)
+    assert bad == []
+    return out, man
+
+
+def id_of(man: dict) -> dict:
+    return {k: i for i, ks in man["duplicates"].items() for k in ks}
+
+
+def write_run(root: Path, name: str, man: dict, stm: dict, recs: dict, clean: dict | None = WRITER_OK) -> Path:
+    d = root / "writer" / name
+    d.mkdir(parents=True)
+    (d / "stage-manifest.json").write_text(json.dumps(man))
+    sb = json.dumps(stm, ensure_ascii=False).encode()
+    (d / "statements.json").write_bytes(sb)
+    ids = id_of(man)
+    eq = {"scoring": "per-direction v3b", "heartbeats": 4000000,
+          "units": {k: {**r, "ref": k, "id": ids[k]} for k, r in recs.items()},
+          "inputs": {"statements_sha256": sha(sb), "refs_sha256": sha(SC.REFS.read_bytes()), "skipped": []}}
+    (d / "equiv.json").write_text(json.dumps(eq, ensure_ascii=False))
+    if clean is not None:
+        (d / "statements.clean.json").write_text(json.dumps(clean))
+    return root
+
+
+def fabricated(man: dict, he3: bool = False) -> tuple[dict, dict]:
+    """(statements.json, {unit key: equiv record}) for the roles of KEYS."""
+    c1, texts = c1_by_key()
+    ids = id_of(man)
+    stm = {ids[k]: {"statement": texts[k] if k in texts else texts[DUP[0]], "notes": ""} for k in KEYS}
+    del stm[ids[K_MISS]]
+    stm[ids[K_EMPTY]]["statement"] = "   "
+    stm["w99"] = {"statement": "True", "notes": "never staged"}
+    recs = {k: dict(c1[k]) for k in KEYS if k in c1}
+    recs[DUP[1]] = dict(c1[DUP[0]])                                     # the folded copy: scored like its row
+    recs[K_BO] = {**c1[K_BO], "outcome": "BINDER-ORDER", "binder_order": {
+        "perm": [0, 2, 1], "fresh_to_ref": {"lam": "lam", "uR": "uL", "uL": "uR"}, "proved": [[0, 2, 1]],
+        "base": {"outcome": "MISMATCH", "direction": "terms differ"}}}
+    recs[K_HE] = {**c1[K_HE], "outcome": "HARNESS_ERROR", "normal_form": {"fnf": True, "fbt": True, "rnf": False}}
+    recs[K_OS2] = {**c1[K_OS2], "outcome": "OS-PROVED", "direction": "stronger",
+                   "obligations": {"incA": True, "incB": False, "eqA": True, "os_prove": True, "os_refute": True}}
+    recs[K_EMPTY] = {**c1[K_EMPTY], "outcome": "ELAB_FAIL"}            # equiv elaborates "   " and fails
+    del recs[K_MISS]
+    if he3:
+        recs[K_HE3] = {**c1[K_HE3], "outcome": "HARNESS_ERROR"}
+    return stm, recs
+
+
+def unit(rep: dict, key: str) -> dict:
+    (u,) = [u for u in rep["units"] if u["key"] == key]
+    return u
+
+
+def test_fabricated_run_labels_and_counts(staged, tmp_path):
+    _, man = staged
+    assert man["duplicates"][id_of(man)[DUP[0]]] == DUP              # one writer input, two unit keys
+    stm, recs = fabricated(man)
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs), phase="pilot")
+    w = rep["writer"]
+    want = {DUP[0]: "OS-PROVED", DUP[1]: "OS-PROVED", K_BO: "BINDER-ORDER", K_MM: "MISMATCH", K_MATCH: "MATCH",
+            K_HE3: "MATCH", K_HE: "HARNESS_ERROR", K_OS2: "HARNESS_ERROR", K_MISS: "MISSING", K_EMPTY: "MISSING"}
+    assert {u["key"]: u["label"] for u in rep["units"]} == want
+    assert unit(rep, K_BO)["scored_as"] == "MATCH" and w["all"]["BINDER-ORDER"] == 1 and w["all"]["MATCH"] == 2
+    assert w["binder_order"][0]["perm"] == [0, 2, 1]
+    assert "os_prove and os_refute both proved" in unit(rep, K_OS2)["harness_error"]
+    assert any(x.startswith("rnf") for x in unit(rep, K_HE)["harness_error"])
+    assert any("TREE-PIN VIOLATION" in x for x in w["notes"])
+    assert w["harness_errors"]["count"] == 2 and not w["no_primary_number"]
+    assert w["coverage"] == {"n": 6, "staged": 10, "n_skip": 2, "ELAB_FAIL": 0, "MISSING": 2, "RUN_FAILED": 0}
+    e = w["all"]["errors"]
+    assert (e["n"], e["k"]) == (6, 1)
+    assert e["worst_case"]["rate"]["exact"] == "3/8" and e["worst_case"]["n_skip"] == 2
+    m = len({SC.population()[k]["cluster"] for k in want if want[k] in SC.SCORED})
+    assert e["per_cluster"]["m"] == m == 5 and e["per_cluster"]["rate"]["exact"] == "1/5"
+    assert [x["id"] for x in rep["extra"]] == ["w99"]
+    assert "empty or blank statement" in unit(rep, K_EMPTY)["notes"]
+
+
+def test_three_harness_errors_withhold_the_primary_number(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man, he3=True)
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs), phase="full")
+    w = rep["writer"]
+    assert w["harness_errors"]["count"] == 3 and w["no_primary_number"]
+    assert "withheld" in w["all"]["errors"] and "NO PRIMARY NUMBER" in w["all"]["errors"]["withheld"]
+    assert "NO PRIMARY NUMBER" in SC.markdown(rep)
+
+
+def test_missing_duplicate_group_is_missing_for_every_key(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    gid = id_of(man)[DUP[0]]
+    del stm[gid]
+    for k in DUP:
+        del recs[k]
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs))
+    assert [unit(rep, k)["label"] for k in DUP] == ["MISSING", "MISSING"]
+    assert rep["writer"]["coverage"]["MISSING"] == 4 and rep["writer"]["coverage"]["n"] == 4
+
+
+def test_failed_writer_manifest_leaves_its_units_out(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs, clean={**WRITER_OK, "model": "other"}))
+    assert {u["label"] for u in rep["units"]} == {"RUN_FAILED"}
+    assert rep["writer"]["coverage"]["n"] == 0
+    assert any(s["fired"] and "engine or model" in s["rule"] for s in rep["stop_rules"])
+
+
+def test_pilot_zero_errors_stop_rule(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    recs[K_MM] = {**recs[K_MM], "outcome": "MATCH", "direction": None, "witnesses": []}
+    rep = SC.score(write_run(tmp_path / "run", "r1", man, stm, recs), phase="pilot")
+    (rule,) = [s for s in rep["stop_rules"] if s["rule"].startswith("pilot with 0 errors")]
+    assert rule["fired"] and abs(rule["detail"]["one_sided_unit"] - (1 - 0.05 ** (1 / 6))) < 1e-15
+
+
+def test_routes_and_reads(staged, tmp_path):
+    _, man = staged
+    stm, recs = fabricated(man)
+    recs[K_MATCH] = {**recs[K_MATCH], "outcome": "UNDECIDED", "mix_point": None}      # narrowed branch
+    recs[K_HE3] = {**recs[K_HE3], "outcome": "OS-UNDECIDED"}
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    rep = SC.score(root)
+    assert unit(rep, K_MATCH)["label"] == "PENDING_READS" and unit(rep, K_MATCH)["narrowed"]
+    (root / "reads.json").write_text(json.dumps({
+        K_MATCH: {"label": "MISMATCH", "direction": "quantifier", "atom_a": "Q", "atom_b": "Q"},
+        K_HE3: {"label": "OS-FALSE", "atom_a": "D", "atom_b": "D"},
+        K_MM: {"atom_a": "H", "atom_b": "H", "replicated": True}}))
+    rep = SC.score(root)
+    w = rep["writer"]
+    assert unit(rep, K_MATCH)["label"] == "MISMATCH" and unit(rep, K_MATCH)["narrowed"]
+    assert unit(rep, K_HE3)["label"] == "OS-FALSE (read)"
+    assert w["all"]["n"] == 4 and w["all"]["errors"]["k"] == 1            # neither read label is in n or k
+    assert w["narrowed_branch"][0]["read_label"] == "MISMATCH"
+    assert w["families"]["groups"]["H (replicated)"]["family"] is False   # one instance from one spec file
+
+
+def test_scorer_refuses_to_write_inside_harness(tmp_path):
+    assert SC.main(["--run", str(HERE / "controls-v3b")]) == 1
+    with pytest.raises(SC.Refused):
+        SC.write_outside_harness(HERE / "x.json", b"{}")
+
+
+# ---------------------------------------------------------------- the referee brief (--prompt)
+
+def test_prompt_diff_is_section_10s():
+    text = PREREG.read_text()
+    block = text.split("  ```diff\n", 1)[1].split("  ```\n", 1)[0]
+    assert "\n".join(x[2:] for x in block.splitlines()) + "\n" == RB.DIFF
+
+
+def test_prompt_is_deterministic_and_committed():
+    a, b = RB.referee_prompt(), RB.referee_prompt()
+    assert a == b == RB.PROMPT_OUT.read_bytes()
+
+
+def test_prompt_changes_only_the_two_ranges_and_keeps_the_match_rule():
+    old = RB.PROMPT_IN.read_text().split("\n")
+    new = RB.referee_prompt().decode().split("\n")
+    ops = [op for op in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if op[0] != "equal"]
+    assert [(i1, i2) for _, i1, i2, _, _ in ops] == [(11, 13), (20, 22)]    # 0-based: lines 12-13 and 21-22
+    para = RB.match_rule_paragraph(RB.referee_prompt().decode())
+    assert para == RB.match_rule_paragraph(RB.PROMPT_IN.read_text())
+    assert sha(" ".join(para.split("\n"))[len(RB.MATCH_RULE_HEAD):].encode()) == RB.MATCH_RULE_SHA256
+
+
+def test_prompt_refuses_a_changed_input():
+    text = RB.PROMPT_IN.read_text().replace("For each of the 29 units", "For each of the 30 units")
+    with pytest.raises(SC.Refused):
+        RB.apply_diff(text)
+    with pytest.raises(SC.Refused):
+        RB.check_match_rule(RB.match_rule_paragraph(RB.PROMPT_IN.read_text()).replace("iff", "if"))
+
+
+# ---------------------------------------------------------------- the bundles
+
+@pytest.fixture()
+def bundled(staged, tmp_path):
+    stage, man = staged
+    stm, recs = fabricated(man)
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    cmds = RB.write_bundles(root, {"r1": stage}, tmp_path / "out")
+    return root, tmp_path / "out", cmds, man
+
+
+def staged_bytes(out: Path) -> dict:
+    return {str(p.relative_to(out)): p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
+
+
+def test_bundles_map_round_trips(bundled):
+    root, out, cmds, man = bundled
+    mp = SC.load_map(root / "bundle-map.json")
+    files = [f for b in mp["bundles"].values() for f in b["files"].values()]
+    ids = id_of(man)
+    bundled_ids = {ids[k] for k in (DUP[0], K_BO, K_MM, K_MATCH, K_HE3)}
+    assert sorted(f["writer_id"] for f in files) == sorted(bundled_ids)             # each once
+    (dup,) = [f for f in files if f["writer_id"] == ids[DUP[0]]]
+    assert dup["unit_keys"] == DUP
+    left = json.loads((root / "bundles.json").read_text())["not_bundled"]
+    assert sorted(x["unit_key"] for x in left) == sorted([K_HE, K_OS2, K_MISS, K_EMPTY])
+    for bid, b in mp["bundles"].items():
+        assert re.fullmatch(r"r\d{6}", bid) and all(re.fullmatch(r"s\d{6}", f) for f in b["files"])
+        for x in [bid, *b["files"]]:
+            assert not RB.STAGE10.BUNDLE_ID.search(x.encode()) and not RB.stage_run.BUNDLE_ID.search(x.encode())
+        lean = sorted(p.stem for p in (out / bid / "bundles" / "x" / "statements").glob("*.lean"))
+        specs = sorted(p.stem for p in (out / bid / "common" / "specs").glob("*.json"))
+        assert lean == specs == sorted(b["files"])
+        assert sha((root / "briefs" / f"{bid}.md").read_bytes()) == b["brief_sha256"]
+    assert len(cmds) == 3 * len(mp["bundles"]) and "--codex-model gpt-6.3-astra" in cmds[1]
+
+
+def test_bundles_under_size_and_free_of_labels_and_secrets(bundled):
+    root, out, _, _ = bundled
+    refs = json.loads(SC.REFS.read_text())["references"]
+    mp = json.loads((root / "bundle-map.json").read_text())
+    for bid in mp["bundles"]:
+        data = staged_bytes(out / bid)
+        brief = (root / "briefs" / f"{bid}.md").read_bytes()
+        assert sum(map(len, data.values())) + len(brief) <= RB.SIZE_LIMIT
+        text = "\n".join(d.decode() for d in data.values()) + brief.decode()
+        for t in RB.LABEL_TOKENS + ["VERIFIED", "REFUTED", "w01", "r1/"]:
+            assert t not in text
+        for rel, d in data.items():
+            if rel.startswith("bundles/"):
+                # every store or reference text in a statement file is the writer's own statement (C1's texts)
+                stmt = d.decode().split(" : Prop :=\n  ", 1)[1].split("\n", 1)[0]
+                masked = d.decode()
+                for s in RB.writer_spans(stmt):
+                    masked = masked.replace(s, "\0")
+                assert not any(r["statement"] in masked for r in refs.values())
+            else:
+                assert not any(r["statement"] in d.decode() for r in refs.values())
+
+
+def test_bundles_are_deterministic(staged, bundled, tmp_path):
+    root, out, _, _ = bundled
+    stage, _ = staged
+    before = {p: (root / p).read_bytes() for p in ("bundle-map.json", "bundles.json")}
+    RB.write_bundles(root, {"r1": stage}, tmp_path / "out2")
+    assert {p: (root / p).read_bytes() for p in before} == before
+    assert staged_bytes(out) == staged_bytes(tmp_path / "out2")
+
+
+def test_bundles_cut_in_shuffled_order(staged, tmp_path, monkeypatch):
+    stage, man = staged
+    stm, recs = fabricated(man)
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    one = RB.build(root, {"r1": stage})["bundles"][0]["bytes"]
+    monkeypatch.setattr(RB, "SIZE_LIMIT", one - 1)
+    res = RB.build(root, {"r1": stage})
+    assert len(res["bundles"]) >= 2 and all(b["bytes"] <= RB.SIZE_LIMIT for b in res["bundles"])
+    seq = [RB.order_key(u["run"], u["id"]) for b in res["bundles"] for u in b["members"]]
+    assert seq == sorted(seq) and len(seq) == 5
+    monkeypatch.setattr(RB, "SIZE_LIMIT", 30_000)                       # below common/ and the brief alone
+    with pytest.raises(SC.Refused, match="alone exceeds"):
+        RB.build(root, {"r1": stage})
+
+
+def test_scan_catches_leaks(bundled):
+    root, out, _, _ = bundled
+    bid = next(iter(json.loads((root / "bundle-map.json").read_text())["bundles"]))
+    files = staged_bytes(out / bid)
+    brief = (root / "briefs" / f"{bid}.md").read_bytes()
+    ref = next(iter(json.loads(SC.REFS.read_text())["references"].values()))["statement"]
+    spec = next(r for r in files if r.startswith("common/specs/"))
+    for plant, what in ((ref, "store or reference"), ("MISMATCH", "label"), (" w03 ", "writer id"),
+                        ("0 < lam", "forbidden"), ("decoy", "forbidden"), (" b10p ", "bundle id")):
+        bad = dict(files)
+        bad[spec] = files[spec] + plant.encode()
+        hits = RB.scan_bundle(bad, brief, {}, [ref], ["r1"], [], set())
+        assert any(what in h for h in hits), (plant, hits)
+    # the writer's own text may hold "0 < lam" and a store text: exempt only inside its statement file's spans
+    stmts = {r: files[r].decode().split(" : Prop :=\n  ", 1)[1].split("\n", 1)[0] for r in files
+             if r.endswith(".lean")}
+    assert any("0 < lam" in s for s in stmts.values())
+    spans = {r: RB.writer_spans(s) for r, s in stmts.items()}
+    assert RB.scan_bundle(files, brief, spans, sorted(stmts.values()), ["r1"], [], set()) == []
+    assert RB.scan_bundle(files, brief, {}, sorted(stmts.values()), ["r1"], [], set()) != []
+
+
+def test_builder_refuses_out_inside_repo(staged, tmp_path):
+    stage, man = staged
+    stm, recs = fabricated(man)
+    root = write_run(tmp_path / "run", "r1", man, stm, recs)
+    with pytest.raises(SC.Refused):
+        RB.write_bundles(root, {"r1": stage}, HERE.parent / "runs-tmp")
+    with pytest.raises(SC.Refused):
+        RB.write_bundles(HERE / "controls-v3b", {"r1": stage}, tmp_path / "o")
+
+
+# ---------------------------------------------------------------- referee scoring
+
+def review(tags_verdicts: dict) -> str:
+    return json.dumps({"units": [{"tag": t, "verdict": v} for t, v in tags_verdicts.items()], "overall_notes": []})
+
+
+def put_review(root: Path, bid: str, rater: str, verdicts: dict, brief_sha: str, model: str | None = None):
+    d = root / "referees" / bid / rater
+    d.mkdir(parents=True)
+    (d / "review.json").write_text(review(verdicts))
+    want = SC.RATER_SETTINGS[rater]
+    (d / "review.clean.json").write_text(json.dumps({**want, "model": model or want["model"],
+                                                     "brief_sha256": brief_sha}))
+
+
+def test_review_pair_scores_by_hand(bundled):
+    root, _, _, man = bundled
+    mp = json.loads((root / "bundle-map.json").read_text())
+    (bid, b), = mp["bundles"].items()
+    fid = {f["writer_id"]: x for x, f in b["files"].items()}
+    ids = id_of(man)
+    f = lambda k: fid[ids[k]]  # noqa: E731
+    put_review(root, bid, "codex", {f(K_MM): "mismatch", f(K_MATCH): "mismatch", f(K_BO): "match",
+                                    f(DUP[0]): "unclear", f(K_HE3): "match"}, b["brief_sha256"])
+    put_review(root, bid, "claude", {f(K_MM): "mismatch", f(K_MATCH): "match", f(K_BO): "mismatch",
+                                     f(K_HE3): "match"}, b["brief_sha256"])
+    r = SC.score(root)["referee"]
+    cx, cl = r["codex"], r["claude"]
+    assert (cx["catches"]["all"]["mismatch"], cx["catches"]["all"]["n"]) == (1, 1)
+    fa = cx["false_alarms"]
+    assert (fa["faithful"]["mismatch"], fa["faithful"]["n"], fa["faithful"]["unclear"]) == (1, 5, 2)
+    assert (fa["MATCH"]["mismatch"], fa["OS-PROVED"]["mismatch"], fa["OS-PROVED"]["n"]) == (1, 0, 2)
+    fa = cl["false_alarms"]
+    assert (fa["faithful"]["mismatch"], fa["BINDER-ORDER"]["mismatch"], fa["faithful"]["missing"]) == (1, 1, 2)
+    assert (cl["catches"]["all"]["mismatch"], cl["catches"]["all"]["n"]) == (1, 1)
+    a = r["agreement"]
+    assert a["n"] == 4 and a["raw"]["exact"] == "1/2" and a["kappa"]["exact"] == "0"
+
+
+def test_rater_model_mismatch_fails_the_run(bundled):
+    root, _, _, man = bundled
+    mp = json.loads((root / "bundle-map.json").read_text())
+    (bid, b), = mp["bundles"].items()
+    tags = {x: "match" for x in b["files"]}
+    put_review(root, bid, "codex", tags, b["brief_sha256"])
+    put_review(root, bid, "claude", tags, b["brief_sha256"], model="some-other-model")
+    rep = SC.score(root)
+    assert rep["referee"]["claude"]["reviewed"] == 0 and rep["referee"]["codex"]["reviewed"] == 6
+    assert any(s["fired"] for s in rep["stop_rules"] if "engine or model" in s["rule"])
