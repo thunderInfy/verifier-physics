@@ -619,6 +619,61 @@ def lit_proof(names: list[str], dom: list, body, neg: bool, quant: str, budget: 
     return None
 
 
+def telescoping_flux(ref_body) -> tuple[str, tuple] | None:
+    """(revision 9 follow-up) The reference's numerical flux as the telescoping potential Φ of
+    `conserves_of_telescoping`, read off the reference's Conserves increment, or None. lean_cert writes the
+    increment `fun qm2 qm1 q0 qp1 qp2 => (u0 - c * (X - Y)) - u0`, X the flux at i + 1/2 (in qm1 q0 qp1 qp2) and Y
+    the flux at i - 1/2. Φ is returned only when Y is X shifted one cell left (qm1 q0 qp1 qp2 -> qm2 qm1 q0 qp1,
+    simultaneously) and X does not use qm2, so that the reference's own increment is Φ(qm1..qp2) - Φ(qm2..qp1) with
+    Φ(b, c, d, e) = -(c * X[b, c, d, e]). Returns (Φ as a Lean lambda over the increment's state type, X)."""
+    if kind(ref_body) != "Conserves" or len(ref_body[2]) != 2:
+        return None
+    g = ref_body[2][1]
+    if g[0] != "bind" or g[1] != "fun" or len(g[2]) != 1:
+        return None
+    names, ty, _ = g[2][0]
+    inner = g[3]
+    if len(names) != 5 or ty is None or not (inner[0] == "bin" and inner[1] == "-"):
+        return None
+    upd, u0 = inner[2], inner[3]
+    if not (upd[0] == "bin" and upd[1] == "-" and upd[2] == u0 and upd[3][0] == "bin" and upd[3][1] == "*"):
+        return None
+    c, diff = upd[3][2], upd[3][3]
+    if not (diff[0] == "bin" and diff[1] == "-") or T.free(c) & set(names):
+        return None
+    X, Y = diff[2], diff[3]
+    a, b, cc, d, e = names
+    if a in T.free(X) or T.subst(X, {b: ("id", a), cc: ("id", b), d: ("id", cc), e: ("id", d)}) != Y:
+        return None
+    phi = ("bind", "fun", ((tuple(names[1:]), ty, "("),), ("neg", ("bin", "*", c, X)))
+    return T.pr(phi), X
+
+
+# The one fixed tactic of os_prove for a fresh `Conserves D g` (revision 9 follow-up): Φ_ref is the reference's
+# numerical flux (telescoping_flux), in the reference's parameter names, which the fit gave the fresh statement too;
+# the pointwise identity g a b c d e = Φ b c d e - Φ a b c d is closed by the EQ battery (MINMAX gate: EQ_SQRT when
+# the flux prints Real.sqrt). Sound whatever Φ_ref is (a Lean proof of F); a wrong Φ_ref only fails to prove.
+TELESCOPE_LEMMA = "conserves_of_telescoping"
+
+
+def conserves_proof(names: list[str], dom: list, body, ref_body) -> dict | None:
+    """`∀ params, dom → Conserves D g` (the fresh literal, not negated) with the telescoping proof, or None (the
+    fresh body is not a Conserves, or the reference gives no Φ)."""
+    if kind(body) != "Conserves":
+        return None
+    phi = telescoping_flux(ref_body)
+    if phi is None:
+        return None
+    text, X = phi
+    head = [S.intro_line(names, "hd")] + S.destruct("hd", len(dom), "hr")
+    if dom:
+        head += [f"try simp only [{S.SETMEM}] at {' '.join(f'hr{i + 1}' for i in range(len(dom)))}",
+                 "try casesm* _ ∧ _"]
+    return {"statement": forall_statement(names, dom, body), "route": TELESCOPE_LEMMA, "phi": text,
+            "proof": "\n".join(head + S.nonzero_lines(names)
+                               + [f"exact {TELESCOPE_LEMMA} {text} (by intros; {S.eq_for(X)})"])}
+
+
 def common_point(names: list[str], hf: list, hr: list, leaves: list) -> dict | None:
     """A parameter point in both domains where every aligned leaf pair agrees at the probe states (Python), for a
     universal fresh statement against an existential reference (PREREG-S section 7, step 2)."""

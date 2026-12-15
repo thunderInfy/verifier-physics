@@ -483,11 +483,13 @@ def test_rules_pole_only_vs_u20():
 def test_rules_lam_convention_and_overstrong():
     refs = _refs()
     cons = "schemes/advection-upwind.json #1"
-    # revision 9: LAM-CONVENTION is split by os_prove / os_refute; a conservation statement gets no harness proof
-    # of either (Conserves is not decided in Lean by the OS batch), so it is LC-UNDECIDED, routed to the reads
+    # revision 9: LAM-CONVENTION is split by os_prove / os_refute; a conservation statement gets no os_refute
+    # (no point refutes a Conserves in the OS batch) and, since the follow-up, the telescoping os_prove: not proved
+    # -> LC-UNDECIDED, routed to the reads
     out, p = _label(refs[cons]["statement"].replace("0 < lam → ", ""), cons, _accept(("incA", "eqA", "wB", "lc_")))
     assert p["lamconv"] and out["outcome"] == "LC-UNDECIDED" and out["next"] == "located reads"
-    assert "os_prove" not in p["ob"] and "not stated" in out["detail"]
+    assert "os_prove" in p["ob"] and "os_refute" not in p["ob"]
+    assert out["detail"] == "os_prove not proved, os_refute not proved (not stated: no point)"
     neg = refs[UPW_REF_KEY]["statement"].replace("∀ lam : ℝ, ", "∀ lam : ℝ, 0 < lam → ")
     out, p = _label(neg, UPW_REF_KEY, _accept(("incA", "eqA", "wB", "os_prove")))
     assert "os_prove" in p["ob"] and out["outcome"] == "OS-PROVED" and out["direction"] == "stronger"
@@ -527,6 +529,84 @@ def test_lc_split_rules():
     # not lamconv-eligible: the same Lean answers never give an LC label
     out, _ = _label(fresh, key, _accept(base + ("os_prove",)), {"pole": False, "lamconv": False})
     assert not out["outcome"].startswith("LC-")
+
+
+# ---------------------------------------------------------------- revision 9 follow-up: os_prove for a Conserves
+
+CONS_KEY = "schemes/advection-upwind.json #1"            # C3 L1's unit
+L1_TEXT = ("∀ (lam : ℝ), PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ "
+           "=> ((q0 0) - (lam * (((1 : ℝ) * (q0 0)) - ((1 : ℝ) * (qm1 0))))) - q0 0)")
+# equal to the reference's increment for lam > 0 (so lc_eq can hold), but not Φ_ref's difference for lam < 0: true
+# (it telescopes with -|lam| * q0 0), yet the one fixed tactic over Φ_ref does not prove it
+ABS_TEXT = ("∀ (lam : ℝ), PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → "
+            "ℝ => -|lam| * (q0 0 - qm1 0))")
+# false: for lam < 0 the extra term 2 lam q0 changes the sum; the existing os_refute (a point and a searched periodic
+# state, witness.lit_proof) refutes it
+FALSE_TEXT = ("∀ (lam : ℝ), PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → "
+              "ℝ => -lam * (q0 0 - qm1 0) + (lam - |lam|) * q0 0)")
+NONCONS_KEY = "schemes/broken-burgers-nonconservative.json #0"
+
+
+def test_telescoping_flux_read_from_the_reference():
+    refs = _refs()
+    phi, _ = W.telescoping_flux(S.split(refs[CONS_KEY]["statement"]).body)
+    assert phi == "(fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * ((1 : ℝ) * (q0 0)))))"
+    # the update-form upwind is a flux difference too (X = q0 0, c = 3/2 lam); the nonconservative Burgers update is
+    # not (Y is not X shifted), and the shallow-water nonconservative one is not of the form u0 - c (X - Y): no Φ
+    phi, _ = W.telescoping_flux(S.split(refs['benchmark/scheme-claims ["specs/advection-upwind-update-form.json", '
+                                             '{}] #1']["statement"]).body)
+    assert phi == "(fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-((((3 : ℝ) / 2) * lam) * (q0 0))))"
+    for key in (NONCONS_KEY, "schemes/systems/broken-shallow-water-nonconservative.json #1"):
+        assert W.telescoping_flux(S.split(refs[key]["statement"]).body) is None, key
+    # a 4-point flux (MUSCL): Φ over qm1 q0 qp1 qp2, qm2 unused
+    muscl = refs["schemes/limiters/burgers-muscl-minmod-rusanov.json #1"]["statement"]
+    phi, _ = W.telescoping_flux(S.split(muscl).body)
+    assert phi.startswith("(fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) =>") and "qm2" not in phi
+
+
+def test_conserves_os_prove_rules():
+    """(revision 9 follow-up) A conservation statement with no lam range: os_prove stated by the fixed telescoping
+    tactic over Φ_ref; proved -> LC-PROVED (route recorded); not proved -> LC-UNDECIDED, never an error. No new
+    os_refute route: the existing one (a searched state) is stated only where it finds a point (FALSE_TEXT)."""
+    import equiv
+    base = ("incA", "eqA", "wB", "lc_")
+    for text in (L1_TEXT, ABS_TEXT, FALSE_TEXT):
+        out, p = _label(text, CONS_KEY, _accept(base + ("os_prove",)))
+        assert p["ob"]["os_prove"] == "os_prove_u000"
+        assert ("os_refute" in p["ob"]) == (text == FALSE_TEXT)
+        (item,) = [it for it in p["items"] if it[0] == "os_prove_u000"]
+        assert item[1].startswith("∀ (lam : ℝ), (True) → ((PhysVerify.Scheme.Conserves")
+        assert f"exact conserves_of_telescoping {p['os_prove_route']['phi']} (by intros; {S.EQ})" in item[2]
+        assert out["outcome"] == "LC-PROVED" and out["os_prove_route"]["by"] == "conserves_of_telescoping"
+        out, _ = _label(text, CONS_KEY, _accept(base))
+        assert out["outcome"] == "LC-UNDECIDED" and out["next"] == "located reads" and "os_prove_route" not in out
+    out, _ = _label(FALSE_TEXT, CONS_KEY, _accept(base + ("os_refute",)))
+    assert out["outcome"] == "LC-FALSE" and out["lc_witness"] == {"lam": "-1/2"}
+    # the consistency guard is untouched: a (synthetic) os_refute proved beside os_prove is HARNESS_ERROR
+    p = equiv.plan(0, L1_TEXT, _refs()[CONS_KEY])
+    p["ob"]["os_refute"] = "os_refute_u000"
+    res = {n: _accept(base + ("os_prove",))(n) for n, _, _ in p["items"]} | {"os_refute_u000": True}
+    assert equiv.outcome(p, res)["outcome"] == "HARNESS_ERROR"
+    # a negated Conserves (a refutation) gets no telescoping os_prove
+    ref = _refs()[NONCONS_KEY]
+    p = equiv.plan(0, "¬ (" + ref["statement"] + ")", ref)
+    assert "os_prove_route" not in p
+
+
+LEAN_READY = (HERE.parents[3] / "lean" / ".lake" / "packages" / "mathlib").is_dir()
+
+
+@pytest.mark.skipif(not LEAN_READY, reason="needs Mathlib built in lean/ (lake exe cache get)")
+def test_conserves_os_prove_in_lean():
+    """With Lean: the fixed tactic proves C3 L1's statement; it does not prove the true |lam| variant (not Φ_ref's
+    difference) nor the false one (whose existing os_refute is proved); none is an error of the run."""
+    import equiv
+    items = []
+    for i, text in enumerate((L1_TEXT, ABS_TEXT, FALSE_TEXT)):
+        p = equiv.plan(i, text, _refs()[CONS_KEY])
+        items += [it for it in p["items"] if it[0].startswith(("os_prove", "os_refute"))]
+    res = equiv.leanrun.run(items)
+    assert res == {"os_prove_u000": True, "os_prove_u001": False, "os_prove_u002": False, "os_refute_u002": True}
 
 
 def test_os_proved_by_the_store_record():

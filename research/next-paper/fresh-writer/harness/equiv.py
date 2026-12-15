@@ -34,7 +34,11 @@ Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanru
              `∀ p, Dom_ref ∧ 0 < lam → Dom_fresh`;
   os_prove / os_refute (when Python finds a wB point, and, revision 9, for every conservation / consistency unit)
              the fresh statement itself, or its negation, in normal form,
-             with a proof the harness writes (witness.exists_failing, witness.forall_proof);
+             with a proof the harness writes (witness.lit_proof); for a universal `Conserves D g` (revision 9
+             follow-up) os_prove has one more fixed route, witness.conserves_proof: `exact conserves_of_telescoping
+             Φ_ref (by intros; <EQ battery>)`, Φ_ref the reference's numerical flux (witness.telescoping_flux), so a
+             conservation statement without the lam range can be proved for every lam. There is no os_refute route
+             for a Conserves: a false one stays LC-UNDECIDED (LC-FALSE cannot arise for conservation);
   incA_σ, incB_σ, eqA_σ (v3b) for a reference with k ≥ 2 parameters, for every non-identity permutation σ of the
              fresh parameters (k = 2: 1, k = 3: 5): exactly the incA / incB / eqA text with fresh parameter i renamed
              to the reference's parameter σ[i] instead of i (positionally), same batteries, same batch. Planned for
@@ -213,9 +217,13 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None, tag: str | Non
             return
         p["os_planned"] = True
         prove = W.lit_proof(names, hf, fs.body, fs.neg, fq)
+        if prove is None and not fs.neg and fq == "forall":     # (rev 9 follow-up) a Conserves: telescoping
+            prove = W.conserves_proof(names, hf, fs.body, rs.body)
         refute = W.lit_proof(names, hf, fs.body, not fs.neg, "exists" if fq == "forall" else "forall")
         if prove:
             add("os_prove", (f"os_prove_{tag}", prove["statement"], prove["proof"]))
+            if prove.get("route"):
+                p["os_prove_route"] = {"by": prove["route"], "phi": prove["phi"]}
         if refute:
             add("os_refute", (f"os_refute_{tag}", refute["statement"], refute["proof"]))
             if refute.get("point"):
@@ -408,13 +416,19 @@ BOTH_OS = ("os_prove and os_refute both proved: the fresh statement and its nega
            "batch, an inconsistency of the pipeline (preamble or staged lemma), never a label")
 
 
+def _route(p: dict) -> dict:
+    """(rev 9 follow-up) How os_prove was written, when it is the Conserves telescoping route (else nothing)."""
+    return {"os_prove_route": p["os_prove_route"]} if p.get("os_prove_route") else {}
+
+
 def os_label(p: dict, ok: dict, accepted: set) -> dict:
     rec = p.get("raw", p["fresh"]) in accepted          # the store records the writer's own text, never N(F)
     if ok.get("os_prove") and ok.get("os_refute"):
         return {"outcome": "HARNESS_ERROR", "detail": BOTH_OS}
     if ok.get("os_prove") or (rec and not ok.get("os_refute")):
         return {"outcome": "OS-PROVED", "direction": "stronger",
-                "os_proof": "Lean, in this batch" if ok.get("os_prove") else "the store's acceptance record (R4)"}
+                "os_proof": "Lean, in this batch" if ok.get("os_prove") else "the store's acceptance record (R4)",
+                **(_route(p) if ok.get("os_prove") else {})}
     if ok.get("os_refute"):
         return {"outcome": "OS-FALSE", "direction": "stronger"}
     return {"outcome": "OS-UNDECIDED", "direction": "stronger", "next": "located reads"}
@@ -427,7 +441,7 @@ def lc_label(p: dict, ok: dict) -> dict:
     if ok.get("os_prove") and ok.get("os_refute"):
         return {"outcome": "HARNESS_ERROR", "detail": BOTH_OS}
     if ok.get("os_prove"):
-        return {"outcome": "LC-PROVED"}
+        return {"outcome": "LC-PROVED", **_route(p)}
     if ok.get("os_refute"):
         return {"outcome": "LC-FALSE", "lc_witness": p.get("os_refute_point")}
     return {"outcome": "LC-UNDECIDED", "next": "located reads",
