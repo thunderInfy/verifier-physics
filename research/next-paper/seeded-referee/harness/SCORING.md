@@ -35,7 +35,8 @@ runs/<run>/
   briefs/<bundle id>.md          each bundle's referee brief (the --task-file of its two referee runs)
   referees/<bundle id>/<rater>/  rater = codex (primary) or claude (second); <rater>-rerun/ for the one rerun
     review.json                  the referee's /work/review.json
-    review.clean.json            its clean-room manifest
+    review.clean.json            its clean-room manifest, public form (or review.json.clean.json, the save-as name:
+                                 score.py reads either; both present with different bytes is a HARNESS_ERROR)
     review.audit.txt             optional: `office audit <id>`
   score.json, score.md           the score report (score.py)
 ```
@@ -120,10 +121,46 @@ own columns. Catch rates in all, per stratum, per direction and per family; fals
 and over OS-PROVED alone. OS-FALSE and LC-FALSE are listed beside "caught by the prover"; the unscored labels
 (OS-FALSE, LC-FALSE, the `(read)` labels, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG, the narrowed branch, units
 still pending reads; `score.REFEREE_UNSCORED`) in a table of their own. Agreement: raw and Cohen's kappa (exact) on mismatch vs the rest over the units both raters
-gave a verdict, and raw agreement per cluster. A rater run is FAILED when its `review.clean.json` is missing or
+gave a verdict, and raw agreement per cluster. A rater run is FAILED when its manifest (`review.clean.json`, else
+`review.json.clean.json`) is missing or
 shows another engine, model or effort than section 10's (codex: gpt-6.3-astra, high; claude: claude-opus-5-5, high)
 or another brief sha256 than the bundle's; then `<rater>-rerun/` is used if valid, else the bundle is left out for
-that rater.
+that rater. A run folder holding both manifest names with different bytes is a HARNESS_ERROR (OPEN 34): the scorer
+does not choose; the run's verdicts are not used, nor its rerun's, the rater is left out of that bundle, and
+`score.md`, the stop-rule detail and the printout say HARNESS_ERROR. Keep one of the two files and score again.
+
+## Referee copy-in (OPEN 34)
+
+The clean room cannot commit a referee's output itself: its save-as step runs `git add` without `-f`, and the root
+`.gitignore` lists `research/`, so that commit fails (the office then lists the clean worker as "failed"; this is
+not a FAILED run in the sense of section 10: the manifest's `session_ok` says how the session went). Copying the
+output in by hand is therefore the procedure, for every referee run:
+
+1. `referee_bundles.py --bundle` prints, per bundle and rater, the spawn command with
+   `--save-as <run>/referees/<bundle id>/<rater>/review.json` (a repository path; omitted if the run folder is
+   outside the repository), then its save path and its copy-in step. Run each command as printed.
+2. When the run ends, the office keeps the output and the raw manifest under its `state/clean/<id>/` (`review.json`,
+   `manifest.json`, `audit.txt`) and, because of `--save-as`, writes into the clean worker's worktree the output at
+   the save path and the public-form manifest beside it as `<save path>.clean.json`, i.e. `review.json.clean.json`
+   (prompt and owner dropped, team first, `files[].from` -> `local:<basename>`, `session_log` -> basename, the
+   clean-room directory -> `<clean-room>/`, the home directory -> `~`). Then its commit fails (above).
+3. On the branch that holds the run folder, create `runs/<run>/referees/<bundle id>/<rater>/` (`<rater>-rerun/` for
+   the one rerun) and copy in:
+   - `review.json`, byte for byte (from the save path in the clean worker's worktree, or `state/clean/<id>/`);
+     check that its sha256 equals the manifest's `output_sha256`;
+   - the public-form manifest, from `<save path>.clean.json`, saved as `review.clean.json` (keeping the name
+     `review.json.clean.json` also works: the scorer reads either; never keep both with different bytes). If the
+     worktree copy is gone, build the public form from `state/clean/<id>/manifest.json` with the replacements of
+     step 2; the raw manifest names local paths and never goes into the repository;
+   - optional: `review.audit.txt`, the audit (`office audit <id>`) with the same two path replacements.
+   Where `cp` from another worktree or from the office state is refused, read the file and write it (then re-check
+   the sha256).
+4. `git add -f runs/<run>/referees/<bundle id>/<rater>/` (`-f`: `research/` is gitignored) and commit, the message
+   naming the clean worker id and the output sha256.
+5. Score again (`score.py --run runs/<run> ...`): the referee table shows each run's engine, model, effort and brief
+   sha; a missing manifest scores the run FAILED ("no clean-room manifest").
+
+The writer runs' copy-in (`statements.json` and `statements.clean.json`, above) follows the same steps.
 
 **Referee sensitivity rows.** Beside every referee rate (catches in all, per stratum, per direction and per family;
 false alarms over the faithful units and over OS-PROVED), score.json has `"sensitivity_excl_unclear_missing"` next to
@@ -207,7 +244,8 @@ uv run python research/next-paper/seeded-referee/harness/score.py --run runs/<ru
 uv run python research/next-paper/seeded-referee/harness/referee_bundles.py --bundle --run runs/<run> \
     --stage <name>=/tmp/fw/<name> [--stage ...] --out /tmp/rb/<neutral>
 
-# after the referee runs (review.json + review.clean.json under referees/<bundle id>/<rater>/)
+# after the referee runs, copied in (review.json + review.clean.json under referees/<bundle id>/<rater>/, git add -f;
+# see "Referee copy-in")
 uv run python research/next-paper/seeded-referee/harness/score.py --run runs/<run> --phase pilot|full
 
 # a control output as a run (no writer manifest; HARNESS_ERROR blocks signing)

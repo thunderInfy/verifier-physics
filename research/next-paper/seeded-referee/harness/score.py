@@ -15,8 +15,9 @@ What it reads (all under <run>/, nothing else from the run):
   writer/<name>/equiv.json            harness/equiv.py's output for those statements (equiv_2N.json: optional, compared);
   writer/<name>/equiv-errors.json     optional: equiv.py --errors (the Lean errors of ELAB_FAIL units);
   reads.json                          optional: the located reads (section 7 (d), section 9 atoms), SCORING.md;
-  bundle-map.json, referees/<bundle id>/<rater>/review.json (+ review.clean.json): the referee side, read ONLY
-                                      through the map (referee_bundles.py writes it).
+  bundle-map.json, referees/<bundle id>/<rater>/review.json (+ review.clean.json, or the clean room's save-as name
+                                      review.json.clean.json; both, differing: HARNESS_ERROR): the referee side,
+                                      read ONLY through the map (referee_bundles.py writes it).
 And from the frozen arm S tree (research/next-paper/fresh-writer/, read only): population.txt (stratum, cluster),
 harness/controls-v3b/population_map.json (row -> unit key and copies), harness/data/references.json (reference
 texts, checked against equiv's refs sha) and harness/data/store_units.json (each unit's resolved spec file, for
@@ -739,20 +740,41 @@ def load_map(path: Path) -> dict:
     return mp
 
 
+REVIEW_MANIFESTS = ("review.clean.json", "review.json.clean.json")   # OPEN 34: the copy-in name, the save-as name
+
+
+def review_manifest(d: Path) -> tuple[dict | None, str | None]:
+    """(manifest, harness error) of a referee run folder (OPEN 34). The manifest is `review.clean.json` (SCORING.md's
+    copy-in name) or, if that is absent, the clean room's own save-as name `review.json.clean.json`; both present
+    with the same bytes is the first. Both present with different bytes: no manifest and a HARNESS_ERROR (the scorer
+    does not choose between them)."""
+    found = [d / n for n in REVIEW_MANIFESTS if (d / n).is_file()]
+    if len(found) == 2 and found[0].read_bytes() != found[1].read_bytes():
+        return None, (f"HARNESS_ERROR: {found[0].name} (sha256 {sha256(found[0].read_bytes())[:16]}) and "
+                      f"{found[1].name} (sha256 {sha256(found[1].read_bytes())[:16]}) differ; keep one")
+    return (json.loads(found[0].read_text()) if found else None), None
+
+
 def load_reviews(run_dir: Path, mp: dict) -> tuple[dict, list[dict]]:
     """({rater: {(run, writer id): verdict}}, runs): every bundle's review per rater, through the map only. A rater's
-    run of a bundle is `referees/<bundle id>/<rater>/` (a rerun: `<rater>-rerun/`, used if the first FAILED)."""
+    run of a bundle is `referees/<bundle id>/<rater>/` (a rerun: `<rater>-rerun/`, used if the first FAILED). A run
+    whose two manifest copies differ (review_manifest) is a HARNESS_ERROR: its verdicts are not used, and neither is
+    the rerun's (that would be a silent choice); the rater is left out of that bundle."""
     verdicts: dict[str, dict] = {r: {} for r in RATERS}
     runs = []
     for bid, b in sorted(mp["bundles"].items()):
         for rater in RATERS:
-            chosen = None
+            chosen, harness_error = None, None
             for sub in (rater, f"{rater}-rerun"):
                 d = run_dir / "referees" / bid / sub
                 if not (d / "review.json").is_file():
                     continue
-                man = json.loads((d / "review.clean.json").read_text()) if (d / "review.clean.json").is_file() \
-                    else None
+                man, harness_error = review_manifest(d)
+                if harness_error:
+                    runs.append({"bundle": bid, "rater": rater, "dir": sub, "failed": [harness_error],
+                                 "harness_error": True, "manifest": None,
+                                 "review_sha256": sha256((d / "review.json").read_bytes())})
+                    break
                 failed = check_settings(man, RATER_SETTINGS[rater])
                 if man is not None and man.get("brief_sha256") != b["brief_sha256"]:
                     failed.append(f"brief sha256 {man.get('brief_sha256')} is not the bundle's {b['brief_sha256']}")
@@ -764,7 +786,8 @@ def load_reviews(run_dir: Path, mp: dict) -> tuple[dict, list[dict]]:
                     chosen = (d, rec)
                     break
             if chosen is None:
-                runs.append({"bundle": bid, "rater": rater, "dir": None, "failed": ["no valid run"],
+                runs.append({"bundle": bid, "rater": rater, "dir": None,
+                             "failed": ["no valid run" + (" (HARNESS_ERROR)" if harness_error else "")],
                              "left_out": True})
                 continue
             d, rec = chosen
@@ -1127,6 +1150,9 @@ def main(argv=None) -> int:
     for s in rep["stop_rules"]:
         if s["fired"]:
             print(f"STOP RULE FIRED: {s['rule']}")
+    for x in rep.get("referee_runs", []):
+        if x.get("harness_error"):
+            print(f"REFEREE RUN HARNESS_ERROR: {x['rater']} on {x['bundle']} ({x['dir']}): {x['failed'][0]}")
     print(f"wrote {js} and {md}")
     return 0
 

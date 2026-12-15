@@ -49,7 +49,8 @@ full text of every store and reference statement.
 
 Writes <run>/bundles.json (the bundle manifest: seed, the builder's and its inputs' sha256, bundles, the units not
 bundled) and <run>/bundle-map.json (bundle id, file id -> run, writer id, unit keys; score.MAP_FORMAT), never
-inside harness/, and prints the `office spawn --clean` commands of both raters (not run here).
+inside harness/, and prints the `office spawn --clean` commands of both raters (not run here), each with --save-as
+<run>/referees/<bundle id>/<rater>/review.json and followed by its save path and copy-in step (OPEN 34).
 """
 
 from __future__ import annotations
@@ -456,10 +457,34 @@ def build(run_dir: Path, stages: dict[str, Path]) -> dict:
     return {"bundles": out, "map": mp_bytes, "manifest": SC.dump(manifest)}
 
 
-def spawn_commands(out: Path, bid: str, brief: Path) -> list[str]:
+RATER_FLAGS = {"codex": stage_run.CODEX_FLAGS, "claude": stage_run.CLAUDE_FLAGS}   # in score.RATERS order
+assert tuple(RATER_FLAGS) == SC.RATERS
+
+
+def save_path(run_dir: Path, bid: str, rater: str) -> str | None:
+    """(OPEN 34) The repository path of a rater's review.json for bundle `bid`, `<run>/referees/<bid>/<rater>/
+    review.json`, as the clean room's --save-as takes it; None if the run folder is outside the repository."""
+    p = run_dir / "referees" / bid / rater / OUTPUT
+    return str(p.relative_to(ROOT)) if ROOT in p.parents else None
+
+
+def spawn_commands(out: Path, bid: str, brief: Path, run_dir: Path) -> list[str]:
+    """Per rater: the spawn command (with --save-as when the run folder is in the repository), its save path and its
+    copy-in step (OPEN 34; SCORING.md, "Referee copy-in")."""
     files = f"--file {shlex.quote(str(out / bid / 'common'))} --file {shlex.quote(str(out / bid / 'bundles'))}"
     tail = f"--title {shlex.quote(TITLE)} --output {OUTPUT} --task-file {shlex.quote(str(brief))} {files}"
-    return [f"office spawn {stage_run.CODEX_FLAGS} {tail}", f"office spawn {stage_run.CLAUDE_FLAGS} {tail}"]
+    lines = []
+    for rater, flags in RATER_FLAGS.items():
+        sp = save_path(run_dir, bid, rater)
+        dest = run_dir / "referees" / bid / rater
+        src = (f"{sp} and {sp}.clean.json from the clean worker's worktree" if sp else
+               f"state/clean/<id>/{OUTPUT} and the public form of state/clean/<id>/manifest.json")
+        lines += [f"office spawn {flags} {tail}" + (f" --save-as {shlex.quote(sp)}" if sp else ""),
+                  f"#   save path: {sp or '(none: the run folder is outside the repository; no --save-as)'}",
+                  f"#   copy-in (the office's save-as commit fails: research/ is gitignored): copy {src} to "
+                  f"{dest}/{OUTPUT} and {dest}/review.clean.json, check sha256({OUTPUT}) = the manifest's "
+                  f"output_sha256, then git add -f {dest} and commit (SCORING.md, Referee copy-in)"]
+    return lines
 
 
 def write_bundles(run_dir: Path, stages: dict[str, Path], out: Path) -> list[str]:
@@ -492,7 +517,7 @@ def write_bundles(run_dir: Path, stages: dict[str, Path], out: Path) -> list[str
         brief = run_dir / "briefs" / f"{b['id']}.md"
         SC.write_outside_harness(brief, b["brief"])
         cmds += [f"# bundle {b['id']}: {len(b['members'])} units, {b['bytes']} bytes"] + \
-            spawn_commands(out, b["id"], brief)
+            spawn_commands(out, b["id"], brief, run_dir)
     SC.write_outside_harness(run_dir / "bundle-map.json", res["map"])
     SC.write_outside_harness(run_dir / "bundles.json", res["manifest"])
     return cmds
@@ -526,7 +551,8 @@ def main(argv=None) -> int:
         print(f"REFUSED: {ex}")
         return 1
     print(f"wrote {a.run}/bundles.json, bundle-map.json and briefs/; staged under {a.out}; scan: 0 hits")
-    print("spawn (not run here; one run per rater and bundle, review.json to referees/<bundle id>/<rater>/):")
+    print("spawn (not run here; one run per rater and bundle, review.json to referees/<bundle id>/<rater>/; after each "
+          "command its save path and its copy-in step):")
     print("\n".join("  " + c for c in cmds))
     return 0
 

@@ -404,7 +404,41 @@ def test_bundles_map_round_trips(bundled):
         specs = sorted(p.stem for p in (out / bid / "common" / "specs").glob("*.json"))
         assert lean == specs == sorted(b["files"])
         assert sha((root / "briefs" / f"{bid}.md").read_bytes()) == b["brief_sha256"]
-    assert len(cmds) == 3 * len(mp["bundles"]) and "--codex-model gpt-6.3-astra" in cmds[1]
+    # per bundle: a header, then per rater its command, save path and copy-in step (OPEN 34)
+    assert len(cmds) == 7 * len(mp["bundles"]) and "--codex-model gpt-6.3-astra" in cmds[1]
+
+
+def test_spawn_commands_give_save_path_and_copy_in(bundled):
+    """OPEN 34: every printed spawn command is followed by its save path and its copy-in step; a run folder outside
+    the repository (here, tmp) gets no --save-as."""
+    root, out, cmds, _ = bundled
+    mp = SC.load_map(root / "bundle-map.json")
+    for i, bid in enumerate(sorted(mp["bundles"])):
+        block = cmds[7 * i: 7 * i + 7]
+        assert block[0].startswith(f"# bundle {bid}:")
+        for j, rater in enumerate(SC.RATERS):
+            cmd, save, copy = block[1 + 3 * j: 4 + 3 * j]
+            assert cmd.startswith("office spawn --clean") and "--save-as" not in cmd
+            assert save.startswith("#   save path: (none")
+            dest = root / "referees" / bid / rater
+            assert copy.startswith("#   copy-in") and f"{dest}/review.json" in copy and \
+                f"{dest}/review.clean.json" in copy and f"git add -f {dest}" in copy
+
+
+def test_spawn_commands_save_as_inside_repo(tmp_path):
+    """OPEN 34: a run folder in the repository gets --save-as <run>/referees/<bid>/<rater>/review.json (repository
+    path), and the copy-in names the save-as manifest `<save path>.clean.json`. Nothing is written."""
+    run = RB.ROOT / "research" / "next-paper" / "seeded-referee" / "runs" / "x"
+    lines = RB.spawn_commands(tmp_path / "o", "r000001", run / "briefs" / "r000001.md", run)
+    assert len(lines) == 6
+    for j, rater in enumerate(SC.RATERS):
+        cmd, save, copy = lines[3 * j: 3 * j + 3]
+        sp = f"research/next-paper/seeded-referee/runs/x/referees/r000001/{rater}/review.json"
+        assert cmd.endswith(f"--save-as {sp}") and RB.RATER_FLAGS[rater] in cmd
+        assert save == f"#   save path: {sp}"
+        assert f"{sp}.clean.json from the clean worker's worktree" in copy and "git add -f" in copy
+    assert "--codex" in lines[0] and "--codex" not in lines[3]
+    assert not run.exists()
 
 
 def test_bundles_under_size_and_free_of_labels_and_secrets(bundled):
@@ -568,13 +602,68 @@ def review(tags_verdicts: dict) -> str:
     return json.dumps({"units": [{"tag": t, "verdict": v} for t, v in tags_verdicts.items()], "overall_notes": []})
 
 
-def put_review(root: Path, bid: str, rater: str, verdicts: dict, brief_sha: str, model: str | None = None):
-    d = root / "referees" / bid / rater
+def put_review(root: Path, bid: str, rater: str, verdicts: dict, brief_sha: str, model: str | None = None,
+               names=("review.clean.json",), sub: str | None = None):
+    d = root / "referees" / bid / (sub or rater)
     d.mkdir(parents=True)
     (d / "review.json").write_text(review(verdicts))
     want = SC.RATER_SETTINGS[rater]
-    (d / "review.clean.json").write_text(json.dumps({**want, "model": model or want["model"],
-                                                     "brief_sha256": brief_sha}))
+    for name in names:
+        (d / name).write_text(json.dumps({**want, "model": model or want["model"], "brief_sha256": brief_sha}))
+    return d
+
+
+def _one_bundle(bundled):
+    root, _, _, man = bundled
+    (bid, b), = json.loads((root / "bundle-map.json").read_text())["bundles"].items()
+    fid = {f["writer_id"]: x for x, f in b["files"].items()}
+    ids = id_of(man)
+    return root, bid, b, {k: fid[ids[k]] for k in (K_MM, K_MATCH, K_BO, DUP[0], K_HE3)}
+
+
+def test_scorer_reads_either_manifest_name(bundled):
+    """OPEN 34: review.clean.json (copy-in) or review.json.clean.json (the clean room's save-as name); with none the
+    run is FAILED (no clean-room manifest), as before."""
+    root, bid, b, f = _one_bundle(bundled)
+    v = {f[K_MM]: "mismatch", f[K_MATCH]: "match"}
+    put_review(root, bid, "codex", v, b["brief_sha256"], names=("review.json.clean.json",))
+    put_review(root, bid, "claude", v, b["brief_sha256"])
+    rep = SC.score(root)
+    assert [x["failed"] for x in rep["referee_runs"]] == [[], []]
+    assert [x["manifest"]["engine"] for x in rep["referee_runs"]] == ["codex", "claude"]
+    assert rep["referee"]["codex"]["reviewed"] == rep["referee"]["claude"]["reviewed"] > 0
+    assert SC.review_manifest(root / "referees" / bid / "codex")[0]["model"] == "gpt-6.3-astra"
+    (root / "referees" / bid / "codex" / "review.json.clean.json").unlink()
+    rep = SC.score(root)
+    assert rep["referee_runs"][0]["failed"] == ["no clean-room manifest"]
+    # both names with the same bytes: the first, no error
+    d = root / "referees" / bid / "claude"
+    (d / "review.json.clean.json").write_bytes((d / "review.clean.json").read_bytes())
+    assert SC.review_manifest(d) == (json.loads((d / "review.clean.json").read_text()), None)
+
+
+def test_conflicting_manifests_give_harness_error(bundled, tmp_path, capsys):
+    """OPEN 34: both manifest names present with different bytes -> HARNESS_ERROR for that run; its verdicts are not
+    used, nor a valid rerun's (no silent choice); the report and the printout say HARNESS_ERROR."""
+    root, bid, b, f = _one_bundle(bundled)
+    v = {f[K_MM]: "mismatch", f[K_MATCH]: "match"}
+    d = put_review(root, bid, "codex", v, b["brief_sha256"], names=("review.clean.json", "review.json.clean.json"))
+    (d / "review.json.clean.json").write_text(json.dumps({**SC.RATER_SETTINGS["codex"], "brief_sha256": "0" * 64}))
+    put_review(root, bid, "codex", v, b["brief_sha256"], sub="codex-rerun")
+    put_review(root, bid, "claude", v, b["brief_sha256"])
+    man, err = SC.review_manifest(d)
+    assert man is None and err.startswith("HARNESS_ERROR: review.clean.json") and "review.json.clean.json" in err
+    rep = SC.score(root)
+    runs = {(x["rater"], x["dir"]): x for x in rep["referee_runs"]}
+    assert runs[("codex", "codex")]["harness_error"] and runs[("codex", "codex")]["failed"] == [err]
+    assert ("codex", "codex-rerun") not in runs
+    assert runs[("codex", None)]["failed"] == ["no valid run (HARNESS_ERROR)"]
+    assert runs[("claude", "claude")]["failed"] == []
+    assert rep["referee"]["codex"]["reviewed"] == 0 and rep["referee"]["claude"]["reviewed"] > 0
+    assert "HARNESS_ERROR: review.clean.json" in SC.markdown(rep)
+    capsys.readouterr()
+    assert SC.main(["--run", str(root), "--json", str(tmp_path / "s.json"), "--md", str(tmp_path / "s.md")]) == 0
+    assert f"REFEREE RUN HARNESS_ERROR: codex on {bid} (codex): HARNESS_ERROR" in capsys.readouterr().out
 
 
 def test_review_pair_scores_by_hand(bundled):
