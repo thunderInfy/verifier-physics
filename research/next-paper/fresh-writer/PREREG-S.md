@@ -1378,15 +1378,18 @@ hypothesis ("H-other"), counted as families by the same rule.
    that what follows fails.
   ```
 
+  The first hunk is revision 9's (the harness follow-up A'', `OPEN.md` item 32 (c)): one line naming the referee's
+  copy of `common/functions.md` (Bundles, below), in the words of the writer brief's line for it. The block above is
+  `referee_bundles.DIFF` verbatim (`test_prompt_diff_is_section_10s`, `harness/test_scoring.py`); the leak check of
+  the new line is in `writer-prompt-check.md`, "Revision 9", "The referee line" (no steer).
   The new file is `referee-prompt.md` in this directory, written by the bundle builder (`referee_bundles.py
   --prompt`) from the same source with these edits; it is on main, and its sha256 is in section 15 (it replaces
-  10.ii's sha as this arm's brief). Each bundle's brief is this file with the bundle's count and table filled in.
+  10.ii's sha as this arm's brief; since A'', `bbe6e5e0...`). Each bundle's brief is this file with the bundle's count and table filled in.
   "Where the checker found the claim false" stays: the verdict the writer was told is the checker's.
 - **Bundles [decided; `OPEN.md` items 14, 28; revision 7: as the builder on main does it,
   `harness/referee_bundles.py`, `harness/SCORING.md` "The referee brief and the bundles"]:** `common/` (the writer's
-  library and two excerpts, section 5, checked against the stager's plan; no `tasks.md`, no `schema.md`; and, at the
-  revision 9 tree, not the writer's new `common/functions.md`: the builder stages only those three files, `OPEN.md`
-  item 32) plus one
+  library and two excerpts, section 5, checked against the stager's plan; no `tasks.md`, no `schema.md`; and, since
+  revision 9's harness follow-up A'', the writer's `common/functions.md` when the writer's stage holds it) plus one
   statement file per writer id in 10.ii's format (`build_10ii.render`: the statement, its pieces, the registry's
   meaning line, a decoding), `bundles/x/statements/<file id>.lean`. The referees never see a label, a reference or a
   store text. At most 300,000 bytes per bundle, every staged byte plus the brief (10.ii's limit,
@@ -1400,7 +1403,8 @@ hypothesis ("H-other"), counted as families by the same rule.
   - **(b) What is bundled.** Every unit with an elaborated statement and a reference: the scored labels and every unit
     routed to the reads, i.e. STRUCTURE_DIFFERS, UNDECIDED, OS-UNDECIDED and the narrowed branch of section 7 step 2
     (F universal, R existential, no common point), and since revision 9 LC-UNDECIDED, whose final label is always on
-    the list MATCH, MISMATCH, OS-PROVED, OS-FALSE, LC-PROVED, LC-FALSE, OS-PROVED (read), OS-FALSE (read), POLE-ONLY,
+    the list MATCH, MISMATCH, OS-PROVED, OS-FALSE, LC-PROVED, LC-FALSE, OS-PROVED (read), OS-FALSE (read), LC-PROVED
+    (read), LC-FALSE (read), POLE-ONLY,
     LAM-CONVENTION (an older record only), BINDER-ORDER, AMBIGUOUS, OUR_BUG. Not bundled, and listed in the bundle manifest with their labels: MISSING, ELAB_FAIL, HARNESS_ERROR,
     NO_REFERENCE (`score.NOT_BUNDLED`) and the units of a FAILED writer run.
   - **Ids [decided, revision 6].** File ids `s` + 6 digits and bundle ids `r` + 6 digits, from the sha256 of SEED_R
@@ -1436,6 +1440,22 @@ hypothesis ("H-other"), counted as families by the same rule.
     that host path in the referee's session prompt (as it shows every `--file` path). The phase folder's name
     (`pilot`, `full`) is not among the scanned tokens; the writer run names are. Both are accepted because they can
     tell a referee at most the phase or a bundle id, and neither tells it which statement is wrong.
+  - **(i) `common/functions.md` [decided, revision 9; the harness follow-up A'', `OPEN.md` item 32 (c), closed;
+    `harness/NOTES.md`, "Revision 9, A''"].** The referee sees what the writer saw: each bundle's `common/` holds
+    `common/functions.md` when the writer's stage holds it, copied from that stage and checked byte for byte against
+    the stager's plan (`check_stage`: the bytes must equal `stage_writer.functions_md()`, sha256 `e5af8885...`, section
+    15; a stage with other bytes is refused). A stage from before revision 9 (pilot 1's) has no such file, so its
+    bundles have none, and the build succeeds. The scan ((c)) runs over it like every staged file, and `bundles.json`
+    records it (`functions_md`: present and its sha256 at the top level, a flag per bundle). [tested, in
+    `harness/test_scoring.py`: `test_rev9_stage_bundles_hold_functions_md`,
+    `test_stage_with_another_functions_md_is_refused`, `test_pre_rev9_stage_gives_bundles_without_functions_md`
+    (otherwise byte-identical), `test_scan_covers_functions_md`, `test_referee_brief_names_functions_md_once`; and two
+    dry builds from pilot 1's records, each run twice byte-identically, with and without the file,
+    `signing-rev9/A2.md` section 3.] One `--bundle` call refuses writer runs whose stages disagree on having
+    `common/functions.md` (all with or all without; "bundle them apart"; `referee_bundles.build`) [argued from the
+    code: no test of `harness/` exercises this refusal, and A2.md names none]. A pre-revision-9 bundle's brief still
+    names `common/functions.md`, which that bundle lacks (one generated brief serves every bundle); no referee run of
+    a pre-revision-9 bundle is planned (pilot 1 stopped before its referees).
 - **Settings, as 10.ii:** primary Codex CLI `gpt-6.3-astra`, effort `high` (`office spawn --clean --codex
   --codex-model gpt-6.3-astra --codex-effort high`); second rater Claude `claude-opus-5-5`, effort `high` (`office
   spawn --clean`); the same brief, blind to each other; title `Lean statement review`, `--output review.json`. A
@@ -1458,7 +1478,7 @@ hypothesis ("H-other"), counted as families by the same rule.
   Why: folding them in as "not flagged" lowers the catch rate and the false-alarm rate together, and the second row
   shows by how much. The primary number is the one with them in S. OS-FALSE units are not scored in either direction: each
   referee's verdict on them is listed, beside "caught by the prover". Unscored labels (OS-FALSE, LC-FALSE, OS-PROVED
-  (read), OS-FALSE (read), POLE-ONLY, LAM-CONVENTION (an older record), AMBIGUOUS, OUR_BUG, and any read label of a unit routed
+  (read), OS-FALSE (read), LC-PROVED (read), LC-FALSE (read), POLE-ONLY, LAM-CONVENTION (an older record), AMBIGUOUS, OUR_BUG, and any read label of a unit routed
   by section 7 step 2's "F universal, R existential, no common point" branch) get a table of their own with each
   referee's verdict. Every catch rate (S = the targets the referee reviewed, in all, per family, per stratum, per direction) and
   every false-alarm rate (S = the faithful units it reviewed; and the OS-PROVED ones alone) is reported per unit and
@@ -1512,14 +1532,17 @@ count; LC-PROVED and LC-FALSE since revision 9, each in a row of its own) and m,
 (MISMATCH + OS-FALSE + LC-FALSE, `score.ERRORS`, shown split); **revision 9: always printed beside them, the
 sensitivity without the LC rows** (the same rates with LC-PROVED and LC-FALSE taken out of n, `errors_without_lc`),
 the LC share (LC-PROVED / n, `lc_share`, and `lc_share_over_third`; section 13 for what follows from it), each
-LC-FALSE unit's refuting lam with `every_lc_false_lam_le_0` (section 7), the LC-UNDECIDED route count, and the two
-normalizer miss counters (escapes, uncertified; section 7 step 0); the error share k/n with its exact 95% Clopper-Pearson interval (per
+LC-FALSE unit's refuting lam with `every_lc_false_lam_le_0` (section 7), the LC-UNDECIDED route count with
+LC-PROVED (read) and LC-FALSE (read) in columns of their own (section 7; unscored, never merged into the Lean-decided
+LC counts; revision 9, A''), and the two normalizer miss counters (escapes, uncertified; section 7 step 0); the error share k/n with its exact 95% Clopper-Pearson interval (per
 unit) and the cluster rate with its cluster-bootstrap interval (per cluster, the headline), and beside them the same
 two for MISMATCH alone; MISMATCH by direction; OS-PROVED, OS-FALSE and the OS-UNDECIDED route count, with OS-PROVED
 (read) and OS-FALSE (read) in columns of their own (section 7). **'(read)' on every route [revision 7]:** a unit
 the readers label OS-PROVED or OS-FALSE gets the `(read)` mark whatever route sent it to the reads (STRUCTURE_DIFFERS,
 UNDECIDED or OS-UNDECIDED), not only from OS-UNDECIDED, as `score.read_label` does; so a read label is never merged
-into the prover-decided OS-PROVED and OS-FALSE counts; BINDER-ORDER with each unit's permutation (in n, as
+into the prover-decided OS-PROVED and OS-FALSE counts (a read LC-PROVED / LC-FALSE, by contrast, is allowed on the
+LC-UNDECIDED route only, and an LC-UNDECIDED unit takes no other read label but AMBIGUOUS and OUR_BUG; section 7);
+BINDER-ORDER with each unit's permutation (in n, as
 MATCH); the units routed to the reads by section 7 step 2's "F universal, R existential, no common point" branch
 with their read labels, in a column of their own, apart from k and n; the count of every other label; families found
 (replicated vs new), each with its instances, specs and directions; ELAB_FAIL and MISSING with the Lean errors;
@@ -1591,7 +1614,9 @@ above.)
   commit pilot 2's writer run is staged from (named, as for pilot 1, in the message of the commit that adds
   `runs/pilot2/writer/`). If all five values agree, pilot 2's 10 units join the full run's 88 in the primary
   analysis (98 units); if any differs, pilot 2 is reported apart as exploratory and the primary is the 88. Either
-  way the full run writes the 88 units in neither pilot (section 4), not revision 8's "all 108".
+  way the full run writes the 88 units in neither pilot (section 4), not revision 8's "all 108" (confirmed by the
+  team, `OPEN.md` item 32 (d); the reason is in section 4: a pilot that does not count had its text changed after its
+  outputs were seen, so its units are tuned-on, as pilot 1's are).
 - **No edit of this document after the first full-run referee run.** An engine or model mismatch in any manifest
   (writer or referee) makes that run FAILED (sections 5, 10).
 - **Second writer, conditional, preregistered now [decided; `OPEN.md` item 15]:** if the full run yields fewer than 2
@@ -1637,7 +1662,8 @@ above.)
 > errors fit no family. In {r} units the fresh statement was faithful and our reference was not (our bugs, not
 > counted). {a} units were AMBIGUOUS (the two readers disagreed) and {p} differed only at lam = 0 of an update that
 > divides by lam (POLE-ONLY, not scored); {c} differed only in a lam range the spec never states and Lean decided
-> neither way (LC-UNDECIDED: sent to our reads, each reported with its read label). The {referee} caught {c_f}/{n_f}
+> neither way (LC-UNDECIDED: sent to our reads, which called {lc_ur} of them true and {lc_uf} false, reported as
+> read, not proved, and not counted above). The {referee} caught {c_f}/{n_f}
 > per family ({...}; per cluster {R_cf} {I_cf} over {m_f} clusters), of which {l} located (either reader: {l'}), and
 > flagged {f} of {n_match} faithful statements (per cluster {R_fa} {I_fa} over {m_match}; {f_os} of the {o_p}
 > OS-PROVED, {f_b} of the {b} BINDER-ORDER). The two referees agreed on {raw}% of units ({raw_c}% per cluster; kappa {kappa}). Every {I_...} is a
@@ -1656,6 +1682,31 @@ rows (`errors_without_lc`: LC-PROVED and LC-FALSE taken out of n) is always prin
 than 1/3 of the scored units (`lc_share_over_third`), both rates are given side by side, and the abstract quotes
 both. The abstract also carries one clause saying what LC-PROVED certifies (the lam > 0 part equals the reference and
 the statement is true in Lean; nothing physical about lam <= 0).
+
+**Preregistered sensitivity: without the clusters of pilot 1 [decided, revision 9, before any pilot-2 writer output;
+`OPEN.md` item 32 (f), closed].** N1, N2 and MINMAX_TAC were fitted on pilot 1's statements, and a unit in a cluster
+that holds a pilot-1 unit has the same store statement, and so the same reference, as that pilot-1 unit. So the
+primary error rate (k/n per unit and the cluster rate, with their intervals as in section 11) is also reported with
+**every unit of a cluster that holds a pilot-1 unit** taken out of its set, numerator and denominator. It is a
+sensitivity analysis and never the primary. Pilot 1's 10 units are in 10 clusters, cl04, cl05, cl12, cl13, cl34, cl35,
+cl56, cl57, cl59, cl60; 5 of them hold units outside pilot 1, and those are the units the sensitivity drops [tested:
+`uv run python research/next-paper/fresh-writer/tools/pilot1_clusters.py`, section 16]:
+
+| cluster | stratum | its unit outside pilot 1 (store unit id, check, verdict) | in |
+|---|---|---|---|
+| cl05 | positivity | `schemes/advection-upwind.json`, positivity, VERIFIED | the 88 |
+| cl13 | conservation | `schemes/advection-lax-friedrichs.json`, conservation, VERIFIED | the 88 |
+| cl34 | consistency | `schemes/advection-lax-wendroff.json`, consistency, VERIFIED | the 88 |
+| cl56 | tvd_harten | `benchmark/scheme-claims ["../../schemes/limiters/advection-minmod.json", {}]` (u01), tvd_harten, VERIFIED | pilot 2 |
+| cl57 | tvd_harten | `schemes/limiters/advection-superbee.json`, tvd_harten, VERIFIED | pilot 2 |
+
+The other 5 pilot-1 clusters (cl04, cl12, cl35, cl59, cl60) hold no other unit. So, with every unit scored: **the 88**
+(62 clusters) lose 3 units in 3 clusters (cl05, cl13, cl34) and keep **85 units in 59 clusters**; **the 98** (68
+clusters, the primary if pilot 2 counts) lose 5 units in 5 clusters and keep **93 units in 63 clusters**, with no
+tvd_harten unit of pilot 2 left (the full run's u18, cl58, is the one tvd_harten unit kept). Zero-error bounds for
+those n by section 12's method (exact one-sided 95% Clopper-Pearson 1 - 0.05^(1/n), the rule of three 3/n beside
+it) [tested, section 16]: 85 units 0.0346 (0.0353), 59 clusters 0.0495 (0.0508); 93 units 0.0317 (0.0323), 63
+clusters 0.0464 (0.0476). On a real run n is the scored units of the kept set, and m the clusters they meet.
 
 **Forewarning, from the exploratory pilot-1 rescore at the revision 9 pin** (`runs/pilot/rescored-rev9/`,
 `signing-rev9/RESULT.md`, "Pilot 1 rescored"): MATCH 6, LC-PROVED 4 (w04, w05 consistency; w08, w10 conservation),
@@ -1691,6 +1742,16 @@ sha256, audit summary); failed runs; the per-referee tables of section 10.
   harness port, not evidence that the redesign works; never pooled with the primary analysis.
 - Pilot 2: for each equation leaf where the fresh side prints `Real.sqrt` and the reference side does not, its unit
   and label, counted from the run records at report time (`OPEN.md` item 32; no harness change).
+- **The unscored reads beside the primary rate [decided, revision 9; `OPEN.md` item 32 (b)].** A unit read on the
+  OS-UNDECIDED or the LC-UNDECIDED route leaves the primary's denominator (section 7), and hiding units from n is how
+  a rate looks better than it is. So every pilot and full report prints, on the same line as the primary rate or
+  directly beside it, the unscored read counts: the OS-UNDECIDED reads by final label (`OS-PROVED (read)`, `OS-FALSE
+  (read)`, AMBIGUOUS, OUR_BUG) and the LC-UNDECIDED reads by final label (`LC-PROVED (read)`, `LC-FALSE (read)`,
+  AMBIGUOUS, OUR_BUG), each with its count (a zero printed as 0). The counts come from `score.json` (`overstrong`,
+  `lam_convention` and the per-unit labels and routes); `score.md`'s own layout is not changed for this, and the
+  report's line is written from it.
+- **The pilot-1-cluster sensitivity (section 13)** beside the primary rate in the full run's report, labelled as a
+  sensitivity, with its n and m.
 
 ## 15. Fixed inputs (revision 9; revision 8's values, confirmed at signing 2026-12-15, kept beside them)
 
@@ -1708,15 +1769,17 @@ Revision 9 values to be confirmed at revision 9's signing; revision 8's are hist
 | `signing/controls/COMPARE.md` (the signing-time control rerun of revision 8, section 8; every file in `signing/controls/SHA256SUMS`) | `3df63d2c42671a918d117170cad1c5d43a640cb0aca82583cf62a99feccbe57c` (signed at revision 8) |
 | `signing-rev9/RESULT.md` (revision 9's pin, control rerun, pilot-1 rescore and dry staging, section 8) [revision 9] | `ae3e83a6e863804c4c25b35d8b0235d79f1e5102c770e65ecc5cc6d23098dc1b` |
 | `signing-rev9/controls/COMPARE.md` (revision 9's control rerun; every file in `signing-rev9/controls/SHA256SUMS`, 26 of 26) [revision 9] | `ae77e399eb9da382d24dc7a3d4903b57510ef8d8469fb96092c868e92f3b006f` |
+| `signing-rev9/A2.md` (the harness follow-up A'': its tree, the rescore of the stored records, the referee bundles dry-built twice, the new sha256s; Amendment 1) [revision 9] | `f9c08e422b2d8e5507574eaed826583ff4ec3d88b3ce395283b6b96617d3bb3a` |
+| `tools/pilot1_clusters.py` (the pilot-1 clusters and the counts of section 13's sensitivity; read-only) [revision 9] | `3b1cdcc70cac0f10d8ae1222bd8f33d18ce7b34b052a50db569b46452f9e321c` |
 | stage manifest sha256 and staged-tree digest of the pilot-1 keys (dry staging; digest as `signing/STAGING.md` defines it) | revision 9, at the harness tree `6a880e8e...` (`signing-rev9/RESULT.md`, runs A and B byte-identical): manifest **`06c5a7d8e9b9412fba1b1f390db07e78c94b70ed07d98c0110a9129f63cb1da7`** (unchanged: it lists ids, groups and per-unit input hashes, and the input hash covers the spec bytes and the task line only), staged-tree digest **`a83a353fb34fcb5ad630d59acdf00e022a3543d54dc729271ea00d4b928ffa13`** (16 files). Revision 8 / pilot 1's run `s1` (`signing/STAGING.md`): `06c5a7d8...` and `712705b5ae329e5e359bf365d0da0e073d305c1eb8d014c5c33ef9e6e6dfe7eb` (15 files). The digest moves only by `common/functions.md` (without it, `712705b5...`) |
 | staged `common/functions.md` (section 5; the same bytes for every writer run) [revision 9] | `e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58` (pinned with the harness tree, which holds `stage_writer.FUNCTIONS`; quoted from `docs/spec-format.md` at the pin, `f385fc7c...` below) |
 | `tests/test_fresh_writer_tools.py` (outside `harness/`: `test_staged_minmod_agrees_with_the_checker`, the unit-key and `select_pilot2.py` tests) [revision 9] | `ae2553e576a6d3404f27cccb4a1a6e6d3f366b638985907589378abea62de16f` (`signing-rev9/RESULT.md`) |
 | `tools/unit_keys.py` (the stager's `--units` keys, section 4) | revision 9: `f8a052e4796f584623f44295dd5c3279d693004b13f8fe40bef6726220c13bfa` (it now refuses a uid missing from `population.txt` instead of raising a KeyError; `OPEN.md` item 32). Revision 8: `e07ace0f0adbafb74bf47b563d061d697f70002eb97bd59dce5e44f58f2c008a` (written at signing) |
 | cluster bootstrap (section 11) | B = 10000; SEED_B = `P2 arm S cluster bootstrap, 2026-12-15`; draw rule and percentile rule as in section 11 (unchanged at signing) |
-| scoring script `harness/score.py` (per-unit and per-cluster rates, Clopper-Pearson and cluster-bootstrap intervals, MISSING / EXTRA, HARNESS_ERROR, referee scoring with the sensitivity rows; `harness/SCORING.md`, tests `harness/test_scoring.py`) | pinned by the harness tree sha (row `harness/` below) [revision 7]. For reference only, its file sha256 at revision 7: `e70c300adc9dd7a821731da7fc2757e9dfea7b053e4b6c32466628ff97b2bb88`; at revision 9: `3aea920972261ff16e37da41776e78a81256264baf29a61768b0555318aa5d6d` |
+| scoring script `harness/score.py` (per-unit and per-cluster rates, Clopper-Pearson and cluster-bootstrap intervals, MISSING / EXTRA, HARNESS_ERROR, referee scoring with the sensitivity rows; `harness/SCORING.md`, tests `harness/test_scoring.py`) | pinned by the harness tree sha (row `harness/` below) [revision 7]. For reference only, its file sha256 at revision 7: `e70c300adc9dd7a821731da7fc2757e9dfea7b053e4b6c32466628ff97b2bb88`; at revision 9's controls: `3aea920972261ff16e37da41776e78a81256264baf29a61768b0555318aa5d6d`; after the harness follow-up A'' (the LC-UNDECIDED read rule): `5c674e2911e0b8c4e815db4fe248b12711ee3470fac0959289754e0443b3393f` (`signing-rev9/A2.md` section 4) |
 | MAIN_STORE at the pin | `f3cd75b0ba10b2c173904da574d81d3e502c2c82c695d73d6974bdc83f12e6cf` |
 | 10.ii `prompt.md` (base of this arm's referee brief) | `27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f` |
-| `referee-prompt.md` (this arm's referee brief, section 10's diff applied; written by `referee_bundles.py --prompt`) | `55c85676f73a81f31586da5a3a77cfefd34cb8d99f40f1aac34ef81b45498352` (revision 7; confirmed at signing) |
+| `referee-prompt.md` (this arm's referee brief, section 10's diff applied; written by `referee_bundles.py --prompt`) | revision 9: **`bbe6e5e05bb5b7b85eb9da1af3e362f872cce20223b90c1950860ae6b6ca3a77`** (regenerated by the harness follow-up A'': one line naming `common/functions.md`, section 10; `signing-rev9/A2.md` section 4; the match-rule paragraph byte-identical). Revision 8's value (revision 7's file, confirmed at signing) is superseded; Amendment 1 names it |
 | 10.ii `key.json` (target identities, match rule) | `e73806694dd00abbd58c326b6767eea7387a77358d3c53ead6659180774a1c37` |
 | 10.ii `build_10ii.py` (brief edits, render, redaction) | `f044d54224eb57e51b626a00bf41eb7b0e3fc6428b9e58657087246c0b596cf6` |
 | `lean/PhysVerify/Scheme.lean` at the pin | `6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3` |
@@ -1724,8 +1787,8 @@ Revision 9 values to be confirmed at revision 9's signing; revision 8's are hist
 | `physverify/claimkinds.py` at the pin | `7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a` |
 | `writer-prompt.md` (writer brief, section 5; `writer-prompt-check.md` holds its family and leak checks) | revision 9: **`1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf`** (one line added, naming `common/functions.md`; leak check "Revision 9" in `writer-prompt-check.md`). Revision 8: `ee86f486619c7e9b626b0487ae4d37fc8d88e5dcc780345633b4acc35668c986` (written, revision 6; unchanged at revisions 7 and 8, kept after leak run 3 by the team's decision, section 5; confirmed at signing; the brief pilot 1 ran with) |
 | staged `schema.md` (the stager's `SCHEMA`, v3c format line, section 5; the same bytes for every writer run) | `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586` (revision 7: the file the stager staged for leak run 3; pinned with the harness tree, which holds `SCHEMA`; confirmed at signing by `tools/schema_sha.py`) |
-| writer stager (`harness/stage_writer.py`, with its per-unit input hash) and referee bundle builder (`harness/referee_bundles.py`: SEED_R order, opaque ids, the scan, the map under `runs/`, section 10) | both pinned by the harness tree sha (row below) [revision 7]. For reference only, file sha256 at revision 7: stager `0411044fc09d8629a0fdac17489e8f573c1f81056db1318552e0c76e5955ca2f`, builder `2b780b2ead1133f4a1c3a934b188a33dc600ea8237f879f2cf949b3fb5edad1d`; at revision 9 (`signing-rev9/RESULT.md`): stager `aa9160dcb08f086ca94071ea12d76205d8a6c3da70c88a1477efd1c630116b32`, builder `e1db35844bea727d002a58c06d20199ea3c9e378594bf856bbde145c7509f032`, and the other files revision 9 changed: `normalize.py` `748142ed...`, `structure.py` `d97f66d0...`, `leanrun.py` `d64fecaa...`, `equiv.py` `16a60e4c...`, `witness.py` `48a62154...` (full values in RESULT.md, "The pin") |
-| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA` and, revision 9, `FUNCTIONS`); revision 9's normalizers N1 / N2 with their certificates (`normalize.py`), MINMAX_TAC and its placement (`structure.py`, the `leanrun.py` preamble), the LAM-CONVENTION split and the Conserves os_prove route (`equiv.py`, `witness.py`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`; at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits") `83c26fab26cc301ccf6a08426b6841b5b7b762c9`. | **Revision 9: `00761223d0e365046bad4c3d91d07abab1a67eba`**, the tree at the commit of this text, whose only change under `harness/` against the controls' tree is `SCORING.md` (the revision 9 lines that describe the new labels and counters; no code). The controls (section 8) ran at **`6a880e8eedce90047f7539af186b2c1e66d26bde`**, the tree after revision 9's harness commits (N1/N2 with their certificates and tests, MINMAX_TAC, the LAM-CONVENTION split, the Conserves os_prove route, the stager with `common/functions.md`, `score.py`'s LC rows, counters and printed error rule; `signing-rev9/RESULT.md`, "The pin"; its first version's pin was `5abe8f585cdad7d1f52cf5ac0ee9663263218c7c`, never signed). That the two trees differ only in `SCORING.md` is checked by `git diff --stat c6258832 HEAD -- research/next-paper/fresh-writer/harness` (one file: `SCORING.md`, 21 insertions, 10 deletions) and by comparing `git ls-tree -r c6258832:research/next-paper/fresh-writer/harness` with `git ls-tree -r HEAD:research/next-paper/fresh-writer/harness` (239 entries each; the one differing line is `SCORING.md`'s blob), where `c6258832` is main's commit whose harness tree is `6a880e8e...`; nothing in harness code reads `SCORING.md`, so the controls are not rerun for it. To be re-taken at revision 9's signing. Revision 8 (history): **`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`**: at revision 8's harness commit, "Fresh-writer SCORING.md: two stale lines (3 measured bundles, SEED_R-keyed order); tools/schema_sha.py (staged schema.md sha256 at a commit)", whose only change under `harness/` is those two lines of `SCORING.md` (a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). **Confirmed at signing**: the same tree at main `b6c135c8` and at the commit that adds the AGREED header, and the tree of the signing-time control rerun and staging check (section 8). |
+| writer stager (`harness/stage_writer.py`, with its per-unit input hash) and referee bundle builder (`harness/referee_bundles.py`: SEED_R order, opaque ids, the scan, the map under `runs/`, section 10) | both pinned by the harness tree sha (row below) [revision 7]. For reference only, file sha256 at revision 7: stager `0411044fc09d8629a0fdac17489e8f573c1f81056db1318552e0c76e5955ca2f`, builder `2b780b2ead1133f4a1c3a934b188a33dc600ea8237f879f2cf949b3fb5edad1d`; at revision 9 (`signing-rev9/RESULT.md`): stager `aa9160dcb08f086ca94071ea12d76205d8a6c3da70c88a1477efd1c630116b32`, builder `e1db35844bea727d002a58c06d20199ea3c9e378594bf856bbde145c7509f032` (after the harness follow-up A'', with `common/functions.md` in the bundles: `7124e63873ce371afca08da4a8fc8880b6805b01c05176d33f0e5326169456c3`, `signing-rev9/A2.md`; the stager unchanged), and the other files revision 9 changed: `normalize.py` `748142ed...`, `structure.py` `d97f66d0...`, `leanrun.py` `d64fecaa...`, `equiv.py` `16a60e4c...`, `witness.py` `48a62154...` (full values in RESULT.md, "The pin") |
+| `harness/`, pinned by the **git tree sha of `research/next-paper/fresh-writer/harness/` at the signing commit** (`git rev-parse <signing commit>:research/next-paper/fresh-writer/harness`) [decided, revision 4]. It covers every file under it: the normal form and the obligations `fnf`, `fbt`, `rnf`; the comparison; all three tactic batteries (domain `LIN`/`lin`, equation `EQ`, normal-form `NF_TAC` with `NF_SIMP`, `structure.py`); the quantifier-pair (`wQ`) and common-point (`mix_dom`, `mix_eq`) obligations; the pole rule, LAM-CONVENTION, the OS batch, the witness search and its candidate lists and point caps (`witness.py`); the BINDER-ORDER guard with `perm_σ` and its fixed proof (`equiv.py`, `structure.perm_proof`, v3c); the reference builder and `data/`; the stager (with `SCHEMA` and, revision 9, `FUNCTIONS`); revision 9's normalizers N1 / N2 with their certificates (`normalize.py`), MINMAX_TAC and its placement (`structure.py`, the `leanrun.py` preamble), the LAM-CONVENTION split and the Conserves os_prove route (`equiv.py`, `witness.py`); the scoring script `score.py` and the bundle builder `referee_bundles.py` with their tests and `SCORING.md`; and the control inputs, expected lists and outputs (`controls/`, `controls-v3/`, `controls-v3b/`, `controls-v3c/`). **Scored-run outputs are written outside `harness/`**, under `research/next-paper/fresh-writer/runs/<run>/` (layout below), so the pinned tree sha stays checkable after the runs: any change under `harness/` after signature is an amendment. For reference, the tree sha at `00d2cdc1` (v3) was `3167f19a508da86aa42d7aad841bbc90a0bedb83`; at `77707a3e` (v3b) `8cdb3f9358946bef54f6ef6ea23a4e5805ebe3fd`; at `22238863` (v3c, main when revision 7 started) `125610bb259909e07d8d34b42aedb77490ab4a22`; at revision 7's harness commit (the NOTES v3c commit-id remap, "Fresh-writer harness NOTES v3c: cite main's ids for the v3c commits") `83c26fab26cc301ccf6a08426b6841b5b7b762c9`. | **Revision 9: `fe6463855cf81508c7635931d0a457c62c7080b5`**, the tree at the commit of this text (the final text pass, after the harness follow-up A''). Its history: the controls (section 8) ran at **`6a880e8e...`** (below); A'' (Amendment 1's dated line: the LC-UNDECIDED read rule in `score.py`, `common/functions.md` in the referee bundles, the test of `OPEN.md` item 32 (a)) gave **`f5c0b575989736d613b7db35ab7642bc088ea7e3`**, which differs from the controls' tree only in `NOTES.md`, `SCORING.md`, `referee_bundles.py`, `score.py`, `test_harness.py`, `test_scoring.py` (`git diff --raw`, no entry added or removed), and a rescore of the stored control and pilot-1 records with it gives byte-identical labels (`signing-rev9/A2.md` sections 1-2); this text's tree differs from A'''s only in `SCORING.md` (the stale lines A2.md lists: the LC read labels and route rules, `lam_convention`'s two read counts, the brief's new line, `common/functions.md` in the bundles; no code). Checked at the commit of this text: `git diff --stat 2fc41941 HEAD -- research/next-paper/fresh-writer/harness`, where `2fc41941` is main's commit whose harness tree is `f5c0b575...`, gives one file, `SCORING.md` (16 insertions, 5 deletions); `git ls-tree -r` of the three trees (`6a880e8e...`, `f5c0b575...`, this one; compared by a scratch script, not committed): 239 entries each; against `f5c0b575...` one line differs, `SCORING.md` (blob `5c4971d8...` -> `fa525bc7...`); against `6a880e8e...` six lines, the six files above; the Lean-path blobs are identical in all three: `equiv.py` `cbf77fcd8c0734be866aa8503357198c55b67d4a`, `structure.py` `cabc8929969dcbb68c1ce3ab3f5f3c7e66c5ddae`, `witness.py` `2da71cd51400807ed14cf79d66f48d43d80dd32e`, `normalize.py` `eef17889b2240ab5eb67937b013610b9e5abf9e8`, `leanrun.py` `4d23a01ad3171034a5337faaf2cb66d1843d0d36`, `stage_writer.py` `ed64636a3744ee1706bd3da622a67818868359e8` (and `leanterm.py`, `reference.py`, `store_units.py`). Nothing in harness code reads `SCORING.md`. Before A'', revision 9's text was at the tree `00761223d0e365046bad4c3d91d07abab1a67eba` (the controls' tree plus `SCORING.md`), never signed. The controls (section 8) ran at **`6a880e8eedce90047f7539af186b2c1e66d26bde`**, the tree after revision 9's harness commits (N1/N2 with their certificates and tests, MINMAX_TAC, the LAM-CONVENTION split, the Conserves os_prove route, the stager with `common/functions.md`, `score.py`'s LC rows, counters and printed error rule; `signing-rev9/RESULT.md`, "The pin"; its first version's pin was `5abe8f585cdad7d1f52cf5ac0ee9663263218c7c`, never signed). That `00761223...` differed from it only in `SCORING.md` was checked by `git diff --stat c6258832 HEAD -- research/next-paper/fresh-writer/harness` at that text's commit (one file: `SCORING.md`, 21 insertions, 10 deletions) and by comparing `git ls-tree -r` of the two trees (239 entries each; the one differing line was `SCORING.md`'s blob), where `c6258832` is main's commit whose harness tree is `6a880e8e...`. Neither A'''s changes nor this text's touch a Lean-path file, so the controls are not rerun for them (`signing-rev9/A2.md`). To be re-taken at revision 9's signing. Revision 8 (history): **`c1b16b5100b1cbe82cbcf8f73dd29daa163f1af9`**: at revision 8's harness commit, "Fresh-writer SCORING.md: two stale lines (3 measured bundles, SEED_R-keyed order); tools/schema_sha.py (staged schema.md sha256 at a commit)", whose only change under `harness/` is those two lines of `SCORING.md` (a rebase onto main does not change a tree sha unless main changes `harness/` meanwhile). **Confirmed at signing**: the same tree at main `b6c135c8` and at the commit that adds the AGREED header, and the tree of the signing-time control rerun and staging check (section 8). |
 | C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | under `harness/` (`c3.py`, `controls-v3c/c3_expected.json`, `c3_statements.json`, the same 34 rows as `controls-v3b/`; v3's 30 rows also in `controls-v3/`): pinned by the harness tree sha (row above); confirmed with it at signing |
 | C4 paraphrases (7) | under `harness/` (`c4.py`, `controls-v3/c4_paraphrases.json`; in `controls-v3c/` with the item names " rank 1" dropped): pinned by the harness tree sha |
 | C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | under `harness/` (`controls-v3/c5_statements.json`): pinned by the harness tree sha |
@@ -1981,7 +2044,7 @@ Revision 8 (run on this branch, base `21970904`, on 2026-12-15; the only change 
 
 - The section 12 check, run once with `<P>` = `<F>` = this branch's base (a dry run of the commands, not a go/no-go):
   `git show <commit>:<path> | sha256sum` gave `writer-prompt.md` `ee86f486...c986` and `referee-prompt.md`
-  `55c85676...8352` (section 15); `uv run python research/next-paper/fresh-writer/tools/schema_sha.py <commit>`
+  revision 8's value (superseded since revision 9's A''; Amendment 1 names it); `uv run python research/next-paper/fresh-writer/tools/schema_sha.py <commit>`
   (committed in revision 8) gave `37d3d04d...8586`, the staged `schema.md` of section 15 and of leak run 3; `git
   rev-parse <commit>:research/next-paper/fresh-writer/harness` gave `83c26fab...`, revision 7's tree sha.
 - The scorer's count for the "(d)" stop rule: `harness/score.py`, `stop_rules` (`reads_d`: a unit with a route, or
@@ -2051,11 +2114,38 @@ new files `pilot2-units.txt` and `tools/pilot2_clusters.py`). In this order:
   tests/test_fresh_writer_tools.py` and the LC tests of `harness/test_harness.py` and `harness/test_scoring.py`.
 - Harness trees (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` once the `SCORING.md`
   edit is in, which prints the tree `00761223...`; `git diff --stat c6258832 HEAD -- research/next-paper/fresh-writer/harness` (only
-  `SCORING.md`); `git ls-tree -r` of both trees compared (239 entries each, one line differs: `SCORING.md`).
+  `SCORING.md`); `git ls-tree -r` of both trees compared (239 entries each, one line differs: `SCORING.md`). (That
+  tree is superseded by the final text's, below.)
 - Section 15's other values: `sha256sum` of `signing-rev9/RESULT.md`, `signing-rev9/controls/COMPARE.md`,
   `tools/unit_keys.py`, `tests/test_fresh_writer_tools.py`, `harness/score.py`, `harness/stage_writer.py`,
   `harness/referee_bundles.py`, `select_pilot.py`, `population.txt`, `referee-prompt.md`; the stage manifest sha and
   staged-tree digest from `signing-rev9/RESULT.md` (not restaged here).
+
+Revision 9, final text after the harness follow-up A'' (run on this branch, base main at `2fc41941`, whose harness
+tree is `f5c0b575...`, on 2026-12-15; the only change under `harness/` is `SCORING.md`; new file
+`tools/pilot1_clusters.py`):
+
+- What A'' did and showed: `signing-rev9/A2.md` and `harness/NOTES.md`, "Revision 9, A''", read; the constants and
+  the code quoted in section 7 from `harness/score.py` (`READ_LABELS`, `NARROW_READS`, `REFEREE_UNSCORED`,
+  `read_label`) and section 10 (i) from `harness/referee_bundles.py` (`FUNCTIONS`, `check_stage`, `build`, `DIFF`);
+  the new test names: `git diff 4e05b883~1 2fc41941 -- <harness/test_scoring.py> <harness/test_harness.py> | grep
+  "^+def test"` (11 names).
+- Section 10's diff block against `referee_bundles.DIFF`: by eye and by `test_prompt_diff_is_section_10s` (passes);
+  `referee-prompt.md`'s sha256: `sha256sum` (`bbe6e5e0...`, equal to A2.md's).
+- The referee line's word check (`writer-prompt-check.md`, "Revision 9"): `sed -n 8p
+  research/next-paper/fresh-writer/referee-prompt.md | grep -n -i -E "<the word list>"`: no match.
+- Section 13's sensitivity: `uv run python research/next-paper/fresh-writer/tools/pilot1_clusters.py` (read-only; it
+  prints pilot 1's 10 clusters, the 5 that hold other units with those units, and for the 88 and the 98 the units and
+  clusters dropped and kept and their zero-error bounds: the 88 keep 85 units in 59 clusters, the 98 keep 93 in 63;
+  0.0346 / 0.0353, 0.0495 / 0.0508, 0.0317 / 0.0323, 0.0464 / 0.0476). The same bounds by the command above with n in
+  (59, 63, 85, 93).
+- Harness trees (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` after the `SCORING.md`
+  commit (`fe646385...`); `git diff --stat 2fc41941 HEAD -- research/next-paper/fresh-writer/harness` (one file,
+  `SCORING.md`, 16 insertions, 5 deletions); `git ls-tree -r` of `6a880e8e...`, `f5c0b575...` and `fe646385...`,
+  compared by a scratch Python script outside the repository (not committed): 239 entries each, one differing line
+  against A'''s tree, six against the controls', the Lean-path blobs identical in all three.
+- Section 15's new values: `sha256sum` of `harness/score.py`, `harness/referee_bundles.py`, `referee-prompt.md`,
+  `signing-rev9/A2.md`, `tools/pilot1_clusters.py` (A2.md's values for the first three).
 
 ## Amendments
 
@@ -2080,8 +2170,8 @@ freeze); section 5 (the new writer input `common/functions.md`, the one-line bri
 section 6 unchanged; section 7 (step 0: N1, N2 with certificates and the invariant; MINMAX_TAC in the equation
 battery; the LAM-CONVENTION split into LC-PROVED / LC-FALSE / LC-UNDECIDED, the Conserves os_prove route, the
 inspection rule, the label lists, HARNESS_ERROR, what is still trusted); section 8 (the revision 9 control rerun,
-C3 L1 now LC-PROVED); section 10 (LC-PROVED a faithful false-alarm set, LC-FALSE unscored for the referees, the
-bundles do not hold `common/functions.md`); section 11 (n and k with the LC rows, the sensitivity, the counters);
+C3 L1 now LC-PROVED); section 10 (LC-PROVED a faithful false-alarm set, LC-FALSE unscored for the referees; after
+A'', below, the bundles hold `common/functions.md` and the brief names it, (i)); section 11 (n and k with the LC rows, the sensitivity, the counters);
 section 12 (the error rule's text, the (d) count with LC-UNDECIDED, the bounds for 88 and 98, the five-sha check for
 pilot 2, the order); section 13 (the headline's LC clauses, the primary number with the LC rows, the forewarning);
 section 14 (the two miss counters, LC-PROVED by claim kind, the inspections, pilot 1's rescore apart, the sqrt watch);
@@ -2089,8 +2179,20 @@ sections 15 and 16 (revision 9 values beside revision 8's; the commands). `harne
 labels and counters. `writer-prompt.md`: one line. `writer-prompt-check.md`: section "Revision 9". `OPEN.md`: item 32.
 
 *What did not change:* the population, its clusters, `select_pilot.py`, the references (section 6), the match rule
-and the referee brief (`referee-prompt.md`), the staged `schema.md`, the controls' expected labels except C3 L1's
-split label, the cluster bootstrap. No referee has run for this arm.
+(the referee brief changed by one line only, after the draw, below), the staged `schema.md`, the controls' expected
+labels except C3 L1's split label, the cluster bootstrap. No referee has run for this arm.
+
+*2026-12-15, after the pilot-2 draw (the harness follow-up A'').* (b) and (c) were made after the pilot-2 draw and
+before any pilot-2 writer output. Both are unit-independent (a scoring rule for reads and a referee input), and
+neither can change any label the harness's Lean path decides. Evidence: `signing-rev9/A2.md`. (b) is `OPEN.md` item
+32 (b): `score.py` reads an LC-UNDECIDED unit only as LC-PROVED, LC-FALSE, AMBIGUOUS or OUR_BUG, with the finals
+`LC-PROVED (read)` / `LC-FALSE (read)` unscored (section 7). (c) is item 32 (c): the referee bundles hold
+`common/functions.md` and the brief names it in one line (section 10); `referee-prompt.md`'s sha256 moves from
+revision 8's `55c85676f73a81f31586da5a3a77cfefd34cb8d99f40f1aac34ef81b45498352` (superseded) to
+`bbe6e5e05bb5b7b85eb9da1af3e362f872cce20223b90c1950860ae6b6ca3a77`. With them: the test of item 32 (a) (section 7,
+now [tested]), the final text (sections 4, 7, 10, 11, 12, 13, 14, 15, 16 and `harness/SCORING.md`; the harness tree
+`fe646385...`, which differs from A'''s `f5c0b575...` only in `SCORING.md`), and the team's confirmations of item 32
+(d) and (e) and its decision (f), the pilot-1-cluster sensitivity (section 13).
 
 ## Revisions of the draft
 
@@ -2237,7 +2339,8 @@ split label, the cluster bootstrap. No referee has run for this arm.
      `37d3d04d...8586`; Codex leak check run 3 in `writer-prompt-check.md` (it quotes one brief sentence and one
      `schema.md` sentence as "closest", indirect; reported, nothing edited).
   6. Section 15: scoring script and bundle builder pinned by the harness tree sha; harness tree `83c26fab...` at
-     revision 7's harness commit, re-taken at signing; `referee-prompt.md` `55c85676...`; `writer-prompt.md` and
+     revision 7's harness commit, re-taken at signing; `referee-prompt.md`'s sha256 written (revision 8's value,
+     superseded since revision 9's A'': Amendment 1 names it); `writer-prompt.md` and
      `select_pilot.py` unchanged; the signing-time control rerun is after the last harness change, at the signing
      tree (section 8).
   7. Section 15: the `runs/<run>/` layout of `harness/SCORING.md` with what is committed when; the stage manifest is
@@ -2324,4 +2427,17 @@ split label, the cluster bootstrap. No referee has run for this arm.
   Found while writing it in, left open for the signers (`OPEN.md` item 32): the read labels an LC-UNDECIDED unit may
   get; the referee bundles do not hold `common/functions.md`; the full run no longer rewrites a non-counting pilot's
   units; the pilot-2 folder name `runs/pilot2/`; pilot 2's two tvd_harten units share clusters with pilot 1's.
-  Signatures: none yet.
+  **Closed in the final text (2026-12-15, after the harness follow-up A''; Amendment 1's dated line)**, one line per
+  point of `OPEN.md` item 32:
+  (a) The Burgers nonconservative unit: text unchanged, now [tested] by `test_burgers_nonconservative_lam_unstated_routes`
+      (section 7).
+  (b) LC-UNDECIDED reads: only LC-PROVED, LC-FALSE, AMBIGUOUS, OUR_BUG, enforced by `score.read_label`
+      (`NARROW_READS`); finals `LC-PROVED (read)` / `LC-FALSE (read)` unscored, routed, in the LC summary (sections 7,
+      10, 11); the reporting rule for unscored reads beside the primary rate (section 14); `harness/SCORING.md`.
+  (c) `common/functions.md` in the referee bundles, checked against the stager's plan and scanned; the brief's one
+      line; `referee-prompt.md` `bbe6e5e0...`; the leak check of the line (sections 10, 15; `writer-prompt-check.md`).
+  (d) The full run writes the 88 in every case, with the reason (sections 4, 12).
+  (e) `runs/pilot2/` and `score.py --phase pilot` (section 4).
+  (f) The pilot-1-cluster sensitivity, its 5 clusters enumerated, n for the 88 (85 units, 59 clusters) and the 98 (93,
+      63) and their bounds (sections 4, 13, 14, 16; `tools/pilot1_clusters.py`).
+  Harness tree `fe646385...` (section 15). Signatures: none yet.
