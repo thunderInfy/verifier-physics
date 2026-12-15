@@ -524,12 +524,16 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     `review.clean.json`) in `SCORING.md`, or make the scorer accept `review.json.clean.json`. To be fixed only if the
     harness is used again (e.g. the seeded-mutant referee work); not an amendment of revision 9 (the harness is
     frozen under it).
+    **Closed (2026-12-15): fixed in the seeded-referee tree, commit 713b607b, see `seeded-referee/harness/CHANGES.md`
+    section 2.** The copy-in source was later set to `state/clean/<id>/` there (CHANGES.md 5.6). The arm S tree is unchanged.
 35. **Harness labels in `score.md` that do not match what is counted: open (fix only if the harness is used again).**
     (i) The referee false-alarm line is headed "mismatch on MATCH / BINDER-ORDER / OS-PROVED" but its count includes
     LC-PROVED (pilot 2: 0/9 = MATCH 0/5 + LC-PROVED 0/4, which is section 10's faithful set). (ii) The agreement line
     prints "per cluster" before `_rate_md`, which prints the per-unit rate and then the per-cluster one, so the
     per-unit rate is labelled per cluster. Counts are right; only labels are wrong. Pilot 2's record
     (`runs/pilot2/GO-NO-GO.md`) notes both. Not an amendment of revision 9 (the harness is frozen under it).
+    **Closed (2026-12-15): fixed in the seeded-referee tree, commit e00dd175, see `seeded-referee/harness/CHANGES.md`
+    section 3.** The arm S tree is unchanged.
 36. **Polarity is not a certificate: open (fix only if the harness is used again); no past label affected.**
     `harness/equiv.py:189-191` sets `step2 = ("polarity", ...)` when `fs.neg != rs.neg`, i.e. one statement's literal
     has a leading `¬` and the other's doesn't (`structure.literal`, a syntactic count). It runs before the alignment
