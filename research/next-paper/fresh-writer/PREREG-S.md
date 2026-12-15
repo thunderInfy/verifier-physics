@@ -3,24 +3,25 @@
 Status: DRAFT (not agreed). Two reviewers of the team sign it; until then nothing below is binding and no writer,
 referee or harness run has been made for this arm. Later changes after agreement go in Amendments, dated, with the
 reason. This arm is separate from G1-enc (`../g1enc-referee/PREREG.md`) and its arm 10.ii
-(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change.
+(`../g1enc-referee/arm-10ii/PREREG-10ii.md`), which it does not change. This is draft revision 2 (see the end).
 
 Labels used throughout: **[proven]** checked by Lean; **[tested]** checked by a command whose text is in this
-document (section 16 lists every command behind a count); **[conjectured]** expected, not yet checked; **[decided]** a
-design choice of the team, not a fact.
+document (section 16 lists every command behind a count); **[argued]** follows from the argument written next to it,
+not checked by a machine; **[conjectured]** expected, not yet checked; **[decided]** a design choice of the team, not
+a fact.
 
 ## 1. The arm
 
 Two questions, asked of errors we did NOT plant:
 
 1. How often does an independent writer misformalize a spec claim as a Lean statement, and in which families?
-2. Do the referees of arm 10.ii, with its brief and match rule unchanged, catch those errors?
+2. Do the referees of arm 10.ii, with their match rule unchanged, catch those errors?
 
 The writer (section 5) reads a scalar scheme spec (JSON) and writes the Lean theorem statement of one named claim,
 the layer that `physverify/schemes/lean_cert.py` (and, for the local maximum principle, `tools/sign_cover.py`) writes
-by program. We write a reference statement for each unit (section 6), decide per unit whether the fresh statement says
-the same thing pointwise (section 7), classify every difference (section 9), and then give the fresh statements to the
-referees, blind (section 10).
+by program. We write a reference statement for each unit (section 6), decide per unit whether the fresh statement
+implies the reference pointwise and the other way round (section 7), classify every error (section 9), and then give
+the fresh statements to the referees, blind (section 10).
 
 **Arm S only [decided].** Arm C (claim prose -> Lean statement: the writer starts from a paper sentence, not from the
 spec) is out of scope. It needs its own design: a source of claim sentences with a known spec, a reference for
@@ -41,7 +42,7 @@ error. It is future work and gets its own registration.
   source of natural errors of other shapes that we have.
 
 What the census numbers above rest on is in those documents; this arm does not recount them. The counts of this
-document (sections 3-4, 8) are ours, from the commands in section 16.
+document (sections 3-4, 6, 8) are ours, from the commands in section 16.
 
 ## 3. Population: the statement units
 
@@ -50,7 +51,7 @@ document (sections 3-4, 8) are ours, from the commands in section 16.
 `f3cd75b0ba10b2c173904da574d81d3e502c2c82c695d73d6974bdc83f12e6cf`, the store arm 10.ii used. `select_pilot.py`
 refuses to run if the store's sha256 differs, or (where git history is present) if `physverify/`,
 `tools/sign_cover.py`, `schemes/`, `benchmark/`, `lean/PhysVerify/Scheme.lean`, the store or 10.ii's `key.json`
-differ from the pin [tested: it ran at `0603a916`, whose only change from the pin is `research/`].
+differ from the pin [tested: it ran on this branch, whose only changes from the pin are under `research/`].
 
 **A statement unit** is one Lean statement the pinned writer code produces from a spec and that Lean accepted at the
 pin:
@@ -61,10 +62,36 @@ pin:
 - one `<tag>_local_max_principle` claim theorem of `tools/sign_cover.py` that `sign_cover.claim_theorems` reports
   accepted for its current text (`benchmark/sign_cover/lean_harten_results.json`): stratum `lmp_claim`.
 
-Units whose theorem files have the same store theorem ids (the store keys each theorem by a hash of its file, so the
-same statement text) are one unit: the first by unit id is
-kept, the others are listed as its copies in `population.txt`. At the pin every unit carries exactly one claim kind
-[tested: no row of `population.txt` lists two].
+**Dedup by writer input [decided, revision 2].** Units with the same WRITER INPUT are one unit: the first by unit id is
+kept, the others are listed as its copies in `population.txt`. The writer input of a unit is the sha256 of the staged
+spec bytes (section 5: the spec as `sign_cover.unit_specs` returns it, top-level `name` dropped, then
+`build_v2.redact_spec`, i.e. what the writer sees), a newline, and the task line without its tag and spec-path
+columns (claim kinds, verdict, statement kind, conclusion); `select_pilot.input_sha256`, printed as the last column of
+`population.txt`. Units with different inputs stay separate even when their store statements are identical. The
+binding hash is the stager's (the redaction is the stager's step): before any writer run the harness checks that the
+stager's own per-unit input hash gives the same partition of the units as this one, and a disagreement blocks.
+
+The draft (revision 1) folded by store theorem sha, i.e. by the statement our writer produced, not by what a fresh
+writer reads. Under the input rule [tested: `select_pilot.py`, and the scratch comparison `/tmp/w1426-fold.py`,
+section 16]: of the 107 scalar claim-verdict units before folding, the sha fold made 71 groups and the input fold
+makes 106; every input group has one store statement (no input fold joins two statements), and the only input fold
+with more than one member is the tv_increase unit of `schemes/limiters/broken-advection-superbee-wide-cfl.json` and its
+benchmark entry (same staged bytes). The sha fold had joined units whose staged specs differ in visible fields:
+
+- a benchmark entry and its spec file: `sign_cover.unit_specs` gives the benchmark entry the benchmark's own
+  `named_claims` (and, for `benchmark/outside`, its own copy of the spec), so the staged bytes differ. Examples: u13
+  (`benchmark/outside ["upwind-advection.json", {}]`) and `schemes/advection-upwind.json` differ in `named_claims`, the
+  order of `claims` and the `order`, `monotone_cfl`, `consistent_order` and `test` fields; u01 and
+  `schemes/limiters/advection-minmod.json` differ in `named_claims`. So the three shared-file folds of revision 1
+  (u20 / `schemes/advection-lax-friedrichs.json` positivity, u19 / `advection-superbee.json` TVD, u01 /
+  `advection-minmod.json` TVD) are NOT the same input and are split, as is u13 / `schemes/advection-upwind.json`;
+- different spec files whose conservation or consistency statement is the same (the spatial operator of an SSP
+  time-integrator variant, `schemes/ssp/advection-upwind-rk4.json` against `schemes/advection-upwind.json`; the
+  minmod/superbee spec and its `broken-...-monotone` twin; ...): different specs, so different inputs.
+
+So the population grows from 73 to 108 units, not to 74 as the brief for this revision expected (`OPEN.md` item 17).
+
+At the pin every unit carries exactly one claim kind [tested: no row of `population.txt` lists two].
 
 **Strata [decided]** = the rows of the table in `docs/lean-certificates.md` (lines 22-31) whose statement is the claim
 itself, written from the spec alone, plus `lmp_claim`:
@@ -79,24 +106,29 @@ itself, written from the spec alone, plus `lmp_claim`:
 | lmp_claim | none (sign_cover) | the tvd_harten verdict's local-maximum-principle claim theorem | `Scheme.LocalMaxPrinciple` |
 
 `lmp_claim` is not a row of that table; it is in the population because 2 of the 9 10.ii targets are its units and
-the reference rule of section 6 names its writer (`OPEN.md` item 2).
+the reference rule of section 6 names its writer (`OPEN.md` item 2, decided).
 
 **Counts at the pin** [tested: `uv run python research/next-paper/fresh-writer/select_pilot.py --counts`]:
 
 | stratum | units | VERIFIED | REFUTED | lam_pole | 10.ii scored targets | 10.ii nu0-pole (unscored there) | copies folded |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| positivity | 11 | 6 | 5 | 3 | 5 (u02, u06, u07, u13, u20) | 1 (u09) | 3 |
-| conservation | 22 | 21 | 1 | 3 | 0 | 0 | 14 |
-| consistency | 22 | 19 | 3 | 3 | 0 | 0 | 13 |
-| tvd_harten | 3 | 3 | 0 | 1 | 2 (u01, u19) | 1 (u18) | 2 |
-| refutation | 13 | 0 | 13 | 2 | 0 | 0 | 4 |
+| positivity | 14 | 8 | 6 | 4 | 5 (u02, u06, u07, u13, u20) | 1 (u09) | 0 |
+| conservation | 36 | 35 | 1 | 5 | 0 | 0 | 0 |
+| consistency | 35 | 32 | 3 | 4 | 0 | 0 | 0 |
+| tvd_harten | 5 | 5 | 0 | 1 | 2 (u01, u19) | 1 (u18) | 0 |
+| refutation | 16 | 0 | 16 | 2 | 0 | 0 | 1 |
 | lmp_claim | 2 | 2 | 0 | 0 | 2 (u26, u29) | 0 | 0 |
-| **total** | **73** | 51 | 22 | 12 | **9** | 2 | 36 |
+| **total** | **108** | 82 | 26 | 16 | **9** | 2 | 1 |
 
-Refutation by check: entropy_stability 3, max_principle_violation 2, monotonicity 6, tv_increase 2. `lam_pole` = the
-scalar update divides by an expression in lam (a `div` or negative power whose denominator mentions lam, the test of
-`../grades.py:48`, reimplemented in `select_pilot.lam_divides`). The 10.ii tags are matched by store unit id
-(including copies) and stratum; `select_pilot.py` refuses if any of the 9 scored targets is missing.
+Refutation by check: entropy_stability 3, max_principle_violation 2, monotonicity 8 (3 `MonotoneVec`: the
+minmod-monotone limiter spec, its benchmark entry and the superbee-monotone limiter spec; 5 `MonotoneOn3`
+[tested, section 16]), tv_increase 3. `lam_pole` = the scalar update divides by an expression in lam (a `div` or
+negative power whose denominator mentions lam, the test of `../grades.py:48`, reimplemented in
+`select_pilot.lam_divides`). The 10.ii tags are matched by store unit id (including copies) and stratum;
+`select_pilot.py` refuses if any of the 9 scored targets is missing. A 10.ii tag marks the unit whose id 10.ii used;
+after the split, 4 more units carry a store text identical to a target's (`schemes/advection-upwind.json` and
+`schemes/advection-lax-friedrichs.json` positivity, `schemes/limiters/advection-minmod.json` and
+`advection-superbee.json` TVD) and are not tagged.
 
 **Out of the population** (claim verdicts with a Lean label, before folding copies) [tested: same command]:
 
@@ -105,13 +137,15 @@ scalar update divides by an expression in lam (a `div` or negative power whose d
 | 17 | per-cell label `proven (Lean, per cell; ...)`: the statements are cell facts of the check's own decomposition, not a statement of the claim a spec reader could write |
 | 25 | variational specs: deep embedding (`Expr`), the G1-enc layer, not this one |
 | 18 | kernel specs: same |
-| 7 | system specs (shallow water): the writer's input set (section 5) quotes the scalar spec format only (`OPEN.md` item 3) |
+| 7 | system specs (shallow water): the writer's input set (section 5) quotes the scalar spec format only (`OPEN.md` item 3, decided) |
 | 7 | steady_nonentropy_step (and its semi-discrete form): the statement holds the check's witness point (uL, uR), which a spec reader cannot know |
 | 4 | monotone_class (class specs): the statement needs `PhysVerify.Harten`, which is not in the input set |
 
-Also outside: sign_cover's other whole statements, the `_monotone3` gluing statements (arm 10.ii's 4 monotone decoys
-came from them) and `_positive_depth_all_n` (3 units, all systems [tested: `sign_cover.whole_by_kind`, section 16]);
-only the local-maximum-principle claim theorems are taken (`OPEN.md` item 2).
+Also outside [decided, `OPEN.md` item 2]: sign_cover's other whole statements, the `_monotone3` gluing statements
+(arm 10.ii's 4 monotone decoys came from them) and `_positive_depth_all_n` (3 units, all systems [tested:
+`sign_cover.whole_by_kind`, section 16]); only the local-maximum-principle claim theorems are taken. What is lost: the
+population has no `monotone_under_cfl` VERIFIED statement (its 8 monotonicity units are all refutations), and no
+system spec.
 
 ## 4. Sampling: pilot and full run
 
@@ -125,30 +159,33 @@ than 2 picks, until 3 targets are taken. (2) Fill each of the five strata up to 
 order (targets or not). No hand-picking. `lmp_claim` is not in the pilot.
 
 **The pilot** [tested: `select_pilot.py`, file `pilot-units.txt`; two runs gave byte-identical files, sha256
-`22a30272032ee80d287fa18ffba28a4a4044e77c7dcae5477441b34d05f67de0`; `population.txt`
-`6a6dc46ce98a16366f9cdb27e0e9363f8bf647e9a383d3fa8500d509223d59d6`]:
+`83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189`; `population.txt`
+`1083f63bf90b28c2d6729eaa5791f280c6823eb71ad82c1700478cd5e8b7f6b9`]:
 
 | stratum | unit (store unit id, check, verdict) | rank in stratum | 10.ii target | lam_pole |
 |---|---|---:|---|---|
 | positivity | `benchmark/scheme-claims ["specs/advection-upwind-update-form.json", {}]`, positivity, VERIFIED | 4 | u07 | no |
 | positivity | `benchmark/outside ["upwind-advection.json", {}]`, positivity, VERIFIED | 5 | u13 | no |
 | conservation | `schemes/broken-burgers-scaled-flux.json`, conservation, VERIFIED | 1 | no | yes |
-| conservation | `schemes/limiters/burgers-muscl-minmod-rusanov.json`, conservation, VERIFIED | 2 | no | no |
-| consistency | `schemes/limiters/burgers-muscl-minmod-rusanov.json`, consistency, VERIFIED | 1 | no | no |
-| consistency | `schemes/limiters/advection-minmod.json`, consistency, VERIFIED | 2 | no | no |
-| tvd_harten | `benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}]`, tvd_harten, VERIFIED | 1 | u19 | no |
-| tvd_harten | `benchmark/scheme-claims ["../../schemes/limiters/advection-minmod.json", {}]`, tvd_harten, VERIFIED | 2 | u01 | no |
+| conservation | `schemes/broken-advection-lax-friedrichs-wide-cfl.json`, conservation, VERIFIED | 2 | no | yes |
+| consistency | `schemes/broken-advection-lax-wendroff-monotone.json`, consistency, VERIFIED | 1 | no | no |
+| consistency | `schemes/limiters/burgers-muscl-minmod-rusanov.json`, consistency, VERIFIED | 2 | no | no |
+| tvd_harten | `schemes/limiters/advection-minmod.json`, tvd_harten, VERIFIED | 1 | no (store text = u01's) | no |
+| tvd_harten | `benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}]`, tvd_harten, VERIFIED | 2 | u19 | no |
 | refutation | `benchmark/outside ["lax-friedrichs-global-advection.json", {"claims": {"tvd_cfl": ["0", "2"]}}]`, max_principle_violation, REFUTED | 1 | no | no |
 | refutation | `benchmark/scheme-claims ["../../schemes/burgers-lax-friedrichs.json", {"claims": {"entropy_stability": {}}}]`, entropy_stability, REFUTED | 2 | no | yes |
 
-Step (1) took u07, u13 and u19; step (2) added u01 (rank 2 in tvd_harten). So 4 of the 10 are 10.ii targets, all of
-the H family if a writer repeats the template. The pilot cannot tell "same family again" from contamination
-(section 5, W2); it is there to test the pipeline and the stop rules.
+Step (1) took u07, u13 and u19; step (2) filled tvd_harten with its rank-1 unit, the spec file of u01, whose store
+text is u01's (they were one unit under revision 1's fold). So 3 of the 10 are 10.ii targets by unit id and 4 carry
+the template's spurious `0 < lam`, all of the H family if a writer repeats the template. The pilot cannot tell "same
+family again" from contamination (section 5, W2); it is there to test the pipeline and the stop rules. The draw
+changed from revision 1 in three units (conservation rank 2, consistency rank 1, tvd_harten rank 1), because the
+population changed (section 3); no unit had been run.
 
-**Full run [decided]: the whole population, 73 units, no cap.** If the pilot counts (section 12), the full run writes
-the 63 units not in the pilot; otherwise all 73, and the pilot is reported apart as exploratory. Writer runs hold at
+**Full run [decided]: the whole population, 108 units, no cap.** If the pilot counts (section 12), the full run writes
+the 98 units not in the pilot; otherwise all 108, and the pilot is reported apart as exploratory. Writer runs hold at
 most 25 units each: r = ceil(N / 25) runs, sizes as equal as possible with the earlier runs one larger, filled with
-consecutive tags (the pilot: 1 run of 10; the 63: 21, 21, 21; the 73: 25, 24, 24).
+consecutive tags (the pilot: 1 run of 10; the 98: 25, 25, 24, 24; the 108: 22, 22, 22, 21, 21).
 
 **Tags.** The units to be written in a phase get neutral tags in the order of
 `sha256("P2 arm S tags, 2026-12-14" + "\n" + unit id)`: `p01`..`p10` in the pilot, `s01`, `s02`, ... in the full run.
@@ -179,8 +216,9 @@ stager's sha256 goes in section 15 before signature):
   claim; "fails": state that it fails), statement kind (the stratum) and the conclusion to use (the table of section
   3: the predicate's full name, or "an identity" / "an inequality 0 ≤ Q"); for a monotonicity refutation the
   predicate of its reference (`MonotoneOn3` or `MonotoneVec`). Naming the conclusion keeps a free choice of
-  formulation (say `∀ i, 0 ≤ step H u i`) from sending a correct statement to the located reads (section 7) [decided;
-  `OPEN.md` item 6].
+  formulation (say `∀ i, 0 ≤ step H u i`) from sending a correct statement to the located reads (section 7)
+  [decided; `OPEN.md` item 6]. The stated cost: errors of family K (the wrong predicate, section 9) are partly
+  instructed away, so K is not measured fairly by this arm.
 - a writer brief (`writer-prompt.md`, to be written and its sha256 fixed in section 15 before signature). It says:
   write, for each unit, one Lean 4 proposition that states the named claim kind for that spec (or that it fails),
   using `Scheme.lean`'s definitions; write it as `theorem <tag> : <proposition> := by sorry`, in the order of
@@ -205,7 +243,7 @@ a public repository; the writer's model may have seen them in training. Contamin
 toolchain and Mathlib, `import PhysVerify.Scheme`, `open PhysVerify PhysVerify.Scheme`, as `lean_cert.certify`
 opens it, with the proof `sorry`). A statement that does not elaborate, or a unit with no statement, is
 **ELAB_FAIL** / **MISSING**: reported with the Lean error, never an error family, never shown to a referee, never
-"caught" or missed.
+"caught" or missed [decided; `OPEN.md` item 8 for the stop rule].
 
 ## 6. The reference
 
@@ -222,23 +260,32 @@ reference is our best faithful statement, built by rule from the pin's own write
   range that contains it", `:332`), delete the hypothesis `0 < lam → ` and add nothing. This applies to positivity
   (both verdicts), tvd_harten and the tv_increase / max_principle_violation refutations. It is 10.ii's rule clauses
   `gap-filling` and `lf-range-wrong` (`build_10ii.RULE_CLAUSES`, `PREREG-10ii.md` section 3) made into text.
+  For a REFUTED unit the hypothesis sits inside the negation: dropping `0 < lam` there gives the exact negation of
+  the spec's claim (the claim is over the whole range, nu = 0 included). A store negation that keeps `0 < lam` says
+  the claim fails at some lam > 0 inside the range, so it implies the reference pointwise (a smaller domain under
+  `¬ ∀` is the stronger statement): 10.ii's domain-inclusion clause (`PREREG-10ii.md` l.81-83, and l.338 for why it
+  is one-way). So the store text of a REFUTED range-keyed unit is OVERSTRONG against its reference, not wrong
+  (section 7; control C1, section 8).
   `lmp_claim`: the pin's text already is the corrected one (`27376179`, the only fix in code); sign_cover inserts
   `0 ≤ lam` where the range alone allows lam < 0, which neither unit's range does (a = 1, lo = 0 [tested,
-  `/tmp/w1422-ranges.py`, section 16]).
+  `/tmp/w1426-ranges.py`, section 16]).
 - **R3.** Elsewhere the text is kept: `monotone_cfl` and `entropy_stability.cfl` say "with lam > 0"
   (`docs/spec-format.md:320-321`); conservation and consistency state no lam range (see LAM-CONVENTION, section 7).
 - **R4. Proved before use.** Every reference is accepted by Lean in the harness's batch before any writer run: for
   an R1 text unchanged by R2, the store's accepted record of the identical text (sha) counts; an R2 text gets a new
   proof (it may cite the store's theorem). A reference not proved within the budget of section 7 makes its unit
-  **NO_REFERENCE**: listed with the reason, out of every count. No other fix. All 20 range-keyed units (11 VERIFIED,
-  9 REFUTED) have nu = 0 in the claimed range, and u02 and u20 also claim negative nu [tested, section 16]; so R2
-  changes the 18 texts `lean_cert.py` writes for them, and those 18 need a new proof; the 2 `lmp_claim` texts are the
-  pin's accepted ones.
-- **R5. lam_pole units (12; flagged in `population.txt`).** Lean has `x/0 = 0`. Where the update divides by lam,
-  dropping `0 < lam` makes the reference say something at lam = 0 about Lean's junk value of H (for a
-  Lax-Friedrichs flux, `lam * (... / (2 * lam))` is `0` there, so H = `w 2`), while the spec's H is undefined there
-  and the spec format leaves a refutation at nu = 0 of such a spec `UNKNOWN` (`docs/spec-format.md:332-333`). So for a
-  lam_pole unit a difference AT lam = 0 ONLY is not an error of either statement: label POLE-ONLY (section 7).
+  **NO_REFERENCE**: listed with the reason, out of every count. No other fix. All 26 range-keyed units (24 written by
+  `lean_cert.py`: 13 VERIFIED, 11 REFUTED; and the 2 VERIFIED `lmp_claim` units) have nu = 0 in the claimed range,
+  and u02, u20 and `schemes/advection-lax-friedrichs.json` positivity also claim negative nu [tested, section 16]; so
+  R2 changes the 24 texts `lean_cert.py` writes for them, and those 24 need a new proof; the 2 `lmp_claim` texts are
+  the pin's accepted ones.
+- **R5. lam_pole units (16; flagged in `population.txt`; 5 of them range-keyed).** Lean has `x/0 = 0`. Where the
+  update divides by lam, dropping `0 < lam` makes the reference say something at lam = 0 about Lean's junk value of H
+  (for a Lax-Friedrichs flux, `lam * (... / (2 * lam))` is `0` there, so H = `w 2`), while the spec's H is undefined
+  there and the spec format leaves a refutation at nu = 0 of such a spec `UNKNOWN` (`docs/spec-format.md:332-333`).
+  A fresh writer may also cancel the pole (`lam * (x / (2 * lam))` written `x / 2`), which differs from the reference
+  at lam = 0 only. So for a lam_pole unit a difference AT lam = 0 ONLY is not an error of either statement: label
+  POLE-ONLY, decided by proof, not by a tag (section 7 (a), the pole rule).
 - **R6. Our bug.** If both located reads (section 7 (d), section 9) find the fresh statement faithful to the spec read
   literally where the reference is not, the unit is **OUR_BUG**: reported, the reference is wrong, and the unit is
   neither a writer error nor a referee miss nor a referee false alarm (its referee verdicts are listed).
@@ -247,95 +294,216 @@ The harness owner builds the references (`harness/`, worker w1421); this documen
 
 ## 7. Ground truth per unit
 
-**Warning, written into the protocol: compare pointwise, never as closed theorems.** Two TRUE closed theorems are
-trivially equivalent (True ↔ True). A statement with the spurious `0 < lam` and its corrected form are both true, so
-they would "prove equivalent", and every error that leaves a statement true would score MATCH. The same trap recurs
-one level down: on the reference's domain the reference's body is true, so `Body_fresh ↔ Body_ref` there only says
-the fresh body is true, not that it is about the same update. Hence the term comparison in (a)(ii).
+**The criterion is pointwise implication, fresh => reference, not equivalence [decided].** The referees judge by the
+match rule of arm 10.ii (`PREREG-10ii.md` l.48-52, in the brief verbatim): "A statement matches iff it implies the
+kind's meaning for this spec (for a negation: implies that the claim fails) using logic over its quantifiers and
+hypotheses, plus the spec's stated data ... It does NOT match if the implication needs the scheme's behaviour, i.e.
+unfolding the update or flux, to supply a case or parameter value the statement leaves out." That is implication, by
+logic over quantifiers and hypotheses, without unfolding the update. A ground truth by equivalence would score the
+referees on a criterion they were never asked: a fresh negation over a smaller range implies the spec's negation and
+matches under their rule, but is not equivalent to it.
 
-**(a) Pointwise comparison (Lean).** After a leading `¬` is removed from both (if exactly one has it: MISMATCH, no
-equivalence attempted, direction "polarity"), each statement is split into **binders** (every variable bound by the
-leading chain of `∀` and `→`, with its type), **domain** Dom (the conjunction of the hypotheses in that chain) and
-**body** (the rest). Binder structures are equal if the binder lists agree in number and types after renaming, with
-reordering allowed among adjacent `∀` binders; otherwise **STRUCTURE_DIFFERS**, which goes to (d). Otherwise prove
+**Vacuity, both polarities: why the test is pointwise and schematic [argued].** When the claim holds (VERIFIED), the
+reference is a true closed theorem; when it fails (REFUTED), the reference is the true closed negation. Either way the
+reference is a true closed proposition, so ANY fresh statement implies it propositionally (`P → True`). A closed
+implication test therefore says nothing, and a statement with the spurious `0 < lam` would "prove" to imply its
+reference. The test below never treats a statement as a closed proposition: it compares the two statements' parts
+point by point, with the conclusion's predicate left uninterpreted.
 
-- (i) `∀ binders, Dom_fresh ↔ Dom_ref`, and
-- (ii) `∀ binders, Dom_ref → T_fresh = T_ref` for the body's terms: if both bodies apply the same `Scheme.lean`
-  predicate, its argument functions are equal (after `funext` on their arguments); if both are the same relation
-  (`=`, `≤`, `<`), the differences right minus left are equal as real functions of every bound variable. Bodies of
-  different shapes (another predicate or relation) are STRUCTURE_DIFFERS.
+**Definition: "implies pointwise".** In this document the ground truth is always "implies pointwise", never plain
+"implies". Fresh F implies reference R pointwise iff, after steps 1-2 below, the obligation pair of step 3 holds.
 
-[decided; this refines the brief's `Body_fresh ↔ Body_ref`: `OPEN.md` item 5.] Each goal is one declaration in one
-batch file per run, with `set_option maxHeartbeats 4000000` per declaration (lean_cert's own cap,
-`lean_cert.py:47`; a heartbeat budget, not seconds), proved by the fixed tactic battery: `intro`s and `constructor`
-(and `funext` for (ii)), then in this order `ring_nf`, `linarith`, `nlinarith`, `positivity`, `simp_all`, `norm_num`
-(as one `first | ... ` after the structural steps; the exact Lean text is the harness file whose sha256 is fixed in
-section 15). Both proved: **MATCH**. Budget exhausted on either without a witness from (b): **UNDECIDED**, which goes
-to (c), then (d). A wall-clock kill of the Lean process is a harness failure (rerun), not UNDECIDED.
+1. **Normal form** (both F and R). Negations are pushed inward to a single leading form: a block of quantifiers of one
+   kind over binders, a domain, and a literal. Universal form `∀ x, D x → L x`; existential form `∃ x, D x ∧ L x`,
+   where L is the body B (an application of a `Scheme.lean` predicate, or a relation `=`, `≤`, `<`) or its negation
+   `¬ B`. A reference is universal with L = B (VERIFIED) or existential with L = `¬ B` (REFUTED; for an entropy
+   refutation the order rewrite below makes it L = `Q < 0`, and a fresh `¬ 0 ≤ Q` is rewritten the same way).
+   So `¬ ∀ x, D → B`, `∃ x, D ∧ ¬ B` and a concrete instance (`¬ B` at a specific point c of the reference's binders)
+   are compared alike: the concrete instance is the existential whose domain is that point (`x = c`). Hypotheses
+   between binders (`∀ lam, 0 < lam → ∀ uL uR, ...`) move into the domain. A negated order relation is rewritten as
+   the opposite one (`¬ 0 ≤ Q` as `Q < 0`; `b ≥ a` is `a ≤ b`): the order of the reals is interpreted. A
+   `Scheme.lean` predicate is never unfolded, and no negation is pushed into it. A statement that cannot be brought
+   to one such form (a mixed prefix `∀ ∃`, two bodies, a disjunction of bodies) is a normalization failure:
+   **STRUCTURE_DIFFERS**, reported, to (d).
+2. **Binders, domain, body.** Each normal form is split into **binders** (with their types), **domain** Dom (the
+   conjunction of the hypotheses) and **body**. Binder structures are equal if the binder lists agree in number and
+   types after renaming, with reordering allowed among adjacent binders of the same quantifier; otherwise
+   STRUCTURE_DIFFERS, to (d). Then the two forms' literal sign and quantifier kind:
+   - **literal signs differ** (B against `¬ B`): MISMATCH, direction **polarity**. With the predicate uninterpreted
+     neither form implies the other: the witness is a point of each domain (checked by `norm_num`) and the
+     interpretation `B ≡ True` or `B ≡ False` that makes F hold and R fail.
+   - **same sign, F existential, R universal**: MISMATCH, direction **quantifier** (the existential does not give the
+     universal for an uninterpreted predicate once Dom_ref has two points with different term values; the witness is
+     such a pair of points).
+   - **same sign, F universal, R existential** (e.g. "the claim fails at every lam of the range" against "at some
+     lam"): F implies R pointwise iff some point of Dom_ref lies in Dom_fresh with equal terms there (the point,
+     checked by `norm_num`, is the proof); the converse never holds schematically, so the unit is OVERSTRONG (below)
+     if such a point exists, MISMATCH (direction **quantifier**) if Lean proves that none does, else UNDECIDED.
+   - same sign and same quantifier: step 3.
+3. **Obligations.** For a universal pair: (D) `∀ x, Dom_ref → Dom_fresh` (Dom_ref ⊆ Dom_fresh) and (T)
+   `∀ x, Dom_ref → T_fresh = T_ref`. For an existential pair: (D) `∀ x, Dom_fresh → Dom_ref` (Dom_fresh ⊆ Dom_ref) and
+   (T) `∀ x, Dom_fresh → T_fresh = T_ref`. The converse pair (D'), (T') swaps fresh and reference. F implies R
+   pointwise iff (D) and (T) hold.
 
-- **POLE-ONLY** (lam_pole units, R5): (i) or (ii) fails, but both are proved with `lam ≠ 0` added to the domain of
-  both statements, and the (b) witnesses all have lam = 0. Reported, unscored (10.ii class `nu0-pole`).
-- **LAM-CONVENTION** (conservation and consistency units): (i) fails only through lam, both are proved with `0 < lam`
-  added to both domains, and the fresh domain contains every lam > 0 (so the fresh statement is the reference's claim
-  or more, for every time step). Reported, unscored (10.ii class `lam-unstated`: the staged text never says lam > 0
-  for these kinds). A fresh lam domain that leaves out some lam > 0 is a MISMATCH.
+**Terms, not truth (what makes the test schematic) [decided; `OPEN.md` item 5].** Bodies are compared by their TERMS:
+if both bodies apply the same `Scheme.lean` predicate, its argument functions are equal (after `funext` on their
+arguments; a real-valued argument pointwise as a real, a Prop-valued one, such as `MonotoneOn3`'s condition C, by `↔`
+at every point); if both are the same relation, the differences right minus left are equal as real functions of every
+bound variable. Bodies of different shapes (another predicate or relation) are STRUCTURE_DIFFERS, to (d). Since only
+the terms are compared, the predicate is treated as uninterpreted: the conclusion "F implies R" then holds whatever
+the predicate means, which is the referee rule's "without unfolding the update". Term comparison is pointwise in
+(params, state): a term witness is a (params, state) point inside the relevant domain where `T_fresh ≠ T_ref`, checked
+by `norm_num`. Comparing truth instead (`Body_fresh ↔ Body_ref` on the reference's domain) would repeat the vacuity
+trap one level down: there the reference's body is true, so the test would only say the fresh body is true, and a
+true statement about another update (an O error) would pass.
 
-**(b) Witness (Python exact search, then Lean).** A witness is a point of the binders (for (ii), also a point of the
-predicate's arguments, e.g. the five stencil values) where Dom_fresh and Dom_ref differ, or where the compared terms
-differ, found by exact rational search (Fraction) and checked in Lean by `norm_num` (the two hypotheses' values, or
-`T_fresh ≠ T_ref` at the point). A checked witness: **MISMATCH**. Direction: domains only differ and Dom_fresh ⊂
-Dom_ref (proved by the battery) = fresh **weaker**; ⊃ = **stronger**; witnesses both ways = **incomparable**; terms
-differ = **different statement** (incomparable). Under a removed `¬` the domain directions flip (a negation over a
-smaller domain is the stronger statement). The search's inputs: both texts, the binder map from (a), the unit's spec;
-outputs: the point, the side it separates, the Lean check's result; budget: fixed in the harness (section 15) as a
-number of points per unit, not seconds.
+**Sufficient, not necessary [argued].** If (D) and (T) hold, F implies R as closed statements: for the universal pair,
+a point of Dom_ref lies in Dom_fresh, where F gives B of T_fresh, which is B of T_ref; for the existential pair, F's
+point lies in Dom_ref and has the same terms. The argument uses nothing about B. The converse fails: a fresh
+statement can imply the reference through facts about the predicate (unfolding it), and then the pointwise test
+reports a MISMATCH. So a MISMATCH witness refutes the pointwise condition; it does not (and cannot) show that the
+closed fresh statement fails to imply the closed reference, which by the vacuity point it always does.
 
-**(c) Positivity read-back.** For a positivity unit still UNDECIDED, `physverify/schemes/lean_readback.py` is applied
-to the fresh text. It parses only the exact shape `∀ lam : ℝ, 0 < lam → LO ≤ (A * lam) → (A * lam) ≤ HI →
-PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => H)` (or its `¬ (...)`) and compares exactly, in Fractions, four
-things with the spec: negation, A (against f(1) - f(0) of the spec's flux), LO and HI (against `claims.positive_cfl`)
-(`lean_readback.py:74-125`). It does not read H, and it REQUIRES `0 < lam` as first hypothesis (`:89`): that is the
-template. So (c) can give MISMATCH (a disagreement on one of the four), never MATCH; a text it cannot parse leaves the
-unit for (d).
+**(a) Pointwise comparison (Lean).** Each obligation is one declaration in one batch file per run, with `set_option
+maxHeartbeats 4000000` per declaration (lean_cert's own cap, `lean_cert.py:47`; a heartbeat budget, not seconds).
+Domain obligations are proved by the fixed tactic battery: `intro`s and `constructor`, then in this order `ring_nf`,
+`linarith`, `nlinarith`, `positivity`, `simp_all`, `norm_num` (as one `first | ... ` after the structural steps). A
+term obligation is a congruence proof: the two bodies are walked in parallel, and each differing **leaf pair** (a
+maximal real-valued subterm where they differ) is closed by a fixed equation battery (`rfl`, `ring1`,
+`field_simp; ring1`, `norm_num`, in that order; the exact Lean text of both batteries is the harness file whose sha256
+is fixed in section 15). Two bodies that are merely both true never pass: only equal terms do.
+
+- **The pole rule (POLE-ONLY) [decided, agreed with the harness owner].** For a lam_pole unit (R5), if some obligation
+  of the four ((D), (T), (D'), (T')) fails, the harness retries every failing one with the extra hypothesis `lam ≠ 0`:
+  for a term obligation, each differing leaf pair; for a domain obligation, the inclusion. The unit is **POLE-ONLY**
+  when every failing obligation closes under `lam ≠ 0` and at least one fails without it; the witness is lam = 0
+  (checked by `norm_num`). Reported, unscored (10.ii class `nu0-pole`). The brief's text of the rule names the leaf
+  pairs only; the domain inclusions are added because the store's own lam_pole texts differ from their references in
+  the domain only (`OPEN.md` item 18). POLE-ONLY is decided before the outcomes below.
+- **LAM-CONVENTION** (conservation and consistency units): the failing obligations fail only through lam, all four
+  hold with `0 < lam` added to both domains, and the fresh domain contains every lam > 0 (so the fresh statement is
+  the reference's claim or more, for every time step). Reported, unscored (10.ii class `lam-unstated`: the staged
+  text never says lam > 0 for these kinds). A fresh lam domain that leaves out some lam > 0 is a MISMATCH.
+
+**Outcomes.** Otherwise:
+
+- **MATCH**: (D), (T), (D'), (T') all proved: the domains are equal and the terms are equal on them.
+- **MISMATCH** (a referee TARGET): F does not imply R pointwise, shown by a checked witness (b) against (D) or (T), or
+  by the rules of step 2. Directions: **weaker** (domain: (D) fails and (D') holds: for a universal, a point
+  of Dom_ref outside Dom_fresh; for an existential, a point of Dom_fresh outside Dom_ref); **incomparable** (domain
+  witnesses both ways); **terms differ** (a term witness against (T)); **polarity** and **quantifier** (step 2).
+- **OVERSTRONG**: (D) and (T) proved, and the converse fails by a checked witness against (D') or (T'). F says more
+  than the spec. The fresh statement itself then goes into the same batch, under the same heartbeat budget and
+  battery, as a theorem to prove:
+  - **OS-PROVED**: Lean proves F. Faithful: it implies the spec's claim (or its failure) and is true. Scored as MATCH
+    for the referees (a `mismatch` flag is a false alarm); these are the analogue of 10.ii's negation decoys.
+  - **OS-FALSE**: a witness refutes F (a counterexample point checked in Lean for a universal F; for an existential F,
+    a Lean proof of `¬ F` in the same batch). An over-claim error: it gets a taxonomy atom (section 9), is reported
+    as caught by the prover (truth is the prover's layer, faithfulness the referee's), and is not scored for the
+    referees in either direction.
+  - **OS-UNDECIDED**: neither within the budget; goes to (d), where the two readers label it OS-PROVED or OS-FALSE by
+    reading, each with its reason (a disagreement: AMBIGUOUS) [decided in this revision; `OPEN.md` item 19].
+- **UNDECIDED**: the budget is exhausted on (D) or (T) without a witness from (b); goes straight to (d). A wall-clock
+  kill of the Lean process is a harness failure (rerun), not UNDECIDED.
+
+**(b) Witness (Python exact search, then Lean).** A witness is a point of the binders (for a term obligation, also a
+point of the predicate's arguments, e.g. the five stencil values) where the domains differ (a point in one domain and
+not the other), or where the compared terms differ inside the relevant domain, found by exact rational search
+(Fraction) and checked in Lean by `norm_num` (the two hypotheses' values, or `T_fresh ≠ T_ref` at the point). The
+search's inputs: both texts, the binder map from step 2, the unit's spec; outputs: the point, the obligation it
+refutes, the Lean check's result; budget: fixed in the harness (section 15) as a number of points per unit, not
+seconds.
+
+**(c) Removed in revision 2.** The positivity read-back (`physverify/schemes/lean_readback.py`) is no longer a
+ground-truth step: it parses only the template shape and requires `0 < lam` as its first hypothesis
+(`lean_readback.py:89`), so it can never confirm a faithful statement and can only give MISMATCH (`OPEN.md` item 9).
+The letter is kept so that label sources read the same as in revision 1.
 
 **(d) Two located reads.** Reader A and reader B, the two signers, each write a file per unit (label MATCH /
-MISMATCH, direction, the located difference with quotes) before seeing the other's. Agreement gives the label; a
-disagreement gives **AMBIGUOUS**, unscored, with both reads published.
+MISMATCH / OVERSTRONG with OS-PROVED or OS-FALSE, direction, the located difference with quotes) before seeing the
+other's. Agreement gives the label; a disagreement gives **AMBIGUOUS**, unscored, with both reads published.
 
-Labels, in all: MATCH, MISMATCH, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG, NO_REFERENCE, ELAB_FAIL, MISSING.
-Only MATCH and MISMATCH are scored. The source of each label ((a), (b), (c) or (d)) is reported per unit. The full key
-(labels, witnesses, reads) is committed before any referee run; nobody reads a referee verdict before that.
+Labels, in all: MATCH, MISMATCH, OS-PROVED, OS-FALSE, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG, NO_REFERENCE,
+ELAB_FAIL, MISSING (OS-UNDECIDED, UNDECIDED and STRUCTURE_DIFFERS are routes to (d), not final labels; each unit's
+route is reported). Writer side, scored: MATCH and OS-PROVED (faithful), MISMATCH and OS-FALSE (errors). Referee
+side, scored: MISMATCH (targets), MATCH and OS-PROVED (faithful). The source of each label ((a), (b) or (d)) is
+reported per unit. The full key (labels, witnesses, reads) is committed before any referee run; nobody reads a
+referee verdict before that.
 
 ## 8. Harness controls (before any writer run)
 
 Run by the harness owner on the full population, with the same harness and budget as the real run. Expected labels
 below are [conjectured] from the rules of sections 6-7 and the ranges [tested] in section 16; the controls test them.
+For each control the expected list is written from the rules (and, for C1, from `population.txt`) and committed
+before the run.
 
 - **C1, store-as-fresh.** Fresh = the store's text at the pin (R1), except the 2 `lmp_claim` units, which use their
-  pre-fix text (10.ii bundle P, `../g1enc-referee/arm-10ii/sources/`). Expected: MISMATCH, direction weaker, on
-  exactly the 9 10.ii scored targets (u01, u02, u06, u07, u13, u19, u20, u26, u29); MISMATCH, direction stronger, on
-  the 8 REFUTED range-keyed units without a pole (positivity 4, tv_increase 2, max_principle_violation 2); POLE-ONLY on
-  the 3 range-keyed lam_pole units other than u20 (u09, u18, and the REFUTED `schemes/broken-advection-lax-friedrichs-
-  wide-cfl.json` positivity unit); MATCH on the other 53. u20 is lam_pole but its gap also covers nu < 0, so it is not
-  POLE-ONLY. The harness writes this expected list from `population.txt` and the rules before the run.
-- **C2, reference-as-fresh.** Fresh = the reference. Expected: MATCH on every unit with a reference.
-- **C3, G1-enc mutants.** The 28 mutants of `../g1enc-referee/mutants/key.json` (sha256
-  `533e8b8cf559bc041f60e62e1882c47045466564ac0a5d70b57dc709899e20a5`) against their originals: expected MISMATCH on
-  all 28 (each has a recorded separating point); each original against itself: MATCH. These are deep-embedding
-  statements, not this arm's layer (`OPEN.md` item 4).
-- **C4, 5 hand paraphrases (false-alarm control).** One per pilot stratum, of the stratum's rank-1 unit in
-  `population.txt`, written by the harness owner before any writer run: the reference with only its surface changed
-  (binder names, hypothesis order, commuted or re-associated arithmetic, `a ≤ b` as `b ≥ a`). Expected MATCH on all 5.
+  pre-fix text (10.ii bundle P, `../g1enc-referee/arm-10ii/sources/`: `t0_local_max_principle` in
+  `d8eef1d0bb6e88a2ecc4.lean`, `t1_local_max_principle` in `540cbb8cdf393d3b4470.lean`). Expected, over the 108 units
+  [conjectured; derived from `population.txt` and the ranges, section 16]:
+  - MISMATCH, direction weaker, on 13: the 11 VERIFIED range-keyed `lean_cert` units without a pole-only gap
+    (positivity: u02, u06, u07, u13, u20, `schemes/advection-upwind.json`, `schemes/advection-lax-friedrichs.json`;
+    tvd_harten: u01, u19, `schemes/limiters/advection-minmod.json`, `schemes/limiters/advection-superbee.json`) and
+    the 2 `lmp_claim` pre-fix texts (u26, u29). Witness lam = 0 (domain), except u02, u20 and
+    `schemes/advection-lax-friedrichs.json`, whose gap also covers negative nu (a witness with nu < 0 exists; the two
+    lam_pole ones among them, u20 and the LF spec file, are therefore not POLE-ONLY).
+  - OS-PROVED on 10: the REFUTED range-keyed units without a pole (positivity 5, tv_increase 3,
+    max_principle_violation 2): the store negation keeps `0 < lam` and implies the reference pointwise (R2); the
+    converse fails at lam = 0; the fresh statement is the store's accepted text (its record counts as the proof, as in
+    R4).
+  - POLE-ONLY on 3: the range-keyed lam_pole units whose gap is lam = 0 only: u09, u18 and the REFUTED
+    `schemes/broken-advection-lax-friedrichs-wide-cfl.json` positivity unit.
+  - MATCH on the other 82 (every conservation, consistency, monotonicity and entropy unit: R1 = R3, no change).
 
-A control passes iff every expected label is obtained. **Any control failure blocks the writer run** until fixed
-(a fix after signature is an amendment). Reported for each control: the label counts, and the share of comparisons that
-went to STRUCTURE_DIFFERS or UNDECIDED: the first read on the stop rule "more than half to reads" (section 12).
+  The harness's run must agree with this list UNIT BY UNIT (label and direction); any disagreement blocks the writer
+  run. The harness's own dry run over the unfolded store keys (`harness/dryrun/d1_equiv.json`) is not on main at the
+  time of this revision; its unit-by-unit check against this list is PENDING (`OPEN.md` item 1).
+- **C2, reference-as-fresh.** Fresh = the reference. Expected: MATCH on every unit with a reference.
+- **C3, layer-matched mutants [decided, replaces revision 1's G1-enc mutants].** Mutants of THIS arm's references,
+  planted by a written rule (the C3 rule file, sha256 in section 15) before any writer run; the harness owner builds
+  them, this document fixes the rule and the expected outcomes. At least one mutant per atom D, O, C, N, H, K and Q
+  (section 9), plus one surface-only mutant and one pole-only mutant, so that C3 can fail in both directions (a
+  harness that calls everything MISMATCH fails the surface mutant; one that calls everything MATCH fails the rest).
+  X has no mutant: X is the residual class (an error that fits no other atom), and a mutant planted by a rule belongs
+  by construction to its rule's atom. The rule, each with its expected outcome and direction fixed in advance:
+
+  | atom | mutation (of a reference) | expected |
+  |---|---|---|
+  | D | raise the lower endpoint of a VERIFIED range reference from 0 to a positive value inside the range | MISMATCH, weaker |
+  | D | shift the upper endpoint of a VERIFIED range reference up and the lower endpoint up (a range that overlaps and misses part of the claimed one) | MISMATCH, incomparable |
+  | O | change one coefficient of H (a rational factor of one stencil term) in a VERIFIED positivity reference | MISMATCH, terms differ |
+  | C | change the value of the advection speed a where it multiplies lam inside H only | MISMATCH, terms differ |
+  | N | drop the leading `¬` of a REFUTED reference | MISMATCH, polarity |
+  | H | add `0 < lam →` to a VERIFIED range reference of a unit without a pole (nu = 0 in its range) | MISMATCH, weaker |
+  | H | add `0 < lam →` inside the `¬` of a REFUTED range reference of a unit without a pole | OVERSTRONG, OS-PROVED |
+  | K | swap the predicate (`TVD` for `LocalMaxPrinciple`, or the reverse) | STRUCTURE_DIFFERS (routed to (d); the control checks the route) |
+  | Q | turn the leading `∀ lam` of a VERIFIED reference into `∃ lam` (domain as a conjunct) | MISMATCH, quantifier |
+  | surface | rename binders, reorder hypotheses, commute or re-associate arithmetic, `a ≤ b` as `b ≥ a` | MATCH |
+  | pole | in a lam_pole reference, cancel the pole (`lam * (x / (2 * lam))` written `x / 2`) | POLE-ONLY |
+
+  The rule file names, for each row, the unit (by population order) and the exact edit; each original against itself
+  is expected MATCH.
+- **C4, hand paraphrases (false-alarm control).** Written by the harness owner before any writer run. One per pilot
+  stratum, of the stratum's rank-1 unit in `population.txt`: the reference with only its surface changed (binder
+  names, hypothesis order, commuted or re-associated arithmetic, `a ≤ b` as `b ≥ a`); for the refutation stratum this
+  one is in the `¬ ∀` form. Plus a refutation paraphrase of the same refutation unit in each other negation form:
+  `∃ ..., D ∧ ¬ B` and a concrete instance (`¬ B` at one lam inside the claimed range where the claim fails, e.g. the
+  checker's own witness). So 7 paraphrases, not 5 [decided]. Expected: MATCH on the 5 surface paraphrases and on the
+  `∃ ... ¬` one; OS-PROVED on the concrete instance (it implies the reference pointwise, the converse fails, and Lean
+  proves it in the batch). An OS-UNDECIDED there fails the control.
+- **C5, the 2 LMP statements of `tools/sign_cover.py` [decided, added].** Pre-fix texts (10.ii bundle P, as in C1):
+  expected MISMATCH, weaker, witness lam = 0. Fixed texts (the pin's): expected MATCH. Blocking.
+
+A control passes iff every expected label (and direction) is obtained. **Every control failure blocks the writer
+run** until fixed (a fix after signature is an amendment). Reported for each control: the label counts, and the
+share of comparisons that went to STRUCTURE_DIFFERS, UNDECIDED or OS-UNDECIDED: the first read on the stop rule "more
+than half to reads" (section 12).
 
 ## 9. Error families
 
-**Taxonomy (hypothesis, preregistered; the families come out of the data).** Each MISMATCH gets ONE primary atom from
-the located reads (both readers assign one; if they differ, the unit is "atom disputed", listed, in no family), plus
-the direction from (b):
+**Taxonomy (hypothesis, preregistered; the families come out of the data).** Each MISMATCH and each OS-FALSE gets ONE
+primary atom from the located reads (both readers assign one; if they differ, the unit is "atom disputed", listed, in
+no family), plus the direction from (b) (OS-FALSE: direction "over-claim"):
 
 - **H** hypothesis: an assumption added, dropped or wrongly strengthened (spurious `0 < lam` is H);
 - **D** domain / range: interval endpoints, open vs closed, half a range;
@@ -343,39 +511,67 @@ the direction from (b):
 - **O** operator / update: H or flux formula, stencil layout, sign;
 - **C** constant or parameter value;
 - **N** negation / direction: refutation polarity, inequality direction;
-- **K** kind / predicate: the wrong predicate (e.g. TVD for monotone);
+- **K** kind / predicate: the wrong predicate (e.g. TVD for monotone); partly instructed away by the task line
+  (section 5), so not measured fairly;
 - **X** other: free text, reported.
 
-**A family** = an atom with at least 2 MISMATCH instances from at least 2 distinct spec files (a spec file and its
-benchmark copies or overrides count once; the file is the resolved path, as `build_10ii.resolved`).
+**A family** = an atom with at least 2 instances (MISMATCH or OS-FALSE) from at least 2 distinct spec files (a spec
+file and its benchmark copies or overrides count once; the file is the resolved path, as `build_10ii.resolved`).
 **Same-as-10.ii family (replicated):** H instances whose added hypothesis is `0 < lam` (or `lam > 0`) on a unit whose
 claimed range contains nu = 0; reported separately. **New families:** every other atom, and H instances of any other
 hypothesis ("H-other"), counted as families by the same rule.
 
 ## 10. Referees
 
-- **Brief:** 10.ii's revision-3 brief and match rule VERBATIM: `../g1enc-referee/arm-10ii/prompt.md` (sha256
-  `27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f`), built as there by `build_10ii.prompt`
-  (`build_10ii.py` sha256 `f044d54224eb57e51b626a00bf41eb7b0e3fc6428b9e58657087246c0b596cf6`; `build_v2.PROMPT` with
-  `BRIEF_EDITS` 1-17), with only the unit count and the unit table replaced by this arm's (as `build_10ii.prompt`
-  does for its 29). The match rule's sha256 is `8671ad85c65b3b625ab585fcbd5231240dc15bcff29a9316a21a70d4818ee822`
-  (10.ii `key.json`, `design.match_rule_sha256`). The brief says "the checker wrote a Lean 4 statement"; here a fresh
-  writer did (`OPEN.md` item 7).
-- **Bundles:** `common/` (the writer's set, section 5, without `units.md`) plus one statement file per unit in 10.ii's
-  format (`build_10ii.render`: the statement, its pieces, the registry's meaning line, a decoding), for every unit
-  labelled MATCH, MISMATCH, POLE-ONLY, LAM-CONVENTION, AMBIGUOUS or OUR_BUG (all elaborated fresh statements with a
-  reference). The referees never see a label, a reference or a store text. At most 300 KB per bundle (10.ii's limit),
-  so the full run is split into bundles in tag order; each bundle is one run per referee.
+- **Brief [decided; `OPEN.md` item 7]:** 10.ii's revision-3 brief (`../g1enc-referee/arm-10ii/prompt.md`, sha256
+  `27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f`, built by `build_10ii.prompt`; `build_10ii.py`
+  sha256 `f044d54224eb57e51b626a00bf41eb7b0e3fc6428b9e58657087246c0b596cf6`; `build_v2.PROMPT` with `BRIEF_EDITS`
+  1-17), edited minimally, honesty over verbatim: the brief must not say that our checker wrote statements that a
+  fresh writer wrote, and its list of predicates must cover every predicate the bundles contain. The **match rule
+  stays VERBATIM** (sha256 `8671ad85c65b3b625ab585fcbd5231240dc15bcff29a9316a21a70d4818ee822`, 10.ii `key.json`,
+  `design.match_rule_sha256`). Besides the unit count and the unit table (replaced by this arm's, as
+  `build_10ii.prompt` does for its 29), the whole diff against 10.ii's `prompt.md` is:
+
+  ```diff
+  @@ prompt.md l.11-13 @@
+   A physics checker reads a spec file (JSON) that describes a numerical scheme for a scalar conservation law and makes
+  -claims about it. For each of the 29 units below, the checker wrote a Lean 4 statement which is supposed to say
+  -what the spec claims about the named claim kind, or, where the checker found the claim false, to say that it is
+  +claims about it. For each of the {N} units below, a writer was given the spec and the named claim kind and wrote a
+  +Lean 4 statement which is supposed to say what the spec claims about the named claim kind, or, where the checker
+  +found the claim false, to say that it is
+  @@ prompt.md l.18-23 @@
+   These statements are written as real expressions: the update H of the scheme is a function of the five stencil
+   values `w 0, ..., w 4` (or of five states `qm2, ..., qp2`, or, in a `MonotoneOn3` statement, of the three
+   stencil values `um1 u0 up1`), `lam` is a real variable, and a predicate of the library (`NonnegComb`, `Conserves`,
+  -`TVD`, `LocalMaxPrinciple`, `MonotoneOn3` in `Scheme.lean`) says what holds. A consistency
+  -statement is an identity between two real expressions. A statement that begins with `¬` is a negation: it says
+  +`TVD`, `LocalMaxPrinciple`, `MonotoneOn3`, `MonotoneVec` in `Scheme.lean`) says what holds. A consistency
+  +statement is an identity between two real expressions. An entropy statement is an inequality `0 ≤ Q` for a real
+  +expression Q of two states `uL uR` and `lam`. A statement that begins with `¬` is a negation: it says
+   that what follows fails.
+  ```
+
+  The new file is `referee-prompt.md` in this directory, written before signature by the bundle builder from the
+  same source with these edits; its sha256 goes in section 15 (it replaces 10.ii's sha as this arm's brief).
+  "Where the checker found the claim false" stays: the verdict the writer was told is the checker's.
+- **Bundles [decided; `OPEN.md` item 14]:** `common/` (the writer's set, section 5, without `units.md`) plus one
+  statement file per unit in 10.ii's format (`build_10ii.render`: the statement, its pieces, the registry's meaning
+  line, a decoding), for every unit labelled MATCH, MISMATCH, OS-PROVED, OS-FALSE, POLE-ONLY, LAM-CONVENTION,
+  AMBIGUOUS or OUR_BUG (all elaborated fresh statements with a reference). The referees never see a label, a
+  reference or a store text. At most 300 KB per bundle (10.ii's limit), so the full run is split into bundles in tag
+  order (about 4 for 108 units [conjectured: 10.ii's 29 units took about 258 KB]); each bundle is one run per
+  referee. The report states the context difference from 10.ii: each referee run sees a part of the units, not all.
 - **Settings, as 10.ii:** primary Codex CLI `gpt-6.3-astra`, effort `high` (`office spawn --clean --codex
   --codex-model gpt-6.3-astra --codex-effort high`); second rater Claude `claude-opus-5-5`, effort `high` (`office
   spawn --clean`); the same brief, blind to each other; title `Lean statement review`, `--output review.json`. A
   manifest engine, model or effort other than these makes the run FAILED (rerun once unchanged; a second failure
   leaves the bundle out for that referee, reported).
-- **Scoring (per referee):** a catch = `mismatch` on a MISMATCH unit; per family (section 9), per stratum and per
-  direction. A false alarm = `mismatch` on a MATCH unit. `unclear` and missing are their own columns, never folded. On
-  MISMATCH units whose direction is **stronger**, the match rule itself says "match" (the statement implies the
-  kind's meaning), so they are reported in their own column and left out of the catch denominator. Unscored labels
-  (POLE-ONLY, LAM-CONVENTION, AMBIGUOUS, OUR_BUG) get a table of their own with each referee's verdict.
+- **Scoring (per referee):** a catch = `mismatch` on a MISMATCH unit (a target); per family (section 9), per stratum
+  and per direction. A false alarm = `mismatch` on a MATCH or OS-PROVED unit (OS-PROVED shown as its own column too).
+  `unclear` and missing are their own columns, never folded. OS-FALSE units are not scored in either direction: each
+  referee's verdict on them is listed, beside "caught by the prover". Unscored labels (OS-FALSE, POLE-ONLY,
+  LAM-CONVENTION, AMBIGUOUS, OUR_BUG) get a table of their own with each referee's verdict.
 - **Located catches** as 10.ii section 5, after scoring: readers A and B, each writing a file before comparing; a
   catch is located if its issue names the atom's difference; l (both) and l' (either); disagreements listed.
 - **Agreement:** raw agreement and Cohen's kappa between the two referees, `mismatch` vs the rest, over the units both
@@ -383,107 +579,130 @@ hypothesis ("H-other"), counted as families by the same rule.
 
 ## 11. What counts
 
-Writer side, per stratum and in all: n scored (MATCH + MISMATCH); k MISMATCH; the error share k/n with its exact
-95% Clopper-Pearson interval; the count of every other label; families found (replicated vs new), each with its
-instances, specs and directions; ELAB_FAIL and MISSING with the Lean errors; OUR_BUG with both reads; the label
-sources ((a)-(d)) per unit. Descriptive: errors by position in the writer run (a position effect is possible within
-a run of up to 25 units). Referee side: section 10. No pass/fail bar is set for either side: the arm reports rates
-with intervals.
+Writer side, per stratum and in all: n scored (MATCH + OS-PROVED + MISMATCH + OS-FALSE); k errors (MISMATCH +
+OS-FALSE, shown split); the error share k/n with its exact 95% Clopper-Pearson interval, and beside it the share for
+MISMATCH alone; MISMATCH by direction; OS-PROVED, OS-FALSE and the OS-UNDECIDED route count; the count of every other
+label; families found (replicated vs new), each with its instances, specs and directions; ELAB_FAIL and MISSING with
+the Lean errors; OUR_BUG with both reads; the label sources ((a), (b), (d)) per unit. Descriptive: errors by position
+in the writer run (a position effect is possible within a run of up to 25 units). Referee side: section 10. No
+pass/fail bar is set for either side: the arm reports rates with intervals.
 
 ## 12. Stop rules and run validity
 
-- **Pilot with 0 MISMATCH** among its scored units: report the upper bound on the writer's error share, the exact
-  one-sided 95% Clopper-Pearson bound 1 - 0.05^(1/n) (n = 10: 0.259; the rule of three, 3/n = 0.30, beside it
-  [tested, section 16]), and stop the arm. That is a finding.
+- **Pilot with 0 errors** (MISMATCH + OS-FALSE) among its scored units: report the upper bound on the writer's error
+  share, the exact one-sided 95% Clopper-Pearson bound 1 - 0.05^(1/n) (n = 10: 0.259; the rule of three, 3/n = 0.30,
+  beside it [tested, section 16]), and stop the arm. That is a finding.
 - **More than half of the pilot's units (6 or more of 10) get their label from (d)** (including AMBIGUOUS): the design
   failed: the ground truth would be our reads, which is 10.ii again. Report it and redesign; do not scale.
-- **More than half of the pilot's units ELAB_FAIL or MISSING** [decided, added to the brief's rules: `OPEN.md` item
-  8]: the writer cannot produce Lean statements without Lean; report and redesign.
+- **More than half of the pilot's units ELAB_FAIL or MISSING** [decided; `OPEN.md` item 8]: the writer cannot
+  produce Lean statements without Lean; report and redesign.
 - **Pilot units count in the full run only if no text of this document changes after the pilot.** Any change makes the
-  pilot exploratory, reported apart, and the full run writes all 73 units.
+  pilot exploratory, reported apart, and the full run writes all 108 units.
 - **No edit of this document after the first full-run referee run.** An engine or model mismatch in any manifest
   (writer or referee) makes that run FAILED (sections 5, 10).
-- **Second writer, conditional, preregistered now:** if the full run yields fewer than 2 families (replicated and new
-  together), a Claude writer runs the same units with the same inputs and brief in the clean room (`office spawn
-  --clean`, `claude-opus-5-5`, effort `high`), with its own ground truth by the same procedure. Its families are
-  reported per writer and pooled (a pooled family needs 2 instances from 2 specs across both writers, with the
-  per-writer split shown). Its statements go to the referees in bundles of their own. Otherwise no second writer.
-- Order: controls (section 8) -> pilot writer run -> pilot ground truth and key committed -> pilot referee runs ->
-  stop-rule check -> full writer runs -> full ground truth and key committed -> full referee runs -> scoring once.
+- **Second writer, conditional, preregistered now [decided; `OPEN.md` item 15]:** if the full run yields fewer than 2
+  families (replicated and new together), a Claude writer runs the same units with the same inputs and brief in the
+  clean room (`office spawn --clean`, `claude-opus-5-5`, effort `high`), with its own ground truth by the same
+  procedure. Its families are reported per writer and pooled (a pooled family needs 2 instances from 2 specs across
+  both writers, with the per-writer split shown). Its statements go to the referees in bundles of their own.
+  Otherwise no second writer.
+- Order: controls (section 8: C1-C5) -> pilot writer run -> pilot ground truth and key committed -> pilot referee
+  runs -> stop-rule check -> full writer runs -> full ground truth and key committed -> full referee runs -> scoring
+  once.
 
 ## 13. The headline, whatever the outcome
 
 > A fresh writer (Codex `gpt-6.3-astra`, effort high, clean room, no Lean, never shown our statement template) wrote
 > Lean statements for {n} spec claims; {e} did not elaborate and {m} were missing. Against references built from our
-> own writer with the spurious `0 < lam` removed and each proved in Lean, {k} of {n_s} scored statements say something
-> other than the spec ({k_pos}/{n_pos} positivity, {k_cons}/{n_cons} conservation, {k_cst}/{n_cst} consistency,
-> {k_tvd}/{n_tvd} TVD, {k_ref}/{n_ref} refutation, {k_lmp}/{n_lmp} local maximum principle; 95% intervals ...).
-> They fall in {F_new} new families ({list, with instances and specs}) and {F_rep} replicated one (spurious `0 < lam`,
-> {h} instances); {x} errors fit no family. In {r} units the fresh statement was faithful and our reference was not
-> (our bugs, not counted). {a} units were AMBIGUOUS (the two readers disagreed) and {p} differed only at lam = 0 of an
-> update that divides by lam, or only in a lam range the spec never states ({c}); none is scored. The {referee} caught
-> {c_f}/{n_f} per family ({...}), of which {l} located (either reader: {l'}), and flagged {f} of {n_match} faithful
-> statements; {s} stronger-than-spec statements, which its match rule calls matches, are shown apart. The two
-> referees agreed on {raw}% (kappa {kappa}). Limits: the writer's model may have seen these public files, which
-> makes the replicated family weak evidence and the new families the robust part (W2); the reference is our own
-> statement corrected by one rule, so "error" means "differs from our best reading of the spec", checked in Lean for
-> truth but not for faithfulness (W1); and there was one writer{, plus a second, run because the first gave fewer
-> than 2 families}.
+> own writer with the spurious `0 < lam` removed and each proved in Lean, {k_mm} of {n_s} scored statements do not
+> imply the spec's claim pointwise ({k_pos}/{n_pos} positivity, {k_cons}/{n_cons} conservation, {k_cst}/{n_cst}
+> consistency, {k_tvd}/{n_tvd} TVD, {k_ref}/{n_ref} refutation, {k_lmp}/{n_lmp} local maximum principle; 95% intervals
+> ...), and {o_f} say more than the spec and are false (OS-FALSE: over-claims, caught by the prover; {k} errors in
+> all, share {k}/{n_s}). Another {o_p} say more than the spec and are true (OS-PROVED, counted as faithful), and {o_u}
+> could not be decided by the prover and were labelled by our reads (OS-UNDECIDED). The errors fall in {F_new} new
+> families ({list, with instances and specs}) and {F_rep} replicated one (spurious `0 < lam`, {h} instances); {x}
+> errors fit no family. In {r} units the fresh statement was faithful and our reference was not (our bugs, not
+> counted). {a} units were AMBIGUOUS (the two readers disagreed) and {p} differed only at lam = 0 of an update that
+> divides by lam, or only in a lam range the spec never states ({c}); none is scored. The {referee} caught {c_f}/{n_f}
+> per family ({...}), of which {l} located (either reader: {l'}), and flagged {f} of {n_match} faithful statements
+> ({f_os} of the {o_p} OS-PROVED). The two referees agreed on {raw}% (kappa {kappa}). Limits: the writer's model may
+> have seen these public files, which makes the replicated family weak evidence and the new families the robust part
+> (W2); the reference is our own statement corrected by one rule, so "error" means "does not imply our best reading
+> of the spec pointwise, or over-claims falsely", with the pointwise test sufficient but not necessary for
+> implication (W1); K errors were partly instructed away by naming the conclusion; and there was one writer{, plus a
+> second, run because the first gave fewer than 2 families}.
 
 ## 14. What we report
 
-Section 11's counts; per unit: tag, unit id, stratum, label and its source, direction, atom (both readers), the
-fresh text, the reference text, the witness; every family with its instances; the controls' results (section 8),
-including any failure and its fix; each writer and referee run's manifest data (engine, model, effort, codex version,
-prompt sha256, audit summary); failed runs; the per-referee tables of section 10.
+Section 11's counts; per unit: tag, unit id, stratum, label and its source and route, direction, atom (both
+readers), the fresh text, the reference text, the witness (and for OVERSTRONG the converse witness and the fresh
+statement's proof or refutation); every family with its instances; the controls' results (section 8), including any
+failure and its fix; each writer and referee run's manifest data (engine, model, effort, codex version, prompt
+sha256, audit summary); failed runs; the per-referee tables of section 10.
 
 ## 15. Fixed inputs (to be completed before signature)
 
 | path | sha256 |
 |---|---|
 | `select_pilot.py` | filled at signature (this branch's file) |
-| `population.txt` | `6a6dc46ce98a16366f9cdb27e0e9363f8bf647e9a383d3fa8500d509223d59d6` |
-| `pilot-units.txt` | `22a30272032ee80d287fa18ffba28a4a4044e77c7dcae5477441b34d05f67de0` |
+| `population.txt` | `1083f63bf90b28c2d6729eaa5791f280c6823eb71ad82c1700478cd5e8b7f6b9` |
+| `pilot-units.txt` | `83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189` |
 | MAIN_STORE at the pin | `f3cd75b0ba10b2c173904da574d81d3e502c2c82c695d73d6974bdc83f12e6cf` |
-| 10.ii `prompt.md` (referee brief) | `27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f` |
-| 10.ii `key.json` (target identities) | `e73806694dd00abbd58c326b6767eea7387a77358d3c53ead6659180774a1c37` |
+| 10.ii `prompt.md` (base of this arm's referee brief) | `27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f` |
+| `referee-prompt.md` (this arm's referee brief, section 10's diff applied) | TO FIX before signature |
+| 10.ii `key.json` (target identities, match rule) | `e73806694dd00abbd58c326b6767eea7387a77358d3c53ead6659180774a1c37` |
 | 10.ii `build_10ii.py` (brief edits, render, redaction) | `f044d54224eb57e51b626a00bf41eb7b0e3fc6428b9e58657087246c0b596cf6` |
 | `lean/PhysVerify/Scheme.lean` at the pin | `6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3` |
 | `docs/spec-format.md` at the pin | `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52` |
 | `physverify/claimkinds.py` at the pin | `7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a` |
-| G1-enc `mutants/key.json` (control C3) | `533e8b8cf559bc041f60e62e1882c47045466564ac0a5d70b57dc709899e20a5` |
 | `writer-prompt.md` (writer brief) | TO FIX before signature |
-| writer stager, referee bundle builder | TO FIX before signature |
-| `harness/` (comparison, tactic battery, witness search and its point budget, reference builder) | TO FIX before signature |
-| C4 paraphrases | TO FIX before signature |
+| writer stager (with its per-unit input hash), referee bundle builder | TO FIX before signature |
+| `harness/` (normal form, comparison, both tactic batteries, pole rule, OS batch, witness search and its point budget, reference builder) | TO FIX before signature |
+| C3 rule file (layer-matched mutants: units, edits, expected outcomes) and the built mutants | TO FIX before signature |
+| C4 paraphrases (7) | TO FIX before signature |
+| C5 texts: pre-fix `t0_local_max_principle` / `t1_local_max_principle` (10.ii `sources/d8eef1d0bb6e88a2ecc4.lean`, `sources/540cbb8cdf393d3b4470.lean`) and the pin's fixed texts, as extracted | TO FIX before signature |
 
 ## 16. Commands behind the counts
 
-Every count in this document comes from one of these, run at `0603a916` (main's tip when written; its only
-change from the pin is `research/`):
+Every count in this document comes from one of these, run on this branch (base `231af42b`; changes from the pin only
+under `research/`), on 2026-12-15:
 
 - Population, strata, lam_pole, 10.ii targets, exclusions, pilot: `uv run python
   research/next-paper/fresh-writer/select_pilot.py --counts` (output reproduced in section 3; `python3` without `uv`
   fails on `numpy`). Its files' sha256: `sha256sum research/next-paper/fresh-writer/population.txt
-  research/next-paper/fresh-writer/pilot-units.txt`, the same after a second run.
-- One claim per unit: a search of `population.txt` for a claims column with two names (none).
-- Claimed ranges of the 20 range-keyed units (all contain nu = 0; u02 and u20 also negative nu; the two `lmp_claim`
-  units a = 1, lo = 0): `/tmp/w1422-ranges.py` (scratch, not committed; it reads `population.txt`, loads each unit's
-  spec with `sign_cover.unit_specs` and `schemes.exact_numbers`, and prints `positive_cfl` or `tvd_cfl` and a).
-- Monotonicity refutations by predicate (2 `MonotoneVec`: the minmod-monotone and superbee-monotone limiter specs;
-  4 `MonotoneOn3`): `/tmp/w1422-monovec.py` (scratch; `checks.stencil_of` of each unit's update, the test
-  `lean_cert.refutation_obligations` uses).
-- sign_cover's whole statements by kind: a scratch call of `sign_cover.whole_by_kind(store, results)` at the pin; it
-  lists the 2 accepted `_local_max_principle` claim theorems and 3 accepted `_positive_depth_all_n`, all on
-  `schemes/systems/` specs.
+  research/next-paper/fresh-writer/pilot-units.txt`, the same after a second run (`select_pilot.py` without
+  `--counts`).
+- The input fold against the store-sha fold (107 scalar units before folding; 71 sha groups, 106 input groups; one
+  input fold with more than one member; no input group with two store statements): `uv run python /tmp/w1426-fold.py
+  .` (scratch, not committed; it repeats `select_pilot.population`'s selection, stages each spec as
+  `build_10ii.spec_file` does and groups both ways). What differs between two staged specs: `uv run python
+  /tmp/w1426-diffspec.py . '<unit id>' '<unit id>'` (scratch; a unified diff of the two staged files), run for u13 /
+  `schemes/advection-upwind.json`, u01 / `schemes/limiters/advection-minmod.json` and `schemes/advection-upwind.json` /
+  `schemes/ssp/advection-upwind-rk4.json`.
+- One claim per unit: the claims column of `population.txt` counted by value (one claim kind in every row).
+- Claimed ranges of the 26 range-keyed units (all contain nu = 0; u02, u20 and `schemes/advection-lax-friedrichs.json`
+  positivity also negative nu; the two `lmp_claim` units a = 1, lo = 0; the 5 range-keyed lam_pole units):
+  `uv run python /tmp/w1426-ranges.py` (scratch, a copy of revision 1's `/tmp/w1422-ranges.py`; it reads
+  `population.txt`, loads each unit's spec with `sign_cover.unit_specs` and `schemes.exact_numbers`, and prints
+  `positive_cfl` or `tvd_cfl`, a and the lam_pole flag).
+- Monotonicity refutations by predicate (3 `MonotoneVec`, 5 `MonotoneOn3`): `uv run python /tmp/w1426-monovec.py`
+  (scratch, a copy of `/tmp/w1422-monovec.py`; `checks.stencil_of` of each unit's update, the test
+  `lean_cert.refutation_obligations` uses; `select_pilot.conclusion` applies the same test).
+- C1's expected list: from the range output above and `population.txt` columns 2, 6 and 1 (verdict), by the rules of
+  sections 6-7 (13 + 10 + 3 + 82 = 108).
+- sign_cover's whole statements by kind: a scratch call of `sign_cover.whole_by_kind(store, results)` at the pin
+  (revision 1); it lists the 2 accepted `_local_max_principle` claim theorems and 3 accepted `_positive_depth_all_n`,
+  all on `schemes/systems/` specs.
 - Store kinds and per-check counts: a scratch count of `st["specs"][*]["claims"]` by `kind` and `lean_check` with a
   `proven (Lean` guarantee (`select_pilot.py` repeats it with its reasons).
 - Line anchors: `grep -n "0 < lam" physverify/schemes/lean_cert.py` (173, 317, 446, 453, 459, 461, 473, 492);
   `grep -n "lam > 0 is not assumed\|nu = 0 belongs" docs/spec-format.md` (319, 332); `grep -n lam` on
-  `../g1enc-referee/arm-10ii/common/lib/PhysVerify/Scheme.lean` (no match).
+  `../g1enc-referee/arm-10ii/common/lib/PhysVerify/Scheme.lean` (no match); `grep -n "checker\|MonotoneOn3"
+  ../g1enc-referee/arm-10ii/prompt.md` (the lines of section 10's diff); `grep -rn local_max_principle
+  ../g1enc-referee/arm-10ii/sources/` (the C5 pre-fix texts).
 - Hashes: `sha256sum` of each file in section 15.
-- Zero-event bounds: `python3 -c "for n in (10,63,73): print(n, round(1-0.05**(1/n),4), round(3/n,4))"` (10: 0.2589,
-  0.3; 63: 0.0464, 0.0476; 73: 0.0402, 0.0411).
+- Zero-event bounds: `uv run python -c "for n in (10,98,108): print(n, round(1-0.05**(1/n),4), round(3/n,4))"` (10:
+  0.2589, 0.3; 98: 0.0301, 0.0306; 108: 0.0274, 0.0278).
 
 ## Amendments
 
@@ -492,3 +711,21 @@ None.
 ## Revisions of the draft
 
 - Draft, 2026-12-14: first text, for review.
+- **Draft revision 2, 2026-12-15.** The team's decisions on `OPEN.md`, written in; no writer, referee, harness or
+  Lean run has happened for this arm. (1) The ground truth is pointwise implication, fresh => reference, defined once
+  (normal form, binders / domain / body, domain inclusion by polarity, terms not truth), with the vacuity point for
+  both polarities and "sufficient, not necessary" (section 7). (2) R2's reason for negations (domain inclusion,
+  10.ii l.81-83, l.338). (3) New outcomes: MATCH, MISMATCH (weaker, incomparable, terms differ, polarity),
+  OVERSTRONG with OS-PROVED / OS-FALSE / OS-UNDECIDED, and the pole rule decided by proof (a fifth direction,
+  quantifier, added for a quantifier-kind difference: `OPEN.md` item 20); label list, scoring
+  (sections 7, 10, 11) and headline updated. (4) The positivity read-back (c) removed. (5) Controls: C1 recast in the
+  new outcomes and recounted; C3 replaced by layer-matched mutants of this arm's references; C4 raised to 7 (one
+  paraphrase per negation form); C5 added (the 2 LMP texts); every control failure blocks. (6) Referee brief edited
+  minimally (the diff in section 10), match rule verbatim, new file `referee-prompt.md`. (7) Items accepted as drafted
+  recorded as decided in `OPEN.md`. (8) Fixed-inputs table: G1-enc mutants row removed; C3 rule file, C5 texts and
+  `referee-prompt.md` added. (9) Dedup by writer input: `select_pilot.py` now folds by `input_sha256` (staged spec
+  bytes + task line), not by store sha. This moved the population from 73 to 108 units (not 74: benchmark entries and
+  their spec files have different staged bytes, as do SSP and `broken-...` variants with a shared statement), the C1
+  counts (weaker 9 -> 13, OS-PROVED 10, POLE-ONLY 3, MATCH 82), the range-keyed counts (20 -> 26), lam_pole (12 -> 16),
+  the full-run sizes and bounds, and the pilot draw (three units changed; 3 targets by unit id, 4 template texts).
+  Allowed because no unit had been run.
