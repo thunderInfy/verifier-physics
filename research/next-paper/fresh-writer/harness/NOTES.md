@@ -228,3 +228,29 @@ uv run python research/next-paper/fresh-writer/harness/equiv.py --statements <st
   `if`, `|x|`, `max`/`min` in a fresh statement through Lean (parsed and evaluated in Python only); body witnesses
   for MonotoneOn3 and Conserves through Lean beyond what D3 happened to exercise (see TABLES.md); the spawn command
   (printed, never run).
+
+## v2 (2026-12-15)
+
+Items of the v2 brief, in the order they were committed. The first version's outputs (`dryrun/`) are kept as its
+record.
+
+### Input dedup (`stage_writer.py`, item 4) [code; tested]
+
+Key = sha256(the staged spec bytes as `B.spec_file` writes them + `\n` + the unit's `tasks.md` line with the id
+removed: the id column and the id in the spec path). Units with one key are staged once, under the first unit key of
+the group in sorted order; the `--map` file is now the stage manifest `{ids, duplicates, input_sha256}`, and
+`equiv.py --ids` scores the one fresh statement of an id against every unit of its group.
+
+- **The brief's expected collapse does not hold** [tested]: the Lax-Friedrichs, minmod and superbee pairs across the
+  two stores do NOT collapse under this key. The `benchmark/scheme-claims` copy of a root spec stages a
+  `named_claims` list with the benchmarked claim only (the Lax-Friedrichs copy also has no `test` block), and the
+  writer sees those bytes; every other field is equal (`test_input_dedup_collapses_identical_inputs_only`). Over the
+  121 harness units one pair collapses: the superbee wide-CFL tv_increase reading in both stores. Root
+  `schemes/advection-upwind.json #2` stays apart from `outside upwind-advection.json #1`, as the brief expects. The
+  key was kept as decided; the test asserts what the data gives.
+- **Against population.txt on main (bbf70288, 108 units, folded by writer input)** [tested, `controls.py map`]: every
+  row maps to exactly one harness unit key, and the partition is the same as this key's (the one fold is the same
+  superbee wide-CFL pair). The sha strings differ on all 108 rows: `select_pilot.input_sha256` hashes PREREG-S
+  section 5's task line (claims, holds / fails, stratum, conclusion), the stager its own `tasks.md` line (claim
+  field, claim kind with its registry gloss, task). The stager's task line is not yet the PREREG's (it does not name
+  the conclusion predicate, `OPEN.md` item 6): to be aligned when the writer stager is fixed for signature.

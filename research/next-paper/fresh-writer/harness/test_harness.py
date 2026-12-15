@@ -207,6 +207,51 @@ def test_scan_refuses_a_leaky_folder(tmp_path):
         assert SW.scan(tmp_path, ["common/a.md"], []), doc
 
 
+LF_PAIR = ('benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}] #0',
+           'schemes/advection-lax-friedrichs.json #2')
+MINMOD_PAIR = ('benchmark/scheme-claims ["../../schemes/limiters/advection-minmod.json", {}] #1',
+               'schemes/limiters/advection-minmod.json #2')
+SUPERBEE_PAIR = ('benchmark/scheme-claims ["../../schemes/limiters/advection-superbee.json", {}] #0',
+                 'schemes/limiters/advection-superbee.json #2')
+SUPERBEE_WIDE_PAIR = ('benchmark/scheme-claims ["../../schemes/limiters/broken-advection-superbee-wide-cfl.json", {}] #0',
+                      'schemes/limiters/broken-advection-superbee-wide-cfl.json #0')
+UPWIND_PAIR = ('benchmark/outside ["upwind-advection.json", {}] #1', 'schemes/advection-upwind.json #2')
+
+
+def _dedup(pairs):
+    refs = json.loads((HERE / "data" / "references.json").read_text())["references"]
+    keys = [k for p in pairs for k in p]
+    specs = SW.B.sign_cover().unit_specs({SW.ref_uid(k) for k in keys})
+    return SW.dedup(keys, refs, specs), refs, specs
+
+
+def test_input_dedup_collapses_identical_inputs_only():
+    """Item 4. The input key is the staged spec bytes plus the id-free task line. Units whose staged input is
+    byte-identical collapse (the superbee wide-CFL tv_increase reading in both stores); root
+    schemes/advection-upwind.json #2 stays apart from outside upwind-advection.json #1 (their visible fields differ).
+    The LF, minmod and superbee pairs across the two stores do NOT collapse under this key: the benchmark copy
+    stages a `named_claims` list with the benchmarked claim only (LF: also no `test` block), which the writer sees.
+    The brief expected these three to collapse; that is reported, the key is kept as decided."""
+    groups, refs, specs = _dedup([SUPERBEE_WIDE_PAIR, UPWIND_PAIR, LF_PAIR, MINMOD_PAIR, SUPERBEE_PAIR])
+    assert groups[sorted(SUPERBEE_WIDE_PAIR)[0]] == sorted(SUPERBEE_WIDE_PAIR)
+    for a, b in (UPWIND_PAIR, LF_PAIR, MINMOD_PAIR, SUPERBEE_PAIR):
+        assert groups[a] == [a] and groups[b] == [b]
+    for a, b in (LF_PAIR, MINMOD_PAIR, SUPERBEE_PAIR):
+        sa, sb = (json.loads(SW.B.spec_file(specs[SW.ref_uid(k)])) for k in (a, b))
+        assert sa["named_claims"] != sb["named_claims"]
+        assert {k: v for k, v in sa.items() if k not in ("named_claims", "test")} == \
+            {k: v for k, v in sb.items() if k not in ("named_claims", "test")}
+
+
+def test_stage_manifest_stages_each_input_once(tmp_path):
+    groups, refs, specs = _dedup([SUPERBEE_WIDE_PAIR, UPWIND_PAIR])
+    man = SW.manifest([k for p in (SUPERBEE_WIDE_PAIR, UPWIND_PAIR) for k in p], refs, specs)
+    assert len(man["ids"]) == 3
+    assert sorted(len(v) for v in man["duplicates"].values()) == [1, 1, 2]
+    assert all(man["ids"][n] == man["duplicates"][n][0] for n in man["ids"])
+    assert len(set(man["input_sha256"].values())) == 3
+
+
 def test_stage_refuses_and_leaves_nothing(tmp_path, monkeypatch):
     out = tmp_path / "run"
     ids, bad = SW.stage(["no such unit #0"], out)

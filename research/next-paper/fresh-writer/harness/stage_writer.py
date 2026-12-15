@@ -19,6 +19,12 @@ What it writes into --out (which must be empty, outside the repository and free 
   schema.md                  the output schema, statements.json, and the Lean context the statements are read in.
 Ids are neutral (w01, w02, ... in a seeded order); the id -> unit map goes to --map, outside --out.
 
+Input dedup: two units whose writer input is the same are staged once. The input key of a unit is the sha256 of its
+staged spec bytes (B.spec_file, as written here) and its task line with the neutral id removed (the id column and the
+id in the spec path); units with one key form a group, staged under the first unit key of the group in sorted order.
+The --map file is the stage manifest: {"ids": {id: unit key}, "duplicates": {id: [every unit key of its group]},
+"input_sha256": {id: key}}; equiv.py scores the one fresh statement of an id against every unit of its group.
+
 Refusals (exit 1, --out removed): the arm-10.ii folder fails its registered hashes (stage_10ii.verify: the builder
 and excerpts reused here are the registered ones); a staged file is not byte-identical to what was planned; a unit's
 claim kind is not quoted in the claim-kinds excerpt; the scan finds a forbidden token in any staged path or byte:
@@ -97,6 +103,24 @@ def neutral_ids(keys: list[str], seed: int) -> dict[str, str]:
     return {f"w{i + 1:02d}": k for i, k in enumerate(order)}
 
 
+ID_HOLE = "<id>"
+
+
+def input_key(ref: dict, spec_bytes: bytes) -> str:
+    """sha256 of what the writer is given for one unit: the staged spec bytes and the task line without its id."""
+    import hashlib
+    return hashlib.sha256(spec_bytes + b"\n" + task_line(ID_HOLE, ref).encode()).hexdigest()
+
+
+def dedup(keys: list[str], refs: dict, specs: dict) -> dict[str, list[str]]:
+    """{representative unit key: [every unit key with the same input key]}, the representative being the first in
+    sorted order; specs is {uid: spec} as sign_cover.unit_specs returns it."""
+    groups: dict[str, list[str]] = {}
+    for k in sorted(keys):
+        groups.setdefault(input_key(refs[k], B.spec_file(specs[ref_uid(k)])), []).append(k)
+    return {g[0]: g for g in groups.values()}
+
+
 def task_line(nid: str, ref: dict) -> str:
     from physverify.claimkinds import KINDS
     kind = ref["claim"]
@@ -149,8 +173,16 @@ def claim_quoted(refs: dict, ids: dict, excerpt: bytes) -> list[str]:
             if f'"{refs[k]["claim"]}"' not in text]
 
 
+def manifest(keys: list[str], refs: dict, specs: dict, seed: int = SEED) -> dict:
+    """The stage manifest: neutral ids for the distinct inputs, each id's group of unit keys, each id's input key."""
+    groups = dedup(keys, refs, specs)
+    ids = neutral_ids(list(groups), seed)
+    return {"ids": ids, "duplicates": {nid: groups[k] for nid, k in ids.items()},
+            "input_sha256": {nid: input_key(refs[k], B.spec_file(specs[ref_uid(k)])) for nid, k in ids.items()}}
+
+
 def stage(keys: list[str], out: Path, seed: int = SEED) -> tuple[dict, list[str]]:
-    """(id map, problems). On any problem nothing is left in out."""
+    """(stage manifest, problems). On any problem nothing is left in out."""
     if out.exists() and any(out.iterdir()):
         return {}, [f"{out} exists and is not empty"]
     bad = [f"arm 10.ii: {x}" for x in STAGE10.verify()]
@@ -158,8 +190,9 @@ def stage(keys: list[str], out: Path, seed: int = SEED) -> tuple[dict, list[str]
     missing = [k for k in keys if k not in refs]
     if bad or missing:
         return {}, bad + [f"no reference for {k}" for k in missing]
-    ids = neutral_ids(keys, seed)
     specs = B.sign_cover().unit_specs({ref_uid(k) for k in keys})
+    man = manifest(keys, refs, specs, seed)
+    ids = man["ids"]
     files = plan(ids, refs, specs)
     bad += claim_quoted(refs, ids, files["common/claimkinds-excerpt.md"])
     for rel, data in sorted(files.items()):
@@ -175,7 +208,7 @@ def stage(keys: list[str], out: Path, seed: int = SEED) -> tuple[dict, list[str]
     bad += scan(out, staged, secrets)
     if bad:
         shutil.rmtree(out, ignore_errors=True)
-    return ids, bad
+    return man, bad
 
 
 def spawn_command(out: Path, brief: Path | None) -> str:
@@ -205,14 +238,16 @@ def main(argv=None) -> int:
     if STAGE10.BUNDLE_ID.search(str(out).encode()) or re.search(r"pre-?fix|target|decoy", str(out)):
         print(f"REFUSED: the staging path {out} names a bundle id or a role; use a neutral run id")
         return 1
-    ids, bad = stage(units_of(a), out, a.seed)
+    keys = units_of(a)
+    man, bad = stage(keys, out, a.seed)
     if bad:
         print("REFUSED:")
         print("\n".join(bad))
         return 1
     mp.parent.mkdir(parents=True, exist_ok=True)
-    mp.write_text(json.dumps(ids, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
-    print(f"staged {len(ids)} units in {out} (common/, tasks.md, schema.md); byte-identical to the plan; scan: 0 hits")
+    mp.write_text(json.dumps(man, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    print(f"staged {len(man['ids'])} distinct inputs for {len(keys)} units in {out} (common/, tasks.md, schema.md); "
+          "byte-identical to the plan; scan: 0 hits")
     print(f"id map: {mp} (keep it away from the session)")
     print("spawn (not run here):")
     print("  " + spawn_command(out, a.brief))
