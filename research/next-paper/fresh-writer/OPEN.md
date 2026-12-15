@@ -53,6 +53,13 @@ pilot-units-check values (section 12), so editing it after the pilot commit woul
 pilot writer run was staged from that commit on 2026-12-15 (run `s1`, stage manifest `06c5a7d8...`, staged-tree digest
 `712705b5...`, both equal to `signing/STAGING.md`); its files are in `runs/pilot/writer/s1/`.
 
+**The signed commit of revision 9 (2026-12-15).** PREREG-S was signed at revision 9 on main at
+`b6ad12745e282ce82082a1af47907e2a77391fe2` (fast-forward; CI run 49605835138 passed on its gate). As for revision 8,
+main's id is carried here, not in `PREREG-S.md`, whose sha256 is the first of the five pilot-units-check values
+(section 12). Pilot 2's writer run was staged from main `a6a629247016fc36dab4c0c534f2dd545b7d9ab0` on 2026-12-15 (the
+next commit, which changes only `OPEN.md`; run `s2`, stage manifest `0ac19c94...`, staged-tree digest `e256e1c2...`,
+both equal to `signing-rev9/STAGING.md`); its files are in `runs/pilot2/writer/s2/`.
+
 **Blocking signature after revision 8** (history; done at signing, above): the signing-time control rerun; the
 signatures with the fixed inputs.
 
