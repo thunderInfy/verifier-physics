@@ -2139,8 +2139,8 @@ tree is `f5c0b575...`, on 2026-12-15; the only change under `harness/` is `SCORI
   clusters dropped and kept and their zero-error bounds: the 88 keep 85 units in 59 clusters, the 98 keep 93 in 63;
   0.0346 / 0.0353, 0.0495 / 0.0508, 0.0317 / 0.0323, 0.0464 / 0.0476). The same bounds by the command above with n in
   (59, 63, 85, 93).
-- Harness trees (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` after the `SCORING.md`
-  commit (`fe646385...`); `git diff --stat 2fc41941 HEAD -- research/next-paper/fresh-writer/harness` (one file,
+- Harness trees (section 15): `git rev-parse HEAD:research/next-paper/fresh-writer/harness` once the `SCORING.md`
+  edit was committed, which prints the tree `fe646385...`; `git diff --stat 2fc41941 HEAD -- research/next-paper/fresh-writer/harness` (one file,
   `SCORING.md`, 16 insertions, 5 deletions); `git ls-tree -r` of `6a880e8e...`, `f5c0b575...` and `fe646385...`,
   compared by a scratch Python script outside the repository (not committed): 239 entries each, one differing line
   against A'''s tree, six against the controls', the Lean-path blobs identical in all three.
