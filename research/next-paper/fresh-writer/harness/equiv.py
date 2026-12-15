@@ -80,6 +80,18 @@ the split failed) and, when planned, `perm` ({"<σ as a JSON list>": {"perm": bo
 "eqA": bool}}, every σ tried, whatever the outcome; a σ whose alignment fails is recorded all false with
 `not_stated`), else, for k ≥ 2, `perm_note` (why not planned).
 Not covered: a reordering of binders inside the body (e.g. `∀ q w`), and parameters of different counts.
+
+Revision 9, normalizers (normalize.py). Before the plan, N1 (scalar state -> `Fin 1 → ℝ`, in Conserves by form, and
+the consistency state binder picked by normalize.state_binder) and then N2 (a leading `∀ nu` -> `∀ lam`, nu := a*lam,
+a from the unit's spec) rewrite the fresh text F. For every unit where one rewrote it, the batch also holds the
+certificates `n1_u<i>`: `F ↔ N1(F)` and `n2_u<i>`: `N1(F) ↔ N2(N1(F))` (normalize.N1_TAC / n2_tac, with the
+preamble lemmas normalize.LEMMAS), and the plan of the rewritten text under the tag `u<i>n`, beside the raw plan
+`u<i>`. The rewritten plan decides the unit only if every certificate is proved; otherwise the raw plan does, exactly
+as it would with no normalizer (so a rewrite can change the route a unit takes, never give a label on an uncertified
+text). Each unit record has `normalized` ({"N1", "N2": rewrote, "certified": all certificates proved (null: no
+rewrite), "fallback": rewrote but not certified}), and, where a rule rewrote, `normalized_text`, `certificates`
+and `normalized_a`; `normalize_notes` says why a rule that might have applied did not. The output's `normalizer`
+lists the escapes (no rewrite, outcome STRUCTURE_DIFFERS) and the uncertified units.
 The wall-clock limit of the batch is a crash guard: if it is hit the run fails (exit 2) and nothing is written.
 """
 
@@ -97,6 +109,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import leanrun  # noqa: E402
 import leanterm as T  # noqa: E402
+import normalize as NZ  # noqa: E402
 import structure as S  # noqa: E402
 import witness as W  # noqa: E402
 
@@ -140,10 +153,11 @@ def lit(neg: bool, body) -> str:
     return f"¬ ({T.pr(body)})" if neg else f"({T.pr(body)})"
 
 
-def plan(i: int, fresh: str, ref: dict, elig: dict | None = None) -> dict:
-    """The obligations of one unit and what each one means."""
+def plan(i: int, fresh: str, ref: dict, elig: dict | None = None, tag: str | None = None) -> dict:
+    """The obligations of one unit and what each one means (tag: the name stem of its obligations, `u<i>` unless
+    given; the normalized plan of revision 9 uses `u<i>n`)."""
     elig = elig or eligibility(ref)
-    tag = f"u{i:03d}"
+    tag = tag or f"u{i:03d}"
     p = {"elab": f"elab_{tag}", "items": [(f"elab_{tag}", f"({fresh}) → ({fresh})", "intro h\nexact h")],
          "structure": None, "step2": None, "witnesses": [], "python_only": None, "ob": {}, "fresh": fresh, "nf": {}}
     try:
@@ -382,7 +396,7 @@ def _pt(point: dict) -> dict:
 
 
 def os_label(p: dict, ok: dict, accepted: set) -> dict:
-    rec = p["fresh"] in accepted
+    rec = p.get("raw", p["fresh"]) in accepted          # the store records the writer's own text, never N(F)
     if ok.get("os_prove") and ok.get("os_refute"):
         return {"outcome": "HARNESS_ERROR"}
     if ok.get("os_prove") or (rec and not ok.get("os_refute")):
@@ -474,23 +488,135 @@ def accepted_texts() -> dict[str, set]:
     return out
 
 
-def run(statements: dict, refs: dict, heartbeats: int, errors: Path | None = None) -> dict:
+class Specs:
+    """{unit key: the unit's spec}, loaded once on first use (sign_cover.unit_specs, as the stager reads them)."""
+
+    def __init__(self, preset: dict | None = None):
+        self._by_uid = preset
+
+    def __call__(self, key: str) -> dict | None:
+        if self._by_uid is None:
+            import store_units as SU
+            refs = json.loads((DATA / "references.json").read_text())["references"]
+            self._by_uid = SU.B.sign_cover().unit_specs({k.rsplit(" #", 1)[0] for k in refs})
+        return self._by_uid.get(key.rsplit(" #", 1)[0])
+
+
+def normalization(i: int, fresh: str, key: str, ref: dict, spec_of) -> dict:
+    """(revision 9) N1 then N2 on the fresh text (normalize.py) and the Lean certificates of each rewrite:
+    `F ↔ N1(F)` (`n1_u<i>`), `N1(F) ↔ N2(N1(F))` (`n2_u<i>`). N1's state clause lifts the binder
+    `normalize.state_binder` picks (claim kind, reference template, form); N2's `a` comes from the unit's spec
+    (spec_of), never from the fresh text. Returns {"text": the rewritten text (F if nothing applied), "N1", "N2":
+    whether each rewrote, "items": the certificates, "notes": why a rule did not apply where it might have}."""
+    out = {"text": fresh, "N1": False, "N2": False, "items": [], "notes": []}
+    try:
+        t = T.parse(fresh)
+    except T.ParseError:
+        return out
+    tag = f"u{i:03d}"
+    state, why = NZ.state_binder(fresh, ref)
+    if why:
+        out["notes"].append(why)
+    try:
+        t1, c1 = NZ.n1(t, state)
+    except NZ.NormalizeError as ex:
+        t1, c1 = t, 0
+        out["notes"].append(f"N1 refused: {ex}")
+    text1 = T.pr(t1) if c1 else fresh
+    if c1:
+        out["N1"] = True
+        out["items"].append((f"n1_{tag}", f"({fresh}) ↔ ({text1})", NZ.N1_TAC))
+    if NZ.leading_nu(t1):
+        spec = spec_of(key)
+        a, why = NZ.spec_a(spec) if spec is not None else (None, "no spec found for the unit")
+        if a is None:
+            out["notes"].append(f"N2 refused: {why}")
+        else:
+            try:
+                t2, c2 = NZ.n2(t1, a)
+            except NZ.NormalizeError as ex:
+                t2, c2 = t1, 0
+                out["notes"].append(f"N2 refused: {ex}")
+            if c2:
+                text2 = T.pr(t2)
+                out["N2"], out["a"] = True, str(a)
+                out["items"].append((f"n2_{tag}", f"({text1}) ↔ ({text2})", NZ.n2_tac(a)))
+                text1 = text2
+    out["text"] = text1
+    return out
+
+
+def normalized_record(norm: dict, res: dict) -> dict:
+    """`normalized` of a unit record: which rule rewrote the text, whether every certificate was proved (null: no
+    rewrite), whether the unit fell back to its raw text (a rewrite whose certificate was not proved)."""
+    if not norm["items"]:
+        return {"N1": False, "N2": False, "certified": None, "fallback": False}
+    ok = all(res[name] for name, _, _ in norm["items"])
+    return {"N1": norm["N1"], "N2": norm["N2"], "certified": ok, "fallback": not ok}
+
+
+def decide_unit(k: str, st: dict, norm: dict, res: dict, accepted: set, plans: dict) -> dict:
+    """The unit record. The rewritten text decides the unit only if every certificate is proved; otherwise the
+    raw text F does, through exactly the plan an unnormalized unit gets (the invariant of revision 9)."""
+    nrec = normalized_record(norm, res)
+    use_norm = nrec["certified"] is True
+    p = plans[(k, "norm")] if use_norm else plans[(k, "raw")]
+    out = {"ref": st["ref"], **({"id": st["id"]} if "id" in st else {}), **outcome(p, res, accepted),
+           "normalized": nrec}
+    if norm["items"]:
+        out["normalized_text"] = norm["text"]
+        out["certificates"] = {name: res[name] for name, _, _ in norm["items"]}
+        if norm.get("a"):
+            out["normalized_a"] = norm["a"]
+    if norm["notes"]:
+        out["normalize_notes"] = norm["notes"]
+    return out
+
+
+def run(statements: dict, refs: dict, heartbeats: int, errors: Path | None = None, spec_of=None,
+        normalizer=None) -> dict:
+    """All units in one Lean batch. normalizer (tests only): replaces `normalization` (same signature)."""
     keys = sorted(statements)
-    plans, items = {}, []
+    spec_of = spec_of or Specs()
+    normalizer = normalizer or normalization
+    plans, norms, items = {}, {}, []
     for i, k in enumerate(keys):
         ref = refs[statements[k]["ref"]]
-        plans[k] = plan(i, statements[k]["statement"], ref)
-        items += plans[k]["items"]
+        fresh = statements[k]["statement"]
+        plans[(k, "raw")] = plan(i, fresh, ref)
+        items += plans[(k, "raw")]["items"]
+        norms[k] = normalizer(i, fresh, statements[k]["ref"], ref, spec_of)
+        if norms[k]["items"]:
+            np_ = plan(i, norms[k]["text"], ref, tag=f"u{i:03d}n")
+            np_["raw"] = fresh
+            plans[(k, "norm")] = np_
+            items += norms[k]["items"] + np_["items"]
     stats: dict = {}
     res = leanrun.run(items, heartbeats=heartbeats, log=errors, stats=stats)
     acc = accepted_texts()
-    units = {k: {"ref": statements[k]["ref"], **({"id": statements[k]["id"]} if "id" in statements[k] else {}),
-                 **outcome(plans[k], res, acc.get(statements[k]["ref"], set()))} for k in keys}
+    units = {k: decide_unit(k, statements[k], norms[k], res, acc.get(statements[k]["ref"], set()), plans)
+             for k in keys}
     counts = {}
     for u in units.values():
         counts[u["outcome"]] = counts.get(u["outcome"], 0) + 1
-    return {"scoring": "per-direction v3c", "heartbeats": heartbeats, "obligations": len(items),
-            "lean_files": stats["lean_files"], "counts": dict(sorted(counts.items())), "units": units}
+    return {"scoring": SCORING, "heartbeats": heartbeats, "obligations": len(items),
+            "lean_files": stats["lean_files"], "counts": dict(sorted(counts.items())),
+            "normalizer": normalizer_counts(units), "units": units}
+
+
+SCORING = "per-direction v3c, revision 9 (N1/N2, MINMAX_TAC, LC split)"
+
+
+def normalizer_counts(units: dict) -> dict:
+    """The two miss counters of revision 9: escapes (no normalizer rewrote the text and the outcome is
+    STRUCTURE_DIFFERS) and uncertified (a normalizer rewrote it but a certificate was not proved: decided raw)."""
+    def applied(u):
+        n = u.get("normalized") or {}
+        return bool(n.get("N1") or n.get("N2"))
+    return {"applied": sum(applied(u) for u in units.values()),
+            "certified": sum((u.get("normalized") or {}).get("certified") is True for u in units.values()),
+            "escapes": sorted(k for k, u in units.items() if not applied(u) and u["outcome"] == "STRUCTURE_DIFFERS"),
+            "uncertified": sorted(k for k, u in units.items() if (u.get("normalized") or {}).get("fallback"))}
 
 
 def load_statements(path: Path, ids: Path | None, refs: dict) -> tuple[dict, list[str]]:

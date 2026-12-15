@@ -30,7 +30,11 @@ class BatchFailed(Exception):
 
 
 def preamble(heartbeats: int) -> str:
-    return f"set_option linter.all false\nset_option maxHeartbeats {heartbeats}"
+    """The options, then the harness-side lemmas (revision 9): the normalizers' certificate lemmas
+    (normalize.LEMMAS). They are checked in every batch under the same cap; if one fails, its error lies outside
+    every obligation's lines and check_batch rejects every theorem of the file."""
+    import normalize
+    return f"set_option linter.all false\nset_option maxHeartbeats {heartbeats}\n{normalize.LEMMAS}"
 
 
 def run(items: list[tuple[str, str, str]], heartbeats: int = HEARTBEATS, timeout: int | None = None,
