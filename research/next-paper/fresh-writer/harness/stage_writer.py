@@ -85,8 +85,8 @@ Write one JSON object to `statements.json`, one entry per task id in `tasks.md`:
 
   The module is `common/lib/PhysVerify/Scheme.lean` (proofs removed). Use its definitions as they are; define
   nothing new.
-- Write the statement in the spec's own data: numbers as exact rationals, the update or flux written out as a real
-  expression. Where the task says to state that the claim fails, write a statement that says so.
+- Numbers as exact rationals; the update or flux written out as a real expression. Where the task says to state that
+  the claim fails, write a statement that says so.
 - Every id of `tasks.md` must be present. Use `notes` for any doubt about the spec or the claim.
 """
 
