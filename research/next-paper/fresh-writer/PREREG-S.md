@@ -281,6 +281,25 @@ argument (no default). The first pilot's units are read from `pilot-units.txt` (
 `83148562fa01da5463ba0c9b29eb5d5afe4f3284a5cd34b1c39f02c57a1ee189`; column 1 of its 10 rows), and the selector refuses
 if any unit key that could be drawn is a pilot-1 key. This paragraph is committed before the selector is run.
 
+**The draw** [tested: `uv run python research/next-paper/fresh-writer/tools/select_pilot2.py --seed "P2 arm S pilot
+2, 2026-12-15" --out <file>`, run twice into two files outside the repository: the two files and the two printed
+outputs byte-identical; the file committed as `pilot2-units.txt`, sha256
+`a747d0a9c97281efc15cf094a6bdda679dcdc50def1165a84aa59900242455c5`; it printed "10 units, 10 unit keys; none is a
+pilot-1 key"]. Rank in stratum is among the 98 units not in pilot 1, by SEED2; clusters from `population.txt`:
+
+| stratum | unit (store unit id, check, verdict) | rank in stratum | 10.ii target | lam_pole | cluster |
+|---|---|---:|---|---|---|
+| positivity | `benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}]`, positivity, VERIFIED | 2 | u20 | yes | cl07 |
+| positivity | `benchmark/outside ["ssp-rk2-upwind-advection.json", {}]`, positivity, VERIFIED | 7 | u06 | no | cl11 |
+| conservation | `schemes/burgers-lax-friedrichs.json`, conservation, VERIFIED | 1 | no | yes | cl15 |
+| conservation | `schemes/limiters/broken-advection-superbee-monotone.json`, conservation, VERIFIED | 2 | no | no | cl20 |
+| consistency | `schemes/burgers-roe-harten-fix.json`, consistency, VERIFIED | 1 | no | no | cl41 |
+| consistency | `schemes/ssp/advection-upwind-ssprk33.json`, consistency, VERIFIED | 2 | no | no | cl39 |
+| tvd_harten | `benchmark/scheme-claims ["../../schemes/limiters/advection-minmod.json", {}]`, tvd_harten, VERIFIED | 1 | u01 | no | cl56 |
+| tvd_harten | `schemes/limiters/advection-superbee.json`, tvd_harten, VERIFIED | 2 | no (store text = u19's) | no | cl57 |
+| refutation | `schemes/limiters/broken-advection-superbee-monotone.json`, monotonicity, REFUTED | 1 | no | no | cl71 |
+| refutation | `schemes/broken-burgers-roe-no-entropy-fix.json`, monotonicity, REFUTED | 2 | no | no | cl65 |
+
 ## 5. The writer
 
 **Engine [decided].** Codex in the clean room: `office spawn --clean --codex --codex-model gpt-6.3-astra

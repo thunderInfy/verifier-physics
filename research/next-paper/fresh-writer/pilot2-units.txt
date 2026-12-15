@@ -1,0 +1,12 @@
+# arm S second pilot (revision 9): population minus pilot-1; seed 'P2 arm S pilot 2, 2026-12-15'; written by tools/select_pilot2.py (select_pilot.py's pilot rule), do not edit
+# columns: unit id | stratum | sha256 rank key | is_10ii_target (tag) | lam_pole
+benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}] :: positivity :: positivity :: VERIFIED | positivity | 2e7f7b9b4d4b17a8912d7e32601632d4eb52b06623a83f4d15e032b3e618b6f0 | u20 | yes
+benchmark/outside ["ssp-rk2-upwind-advection.json", {}] :: positivity :: positivity :: VERIFIED | positivity | 631e212fb8872316f0680792d63275ccf88241afeb61e3ec0a24fb36fc354e5d | u06 | no
+schemes/burgers-lax-friedrichs.json :: conservation :: conservation :: VERIFIED | conservation | 006efce1e7f9c0e3af79c9b51239e48afa9cf4d06b3ec06a894a8f9876694dff | no | yes
+schemes/limiters/broken-advection-superbee-monotone.json :: conservation :: conservation :: VERIFIED | conservation | 00a5850df633f5a84df1134973b1d59ca9bfa4454f594d4fa1322807a9096d3a | no | no
+schemes/burgers-roe-harten-fix.json :: consistency :: consistency :: VERIFIED | consistency | 02ce4471eb3100be5dc8b71976bc1d8ec70c26b0bed49d27d54463d4117d43e6 | no | no
+schemes/ssp/advection-upwind-ssprk33.json :: consistency :: consistency :: VERIFIED | consistency | 0e48841b24f9c47537b0ccf3d37a9921927b66594bfd286ab187ded77a17e3a9 | no | no
+benchmark/scheme-claims ["../../schemes/limiters/advection-minmod.json", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 390f5d29b01d651dd8f3550bf507835aaf4d2e04c1ae16f959d39aac3bf001f9 | u01 | no
+schemes/limiters/advection-superbee.json :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 6a9e11241756e31bff2c8ac405099a5c71b8b1214d8850edba6021598dcecb54 | no | no
+schemes/limiters/broken-advection-superbee-monotone.json :: refutation :: monotonicity :: REFUTED | refutation | 258fb51e32174e52cef957d50f1525dd3f5ab58f10cb64f1e053e480ac94f1c3 | no | no
+schemes/broken-burgers-roe-no-entropy-fix.json :: refutation :: monotonicity :: REFUTED | refutation | 28dff7f0803cb9e75cf3388919dd2eb9996e4557739f4289932d4c40f98f1780 | no | no
