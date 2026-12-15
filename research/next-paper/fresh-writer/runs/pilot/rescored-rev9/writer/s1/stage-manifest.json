@@ -1,0 +1,58 @@
+{
+ "duplicates": {
+  "w01": [
+   "schemes/limiters/advection-minmod.json #2"
+  ],
+  "w02": [
+   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0"
+  ],
+  "w03": [
+   "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0"
+  ],
+  "w04": [
+   "schemes/broken-advection-lax-wendroff-monotone.json #0"
+  ],
+  "w05": [
+   "schemes/limiters/burgers-muscl-minmod-rusanov.json #0"
+  ],
+  "w06": [
+   "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2"
+  ],
+  "w07": [
+   "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0"
+  ],
+  "w08": [
+   "schemes/broken-burgers-scaled-flux.json #1"
+  ],
+  "w09": [
+   "benchmark/outside [\"upwind-advection.json\", {}] #1"
+  ],
+  "w10": [
+   "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1"
+  ]
+ },
+ "ids": {
+  "w01": "schemes/limiters/advection-minmod.json #2",
+  "w02": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+  "w03": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "w04": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+  "w05": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+  "w06": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "w07": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "w08": "schemes/broken-burgers-scaled-flux.json #1",
+  "w09": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "w10": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1"
+ },
+ "input_sha256": {
+  "w01": "6f5851205fbd245f6c7c86b96bba04c7c322904f69c2a8588cd7f34ed8f570ed",
+  "w02": "b4a3c7a90b83d02aab659ed002d13f7e198818f950c0fa67c96533f11767a78e",
+  "w03": "02f8b147a5e40f16cf4eeeebf6e770f60acbe9b3b8538095ffd68c3373e02042",
+  "w04": "ab53773ff148510cdc505e77ccd63efe27f7b101e7f0ea6f8e03a051bee246b8",
+  "w05": "5eeb12abdaf9db481d67b6d5774051c96c1fe48ff023d03ca52bbaa01b9cf984",
+  "w06": "24c6d9efb600549a61feb2d74c44b251bd72587045ad249a6838a1deb9e2b126",
+  "w07": "53fa2a61741846a4becd11830b8ff123095304a7375637ba899663c127bbd9c2",
+  "w08": "ee0daebb1d6062a9fe67b3786aa5f960d5a878f476e6e26f6eac72c870188f79",
+  "w09": "6c9579751363d8cc7a7113565cd81fa1b36b43d2413f8f31df5b4c5955394a48",
+  "w10": "aabe49fe9998fbf9b8f5343372620e72a236bb0286f93fc6cc80c1f2c48d9be7"
+ }
+}

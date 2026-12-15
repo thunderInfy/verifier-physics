@@ -1,0 +1,238 @@
+{
+ "eqA_u000": [
+  "line 10: `simp` made no progress"
+ ],
+ "eqA_u001": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p102": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p120": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p201": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p210": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u002": [
+  "line 10: `simp` made no progress"
+ ],
+ "eqA_u002_p10": [
+  "line 10: `simp` made no progress"
+ ],
+ "eqA_u003": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u003_p021": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u003_p102": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u003_p120": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u003_p201": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u003_p210": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004": [
+  "line 10: `simp` made no progress"
+ ],
+ "eqA_u005": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u019": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u019_p021": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u019_p102": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u019_p120": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u019_p201": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u019_p210": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u021": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u022": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u023": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u024": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u025": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u027": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u028": [
+  "line 9: `simp` made no progress"
+ ],
+ "incA_u001_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u001_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u001_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u001_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u003_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u003_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u003_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u003_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u006": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u007": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u008": [
+  "line 6: Tactic `assumption` failed"
+ ],
+ "incA_u009": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u011": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u012": [
+  "line 6: Tactic `assumption` failed"
+ ],
+ "incA_u015": [
+  "line 6: Tactic `assumption` failed"
+ ],
+ "incA_u019_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u019_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u019_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u019_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u003_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u003_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u003_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u003_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u010": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u011": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u013": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u014": [
+  "line 6: Tactic `assumption` failed"
+ ],
+ "incB_u017": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u019_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u019_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u019_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u019_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u026": [
+  "line 6: Tactic `assumption` failed"
+ ],
+ "lc_eq_u000": [
+  "line 10: `simp` made no progress"
+ ],
+ "lc_eq_u002": [
+  "line 10: `simp` made no progress"
+ ],
+ "lc_eq_u004": [
+  "line 10: `simp` made no progress"
+ ],
+ "lc_eq_u022": [
+  "line 9: `simp` made no progress"
+ ],
+ "os_prove_u004": [
+  "line 8: `simp` made no progress"
+ ],
+ "os_prove_u011": [
+  "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "os_prove_u013": [
+  "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "os_refute_u014": [
+  "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "os_refute_u026": [
+  "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+  "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+  "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_eq_u000": [
+  "line 10: `simp` made no progress"
+ ],
+ "pole_eq_u002": [
+  "line 10: `simp` made no progress"
+ ],
+ "pole_eq_u024": [
+  "line 9: `simp` made no progress"
+ ]
+}

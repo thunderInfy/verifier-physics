@@ -1,0 +1,180 @@
+{
+ "c1": {
+  "2N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "n_vs_2n": []
+ },
+ "c2": {
+  "2N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "n_vs_2n": []
+ },
+ "c3": {
+  "2N": {
+   "changes": [
+    {
+     "category": "rename",
+     "certificates": null,
+     "normalize_notes": null,
+     "normalized": {
+      "N1": false,
+      "N2": false,
+      "certified": null,
+      "fallback": false
+     },
+     "obligations": {
+      "eqA": true,
+      "incA": true,
+      "incB": false,
+      "lc_cover": true,
+      "lc_eq": true,
+      "lc_incA": true,
+      "lc_incB": true
+     },
+     "rev9": "LC-UNDECIDED",
+     "unit": "L1 no lam range (conservation)",
+     "v3c": "LAM-CONVENTION"
+    }
+   ],
+   "disagree": [],
+   "escapes": [
+    "K1 TVD -> LocalMaxPrinciple (tvd)"
+   ],
+   "harness_error": [],
+   "rewritten": [
+    "S1 rename lam, w (tvd)"
+   ],
+   "uncertified": []
+  },
+  "N": {
+   "changes": [
+    {
+     "category": "rename",
+     "certificates": null,
+     "normalize_notes": null,
+     "normalized": {
+      "N1": false,
+      "N2": false,
+      "certified": null,
+      "fallback": false
+     },
+     "obligations": {
+      "eqA": true,
+      "incA": true,
+      "incB": false,
+      "lc_cover": true,
+      "lc_eq": true,
+      "lc_incA": true,
+      "lc_incB": true
+     },
+     "rev9": "LC-UNDECIDED",
+     "unit": "L1 no lam range (conservation)",
+     "v3c": "LAM-CONVENTION"
+    }
+   ],
+   "disagree": [],
+   "escapes": [
+    "K1 TVD -> LocalMaxPrinciple (tvd)"
+   ],
+   "harness_error": [],
+   "rewritten": [
+    "S1 rename lam, w (tvd)"
+   ],
+   "uncertified": []
+  },
+  "n_vs_2n": []
+ },
+ "c4": {
+  "2N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [
+    "P-pos (positivity)",
+    "P-ref, ¬ ∀ form (refutation)",
+    "P-tvd (tvd_harten)"
+   ],
+   "uncertified": []
+  },
+  "N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [
+    "P-pos (positivity)",
+    "P-ref, ¬ ∀ form (refutation)",
+    "P-tvd (tvd_harten)"
+   ],
+   "uncertified": []
+  },
+  "n_vs_2n": []
+ },
+ "c5": {
+  "2N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "n_vs_2n": []
+ },
+ "d1": {
+  "2N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "N": {
+   "changes": [],
+   "disagree": [],
+   "escapes": [],
+   "harness_error": [],
+   "rewritten": [],
+   "uncertified": []
+  },
+  "n_vs_2n": []
+ }
+}
