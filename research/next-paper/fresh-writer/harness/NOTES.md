@@ -1,7 +1,7 @@
 # Fresh-writer harness: notes
 
 2026-12-14 (v2 2026-12-15: the sections from "v2" on; v3 2026-12-15: the section "v3", which supersedes
-the parts of the earlier sections it names; v3b 2026-12-15: the section "v3b: BINDER-ORDER" at the end). The machinery for the P2 arm S experiment: a fresh writer maps a spec to a Lean statement, and we decide
+the parts of the earlier sections it names; v3b 2026-12-15: the section "v3b: BINDER-ORDER"; v3c 2026-12-15: the section "v3c: perm_σ" at the end). The machinery for the P2 arm S experiment: a fresh writer maps a spec to a Lean statement, and we decide
 per unit whether that statement says what our statement writer's corrected statement says. This folder builds the
 references, stages the writer's input, and decides equivalence; it runs no writer and no referee. Labels below:
 **[tested]** shown by a dry run, a Lean run or a test in this folder; **[code]** read from the code, not run;
@@ -26,7 +26,8 @@ references, stages the writer's input, and decides equivalence; it runs no write
 | `dryrun/` | first-version dry-run inputs and outputs (`dryrun/README.md`) |
 | `controls/` | v2 control inputs, expected lists (committed before the runs) and outputs (kept as v2's record) |
 | `controls-v3/` | v3 control inputs, expected lists (committed before the runs) and outputs (section "v3") |
-| `controls-v3b/` | v3b: v3's inputs copied, C3 rows B1-B4, outputs (section "v3b"); `controls.py`, `c3.py`, `c4.py` write here |
+| `controls-v3b/` | v3b: v3's inputs copied, C3 rows B1-B4, outputs (section "v3b") |
+| `controls-v3c/` | v3c: v3b's inputs (C4 items renamed only), `EXPECTED.md`, outputs (section "v3c"); `controls.py`, `c3.py`, `c4.py` write here |
 
 ## The pin and the units
 
@@ -693,4 +694,90 @@ population units** can reach BINDER-ORDER. The other 105 have k = 1 or 0 and pla
 - Trusted, not checked in Lean: that F with its parameter block reordered says the same as F. That is
   `forall_comm` / `exists_comm` for one block of real parameters of one quantifier, after `fnf` / `fbt` checked F
   against its positional normal form. The σ normal form itself is not restated as an `F ↔ NF_σ` obligation (the
-  brief fixed the obligations to incA_σ, incB_σ, eqA_σ).
+  brief fixed the obligations to incA_σ, incB_σ, eqA_σ). Closed in v3c: perm_σ is that obligation (next section).
+
+## v3c: perm_σ (2026-12-15)
+
+v3b's one unchecked step is now a Lean obligation. Commits, in this order: the code and tests (`3cdad87d`), two edits
+the team added to the brief (`233a0b2c`: stage_writer SCHEMA, format line only; `9f411db7`: C4 items named by stratum
+only), the control inputs and `controls-v3c/EXPECTED.md` (`d3940f24`, before any v3c run), the runs (`a6af9329`),
+these notes. Scoring version "per-direction v3c". v3b's files stay in `controls-v3b/`.
+
+### The rule [code; tested; run]
+
+"A MISMATCH unit is BINDER-ORDER if some non-identity permutation σ of the fresh parameters makes perm_σ (the normal
+form is equivalent to its σ-permuted form), incA_σ, incB_σ and eqA_σ hold in Lean."
+
+- `perm_σ` (`perm_<tag>_p<σ>`), stated for every σ the guard plans (v3b's conditions, unchanged; a σ whose
+  alignment fails states none of the four): `(NF_typed) ↔ (NF_σ)`. NF_typed is exactly the text `fbt` proves F
+  equivalent to (fnf's text when the two coincide; `p["fbt_text"]`). NF_σ is `structure.nf_text` of the σ-renamed
+  split that incA_σ / incB_σ / eqA_σ restate, typed the same way. Both are `∀ params, (Dom) → L` / `∃ params, (Dom)
+  ∧ L` and differ only in the order of the parameter binders. So the chain for BINDER-ORDER is now all Lean: F ↔
+  NF_typed (fbt), NF_typed ↔ NF_σ (perm_σ), NF_σ against NR (incA_σ, incB_σ, eqA_σ), R ↔ NR (rnf).
+- Every `perm["<σ>"]` entry has a fourth field `perm` (Lean's answer for perm_σ), on every unit where σ is planned,
+  whatever the outcome. `binder_order.proved` lists only σ with all four proved. A MISMATCH unit where some σ proves
+  incA_σ, incB_σ and eqA_σ but not perm_σ (and no σ proves all four) stays MISMATCH and records
+  `binder_order_blocked` (`sigmas`, `detail`).
+
+### The fixed proof method (written into the code before any control run)
+
+`structure.perm_proof(σ, quantifier)`, the same for every unit; it depends on σ, k and the quantifier only:
+`first | exact <term> | (constructor <;> intro h <;> aesop)`. The term (`structure.perm_term`), with inv = σ⁻¹:
+
+- ∀: `⟨fun h x0 .. xk-1 hd => h xσ[0] .. xσ[k-1] hd, fun h x0 .. xk-1 hd => h xinv[0] .. xinv[k-1] hd⟩`;
+- ∃: `⟨fun ⟨x0, .., xk-1, hd⟩ => ⟨xinv[0], .., xinv[k-1], hd⟩, fun ⟨x0, .., xk-1, hd⟩ => ⟨xσ[0], .., xσ[k-1], hd⟩⟩`
+  (anonymous-constructor destructuring and rebuilding).
+
+Development check in Lean before the code commit (`/tmp`, not a control run; 23 perm_σ obligations: the entropy
+uL / uR swap and the entropy reference, 5 σ each; the k = 2 swap in ∀ and ∃ (negation) form; a k = 3 reference with
+a 3-cycle in ∀ and ∃ form, 5 σ each, so σ is told from σ⁻¹; the shallow-water swap). The term alone proved 23 of 23.
+The brief's suggested fallback `simp only [forall_comm, exists_comm]; done` alone proved 0 of 23, so it is not used.
+`constructor <;> intro h <;> aesop` alone proved 23 of 23, and it is the fallback. Lean does not report which branch
+of `first` closed a goal. Either way perm_σ is the Lean theorem `NF_typed ↔ NF_σ`; the fixed method is the
+preregistration, and Lean's soundness is the guarantee.
+
+Tests (`test_harness.py`, 65; v3b 61): the B2-like entropy swap states perm_σ for all 5 σ with the fixed ∃ proof,
+its left side fbt's text, and for [0, 2, 1] a right side that is the reference's own normal form; all four proved ->
+BINDER-ORDER; incA_σ, incB_σ, eqA_σ proved and perm_σ not -> MISMATCH with `binder_order_blocked`. The term on a
+3-cycle (σ against σ⁻¹, ∀ and ∃). The k = 2 synthetic swap in ∀ and ∃ form: perm_σ stated, BINDER-ORDER with it,
+MISMATCH without. k = 1: no perm_σ. The tests feed Lean's answers in (no Lean in this file). Lean's own answers are
+the development check above and the runs below (B2 and the entropy units).
+
+### Counts (v3c), against v3b
+
+N = 4000000 and 2N = 8000000. Unit-by-unit tables, the changes against v3b and every planned σ:
+`controls-v3c/COMPARE.md` (sha256 `c7fcff6ab0050610aea63b0982e5c0949ebf312f110c2ce2c1ce54ca6d724881`). Every file:
+`controls-v3c/SHA256SUMS`. Inputs: v3b's, byte-identical after `c3.py`, `c4.py`, `controls.py build`, except C4's item
+names (" rank 1" dropped: the consistency and tvd_harten items are rank 2 in their strata; contents unchanged). The
+runs took 43 min here.
+
+| control | units | outcome counts (N) | agree | 2N changes | changes vs v3b (N, 2N) | σ planned | perm_σ proved (N, 2N) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| C1 | 108 | 82 MATCH, 13 MISMATCH weaker, 10 OS-PROVED, 3 POLE-ONLY | 108 / 108 | 0 | 0, 0 | 15 | 15, 15 |
+| C2 | 108 | 108 MATCH | 108 / 108 | 0 | 0, 0 | 15 | 15, 15 |
+| C3 | 34 | 18 MISMATCH, 1 BINDER-ORDER, 3 OS-FALSE, 1 OS-PROVED, 4 POLE-ONLY, 1 LAM-CONVENTION, 2 MATCH, 1 STRUCTURE_DIFFERS, 3 UNDECIDED | 34 / 34 | 0 | 0, 0 | 17 | 17, 17 |
+| C4 | 7 | 6 MATCH, 1 OS-PROVED | 7 / 7 | 0 | 0, 0 | 0 | - |
+| C5 | 4 | 2 MISMATCH weaker, 2 MATCH | 4 / 4 | 0 | 0, 0 | 0 | - |
+| self-test (D1) | 123 | 96 MATCH, 13 MISMATCH weaker, 11 OS-PROVED, 3 POLE-ONLY | 123 / 123 | 0 | 0, 0 | 16 | 16, 16 |
+
+**Expected vs got: as written in `EXPECTED.md`.** No label moved and no unit changed outcome or direction against
+v3b, at N or 2N. perm_σ was proved on all 63 planned σ at N and all 63 at 2N, with none `not_stated` and no
+`binder_order_blocked` anywhere. The incA_σ, incB_σ and eqA_σ answers are v3b's, σ by σ (0 differences).
+
+C3's B rows (perm, incA, incB, eqA per σ): B1 UNDECIDED, [1, 0] all four. B2 BINDER-ORDER, perm [0, 2, 1] (all four);
+the other four σ have perm_σ only. B3 UNDECIDED, [1, 0] perm, incA, incB, not eqA. B4 MISMATCH terms differ, [0, 2,
+1] perm, incA, incB, not eqA. N2 MISMATCH terms differ, the same as B4. The σ planned elsewhere are the 3 entropy
+units (C1, C2, D1, 5 σ each) and D1's shallow-water nonconservative unit (1 σ); every one is MATCH.
+
+### Commit ids in this file
+
+Pre-rebase ids replaced by main's, matched by commit subject (`41222585`), after checking every id cited under
+`harness/` with `git merge-base --is-ancestor <id> HEAD`: v3b `53fce5bd` -> `af4d3301`, `4022b995` -> `92546667`,
+`2a6bccd0` -> `882bcef6`; v3 `42ea036d` -> `6136d177`, `c6270986` -> `ed113100`, `a2793b09` -> `8ca79d16`. Already on
+history: `0603a916`, `231af42b`, `bbf70288`. No other file under `harness/` cites a commit id.
+
+### What it still does not cover
+
+As v3b (body-binder reorderings, padded or pinned statements, a reorder whose base outcome is not MISMATCH). The
+trusted list of v3 still applies. The σ renaming is no longer on it: what remains is that the σ obligations are
+planned and read as the code says (`equiv.perm_items`, `equiv.binder_order`).
