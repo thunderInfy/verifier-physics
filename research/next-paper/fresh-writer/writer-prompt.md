@@ -5,6 +5,7 @@ The folder holds a table of tasks, `tasks.md`, and the files it refers to:
 - `common/specs/<id>.json`: one scheme spec per task id;
 - `common/spec-format-excerpt.md`: what the fields of a spec mean;
 - `common/claimkinds-excerpt.md`: what each claim kind means;
+- `common/functions.md`: the functions a spec may use;
 - `common/lib/PhysVerify/Scheme.lean`: the Lean 4 module whose definitions the statements use;
 - `schema.md`: the output format.
 

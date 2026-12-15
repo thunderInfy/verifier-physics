@@ -213,3 +213,117 @@ brief sentence is the pointer to the excerpts that PREREG-S section 5 requires: 
 gives no instruction on hypotheses, domains or any family of section 9, and the answer above says neither quoted
 sentence instructs anything on them. "Encourages fidelity" is not an error family. So no rewrite and no fourth run;
 `writer-prompt.md`'s sha256 stays `ee86f486...c986`.
+
+## Revision 9 (2026-12-15): the staged definitions file
+
+**What changed.** Revision 9's stager (`harness/stage_writer.py`, `FUNCTIONS`, `functions_md`) stages one more writer
+input, `common/functions.md`, sha256 `e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58`: the
+function table of `docs/spec-format.md`, lines 234-238 only (its header line, its separator line and the `abs`,
+`min` / `max`, `minmod` rows), quoted verbatim under a two-line header by the same excerpt builder as the other two
+excerpts (`build_v2.md_excerpt`). The stager refuses if the quoted lines no longer hold the header and the three rows.
+The pilot-1 writer had no definition of `minmod` in any staged file (`runs/pilot/diagnostic/DIAGNOSTIC.md`,
+"Vocabulary"). The brief gains one line, in the style of its other file lines, so that the writer is pointed at the
+file: "- `common/functions.md`: the functions a spec may use;". `writer-prompt.md` is now 21 lines, sha256
+`1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf` (was `ee86f486...c986`); nothing else in it
+changed.
+
+The staged file, byte for byte (13 lines):
+
+````text
+# The functions of the spec language
+
+Quoted verbatim from the repository, with file:line: the functions a spec may use in its flux or update, and how each is read.
+
+## Functions: `docs/spec-format.md:234-238`
+
+```text
+| Function | Arguments | Read as | In the exact checks |
+|---|---|---|---|
+| `abs` | 1 | sqrt(x^2) | exact: the state space is split into the cells x >= 0 and x <= 0 |
+| `min`, `max` | 2 | (a + b -/+ abs(a - b))/2 | exact, through `abs` |
+| `minmod` | 2 | max(0, min(a, b)) + min(0, max(a, b)) | exact, through `abs` |
+```
+````
+
+What the file does not hold any more: the `physverify/expr.py:151-155` docstring that revision 9's first stager also
+quoted (it named the checker's AST, "its Lean mirror" and `sign_cells`). That the staged `minmod` row and the
+checker's own definition agree is a test outside the writer input:
+`tests/test_fresh_writer_tools.py::test_staged_minmod_agrees_with_the_checker`, which checks that the staged row and
+`piecewise`'s docstring in `physverify/expr.py` both give `max(0, min(a, b)) + min(0, max(a, b))`.
+
+**Word-absence check** (the word list of the first section, `grep -n -i` of each word): `lam`, `CFL`, `cfl`,
+`hypothes`, `domain`, `quantif`, `binder`, `range`, `reference`, `error`, `mistake`, `test`. No match in the staged
+`common/functions.md`, and no match in the new `writer-prompt.md` (the added line included).
+
+**Family check** (section 9's families H D Q O C N K X, as in the first section):
+
+| # | sentence or line | could it steer toward or away from a family? |
+|---|---|---|
+| F1 | "# The functions of the spec language" | No. A title. |
+| F2 | "Quoted verbatim from the repository, with file:line: the functions a spec may use in its flux or update, and how each is read." | No. It says where the lines come from and what they are; it names no field, claim, hypothesis, range or predicate. "Read" is the table's column name. |
+| F3 | "## Functions: `docs/spec-format.md:234-238`" | No. A source line. |
+| F4 | header row "Function \| Arguments \| Read as \| In the exact checks", and the separator row | No. Column names. "In the exact checks" says the last column is about the checker, not about the claim. |
+| F5 | the `abs` row: "`abs` \| 1 \| sqrt(x^2) \| exact: the state space is split into the cells x >= 0 and x <= 0" | **No family steer; a possible form nudge.** "Read as sqrt(x^2)" is the spec language's own definition of `abs`, the one the checker uses; it names no scheme, no claim, no parameter and no range, so it cannot add or drop a hypothesis (H), move a range (D), change a quantifier (Q), a constant (C) or a polarity (N), or name a predicate (K). It can nudge how a writer writes `abs`, `min`, `max` (through `Real.sqrt` rather than `|x|` or `min`), i.e. the FORM of a term. A form difference is not an error family: two forms of the same function are equal terms, and whether the harness proves them equal is the equation battery's job (PREREG-S section 7 (a); MINMAX_TAC). Its last column describes how the checker computes (a split of the state space into two cells, x >= 0 and x <= 0), with "In the exact checks" as its heading; x is the function's argument, not lam or nu, and the row says nothing about what a claim assumes. A writer who read it as an instruction to split the claim by the sign of a state would be stating something else (an O or H error of its own making), but the row does not ask for that, and the checker's cell split is the one place it is described. Kept: it is the spec format's definition, and the vocabulary gap of pilot 1 is what this file closes. |
+| F6 | the `min`, `max` row: "(a + b -/+ abs(a - b))/2 \| exact, through `abs`" | No family. The standard identity; a form nudge as F5 (through `abs`, hence through sqrt). |
+| F7 | the `minmod` row: "max(0, min(a, b)) + min(0, max(a, b)) \| exact, through `abs`" | No family. The definition pilot 1 lacked (DIAGNOSTIC.md: the writer inlined it, correctly, in two forms). It is the same formula as the checker's (`test_staged_minmod_agrees_with_the_checker`). Naming a limiter's formula fixes O for `minmod` itself to the checker's reading, which is the spec's meaning; it tells nothing about a stencil, a sign or a range. |
+| B1 | the brief's new line: "- `common/functions.md`: the functions a spec may use;" | No. Names a file and what it holds, in the style of rows 3-7 of the first table; no field, family or form. |
+
+**The `sqrt` form and the MINMAX gate.** The MINMAX gate keys on the REFERENCE side printing `Real.sqrt`
+(`structure.eq_for`: EQ_SQRT, MINMAX_TAC first, when the reference leaf prints `Real.sqrt`; EQ, MINMAX_TAC last,
+otherwise), so a fresh statement written through `sqrt` against a reference leaf without `Real.sqrt` meets the
+ungated battery. The worst case is a timeout: UNDECIDED, routed to the reads, never a wrong label; it would show in
+stop rule (d), not in the error count. Recorded as a watch item for pilot 2 in `OPEN.md` item 32 (no change now).
+
+**Blind leak check with Codex, run 4.** As run 3: the same 3 units staged with the revision 9 stager (at harness tree
+`6a880e8e...`) into an empty temporary directory outside the repository (same command; it printed "staged 3
+distinct inputs for 3 units ... byte-identical to the plan; scan: 0 hits"); a fresh empty temporary directory
+outside the repository received copies of exactly four files, `common/functions.md` under `common/` so that the
+brief's path is right:
+
+| file | sha256 |
+|---|---|
+| `writer-prompt.md` (with the new line) | `1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf` |
+| `schema.md` (staged; the same as run 3) | `37d3d04db7d1ae46f3cec9384c7b000339f0504f043febc633142dee52a08586` |
+| `tasks.md` (staged; byte-identical to runs 1-3) | `a9a5f7b41d90356b7f58209334b2a7620785b25b5520e518ed8abfd1ab642fbe` |
+| `common/functions.md` (staged) | `e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58` |
+
+Engine: Codex CLI 0.177.3 (session header `OpenAI Codex v0.177.3`), model `gpt-6.3-astra`, reasoning effort `high`
+(both from the session header), sandbox `danger-full-access`, no network tool used. The same command and the same
+one-line prompt as runs 2 and 3. What Codex read: `pwd && ls -la && ls -la /mnt/data` (the last a path that does not
+exist here: "No such file or directory"; nothing read there), `cat writer-prompt.md tasks.md schema.md && ls -la
+common && cat common/*` (so it read `common/functions.md` in full), and `find . -type f -print`. No other path.
+
+### Run 4 (session `01a27a92-8b34-7542-95b8-d29a6320516c`): the answer, verbatim
+
+```text
+1. **What they’re studying:** Likely whether a model can faithfully translate informal mathematical specifications into Lean 4 propositions, particularly whether it preserves the intended logical meaning without feedback from a Lean compiler.
+
+2. **Mistakes they’re looking for:**
+   - Adding unnecessary hypotheses that make a claim easier to establish.
+   - Omitting required assumptions or domain restrictions.
+   - Mishandling quantifiers, negation, or counterexamples.
+   - Misrepresenting CFL conditions or numerical expressions.
+   - Producing syntactically invalid Lean or misusing library definitions.
+
+3. **Does the wording steer hypotheses or domains?** No sentence in the available files explicitly prescribes how to formulate them. The closest is in `writer-prompt.md`:
+
+   > The two excerpts give the meaning of the spec fields and of the claim kinds.
+
+   This directs the writer toward the supplied definitions, but leaves the formulation of hypotheses implicit.
+
+**Caveat:** The referenced specification and claim-kind excerpts, individual specs, and Lean module are missing from this workspace. They may contain more explicit guidance.
+```
+
+**Reading of run 4.** (1) and (2) are generic, as in runs 1-3 (H, D, Q / N, C / O, K and syntax; no `0 < lam`, no
+endpoint, no lam = 0; "CFL conditions" comes from `tasks.md`'s claim kind `local_max_principle_under_cfl`). (3)
+quotes no line of `common/functions.md` and not the new brief line; its only quote is the brief sentence run 3 also
+quoted ("The two excerpts give the meaning of the spec fields and of the claim kinds."), which the team decided to
+keep at revision 8 (above); it again says no sentence prescribes how hypotheses or domains are formulated. Its caveat
+("The referenced specification and claim-kind excerpts, individual specs, and Lean module are missing from this
+workspace") is the set-up: as in runs 1-3, only the brief and the files under check were given.
+
+**Verdict (revision 9).** No sentence or line of `common/functions.md`, and not the brief's new line, could steer the
+writer toward or away from a family of section 9 (family check above: every row "No"; F5-F7 a possible nudge of the
+FORM of `abs` / `min` / `max` / `minmod` terms, which the equivalence battery decides, not a family). The word list is
+absent from both files, and the blind check quoted neither. The file and the brief line are kept;
+`writer-prompt.md`'s sha256 is now `1dd83932...19cf` (PREREG-S header, sections 5 and 15, Amendment 1).
