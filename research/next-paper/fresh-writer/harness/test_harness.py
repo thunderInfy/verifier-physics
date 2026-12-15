@@ -294,10 +294,12 @@ def _label(fresh: str, key: str, accept, elig=None) -> tuple[dict, dict]:
 
 
 def _accept(true_prefixes=(), false_prefixes=()):
+    """Simulated Lean answers: elab and the three normal-form obligations (v3: fnf, fbt, rnf) proved unless listed
+    in false_prefixes, plus every obligation whose name starts with one of true_prefixes."""
     def f(name):
         if any(name.startswith(x) for x in false_prefixes):
             return False
-        return name.startswith("elab") or any(name.startswith(x) for x in true_prefixes)
+        return name.startswith(("elab", "fnf", "fbt", "rnf")) or any(name.startswith(x) for x in true_prefixes)
     return f
 
 
@@ -431,7 +433,7 @@ def test_rules_step2_polarity_quantifier_terms():
     out, _ = _label("¬ (" + refs[U13_KEY]["statement"] + ")", U13_KEY, _accept())
     assert out["outcome"] == "MISMATCH" and out["direction"] == "polarity"
     ex = "∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))"
-    out, _ = _label(ex, U13_KEY, _accept())
+    out, _ = _label(ex, U13_KEY, _accept(("wQ",)))           # v3: the quantifier needs its checked pair
     assert out["outcome"] == "MISMATCH" and out["direction"] == "quantifier"
     out, p = _label(refs[U13_KEY]["statement"].replace("(w 1)", "(w 3)"), U13_KEY, _accept(("incA", "incB", "wT")))
     assert any(w["role"] == "T" for w in p["witnesses"])
@@ -462,3 +464,144 @@ def test_overstrong_proofs_are_written():
     assert W.lit_proof(["lam"], pinned, rs.body, False, "forall")
     assert "nonnegComb_of" in W.lit_proof(["lam"], S.split(_refs()[U13_KEY]["statement"]).hyps, rs.body, False,
                                           "forall")["proof"]
+
+
+# ---------------------------------------------------------------- v3: items (a)-(e)
+
+U09 = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'
+LFW = "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2"
+POLE_KEYS = (U09, 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #1',
+             'benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}] #0',
+             "schemes/advection-lax-friedrichs.json #2", LFW)
+
+
+def test_pole_reference_is_literal_r2():
+    """(a) Every pole reference is its store text with `0 < lam → ` deleted and nothing added: H keeps its 1/lam."""
+    import store_units as SU
+    refs = _refs()
+    assert sorted(k for k, r in refs.items() if "pole" in r["flags"]) == sorted(POLE_KEYS)
+    for k in POLE_KEYS:
+        r = refs[k]
+        assert r["statement"] == r["source_statement"].replace("0 < lam → ", "", 1) != r["source_statement"]
+        assert SU.B.divides_by_lam(r["statement"])
+
+
+def _cancel_pole(key: str) -> str:
+    import c3
+    return c3._cancel_pole(_refs()[key])
+
+
+def test_cancelled_pole_is_pole_only_and_a_real_change_is_not():
+    """(a) A fresh statement that cancels the pole differs from the literal reference at lam = 0 only: its term
+    witness is at lam = 0 and the lam ≠ 0 obligations close -> POLE-ONLY. Negative: the same answers without
+    pole_eq (the terms not shown equal for lam ≠ 0) are not POLE-ONLY; and a change of H away from lam = 0 (C3 O4)
+    gets a term witness at lam ≠ 0 -> MISMATCH terms differ."""
+    for key in (U09, LFW):
+        fresh = _cancel_pole(key)
+        out, p = _label(fresh, key, _accept(("incA", "incB", "wT", "pole_")))
+        wt = [w for w in p["witnesses"] if w["role"] == "T"]
+        assert p["pole"] and wt and all(w["point"]["lam"] == "0" for w in wt), key
+        assert out["outcome"] == "POLE-ONLY", key
+        out, _ = _label(fresh, key, _accept(("incA", "incB", "wT", "pole_incA", "pole_incB")))
+        assert out["outcome"] == "UNDECIDED", key
+    o4 = _refs()[U09]["statement"].replace("((1 : ℝ) / (4 : ℝ))", "((1 : ℝ) / (3 : ℝ))", 1)
+    out, p = _label(o4, U09, _accept(("incA", "incB", "wT", "pole_incA", "pole_incB")))
+    assert any(w["role"] == "T" and w["point"]["lam"] != "0" for w in p["witnesses"])
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "terms differ"
+
+
+def test_quantifier_needs_a_checked_pair():
+    """(b) Fresh ∃ against a universal reference: a pair of Dom_ref points where the reference's term differs is
+    emitted and checked in Lean (`on: quantifier`); accepted -> MISMATCH quantifier; not accepted -> UNDECIDED.
+    Negative: where the reference's terms do not depend on lam (upwind consistency), no pair exists -> UNDECIDED."""
+    ex = "∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))"
+    out, p = _label(ex, U13_KEY, _accept(("wQ",)))
+    (w,) = p["witnesses"]
+    assert w["on"] == "quantifier" and len(w["points"]) == 2 and w["points"][0] != w["points"][1]
+    assert w["ref_values"][0] != w["ref_values"][1]
+    assert out["outcome"] == "MISMATCH" and out["direction"] == "quantifier" and out["witnesses"][0]["lean"]
+    stmt = next(s for n, s, _ in p["items"] if n.startswith("wQ"))
+    assert stmt.count("≠") == 1 and "lam" not in stmt
+    out, _ = _label(ex, U13_KEY, _accept())
+    assert out["outcome"] == "UNDECIDED" and "not accepted" in out["detail"]
+    key = "schemes/advection-upwind.json #0"
+    ex = _refs()[key]["statement"].replace("∀ (lam : ℝ), 0 < lam → ", "∃ (lam : ℝ), 0 < lam ∧ ")
+    out, p = _label(ex, key, _accept(("wQ",)))
+    assert not p["witnesses"] and out["outcome"] == "UNDECIDED" and "no pair" in out["detail"]
+
+
+def test_stager_task_line_is_prereg_and_hash_is_select_pilots(monkeypatch):
+    """(c) The stager's input key IS select_pilot.input_sha256 (population.txt's last column, byte for byte), and
+    the task line it shows is PREREG-S section 5's (claim kind, holds / fails, stratum, conclusion). Negative: a
+    task line that drifts from what select_pilot hashes is refused."""
+    import controls
+    pop = {r["unit_id"]: r for r in controls.population()}
+    refs = _refs()
+    pairs = [(f"{SW.ref_uid(U13_KEY)} :: positivity :: positivity :: VERIFIED", U13_KEY),
+             (f"{SW.ref_uid(UPW_REF_KEY)} :: positivity :: positivity :: REFUTED", UPW_REF_KEY)]
+    specs = SW.B.sign_cover().unit_specs({SW.ref_uid(k) for _, k in pairs})
+    for uid, key in pairs:
+        assert SW.input_key(refs[key], specs[SW.ref_uid(key)]) == pop[uid]["input_sha256"]
+    line = SW.task_line("w01", refs[UPW_REF_KEY], specs[SW.ref_uid(UPW_REF_KEY)])
+    assert line == "| w01 | common/specs/w01.json | positive_under_cfl | fails | positivity | Scheme.NonnegComb |"
+    ids = {"w01": UPW_REF_KEY}
+    assert SW.line_problems(ids, refs, specs) == []
+    real = SW.task_fields
+    excerpt = SW.plan(ids, refs, specs)["common/claimkinds-excerpt.md"]
+    assert b'"entropy_stable_tadmor"' in excerpt              # PREREG-S section 5: lines 61-67 added to 10.ii's
+    monkeypatch.setattr(SW, "task_fields", lambda r, s: real(r, s)[:3] + ["NonnegComb"])
+    assert SW.line_problems(ids, refs, specs)
+
+
+def test_normal_form_obligations_and_their_labels():
+    """(d) Per unit, `F ↔ NF` (fnf) and `R ↔ NR` (rnf) are in the batch; the NF text re-splits to the same normal
+    form. fnf not proved -> STRUCTURE_DIFFERS (normal form); rnf not proved -> HARNESS_ERROR. Negative: the same
+    unit with every NF obligation proved is scored as before (MISMATCH weaker)."""
+    import equiv
+    fresh = _units()[U13_KEY]["statement"]
+    p = equiv.plan(0, fresh, _refs()[U13_KEY])
+    names = {n: s for n, s, _ in p["items"]}
+    assert names["fnf_u000"] == f"({fresh}) ↔ ({p['nf_text']})" and "rnf_u000" in names
+    assert "fbt_u000" not in names                      # fully typed: fbt is fnf
+    nf, orig = S.split(p["nf_text"]), S.split(fresh)
+    assert (nf.neg, nf.quant, nf.body, nf.hyps, nf.names) == (orig.neg, orig.quant, orig.body, orig.hyps, orig.names)
+    acc = ("incB", "eqA", "wA")
+    out, _ = _label(fresh, U13_KEY, _accept(acc, ("fnf",)))
+    assert out["outcome"] == "STRUCTURE_DIFFERS" and out["nf_failed"] == "fnf" and "normal form" in out["detail"]
+    out, _ = _label(fresh, U13_KEY, _accept(acc, ("rnf",)))
+    assert out["outcome"] == "HARNESS_ERROR"
+    out, _ = _label(fresh, U13_KEY, _accept(acc))
+    assert (out["outcome"], out["direction"]) == ("MISMATCH", "weaker")
+    assert out["normal_form"] == {"fnf": True, "fbt": True, "rnf": True}
+    neg = "¬ ∀ lam ∈ Set.Icc (0 : ℝ) 2, NonnegComb (fun w : Fin 5 → ℝ => w 2 - lam * (w 2 - w 1))"
+    p = equiv.plan(0, neg, _refs()[UPW_REF_KEY])         # another negation form: its NF is the ∃ form
+    assert p["nf_text"].startswith("∃ lam, ") and "∧ ¬ (" in p["nf_text"]     # untyped as written
+
+
+def test_binder_types_from_elaboration():
+    """(e) A parameter Lean would elaborate as ℕ (`∀ lam > 0` with lam in no real term) is printed as ℝ in the
+    typed normal form; Lean's fbt then fails and the unit is STRUCTURE_DIFFERS (binder types), not compared as a
+    real. A legitimate ℕ index keeps its type: an untyped body binder gets the reference's ℕ, and an explicit ℝ
+    against the reference's ℕ is a structure difference."""
+    import equiv
+    nat = "∀ lam > 0, lam ≤ 1 → NonnegComb (fun w : Fin 5 → ℝ => w 2)"
+    out, p = _label(nat, U13_KEY, _accept(("incA", "incB"), ("fbt",)))
+    names = {n: s for n, s, _ in p["items"]}
+    assert "∀ lam, " in names["fnf_u000"] and "∀ (lam : ℝ), " in names["fbt_u000"]
+    assert out["outcome"] == "STRUCTURE_DIFFERS" and out["nf_failed"] == "fbt" and "binder types" in out["detail"]
+    text = "∀ (lam : ℝ), 0 < lam → ∀ (n : ℕ), 0 ≤ ((2 * n : ℕ) : ℝ) * lam"
+    ref = {"statement": text, "source_statement": text, "lean_check": "positivity", "claim": "x",
+           "verdict": "VERIFIED"}
+    p = equiv.plan(0, "∀ lam : ℝ, 0 < lam → ∀ n, 0 ≤ ((2 * n : ℕ) : ℝ) * lam", ref)   # Lean: n : ℕ (tested)
+    assert p["structure"] is None and "(n : ℕ)" in p["nf_typed_text"] and "fbt" in p["nf"]
+    p = equiv.plan(0, "∀ lam : ℝ, 0 < lam → ∀ n : ℝ, 0 ≤ (n : ℝ) * lam", ref)   # a written ℝ is a parameter
+    assert "2 real parameters" in p["structure"]
+    p = equiv.plan(0, "∀ lam : ℝ, 0 < lam → ∀ n : ℤ, 0 ≤ ((2 * n : ℕ) : ℝ) * lam", ref)
+    assert "bound variable type" in p["structure"]                                # a written type is compared
+
+
+def test_reference_parameters_are_real():
+    """(e) Every reference parameter (the leading binders the split reads as parameters) is written ℝ today, so on
+    this population "binder types from elaboration" coincides with "refuse a non-ℝ parameter"."""
+    for k, r in _refs().items():
+        assert all(ty == S.REAL for _, ty in S.split(r["statement"]).params), k

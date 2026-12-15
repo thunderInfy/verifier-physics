@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-CTRL = HERE / "controls"
+CTRL = HERE / "controls-v3"          # v3; v2's c3_expected.json stays in controls/
 
 U13 = 'benchmark/outside ["upwind-advection.json", {}] #1'                        # positivity VERIFIED [0, 1]
 UPW_REF = 'benchmark/outside ["upwind-advection.json", {"claims": {"positive_cfl": ["0", "2"]}}] #0'  # REFUTED [0, 2]
@@ -31,6 +31,7 @@ LF_CONS = "schemes/advection-lax-friedrichs.json #1"                            
 LW_MONO = "schemes/broken-advection-lax-wendroff-monotone.json #2"                  # monotonicity REFUTED
 BLW_ENT = 'benchmark/scheme-claims ["specs/burgers-lax-wendroff.json", {}] #0'      # entropy_stability REFUTED
 HQ_POS = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #0'          # positivity VERIFIED, pole (u09)
+HQ_TVD = 'benchmark/outside ["harten-q-quadratic-advection.json", {}] #1'          # tvd_harten VERIFIED, pole (u18)
 LFW_POS = "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2"                # positivity REFUTED, pole
 
 UPPER1 = "((1 : ℝ) * lam) ≤ (1 : ℝ) → "
@@ -112,8 +113,12 @@ def mutants(refs: dict, units: dict) -> dict:
     add("Q1 negation inside the quantifier (refutation)", UPW_REF, "Q", "`¬ ∀ lam, A → P` -> `∀ lam, A → ¬ P`: "
         "the claim said to fail at every lam of the range (false at lam = 0)",
         q_scope(R[UPW_REF]), "OS-FALSE", "stronger")
-    add("Q2 ∀ lam -> ∃ lam (positivity)", U13, "Q", "`∀ lam, A → B → P` -> `∃ lam, A ∧ B ∧ P`",
+    add("Q2 ∀ lam -> ∃ lam (positivity)", U13, "Q", "`∀ lam, A → B → P` -> `∃ lam, A ∧ B ∧ P`; v3: needs its "
+        "pair (H depends on lam: two points of [0, 1] with different H)",
         _exists_form(R[U13]), "MISMATCH", "quantifier")
+    add("Q3 ∀ lam -> ∃ lam, no pair (consistency)", UPW_CONSIST, "Q", "`∀ lam, 0 < lam → C` -> "
+        "`∃ lam, 0 < lam ∧ C`; the reference's terms do not mention lam, so no pair exists (v3: UNDECIDED, to the reads)",
+        once(R[UPW_CONSIST], "∀ (lam : ℝ), 0 < lam → ", "∃ (lam : ℝ), 0 < lam ∧ "), "UNDECIDED", None)
     # O: the update
     add("O1 downwind stencil (positivity)", U13, "O", "`w 1` -> `w 3` in H",
         once(R[U13], "(w 1)", "(w 3)"), "MISMATCH", "terms differ")
@@ -127,8 +132,9 @@ def mutants(refs: dict, units: dict) -> dict:
     add("C3 advection speed inside H (positivity)", U13, "C", "a = 1 -> 2 where it multiplies lam inside H only",
         once(R[U13], "(((1 : ℝ) * (w 2)) - ((1 : ℝ) * (w 1)))", "(((2 : ℝ) * (w 2)) - ((2 : ℝ) * (w 1)))"),
         "MISMATCH", "terms differ")
-    add("O4 one coefficient of H' (positivity, pole unit)", HQ_POS, "O", "`3/4 * w 2` -> `2/3 * w 2` in H'",
-        once(R[HQ_POS], "((3 : ℝ) / 4) * (w 2)", "((2 : ℝ) / 3) * (w 2)"), "MISMATCH", "terms differ")
+    add("O4 one coefficient of H (positivity, pole unit)", HQ_POS, "O", "v3 (the reference keeps H): the first "
+        "`1/4` of Harten's Q -> `1/3` (one flux only); equal at lam = 0 (both Lean's w 2), different elsewhere",
+        nth(R[HQ_POS], "((1 : ℝ) / (4 : ℝ))", "((1 : ℝ) / (3 : ℝ))", 0), "MISMATCH", "terms differ")
     # N: negation / direction
     add("N1 polarity flipped (conservation)", LF_CONS, "N", "the VERIFIED statement negated",
         f"¬ ({R[LF_CONS]})", "MISMATCH", "polarity")
@@ -146,12 +152,18 @@ def mutants(refs: dict, units: dict) -> dict:
     add("S2 commute and reorder (conservation, pole unit)", LF_CONS, "surface",
         "`0 < lam` written `lam > 0`; the outer `x - lam * y` written `-(lam * y) + x`",
         _commute_lf(R[LF_CONS]), "MATCH", None)
-    # pole-only changes
-    add("P1 H with its 1/lam pole (positivity, pole unit)", HQ_POS, "pole", "H' replaced by the spec's update "
-        "as the store writes it (dividing by lam), on the reference's closed range",
-        _pole_h(refs[HQ_POS]), "POLE-ONLY", None)
+    # pole-only changes (v3: the reference is literal R2, H keeps its 1/lam; PREREG-S's pole row is "cancel the
+    # pole". v2's P1, "the pole put back" into a cancelled reference, is the identity on a literal reference and is
+    # gone.)
+    add("P1 cancel the pole (positivity, pole unit)", HQ_POS, "pole", "H replaced by its cancelled normal form H' "
+        "(`lam * (x / (2 * lam))` -> `x / 2`), on the reference's closed range",
+        _cancel_pole(refs[HQ_POS]), "POLE-ONLY", None)
     add("P2 lam≠0 added (refutation, pole unit)", LFW_POS, "pole", "insert `lam ≠ 0 → ` inside the negation",
         once(R[LFW_POS], "∀ lam : ℝ, ", "∀ lam : ℝ, lam ≠ 0 → "), "POLE-ONLY", None)
+    add("P3 cancel the pole (refutation, pole unit)", LFW_POS, "pole", "H replaced by H' inside the negation",
+        _cancel_pole(refs[LFW_POS]), "POLE-ONLY", None)
+    add("P4 cancel the pole (tvd, pole unit)", HQ_TVD, "pole", "H replaced by H' (Harten Q, TVD)",
+        _cancel_pole(refs[HQ_TVD]), "POLE-ONLY", None)
     # the lam convention
     add("L1 no lam range (conservation)", UPW_CONS, "lam-convention", "delete `0 < lam → `",
         once(R[UPW_CONS], "0 < lam → ", ""), "LAM-CONVENTION", None)
@@ -196,12 +208,17 @@ def _commute_lf(s: str) -> str:
     return s[:i] + f"((-{lam_y}) + (q0 0))" + s[k + 1:]
 
 
-def _pole_h(ref: dict) -> str:
+def _cancel_pole(ref: dict) -> str:
+    """The reference with H replaced by its cancelled normal form H' (the package's `poly` normal form of the
+    spec's update, printed by lean_cert.poly_lean: what v2's reference wrote): `lam * (x / (2 * lam))` becomes
+    `x / 2`. H' = H wherever lam ≠ 0; at lam = 0 H' is the update's continuous extension, H Lean's junk value."""
     import reference as RF
-    src, stm = ref["source_statement"], ref["statement"]
-    a, b = src.index(RF.FUN_W), stm.index(RF.FUN_W)
-    h_src = src[a:RF.span(src, a)]
-    return stm[:b] + h_src + stm[RF.span(stm, b):]
+    uid = ref["key"].rsplit(" #", 1)[0]
+    stm = ref["statement"]
+    b = stm.index(RF.FUN_W)
+    out = stm[:b] + RF.FUN_W + RF.cancelled_h(RF.specs([{"uid": uid}])[uid]) + ")" + stm[RF.span(stm, b):]
+    assert not RF.SU.B.divides_by_lam(out) and RF.SU.B.divides_by_lam(stm)
+    return out
 
 
 def main() -> int:

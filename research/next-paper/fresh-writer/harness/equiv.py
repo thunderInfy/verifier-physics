@@ -16,6 +16,14 @@ Both statements in push_neg normal form (structure.split): a universal `∀ p, D
   negation   A = Dom_fresh, B = Dom_ref     (the fresh counterexample must lie in the reference's domain).
 Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanrun.py):
   elab       `F → F` (else ELAB_FAIL);
+  fnf        (v3) `F ↔ NF`, NF the normal form the split produced, printed with F's own binder annotations, by
+             the fixed battery structure.NF_TAC (Iff.rfl; simp only on currying / order lemmas; push_neg first);
+  fbt        (v3) `F ↔ NF_typed`: the same with every binder typed as the reference types it (parameters ℝ, an
+             untyped body binder given the aligned reference binder's type), so Lean's elaboration of F decides
+             whether F's binders have the reference's types (the same theorem as fnf when the texts are equal);
+  rnf        (v3) `R ↔ NR`, the reference and its own normal form;
+  wQ         (v3) for a fresh existential against a universal reference: two points of Dom_ref and a state where
+             a reference term differs, by norm_num (PREREG-S section 7 step 2);
   incA       `∀ p, A → B`;          incB  `∀ p, B → A`;
   eqA        `∀ p, A → (Body_fresh ↔ Body_ref)` by congruence from term equality of the aligned leaves (the leaf
              alignment plus the EQ battery, structure.py), never by proving both bodies true;
@@ -27,8 +35,12 @@ Obligations, all in ONE Lean batch (continued past Lean's 100-error stop, leanru
   os_prove / os_refute (when Python finds a wB point) the fresh statement itself, or its negation, in normal form,
              with a proof the harness writes (witness.exists_failing, witness.forall_proof).
 Labels, in this order:
-  ELAB_FAIL; MISMATCH direction `polarity` (exactly one statement is a negation: PREREG-S section 7 (a));
-  STRUCTURE_DIFFERS (the split, the parameters or the alignment fail: goes to the reads);
+  ELAB_FAIL; STRUCTURE_DIFFERS when the split or the parameters fail (no normal form);
+  HARNESS_ERROR      rnf not proved (the reference is not shown equal to its normal form);
+  STRUCTURE_DIFFERS  fnf not proved (reason "normal form"), or fbt not proved (reason "binder types");
+  STRUCTURE_DIFFERS  the alignment fails (unless the polarity differs);
+  MISMATCH direction `polarity` (exactly one statement is a negation: PREREG-S section 7 (a));
+  MISMATCH direction `quantifier` (fresh ∃, reference ∀) when wQ is accepted, else UNDECIDED (to the reads);
   HARNESS_ERROR      an inclusion or eqA proved and a witness against it accepted;
   MATCH              incA, incB and eqA proved;
   POLE-ONLY          pole unit: pole_incA, pole_incB, pole_eq proved, at least one witness, every witness at lam = 0;
@@ -49,6 +61,7 @@ import argparse
 import hashlib
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -103,25 +116,37 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None) -> dict:
     elig = elig or eligibility(ref)
     tag = f"u{i:03d}"
     p = {"elab": f"elab_{tag}", "items": [(f"elab_{tag}", f"({fresh}) → ({fresh})", "intro h\nexact h")],
-         "structure": None, "step2": None, "witnesses": [], "python_only": None, "ob": {}, "fresh": fresh}
+         "structure": None, "step2": None, "witnesses": [], "python_only": None, "ob": {}, "fresh": fresh, "nf": {}}
     try:
         rs = S.split(ref["statement"])
-        fs = S.fit_params(S.split(fresh), rs, pin=W.pin_point)
+        fs = S.fit_params(S.split_against(fresh, rs), rs, pin=W.pin_point)
     except (T.ParseError, S.StructureError) as ex:
         p["structure"] = f"{type(ex).__name__}: {ex}"
         return p
     fq, rq = fs.quant or rq_of(rs), rq_of(rs)
-    if fs.neg != rs.neg:
-        p["step2"] = ("polarity", "the literal is B in one statement and ¬ B in the other")
-        return p
     try:
         leaves = S.align(fs.body, rs.body)
         S.body_iff_proof(rs.names, len(rs.hyps), fs.body, rs.body)
+        typed_body, struct_err = S.annotate(fs.body, rs.body), None
     except (T.ParseError, S.StructureError) as ex:
-        p["structure"] = f"{type(ex).__name__}: {ex}"
+        leaves, typed_body, struct_err = None, fs.body, f"{type(ex).__name__}: {ex}"
+    nf_items(p, tag, fresh, ref["statement"], fs, rs, typed_body)
+    if fs.neg != rs.neg:
+        p["step2"] = ("polarity", "the literal is B in one statement and ¬ B in the other")
         return p
+    if struct_err:
+        p["structure"] = struct_err
+        return p
+    fs = replace(fs, body=typed_body)      # every obligation restates the normal form `fbt` shows equal to F
     if fq == "exists" and rq == "forall":
         p["step2"] = ("quantifier", "the fresh statement is existential, the reference universal")
+        pair = W.quantifier_pair(rs.names, rs.hyps, S.align(rs.body, rs.body, keep=True))
+        if pair:
+            name = f"wQ_{tag}"
+            p["items"].append(W.conj_obligation(name, pair["conjuncts"]))
+            p["witnesses"].append({"name": name, "on": "quantifier", "role": "Q",
+                                   "points": [_pt(x) for x in pair["points"]], "state": pair["state"],
+                                   "leaf": pair["leaf"], "ref_values": pair["values"]})
         return p
     names, hf, hr = rs.names, fs.hyps, rs.hyps
     p.update({"neg": rs.neg, "quant": rq, "fresh_quant": fq, "leaves_differ": len(leaves),
@@ -186,6 +211,43 @@ def plan(i: int, fresh: str, ref: dict, elig: dict | None = None) -> dict:
     return p
 
 
+def nf_items(p: dict, tag: str, fresh: str, ref_text: str, fs, rs, typed_body) -> None:
+    """(d) `fnf`: F ↔ its normal form as the split produced it (the statement's own binder annotations);
+    (e) `fbt`: F ↔ the normal form with every binder typed as the reference types it (parameters ℝ, untyped body
+    binders given the aligned reference binder's type), so Lean's elaboration of F decides the binder types; the
+    same theorem as fnf when the two texts are equal; `rnf`: R ↔ its normal form (the reference's split)."""
+    own = S.nf_text(fs, typed=False)
+    typed = S.nf_text(replace(fs, body=typed_body), typed=True)
+    p["nf_text"] = own
+    p["items"].append((f"fnf_{tag}", f"({fresh}) ↔ ({own})", S.NF_TAC))
+    p["nf"]["fnf"] = f"fnf_{tag}"
+    if typed != own:
+        p["nf_typed_text"] = typed
+        p["items"].append((f"fbt_{tag}", f"({fresh}) ↔ ({typed})", S.NF_TAC))
+    p["nf"]["fbt"] = f"fbt_{tag}" if typed != own else f"fnf_{tag}"
+    p["items"].append((f"rnf_{tag}", f"({ref_text}) ↔ ({S.nf_text(rs, typed=True)})", S.NF_TAC))
+    p["nf"]["rnf"] = f"rnf_{tag}"
+
+
+def nf_label(p: dict, res: dict) -> dict | None:
+    """The label the normal-form obligations force, or None if all three are proved."""
+    nf = {k: res[n] for k, n in p["nf"].items()}
+    if not nf:
+        return None
+    if not nf["rnf"]:
+        return {"outcome": "HARNESS_ERROR", "detail": "Lean did not prove the reference equivalent to its normal form"}
+    if not nf["fnf"]:
+        return {"outcome": "STRUCTURE_DIFFERS", "next": "located reads", "nf_failed": "fnf",
+                "detail": "normal form: Lean did not prove the fresh text equivalent to the normal form the split "
+                          "produced (F ↔ NF)", "nf_text": p["nf_text"]}
+    if not nf["fbt"]:
+        return {"outcome": "STRUCTURE_DIFFERS", "next": "located reads", "nf_failed": "fbt",
+                "detail": "binder types: Lean's elaboration of the fresh text does not give the reference's binder "
+                          "types (F ↔ NF with the reference's types not proved; F ↔ NF as written proved)",
+                "nf_typed_text": p.get("nf_typed_text")}
+    return None
+
+
 def rq_of(rs) -> str:
     return rs.quant or "forall"
 
@@ -210,10 +272,25 @@ def outcome(p: dict, res: dict, accepted: set = frozenset()) -> dict:
     out = {"elab": res[p["elab"]]}
     if not out["elab"]:
         return {**out, "outcome": "ELAB_FAIL"}
+    if p["structure"] and not p["nf"]:
+        return {**out, "outcome": "STRUCTURE_DIFFERS", "detail": p["structure"], "next": "located reads"}
+    if p["nf"]:
+        out["normal_form"] = {k: res[n] for k, n in p["nf"].items()}
+    lab = nf_label(p, res)
+    if lab:
+        return {**out, **lab}
     if p["structure"]:
         return {**out, "outcome": "STRUCTURE_DIFFERS", "detail": p["structure"], "next": "located reads"}
-    if p["step2"]:
-        return {**out, "outcome": "MISMATCH", "direction": p["step2"][0], "detail": p["step2"][1]}
+    if p["step2"] and p["step2"][0] == "polarity":
+        return {**out, "outcome": "MISMATCH", "direction": "polarity", "detail": p["step2"][1]}
+    if p["step2"]:                        # quantifier: a pair of Dom_ref points with different reference terms
+        wits = [{**{k: v for k, v in w.items() if k != "name"}, "lean": res[w["name"]]} for w in p["witnesses"]]
+        out["witnesses"] = wits
+        if any(w["lean"] for w in wits):
+            return {**out, "outcome": "MISMATCH", "direction": "quantifier", "detail": p["step2"][1]}
+        why = "pair found, not accepted by Lean" if wits else "no pair of reference-domain points with different " \
+                                                              "reference terms found"
+        return {**out, "outcome": "UNDECIDED", "next": "located reads", "detail": f"quantifier: {why}"}
     ok = {k: res[n] for k, n in p["ob"].items()}
     out.update({"obligations": ok, "leaves_differ": p["leaves_differ"], "quantifier": p["quant"],
                 "literal_negated": p["neg"], "eligible": {"pole": p["pole"], "lamconv": p["lamconv"]}})
@@ -282,7 +359,7 @@ def run(statements: dict, refs: dict, heartbeats: int, errors: Path | None = Non
     counts = {}
     for u in units.values():
         counts[u["outcome"]] = counts.get(u["outcome"], 0) + 1
-    return {"scoring": "per-direction v2", "heartbeats": heartbeats, "obligations": len(items),
+    return {"scoring": "per-direction v3", "heartbeats": heartbeats, "obligations": len(items),
             "lean_files": stats["lean_files"], "counts": dict(sorted(counts.items())), "units": units}
 
 

@@ -1,19 +1,20 @@
 """Harness controls C1-C5 of PREREG-S section 8 (with the team's decided changes), on the population of
-`../population.txt`.
+`../population.txt`. Since v3 everything goes to controls-v3/ (CTRL); v2's files stay in controls/.
 
 Usage (from the repository root):
-  uv run python research/next-paper/fresh-writer/harness/controls.py map        # controls/population_map.json
-  uv run python research/next-paper/fresh-writer/harness/controls.py expect     # controls/c1_expected.json
-  uv run python research/next-paper/fresh-writer/harness/controls.py build      # controls/c*_statements.json
+  uv run python research/next-paper/fresh-writer/harness/controls.py map        # controls-v3/population_map.json
+  uv run python research/next-paper/fresh-writer/harness/controls.py expect     # controls-v3/c1_expected.json
+  uv run python research/next-paper/fresh-writer/harness/controls.py build      # controls-v3/c*_statements.json
   uv run python research/next-paper/fresh-writer/harness/controls.py run C1 [--heartbeats N]
-  uv run python research/next-paper/fresh-writer/harness/controls.py compare    # controls/COMPARE.md
+  uv run python research/next-paper/fresh-writer/harness/controls.py compare    # controls-v3/COMPARE.md
 
 map      Each row of population.txt (`<store unit id> :: <stratum> :: <check> :: <verdict>`) to the one harness unit
          key (`uid #ci`, data/store_units.json) with that uid, check and verdict, stratum lmp_claim iff the claim is
          local_max_principle_under_cfl decided by tvd_harten. A row with no key or several stops the script (exit 1).
-         Also, for the record: each row's copies (population.txt folds units whose theorem files have one store sha),
-         mapped the same way, and the stage_writer input key of every unit and copy (item 4: a copy whose writer input
-         differs from its row's is a distinct writer input).
+         Each row's copies are mapped the same way, and the stager's input key of every unit and copy is computed
+         (v3: select_pilot.input_sha256 itself). It stops (exit 1) unless every row's key equals population.txt's
+         last column byte for byte, no copy has another writer input, and the stager stages exactly one input per
+         row.
 expect   The expected C1 label of every population unit, from population.txt and the rules of PREREG-S section 7
          as the team decided them (per-direction scoring), written BEFORE any C1 run (RULES below).
 build    The fresh statements of each control:
@@ -39,7 +40,7 @@ sys.path.insert(0, str(HERE))
 import leanrun  # noqa: E402
 import store_units as SU  # noqa: E402
 
-CTRL = HERE / "controls"
+CTRL = HERE / "controls-v3"          # v3 (2026-12-15); v2's inputs and outputs stay in controls/
 DATA = HERE / "data"
 POP = HERE.parent / "population.txt"
 LMP = "local_max_principle_under_cfl"
@@ -121,12 +122,19 @@ def build_map() -> tuple[dict, list[str]]:
     if not bad:
         allk = sorted(set(keys) | {k for v in out.values() for k in v["copies"].values() if k})
         specs = SW.B.sign_cover().unit_specs({SW.ref_uid(k) for k in allk})
-        ik = {k: SW.input_key(rf[k], SW.B.spec_file(specs[SW.ref_uid(k)])) for k in allk}
-        for v in out.values():
+        ik = {k: SW.input_key(rf[k], specs[SW.ref_uid(k)]) for k in allk}
+        for u, v in out.items():
             v["input_sha256"] = ik[v["key"]]
             v["copies_distinct_input"] = sorted(c for c, k in v["copies"].items() if ik[k] != ik[v["key"]])
-            if v["population_input_sha256"]:
-                v["input_sha256_agrees"] = v["population_input_sha256"] == ik[v["key"]]
+            v["input_sha256_agrees"] = v["population_input_sha256"] == ik[v["key"]]
+            if not v["input_sha256_agrees"]:       # v3: the stager's key is select_pilot's; a row must match by sha
+                bad.append(f"{u}: stager input sha {ik[v['key']][:12]} != population.txt {v['population_input_sha256']}")
+            if v["copies_distinct_input"]:
+                bad.append(f"{u}: copies with another writer input {v['copies_distinct_input']}")
+        man = SW.manifest(allk, rf, specs)
+        if len(man["ids"]) != len(out):
+            bad.append(f"the stager stages {len(man['ids'])} distinct inputs for the {len(allk)} keys, "
+                       f"population.txt has {len(out)} units")
     return out, bad
 
 
@@ -342,8 +350,9 @@ def main(argv=None) -> int:
         (CTRL / "population_map.json").write_text(dump({"population_sha256": sha256(POP.read_bytes()),
                                                          "units": mp}))
         distinct = sum(len(v["copies_distinct_input"]) for v in mp.values())
-        print(f"{len(mp)} units mapped one to one; {sum(len(v['copies']) for v in mp.values())} folded copies, "
-              f"{distinct} of them a distinct writer input")
+        agree = sum(v["input_sha256_agrees"] for v in mp.values())
+        print(f"{len(mp)} units mapped one to one; {agree} of {len(mp)} match population.txt's input sha256; "
+              f"{sum(len(v['copies']) for v in mp.values())} folded copies, {distinct} of them a distinct writer input")
         return 0
     if a.what == "expect":
         mp = json.loads((CTRL / "population_map.json").read_text())

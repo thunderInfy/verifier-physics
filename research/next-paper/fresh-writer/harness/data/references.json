@@ -14,8 +14,7 @@
   "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0": {
    "a": "1",
    "changes": [
-    "dropped the hypothesis 0 < lam (closed range read on nu)",
-    "H written in its cancelled normal form H' (the update divides by lam; at lam = 0 H' is the update evaluated at lam = 0, not Lean's junk value)"
+    "dropped the hypothesis 0 < lam (closed range read on nu)"
    ],
    "claim": "positive_under_cfl",
    "flags": [
@@ -29,14 +28,13 @@
     "433/500"
    ],
    "source_statement": "∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 3) - (w 2)))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 2) - (w 1))))))))",
-   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((1 : ℝ) / 2) * lam * (w 1) + ((-1 : ℝ) / 2) * lam * (w 3) + (-1 : ℝ) * lam ^ (2 : ℕ) * (w 2) + ((1 : ℝ) / 2) * lam ^ (2 : ℕ) * (w 1) + ((1 : ℝ) / 2) * lam ^ (2 : ℕ) * (w 3) + ((3 : ℝ) / 4) * (w 2) + ((1 : ℝ) / 8) * (w 1) + ((1 : ℝ) / 8) * (w 3)))",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 3) - (w 2)))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 2) - (w 1))))))))",
    "verdict": "VERIFIED"
   },
   "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1": {
    "a": "1",
    "changes": [
-    "dropped the hypothesis 0 < lam (closed range read on nu)",
-    "H written in its cancelled normal form H' (the update divides by lam; at lam = 0 H' is the update evaluated at lam = 0, not Lean's junk value)"
+    "dropped the hypothesis 0 < lam (closed range read on nu)"
    ],
    "claim": "tvd_under_cfl",
    "flags": [
@@ -50,7 +48,7 @@
     "433/500"
    ],
    "source_statement": "∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 3) - (w 2)))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 2) - (w 1))))))))",
-   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => (((1 : ℝ) / 2) * lam * (w 1) + ((-1 : ℝ) / 2) * lam * (w 3) + (-1 : ℝ) * lam ^ (2 : ℕ) * (w 2) + ((1 : ℝ) / 2) * lam ^ (2 : ℕ) * (w 1) + ((1 : ℝ) / 2) * lam ^ (2 : ℕ) * (w 3) + ((3 : ℝ) / 4) * (w 2) + ((1 : ℝ) / 8) * (w 1) + ((1 : ℝ) / 8) * (w 3)))",
+   "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500) → PhysVerify.Scheme.TVD (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 3) - (w 2)))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - ((((((1 : ℝ) * lam) ^ (2 : ℕ)) + ((1 : ℝ) / (4 : ℝ))) / ((2 : ℝ) * lam)) * ((w 2) - (w 1))))))))",
    "verdict": "VERIFIED"
   },
   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
@@ -170,8 +168,7 @@
   "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
    "a": "1",
    "changes": [
-    "dropped the hypothesis 0 < lam (closed range read on nu)",
-    "H written in its cancelled normal form H' (the update divides by lam; at lam = 0 H' is the update evaluated at lam = 0, not Lean's junk value)"
+    "dropped the hypothesis 0 < lam (closed range read on nu)"
    ],
    "claim": "positive_under_cfl",
    "flags": [
@@ -185,7 +182,7 @@
     "1"
    ],
    "source_statement": "∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))",
-   "statement": "∀ lam : ℝ, (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((1 : ℝ) / 2) * lam * (w 1) + ((-1 : ℝ) / 2) * lam * (w 3) + ((1 : ℝ) / 2) * (w 1) + ((1 : ℝ) / 2) * (w 3)))",
+   "statement": "∀ lam : ℝ, (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))",
    "verdict": "VERIFIED"
   },
   "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
@@ -511,8 +508,7 @@
   "schemes/advection-lax-friedrichs.json #2": {
    "a": "1",
    "changes": [
-    "dropped the hypothesis 0 < lam (closed range read on nu)",
-    "H written in its cancelled normal form H' (the update divides by lam; at lam = 0 H' is the update evaluated at lam = 0, not Lean's junk value)"
+    "dropped the hypothesis 0 < lam (closed range read on nu)"
    ],
    "claim": "positive_under_cfl",
    "flags": [
@@ -526,7 +522,7 @@
     "1"
    ],
    "source_statement": "∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))",
-   "statement": "∀ lam : ℝ, (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((1 : ℝ) / 2) * lam * (w 1) + ((-1 : ℝ) / 2) * lam * (w 3) + ((1 : ℝ) / 2) * (w 1) + ((1 : ℝ) / 2) * (w 3)))",
+   "statement": "∀ lam : ℝ, (-1 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam)))))))",
    "verdict": "VERIFIED"
   },
   "schemes/advection-lax-wendroff.json #0": {
@@ -722,8 +718,7 @@
   "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2": {
    "a": "1",
    "changes": [
-    "dropped the hypothesis 0 < lam (closed range read on nu)",
-    "H written in its cancelled normal form H' (the update divides by lam; at lam = 0 H' is the update evaluated at lam = 0, not Lean's junk value)"
+    "dropped the hypothesis 0 < lam (closed range read on nu)"
    ],
    "claim": "positive_under_cfl",
    "flags": [
@@ -737,7 +732,7 @@
     "11/10"
    ],
    "source_statement": "¬ (∀ lam : ℝ, 0 < lam → (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((11 : ℝ) / 10) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam))))))))",
-   "statement": "¬ (∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((11 : ℝ) / 10) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => (((1 : ℝ) / 2) * lam * (w 1) + ((-1 : ℝ) / 2) * lam * (w 3) + ((1 : ℝ) / 2) * (w 1) + ((1 : ℝ) / 2) * (w 3))))",
+   "statement": "¬ (∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ ((11 : ℝ) / 10) → PhysVerify.Scheme.NonnegComb (fun w : Fin 5 → ℝ => ((w 2) - (lam * (((((1 : ℝ) * ((w 2) + (w 3))) / (2 : ℝ)) - (((w 3) - (w 2)) / ((2 : ℝ) * lam))) - ((((1 : ℝ) * ((w 1) + (w 2))) / (2 : ℝ)) - (((w 2) - (w 1)) / ((2 : ℝ) * lam))))))))",
    "verdict": "REFUTED"
   },
   "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3": {

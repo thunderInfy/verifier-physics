@@ -1,5 +1,5 @@
 {
- "heartbeats": 400000,
+ "heartbeats": 4000000,
  "lean_files": 1,
  "store": "papers/scheme-claims/lean_measured_key_60c39062c670.json",
  "summary": {
@@ -19,12 +19,12 @@
   },
   "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update; cases lam = 0 (H = w 2) and lam ≠ 0",
    "theorem": "sanity_001"
   },
   "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1": {
    "accepted": true,
-   "how": "Harten's form of a linear three-point update",
+   "how": "Harten's form of a linear three-point update; cases lam = 0 (H = w 2) and lam ≠ 0",
    "theorem": "sanity_002"
   },
   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
@@ -49,7 +49,7 @@
   },
   "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update",
    "theorem": "sanity_007"
   },
   "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
@@ -59,12 +59,12 @@
   },
   "benchmark/outside [\"upwind-advection.json\", {}] #1": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update",
    "theorem": "sanity_009"
   },
   "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update; cases lam = 0 (H = w 2) and lam ≠ 0",
    "theorem": "sanity_010"
   },
   "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
@@ -144,7 +144,7 @@
   },
   "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update",
    "theorem": "sanity_026"
   },
   "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1": {
@@ -154,7 +154,7 @@
   },
   "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update",
    "theorem": "sanity_028"
   },
   "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0": {
@@ -189,7 +189,7 @@
   },
   "schemes/advection-lax-friedrichs.json #2": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update; cases lam = 0 (H = w 2) and lam ≠ 0",
    "theorem": "sanity_035"
   },
   "schemes/advection-lax-wendroff.json #0": {
@@ -214,7 +214,7 @@
   },
   "schemes/advection-upwind.json #2": {
    "accepted": true,
-   "how": "non-negative weights of H'",
+   "how": "non-negative weights of the update",
    "theorem": "sanity_040"
   },
   "schemes/broken-advection-downwind.json #0": {

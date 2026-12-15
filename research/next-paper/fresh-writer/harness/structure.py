@@ -87,6 +87,8 @@ class Split:
     pinned: dict = field(default_factory=dict)       # a concrete instance: {param: value}
     padded: list = field(default_factory=list)       # parameters added because the reference's body never uses them
     quant: str | None = "forall"                     # the parameter block: "forall" / "exists" (None: no parameter)
+    own_types: dict = field(default_factory=dict)    # after fit_params: {param: the type the statement wrote (None:
+                                                     # untyped)} for its own parameters; added ones are absent
 
     @property
     def names(self) -> list[str]:
@@ -127,15 +129,18 @@ def literal(t) -> tuple[bool, tuple]:
     return neg, t
 
 
-def split(text: str) -> Split:
-    """The push_neg normal form: a block of one quantifier over the real parameters, a domain and a literal."""
+def split(text: str, limit: int | None = None) -> Split:
+    """The push_neg normal form: a block of one quantifier over the real parameters, a domain and a literal.
+    limit (v3, `split_against`): an UNTYPED universal binder is read as a parameter only while fewer than `limit`
+    parameters have been read; past that it starts the body (an index whose type Lean infers, e.g. ℕ). A binder
+    written `: ℝ` is always a parameter."""
     t = T.normalize(T.parse(text))
     outer = False
     while t[0] == "not" and t[1][0] == "not":
         t = t[1][1]
     if t[0] == "not" and t[1][0] == "bind" and t[1][1] in ("forall", "exists"):
         outer, t = True, t[1]
-    s = _split_exists(t) if t[0] == "bind" and t[1] == "exists" else _split_forall(t)
+    s = _split_exists(t) if t[0] == "bind" and t[1] == "exists" else _split_forall(t, limit)
     if outer:                       # ¬ ∀ x, D → L  is  ∃ x, D ∧ ¬ L;  ¬ ∃ x, D ∧ L  is  ∀ x, D → ¬ L
         s.neg = not s.neg
         s.quant = {"forall": "exists", "exists": "forall"}[s.quant]
@@ -144,7 +149,17 @@ def split(text: str) -> Split:
     return s
 
 
-def _split_forall(t) -> Split:
+def split_against(text: str, ref: Split) -> Split:
+    """split(text); if that reads more parameters than the reference has, split again with the reference's count as
+    the limit for untyped binders (the extra untyped binders then belong to the body, where `align` pairs them with
+    the reference's binders and `annotate` gives them the reference's types for Lean to check)."""
+    s = split(text)
+    if len(s.params) > len(ref.params):
+        s = split(text, limit=len(ref.params))
+    return s
+
+
+def _split_forall(t, limit: int | None = None) -> Split:
     params, hyps = [], []
     while True:
         names = {n for n, _ in params}
@@ -155,10 +170,12 @@ def _split_forall(t) -> Split:
                 ns, ty, br = groups[i]
                 if br == "[":
                     break
+                if ty is None and limit is not None and len(params) + len(ns) > limit:
+                    break
                 if ty is None or ty == REAL:
                     if any(n in names for n in ns):
                         raise StructureError(f"parameter name reused: {ns}")
-                    params += [(n, REAL) for n in ns]
+                    params += [(n, ty) for n in ns]          # ty None: untyped (Lean's elaboration decides, see nf)
                     names |= set(ns)
                 elif on_params(ty, names):
                     hyps += T.conjuncts(ty) * max(1, len(ns))
@@ -190,7 +207,7 @@ def _split_exists(t) -> Split:
             if ty is None or ty == REAL:
                 if any(n in names for n in ns):
                     raise StructureError(f"parameter name reused: {ns}")
-                params += [(n, REAL) for n in ns]
+                params += [(n, ty) for n in ns]
             elif on_params(ty, names):
                 hyps += T.conjuncts(ty)
             else:
@@ -224,8 +241,9 @@ def _rename(s: Split, ref: Split, old: list[str], new: list[str], params: list) 
     if clash:
         raise StructureError(f"renaming the parameters would capture {sorted(clash)}")
     sub = {a: ("id", b) for a, b in m.items()}
+    own = dict(s.params)
     return Split(s.neg, params, [T.subst(h, sub) for h in s.hyps], T.subst(s.body, sub),
-                 quant=s.quant if s.params else ref.quant)
+                 quant=s.quant if s.params else ref.quant, own_types={m[a]: own[a] for a in old})
 
 
 def fit_params(s: Split, ref: Split, pin=None) -> Split:
@@ -275,10 +293,11 @@ def is_diff_relation(f, r) -> bool:
             and all(T.is_arith(x) for x in (f[2], f[3], r[2], r[3])))
 
 
-def align(f, r, scope: tuple = (), guards: tuple = ()) -> list[Leaf]:
-    """The leaves that differ as terms; raises StructureError."""
+def align(f, r, scope: tuple = (), guards: tuple = (), keep: bool = False) -> list[Leaf]:
+    """The leaves that differ as terms (keep: every leaf, equal or not; `align(r, r, keep=True)` lists the
+    reference's own terms); raises StructureError."""
     if T.is_arith(f) and T.is_arith(r):
-        return [] if f == r else [Leaf(f, r, scope, guards)]
+        return [] if f == r and not keep else [Leaf(f, r, scope, guards)]
     if f[0] != r[0]:
         raise StructureError(f"body: {_where(f)} vs {_where(r)}")
     k = f[0]
@@ -298,7 +317,7 @@ def align(f, r, scope: tuple = (), guards: tuple = ()) -> list[Leaf]:
         if [ty for _, ty, br in f[2] if br == "["] != [ty for _, ty, br in r[2] if br == "["]:
             raise StructureError("instance binders differ")
         fb = T.rename_bound(f[3], dict(zip(fn, rn)))
-        return align(fb, r[3], scope + tuple(zip(rn, rt)), guards)
+        return align(fb, r[3], scope + tuple(zip(rn, rt)), guards, keep)
     if k == "app":
         hf = T.head(f) or None
         hr = T.head(r) or None
@@ -306,36 +325,74 @@ def align(f, r, scope: tuple = (), guards: tuple = ()) -> list[Leaf]:
             raise StructureError(f"predicate {hf or _where(f[1])} vs {hr or _where(r[1])}")
         if len(f[2]) != len(r[2]):
             raise StructureError(f"{hf}: {len(f[2])} vs {len(r[2])} arguments")
-        out = [] if hf else align(f[1], r[1], scope, guards)
+        out = [] if hf else align(f[1], r[1], scope, guards, keep)
         doms: tuple = ()
         if hr in GUARDED and len(r[2]) == 2 and r[2][1][0] == "bind" and r[2][1][1] == "fun":
             doms = tuple(T.normalize(("app", r[2][0], (("id", n),))) for n in T.bound_names(r[2][1]))
         for i, (a, b) in enumerate(zip(f[2], r[2])):
-            out += align(a, b, scope, guards + (doms if i == 1 else ()))
+            out += align(a, b, scope, guards + (doms if i == 1 else ()), keep)
         return out
     if k == "bin":
         if f[1] != r[1]:
             raise StructureError(f"connective {f[1]} vs {r[1]} at {_where(r)}")
         if f[1] == "→":
-            return align(f[2], r[2], scope, guards) + align(f[3], r[3], scope, guards + (r[2],))
+            return align(f[2], r[2], scope, guards, keep) + align(f[3], r[3], scope, guards + (r[2],), keep)
         if is_diff_relation(f, r):
-            if (f[2], f[3]) == (r[2], r[3]):
+            if (f[2], f[3]) == (r[2], r[3]) and not keep:
                 return []
             return [Leaf(_diff(f), _diff(r), scope, guards, "diff±" if f[1] in ("=", "≠") else "diff")]
-        return align(f[2], r[2], scope, guards) + align(f[3], r[3], scope, guards)
+        return align(f[2], r[2], scope, guards, keep) + align(f[3], r[3], scope, guards, keep)
     if k in ("not", "neg", "inv", "abs"):
-        return align(f[1], r[1], scope, guards)
+        return align(f[1], r[1], scope, guards, keep)
     if k == "vec":
         if len(f[1]) != len(r[1]):
             raise StructureError("vector lengths differ")
-        return [x for a, b in zip(f[1], r[1]) for x in align(a, b, scope, guards)]
+        return [x for a, b in zip(f[1], r[1]) for x in align(a, b, scope, guards, keep)]
     if k == "asc":
         if f[2] != r[2]:
             raise StructureError(f"ascription {T.pr(f[2])} vs {T.pr(r[2])}")
-        return align(f[1], r[1], scope, guards)
+        return align(f[1], r[1], scope, guards, keep)
     if k == "ite":
-        return [x for a, b in zip(f[1:], r[1:]) for x in align(a, b, scope, guards)]
+        return [x for a, b in zip(f[1:], r[1:]) for x in align(a, b, scope, guards, keep)]
     raise StructureError(f"cannot compare {k}")
+
+
+def annotate(f, r):
+    """f (aligned with r by `align`) with every binder f leaves untyped given r's type at the same position, so the
+    printed fresh body states the reference's binder types; Lean then checks them against its own elaboration of the
+    fresh text (equiv.py's `fbt`). Binders f types itself are kept as written (align already compared them)."""
+    k = f[0]
+    if T.is_arith(f) and T.is_arith(r) or k in ("id", "num"):
+        return f
+    if k == "bind":
+        rt = [ty for ns, ty, br in r[2] if br != "[" for _ in ns]
+        groups, i = [], 0
+        for ns, ty, br in f[2]:
+            if br == "[":
+                groups.append((ns, ty, br))
+                continue
+            got = rt[i:i + len(ns)]
+            i += len(ns)
+            if ty is not None or not got or any(t is None for t in got):
+                groups.append((ns, ty, br))
+            elif all(t == got[0] for t in got):
+                groups.append((ns, got[0], "("))
+            else:
+                groups += [((n,), t, "(") for n, t in zip(ns, got)]
+        return ("bind", f[1], tuple(groups), annotate(f[3], r[3]))
+    if k == "app":
+        return ("app", f[1], tuple(annotate(a, b) for a, b in zip(f[2], r[2])))
+    if k == "bin":
+        return ("bin", f[1], annotate(f[2], r[2]), annotate(f[3], r[3]))
+    if k in ("not", "neg", "inv", "abs"):
+        return (k, annotate(f[1], r[1]))
+    if k == "vec":
+        return ("vec", tuple(annotate(a, b) for a, b in zip(f[1], r[1])))
+    if k == "asc":
+        return ("asc", annotate(f[1], r[1]), f[2])
+    if k == "ite":
+        return ("ite",) + tuple(annotate(a, b) for a, b in zip(f[1:], r[1:]))
+    return f
 
 
 # ---------------------------------------------------------------- proofs
@@ -517,3 +574,31 @@ def body_iff_proof(names: list[str], nr: int, f, r) -> list[str]:
         lines.append("try casesm* _ ∧ _")
     lines += nonzero_lines(names) + iff_proof(f, r, Names())
     return fix_bullets(lines)
+
+
+# ---------------------------------------------------------------- the normal form, checked in Lean (v3)
+
+# `F ↔ NF` is closed by this fixed battery (equiv.py's `fnf`, `fbt`, `rnf`): definitional equality, or the same
+# simp set on both sides (currying the domain, re-associating it, dropping `True` and an unused or pinned parameter,
+# the order of the reals), with push_neg first for a negation. Nothing here unfolds a Scheme.lean predicate.
+NF_SIMP = ("and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, "
+           "forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, "
+           "exists_and_left, exists_and_right")
+NF_TAC = (f"first | exact Iff.rfl | (simp only [{NF_SIMP}]; done) | "
+          f"(push_neg; first | exact Iff.rfl | (simp only [{NF_SIMP}]; done))")
+
+
+def nf_text(s: Split, typed: bool) -> str:
+    """The normal form as a Lean proposition: `∀ params, (Dom) → L` or `∃ params, (Dom) ∧ L`, L the literal
+    (`(B)` or `¬ (B)`), exactly the pieces the obligations restate. typed: every parameter as ℝ (the harness's
+    reading); otherwise each of the statement's own parameters as it wrote it (untyped stays untyped) and the
+    parameters the harness added (padded, pinned) as ℝ."""
+    L = f"¬ ({T.pr(s.body)})" if s.neg else f"({T.pr(s.body)})"
+    D = T.pr(T.conj(s.hyps))
+    q = s.quant or "forall"
+    head = ""
+    for n, _ in s.params:
+        own = s.own_types.get(n, REAL) if not typed else REAL
+        b = f"({n} : {T.pr(own)})" if own is not None else n
+        head += f"{'∀' if q == 'forall' else '∃'} {b}, "
+    return f"{head}({D}) {'→' if q == 'forall' else '∧'} {L}"

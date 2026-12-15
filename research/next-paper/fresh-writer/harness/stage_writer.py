@@ -14,19 +14,22 @@ What it writes into --out (which must be empty, outside the repository and free 
   common/lib/PhysVerify/Scheme.lean   the library with proofs as `sorry` and comments removed (build_10ii.lib_files);
   common/claimkinds-excerpt.md, common/spec-format-excerpt.md   the excerpts arm 10.ii quotes (its CLAIMKINDS,
                              SPECFORMAT line ranges, through build_v2.md_excerpt);
-  tasks.md                   one line per unit: neutral id, spec file, claim field, the claim kind with its gloss
-                             from the registry, and whether to state the claim or that it fails;
+  tasks.md                   one line per unit, PREREG-S section 5 (v3): neutral id, spec file, claim kind (registry
+                             name), verdict ("holds" / "fails"), statement kind (the stratum), the conclusion to use
+                             (select_pilot.conclusion: the predicate, "an identity" or "an inequality 0 ≤ Q");
   schema.md                  the output schema, statements.json, and the Lean context the statements are read in.
 Ids are neutral (w01, w02, ... in a seeded order); the id -> unit map goes to --map, outside --out.
 
-Input dedup: two units whose writer input is the same are staged once. The input key of a unit is the sha256 of its
-staged spec bytes (B.spec_file, as written here) and its task line with the neutral id removed (the id column and the
-id in the spec path); units with one key form a group, staged under the first unit key of the group in sorted order.
+Input dedup: two units whose writer input is the same are staged once. The input key of a unit is
+`select_pilot.input_sha256` itself (imported, not copied): the staged spec bytes, a newline, and the task line
+without tag and spec path. The stager refuses if its staged bytes or visible task line are not what that function
+hashes. Units with one key form a group, staged under the first unit key of the group in sorted order.
 The --map file is the stage manifest: {"ids": {id: unit key}, "duplicates": {id: [every unit key of its group]},
 "input_sha256": {id: key}}; equiv.py scores the one fresh statement of an id against every unit of its group.
 
 Refusals (exit 1, --out removed): the arm-10.ii folder fails its registered hashes (stage_10ii.verify: the builder
-and excerpts reused here are the registered ones); a staged file is not byte-identical to what was planned; a unit's
+and excerpts reused here are the registered ones); a unit's check is not a population stratum; a staged file is not
+byte-identical to what was planned; a staged spec or task line is not what select_pilot.input_sha256 hashes; a unit's
 claim kind is not quoted in the claim-kinds excerpt; the scan finds a forbidden token in any staged path or byte:
 build_v2.FORBIDDEN (outside a library identifier), build_10ii.EXTRA_FORBIDDEN, a bundle id, or WRITER_FORBIDDEN
 (the statement template `0 < lam`, the writers' names, the statement-table document, the shape of a store
@@ -60,8 +63,6 @@ WRITER_FORBIDDEN = ["0 < lam", "0<lam", "lean_cert", "lean-certificates", "sign_
                     "LocalMaxPrinciple (fun w", "MonotoneOn3 (fun", "known restricted", "reference statement",
                     # the statement table of docs/lean-certificates.md (its positivity and conservation rows)
                     "for every lam > 0", "nu = a lam in", "Conserves D (H - u_i)"]
-CLAIM_KEYS = {"positive_under_cfl": "claims.positive_cfl", "tvd_under_cfl": "claims.tvd_cfl",
-              "local_max_principle_under_cfl": "claims.tvd_cfl", "monotone_under_cfl": "claims.monotone_cfl"}
 
 SCHEMA = """# Output: statements.json
 
@@ -103,13 +104,35 @@ def neutral_ids(keys: list[str], seed: int) -> dict[str, str]:
     return {f"w{i + 1:02d}": k for i, k in enumerate(order)}
 
 
-ID_HOLE = "<id>"
+SP = B._load("harness_select_pilot", HERE.parent / "select_pilot.py")   # the population's own code (one implementation)
+# PREREG-S section 5: 10.ii's lines of physverify/claimkinds.py plus 61-67 (`entropy_stable_tadmor`, the claim of
+# the entropy refutations); without them the 3 entropy units are refused (claim kind not quoted)
+_T, _I, _P = B.CLAIMKINDS
+CLAIMKINDS = (_T, _I, _P[:2] + [("physverify/claimkinds.py", 61, 67, "python", "entropy_stable_tadmor")] + _P[2:])
+BY_CHECK = {c: s for s, cs in SP.STRATA.items() for c in cs}
 
 
-def input_key(ref: dict, spec_bytes: bytes) -> str:
-    """sha256 of what the writer is given for one unit: the staged spec bytes and the task line without its id."""
-    import hashlib
-    return hashlib.sha256(spec_bytes + b"\n" + task_line(ID_HOLE, ref).encode()).hexdigest()
+def pop_unit(ref: dict) -> dict:
+    """The fields of select_pilot's unit record that its writer-input hash reads (claims, verdict, stratum, check),
+    for one harness unit. Raises KeyError for a check outside the population's strata."""
+    lmp = ref["claim"] == "local_max_principle_under_cfl" and ref["lean_check"] == "tvd_harten"
+    return {"claims": [ref["claim"]], "status": ref["verdict"], "check": ref["lean_check"],
+            "stratum": SP.LMP if lmp else BY_CHECK[ref["lean_check"]]}
+
+
+def task_fields(ref: dict, spec: dict) -> list[str]:
+    """PREREG-S section 5's task-line columns after tag and spec path: claim kind(s), "holds" / "fails", statement
+    kind (the stratum), the conclusion to use. stage() checks that these, hashed with the staged spec bytes, give
+    select_pilot.input_sha256 exactly, so the line the writer reads is the line the population hashes."""
+    u = pop_unit(ref)
+    return [" ".join(sorted(u["claims"])), "holds" if u["status"] == "VERIFIED" else "fails", u["stratum"],
+            SP.conclusion(u["stratum"], u["check"], spec)]
+
+
+def input_key(ref: dict, spec: dict) -> str:
+    """The writer input of one unit: select_pilot.input_sha256 itself (staged spec bytes, a newline, the task line
+    without tag and path); spec is the unit's spec as sign_cover.unit_specs returns it."""
+    return SP.input_sha256(pop_unit(ref), spec)
 
 
 def dedup(keys: list[str], refs: dict, specs: dict) -> dict[str, list[str]]:
@@ -117,33 +140,47 @@ def dedup(keys: list[str], refs: dict, specs: dict) -> dict[str, list[str]]:
     sorted order; specs is {uid: spec} as sign_cover.unit_specs returns it."""
     groups: dict[str, list[str]] = {}
     for k in sorted(keys):
-        groups.setdefault(input_key(refs[k], B.spec_file(specs[ref_uid(k)])), []).append(k)
+        groups.setdefault(input_key(refs[k], specs[ref_uid(k)]), []).append(k)
     return {g[0]: g for g in groups.values()}
 
 
-def task_line(nid: str, ref: dict) -> str:
-    from physverify.claimkinds import KINDS
-    kind = ref["claim"]
-    field = CLAIM_KEYS.get(kind, "(no parameter)")
-    what = "state that this claim FAILS for this spec" if ref["verdict"] == "REFUTED" else "state the claim"
-    return f"| {nid} | common/specs/{nid}.json | {field} | `{kind}`: {KINDS[kind]['gloss']} | {what} |"
+def task_line(nid: str, ref: dict, spec: dict) -> str:
+    return f"| {nid} | common/specs/{nid}.json | " + " | ".join(task_fields(ref, spec)) + " |"
+
+
+def line_problems(ids: dict[str, str], refs: dict, specs: dict) -> list[str]:
+    """The staged bytes and the visible task line must be what select_pilot hashes (one implementation of the hash;
+    a format drift between the two is a refusal, not a silent change of key)."""
+    import hashlib
+    bad = []
+    for nid, key in sorted(ids.items()):
+        ref, spec = refs[key], specs[ref_uid(key)]
+        if B.spec_file(spec) != SP.staged_spec(spec):
+            bad.append(f"{nid}: staged spec bytes differ from select_pilot.staged_spec")
+        mine = hashlib.sha256(B.spec_file(spec) + b"\n" + " | ".join(task_fields(ref, spec)).encode()).hexdigest()
+        if mine != input_key(ref, spec):
+            bad.append(f"{nid}: the task line shown is not the one select_pilot.input_sha256 hashes")
+    return bad
+
+
+TASKS_HEAD = ("# Tasks\n\nFor each row: read the spec, and write ONE Lean statement about it. Columns: the claim kind "
+              "(defined in `common/claimkinds-excerpt.md`; the spec fields are in `common/spec-format-excerpt.md`); "
+              "the verdict (\"holds\": state the claim for this spec; \"fails\": state that the claim fails for this "
+              "spec); the statement kind; the conclusion to use (a predicate of `common/lib/PhysVerify/Scheme.lean`, "
+              "or \"an identity\" / \"an inequality 0 ≤ Q\").\n\n"
+              "| id | spec | claim kind | verdict | statement kind | conclusion |\n|---|---|---|---|---|---|\n")
 
 
 def plan(ids: dict[str, str], refs: dict, specs: dict) -> dict[str, bytes]:
-    from physverify.claimkinds import KINDS  # noqa: F401  (the gloss is read in task_line)
     files = {f"common/{k}": v for k, v in B.lib_files().items()}
-    files["common/claimkinds-excerpt.md"] = B.build_v2.md_excerpt(*B.CLAIMKINDS)
+    files["common/claimkinds-excerpt.md"] = B.build_v2.md_excerpt(*CLAIMKINDS)
     files["common/spec-format-excerpt.md"] = B.build_v2.md_excerpt(*B.SPECFORMAT)
     rows = []
     for nid, key in sorted(ids.items()):
         ref = refs[key]
         files[f"common/specs/{nid}.json"] = B.spec_file(specs[ref_uid(key)])
-        rows.append(task_line(nid, ref))
-    files["tasks.md"] = ("# Tasks\n\nFor each row: read the spec, and write ONE Lean statement that says what the "
-                         "named claim kind claims for this spec (or, where the last column says so, that the claim "
-                         "fails). The claim kinds are defined in `common/claimkinds-excerpt.md`, the spec fields in "
-                         "`common/spec-format-excerpt.md`.\n\n| id | spec | claim parameter | claim kind | task |\n"
-                         "|---|---|---|---|---|\n" + "\n".join(rows) + "\n").encode()
+        rows.append(task_line(nid, ref, specs[ref_uid(key)]))
+    files["tasks.md"] = (TASKS_HEAD + "\n".join(rows) + "\n").encode()
     files["schema.md"] = SCHEMA.encode()
     return files
 
@@ -178,7 +215,7 @@ def manifest(keys: list[str], refs: dict, specs: dict, seed: int = SEED) -> dict
     groups = dedup(keys, refs, specs)
     ids = neutral_ids(list(groups), seed)
     return {"ids": ids, "duplicates": {nid: groups[k] for nid, k in ids.items()},
-            "input_sha256": {nid: input_key(refs[k], B.spec_file(specs[ref_uid(k)])) for nid, k in ids.items()}}
+            "input_sha256": {nid: input_key(refs[k], specs[ref_uid(k)]) for nid, k in ids.items()}}
 
 
 def stage(keys: list[str], out: Path, seed: int = SEED) -> tuple[dict, list[str]]:
@@ -188,12 +225,15 @@ def stage(keys: list[str], out: Path, seed: int = SEED) -> tuple[dict, list[str]
     bad = [f"arm 10.ii: {x}" for x in STAGE10.verify()]
     refs = json.loads((HERE / "data" / "references.json").read_text())["references"]
     missing = [k for k in keys if k not in refs]
-    if bad or missing:
-        return {}, bad + [f"no reference for {k}" for k in missing]
+    outside = [k for k in keys if k in refs and refs[k]["lean_check"] not in BY_CHECK]
+    if bad or missing or outside:
+        return {}, bad + [f"no reference for {k}" for k in missing] + \
+            [f"{k}: check {refs[k]['lean_check']} is not a population stratum" for k in outside]
     specs = B.sign_cover().unit_specs({ref_uid(k) for k in keys})
     man = manifest(keys, refs, specs, seed)
     ids = man["ids"]
     files = plan(ids, refs, specs)
+    bad += line_problems(ids, refs, specs)
     bad += claim_quoted(refs, ids, files["common/claimkinds-excerpt.md"])
     for rel, data in sorted(files.items()):
         p = out / rel

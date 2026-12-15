@@ -477,6 +477,38 @@ def term_witness(names: list[str], dom: list, leaves: list, nonzero: bool = Fals
     return {"python_only": python_only} if python_only else None
 
 
+def quantifier_pair(names: list[str], dom: list, leaves: list, budget: int = MAX_TERM_POINTS) -> dict | None:
+    """PREREG-S section 7 step 2 (v3): for a fresh existential against a universal reference, two points of the
+    reference's domain and one state at which a term of the reference (a leaf of `align(r, r, keep=True)`) takes
+    different values (for an = / ≠ difference: different up to sign), with every guard of the leaf true at both
+    points; its Lean obligation `Dom(p1) ∧ Dom(p2) ∧ guards ∧ T(p1) ≠ T(p2)`. None if no pair is found among the
+    first `budget` points of the domain (the same candidates as every other witness)."""
+    pts = [p for p in candidates(names, dom) if holds(dom, p)][:budget]
+    for li, leaf in enumerate(leaves):
+        for env in state_envs(leaf.scope) or []:
+            seen = []
+            for p in pts:
+                v = leaf_values(leaf, p, env)
+                if v is None:
+                    continue
+                for q, u in seen:
+                    if not differs(leaf, u, v[1]):
+                        continue
+                    t1, t2 = inst(at(leaf.r, q), env), inst(at(leaf.r, p), env)
+                    gs = [inst(at(g, x), env) for x in (q, p) for g in leaf.guards]
+                    if t1 is None or t2 is None or any(g is None for g in gs):
+                        continue
+                    conj = [dom_text(dom, q), dom_text(dom, p)] + [T.pr(g) for g in gs] + \
+                        [f"{T.pr(t1)} ≠ {T.pr(t2)}"]
+                    if leaf.mode == "diff±":
+                        conj.append(f"{T.pr(t1)} ≠ -({T.pr(t2)})")
+                    state = {k: [str(x) for x in val[1]] if val[0] == "vec" else str(val[1]) for k, val in env.items()}
+                    return {"points": [q, p], "state": state, "leaf": li, "values": [str(u), str(v[1])],
+                            "conjuncts": conj}
+                seen.append((p, v[1]))
+    return None
+
+
 def conj_obligation(name: str, conj: list[str]):
     """A closed conjunction of numeric facts, each by norm_num."""
     stmt = " ∧ ".join(f"({c})" for c in conj)

@@ -13,17 +13,19 @@ the hypothesis `0 < lam` is dropped (the spec format: "every real nu with lo <= 
 "nu = 0 belongs to a range that contains it"). The remaining hypotheses must be exactly lo <= a*lam <= hi for the
 spec's lo, hi and a: `range_check` tests it at the endpoints, at nu = 0 and just outside.
 
-Junk values (lean_cert.py's docstring): where the update divides by lam, H at lam = 0 is Lean's junk value (x/0 = 0),
-not the update. There the reference writes the update in its cancelled normal form H' (the package's own `poly`
-normal form of the spec's update, printed by lean_cert.poly_lean): H' = H wherever lam != 0, and H' at lam = 0 is the
-update evaluated at lam = 0 (its continuous extension). Such units carry the flag `pole`.
+Pole reference = literal R2 (v3). Nothing else is changed: where the update divides by lam (lam_pole), the
+reference keeps H exactly as the store writes it, so at lam = 0 it states the predicate of Lean's junk value of H
+(x/0 = 0; for these units H(0) = w 2). Such units carry the flag `pole` (the update divides by lam and the range
+contains nu = 0); the flag changes no text. (Up to v2 the reference wrote H in its cancelled normal form H' here; that
+rewrite is gone: PREREG-S R2 says "delete `0 < lam →` and add nothing", and R5's pole rule is what handles lam = 0.)
 
 Sanity (one batch): for each unit, `S → R` where S is the statement Lean accepted for it (the store record, checked
 by sha when store_units.py recovered the text) and R the reference. Proofs: R = S by `id`; a positivity reference
-directly (non-negative weights of H', so S is not needed); a TVD reference of a linear three-point update directly
-(Harten's form with constant-in-w C, D); a nonlinear TVD reference by cases on the sign of lam (lam > 0 from S,
-lam = 0 because H(0) = u0 identically); a negated reference by weakening S. A unit whose proof fails is reported, not
-patched.
+directly (non-negative weights of the update, so S is not needed); a TVD reference of a linear three-point update
+directly (Harten's form with constant-in-w C, D); for a pole unit both by cases lam = 0 (H(0) = w 2: weights 0 0 1 0
+0, or C = D = 0) and lam ≠ 0 (the same weights, the identity by field_simp); a nonlinear TVD reference by cases on the
+sign of lam (lam > 0 from S, lam = 0 because H(0) = u0 identically); a negated reference by weakening S. A unit whose
+proof fails is reported, not patched.
 """
 
 from __future__ import annotations
@@ -99,7 +101,8 @@ def update_poly(spec: dict):
 
 
 def cancelled_h(spec: dict) -> str:
-    """H' as Lean text: the normal form of the update, poles cancelled (raises if a negative power of lam stays)."""
+    """H' as Lean text: the normal form of the update, poles cancelled (raises if a negative power of lam stays).
+    Not used by the reference since v3; c3.py's pole rows use it to plant the "cancel the pole" mutant."""
     from physverify.schemes import lean_cert
     p = update_poly(spec)
     if any(k < 0 for m in p for _, k in m):
@@ -153,12 +156,8 @@ def reference(u: dict, spec: dict | None) -> dict:
     rs = S.split(stmt)
     out["problems"] += range_check(rs.hyps, lo, hi, a)
     if SU.B.divides_by_lam(stmt) and lo <= 0 <= hi:
-        i = stmt.index(FUN_W)
-        j = span(stmt, i)
-        stmt = stmt[:i] + FUN_W + cancelled_h(spec) + ")" + stmt[j:]
+        # literal R2 (v3): H is kept as written; at lam = 0 the reference speaks of Lean's junk value of H
         out["flags"].append("pole")
-        out["changes"].append("H written in its cancelled normal form H' (the update divides by lam; at lam = 0 "
-                              "H' is the update evaluated at lam = 0, not Lean's junk value)")
     out["statement"] = stmt
     return out
 
@@ -197,18 +196,33 @@ def _hints(p: dict) -> list[str]:
     return hints
 
 
-def positivity_proof(spec: dict) -> str | None:
+ID_EQ = "first | ring1 | (simp; done) | (norm_num; done)"
+# a pole unit at lam = 0: H is Lean's junk value w 2 (h_at_zero_is_u0 checks it before this is used)
+ZERO_NONNEG = ("exact nonnegComb_of 0 0 1 0 0 (le_refl 0) (le_refl 0) zero_le_one (le_refl 0) (le_refl 0) "
+               f"(fun w => by beta_reduce; {ID_EQ})")
+ZERO_TVD = ("exact tvd_of_incremental _ (fun _ _ _ _ _ => 0) (fun _ _ _ _ _ => 0) "
+            f"(fun w => by beta_reduce; {ID_EQ}) (fun _ _ _ _ _ => le_refl 0) (fun _ _ _ _ _ => le_refl 0) "
+            "(fun _ _ _ _ _ _ => by norm_num)")
+
+
+def _pole_cases(zero: str, nonzero: list[str]) -> list[str]:
+    """Tactic lines after `intro _ lam h1 h2`: lam = 0 by `zero`, lam ≠ 0 (named hne) by `nonzero`."""
+    return (["rcases eq_or_ne lam 0 with h0 | hne", "· subst h0", f"  {zero}", "· " + nonzero[0]]
+            + ["  " + x for x in nonzero[1:]])
+
+
+def positivity_proof(spec: dict, pole: bool = False) -> str | None:
     ws = weights(spec)
     if ws is None:
         return None
-    lines = ["intro _ lam h1 h2", f"refine nonnegComb_of {' '.join(poly_text(w) for w in ws)} ?_ ?_ ?_ ?_ ?_ ?_"]
+    lines = [f"refine nonnegComb_of {' '.join(poly_text(w) for w in ws)} ?_ ?_ ?_ ?_ ?_ ?_"]
     for w in ws:
         lines.append(f"· first | (norm_num; done) | linarith | nlinarith [{', '.join(_hints(w))}]")
-    lines.append("· intro w; beta_reduce; ring")
-    return "\n".join(lines)
+    lines.append("· intro w; beta_reduce; " + ("field_simp; ring" if pole else "ring"))
+    return "\n".join(["intro _ lam h1 h2"] + (_pole_cases(ZERO_NONNEG, lines) if pole else lines))
 
 
-def tvd_linear_proof(spec: dict) -> str | None:
+def tvd_linear_proof(spec: dict, pole: bool = False) -> str | None:
     """TVD of a linear three-point update whose weights sum to 1: Harten's form with C = weight of up1 and D =
     weight of um1 (each constant in w)."""
     ws = weights(spec)
@@ -220,11 +234,11 @@ def tvd_linear_proof(spec: dict) -> str | None:
         return None
     C, D = poly_text(ws[3]), poly_text(ws[1])
     hint = ", ".join(_hints(ws[3]) + _hints(ws[1])[1:])
-    return ("intro _ lam h1 h2\n"
-            f"exact tvd_of_incremental _ (fun _ _ _ _ _ => {C}) (fun _ _ _ _ _ => {D}) "
-            "(fun w => by beta_reduce; ring) "
+    main = (f"exact tvd_of_incremental _ (fun _ _ _ _ _ => {C}) (fun _ _ _ _ _ => {D}) "
+            f"(fun w => by beta_reduce; {'field_simp; ring' if pole else 'ring'}) "
             f"(fun _ _ _ _ _ => by nlinarith [{hint}]) (fun _ _ _ _ _ => by nlinarith [{hint}]) "
             f"(fun _ _ _ _ _ _ => by nlinarith [{hint}])")
+    return "\n".join(["intro _ lam h1 h2"] + (_pole_cases(ZERO_TVD, [main]) if pole else [main]))
 
 
 def h_at_zero_is_u0(ref_stmt: str) -> bool:
@@ -252,14 +266,9 @@ def tvd_nonlinear_proof() -> str:
 
 
 def negated_proof(ref: dict) -> str:
-    """¬(∀ lam, 0 < lam → A → B → P H) → ¬(∀ lam, A → B → P H'): S's failing lam is positive."""
-    if "pole" not in ref["flags"]:
-        return "intro hS hR\napply hS\nintro lam _ h1 h2\nexact hR lam h1 h2"
-    fs, rs = (S.split(x) for x in (ref["source_statement"], ref["statement"]))
-    hf, hr = T.pr(fs.body[2][0]), T.pr(rs.body[2][0])
-    return ("intro hS hR\napply hS\nintro lam hp h1 h2\nhave hne : lam ≠ 0 := hp.ne'\n"
-            f"have e : {hr} = {hf} := by\n  funext w\n  {S.EQ}\n"
-            "have := hR lam h1 h2\nrw [e] at this\nexact this")
+    """¬(∀ lam, 0 < lam → A → B → P H) → ¬(∀ lam, A → B → P H): S's failing lam is positive (literal R2: the same
+    H on both sides, pole or not)."""
+    return "intro hS hR\napply hS\nintro lam _ h1 h2\nexact hR lam h1 h2"
 
 
 def sanity_item(i: int, u: dict, ref: dict, spec: dict | None) -> tuple[tuple | None, str]:
@@ -275,14 +284,18 @@ def sanity_item(i: int, u: dict, ref: dict, spec: dict | None) -> tuple[tuple | 
     neg = S.split(r).neg
     if neg:
         return (name, stmt, negated_proof(ref)), "weakening S (its failing lam is positive)"
+    pole = "pole" in ref["flags"]
+    if pole and not h_at_zero_is_u0(r):
+        return None, "pole unit whose H at lam = 0 (Lean's value) is not u0: no proof written"
+    cases = "; cases lam = 0 (H = w 2) and lam ≠ 0" if pole else ""
     if u["lean_check"] == "positivity":
-        p = positivity_proof(spec)
-        return ((name, stmt, p), "non-negative weights of H'") if p else (None, "update not linear")
+        p = positivity_proof(spec, pole)
+        return ((name, stmt, p), "non-negative weights of the update" + cases) if p else (None, "update not linear")
     if u["lean_check"] == "tvd_harten":
-        p = tvd_linear_proof(spec)
+        p = tvd_linear_proof(spec, pole)
         if p:
-            return (name, stmt, p), "Harten's form of a linear three-point update"
-        if "pole" in ref["flags"]:
+            return (name, stmt, p), "Harten's form of a linear three-point update" + cases
+        if pole:
             return None, "nonlinear update with a 1/lam pole: no proof written"
         if not h_at_zero_is_u0(r):
             return None, "H at lam = 0 is not u0: no proof written"
