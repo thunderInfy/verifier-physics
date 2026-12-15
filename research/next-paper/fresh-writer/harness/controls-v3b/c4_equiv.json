@@ -1,0 +1,290 @@
+{
+ "counts": {
+  "MATCH": 6,
+  "OS-PROVED": 1
+ },
+ "heartbeats": 4000000,
+ "inputs": {
+  "refs_sha256": "1b46e7ae1ea538527d10eacf501ab2c9850e5de3beab45fe93831985c86020a8",
+  "skipped": [],
+  "statements_sha256": "efac8d91929b066a3c8bd7a79898feffcf83864210f291d3d17f701622480c45"
+ },
+ "lean_files": 1,
+ "obligations": 62,
+ "scoring": "per-direction v3b",
+ "units": {
+  "N-exists rank 1, ∃ form (refutation)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "N-instance rank 1, concrete instance (refutation)": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": [
+     "lam"
+    ]
+   },
+   "pinned": {
+    "lam": "2"
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "1/100"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "P-cons rank 1 (conservation)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     null
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-scaled-flux.json #1",
+   "witnesses": []
+  },
+  "P-cst rank 1 (consistency)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     null
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "witnesses": []
+  },
+  "P-pos rank 1 (positivity)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 1,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "witnesses": []
+  },
+  "P-ref rank 1, ¬ ∀ form (refutation)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 1,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     null
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "P-tvd rank 1 (tvd_harten)": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "nu"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "witnesses": []
+  }
+ }
+}
