@@ -192,8 +192,8 @@ def bundle_brief(prompt: str, rows: list[tuple[str, str]]) -> bytes:
     j = text.index("\n\n", i)
     table = "\n".join(f"| {fid} | common/specs/{fid}.json | {claim} |" for fid, claim in sorted(rows))
     text = text[:i] + table + text[j:]
-    if "29 units" in text:
-        raise Refused("the bundle brief still names 10.ii's count")
+    if "{N}" in text or text.count(f"{n} units") != 3:
+        raise Refused("the bundle brief's count is not in its three places")
     return text.encode()
 
 
