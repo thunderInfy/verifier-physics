@@ -1,0 +1,1983 @@
+{
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 12 -> 13",
+  "operator": "c",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "power"
+ },
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: ((0 : ℝ) ≤ ((1 : ℝ) * lam))",
+  "operator": "b",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 2 <-> w 1",
+  "operator": "d",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "power"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "strictness"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ ((433 : ℝ) / 500))",
+  "operator": "b",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "drop"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 8 -> 9",
+  "operator": "c",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "literal"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~d-swap": {
+  "class": "claim",
+  "diff": "w 2 <-> w 3",
+  "operator": "d",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "swap"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "power"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "addsub"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 1: bound 433/500 -> -67/500",
+  "operator": "h",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "narrower"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 1: bound 433/500 -> 933/500",
+  "operator": "h",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "wider"
+ },
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "variant": "add"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ (1 : ℝ))",
+  "operator": "b",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 2 <-> w 1",
+  "operator": "d",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ (1 : ℝ))",
+  "operator": "b",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 1 <-> w 0",
+  "operator": "d",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "strictness"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ (1 : ℝ))",
+  "operator": "b",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "drop"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "literal"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~d-swap": {
+  "class": "claim",
+  "diff": "w 1 <-> w 2",
+  "operator": "d",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "swap"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "addsub"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 1: bound 1 -> 0",
+  "operator": "h",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "narrower"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 1: bound 1 -> 2",
+  "operator": "h",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "wider"
+ },
+ "benchmark/outside [\"upwind-advection.json\", {}] #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (((-1) : ℝ) ≤ ((1 : ℝ) * lam))",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 3 <-> w 1",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound -1 -> 0",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound -1 -> -2",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ (1 : ℝ))",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 3 <-> w 1",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 1: bound 1 -> 0",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 1: bound 1 -> 2",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 4 -> 5",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "um1 <-> u0",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: ((0 : ℝ) ≤ ((1 : ℝ) * lam))",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 0 -> 1",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~d-swap": {
+  "class": "claim",
+  "diff": "w 0 <-> w 2",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 1: bound 1 -> 0",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 1: bound 1 -> 2",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: ((0 : ℝ) ≤ ((1 : ℝ) * lam))",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 1 <-> w 3",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 1: bound 1 -> 0",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 1: bound 1 -> 2",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ ((3 : ℝ) / 2))",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 2 <-> w 0",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 1: bound 3/2 -> 1/2",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 1: bound 3/2 -> 5/2",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (((-1) : ℝ) ≤ ((((-1) : ℝ) / 2) * lam))",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~d-swap": {
+  "class": "claim",
+  "diff": "w 3 <-> w 1",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound -1 -> 0",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound -1 -> -2",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: ≤ -> <",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: ((((3 : ℝ) / 2) * lam) ≤ (1 : ℝ))",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 3 -> 4",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~d-swap": {
+  "class": "claim",
+  "diff": "w 1 <-> w 2",
+  "operator": "d",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "swap"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+  "variant": "add"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "strictness"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "drop"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "literal"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "power"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "addsub"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "narrower"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "wider"
+ },
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "variant": "add"
+ },
+ "schemes/broken-advection-downwind.json #2 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: ≤ -> <",
+  "operator": "a",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "strictness"
+ },
+ "schemes/broken-advection-downwind.json #2 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: ((0 : ℝ) ≤ ((1 : ℝ) * lam))",
+  "operator": "b",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "drop"
+ },
+ "schemes/broken-advection-downwind.json #2 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "literal"
+ },
+ "schemes/broken-advection-downwind.json #2 ~d-swap": {
+  "class": "claim",
+  "diff": "w 2 <-> w 3",
+  "operator": "d",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "swap"
+ },
+ "schemes/broken-advection-downwind.json #2 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "addsub"
+ },
+ "schemes/broken-advection-downwind.json #2 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "narrower"
+ },
+ "schemes/broken-advection-downwind.json #2 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "wider"
+ },
+ "schemes/broken-advection-downwind.json #2 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "schemes/broken-advection-downwind.json #2",
+  "variant": "add"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "strictness"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "drop"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "literal"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~d-swap": {
+  "class": "claim",
+  "diff": "q0 <-> qm1",
+  "operator": "d",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "swap"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "power"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "addsub"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "narrower"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "wider"
+ },
+ "schemes/broken-advection-fake-second-order.json #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/broken-advection-fake-second-order.json #1",
+  "variant": "add"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "strictness"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "drop"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "literal"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~d-swap": {
+  "class": "claim",
+  "diff": "qp1 <-> qm1",
+  "operator": "d",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "swap"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "addsub"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "narrower"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "wider"
+ },
+ "schemes/broken-advection-ftcs.json #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/broken-advection-ftcs.json #1",
+  "variant": "add"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "variant": "strictness"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "variant": "drop"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "variant": "literal"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "variant": "addsub"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "variant": "narrower"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "variant": "wider"
+ },
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+  "variant": "add"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "strictness"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "drop"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "literal"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~d-swap": {
+  "class": "claim",
+  "diff": "qp1 <-> q0",
+  "operator": "d",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "swap"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "power"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "addsub"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "narrower"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "wider"
+ },
+ "schemes/broken-advection-lax-wendroff-monotone.json #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "variant": "add"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "strictness"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "drop"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "literal"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~d-swap": {
+  "class": "claim",
+  "diff": "qp1 <-> q0",
+  "operator": "d",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "swap"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "power"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "addsub"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "narrower"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "wider"
+ },
+ "schemes/broken-burgers-nonconservative.json #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/broken-burgers-nonconservative.json #0",
+  "variant": "add"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "strictness"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "drop"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "literal"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~d-swap": {
+  "class": "claim",
+  "diff": "up1 <-> u0",
+  "operator": "d",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "swap"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "power"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "addsub"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "narrower"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "wider"
+ },
+ "schemes/broken-burgers-nonconservative.json #3 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/broken-burgers-nonconservative.json #3",
+  "variant": "add"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "strictness"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "drop"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 4 -> 5",
+  "operator": "c",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "literal"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~d-swap": {
+  "class": "claim",
+  "diff": "q0 <-> qp1",
+  "operator": "d",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "swap"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "power"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "addsub"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "narrower"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "wider"
+ },
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "variant": "add"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "strictness"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "drop"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "literal"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~d-swap": {
+  "class": "claim",
+  "diff": "um1 <-> up1",
+  "operator": "d",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "swap"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "power"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "addsub"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "narrower"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "wider"
+ },
+ "schemes/burgers-engquist-osher.json #7 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/burgers-engquist-osher.json #7",
+  "variant": "add"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "strictness"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "drop"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "literal"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~d-swap": {
+  "class": "claim",
+  "diff": "um1 <-> up1",
+  "operator": "d",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "swap"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "power"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~f-addsub": {
+  "class": "claim",
+  "diff": "+ -> -",
+  "operator": "f",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "addsub"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "narrower"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "wider"
+ },
+ "schemes/burgers-lax-friedrichs.json #7 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/burgers-lax-friedrichs.json #7",
+  "variant": "add"
+ },
+ "schemes/burgers-rusanov.json #7 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "strictness"
+ },
+ "schemes/burgers-rusanov.json #7 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "drop"
+ },
+ "schemes/burgers-rusanov.json #7 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 4 -> 5",
+  "operator": "c",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "literal"
+ },
+ "schemes/burgers-rusanov.json #7 ~d-swap": {
+  "class": "claim",
+  "diff": "u0 <-> up1",
+  "operator": "d",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "swap"
+ },
+ "schemes/burgers-rusanov.json #7 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "power"
+ },
+ "schemes/burgers-rusanov.json #7 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "addsub"
+ },
+ "schemes/burgers-rusanov.json #7 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "narrower"
+ },
+ "schemes/burgers-rusanov.json #7 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "wider"
+ },
+ "schemes/burgers-rusanov.json #7 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/burgers-rusanov.json #7",
+  "variant": "add"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 1: ≤ -> <",
+  "operator": "a",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "strictness"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ (1 : ℝ))",
+  "operator": "b",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "drop"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "literal"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~d-swap": {
+  "class": "claim",
+  "diff": "w 1 <-> w 2",
+  "operator": "d",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "swap"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 1",
+  "operator": "e",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "power"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "addsub"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "narrower"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "wider"
+ },
+ "schemes/limiters/advection-minmod.json #3 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "schemes/limiters/advection-minmod.json #3",
+  "variant": "add"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: ≤ -> <",
+  "operator": "a",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "strictness"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 1: (((1 : ℝ) * lam) ≤ (1 : ℝ))",
+  "operator": "b",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "drop"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "literal"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~d-swap": {
+  "class": "claim",
+  "diff": "w 2 <-> w 1",
+  "operator": "d",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "swap"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "addsub"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "narrower"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "wider"
+ },
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3 ~i-add": {
+  "class": "hyp",
+  "diff": "added (0 < lam)",
+  "operator": "i",
+  "unit": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "variant": "add"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "strictness"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "drop"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "literal"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "power"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "addsub"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "narrower"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "wider"
+ },
+ "schemes/limiters/broken-advection-minmod-monotone.json #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+  "variant": "add"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "strictness"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "drop"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 2 -> 3",
+  "operator": "c",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "literal"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~d-swap": {
+  "class": "claim",
+  "diff": "qm1 <-> qp1",
+  "operator": "d",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "swap"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~e-power": {
+  "class": "claim",
+  "diff": "power 2 -> 3",
+  "operator": "e",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "power"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~f-addsub": {
+  "class": "claim",
+  "diff": "- -> +",
+  "operator": "f",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "addsub"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "narrower"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "wider"
+ },
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #1 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+  "variant": "add"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #0 ~a-strictness": {
+  "class": "claim",
+  "diff": "hyp 0: < -> ≤",
+  "operator": "a",
+  "unit": "schemes/ssp/advection-upwind-rk4.json #0",
+  "variant": "strictness"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #0 ~b-drop": {
+  "class": "claim",
+  "diff": "dropped hyp 0: (0 < lam)",
+  "operator": "b",
+  "unit": "schemes/ssp/advection-upwind-rk4.json #0",
+  "variant": "drop"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #0 ~c-literal": {
+  "class": "claim",
+  "diff": "literal 1 -> 2",
+  "operator": "c",
+  "unit": "schemes/ssp/advection-upwind-rk4.json #0",
+  "variant": "literal"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #0 ~h-narrower": {
+  "class": "hyp",
+  "diff": "hyp 0: bound 0 -> 1",
+  "operator": "h",
+  "unit": "schemes/ssp/advection-upwind-rk4.json #0",
+  "variant": "narrower"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #0 ~h-wider": {
+  "class": "claim",
+  "diff": "hyp 0: bound 0 -> -1",
+  "operator": "h",
+  "unit": "schemes/ssp/advection-upwind-rk4.json #0",
+  "variant": "wider"
+ },
+ "schemes/ssp/advection-upwind-rk4.json #0 ~i-add": {
+  "class": "hyp",
+  "diff": "added (lam < 1)",
+  "operator": "i",
+  "unit": "schemes/ssp/advection-upwind-rk4.json #0",
+  "variant": "add"
+ }
+}

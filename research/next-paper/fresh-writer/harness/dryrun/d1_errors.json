@@ -1,0 +1,98 @@
+{
+ "body_u001": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u002": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u010": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u035": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u052": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "dom_u001": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u002": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u003": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u005": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u006": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u007": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u008": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u009": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u010": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u011": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u013": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u019": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u020": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u021": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u023": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u026": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u028": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u035": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u040": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u043": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u052": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u083": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u085": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u088": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u091": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u092": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u099": [
+  "line 13: linarith failed to find a contradiction"
+ ]
+}

@@ -1,0 +1,661 @@
+{
+ "heartbeats": 800000,
+ "lean_files": 1,
+ "store": "papers/scheme-claims/lean_measured_key_60c39062c670.json",
+ "summary": {
+  "accepted": 127,
+  "not_stated": [
+   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 pre-fix",
+   "schemes/limiters/advection-minmod.json #3 pre-fix"
+  ],
+  "rejected": [],
+  "stated": 127
+ },
+ "units": {
+  "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_000"
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_001"
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1": {
+   "accepted": true,
+   "how": "Harten's form of a linear three-point update",
+   "theorem": "sanity_002"
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_003"
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_004"
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 pre-fix": {
+   "accepted": null,
+   "how": "a pre-fix variant: not a reference (its unit's reference is checked)",
+   "theorem": null
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_006"
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_007"
+  },
+  "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_008"
+  },
+  "benchmark/outside [\"upwind-advection.json\", {}] #1": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_009"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_010"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_011"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_012"
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_013"
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_014"
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_015"
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_016"
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_017"
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_018"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1": {
+   "accepted": true,
+   "how": "cases on lam: S for lam > 0, H(0) = u0",
+   "theorem": "sanity_019"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0": {
+   "accepted": true,
+   "how": "cases on lam: S for lam > 0, H(0) = u0",
+   "theorem": "sanity_020"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_021"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_022"
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_023"
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_024"
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_025"
+  },
+  "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_026"
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_027"
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_028"
+  },
+  "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_029"
+  },
+  "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_030"
+  },
+  "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_031"
+  },
+  "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_032"
+  },
+  "schemes/advection-lax-friedrichs.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_033"
+  },
+  "schemes/advection-lax-friedrichs.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_034"
+  },
+  "schemes/advection-lax-friedrichs.json #2": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_035"
+  },
+  "schemes/advection-lax-wendroff.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_036"
+  },
+  "schemes/advection-lax-wendroff.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_037"
+  },
+  "schemes/advection-upwind.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_038"
+  },
+  "schemes/advection-upwind.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_039"
+  },
+  "schemes/advection-upwind.json #2": {
+   "accepted": true,
+   "how": "non-negative weights of H'",
+   "theorem": "sanity_040"
+  },
+  "schemes/broken-advection-downwind.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_041"
+  },
+  "schemes/broken-advection-downwind.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_042"
+  },
+  "schemes/broken-advection-downwind.json #2": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_043"
+  },
+  "schemes/broken-advection-fake-second-order.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_044"
+  },
+  "schemes/broken-advection-fake-second-order.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_045"
+  },
+  "schemes/broken-advection-ftcs.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_046"
+  },
+  "schemes/broken-advection-ftcs.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_047"
+  },
+  "schemes/broken-advection-inconsistent-flux.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_048"
+  },
+  "schemes/broken-advection-inconsistent-flux.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_049"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_050"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_051"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_052"
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_053"
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_054"
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_055"
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_056"
+  },
+  "schemes/broken-burgers-nonconservative.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_057"
+  },
+  "schemes/broken-burgers-nonconservative.json #3": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_058"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_059"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_060"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #4": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_061"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #5": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_062"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #6": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_063"
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #7": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_064"
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_065"
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_066"
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_067"
+  },
+  "schemes/broken-burgers-scaled-flux.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_068"
+  },
+  "schemes/broken-burgers-scaled-flux.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_069"
+  },
+  "schemes/burgers-engquist-osher.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_070"
+  },
+  "schemes/burgers-engquist-osher.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_071"
+  },
+  "schemes/burgers-engquist-osher.json #7": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_072"
+  },
+  "schemes/burgers-lax-friedrichs.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_073"
+  },
+  "schemes/burgers-lax-friedrichs.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_074"
+  },
+  "schemes/burgers-lax-friedrichs.json #7": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_075"
+  },
+  "schemes/burgers-roe-harten-fix.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_076"
+  },
+  "schemes/burgers-roe-harten-fix.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_077"
+  },
+  "schemes/burgers-rusanov.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_078"
+  },
+  "schemes/burgers-rusanov.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_079"
+  },
+  "schemes/burgers-rusanov.json #7": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_080"
+  },
+  "schemes/limiters/advection-minmod.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_081"
+  },
+  "schemes/limiters/advection-minmod.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_082"
+  },
+  "schemes/limiters/advection-minmod.json #2": {
+   "accepted": true,
+   "how": "cases on lam: S for lam > 0, H(0) = u0",
+   "theorem": "sanity_083"
+  },
+  "schemes/limiters/advection-minmod.json #3": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_084"
+  },
+  "schemes/limiters/advection-minmod.json #3 pre-fix": {
+   "accepted": null,
+   "how": "a pre-fix variant: not a reference (its unit's reference is checked)",
+   "theorem": null
+  },
+  "schemes/limiters/advection-superbee.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_086"
+  },
+  "schemes/limiters/advection-superbee.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_087"
+  },
+  "schemes/limiters/advection-superbee.json #2": {
+   "accepted": true,
+   "how": "cases on lam: S for lam > 0, H(0) = u0",
+   "theorem": "sanity_088"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_089"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_090"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_091"
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_092"
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_093"
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_094"
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_095"
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_096"
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_097"
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_098"
+  },
+  "schemes/limiters/broken-advection-superbee-wide-cfl.json #0": {
+   "accepted": true,
+   "how": "weakening S (its failing lam is positive)",
+   "theorem": "sanity_099"
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_100"
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_101"
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_102"
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #3": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_103"
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_104"
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_105"
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_106"
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_107"
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_108"
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_109"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_110"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_111"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_112"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_113"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_114"
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_115"
+  },
+  "schemes/ssp/advection-upwind-rk4.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_116"
+  },
+  "schemes/ssp/advection-upwind-rk4.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_117"
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_118"
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_119"
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_120"
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_121"
+  },
+  "schemes/systems/broken-shallow-water-elliptic.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_122"
+  },
+  "schemes/systems/broken-shallow-water-elliptic.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_123"
+  },
+  "schemes/systems/broken-shallow-water-nonconservative.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_124"
+  },
+  "schemes/systems/shallow-water-lax-friedrichs.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_125"
+  },
+  "schemes/systems/shallow-water-lax-friedrichs.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_126"
+  },
+  "schemes/systems/shallow-water-rusanov.json #1": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_127"
+  },
+  "schemes/systems/shallow-water-rusanov.json #2": {
+   "accepted": true,
+   "how": "R = S",
+   "theorem": "sanity_128"
+  }
+ }
+}

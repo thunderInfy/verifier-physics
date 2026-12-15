@@ -8,7 +8,8 @@ Usage:
 statements.json: {unit_id: {"statement": "<Lean text>", "notes": "..."}}. A unit id is a reference key (`uid #ci`,
 data/references.json), or a neutral id that --ids maps to one ({neutral id: key}, written by stage_writer.py).
 
-Per unit, all in ONE Lean batch (import PhysVerify.Scheme, open PhysVerify PhysVerify.Scheme):
+Per unit, all in ONE Lean batch (import PhysVerify.Scheme, open PhysVerify PhysVerify.Scheme; continued in a further
+file where Lean stops at its 100-error limit, leanrun.py; `lean_files` counts the files):
   elab    `F → F`: the fresh text elaborates (else ELAB_FAIL, whatever else happens);
   dom     (i) `∀ params, Dom_fresh ↔ Dom_ref`;
   body    (ii) `∀ params, Dom_ref → (Body_fresh ↔ Body_ref)`, proved only by congruence from term equality of the
@@ -135,12 +136,14 @@ def run(statements: dict, refs: dict, sanity: dict | None, heartbeats: int, erro
         ok = bool(sanity and sanity["units"].get(rk, {}).get("accepted"))
         plans[k] = plan(i, statements[k]["statement"], ref, ref_true=ok and ref["verdict"] == "VERIFIED")
         items += plans[k]["items"]
-    res = leanrun.run(items, heartbeats=heartbeats, log=errors)
+    stats: dict = {}
+    res = leanrun.run(items, heartbeats=heartbeats, log=errors, stats=stats)
     units = {k: {"ref": statements[k]["ref"], **outcome(plans[k], res)} for k in keys}
     counts = {}
     for u in units.values():
         counts[u["outcome"]] = counts.get(u["outcome"], 0) + 1
-    return {"heartbeats": heartbeats, "obligations": len(items), "counts": dict(sorted(counts.items())),
+    return {"heartbeats": heartbeats, "obligations": len(items), "lean_files": stats["lean_files"],
+            "counts": dict(sorted(counts.items())),
             "units": units}
 
 

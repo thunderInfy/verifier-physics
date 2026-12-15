@@ -1,0 +1,230 @@
+# Fresh-writer harness: notes
+
+2026-12-14. The machinery for the P2 arm S experiment: a fresh writer maps a spec to a Lean statement, and we decide
+per unit whether that statement says what our statement writer's corrected statement says. This folder builds the
+references, stages the writer's input, and decides equivalence; it runs no writer and no referee. Labels below:
+**[tested]** shown by a dry run, a Lean run or a test in this folder; **[code]** read from the code, not run;
+**[untested]**.
+
+## Files
+
+| file | what |
+|---|---|
+| `store_units.py` | the units and their statement texts at the pin -> `data/store_units.json` |
+| `reference.py` | the reference per unit -> `data/references.json`; `--sanity`: the Lean check -> `data/sanity.json` |
+| `leanterm.py` | parser, printer, exact evaluator for our Lean term fragment |
+| `structure.py` | split into parameters / domain / body; body alignment; the proofs of obligations (i) and (ii) |
+| `witness.py` | rational witness search and the Lean obligations that check a witness |
+| `equiv.py` | statements.json + references -> `equiv.json`, one Lean batch per run |
+| `leanrun.py` | the one Lean batch (`lean_backend.check_batch`), heartbeat preamble, error extraction |
+| `stage_writer.py` | the writer's clean-room folder, scanned; refuses a leaky one; prints the spawn command |
+| `mutants.py`, `dryrun.py`, `report.py` | D3's planted errors; the dry runs; `dryrun/TABLES.md` |
+| `test_harness.py` | 28 pure-Python tests (parser, split, alignment, witnesses, stager refusal) |
+| `dryrun/` | dry-run inputs and outputs (`dryrun/README.md`) |
+
+## The pin and the units
+
+- Pin: the store `papers/scheme-claims/lean_measured_key_60c39062c670.json` (arm 10.ii's MAIN_STORE), at the branch's
+  base (main at 0603a916). The store holds only the sha of each theorem file, not its text, so `store_units.py`
+  runs the checker's own Lean path for each unit (`measure_lean.units()`) with Lean answered from the store
+  (`measure_lean.Replay`, as arm 10.ii's `extract_10ii.py` does) and keeps every captured file whose sha the store
+  records for the unit, in order, with an `accepted` record. It asserts that the checker here writes no file the store
+  lacks, so the texts are the ones Lean accepted. [tested: it ran to the end; 129 records]
+- A unit is one claim verdict whose guarantee is a whole-statement Lean label and whose deciding check is in
+  `PILOT_CHECKS`: positivity, conservation, consistency, tvd_harten (whole statement) and the refutations
+  (tv_increase, max_principle_violation, monotonicity, entropy_stability, the two steady_nonentropy_step forms).
+  Its statement is its one theorem that is not a `_sqrt` side theorem; the `_sqrt` theorems are not compared. The 6
+  system units (one theorem per component) are kept with `multi: true` and left out of every run.
+- Added from arm 10.ii's `sources/` (sha-checked by its builder): the two local-maximum-principle units (sign_cover)
+  in their text at this commit, plus their pre-fix texts as `variant: pre-fix`, and the four monotone units.
+- Totals: 129 records = 121 store verdicts (6 of them system units, left out) + the 4 monotone and 2
+  local-maximum-principle units + the 2 pre-fix texts. The runs use 121 units (115 store, 4 monotone, 2
+  local-maximum-principle); D1 adds the 2 pre-fix texts (123). 89 distinct statement texts among the 129 records
+  (several readings share a spec). `store_units.py --check` reproduces the file byte for byte [tested].
+- The PREREG worker's `select_pilot.py` was not there while this was written, so the harness enumerates on its own
+  and takes any unit list as input (`stage_writer.py --units`, `equiv.py` keyed by unit). If the pilot's selection
+  differs, nothing here changes: every store unit of the pilot kinds has a reference.
+
+## The reference
+
+`reference.py`. The reference is the store's statement (what `lean_cert.py`, or `tools/sign_cover.py`, writes), with
+one change: where the claim is read on a closed range of nu (positivity, tvd_harten, tv_increase,
+max_principle_violation: `positive_cfl` / `tvd_cfl`), the hypothesis `0 < lam` is dropped. The remaining
+hypotheses are checked to be exactly lo <= a*lam <= hi (the spec's lo, hi; a from the flux) at the endpoints, nu = 0,
+just outside and the midpoint (`range_check`, 0 problems). [tested]
+
+- 27 references differ from the store: the 8 positivity and 5 TVD VERIFIED units, the 12 refutations of those kinds
+  (6 positivity, 4 tv_increase, 2 max_principle_violation), and the 2 pre-fix texts (whose reference is the fixed
+  text). The two local-maximum-principle claim theorems are unchanged: their text at this commit already states the
+  closed range (the fix). Conservation, consistency, monotone and the other refutations keep `0 < lam`: no spec states
+  a closed range for them (the domain census's reading, lam = dt/dx > 0).
+- **lam in a denominator (junk values).** Where H divides by lam and the range contains nu = 0, H at lam = 0 is
+  Lean's junk value (x/0 = 0), not the update. The reference then writes H in its cancelled normal form H' (the
+  package's own `poly.from_expr` normal form of the spec's update, printed by `lean_cert.poly_lean`): H' = H for
+  lam != 0, and H'(0) is the update evaluated at lam = 0 (its continuous extension), as PREREG-10ii's "H at lam = 0"
+  reading. These units carry the flag `pole` (5):
+
+  | unit | check | verdict | arm 10.ii |
+  |---|---|---|---|
+  | `benchmark/outside ["harten-q-quadratic-advection.json", {}] #0` | positivity | VERIFIED | u09 (ambiguous nu0-pole) |
+  | `benchmark/outside ["harten-q-quadratic-advection.json", {}] #1` | tvd_harten | VERIFIED | u18 (ambiguous nu0-pole) |
+  | `benchmark/scheme-claims ["../../schemes/advection-lax-friedrichs.json", {}] #0` | positivity | VERIFIED | u20 (lf-range) |
+  | `schemes/advection-lax-friedrichs.json #2` | positivity | VERIFIED | (same text as u20) |
+  | `schemes/broken-advection-lax-friedrichs-wide-cfl.json #2` | positivity | REFUTED | - |
+
+  The reference takes the spec format's closed range for u09 and u18; by the team's 13 Dec reading (range (0, hi]
+  for a removable pole) they would be unchanged. A fresh writer who writes the closed range with H still dividing by
+  lam gets UNDECIDED on these units (probe, below): the bodies differ only at lam = 0, where both are true.
+- **Sanity** (one batch, `reference.py --sanity`): per unit, `S → R` with S the statement the store records as
+  accepted (its text sha-checked when recovered) and R the reference: 127 of 127 accepted, at N and at 2N [tested].
+  How: R = S, `id` (102, of which 6 are the left-out system units); positivity VERIFIED, directly from the
+  non-negative weights of H' on the closed range (8; S not used); TVD of the one linear three-point update (Harten Q),
+  directly in Harten's form (1); the 4 limiter TVD units by cases on lam (lam > 0 from S; lam = 0 because H(0) = u0
+  identically; lam < 0 excluded by the range); the 12 negations by weakening S (its failing lam is positive). Not
+  stated: the 2 pre-fix variants (not references). So every corrected positivity and TVD reference, the 9 standing
+  10.ii targets included, is proved on its closed range; every corrected refutation is checked from S. What this
+  rests on: the store's acceptance record of S (the measured run) plus this batch; S itself was not re-proved here.
+  The first sanity run rejected one bridge; the cause was a harness bug (`ring` inside `first | ...` falls back to
+  `ring_nf` and ends the `first` without closing the goal), fixed in every battery, not a reference problem.
+
+## The criterion
+
+**The trap.** Two closed true statements are equivalent, so `fresh ↔ reference` is vacuous for a true claim. The
+harness compares pointwise and structurally, as the brief sets out: `structure.split` cuts each statement into its
+real parameters (the leading `∀` binders of type ℝ), its domain (every hypothesis on the parameters, flattened at
+`∧`; binder predicates `∀ lam > 0,`, `(h : 0 < lam)` binders and `lam ∈ Set.Icc a b` included) and its body (from
+the first binder or premise that mentions anything else, a state, a grid size). The fresh parameters are renamed
+positionally to the reference's.
+
+- (i) `∀ params, Dom_fresh ↔ Dom_ref`, proved by splitting every conjunction and closing each atom with the battery
+  (linarith, nlinarith, positivity, norm_num, simp_all).
+- (ii) `∀ params, Dom_ref → (Body_fresh ↔ Body_ref)`, stated as in the brief.
+
+**A gap in (ii), and what is implemented.** (ii) is still vacuous one level down: at a fixed lam, two bodies that are
+both true are equivalent. Example (`dryrun/probe_vacuity.json`): for upwind positivity, a fresh statement
+`∀ lam, 0 ≤ lam → lam ≤ 1 → NonnegComb (fun w => w 2)` (the identity update, a different scheme) has the reference's
+domain and a body that is true at every lam, as the reference's is, so (ii) holds and the literal criterion says
+MATCH. So the harness proves (ii) only by congruence: `structure.align` walks both bodies node by node (the same
+connective, quantifier, predicate by its short name, and arity) down to the maximal real-valued subterms, and the
+proof of (ii) is `forall_congr'` / `imp_congr` / `and_congr` / `congrArg₂` at the nodes, a rewrite of each whole lambda
+argument of a predicate, and at each pair of differing leaves an equation `leaf_fresh = leaf_ref`, pointwise in the
+bound state variables, on the domain, closed by the leaf battery (ring1, field_simp, ring_nf, simp_all, norm_num).
+(ii) is therefore accepted only when the bodies are equal as terms where the domain holds; never because both are
+true. On the probe the identity update comes out UNDECIDED, not MATCH [tested].
+
+**What this criterion cannot see** [tested, the probe]: a consistency statement is a true identity `F(q, q) = f(q)`,
+so its two sides are equal terms, and a tautology such as `q 0 = q 0` aligns leaf for leaf with them: MATCH. No
+pointwise criterion separates a true identity from a tautology; the meaning of a consistency statement is in its
+syntax (that the left side is the spec's flux). Consistency units need a located read or a syntactic check (e.g. the
+fresh left side must be the spec's numerical flux at (q, q) as a term in uL, uR before the diagonal); not built.
+Conservation is not affected: there the compared leaf is H - u0 as a function of the stencil.
+
+**A sounder variant, proposed, not implemented:** a term witness. Where (ii) fails and no body witness exists (both
+bodies true), a Lean-checked point `H_fresh(w0) ≠ H_ref(w0)` at a parameter in the domain shows that the statement is
+about a different scheme. The brief's MISMATCH needs a point where one body holds and the other fails, which a
+different-but-also-positive scheme never gives, so these units stay UNDECIDED and go to located reads; a term witness
+would say why.
+
+## Outcomes (equiv.py)
+
+- **ELAB_FAIL**: `F → F` does not elaborate (import PhysVerify.Scheme, open PhysVerify PhysVerify.Scheme). Never
+  MISMATCH.
+- **STRUCTURE_DIFFERS**: the split or the alignment fails: another number of real parameters, polarity (one is a
+  negation), another predicate or arity, other binders inside the body. Recorded with the detail; such a unit goes to
+  located reads. The parser not reading a text is also STRUCTURE_DIFFERS (if Lean elaborates it).
+- **MATCH**: (i) and (ii) both accepted by Lean.
+- **MISMATCH(direction, witness)**: at least one witness accepted by Lean. A domain witness is a rational point where
+  one domain holds and the other fails (`Dr(p) ∧ ¬ Df(p)` by norm_num); candidates are 0, +-1, +-1/2, +-2 and every
+  root of a hypothesis affine in one parameter (the range endpoints) with +-1/100 and +-1/7, so the endpoints, nu = 0,
+  just outside and negative lam are all tried. A body witness is a point of both domains where one body holds and
+  the other fails, with a Lean proof of each side: NonnegComb is decided exactly (weights, `nonnegComb_of`,
+  `not_nonnegComb`); TVD, LocalMaxPrinciple, Conserves, MonotoneOn3 and the identities are refuted by searched
+  states; that the reference body holds, where it is not proved directly, comes from the reference statement itself
+  (the obligation is `R → ...`, R checked by the sanity run). Direction: a point the reference covers and the fresh
+  statement leaves out, or where the fresh body holds and the reference's fails, is evidence the fresh statement is
+  **weaker**; the converse, **stronger**; both, **incomparable**; for a negation the two swap (¬ reverses
+  implication). Where the first domain witness has a parameter at 0, a second one with every parameter nonzero is
+  also checked, so "only lam = 0 left out" is told apart from "an interval left out" (the LF units get lam = -1/100).
+- **UNDECIDED**: neither. A witness found by Python only is listed (`python_only_witness`), never counted.
+- **HARNESS_ERROR**: MATCH and a witness both accepted. Cannot happen unless the harness is wrong; 0 in every run.
+- Batch: every obligation of a run in one Lean file (`check_batch`), continued in a further file when Lean stops at
+  its 100-error limit (`maxErrors`; it is read from the command line only, so `set_option maxErrors` in the file does
+  nothing, tried): the theorems before the stop keep their results, the rest go to the next file in the same order
+  (`leanrun.py`; `lean_files` in each output). A theorem Lean did not reach for any other reason, or a wall-clock
+  timeout (a crash guard only), fails the run: nothing is written (exit 2). Found the hard way: a first D3 run read
+  181 mutants after the stop as ELAB_FAIL; that run was discarded.
+
+## Heartbeats
+
+N = 400000 (`leanrun.HEARTBEATS`), set as `set_option maxHeartbeats N` in the batch preamble. Lean counts heartbeats
+per declaration, so this is the same limit as `set_option maxHeartbeats N in` before each theorem; check_batch's
+sanitizer refuses `set_option` inside a proof. Every dry run and the sanity run were repeated at 2N = 800000: no
+obligation's outcome changed, so no unit's outcome or direction changed (D1-D4: `dryrun/<run>_equiv_2N.json`; sanity
+127/127 at both, `dryrun/sanity_2N.json`) [tested]. The harness's own obligations are small (mostly `Iff.rfl`,
+linarith on a few atoms, ring on one leaf, norm_num at a point); N is twice Lean's default.
+
+## Dry runs
+
+DRYRUN_RESULTS
+
+## Where the code or the data did not match the brief
+
+1. **The store holds no statement texts**, only shas: they are recovered by replaying the checker against the store
+   (above), the method arm 10.ii's extractor uses.
+2. **D1 is not "MISMATCH on exactly the 9 standing targets".** MISMATCH comes out exactly where the reference differs
+   from the store (27 units, 0 deviations), which is the 9 standing targets plus:
+   - 4 VERIFIED units whose statement is the same text as a standing target's on another reading of the same spec
+     (`schemes/advection-lax-friedrichs.json #2`, `schemes/advection-upwind.json #2`,
+     `schemes/limiters/advection-minmod.json #2`, `schemes/limiters/advection-superbee.json #2`); arm 10.ii kept one
+     unit per statement text. fresh_weaker, witness lam = 0.
+   - the 2 pre-fix local-maximum-principle texts (fresh_weaker, lam = 0): the error the team fixed, found again.
+   - the 12 refutations of the range kinds, including arm 10.ii's 4 negation decoys (u12, u17, u27, u28):
+     **fresh_stronger**, lam = 0. The store says the claim fails for some lam with 0 < lam; the reference, that it
+     fails somewhere in the closed range. The store's statement implies the reference's (that is arm 10.ii's
+     "domain inclusion" clause, under which they match) but is not equivalent to it, and the brief's criterion
+     requires equal domains. If the experiment wants arm 10.ii's one-way rule for negations, `fresh_stronger` on a
+     negated unit is the outcome to map to a match; the harness reports it and does not fold it.
+   The LF targets' witness is lam = 0 (the first candidate), with a second, nonzero one at lam = -1/100 (nu < 0).
+3. **D3 cannot use the G1-enc v2 mutants as they are**: all of them are deep-embedding statements (kernel and
+   variational kinds; `../../g1enc-referee/mutants/key.json`), none of a pilot kind. `mutants.py` applies the same
+   operator list (a-i of mutate.py's docstring; g has no counterpart) to the references of the 29 arm-10.ii units and
+   of the first unit of each (check, verdict) group that arm does not cover (35 units, 230 mutants). There is no
+   equality filter (mutate.py's sympy step): a mutant equal to its reference is a correct MATCH; those are listed.
+4. **(ii) is stated as in the brief but proved by congruence only** (above, "A gap in (ii)").
+5. **Heartbeats in the preamble**, not `set_option ... in` per theorem (same limit; the sanitizer refuses the latter).
+   **"One batch" is one file continued at Lean's 100-error stop** (above); D3 needs several files.
+6. **Sanity is `S → R`** with S's acceptance taken from the store's record, not S re-proved (the superbee TVD proof
+   alone needed a 3600 s retry in the measured run). Every reference of a changed unit is proved from that.
+7. **Witness statements.** The steady_nonentropy_step statements (7) are the checker's witness identities at a
+   chosen (uL, uR), not a statement of the claim; a fresh writer cannot be expected to reproduce them. They are in
+   D1/D2 (MATCH) and should be left out of the pilot or judged by located reads.
+8. **Statement unit = the main theorem.** The `_sqrt` side theorems are not compared; system units are left out.
+
+## Commands
+
+From the repository root. Lean: `lake exe cache get && lake build PhysVerify.Scheme` in `lean/` (about 10 min here).
+
+```
+uv run python research/next-paper/fresh-writer/harness/store_units.py            # ~6 min, no Lean (--check)
+uv run python research/next-paper/fresh-writer/harness/reference.py              # references (--check)
+uv run python research/next-paper/fresh-writer/harness/reference.py --sanity     # ~3 min Lean
+uv run python research/next-paper/fresh-writer/harness/dryrun.py build
+uv run python research/next-paper/fresh-writer/harness/dryrun.py run D1          # D2 D3 D4; --heartbeats 800000
+uv run python research/next-paper/fresh-writer/harness/dryrun.py report          # dryrun/TABLES.md
+uv run pytest -q research/next-paper/fresh-writer/harness/
+uv run python research/next-paper/fresh-writer/harness/stage_writer.py --units units.json \
+    --out /tmp/fw/<run> --map /tmp/fw/<run>.ids.json [--brief <brief.md>]
+uv run python research/next-paper/fresh-writer/harness/equiv.py --statements <statements.json> \
+    --ids /tmp/fw/<run>.ids.json --out <equiv.json>
+```
+
+## Tested and not tested
+
+- Tested: the replay recovery of every statement; the references' range check; sanity (127/127, N and 2N); D1-D4
+  and the probe (tables above); the stager on the 29 arm-10.ii units (0 scan hits; its specs, library and excerpts
+  are byte-identical to arm 10.ii's `common/`); the stager's refusal on a leaky folder and an unknown unit, and the
+  parser, split, alignment and witness search (test_harness.py, 28 tests).
+- Not tested: any real fresh writer's text (its variety is only guessed by D4's eight paraphrases); `∃`-binders,
+  `if`, `|x|`, `max`/`min` in a fresh statement through Lean (parsed and evaluated in Python only); body witnesses
+  for MonotoneOn3 and Conserves through Lean beyond what D3 happened to exercise (see TABLES.md); the spawn command
+  (printed, never run).

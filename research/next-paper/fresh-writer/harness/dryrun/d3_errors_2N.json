@@ -1,0 +1,834 @@
+{
+ "body_u002": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "body_u003": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "body_u004": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "body_u010": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u011": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u012": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u013": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u019": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u020": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u021": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u022": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u028": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u029": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u030": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u036": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u037": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u038": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u044": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u045": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u046": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u052": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u053": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u054": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u060": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u061": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u063": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u069": [
+  "line 11: ring failed, ring expressions not equal"
+ ],
+ "body_u072": [
+  "line 10: ring failed: not an equality"
+ ],
+ "body_u075": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u076": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u077": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u078": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u084": [
+  "line 10: ring failed: not an equality",
+  "line 11: Application type mismatch: The argument"
+ ],
+ "body_u085": [
+  "line 10: ring failed: not an equality",
+  "line 11: Application type mismatch: The argument"
+ ],
+ "body_u086": [
+  "line 10: ring failed, ring expressions not equal",
+  "line 11: Application type mismatch: The argument"
+ ],
+ "body_u092": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u093": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u094": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u095": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u101": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u102": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u103": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u104": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u110": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u111": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u112": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u113": [
+  "line 9: Tactic `simp` failed with a nested error:",
+  "line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached"
+ ],
+ "body_u119": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "body_u120": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "body_u126": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u127": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u128": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u134": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u135": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u136": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u142": [
+  "line 11: ring failed, ring expressions not equal"
+ ],
+ "body_u143": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "body_u144": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "body_u150": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u151": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u152": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u158": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u159": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u161": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u167": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u168": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u169": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u176": [
+  "line 10: ring failed: not an equality"
+ ],
+ "body_u182": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u183": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u185": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u191": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u192": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u193": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u194": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u200": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u201": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u202": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u203": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u209": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u210": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u211": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u212": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u218": [
+  "line 12: ring failed: not an equality",
+  "line 13: Application type mismatch: The argument"
+ ],
+ "body_u219": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u220": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u221": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u227": [
+  "line 12: ring failed: not an equality",
+  "line 13: Application type mismatch: The argument"
+ ],
+ "body_u228": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u229": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u230": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u236": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u237": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u238": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u239": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u245": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u246": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u247": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u248": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u254": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u255": [
+  "line 9: ring failed, ring expressions not equal"
+ ],
+ "body_u256": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u270": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u271": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u272": [
+  "line 9: ring failed: not an equality"
+ ],
+ "body_u279": [
+  "line 10: ring failed, ring expressions not equal"
+ ],
+ "dom_u000": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u001": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u005": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u006": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u007": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u008": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u009": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u014": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u015": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u016": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u017": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u018": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u023": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u024": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u025": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u026": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u027": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u031": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u032": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u033": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u034": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u035": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u039": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u040": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u041": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u042": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u043": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u047": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u048": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u049": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u050": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u051": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u055": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u056": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u057": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u058": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u059": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u064": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u065": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u066": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u073": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u074": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u079": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u080": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u081": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u082": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u083": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u087": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u088": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u089": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u090": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u091": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u096": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u097": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u098": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u099": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u100": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u105": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u106": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u107": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u108": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u109": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u114": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u115": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u116": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u117": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u118": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u121": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u122": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u123": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u124": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u125": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u129": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u130": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u131": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u132": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u133": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u137": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u138": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u139": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u140": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u141": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u145": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u146": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u147": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u148": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u149": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u153": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u154": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u155": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u156": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u157": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u162": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u163": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u164": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u165": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u166": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u170": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u171": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u172": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u173": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u174": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u177": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u178": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u179": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u180": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u181": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u186": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u187": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u188": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u189": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u190": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u195": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u196": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u197": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u198": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u199": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u204": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u205": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u206": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u207": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u208": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u213": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u214": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u215": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u216": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u217": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u222": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u223": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u224": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u225": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u226": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u231": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u232": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u233": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u234": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u235": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u240": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u241": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u242": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u243": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u244": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u249": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u250": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u251": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u252": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u253": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u257": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u258": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u259": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u260": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u261": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u265": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u266": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u267": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u268": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u269": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u274": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u275": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u276": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u277": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u278": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u280": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "dom_u281": [
+  "line 8: linarith failed to find a contradiction"
+ ],
+ "dom_u282": [
+  "line 13: linarith failed to find a contradiction"
+ ],
+ "wb_u270": [
+  "line 7: unsolved goals"
+ ],
+ "wb_u271": [
+  "line 7: unsolved goals"
+ ]
+}

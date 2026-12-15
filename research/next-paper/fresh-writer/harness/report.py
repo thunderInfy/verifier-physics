@@ -27,7 +27,7 @@ def tenii() -> dict:
 
 def short(key: str) -> str:
     return key.replace("benchmark/scheme-claims ", "bsc ").replace("benchmark/outside ", "out ").replace(
-        "../../schemes/", "").replace('"claims": ', "").replace("schemes/", "")
+        "../../schemes/", "").replace("schemes/", "")
 
 
 def pt(w: dict) -> str:
@@ -102,6 +102,15 @@ def main() -> int:
             L.append(fraction_line(n.upper(), e))
     L += ["", "## Heartbeats: outcome changes between N and 2N", ""]
     ch = [x for n in runs for x in hb_changes(n)]
+    s1, s2 = (json.loads(p.read_text()) if p.is_file() else None
+              for p in (DATA / "sanity.json", DRY / "sanity_2N.json"))
+    if s1 and s2:
+        acc = lambda s: {k: u["accepted"] for k, u in s["units"].items()}
+        ch += [f"sanity {k}: {acc(s1)[k]} -> {acc(s2).get(k)}" for k in sorted(acc(s1)) if acc(s1)[k] != acc(s2).get(k)]
+        L += [f"Sanity: {s1['summary']['accepted']} of {s1['summary']['stated']} accepted at N, "
+              f"{s2['summary']['accepted']} of {s2['summary']['stated']} at 2N.", ""]
+    else:
+        ch.append("sanity: the 2N run is missing")
     L += [f"- {x}" for x in ch] or ["none (every unit of D1-D4 has the same outcome and direction at N and 2N)"]
     if runs["d1"]:
         rows, dev = d1_table(runs["d1"], refs, units, t10)

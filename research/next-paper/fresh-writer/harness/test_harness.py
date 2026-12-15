@@ -180,6 +180,18 @@ def test_mutants_reach_ascribed_literals_and_powers():
         assert T.parse(m["statement"]) and m["statement"] != ""
 
 
+def test_continuation_starts_at_the_theorem_where_lean_stopped():
+    import leanrun
+    items = [(f"t{i}", "(1 : ℝ) = 1", "norm_num") for i in range(4)]
+    spans = leanrun._spans(items, leanrun.HEARTBEATS)
+    line = spans["t2"][0] + 1
+    log = f"f.lean:{spans['t1'][0]}:3: error: unsolved goals\nf.lean:{line}:5: error: {leanrun.STOPPED} (100)\n"
+    assert leanrun._stop_index(items, spans, log) == 2
+    assert leanrun._stop_index(items, spans, "") == 4
+    assert leanrun._own_errors(log, *spans["t2"]) == []          # the stop message is not the theorem's own error
+    assert leanrun._own_errors(log, *spans["t1"]) == ["line 1: unsolved goals"]
+
+
 # ---------------------------------------------------------------- stager
 
 def test_scan_refuses_a_leaky_folder(tmp_path):

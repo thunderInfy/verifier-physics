@@ -1,0 +1,1104 @@
+{
+ "counts": {
+  "MATCH": 121
+ },
+ "heartbeats": 800000,
+ "inputs": {
+  "refs_sha256": "759adfcaa4bfb9ca5e957d0207afb34c0123541e2beb1942332ffbb79b562180",
+  "skipped": [],
+  "statements_sha256": "742549384668be8eec59c8762758c07ee58d74bd0f9145fea6a52d4962972dc2"
+ },
+ "lean_files": 1,
+ "obligations": 363,
+ "units": {
+  "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"upwind-advection.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0",
+   "witnesses": []
+  },
+  "schemes/advection-lax-friedrichs.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-lax-friedrichs.json #0",
+   "witnesses": []
+  },
+  "schemes/advection-lax-friedrichs.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-lax-friedrichs.json #1",
+   "witnesses": []
+  },
+  "schemes/advection-lax-friedrichs.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-lax-friedrichs.json #2",
+   "witnesses": []
+  },
+  "schemes/advection-lax-wendroff.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-lax-wendroff.json #0",
+   "witnesses": []
+  },
+  "schemes/advection-lax-wendroff.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-lax-wendroff.json #1",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-upwind.json #0",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-upwind.json #1",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-upwind.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-advection-downwind.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-downwind.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-downwind.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-downwind.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-downwind.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-downwind.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-advection-fake-second-order.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-fake-second-order.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-fake-second-order.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-fake-second-order.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-ftcs.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-ftcs.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-ftcs.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-ftcs.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-inconsistent-flux.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-inconsistent-flux.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-inconsistent-flux.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-inconsistent-flux.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-nonconservative.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-nonconservative.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-nonconservative.json #3": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-nonconservative.json #3",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #4": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #5": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #5",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #6": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #6",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #7": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-rusanov-wide-cfl.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-rusanov-wide-cfl.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-scaled-flux.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-scaled-flux.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-scaled-flux.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-burgers-scaled-flux.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-engquist-osher.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-engquist-osher.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-engquist-osher.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-engquist-osher.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-engquist-osher.json #7": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-engquist-osher.json #7",
+   "witnesses": []
+  },
+  "schemes/burgers-lax-friedrichs.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-lax-friedrichs.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-lax-friedrichs.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-lax-friedrichs.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-lax-friedrichs.json #7": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-lax-friedrichs.json #7",
+   "witnesses": []
+  },
+  "schemes/burgers-roe-harten-fix.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-roe-harten-fix.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-roe-harten-fix.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-roe-harten-fix.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-rusanov.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-rusanov.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-rusanov.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-rusanov.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-rusanov.json #7": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/burgers-rusanov.json #7",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/advection-minmod.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/advection-minmod.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/advection-minmod.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #3": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/advection-minmod.json #3",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-superbee.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/advection-superbee.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-superbee.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/advection-superbee.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-superbee.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/advection-superbee.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-minmod-monotone.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-minmod-monotone.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-wide-cfl.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-superbee-wide-cfl.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #3": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #3",
+   "witnesses": []
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-negative-weights.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-negative-weights.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-rk4.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-rk4.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk54.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-rk4.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-upwind-rk4.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-rk4.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-upwind-rk4.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-upwind-ssprk33.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/advection-upwind-ssprk33.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1",
+   "witnesses": []
+  },
+  "schemes/systems/broken-shallow-water-nonconservative.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 0,
+   "outcome": "MATCH",
+   "ref": "schemes/systems/broken-shallow-water-nonconservative.json #1",
+   "witnesses": []
+  }
+ }
+}

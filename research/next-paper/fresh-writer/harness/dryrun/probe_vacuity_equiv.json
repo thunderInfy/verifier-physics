@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "MATCH": 1,
+  "UNDECIDED": 2
+ },
+ "heartbeats": 400000,
+ "inputs": {
+  "refs_sha256": "759adfcaa4bfb9ca5e957d0207afb34c0123541e2beb1942332ffbb79b562180",
+  "skipped": [],
+  "statements_sha256": "5d6a53088fb0f604bf630842d310fea823503975a493691600bb279279e2c69c"
+ },
+ "lean_files": 1,
+ "obligations": 9,
+ "units": {
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+   "body_equal": false,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "UNDECIDED",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 2,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #2": {
+   "body_equal": false,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "UNDECIDED",
+   "ref": "schemes/advection-upwind.json #2",
+   "witnesses": []
+  }
+ }
+}

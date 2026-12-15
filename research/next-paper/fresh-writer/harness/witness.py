@@ -31,7 +31,7 @@ import structure as S
 BASE = [Fraction(0), Fraction(1), Fraction(-1), Fraction(1, 2), Fraction(-1, 2), Fraction(2), Fraction(-2)]
 OFFSETS = [Fraction(0), Fraction(1, 100), Fraction(-1, 100), Fraction(1, 7), Fraction(-1, 7)]
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
-MAX_BODY_POINTS = 8
+MAX_BODY_POINTS = 6
 
 
 # ---------------------------------------------------------------- domains
@@ -125,7 +125,15 @@ def _fn(body, i: int = 0):
 
 
 def _call(f, vals):
-    return f(lambda k, v=vals: v[int(k) % len(v)])
+    """f applied to a stencil (memoized per stencil: the searches below revisit the same few hundred stencils)."""
+    memo = _MEMO.setdefault(id(f), (f, {}))[1]
+    key = tuple(vals)
+    if key not in memo:
+        memo[key] = f(lambda k, v=key: v[int(k) % len(v)])
+    return memo[key]
+
+
+_MEMO: dict = {}          # id(f) -> (f, {stencil: value}); f is kept so its id is not reused while cached
 
 
 STENCILS = [list(map(Fraction, w)) for w in itertools.product((0, 1, 2), repeat=5)]
@@ -155,7 +163,7 @@ def _lmp(body):
         v = _call(f, w)
         if v < m or v > M:
             return False, (f"intro h\nhave := h {_vec(w)} {T.pr(T.num(m))} {T.pr(T.num(M))} "
-                           "(by intro k; fin_cases k <;> norm_num)\nsimp only [Matrix.cons_val] at this\nnorm_num at this")
+                           "(by intro k; fin_cases k <;> norm_num)\nsimp only [Matrix.cons_val] at this\nall_goals norm_num at this")
     return None, None
 
 
@@ -182,7 +190,7 @@ def _tvd(body):
             n = len(u)
             unfold = (f"simp only [TV, step, Fin.sum_univ_{WORDS[n]}, Fin.isValue, Fin.reduceSub, Fin.reduceAdd, "
                       "Matrix.cons_val] at this")
-            return False, f"intro h\nhave := h {n} {_vec(u)}\n{unfold}\nnorm_num at this"
+            return False, f"intro h\nhave := h {n} {_vec(u)}\n{unfold}\nall_goals norm_num at this"
     return None, None
 
 
@@ -203,7 +211,7 @@ def _conserves(body):
                 dom = "(fun _ => trivial)" if body[2][0][3] == ("id", "True") else \
                     "(by intro i; fin_cases i <;> norm_num)"
                 return False, (f"intro h\nhave := h {n - 1} {u} {dom}\nsimp [stepSum, Fin.sum_univ_succ] at this\n"
-                               "norm_num at this")
+                               "all_goals norm_num at this")
     return None, None
 
 
@@ -224,7 +232,7 @@ def _mono3(body):
                 s1 = [x + (d if i == j else 0) for i, x in enumerate(s0)]
                 if all(C(x) for x in s0 + s1) and H(s0[0])(s0[1])(s0[2]) > H(s1[0])(s1[1])(s1[2]):
                     args = " ".join(T.pr(T.num(x)) for x in s0 + s1)
-                    return False, f"intro h\nhave := h {args}" + " (by norm_num)" * 9 + "\nnorm_num at this"
+                    return False, f"intro h\nhave := h {args}" + " (by norm_num)" * 9 + "\nall_goals norm_num at this"
     return None, None
 
 
@@ -249,7 +257,7 @@ def _identity(body):
                 continue
             if T.ev(inner[2], env) != T.ev(inner[3], env):
                 return False, (f"intro h\nhave := h {_vec(vals)}" + " (by norm_num)" * len(hyps)
-                               + "\nnorm_num at this")
+                               + "\nall_goals norm_num at this")
         except (T.Undecidable, TypeError):
             return None, None
     return True, f"intro {names[0]}" + " _" * _arrows(binder[3]) + f"\n{S.EQ}"
@@ -262,6 +270,7 @@ def _arrows(t) -> int:
     return n
 
 
+PROVABLE = ("NonnegComb", "identity")        # the kinds whose truth at a point decide() can prove in Lean
 DECIDERS = {"NonnegComb": _nonneg, "LocalMaxPrinciple": _lmp, "TVD": _tvd, "Conserves": _conserves,
             "MonotoneOn3": _mono3, "identity": _identity}
 
@@ -271,6 +280,7 @@ def decide(body, point: dict):
     k = kind(body)
     if k is None:
         return None, None
+    _MEMO.clear()
     try:
         return DECIDERS[k](at(body, point))
     except (T.Undecidable, TypeError, IndexError, KeyError, ZeroDivisionError):
@@ -281,6 +291,8 @@ def body_witness(names: list[str], hf: list, hr: list, bf, br, ref_true: bool) -
     """The first point in both domains where the bodies differ and both sides are shown: {"point", "fresh",
     "ref", "proof_fresh", "proof_ref", "ref_from_statement"}, or {"python_only": ...} when only Python shows it."""
     tried, python_only = 0, None
+    if not ref_true and kind(br) not in PROVABLE:
+        return None            # neither side's truth can be shown in Lean here: no witness is possible
     for p in candidates(names, hf + hr):
         if not (holds(hf, p) and holds(hr, p)):
             continue
@@ -288,12 +300,14 @@ def body_witness(names: list[str], hf: list, hr: list, bf, br, ref_true: bool) -
         if tried > MAX_BODY_POINTS:
             break
         vf, pf = decide(bf, p)
+        if vf is None:
+            continue
+        if vf is False and pf and ref_true:          # the reference body holds here: R says so (R is checked)
+            return {"point": p, "fresh": False, "ref": True, "proof_fresh": pf, "proof_ref": None}
         vr, pr_ = decide(br, p)
         if vf is False and vr is not False:
             if pf and vr is True and pr_:
                 return {"point": p, "fresh": False, "ref": True, "proof_fresh": pf, "proof_ref": pr_}
-            if pf and ref_true:
-                return {"point": p, "fresh": False, "ref": True, "proof_fresh": pf, "proof_ref": None}
             python_only = python_only or {"point": p, "fresh": False, "why": "a side has no Lean proof"}
         if vf is True and vr is False:
             if pf and pr_:

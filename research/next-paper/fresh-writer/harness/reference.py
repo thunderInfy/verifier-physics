@@ -300,10 +300,11 @@ def sanity(heartbeats: int, errors: Path) -> dict:
         how[u["key"]] = {"how": why, "theorem": item[0] if item else None}
         if item:
             items.append(item)
-    res = leanrun.run(items, heartbeats=heartbeats, log=errors)
+    stats: dict = {}
+    res = leanrun.run(items, heartbeats=heartbeats, log=errors, stats=stats)
     for k, h in how.items():
         h["accepted"] = res.get(h["theorem"]) if h["theorem"] else None
-    return {"store": SU.STORE, "heartbeats": heartbeats, "units": how,
+    return {"store": SU.STORE, "heartbeats": heartbeats, "lean_files": stats["lean_files"], "units": how,
             "summary": {"stated": len(items), "accepted": sum(res.values()),
                         "rejected": sorted(k for k, h in how.items() if h["accepted"] is False),
                         "not_stated": sorted(k for k, h in how.items() if h["theorem"] is None)}}

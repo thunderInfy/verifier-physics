@@ -184,12 +184,6 @@ def align(f, r, scope: tuple = ()) -> list[tuple]:
     raise StructureError(f"cannot compare {k}")
 
 
-def prepare_body(fs: Split, rs: Split):
-    """The fresh body with the fresh state binders renamed to the reference's (align does it again per binder;
-    this is only to print Bf the same way)."""
-    return fs.body
-
-
 # ---------------------------------------------------------------- proofs
 
 class Names:

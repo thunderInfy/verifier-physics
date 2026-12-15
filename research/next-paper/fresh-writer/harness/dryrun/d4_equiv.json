@@ -1,0 +1,87 @@
+{
+ "counts": {
+  "MATCH": 8
+ },
+ "heartbeats": 400000,
+ "inputs": {
+  "refs_sha256": "759adfcaa4bfb9ca5e957d0207afb34c0123541e2beb1942332ffbb79b562180",
+  "skipped": [],
+  "statements_sha256": "898110616035dcf453352bf88359fc5d698e9f78fd5138fc8ea89376335d2cae"
+ },
+ "lean_files": 1,
+ "obligations": 24,
+ "units": {
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 2,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "MATCH",
+   "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "witnesses": []
+  },
+  "schemes/advection-lax-friedrichs.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-lax-friedrichs.json #2",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "MATCH",
+   "ref": "schemes/advection-upwind.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-advection-ftcs.json #1": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "MATCH",
+   "ref": "schemes/broken-advection-ftcs.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2": {
+   "body_equal": true,
+   "dom_equal": true,
+   "elab": true,
+   "leaves_differ": 1,
+   "outcome": "MATCH",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "witnesses": []
+  }
+ }
+}
