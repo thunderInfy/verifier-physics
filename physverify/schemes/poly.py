@@ -3,11 +3,13 @@
 A `Poly` is a Laurent polynomial over Q whose atoms are variables and square roots
 `sqrt(p)` of polynomials that are obviously non-negative (every monomial has a positive
 coefficient and even exponents; so sqrt(u^2) = |u| is allowed). The only rewrite rule
-beyond ring arithmetic is sqrt(p)^2 = p, which holds because p >= 0.
+beyond ring arithmetic is sqrt(p)^2 = p, which holds because p >= 0. `sqrt` of an exact
+square r^2 is r when r is non-negative by form (sqrt(u^4/4) = u^2/2), and otherwise one
+canonical atom (sqrt(4*u^2) = 2*sqrt(u^2)); see its docstring.
 
 Two expressions with the same normal form are equal wherever every denominator is
 non-zero. Different normal forms do NOT prove the expressions differ (the atoms may be
-related, e.g. sqrt(u^4) and u^2); callers must then find an exact counterexample point.
+related, e.g. sqrt(u^2*v^2) and sqrt(u^2)*sqrt(v^2)); callers must then find an exact counterexample point.
 sqrt(q^2k) is also accepted for any q, since a syntactic even power is non-negative. Anything outside this fragment (pi, sin, non-integer powers, division by a sum) raises
 `Undecided`.
 
@@ -25,7 +27,7 @@ from __future__ import annotations
 
 import functools
 from fractions import Fraction
-from math import isqrt
+from math import gcd, isqrt, lcm
 
 from .. import limits
 from ..expr import E, intern
@@ -249,14 +251,106 @@ def _exact_sqrt(q: Fraction) -> Fraction | None:
 
 def sqrt(p: Poly, nonneg: bool = False) -> Poly:
     """sqrt(p); `nonneg` says p >= 0 is already known (a syntactic square, or a substitution
-    instance of an atom already shown non-negative everywhere)."""
+    instance of an atom already shown non-negative everywhere).
+
+    Exact squares. If p is the square of a polynomial r over plain variables (`square_root`: r * r == p
+    as polynomials, exact rational coefficients, r's leading coefficient > 0), then p >= 0 everywhere,
+    so the argument is accepted whatever `nonneg` says, and:
+      - if r is non-negative by form (`_obviously_nonneg`: positive coefficients, even exponents), the
+        result is r itself. Soundness: on the reals sqrt(r^2) = |r|, and |r| = r where r >= 0, which
+        holds at every point (each monomial of r is >= 0), wherever every denominator is non-zero;
+      - otherwise the result is c * sqrt(r0^2), where r = c * r0, c > 0 rational and r0 has coprime
+        integer coefficients with a positive leading one (`_content`). Soundness: sqrt(c^2 r0^2) =
+        |c| |r0| = c sqrt(r0^2), with no claim about the sign of r0. This makes the atom canonical:
+        r and -r square to the same p, and p, 4p, p/4 give the same atom times 2, 1, 1/2.
+    |r| = r is used only where r is non-negative by form, never where r could be negative."""
     if not p:
         return {}
     if set(p) == {()} and p[()] > 0 and _exact_sqrt(p[()]) is not None:
         return const(_exact_sqrt(p[()]))
+    r = square_root(p)
+    if r is not None:
+        if _obviously_nonneg(r):
+            return dict(r)
+        c = _content(r)
+        return scale(_sqrt_atom(scale(p, 1 / (c * c))), c)
     if not (nonneg or _obviously_nonneg(p)):
         raise Undecided(f"cannot show sqrt argument {show(p)} is non-negative")
+    return _sqrt_atom(p)
+
+
+def _sqrt_atom(p: Poly) -> Poly:
     return {((_atom(tuple(sorted(p.items(), key=_key))), 1),): Fraction(1)}
+
+
+def _content(r: Poly) -> Fraction:
+    """c > 0 with r / c having coprime integer coefficients: the gcd of the numerators over the lcm of the
+    denominators."""
+    num, den = 0, 1
+    for q in r.values():
+        num, den = gcd(num, q.numerator), lcm(den, q.denominator)
+    return Fraction(num, den)
+
+
+_ROOTS: dict = {}           # radicand items -> square_root's answer (cleared past _ATOMS_MAX: time only)
+
+
+def square_root(p: Poly) -> Poly | None:
+    """r with r * r == p as polynomials and r's leading coefficient > 0 (the first monomial in lex order
+    of the exponent vectors, variables sorted by name), for p over plain variables (Laurent exponents
+    allowed); None if there is none, or p has a square-root atom (then nothing is tried), or r would have
+    more than MAX_EXPANSION_TERMS terms. Exact: the answer is checked by multiplying r by itself."""
+    if not p or any(a[0] != "v" for m in p for a, _ in m):
+        return None
+    key = tuple(sorted(p.items(), key=_key))
+    if key not in _ROOTS:
+        if len(_ROOTS) >= _ATOMS_MAX:
+            _ROOTS.clear()
+        try:
+            _ROOTS[key] = _square_root(p)
+        except limits.OutsideBounds:
+            _ROOTS[key] = None
+    return _ROOTS[key]
+
+
+def _square_root(p: Poly) -> Poly | None:
+    """The leading-term recursion: r's leading term is the square root of p's (even exponents, a rational
+    square coefficient); each next term t of r is (the leading term of p - r^2) / (2 * r's leading term),
+    and its exponents must lie in half of p's exponent box (the Newton polytope of r^2 is twice r's), so
+    the strictly decreasing terms are finitely many."""
+    names = sorted({a[1] for m in p for a, _ in m})
+    rest = {tuple(dict((a[1], k) for a, k in m).get(n, 0) for n in names): c for m, c in p.items()}
+    lo = [min(v[i] for v in rest) for i in range(len(names))]
+    hi = [max(v[i] for v in rest) for i in range(len(names))]
+    top = max(rest)
+    c0 = _exact_sqrt(rest[top]) if rest[top] > 0 and not any(e % 2 for e in top) else None
+    if c0 is None:
+        return None
+    lead = tuple(e // 2 for e in top)
+    root: dict = {}
+    term = (lead, c0)
+    while term is not None:
+        t, ct = term
+        for s, cs in list(root.items()) + [(t, ct / 2)]:
+            m = tuple(a + b for a, b in zip(s, t))
+            rest[m] = rest.get(m, 0) - 2 * ct * cs
+            if not rest[m]:
+                del rest[m]
+        root[t] = ct
+        term = _next_term(rest, lead, c0, lo, hi) if rest else None
+        if rest and (term is None or len(root) >= MAX_TERMS):
+            return None
+    r = {_mono({("v", n): k for n, k in zip(names, t)}): c for t, c in root.items()}
+    return r if mul(r, r) == p else None
+
+
+def _next_term(rest: dict, lead: tuple, c0: Fraction, lo: list, hi: list):
+    """(t, c): the term with t + lead = the leading monomial of `rest`, or None if t leaves half the box."""
+    m = max(rest)
+    t = tuple(a - b for a, b in zip(m, lead))
+    if any(not (x <= 2 * e <= y) for x, e, y in zip(lo, t, hi)):
+        return None
+    return t, rest[m] / (2 * c0)
 
 
 # The normal form without a sqrt hook, kept across calls. The checks of one scheme normalise the same update
