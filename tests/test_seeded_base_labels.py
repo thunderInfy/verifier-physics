@@ -199,6 +199,7 @@ def test_amendment_1_cites_the_files_as_committed():
     """Every sha256 PREREG.md Amendment 1 cites is the file's, and the 11 'Fin 1' bases it lists are the relabel's."""
     prereg = (SR / "PREREG.md").read_text(encoding="utf-8")
     am = prereg.split("\n### Amendment 1 (2026-12-16)", 1)[1].split("\n## Revisions of the draft\n", 1)[0]
+    am = am.split("\n### Amendment 2 (", 1)[0]          # Amendment 2 cites its own files (test_seeded_draw.py)
     cited = {"bases/relabel-a1/labels.json", "bases/labels.json", "bases/relabel-a1/COMPARE.md",
              "census/BASES-a1.md", "harness/CODED_ERRORS.md", "harness/controls-v4/SHA256SUMS", "harness/leanrun.py"}
     for path in cited:

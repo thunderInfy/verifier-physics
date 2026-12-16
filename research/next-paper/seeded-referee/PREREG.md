@@ -904,6 +904,51 @@ with their proofs, the referee key, the pilot and main referee runs.
   made before any study obligation ran. In the same vein, the prover's cache pin now also covers `prover.py` itself,
   so a cache made before any change to verdict logic is refused; no study cache existed before (commit `5da03d20`).
 
+### Amendment 2 (2026-12-16): a base whose label call meets the wall-clock guard at the last budget is closed
+
+- **Reason.** The draw (section 8) reached every site of every base but four, all on the two minmod MUSCL units:
+  O k1 w15, O k1 w09, C k1 w15 and C k1 w09 (unit keys in `draw/DRAW.md`). On these units every label call that ran
+  (11 calls, at 4000000 and at 8000000 heartbeats) ended BatchFailed at leanrun's wall-clock guard
+  (1,115 s for these batches of 19 obligations: leanrun's 900 + 5 x 19 = 995 s plus lean_backend's 120 s; the calls
+  ended after 1,116-1,128 s), not at a heartbeat limit. Section 6's 8000000 retry therefore gives Lean no more room
+  there. Five sites of these bases were resolved, and none is plantable: each one's label failed at 8000000. Walking the
+  remaining 451 sites to section 8's end (a base's second plantable site or its last site) would take about 11
+  days at two jobs, and no label call on these units has finished.
+- **When it was decided, and what we had seen.** We decided this on 2026-12-16 after stopping the draw. By then we had
+  seen these timeouts, the labels and truths of the five resolved sites on these bases, and the outcomes on every
+  other base. No site of the four bases was plantable. Before adopting the rule we checked it against every base
+  (`draw/A2-CHECK.md`). On the draw as run it closes exactly these four bases, and it removes, adds or moves no plant
+  on any other base.
+- **Change** (section 8, the walk of a base). A base is closed at the first site, in its walk order, whose label call
+  ends BatchFailed at leanrun's wall-clock guard at 8000000 heartbeats, the last label budget of section 6. That site
+  is listed as usual, with its label and truth. Every later site of the base is listed as "not reached: base closed
+  after a label wall-clock timeout". Such a site is not plantable and gets no label or truth. The rule applies to
+  every base of every atom. The run made 5 Lean records for sites after a base's closing site. They stay in
+  the committed records and are listed in `draw/DRAW.md`, but they do not enter the draw.
+- **What it is.** This restricts the population the plants are drawn from. It does not change any label, truth or
+  plant rule. The study's plants come from the sites that Lean can label within the harness's own guard. leanrun's
+  guard, the budgets of section 6 and the harness tree of Amendment 1 are unchanged. The guard measures wall-clock
+  time, so whether a base closes depends on the machine and its load; `draw/DRAW.md` records both (4 CPUs, two jobs).
+  The paper reports, per atom, the closed bases with their clusters and units and the number of sites not reached.
+  It also says that the two minmod MUSCL units contribute no plant because Lean could not label any of their sites
+  within the guard.
+- **The records it is assembled from.** The draw is assembled from the Lean records made up to the stop:
+  427 records (label-4M 234, label-8M 7, truth-4M 183, truth-8M 3), listed in
+  `draw/lean/CACHE-A2.SHA256SUMS` (sha256 `8fbb0fcffbfc3224c7529e3ee05216cc9a18e6a2dcea7e99075687f5b6b96c3c`). No Lean
+  call that writes a draw record was made after the stop. Nine records of an environment failure (Lean not yet built
+  in a fresh worktree; every call failed within 2 s) were set aside before any use. They are not among these records
+  (`draw/RESUME.md`).
+- **Load control** (fixed before it ran; not part of the rule). Because the guard measures wall-clock time, the label
+  call of each base's closing site (four calls, one per closed base) is rerun once at twice leanrun's guard
+  (2 x 1,115 = 2,230 s), with the same text, harness tree and 8000000 heartbeats, two jobs at a time. The per-call wall
+  time and load are recorded in `draw/a2-control/`. The reading is fixed now. If none of the four finishes, we write
+  "the timeouts persist at twice the guard on 4/4 closing sites": the restriction then belongs to these units, not to
+  the machine's load. If any finishes, the closure is load-sensitive in practice. We then say so here and give the
+  count. Either way, the rule above stands, and the control's records enter neither the draw nor any label.
+- **Lean preflight** (no rule change). Before any Lean call, `draw/draw.py` runs one fixed, trivially provable theorem
+  through the harness. If Lean does not reach it, the draw refuses to start, so an unbuilt Lean cannot leave records
+  that would be read as HARNESS_ERROR.
+
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a

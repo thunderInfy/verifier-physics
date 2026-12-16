@@ -137,6 +137,20 @@ def test_order_txt_is_the_code(D):
     assert D.order_only() == (DRAW / "order.txt").read_text(encoding="utf-8")
 
 
+def test_amendment_2_cites_the_cache_sums():
+    """PREREG.md Amendment 2 cites the sha256 of draw/lean/CACHE-A2.SHA256SUMS (the 427 cached records as of the stop)
+    and no other sha256."""
+    import re
+    prereg = (DRAW.parent / "PREREG.md").read_text(encoding="utf-8")
+    am = prereg.split("\n### Amendment 2 (", 1)[1].split("\n## Revisions of the draft\n", 1)[0]
+    sums = DRAW / "lean" / "CACHE-A2.SHA256SUMS"
+    lines = sums.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 427
+    assert [ln.split("  ", 1)[1] for ln in lines] == sorted((ln.split("  ", 1)[1] for ln in lines),
+                                                            key=lambda s: s.encode())
+    assert set(re.findall(r"\b[0-9a-f]{64}\b", am)) == {hashlib.sha256(sums.read_bytes()).hexdigest()}
+
+
 def test_sha256sums_match_the_committed_records():
     lines = (DRAW / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
     names = {ln.split(maxsplit=1)[1] for ln in lines}
