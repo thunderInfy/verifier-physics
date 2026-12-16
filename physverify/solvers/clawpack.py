@@ -29,8 +29,14 @@ UNRESOLVED, never guessed. It also reads the grid, Riemann initial data and the 
 that three hypotheses of the cited convergence theorems (research/milestone-burgers/CONVERGENCE_SCOPE.md) are
 decided for the run, in exact arithmetic (solvers/hypotheses.py): a fixed step (H7: `dt_variable` false), the CFL
 bound at the data (dt/dx * max|u0| <= `cfl_bound` <= 1), and the boundary certificate (H11: extrapolation ends far
-enough from the data for the run's steps). Order 1 and no limiter must be set explicitly (H8): unset means
-PyClaw's order 2 and minmod.
+enough from the data for the run's steps). Order 1 must be set explicitly (H8): unset means PyClaw's order 2. A
+limiter (minmod when unset) is inert at order 1 in the Python step: `limiter_gate` reads from the vendored step,
+with ast, that it applies limiters only under `order == 2`.
+
+What a verdict says. `link` sums the lines up per run: COVERED (every hypothesis the report decides holds), NOT
+COVERED (the hypotheses that fail are named, with the field and value) or UNDETERMINED (none fails, some are not
+decided). A REFUTED line is about the cited theorem's hypotheses: that theorem does not cover the run. It does not
+say the run or its results are wrong.
 
 What is not covered: Fortran kernels (riemann.burgers_1D is a compiled code, not this file), the SharpClaw
 solvers, anything a caller changes on the solver after the setup function returns, and floating-point rounding
@@ -1087,6 +1093,62 @@ def pyclaw_defaults() -> dict:
     return {"fields": out, "bc": bc, "tvd": tvd}
 
 
+def _under(node, parent, test: str) -> ast.If | None:
+    """The innermost `if <test>:` whose body (not its else) holds node, or None."""
+    child, up = node, parent.get(id(node))
+    while up is not None:
+        if isinstance(up, ast.If) and ast.unparse(up.test) == test and any(child is s for s in up.body):
+            return up
+        child, up = up, parent.get(id(up))
+    return None
+
+
+@functools.cache
+def limiter_gate(src: str | None = None) -> dict:
+    """Where the vendored classic step applies a limiter, read with ast from the pinned classic/solver.py (or the
+    text `src`, for tests): {'ok': True, 'where': 'file:line'} of the `if self.order == 2:` that holds it, else
+    {'ok': False, 'why'}. It
+    fails closed: 'ok' only when the module names `limit` exactly once, as the call `tvd.limit(...)`, and that call
+    sits in ClawSolver1D.step_hyperbolic, in the body of `if self.kernel_language == 'Python'` and of `if self.order
+    == 2:`; every read there of the limiter array `limiter` is under that same test and its one binding is from
+    self._mthlim; and no statement stores to an attribute `order` except ClawSolver.__init__'s default."""
+    tree = ast.parse(vendored_source(CLASSIC) if src is None else src)
+    parent = {id(c): n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
+    py, o2 = "self.kernel_language == 'Python'", "self.order == 2"
+
+    def fail(why):
+        return {"ok": False, "why": f"{CLASSIC} no longer shows the limiter applied only under `{o2}`: {why}"}
+    refs = [n for n in ast.walk(tree) if (isinstance(n, ast.Attribute) and n.attr == "limit")
+            or (isinstance(n, ast.Name) and n.id == "limit") or (isinstance(n, ast.alias) and "limit" in
+                                                                  (n.name.split(".")[-1], n.asname))]
+    if len(refs) != 1 or not isinstance(refs[0], ast.Attribute) or ast.unparse(refs[0]) != "tvd.limit" \
+            or not (isinstance(parent.get(id(refs[0])), ast.Call) and parent[id(refs[0])].func is refs[0]):
+        return fail(f"`limit` is named {len(refs)} times, not once as the call tvd.limit(...)")
+    cls = next((s for s in tree.body if isinstance(s, ast.ClassDef) and s.name == "ClawSolver1D"), None)
+    fn = next((s for s in cls.body if isinstance(s, ast.FunctionDef) and s.name == "step_hyperbolic"), None) \
+        if cls is not None else None
+    gate = _under(refs[0], parent, o2)
+    if fn is None or not _inside(refs[0], fn) or gate is None or _under(gate, parent, py) is None:
+        return fail(f"tvd.limit (line {refs[0].lineno}) is not under `{py}` and `{o2}` in "
+                    "ClawSolver1D.step_hyperbolic")
+    for n in ast.walk(fn):
+        if isinstance(n, ast.Name) and n.id == "limiter":
+            if isinstance(n.ctx, ast.Load) and _under(n, parent, o2) is not gate:
+                return fail(f"line {n.lineno} reads `limiter` outside line {gate.lineno}'s test")
+            up = parent.get(id(n))
+            if not isinstance(n.ctx, ast.Load) and not (isinstance(up, ast.Assign) and up.targets == [n]
+                                                        and "self._mthlim" in ast.unparse(up.value)):
+                return fail(f"line {n.lineno} binds `limiter` other than from self._mthlim")
+    stores = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Attribute) and n.attr == "order"
+              and not isinstance(n.ctx, ast.Load)]
+    base = next((s for s in tree.body if isinstance(s, ast.ClassDef) and s.name == "ClawSolver"), None)
+    init = next((s for s in base.body if isinstance(s, ast.FunctionDef) and s.name == "__init__"), None) \
+        if base is not None else None
+    if len(stores) != 1 or init is None or not init.lineno <= stores[0] <= init.end_lineno:
+        return fail(f"`order` is stored at lines {stores}, not only in ClawSolver.__init__")
+    return {"ok": True, "where": f"{CLASSIC}:{gate.lineno}"}
+
+
 def _effective(config: dict, field: str):
     """(state, value, how): state 'ok' with the value set by the setup or PyClaw's default, or 'UNRESOLVED'. The
     defaults are ClawSolver's, so a solver field left unset is UNRESOLVED when the setup's solver class is not
@@ -1167,6 +1229,32 @@ def _run_values(config) -> tuple:
         [f"{k}: {e.get('why', 'not read')}" for k, e in (("grid", g), ("initial data", q)) if e["status"] != "set"]
     dx = (g["value"]["upper"] - g["value"]["lower"]) / g["value"]["num_cells"] if g["status"] == "set" else None
     return dt, dx, q.get("value"), reasons
+
+
+def _limiter_verdict(lim, want, how, cls, order, kernel):
+    """H8 for a known nonzero limiter (set, or PyClaw's minmod when unset), given the solver class and the
+    (state, value, how) of order and kernel_language. Order 2: the limiter acts, REFUTED. Order 1 with the Python
+    kernel of ClawSolver1D: PASS, inert, when limiter_gate reads from the vendored step that it applies limiters
+    only under `order == 2`, UNRESOLVED when it does not. Order 1 with another or an unresolved kernel or class (the
+    Fortran step is not vendored), order unresolved or another order: UNRESOLVED."""
+    (ost, o, ohow), (kst, k, khow) = order, kernel
+    tail = f"{how}; order {o!r} ({ohow})"
+    if ost != "ok":
+        return _verdict("limiters", "UNRESOLVED", lim, want, f"{how}; whether it acts depends on the order: {ohow}")
+    if type(o) is int and o == 2:
+        return _verdict("limiters", "REFUTED", lim, want, f"{tail}: the limiter acts on the second-order correction "
+                        f"({CLASSIC}:354-360); unset means PyClaw's minmod, so at order 2 only an explicit none passes")
+    if not (type(o) is int and o == 1):
+        return _verdict("limiters", "UNRESOLVED", lim, want, f"{tail}: only orders 1 and 2 are read")
+    if kst != "ok" or k != "Python" or cls is None or not cls.startswith("clawpack.") \
+            or not cls.endswith(".ClawSolver1D"):
+        return _verdict("limiters", "UNRESOLVED", lim, want, f"{tail}; kernel_language {k!r} ({khow}), solver "
+                        f"{cls}: only the Python step of ClawSolver1D is vendored and read")
+    gate = limiter_gate()
+    if not gate["ok"]:
+        return _verdict("limiters", "UNRESOLVED", lim, want, f"{tail}; {gate['why']}")
+    return _verdict("limiters", "PASS", lim, want, f"{tail}; inert at order 1: the vendored step applies limiters "
+                    f"only under order == 2 ({gate['where']})")
 
 
 def _dt_variable_verdict(config, want):
@@ -1299,7 +1387,8 @@ def _bc_certificate(config):
 
 
 def check_config(config: dict, required: dict) -> list:
-    """One verdict per required field: PASS, REFUTED (the field and the value that breaks it) or UNRESOLVED, with
+    """One verdict per required field: PASS, REFUTED (the field and the value with which the cited theorem does not
+    cover the run; see `summary`) or UNRESOLVED, with
     PyClaw's default (from the vendored source) for every field the setup leaves unset. Required fields beyond
     the scheme itself (CONVERGENCE_SCOPE.md): `dt_variable: false` (H7, a fixed step) and `cfl_bound: c` (H7 with
     H6 at the data: dt/dx * max|u0| <= c <= 1, exactly, for a fixed step). Lines that never count as PASS or
@@ -1347,12 +1436,7 @@ def check_config(config: dict, required: dict) -> list:
             elif not any(nums):
                 out.append(_verdict(field, "PASS", lim, want, how))
             else:
-                acts = f"inert in this run (the Python classic step applies limiters only when order == 2, " \
-                    f"{CLASSIC}:354)" if ost == "ok" and order == 1 and kst == "ok" and kernel == "Python" else \
-                    f"active, since order = {order}" if ost == "ok" and order not in (1, None) else \
-                    "whether it acts depends on order/kernel"
-                out.append(_verdict(field, "REFUTED", lim, want, f"{how}; {acts}. The required configuration names "
-                                    f"no limiter: unset means PyClaw's minmod, so only an explicit none passes"))
+                out.append(_limiter_verdict(lim, want, how, cls, (ost, order, ohow), (kst, kernel, khow)))
         elif field == "efix":
             st, v, how = efix_value(config)
             if st == "unset":
@@ -1466,13 +1550,76 @@ def check_config(config: dict, required: dict) -> list:
     return out
 
 
-# ------------------------------------------------------------------ command line
+# ------------------------------------------------------------------ the summary line and the command line
+
+# The hypothesis of research/milestone-burgers/CONVERGENCE_SCOPE.md each line decides for the run; None: a line
+# that decides none (the OPEN lines and the information line). A line not listed counts under "other".
+HYPOTHESIS = {"conservation": "H2", "implied flux": "H9", "riemann_solver": "H9", "efix": "H9", "state": "H1",
+              "code": "H8", "solver": "H8", "kernel_language": "H8", "order": "H8", "limiters": "H8",
+              "dt_variable": "H7", "time_integrator": "H7", "source_split": "H7", "before_step": "H7",
+              "index_capa": "H7", "cfl_bound": "H6", "cfl_max_le": "H6", "bc": "H11", "bc_certificate": "H11",
+              "per_step_monotone": None, "cfl_monitor": None, "implied flux (information)": None}
+# The lines without which a hypothesis is not decided at all (a required configuration may leave a field out).
+DECISIVE = (("H1", "state"), ("H2", "conservation"), ("H6", "cfl_bound"), ("H7", "dt_variable"),
+            ("H7", "time_integrator"), ("H8", "order"), ("H8", "limiters"), ("H8", "kernel_language"),
+            ("H9", "implied flux"), ("H11", "bc_certificate"))
+NOT_A_WRONG_RUN ="the cited theorem does not cover this run, which does not make the run or its results wrong"
+
+
+def _hkey(h: str):
+    return (0, int(h[1:])) if h[:1] == "H" and h[1:].isdigit() else (1, h)
+
+
+def _item(line: dict) -> str:
+    """'dt_variable=True' for a configuration line, the point for a flux check."""
+    if "check" in line:
+        cx = line.get("counterexample", {})
+        return f"{line['check']}" + (f" fails at {cx['point']}" if "point" in cx else "")
+    v = line["value"]
+    return f"{line['field']} unset" if v is None and line["verdict"] == "REFUTED" else \
+        f"{line['field']}={v!r}" if line["verdict"] == "REFUTED" else line["field"]
+
+
+def summary(flux: list, verdicts: list) -> dict:
+    """The run in one line. COVERED: every line that decides a hypothesis is PASS or CERTIFIED, and each line of
+    DECISIVE is there (one left out of the required configuration is 'not checked'). NOT COVERED: some
+    line is REFUTED; those hypotheses are named with the field and value that break them (the cited theorem does
+    not cover the run; nothing says the run is wrong), with the undecided ones after. UNDETERMINED: none REFUTED,
+    some UNRESOLVED or NOT_CERTIFIED. The per-line verdict names are unchanged."""
+    bad, open_ = {}, {}
+    for line in flux + verdicts:
+        name = line.get("check", line.get("field"))
+        h = HYPOTHESIS.get(name, "other")
+        if h is None:
+            continue
+        if line["verdict"] == "REFUTED":
+            bad.setdefault(h, []).append(_item(line))
+        elif line["verdict"] not in ("PASS", "CERTIFIED"):
+            open_.setdefault(h, []).append(_item(line))
+    names = {line.get("check", line.get("field")) for line in flux + verdicts}
+    for h, name in DECISIVE:
+        if name not in names:
+            open_.setdefault(h, []).append(f"{name} not checked")
+    show = lambda d, what: "; ".join(f"{h}{what} ({', '.join(d[h])})" for h in sorted(d, key=_hkey))
+    decided = sorted({h for h in HYPOTHESIS.values() if h}, key=_hkey)
+    if bad:
+        text = f"NOT COVERED: {show(bad, ' not met')}" + (f"; not decided: {show(open_, '')}" if open_ else "") \
+            + f". {NOT_A_WRONG_RUN[0].upper()}{NOT_A_WRONG_RUN[1:]}."
+        verdict = "NOT COVERED"
+    elif open_:
+        verdict, text = "UNDETERMINED", f"UNDETERMINED: no hypothesis fails; not decided: {show(open_, '')}"
+    else:
+        verdict, text = "COVERED", (f"COVERED: {', '.join(decided)} hold for this run (H3-H5 are decided on the "
+                                    "spec, H10, the class of the data, is not read: CONVERGENCE_SCOPE.md)")
+    return {"verdict": verdict, "not met": bad, "not decided": open_, "text": text}
+
 
 def link(setup, required: dict, function: str | None = None) -> dict:
     """The whole link for one setup script: the configuration it sets, the flux link for its efix (conservation and
     the implied flux against the required scheme's flux; with efix=False also, as information, against the broken
-    Roe spec), the configuration verdicts, and the exit code: 1 on any REFUTED, else 3 on any UNRESOLVED, else 0
-    (OPEN lines, the H11 certificate and the information line do not count)."""
+    Roe spec), the configuration verdicts, the summary line and the exit code: 0 when the summary is COVERED, 1
+    when NOT COVERED, 3 when UNDETERMINED (the OPEN lines and the information line do not count; a NOT_CERTIFIED
+    H11 certificate leaves the run UNDETERMINED)."""
     config = read_setup(setup, function)
     st, efix, how = efix_value(config)
     spec = SCHEME_FLUXES.get(required.get("scheme"))
@@ -1495,14 +1642,14 @@ def link(setup, required: dict, function: str | None = None) -> dict:
                      "if efix=True": implied_flux_matches(spec, True)["verdict"],
                      "if efix=False": implied_flux_matches(spec, False)["verdict"]})
     cfg = check_config(config, required)
-    verdicts = [f["verdict"] for f in flux if f["check"] != "implied flux (information)"] + [v["verdict"] for v in cfg]
-    return {"config": config, "flux": flux, "verdicts": cfg,
-            "exit": 1 if "REFUTED" in verdicts else 3 if "UNRESOLVED" in verdicts else 0}
+    s = summary(flux, cfg)
+    return {"config": config, "flux": flux, "verdicts": cfg, "summary": s,
+            "exit": {"COVERED": 0, "NOT COVERED": 1, "UNDETERMINED": 3}[s["verdict"]]}
 
 
 def main(argv=None) -> int:
     """python -m physverify.solvers.clawpack SETUP.py --required REQUIRED.json [--function NAME] [--json]
-    Prints `link`'s flux link and configuration verdicts and returns its exit code."""
+    Prints `link`'s summary line, flux link and configuration verdicts and returns its exit code."""
     ap = argparse.ArgumentParser(prog="python -m physverify.solvers.clawpack")
     ap.add_argument("setup")
     ap.add_argument("--required", required=True)
@@ -1513,6 +1660,7 @@ def main(argv=None) -> int:
     if a.json:
         print(json.dumps(res, indent=1, default=str))
         return res["exit"]
+    print(res["summary"]["text"])
     for f in res["flux"]:
         print(f"[{f['verdict']}] {f['check']}: {f.get('claim', '')}")
         for k in ("how", "why", "note", "differs on", "counterexample", "if efix=True", "if efix=False"):

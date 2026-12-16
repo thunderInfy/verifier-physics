@@ -298,19 +298,20 @@ def test_check_config_default_order_setup_is_refuted():
 
 
 def test_check_config_corrected_setup_is_the_scheme_but_not_the_theorem_run():
-    """The notebook's setup with efix=True: the scheme's fields pass, but PyClaw's dt_variable=True (H7) and the
-    unset limiter (minmod, inert at order 1, H8) are refuted, and the CFL bound at the data is not decided (the
-    data and grid are parameters of setup())."""
+    """The notebook's setup with efix=True: the scheme's fields pass, and so does the unset limiter (minmod, inert
+    at order 1 in the Python step, H8), but PyClaw's dt_variable=True fails H7, and the CFL bound at the data is not
+    decided (the data and grid are parameters of setup())."""
     v = C.check_config(C.read_setup(FIX / "setup_corrected.py"), REQUIRED)
     assert {x["field"] for x in v} >= set(REQUIRED["required"]) | {"code", "solver", "riemann_solver"}
     bad = {x["field"]: x["verdict"] for x in v if x["verdict"] not in ("PASS", "OPEN")}
-    assert bad == {"limiters": "REFUTED", "dt_variable": "REFUTED", "cfl_bound": "UNRESOLVED",
-                   "bc_certificate": "NOT_CERTIFIED"}, bad
+    assert bad == {"dt_variable": "REFUTED", "cfl_bound": "UNRESOLVED", "bc_certificate": "NOT_CERTIFIED"}, bad
     by = {x["field"]: x for x in v}
     assert by["dt_variable"]["value"] is True and "evidence.txt, run 2" in by["dt_variable"]["note"]
     assert "1.6e+301" in by["dt_variable"]["note"] and "no VERIFIED convergence" in by["dt_variable"]["note"]
     assert by["per_step_monotone"]["verdict"] == "OPEN" and "Not shown" in by["per_step_monotone"]["note"]
-    assert "inert in this run" in by["limiters"]["note"] and by["limiters"]["value"] == 1
+    assert by["limiters"]["verdict"] == "PASS" and by["limiters"]["value"] == 1
+    assert "inert at order 1: the vendored step applies limiters only under order == 2 " \
+           "(pyclaw/classic/solver.py:354)" in by["limiters"]["note"]
     assert by["cfl_monitor"]["note"].startswith("theorem hypothesis, see CONVERGENCE_SCOPE.md")
     assert "`N` is a parameter of setup()" in by["bc_certificate"]["note"]
     assert C.main([str(FIX / "setup_corrected.py"), "--required", str(FIX / "required_godunov.json")]) == 1
@@ -335,17 +336,18 @@ def test_check_config_computed_value_is_unresolved():
     assert c["order"]["status"] == "UNRESOLVED" and "computed value `int('1')`" in c["order"]["why"]
     v = {x["field"]: x for x in C.check_config(c, REQUIRED)}
     assert v["order"]["verdict"] == "UNRESOLVED"
-    # refuted only by PyClaw's defaults for fields the setup leaves unset (minmod, dt_variable=True)
-    assert {k for k, x in v.items() if x["verdict"] == "REFUTED"} == {"limiters", "dt_variable"}
-    assert "whether it acts depends on order/kernel" in v["limiters"]["note"]
+    # refuted only by PyClaw's default for a field the setup leaves unset (dt_variable=True); whether the default
+    # minmod acts depends on the unresolved order
+    assert {k for k, x in v.items() if x["verdict"] == "REFUTED"} == {"dt_variable"}
+    assert v["limiters"]["verdict"] == "UNRESOLVED" and "whether it acts depends on the order" in v["limiters"]["note"]
     assert C.main([str(FIX / "setup_computed.py"), "--required", str(FIX / "required_godunov.json")]) == 1
 
 
 def test_check_config_upstream_fixtures():
     v = {x["field"]: x["verdict"] for x in C.check_config(C.read_setup(FIX / "riemann_book_burgers_setup.py"),
                                                           REQUIRED)}
-    assert v["efix"] == "UNRESOLVED" and v["order"] == "PASS"
-    assert {k for k, x in v.items() if x == "REFUTED"} == {"limiters", "dt_variable"}     # PyClaw's defaults
+    assert v["efix"] == "UNRESOLVED" and v["order"] == "PASS" and v["limiters"] == "PASS"   # minmod, inert at order 1
+    assert {k for k, x in v.items() if x == "REFUTED"} == {"dt_variable"}                   # PyClaw's default
     v = {x["field"]: x for x in C.check_config(C.read_setup(FIX / "pyclaw_burgers_1d.py"), REQUIRED)}
     assert v["efix"]["verdict"] == "PASS" and v["kernel_language"]["verdict"] == "UNRESOLVED"
     # order is unset but the solver class is not resolved (SharpClaw or ClawSolver1D): no default to apply
@@ -661,21 +663,167 @@ def test_dt_variable_true_is_refuted_with_the_per_step_line(tmp_path):
     assert v["dt_variable"]["verdict"] == "UNRESOLVED"
 
 
-def test_order_and_limiters_must_be_set_explicitly(tmp_path):
-    """H8: PyClaw's defaults are order 2 and minmod; unset is not certified, an inert limiter is not 'none'."""
+def test_order_must_be_set_explicitly(tmp_path):
+    """H8: PyClaw's default order is 2; unset is not covered. A solver class not resolved leaves it UNRESOLVED."""
     v = _fixed(tmp_path, ("    solver.order = 1\n", ""))
     assert v["order"]["verdict"] == "REFUTED" and v["order"]["value"] == 2 and "default" in v["order"]["note"]
     assert v["limiters"]["verdict"] == "PASS" and v["bc_certificate"]["verdict"] == "NOT_CERTIFIED"
-    v = _fixed(tmp_path, ("    solver.limiters = 0\n", ""))
-    assert v["limiters"]["verdict"] == "REFUTED" and v["limiters"]["value"] == 1
-    assert "unset: PyClaw's default" in v["limiters"]["note"] and "inert in this run" in v["limiters"]["note"]
-    v = _fixed(tmp_path, ("solver.limiters = 0", "solver.limiters = pyclaw.limiters.tvd.minmod"))
-    assert v["limiters"]["verdict"] == "REFUTED" and "inert in this run" in v["limiters"]["note"]
-    v = _fixed(tmp_path, ("solver.limiters = 0", "solver.limiters = [0]"))
-    assert v["limiters"]["verdict"] == "PASS"
     v = _fixed(tmp_path, ("    solver = pyclaw.ClawSolver1D(rs)", "    solver = pyclaw.ClawSolver1D(rs) if rs else None"),
                ("    solver.order = 1\n", ""))
     assert v["order"]["verdict"] == "UNRESOLVED"
+
+
+INERT = "inert at order 1: the vendored step applies limiters only under order == 2 (pyclaw/classic/solver.py:354)"
+
+
+@pytest.mark.parametrize("swaps,verdict,why", [
+    # order 1, Python kernel, ClawSolver1D: any known limiter is inert
+    ([("    solver.limiters = 0\n", "")], "PASS", INERT),                                   # unset: minmod
+    ([("solver.limiters = 0", "solver.limiters = pyclaw.limiters.tvd.minmod")], "PASS", INERT),
+    ([("solver.limiters = 0", "solver.limiters = pyclaw.limiters.tvd.MC")], "PASS", INERT),
+    ([("solver.limiters = 0", "solver.limiters = [3]")], "PASS", INERT),
+    # the explicit none passes at any order
+    ([("solver.limiters = 0", "solver.limiters = [0]")], "PASS", "set at line"),
+    ([("solver.order = 1", "solver.order = 2")], "PASS", "set at line"),
+    # order 1 with a kernel whose step is not vendored, or not resolved
+    ([("    solver.limiters = 0\n", ""), ("solver.kernel_language = 'Python'", "solver.kernel_language = 'Fortran'")],
+     "UNRESOLVED", "only the Python step of ClawSolver1D is vendored"),
+    ([("    solver.limiters = 0\n", ""), ("    solver.kernel_language = 'Python'\n", "")],      # default Fortran
+     "UNRESOLVED", "only the Python step of ClawSolver1D is vendored"),
+    ([("    solver.limiters = 0\n", ""), ("solver.kernel_language = 'Python'", "solver.kernel_language = lang"),
+      ("def setup():", "def setup(lang='Python'):")], "UNRESOLVED", "only the Python step of ClawSolver1D"),
+    # order 2, set or PyClaw's default, with a nonzero limiter: it acts
+    ([("    solver.limiters = 0\n", ""), ("solver.order = 1", "solver.order = 2")], "REFUTED", "the limiter acts"),
+    ([("    solver.limiters = 0\n", ""), ("    solver.order = 1\n", "")], "REFUTED", "the limiter acts"),
+    ([("solver.limiters = 0", "solver.limiters = pyclaw.limiters.tvd.MC"), ("solver.order = 1", "solver.order = 2")],
+     "REFUTED", "the limiter acts"),
+    # order not resolved, or another order
+    ([("    solver.limiters = 0\n", ""), ("solver.order = 1", "solver.order = k"), ("def setup():", "def setup(k=1):")],
+     "UNRESOLVED", "whether it acts depends on the order"),
+    ([("    solver.limiters = 0\n", ""), ("solver.order = 1", "solver.order = 3")], "UNRESOLVED",
+     "only orders 1 and 2 are read"),
+    ([("    solver.limiters = 0\n", ""), ("solver.order = 1", "solver.order = True")], "UNRESOLVED",
+     "only orders 1 and 2 are read"),
+    # a limiter whose value is not read, or a list the setup refuses, at order 1
+    ([("solver.limiters = 0", "solver.limiters = pyclaw.limiters.tvd.nosuch")], "UNRESOLVED", "unknown limiter"),
+    ([("solver.limiters = 0", "solver.limiters = [1, 1]")], "REFUTED", "no run"),
+])
+def test_limiter_verdict_by_order_and_kernel(tmp_path, swaps, verdict, why):
+    """H8's limiter line: inert (PASS) at order 1 only for the vendored Python step, where limiter_gate reads the
+    gating from the source; acting (REFUTED) at order 2; UNRESOLVED where the order or the step is not read."""
+    v = _fixed(tmp_path, *swaps)["limiters"]
+    assert v["verdict"] == verdict and why in v["note"], v
+
+
+def test_limiter_gate_reads_the_vendored_step():
+    assert C.limiter_gate() == {"ok": True, "where": "pyclaw/classic/solver.py:354"}
+    assert C.vendored_source(C.CLASSIC).splitlines()[353].strip() == "if self.order == 2:"
+
+
+CLASSIC_SRC = C.vendored_source(C.CLASSIC)
+GATE_MUTANTS = {
+    # the test widened: the limiter also acts at order 3
+    "order >= 2": [("if self.order == 2:", "if self.order >= 2:")],
+    # a second call, here outside any test
+    "second call": [("            # If we are doing slope limiting",
+                     "            wave = tvd.limit(state.num_eqn,wave,s,limiter,dtdx)\n            # If we are doing slope limiting")],
+    # the function imported under another name
+    "alias import": [("from clawpack.pyclaw.limiters import tvd\n", "from clawpack.pyclaw.limiters import tvd\n"
+                                                                     "from clawpack.pyclaw.limiters.tvd import limit as lim\n")],
+    # the limiter array read before the test
+    "limiter read outside": [("            # If we are doing slope limiting",
+                              "            wave = wave * (limiter > 0).any()\n            # If we are doing slope limiting")],
+    # the limiter array bound from something else
+    "limiter rebound": [("limiter = np.array(self._mthlim,ndmin=1)", "limiter = np.array(self.limiters,ndmin=1)")],
+    # order changed outside the constructor
+    "order stored": [("        self._apply_bcs(state)\n            \n", "        self._apply_bcs(state)\n        self.order = 2\n")],
+    # the Python branch gone: the call sits under the Fortran test
+    "kernel test": [("elif(self.kernel_language == 'Python'):", "elif(self.kernel_language == 'Fortran'):")],
+}
+
+
+@pytest.mark.parametrize("name", sorted(GATE_MUTANTS))
+def test_limiter_gate_fails_closed(name):
+    """Each edit of the classic step that could let a limiter act at order 1 (or that the reader does not follow)
+    makes limiter_gate not ok, so the inert-limiter PASS becomes UNRESOLVED."""
+    text = CLASSIC_SRC
+    for old, new in GATE_MUTANTS[name]:
+        assert text.count(old) == 1, old
+        text = text.replace(old, new)
+    g = C.limiter_gate(text)
+    assert not g["ok"] and "no longer shows the limiter applied only under `self.order == 2`" in g["why"], g
+    assert GATE_WHY[name] in g["why"], g
+
+
+GATE_WHY = {"order >= 2": "is not under", "kernel test": "is not under", "second call": "named 2 times",
+            "alias import": "named 2 times", "limiter read outside": "reads `limiter` outside",
+            "limiter rebound": "other than from self._mthlim", "order stored": "stored at lines [80, 293]"}
+
+
+def test_a_failing_gate_leaves_the_inert_limiter_unresolved(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "limiter_gate", lambda: {"ok": False, "why": "gate not shown"})
+    v = _fixed(tmp_path, ("    solver.limiters = 0\n", ""))["limiters"]
+    assert v["verdict"] == "UNRESOLVED" and "gate not shown" in v["note"]
+
+
+# ------------------------------------------------------------------ the summary line per run
+
+FIXTURE_TABLE = {   # fixture: (limiters verdict, summary verdict, exit, how the summary text starts)
+    "riemann_book_burgers_setup.py": ("PASS", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); "
+                                      "not decided: H2 (conservation not checked); H6 (cfl_bound); H9 (implied flux, "
+                                      "efix); H11 (bc_certificate)."),
+    "pyclaw_burgers_1d.py": ("UNRESOLVED", "UNDETERMINED", 3, "UNDETERMINED: no hypothesis fails; not decided: H2 "
+                             "(conservation not checked); H6 (cfl_max_le, cfl_bound); H7"),
+    "setup_default_order.py": ("REFUTED", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True, "
+                               "time_integrator='order 2'); H8 not met (order=2, limiters=1); not decided"),
+    "setup_corrected.py": ("PASS", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); not decided: "
+                           "H6 (cfl_bound); H11 (bc_certificate)."),
+    "setup_computed.py": ("UNRESOLVED", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); not decided: "
+                          "H6 (cfl_bound); H7 (time_integrator); H8 (order, limiters); H11 (bc_certificate)."),
+    "setup_fixed_step.py": ("PASS", "COVERED", 0, "COVERED: H1, H2, H6, H7, H8, H9, H11 hold for this run"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(FIXTURE_TABLE))
+def test_fixture_verdict_table(name, capsys):
+    lim, verdict, code, start = FIXTURE_TABLE[name]
+    res = C.link(FIX / name, REQUIRED)
+    assert {x["field"]: x["verdict"] for x in res["verdicts"]}["limiters"] == lim
+    s = res["summary"]
+    assert (s["verdict"], res["exit"]) == (verdict, code) and s["text"].startswith(start), s["text"]
+    assert ("does not make the run or its results wrong" in s["text"]) is (verdict == "NOT COVERED")
+    assert C.main([str(FIX / name), "--required", str(FIX / "required_godunov.json")]) == code
+    assert capsys.readouterr().out.splitlines()[0] == s["text"]
+
+
+def test_summary_json_keeps_the_line_verdicts(capsys):
+    assert C.main([str(FIX / "setup_default_order.py"), "--required", str(FIX / "required_godunov.json"), "--json"]) == 1
+    res = json.loads(capsys.readouterr().out)
+    assert res["summary"]["verdict"] == "NOT COVERED"
+    assert res["summary"]["not met"] == {"H7": ["dt_variable=True", "time_integrator='order 2'"],
+                                         "H8": ["order=2", "limiters=1"]}
+    assert {x["field"]: x["verdict"] for x in res["verdicts"]}["order"] == "REFUTED"     # line names unchanged
+
+
+def test_summary_rules():
+    res = C.link(FIX / "setup_fixed_step.py", REQUIRED)
+    flux, ok = res["flux"], res["verdicts"]
+    assert C.summary(flux, ok)["verdict"] == "COVERED"
+    line = lambda field, verdict, value=None: {"field": field, "verdict": verdict, "value": value, "note": ""}
+    swap = lambda field, new: [new if x["field"] == field else x for x in ok]
+    s = C.summary(flux, swap("bc_certificate", line("bc_certificate", "NOT_CERTIFIED")))
+    assert s["verdict"] == "UNDETERMINED" and s["not decided"] == {"H11": ["bc_certificate"]}
+    s = C.summary([{"check": "implied flux", "verdict": "REFUTED", "counterexample": {"point": "(uL, uR) = (-1, 2)"}},
+                   flux[0]], swap("efix", line("efix", "REFUTED")))
+    assert s["not met"] == {"H9": ["implied flux fails at (uL, uR) = (-1, 2)", "efix unset"]}
+    s = C.summary(flux, ok + [line("newfield", "UNRESOLVED")])       # a line with no hypothesis is not dropped
+    assert s["verdict"] == "UNDETERMINED" and s["not decided"] == {"other": ["newfield"]}
+    # a decisive line the required configuration leaves out: not decided, never COVERED
+    s = C.summary(flux, [x for x in ok if x["field"] != "cfl_bound"])
+    assert s["verdict"] == "UNDETERMINED" and s["not decided"] == {"H6": ["cfl_bound not checked"]}
+    loose = dict(REQUIRED, required={k: v for k, v in REQUIRED["required"].items() if k != "dt_variable"})
+    s = C.link(FIX / "setup_fixed_step.py", loose)["summary"]
+    assert s["verdict"] == "UNDETERMINED" and s["not decided"] == {"H7": ["dt_variable not checked"]}
 
 
 def test_bc_certificate_numbers_and_refusals(tmp_path):
