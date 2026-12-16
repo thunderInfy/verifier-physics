@@ -8,7 +8,8 @@ the bands and the check's verdict use N = 400 -> 800.
 
 ## Summary
 
-Written 2026-12-16, after the tables were generated. PREREG.md is commit b20a3478, earlier than every run here.
+Written 2026-12-16, after the tables were generated. PREREG.md was committed on its own, before every run here
+(`git log --follow research/milestone/scalar-riemann-l1/PREREG.md`: it is the first commit of this study).
 
 | case (Godunov flux) | band | order 400 -> 800 at dt/dx 2/5 | at 37/100 | result |
 |---|---|---|---|---|
