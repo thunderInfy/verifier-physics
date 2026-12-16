@@ -3,13 +3,15 @@
 Every arm of F1-F6 on small synthetic Lean statements (written here, not taken from the bases), with the exact
 rewrite text; every rewrite classified by B1's example checker (`b1/check_examples.py`, used as an oracle and not
 edited) as an instance of its own family and of no family outside F1-F6; the selection's determinism, its at most 2
-items per base and its rule for fewer than 50 bases; the pinned sha256 sums and the dry-run table.
+items per base and its rule for fewer than 50 bases; that it depends on the set of failed sites only; the failed-proof
+fixpoint with a fake prover; the pinned sha256 sums and the dry-run table.
 """
 
 from __future__ import annotations
 
 import hashlib
 import importlib.util
+import itertools
 import json
 import re
 import sys
@@ -241,6 +243,167 @@ def test_failed_proof_is_replaced_and_listed():
     assert res2["n"] == res["n"]
 
 
+def _dump(res: dict) -> str:
+    return json.dumps(res, sort_keys=True, ensure_ascii=False)
+
+
+def test_failed_set_order_and_form_do_not_matter():
+    """select is a function of the SET of failed sites: every order of 4 failed (base, site_key) pairs (3 main, 1
+    pilot), with duplicates, as dicts, tuples or lists, gives byte-identical output."""
+    bases = _bases(60, nosite=3)
+    res = RW.select(bases)
+    main = [x for x in res["items"] if x["kind"] == "rewrite"]
+    pilot = [x for x in res["pilot"] if x["kind"] == "rewrite"]
+    pairs = [(x["base"], x["site_key"]) for x in (main[0], main[7], main[23], pilot[2])]
+    assert len(set(pairs)) == 4
+    ref = _dump(RW.select(bases, failed=[{"base": b, "site_key": k} for b, k in pairs]))
+    assert ref != _dump(res)
+    for b, k in pairs:
+        assert '"reason": "proof failed"' in ref and k in ref
+    variants = []
+    for perm in itertools.permutations(pairs):
+        variants.append([{"base": b, "site_key": k} for b, k in perm])
+        variants.append(list(perm))
+    variants += [[list(p) for p in reversed(pairs)],
+                 pairs + pairs[::-1],
+                 [{"site_key": k, "base": b} for b, k in pairs] + [pairs[1], list(pairs[2])],
+                 tuple(pairs) * 3,
+                 set(pairs)]
+    for v in variants:
+        assert _dump(RW.select(bases, failed=v)) == ref, v
+
+
+# ---------------------------------------------------------------- the failed-proof fixpoint (RULES.md section 6)
+
+def _mixed_bases() -> list[dict]:
+    """Synthetic bases with every family: the selection helper's bases and the arm cases' statements."""
+    return _bases(20, nosite=2) + [{"id": f"case{i:02d}", "statement": s}
+                                   for i, s in enumerate(sorted({c[0] for c in CASES}))]
+
+
+def _fails(statement: str) -> bool:
+    """The fake prover's fixed set of failing statements: about a third of them, by hash."""
+    return hashlib.sha256(statement.encode()).hexdigest()[0] in "01234"
+
+
+class _Prover:
+    """A fake prover failing exactly the statements of _fails; it records every batch it gets. mode changes how
+    it works through a batch (the answer must not depend on it): "plain", "reversed" (last obligation first, the
+    answer dict built in that order), "chunks" (in chunks of 3, from the end), "crash" (raises on its second call)."""
+
+    def __init__(self, mode: str = "plain", fails=_fails):
+        self.mode, self.fails, self.batches = mode, fails, []
+
+    def __call__(self, obl: list[dict]) -> dict[str, bool]:
+        self.batches.append([o["statement"] for o in obl])
+        if self.mode == "crash" and len(self.batches) == 2:
+            raise RuntimeError("prover crashed")
+        if self.mode == "reversed":
+            return {o["name"]: not self.fails(o["statement"]) for o in reversed(obl)}
+        if self.mode == "chunks":
+            out = {}
+            for i in range(len(obl), 0, -3):
+                for o in obl[max(0, i - 3):i]:
+                    out[o["name"]] = not self.fails(o["statement"])
+            return out
+        return {o["name"]: not self.fails(o["statement"]) for o in obl}
+
+    def sent(self) -> list[str]:
+        return [s for b in self.batches for s in b]
+
+
+def test_fixpoint_proves_each_statement_at_most_once():
+    bases = _mixed_bases()
+    pr = _Prover()
+    res, failed, cache = RW.fixpoint(bases, pr)
+    sent = pr.sent()
+    assert len(sent) == len(set(sent))
+    assert len(pr.batches) >= 3 and failed                       # the fake makes several rounds
+    assert set(cache) == set(sent)
+    assert all(cache[s] == (not _fails(s)) for s in cache)
+    obl = RW.obligations(res, bases)
+    assert obl and all(cache[o["statement"]] for o in obl)      # every selected rewrite proved
+    assert failed == sorted(failed, key=lambda f: (f["base"], f["site_key"]))
+    # every failed site's own statement fails
+    by_site = {}
+    for good, _ in (RW.sites(b["id"], b["statement"]) for b in bases):
+        for g in good:
+            by_site[(g["base"], g["site_key"])] = g
+    text = {b["id"]: b["statement"] for b in bases}
+    for f in failed:
+        assert _fails(f"({text[f['base']]}) ↔ ({by_site[(f['base'], f['site_key'])]['text']})"), f
+
+
+def test_fixpoint_equals_select_with_its_failed_set():
+    bases = _mixed_bases()
+    res, failed, _ = RW.fixpoint(bases, _Prover())
+    assert _dump(res) == _dump(RW.select(bases, failed=failed))
+    assert len([x for x in res["listed"] if x["reason"] == "proof failed"]) == len(failed)
+
+
+def test_fixpoint_does_not_depend_on_how_the_prover_works():
+    """Same failing statements, different batch handling, a cache filled ahead by other proofs, a run resumed from
+    the cache of a crashed one: the same final selection, failed set and cache entries for the path's statements."""
+    bases = _mixed_bases()
+    ref, ref_failed, ref_cache = RW.fixpoint(bases, _Prover())
+    for mode in ("reversed", "chunks"):
+        res, failed, cache = RW.fixpoint(bases, _Prover(mode))
+        assert (_dump(res), failed, cache) == (_dump(ref), ref_failed, ref_cache), mode
+    # a cache filled ahead: every usable site's statement proved in one batch, in reverse order
+    ahead = {}
+    for b in reversed(bases):
+        good, _ = RW.sites(b["id"], b["statement"])
+        for g in good:
+            st = f"({b['statement']}) ↔ ({g['text']})"
+            ahead[st] = not _fails(st)
+    pr = _Prover()
+    res, failed, cache = RW.fixpoint(bases, pr, cache=dict(ahead))
+    assert (_dump(res), failed) == (_dump(ref), ref_failed)
+    assert pr.batches == [] and cache == ahead
+    # a crash in the second round, then a resume from the cache it left
+    crash = _Prover("crash")
+    partial: dict = {}
+    with pytest.raises(RuntimeError, match="crashed"):
+        RW.fixpoint(bases, crash, cache=partial)
+    assert partial and set(partial) == set(crash.batches[0])
+    pr = _Prover()
+    res, failed, cache = RW.fixpoint(bases, pr, cache=partial)
+    assert (_dump(res), failed, cache) == (_dump(ref), ref_failed, ref_cache)
+    assert not set(pr.sent()) & set(crash.batches[0])
+
+
+def test_fixpoint_all_pass_is_one_call():
+    bases = _mixed_bases()
+    pr = _Prover(fails=lambda s: False)
+    res, failed, cache = RW.fixpoint(bases, pr)
+    assert len(pr.batches) == 1 and failed == []
+    assert _dump(res) == _dump(RW.select(bases))
+    assert sorted(pr.batches[0]) == sorted({o["statement"] for o in RW.obligations(res, bases)})
+    assert all(cache.values())
+
+
+def test_fixpoint_all_fail_terminates():
+    """Every proof fails: rounds until no usable site is left; then no rewrite, every site listed once as failed."""
+    bases = _bases(8)
+    pr = _Prover(fails=lambda s: True)
+    res, failed, cache = RW.fixpoint(bases, pr)
+    n_sites = sum(len(RW.sites(b["id"], b["statement"])[0]) for b in bases)
+    assert len(failed) == n_sites and len(cache) == len(pr.sent()) == n_sites
+    assert not [x for x in res["items"] + res["pilot"] if x["kind"] == "rewrite"]
+    assert res["shortfall"]["rewrites"] == res["R"]
+    assert sum(1 for x in res["listed"] if x["reason"] == "proof failed") == n_sites
+
+
+def test_fixpoint_rejects_a_prover_that_skips_or_adds_names():
+    bases = _bases(6)
+    with pytest.raises(ValueError):
+        RW.fixpoint(bases, lambda obl: {o["name"]: True for o in obl[1:]})
+    with pytest.raises(ValueError):
+        RW.fixpoint(bases, lambda obl: {**{o["name"]: True for o in obl}, "extra": True})
+    with pytest.raises(ValueError):
+        RW.fixpoint(bases, lambda obl: {o["name"]: 1 for o in obl})
+
+
 def test_obligations_form():
     bases = _bases(20)
     res = RW.select(bases)
@@ -269,6 +432,15 @@ def test_sha256sums():
     assert set(sums) == {"RULES.md", "rewrite.py"}
     for name, h in sums.items():
         assert hashlib.sha256((FAITHFUL / name).read_bytes()).hexdigest() == h, name
+
+
+RULES_SHA = "25968aa9fe5145b08bffec8b40868447fc749cda2ee664e2ccb11a2f6aee8a50"
+
+
+def test_rules_sha_is_the_pinned_one():
+    """RULES.md is the rule; code changes (rewrite.py) never move it."""
+    assert hashlib.sha256((FAITHFUL / "RULES.md").read_bytes()).hexdigest() == RULES_SHA
+    assert _sums()["RULES.md"] == RULES_SHA
 
 
 def test_dryrun_table_is_current():
