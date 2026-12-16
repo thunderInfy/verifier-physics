@@ -1,3 +1,10 @@
+# AS RAN, NOT RUNNABLE HERE. This is the script as it ran at commit dd96a2e1 (the v4 outputs in this folder and their
+# SHA256SUMS, whose probe.py line is that commit's file, before this header and the guard in `main`). It does not run
+# against the current plant4.py (rule a's code, which it calls, was removed; rules g and h were added) nor the current
+# harness/ (its Lean caches are keyed on the git tree of seeded-referee/harness/, which has changed). `main` refuses
+# unless plant4.py and the harness tree are the ones the rerun used (AS_RAN). To reproduce the run:
+#   git worktree add <dir> dd96a2e1    and run this script (or run_all.sh) there, from <dir>.
+# The plants the current rules exclude from the as-ran draw (O08, D01) are listed in EXCLUDED.md.
 """Seeded-referee plant probe, rerun: the revised planting rules (plant4.py, rules a-d), the v4 comparator
 (seeded-referee/harness/equiv.py) for the labels, and a truth probe per plant (truth.py, the comparator's own one-sided
 routes applied to the plant standalone). The first run (../PROBE.md, ../results.json, ../lean/) is not touched.
@@ -905,8 +912,17 @@ def outputs(res: dict) -> dict[Path, str]:
     return out
 
 
+AS_RAN = {"plant4_sha256": "42d2551e405eeb22291fc5893fed97476e26aeefc2196deb68100db7975d0adb",
+          "harness_tree": "df1b2fc7692ee40f60c435a43cd84782f0910eda"}    # results.json's meta, commit dd96a2e1
+
+
 def main(argv=None) -> int:
     global STORE
+    now = {"plant4_sha256": sha256((HERE / "plant4.py").read_bytes()), "harness_tree": harness_tree()}
+    if now != AS_RAN:
+        sys.exit("probe.py is the v4 rerun's script as ran at dd96a2e1 and does not run against this tree "
+                 f"(plant4.py / harness/ differ: {now}). Reproduce it in `git worktree add <dir> dd96a2e1`; "
+                 "see EXCLUDED.md.")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lean", choices=("labels", "labels2n", "truth", "truth2n"))
     ap.add_argument("--arm", choices=ARMS)

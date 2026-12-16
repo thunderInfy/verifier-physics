@@ -1,6 +1,6 @@
 """The seeded-referee answer key (research/next-paper/seeded-referee/probe/key.py): normalise, the planted site of
 a plant (slot, planted_term, slot_text), the catch rule, and its records (probe/v4/sites.json, SITES.md); plus the
-v4 rules' alpha-equivalence check and the regeneration of the rerun's plant list. No Lean."""
+v4 rules' alpha-equivalence check. No Lean."""
 
 from __future__ import annotations
 
@@ -218,23 +218,5 @@ def test_rules_sha256sums():
         assert hashlib.sha256((PROBE.parent / name).read_bytes()).hexdigest() == sha, name
 
 
-# The plants the rules draw now against the rerun's list: the rule fixes remove O08 and D01, but each was its
-# cluster's only candidate in its arm, so the seeded draw of O and D moves (SITES.md section 5). Pending the team's
-# decision no Lean was run and the v4 outputs were not regenerated; once they are, this becomes "identical".
-MOVED_O_D = {"gone": ["D01", "D06", "D07", "O01", "O02", "O03", "O04", "O06", "O07", "O08"],
-             "new": ["D03", "D05", "D06", "O01", "O02", "O03", "O04", "O05", "O06", "O08"],
-             "renumbered": [("D02", "D08"), ("D03", "D07"), ("D04", "D01"), ("D05", "D04"), ("D08", "D02"),
-                            ("O05", "O07")]}
-
-
-def test_regeneration_against_the_rerun(records):
-    d = records["draw"]
-    assert d["identical_arms"] == ["C", "D-mono", "N", "Q-a", "Q-b"]
-    moved = {"gone": sorted(x["id"] for x in d["gone"]), "new": sorted(x["id"] for x in d["new"]),
-             "renumbered": sorted((x["was"], x["now"]) for x in d["renumbered"])}
-    assert moved == MOVED_O_D
-    assert d["ids_rules_texts"] is False
-    now = Q.draw()
-    keep = ("C", "D-mono", "N", "Q-a", "Q-b")
-    assert [(p["id"], p["rule"], p["planted"]) for p in now if p["arm"] in keep] == \
-        [(p["id"], p["rule"], p["planted"]) for p in RESULTS if p["arm"] in keep]       # byte for byte
+# The rerun's draw is not regenerated (probe/v4/EXCLUDED.md): tests/test_seeded_probe.py applies the current rules to
+# the as-ran plants as a filter. What a regeneration would move is SITES.md section 5 (test_sites_md_regenerates).

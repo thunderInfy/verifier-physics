@@ -1,10 +1,16 @@
 """The seeded-referee planting rules (research/next-paper/seeded-referee/probe/plant.py) on hand-checked statements:
 each expected plant below was written by hand from the statement and the rule, then compared with the code's. No
-Lean; the probe's helpers (polarity certificate, token diff, Q-a triviality) on the same statements."""
+Lean; the probe's helpers (polarity certificate, token diff, Q-a triviality) on the same statements. Then the rerun's
+revised rules (probe/v4/plant4.py), and the rerun as ran: the current rules as a filter on its drawn plants, its
+SHA256SUMS, and probe.py's refusal to run on this tree (probe/v4/EXCLUDED.md)."""
 
 from __future__ import annotations
 
+import difflib
+import hashlib
 import importlib.util
+import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -220,3 +226,75 @@ def test_rule_d_superbee_out_of_o_and_c_only():
         assert list(Q.candidates([sb, plain], arm, {})) == ["pilot 9 w02"]
     refs = {sb["key"]: {"statement": COEF}, plain["key"]: {"statement": COEF}}
     assert list(Q.candidates([sb, plain], "D", refs)) == ["pilot 9 w01", "pilot 9 w02"]
+
+
+# ---------------------------------------------------------------- the rerun as ran (probe/v4/EXCLUDED.md)
+
+V4 = PROBE / "v4"
+AS_RAN = "dd96a2e1"                                    # the rerun's commit: outputs, SHA256SUMS, probe.py as ran
+AS_RAN_CODE = ("plant4.py", "probe.py")                # changed since; their SHA256SUMS lines name the as-ran files
+RERUN = json.loads((V4 / "results.json").read_text())
+
+
+def _git_show(rel: str) -> bytes:
+    return subprocess.run(["git", "show", f"{AS_RAN}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
+
+
+def test_current_rules_as_a_filter_reject_exactly_o08_and_d01():
+    """The current plant4 applied to the 46 plants the rerun drew: a plant passes if plant4.candidates still gives its
+    rule and text on its base (rules a-g) and it is not alpha-equivalent to its base (check h)."""
+    bases = {b["base"]: b for b in Q.P.writer_bases() + Q.P.reference_bases()}
+    refs = Q.refs_all()
+    rejected = set()
+    for r in RERUN["plants"]:
+        b = bases[r["base"]]
+        assert (b["statement"], b["key"]) == (r["original"], r["unit"]), r["id"]
+        now = Q.candidates([b], r["arm"], refs).get(b["base"], [])
+        if not any((p.rule, p.planted) == (r["rule"], r["planted"]) for p in now) or \
+                Q.alpha_equivalent(r["original"], r["planted"]):
+            rejected.add(r["id"])
+    assert len(RERUN["plants"]) == 46 and rejected == {"O08", "D01"}
+    o8, d1 = ({r["id"]: r for r in RERUN["plants"]}[k] for k in ("O08", "D01"))
+    # O08: rule g (a swap of the one ∀ group `uL uR`), and check h (alpha-equivalent to its base)
+    (p,) = [p for p in Q.P.plants_O(o8["original"]) if p.planted == o8["planted"]]
+    assert Q.bound_rename_swap(o8["original"], p) and Q.alpha_equivalent(o8["original"], o8["planted"])
+    # D01: rule a's D-shrink; with rule a dropped no D plant is made on a refutation base; check h does not fire
+    assert d1["rule"] == "D-shrink" and Q.S.split(refs[d1["unit"]]["statement"]).neg
+    assert Q.candidates([bases[d1["base"]]], "D", refs) == {}
+    assert not Q.alpha_equivalent(d1["original"], d1["planted"])
+
+
+def test_unchanged_arms_redraw_byte_for_byte():
+    """The arms the exclusions do not touch draw the rerun's plants again (ids, rules, texts); O and D would move
+    (SITES.md section 5), which is why the draw is not regenerated."""
+    keep = ("C", "D-mono", "N", "Q-a", "Q-b")
+    assert [(p["id"], p["rule"], p["planted"]) for p in Q.draw() if p["arm"] in keep] == \
+        [(p["id"], p["rule"], p["planted"]) for p in RERUN["plants"] if p["arm"] in keep]
+
+
+def test_v4_sha256sums_as_ran():
+    """Every output line of probe/v4/SHA256SUMS matches its file; the plant4.py and probe.py lines match the files at
+    the rerun's commit. probe.py now is that file plus lines only (its header and guard): nothing removed or changed."""
+    lines = [ln.split("  ", 1) for ln in (V4 / "SHA256SUMS").read_text().splitlines()]
+    assert {n for _, n in lines} >= {"PROBE.md", "results.json", "truth.json", "supply.json", "d_shrink.json",
+                                    "truth.py", *AS_RAN_CODE}
+    for sha, name in lines:
+        if name in AS_RAN_CODE:
+            got = _git_show(f"research/next-paper/seeded-referee/probe/v4/{name}")
+        else:
+            got = (V4 / name).read_bytes()
+        assert hashlib.sha256(got).hexdigest() == sha, name
+    was = _git_show("research/next-paper/seeded-referee/probe/v4/probe.py").decode().splitlines()
+    now = (V4 / "probe.py").read_text().splitlines()
+    ops = difflib.SequenceMatcher(None, was, now, autojunk=False).get_opcodes()
+    assert {op for op, *_ in ops} == {"equal", "insert"}
+
+
+def test_as_ran_probe_refuses_on_this_tree():
+    meta = RERUN["meta"]
+    text = (V4 / "probe.py").read_text()
+    assert f'"plant4_sha256": "{meta["plant4_sha256"]}"' in text and f'"harness_tree": "{meta["harness_tree"]}"' in text
+    r = subprocess.run([sys.executable, str(V4 / "probe.py"), "--check"], cwd=ROOT, capture_output=True, text=True,
+                       timeout=60)
+    assert r.returncode == 1 and f"as ran at {AS_RAN}" in r.stderr and f"git worktree add <dir> {AS_RAN}" in r.stderr
+    assert not r.stdout
