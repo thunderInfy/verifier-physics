@@ -555,3 +555,6 @@ the signatures with the fixed inputs (harness tree `83c26fab...` then); and item
     affected: of their disagreements, three differ in polarity and all three are genuine (one reader states a
     negative claim the other does not state), none an equivalent polarity form
     (`research/next-paper/audits/polarity/READING_AGREEMENT.md`).
+    **Closed (2026-12-16): fixed in the seeded-referee tree (v4 polarity certificate), commit f37d7172, see
+    `seeded-referee/harness/CHANGES.md` section 5 and `seeded-referee/harness/controls-v4/README.md`.** The arm S tree
+    and its labels are unchanged.
