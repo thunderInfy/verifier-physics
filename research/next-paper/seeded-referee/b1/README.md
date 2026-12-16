@@ -2,7 +2,9 @@
 
 B1 is the comparison of PREREG.md section 10: a deterministic normaliser-and-differ, written blind by a clean-room
 Codex worker. This folder holds everything that worker is given and the scripts that show the material is safe to
-give. Nothing here has been run in a clean room: the spawn (step 2) waits on this study's referee prompt.
+give. Nothing here has been run in a clean room. Step 2 (2026-12-16) tagged each kept pair with the atom it resembles
+(`examples/INDEX.md`, `resembles`), filled the brief with this study's committed referee prompt, leak-checked it and
+staged it outside the repository; the spawn command is in STAGE.md, not run.
 
 **The faithful-item rule file is committed after B1 is pinned; it may not use a rewrite outside F1-F6 as listed
 here.**
@@ -11,16 +13,16 @@ here.**
 
 | file | what |
 |---|---|
-| `candidates.json` | the 19 candidate pairs: the G1-enc source unit, our edited statement, the verdict and, for a mismatch, the issue with its site |
+| `candidates.json` | the 19 candidate pairs: the G1-enc source unit, our edited statement, the verdict and, for a mismatch, the issue with its site; for a kept pair, `resembles` (the atom tag) |
 | `check_examples.py` | decides for each candidate whether it is an instance of a family F1-F6; writes the kept pairs to `examples/` |
 | `check_examples.out.txt` | its output (committed) |
 | `examples/e01.json` ... `e12.json` | the 12 kept pairs, one file each (staged) |
-| `examples/INDEX.md` | provenance of each kept pair, and the removed pairs with their families (NOT staged) |
+| `examples/INDEX.md` | provenance and atom tag of each kept pair, and the removed pairs with their families (NOT staged) |
 | `brief-b1-cleanroom.md` | the brief for the clean-room worker, with the placeholder `<<REFEREE_PROMPT: ...>>` |
 | `stage_b1.py` | stages the input outside the repository and prints the spawn command (`STAGE.md`) |
 | `check_brief_leaks.py` | fails if the brief or any staged file (path or bytes) names what B1 must not know |
-| `check_brief_leaks.out.txt` | its output on the committed brief (placeholder unfilled) and the staged files (committed) |
-| `STAGE.md` | the exact staged files, their sources and sha256, and why each is needed |
+| `check_brief_leaks.out.txt` | its output on the brief filled with `../referee-prompt.md` and the staged files (committed) |
+| `STAGE.md` | the staging record: the exact staged files, their sources and sha256, why each is needed, the spawn command |
 
 Commands, from the repository root: `uv run python research/next-paper/seeded-referee/b1/check_examples.py --check`,
 `... /check_brief_leaks.py --check`, `... /stage_b1.py --dry-run`; tests: `uv run pytest -q
@@ -134,14 +136,35 @@ the harness parsers (STAGE.md says why), so B1 writes its own.
 
 `check_brief_leaks.py` scans the brief and every staged file's path and bytes for the patterns in its `FORBIDDEN`
 list (atoms, planting, mutation, seeded, faithful, the families by name or description, the rule file, the study's
-measures and item classes, the study's records and folders); its committed output has 0 hits. As a trial (not
-committed), the brief filled with arm S's referee prompt (`../../fresh-writer/referee-prompt.md`) as a stand-in also
-has 0 hits, and `stage_b1.py` staged it into a scratch folder outside the repository.
+measures and item classes, the study's records and folders). Its committed output is the scan of the brief filled with
+this study's referee prompt (`../referee-prompt.md`, step 2): 0 hits. (In step 1 the unfilled brief, and as a trial
+the brief filled with arm S's prompt, also had 0 hits.)
+
+## Atom tags
+
+PREREG.md section 10: the example pairs include instances resembling the planted atoms, and INDEX.md tags each kept
+pair with the atom of section 5 it resembles, or none, before B1 is written. We judged each edit's form against
+section 5's rule text and the rule code (`../probe/plant.py`); `(weak)` marks the closest atom where no rule makes
+that edit. Match pairs are `none` (none of their rewrites is atom-shaped: no value changes).
+
+| example | verdict | resembles | why not stronger |
+|---|---|---|---|
+| e01-e05 | match | none | value-preserving rewrites |
+| e06 | mismatch | C (weak) | a sign (`-` -> `+`), not a numeric site mapped by `c_map` |
+| e07 | mismatch | O | (O-shift: u0 -> its neighbour up1, one occurrence) |
+| e08 | mismatch | D-mono | (the c -> c/2 arm), but both domain conjuncts halved; the rule halves one |
+| e09 | mismatch | D (weak) | a lower bound replaced by an upper one; D only flips strictness or halves an upper endpoint |
+| e10 | mismatch | N (weak) | a `¬` added to a verified statement; N drops one from a refutation |
+| e11 | mismatch | D (weak) | the parameter's type narrowed (ℝ -> ℚ); no rule edits a type |
+| e12 | mismatch | C (weak) | an exponent; C skips exponents, and `c_map` sends 2 to 1, not 3 |
+
+So B1's examples show one clean O, one D-mono, and weak look-alikes of C, D and N; none resembles Q-a or Q-b.
 
 ## Open points for the team
 
 1. The family readings above (the core column for the rule file).
 2. The example source: four statements of one claim kind (above). The alternative, examples on population units that
    are neither bases nor pilot nor probe units, does not exist: the census covers the whole population.
-3. The engine and effort of the B1 run (STAGE.md assumes the raters' Codex setting).
+3. The engine and effort of the B1 run: settled, PREREG.md section 10 now names `gpt-6.3-astra` at effort high.
 4. The spec-file sharing between examples and population units (above).
+5. The atom tags (above) are our judgement; the `(weak)` ones especially are a call for the team.

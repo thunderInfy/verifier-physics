@@ -6,7 +6,9 @@ catch a forbidden word put into the brief or a staged file; the committed output
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -124,10 +126,49 @@ def test_leak_check_scans_paths():
     assert any("path" in h for h in LK.scan_all(files, SB.brief(None)))
 
 
+PROMPT_REL = Path("research/next-paper/seeded-referee/referee-prompt.md")
+PROMPT = ROOT / PROMPT_REL
+
+
 def test_committed_leak_output_up_to_date():
-    text, hits = LK.report(SB.plan(), SB.brief(None), None)
+    """The committed output is the scan of the brief filled with the committed referee prompt (step 2)."""
+    text, hits = LK.report(SB.plan(), SB.brief(PROMPT), PROMPT_REL)
     assert hits == []
     assert LK.OUT.read_text() == text
+    assert SB.PLACEHOLDER not in SB.brief(PROMPT).decode()
+
+
+def test_every_kept_pair_has_an_atom_tag():
+    res = CE.evaluate()
+    kept = [x for x in res if not x["flagged"]]
+    for x in kept:
+        tag = x["c"].get("resembles")
+        assert tag and tag["why"].strip(), x["c"]["id"]
+        assert CE.resembles_problems(x["c"]) == [], x["c"]["id"]
+        assert tag["atom"].removesuffix(" (weak)") in CE.ATOMS + ("none",)
+    rows = [l for l in (CE.EXAMPLES / "INDEX.md").read_text().splitlines() if re.match(r"\| e\d\d \|", l)]
+    assert len(rows) == len(kept)
+    for row, x in zip(rows, kept):
+        assert row.split(" | ")[3].startswith(x["c"]["resembles"]["atom"] + ":"), row
+    assert "resembles" not in CE.example_file(kept[0]).decode()
+
+
+def test_atom_tag_check_refuses_bad_tags():
+    assert CE.resembles_problems({}) != []
+    assert CE.resembles_problems({"resembles": {"atom": "O", "why": ""}}) != []
+    assert CE.resembles_problems({"resembles": {"atom": "H", "why": "cut atom"}}) != []
+    assert CE.resembles_problems({"resembles": {"atom": "C (weak)", "why": "closest"}}) == []
+
+
+def test_stage_record_prompt_sha():
+    stage = (B1 / "STAGE.md").read_text()
+    want = hashlib.sha256(PROMPT.read_bytes()).hexdigest()
+    m = re.search(r"^referee prompt sha256: `([0-9a-f]{64})`", stage, re.MULTILINE)
+    assert m and m.group(1) == want
+    filled = hashlib.sha256(SB.brief(PROMPT)).hexdigest()
+    assert re.search(rf"^staged brief sha256: `{filled}`", stage, re.MULTILINE)
+    for rel, data in SB.plan().items():
+        assert f"| `{rel}` |" in stage and hashlib.sha256(data).hexdigest() in stage, rel
 
 
 def test_brief_holds_the_placeholder_once():

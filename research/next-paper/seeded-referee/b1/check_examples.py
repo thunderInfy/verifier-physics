@@ -45,6 +45,11 @@ is that subterm's place in the statement split (negation / parameters / hypothes
 no issue; no side of any pair is the text of a study population unit's reference statement, of a pilot writer
 statement or of a probe plant (study overlap, `overlap`).
 
+Atom tags (PREREG.md section 10): every kept pair carries `resembles` in candidates.json, `{"atom", "why"}`, the
+atom of PREREG.md section 5 its edit resembles (ATOMS; ` (weak)` appended when only the closest), or `none`, with a
+one-line reason. They are our judgement, not computed; this script only checks that each kept pair has one and
+writes them to INDEX.md's `resembles` column. The tags are not staged: example files carry no tag.
+
 Usage (from the repository root):
   uv run python research/next-paper/seeded-referee/b1/check_examples.py            # print the report
   uv run python research/next-paper/seeded-referee/b1/check_examples.py --write    # write the report, examples/
@@ -78,6 +83,7 @@ FAMILIES = {"F1": "sqrt(x^2) <-> |x| <-> max x (-x)", "F2": "min / max limiter f
             "F3": "vacuous binders", "F4": "lambda vs beta-reduced form", "F5": "conjunct order",
             "F6": "order-negation flips"}
 SLOTS = ("parameters", "hypothesis", "body", "negation")
+ATOMS = ("O", "C", "D", "D-mono", "N", "Q-a", "Q-b")
 LIMITERS = {"min", "max", "minmod", "clamp", "median"}
 SAMPLES = 24
 _VALUES = [Fraction(n, d) for n, d in ((1, 1), (-2, 1), (3, 2), (-1, 3), (5, 4), (2, 1), (-3, 4), (7, 3), (1, 5),
@@ -625,6 +631,17 @@ def load() -> dict:
     return json.loads(CANDIDATES.read_text())
 
 
+def resembles_problems(c: dict) -> list[str]:
+    """A kept pair's atom tag: an atom of ATOMS (optionally ` (weak)`) or `none`, and a reason."""
+    tag = c.get("resembles")
+    if not isinstance(tag, dict) or not str(tag.get("why", "")).strip():
+        return ["no `resembles` tag with a reason"]
+    atom = str(tag.get("atom", "")).removesuffix(" (weak)")
+    if atom not in ATOMS + ("none",) or tag["atom"] == "none (weak)":
+        return [f"resembles {tag.get('atom')!r} is not an atom of PREREG.md section 5 or `none`"]
+    return []
+
+
 def evaluate(data: dict | None = None) -> list[dict]:
     data = data or load()
     key = json.loads((ARM / "key.json").read_text())["units"]
@@ -645,6 +662,7 @@ def evaluate(data: dict | None = None) -> list[dict]:
             problems.append(f"verdict {c['verdict']!r}")
         flagged = bool(r["families"])
         if not flagged:
+            problems += resembles_problems(c)
             if c["verdict"] == "match":
                 if c["issues"]:
                     problems.append("a match example with issues")
@@ -757,13 +775,19 @@ def index(res: list[dict]) -> bytes:
          "us as the `how` column says (`../candidates.json`). The specs are the 10.ii copies (`common/specs/`, top-level",
          "`name` and the per-claim assessment fields already removed by the 10.ii builder). This file is NOT staged for",
          "the clean room: it names the families and the sources.", "",
+         "`resembles` (PREREG.md section 10): the atom of PREREG.md section 5 that the pair's edit resembles (O, C, D,",
+         "D-mono, N, Q-a, Q-b), `(weak)` when it is only the closest, or `none`; with our one-line reason. Judged by the",
+         "edit's form against section 5's rule text (`../../probe/plant.py`), not computed; the tags are",
+         "`../candidates.json`'s `resembles` fields, committed before B1 is written.", "",
          "## Kept", "",
-         "| example | candidate | verdict | reference (G1-enc file, part 1) | statement: how it differs | spec (G1-enc file) "
-         "| repository spec |", "|---|---|---|---|---|---|---|"]
+         "| example | candidate | verdict | resembles | reference (G1-enc file, part 1) | statement: how it differs "
+         "| spec (G1-enc file) | repository spec |", "|---|---|---|---|---|---|---|---|"]
     for x in res:
         if not x["flagged"]:
-            L.append(f"| {x['eid']} | {x['c']['id']} | {x['c']['verdict']} | `{x['src']}` | {cell(x['c']['how'])} | "
-                     f"`{x['spec_src']}` | `{x['spec_file']}` |")
+            tag = x["c"].get("resembles") or {}
+            L.append(f"| {x['eid']} | {x['c']['id']} | {x['c']['verdict']} | "
+                     f"{cell(tag.get('atom', '?'))}: {cell(tag.get('why', ''))} | `{x['src']}` | "
+                     f"{cell(x['c']['how'])} | `{x['spec_src']}` | `{x['spec_file']}` |")
     L += ["", "## Removed (flagged by the checker)", "",
           "| candidate | verdict | families | reference (G1-enc file) | statement: how it differs |", "|---|---|---|---|---|"]
     for x in res:

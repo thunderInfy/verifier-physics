@@ -19,7 +19,7 @@ Forbidden patterns (case-insensitive):
 - `seeded-referee|fresh-writer|g1enc|arm[- ]?10|10\.ii|\barm S\b|research/next-paper|next-paper`: files and arms of the study (only staged files may be named)
 
 Scanned (sha256, item):
-aa70f371c53a65ee2f2ba21fcf38e8f71340436b210997ef1db45385863fdfb4  brief-b1-cleanroom.md (referee-prompt placeholder UNFILLED: its line is left out of the scan; stage_b1.py refuses to stage until it is filled)
+900d1f676178d7bd937679925aa9210b7d494ca33e406e9c2cbe76af76ad82d6  brief-b1-cleanroom.md filled with research/next-paper/seeded-referee/referee-prompt.md
 b3c8bfe698b36aa6551087101f3df1d0b1f46c9ceb0b51b2f2e22e9b09f9feab  /work/common/claimkinds-excerpt.md (path and bytes)
 e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58  /work/common/functions.md (path and bytes)
 22b6e467411c139419175148f5d3f1b8a1bd404def2004bb4a693e953a13c120  /work/common/lib/PhysVerify/Scheme.lean (path and bytes)

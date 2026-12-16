@@ -40,8 +40,11 @@ BRIEF = HERE / "brief-b1-cleanroom.md"
 EXAMPLES = HERE / "examples"
 PLACEHOLDER = "<<REFEREE_PROMPT: path of the committed seeded-referee prompt>>"
 TITLE = "Statement checker"
+# --save-as is a repository path, but the clean room does not show it to the session (only the title, the task, the
+# staged /work paths and --output; office/service/sessions.py builds that prompt).
+SAVE_AS = "research/next-paper/seeded-referee/b1/author/b1.py"
 SPAWN = ("office spawn --clean --codex --codex-model gpt-6.3-astra --codex-effort high --title {title} "
-         "--output b1.py --task-file {brief} --file {common} --file {examples}")
+         "--output b1.py --save-as {save_as} --task-file {brief} --file {common} --file {examples}")
 
 
 def common_files() -> dict[str, bytes]:
@@ -111,7 +114,7 @@ def main() -> int:
     for rel, data in files.items():
         print(f"{sha(data)}  /work/{rel}")
     print(f"{sha(filled)}  brief.md (the --task-file; the clean-room manifest's brief sha256 must equal it)")
-    print(SPAWN.format(title=shlex.quote(TITLE), brief=shlex.quote(str(out / "brief.md")),
+    print(SPAWN.format(title=shlex.quote(TITLE), save_as=SAVE_AS, brief=shlex.quote(str(out / "brief.md")),
                        common=shlex.quote(str(out / "work" / "common")),
                        examples=shlex.quote(str(out / "work" / "examples"))))
     return 0
