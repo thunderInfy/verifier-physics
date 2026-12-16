@@ -1,0 +1,385 @@
+{
+ "decision": {
+  "cap": "K2",
+  "fallback": true,
+  "power": 0.575,
+  "stratum": "S2"
+ },
+ "inputs_summary": {
+  "arm_S_bases": 17,
+  "bases": 73,
+  "calibration_pooled": {
+   "none": {
+    "FALSE": 0,
+    "TRUE": 0,
+    "UNKNOWN-exhausted": 93
+   },
+   "prove:NonnegComb weights": {
+    "FALSE": 0,
+    "TRUE": 31,
+    "UNKNOWN-exhausted": 0
+   },
+   "prove:point": {
+    "FALSE": 0,
+    "TRUE": 27,
+    "UNKNOWN-exhausted": 0
+   },
+   "refute": {
+    "FALSE": 78,
+    "TRUE": 0,
+    "UNKNOWN-exhausted": 0
+   },
+   "telescoping only": {
+    "FALSE": 0,
+    "TRUE": 0,
+    "UNKNOWN-exhausted": 48
+   }
+  },
+  "certification": {
+   "C": {
+    "certified": 7,
+    "drawn": 7,
+    "removed": [
+     "C07 (LC-PROVED)"
+    ]
+   },
+   "D": {
+    "certified": 11,
+    "drawn": 11,
+    "removed": [
+     "D01 (OS-UNDECIDED)"
+    ]
+   },
+   "N": {
+    "certified": 8,
+    "drawn": 8,
+    "removed": []
+   },
+   "O": {
+    "certified": 7,
+    "drawn": 7,
+    "removed": [
+     "O08 (BINDER-ORDER)"
+    ]
+   },
+   "Q-b": {
+    "certified": 4,
+    "drawn": 4,
+    "removed": []
+   }
+  },
+  "clusters": 71,
+  "new_bases": 56,
+  "per_atom": {
+   "C": {
+    "arm_S_bases_with_sites": 13,
+    "bases_with_sites": 65,
+    "classes": {
+     "none": 58,
+     "prove:NonnegComb weights": 4,
+     "prove:point": 32,
+     "refute": 200,
+     "telescoping only": 33
+    },
+    "removed": {
+     "true literal equal to the reference's (EQUIVALENT)": 33
+    },
+    "sites": 327
+   },
+   "D": {
+    "arm_S_bases_with_sites": 7,
+    "bases_with_sites": 16,
+    "classes": {
+     "none": 23,
+     "prove:NonnegComb weights": 18,
+     "prove:point": 4
+    },
+    "removed": {
+     "D rule a (refutation base)": 1
+    },
+    "sites": 45
+   },
+   "N": {
+    "arm_S_bases_with_sites": 2,
+    "bases_with_sites": 20,
+    "classes": {
+     "none": 8,
+     "refute": 15
+    },
+    "removed": {},
+    "sites": 23
+   },
+   "O": {
+    "arm_S_bases_with_sites": 9,
+    "bases_with_sites": 26,
+    "classes": {
+     "none": 285,
+     "prove:NonnegComb weights": 32,
+     "prove:point": 94,
+     "refute": 235,
+     "telescoping only": 42
+    },
+    "removed": {
+     "O-swap bound-variable rename": 3
+    },
+    "sites": 688
+   },
+   "Q-b": {
+    "arm_S_bases_with_sites": 0,
+    "bases_with_sites": 5,
+    "classes": {
+     "refute": 5
+    },
+    "removed": {},
+    "sites": 5
+   }
+  },
+  "spec_files": 39
+ },
+ "meta": {
+  "B": 200,
+  "R": 40,
+  "grid": {
+   "icc": [
+    0.1
+   ],
+   "p": [
+    0.7
+   ],
+   "rho": [
+    0.3
+   ]
+  },
+  "inputs": {
+   "bases/units.txt": "cad628f5b46217748c6223aa821b37341796b977372ad06989294faf7396fec0",
+   "power/DECISION_RULE.md": "494c7b9912a51fb527de6436f5c7645241f53fa79acab53c0260ddd630df50a8",
+   "power/structure.json": "e77202b0894ff23e15af3f46a5f33d95ef5396432b11ea93c3326b327763019f",
+   "power/structure.py": "2a68072d18ebe7cb3813a729aa172b11eb684a626f6fd01851b6c941966f3dc3",
+   "probe/v4/results.json": "9a8bfcf97504a5288aa19bdebdc3c434a64746f30f0da8d193d2a4957e9a3fed",
+   "probe/v4/supply.json": "b082cbf3cac4d4a57b67d4454e223b2374fb0169552d6af83d1e1777f7aeb17b",
+   "probe/v4/truth.json": "55a3f73fdd4f509ffa0c17771ed520ae1402666b610b18d04e5adb3639c66d45"
+  },
+  "margin": -0.15,
+  "numpy": "2.5.5",
+  "planning_cell": {
+   "icc": 0.1,
+   "p": 0.7,
+   "rho": 0.3
+  },
+  "quick": true,
+  "seed_b": "seeded referee cluster bootstrap",
+  "seed_int": "70528530826851211417831445431528405565847876765930925694526999123323928486174",
+  "seed_text": "seeded referee power sim"
+ },
+ "planning": {
+  "S1 K1": 0.375,
+  "S1 K2": 0.425,
+  "S2 K1": 0.525,
+  "S2 K2": 0.575,
+  "S3 K1": 0.8,
+  "S3 K2": 0.925
+ },
+ "results": {
+  "cells": [
+   {
+    "R": 40,
+    "cap": "K1",
+    "icc": 0.1,
+    "m_mean": 10.32,
+    "mcse": 0.0765,
+    "n_mean": 18.95,
+    "p": 0.7,
+    "passes": 15,
+    "power": 0.375,
+    "rho": 0.3,
+    "stratum": "S1"
+   },
+   {
+    "R": 40,
+    "cap": "K2",
+    "icc": 0.1,
+    "m_mean": 10.68,
+    "mcse": 0.0782,
+    "n_mean": 36.5,
+    "p": 0.7,
+    "passes": 17,
+    "power": 0.425,
+    "rho": 0.3,
+    "stratum": "S1"
+   },
+   {
+    "R": 40,
+    "cap": "K1",
+    "icc": 0.1,
+    "m_mean": 18.0,
+    "mcse": 0.079,
+    "n_mean": 44.15,
+    "p": 0.7,
+    "passes": 21,
+    "power": 0.525,
+    "rho": 0.3,
+    "stratum": "S2"
+   },
+   {
+    "R": 40,
+    "cap": "K2",
+    "icc": 0.1,
+    "m_mean": 19.32,
+    "mcse": 0.0782,
+    "n_mean": 86.6,
+    "p": 0.7,
+    "passes": 23,
+    "power": 0.575,
+    "rho": 0.3,
+    "stratum": "S2"
+   },
+   {
+    "R": 40,
+    "cap": "K1",
+    "icc": 0.1,
+    "m_mean": 34.75,
+    "mcse": 0.0632,
+    "n_mean": 107.55,
+    "p": 0.7,
+    "passes": 32,
+    "power": 0.8,
+    "rho": 0.3,
+    "stratum": "S3"
+   },
+   {
+    "R": 40,
+    "cap": "K2",
+    "icc": 0.1,
+    "m_mean": 35.2,
+    "mcse": 0.0416,
+    "n_mean": 193.8,
+    "p": 0.7,
+    "passes": 37,
+    "power": 0.925,
+    "rho": 0.3,
+    "stratum": "S3"
+   }
+  ],
+  "eligible_bases": {
+   "mean": 63.3,
+   "q05": 52,
+   "q95": 71,
+   "share_below_50": 0.0
+  },
+  "faithful_n": {
+   "mean": 100.0,
+   "share_100": 1.0
+  },
+  "false_alarm": [
+   {
+    "attainable": true,
+    "power_at_n100": 0.9437,
+    "power_over_n": 0.9437,
+    "rho": 0.3,
+    "rho_used": 0.3
+   },
+   {
+    "attainable": false,
+    "power_at_n100": 0.9996,
+    "power_over_n": 0.9996,
+    "rho": 0.6,
+    "rho_used": 0.5774
+   }
+  ],
+  "latent_rho": {
+   "p 0.7 rho 0.3": 0.4751
+  },
+  "structure": {
+   "S1 K1": {
+    "m_mean": 10.32,
+    "m_q05": 8,
+    "m_q95": 13,
+    "n_mean": 18.95,
+    "n_q05": 13,
+    "n_q95": 25,
+    "per_atom_mean": {
+     "C": 6.08,
+     "D": 6.8,
+     "N": 0.0,
+     "O": 6.08,
+     "Q-b": 0.0
+    }
+   },
+   "S1 K2": {
+    "m_mean": 10.68,
+    "m_q05": 8,
+    "m_q95": 13,
+    "n_mean": 36.5,
+    "n_q05": 25,
+    "n_q95": 47,
+    "per_atom_mean": {
+     "C": 10.93,
+     "D": 13.62,
+     "N": 0.0,
+     "O": 11.95,
+     "Q-b": 0.0
+    }
+   },
+   "S2 K1": {
+    "m_mean": 18.0,
+    "m_q05": 15,
+    "m_q95": 21,
+    "n_mean": 44.15,
+    "n_q05": 36,
+    "n_q95": 53,
+    "per_atom_mean": {
+     "C": 16.5,
+     "D": 14.18,
+     "N": 0.0,
+     "O": 13.47,
+     "Q-b": 0.0
+    }
+   },
+   "S2 K2": {
+    "m_mean": 19.32,
+    "m_q05": 17,
+    "m_q95": 22,
+    "n_mean": 86.6,
+    "n_q05": 73,
+    "n_q95": 101,
+    "per_atom_mean": {
+     "C": 31.32,
+     "D": 28.3,
+     "N": 0.0,
+     "O": 26.98,
+     "Q-b": 0.0
+    }
+   },
+   "S3 K1": {
+    "m_mean": 34.75,
+    "m_q05": 31,
+    "m_q95": 38,
+    "n_mean": 107.55,
+    "n_q05": 93,
+    "n_q95": 124,
+    "per_atom_mean": {
+     "C": 51.3,
+     "D": 14.35,
+     "N": 15.97,
+     "O": 22.25,
+     "Q-b": 3.67
+    }
+   },
+   "S3 K2": {
+    "m_mean": 35.2,
+    "m_q05": 31,
+    "m_q95": 38,
+    "n_mean": 193.8,
+    "n_q05": 161,
+    "n_q95": 223,
+    "per_atom_mean": {
+     "C": 98.53,
+     "D": 28.6,
+     "N": 18.5,
+     "O": 44.5,
+     "Q-b": 3.67
+    }
+   }
+  }
+ }
+}

@@ -121,8 +121,9 @@ def mcnemar_power(n: int, p_r: float, p_b: float, phi: float, alpha: float) -> f
     correlation phi."""
     p11 = p_r * p_b + phi * math.sqrt(p_r * (1 - p_r) * p_b * (1 - p_b))
     p10, p01 = p_b - p11, p_r - p11                      # p10: B1 only (b), p01: rater only (c)
-    if min(p11, p10, p01, 1 - p11 - p10 - p01) < 0:
+    if min(p11, p10, p01, 1 - p11 - p10 - p01) < -1e-12:
         return float("nan")
+    p10, p01 = max(p10, 0.0), max(p01, 0.0)              # at the attainable maximum one cell is 0 up to rounding
     rest = 1 - p10 - p01
     lf = [math.lgamma(k + 1) for k in range(n + 1)]
     power = 0.0
@@ -133,6 +134,8 @@ def mcnemar_power(n: int, p_r: float, p_b: float, phi: float, alpha: float) -> f
         for b in range(d + 1):
             if tail[b] <= alpha:
                 c = d - b
+                if (b and p10 == 0) or (c and p01 == 0):
+                    continue
                 lp = lf[n] - lf[b] - lf[c] - lf[n - d]
                 lp += (b * math.log(p10) if b else 0) + (c * math.log(p01) if c else 0) + \
                     ((n - d) * math.log(rest) if n - d else 0)
