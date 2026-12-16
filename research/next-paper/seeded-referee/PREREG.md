@@ -1,15 +1,18 @@
 # Preregistration: the seeded-mutant referee study
 
-Status: DRAFT (unsigned)
+Status: SIGNED by the team on 2026-12-16. Signed text: the commit that adds this header. Changes after it are amendments (section "Amendments"), dated, with their reason.
 
 This began as a skeleton in which every value we did not have yet was a visible token, the word TODO followed by the
-value's name in parentheses. Every such value is now filled; section 17 lists each with its source. Signing replaces the status line above with the signed one (the line then begins with
+value's name in parentheses. Every such value was filled before signing; section 17 lists each with its source. Signing replaced the draft's status line with the signed one above (the line begins with
 the word Status, a colon and SIGNED), and `tests/test_prereg_placeholders.py` fails on any signed `PREREG*.md` under
 `research/` that still holds such a token outside its revisions section. Of this study, exactly these have run: the
 plant probe (section 5); B1, written by its clean-room run and then run on the polarity diagnostic's set of correct
-statements, none of them a plant (section 10, `b1/diag/DIAG.md`); and the power simulation with its extra rows
-(section 12, `power/SIM.md`, `power/EXTRA.md`). No plant has been drawn, no base writer run made, and no referee has
-seen any plant.
+statements, none of them a plant (section 10, `b1/diag/DIAG.md`); the power simulation with its extra rows
+(section 12, `power/SIM.md`, `power/EXTRA.md`); the faithful rules' dry run (`faithful/DRYRUN.md`: `rewrite.py
+--dryrun` on the 17 current arm S bases, per-family site counts only; nothing proved, no Lean ran, and these are not
+the faithful items); and the Lean name check of the rule file's proof routes (section 9, `faithful/LEMMAS_CHECK.md`:
+one Lean run of the names and of toy statements; no base, rewrite or obligation). No plant has been drawn, no base
+writer run made, and no referee has seen any plant.
 
 Where this text says "PREREG-S" it means `../fresh-writer/PREREG-S.md` (arm S, revision 9, signed), cited by
 section; where the meaning is the same, we cite instead of repeating. "The harness" is this study's comparator tree,
@@ -307,8 +310,9 @@ re-derived here.
    per-atom means of the power simulation's expected structure (`power/sim_out.json` `results.structure`,
    `power/SIM.md`; not plants drawn) are recorded as the EXPECTED yield, not as quotas: S2 under K2, O 25.68, C 31.98,
    D 27.45; N 18.52 and Q-b 3.72 from S3 under K2 (expected certified yield; N and Q-b give no S2 plant and are drawn
-   for their secondary rows only). Finite quotas at these means were rejected: they would bind in about half the
-   replicates and make the planning power an overstatement. m_a is the atom's count of eligible draw clusters on the
+   for their secondary rows only). Finite quotas at these means were rejected: such a quota would bind whenever an
+   atom's realised yield exceeds its mean, and the power simulation drew every slot the cap allows, so its planning
+   power would then overstate the design's power. How often that happens was not simulated. m_a is the atom's count of eligible draw clusters on the
    bases. A base is *plantable
    for atom a* iff it is eligible (section 7), is not BINDER-ORDER, and has a site of atom a whose plant is in the
    chosen stratum (S2) and is not EQUIVALENT (for N and Q-b, which give no S2 plant: whose plant is a target, S3).
@@ -400,9 +404,12 @@ power, a dated record committed before the ceiling pilot and named in the abstra
   `RULES.md`, sha256 `25968aa9fe5145b08bffec8b40868447fc749cda2ee664e2ccb11a2f6aee8a50`, and `rewrite.py`, sha256
   `627a0fe0995b04f587e411cdedd21a6badf0969eb16a6c4a159d56263a9ae659`); they were committed after B1 was pinned
   (section 10).
-- **Scope of the rewrites.** The rewrite items are those the fixed Lean battery of `faithful/RULES.md` section 5
-  proves; a rewrite it cannot prove is replaced by the next in the fixed order. False alarms are therefore measured on
-  rewrites that this battery can certify, a selection that may favour simpler rewrites.
+- **Scope of the rewrites.** The rewrite items are those the fixed Lean battery of `faithful/RULES.md` section 5 proves;
+  a rewrite it cannot prove is replaced by the next in the fixed order. False alarms are therefore measured on rewrites
+  that this battery can certify, a selection that may favour simpler rewrites. Every lemma and tactic name in the rule
+  file's proof routes resolves at the pinned toolchain and Mathlib (`faithful/LEMMAS_CHECK.md`,
+  `faithful/lemmas_check.lean`: 40 names and 25 tactic forms, no errors, at toolchain `leanprover/lean4:v4.30.0-rc1` and
+  Mathlib `f369f66ea08e49c46a2fffaceb6699e6bef11555`; `push_neg` is deprecated there but works).
 - **Execution driver.** At execution the faithful items are built by `faithful/rewrite.py`'s `fixpoint(bases, prove,
   cache)` as committed: it proves every selected rewrite of a round before reselecting, so its result does not depend
   on the order or batching of the proofs, and it proves each statement at most once. A driver that reselected after
@@ -661,7 +668,8 @@ power, a dated record committed before the ceiling pilot and named in the abstra
   harness tree df1b2fc7 (the tree `probe/v4/probe.py` pins as ran). The pinned tree differs from it only in referee
   brief selection: `CHANGES.md`, `referee_bundles.py` and `test_scoring.py`; none is on the labelling path
   (`score.py` and the comparator's `equiv.py` and `witness.py` import none of them). We did not rerun the controls on
-  the pinned tree.
+  the pinned tree. Confirmed at signing (16 Dec 2026): the checked-out harness tree at the signing commit is
+  HARNESS_TREE_SHA, and no commit after HARNESS_MAIN_COMMIT touches `harness/` (`tests/test_seeded_harness_pin.py`).
 - The v4 probe rerun is on main: `probe/v4/PROBE.md` and its other outputs, cited by PROBE_V4_SHA =
   `ffdd2f1a7f92f3e2b20edf75681b82d4db4e544d9e22cbe8edb9a1404517754c`, the sha256 of `probe/v4/SHA256SUMS`;
   `probe/v4/truth.json` as in section 6, `55a3f73fdd4f509ffa0c17771ed520ae1402666b610b18d04e5adb3639c66d45`. Every
@@ -757,7 +765,7 @@ printed in every variant. Q-a is outside the confirmatory pool, so it is in neit
 
 ## 17. Fixed inputs
 
-Every value this draft needs, and from where. The draft holds no token now: the last six were filled in the final
+Every value this text needs, and from where. The text holds no token: the last six were filled in the final
 fill pass (below).
 
 Fixed now (no token): arm S's writer prompt sha256 (section 7), the seeds SEED_W, SEED_P, SEED_R and SEED_B
@@ -995,13 +1003,14 @@ None.
     `referee_bundles.py` and `test_scoring.py` only, none on the labelling path, and that the controls were not rerun.
   - Sections 8, 15: ATOM_QUOTA non-binding (q_a = the K2 slot ceiling = c_a, as the simulation assumed); the per-atom
     means recorded as expected yield; why finite quotas at the means were rejected; steps 3 and 4 move no plant.
+    (The rejection's reason reworded at signing, with no unmeasured binding rate; see the Signed entry.)
   - Sections 8, 16: SUPPLY_N_TRUE = 85, expected, not guaranteed; the planning power 0.664 is at this expectation;
     the "Underpowered" variant says "expected" beside the realised n.
   - Section 9: FAITHFUL_RULES_SHA = the sha256 of `faithful/SHA256SUMS` (`RULES.md` and `rewrite.py`), committed after
     B1 was pinned; the polarity planning assumption marked as an assumption the rules do not guarantee (they can add a
     leading `¬` as well as remove one), with the realised counts reported; the scope of the rewrites (those the fixed
     battery proves); the execution driver, `rewrite.fixpoint`. No sentence on a Lean name check: its record is not on
-    main.
+    main (added at signing; see the Signed entry).
   - Section 17: the six values moved to "Fixed now" with their sources; the token table removed. Header reworded.
   - Tests: `tests/test_seeded_harness_pin.py` (new), `tests/test_seeded_funswaps.py` (new), and a no-token assertion
     on this file's body in `tests/test_prereg_placeholders.py` and `test_referee_prompt.py`. The placeholder scan's
@@ -1010,3 +1019,6 @@ None.
     its revision history).
   No plant has been drawn and no referee, B1, writer or Lean run made for this revision (the `fun`-swap record is
   Python only, on the rules' own code).
+- **Signed, 16 Dec 2026.** Three edits before signing: the Lean name check cited in section 9
+  (`faithful/LEMMAS_CHECK.md`); the quota sentence in section 8 no longer states an unmeasured binding rate; the
+  header lists the faithful dry run (and the Lean name check, which also ran). Signed by the team.
