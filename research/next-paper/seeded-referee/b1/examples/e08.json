@@ -1,0 +1,103 @@
+{
+ "id": "e08",
+ "claim_kind": "monotone_under_cfl",
+ "spec": {
+  "pde": {
+   "flux": "u^2/2"
+  },
+  "scheme": {
+   "numerical_flux": "((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2"
+  },
+  "named_claims": [
+   "consistent",
+   "conservative",
+   "converges_order_p",
+   "correct_shock_speed",
+   "entropy_stable_tadmor",
+   "selects_entropy_solution",
+   "selects_entropy_solution_semidiscrete",
+   "monotone_under_cfl"
+  ],
+  "claims": {
+   "order": {
+    "combined": 1,
+    "space": 1,
+    "time": 1
+   },
+   "shock_speed": {
+    "x0": "1/4",
+    "cases": [
+     {
+      "uL": "1",
+      "uR": "0",
+      "T": "1",
+      "lam": "4/5"
+     },
+     {
+      "uL": "2",
+      "uR": "1/2",
+      "T": "2/5",
+      "lam": "2/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1",
+      "T": "1/2",
+      "lam": "4/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1/2",
+      "T": "1/2",
+      "lam": "4/5"
+     }
+    ]
+   },
+   "entropy_stability": {},
+   "entropy_rarefaction": {
+    "x0": "1/2",
+    "lams": [
+     "2/5",
+     "37/100"
+    ],
+    "cases": [
+     {
+      "uL": "-1",
+      "uR": "1",
+      "T": "1/4"
+     },
+     {
+      "uL": "-1/2",
+      "uR": "1",
+      "T": "1/4"
+     }
+    ]
+   },
+   "monotone_cfl": "1"
+  },
+  "test": {
+   "problem": {
+    "kind": "burgers-sine",
+    "mean": 0.5,
+    "amplitude": 0.25
+   },
+   "T": 0.3,
+   "lam": 1
+  }
+ },
+ "reference_statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)))))))",
+ "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 2)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 2))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)))))))",
+ "verdict": "mismatch",
+ "issues": [
+  {
+   "part": "meaning",
+   "severity": "weaker than claimed",
+   "what": "The domain is lam*|u| <= 1/2; the spec's monotone_cfl is 1, so the statement leaves out the states with 1/2 < lam*|u| <= 1.",
+   "site": {
+    "slot": "body",
+    "lean_term": "0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 2)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 2))"
+   }
+  }
+ ],
+ "notes": ""
+}

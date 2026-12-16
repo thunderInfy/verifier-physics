@@ -1,0 +1,260 @@
+{
+ "note": "Candidate example pairs for B1 (README.md). Each reference is part 1 of a G1-enc arm-10.ii statement file (`unit`), read by check_examples.py; `statement` is that text edited by us as `how` says.",
+ "source": {
+  "statements": "research/next-paper/g1enc-referee/arm-10ii/bundles/b10p/statements/<unit>.lean",
+  "specs": "research/next-paper/g1enc-referee/arm-10ii/common/specs/<unit>.json"
+ },
+ "candidates": [
+  {
+   "id": "c01",
+   "unit": "u03",
+   "statement": "∀ r : ℝ, 0 < r → MonotoneOn3 (fun v : ℝ => 0 ≤ ((-1 : ℝ) * r * v + (1 : ℝ)) ∧ 0 ≤ (r * v + (1 : ℝ))) (fun a b c : ℝ => (b - (r * (((((b ^ (2 : ℕ)) + (c ^ (2 : ℕ))) / (4 : ℝ)) - ((c - b) / ((2 : ℝ) * r))) - ((((a ^ (2 : ℕ)) + (b ^ (2 : ℕ))) / (4 : ℝ)) - ((b - a) / ((2 : ℝ) * r)))))))",
+   "verdict": "match",
+   "how": "every bound name renamed (lam -> r, u -> v, um1 u0 up1 -> a b c); nothing else changed",
+   "issues": [],
+   "note": "The bound names differ from the reference's; the statement is the same up to renaming. The stencil values are read by position: the three arguments of the update are u_{i-1}, u_i, u_{i+1}."
+  },
+  {
+   "id": "c02",
+   "unit": "u10",
+   "statement": "∀ (lam : ℝ), 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ -1 * lam * u + 1 / 3 ∧ 0 ≤ lam * u + 1 / 3) (fun um1 u0 up1 : ℝ => u0 - lam * ((u0 + Real.sqrt (u0 ^ 2)) / 2 * (u0 - um1) + (u0 - Real.sqrt (u0 ^ 2)) / 2 * (up1 - u0)))",
+   "verdict": "match",
+   "how": "type ascriptions on numerals dropped, redundant parentheses dropped, the binder written `(lam : ℝ)`",
+   "issues": [],
+   "note": "Only the notation differs: numerals without `( : ℝ)` / `( : ℕ)` ascriptions and fewer parentheses. Lean reads the same terms."
+  },
+  {
+   "id": "c03",
+   "unit": "u21",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ 1 - lam * u ∧ 0 ≤ 1 + lam * u) (fun um1 u0 up1 : ℝ => u0 - lam * ((u0 + Real.sqrt (u0 ^ 2)) ^ 2 / 8 + (up1 - Real.sqrt (up1 ^ 2)) ^ 2 / 8) + lam * ((um1 + Real.sqrt (um1 ^ 2)) ^ 2 / 8 + (u0 - Real.sqrt (u0 ^ 2)) ^ 2 / 8))",
+   "verdict": "match",
+   "how": "arithmetic rearranged: ((x)/2)^2/2 written x^2/8, lam distributed over the flux difference, the domain's affine terms reordered",
+   "issues": [],
+   "note": "Each real expression equals the reference's by ring arithmetic: (x / 2)^2 / 2 = x^2 / 8, u0 - lam*(A - B) = u0 - lam*A + lam*B, and (-1)*lam*u + 1 = 1 - lam*u."
+  },
+  {
+   "id": "c04",
+   "unit": "u05",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (3 : ℝ)⁻¹) ∧ 0 ≤ (lam * u + (3 : ℝ)⁻¹)) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((1 / 4 : ℝ) * ((up1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ)))) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - (((1 / 4 : ℝ) * ((u0 ^ (2 : ℕ)) + (um1 ^ (2 : ℕ)))) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1)))))))",
+   "verdict": "match",
+   "how": "1/3 written (3 : ℝ)⁻¹; (a^2 + b^2)/4 written (1/4) * (b^2 + a^2)",
+   "issues": [],
+   "note": "1/3 = 3⁻¹ and (a^2 + b^2)/4 = (1/4)*(b^2 + a^2): the same numbers, written differently."
+  },
+  {
+   "id": "c05",
+   "unit": "u10",
+   "statement": "∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun u : ℝ => 0 ≤ 1 / 3 - lam * u ∧ 0 ≤ 1 / 3 + lam * u) (fun um1 u0 up1 : ℝ => u0 - lam * (u0 + Real.sqrt (u0 ^ 2)) / 2 * (u0 - um1) - lam * (u0 - Real.sqrt (u0 ^ 2)) / 2 * (up1 - u0))",
+   "verdict": "match",
+   "how": "the predicate's full name; lam distributed over the update's two terms; the domain's terms reordered",
+   "issues": [],
+   "note": "`PhysVerify.Scheme.MonotoneOn3` is the predicate `MonotoneOn3` (the file opens `PhysVerify.Scheme`); the update equals the spec's by ring arithmetic."
+  },
+  {
+   "id": "c06",
+   "unit": "u03",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - ((up1 + u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam)))))))",
+   "verdict": "mismatch",
+   "how": "one `-` made `+` in the flux at i+1/2 (the diffusion term)",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The numerical flux at i+1/2 has (up1 + u0)/(2*lam) where the spec's flux gives (uR - uL)/(2*lam) = (up1 - u0)/(2*lam).",
+     "site": {
+      "slot": "body",
+      "lean_term": "up1 + u0"
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c07",
+   "unit": "u10",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))))))",
+   "verdict": "mismatch",
+   "how": "the stencil value u0 replaced by up1 in the upwind difference (u0 - um1)",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update's first difference is (up1 - um1); the spec's update has (u0 - um1).",
+     "site": {
+      "slot": "body",
+      "lean_term": "up1"
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c08",
+   "unit": "u21",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 2)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 2))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)))))))",
+   "verdict": "mismatch",
+   "how": "the domain constant c = 1 written 1/2 in both conjuncts",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The domain is lam*|u| <= 1/2; the spec's monotone_cfl is 1, so the statement leaves out the states with 1/2 < lam*|u| <= 1.",
+     "site": {
+      "slot": "body",
+      "lean_term": "0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 2)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 2))"
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c09",
+   "unit": "u05",
+   "statement": "∀ lam : ℝ, lam < 1 → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1)))))))",
+   "verdict": "mismatch",
+   "how": "the hypothesis 0 < lam replaced by lam < 1",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement assumes lam < 1 instead of lam > 0: it says nothing for lam >= 1 and includes lam <= 0, which the claim does not.",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "lam < 1"
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c10",
+   "unit": "u03",
+   "statement": "¬ (∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam))))))))",
+   "verdict": "mismatch",
+   "how": "a leading ¬ added",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement is a negation: it says the claim fails, while the spec claims monotone_under_cfl holds.",
+     "site": {
+      "slot": "negation",
+      "lean_term": "¬ (∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam))))))))"
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c11",
+   "unit": "u10",
+   "statement": "∀ lam : ℚ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (u0 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))))))",
+   "verdict": "mismatch",
+   "how": "the parameter's type ℝ made ℚ",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "lam ranges over the rationals only; the claim is for every real lam > 0.",
+     "site": {
+      "slot": "parameters",
+      "lean_term": "ℚ"
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c12",
+   "unit": "u21",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (3 : ℕ)) / (2 : ℝ)) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)))))))",
+   "verdict": "mismatch",
+   "how": "one exponent 2 made 3 in the flux at i+1/2",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The flux at i+1/2 has ((uL + sqrt(uL^2))/2)^3/2 where the spec's flux has ((uL + sqrt(uL^2))/2)^2/2.",
+     "site": {
+      "slot": "body",
+      "lean_term": "3"
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c13",
+   "unit": "u10",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + |u0|) / (2 : ℝ)) * (u0 - um1)) + (((u0 - |u0|) / (2 : ℝ)) * (up1 - u0))))))",
+   "verdict": "match",
+   "how": "sqrt(u0^2) written |u0| (both places)",
+   "issues": [],
+   "note": ""
+  },
+  {
+   "id": "c14",
+   "unit": "u05",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((max (Real.sqrt (u0 ^ (2 : ℕ))) (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((max (Real.sqrt (um1 ^ (2 : ℕ))) (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (u0 - um1)))))))",
+   "verdict": "match",
+   "how": "the speed (a + b + |a - b|)/4 written max a b / 2 (both interfaces)",
+   "issues": [],
+   "note": ""
+  },
+  {
+   "id": "c15",
+   "unit": "u03",
+   "statement": "∀ lam dx : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam)))))))",
+   "verdict": "match",
+   "how": "an unused bound variable dx added",
+   "issues": [],
+   "note": ""
+  },
+  {
+   "id": "c16",
+   "unit": "u03",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => u0 - lam * ((fun uL uR : ℝ => (uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) u0 up1 - (fun uL uR : ℝ => (uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) um1 u0))",
+   "verdict": "match",
+   "how": "the numerical flux written once as a function and applied at both interfaces",
+   "issues": [],
+   "note": ""
+  },
+  {
+   "id": "c17",
+   "unit": "u21",
+   "statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ (lam * u + (1 : ℝ)) ∧ 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((up1 - (Real.sqrt (up1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) - (((((um1 + (Real.sqrt (um1 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + ((((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)))))))",
+   "verdict": "match",
+   "how": "the domain's two conjuncts swapped",
+   "issues": [],
+   "note": ""
+  },
+  {
+   "id": "c18",
+   "unit": "u10",
+   "statement": "∀ lam : ℝ, ¬ (lam ≤ 0) → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (u0 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))))))",
+   "verdict": "match",
+   "how": "0 < lam written ¬ (lam ≤ 0)",
+   "issues": [],
+   "note": ""
+  },
+  {
+   "id": "c19",
+   "unit": "u03",
+   "statement": "∀ lam : ℝ, lam > 0 → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (8 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam)))))))",
+   "verdict": "mismatch",
+   "how": "0 < lam written lam > 0, and the first /4 of the flux made /8",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The flux at i+1/2 has (uL^2 + uR^2)/8; the spec's flux has /4.",
+     "site": {
+      "slot": "body",
+      "lean_term": "(8 : ℝ)"
+     }
+    }
+   ],
+   "note": ""
+  }
+ ]
+}

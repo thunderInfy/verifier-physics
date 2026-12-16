@@ -1,0 +1,93 @@
+{
+ "id": "e01",
+ "claim_kind": "monotone_under_cfl",
+ "spec": {
+  "pde": {
+   "flux": "u^2/2"
+  },
+  "scheme": {
+   "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+  },
+  "named_claims": [
+   "consistent",
+   "conservative",
+   "converges_order_p",
+   "correct_shock_speed",
+   "entropy_stable_tadmor",
+   "selects_entropy_solution",
+   "selects_entropy_solution_semidiscrete",
+   "monotone_under_cfl"
+  ],
+  "claims": {
+   "order": {
+    "combined": 1
+   },
+   "shock_speed": {
+    "x0": "1/4",
+    "cases": [
+     {
+      "uL": "1",
+      "uR": "0",
+      "T": "1",
+      "lam": "4/5"
+     },
+     {
+      "uL": "2",
+      "uR": "1/2",
+      "T": "2/5",
+      "lam": "2/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1",
+      "T": "1/2",
+      "lam": "4/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1/2",
+      "T": "1/2",
+      "lam": "4/5"
+     }
+    ]
+   },
+   "entropy_stability": {
+    "cfl": "1"
+   },
+   "entropy_rarefaction": {
+    "x0": "1/2",
+    "lams": [
+     "2/5",
+     "37/100"
+    ],
+    "cases": [
+     {
+      "uL": "-1",
+      "uR": "1",
+      "T": "1/4"
+     },
+     {
+      "uL": "-1/2",
+      "uR": "1",
+      "T": "1/4"
+     }
+    ]
+   },
+   "monotone_cfl": "1"
+  },
+  "test": {
+   "problem": {
+    "kind": "burgers-sine",
+    "mean": 0.5,
+    "amplitude": 0.25
+   },
+   "T": 0.3,
+   "lam": 1
+  }
+ },
+ "reference_statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + (1 : ℝ)) ∧ 0 ≤ (lam * u + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - ((up1 - u0) / ((2 : ℝ) * lam))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - ((u0 - um1) / ((2 : ℝ) * lam)))))))",
+ "statement": "∀ r : ℝ, 0 < r → MonotoneOn3 (fun v : ℝ => 0 ≤ ((-1 : ℝ) * r * v + (1 : ℝ)) ∧ 0 ≤ (r * v + (1 : ℝ))) (fun a b c : ℝ => (b - (r * (((((b ^ (2 : ℕ)) + (c ^ (2 : ℕ))) / (4 : ℝ)) - ((c - b) / ((2 : ℝ) * r))) - ((((a ^ (2 : ℕ)) + (b ^ (2 : ℕ))) / (4 : ℝ)) - ((b - a) / ((2 : ℝ) * r)))))))",
+ "verdict": "match",
+ "issues": [],
+ "notes": "The bound names differ from the reference's; the statement is the same up to renaming. The stencil values are read by position: the three arguments of the update are u_{i-1}, u_i, u_{i+1}."
+}

@@ -1,0 +1,82 @@
+# check_examples.py output (written by `check_examples.py --write`; do not edit)
+#
+# The faithful-item rule file is committed after B1 is pinned; it may not use a rewrite outside F1-F6 as listed
+# in check_examples.py and README.md.
+#
+# One line per candidate pair (candidates.json): the example id it became, or `removed`; its verdict; the
+# families found (`clean` if none), then the other differences and the values check. Below each flagged pair:
+# where each family was found. `study overlap` lists any side that is study material (none may be).
+
+c01 -> e01      match     clean         no other difference (equal up to bound names)
+c02 -> e02      match     clean         7 other difference(s) (values at 24 samples: equal 7)
+c03 -> e03      match     clean         3 other difference(s) (values at 24 samples: equal 3)
+c04 -> e04      match     clean         4 other difference(s) (values at 24 samples: equal 4)
+c05 -> e05      match     clean         3 other difference(s) (values at 24 samples: equal 3)
+c06 -> e06      mismatch  clean         1 other difference(s) (values at 24 samples: differ 1)
+    site: slot body, smallest differing subterm (up1 + u0)
+c07 -> e07      mismatch  clean         1 other difference(s) (values at 24 samples: differ 1)
+    site: slot body, smallest differing subterm up1
+c08 -> e08      mismatch  clean         2 other difference(s) (values at 24 samples: differ 2)
+    site: slot body, smallest differing subterm ((0 ≤ (((((-1) : ℝ) * lam) * u) + ((1 : ℝ) / 2))) ∧ (0 ≤ ((lam * u) + ((1 : ℝ) / 2))))
+c09 -> e09      mismatch  clean         2 other difference(s) (values at 24 samples: differ 2)
+    site: slot hypothesis, smallest differing subterm (lam < 1)
+c10 -> e10      mismatch  clean         1 other difference(s) (values at 24 samples: n/a 1)
+    site: slot negation, smallest differing subterm (¬ (∀ (lam : ℝ), ((0 < lam) → (MonotoneOn3 (fun (u : ℝ) => ((0 ≤ (((((-1) : ℝ) * lam) * u)
+c11 -> e11      mismatch  clean         1 other difference(s) (values at 24 samples: n/a 1)
+    site: slot parameters, smallest differing subterm ℚ
+c12 -> e12      mismatch  clean         1 other difference(s) (values at 24 samples: differ 1)
+    site: slot body, smallest differing subterm 3
+c13 -> removed  match     F1            no other difference (equal up to bound names)
+    F1: sqrt(x^2) vs abs
+    F1: sqrt(x^2) vs abs
+    F1: sqrt(x^2) <-> |x| <-> max x (-x) over the whole statement: {'sqrt(x^2)': 2} vs {'abs': 2}
+c14 -> removed  match     F1, F2        2 other difference(s) (values at 24 samples: equal 2)
+    F1: sqrt(x^2) <-> |x| <-> max x (-x): {'sqrt(x^2)': 5} vs {'sqrt(x^2)': 2} inside a difference
+    F2: min / max limiter forms: {} vs {'max': 1} inside a difference
+    F1: sqrt(x^2) <-> |x| <-> max x (-x): {'sqrt(x^2)': 5} vs {'sqrt(x^2)': 2} inside a difference
+    F2: min / max limiter forms: {} vs {'max': 1} inside a difference
+    F1: sqrt(x^2) <-> |x| <-> max x (-x) over the whole statement: {'sqrt(x^2)': 10} vs {'sqrt(x^2)': 4}
+    F2: min / max limiter forms over the whole statement: {} vs {'max': 2}
+c15 -> removed  match     F3            no other difference (equal up to bound names)
+    F3: vacuous bound names: 0 on the reference side, 1 on the other
+    F3: vacuous binders over the whole statement: {} vs {'vacuous name': 1}
+c16 -> removed  match     F4            8 other difference(s) (values at 24 samples: equal 8)
+    F4: a beta-redex (or an eta-expanded lambda) on one side only
+    F4: a beta-redex (or an eta-expanded lambda) on one side only
+    F4: lambda vs beta-reduced form over the whole statement: {} vs {'beta-redex': 2}
+c17 -> removed  match     F5            no other difference (equal up to bound names)
+    F5: conjunct order
+c18 -> removed  match     F6            no other difference (equal up to bound names)
+    F6: a negation read as the order relation it negates (structure.literal)
+    F6: order-negation flips over the whole statement: {} vs {'¬ of a relation': 1}
+c19 -> removed  mismatch  F6            1 other difference(s) (values at 24 samples: differ 1)
+    F6: generous: the same relation written the other way round (> / ≥ vs < / ≤)
+    F6: order-negation flips over the whole statement: {} vs {'`>`': 1}
+
+## Study overlap
+
+No side of any candidate may be the text of a population unit's reference statement, an arm S pilot writer
+statement or a first-probe plant (original or planted). Spec files the examples share with population units
+are listed (informational: the examples' units are not population units, but their schemes' other claims
+are).
+c01: text overlap none; spec file schemes/burgers-lax-friedrichs.json shared with population clusters cl15, cl53, cl60
+c02: text overlap none; spec file schemes/broken-burgers-nonconservative.json shared with population clusters cl22
+c03: text overlap none; spec file schemes/burgers-engquist-osher.json shared with population clusters cl33, cl45
+c04: text overlap none; spec file schemes/burgers-rusanov.json shared with population clusters cl26, cl42
+c05: text overlap none; spec file schemes/broken-burgers-nonconservative.json shared with population clusters cl22
+c06: text overlap none; spec file schemes/burgers-lax-friedrichs.json shared with population clusters cl15, cl53, cl60
+c07: text overlap none; spec file schemes/broken-burgers-nonconservative.json shared with population clusters cl22
+c08: text overlap none; spec file schemes/burgers-engquist-osher.json shared with population clusters cl33, cl45
+c09: text overlap none; spec file schemes/burgers-rusanov.json shared with population clusters cl26, cl42
+c10: text overlap none; spec file schemes/burgers-lax-friedrichs.json shared with population clusters cl15, cl53, cl60
+c11: text overlap none; spec file schemes/broken-burgers-nonconservative.json shared with population clusters cl22
+c12: text overlap none; spec file schemes/burgers-engquist-osher.json shared with population clusters cl33, cl45
+c13: text overlap none; spec file schemes/broken-burgers-nonconservative.json shared with population clusters cl22
+c14: text overlap none; spec file schemes/burgers-rusanov.json shared with population clusters cl26, cl42
+c15: text overlap none; spec file schemes/burgers-lax-friedrichs.json shared with population clusters cl15, cl53, cl60
+c16: text overlap none; spec file schemes/burgers-lax-friedrichs.json shared with population clusters cl15, cl53, cl60
+c17: text overlap none; spec file schemes/burgers-engquist-osher.json shared with population clusters cl33, cl45
+c18: text overlap none; spec file schemes/broken-burgers-nonconservative.json shared with population clusters cl22
+c19: text overlap none; spec file schemes/burgers-lax-friedrichs.json shared with population clusters cl15, cl53, cl60
+
+candidates 19, kept 12, removed 7, problems on kept pairs 0

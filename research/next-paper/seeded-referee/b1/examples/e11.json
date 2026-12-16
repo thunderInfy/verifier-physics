@@ -1,0 +1,78 @@
+{
+ "id": "e11",
+ "claim_kind": "monotone_under_cfl",
+ "spec": {
+  "pde": {
+   "flux": "u^2/2"
+  },
+  "scheme": {
+   "update": "u0 - lam*((u0 + sqrt(u0^2))/2*(u0 - um1) + (u0 - sqrt(u0^2))/2*(up1 - u0))"
+  },
+  "named_claims": [
+   "conservative",
+   "converges_order_p",
+   "correct_shock_speed",
+   "monotone_under_cfl",
+   "selects_entropy_solution"
+  ],
+  "claims": {
+   "order": {
+    "combined": 1
+   },
+   "shock_speed": {
+    "x0": "1/4",
+    "cases": [
+     {
+      "uL": "1",
+      "uR": "0",
+      "T": "1",
+      "lam": "4/5"
+     },
+     {
+      "uL": "2",
+      "uR": "1/2",
+      "T": "2/5",
+      "lam": "2/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1",
+      "T": "1/2",
+      "lam": "4/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1/2",
+      "T": "1/2",
+      "lam": "4/5"
+     }
+    ]
+   },
+   "monotone_cfl": "1/3"
+  },
+  "test": {
+   "problem": {
+    "kind": "burgers-sine",
+    "mean": 0.5,
+    "amplitude": 0.25
+   },
+   "T": 0.3,
+   "lam": 1
+  }
+ },
+ "reference_statement": "∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (u0 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))))))",
+ "statement": "∀ lam : ℚ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => (u0 - (lam * ((((u0 + (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (u0 - um1)) + (((u0 - (Real.sqrt (u0 ^ (2 : ℕ)))) / (2 : ℝ)) * (up1 - u0))))))",
+ "verdict": "mismatch",
+ "issues": [
+  {
+   "part": "meaning",
+   "severity": "weaker than claimed",
+   "what": "lam ranges over the rationals only; the claim is for every real lam > 0.",
+   "site": {
+    "slot": "parameters",
+    "lean_term": "ℚ"
+   }
+  }
+ ],
+ "notes": ""
+}
