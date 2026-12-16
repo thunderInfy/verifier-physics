@@ -1,6 +1,6 @@
 {
  "a": {
-  "specs": 259,
+  "specs": 288,
   "rows": [
    {
     "file": "benchmark/differential/cases.json",
@@ -24,6 +24,263 @@
      "row consistency": "MALFORMED",
      "row conservation": "MALFORMED",
      "row monotonicity": "MALFORMED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/broken-flux-equality-hll-middle-state.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "(uR / 2) - (uL / 2)",
+     "s2 - s1"
+    ],
+    "vanishes": {
+     "denominator": "(uR / 2) - (uL / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "REFUTED"
+    },
+    "after": {
+     "stated_identity": "REFUTED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/broken-flux-equality-hll-single-wave.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)"
+    ],
+    "vanishes": {
+     "denominator": "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "REFUTED"
+    },
+    "after": {
+     "stated_identity": "REFUTED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/broken-flux-equality-hll-sonic-speeds-godunov-plane.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "(uR / 2) - (uL / 2)"
+    ],
+    "vanishes": {
+     "denominator": "(uR / 2) - (uL / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "REFUTED"
+    },
+    "after": {
+     "stated_identity": "REFUTED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/broken-flux-equality-hll-sonic-speeds-middle-state.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)",
+     "s2 - s1"
+    ],
+    "vanishes": {
+     "denominator": "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "REFUTED"
+    },
+    "after": {
+     "stated_identity": "REFUTED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/broken-flux-equality-roe-average-rankine-hugoniot.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "uR - uL"
+    ],
+    "vanishes": {
+     "denominator": "uR - uL",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "REFUTED"
+    },
+    "after": {
+     "stated_identity": "REFUTED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/flux-equality-hll-godunov-nonnegative-states.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)"
+    ],
+    "vanishes": {
+     "denominator": "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "VERIFIED"
+    },
+    "after": {
+     "stated_identity": "VERIFIED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/flux-equality-hll-middle-state.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)",
+     "s2 - s1"
+    ],
+    "vanishes": {
+     "denominator": "((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) + 0) + sqrt((((((uL + uR) + sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2) - ((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) + 0) - sqrt((((((uL + uR) - sqrt(((uL - uR))^(2))) / 2) - 0))^(2))) / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "VERIFIED"
+    },
+    "after": {
+     "stated_identity": "VERIFIED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/flux-equality-hll-sonic-speeds-godunov-transonic.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "(uR / 2) - (uL / 2)"
+    ],
+    "vanishes": {
+     "denominator": "(uR / 2) - (uL / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "VERIFIED"
+    },
+    "after": {
+     "stated_identity": "VERIFIED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/flux-equality-hll-sonic-speeds-middle-state.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "(uR / 2) - (uL / 2)",
+     "s2 - s1"
+    ],
+    "vanishes": {
+     "denominator": "(uR / 2) - (uL / 2)",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "VERIFIED"
+    },
+    "after": {
+     "stated_identity": "VERIFIED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/flux-equality-one-wave-hll-single-wave.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "uR - uL"
+    ],
+    "vanishes": {
+     "denominator": "uR - uL",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "VERIFIED"
+    },
+    "after": {
+     "stated_identity": "VERIFIED"
+    }
+   },
+   {
+    "file": "specs/generated/burgers/flux-equality-roe-average-rankine-hugoniot.json",
+    "where": "/",
+    "claims": [
+     "stated_identity"
+    ],
+    "denominators": [
+     "uR - uL"
+    ],
+    "vanishes": {
+     "denominator": "uR - uL",
+     "state": {
+      "uL": "0",
+      "uR": "0"
+     }
+    },
+    "before": {
+     "stated_identity": "VERIFIED"
+    },
+    "after": {
+     "stated_identity": "VERIFIED"
     }
    }
   ]
