@@ -1,0 +1,28 @@
+{
+ "claims": {
+  "order": {
+   "combined": 1
+  }
+ },
+ "name": "BROKEN: Lax-Friedrichs for Burgers with the physical flux scaled by 1.01",
+ "named_claims": [
+  "consistent",
+  "conservative",
+  "converges_order_p"
+ ],
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+ },
+ "test": {
+  "T": 0.3,
+  "lam": 1,
+  "problem": {
+   "amplitude": 0.25,
+   "kind": "burgers-sine",
+   "mean": 0.5
+  }
+ }
+}

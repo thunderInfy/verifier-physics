@@ -1,0 +1,339 @@
+{
+ "format": "physverify.spec/1",
+ "system": {
+  "slug": "burgers",
+  "name": "scalar Burgers equation, u_t + (u^2/2)_x = 0",
+  "variables": [
+   "u"
+  ],
+  "pde": {
+   "flux": "u^2/2"
+  }
+ },
+ "shared": {
+  "test": {
+   "problem": {
+    "kind": "burgers-sine",
+    "mean": 0.5,
+    "amplitude": 0.25
+   },
+   "T": 0.3,
+   "lam": 1
+  },
+  "claims": {
+   "shock_speed": {
+    "x0": "1/4",
+    "cases": [
+     {
+      "uL": "1",
+      "uR": "0",
+      "T": "1",
+      "lam": "4/5"
+     },
+     {
+      "uL": "2",
+      "uR": "1/2",
+      "T": "2/5",
+      "lam": "2/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1",
+      "T": "1/2",
+      "lam": "4/5"
+     },
+     {
+      "uL": "1",
+      "uR": "-1/2",
+      "T": "1/2",
+      "lam": "4/5"
+     }
+    ]
+   },
+   "entropy_rarefaction": {
+    "x0": "1/2",
+    "lams": [
+     "2/5",
+     "37/100"
+    ],
+    "cases": [
+     {
+      "uL": "-1",
+      "uR": "1",
+      "T": "1/4"
+     },
+     {
+      "uL": "-1/2",
+      "uR": "1",
+      "T": "1/4"
+     }
+    ]
+   }
+  }
+ },
+ "schemes": [
+  {
+   "slug": "engquist-osher",
+   "name": "Engquist-Osher, Burgers",
+   "scheme": {
+    "numerical_flux": "((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "entropy_stable_tadmor",
+    "selects_entropy_solution",
+    "selects_entropy_solution_semidiscrete",
+    "monotone_under_cfl"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed",
+    "claims.entropy_rarefaction"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1,
+     "space": 1,
+     "time": 1
+    },
+    "entropy_stability": {},
+    "monotone_cfl": "1"
+   }
+  },
+  {
+   "slug": "lax-friedrichs",
+   "name": "Lax-Friedrichs, Burgers",
+   "scheme": {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "entropy_stable_tadmor",
+    "selects_entropy_solution",
+    "selects_entropy_solution_semidiscrete",
+    "monotone_under_cfl"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed",
+    "claims.entropy_rarefaction"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1
+    },
+    "entropy_stability": {
+     "cfl": "1"
+    },
+    "monotone_cfl": "1"
+   }
+  },
+  {
+   "slug": "roe-harten-fix",
+   "name": "Roe flux for Burgers with Harten's entropy fix, delta = 1/2",
+   "scheme": {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (sqrt(((uL + uR)/2)^2) + ((delta - sqrt(((uL + uR)/2)^2) + sqrt((delta - sqrt(((uL + uR)/2)^2))^2))/2)^2/(2*delta))*(uR - uL)/2"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "selects_entropy_solution",
+    "selects_entropy_solution_semidiscrete"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed",
+    "claims.entropy_rarefaction"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1,
+     "space": 1,
+     "time": 1
+    }
+   },
+   "params": {
+    "delta": "1/2"
+   }
+  },
+  {
+   "slug": "rusanov",
+   "name": "Rusanov (local Lax-Friedrichs), Burgers",
+   "scheme": {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4*(uR - uL)"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "entropy_stable_tadmor",
+    "selects_entropy_solution",
+    "selects_entropy_solution_semidiscrete",
+    "monotone_under_cfl"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed",
+    "claims.entropy_rarefaction"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1,
+     "space": 1,
+     "time": 1
+    },
+    "entropy_stability": {},
+    "monotone_cfl": "1/3"
+   }
+  },
+  {
+   "slug": "godunov",
+   "name": "Godunov (exact Riemann solver), Burgers: F = max(f(max(uL, 0)), f(min(uR, 0)))",
+   "scheme": {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "entropy_stable_tadmor",
+    "selects_entropy_solution",
+    "selects_entropy_solution_semidiscrete",
+    "monotone_under_cfl"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed",
+    "claims.entropy_rarefaction"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1,
+     "space": 1,
+     "time": 1
+    },
+    "entropy_stability": {},
+    "monotone_cfl": "1"
+   }
+  },
+  {
+   "slug": "broken-nonconservative",
+   "name": "BROKEN: non-conservative upwind for Burgers, u_t + u u_x = 0 discretized directly",
+   "scheme": {
+    "update": "u0 - lam*((u0 + sqrt(u0^2))/2*(u0 - um1) + (u0 - sqrt(u0^2))/2*(up1 - u0))"
+   },
+   "named_claims": [
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "monotone_under_cfl",
+    "selects_entropy_solution"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1
+    },
+    "monotone_cfl": "1/3"
+   }
+  },
+  {
+   "slug": "broken-roe-no-entropy-fix",
+   "name": "BROKEN: Roe (Murman) flux for Burgers without an entropy fix",
+   "scheme": {
+    "numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "entropy_stable_tadmor",
+    "selects_entropy_solution",
+    "selects_entropy_solution_semidiscrete",
+    "monotone_under_cfl"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed",
+    "claims.entropy_rarefaction"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1,
+     "space": 1,
+     "time": 1
+    },
+    "entropy_stability": {},
+    "monotone_cfl": "1"
+   }
+  },
+  {
+   "slug": "broken-rusanov-wide-cfl",
+   "name": "BROKEN: Rusanov for Burgers claimed monotone for dt/dx*max|u| <= 1 (the sharp bound is 1/3)",
+   "scheme": {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4*(uR - uL)"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "monotone_under_cfl"
+   ],
+   "claims": {
+    "monotone_cfl": "1"
+   }
+  },
+  {
+   "slug": "broken-scaled-flux",
+   "name": "BROKEN: Lax-Friedrichs for Burgers with the physical flux scaled by 1.01",
+   "scheme": {
+    "numerical_flux": "1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p"
+   ],
+   "shared": [
+    "test"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1
+    }
+   }
+  }
+ ],
+ "solver_binding": {
+  "code": "clawpack.pyclaw",
+  "solver": "ClawSolver1D",
+  "riemann_solver": "burgers_1D_py",
+  "scheme": "godunov",
+  "required": {
+   "order": 1,
+   "limiters": "none",
+   "efix": true,
+   "cfl_max_le": "1",
+   "kernel_language": "Python",
+   "source_split": 0,
+   "bc": [
+    "extrap",
+    "periodic"
+   ],
+   "time_integrator": "forward_euler"
+  }
+ }
+}

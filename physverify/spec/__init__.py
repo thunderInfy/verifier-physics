@@ -1,0 +1,199 @@
+"""One data file per physical system (specs/<system>.json) and the pure generators that turn it into what the rest
+of the repository reads. Generated, untrusted: what is trusted stays the Lean kernel, the exact checks and the
+relation table (physverify/schemes/claims.py). A wrong generator gives a wrong row; tests/test_spec_burgers.py
+compares every row with the hand-written schemes/*.json file it replaces, and `--check` (the CLI) regenerates the
+committed artifacts byte for byte.
+
+The spec: `system` (slug, name, variables, `pde`), `shared` (blocks of row data that several schemes carry, in the
+shape of a row: `test`, `claims.<key>`), `schemes` (one entry per scheme: slug, name, `scheme`, `named_claims`,
+the shared blocks it takes, its own `claims`, `test`, `params`) and `solver_binding` (the run configuration a real
+code must use). No function here reads a file, the clock or the environment; each returns the same output for the
+same input."""
+
+from __future__ import annotations
+
+import copy
+import functools
+import hashlib
+import json
+import re
+from fractions import Fraction
+
+from ..schemes import check, claims, exact_numbers, lean_cert
+from ..schemes import checks as C
+from ..schemes import poly as P
+from .plain import render
+
+GENERATOR = "physverify.spec"
+FORMAT = "physverify.spec/1"
+LABEL = "generated, untrusted"
+SPEC_KEYS = {"format", "system", "shared", "schemes", "solver_binding"}
+SYSTEM_KEYS = {"slug", "name", "variables", "pde"}
+SCHEME_KEYS = {"slug", "name", "scheme", "named_claims", "shared", "claims", "test", "params"}
+BINDING_KEYS = {"code", "solver", "riemann_solver", "scheme", "required"}
+# the required run configuration: key -> its JSON type (bool is not an int here)
+REQUIRED = {"order": int, "limiters": str, "efix": bool, "cfl_max_le": str, "kernel_language": str,
+            "source_split": int, "bc": list, "time_integrator": str}
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+
+def _keys(d: dict, allowed: set, where: str, required: set = frozenset()) -> None:
+    """A key the format does not know is an error, not data to pass over: a typo must not drop a claim."""
+    if not isinstance(d, dict):
+        raise ValueError(f"{where}: not an object")
+    if set(d) - allowed or required - set(d):
+        raise ValueError(f"{where}: unknown keys {sorted(set(d) - allowed)}, missing {sorted(required - set(d))}")
+
+
+def slugs(spec: dict) -> list[str]:
+    """The scheme slugs in spec order: the file names of the rows (`<slug>.json`)."""
+    _keys(spec, SPEC_KEYS, "spec", {"format", "system", "schemes"})
+    if spec["format"] != FORMAT:
+        raise ValueError(f"spec: format {spec['format']!r}, expected {FORMAT!r}")
+    out = [s.get("slug") for s in spec["schemes"]]
+    if any(not isinstance(s, str) or not SLUG.fullmatch(s) for s in out) or len(set(out)) != len(out):
+        raise ValueError(f"spec: slugs must be distinct lower-case words joined by '-': {out}")
+    return out
+
+
+def scheme_rows(spec: dict) -> list[dict]:
+    """One dict per scheme, in the format of today's schemes/*.json: name, the system's pde, scheme, named_claims,
+    claims (its own and the shared blocks it names), test and params where it has them."""
+    slugs(spec)
+    system, shared = spec["system"], spec.get("shared", {})
+    _keys(system, SYSTEM_KEYS, "system", {"pde"})
+    rows = []
+    for s in spec["schemes"]:
+        _keys(s, SCHEME_KEYS, f"schemes.{s['slug']}", {"name", "scheme", "named_claims"})
+        row = copy.deepcopy({"name": s["name"], "pde": system["pde"], "scheme": s["scheme"],
+                             "named_claims": s["named_claims"]})
+        row.update(copy.deepcopy({k: s[k] for k in ("claims", "test", "params") if k in s}))
+        for path in s.get("shared", []):
+            *outer, key = path.split(".")
+            src, dst = shared, row
+            for k in outer:
+                src, dst = src[k], dst.setdefault(k, {})
+            if key in dst:
+                raise ValueError(f"schemes.{s['slug']}: {path} is both shared and its own")
+            dst[key] = copy.deepcopy(src[key])
+        rows.append(row)
+    return rows
+
+
+def _jobs(r: dict) -> list:
+    """The statement makers lean_cert.certify uses for the check result r, with the guarantee label each would
+    give: the same choice, in the same order (tests/test_spec_burgers.py compares the statements with what
+    certify hands to Lean)."""
+    cell = r["check"] in lean_cert.CELL_SCOPE and r["status"] == C.VERIFIED
+    if cell and lean_cert._harten_form(r):
+        return [(lean_cert.harten_obligations, lean_cert.LEAN)] + (
+            [(lean_cert.cell_obligations, lean_cert.LEAN_CELLS)] if "cells" in r["witness"] else [])
+    if cell:
+        return [(lean_cert.cell_obligations, lean_cert.LEAN_CELLS)]
+    if r["check"] in lean_cert.SCOPE and r["status"] in (C.VERIFIED, C.REFUTED):
+        return [(lean_cert.obligations, lean_cert.LEAN)]
+    if r["check"] in lean_cert.REF_SCOPE and r["status"] == C.REFUTED:
+        return [(lean_cert.refutation_obligations, lean_cert.LEAN)]
+    if r["check"] in lean_cert.CLASS_SCOPE and r["status"] == C.VERIFIED:
+        return [(lean_cert.class_obligations, lean_cert.LEAN)]
+    return []
+
+
+def _bears_on(names: list, check_name: str) -> list[str]:
+    """The named claims whose rows in the relation table read the check: 'claim (RELATION)' for a row of the check,
+    'claim (required by its <check> row)' for a row that needs it VERIFIED."""
+    out = []
+    for n in names:
+        rows = claims.CLAIMS[n][1]
+        own = [row[1] for row in rows if row[0] == check_name]
+        need = [row[0] for row in rows if len(row) > 3 and check_name in row[3]]
+        out += [f"{n} ({', '.join(own)})"] * bool(own)
+        out += [f"{n} (required by its {', '.join(need)} row{'s' * (len(need) > 1)})"] * bool(need)
+    return out
+
+
+def statements_of(names: list[str], rows: list[dict], reports: list[dict]) -> list[dict]:
+    """The Lean statements lean_cert writes for the rows with these reports (as `check` gives them), one dict per
+    theorem; a row lean_cert cannot state gives one dict with `not_stated` (certify's reason). The theorem names
+    are those of one certify run over the rows in this order. The proofs (planner text) are left out: the
+    statement is the trusted part."""
+    out = []
+    for i, (slug, row, report) in enumerate(zip(names, rows, reports, strict=True)):
+        spec, report = exact_numbers(row), copy.deepcopy(report)
+        for r in report["checks"]:
+            for make, label in _jobs(r):
+                head = {"scheme": slug, "scheme_name": row["name"], "check": r["check"], "status": r["status"],
+                        "label": label, "claims": _bears_on(row.get("named_claims", []), r["check"])}
+                try:
+                    obs = make(spec, r, f"s{i}")
+                except (lean_cert.Unsupported, C.NotLinear, P.Undecided, KeyError, ValueError) as ex:
+                    out.append({**head, "not_stated": str(ex)})
+                    continue
+                out += [{**head, "theorem": n, "statement": s} for n, s, _ in obs]
+    return out
+
+
+def lean_statements(spec: dict) -> list[dict]:
+    """The Lean statements lean_cert would write for the spec's rows: each row is checked (`schemes.check`, which
+    decides VERIFIED or REFUTED and so which statement stands for it), then stated as certify states it."""
+    rows = scheme_rows(spec)
+    return statements_of(slugs(spec), rows, [check(r) for r in rows])
+
+
+def numerics_config(spec: dict) -> dict:
+    """The solver binding, validated and normalised: every key the format names and no other, cfl_max_le as the
+    exact rational it names (> 0), bc sorted without repeats, and `spec_scheme` added: the generated row's name,
+    pde, scheme and params of the scheme the binding names (the flux the solver's implied flux must equal)."""
+    b = spec["solver_binding"]
+    _keys(b, BINDING_KEYS, "solver_binding", BINDING_KEYS)
+    req = b["required"]
+    _keys(req, set(REQUIRED), "solver_binding.required", set(REQUIRED))
+    for k, t in REQUIRED.items():
+        if not isinstance(req[k], t) or (t is int and isinstance(req[k], bool)):
+            raise ValueError(f"solver_binding.required.{k}: {req[k]!r} is not a {t.__name__}")
+    cfl = Fraction(req["cfl_max_le"])
+    if cfl <= 0 or not req["bc"] or not all(isinstance(x, str) for x in req["bc"]):
+        raise ValueError("solver_binding.required: cfl_max_le must be > 0 and bc a non-empty list of names")
+    names = slugs(spec)
+    if b["scheme"] not in names:
+        raise ValueError(f"solver_binding.scheme: {b['scheme']!r} is no scheme of the spec ({names})")
+    row = scheme_rows(spec)[names.index(b["scheme"])]
+    for k in ("code", "solver", "riemann_solver"):
+        if not isinstance(b[k], str) or not b[k]:
+            raise ValueError(f"solver_binding.{k}: not a name")
+    return {"code": b["code"], "solver": b["solver"], "riemann_solver": b["riemann_solver"], "scheme": b["scheme"],
+            "required": {**req, "cfl_max_le": str(cfl), "bc": sorted(set(req["bc"]))},
+            "spec_scheme": {k: row[k] for k in ("name", "pde", "scheme", "params") if k in row}}
+
+
+def dump(obj) -> bytes:
+    """The one JSON form of every generated file: sorted keys, indent 1, UTF-8, a final newline."""
+    return (json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode()
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def artifacts(spec_bytes: bytes) -> list[tuple[str, object]]:
+    """(file name, thunk giving its bytes) for every generated file, cheapest first, MANIFEST.json last. The
+    MANIFEST records the generator, the sha256 of the spec bytes and of every other file. The thunks let `--check`
+    stop at the first differing file before the costly ones (lean_statements.md runs the checker on every row)."""
+    spec, sha = json.loads(spec_bytes), sha256(spec_bytes)
+    head = (f"<!-- {LABEL}: written by {GENERATOR} from the spec with sha256 {sha}; do not edit -->\n\n")
+    out = [("numerics_config.json", lambda: dump(numerics_config(spec)))]
+    out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(slugs(spec), scheme_rows(spec))]
+    out.append(("lean_statements.md", lambda: (head + render(lean_statements(spec))).encode()))
+    made: dict = {}
+
+    def get(name, make):
+        if name not in made:
+            made[name] = make()
+        return made[name]
+    files = [(n, functools.partial(get, n, f)) for n, f in out]
+
+    def manifest():
+        return dump({"generator": GENERATOR, "label": f"{LABEL}: regenerate with python -m {GENERATOR}, never edit",
+                     "spec_sha256": sha, "system": spec["system"].get("slug"),
+                     "files": {n: sha256(g()) for n, g in files}})
+    return files + [("MANIFEST.json", manifest)]

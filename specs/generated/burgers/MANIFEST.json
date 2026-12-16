@@ -1,0 +1,19 @@
+{
+ "files": {
+  "broken-nonconservative.json": "807eb657b70d778f875a6cdacee0e68eaeb8c382a77993036f91b1074467998b",
+  "broken-roe-no-entropy-fix.json": "c398e0c602d7062f5876feb336209406a3e55f41c5962317ffd90997913cced8",
+  "broken-rusanov-wide-cfl.json": "d88ead99265f98b632c35b43c4aad6aebe0d51c994b8b766575da39f5d486be5",
+  "broken-scaled-flux.json": "fb1d6099ff68dc81e71b058ea2dd24ddd71225726f66a4aa497684e5d8546316",
+  "engquist-osher.json": "b1693b139d2735ff7de4f8e7fc1060730e949d8e858cca53f1c70a6058522731",
+  "godunov.json": "90da74baf389ca615018fd2cea83ddffa4c29a49b8e09be3357175759d09e869",
+  "lax-friedrichs.json": "ae72a68e2e69dbb4f45e5bd03ad03cd8b3df404e20f2daaee7f4ecf569a89eb0",
+  "lean_statements.md": "41ec5c57fe02816ca4607bf4991c201ede09405cb288569958722436fcbf003e",
+  "numerics_config.json": "872fcac90488094b5b4f26a3413fc1fa79fc9b3d36a11d19aec651c8aacf586d",
+  "roe-harten-fix.json": "3ae532a83146b33900b6ed5ffede3b44ab06823e18c891cd391957478973a015",
+  "rusanov.json": "a8193ff7e5506b89a6e8e0c91fbb9d3bc29cbcb9bf785fa720e568b00d4cb89b"
+ },
+ "generator": "physverify.spec",
+ "label": "generated, untrusted: regenerate with python -m physverify.spec, never edit",
+ "spec_sha256": "c56b8a5a7a3308e77e4f4aada0c35ea89dbfeaac61d52e4aaa6040b9f5f5c390",
+ "system": "burgers"
+}

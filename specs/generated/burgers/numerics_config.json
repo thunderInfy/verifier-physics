@@ -1,0 +1,28 @@
+{
+ "code": "clawpack.pyclaw",
+ "required": {
+  "bc": [
+   "extrap",
+   "periodic"
+  ],
+  "cfl_max_le": "1",
+  "efix": true,
+  "kernel_language": "Python",
+  "limiters": "none",
+  "order": 1,
+  "source_split": 0,
+  "time_integrator": "forward_euler"
+ },
+ "riemann_solver": "burgers_1D_py",
+ "scheme": "godunov",
+ "solver": "ClawSolver1D",
+ "spec_scheme": {
+  "name": "Godunov (exact Riemann solver), Burgers: F = max(f(max(uL, 0)), f(min(uR, 0)))",
+  "pde": {
+   "flux": "u^2/2"
+  },
+  "scheme": {
+   "numerical_flux": "(((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2"
+  }
+ }
+}
