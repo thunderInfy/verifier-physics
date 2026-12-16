@@ -136,3 +136,15 @@ Lean tests deselected and no skip allowed. The frozen arm S harness stays outsid
     LAM-CONVENTION -> LC-PROVED (revision 9's LC split), and against the revision-9 signing run there are 0 changes.
     N1 and N3 keep MISMATCH polarity, with their certificates proved. `tests/test_seeded_referee_harness.py` checks
     the folder's SHA256SUMS and that its population map is v3c's.
+
+## 6. The seeded-referee brief for the bundles
+
+6.1 `referee_bundles.py:84-87` (`SEEDED_PROMPT`, `SEEDED_PROMPT_SHA256` 6839c539...), `referee_bundles.py:205-222`
+    (`seeded_prompt`, `brief_prompt`), `referee_bundles.py:400-403` (`build`), `:519`, `:530` (`write_bundles`),
+    `:563`, `:579` (`main`, `--arm-s`): `--bundle` makes its briefs from this study's brief,
+    `seeded-referee/referee-prompt.md` (arm S's brief plus the `site` field), refused unless its sha256 is
+    6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516, the one PREREG section 11 fixes. Arm S's
+    brief (`PROMPT_OUT`, checked against what `--prompt` writes, as before) is used only with `--arm-s`, to re-run
+    arm S's own records. Docstring `referee_bundles.py:3-11`.
+6.2 Tests. `test_scoring.py:549` (the briefs are the seeded brief by default and arm S's with `arm_s`),
+    `:578` (a seeded brief with another sha256 is refused).
