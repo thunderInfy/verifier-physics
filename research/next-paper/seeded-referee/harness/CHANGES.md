@@ -109,8 +109,8 @@ Lean tests deselected and no skip allowed. The frozen arm S harness stays outsid
     obligation, pol_eq), no longer `(a)`; every other label keeps its source.
 5.4 `score.py:22-24`, `score.py:52-53`: `POPMAP` is `fresh-writer/harness/controls-v3c/population_map.json`, the
     comparator's (byte-identical to v3b's, `POPMAP_SHA256` c40cd830...); `SCORING.md:10`, `:60` say so.
-5.5 `controls.py:1-11`, `controls.py:45-47`: `CTRL` is this tree's `controls-v4/` (no control was run; it holds only
-    the Lean check of 5.8, in a subfolder), `PREV` arm S's `controls-v3c/` (read only), `PREV_NAME` empty (v3c already has the C4 names c4.py writes).
+5.5 `controls.py:1-11`, `controls.py:45-47`: `CTRL` is this tree's `controls-v4/` (the v4 control suite, 5.9; the
+    Lean check of 5.8 in a subfolder), `PREV` arm S's `controls-v3c/` (read only), `PREV_NAME` empty (v3c already has the C4 names c4.py writes).
     `c3.py:3-5`, `:33`, `c4.py:1`, `:25`: `CTRL` likewise `controls-v4/`.
 5.6 Copy-in source (OPEN 34 follow-up): `SCORING.md:142-173` ("Referee copy-in", steps 2-3): every file comes from the
     office's `state/clean/<id>/` (`review.json`, `manifest.json` -> public form `review.clean.json`, `audit.txt`);
@@ -130,3 +130,9 @@ Lean tests deselected and no skip allowed. The frozen arm S harness stays outsid
     against the revision-9 signing run of the same statements. Against arm S's `controls-v3c` (which predates
     revision 9) the one change is L1 LAM-CONVENTION -> LC-PROVED, revision 9's LC split. The demo pairs are
     STRUCTURE_DIFFERS in Lean, and the literal-negation control is MISMATCH polarity with its certificate.
+5.9 The v4 control suite: `controls-v4/` (README.md, EXPECTED.md written before the runs, COMPARE.md, and
+    CROSSCHECK.md from the new `controls-v4/crosscheck.py`). C1-C5 and D1 ran at N and 2N on v3c's inputs, byte for
+    byte. Every expected label was obtained, with 0 HARNESS_ERROR. Against v3c the one change is C3 L1
+    LAM-CONVENTION -> LC-PROVED (revision 9's LC split), and against the revision-9 signing run there are 0 changes.
+    N1 and N3 keep MISMATCH polarity, with their certificates proved. `tests/test_seeded_referee_harness.py` checks
+    the folder's SHA256SUMS and that its population map is v3c's.

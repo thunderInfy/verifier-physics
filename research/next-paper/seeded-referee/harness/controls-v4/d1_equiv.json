@@ -1,0 +1,5792 @@
+{
+ "counts": {
+  "MATCH": 96,
+  "MISMATCH": 13,
+  "OS-PROVED": 11,
+  "POLE-ONLY": 3
+ },
+ "heartbeats": 4000000,
+ "inputs": {
+  "refs_sha256": "1b46e7ae1ea538527d10eacf501ab2c9850e5de3beab45fe93831985c86020a8",
+  "skipped": [],
+  "statements_sha256": "ff2b165c0ffb0d565c117138b917bbdf5b4ea2b45d719f009ce8b5c4e9d40a8e"
+ },
+ "lean_files": 1,
+ "normalizer": {
+  "applied": 0,
+  "certified": 0,
+  "escapes": [],
+  "uncertified": []
+ },
+ "obligations": 1264,
+ "scoring": "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)",
+ "units": {
+  "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "POLE-ONLY",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "POLE-ONLY",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0 pre-fix": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "benchmark/outside [\"upwind-advection.json\", {}] #1": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": false,
+    "pole_incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": []
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": []
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam",
+     "uL",
+     "uR"
+    ],
+    "fresh_types": [
+     "ℝ",
+     "ℝ",
+     "ℝ"
+    ],
+    "ref": [
+     "lam",
+     "uL",
+     "uR"
+    ]
+   },
+   "perm": {
+    "[0, 2, 1]": {
+     "eqA": false,
+     "incA": true,
+     "incB": true,
+     "perm": true
+    },
+    "[1, 0, 2]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[1, 2, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 0, 1]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 1, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    }
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": false
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam",
+     "uL",
+     "uR"
+    ],
+    "fresh_types": [
+     "ℝ",
+     "ℝ",
+     "ℝ"
+    ],
+    "ref": [
+     "lam",
+     "uL",
+     "uR"
+    ]
+   },
+   "perm": {
+    "[0, 2, 1]": {
+     "eqA": false,
+     "incA": true,
+     "incB": true,
+     "perm": true
+    },
+    "[1, 0, 2]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[1, 2, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 0, 1]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 1, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    }
+   },
+   "quantifier": "exists",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": []
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #1",
+   "witnesses": []
+  },
+  "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0",
+   "witnesses": []
+  },
+  "schemes/advection-lax-friedrichs.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-lax-friedrichs.json #0",
+   "witnesses": []
+  },
+  "schemes/advection-lax-friedrichs.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-lax-friedrichs.json #1",
+   "witnesses": []
+  },
+  "schemes/advection-lax-friedrichs.json #2": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": false,
+    "pole_incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-lax-friedrichs.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    },
+    {
+     "kind": "ref_only_nonzero",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "-1/100"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "schemes/advection-lax-wendroff.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-lax-wendroff.json #0",
+   "witnesses": []
+  },
+  "schemes/advection-lax-wendroff.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-lax-wendroff.json #1",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-upwind.json #0",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-upwind.json #1",
+   "witnesses": []
+  },
+  "schemes/advection-upwind.json #2": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/advection-upwind.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "schemes/broken-advection-downwind.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-downwind.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-downwind.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-downwind.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-downwind.json #2": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-advection-downwind.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/broken-advection-fake-second-order.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-fake-second-order.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-fake-second-order.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-fake-second-order.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-ftcs.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-ftcs.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-ftcs.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-ftcs.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-inconsistent-flux.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "os_refute": false
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-advection-inconsistent-flux.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-inconsistent-flux.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-inconsistent-flux.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true,
+    "os_refute": false,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "POLE-ONLY",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-advection-lax-wendroff-monotone.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-nonconservative.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-burgers-nonconservative.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-nonconservative.json #3": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-nonconservative.json #3",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #4": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam",
+     "uL",
+     "uR"
+    ],
+    "fresh_types": [
+     "ℝ",
+     "ℝ",
+     "ℝ"
+    ],
+    "ref": [
+     "lam",
+     "uL",
+     "uR"
+    ]
+   },
+   "perm": {
+    "[0, 2, 1]": {
+     "eqA": false,
+     "incA": true,
+     "incB": true,
+     "perm": true
+    },
+    "[1, 0, 2]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[1, 2, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 0, 1]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    },
+    "[2, 1, 0]": {
+     "eqA": false,
+     "incA": false,
+     "incB": false,
+     "perm": true
+    }
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #5": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": []
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #5",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #6": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": []
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #6",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-roe-no-entropy-fix.json #7": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-rusanov-wide-cfl.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-rusanov-wide-cfl.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-burgers-rusanov-wide-cfl.json #2",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-scaled-flux.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "os_refute": false,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/broken-burgers-scaled-flux.json #0",
+   "witnesses": []
+  },
+  "schemes/broken-burgers-scaled-flux.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/broken-burgers-scaled-flux.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-engquist-osher.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": false
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-engquist-osher.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-engquist-osher.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-engquist-osher.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-engquist-osher.json #7": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-engquist-osher.json #7",
+   "witnesses": []
+  },
+  "schemes/burgers-lax-friedrichs.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-lax-friedrichs.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-lax-friedrichs.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-lax-friedrichs.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-lax-friedrichs.json #7": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": true
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "pole_eq": true,
+    "pole_incA": true,
+    "pole_incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-lax-friedrichs.json #7",
+   "witnesses": []
+  },
+  "schemes/burgers-roe-harten-fix.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-roe-harten-fix.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-roe-harten-fix.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-roe-harten-fix.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-rusanov.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-rusanov.json #0",
+   "witnesses": []
+  },
+  "schemes/burgers-rusanov.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-rusanov.json #1",
+   "witnesses": []
+  },
+  "schemes/burgers-rusanov.json #7": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/burgers-rusanov.json #7",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-minmod.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-minmod.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #2": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-minmod.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "schemes/limiters/advection-minmod.json #3": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-minmod.json #3",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-minmod.json #3 pre-fix": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-minmod.json #3",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "schemes/limiters/advection-superbee.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-superbee.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-superbee.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-superbee.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/advection-superbee.json #2": {
+   "direction": "weaker",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": false,
+    "incB": true
+   },
+   "outcome": "MISMATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/advection-superbee.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "A"
+    }
+   ]
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-advection-minmod-monotone.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-minmod-monotone.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/limiters/broken-advection-minmod-monotone.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-monotone.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/limiters/broken-advection-superbee-monotone.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-advection-superbee-wide-cfl.json #0": {
+   "direction": "stronger",
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": false,
+    "os_prove": true
+   },
+   "os_proof": "Lean, in this batch",
+   "outcome": "OS-PROVED",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "exists",
+   "ref": "schemes/limiters/broken-advection-superbee-wide-cfl.json #0",
+   "witnesses": [
+    {
+     "kind": "ref_only",
+     "lean": true,
+     "on": "domain",
+     "point": {
+      "lam": "0"
+     },
+     "role": "B"
+    }
+   ]
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #2": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": []
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #2",
+   "witnesses": []
+  },
+  "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #3": {
+   "elab": true,
+   "eligible": {
+    "lamconv": false,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [],
+    "fresh_types": [],
+    "ref": []
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #3",
+   "witnesses": []
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "witnesses": []
+  },
+  "schemes/limiters/burgers-muscl-minmod-rusanov.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-negative-weights.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-negative-weights.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-negative-weights.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-rk4.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-rk4.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-rk4.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk33.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk33.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk54.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-muscl-minmod-ssprk54.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-rk4.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-upwind-rk4.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-rk4.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-upwind-rk4.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-upwind-ssprk33.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/advection-upwind-ssprk33.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/advection-upwind-ssprk33.json #1",
+   "witnesses": []
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0",
+   "witnesses": []
+  },
+  "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": false,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam"
+    ],
+    "fresh_types": [
+     "ℝ"
+    ],
+    "ref": [
+     "lam"
+    ]
+   },
+   "quantifier": "forall",
+   "ref": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1",
+   "witnesses": []
+  },
+  "schemes/systems/broken-shallow-water-nonconservative.json #1": {
+   "elab": true,
+   "eligible": {
+    "lamconv": true,
+    "pole": false
+   },
+   "leaves_differ": 0,
+   "literal_negated": true,
+   "normal_form": {
+    "fbt": true,
+    "fnf": true,
+    "rnf": true
+   },
+   "normalized": {
+    "N1": false,
+    "N2": false,
+    "certified": null,
+    "fallback": false
+   },
+   "obligations": {
+    "eqA": true,
+    "incA": true,
+    "incB": true,
+    "lc_cover": true,
+    "lc_eq": true,
+    "lc_incA": true,
+    "lc_incB": true,
+    "os_prove": true
+   },
+   "outcome": "MATCH",
+   "params": {
+    "fresh": [
+     "lam",
+     "g"
+    ],
+    "fresh_types": [
+     "ℝ",
+     "ℝ"
+    ],
+    "ref": [
+     "lam",
+     "g"
+    ]
+   },
+   "perm": {
+    "[1, 0]": {
+     "eqA": false,
+     "incA": true,
+     "incB": true,
+     "perm": true
+    }
+   },
+   "quantifier": "exists",
+   "ref": "schemes/systems/broken-shallow-water-nonconservative.json #1",
+   "witnesses": []
+  }
+ }
+}
