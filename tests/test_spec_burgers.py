@@ -28,14 +28,22 @@ OLD = {"engquist-osher": "burgers-engquist-osher", "lax-friedrichs": "burgers-la
        "broken-nonconservative": "broken-burgers-nonconservative",
        "broken-roe-no-entropy-fix": "broken-burgers-roe-no-entropy-fix",
        "broken-rusanov-wide-cfl": "broken-burgers-rusanov-wide-cfl", "broken-scaled-flux": "broken-burgers-scaled-flux"}
-# what the checker said of the Godunov row (F = max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) = (a + b + |a - b|)/2)
-# on 2026-12-16. consistent and entropy_stable_tadmor are UNKNOWN: the normal form of F(u, u) - f(u) keeps
-# sqrt(u^4/4), which the polynomial fragment does not reduce to u^2/2. correct_shock_speed and the entropy-solution
-# claims rest on monotonicity, whose sufficiency row requires consistency, so they stay at the empirical answer.
+# what the checker said of the Godunov row in its max form (F = max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) =
+# (a + b + |a - b|)/2) on 2026-12-16; since then the row godunov-max-form. consistent and entropy_stable_tadmor are
+# UNKNOWN: the normal form of F(u, u) - f(u) keeps sqrt(u^4/4), which the polynomial fragment does not reduce to
+# u^2/2. correct_shock_speed and the entropy-solution claims rest on monotonicity, whose sufficiency row requires
+# consistency, so they stay at the empirical answer. Incomplete, never wrong: the finding is that the verdict
+# depends on how the flux is written.
 GODUNOV = {"consistent": "UNKNOWN", "conservative": "VERIFIED", "converges_order_p": "NOT_REFUTED",
            "correct_shock_speed": "NOT_REFUTED", "entropy_stable_tadmor": "UNKNOWN",
            "selects_entropy_solution": "NOT_REFUTED", "selects_entropy_solution_semidiscrete": "UNKNOWN",
            "monotone_under_cfl": "VERIFIED"}
+# the godunov row in the square form ((p - q + |p + q|)/2)^2/2, p = max(uL, 0), q = min(uR, 0), licensed by the
+# identities flux-equality-godunov-square-form and flux-equality-godunov-max-form-square-form (both VERIFIED), as
+# observed on 2026-12-16: every exact claim VERIFIED; converges_order_p has only the empirical study
+GODUNOV_SQUARE = {**GODUNOV, "consistent": "VERIFIED", "correct_shock_speed": "VERIFIED",
+                  "entropy_stable_tadmor": "VERIFIED", "selects_entropy_solution": "VERIFIED",
+                  "selects_entropy_solution_semidiscrete": "VERIFIED"}
 
 
 @pytest.fixture(scope="module")
@@ -64,7 +72,7 @@ def test_every_old_row_is_generated_unchanged_and_judged_the_same(spec, reports)
     """The definition of done: each generated row equals today's file (as loaded, and as JSON), the committed
     generated file loads to the same dict, and check() gives the same report on both."""
     rows = dict(zip(S.slugs(spec), S.scheme_rows(spec)))
-    assert set(rows) == set(OLD) | {"godunov"}
+    assert set(rows) == set(OLD) | {"godunov", "godunov-max-form"}
     for slug, name in OLD.items():
         path = ROOT / "schemes" / f"{name}.json"
         old = schemes.load(path)
@@ -73,18 +81,17 @@ def test_every_old_row_is_generated_unchanged_and_judged_the_same(spec, reports)
         assert schemes.check(old) == reports[slug], slug
 
 
-def test_every_identity_row_is_the_bench_file_and_judged_as_expected(spec, checked):
-    """The flux-equality identities of the milestone claims: each generated row is schemes/identity/<slug>.json
-    (the bench copy tests/test_stated_identity.py reads, with its expected verdict) and the committed generated
-    file."""
-    from test_stated_identity import EXPECTED
+def test_every_identity_row_is_generated_and_judged_as_expected(spec, checked):
+    """The flux-equality identities of the milestone claims: each generated row is the committed file, and its
+    verdict is the one tests/test_stated_identity.py expects (fixed before the checker ran)."""
+    from test_stated_identity import FLUX_EQUALITY
     rows = dict(zip(S.identity_slugs(spec), S.identity_rows(spec)))
-    assert len(rows) == 28 and set(rows) <= set(EXPECTED)
+    assert sorted(rows) == sorted(FLUX_EQUALITY) and len(rows) == 28
     for slug, row in rows.items():
-        path = ROOT / "schemes" / "identity" / f"{slug}.json"
-        assert row == json.loads(path.read_text()) == json.loads((OUT / f"{slug}.json").read_text()), slug
+        path = OUT / f"{slug}.json"
+        assert row == json.loads(path.read_text()), slug
         (v,) = checked(schemes.load(path))["claims"]
-        assert v["verdict"] == EXPECTED[slug], slug
+        assert v["verdict"] == FLUX_EQUALITY[slug], slug
 
 
 def test_identity_rows_refuse_what_the_format_does_not_say(spec):
@@ -100,11 +107,30 @@ def test_identity_rows_refuse_what_the_format_does_not_say(spec):
 
 
 def test_godunov_verdicts_as_observed(reports):
-    got = {v["claim"]: v["verdict"] for v in reports["godunov"]["claims"]}
+    got = {v["claim"]: v["verdict"] for v in reports["godunov-max-form"]["claims"]}
     assert got == GODUNOV
-    rows = {r["check"]: r for r in reports["godunov"]["checks"]}
+    rows = {r["check"]: r for r in reports["godunov-max-form"]["checks"]}
     assert rows["consistency"]["status"] == "UNKNOWN" and "not decided" in rows["consistency"]["detail"]
     assert rows["conservation"]["status"] == rows["monotonicity"]["status"] == "VERIFIED"
+    assert {v["claim"]: v["verdict"] for v in reports["godunov"]["claims"]} == GODUNOV_SQUARE
+
+
+def test_the_godunov_form_is_licensed_by_verified_identities(spec):
+    """The square form went in only on two VERIFIED flux_equality identities; the MANIFEST records them, and a
+    license that is not VERIFIED, or not about the scheme's flux, is refused."""
+    got = S.licenses(spec)
+    assert set(got) == {"godunov"} and got["godunov"]["identities"] == {
+        "flux-equality-godunov-square-form": "VERIFIED", "flux-equality-godunov-max-form-square-form": "VERIFIED"}
+    assert json.loads((OUT / "MANIFEST.json").read_text())["licensed_by"] == got
+    s = copy.deepcopy(spec)
+    s["identities"].append({"slug": "wrong", "name": "x", "scheme": "godunov",
+                            "stated_identity": {"form": "flux_equality", "target": "uL^2/2"}})
+    s["schemes"][S.slugs(s).index("godunov")]["licensed_by"]["identities"].append("wrong")
+    with pytest.raises(ValueError, match="not VERIFIED"):
+        S.licenses(s)
+    s["schemes"][S.slugs(s).index("godunov")]["licensed_by"]["identities"][-1] = "broken-flux-equality-godunov-min-form"
+    with pytest.raises(ValueError, match="no flux_equality identity of its flux"):
+        S.licenses(s)
 
 
 def test_the_statements_are_the_ones_certify_hands_to_lean(spec, reports, monkeypatch):
@@ -123,7 +149,9 @@ def test_the_statements_are_the_ones_certify_hands_to_lean(spec, reports, monkey
     assert not [s for s in ours if "not_stated" in s]
     monkeypatch.setattr(lean_cert.lean_backend, "check_batch", stub(False))
     lean_cert.certify([(r, copy.deepcopy(reports[s])) for s, r in zip(names, rows)])
-    assert given == [(s["theorem"], s["statement"]) for s in ours] and len(given) == 241
+    # 241 before the square form: the max form moved to godunov-max-form with the same statements; the other 40
+    # are those of the godunov row in the square form (consistency and Tadmor's check now VERIFIED, ...)
+    assert given == [(s["theorem"], s["statement"]) for s in ours] and len(given) == 281
     monkeypatch.setattr(lean_cert.lean_backend, "check_batch", stub(True))
     accepted = {s: copy.deepcopy(reports[s]) for s in names}
     lean_cert.certify([(r, accepted[s]) for s, r in zip(names, rows)])

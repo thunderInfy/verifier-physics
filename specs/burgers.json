@@ -197,7 +197,45 @@
   },
   {
    "slug": "godunov",
-   "name": "Godunov (exact Riemann solver), Burgers: F = max(f(max(uL, 0)), f(min(uR, 0)))",
+   "name": "Godunov (exact Riemann solver), Burgers: F = ((p - q + |p + q|)/2)^2/2 with p = max(uL, 0), q = min(uR, 0), the square of max(|p|, |q|) halved; written so on the identities flux-equality-godunov-square-form and flux-equality-godunov-max-form-square-form",
+   "scheme": {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
+   },
+   "named_claims": [
+    "consistent",
+    "conservative",
+    "converges_order_p",
+    "correct_shock_speed",
+    "entropy_stable_tadmor",
+    "selects_entropy_solution",
+    "selects_entropy_solution_semidiscrete",
+    "monotone_under_cfl"
+   ],
+   "shared": [
+    "test",
+    "claims.shock_speed",
+    "claims.entropy_rarefaction"
+   ],
+   "claims": {
+    "order": {
+     "combined": 1,
+     "space": 1,
+     "time": 1
+    },
+    "entropy_stability": {},
+    "monotone_cfl": "1"
+   },
+   "licensed_by": {
+    "identities": [
+     "flux-equality-godunov-square-form",
+     "flux-equality-godunov-max-form-square-form"
+    ],
+    "note": "the max form max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) = (a + b + |a - b|)/2, left consistent and entropy_stable_tadmor UNKNOWN (the normal form keeps sqrt(u^4/4)); this form is the same function: equal to the exact Riemann flux and to the max form, both stated identities VERIFIED (flux_equality). The max form stays as the row godunov-max-form"
+   }
+  },
+  {
+   "slug": "godunov-max-form",
+   "name": "Godunov, Burgers, in its max form F = max(f(max(uL, 0)), f(min(uR, 0))) with max(a, b) = (a + b + |a - b|)/2: the same flux as the godunov row (flux-equality-godunov-max-form-square-form), kept because its verdicts differ: how the flux is written moves them",
    "scheme": {
     "numerical_flux": "(((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2"
    },
@@ -708,7 +746,7 @@
   {
    "slug": "flux-equality-godunov-max-form",
    "name": "The Godunov row as written, max(f(max(uL, 0)), f(min(uR, 0))) with max(a, b) = (a + b + |a - b|)/2, equals the Godunov flux",
-   "scheme": "godunov",
+   "scheme": "godunov-max-form",
    "stated_identity": {
     "form": "flux_equality",
     "target": "godunov"
@@ -717,9 +755,7 @@
   {
    "slug": "flux-equality-godunov-square-form",
    "name": "The square form of the Godunov flux, ((p - q + |p + q|)/2)^2/2 with p = max(uL, 0), q = min(uR, 0), equals the Godunov flux",
-   "scheme": {
-    "numerical_flux": "((max(uL, 0) - min(uR, 0) + abs(max(uL, 0) + min(uR, 0)))/2)^2/2"
-   },
+   "scheme": "godunov",
    "stated_identity": {
     "form": "flux_equality",
     "target": "godunov"
@@ -728,10 +764,10 @@
   {
    "slug": "flux-equality-godunov-max-form-square-form",
    "name": "The two written forms of the Godunov flux are equal: the max form (the row as written) and the square form",
-   "scheme": "godunov",
+   "scheme": "godunov-max-form",
    "stated_identity": {
     "form": "flux_equality",
-    "target": "((max(uL, 0) - min(uR, 0) + abs(max(uL, 0) + min(uR, 0)))/2)^2/2"
+    "target": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
    }
   },
   {

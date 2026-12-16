@@ -19,9 +19,9 @@
   "broken-scaled-flux.json": "fb1d6099ff68dc81e71b058ea2dd24ddd71225726f66a4aa497684e5d8546316",
   "engquist-osher.json": "b1693b139d2735ff7de4f8e7fc1060730e949d8e858cca53f1c70a6058522731",
   "flux-equality-entropy-fix-godunov-transonic.json": "b66439c2fc8034a97c3cc1efb3ae5706dd1bfa946b7498b5d771f875439f4ecd",
-  "flux-equality-godunov-max-form-square-form.json": "693eaf09e4e9e5251b10d5c095872c95c81b82a64b265264e116be8e72fac44b",
+  "flux-equality-godunov-max-form-square-form.json": "ebac2fc575c48ba35faffe23704fa8a051d48cdab3fdc454a4247b3a65d28e93",
   "flux-equality-godunov-max-form.json": "3dd18ef3e039b230c7ea8b7c4e7b3e96ecc3af72cda0afba305dc2724f509525",
-  "flux-equality-godunov-square-form.json": "7fc56c79b298fb858aa009b8a03270d992969a42a9fa985ebfc9dcf924b2f889",
+  "flux-equality-godunov-square-form.json": "7ec8566644e865c6d0668df2ab5ee65e925b2b719286b3d94c25a46deb07f76c",
   "flux-equality-hll-godunov-nonnegative-states.json": "e24932d3d22dd8df9dfd5f132f7087b3c9c41f9c7398b7b893f9011f8dfdc156",
   "flux-equality-hll-middle-state.json": "241c03552189a764163c7b8976c22e87114b1618861428138cae926db15dedab",
   "flux-equality-hll-sonic-speeds-godunov-transonic.json": "6a8360332e51c2d43c1b348046d050d322d31ec9930c388ac8d58620e5b7c70b",
@@ -33,16 +33,25 @@
   "flux-equality-roe-average-rankine-hugoniot.json": "d9f89b177bf67cf701af88d70568be45bcd02aaa0c0ae7520c88c7f5bffe4770",
   "flux-equality-roe-single-wave.json": "68c554894a0f7dd24a7ec22cdff057b5e973af6f8d6b344b892cd2fc3e37908a",
   "flux-equality-stationary-shock-flux.json": "e8271c0fe0a9e5df9af222093ec7ac3f1f901010f3983f7e12edf60ac231fc23",
-  "godunov.json": "90da74baf389ca615018fd2cea83ddffa4c29a49b8e09be3357175759d09e869",
+  "godunov-max-form.json": "b60642b7cc5f26ecc73db526168c26a818886d5eee8cb083a495427668f41e80",
+  "godunov.json": "cd4a05c969be69f240a716e1e1760b9577515e7b26c09c063be036999cdb47e7",
   "lax-friedrichs.json": "ae72a68e2e69dbb4f45e5bd03ad03cd8b3df404e20f2daaee7f4ecf569a89eb0",
-  "lean_statements.md": "bb475e7384f00e150f3be021db3949d7687d583f285fb179753628439450da01",
-  "numerics_config.json": "872fcac90488094b5b4f26a3413fc1fa79fc9b3d36a11d19aec651c8aacf586d",
+  "lean_statements.md": "d0b97ecaaf0afb9c76732737b1e9e855bd5be1bd3424afbcb25223efb0c66bc4",
+  "numerics_config.json": "6c5a825d381eeb8354ec9e5ea899f6238f96d7896b65e6e4e3ffbf04b83e66ed",
   "roe-harten-fix.json": "3ae532a83146b33900b6ed5ffede3b44ab06823e18c891cd391957478973a015",
   "rusanov.json": "a8193ff7e5506b89a6e8e0c91fbb9d3bc29cbcb9bf785fa720e568b00d4cb89b"
  },
  "generator": "physverify.spec",
  "label": "generated, untrusted: regenerate with python -m physverify.spec, never edit",
- "licensed_by": {},
- "spec_sha256": "9130efcde93662bb6739e57451a5015f797439a436a97705d78f37f64cf1c57b",
+ "licensed_by": {
+  "godunov": {
+   "identities": {
+    "flux-equality-godunov-max-form-square-form": "VERIFIED",
+    "flux-equality-godunov-square-form": "VERIFIED"
+   },
+   "note": "the max form max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) = (a + b + |a - b|)/2, left consistent and entropy_stable_tadmor UNKNOWN (the normal form keeps sqrt(u^4/4)); this form is the same function: equal to the exact Riemann flux and to the max form, both stated identities VERIFIED (flux_equality). The max form stays as the row godunov-max-form"
+  }
+ },
+ "spec_sha256": "b13ec2608081a647eda2ff6e6e43da4e6345d20089b7e29386a88276edd4f8ce",
  "system": "burgers"
 }

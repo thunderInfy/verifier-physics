@@ -150,9 +150,9 @@ def identity_rows(spec: dict) -> list[dict]:
 
 def licenses(spec: dict) -> dict:
     """scheme slug -> {"note", "identities": {identity slug: status}} for every scheme with `licensed_by`: each
-    licensing identity is a flux_equality row about that scheme's flux (it carries the scheme's block), and its
-    status as `check` gives it must be VERIFIED, else ValueError: a written form is only swapped in on a proven
-    equality."""
+    licensing identity is a flux_equality row about that scheme's flux (it carries the scheme's block as its
+    left side, or states the flux as written as its target), and its status as `check` gives it must be VERIFIED,
+    else ValueError: a written form is only swapped in on a proven equality."""
     rows = dict(zip(identity_slugs(spec), identity_rows(spec)))
     out = {}
     for s in spec["schemes"]:
@@ -163,8 +163,10 @@ def licenses(spec: dict) -> dict:
         got = {}
         for name in lic["identities"]:
             row = rows.get(name)
-            if row is None or row["scheme"] != s["scheme"] or row["claims"]["stated_identity"].get("form") != \
-                    "flux_equality":
+            block = row["claims"]["stated_identity"] if row else {}
+            lhs = row is not None and row["scheme"] == s["scheme"] and "lhs" not in block
+            if block.get("form") != "flux_equality" or not (lhs or block.get("target") == s["scheme"].get(
+                    "numerical_flux")):
                 raise ValueError(f"schemes.{s['slug']}.licensed_by: {name!r} is no flux_equality identity of its flux")
             got[name] = next(r["status"] for r in check(row)["checks"] if r["check"] == "stated_identity")
             if got[name] != C.VERIFIED:

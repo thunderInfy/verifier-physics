@@ -2,7 +2,7 @@
  "claims": {
   "stated_identity": {
    "form": "flux_equality",
-   "target": "((max(uL, 0) - min(uR, 0) + abs(max(uL, 0) + min(uR, 0)))/2)^2/2"
+   "target": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
   }
  },
  "name": "The two written forms of the Godunov flux are equal: the max form (the row as written) and the square form",

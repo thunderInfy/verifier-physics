@@ -25,8 +25,12 @@ EXPECTED = {
     "broken-viscosity-lax-friedrichs": C.REFUTED,     # Q = lam*a^2 is Lax-Wendroff's
     "amplification-upwind": C.VERIFIED,
     "broken-amplification-upwind": C.REFUTED,
-    # flux_equality: the Burgers milestone claims (research/milestone-burgers/CLAIMS.md), generated from
-    # specs/burgers.json `identities`; a BROKEN twin for each
+}
+# flux_equality: the Burgers milestone claims (research/milestone-burgers/CLAIMS.md), stated in specs/burgers.json
+# `identities` and generated as rows into specs/generated/burgers/ (not copied here: schemes/ is read by the paper
+# scripts and the Lean store); a BROKEN twin for each
+G = S.parent.parent / "specs" / "generated" / "burgers"
+FLUX_EQUALITY = {
     "flux-equality-murman-godunov-shock": C.VERIFIED,                      # BA-01 part 1 B
     "flux-equality-stationary-shock-flux": C.VERIFIED,                     # BA-01 part 2
     "broken-flux-equality-stationary-shock-flux": C.REFUTED,
@@ -63,16 +67,18 @@ def _verdict(report):
     return v
 
 
-@pytest.mark.parametrize("name", EXPECTED)
-def test_bench_row(name, checked):
-    v = _verdict(checked(load(S / f"{name}.json")))
-    assert v["verdict"] == EXPECTED[name], v
+@pytest.mark.parametrize("path, want", [(S / f"{n}.json", v) for n, v in EXPECTED.items()]
+                         + [(G / f"{n}.json", v) for n, v in FLUX_EQUALITY.items()], ids=lambda x: getattr(x, "stem", x))
+def test_bench_row(path, want, checked):
+    v = _verdict(checked(load(path)))
+    assert v["verdict"] == want, v
     if v["verdict"] in (C.VERIFIED, C.REFUTED):
         assert v["guarantee"].startswith("exact")
 
 
 def test_every_spec_is_a_row():
     assert sorted(p.stem for p in S.glob("*.json")) == sorted(EXPECTED)
+    assert sorted(p.stem for p in G.glob("*flux-equality*.json")) == sorted(FLUX_EQUALITY)
 
 
 def _check(name, checked):

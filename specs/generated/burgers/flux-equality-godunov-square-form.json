@@ -13,6 +13,6 @@
   "flux": "u^2/2"
  },
  "scheme": {
-  "numerical_flux": "((max(uL, 0) - min(uR, 0) + abs(max(uL, 0) + min(uR, 0)))/2)^2/2"
+  "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
  }
 }

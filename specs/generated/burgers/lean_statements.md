@@ -1,4 +1,4 @@
-<!-- generated, untrusted: written by physverify.spec from the spec with sha256 9130efcde93662bb6739e57451a5015f797439a436a97705d78f37f64cf1c57b; do not edit -->
+<!-- generated, untrusted: written by physverify.spec from the spec with sha256 b13ec2608081a647eda2ff6e6e43da4e6345d20089b7e29386a88276edd4f8ce; do not edit -->
 
 # Lean statements of the scheme rows (generated, untrusted)
 
@@ -36,7 +36,8 @@ Predicates (definitions in lean/PhysVerify/Scheme.lean):
 | lax-friedrichs | 5 | 0 |
 | roe-harten-fix | 6 | 0 |
 | rusanov | 100 | 0 |
-| godunov | 74 | 0 |
+| godunov | 40 | 0 |
+| godunov-max-form | 74 | 0 |
 | broken-nonconservative | 8 | 0 |
 | broken-roe-no-entropy-fix | 12 | 0 |
 | broken-rusanov-wide-cfl | 6 | 0 |
@@ -3873,11 +3874,1091 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_0 + (-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_0 + v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_lam) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 + ((-3 : ℝ) / 2) * v_w_p1)
 ```
 
-## godunov: Godunov (exact Riemann solver), Burgers: F = max(f(max(uL, 0)), f(min(uR, 0)))
+## godunov: Godunov (exact Riemann solver), Burgers: F = ((p - q + |p + q|)/2)^2/2 with p = max(uL, 0), q = min(uR, 0), the square of max(|p|, |q|) halved; written so on the identities flux-equality-godunov-square-form and flux-equality-godunov-max-form-square-form
+
+### s4_consistency_0
+
+scheme `godunov`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+
+Statement:
+
+```text
+for all real lam:
+  if 0 < lam
+  for all states u:
+    then (((u + sqrt(u^2)) / 2 - (u - sqrt(u^2)) / 2 + sqrt(((u + sqrt(u^2)) / 2 + (u - sqrt(u^2)) / 2)^2)) / 2)^2 / 2 = u^2 / 2
+```
+
+Lean:
+
+```lean
+∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → ((((((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) - (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) = (((q 0) ^ (2 : ℕ)) / (2 : ℝ))
+```
+
+### s4_consistency_0_sqrt
+
+scheme `godunov`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+
+Statement:
+
+```text
+for all real lam:
+  if 0 < lam
+  for all states u:
+    then all of:
+      - 0 ≤ u^2
+      - 0 ≤ ((u + sqrt(u^2)) / 2 + (u - sqrt(u^2)) / 2)^2
+```
+
+Lean:
+
+```lean
+∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → 0 ≤ ((q 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ))
+```
 
 ### s4_conservation_0
 
 scheme `godunov`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+
+Statement:
+
+```text
+for all real lam:
+  if 0 < lam
+  then Conserves((u) ↦ True, (u_{j-2}, u_{j-1}, u_j, u_{j+1}, u_{j+2}) ↦ u_j - lam · ((((u_j + sqrt(u_j^2)) / 2 - (u_{j+1} - sqrt(u_{j+1}^2)) / 2 + sqrt(((u_j + sqrt(u_j^2)) / 2 + (u_{j+1} - sqrt(u_{j+1}^2)) / 2)^2)) / 2)^2 / 2 - (((u_{j-1} + sqrt(u_{j-1}^2)) / 2 - (u_j - sqrt(u_j^2)) / 2 + sqrt(((u_{j-1} + sqrt(u_{j-1}^2)) / 2 + (u_j - sqrt(u_j^2)) / 2)^2)) / 2)^2 / 2) - u_j)
+```
+
+Lean:
+
+```lean
+∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((((((q0 0) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) - (((qp1 0) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((((q0 0) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((qp1 0) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) - ((((((((qm1 0) + (Real.sqrt ((qm1 0) ^ (2 : ℕ)))) / (2 : ℝ)) - (((q0 0) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((((qm1 0) + (Real.sqrt ((qm1 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q0 0) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))))) - q0 0)
+```
+
+### s4_conservation_0_sqrt
+
+scheme `godunov`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+
+Statement:
+
+```text
+for all real lam:
+  if 0 < lam
+  for all states u_{j-2}, u_{j-1}, u_j, u_{j+1}, u_{j+2}:
+    then all of:
+      - 0 ≤ u_j^2
+      - 0 ≤ u_{j+1}^2
+      - 0 ≤ ((u_j + sqrt(u_j^2)) / 2 + (u_{j+1} - sqrt(u_{j+1}^2)) / 2)^2
+      - 0 ≤ u_{j-1}^2
+      - 0 ≤ ((u_{j-1} + sqrt(u_{j-1}^2)) / 2 + (u_j - sqrt(u_j^2)) / 2)^2
+```
+
+Lean:
+
+```lean
+∀ (lam : ℝ), 0 < lam → ∀ qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) qm2 → (fun q : Fin 1 → ℝ => True) qm1 → (fun q : Fin 1 → ℝ => True) q0 → (fun q : Fin 1 → ℝ => True) qp1 → (fun q : Fin 1 → ℝ => True) qp2 → 0 ≤ ((q0 0) ^ (2 : ℕ)) ∧ 0 ≤ ((qp1 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((q0 0) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((qp1 0) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)) ∧ 0 ≤ ((qm1 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((qm1 0) + (Real.sqrt ((qm1 0) ^ (2 : ℕ)))) / (2 : ℝ)) + (((q0 0) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ))
+```
+
+### s4_monotonicity_0
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_m1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
+```
+
+### s4_monotonicity_1
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_2
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_3
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_4
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_5
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_6
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_7
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_8
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_9
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_10
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_11
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_p1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
+```
+
+### s4_monotonicity_12
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_0 + w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_m1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_0 + v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
+```
+
+### s4_monotonicity_13
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_0 + w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_0 + v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_14
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_0 + w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_0 + v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_15
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_0 + w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_0 + v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_16
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_0 + w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_0 + v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_17
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_0 + w_p1
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_0 + v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_18
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_0 + (-w_p1)
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_m1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
+```
+
+### s4_monotonicity_19
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_0 + (-w_p1)
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
+```
+
+### s4_monotonicity_20
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_0 + (-w_p1)
+  if 0 ≤ w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_p1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
+```
+
+### s4_monotonicity_21
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_0 + (-w_p1)
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_22
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_0 + (-w_p1)
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
+```
+
+### s4_monotonicity_23
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ -w_0 + (-w_p1)
+  if 0 ≤ -w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_p1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
+```
+
+### s4_monotonicity_24
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ w_0 + w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_m1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (v_w_0 + v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
+```
+
+### s4_monotonicity_25
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ w_0 + w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (v_w_0 + v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
+```
+
+### s4_monotonicity_26
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ w_0 + w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (v_w_0 + v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_27
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_0 + (-w_m1)
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_28
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_0 + (-w_m1)
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_29
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_0 + (-w_m1)
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_30
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ w_0 + w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_m1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (v_w_0 + v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
+```
+
+### s4_monotonicity_31
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ w_0 + w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (v_w_0 + v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
+```
+
+### s4_monotonicity_32
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ w_0 + w_m1
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_p1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (v_w_0 + v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
+```
+
+### s4_monotonicity_33
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_0 + (-w_m1)
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ 0
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
+```
+
+### s4_monotonicity_34
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_0 + (-w_m1)
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ w_0 + 1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
+```
+
+### s4_monotonicity_35
+
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+
+Statement:
+
+```text
+for all real lam, w_0, w_m1, w_p1:
+  if 0 ≤ -w_0
+  if 0 ≤ -w_p1
+  if 0 ≤ w_m1
+  if 0 ≤ -w_0 + (-w_m1)
+  if 0 ≤ -w_m1 + 1
+  if 0 ≤ w_m1 + 1
+  if 0 ≤ -w_0 + 1
+  if 0 ≤ w_0 + 1
+  if 0 ≤ -w_p1 + 1
+  if 0 ≤ w_p1 + 1
+  if 0 ≤ lam
+  then 0 ≤ -w_p1
+```
+
+Lean:
+
+```lean
+∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
+```
+
+## godunov-max-form: Godunov, Burgers, in its max form F = max(f(max(uL, 0)), f(min(uR, 0))) with max(a, b) = (a + b + |a - b|)/2: the same flux as the godunov row (flux-equality-godunov-max-form-square-form), kept because its verdicts differ: how the flux is written moves them
+
+### s5_conservation_0
+
+scheme `godunov-max-form`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -3893,9 +4974,9 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((((((q0 0) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + (((((qp1 0) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) + (Real.sqrt (((((((q0 0) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) - (((((qp1 0) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) - ((((((((qm1 0) + (Real.sqrt ((qm1 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + (((((q0 0) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) + (Real.sqrt (((((((qm1 0) + (Real.sqrt ((qm1 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) - (((((q0 0) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - q0 0)
 ```
 
-### s4_conservation_0_sqrt
+### s5_conservation_0_sqrt
 
-scheme `godunov`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `godunov-max-form`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -3917,9 +4998,9 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) qm2 → (fun q : Fin 1 → ℝ => True) qm1 → (fun q : Fin 1 → ℝ => True) q0 → (fun q : Fin 1 → ℝ => True) qp1 → (fun q : Fin 1 → ℝ => True) qp2 → 0 ≤ ((q0 0) ^ (2 : ℕ)) ∧ 0 ≤ ((qp1 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((((q0 0) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) - (((((qp1 0) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) ^ (2 : ℕ)) ∧ 0 ≤ ((qm1 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((((qm1 0) + (Real.sqrt ((qm1 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) - (((((q0 0) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) ^ (2 : ℕ))
 ```
 
-### s4_monotonicity_0
+### s5_monotonicity_0
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3945,9 +5026,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_1
+### s5_monotonicity_1
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3973,9 +5054,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_2
+### s5_monotonicity_2
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4001,9 +5082,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_3
+### s5_monotonicity_3
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4029,9 +5110,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_4
+### s5_monotonicity_4
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4057,9 +5138,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_5
+### s5_monotonicity_5
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4085,9 +5166,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_6
+### s5_monotonicity_6
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4113,9 +5194,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_7
+### s5_monotonicity_7
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4141,9 +5222,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_8
+### s5_monotonicity_8
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4169,9 +5250,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_9
+### s5_monotonicity_9
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4197,9 +5278,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_10
+### s5_monotonicity_10
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4225,9 +5306,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_11
+### s5_monotonicity_11
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4253,9 +5334,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
 ```
 
-### s4_monotonicity_12
+### s5_monotonicity_12
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4281,9 +5362,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
 ```
 
-### s4_monotonicity_13
+### s5_monotonicity_13
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4309,9 +5390,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_14
+### s5_monotonicity_14
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4337,9 +5418,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_15
+### s5_monotonicity_15
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4365,9 +5446,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_16
+### s5_monotonicity_16
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4393,9 +5474,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_17
+### s5_monotonicity_17
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4421,9 +5502,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_18
+### s5_monotonicity_18
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4449,9 +5530,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_19
+### s5_monotonicity_19
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4477,9 +5558,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_20
+### s5_monotonicity_20
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4505,9 +5586,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_21
+### s5_monotonicity_21
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4533,9 +5614,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_22
+### s5_monotonicity_22
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4561,9 +5642,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_23
+### s5_monotonicity_23
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4589,9 +5670,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_24
+### s5_monotonicity_24
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4618,9 +5699,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
 ```
 
-### s4_monotonicity_25
+### s5_monotonicity_25
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4647,9 +5728,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_26
+### s5_monotonicity_26
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4676,9 +5757,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_27
+### s5_monotonicity_27
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4705,9 +5786,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_28
+### s5_monotonicity_28
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4734,9 +5815,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_29
+### s5_monotonicity_29
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4763,9 +5844,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_30
+### s5_monotonicity_30
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4792,9 +5873,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
 ```
 
-### s4_monotonicity_31
+### s5_monotonicity_31
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4821,9 +5902,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_32
+### s5_monotonicity_32
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4850,9 +5931,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_33
+### s5_monotonicity_33
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4879,9 +5960,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_34
+### s5_monotonicity_34
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4908,9 +5989,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_35
+### s5_monotonicity_35
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4937,9 +6018,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ (v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_36
+### s5_monotonicity_36
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4966,9 +6047,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
 ```
 
-### s4_monotonicity_37
+### s5_monotonicity_37
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4995,9 +6076,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_38
+### s5_monotonicity_38
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5024,9 +6105,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_39
+### s5_monotonicity_39
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5053,9 +6134,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_40
+### s5_monotonicity_40
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5082,9 +6163,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_41
+### s5_monotonicity_41
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5111,9 +6192,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_42
+### s5_monotonicity_42
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5140,9 +6221,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
 ```
 
-### s4_monotonicity_43
+### s5_monotonicity_43
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5169,9 +6250,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_44
+### s5_monotonicity_44
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5198,9 +6279,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
 ```
 
-### s4_monotonicity_45
+### s5_monotonicity_45
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5227,9 +6308,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_46
+### s5_monotonicity_46
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5256,9 +6337,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_47
+### s5_monotonicity_47
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5285,9 +6366,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
 ```
 
-### s4_monotonicity_48
+### s5_monotonicity_48
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5314,9 +6395,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
 ```
 
-### s4_monotonicity_49
+### s5_monotonicity_49
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5343,9 +6424,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_50
+### s5_monotonicity_50
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5372,9 +6453,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_51
+### s5_monotonicity_51
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5401,9 +6482,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_52
+### s5_monotonicity_52
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5430,9 +6511,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_53
+### s5_monotonicity_53
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5459,9 +6540,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_54
+### s5_monotonicity_54
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5488,9 +6569,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_55
+### s5_monotonicity_55
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5517,9 +6598,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_56
+### s5_monotonicity_56
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5546,9 +6627,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_57
+### s5_monotonicity_57
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5575,9 +6656,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_58
+### s5_monotonicity_58
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5604,9 +6685,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_59
+### s5_monotonicity_59
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5633,9 +6714,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_60
+### s5_monotonicity_60
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5662,9 +6743,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_m1)
 ```
 
-### s4_monotonicity_61
+### s5_monotonicity_61
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5691,9 +6772,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_62
+### s5_monotonicity_62
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5720,9 +6801,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
 ```
 
-### s4_monotonicity_63
+### s5_monotonicity_63
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5749,9 +6830,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_64
+### s5_monotonicity_64
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5778,9 +6859,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_65
+### s5_monotonicity_65
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5807,9 +6888,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ (v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ) + ((-1 : ℝ) / 2) * v_w_m1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
 ```
 
-### s4_monotonicity_66
+### s5_monotonicity_66
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5836,9 +6917,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_67
+### s5_monotonicity_67
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5865,9 +6946,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((1 : ℝ))
 ```
 
-### s4_monotonicity_68
+### s5_monotonicity_68
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5894,9 +6975,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((-1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ ((-1 : ℝ) * v_w_p1)
 ```
 
-### s4_monotonicity_69
+### s5_monotonicity_69
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5923,9 +7004,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s4_monotonicity_70
+### s5_monotonicity_70
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5952,9 +7033,9 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_p1) → 0 ≤ (((1 : ℝ) / 2) * v_w_p1 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1) → 0 ≤ (((1 : ℝ) / 2) * v_w_0 ^ (2 : ℕ)) → 0 ≤ ((-1 : ℝ) * v_w_m1 + (1 : ℝ)) → 0 ≤ (v_w_m1 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_0 + (1 : ℝ)) → 0 ≤ (v_w_0 + (1 : ℝ)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + (1 : ℝ)) → 0 ≤ (v_w_p1 + (1 : ℝ)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0 + (1 : ℝ))
 ```
 
-### s4_monotonicity_71
+### s5_monotonicity_71
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov-max-form`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5983,7 +7064,7 @@ Lean:
 
 ## broken-nonconservative: BROKEN: non-conservative upwind for Burgers, u_t + u u_x = 0 discretized directly
 
-### s5_conservation_0
+### s6_conservation_0
 
 scheme `broken-nonconservative`, check `conservation` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
@@ -6002,7 +7083,7 @@ Lean:
 ¬ (∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * (((((q0 0) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) * ((q0 0) - (qm1 0))) + ((((q0 0) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) / (2 : ℝ)) * ((qp1 0) - (q0 0)))))) - q0 0))
 ```
 
-### s5_conservation_0_sqrt
+### s6_conservation_0_sqrt
 
 scheme `broken-nonconservative`, check `conservation` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
@@ -6021,7 +7102,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) qm2 → (fun q : Fin 1 → ℝ => True) qm1 → (fun q : Fin 1 → ℝ => True) q0 → (fun q : Fin 1 → ℝ => True) qp1 → (fun q : Fin 1 → ℝ => True) qp2 → 0 ≤ ((q0 0) ^ (2 : ℕ))
 ```
 
-### s5_monotonicity_0
+### s6_monotonicity_0
 
 scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
@@ -6046,7 +7127,7 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_lam) → 0 ≤ (v_w_0)
 ```
 
-### s5_monotonicity_1
+### s6_monotonicity_1
 
 scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
@@ -6071,7 +7152,7 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_lam) → 0 ≤ ((-2 : ℝ) * v_w_0 + v_w_m1 + (1 : ℝ))
 ```
 
-### s5_monotonicity_2
+### s6_monotonicity_2
 
 scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
@@ -6096,7 +7177,7 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ (v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s5_monotonicity_3
+### s6_monotonicity_3
 
 scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
@@ -6121,7 +7202,7 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_lam) → 0 ≤ (0)
 ```
 
-### s5_monotonicity_4
+### s6_monotonicity_4
 
 scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
@@ -6146,7 +7227,7 @@ Lean:
 ∀ v_lam v_w_0 v_w_m1 v_w_p1 : ℝ, 0 ≤ ((-1 : ℝ) * v_w_0) → 0 ≤ ((-1 : ℝ) * v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_m1 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_0 + ((1 : ℝ) / 3)) → 0 ≤ ((-1 : ℝ) * v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_w_p1 + ((1 : ℝ) / 3)) → 0 ≤ (v_lam) → 0 ≤ ((2 : ℝ) * v_w_0 + (-1 : ℝ) * v_w_p1 + (1 : ℝ))
 ```
 
-### s5_monotonicity_5
+### s6_monotonicity_5
 
 scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
@@ -6173,7 +7254,7 @@ Lean:
 
 ## broken-roe-no-entropy-fix: BROKEN: Roe (Murman) flux for Burgers without an entropy fix
 
-### s6_consistency_0
+### s7_consistency_0
 
 scheme `broken-roe-no-entropy-fix`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
@@ -6192,7 +7273,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (((((q 0) ^ (2 : ℕ)) + ((q 0) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((q 0) + (q 0)) / (2 : ℝ)) ^ (2 : ℕ))) * ((q 0) - (q 0))) / (2 : ℝ))) = (((q 0) ^ (2 : ℕ)) / (2 : ℝ))
 ```
 
-### s6_consistency_0_sqrt
+### s7_consistency_0_sqrt
 
 scheme `broken-roe-no-entropy-fix`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
@@ -6211,7 +7292,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → 0 ≤ ((((q 0) + (q 0)) / (2 : ℝ)) ^ (2 : ℕ))
 ```
 
-### s6_conservation_0
+### s7_conservation_0
 
 scheme `broken-roe-no-entropy-fix`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
@@ -6229,7 +7310,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * ((((((q0 0) ^ (2 : ℕ)) + ((qp1 0) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((q0 0) + (qp1 0)) / (2 : ℝ)) ^ (2 : ℕ))) * ((qp1 0) - (q0 0))) / (2 : ℝ))) - (((((qm1 0) ^ (2 : ℕ)) + ((q0 0) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((qm1 0) + (q0 0)) / (2 : ℝ)) ^ (2 : ℕ))) * ((q0 0) - (qm1 0))) / (2 : ℝ)))))) - q0 0)
 ```
 
-### s6_conservation_0_sqrt
+### s7_conservation_0_sqrt
 
 scheme `broken-roe-no-entropy-fix`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
@@ -6250,7 +7331,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) qm2 → (fun q : Fin 1 → ℝ => True) qm1 → (fun q : Fin 1 → ℝ => True) q0 → (fun q : Fin 1 → ℝ => True) qp1 → (fun q : Fin 1 → ℝ => True) qp2 → 0 ≤ ((((q0 0) + (qp1 0)) / (2 : ℝ)) ^ (2 : ℕ)) ∧ 0 ≤ ((((qm1 0) + (q0 0)) / (2 : ℝ)) ^ (2 : ℕ))
 ```
 
-### s6_entropy_stability_ref
+### s7_entropy_stability_ref
 
 scheme `broken-roe-no-entropy-fix`, check `entropy_stability` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean); semi-discrete inequality only, time stepping not certified"; bears on: entropy_stable_tadmor (EQUIVALENT), selects_entropy_solution_semidiscrete (SUFFICIENT)
 
@@ -6270,7 +7351,7 @@ Lean:
 ¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ ((((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uR ^ (2 : ℕ)) / (2 : ℝ))) - ((uR ^ (3 : ℕ)) / (3 : ℝ))) - ((((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) * ((uL ^ (2 : ℕ)) / (2 : ℝ))) - ((uL ^ (3 : ℕ)) / (3 : ℝ)))) - ((((((2 : ℝ) * uR) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ))) - ((((2 : ℝ) * uL) * (2 : ℝ)) / ((2 : ℝ) ^ (2 : ℕ)))) * ((((uL ^ (2 : ℕ)) + (uR ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((uL + uR) / (2 : ℝ)) ^ (2 : ℕ))) * (uR - uL)) / (2 : ℝ))))))
 ```
 
-### s6_entropy_stability_ref_sqrt
+### s7_entropy_stability_ref_sqrt
 
 scheme `broken-roe-no-entropy-fix`, check `entropy_stability` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean); semi-discrete inequality only, time stepping not certified"; bears on: entropy_stable_tadmor (EQUIVALENT), selects_entropy_solution_semidiscrete (SUFFICIENT)
 
@@ -6289,7 +7370,7 @@ Lean:
 ∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ (((uL + uR) / (2 : ℝ)) ^ (2 : ℕ))
 ```
 
-### s6_monotonicity_ref
+### s7_monotonicity_ref
 
 scheme `broken-roe-no-entropy-fix`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
@@ -6308,7 +7389,7 @@ Lean:
 ¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((u0 + up1) / (2 : ℝ)) ^ (2 : ℕ))) * (up1 - u0)) / (2 : ℝ))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt (((um1 + u0) / (2 : ℝ)) ^ (2 : ℕ))) * (u0 - um1)) / (2 : ℝ))))))))
 ```
 
-### s6_monotonicity_ref_sqrt
+### s7_monotonicity_ref_sqrt
 
 scheme `broken-roe-no-entropy-fix`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
@@ -6329,7 +7410,7 @@ Lean:
 ∀ lam : ℝ, 0 < lam → ∀ um1 u0 up1 : ℝ, 0 ≤ (((u0 + up1) / (2 : ℝ)) ^ (2 : ℕ)) ∧ 0 ≤ (((um1 + u0) / (2 : ℝ)) ^ (2 : ℕ))
 ```
 
-### s6_steady_nonentropy_step_ref
+### s7_steady_nonentropy_step_ref
 
 scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution (NECESSARY)
 
@@ -6355,7 +7436,7 @@ Lean:
 ((-1 : ℝ) < (1 : ℝ) ∧ ((-1 : ℝ)) < ((1 : ℝ))) ∧ ∀ lam : ℝ, 0 < lam → ((-1 : ℝ) - (lam * ((((((-1 : ℝ) ^ (2 : ℕ)) + ((-1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (-1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((-1 : ℝ) - (-1 : ℝ))) / (2 : ℝ))) - (((((-1 : ℝ) ^ (2 : ℕ)) + ((-1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (-1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((-1 : ℝ) - (-1 : ℝ))) / (2 : ℝ)))))) = (-1 : ℝ) ∧ ((1 : ℝ) - (lam * ((((((1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (1 : ℝ))) / (2 : ℝ))) - (((((1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (1 : ℝ))) / (2 : ℝ)))))) = (1 : ℝ) ∧ ((-1 : ℝ) - (lam * ((((((-1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (-1 : ℝ))) / (2 : ℝ))) - (((((-1 : ℝ) ^ (2 : ℕ)) + ((-1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (-1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((-1 : ℝ) - (-1 : ℝ))) / (2 : ℝ)))))) = (-1 : ℝ) ∧ ((1 : ℝ) - (lam * ((((((1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (1 : ℝ))) / (2 : ℝ))) - (((((-1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (-1 : ℝ))) / (2 : ℝ)))))) = (1 : ℝ)
 ```
 
-### s6_steady_nonentropy_step_ref_sqrt
+### s7_steady_nonentropy_step_ref_sqrt
 
 scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution (NECESSARY)
 
@@ -6376,7 +7457,7 @@ Lean:
 ∀ lam : ℝ, 0 < lam → 0 ≤ ((((-1 : ℝ) + (-1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ)) ∧ 0 ≤ ((((1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ)) ∧ 0 ≤ ((((-1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))
 ```
 
-### s6_steady_nonentropy_step_semidiscrete_ref
+### s7_steady_nonentropy_step_semidiscrete_ref
 
 scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step_semidiscrete` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (NECESSARY)
 
@@ -6400,7 +7481,7 @@ Lean:
 ((-1 : ℝ) < (1 : ℝ) ∧ ((-1 : ℝ)) < ((1 : ℝ))) ∧ ∀ lam : ℝ, 0 < lam → (((((-1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (-1 : ℝ))) / (2 : ℝ))) = (((((-1 : ℝ) ^ (2 : ℕ)) + ((-1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (-1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((-1 : ℝ) - (-1 : ℝ))) / (2 : ℝ))) ∧ (((((1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (1 : ℝ))) / (2 : ℝ))) = (((((-1 : ℝ) ^ (2 : ℕ)) + ((1 : ℝ) ^ (2 : ℕ))) / (4 : ℝ)) - (((Real.sqrt ((((-1 : ℝ) + (1 : ℝ)) / (2 : ℝ)) ^ (2 : ℕ))) * ((1 : ℝ) - (-1 : ℝ))) / (2 : ℝ)))
 ```
 
-### s6_steady_nonentropy_step_semidiscrete_ref_sqrt
+### s7_steady_nonentropy_step_semidiscrete_ref_sqrt
 
 scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step_semidiscrete` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (NECESSARY)
 
@@ -6423,7 +7504,7 @@ Lean:
 
 ## broken-rusanov-wide-cfl: BROKEN: Rusanov for Burgers claimed monotone for dt/dx*max|u| <= 1 (the sharp bound is 1/3)
 
-### s7_consistency_0
+### s8_consistency_0
 
 scheme `broken-rusanov-wide-cfl`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT)
 
@@ -6442,7 +7523,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (((((q 0) ^ (2 : ℕ)) + ((q 0) ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt ((q 0) ^ (2 : ℕ))) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt ((q 0) ^ (2 : ℕ))) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * ((q 0) - (q 0)))) = (((q 0) ^ (2 : ℕ)) / (2 : ℝ))
 ```
 
-### s7_consistency_0_sqrt
+### s8_consistency_0_sqrt
 
 scheme `broken-rusanov-wide-cfl`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT)
 
@@ -6463,7 +7544,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → 0 ≤ ((q 0) ^ (2 : ℕ)) ∧ 0 ≤ (((Real.sqrt ((q 0) ^ (2 : ℕ))) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) ^ (2 : ℕ))
 ```
 
-### s7_conservation_0
+### s8_conservation_0
 
 scheme `broken-rusanov-wide-cfl`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT)
 
@@ -6481,7 +7562,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * ((((((q0 0) ^ (2 : ℕ)) + ((qp1 0) ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt ((q0 0) ^ (2 : ℕ))) + (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt ((q0 0) ^ (2 : ℕ))) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * ((qp1 0) - (q0 0)))) - (((((qm1 0) ^ (2 : ℕ)) + ((q0 0) ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt ((qm1 0) ^ (2 : ℕ))) + (Real.sqrt ((q0 0) ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt ((qm1 0) ^ (2 : ℕ))) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * ((q0 0) - (qm1 0))))))) - q0 0)
 ```
 
-### s7_conservation_0_sqrt
+### s8_conservation_0_sqrt
 
 scheme `broken-rusanov-wide-cfl`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT)
 
@@ -6505,7 +7586,7 @@ Lean:
 ∀ (lam : ℝ), 0 < lam → ∀ qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) qm2 → (fun q : Fin 1 → ℝ => True) qm1 → (fun q : Fin 1 → ℝ => True) q0 → (fun q : Fin 1 → ℝ => True) qp1 → (fun q : Fin 1 → ℝ => True) qp2 → 0 ≤ ((q0 0) ^ (2 : ℕ)) ∧ 0 ≤ ((qp1 0) ^ (2 : ℕ)) ∧ 0 ≤ (((Real.sqrt ((q0 0) ^ (2 : ℕ))) - (Real.sqrt ((qp1 0) ^ (2 : ℕ)))) ^ (2 : ℕ)) ∧ 0 ≤ ((qm1 0) ^ (2 : ℕ)) ∧ 0 ≤ (((Real.sqrt ((qm1 0) ^ (2 : ℕ))) - (Real.sqrt ((q0 0) ^ (2 : ℕ)))) ^ (2 : ℕ))
 ```
 
-### s7_monotonicity_ref
+### s8_monotonicity_ref
 
 scheme `broken-rusanov-wide-cfl`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: monotone_under_cfl (EQUIVALENT)
 
@@ -6524,7 +7605,7 @@ Lean:
 ¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ ((-1 : ℝ) * lam * x + (1 : ℝ)) ∧ 0 ≤ (lam * x + (1 : ℝ))) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1))))))))
 ```
 
-### s7_monotonicity_ref_sqrt
+### s8_monotonicity_ref_sqrt
 
 scheme `broken-rusanov-wide-cfl`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: monotone_under_cfl (EQUIVALENT)
 
@@ -6550,7 +7631,7 @@ Lean:
 
 ## broken-scaled-flux: BROKEN: Lax-Friedrichs for Burgers with the physical flux scaled by 1.01
 
-### s8_consistency_0
+### s9_consistency_0
 
 scheme `broken-scaled-flux`, check `consistency` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT)
 
@@ -6570,7 +7651,7 @@ Lean:
 ¬ (∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → (((((101 : ℝ) / 100) * (((q 0) ^ (2 : ℕ)) + ((q 0) ^ (2 : ℕ)))) / (4 : ℝ)) - (((q 0) - (q 0)) / ((2 : ℝ) * lam))) = (((q 0) ^ (2 : ℕ)) / (2 : ℝ)))
 ```
 
-### s8_conservation_0
+### s9_conservation_0
 
 scheme `broken-scaled-flux`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT)
 
