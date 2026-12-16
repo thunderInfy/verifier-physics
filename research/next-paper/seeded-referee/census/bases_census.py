@@ -4,6 +4,9 @@ bases, and the census gate's m_a per confirmatory atom under the final planting 
 Usage (from the repository root):
   uv run python research/next-paper/seeded-referee/census/bases_census.py           # write BASES.md next to this file
   uv run python research/next-paper/seeded-referee/census/bases_census.py --check   # exit 1 if BASES.md would differ
+  ... bases_census.py --labels research/next-paper/seeded-referee/bases/relabel-a1/labels.json \
+        --out research/next-paper/seeded-referee/census/BASES-a1.md [--check]
+                                                      # PREREG Amendment 1: the census on the relabel (amended harness)
 
 Reads only; no Lean. CENSUS.md and census.py are untouched (census.py's functions are imported, not changed).
 The bases are the texts `bases/labels.json` classes "usable" (MATCH, OS-PROVED, LC-PROVED): eligible and not
@@ -45,9 +48,9 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def bases() -> list[dict]:
+def bases(labels: Path = LABELS) -> list[dict]:
     """One entry per usable text (a writer run and id), with its first unit key's row, cluster and claim kind."""
-    lab = json.loads(LABELS.read_text())
+    lab = json.loads(labels.read_text())
     store = {u["key"]: u for u in json.loads(CEN.STORE_UNITS.read_text())["units"]}
     st = {run: json.loads((ROOT / v["statements"]).read_text()) for run, v in lab["inputs"].items()}
     seen, out = {}, []
@@ -98,25 +101,38 @@ def census_rule_clusters(bs: list[dict]) -> dict[str, int]:
     return out
 
 
-def render() -> str:
-    bs = CEN.census(bases())
+def render(labels: Path = LABELS, out: Path = OUT) -> str:
+    bs = CEN.census(bases(labels))
     kinds = sorted({b["claims"] for b in bs})
     g = gate(bs)
     cr = census_rule_clusters(bs)
-    inputs = [LABELS] + [ROOT / v["statements"] for v in json.loads(LABELS.read_text())["inputs"].values()] + [
+    inputs = [labels] + [ROOT / v["statements"] for v in json.loads(labels.read_text())["inputs"].values()] + [
         CEN.STORE_UNITS, CEN.HARNESS / "leanterm.py", CEN.HARNESS / "structure.py", HERE / "census.py",
         SR / "probe" / "plant.py", SR / "probe" / "v4" / "plant4.py", SR / "harness" / "witness.py"]
-    lines = [
-        "# Seeded-referee study: the census on the actual bases",
-        "",
-        "Written by `bases_census.py` (same directory); do not edit. `uv run python research/next-paper/seeded-referee/"
-        "census/bases_census.py --check` from the repository root reproduces it byte for byte. `CENSUS.md` (the census "
-        "before the base writer run) is unchanged.",
+    lab_rel = labels.relative_to(ROOT).as_posix()
+    if labels == LABELS:
+        head = [
+            "# Seeded-referee study: the census on the actual bases",
+            "",
+            "Written by `bases_census.py` (same directory); do not edit. `uv run python research/next-paper/"
+            "seeded-referee/census/bases_census.py --check` from the repository root reproduces it byte for byte. "
+            "`CENSUS.md` (the census before the base writer run) is unchanged."]
+    else:
+        head = [
+            "# Seeded-referee study: the census on the actual bases, relabelled on the amended harness (PREREG.md "
+            "Amendment 1)",
+            "",
+            "Written by `bases_census.py` (same directory); do not edit. `uv run python research/next-paper/"
+            f"seeded-referee/census/bases_census.py --labels {lab_rel} --out {out.relative_to(ROOT).as_posix()} "
+            "--check` from the repository root reproduces it byte for byte. `BASES.md` (the census on the first "
+            "labelling, `bases/labels.json`) and `CENSUS.md` (the census before the base writer run) are unchanged."]
+    lines = head + [
         "",
         "Inputs (sha256):",
         *[f"- `{p.relative_to(ROOT).as_posix()}` {sha(p)}" for p in inputs],
         "",
-        f"Bases: the {len(bs)} usable texts of `bases/labels.json` (MATCH, OS-PROVED, LC-PROVED), in "
+        f"Bases: the {len(bs)} usable texts of `{lab_rel.removeprefix('research/next-paper/seeded-referee/')}` "
+        "(MATCH, OS-PROVED, LC-PROVED), in "
         f"{len({b['cluster'] for b in bs})} draw clusters and {len({b['spec_file'] for b in bs})} spec files. "
         "BINDER-ORDER bases, natural errors and dropped bases are not in it (PREREG.md section 7).",
         "",
@@ -158,15 +174,18 @@ def render() -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="exit 1 if BASES.md would differ")
+    ap.add_argument("--check", action="store_true", help="exit 1 if the output would differ")
+    ap.add_argument("--labels", type=Path, default=LABELS, help="the label table (default: bases/labels.json)")
+    ap.add_argument("--out", type=Path, default=OUT, help="the output file (default: BASES.md)")
     a = ap.parse_args(argv)
-    text = render()
+    labels, out = a.labels.resolve(), a.out.resolve()
+    text = render(labels, out)
     if a.check:
-        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == text
-        print("ok" if same else f"differs: {OUT.relative_to(ROOT)}")
+        same = out.is_file() and out.read_text(encoding="utf-8") == text
+        print("ok" if same else f"differs: {out.relative_to(ROOT)}")
         return 0 if same else 1
-    OUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    out.write_text(text, encoding="utf-8")
+    print(f"wrote {out.relative_to(ROOT)}")
     return 0
 
 
