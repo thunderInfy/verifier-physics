@@ -1,7 +1,9 @@
 """The seeded-referee base labels (PREREG.md sections 7 and 8): the base writer run's committed records
 (bases/runs/SHA256SUMS), the label table bases/labels.json and its rendered files (bases/labels.py --check), and the
 census on the bases (census/bases_census.py --check). No Lean: the labels are read from the committed Lean runs in
-bases/lean/."""
+bases/lean/. PREREG.md Amendment 1: the relabel on the amended harness tree in bases/relabel-a1/ (its SHA256SUMS, its
+coverage of the 76 texts, labels.py --out-dir --check, the census BASES-a1.md --check, COMPARE.md --check, and the
+sha256 values the amendment cites)."""
 
 from __future__ import annotations
 
@@ -114,3 +116,98 @@ def test_bases_census_check():
     r = subprocess.run([sys.executable, str(SR / "census" / "bases_census.py"), "--check"], cwd=ROOT,
                        capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+# ---- PREREG Amendment 1: the relabel on the amended harness tree (bases/relabel-a1/) ----------------------------------
+
+RELABEL = BASES / "relabel-a1"
+RELABEL_HEAD = "5698904ad02481e3fcb619dc50c0a7ad0f0838d4"     # the harness pin of Amendment 1, HEAD of every relabel run
+
+
+def test_relabel_sha256sums():
+    lines = (RELABEL / "SHA256SUMS").read_text().splitlines()
+    listed = dict(reversed(ln.split("  ", 1)) for ln in lines)
+    files = {p.relative_to(RELABEL).as_posix() for p in RELABEL.rglob("*")
+             if p.is_file() and p.name not in ("SHA256SUMS", "COMPARE.md")}
+    assert set(listed) == files
+    assert {"labels.json", "LABELS.md", "coverage.txt"} <= files
+    assert [ln.split("  ", 1)[1] for ln in lines] == sorted(listed, key=lambda s: s.encode())
+    for path, h in listed.items():
+        assert _sha(RELABEL / path) == h, path
+
+
+def test_relabel_runs_one_batch_each_on_the_amended_tree(labels_mod):
+    from test_seeded_harness_pin import AMENDED_TREE
+    assert labels_mod.AMENDED_TREE == AMENDED_TREE
+    for run in ("k1", "k2", "k3", "s1", "s2"):
+        txt = (RELABEL / "lean" / run / "run.txt").read_text()
+        assert f"HEAD {RELABEL_HEAD}" in txt and f"harness tree {AMENDED_TREE}" in txt, run
+        assert ": 0\n" in txt and txt.rstrip().endswith("exit 0"), run
+        assert not (RELABEL / "lean" / run / "batches.json").exists(), run
+        assert not (RELABEL / "lean" / run / "alone").exists(), run
+
+
+def test_relabel_covers_the_76_texts(labels_mod):
+    old = json.loads((BASES / "labels.json").read_text())
+    lab = json.loads((RELABEL / "labels.json").read_text())
+    assert lab["harness_tree"] == labels_mod.AMENDED_TREE
+    rows = lab["rows"]
+    assert len({(r["run"], r["id"]) for r in rows}) == 76 and len(rows) == 77
+    assert len({(r["run"], r["id"]) for r in rows if r["run"] in ("k1", "k2", "k3")}) == 56
+    assert len({(r["run"], r["id"]) for r in rows if r["run"] in ("s1", "s2")}) == 20
+
+    def key(r):
+        return r["run"], r["id"], r["key"]
+    assert sorted(map(key, rows)) == sorted(map(key, old["rows"]))
+    assert not any(r["label"] == "HARNESS_ERROR" for r in rows)
+    for r in rows:
+        assert r["class"] == labels_mod.klass(r["label"])
+    for run, v in lab["inputs"].items():
+        assert "split" not in v, run
+
+
+def test_relabel_labels_check(labels_mod):
+    outs = labels_mod.outputs(labels_mod.RELABEL_A1, labels_mod.AMENDED_TREE)
+    assert set(outs) == set(labels_mod.out_files(labels_mod.RELABEL_A1.resolve()))
+    for p, text in outs.items():
+        assert p.read_text(encoding="utf-8") == text, p.name
+
+
+def test_relabel_census_check():
+    r = subprocess.run([sys.executable, str(SR / "census" / "bases_census.py"), "--labels",
+                        str(RELABEL / "labels.json"), "--out", str(SR / "census" / "BASES-a1.md"), "--check"],
+                       cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_relabel_compare_check():
+    """COMPARE.md runs git on fixed commits of main (first labelling, relabel, probe, controls)."""
+    from conftest import assert_on_history
+    for c in ("2103544b797f0f31ebca26c582e5d5d9884afb73", "8418adcb3b6b6eacf0eff447611b1eaee4fd2c4b", RELABEL_HEAD,
+              "e09e53d290ef92a9cff6a8ff8e9f3427a80750d7", "1b138c98107d64ddcd52910d8849f1874765fdaa"):
+        assert_on_history(c)
+    r = subprocess.run([sys.executable, str(BASES / "compare_a1.py"), "--check"], cwd=ROOT, capture_output=True,
+                       text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+    assert r.returncode == 0, r.stdout + r.stderr
+    text = (RELABEL / "COMPARE.md").read_text(encoding="utf-8")
+    assert "0 change(s) outside the 6 former HARNESS_ERROR texts" in text
+    assert "relabel: 11 (expected 11" in text
+    assert "THE TREES DIFFER" not in text and "No hit:" in text
+
+
+def test_amendment_1_cites_the_files_as_committed():
+    """Every sha256 PREREG.md Amendment 1 cites is the file's, and the 11 'Fin 1' bases it lists are the relabel's."""
+    prereg = (SR / "PREREG.md").read_text(encoding="utf-8")
+    am = prereg.split("\n### Amendment 1 (2026-12-16)", 1)[1].split("\n## Revisions of the draft\n", 1)[0]
+    cited = {"bases/relabel-a1/labels.json", "bases/labels.json", "bases/relabel-a1/COMPARE.md",
+             "census/BASES-a1.md", "harness/CODED_ERRORS.md", "harness/controls-v4/SHA256SUMS", "harness/leanrun.py"}
+    for path in cited:
+        assert _sha(SR / path) in am, path
+    import re
+    assert len(set(re.findall(r"\b[0-9a-f]{64}\b", am))) == len(cited)
+    lab = json.loads((RELABEL / "labels.json").read_text())
+    fin = sorted((r["run"], r["id"]) for r in lab["rows"] if "bound variable type: ℝ vs ((Fin 1) → ℝ)" in
+                 (r.get("detail") or ""))
+    assert fin == [("k2", w) for w in ("w02", "w03", "w06", "w11", "w12", "w13", "w15")] + \
+        [("k3", w) for w in ("w03", "w13", "w14", "w18")]
+    assert "k2 w02, w03,\n  w06, w11, w12, w13, w15 and k3 w03, w13, w14, w18" in am
