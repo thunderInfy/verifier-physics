@@ -82,20 +82,24 @@ def _patch(double: bool, stub: bool = False) -> None:
 
 def guards_only(sites: list[dict]) -> list[dict]:
     """Each call's batch size and guard, with Lean stubbed out (the first batch file is the one the guard ended)."""
+    orig = sys.modules["leanrun"]._one
     _patch(double=False, stub=True)
     out = []
-    for s in sites:
-        CALLS.clear()
-        with tempfile.TemporaryDirectory() as td:
-            try:
-                D.E.run({s["key"]: {"statement": s["text"], "ref": s["unit"]}}, D._refs(), HB, Path(td) / "e.json",
-                        spec_of=D._specs())
-            except D.leanrun.BatchFailed:
-                pass
-        assert len(CALLS) == 1, CALLS
-        n = CALLS[0]["items"]
-        out.append({**s, "items": n, "guard": guard(n), "limit": guard(n) + SLACK, "timeout": doubled(n),
-                    "control_limit": doubled(n) + SLACK})
+    try:
+        for s in sites:
+            CALLS.clear()
+            with tempfile.TemporaryDirectory() as td:
+                try:
+                    D.E.run({s["key"]: {"statement": s["text"], "ref": s["unit"]}}, D._refs(), HB,
+                            Path(td) / "e.json", spec_of=D._specs())
+                except D.leanrun.BatchFailed:
+                    pass
+            assert len(CALLS) == 1, CALLS
+            n = CALLS[0]["items"]
+            out.append({**s, "items": n, "guard": guard(n), "limit": guard(n) + SLACK, "timeout": doubled(n),
+                        "control_limit": doubled(n) + SLACK})
+    finally:
+        sys.modules["leanrun"]._one = orig          # the stub must not outlive the guard listing (the preflight runs next)
     return out
 
 
