@@ -37,8 +37,15 @@ def test_every_listed_spec_has_a_replayable_zero_or_says_none_was_found():
     from fractions import Fraction
     from physverify import defined
     from physverify.expr import parse
+    from physverify import schemes
+    where_defined = {c for c, (kind, _) in schemes.QUANTIFIES.items() if kind == schemes.WHERE_DEFINED}
     for r in json.loads((FIX1 / "partial_domain.json").read_text())["a"]["rows"]:
         z = r["vanishes"]
         if z is not None:
             assert defined.vanishes_at(parse(z["denominator"]), {k: Fraction(v) for k, v in z["state"].items()})
+            if r["claims"] and set(r["claims"]) <= where_defined:
+                # a claim about the states where every denominator is non-zero (the stated identities, flux_equality
+                # rows of specs/generated/burgers since 2026-12-16): the rule does not apply, no answer moves
+                assert r["after"] == r["before"], r["file"]
+                continue
             assert "MALFORMED" in r["after"].values() and "MALFORMED" not in r["before"].values()
