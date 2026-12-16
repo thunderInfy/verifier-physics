@@ -400,7 +400,11 @@ def _specs():
 
 
 def truth_routes(text: str, unit: str) -> dict:
-    return TR.full_routes(text, unit, _refs()[unit], _specs())
+    """truth.full_routes of a statement (memoized: a pure function of the text and its unit)."""
+    memo = _W.setdefault("routes", {})
+    if (text, unit) not in memo:
+        memo[(text, unit)] = TR.full_routes(text, unit, _refs()[unit], _specs())
+    return memo[(text, unit)]
 
 
 def job_input(kind: str, key: str, text: str, unit: str, tree: str) -> dict:
