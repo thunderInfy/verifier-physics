@@ -134,6 +134,10 @@ FROZEN_UPSTREAM = {
         ("714601b",),
         "the Lean toolchain's build commit in `lean --version`, in the seeded draw's Lean records (lean/<kind>.json "
         "and lean/set-aside/); hashed by draw/SHA256SUMS"),
+    "research/next-paper/seeded-referee/draw/a2-control/*.json": (
+        ("714601b",),
+        "the Lean toolchain's build commit in `lean --version`, in the run meta of Amendment 2's load-control records "
+        "(not draw records; CONTROL.md prints it as \"toolchain build\")"),
 }
 
 # every text source type we commit (from `git ls-files` extensions on 2026-12-06, plus the source types we may add)

@@ -1,0 +1,197 @@
+{
+ "atom": "C",
+ "base": "k1 w15",
+ "control": "PREREG.md Amendment 2, load control",
+ "control_limit": 2230,
+ "cpu_count": 4,
+ "end": "2026-12-16T23:31:45Z",
+ "guard": 995,
+ "heartbeats": 8000000,
+ "input_sha256": "70a161e026cc9b280095e2e41fb39cc86052968656d9bf4e565b9953bde08a92",
+ "items": 19,
+ "key": "a80e692173edd6e4",
+ "lean_batches": [
+  {
+   "heartbeats": 8000000,
+   "items": 19,
+   "timeout": 2110
+  },
+  {
+   "heartbeats": 8000000,
+   "items": 19,
+   "timeout": 2110
+  }
+ ],
+ "limit": 1115,
+ "loadavg_end": [
+  4.47,
+  4.47,
+  4.76
+ ],
+ "loadavg_start": [
+  5.63,
+  6.27,
+  5.66
+ ],
+ "original_8M": {
+  "batch_failed": "timeout",
+  "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+  "jobs": 2,
+  "seconds": 1119.6,
+  "start": "2026-12-16T21:11:10Z"
+ },
+ "out": {
+  "batch_failed": null,
+  "equiv": {
+   "counts": {
+    "MISMATCH": 1
+   },
+   "heartbeats": 8000000,
+   "lean_files": 1,
+   "normalizer": {
+    "applied": 1,
+    "certified": 1,
+    "escapes": [],
+    "uncertified": []
+   },
+   "obligations": 19,
+   "scoring": "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)",
+   "units": {
+    "a80e692173edd6e4": {
+     "certificates": {
+      "n1_u000": true
+     },
+     "direction": "terms differ",
+     "elab": true,
+     "eligible": {
+      "lamconv": true,
+      "pole": false
+     },
+     "leaves_differ": 1,
+     "literal_negated": false,
+     "normal_form": {
+      "fbt": true,
+      "fnf": true,
+      "rnf": true
+     },
+     "normalized": {
+      "N1": true,
+      "N2": false,
+      "certified": true,
+      "fallback": false
+     },
+     "normalized_text": "(∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (((q0 0) - (lam * (((((((q0 0) + (((max 0 (min ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0)))) + (min 0 (max ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0))))) / 2)) ^ 2) + (((qp1 0) - (((max 0 (min ((qp2 0) - (qp1 0)) ((qp1 0) - (q0 0)))) + (min 0 (max ((qp2 0) - (qp1 0)) ((qp1 0) - (q0 0))))) / 2)) ^ 2)) / 4) - (((abs (((q0 0) + (((max 0 (min ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0)))) + (min 0 (max ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0))))) / 2)) + ((qp1 0) - (((max 0 (min ((qp2 0) - (qp1 0)) ((qp1 0) - (q0 0)))) + (min 0 (max ((qp2 0) - (qp1 0)) ((qp1 0) - (q0 0))))) / 2)))) / 4) * (((qp1 0) - (((max 0 (min ((qp2 0) - (qp1 0)) ((qp1 0) - (q0 0)))) + (min 0 (max ((qp2 0) - (qp1 0)) ((qp1 0) - (q0 0))))) / 2)) - ((q0 0) + (((max 0 (min ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0)))) + (min 0 (max ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0))))) / 4))))) - ((((((qm1 0) + (((max 0 (min ((q0 0) - (qm1 0)) ((qm1 0) - (qm2 0)))) + (min 0 (max ((q0 0) - (qm1 0)) ((qm1 0) - (qm2 0))))) / 2)) ^ 2) + (((q0 0) - (((max 0 (min ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0)))) + (min 0 (max ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0))))) / 2)) ^ 2)) / 4) - (((abs (((qm1 0) + (((max 0 (min ((q0 0) - (qm1 0)) ((qm1 0) - (qm2 0)))) + (min 0 (max ((q0 0) - (qm1 0)) ((qm1 0) - (qm2 0))))) / 2)) + ((q0 0) - (((max 0 (min ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0)))) + (min 0 (max ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0))))) / 2)))) / 4) * (((q0 0) - (((max 0 (min ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0)))) + (min 0 (max ((qp1 0) - (q0 0)) ((q0 0) - (qm1 0))))) / 2)) - ((qm1 0) + (((max 0 (min ((q0 0) - (qm1 0)) ((qm1 0) - (qm2 0)))) + (min 0 (max ((q0 0) - (qm1 0)) ((qm1 0) - (qm2 0))))) / 2)))))))) - (q0 0)))))",
+     "obligations": {
+      "eqA": false,
+      "incA": true,
+      "incB": false,
+      "lc_cover": true,
+      "lc_eq": false,
+      "lc_incA": true,
+      "lc_incB": true,
+      "os_prove": false,
+      "os_refute": false
+     },
+     "outcome": "MISMATCH",
+     "params": {
+      "fresh": [
+       "lam"
+      ],
+      "fresh_types": [
+       "ℝ"
+      ],
+      "ref": [
+       "lam"
+      ]
+     },
+     "quantifier": "forall",
+     "ref": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+     "witnesses": [
+      {
+       "kind": "fresh_only",
+       "lean": true,
+       "on": "domain",
+       "point": {
+        "lam": "0"
+       },
+       "role": "B"
+      },
+      {
+       "kind": "fresh_only_nonzero",
+       "lean": true,
+       "on": "domain",
+       "point": {
+        "lam": "-1/100"
+       },
+       "role": "B"
+      },
+      {
+       "fresh_value": "-17/640",
+       "leaf": 0,
+       "lean": true,
+       "on": "term",
+       "point": {
+        "lam": "1/100"
+       },
+       "ref_value": "-3/100",
+       "role": "T",
+       "state": {
+        "q0": [
+         "2"
+        ],
+        "qm1": [
+         "-1/2"
+        ],
+        "qm2": [
+         "1"
+        ],
+        "qp1": [
+         "3"
+        ],
+        "qp2": [
+         "0"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "errors": {
+   "eqA_u000n": [
+    "line 9: unsolved goals"
+   ],
+   "incB_u000n": [
+    "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+   ],
+   "lc_eq_u000n": [
+    "line 9: unsolved goals"
+   ],
+   "os_prove_u000n": [
+    "line 4: unsolved goals"
+   ],
+   "os_refute_u000n": [
+    "line 4: unsolved goals"
+   ]
+  }
+ },
+ "outcome": "finished: MISMATCH",
+ "rule": "C-map",
+ "run": {
+  "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+  "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+  "head": "cdb7cea0aca8d98702aa0eccf5fbd0f6306b9f58",
+  "jobs": 2,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+  "local_changes": 0,
+  "seconds": 1998.6,
+  "start": "2026-12-16T22:58:26Z"
+ },
+ "seconds": 1998.6,
+ "site": 1,
+ "start": "2026-12-16T22:58:26Z",
+ "statement_sha256": "70089961dfb52fdb68610b16e8b010d4070d0eb47d790cb880f153d1c1deeadb",
+ "timeout": 2110,
+ "unit": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1"
+}

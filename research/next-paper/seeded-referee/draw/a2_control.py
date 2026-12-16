@@ -9,10 +9,11 @@ twice the original (2 x 1,115 = 2,230 s). harness/ is not edited, and the harnes
 
   uv run python research/next-paper/seeded-referee/draw/a2_control.py --guards     # guard per call, no Lean
   uv run python research/next-paper/seeded-referee/draw/a2_control.py --run --jobs 2
-  uv run python research/next-paper/seeded-referee/draw/a2_control.py --report     # writes a2-control/CONTROL.md
+  uv run python research/next-paper/seeded-referee/draw/a2_control.py --report     # writes CONTROL.md, SHA256SUMS
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -187,7 +188,9 @@ def report() -> str:
           f"System load (1-minute average) sampled every 60 s during the control ({len(samples)} samples, "
           "`load-samples.txt`): " + (f"{min(one):.2f}-{max(one):.2f}, mean {sum(one) / len(one):.2f}." if one
                                      else "none recorded."), "",
-          "Run meta: " + json.dumps(recs[0]["run"], ensure_ascii=False) if recs else "", ""]
+          "Run meta (the work-branch HEAD is recorded as data in the records; the merge rebases it, so this page does "
+          "not print it): " + D.md_lean(json.dumps({k: v for k, v in recs[0]["run"].items() if k != "head"},
+                                                  ensure_ascii=False)) if recs else "", ""]
     if not fin:
         L += ["Reading (fixed in Amendment 2 before the run): the timeouts persist at twice the guard on 4/4 closing "
               "sites.", ""]
@@ -210,7 +213,10 @@ def main(argv=None) -> int:
         return run(jobs)
     if "--report" in argv:
         (OUTDIR / "CONTROL.md").write_text(report())
-        print("wrote a2-control/CONTROL.md")
+        names = sorted([f"{s['key']}.json" for s in closing_sites()] + [LOAD.name, "CONTROL.md"], key=str.encode)
+        (OUTDIR / "SHA256SUMS").write_text("".join(
+            f"{hashlib.sha256((OUTDIR / n).read_bytes()).hexdigest()}  {n}\n" for n in names))
+        print("wrote a2-control/CONTROL.md and a2-control/SHA256SUMS")
         return 0
     print(__doc__)
     return 2
