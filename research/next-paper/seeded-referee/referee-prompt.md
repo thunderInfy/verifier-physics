@@ -161,8 +161,8 @@ Each issue's `site` says where it is in part 1. Its `slot` is one of:
 - `body`: the conclusion;
 - `negation`: whether the statement begins with `¬`.
 
-As its `lean_term`, quote the smallest Lean subterm you object to, copied verbatim from part 1. List at most 3 issues
-per unit.
+As its `lean_term`, quote the smallest Lean subterm that contains everything you object to, copied verbatim from part 1.
+List at most 3 issues per unit.
 
 `verdict` is `mismatch` if either part is a mismatch, otherwise `unclear` if either part is unclear, otherwise
 `match`. A unit may have `match` with an empty `issues` list. Give all 29 units, in the order of the table above.

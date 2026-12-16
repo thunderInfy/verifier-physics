@@ -5,8 +5,8 @@ Usage:
 
 The brief is arm S's `../fresh-writer/referee-prompt.md` (read only; sha256 checked: ARM_S_SHA256) with DIFF applied,
 and nothing else: each issue of the output schema gets a `site` (`slot`, `lean_term`), and one paragraph after the
-schema defines the four slot kinds (SLOT_LIST), asks for the smallest Lean subterm objected to, copied verbatim from
-part 1, and caps the issues at 3 per unit. `{N}` and the 29-row unit table stay as arm S has them; the bundle builder
+schema defines the four slot kinds (SLOT_LIST), asks for the smallest Lean subterm that contains everything objected
+to, copied verbatim from part 1, and caps the issues at 3 per unit. `{N}` and the 29-row unit table stay as arm S has them; the bundle builder
 fills them per bundle, as in arm S. DIFF is PREREG.md section 11's diff block verbatim (test_referee_prompt.py).
 
 Without --out it writes `referee-prompt.md` beside this script; --check writes nothing and refuses unless the
@@ -50,8 +50,8 @@ DIFF = """\
 +- `body`: the conclusion;
 +- `negation`: whether the statement begins with `¬`.
 +
-+As its `lean_term`, quote the smallest Lean subterm you object to, copied verbatim from part 1. List at most 3 issues
-+per unit.
++As its `lean_term`, quote the smallest Lean subterm that contains everything you object to, copied verbatim from part 1.
++List at most 3 issues per unit.
 """
 
 

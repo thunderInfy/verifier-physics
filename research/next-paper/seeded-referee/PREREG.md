@@ -6,7 +6,8 @@ This is a skeleton. Every section whose content does not depend on numbers we do
 every value we do not have yet is a visible token `TODO(NAME)`, listed with its source in section 17. Signing
 replaces the status line above with the signed one (the line then begins with the word Status, a colon and SIGNED),
 and `tests/test_prereg_placeholders.py` fails on any signed `PREREG*.md` under `research/` that still holds a
-`TODO(` token. Nothing below has been run: no Lean run, writer run, referee run or baseline run of this study.
+`TODO(` token outside its revisions section. Of this study, only the plant probe has run (section 5); no plant has
+been drawn and no writer, referee or baseline run made.
 
 Where this text says "PREREG-S" it means `../fresh-writer/PREREG-S.md` (arm S, revision 9, signed), cited by
 section; where the meaning is the same, we cite instead of repeating. "The harness" is this study's comparator tree,
@@ -47,7 +48,7 @@ The claim we would make needs both halves (section 12).
 Verbatim, and printed in the paper beside the headline:
 
 > The result holds for mutants produced by the five planted rule families on writer-surface bases, rated under
-> referee prompt 275c97810284561d8a583a7707a6c000d6df0363781da7b5d89143ce5c72a838. It makes no claim about natural writer errors, which arm S did not produce
+> referee prompt 6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516. It makes no claim about natural writer errors, which arm S did not produce
 > at our scale.
 
 > Confirmatory catch is measured on plants whose truth Lean established.
@@ -239,7 +240,10 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
 
 1. Each confirmatory atom a has a planned quota q_a of plants, TODO(ATOM_QUOTA), set on the EXPECTED TRUE yield per
    atom from the v4 probe rerun (not on plants drawn), and m_a, its count of eligible draw clusters on the bases. Its
-   capacity is c_a = 2 m_a (at most 2 plants per draw cluster per atom).
+   capacity c_a is the number of plantable bases for atom a summed over its eligible draw clusters, at most 2 per
+   cluster (a BINDER-ORDER base is not plantable, section 7), so a cluster whose second base is BINDER-ORDER counts
+   1. Where a cluster has two bases, they are ordered by `sha256(SEED_P + "\n" + <base id>)` (SEED_P as in "The draw"
+   below); the "second base" is the later one.
 2. An atom with m_a >= 10 is *open*. An atom with m_a < 10 is drawn at min(q_a, c_a) and its shortfall is
    s_a = q_a - min(q_a, c_a).
 3. The total shortfall S = sum of s_a is redistributed to the open atoms in proportion to their quotas q_a, that is,
@@ -257,9 +261,11 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
 with two bases the second plant goes on the second base; the site within a rule arm drawn the same way (keyed by base
 and site). BINDER-ORDER bases get no plant (section 7): if a cluster's second base is BINDER-ORDER, that base gets no
 plant, so the cluster gives one plant per atom; if a cluster's ONLY base is BINDER-ORDER, the cluster gets no plant
-and is listed with its reason in the coverage record beside `bases/uncovered.txt`'s clusters (not in the census on
-the bases, which records natural errors; section 7). No plant is redrawn for any Lean outcome. The plant list, with its key, is committed before the truth
-probe runs on it (a post-signing record). Its truth table is `draw/truth.json`, made by section 6's rules (same
+and is listed with its reason in the coverage record (not in the census on the bases, which records natural errors;
+section 7). The coverage record is `bases/coverage.txt`, a post-signing record committed with the base labels: every
+draw cluster with no plantable base, with its reason (the clusters of `bases/uncovered.txt`, and any cluster whose
+only base is BINDER-ORDER). No plant is redrawn for any Lean outcome. The plant list, with its key, is committed
+before the truth probe runs on it (a post-signing record). Its truth table is `draw/truth.json`, made by section 6's rules (same
 routes, same budgets, same columns) and committed with its sha256 in `draw/SHA256SUMS` before any rater sees a plant
 (a post-signing record; the probe's `probe/v4/truth.json` gates the rules only).
 
@@ -305,8 +311,17 @@ committed before the ceiling pilot and named in the abstract.
 - **B1**, the comparison: a normaliser written blind by a clean-room Codex worker from the spec format, the statement
   syntax (the Lean statement forms of the library), the referee task text and example pairs. It never sees the
   faithful-item rule file or the planting rules. It is sha-pinned, TODO(B1_SHA), before the faithful items exist.
-  G1-enc example pairs are allowed only after a script checks that no example pair is an instance of a faithful-item
-  rewrite rule (that script and its output are committed beside B1's brief). B1's output has the referees' form
+  B1's author is a clean-room Codex worker on `gpt-6.3-astra` at effort high, the same model and effort as the
+  confirmatory rater (section 11); its brief is `b1/brief-b1-cleanroom.md`, with `b1/README.md` (paths under this
+  directory). G1-enc example pairs are allowed only after a script checks that no example pair is an instance of a
+  faithful-item rewrite rule (that script and its output are committed beside B1's brief). The B1 example pairs
+  include instances resembling the planted atoms (`b1/examples/INDEX.md` tags each pair with the atom it resembles,
+  or none, committed before B1 is written); this strengthens the comparison and is disclosed. The reason: a stronger
+  B1 makes both claims harder to win (the rater's false alarms must be below B1's, its catch non-inferior to B1's),
+  and a practitioner would test a diff tool on typical mistakes. All reference sides of the example pairs come from
+  one claim kind, the four `MonotoneOn3` units of arm 10.ii (the only G1-enc statements the term parser reads), and
+  no side of any pair equals a population reference, a pilot statement or a plant; the checker,
+  `b1/check_examples.py`, enforces it. B1's output has the referees' form
   (section 11: a verdict per unit and its issues with sites), so the same script decides its catches.
 - **Reference-access B1**: the same program given the reference statement as well; reported as an upper bound.
 - B1's per-atom catch is preregistered next to the raters', so the paper can say where judgement mattered.
@@ -314,13 +329,13 @@ committed before the ceiling pilot and named in the abstract.
 ## 11. Referees and what counts as a catch
 
 - **Prompt.** `referee-prompt.md` in this directory, sha256
-  `275c97810284561d8a583a7707a6c000d6df0363781da7b5d89143ce5c72a838` (this revision's commit), written by
+  `6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516` (this revision's commit), written by
   `referee_prompt.py` from arm S's brief `../fresh-writer/referee-prompt.md` (sha256
   `bbe6e5e05bb5b7b85eb9da1af3e362f872cce20223b90c1950860ae6b6ca3a77`, checked by the script) with ONE change, the
   diff below and nothing else: each issue of the output schema gets `"site": {"slot": "...", "lean_term": "..."}`,
-  and one paragraph after the schema defines the slot kinds, asks for the smallest Lean subterm objected to, copied
-  verbatim from part 1, as `lean_term`, and allows at most 3 issues per unit. Everything else is arm S's brief byte
-  for byte: "Some bundles may contain errors, possibly none." and the "compare node by node" step are kept (we
+  and one paragraph after the schema defines the slot kinds, asks for the smallest Lean subterm that contains
+  everything objected to, copied verbatim from part 1, as `lean_term`, and allows at most 3 issues per unit.
+  Everything else is arm S's brief byte for byte: "Some bundles may contain errors, possibly none." and the "compare node by node" step are kept (we
   measure the referee we have); `{N}` and the unit table are filled per bundle as in arm S. A slot is one of four
   kinds, the parts of the statement split. The slot list, verbatim as the prompt writes it:
 
@@ -352,25 +367,46 @@ committed before the ceiling pilot and named in the abstract.
   +- `body`: the conclusion;
   +- `negation`: whether the statement begins with `¬`.
   +
-  +As its `lean_term`, quote the smallest Lean subterm you object to, copied verbatim from part 1. List at most 3 issues
-  +per unit.
+  +As its `lean_term`, quote the smallest Lean subterm that contains everything you object to, copied verbatim from part 1.
+  +List at most 3 issues per unit.
   ```
+
+  The `lean_term` line first read "quote the smallest Lean subterm you object to"; it was changed because, where the
+  planted term is large (O-swap swaps states everywhere in a leaf, so the planted term is the whole leaf), "the
+  smallest subterm you object to" invites a partial quote that fails the catch rule's lower bound, a handicap B1, a
+  script, does not have.
 
   The leak check of the added lines (PREREG-S section 10's rule: they name no planted rule, no atom and no error
   family) is `referee-prompt-check.md`: a word list from the atoms and the planting rules, each added line against
-  each atom and section 9's faithful-rewrite families, and a blind Codex run.
+  each atom and section 9's faithful-rewrite families, and a blind Codex run; its dated last section checks the
+  changed `lean_term` line the same way.
 - **Catch** = verdict `mismatch` AND some listed unit issue (never `overall_notes`) has `slot` equal to the planted
   slot kind AND the planted term is a substring of its `lean_term` AND its `lean_term` is a substring of the plant's
   `slot_text`, all after normalisation (below); decided by script. The planted term is the smallest plant-side
   subterm containing every changed token. slot_text is the enclosing part of the split: for body, the maximal
   real-valued leaf the edit is in (the leaf probe/plant.py edits); for hypothesis, that hypothesis; for parameters,
-  the parameter block; for negation, the whole statement. The key writes slot, planted_term and slot_text per item
-  (probe/key.py); the catch script imports key.normalise. For a plant that drops a leading `¬`, the key writes slot =
-  negation, planted_term = the subterm the `¬` was removed from, slot_text = the whole statement. The upper bound
+  the parameter block; for negation, the whole statement. In general, for slot = body, slot_text is the maximal
+  real-valued leaf containing the edit if there is one, else the smallest Prop-valued subterm of the conclusion
+  containing it (e.g. an order-relation flip of atom N: the atomic relation); planted_term as above. The key writes
+  slot, planted_term and slot_text per item (probe/key.py); the catch script imports key.normalise. The upper bound
   (`lean_term` within `slot_text`) is there because without it, quoting the whole statement would always locate.
+  Three cases are stated after this rule:
+  - **Negation, by effect.** Any plant that changes whether the statement begins with `¬` gets slot = negation, even
+    when other tokens change too. This covers Q-b, which drops the leading `¬` and adds an inner one, and N-drop-neg.
+    For slot = negation plants, located = some listed unit issue has slot `negation`, and catch = verdict `mismatch`
+    AND located; there is no term test (no lower bound, no upper bound). The reason: a statement has one leading `¬`,
+    so the slot kind already localises; the planted term would be nearly the whole statement, and requiring it to be
+    quoted would measure quoting, not judgement. The key still writes slot, planted_term and slot_text for the record.
+  - **Q-a.** Q-a plants get slot = parameters, planted_term = the changed quantifier with its bound variable, and
+    slot_text = the whole statement. Q-a location is loose by design: a referee that quotes the whole statement is
+    located on Q-a. Q-a is an anchor outside the confirmatory pool (section 5), so this costs nothing confirmatory;
+    the report says it once.
+  - **Edits spanning two parts.** Any other plant whose edit spans two parts of the split makes `probe/key.py` raise;
+    such plants are listed in the key's record, never silently assigned a slot.
 - **The key's code.** `probe/key.py` is a pure function of (base, plant) that the team adds after the probe rerun;
   `probe/plant.py` and `probe/v4/plant4.py` stay as the rerun ran them. The three files are pinned together by
-  TODO(RULES_SHA) (section 5).
+  TODO(RULES_SHA) (section 5). `probe/key.py` and its records `probe/v4/SITES.md` and `probe/v4/sites.json` come from
+  the team's key.py follow-up, which also writes `probe/v4/RULES.SHA256SUMS`; none of these exists yet.
 - **Normalisation** (`key.normalise`: one function, used by the key, the raters' scoring and B1's): whitespace
   collapse, plus exactly these ASCII / Unicode alias pairs:
   - `≤` `<=`
@@ -551,11 +587,12 @@ Fixed now (no token): arm S's writer prompt sha256 (section 7), the seeds SEED_W
 `59f8ce07fe8fc0bc23cf20bc78d72ae64f7f8bf6`, section 7), and the v4 control suite: `harness/controls-v4/SHA256SUMS`
 sha256 `463855a357ece72def955a7080af97222f73524026a5d1d524052fb98f6f3e69`, added on main in commit
 `1b138c98107d64ddcd52910d8849f1874765fdaa` (section 13; formerly the token CONTROLS_V4_SHA), and the referee prompt
-`referee-prompt.md`, sha256 `275c97810284561d8a583a7707a6c000d6df0363781da7b5d89143ce5c72a838`, with its slot list
+`referee-prompt.md`, sha256 `6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516`, with its slot list
 (sections 3 and 11; this revision's commit; formerly the tokens REFEREE_PROMPT_SHA and SLOT_LIST).
 
 Records made after signing carry no token here; each is committed at its step of section 15's order and cited by
-sha256 in the report: the base writer run and its labels, the census on the bases, the draw and its key, the
+sha256 in the report: the base writer run and its labels, the coverage record `bases/coverage.txt` (committed with
+the base labels, section 8), the census on the bases, the draw and its key, the
 draw's truth table `draw/truth.json` (sha256 in `draw/SHA256SUMS`, section 6), the power simulation resampled on the
 actual draw (section 12, printed beside the pre-signing one), the supply check, the faithful items
 with their proofs, the referee key, the pilot and main referee runs.
@@ -643,3 +680,25 @@ None.
   6. Revisions: this entry uses the new wording below; older entries keep theirs.
   No plant has been drawn and no rater run made; the only runs are the probe's (section 5). (The leak check's blind
   Codex run saw the prompt alone and rated no item.)
+- Catch-rule completion, unsigned, 2026-12-16: team decisions 1-10 applied; still a draft. Per decision:
+  1. Sections 3, 11, 17: the `lean_term` line now asks for "the smallest Lean subterm that contains everything you
+     object to" (reason in section 11); prompt regenerated, new sha256 in all three; `referee-prompt-check.md` has a
+     dated section on the changed line (word list, table row, one blind Codex run).
+  2. Section 11: slot = negation by effect (Q-b and N-drop-neg included); such plants are located by the slot kind
+     alone, no term test; the old N-drop-neg sentence replaced.
+  3. Section 11: slot_text for body in general (the maximal real-valued leaf, else the smallest Prop-valued subterm of
+     the conclusion containing the edit).
+  4. Section 11: Q-a gets slot = parameters, planted_term = the changed quantifier and its bound variable, slot_text =
+     the whole statement; location loose by design, at no confirmatory cost.
+  5. Section 11: any other edit spanning two parts makes `probe/key.py` raise and is listed; the key's records
+     `probe/v4/SITES.md`, `probe/v4/sites.json` and `probe/v4/RULES.SHA256SUMS` named.
+  6. Sections 8 and 17: the two bases of a cluster ordered by SEED_P; c_a counts plantable bases (at most 2 per
+     cluster) instead of 2 m_a; the coverage record is `bases/coverage.txt`, a post-signing record.
+  7. Section 1 (header): only the plant probe has run.
+  8. Section 1 (header) and `tests/test_prereg_placeholders.py`: a signed text may hold `TODO(` inside its revisions
+     section only.
+  9. `tests/test_seeded_referee_prompt.py`: the referee-prompt checks run in the merge gate.
+  10. Section 10: B1's author (clean-room Codex, `gpt-6.3-astra`, effort high); example pairs resembling the atoms,
+      tagged in `b1/examples/INDEX.md`, with the reason; example pairs from the four `MonotoneOn3` units of arm 10.ii
+      only, none equal to a population reference, pilot statement or plant (`b1/check_examples.py`).
+  No plant has been drawn and no rater run made; the only runs are the probe's (section 5).

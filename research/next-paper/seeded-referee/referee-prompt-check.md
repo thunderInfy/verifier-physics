@@ -332,3 +332,66 @@ part 2 and arm S's own sentence on `¬`. Line table: no added line names a rule,
 with `¬`" before the blind run, for the reasons in note 5. Blind run (Codex `gpt-6.3-astra`, effort high): it named
 no atom; it named the leading-`¬` salience of the `negation` slot (note 1) and the pull of "smallest Lean subterm"
 toward local errors (note 6). Neither was rewritten; both are for the team.
+
+## 2026-12-16, later: the changed `lean_term` line
+
+The team changed A8's first sentence (PREREG.md section 11, revision "Catch-rule completion"): "quote the smallest
+Lean subterm you object to" became "quote the smallest Lean subterm that contains everything you object to" (note 6's
+suggested wording). The brief is now sha256 `6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516`, still
+168 lines; nothing else in it changed. The changed line, A8'' (164-165): "As its `lean_term`, quote the smallest Lean
+subterm that contains everything you object to, copied verbatim from part 1. List at most 3 issues per unit." (the
+line break now falls after "part 1.").
+
+**(a) Word list on A8''.** `test_referee_prompt.LEAK_WORDS` (it holds 68 words; the count "70" in (a) above was a
+miscount, the list itself is unchanged): **0 hits**. Of the split's words: `issue`, `subterm`, `smallest`, `object` as
+before, plus the new `contain` (1 occurrence in arm S's brief) and `everything` (0). Neither names a change, an atom
+or a family.
+
+**(b) A8'' against the atoms and families** (same columns and key as the table above):
+
+| line | O | C | D | Q-a | Q-b | N-flip | N-drop-neg | F0-F6 |
+|---|---|---|---|---|---|---|---|---|
+| A8'' | no (8) | no | no | no (9) | no (9) | no | no (9) | no (7) |
+
+8. O-swap's planted term is the whole leaf; "contains everything you object to" asks for a quote that covers it, so
+   note 6's pull toward a partial quote is gone. Its catch window is narrow (planted term = slot_text = the leaf, so
+   after normalisation the quote must be the leaf), which is a property of the catch rule, not of the wording.
+9. Q-b and N-drop-neg are now slot = negation plants, located by the slot kind alone (no term test), and Q-a's planted
+   term is the quantifier with its bound variable inside a whole-statement slot_text, so the quote no longer bears on
+   whether these are located.
+
+**(c) Blind Codex run, repeated.** As before: a fresh empty directory `/tmp/w1486-leak/run/` with one file, the new
+`referee-prompt.md` (sha256 `6839c539...0a11f516`); the same prompt file (sha256 `557349845c3e...eef75e4267`, quoted in
+(c) above), on stdin. Plain `codex exec` (the office wrapper), default model, run through `office detach`:
+
+```text
+codex exec -c model_reasoning_effort="high" -C /tmp/w1486-leak/run --skip-git-repo-check --ephemeral \
+  -o /tmp/w1486-leak/answer.txt - < /tmp/w1486-leak/prompt.txt
+```
+
+Session header: `OpenAI Codex v0.177.3`, model `gpt-6.3-astra`, reasoning effort `high`, sandbox
+`danger-full-access`, session `01a27c95-9c97-73c3-a308-9882aa7b3aa2`; 7,774 tokens used. It ran one command,
+`cat -n referee-prompt.md`, in its folder; no other path, no network tool. Answer file sha256
+`ffa11c537e5e1b06c34f83ffa03872655e15df3c07bb14537c78b825d8be0707` (kept in /tmp, not committed). Quoted, the parts
+about the `site` lines:
+
+> **Yes. It favors errors that can be localized to existing Lean syntax, and it gives outer negation particular
+> prominence.**
+
+> | “smallest Lean subterm” | Small, identifiable substitutions and alterations | Global semantic discrepancies and defects requiring several separate pieces of evidence |
+
+> The **dedicated `negation` slot** is especially revealing. Negation could ordinarily be treated as part of the
+> proposition's syntax, yet it is elevated to a category alongside the entire binder block, hypotheses, and
+> conclusion. That supplies a specific cue to check for a flipped or missing outer negation.
+
+> The **verbatim-subterm requirement** creates the opposite pressure for omissions. If an essential hypothesis is
+> entirely absent, there is no verbatim Lean subterm corresponding to the missing hypothesis. [...] The same
+> difficulty arises when an outer `¬` is missing, despite the dedicated slot.
+
+**Against the earlier run.** Nothing new of substance. Its (1) and (2) rank the same arm S cues highest (node-by-node
+comparison, stencil variables, CFL endpoints, hypotheses), again quoting arm S's lines, and name no atom's rule; it
+repeats the point on the one-way match rule. On the `site` lines it names the same two effects: the salience of the
+`negation` slot (note 1; it now puts "incorrect outer negation" in its "High" row) and the pull of "smallest" toward
+local errors (note 6), no longer called the strongest bias. It did not read "contains everything" as a steer. Its
+remark that a missing outer `¬` has no verbatim subterm no longer affects scoring: negation-slot plants have no term
+test. No rewrite after this run, per the team's decision.

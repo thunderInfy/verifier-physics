@@ -95,8 +95,9 @@ def test_arm_s_text_kept():
                  "## The 29 units", "Give all 29 units, in the order of the table above."):
         assert text.count(kept) == 1, kept
     assert text.count("{N}") == 1
-    assert "List at most 3 issues\nper unit." in text
-    assert "quote the smallest Lean subterm you object to, copied verbatim from part 1" in text
+    assert "\nList at most 3 issues per unit.\n" in text
+    assert "quote the smallest Lean subterm that contains everything you object to, copied verbatim from part 1." in text
+    assert "subterm you object to" not in text          # the first wording (2026-12-16 revision), replaced
 
 
 # the word list of referee-prompt-check.md (a): drawn from the atoms and the planting rules; none may occur in the lines
