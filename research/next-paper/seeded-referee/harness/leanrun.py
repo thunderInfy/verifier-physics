@@ -113,9 +113,15 @@ def _axioms(name: str, logtext: str):
 
 
 def _own_errors(logtext: str, a: int, b: int) -> list[str]:
-    """The error lines inside a theorem's own lines (for reading only, never a verdict)."""
+    """The error lines inside a theorem's own lines (for reading only, never a verdict).
+
+    Amendment of 2026-12-16 (harness/CODED_ERRORS.md): Lean v4.30 prints a named error with its code,
+    `file:L:C: error(lean.synthInstanceFailed): msg`; those lines are read too, the code kept in the line returned
+    (`line 1: error(lean.synthInstanceFailed): msg`). Plain `error:` lines read as before. Lean's maxErrors line is
+    always plain (its message is replaced by a string, which drops the code), so `_stop_index` is unchanged."""
     out = []
-    for m in re.finditer(r":(\d+):(\d+): error: ?(.*)", logtext):
-        if a <= int(m.group(1)) <= b and STOPPED not in m.group(3):
-            out.append(f"line {int(m.group(1)) - a + 1}: {m.group(3)[:200]}")
+    for m in re.finditer(r":(\d+):(\d+): error(\([^)\s]+\))?: ?(.*)", logtext):
+        if a <= int(m.group(1)) <= b and STOPPED not in m.group(4):
+            code = f"error{m.group(3)}: " if m.group(3) else ""
+            out.append(f"line {int(m.group(1)) - a + 1}: {code}{m.group(4)[:200]}")
     return out[:3]

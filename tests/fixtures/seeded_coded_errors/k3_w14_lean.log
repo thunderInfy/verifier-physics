@@ -1,0 +1,43 @@
+'elab_u000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fnf_u000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rnf_u000' depends on axioms: [propext, Classical.choice, Quot.sound]
+batch.lean:62:226: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:63:74: error: unsolved goals
+batch.lean:65:14: error(lean.unknownIdentifier): Unknown constant `n1_u000`
+batch.lean:67:112: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:67:257: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:71:14: error(lean.unknownIdentifier): Unknown constant `elab_u000n`
+batch.lean:73:111: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:73:265: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:74:275: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+batch.lean:74:275: error: `push` made no progress on the goal
+batch.lean:76:14: error(lean.unknownIdentifier): Unknown constant `fnf_u000n`
+batch.lean:78:111: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:78:283: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:79:275: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+batch.lean:79:275: error: `push` made no progress on the goal
+batch.lean:81:14: error(lean.unknownIdentifier): Unknown constant `fbt_u000n`
+'rnf_u000n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'incA_u000n' depends on axioms: [propext, Classical.choice, Quot.sound]
+batch.lean:102:234: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+'incB_u000n' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+batch.lean:106:143: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:112:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:114:250: error: `simp` made no progress
+batch.lean:115:6: error(lean.unknownIdentifier): Unknown identifier `e1`
+batch.lean:106:432: error: unsolved goals
+batch.lean:117:14: error(lean.unknownIdentifier): Unknown constant `eqA_u000n`
+'wB_u000n_fresh_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wB_u000n_fresh_only_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lc_incA_u000n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lc_incB_u000n' depends on axioms: [propext, Classical.choice, Quot.sound]
+batch.lean:151:159: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:157:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:159:250: error: `simp` made no progress
+batch.lean:160:6: error(lean.unknownIdentifier): Unknown identifier `e1`
+batch.lean:151:448: error: unsolved goals
+batch.lean:162:14: error(lean.unknownIdentifier): Unknown constant `lc_eq_u000n`
+'lc_cover_u000n' depends on axioms: [propext, Classical.choice, Quot.sound]
+batch.lean:173:142: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+batch.lean:176:586: error: ring failed, ring expressions not equal
+batch.lean:178:14: error(lean.unknownIdentifier): Unknown constant `os_prove_u000n`

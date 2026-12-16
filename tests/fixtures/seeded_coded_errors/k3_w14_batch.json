@@ -1,0 +1,97 @@
+{
+ "what": "seeded-referee base k3 w14 alone (bases/lean/k3/alone/w14), the batch harness/equiv.py builds for it",
+ "lean_file_sha256": "0743b50a9da457ef7049db384411d9487f898c495dd0c273f411fb02fb7fbbc3",
+ "heartbeats": 4000000,
+ "items": [
+  [
+   "elab_u000",
+   "(∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + up1) / 2 - (um1 + u0) / 2))) → (∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + up1) / 2 - (um1 + u0) / 2)))",
+   "intro h\nexact h"
+  ],
+  [
+   "fnf_u000",
+   "(∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + up1) / 2 - (um1 + u0) / 2))) ↔ (∀ (lam : ℝ), (True) → ((Scheme.Conserves (fun (_ : ℝ) => True) (fun _ um1 u0 up1 _ => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))))))",
+   "first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done) | (push_neg; first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done))"
+  ],
+  [
+   "rnf_u000",
+   "(∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - q0 0)) ↔ (∀ (lam : ℝ), ((0 < lam)) → ((PhysVerify.Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - (q0 0))))))",
+   "first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done) | (push_neg; first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done))"
+  ],
+  [
+   "n1_u000",
+   "(∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + up1) / 2 - (um1 + u0) / 2))) ↔ ((∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun _ um1 u0 up1 _ => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))))))",
+   "first | exact Iff.rfl | (simp only [conserves_lift, fin1_state_unlift]; done)"
+  ],
+  [
+   "elab_u000n",
+   "((∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun _ um1 u0 up1 _ => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2))))))) → ((∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun _ um1 u0 up1 _ => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))))))",
+   "intro h\nexact h"
+  ],
+  [
+   "fnf_u000n",
+   "((∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun _ um1 u0 up1 _ => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2))))))) ↔ (∀ (lam : ℝ), (True) → ((Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun _ um1 u0 up1 _ => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))))))",
+   "first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done) | (push_neg; first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done))"
+  ],
+  [
+   "fbt_u000n",
+   "((∀ (lam : ℝ), (Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun _ um1 u0 up1 _ => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2))))))) ↔ (∀ (lam : ℝ), (True) → ((Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (_ um1 u0 up1 _ : ((Fin 1) → ℝ)) => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))))))",
+   "first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done) | (push_neg; first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done))"
+  ],
+  [
+   "rnf_u000n",
+   "(∀ (lam : ℝ), 0 < lam → PhysVerify.Scheme.Conserves (fun q : Fin 1 → ℝ => True) (fun qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ => ((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - q0 0)) ↔ (∀ (lam : ℝ), ((0 < lam)) → ((PhysVerify.Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - (q0 0))))))",
+   "first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done) | (push_neg; first | exact Iff.rfl | (simp only [and_imp, and_assoc, true_and, and_true, true_implies, forall_const, exists_const, exists_eq_left, forall_eq, exists_prop, not_not, ne_eq, not_le, not_lt, gt_iff_lt, ge_iff_le, imp_forall_iff, exists_and_left, exists_and_right]; done))"
+  ],
+  [
+   "incA_u000n",
+   "∀ (lam : ℝ), ((0 < lam)) → (True)",
+   "intro lam h\ntry simp only [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio] at *\ntry casesm* _ ∧ _\ntry constructorm* _ ∧ _\nall_goals first | trivial | assumption | linarith | nlinarith | positivity | (norm_num; done) | (simp_all; done) | (norm_num at *; linarith) | (rcases lt_or_gt_of_ne ‹lam ≠ 0› with h0 | h0 <;> first | linarith | nlinarith) | (intro h0; subst h0; norm_num at *)"
+  ],
+  [
+   "incB_u000n",
+   "∀ (lam : ℝ), (True) → ((0 < lam))",
+   "intro lam h\ntry simp only [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio] at *\ntry casesm* _ ∧ _\ntry constructorm* _ ∧ _\nall_goals first | trivial | assumption | linarith | nlinarith | positivity | (norm_num; done) | (simp_all; done) | (norm_num at *; linarith) | (rcases lt_or_gt_of_ne ‹lam ≠ 0› with h0 | h0 <;> first | linarith | nlinarith) | (intro h0; subst h0; norm_num at *)"
+  ],
+  [
+   "eqA_u000n",
+   "∀ (lam : ℝ), ((0 < lam)) → (((Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (_ um1 u0 up1 _ : ((Fin 1) → ℝ)) => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))))) ↔ ((PhysVerify.Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - (q0 0))))))",
+   "intro lam hd\nhave hr1 := hd\ntry simp only [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio] at hr1\ntry casesm* _ ∧ _\ntry have hne_lam : lam ≠ 0 := by first | assumption | exact (show (0 : ℝ) < lam by assumption).ne' | exact (show lam < 0 by assumption).ne | (intro h0; subst h0; norm_num at *) | (intro h0; rw [h0] at *; norm_num at *)\nhave e1 : (fun (_ um1 u0 up1 _ : ((Fin 1) → ℝ)) => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))) = (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - (q0 0))) := by\n  funext qm2 qm1 q0 qp1 qp2\n  first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) | (ring_nf; done) | (ring_nf; field_simp; ring1) | (simp_all; done) | (simp_all; ring1) | (norm_num; done) | (norm_num; ring1) | (subst_vars; ring1) | (subst_vars; norm_num; done) | (simp only [Real.sqrt_sq_eq_abs, abs_min, abs_max] <;> first | rfl | ring1 | (simp only [sub_self, add_zero, zero_add, mul_zero, zero_div, max_self, min_self, abs_abs]; ring1) | (simp; done) | (simp; ring1))\nrw [e1]"
+  ],
+  [
+   "wB_u000n_fresh_only",
+   "(True) ∧ ¬ ((0 < (0 : ℝ)))",
+   "constructor\n· norm_num [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio]\n· norm_num [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio]"
+  ],
+  [
+   "wB_u000n_fresh_only_nonzero",
+   "(True) ∧ ¬ ((0 < (((-1) : ℝ) / 100)))",
+   "constructor\n· norm_num [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio]\n· norm_num [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio]"
+  ],
+  [
+   "lc_incA_u000n",
+   "∀ (lam : ℝ), (((0 < lam) ∧ (0 < lam))) → ((0 < lam))",
+   "intro lam h\ntry simp only [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio] at *\ntry casesm* _ ∧ _\ntry constructorm* _ ∧ _\nall_goals first | trivial | assumption | linarith | nlinarith | positivity | (norm_num; done) | (simp_all; done) | (norm_num at *; linarith) | (rcases lt_or_gt_of_ne ‹lam ≠ 0› with h0 | h0 <;> first | linarith | nlinarith) | (intro h0; subst h0; norm_num at *)"
+  ],
+  [
+   "lc_incB_u000n",
+   "∀ (lam : ℝ), ((0 < lam)) → (((0 < lam) ∧ (0 < lam)))",
+   "intro lam h\ntry simp only [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio] at *\ntry casesm* _ ∧ _\ntry constructorm* _ ∧ _\nall_goals first | trivial | assumption | linarith | nlinarith | positivity | (norm_num; done) | (simp_all; done) | (norm_num at *; linarith) | (rcases lt_or_gt_of_ne ‹lam ≠ 0› with h0 | h0 <;> first | linarith | nlinarith) | (intro h0; subst h0; norm_num at *)"
+  ],
+  [
+   "lc_eq_u000n",
+   "∀ (lam : ℝ), (((0 < lam) ∧ (0 < lam))) → (((Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (_ um1 u0 up1 _ : ((Fin 1) → ℝ)) => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))))) ↔ ((PhysVerify.Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - (q0 0))))))",
+   "intro lam hd\nobtain ⟨hr1, hr2⟩ := hd\ntry simp only [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio] at hr1 hr2\ntry casesm* _ ∧ _\ntry have hne_lam : lam ≠ 0 := by first | assumption | exact (show (0 : ℝ) < lam by assumption).ne' | exact (show lam < 0 by assumption).ne | (intro h0; subst h0; norm_num at *) | (intro h0; rw [h0] at *; norm_num at *)\nhave e1 : (fun (_ um1 u0 up1 _ : ((Fin 1) → ℝ)) => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2)))) = (fun (qm2 qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (((q0 0) - (lam * ((((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ)) - (((1 : ℝ) * ((qm1 0) + (q0 0))) / (2 : ℝ))))) - (q0 0))) := by\n  funext qm2 qm1 q0 qp1 qp2\n  first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) | (ring_nf; done) | (ring_nf; field_simp; ring1) | (simp_all; done) | (simp_all; ring1) | (norm_num; done) | (norm_num; ring1) | (subst_vars; ring1) | (subst_vars; norm_num; done) | (simp only [Real.sqrt_sq_eq_abs, abs_min, abs_max] <;> first | rfl | ring1 | (simp only [sub_self, add_zero, zero_add, mul_zero, zero_div, max_self, min_self, abs_abs]; ring1) | (simp; done) | (simp; ring1))\nrw [e1]"
+  ],
+  [
+   "lc_cover_u000n",
+   "∀ (lam : ℝ), (((0 < lam) ∧ (0 < lam))) → (True)",
+   "intro lam h\ntry simp only [Set.mem_Icc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.mem_Iic, Set.mem_Ioi, Set.mem_Iio] at *\ntry casesm* _ ∧ _\ntry constructorm* _ ∧ _\nall_goals first | trivial | assumption | linarith | nlinarith | positivity | (norm_num; done) | (simp_all; done) | (norm_num at *; linarith) | (rcases lt_or_gt_of_ne ‹lam ≠ 0› with h0 | h0 <;> first | linarith | nlinarith) | (intro h0; subst h0; norm_num at *)"
+  ],
+  [
+   "os_prove_u000n",
+   "∀ (lam : ℝ), (True) → ((Scheme.Conserves (fun (q : ((Fin 1) → ℝ)) => True) (fun (_ um1 u0 up1 _ : ((Fin 1) → ℝ)) => ((-lam) * (((u0 + up1) / 2) - ((um1 + u0) / 2))))))",
+   "intro lam hd\ntry have hne_lam : lam ≠ 0 := by first | assumption | exact (show (0 : ℝ) < lam by assumption).ne' | exact (show lam < 0 by assumption).ne | (intro h0; subst h0; norm_num at *) | (intro h0; rw [h0] at *; norm_num at *)\nexact conserves_of_telescoping (fun (qm1 q0 qp1 qp2 : ((Fin 1) → ℝ)) => (-(lam * (((1 : ℝ) * ((q0 0) + (qp1 0))) / (2 : ℝ))))) (by intros; first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) | (ring_nf; done) | (ring_nf; field_simp; ring1) | (simp_all; done) | (simp_all; ring1) | (norm_num; done) | (norm_num; ring1) | (subst_vars; ring1) | (subst_vars; norm_num; done) | (simp only [Real.sqrt_sq_eq_abs, abs_min, abs_max] <;> first | rfl | ring1 | (simp only [sub_self, add_zero, zero_add, mul_zero, zero_div, max_self, min_self, abs_abs]; ring1) | (simp; done) | (simp; ring1)))"
+  ]
+ ]
+}
