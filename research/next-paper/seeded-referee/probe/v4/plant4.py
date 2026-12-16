@@ -24,6 +24,7 @@ copied here with the revised candidate lists so the RNG is consumed exactly as t
 
 from __future__ import annotations
 
+import functools
 import itertools
 import json
 import math
@@ -98,9 +99,17 @@ def bound_rename_swap(text: str, p, leaves: list | None = None) -> bool:
 
 
 def plants_O(text: str) -> list:
+    return split_O(text)[0]
+
+
+def split_O(text: str) -> tuple[list, list]:
+    """plant.plants_O's plants: (those rule g keeps, the O-swaps of one ∀ / ∃ binder group it removes)."""
     leaves: list = []
     _leaf_binders(P.Src.of(text).tree, {}, leaves)
-    return [p for p in P.plants_O(text) if not bound_rename_swap(text, p, leaves)]
+    keep, gone = [], []
+    for p in P.plants_O(text):
+        (gone if bound_rename_swap(text, p, leaves) else keep).append(p)
+    return keep, gone
 
 
 # ---------------------------------------------------------------- check h: a plant is not alpha-equivalent to its base
@@ -154,8 +163,46 @@ def _quant_groups(t, out: list) -> list:
 def alpha_equivalent(a: str, b: str) -> bool:
     """The two statements' parses are equal up to renaming bound variables, a ∀ / ∃ group's names in any order (the
     names of one group are renamed among themselves: `∀ x y, P x y` is `∀ x y, P y x`; `∀ x y, P x x` is not)."""
-    ta, tb = T.parse(a), T.parse(b)
-    want = _db(ta, {}, 0, {})
+    return alpha_equivalent_trees(T.parse(a), T.parse(b))
+
+
+def _names_only(a, b) -> bool:
+    """a and b differ at most in names (identifiers, binder names): necessary for alpha-equivalence. A shared
+    subtree (a rule's tree reuses the base's off the edit) is equal at once."""
+    if a is b:
+        return True
+    if a[0] != b[0] or len(a) != len(b):
+        return False
+    if a[0] == "id":
+        return True
+    if a[0] == "num":
+        return a == b
+    if a[0] == "bind":
+        if a[1] != b[1] or len(a[2]) != len(b[2]):
+            return False
+        for (na, ta, ba), (nb, tb, bb) in zip(a[2], b[2]):
+            if len(na) != len(nb) or ba != bb or (ta is None) != (tb is None) or (
+                    ta is not None and not _names_only(ta, tb)):
+                return False
+        return _names_only(a[3], b[3])
+    for x, y in zip(a[1:], b[1:]):
+        xn = isinstance(x, tuple) and bool(x) and isinstance(x[0], str)
+        if xn:
+            if not (isinstance(y, tuple) and y and isinstance(y[0], str)) or not _names_only(x, y):
+                return False
+        elif isinstance(x, tuple):
+            if not isinstance(y, tuple) or len(x) != len(y) or not all(_names_only(u, v) for u, v in zip(x, y)):
+                return False
+        elif x != y:
+            return False
+    return True
+
+
+def alpha_equivalent_trees(ta, tb, want=None) -> bool:
+    """alpha_equivalent on two parses (want: _db of ta, if already made)."""
+    if not _names_only(ta, tb):
+        return False
+    want = _db(ta, {}, 0, {}) if want is None else want
     groups = _quant_groups(tb, [])
     orders = [list(itertools.permutations(range(n))) for _, _, n in groups]
     if math.prod(len(o) for o in orders) > 5040:
@@ -164,28 +211,42 @@ def alpha_equivalent(a: str, b: str) -> bool:
                for combo in itertools.product(*orders))
 
 
+@functools.lru_cache(maxsize=4)
+def _base_tree(base: str):
+    return T.parse(base)
+
+
+def _plant_tree(p):
+    return p.expect if p.expect is not None else T.parse(p.planted)
+
+
 def check_not_alpha(base: str, p) -> None:
-    if alpha_equivalent(base, p.planted):
+    """Check h on one plant (after plant.check_plant, so its tree `expect`, when it has one, is its parse)."""
+    if alpha_equivalent_trees(_base_tree(base), _plant_tree(p)):
         raise AssertionError(f"{p.rule} ({p.slot}): the plant is alpha-equivalent to its base")
 
 
-def every_plant(text: str) -> list:
-    """Every plant every rule of this rerun allows on a statement (all arms, before any draw)."""
-    return (plants_O(text) + P.plants_C(text) + P.plants_D(text) + [p for p in P.plants_D_mono(text)
+def every_plant(text: str, o: list | None = None) -> list:
+    """Every plant every rule of this rerun allows on a statement (all arms, before any draw; o: its O plants, if
+    already made)."""
+    return ((plants_O(text) if o is None else o) + P.plants_C(text) + P.plants_D(text)
+            + [p for p in P.plants_D_mono(text)
             if p.rule == "D-mono-half"] + [p for p in P.plants_Q(text) if p.rule == "Q-a"] + plants_Qb(text)
             + P.plants_N(text))
 
 
 def alpha_hits(bases: list[dict]) -> list[dict]:
     """Every plant of every rule on the bases that is alpha-equivalent to its base, with (for the record) plant.py's
-    O-swaps that rule g removes: [{base, rule, slot, rules}]."""
+    O-swaps that rule g removes: [{base, rule, slot, rules}]. A plant's tree is the one its rule built (`expect`, which
+    plant.check_plant requires to be its parse, on every candidate of every draw); parsed when it has none."""
     out = []
     for b in bases:
         text = b["statement"]
-        old = [p for p in P.plants_O(text) if bound_rename_swap(text, p)]
-        for rules, ps in (("plant4", every_plant(text)), ("plant.py O-swap, excluded by rule g", old)):
+        ta = _base_tree(text)
+        keep, old = split_O(text)
+        for rules, ps in (("plant4", every_plant(text, keep)), ("plant.py O-swap, excluded by rule g", old)):
             for p in ps:
-                if alpha_equivalent(text, p.planted):
+                if alpha_equivalent_trees(ta, _plant_tree(p)):
                     out.append({"base": b["base"], "rule": p.rule, "slot": p.slot, "rules": rules})
     return out
 
