@@ -1,0 +1,64 @@
+"""Exact decisions for two hypotheses of the cited convergence theorems on one run of a first-order scheme with a
+three-point stencil (research/milestone-burgers/CONVERGENCE_SCOPE.md, H7 with H6 at the data, and H11), from values
+a setup reader has already resolved to rationals. Nothing here knows a particular code: solvers/clawpack.py reads
+the values, decides whether they are resolved, and says what of the code each step rests on. Trust label: exact
+(tested, not proven). Every decision is in Fraction arithmetic; floating-point rounding of the run is not modelled.
+
+Fixed ratio (H7, H6). With a fixed step dt on a uniform grid, lam = dt/dx is fixed. If lam * max|f'(u0)| <= c <= 1
+and the scheme is monotone for lam * max|f'(u)| <= c (H5, certified on the spec), one step keeps every value in
+[min u0, max u0] (the discrete maximum principle of a monotone consistent conservative scheme), so by induction the
+same bound holds at every step. That induction is our argument, not a check; `fixed_ratio` decides the inequality
+at the data.
+
+Boundary (H11), a discrete domain-of-dependence certificate. Let an update set cell i at step n + 1 from cells
+i - 1, i, i + 1 at step n only, by the same floating-point operations at every cell, and leave a cell bit for bit
+unchanged when its three inputs are equal. Take the bounded run B on cells 0..M-1 whose ghost cells copy the
+nearest interior cell (extrapolation), and the whole-line run W on all integers with W^0 = B^0 on 0..M-1, W^0_i =
+B^0_0 for i < 0 and W^0_i = B^0_{M-1} for i >= M. If B^0 is constant on its first `left` cells and on its last
+`right` cells, then B^n = W^n on 0..M-1 for every n <= min(left, right). Proof: in W, cells i <= left - 1 - n
+still hold B^0_0 at step n (their three inputs at step n - 1 lie at indices <= left - 1 - (n - 1)). Suppose B^n =
+W^n on 0..M-1 with n < left. B's left ghost is B^n_0 = W^n_0 = B^0_0 (as 0 <= left - 1 - n), and W^n_{-1} = B^0_0
+too, so cell 0 is updated from the same three values in both runs; cells 1..M-2 have the same inputs anyway; the
+right end is the mirror image (n < right). So B^{n+1} = W^{n+1} on 0..M-1. Nothing is claimed past min(left, right)
+steps: one step later the ghost value may already differ from W's cell."""
+from __future__ import annotations
+
+from fractions import Fraction
+from math import ceil, floor
+
+
+def fixed_ratio(dt: Fraction, dx: Fraction, max_speed: Fraction, bound: Fraction) -> dict:
+    """lam = dt/dx and lam * max_speed <= bound, decided exactly (dt, dx > 0 and bound <= 1 are the caller's)."""
+    lam = Fraction(dt) / Fraction(dx)
+    courant = lam * Fraction(max_speed)
+    return {"holds": courant <= Fraction(bound), "lam": lam, "courant": courant, "bound": Fraction(bound)}
+
+
+def step_count(t_end: Fraction, dt: Fraction) -> int | None:
+    """N = t_end/dt when it is a positive integer (a fixed step reaching t_end exactly), else None."""
+    n = Fraction(t_end) / Fraction(dt)
+    return int(n) if n.denominator == 1 and n > 0 else None
+
+
+def riemann_constant_cells(lower: Fraction, upper: Fraction, num_cells: int, x0: Fraction) -> tuple:
+    """(left, right): the number of cells of the uniform grid on [lower, upper] that lie wholly at or left of x0,
+    and wholly at or right of x0. Cell edges are compared, not centres, so a centre rounded by less than half a
+    cell cannot carry a cell across x0: those cells hold the left and the right state whichever way the code
+    compares its centres with x0."""
+    dx = (Fraction(upper) - Fraction(lower)) / num_cells
+    s = (Fraction(x0) - Fraction(lower)) / dx           # x0 in cell widths from the lower edge
+    left = min(max(floor(s), 0), num_cells)
+    right = min(max(num_cells - ceil(s), 0), num_cells)
+    return left, right
+
+
+def dependence_certificate(steps: int, left: int, right: int, constant: bool) -> dict:
+    """The boundary certificate of the module docstring: CERTIFIED when the data are constant or steps <= left
+    and steps <= right (cells, see riemann_constant_cells), else not certified; the numbers either way."""
+    ok = constant or (steps <= left and steps <= right)
+    why = "the initial data are constant" if constant else (
+        f"N = {steps} steps <= {left} constant cells at the lower boundary and <= {right} at the upper" if ok else
+        f"N = {steps} steps > " + " and ".join(
+            f"{k} constant cells at the {side} boundary" for k, side in ((left, "lower"), (right, "upper"))
+            if steps > k))
+    return {"certified": ok, "steps": steps, "left": left, "right": right, "why": why}

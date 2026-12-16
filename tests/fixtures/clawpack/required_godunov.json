@@ -1,0 +1,21 @@
+{
+ "code": "clawpack.pyclaw",
+ "solver": "ClawSolver1D",
+ "riemann_solver": "burgers_1D_py",
+ "scheme": "godunov",
+ "required": {
+  "order": 1,
+  "limiters": "none",
+  "efix": true,
+  "cfl_max_le": "1",
+  "dt_variable": false,
+  "cfl_bound": "1",
+  "kernel_language": "Python",
+  "source_split": 0,
+  "bc": [
+   "extrap",
+   "periodic"
+  ],
+  "time_integrator": "forward_euler"
+ }
+}

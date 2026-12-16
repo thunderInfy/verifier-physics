@@ -1,0 +1,29 @@
+clawpack 5.15.0; float64 runs: float evidence only
+
+1. Transonic Riemann problem uL = -1, uR = 1, N = 200 on [-1, 1], t = 0.5 (exact: u = x/t for |x| < t)
+   steps: efix=True 56, efix=False 56; max Courant number seen 0.900 / 0.900
+        x     exact  efix=True  efix=False
+   -0.095  -0.1900   -0.2150    -1.0000
+   -0.075  -0.1500   -0.1770    -1.0000
+   -0.055  -0.1100   -0.1386    -1.0000
+   -0.035  -0.0700   -0.0994    -1.0000
+   -0.015  -0.0300   -0.0585    -1.0000
+   +0.005  +0.0100   +0.0362    +1.0000
+   +0.025  +0.0500   +0.0793    +1.0000
+   +0.045  +0.0900   +0.1192    +1.0000
+   +0.065  +0.1300   +0.1579    +1.0000
+   +0.085  +0.1700   +0.1960    +1.0000
+   max |u - exact|: efix=True 0.0414, efix=False 0.9900
+   jump across x = 0 (cells 99, 100): efix=True 0.0723, efix=False 2.0000
+
+2. Periodic data alternating a, -a (a = 1, N = 20, dx = 0.05), dt_variable=True (PyClaw's default), first step dt_initial = 0.3 (dt/dx*max|u| = 6). With efix=True one step maps a to a - (dt/dx)*a^2/2; monotone (and inside [-1, 1]) needs dt/dx*max|u| <= 1.
+   efix=True
+   step         dt     dt/dx  Courant number PyClaw measured      min u      max u
+      1        0.3         6                               0         -2          2
+      2      1e+99    2e+100                               0    -4e+100     4e+100
+      3      1e+99    2e+100                               0  -1.6e+301   1.6e+301
+   efix=False
+   step         dt     dt/dx  Courant number PyClaw measured      min u      max u
+      1        0.3         6                               0         -1          1
+      2      1e+99    2e+100                               0         -1          1
+      3      1e+99    2e+100                               0         -1          1
