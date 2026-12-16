@@ -11,11 +11,12 @@ Section 5's route, as implemented here:
 Nothing else is retried; the tactic texts are `rewrite.py`'s, passed through unchanged.
 
 Every decided obligation gets a record: name, item, base, site_key, statement, result, reason (`proved`, `proved at
-8000000`, `rejected`, `heartbeat`, `timeout`), the budget it was decided at, its error lines and every Lean attempt.
-With `log_dir`, records go to `log_dir/decisions.jsonl`, one line per runner call to `log_dir/batches.jsonl` (budget,
-size, outcome, seconds) and each call's error file (leanrun's `log=`) to `log_dir/errors/`. With `cache_path`, the
-decided results `{statement: bool}` are written atomically (temp file + rename) after every runner call; a crashed run
-resumes with `fixpoint(bases, make_prove(...), cache=load_cache(path))`.
+8000000`, `rejected`, `heartbeat`, `timeout`), `silent` (reading f), the budget it was decided at, its error lines,
+every Lean attempt and the pin. With `log_dir`, records go to `log_dir/decisions.jsonl`, one line per runner call to
+`log_dir/batches.jsonl` (budget, size, outcome, seconds) and each call's error file (leanrun's `log=`) to
+`log_dir/errors/`. With `cache_path`, the pin and the decided results (`{"pin": ..., "results": {statement: bool}}`)
+are written atomically (temp file + rename) after every runner call; a crashed run resumes with
+`fixpoint(bases, make_prove(...), cache=load_cache(path))`.
 
 Reading of RULES.md section 5 (the points the text leaves open; the rule file is not changed):
   a. "An obligation not proved with a heartbeat error": an obligation counts as a heartbeat failure if ANY of its
@@ -38,11 +39,36 @@ Reading of RULES.md section 5 (the points the text leaves open; the rule file is
        last point says a proof that fails "for a reason of form ... fails like any other proof". `timeout` stays the
        wall-clock reason only.
   e. The wall-clock limit is leanrun's own default (900 s + 5 s per obligation of the batch); section 5 sets none.
+  f. Silent rejections. If Lean dies without output (out of memory, a signal), lean_backend sees a non-zero exit
+     with no error line, rejects every theorem, and leanrun reports each as rejected with no error line of its own
+     (its `log=` file then holds only LEANRUN_NO_ERROR for it). Read as proofs, that would fail a whole batch for a
+     machine fault. So a batch of MORE than one obligation in which EVERY obligation is rejected and NONE has an
+     error line (is_silent) is handled like a non-wall-clock harness BatchFailed (reading d): each obligation alone,
+     at the same budget. Alone, a rejection with no error line stays `rejected` (section 5's last point: it fails
+     like any other proof). Every `rejected` record with no error line (alone, or in a batch where something else
+     was proved or had an error line) has `"silent": true`; the CLI counts silent rejections per family, so a
+     machine fault shows at execution. Honest rejections can also be silent (an error printed with a code,
+     `error(lean.xxx):`, which leanrun's regex does not read, on a theorem that still has an axiom report; an
+     error in the preamble, which lies outside every theorem; a statement that elaborates with `sorryAx`). A batch
+     made only of those goes solo too: costly, not wrong, each comes back silent and rejected.
+
+The pin. A verdict holds only for the Lean toolchain, the Mathlib rev and the harness preamble it was made with.
+`pin()` reads them from the repository: `toolchain` (`lean/lean-toolchain`, stripped), `mathlib` (the `rev` of the
+`mathlib` package in `lean/lake-manifest.json`), and `preamble_sha256`, the sha256 of `leanrun.preamble(N)` for both
+budgets, keyed by N as a string. `lean/` is `physverify.lean_backend.LEAN_DIR`, the directory every Lean run uses. Both
+preamble texts are hashed as Lean sees them rather than one hash of a heartbeat-free part: cutting the
+`set_option maxHeartbeats` line out would be our own transformation, and both texts are what verdicts depend on.
+The cache file is `{"pin": pin, "results": {statement: bool}}`; `load_cache` returns the results only if the file's
+pin equals the current pin exactly, and raises PinMismatch otherwise (naming the differing fields), also for a file in
+the old bare `{statement: bool}` format. Nothing is dropped or partly reused. `make_prove` loads the cache when it is
+built, so a mismatch raises before any Lean call. Every decision record carries the full pin (`"pin"`), so each line
+of `decisions.jsonl` stands alone; the pin is small next to a record's attempts.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -64,20 +90,75 @@ HEARTBEAT_ERROR = "maximum number of heartbeats"   # in Lean's message "(determi
 WALL_CLOCK = "timeout"                  # leanrun's BatchFailed message for the wall-clock guard
 ENVIRONMENT = ("Lean not available", "Mathlib not built")      # BatchFailed messages: no Lean ran (reading d)
 REASONS = ("proved", f"proved at {RETRY_HEARTBEATS}", "rejected", "heartbeat", "timeout")
+LEANRUN_NO_ERROR = "no error inside the declaration (rejected for its axioms)"   # leanrun's log= line for a
+                                                   # rejected theorem with no error line of its own (reading f)
+ALL_SILENT = "every obligation rejected, none with an error line (reading f)"
+PIN_FIELDS = ("toolchain", "mathlib", "preamble_sha256")
 
 
 def is_heartbeat_error(lines: list[str]) -> bool:
     return any(HEARTBEAT_ERROR in ln for ln in lines)
 
 
-def load_cache(path: Path | None) -> dict[str, bool]:
-    """The `{statement: bool}` cache a previous run wrote ({} if there is none yet)."""
+def is_silent(lines: list[str]) -> bool:
+    """No error line of its own: nothing, or only leanrun's LEANRUN_NO_ERROR placeholder."""
+    return all(ln == LEANRUN_NO_ERROR for ln in lines)
+
+
+# ---------------------------------------------------------------- the pin
+
+class PinMismatch(Exception):
+    """A cache file made under another toolchain / Mathlib / preamble, or with no pin at all."""
+
+
+def lean_dir() -> Path:
+    """The `lean/` directory every Lean run uses (lean_backend's)."""
+    from physverify import lean_backend
+    return Path(lean_backend.LEAN_DIR)
+
+
+def pin(lean: Path | None = None) -> dict:
+    """{toolchain, mathlib, preamble_sha256} read from the repository (module docstring)."""
+    lean = Path(lean) if lean is not None else lean_dir()
+    manifest = json.loads((lean / "lake-manifest.json").read_text())
+    revs = [p.get("rev") for p in manifest.get("packages", []) if p.get("name") == "mathlib"]
+    if len(revs) != 1 or not isinstance(revs[0], str) or not revs[0]:
+        raise ValueError(f"{lean / 'lake-manifest.json'}: no single mathlib rev")
+    return {"toolchain": (lean / "lean-toolchain").read_text().strip(),
+            "mathlib": revs[0],
+            "preamble_sha256": {str(hb): hashlib.sha256(leanrun.preamble(hb).encode()).hexdigest()
+                                for hb in (HEARTBEATS, RETRY_HEARTBEATS)}}
+
+
+_pin = pin                                          # `pin` is shadowed by load_cache's argument
+
+
+def pin_diff(have, want: dict) -> list[str]:
+    """The fields in which two pins differ (all of PIN_FIELDS and any extra key)."""
+    if not isinstance(have, dict):
+        return sorted(set(want) | set(PIN_FIELDS))
+    return sorted(k for k in set(have) | set(want) | set(PIN_FIELDS) if have.get(k) != want.get(k))
+
+
+def load_cache(path: Path | None, pin: dict | None = None) -> dict[str, bool]:
+    """The `{statement: bool}` results a previous run wrote ({} if there is no file yet), only if the file's pin is
+    `pin` (default `pin()`) exactly; PinMismatch otherwise, and for a file with no pin (the old bare format)."""
     if path is None or not Path(path).exists():
         return {}
+    want = _pin() if pin is None else pin
     data = json.loads(Path(path).read_text())
-    if not isinstance(data, dict) or not all(isinstance(k, str) and isinstance(v, bool) for k, v in data.items()):
-        raise ValueError(f"{path}: not a {{statement: bool}} cache")
-    return data
+    if not isinstance(data, dict) or "pin" not in data or set(data) != {"pin", "results"}:
+        raise PinMismatch(f"{path}: no pin (not a {{\"pin\": ..., \"results\": ...}} cache; an old bare "
+                          f"{{statement: bool}} file is refused, its verdicts are tied to no Lean/Mathlib)")
+    diff = pin_diff(data["pin"], want)
+    if diff:
+        have = data["pin"] if isinstance(data["pin"], dict) else {}
+        detail = "; ".join(f"{k}: file {have.get(k)!r}, current {want.get(k)!r}" for k in diff)
+        raise PinMismatch(f"{path}: made under another pin, differing in {', '.join(diff)} ({detail})")
+    res = data["results"]
+    if not isinstance(res, dict) or not all(isinstance(k, str) and isinstance(v, bool) for k, v in res.items()):
+        raise ValueError(f"{path}: results are not {{statement: bool}}")
+    return res
 
 
 def write_json_atomic(path: Path, data) -> None:
@@ -98,11 +179,14 @@ class Prover:
     """`prove(obligations) -> {name: bool}` for `rewrite.fixpoint`; see the module docstring. `records` holds every
     decided obligation's record, `calls` every runner call, over the prover's life."""
 
-    def __init__(self, cache_path: Path | None = None, runner=leanrun.run, log_dir: Path | None = None):
+    def __init__(self, cache_path: Path | None = None, runner=leanrun.run, log_dir: Path | None = None,
+                 pin: dict | None = None):
         self.cache_path = Path(cache_path) if cache_path is not None else None
         self.runner = runner
         self.log_dir = Path(log_dir) if log_dir is not None else None
-        self.disk = load_cache(self.cache_path)       # what the cache file holds; grows with every decision
+        self.pin = _pin() if pin is None else pin
+        self.disk = load_cache(self.cache_path, self.pin)   # what the cache file holds (PinMismatch here, before any
+                                                            # Lean call); grows with every decision
         self.records: list[dict] = []
         self.calls: list[dict] = []
         self._decided: dict[str, dict] = {}            # this call's decisions, by name
@@ -118,7 +202,8 @@ class Prover:
     # ------------------------------------------------------------ one runner call
     def _call(self, obl: list[dict], heartbeats: int, alone: bool) -> dict[str, tuple[str, list[str]]] | str:
         """{name: ("ok" | "rejected", error lines)} of one batch, or the BatchFailed message (reading d: raised
-        again if it is an ENVIRONMENT one)."""
+        again if it is an ENVIRONMENT one), or ALL_SILENT for a batch of more than one that is all silent
+        rejections (reading f)."""
         idx = self._n0 + len(self.calls) + 1
         errdir = self.log_dir / "errors" if self.log_dir is not None else Path(self._tmp.name)
         log = errdir / f"batch{idx:05d}-{heartbeats}.json"
@@ -142,8 +227,13 @@ class Prover:
             raise ValueError(f"runner answered {sorted(set(got) ^ set(call['names']))[:5]} not as sent")
         errors = json.loads(log.read_text()) if log.exists() else {}
         call["rejected"] = sum(not v for v in got.values())
+        out = {n: ("ok", []) if ok else ("rejected", list(errors.get(n, []))) for n, ok in got.items()}
+        if len(out) > 1 and all(s == "rejected" and is_silent(e) for s, e in out.values()):
+            call["outcome"] = "all silent"                          # reading f: like a harness BatchFailed
+            self._note_call(call)
+            return ALL_SILENT
         self._note_call(call)
-        return {n: ("ok", []) if ok else ("rejected", list(errors.get(n, []))) for n, ok in got.items()}
+        return out
 
     def _note_call(self, call: dict) -> None:
         self.calls.append(call)
@@ -152,8 +242,8 @@ class Prover:
                 f.write(json.dumps(call, ensure_ascii=False, sort_keys=True) + "\n")
 
     def _run(self, obl: list[dict], heartbeats: int, attempts: dict) -> bool:
-        """One runner call; settles what it decides and rewrites the cache file. False on a BatchFailed (nothing
-        settled), except for a batch of one, which is then decided: `timeout` on the wall-clock guard (reading c),
+        """One runner call; settles what it decides and rewrites the cache file. False on a BatchFailed or an
+        all-silent batch (reading f; nothing settled), except for a batch of one, which is then decided: `timeout` on the wall-clock guard (reading c),
         `rejected` on another harness BatchFailed (reading d)."""
         res = self._call(obl, heartbeats, alone=len(obl) == 1)
         if isinstance(res, str):
@@ -187,8 +277,9 @@ class Prover:
         else:
             reason = "heartbeat" if is_heartbeat_error(errs) else "rejected"
         rec = {"name": o["name"], "item": o.get("item"), "base": o.get("base"), "site_key": o.get("site_key"),
-               "statement": o["statement"], "result": status == "ok", "reason": reason, "heartbeats": heartbeats,
-               "errors": errs, "attempts": attempts[o["name"]]}
+               "statement": o["statement"], "result": status == "ok", "reason": reason,
+               "silent": reason == "rejected" and is_silent(errs), "heartbeats": heartbeats,
+               "errors": errs, "attempts": attempts[o["name"]], "pin": self.pin}
         self._decided[o["name"]] = rec
         self.records.append(rec)
         self.disk[o["statement"]] = rec["result"]
@@ -198,7 +289,7 @@ class Prover:
 
     def _flush(self) -> None:
         if self.cache_path is not None:
-            write_json_atomic(self.cache_path, self.disk)
+            write_json_atomic(self.cache_path, {"pin": self.pin, "results": self.disk})
 
     def __call__(self, obligations: list[dict]) -> dict[str, bool]:
         names = [o["name"] for o in obligations]
@@ -218,9 +309,11 @@ class Prover:
         return {n: self._decided[n]["result"] for n in names}
 
 
-def make_prove(cache_path: Path | None, runner=leanrun.run, log_dir: Path | None = None) -> Prover:
-    """`prove(obligations) -> {name: bool}` for `rewrite.fixpoint`, by RULES.md section 5 (module docstring)."""
-    return Prover(cache_path, runner, log_dir)
+def make_prove(cache_path: Path | None, runner=leanrun.run, log_dir: Path | None = None,
+               pin: dict | None = None) -> Prover:
+    """`prove(obligations) -> {name: bool}` for `rewrite.fixpoint`, by RULES.md section 5 (module docstring). `pin`
+    defaults to `pin()`; the cache file is loaded here, so a PinMismatch comes before any Lean call."""
+    return Prover(cache_path, runner, log_dir, pin)
 
 
 # ---------------------------------------------------------------- command line
@@ -238,21 +331,47 @@ def family_counts(res: dict) -> dict[str, dict[str, int]]:
     return out
 
 
-def main(argv: list[str] | None = None, runner=leanrun.run) -> int:
+def family_of(site_key: str) -> str:
+    """`F6-negate@1.0` -> `F6`, `F1@0>lhs` -> `F1` (rewrite.arms' keys: arm, then `@`)."""
+    return site_key.split("@")[0].split("-")[0]
+
+
+def silent_counts(decisions: Path, pin: dict) -> dict[str, int]:
+    """Per family, the silent rejections (reading f) that `decisions.jsonl` holds under `pin`: every run on this log
+    directory, a resumed one included."""
+    import rewrite as RW
+    out = {f: 0 for f in RW.FAMILIES}
+    if decisions.exists():
+        for ln in decisions.read_text().splitlines():
+            r = json.loads(ln)
+            if r.get("silent") and r.get("pin") == pin:
+                out[family_of(r["site_key"])] += 1
+    return out
+
+
+def main(argv: list[str] | None = None, runner=leanrun.run, pin: dict | None = None) -> int:
     import rewrite as RW
     ap = argparse.ArgumentParser(description="RULES.md section 6's fixpoint with section 5's Lean prover")
     ap.add_argument("--bases", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--cache", type=Path, required=True, help="{statement: bool}; resumed from if it exists")
+    ap.add_argument("--cache", type=Path, required=True,
+                    help='{"pin": ..., "results": {statement: bool}}; resumed from if it exists and its pin is ours')
     ap.add_argument("--log-dir", type=Path, required=True)
     args = ap.parse_args(argv)
     if runner is leanrun.run and Path(leanrun.__file__).resolve() != SR / "harness" / "leanrun.py":
         ap.error(f"leanrun imported from {leanrun.__file__}, not the study harness")
     bases = json.loads(args.bases.read_text())
-    prove = make_prove(args.cache, runner=runner, log_dir=args.log_dir)
-    res, failed, cache = RW.fixpoint(bases, prove, cache=load_cache(args.cache))
+    try:
+        prove = make_prove(args.cache, runner=runner, log_dir=args.log_dir, pin=pin)
+    except PinMismatch as ex:
+        print(f"prover: {ex}", file=sys.stderr)
+        return 2
+    res, failed, cache = RW.fixpoint(bases, prove, cache=load_cache(args.cache, prove.pin))
+    silent = silent_counts(args.log_dir / "decisions.jsonl", prove.pin)
     write_json_atomic(args.out, {"selection": res, "failed": failed, "per_family": family_counts(res),
+                                 "silent_rejections": silent, "pin": prove.pin,
                                  "lean_calls": len(prove.calls), "decided_this_run": len(prove.records)})
+    print(f"silent rejections per family: {json.dumps(silent)} (total {sum(silent.values())})")
     return 0
 
 

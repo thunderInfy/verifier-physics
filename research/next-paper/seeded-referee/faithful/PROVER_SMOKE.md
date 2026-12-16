@@ -6,6 +6,12 @@ the uncommitted `prover.py`. VM: 4 CPUs, load average about 0.5-1.0. Lean `leanp
 (`lean/lean-toolchain`); Mathlib from the cache (`lake exe cache get`, then `lake build PhysVerify.Scheme`, in
 `lean/`, about 5 min in all).
 
+Pin of these results (`prover.pin()` on that tree, read afterwards; the smoke was not rerun, the proving path is
+unchanged): toolchain `leanprover/lean4:v4.30.0-rc1`, Mathlib `f369f66ea08e49c46a2fffaceb6699e6bef11555`,
+preamble_sha256 `4000000`: `7812c55ceae90c92cc551bb0a0df7d48e1c84f653cd988b9c3aa0f1954b393fd`, `8000000`:
+`acae62593eeb01dcffab1b474ee9b7e36342098cd7024d4d43e6415846f792e0` (section 2's runs used preambles at 1000 and
+2000, which this pin does not cover). Its cache files were in the old pinless format; `load_cache` now refuses them.
+
 ## 1. Section 5's route at 4000000
 
 Command (from the repository root): `uv run python /tmp/w1507-smoke.py /tmp/w1507-smoke-out`. The script builds each

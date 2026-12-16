@@ -40,7 +40,8 @@ def hb_line(hb: int) -> str:
 
 
 class FakeLean:
-    """leanrun.run's interface. verdict(statement, heartbeats) -> "ok" | "reject" | "heartbeat"; batch_fails(names,
+    """leanrun.run's interface. verdict(statement, heartbeats) -> "ok" | "reject" | "heartbeat" | "silent";
+    batch_fails(names,
     heartbeats) -> False, True (the wall-clock guard) or a BatchFailed message. Records (heartbeats, names) per call
     and, at each call's start, what the cache file holds."""
 
@@ -55,7 +56,8 @@ class FakeLean:
         self.calls.append((heartbeats, names))
         self.statements += [st for _, st, _ in items]
         if self.cache_path is not None:
-            self.cache_seen.append(json.loads(self.cache_path.read_text()) if self.cache_path.exists() else None)
+            self.cache_seen.append(json.loads(self.cache_path.read_text())["results"] if self.cache_path.exists()
+                                   else None)
         f = self.batch_fails(names, heartbeats)
         if f:
             raise PR.leanrun.BatchFailed(f if isinstance(f, str) else "timeout")
@@ -67,6 +69,8 @@ class FakeLean:
                 errs[n] = [hb_line(heartbeats)]
             elif v == "reject":
                 errs[n] = ["line 2: unsolved goals"]
+            elif v == "silent":                        # rejected, no error line: leanrun's placeholder only
+                errs[n] = [PR.LEANRUN_NO_ERROR]
         if log is not None:
             log.write_text(json.dumps(errs))
         if stats is not None:
@@ -213,6 +217,7 @@ def test_log_dir_records(tmp_path):
                                                      "d": "proved"}
     assert all(d["reason"] in PR.REASONS and d["statement"] == f"st_{d['name']}" for d in dec)
     assert {d["name"]: d["item"] for d in dec}["a"] == "A"
+    assert all(d["pin"] == PR.pin() and d["silent"] is False for d in dec)
     bat = [json.loads(x) for x in (tmp_path / "log" / "batches.jsonl").read_text().splitlines()]
     assert [(b["heartbeats"], b["n"], b["outcome"]) for b in bat] == [(M4, 4, "ran"), (M8, 2, "ran")]
     assert len(list((tmp_path / "log" / "errors").iterdir())) == 2
@@ -247,9 +252,218 @@ def test_cache_file_rewritten_after_every_batch(tmp_path):
 
 def test_load_cache(tmp_path):
     assert PR.load_cache(None) == {} and PR.load_cache(tmp_path / "none.json") == {}
-    (tmp_path / "bad.json").write_text('{"x": 1}')
+    (tmp_path / "bad.json").write_text(json.dumps({"pin": PR.pin(), "results": {"x": 1}}))
     with pytest.raises(ValueError):
         PR.load_cache(tmp_path / "bad.json")
+
+
+# ---------------------------------------------------------------- the pin
+
+def _lean_fixture(d: Path, toolchain="leanprover/lean4:v9.9.9", rev="abc123") -> Path:
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "lean-toolchain").write_text(toolchain + "\n")
+    (d / "lake-manifest.json").write_text(json.dumps(
+        {"version": "1.1.0", "packages": [{"name": "plausible", "rev": "fff"}, {"name": "mathlib", "rev": rev},
+                                          {"name": "aesop", "rev": "eee"}]}))
+    return d
+
+
+def _pre_sha(hb: int) -> str:
+    return hashlib.sha256(PR.leanrun.preamble(hb).encode()).hexdigest()
+
+
+def test_pin_reads_the_lean_files(tmp_path):
+    lean = _lean_fixture(tmp_path / "lean")
+    p = PR.pin(lean)
+    assert p == {"toolchain": "leanprover/lean4:v9.9.9", "mathlib": "abc123",
+                 "preamble_sha256": {"4000000": _pre_sha(M4), "8000000": _pre_sha(M8)}}
+    assert set(p) == set(PR.PIN_FIELDS) and p["preamble_sha256"]["4000000"] != p["preamble_sha256"]["8000000"]
+    (lean / "lake-manifest.json").write_text(json.dumps({"packages": [{"name": "aesop", "rev": "eee"}]}))
+    with pytest.raises(ValueError, match="mathlib"):
+        PR.pin(lean)
+
+
+def test_pin_default_dir_is_lean_backends(tmp_path, monkeypatch):
+    from physverify import lean_backend
+    assert PR.lean_dir() == Path(lean_backend.LEAN_DIR)
+    monkeypatch.setattr(lean_backend, "LEAN_DIR", _lean_fixture(tmp_path / "lean", rev="def456"))
+    assert PR.pin()["mathlib"] == "def456"
+
+
+def test_pin_on_the_repo_is_lemmas_checks():
+    """pin() on this repository gives the toolchain and Mathlib rev that LEMMAS_CHECK.md records."""
+    text = (FAITHFUL / "LEMMAS_CHECK.md").read_text()
+    tc = re.search(r"^- Lean toolchain \(`lean/lean-toolchain`\): `([^`]+)`", text, flags=re.M)
+    mr = re.search(r"^- Mathlib rev \(`lean/lake-manifest.json`\): `([0-9a-f]{40})`", text, flags=re.M)
+    assert tc and mr
+    p = PR.pin()
+    assert (p["toolchain"], p["mathlib"]) == (tc.group(1), mr.group(1))
+    assert p["preamble_sha256"] == {"4000000": _pre_sha(M4), "8000000": _pre_sha(M8)}
+
+
+def test_cache_round_trip_same_pin_resumes(tmp_path):
+    lean = _lean_fixture(tmp_path / "lean")
+    p = PR.pin(lean)
+    cache = tmp_path / "cache.json"
+    bases = TF._mixed_bases()
+    first = FakeLean(_verdict)
+    res, failed, out = RW.fixpoint(bases, PR.make_prove(cache, runner=first, pin=p))
+    data = json.loads(cache.read_text())
+    assert set(data) == {"pin", "results"} and data["pin"] == p and data["results"] == out
+    assert PR.load_cache(cache, p) == out
+    again = FakeLean(_verdict)
+    res2, failed2, out2 = RW.fixpoint(bases, PR.make_prove(cache, runner=again, pin=PR.pin(lean)),
+                                      cache=PR.load_cache(cache, PR.pin(lean)))
+    assert again.calls == [] and (TF._dump(res2), failed2, out2) == (TF._dump(res), failed, out)
+
+
+@pytest.mark.parametrize("change", ["toolchain", "mathlib", "preamble"])
+def test_changed_pin_refused(tmp_path, monkeypatch, change):
+    lean = _lean_fixture(tmp_path / "lean")
+    cache = tmp_path / "cache.json"
+    PR.make_prove(cache, runner=FakeLean(), pin=PR.pin(lean))(obl("a", "b"))
+    before = cache.read_text()
+    if change == "toolchain":
+        _lean_fixture(lean, toolchain="leanprover/lean4:v9.9.10")
+    elif change == "mathlib":
+        _lean_fixture(lean, rev="abc124")
+    else:
+        real = PR.leanrun.preamble
+        monkeypatch.setattr(PR.leanrun, "preamble", lambda hb: real(hb) + "theorem extra : True := trivial\n")
+    field = {"preamble": "preamble_sha256"}.get(change, change)
+    now = PR.pin(lean)
+    assert PR.pin_diff(json.loads(before)["pin"], now) == [field]
+    with pytest.raises(PR.PinMismatch, match=field) as ex:
+        PR.load_cache(cache, now)
+    assert str(ex.value).count("file ") == 1                    # names that one field only
+    lean_calls = FakeLean()
+    with pytest.raises(PR.PinMismatch, match=field):
+        PR.make_prove(cache, runner=lean_calls, pin=now)        # at construction, before any Lean call
+    assert lean_calls.calls == [] and cache.read_text() == before
+
+
+def test_pinless_old_format_refused(tmp_path, capsys):
+    cache = tmp_path / "cache.json"
+    cache.write_text(json.dumps({"st_a": True, "st_b": False}))
+    with pytest.raises(PR.PinMismatch, match="no pin"):
+        PR.load_cache(cache)
+    with pytest.raises(PR.PinMismatch, match="no pin"):
+        PR.make_prove(cache, runner=FakeLean())
+    cache.write_text(json.dumps({"pin": PR.pin(), "results": {}, "st_a": True}))   # extra keys: not the format
+    with pytest.raises(PR.PinMismatch):
+        PR.load_cache(cache)
+    # the CLI exits non-zero with the message, before any Lean call
+    cache.write_text(json.dumps({"st_a": True}))
+    (tmp_path / "bases.json").write_text(json.dumps(TF._mixed_bases(), ensure_ascii=False))
+    lean = FakeLean()
+    argv = ["--bases", str(tmp_path / "bases.json"), "--out", str(tmp_path / "items.json"), "--cache", str(cache),
+            "--log-dir", str(tmp_path / "log")]
+    assert PR.main(argv, runner=lean) != 0
+    assert "no pin" in capsys.readouterr().err and lean.calls == [] and not (tmp_path / "items.json").exists()
+    other = dict(PR.pin(), mathlib="0" * 40)
+    cache.write_text(json.dumps({"pin": other, "results": {}}))
+    assert PR.main(argv, runner=lean) != 0
+    assert "mathlib" in capsys.readouterr().err and lean.calls == []
+
+
+def test_log_records_carry_the_pin(tmp_path):
+    p = PR.pin(_lean_fixture(tmp_path / "lean"))
+    pr = PR.make_prove(None, runner=FakeLean(table(b="reject")), log_dir=tmp_path / "log", pin=p)
+    pr(obl("a", "b"))
+    dec = [json.loads(x) for x in (tmp_path / "log" / "decisions.jsonl").read_text().splitlines()]
+    assert len(dec) == 2 and all(d["pin"] == p for d in dec) and all(r["pin"] == p for r in pr.records)
+
+
+# ---------------------------------------------------------------- silent rejections (reading f)
+
+def test_all_silent_batch_goes_solo():
+    """Every obligation rejected, none with an error line: each alone at the same budget; alone, a silent one is
+    `rejected` with silent true, the others are decided normally."""
+    lean = FakeLean(lambda st, hb: "silent" if lean.calls[-1][1] != ["b"] and len(lean.calls[-1][1]) > 1
+                    or st == "st_a" else "ok")
+    pr = PR.make_prove(None, runner=lean)
+    assert pr(obl("a", "b", "c")) == {"a": False, "b": True, "c": True}
+    assert lean.calls == [(M4, ["a", "b", "c"]), (M4, ["a"]), (M4, ["b"]), (M4, ["c"])]
+    r = by_name(pr)
+    assert (r["a"]["reason"], r["a"]["silent"], r["a"]["heartbeats"]) == ("rejected", True, M4)
+    assert r["a"]["errors"] == [PR.LEANRUN_NO_ERROR]
+    assert not r["b"]["silent"] and not r["c"]["silent"]
+    assert [a["batch_size"] for a in r["a"]["attempts"]] == [1]       # the silent batch settled nothing
+
+
+def test_all_silent_batch_at_8m_goes_solo_at_8m(tmp_path):
+    lean = FakeLean(lambda st, hb: "heartbeat" if hb == M4 else ("silent" if len(lean.calls[-1][1]) > 1 else "ok"))
+    pr = PR.make_prove(None, runner=lean, log_dir=tmp_path / "log")
+    assert pr(obl("a", "b")) == {"a": True, "b": True}
+    assert lean.calls == [(M4, ["a", "b"]), (M8, ["a", "b"]), (M8, ["a"]), (M8, ["b"])]
+    bat = [json.loads(x) for x in (tmp_path / "log" / "batches.jsonl").read_text().splitlines()]
+    assert [b["outcome"] for b in bat] == ["ran", "all silent", "ran", "ran"]
+
+
+@pytest.mark.parametrize("other", ["reject", "heartbeat", "ok"])
+def test_batch_with_one_error_line_or_proof_is_not_silent(other):
+    """One obligation with a real error line (or proved): the batch stands; its silent rejections are decided there,
+    rejected and marked silent."""
+    lean = FakeLean(table(a="silent", b="silent", c=(other, "ok") if other == "heartbeat" else other))
+    pr = PR.make_prove(None, runner=lean)
+    got = pr(obl("a", "b", "c"))
+    assert got["a"] is False and got["b"] is False and got["c"] is (other != "reject")
+    assert lean.calls == [(M4, ["a", "b", "c"])] + ([(M8, ["c"])] if other == "heartbeat" else [])
+    r = by_name(pr)
+    assert all((r[n]["reason"], r[n]["silent"], r[n]["heartbeats"]) == ("rejected", True, M4) for n in "ab")
+    assert r["c"]["silent"] is False
+
+
+def test_silent_solo_recorded_silent():
+    """A batch of one: no solo rerun; a silent rejection stays rejected (section 5), marked silent."""
+    lean = FakeLean(table(a="silent"))
+    pr = PR.make_prove(None, runner=lean)
+    assert pr(obl("a")) == {"a": False}
+    assert lean.calls == [(M4, ["a"])]
+    r = by_name(pr)["a"]
+    assert (r["reason"], r["silent"], r["result"]) == ("rejected", True, False)
+
+
+def test_silent_lines():
+    assert PR.is_silent([]) and PR.is_silent([PR.LEANRUN_NO_ERROR])
+    assert not PR.is_silent(["line 2: unsolved goals"]) and not PR.is_silent([PR.LEANRUN_NO_ERROR, hb_line(M4)])
+
+
+def test_leanrun_reports_a_dead_lean_as_silent_rejections(tmp_path, monkeypatch):
+    """The real leanrun.run, with lean_backend's answer for a Lean killed before any output (non-zero exit, empty
+    log: every theorem rejected, no log of its own): every name rejected, and its log= file holds only
+    LEANRUN_NO_ERROR, which is what reading f reads as silent."""
+    from physverify import lean_backend
+
+    def dead(items, heartbeats, timeout):
+        return {n: lean_backend.LeanResult(False, set(), "") for n, _, _ in items}, ""
+    monkeypatch.setattr(PR.leanrun, "_one", dead)
+    items = [(o["name"], o["statement"], o["proof"]) for o in obl("a", "b", "c")]
+    log = tmp_path / "err.json"
+    assert PR.leanrun.run(items, M4, log=log) == {"a": False, "b": False, "c": False}
+    errs = json.loads(log.read_text())
+    assert errs == {n: [PR.LEANRUN_NO_ERROR] for n in "abc"} and all(PR.is_silent(e) for e in errs.values())
+    # and through the prover: the batch goes solo, each solo is silent
+    pr = PR.make_prove(None, runner=PR.leanrun.run)
+    assert pr(obl("a", "b")) == {"a": False, "b": False}
+    assert [c["n"] for c in pr.calls] == [2, 1, 1] and all(r["silent"] for r in pr.records)
+
+
+def test_cli_counts_silent_per_family(tmp_path, capsys):
+    bases = TF._mixed_bases()
+    (tmp_path / "bases.json").write_text(json.dumps(bases, ensure_ascii=False))
+    argv = ["--bases", str(tmp_path / "bases.json"), "--out", str(tmp_path / "items.json"), "--cache",
+            str(tmp_path / "cache.json"), "--log-dir", str(tmp_path / "log")]
+    lean = FakeLean(lambda st, hb: "silent" if _fails(st) == "reject" else _verdict(st, hb))
+    assert PR.main(argv, runner=lean) == 0
+    out = json.loads((tmp_path / "items.json").read_text())
+    dec = [json.loads(x) for x in (tmp_path / "log" / "decisions.jsonl").read_text().splitlines()]
+    want = {f: sum(d["silent"] and PR.family_of(d["site_key"]) == f for d in dec) for f in RW.FAMILIES}
+    assert out["silent_rejections"] == want and sum(want.values()) > 0 and out["pin"] == PR.pin()
+    assert f"(total {sum(want.values())})" in capsys.readouterr().out
+    # resumed: the counts still cover the first run's decisions
+    assert PR.main(argv, runner=FakeLean(_verdict)) == 0
+    assert json.loads((tmp_path / "items.json").read_text())["silent_rejections"] == want
 
 
 def _fails(st: str) -> str:
