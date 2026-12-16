@@ -1,0 +1,6 @@
+{
+ "w02": {
+  "notes": "",
+  "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (Real.sqrt (u0 ^ 2) + Real.sqrt (up1 ^ 2) + Real.sqrt ((Real.sqrt (u0 ^ 2) - Real.sqrt (up1 ^ 2)) ^ 2)) / 4 * (up1 - u0)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (Real.sqrt (um1 ^ 2) + Real.sqrt (u0 ^ 2) + Real.sqrt ((Real.sqrt (um1 ^ 2) - Real.sqrt (u0 ^ 2)) ^ 2)) / 4 * (u0 - um1))))"
+ }
+}

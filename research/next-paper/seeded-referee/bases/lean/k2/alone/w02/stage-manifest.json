@@ -1,0 +1,13 @@
+{
+ "duplicates": {
+  "w02": [
+   "schemes/broken-burgers-rusanov-wide-cfl.json #1"
+  ]
+ },
+ "ids": {
+  "w02": "schemes/broken-burgers-rusanov-wide-cfl.json #1"
+ },
+ "input_sha256": {
+  "w02": "8338994df7ffdc82704bca2fc9d1963896379f35fdbb547e95195df6811f89e3"
+ }
+}

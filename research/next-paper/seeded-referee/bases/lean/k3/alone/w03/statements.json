@@ -1,0 +1,6 @@
+{
+ "w03": {
+  "notes": "The argument of Conserves is the increment. The TVD range is irrelevant to conservation.",
+  "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + (1 : ℝ) / 2 * (1 - lam) * (up1 - u0)) - (um1 + (1 : ℝ) / 2 * (1 - lam) * (u0 - um1))))"
+ }
+}

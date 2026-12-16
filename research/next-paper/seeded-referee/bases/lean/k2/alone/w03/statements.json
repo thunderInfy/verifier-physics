@@ -1,0 +1,6 @@
+{
+ "w03": {
+  "notes": "The summand is the supplied update minus the old cell value.",
+  "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => u0 - (3 : ℝ) / 2 * lam * (u0 - um1) - u0)"
+ }
+}

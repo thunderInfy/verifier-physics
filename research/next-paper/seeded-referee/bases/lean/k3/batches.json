@@ -1,0 +1,94 @@
+{
+ "calls": [
+  {
+   "exit": 2,
+   "output": "FAILED RUN (the Lean batch did not finish; no verdicts): Lean did not reach elab_u008n (no error of its own, no axiom report)",
+   "texts": [
+    "w01",
+    "w02",
+    "w03",
+    "w04",
+    "w05",
+    "w06",
+    "w07",
+    "w08",
+    "w09",
+    "w10",
+    "w11",
+    "w12",
+    "w13",
+    "w14",
+    "w15",
+    "w16",
+    "w17",
+    "w18"
+   ]
+  },
+  {
+   "exit": 2,
+   "output": "FAILED RUN (the Lean batch did not finish; no verdicts): Lean did not reach elab_u016n (no error of its own, no axiom report)",
+   "texts": [
+    "w01",
+    "w02",
+    "w03",
+    "w04",
+    "w05",
+    "w06",
+    "w07",
+    "w08",
+    "w09",
+    "w10",
+    "w11",
+    "w12",
+    "w13",
+    "w15",
+    "w16",
+    "w17",
+    "w18"
+   ]
+  },
+  {
+   "exit": 0,
+   "output": "17 units, 278 obligations: {'LC-PROVED': 5, 'LC-UNDECIDED': 1, 'MATCH': 6, 'POLE-ONLY': 2, 'STRUCTURE_DIFFERS': 3}",
+   "texts": [
+    "w01",
+    "w02",
+    "w04",
+    "w05",
+    "w06",
+    "w07",
+    "w08",
+    "w09",
+    "w10",
+    "w11",
+    "w12",
+    "w13",
+    "w15",
+    "w16",
+    "w17",
+    "w18"
+   ]
+  },
+  {
+   "alone": true,
+   "exit": 2,
+   "output": "FAILED RUN (the Lean batch did not finish; no verdicts): Lean did not reach elab_u000n (no error of its own, no axiom report)",
+   "texts": [
+    "w14"
+   ]
+  },
+  {
+   "alone": true,
+   "exit": 2,
+   "output": "FAILED RUN (the Lean batch did not finish; no verdicts): Lean did not reach elab_u000n (no error of its own, no axiom report)",
+   "texts": [
+    "w03"
+   ]
+  }
+ ],
+ "run": "k3",
+ "set_aside": [
+  "w14",
+  "w03"
+ ]
+}

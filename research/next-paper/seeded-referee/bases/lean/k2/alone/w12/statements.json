@@ -1,0 +1,6 @@
+{
+ "w12": {
+  "notes": "",
+  "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * (((u0 + up1) / 2) - ((um1 + u0) / 2)))"
+ }
+}

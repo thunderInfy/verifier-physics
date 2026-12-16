@@ -1,0 +1,6 @@
+{
+ "w15": {
+  "notes": "",
+  "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun um2 um1 u0 up1 _ => -lam * ((u0 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1)))) - (um1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))))))"
+ }
+}

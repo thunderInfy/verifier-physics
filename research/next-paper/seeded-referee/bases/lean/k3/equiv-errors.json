@@ -1,0 +1,134 @@
+{
+ "elab_u010n": [
+  "no error inside the declaration (rejected for its axioms)"
+ ],
+ "elab_u012n": [
+  "no error inside the declaration (rejected for its axioms)"
+ ],
+ "eqA_u000": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u000n": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p021": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p102": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p120": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p201": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p210": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u006": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u006n": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u010n": [
+  "line 6: unsolved goals"
+ ],
+ "eqA_u012n": [
+  "line 9: unsolved goals"
+ ],
+ "fbt_u010n": [
+  "no error inside the declaration (rejected for its axioms)"
+ ],
+ "fbt_u012n": [
+  "no error inside the declaration (rejected for its axioms)"
+ ],
+ "fnf_u010n": [
+  "no error inside the declaration (rejected for its axioms)"
+ ],
+ "fnf_u012n": [
+  "no error inside the declaration (rejected for its axioms)"
+ ],
+ "incA_u004_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u004_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u004_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u004_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u008n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u010n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u013n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u005n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u011n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u012n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u014n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u015n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "lc_eq_u010n": [
+  "line 9: unsolved goals"
+ ],
+ "lc_eq_u012n": [
+  "line 9: unsolved goals"
+ ],
+ "n1_u010": [
+  "line 2: unsolved goals"
+ ],
+ "n1_u012": [
+  "line 2: unsolved goals"
+ ],
+ "os_prove_u012n": [
+  "line 4: unsolved goals"
+ ],
+ "os_prove_u014n": [
+  "line 5: `simp` made no progress"
+ ],
+ "os_refute_u008n": [
+  "line 5: `simp` made no progress"
+ ],
+ "os_refute_u013n": [
+  "line 5: `simp` made no progress"
+ ],
+ "pole_incA_u013n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_incB_u005n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_incB_u015n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ]
+}
