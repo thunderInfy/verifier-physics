@@ -95,26 +95,51 @@ beside it.
 
 ## 5. Atoms and their rules
 
-> **SUBJECT TO THE RERUN.** The rules below are those the v4 probe rerun implements. An atom's rule fails its gate
+> **SUBJECT TO THE RERUN.** The rules below are the final rules: those the v4 probe rerun ran, revised after it
+> (below, "The probe as run"). An atom's rule fails its gate
 > if (UNDECIDED + EQUIVALENT + STRUCTURE_DIFFERS) / n > 1/3, pooled over the three categories, with OS-PROVED
 > counted in EQUIVALENT (section 4); each category is also reported separately. If the rerun shows that a rule fails
 > its gate, the rule changes BEFORE signing and this section is revised. The probe gate applies the v4 probe's
-> numbers, cited by TODO(PROBE_V4_SHA) (the sha256 of `probe/v4/PROBE.md`). The first probe's gate
+> numbers, cited by PROBE_V4_SHA = `ffdd2f1a7f92f3e2b20edf75681b82d4db4e544d9e22cbe8edb9a1404517754c`, the sha256 of
+> `probe/v4/SHA256SUMS` (which lists `probe/v4/PROBE.md`, `probe/v4/truth.json` and the rerun's other outputs and
+> code as ran). The first probe's gate
 > (`probe/PROBE.md`: (EQUIVALENT + UNDECIDED) / n, without STRUCTURE_DIFFERS) is not this gate.
 
 Every plant is a text edit of its base: only the planted tokens change, the rest keeps the writer's surface
 (`probe/PROBE.md`, judgement call 2; `probe/plant.py` `check_plant`). Rule code: `probe/plant.py`, `probe/v4/plant4.py`
-and `probe/key.py` (section 11), pinned by TODO(RULES_SHA), the sha256 of `probe/v4/RULES.SHA256SUMS`, which lists
-the three; function per atom as named below; the older mutation operators of `harness/mutants.py`
+and `probe/key.py` (section 11), pinned by RULES_SHA =
+`cfb4710721b82600cd635f28e0d6bdcdb86fdbccb05ea111c91cc0d40661cf63`, the sha256 of `probe/v4/RULES.SHA256SUMS`, which
+lists the three; function per atom as named below; the older mutation operators of `harness/mutants.py`
 (`mutants`, `swap_w`, `literal_bound_sites`) are the prior art the rules were ported from.
+
+**Alpha-equivalence guard** (`plant4.alpha_equivalent`, check h). Every plant, of every atom, is checked not to be
+alpha-equivalent to its base: equal up to renaming bound variables, with the names of one ∀/∃ binder group read as a
+set (so `∀ x y, P x y` and `∀ x y, P y x` are equivalent; `∀ x y, P x x` and `∀ x y, P x y` are not). A hit stops
+plant generation as a rule bug; it is never removed silently. Swapping two arguments of one `fun` group stays allowed:
+it changes the function, so it is not a rename. Over the v4 rerun's whole Python population (125 bases, 12,059
+plants; `probe/v4/SITES.md` sections 3 and 4) the guard has 0 hits under the final rules, and the 4 swaps of one
+∀ / ∃ binder group that the O-swap rule removes (rule g) are all alpha-equivalent (`probe/v4/SITES.md` section 4).
+The `fun`-argument swaps are not alpha-equivalent and stay: 17 as reported by the key.py follow-up (not written in its
+records); a read-only recount over the same population for this revision finds 19 plants with 17 distinct plant texts
+(two pairs of bases share a text), none alpha-equivalent.
+
+**The probe as run.** The v4 probe outputs stand as they ran: `probe/v4/SHA256SUMS` is untouched (so PROBE_V4_SHA is
+the value it was), and `probe/v4/probe.py` ran as it is at commit `dd96a2e1c71b8b19ffd725208a78fdb8f2d9d220`; the
+version on main now only adds a header and a guard, and refuses to run unless the sha256 of `plant4.py` and the harness
+tree are the as-ran ones (`probe/v4/EXCLUDED.md`). The rerun ran an earlier `plant4.py` (with rule a, without rule g
+and check h). The final rules of this section, applied as a filter to that draw, remove exactly O08 and D01 and
+nothing else (`probe/v4/EXCLUDED.md` and its test); both were non-targets (O08 BINDER-ORDER, EQUIVALENT; D01
+OS-UNDECIDED, UNDECIDED), so leaving them out can only lower an atom's gate share. The C, D-mono, N, Q-a and Q-b arms,
+drawn again under the final rules, are the rerun's byte for byte; the O and D draws would move (`probe/v4/SITES.md`
+section 5), and were not regenerated. The confirmatory draw after signing runs the final `plant4.py` from scratch; it
+does not start from the probe's draw.
 
 - **O, operator / update term perturbed** (`plant.plants_O`). In one leaf (a maximal real-valued subterm), swap two
   states everywhere in the leaf, or shift one stencil occurrence to its neighbour (`probe/PROBE.md` judgement
-  call 3). EXCLUDED: O08-type swaps, a swap of two names bound by the same ∀ / ∃ binder group whose plant equals the
-  base once the two names are exchanged everywhere except at the binder (`probe/v4/PROBE.md` section 6, O08,
-  BINDER-ORDER; the test is `power/structure.py`'s `is_rename`). Such a rewrite is the identity up to
-  alpha-renaming, so there is no claim change to catch. A swap of two names bound by `fun` stays (the argument order
-  matters there: O03, O05).
+  call 3). EXCLUDED (rule g, `plant4.bound_rename_swap`): O08-type swaps, a swap of two names bound by the same
+  ∀ / ∃ binder group (`probe/v4/PROBE.md` section 6, O08, BINDER-ORDER). Such a rewrite is the identity up to
+  alpha-renaming, so there is no claim change to catch; the guard above would also stop it. A swap of two names bound
+  by one `fun` group stays (the argument order matters there: O03, O05 of the rerun, which the filter keeps).
 - **C, coefficient perturbed** (`plant.plants_C`, `plant.c_map`). One closed numeric site of an update or flux term
   (the census's sites, `census/CENSUS.md` judgement call 4), mapped by `c_map`; a divisor is read as the
   coefficient 1/d (`probe/PROBE.md` judgement call 4).
@@ -128,7 +153,7 @@ the three; function per atom as named below; the older mutation operators of `ha
   - On VERIFIED bases, narrowing: an endpoint closed -> open, the range halved, an endpoint scaled, a state bound
     shifted (the `c -> c/2` arm of `plants_D_mono`). Expected label: Lean-certified MISMATCH weaker.
   - DROPPED: rule a, D on refutation bases (`¬ ∀ x ∈ range, P`: shrink the range onto where P holds, so that the
-    plant is false; sub-range table `probe/v4/d_shrink.json`, TODO(D_SHRINK_TABLE)). It has one site on the study's
+    plant is false). It has one site on the study's
     expected bases (`power/SIM.md`) and its plant cannot be certified: the comparator has no refutation route for a
     LocalMaxPrinciple literal, so the probe's one rule-a plant, D01, stayed OS-UNDECIDED with truth UNKNOWN
     (`probe/v4/PROBE.md` section 6). D draws no plant on a refutation base.
@@ -485,10 +510,16 @@ power, a dated record committed before the ceiling pilot and named in the abstra
     the report says it once.
   - **Edits spanning two parts.** Any other plant whose edit spans two parts of the split makes `probe/key.py` raise;
     such plants are listed in the key's record, never silently assigned a slot.
-- **The key's code.** `probe/key.py` is a pure function of (base, plant) that the team adds after the probe rerun;
-  `probe/plant.py` and `probe/v4/plant4.py` stay as the rerun ran them. The three files are pinned together by
-  TODO(RULES_SHA) (section 5). `probe/key.py` and its records `probe/v4/SITES.md` and `probe/v4/sites.json` come from
-  the team's key.py follow-up, which also writes `probe/v4/RULES.SHA256SUMS`; none of these exists yet.
+- **Reading the key** (a caveat; the catch rule is unchanged). Location is checked at the slot: `lean_term` must lie
+  inside `slot_text`. Where the plant changes one numeral or one stencil name (O-shift, C-map), planted_term is a
+  single numeral or a short name, so the lower bound (planted_term within `lean_term`) adds little beyond the slot.
+  Where planted_term equals slot_text (N-flip, D-open, and O-swaps whose swap fills the whole leaf), the quote must
+  equal that text exactly after `key.normalise`. `probe/v4/SITES.md` section 1 lists both kinds for the rerun's plants.
+- **The key's code.** `probe/key.py` is a pure function of (base, plant), added after the probe rerun by the team's
+  key.py follow-up, with its records `probe/v4/SITES.md` and `probe/v4/sites.json` (every rerun plant and every plant
+  of the population has a site; no edit spans two parts). `probe/plant.py`, `probe/v4/plant4.py` (the final rules,
+  section 5, not the version the rerun ran) and `probe/key.py` are pinned together by RULES_SHA (section 5), the
+  sha256 of `probe/v4/RULES.SHA256SUMS`.
 - **Normalisation** (`key.normalise`: one function, used by the key, the raters' scoring and B1's): whitespace
   collapse, plus exactly these ASCII / Unicode alias pairs:
   - `≤` `<=`
@@ -538,8 +569,9 @@ power, a dated record committed before the ceiling pilot and named in the abstra
   (section 9); B1's false alarms split by polarity. B1 is in plain mode (section 10).
 - **Co-primary: catch non-inferiority** on S2 under K2 (section 6): the lower one-sided 95% bound on (rater − B1)
   catch, from the percentile cluster bootstrap over spec files, B = 10000, SEED_B (the method of "Grain" below), the
-  ceil(0.05 B)-th smallest replicate (the 500th of 10000, as `power/sim.py` runs it), must exceed −0.15. The
-  percentile bootstrap is kept: its measured size at the margin, 0.063 ± 0.004 at S2/K2 (`power/EXTRA.md` section
+  ceil(0.05 B)-th smallest replicate (the 500th of 10000), must exceed −0.15. The simulation (`power/sim.py`) ran the
+  same rule at B = 2000 (the 100th smallest); the B = 10000 row (the 500th, the study's B) gives the same size, 0.063
+  (`power/EXTRA.md` section 1, lines 15-16). The percentile bootstrap is kept: its measured size at the margin, 0.063 ± 0.004 at S2/K2 (`power/EXTRA.md` section
   1), is not above the 0.07 threshold fixed in `power/extra.py` before it ran, and is printed beside the test.
   Sensitivity rows beside it: the cluster-level t bound (df m − 1; size 0.051, planning power 0.595), because with
   about 19 spec files in S2 the percentile bound runs a little above nominal size while the t bound holds it (S3/K2,
@@ -587,9 +619,11 @@ power, a dated record committed before the ceiling pilot and named in the abstra
   (the cluster column added to `population.txt` is never read by the map); all 108 entries are identical, and the
   suite keeps v3c's bytes, whose hash is the one pinned in `harness/score.py`.
 - The harness tree is at main commit TODO(HARNESS_MAIN_COMMIT), tree sha TODO(HARNESS_TREE_SHA).
-- The v4 probe rerun is on main: `probe/v4/PROBE.md`, cited by TODO(PROBE_V4_SHA); `probe/v4/truth.json` as in
-  section 6, `55a3f73fdd4f509ffa0c17771ed520ae1402666b610b18d04e5adb3639c66d45`. Every atom of section 5 passes its
-  gate there, or section 5 is revised first.
+- The v4 probe rerun is on main: `probe/v4/PROBE.md` and its other outputs, cited by PROBE_V4_SHA =
+  `ffdd2f1a7f92f3e2b20edf75681b82d4db4e544d9e22cbe8edb9a1404517754c`, the sha256 of `probe/v4/SHA256SUMS`;
+  `probe/v4/truth.json` as in section 6, `55a3f73fdd4f509ffa0c17771ed520ae1402666b610b18d04e5adb3639c66d45`. Every
+  atom of section 5 passes its gate there (read with the final rules as a filter, section 5), or section 5 is revised
+  first.
 - B1 is pinned (`03117f5189eb74202227302d9db1e21fb73646e24bf2bd732022cd8cf04c277e`, section 10) before the faithful
   items exist.
 
@@ -685,10 +719,7 @@ Every token this draft holds, what fills it, and from where. All are filled befo
 |---|---|---|
 | `TODO(HARNESS_MAIN_COMMIT)` | the main commit the harness is pinned at | `git log` of main when the controls pass |
 | `TODO(HARNESS_TREE_SHA)` | `git rev-parse <commit>:research/next-paper/seeded-referee/harness` | that commit |
-| `TODO(PROBE_V4_SHA)` | sha256 of `probe/v4/PROBE.md` | the v4 probe rerun, on main |
-| `TODO(RULES_SHA)` | sha256 of `probe/v4/RULES.SHA256SUMS`, which lists `probe/plant.py`, `probe/v4/plant4.py` and `probe/key.py` (sections 5, 11) | the key.py follow-up after the v4 rerun, with a test that regenerating the plant list from main reproduces the rerun's ids, rules and texts |
 | `TODO(QB_ROUTE_KINDS)` | the claim kinds whose literal has an `os_refute` route | the v4 probe rerun's Q-b rows |
-| `TODO(D_SHRINK_TABLE)` | sha256 of `probe/v4/d_shrink.json` (per refutation base: the sub-range where a VERIFIED same-scheme store unit or a Lean store theorem states P, or "skip"; the record of the dropped rule a, section 5) | the v4 probe rerun |
 | `TODO(ATOM_QUOTA)` | the quota q_a per confirmatory atom, on the expected S2 yield per atom (O, C, D) and the expected certified yield (N, Q-b) | the supply decision (section 8), from the power simulation's expected structure |
 | `TODO(SUPPLY_N_TRUE)` | the target number of confirmatory plants in S2 under K2 (the token keeps its old name; it no longer means TRUE plants only) | the supply decision (section 8) |
 | `TODO(FAITHFUL_RULES_SHA)` | sha256 of the faithful-item rewrite rule file | committed after B1 is pinned |
@@ -715,6 +746,21 @@ fixup-4, each checked with sha256sum against the file on main (formerly tokens o
   12).
 - The stratum and cap, S2 under K2, by `power/DECISION_RULE.md` (section 6), and the supply decision with the
   post-simulation supply look (section 8).
+
+Filled in fixup-4b, each checked with sha256sum against the file on main (formerly tokens of the same names):
+
+- RULES_SHA: `probe/v4/RULES.SHA256SUMS`, sha256 `cfb4710721b82600cd635f28e0d6bdcdb86fdbccb05ea111c91cc0d40661cf63`,
+  which lists `probe/plant.py`, `probe/v4/plant4.py` (the final rules) and `probe/key.py` (sections 5, 11).
+- PROBE_V4_SHA: `probe/v4/SHA256SUMS`, sha256 `ffdd2f1a7f92f3e2b20edf75681b82d4db4e544d9e22cbe8edb9a1404517754c`,
+  which lists the v4 rerun's outputs (`PROBE.md`, `truth.json`, `results.json`, `supply.json`, `d_shrink.json`,
+  `lean/*.json`) and its code as ran (sections 5, 13); untouched since the rerun (`probe/v4/EXCLUDED.md`).
+
+Site recount under the final rules (`power/RECORD_rules_v4b.md`, a record, not a pinned input): the planning structure
+already excluded O08- and D01-type sites; recomputed with the final plant4 it is identical (73 bases x 5 atoms), so
+the stratum choice stands by construction; only the informational removed-counts moved into plant4. `power/structure.py`
+no longer runs against the final `plant4.py` (its signature changed; the record ran its loops in a scratch script):
+`structure.py` and `structure.json` are as ran at commit `18877ec6ec52ad616561a3c7661e4709e1229df6` (with `plant4.py`
+as at `dd96a2e1c71b8b19ffd725208a78fdb8f2d9d220`), pinned in `power/SHA256SUMS`, and the simulation is unaffected.
 
 Records made after signing carry no token here; each is committed at its step of section 15's order and cited by
 sha256 in the report: the base writer run and its labels, the coverage record `bases/coverage.txt` (committed with
@@ -863,3 +909,23 @@ None.
     token: the value supplied for it is the sha256 of `probe/v4/SHA256SUMS`, not of `probe/v4/PROBE.md`.
   No plant has been drawn and no referee run made; the runs are the probe's, B1's (its writing and the diagnostic)
   and the power simulation's.
+- Fixup-4b, unsigned, 16 Dec 2026: a follow-up to fixup-4 after the rule fixes (rule a dropped, rule g, check h) and
+  the as-ran records; still a draft. Per section:
+  - Section 5: RULES_SHA filled (sha256 of `probe/v4/RULES.SHA256SUMS`). PROBE_V4_SHA redefined as the sha256 of
+    `probe/v4/SHA256SUMS` (as POWER_SIM_SHA and EXTRA_SHA are defined) and filled. The alpha-equivalence guard
+    (check h) stated for every atom, `fun`-argument swaps allowed, with the v4 population's counts (0 hits in 12,059
+    plants on 125 bases; the 4 one-group swaps rule g removes are alpha-equivalent; the `fun` swaps are not: 17 as
+    reported by the key.py follow-up, recounted here as 19 plants with 17 distinct texts). "The probe as run": the
+    v4 outputs stand as ran, the final rules as a filter remove exactly O08 and D01 (`probe/v4/EXCLUDED.md`), the
+    confirmatory draw uses the final `plant4.py` from scratch. The O-swap exclusion now cites rule g instead of
+    `power/structure.py`'s `is_rename`. D_SHRINK_TABLE removed with its section 17 row: rule a is gone, so no rule
+    reads `probe/v4/d_shrink.json` (it stays in the as-ran `probe/v4/SHA256SUMS`).
+  - Section 11: the key-reading caveat (location at the slot; short planted terms; planted_term = slot_text needs an
+    exact quote); "The key's code" updated (the key and its records exist; `plant4.py` is the final rules, not the
+    as-ran file).
+  - Section 12: the simulation ran B = 2000 (the 100th smallest); the B = 10000 row gives the same size, 0.063.
+  - Section 13: PROBE_V4_SHA filled; the gate read with the final rules as a filter.
+  - Section 17: RULES_SHA and PROBE_V4_SHA moved to "Fixed now"; the site recount from `power/RECORD_rules_v4b.md`
+    (identical; `structure.py` as ran at its commit).
+  No plant has been drawn and no referee run made; no run was made for this revision (the `fun`-swap recount is
+  Python only, on the rules' own code).
