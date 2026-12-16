@@ -41,7 +41,9 @@ CLASSES = ("usable", "faithful only", "natural error", "dropped")
 FIN1 = "bound variable type: ℝ vs ((Fin 1) → ℝ)"
 SILENT = "no error inside the declaration (rejected for its axioms)"   # leanrun.run's log line for such a rejection
 CODED = "error(lean."
-PROBE_COMMIT = "471b96b9fb419d07de5a9a1f0edc872e05d7845b"     # probe/v4/lean/*.json ran_on_commit
+# probe/v4/lean/*.json record as ran_on_commit a work-branch commit that main has under another id (rebased by the
+# merge gate, same subject, same physverify/, lean/, harness/ and probe/ trees): this is main's id
+PROBE_COMMIT = "e09e53d290ef92a9cff6a8ff8e9f3427a80750d7"
 CONTROLS_COMMIT = "1b138c98107d64ddcd52910d8849f1874765fdaa"  # PREREG section 13: the v4 controls
 PROBE = SR / "probe" / "v4" / "lean"
 CONTROLS = SR / "harness" / "controls-v4"
@@ -390,7 +392,8 @@ def render() -> str:
     L += ["Direction. The old reader could not produce a false PROVED. The verdict of each theorem is computed in "
           "`physverify/lean_backend.py` `check_batch` (lines 132-139; the file is "
           + (f"byte-identical, sha256 `{next(iter(lb.values()))}`, " if lb_same else "NOT the same ")
-          + "at the probe's commit " + PROBE_COMMIT[:8] + ", the controls' " + CONTROLS_COMMIT[:8] + ", the first "
+          + "at the probe's run commit (main's id " + PROBE_COMMIT[:8] + " for the ran_on_commit of `probe/v4/lean/`, "
+          "rebased by the merge gate), the controls' " + CONTROLS_COMMIT[:8] + ", the first "
           "labelling's " + FIRST_RUN[1][:8] + " and the fix commit " + FIX_COMMIT[:8] + "): any line matching "
           "`:\\d+:\\d+: error` inside the theorem's lines rejects it, and that pattern matches coded lines "
           "(`error(lean.…)` begins with `error`); a theorem is also rejected unless its own `#print axioms` report "

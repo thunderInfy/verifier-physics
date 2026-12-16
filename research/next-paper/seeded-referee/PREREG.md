@@ -857,7 +857,7 @@ with their proofs, the referee key, the pilot and main referee runs.
   batch per writer run, no split, same budget; `bases/relabel-a1/SHA256SUMS` lists its Lean records). The first
   labelling, `bases/labels.json` (sha256 `d7dbf6b8ddcb6f5080d3af12771a47120acc1f56aaae9ff029cab96d9e98ab59`), stays
   committed and is reported beside it. `bases/relabel-a1/COMPARE.md` (sha256
-  `9ee85839d659b744837551b1b459f376fbd94f090e562a05c72696ddaeda0d72`) compares the two: 6 of 77 unit keys changed
+  `9824e9d81041a9c13285e4f94e2cc1408a6e8c0e3cd6018192c3376fe141a875`) compares the two: 6 of 77 unit keys changed
   label, all of them the former HARNESS_ERROR texts; every other label, the 52 usable bases and the 50 of 73 draw
   clusters with a plantable base are unchanged.
 - **What the 6 were.** `harness/CODED_ERRORS.md` (commit `b3587955`) puts all 6 in its class B: each text elaborates
