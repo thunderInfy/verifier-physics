@@ -373,11 +373,21 @@ def test_lean_stores_are_named_explicitly():
     Riemann L1 study (schemes/scalar_riemann.py and its routing in schemes._rows, 2026-12-16): the theorem files are
     the same, and no verdict and no label differs. Then lean_measured_key_c06c175f9ee3.json, a seventh link, to the
     code with the flux_equality form of stated_identity (schemes/flux_equality.py, identity.ZeroDenominator,
-    2026-12-16): the theorem files are the same, and no verdict and no label differs. The development pin keeps
-    lean_measured_key_ef0b8276dd4a.json."""
+    2026-12-16): the theorem files are the same, and no verdict and no label differs. Since 2026-12-16 the store on
+    main is carried from a real run at 61e36eb (the exact square root of the normal form, schemes/poly.py, gave the
+    max form two new consistency theorems, one of them proved with the planner's exact-root step):
+    lean_measured_key_9df7d9435cbd.json, in one link at the same code, no theorem re-run and no verdict changed; the
+    run at ff34f79 and its seven carried stores stay as the record of that run (its 686 theorem files are all among
+    the new 688, and the registry is the same). The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_c06c175f9ee3.json"
-    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_ff34f79.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_9df7d9435cbd.json"
+    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_61e36eb.json"
+    run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
+    c7 = cur2["carried"]
+    assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
+        "lean_measured_61e36eb.json", "lean_measured_61e36eb.json", 0, 1)
+    assert c7["from_key"] == run2["key"] == cur2["key"] and "carried" not in run2
+    assert (c7["claims_changed"], c7["checks_changed"]) == ([], [])
     real, now = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("ff34f79", "key_7e7607526bbd"))
     c0 = now["carried"]
     assert (c0["from"], c0["measured_store"], c0["theorems_rerun"], len(c0["chain"])) == (
@@ -409,11 +419,14 @@ def test_lean_stores_are_named_explicitly():
     assert (c5["from"], c5["measured_store"], c5["theorems_rerun"], len(c5["chain"])) == (
         "lean_measured_key_60c39062c670.json", "lean_measured_ff34f79.json", 0, 6)
     assert c5["from_key"] == fifth["key"] != sixth["key"] and (c5["claims_changed"], c5["checks_changed"]) == ([], [])
-    cur = json.loads(pn.MAIN_STORE.read_text())
+    cur = json.loads((PAPER / "lean_measured_key_c06c175f9ee3.json").read_text())
     c6 = cur["carried"]
     assert (c6["from"], c6["measured_store"], c6["theorems_rerun"], len(c6["chain"])) == (
         "lean_measured_key_fad96b379913.json", "lean_measured_ff34f79.json", 0, 7)
     assert c6["from_key"] == sixth["key"] != cur["key"] and (c6["claims_changed"], c6["checks_changed"]) == ([], [])
+    new = {run2["theorems"][h]["name"] for h in set(run2["theorems"]) - set(real["theorems"])}
+    assert set(real["theorems"]) < set(run2["theorems"]) and new == {"s0_consistency_0", "s0_consistency_0_sqrt"}
+    assert run2["registry"]["theorems"] == real["registry"]["theorems"]
     before = json.loads((PAPER / "lean_measured_91f73b8.json").read_text())      # the run before: same theorem files
     assert set(before["theorems"]) == set(real["theorems"])
     assert {k: v for k, v in before["registry"]["theorems"].items() if k != "orbit_excluded"} == \
@@ -926,7 +939,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
     assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
     c = store["carried"]
-    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "ff34f79")
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "61e36eb")
     out = _out("lean_current")
     assert "main: commit" not in out and "main: file commit" not in out
     assert (out["main: store"], out["main: key digest"]) == (pn.MAIN_STORE.name, ml.key_digest(ml.lean_key()))
@@ -1254,7 +1267,7 @@ def test_lean_status_vocabulary():
         n = [int(out[f"{name}: {k}"]) for k in ("accepted", "tactic failure", "heartbeat cap", "found false")]
         assert sum(n) == int(out[f"{name}: theorems"]) and n[1:] == bad, (name, n)
         assert out[f"{name}: timeout status"] == "0"
-    assert (out["b2cafbe: theorems"], out["fixed: theorems"], out["main: theorems"]) == ("598", "600", "686")
+    assert (out["b2cafbe: theorems"], out["fixed: theorems"], out["main: theorems"]) == ("598", "600", "688")
     # pass 9: what the pinned run did. The first attempt at one theorem reached the run's limit (a timeout); its one
     # retry with the longer limit was rejected at the heartbeat cap, and the store keeps the retry's status. The
     # paper prints both: the timeout as the run's, the heartbeat cap as the retry's
@@ -1304,7 +1317,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
     assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_c06c175f9ee3.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
-    assert (out["main: measured commit"], out["main: carried from"]) == ("ff34f79", "ff34f79")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("61e36eb", "61e36eb")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
     assert out["main: machine"] == out["fixed: machine"] == out["b2cafbe: machine"]
@@ -1881,7 +1894,7 @@ def test_trust_section_says_which_searches_are_replayed_today():
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
                # the measured run's own commit (lean.main.measured.commit), made on a work branch that the merge gate
                # rebases; its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
-               "ff34f79": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
+               "61e36eb": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
                           "off main after the merge's rebase; its twin on main is paper_numbers.measured_twin()"}
 
 
@@ -3016,7 +3029,7 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     # specs at the next commit, after ingest; the key check is below)
     assert "\\pnset{lean.main.measured.commit}{%s}" % st["file_commit"][:7] in nums
     assert "lean.main.twin" not in nums and twin[:7] not in nums      # the twin is checked, not printed
-    assert (acc, len(used)) == (686, 686) and "\\pnset{lean.main.accepted}{686}" in nums
+    assert (acc, len(used)) == (688, 688) and "\\pnset{lean.main.accepted}{688}" in nums
     assert {"tvd_incremental_form", "max_principle_incremental_form", "tvd_under_cfl_all_n"} <= set(
         st["registry"]["theorems"])
     assert "not in the public history" not in tex and "a work-branch commit that is not in the public history; after" not in tex
