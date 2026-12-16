@@ -1,0 +1,31 @@
+{
+ "about": "Upstream Clawpack files, byte for byte, that physverify/solvers/clawpack.py executes (riemann/burgers_1D_py.py) or reads with ast without running them (the PyClaw solver and state files: defaults, the BC and limiter numbers, the classic 1D step it quotes). Licence: BSD 3-Clause, LICENSE in this directory (Clawpack's, identical in clawpack/riemann and clawpack/pyclaw at v5.15.0). Release: clawpack 5.15.0 from PyPI, whose installed copies have these sha256 values; the GitHub tags v5.15.0 of clawpack/riemann and clawpack/pyclaw serve the same bytes at the urls below (checked 2026-12-16).",
+ "release": "clawpack 5.15.0",
+ "files": {
+  "riemann/burgers_1D_py.py": {
+   "module": "clawpack.riemann.burgers_1D_py",
+   "url": "https://raw.githubusercontent.com/clawpack/riemann/v5.15.0/riemann/burgers_1D_py.py",
+   "sha256": "ca41bc4e29bfd911733e3ea85c6458e3e9411f2b2041b94f1f08c89d95cd2d42"
+  },
+  "pyclaw/classic/solver.py": {
+   "module": "clawpack.pyclaw.classic.solver",
+   "url": "https://raw.githubusercontent.com/clawpack/pyclaw/v5.15.0/src/pyclaw/classic/solver.py",
+   "sha256": "a1e890b919f300726d2556aeef5724b0bbc7c063b48bb5744104c8e74d3bf0e2"
+  },
+  "pyclaw/solver.py": {
+   "module": "clawpack.pyclaw.solver",
+   "url": "https://raw.githubusercontent.com/clawpack/pyclaw/v5.15.0/src/pyclaw/solver.py",
+   "sha256": "b07557a05a8148e2bdf1e03d5b8c75a571a1bb25728d162a5e52b190c60fa7df"
+  },
+  "pyclaw/state.py": {
+   "module": "clawpack.pyclaw.state",
+   "url": "https://raw.githubusercontent.com/clawpack/pyclaw/v5.15.0/src/pyclaw/state.py",
+   "sha256": "d87bd8e05c1a0414533b22e706a528023b3f51dae8d9a0f5dd55f315015ef6f3"
+  },
+  "pyclaw/limiters/tvd.py": {
+   "module": "clawpack.pyclaw.limiters.tvd",
+   "url": "https://raw.githubusercontent.com/clawpack/pyclaw/v5.15.0/src/pyclaw/limiters/tvd.py",
+   "sha256": "58d51bc57363921884265d071a75683bda0a9c32e44dc14a41fd15cd7409cb87"
+  }
+ }
+}
