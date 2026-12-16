@@ -340,8 +340,13 @@ do not read the keys below. Adding the form there needs a dated amendment first.
   sonic value when uR < s < uL.
 - `when` and `domain` conditions are "p > q" or "p >= q". They must be affine in the variables to be decided;
   otherwise the answer is UNKNOWN. A `when` must have a constant denominator. `let` names are put into `lhs`, the
-  targets and the `when` conditions, in order. In `specs/<system>.json` they must be in sorted order, because the
-  generated rows are written with sorted keys.
+  targets and the `when` conditions, in order. A let may not be named like a variable (u, uL, uR, lam, nu) or a
+  param: it would rewrite the generated Godunov conditions but not their targets. In `specs/<system>.json` lets
+  must be in sorted order, because the generated rows are written with sorted keys.
+- "Every written denominator" means every denominator written by LHS, any target, the domain or a `when`
+  condition, cancelled ones included (1/(1/uL)). The claim is about the states where all of them are non-zero: a
+  witness gives each one a non-zero value (checked again by the replay), and so does the point of the domain that a
+  VERIFIED rests on.
 
 #### The decision (exact rationals only)
 
