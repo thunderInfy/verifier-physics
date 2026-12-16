@@ -156,10 +156,11 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
   TRUE plants (a perturbed scheme that keeps the property) are statements about a different scheme from the source;
   a term diff against the source catches them, and B1 is expected to do well there. We never call them subtle.
 - N-drop-neg plants, D plants on refutations and most Q-b plants are FALSE by construction, so the TRUE
-  confirmatory pool is expected to be mostly O, C and D-narrowing plants: atoms a term diff can find. The catch
-  non-inferiority test (section 12) therefore shows that judgement does not cost catches (the rater keeps at least
-  about 0.85 of what a diff catches); the false-alarm primary is what carries the claim that the rater judges
-  meaning.
+  confirmatory pool is expected to be mostly O, C and D-narrowing plants: atoms a term diff can find. Where that
+  expectation holds, the catch non-inferiority test (section 12) shows that judgement does not cost catches (the
+  rater keeps at least about 0.85 of what a diff catches); in every case the false-alarm primary is what carries the
+  claim that the rater judges meaning. The realised share is printed in the headline, and the headline's wording
+  follows it (section 16, {catch_note}).
 - The FALSE-stratum catch per atom (N, Q-b, D on refutations), with B1's beside it, is where a judgement advantage
   could show. It is reported, never tested, and never quoted as a result.
 
@@ -187,18 +188,46 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
 ## 7. Bases
 
 - **Material.** The 20 arm S writer texts (pilot 1 `runs/pilot/writer/s1/`, pilot 2 `runs/pilot2/writer/s2/`, under
-  `../fresh-writer/`) plus a new writer run: one unit for each draw cluster not yet covered, 55 texts (73 clusters
-  less the 18 covered, `census/CENSUS.md` sections 1-2), with arm S's writer prompt and settings (PREREG-S sections
-  5 and 15: `writer-prompt.md` sha256 `1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf`, Codex
-  `gpt-6.3-astra`, effort high, clean room). The run produces bases only; its texts are never scored as a writer arm.
-  The unit of each new cluster is the one with the smallest `sha256(SEED_W + "\n" + <unit id>)`, SEED_W =
-  `seeded referee bases`. Its keys and manifest are committed before its first output is read.
+  `../fresh-writer/`) plus a new writer run, the base writer run, with arm S's writer prompt and settings (PREREG-S
+  sections 5 and 15: `writer-prompt.md` sha256 `1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf`,
+  Codex `gpt-6.3-astra`, effort high, clean room). The run produces bases only; its texts are never scored as a writer
+  arm.
+- **The base writer run covers every draw cluster without a usable arm S base**: 73 less the 15 clusters with a usable
+  arm S base (first probe's labels, `probe/PROBE.md` judgement call 1), so 58 clusters. Of these, 56 get a selected
+  unit. 2 stay uncovered: cl65 and cl71, each holding a single population unit, which is pilot 2's dropped text (cl65:
+  w03, STRUCTURE_DIFFERS; cl71: w01, UNDECIDED), so the never-rewrite rule below leaves no candidate. Both are
+  refutation / monotonicity clusters, so that stratum has 2 fewer clusters with a base. cl07 (pilot 2 w09, POLE-ONLY)
+  has other rows and gets a new unit.
+- **Selection.** In each such cluster the unit is the one with the smallest `sha256(SEED_W + "\n" + <unit id>)`,
+  SEED_W = `seeded referee bases`, among the rows NOT already written by arm S. A unit the writer has already written
+  is never rewritten (that would be redraw-until-usable). A cluster with no such row stays uncovered and is listed in
+  `bases/uncovered.txt`. The selected units are `bases/units.txt`, sha256
+  `cad628f5b46217748c6223aa821b37341796b977372ad06989294faf7396fec0`, added on main in commit
+  `59f8ce07fe8fc0bc23cf20bc78d72ae64f7f8bf6` (`bases/select_bases.py`; staging record `bases/STAGING.md`). If the v4
+  relabel rescues pilot 2 w01, w03 or w09, that cluster simply has two bases, which the draw rule (section 8) already
+  handles.
+- **Run split.** ceil(N/25) runs (arm S's at-most-25 rule), earlier runs one unit larger (19, 19, 18 at N = 56),
+  named k1, k2, ..., units assigned in the same SEED_W hash order.
+- **Commitments:** the selected units and the stage manifests' sha256 and staged-tree digests (staged twice,
+  byte-identical) are committed before the run; the manifests after it. The reason: main is public and the clean room
+  shares the network (arm S's rule, `../fresh-writer/OPEN.md` item 31).
+- **When.** The base writer run comes after signing (section 15's order). The reason: the rule file and the quotas are
+  fixed before any base text is seen. The cost is that the >=50-base constraint is contingent at signing, which
+  section 8 covers.
 - **Eligibility, fixed before the writer run.** A base is usable only if Lean labels it MATCH, OS-PROVED or LC-PROVED
-  against its reference, by the harness at TODO(HARNESS_MAIN_COMMIT) (the 20 arm S texts are relabelled by it). A
+  against its reference, by the harness at TODO(HARNESS_MAIN_COMMIT) (the 20 arm S texts are relabelled by it); a
+  BINDER-ORDER base is usable as faithful material only (below). A
   base with a CERTIFIED error label (MISMATCH in any direction, OS-FALSE, LC-FALSE) is a natural error: reported
   with its unit id, never mutated, never faithful, never pooled. A base with an UNCERTIFIED non-usable label
   (UNDECIDED, STRUCTURE_DIFFERS, POLE-ONLY, a timeout, HARNESS_ERROR) is listed and dropped, with no natural-error
   claim.
+- **BINDER-ORDER bases: faithful material only.** BINDER-ORDER is a full Lean certificate (the four binder
+  obligations proved; arm S's scorer counts it as faithful), so such a base is a correct text. But plants are labelled
+  against the reference under the identity binder map, so on such a base every plant would inherit the base's binder
+  MISMATCH, and that witness would certify nothing about the plant. Rule: a BINDER-ORDER base is usable as FAITHFUL
+  material only (its unmutated text, and rewrites proved against the base itself, section 9). It counts toward the
+  >=50-base faithful constraint (section 8), never receives plants, is not in the census on the bases, and carries no
+  natural-error claim.
 - **Census on the actual bases.** `census/census.py`'s counts, rerun on the eligible bases, are committed before the
   draw (a post-signing record, cited by sha256 in the report).
 
@@ -235,8 +264,11 @@ atom, and written in here before signing (so its tokens are filled at signing). 
 confirmatory plants (planning value 100-120, section 12), at most 2 per draw cluster per atom.
 
 A second constraint stands beside SUPPLY_N_TRUE: the 100 faithful items at most 2 per base (section 9) need at least
-50 eligible bases. There are 17 now (section 2); the 55-unit writer run (section 7) at arm S's rate of 17 usable in
-20 gives about 47 more, about 64 in all. If fewer than 50 bases are eligible, the faithful n shrinks to 2 x (eligible
+50 eligible bases (BINDER-ORDER bases count here, section 7). There are 17 now (section 2); the 56-unit base writer
+run (section 7) at arm S's rate of 17 usable in 20 gives 56 x 17/20 ≈ 48 more, so about 65 in all. This is an
+expectation at arm S's rate, not a guarantee: the planned texts are 20 + 56 = 76, of which at most 73 can be usable
+(17 + 56), and the count is known only after the base writer run, which comes after signing (section 7). If fewer
+than 50 bases are eligible, the faithful n shrinks to 2 x (eligible
 bases), the false-alarm power is recomputed at that n and printed in the abstract; no base gets a third faithful
 item.
 
@@ -316,9 +348,12 @@ committed before the ceiling pilot and named in the abstract.
   as independent; optimistic, since one cluster can contribute up to 2 plants per atom; the final n comes from the
   supply decision of section 8): NI at true catch 0.6: n 100 -> 0.83, n 120 -> 0.88; at 0.7: n 100 -> 0.87, n 120
   -> 0.92; at 0.85: n 100 -> 0.97. False alarms 0.25 -> 0.10: power 0.83 at n 80, 0.95 at n 120. The minimum
-  detectable false-alarm gap is about 15 points; smaller gaps are reported as unresolved. The simulation is rerun,
-  after the supply decision, resampling the draw's actual spec-file structure; that script and its output are
-  committed, cited by TODO(POWER_SIM_SHA).
+  detectable false-alarm gap is about 15 points; smaller gaps are reported as unresolved.
+- **Power simulation, before signing.** A simulation on the EXPECTED structure: the population's draw cluster ->
+  spec-file map, the v4 rerun's expected TRUE yield per atom, and the faithful n from the expected base count (section
+  8), at rater correlations 0.3 and 0.6. The script, its inputs and its seed are pinned; its output is cited by
+  TODO(POWER_SIM_SHA). The same simulation resampled on the ACTUAL draw's spec-file structure is a post-signing record
+  (section 17), printed beside it; it never changes n or the test.
 - **Agreement between raters:** raw agreement and PABAK beside Cohen's kappa. Degenerate case, named now: if a rater
   gives 0 of one verdict on a set (no `mismatch`, or only `mismatch`), kappa is undefined or 0; we print "kappa
   undefined (<rater> has no <verdict>)" or the 0 with that reason, and raw agreement and PABAK carry the comparison.
@@ -331,11 +366,15 @@ committed before the ceiling pilot and named in the abstract.
 
 ## 13. Preconditions (blocking)
 
-- The v4 control suite has passed: `harness/controls-v4/SHA256SUMS`, sha256 TODO(CONTROLS_V4_SHA). No seeded run is
-  scored against an uncertified comparator. "The v4 control suite" is arm S's controls C1-C5 and D1 rerun in the v4
-  tree at N and 2N heartbeats, with inputs byte-identical to v3c's and a population map byte-identical to v3c's,
-  compared against v3c and the signed revision-9 run, every change traced to a rule; recorded in
-  `harness/controls-v4/` `README.md`, `COMPARE.md` and `SHA256SUMS`.
+- The v4 control suite has passed: `harness/controls-v4/SHA256SUMS`, sha256
+  `463855a357ece72def955a7080af97222f73524026a5d1d524052fb98f6f3e69` (main commit
+  `1b138c98107d64ddcd52910d8849f1874765fdaa`). No seeded run is scored against an uncertified comparator. "The v4
+  control suite" is arm S's controls C1-C5 and D1 rerun in the v4 tree at N and 2N heartbeats, with inputs
+  byte-identical to v3c's and a population map byte-identical to v3c's, compared against v3c and the signed
+  revision-9 run, every change traced to a rule; recorded in `harness/controls-v4/` `README.md`, `COMPARE.md` and
+  `SHA256SUMS`. The v4 tree's regenerated population map differs from v3c's only in its `population_sha256` header
+  (the cluster column added to `population.txt` is never read by the map); all 108 entries are identical, and the
+  suite keeps v3c's bytes, whose hash is the one pinned in `harness/score.py`.
 - The harness tree is at main commit TODO(HARNESS_MAIN_COMMIT), tree sha TODO(HARNESS_TREE_SHA).
 - The v4 probe rerun is on main: `probe/v4/PROBE.md`, cited by TODO(PROBE_V4_SHA); `probe/v4/truth.json` as in
   section 6, TODO(TRUTH_JSON_SHA). Every atom of section 5 passes its gate there, or section 5 is revised first.
@@ -402,9 +441,20 @@ planned; at this n the non-inferiority test had power {pow} at a true catch rate
 the matching outcome above}. A non-significant result here is not evidence of inferiority. {catch_note} {scope}
 
 {composition} is the atom composition of the TRUE stratum, plants per atom ("O {n_O}, C {n_C}, D {n_D}, Q-b {n_Qb},
-N {n_N}"), printed beside {n_t} in every variant. {catch_note} is the sentence of section 6: "These plants are mostly
-of atoms a term diff can find, so the catch test shows that judgement does not cost catches; the false-alarm test is
-what carries the claim that the referee judges meaning." {scope} is section 3's three sentences.
+N {n_N}"), printed beside {n_t} in every variant.
+
+{catch_note} is conditional on {diffable_share} (section 6), preregistered wording:
+
+- {diffable_share} >= 1/2: "{diffable_share} of these plants are of atoms a term diff can find (O, C, D-narrowing), so
+  the catch test shows that judgement does not cost catches on them; the false-alarm test is what carries the claim
+  that the referee judges meaning."
+- {diffable_share} < 1/2: "{diffable_share} of these plants are of atoms a term diff can find (O, C, D-narrowing); the
+  catch result is reported per atom, and the false-alarm test is what carries the claim that the referee judges
+  meaning."
+
+{diffable_share} = (TRUE confirmatory plants of O, C and D on VERIFIED bases) / (all TRUE confirmatory plants),
+printed in every variant. Q-a is outside the confirmatory pool, so it is in neither count. {scope} is section
+3's three sentences.
 
 ## 17. Fixed inputs
 
@@ -412,7 +462,6 @@ Every token this draft holds, what fills it, and from where. All are filled befo
 
 | token | what fills it | from |
 |---|---|---|
-| `TODO(CONTROLS_V4_SHA)` | sha256 of `harness/controls-v4/SHA256SUMS` | the v4 control suite run, on main |
 | `TODO(HARNESS_MAIN_COMMIT)` | the main commit the harness is pinned at | `git log` of main when the controls pass |
 | `TODO(HARNESS_TREE_SHA)` | `git rev-parse <commit>:research/next-paper/seeded-referee/harness` | that commit |
 | `TODO(PROBE_V4_SHA)` | sha256 of `probe/v4/PROBE.md` | the v4 probe rerun, on main |
@@ -422,7 +471,7 @@ Every token this draft holds, what fills it, and from where. All are filled befo
 | `TODO(D_SHRINK_TABLE)` | sha256 of `probe/v4/d_shrink.json` (per refutation base: the sub-range where a VERIFIED same-scheme store unit or a Lean store theorem states P, or "skip"; section 5) | the v4 probe rerun |
 | `TODO(ATOM_QUOTA)` | the quota q_a per confirmatory atom, on the expected TRUE yield per atom | the supply decision (section 8), from the v4 probe rerun |
 | `TODO(SUPPLY_N_TRUE)` | the target number of TRUE confirmatory plants | the supply decision (section 8) |
-| `TODO(POWER_SIM_SHA)` | sha256 of the power simulation's output, rerun resampling the draw's spec-file structure (section 12) | committed after the supply decision |
+| `TODO(POWER_SIM_SHA)` | sha256 of the output of the pre-signing power simulation on the EXPECTED structure (population draw cluster -> spec-file map, the v4 rerun's expected TRUE yield per atom, faithful n from the expected base count; rater correlation 0.3 and 0.6; script, inputs and seed pinned; section 12) | committed after the supply decision, before signing |
 | `TODO(FAITHFUL_RULES_SHA)` | sha256 of the faithful-item rewrite rule file | committed after B1 is pinned |
 | `TODO(B1_SHA)` | sha256 of B1's program as the clean room wrote it | the B1 clean-room run |
 | `TODO(SLOT_LIST)` | the exact slot list of the referee prompt's `site`, by section 11's slot rule | the prompt file, committed |
@@ -430,11 +479,16 @@ Every token this draft holds, what fills it, and from where. All are filled befo
 
 Fixed now (no token): arm S's writer prompt sha256 (section 7), the seeds SEED_W, SEED_P, SEED_R and SEED_B
 (sections 7, 8, 11, 12), the heartbeat budgets (section 6), the superbee clusters (section 5), the faithful split
-(section 9), the non-inferiority method (section 12).
+(section 9), the non-inferiority method (section 12), the base writer run's selected units `bases/units.txt` (sha256
+`cad628f5b46217748c6223aa821b37341796b977372ad06989294faf7396fec0`, main commit
+`59f8ce07fe8fc0bc23cf20bc78d72ae64f7f8bf6`, section 7), and the v4 control suite: `harness/controls-v4/SHA256SUMS`
+sha256 `463855a357ece72def955a7080af97222f73524026a5d1d524052fb98f6f3e69`, added on main in commit
+`1b138c98107d64ddcd52910d8849f1874765fdaa` (section 13; formerly the token CONTROLS_V4_SHA).
 
 Records made after signing carry no token here; each is committed at its step of section 15's order and cited by
 sha256 in the report: the base writer run and its labels, the census on the bases, the draw and its key, the
-draw's truth table `draw/truth.json` (sha256 in `draw/SHA256SUMS`, section 6), the supply check, the faithful items
+draw's truth table `draw/truth.json` (sha256 in `draw/SHA256SUMS`, section 6), the power simulation resampled on the
+actual draw (section 12, printed beside the pre-signing one), the supply check, the faithful items
 with their proofs, the referee key, the pilot and main referee runs.
 
 ## Amendments
@@ -444,8 +498,8 @@ None.
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a
-  `TODO(...)` token (section 17); open points are in "Questions for the team". No run of any kind has been made for
-  this study.
+  `TODO(...)` token (section 17); open points are in "Questions for the team" (resolved and the section deleted in the
+  next entry). No run of any kind has been made for this study.
 - Team answers applied, unsigned, 2026-12-16: the 13 questions of the skeleton's "Questions for the team" were
   resolved by the team on 2026-12-16; the answers are in the body and that section is deleted. Per question:
   1. Section 7: usable bases are MATCH, OS-PROVED, LC-PROVED; certified error labels (MISMATCH, OS-FALSE, LC-FALSE)
@@ -479,3 +533,24 @@ None.
       in EQUIVALENT, each category reported separately.
   13. Section 5 (N): no chain certificate; N-drop-neg plants are FALSE by construction, so this touches only
       FALSE-stratum targets.
+- Second fixup, unsigned, 2026-12-16: team decisions A-H applied; still a draft. Per decision:
+  A. Section 7: the base writer run covers the 58 draw clusters without a usable arm S base (73 less 15, not 55
+     texts); 56 selected units (`bases/units.txt`, sha256 and main commit pinned), cl65 and cl71 uncovered
+     (refutation / monotonicity has 2 fewer clusters with a base); selection among rows not written by arm S, no
+     rewrite; run split k1-k3 (19, 19, 18); the commitment sentence replaced, with its reason; the run stays after
+     signing, with its reason. Section 8: the >=50-base arithmetic redone (17 + about 48 = about 65 expected; 76
+     planned texts, at most 73 usable).
+  B. Section 7: BINDER-ORDER bases are faithful material only (count toward the >=50 bases, no plants, not in the
+     census on the bases, no natural-error claim), with the reason; the eligibility sentence points to it; section 8
+     notes that they count.
+  C. Sections 12 and 17: TODO(POWER_SIM_SHA) is now the pre-signing simulation on the expected structure (rater
+     correlation 0.3 and 0.6; script, inputs and seed pinned); the resample on the actual draw is a post-signing
+     record added to section 17's list.
+  D. Sections 6 and 16: {catch_note} is conditional on {diffable_share} (>= 1/2 or < 1/2, both wordings fixed),
+     {diffable_share} defined and printed in every variant; section 6's sentence made conditional to match.
+  E. Section 13: one sentence on the v4 population map (only the `population_sha256` header differs; 108 entries
+     identical; v3c's bytes kept, the hash pinned in `harness/score.py`).
+  F. Revisions: the skeleton entry's "Questions for the team" marked as resolved and deleted in the next entry.
+  G. Sections 13 and 17: CONTROLS_V4_SHA filled with the sha256 of `harness/controls-v4/SHA256SUMS` on main and its
+     main commit; its row moved to "Fixed now".
+  H. Nothing else changed. No run of any kind has been made for this study.
