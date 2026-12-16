@@ -107,3 +107,21 @@ def test_plantable_test(D):
 
 def test_order_txt_is_the_code(D):
     assert D.order_only() == (DRAW / "order.txt").read_text(encoding="utf-8")
+
+
+def test_sha256sums_match_the_committed_records():
+    lines = (DRAW / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+    names = {ln.split(maxsplit=1)[1] for ln in lines}
+    for need in ("plants.json", "truth.json", "DRAW.md", "lean/label-4M.json", "lean/truth-4M.json"):
+        assert need in names, need
+    for ln in lines:
+        h_, name = ln.split(maxsplit=1)
+        assert hashlib.sha256((DRAW / name).read_bytes()).hexdigest() == h_, name
+
+
+def test_check_reproduces_the_plant_list(D):
+    """draw.py --check: plants.json, truth.json, DRAW.md, coverage-check.md, order.txt and SHA256SUMS recomputed from
+    the committed Lean records (lean/*.json), no Lean, byte for byte."""
+    want = D.outputs(D.load_records())
+    bad = [p.name for p, s in want.items() if p.read_text(encoding="utf-8") != s]
+    assert not bad, bad
