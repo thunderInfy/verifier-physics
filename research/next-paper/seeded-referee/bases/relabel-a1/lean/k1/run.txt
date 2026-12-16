@@ -1,0 +1,8 @@
+run k1, source research/next-paper/seeded-referee/bases/runs/k1
+start 2026-12-16T13:44:56Z
+HEAD 5698904ad02481e3fcb619dc50c0a7ad0f0838d4
+harness tree 4258cad3fc5a7dc751b6820d8dbd08e9705f4121
+local changes under physverify/ lean/ research/next-paper/seeded-referee/harness/: 0
+lean-toolchain leanprover/lean4:v4.30.0-rc1
+mathlib rev "rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555"
+end 2026-12-16T13:46:38Z, exit 0

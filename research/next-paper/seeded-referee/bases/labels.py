@@ -3,6 +3,13 @@
 Usage (from the repository root):
   uv run python research/next-paper/seeded-referee/bases/labels.py           # write labels.json, LABELS.md, coverage.txt
   uv run python research/next-paper/seeded-referee/bases/labels.py --check   # exit 1 if any of the three would differ
+  ... labels.py --out-dir research/next-paper/seeded-referee/bases/relabel-a1 \
+        --harness-tree 4258cad3fc5a7dc751b6820d8dbd08e9705f4121 [--check]
+                                       # PREREG Amendment 1: the relabel on the amended harness tree (run_relabel_a1.sh)
+--out-dir D (default: this directory) reads the Lean runs in D/lean/<run>/ and writes D/labels.json, D/LABELS.md,
+D/coverage.txt. --harness-tree T (default: the PREREG section 13 tree babfdda3) is the harness tree that made those
+Lean runs; it is recorded in the outputs. The checked-out harness/ must be T, or differ from T only in files that
+cannot change what labels.py renders (RENDER_NEUTRAL: labels.py runs no Lean, so leanrun.py does not enter it).
 
 Reads only. The labels are the pinned harness's (`harness/equiv.py`, run by `run_labels.sh` into `lean/<run>/`):
 equiv's outcome, then HARNESS_ERROR wherever `harness/score.py`'s second look (`harness_triggers`) finds a trigger, as
@@ -42,6 +49,11 @@ sys.path.insert(0, str(SR / "harness"))
 import score as SC  # noqa: E402
 
 PINNED_TREE = "babfdda317dd6f45c3ff6fd42daaceb1b54b81ce"     # PREREG.md section 13, HARNESS_TREE_SHA
+AMENDED_TREE = "4258cad3fc5a7dc751b6820d8dbd08e9705f4121"    # PREREG.md Amendment 1 (harness/CODED_ERRORS.md)
+# What the amended tree changed against the pinned one. labels.py imports only harness/score.py (stdlib only) and runs
+# no Lean, so neither file can change its output; any other difference between the checked-out harness and the tree
+# that made the Lean runs is refused.
+RENDER_NEUTRAL = {"leanrun.py", "CODED_ERRORS.md"}
 RUNS = (("k1", "base writer run k1", HERE / "runs" / "k1"), ("k2", "base writer run k2", HERE / "runs" / "k2"),
         ("k3", "base writer run k3", HERE / "runs" / "k3"),
         ("s1", "arm S pilot 1", FW / "runs" / "pilot" / "writer" / "s1"),
@@ -52,6 +64,11 @@ ERRORS = ("MISMATCH", "OS-FALSE", "LC-FALSE")
 CLASSES = ("usable", "faithful only", "natural error", "dropped")
 FAITHFUL_NEED = 50                      # section 8: 100 faithful items at most 2 per base
 OUT_JSON, OUT_MD, OUT_COV = HERE / "labels.json", HERE / "LABELS.md", HERE / "coverage.txt"
+RELABEL_A1 = HERE / "relabel-a1"
+
+
+def out_files(out_dir: Path) -> tuple[Path, Path, Path]:
+    return out_dir / "labels.json", out_dir / "LABELS.md", out_dir / "coverage.txt"
 
 
 def sha(p: Path) -> str:
@@ -92,7 +109,12 @@ def harness_tree() -> str:
     return r.stdout.strip()
 
 
-def load() -> dict:
+def tree_diff(a: str, b: str) -> set[str]:
+    r = subprocess.run(["git", "diff", "--name-only", a, b], cwd=ROOT, capture_output=True, text=True, check=True)
+    return set(r.stdout.split())
+
+
+def load(lean_dir: Path = HERE / "lean") -> dict:
     pop = SC.population()
     rows_info = population_rows()
     refs_bytes = SC.REFS.read_bytes()
@@ -100,7 +122,7 @@ def load() -> dict:
     rows, inputs, lean = [], {}, {}
     for run, source, d in RUNS:
         man = json.loads((d / "stage-manifest.json").read_text())
-        st_path, ld = d / "statements.json", HERE / "lean" / run
+        st_path, ld = d / "statements.json", lean_dir / run
         statements = json.loads(st_path.read_text())
         split = json.loads((ld / "batches.json").read_text()) if (ld / "batches.json").is_file() else None
         # (split run, split_labels.py) equiv.json was computed from the run's texts less the ones set aside
@@ -247,7 +269,7 @@ def counts_table(rows_or_bases: list, keyf, cols: tuple, head: str) -> list[str]
     return lines
 
 
-def render_md(d: dict, tree: str) -> str:
+def render_md(d: dict, tree: str, out_dir: Path = HERE) -> str:
     rows = d["rows"]
     bases = bases_of(rows)
     blist = [(run, wid, base_class(rs), rs) for (run, wid), rs in bases.items()]
@@ -259,17 +281,37 @@ def render_md(d: dict, tree: str) -> str:
     cov = coverage(d)
     plantable_cl = [c for c in all_clusters(d["pop"]) if not any(x["cluster"] == c and not x["plantable"] for x in cov)]
     elig = n_use + n_bo
-    lines = [
-        "# Seeded-referee bases: Lean labels and eligibility (PREREG.md section 7)",
-        "",
-        "Written by `labels.py` (same directory); do not edit. `uv run python research/next-paper/seeded-referee/bases/"
-        "labels.py --check` reproduces it, `labels.json` and `coverage.txt` byte for byte from the Lean runs in `lean/`.",
-        "",
-        f"- Labeller: the pinned harness `harness/` (tree `{tree}`, PREREG.md section 13), `equiv.py` at its default "
-        f"budget, {', '.join(sorted({str(v['heartbeats']) for v in d['lean'].values()}))} heartbeats, one batch per "
-        "writer run (`run_labels.sh`; k2 and k3 split around failing texts, below), each base text against its unit's "
-        "reference. A label is equiv's outcome, or "
-        "HARNESS_ERROR where `score.harness_triggers` finds a trigger. No reads are taken.",
+    hb = ', '.join(sorted({str(v['heartbeats']) for v in d['lean'].values()}))
+    if out_dir == HERE:
+        head = [
+            "# Seeded-referee bases: Lean labels and eligibility (PREREG.md section 7)",
+            "",
+            "Written by `labels.py` (same directory); do not edit. `uv run python research/next-paper/seeded-referee/"
+            "bases/labels.py --check` reproduces it, `labels.json` and `coverage.txt` byte for byte from the Lean runs "
+            "in `lean/`.",
+            "",
+            f"- Labeller: the pinned harness `harness/` (tree `{tree}`, PREREG.md section 13), `equiv.py` at its "
+            f"default budget, {hb} heartbeats, one batch per "
+            "writer run (`run_labels.sh`; k2 and k3 split around failing texts, below), each base text against its "
+            "unit's reference. A label is equiv's outcome, or "
+            "HARNESS_ERROR where `score.harness_triggers` finds a trigger. No reads are taken."]
+    else:
+        od = rel(out_dir)
+        head = [
+            "# Seeded-referee bases: Lean labels and eligibility on the amended harness (PREREG.md section 7, "
+            "Amendment 1)",
+            "",
+            f"Written by `../labels.py`; do not edit. `uv run python research/next-paper/seeded-referee/bases/labels.py "
+            f"--out-dir {od} --harness-tree {tree} --check` reproduces it, `labels.json` and `coverage.txt` byte for "
+            "byte from the Lean runs in `lean/` (this directory). The first labelling (`../LABELS.md`, tree "
+            f"`{PINNED_TREE}`) stays committed beside it; `COMPARE.md` compares the two.",
+            "",
+            f"- Labeller: the amended harness `harness/` (tree `{tree}`: the section 13 tree with `leanrun.py` reading "
+            f"Lean's coded error lines, `harness/CODED_ERRORS.md`), `equiv.py` at its default budget, {hb} heartbeats, "
+            "one batch per writer run (`../run_relabel_a1.sh`, no split), each base text against its unit's reference. "
+            "A label is equiv's outcome, or HARNESS_ERROR where `score.harness_triggers` finds a trigger. No reads "
+            "are taken."]
+    lines = head + [
         "- Bases: the 56 texts of the base writer run (k1, k2, k3; 57 unit keys, k3's w17 holding the cl68 row and its "
         "folded copy) and the 20 arm S texts (pilot 1 s1, pilot 2 s2), relabelled by the same harness (section 7).",
         "- Eligibility, from the label alone: usable = MATCH, OS-PROVED, LC-PROVED; faithful only = BINDER-ORDER; natural "
@@ -305,7 +347,8 @@ def render_md(d: dict, tree: str) -> str:
     lines += counts_table(blist, lambda b: ({"s1": "arm S", "s2": "arm S"}.get(b[0], "base writer run"), b[2]),
                           CLASSES, "source")
     lines += ["", f"HARNESS_ERROR labels: {n_he} (section 15: more than 2 over the study's plants and bases holds back "
-              "the primary numbers; reported, not acted on here)."]
+              "the primary numbers; " + ("reported, not acted on here)." if out_dir == HERE else
+                                         "the count of Amendment 1, over the plants and bases of the study together).")]
     for r in rows:
         if r["label"] == "HARNESS_ERROR":
             lines.append(f"- {r['run']} {r['id']} `{r['key']}`: {'; '.join(r['harness_error'])}")
@@ -343,28 +386,37 @@ def render_md(d: dict, tree: str) -> str:
     return "\n".join(lines)
 
 
-def render_json(d: dict, tree: str) -> str:
+def render_json(d: dict, tree: str, out_dir: Path = HERE) -> str:
     keep = ("run", "source", "id", "key", "unit_id", "copy_of", "cluster", "stratum", "claims", "verdict", "label",
             "direction", "equiv_outcome", "class", "harness_error", "detail")
     rows = [{k: r[k] for k in keep if k in r} for r in d["rows"]]
-    out = {"what": "seeded-referee base labels (PREREG.md section 7), written by bases/labels.py",
+    what = "seeded-referee base labels (PREREG.md section 7), written by bases/labels.py"
+    if out_dir != HERE:
+        what += f" --out-dir {rel(out_dir)} --harness-tree {tree} (PREREG.md Amendment 1)"
+    out = {"what": what,
            "harness_tree": tree, "inputs": d["inputs"], "lean": d["lean"], "rows": rows}
     return json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
 
 
-def outputs() -> dict[Path, str]:
-    tree = harness_tree()
-    if tree != PINNED_TREE:
-        sys.exit(f"refused: the harness tree is {tree}, not the pinned {PINNED_TREE}")
-    d = load()
-    return {OUT_JSON: render_json(d, tree), OUT_MD: render_md(d, tree), OUT_COV: render_cov(d)}
+def outputs(out_dir: Path = HERE, tree: str = PINNED_TREE) -> dict[Path, str]:
+    """The three files of the labelling whose Lean runs are in out_dir/lean/, made by harness tree `tree`."""
+    out_dir = out_dir.resolve()
+    cur = harness_tree()
+    if cur != tree and not tree_diff(tree, cur) <= RENDER_NEUTRAL:
+        sys.exit(f"refused: the checked-out harness tree is {cur}; it differs from {tree}, which made the Lean runs in "
+                 f"{rel(out_dir / 'lean')}, in more than {sorted(RENDER_NEUTRAL)}")
+    d = load(out_dir / "lean")
+    j, m, c = out_files(out_dir)
+    return {j: render_json(d, tree, out_dir), m: render_md(d, tree, out_dir), c: render_cov(d)}
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="exit 1 if any output would differ")
+    ap.add_argument("--out-dir", type=Path, default=HERE, help="the labelling's directory (Lean runs in <dir>/lean/)")
+    ap.add_argument("--harness-tree", default=PINNED_TREE, help="the harness tree that made those Lean runs")
     a = ap.parse_args(argv)
-    outs = outputs()
+    outs = outputs(a.out_dir, a.harness_tree)
     if a.check:
         bad = [rel(p) for p, t in outs.items() if not p.is_file() or p.read_text(encoding="utf-8") != t]
         print("ok" if not bad else "differs: " + ", ".join(bad))

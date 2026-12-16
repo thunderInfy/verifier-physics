@@ -1,0 +1,236 @@
+{
+ "elab_u008n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 5: error(lean.unknownIdentifier): Unknown constant `elab_u008n`"
+ ],
+ "elab_u011n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "elab_u013n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "elab_u017n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "eqA_u000": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u000n": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p021": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p102": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p120": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p201": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u004_p210": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u006": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u006n": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u008n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 7: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u011n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "eqA_u013n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "eqA_u017n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "fbt_u008n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 2: `push` made no progress on the goal"
+ ],
+ "fbt_u011n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "fbt_u013n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "fbt_u017n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "fnf_u008n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 2: `push` made no progress on the goal"
+ ],
+ "fnf_u011n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "fnf_u013n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "fnf_u017n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "incA_u004_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u004_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u004_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u004_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u009n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u011n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u014n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p102": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p120": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p201": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u004_p210": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u005n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u008n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u012n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u013n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u015n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u016n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u017n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "lc_eq_u008n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 7: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 9: `simp` made no progress"
+ ],
+ "lc_eq_u011n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "lc_eq_u013n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "lc_eq_u017n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "n1_u008": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 2: unsolved goals",
+  "line 4: error(lean.unknownIdentifier): Unknown constant `n1_u008`"
+ ],
+ "n1_u011": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "n1_u013": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "n1_u017": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "os_prove_u008n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 4: ring failed, ring expressions not equal",
+  "line 6: error(lean.unknownIdentifier): Unknown constant `os_prove_u008n`"
+ ],
+ "os_prove_u013n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "os_prove_u015n": [
+  "line 5: `simp` made no progress"
+ ],
+ "os_prove_u017n": [
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+  "line 1: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+ ],
+ "os_refute_u009n": [
+  "line 5: `simp` made no progress"
+ ],
+ "os_refute_u014n": [
+  "line 5: `simp` made no progress"
+ ],
+ "pole_incA_u014n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_incB_u005n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_incB_u016n": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ]
+}

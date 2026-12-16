@@ -1,0 +1,26 @@
+# seeded-referee bases: draw clusters with no plantable base (PREREG.md section 8); written by labels.py, do not edit
+# A plantable base is eligible and not BINDER-ORDER (section 7). 'no site in stratum' (a cluster whose eligible bases have no site in the chosen stratum) is decided at the draw, not here.
+# cluster | reason | its bases (writer run, id, label)
+cl01 | every base is ineligible | k2 w05 POLE-ONLY
+cl02 | every base is ineligible | k1 w06 POLE-ONLY
+cl07 | every base is ineligible | k3 w07 POLE-ONLY; s2 w09 POLE-ONLY
+cl16 | every base is ineligible | k3 w14 STRUCTURE_DIFFERS
+cl21 | every base is ineligible | k2 w06 STRUCTURE_DIFFERS
+cl22 | every base is ineligible | k3 w18 STRUCTURE_DIFFERS
+cl23 | every base is ineligible | k2 w13 STRUCTURE_DIFFERS
+cl24 | every base is ineligible | k2 w15 STRUCTURE_DIFFERS
+cl25 | every base is ineligible | k2 w12 STRUCTURE_DIFFERS
+cl26 | every base is ineligible | k2 w02 STRUCTURE_DIFFERS
+cl27 | every base is ineligible | k3 w13 STRUCTURE_DIFFERS
+cl29 | every base is ineligible | k2 w03 STRUCTURE_DIFFERS
+cl32 | every base is ineligible | k3 w03 STRUCTURE_DIFFERS
+cl33 | every base is ineligible | k2 w11 STRUCTURE_DIFFERS
+cl45 | every base is ineligible | k3 w16 LC-UNDECIDED
+cl46 | every base is ineligible | k2 w01 LC-UNDECIDED
+cl58 | every base is ineligible | k3 w06 POLE-ONLY
+cl63 | every base is ineligible | k1 w13 STRUCTURE_DIFFERS
+cl64 | every base is ineligible | k2 w19 MISMATCH (weaker)
+cl65 | no unit selected (uncovered.txt: no row outside the pilots: its 1 unit(s) are pilot units, the writer text of each dropped as a base (pilot 2 w03 (STRUCTURE_DIFFERS))) | s2 w03 STRUCTURE_DIFFERS
+cl67 | every base is ineligible | k3 w12 STRUCTURE_DIFFERS
+cl69 | every base is ineligible | k1 w10 STRUCTURE_DIFFERS
+cl71 | no unit selected (uncovered.txt: no row outside the pilots: its 1 unit(s) are pilot units, the writer text of each dropped as a base (pilot 2 w01 (UNDECIDED))) | s2 w01 UNDECIDED

@@ -96,14 +96,15 @@ def test_labels_cover_selected_units_and_arm_s_texts(labels_mod):
         assert r["class"] == labels_mod.klass(r["label"])
 
 
-def test_labels_check(labels_mod, monkeypatch):
-    # labels.py renders only from the committed Lean runs in bases/lean/, which the pinned tree babfdda3 made, and
-    # refuses any other checked-out harness tree. The harness amendment of 2026-12-16 (harness/CODED_ERRORS.md) moved
-    # the checked-out tree to AMENDED_TREE: on that tree (only), the check runs as on the tree that labelled them.
+def test_labels_check(labels_mod):
+    # The first labelling: the committed Lean runs in bases/lean/, made by the pinned tree babfdda3 (labels.py's
+    # --harness-tree default). labels.py accepts the checked-out amended tree for it because the two differ only in
+    # RENDER_NEUTRAL (leanrun.py, CODED_ERRORS.md), which labels.py does not read.
     from test_seeded_harness_pin import AMENDED_TREE
-    if labels_mod.harness_tree() == AMENDED_TREE:
-        monkeypatch.setattr(labels_mod, "harness_tree", lambda: labels_mod.PINNED_TREE)
-    outs = labels_mod.outputs()
+    assert labels_mod.AMENDED_TREE == AMENDED_TREE
+    assert labels_mod.RENDER_NEUTRAL == {"leanrun.py", "CODED_ERRORS.md"}
+    outs = labels_mod.outputs(labels_mod.HERE, labels_mod.PINNED_TREE)
+    assert set(outs) == {labels_mod.OUT_JSON, labels_mod.OUT_MD, labels_mod.OUT_COV}
     for p, text in outs.items():
         assert p.read_text(encoding="utf-8") == text, p.name
 
