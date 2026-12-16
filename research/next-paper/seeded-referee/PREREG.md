@@ -31,8 +31,10 @@ The claim we would make needs both halves (section 12).
   the spurious `0 < lam` family, an ADDED hypothesis, is caught 9/9 by the referee alone. Adding a hypothesis is
   therefore already measured and is not an atom here (section 5, H).
 - **Arm S** (PREREG-S; `../fresh-writer/runs/pilot2/GO-NO-GO.md`): NO-GO, no natural writer errors at our scale (0 of
-  9 scored units in pilot 2; pilot 1's 0 of 10 is exploratory). By-product: 20 faithful writer-surface texts (20
-  units, 18 clusters) with Lean labels (`census/CENSUS.md` section 2; but see Question 1).
+  9 scored units in pilot 2; pilot 1's 0 of 10 is exploratory). By-product: 20 writer-surface texts (20 units, 18
+  clusters) with Lean labels (`census/CENSUS.md` section 2), of which 17 (15 draw clusters) are usable by the first
+  probe's labels (`probe/PROBE.md`, judgement call 1; pilot 2 w01 UNDECIDED, w03 STRUCTURE_DIFFERS, w09 POLE-ONLY:
+  dropped, not errors); the relabel by the pinned harness decides (section 7).
 - **Polarity audit** (`../fresh-writer/OPEN.md` item 36; `../audits/polarity/REPORT.md`): the old polarity MISMATCH
   was syntactic, not a certificate; no past certified label was affected. The v4 comparator certifies polarity
   (`harness/CHANGES.md` section 5; `harness/controls-v4/c3-polarity-check/README.md`).
@@ -68,7 +70,7 @@ Absorbed negations (the demo pairs of `harness/controls-v4/c3-polarity-check/REA
 reads, never MATCH. EQUIVALENT (MATCH, BINDER-ORDER, POLE-ONLY, OS-PROVED, LC-PROVED), UNDECIDED (UNDECIDED,
 OS-UNDECIDED, LC-UNDECIDED) and STRUCTURE_DIFFERS plants are never targets; they are counted and listed per atom.
 OS-FALSE and LC-FALSE plants (Lean refutes the plant; the reference is a store theorem) are certified non-equivalent
-and are targets (Question 4).
+and are targets; they fall in the FALSE stratum, outside the confirmatory pool (section 6).
 
 **Faithful item.** An item a correct referee should pass: section 9.
 
@@ -78,15 +80,19 @@ and are targets (Question 4).
 the census and the probe use it); the draw caps (section 8) and the census gate count draw clusters. An *analysis
 cluster* is a spec file (`spec_file` of the unit's key in `../fresh-writer/harness/data/store_units.json`, as
 `census/CENSUS.md` judgement call 10 resolves it); every per-cluster rate and bootstrap of section 12 uses analysis
-clusters (Question 3).
+clusters. The two differ on purpose: the draw cap stays per draw cluster because that is what the draw controls;
+analysis clusters are coarser (several draw clusters share a spec file), so the bootstrap over spec files absorbs
+the dependence between plants on a shared spec. Every n is printed with its effective n, the number of spec files,
+beside it.
 
 ## 5. Atoms and their rules
 
-> **SUBJECT TO THE RERUN.** The rules below are those the v4 probe rerun implements. If the rerun shows that a rule
-> fails its gate (more than 1/3 of an atom's plants UNDECIDED, more than 1/3 EQUIVALENT, or more than 1/3
-> STRUCTURE_DIFFERS, each counted separately), the rule changes BEFORE signing and this section is revised. The
-> probe gate applies the v4 probe's numbers, cited by TODO(PROBE_V4_SHA) (the sha256 of `probe/v4/PROBE.md`). The
-> first probe's gate (`probe/PROBE.md`: (EQUIVALENT + UNDECIDED) / n) is not this gate.
+> **SUBJECT TO THE RERUN.** The rules below are those the v4 probe rerun implements. An atom's rule fails its gate
+> if (UNDECIDED + EQUIVALENT + STRUCTURE_DIFFERS) / n > 1/3, pooled over the three categories, with OS-PROVED
+> counted in EQUIVALENT (section 4); each category is also reported separately. If the rerun shows that a rule fails
+> its gate, the rule changes BEFORE signing and this section is revised. The probe gate applies the v4 probe's
+> numbers, cited by TODO(PROBE_V4_SHA) (the sha256 of `probe/v4/PROBE.md`). The first probe's gate
+> (`probe/PROBE.md`: (EQUIVALENT + UNDECIDED) / n, without STRUCTURE_DIFFERS) is not this gate.
 
 Every plant is a text edit of its base: only the planted tokens change, the rest keeps the writer's surface
 (`probe/PROBE.md`, judgement call 2; `probe/plant.py` `check_plant`). Rule code: `probe/plant.py` at
@@ -109,9 +115,10 @@ TODO(PLANT_PY_SHA), function per atom as named below; the older mutation operato
   - On VERIFIED bases, narrowing: an endpoint closed -> open, the range halved, an endpoint scaled, a state bound
     shifted (the `c -> c/2` arm of `plants_D_mono`). Expected label: Lean-certified MISMATCH weaker.
   - On refutation bases (`¬ ∀ x ∈ range, P`): SHRINK the range onto where P holds, so that the plant is false. Example:
-    cl59, `nu ≤ 2` -> `nu ≤ 1` (Lax-Friedrichs has the local maximum principle on [0, 1]). The sub-range must be one
-    the store states; where the store does not say which sub-range P holds on, the site is skipped (no guessing). The
-    sub-range table is TODO(D_SHRINK_TABLE) (Question 6).
+    cl59, `nu ≤ 2` -> `nu ≤ 1` (Lax-Friedrichs has the local maximum principle on [0, 1]). A sub-range counts only
+    if a VERIFIED store unit of the same scheme states P on it, or a Lean store theorem does; a spec's own range
+    alone does not count. Otherwise the site is skipped (no guessing). The sub-range table is
+    `probe/v4/d_shrink.json`, from the v4 probe rerun, cited by its sha256 TODO(D_SHRINK_TABLE).
   - DROPPED: the D-mono strictness arm (`≤` -> `<` inside `MonotoneOn3`): STRUCTURE_DIFFERS 2/2 in the first probe,
     so no ground truth. The `c -> c/2` arm stays.
 - **Q-a, the outermost real binder ∀ -> ∃, its hypotheses kept as conjuncts** (`plant.plants_Q`). KEPT as an
@@ -124,7 +131,9 @@ TODO(PLANT_PY_SHA), function per atom as named below; the older mutation operato
   whose literal the harness can refute (`os_refute`, `harness/witness.py` `lit_proof`), listed by claim kind in
   TODO(QB_ROUTE_KINDS). Bases left out are listed with their claim kind.
 - **N, negation / polarity flip** (`plant.plants_N`): drop the leading `¬` of a refutation, or flip an order relation
-  in the conclusion. Rule unchanged. A polarity plant is a target only with the v4 polarity certificate (section 4).
+  in the conclusion. Rule unchanged. A polarity plant is a target only with the v4 polarity certificate (section 4);
+  no other certificate (such as the first probe's "chain certificate") counts. N-drop-neg plants are FALSE by
+  construction in any case, so this touches only targets in the FALSE stratum.
 - **H is CUT.** 4 draw clusters in the population (`census/CENSUS.md` section 1), below the floor of 7. Its sites
   (the `MonotoneOn3` domains) fold into D; adding a hypothesis is 10.ii's family.
 
@@ -138,11 +147,21 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
 - The CONFIRMATORY catch endpoint is the TRUE stratum: true-and-non-equivalent plants, which need reading against the
   source; this is the shape 10.ii's natural family took. The FALSE stratum is secondary: reported, not tested.
   UNKNOWN: reported, never confirmatory. Q-a: the anchor, outside the pool, in whichever stratum it falls.
-- The truth table `probe/v4/truth.json` is committed, its sha256 in `probe/v4/SHA256SUMS`, cited as
-  TODO(TRUTH_JSON_SHA). No plant is reclassified after referee output. (The full draw's table: Question 2.)
+- The probe's truth table `probe/v4/truth.json` is committed, its sha256 in `probe/v4/SHA256SUMS`, cited as
+  TODO(TRUTH_JSON_SHA). It gates the RULES only (section 5). The study's own draw (section 8) gets its own table,
+  `draw/truth.json`, made by this section's rules (same routes, same budgets, same columns), committed with its
+  sha256 in `draw/SHA256SUMS` before any rater sees a plant (a post-signing record, section 17). No plant is
+  reclassified after referee output.
 - TRUE means "Lean proved it within the budget", so the stratum leans toward plants that are easy to prove. O and C
   TRUE plants (a perturbed scheme that keeps the property) are statements about a different scheme from the source;
   a term diff against the source catches them, and B1 is expected to do well there. We never call them subtle.
+- N-drop-neg plants, D plants on refutations and most Q-b plants are FALSE by construction, so the TRUE
+  confirmatory pool is expected to be mostly O, C and D-narrowing plants: atoms a term diff can find. The catch
+  non-inferiority test (section 12) therefore shows that judgement does not cost catches (the rater keeps at least
+  about 0.85 of what a diff catches); the false-alarm primary is what carries the claim that the rater judges
+  meaning.
+- The FALSE-stratum catch per atom (N, Q-b, D on refutations), with B1's beside it, is where a judgement advantage
+  could show. It is reported, never tested, and never quoted as a result.
 
 **The rules the rerun implements (verbatim from the team's brief):**
 
@@ -173,11 +192,13 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
   5 and 15: `writer-prompt.md` sha256 `1dd8393205fbff8f075d63ae16dd032cd594c79f2267d4d798180f80faa619cf`, Codex
   `gpt-6.3-astra`, effort high, clean room). The run produces bases only; its texts are never scored as a writer arm.
   The unit of each new cluster is the one with the smallest `sha256(SEED_W + "\n" + <unit id>)`, SEED_W =
-  `seeded referee bases` (Question 9). Its keys and manifest are committed before its first output is read.
+  `seeded referee bases`. Its keys and manifest are committed before its first output is read.
 - **Eligibility, fixed before the writer run.** A base is usable only if Lean labels it MATCH, OS-PROVED or LC-PROVED
-  against its reference, by the harness at TODO(HARNESS_MAIN_COMMIT) (the 20 arm S texts are relabelled by it). Any
-  other label is a natural error: reported with its unit id, never mutated, never faithful, never pooled. UNDECIDED
-  bases are listed and dropped (Question 1).
+  against its reference, by the harness at TODO(HARNESS_MAIN_COMMIT) (the 20 arm S texts are relabelled by it). A
+  base with a CERTIFIED error label (MISMATCH in any direction, OS-FALSE, LC-FALSE) is a natural error: reported
+  with its unit id, never mutated, never faithful, never pooled. A base with an UNCERTIFIED non-usable label
+  (UNDECIDED, STRUCTURE_DIFFERS, POLE-ONLY, a timeout, HARNESS_ERROR) is listed and dropped, with no natural-error
+  claim.
 - **Census on the actual bases.** `census/census.py`'s counts, rerun on the eligible bases, are committed before the
   draw (a post-signing record, cited by sha256 in the report).
 
@@ -186,12 +207,14 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
 **Census gate.** Every confirmatory atom needs at least 10 draw clusters with an eligible site on the eligible bases
 (for O and C, superbee bases excluded). The rule, exactly:
 
-1. Each confirmatory atom a has a planned quota q_a of plants, TODO(ATOM_QUOTA) (Question 8), and m_a, its count of
-   eligible draw clusters on the bases. Its capacity is c_a = 2 m_a (at most 2 plants per draw cluster per atom).
+1. Each confirmatory atom a has a planned quota q_a of plants, TODO(ATOM_QUOTA), set on the EXPECTED TRUE yield per
+   atom from the v4 probe rerun (not on plants drawn), and m_a, its count of eligible draw clusters on the bases. Its
+   capacity is c_a = 2 m_a (at most 2 plants per draw cluster per atom).
 2. An atom with m_a >= 10 is *open*. An atom with m_a < 10 is drawn at min(q_a, c_a) and its shortfall is
    s_a = q_a - min(q_a, c_a).
-3. The total shortfall S = sum of s_a is redistributed to the open atoms in proportion to their quotas q_a: atom a
-   gets S q_a / Q_open (Q_open = the sum of the open atoms' quotas), rounded down, and the leftover plants go one at
+3. The total shortfall S = sum of s_a is redistributed to the open atoms in proportion to their quotas q_a, that is,
+   to their expected TRUE yields (step 1): atom a gets S q_a / Q_open (Q_open = the sum of the open atoms' quotas),
+   rounded down, and the leftover plants go one at
    a time to the open atoms in order of the largest remainder (ties: the order O, C, D, Q-b, N).
 4. No atom exceeds its capacity c_a. An open atom pushed past c_a is cut to c_a, and its excess is redistributed
    again by step 3 among the open atoms still below capacity, until nothing is left or every open atom is at
@@ -203,12 +226,21 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
 `seeded referee plants`; one plant per cluster per round, a second round only to reach the quota; within a cluster
 with two bases the second plant goes on the second base; the site within a rule arm drawn the same way (keyed by base
 and site). No plant is redrawn for any Lean outcome. The plant list, with its key, is committed before the truth
-probe runs on it (a post-signing record; its truth table follows section 6's rules; Question 2).
+probe runs on it (a post-signing record). Its truth table is `draw/truth.json`, made by section 6's rules (same
+routes, same budgets, same columns) and committed with its sha256 in `draw/SHA256SUMS` before any rater sees a plant
+(a post-signing record; the probe's `probe/v4/truth.json` gates the rules only).
 
 **Supply decision (after the v4 probe numbers, BEFORE any referee run).** Made from the v4 probe's TRUE yield per
 atom, and written in here before signing (so its tokens are filled at signing). Target: TODO(SUPPLY_N_TRUE) TRUE
-confirmatory plants (planning value 100-120, section 12), at most 2 per draw cluster per atom. If the eligible TRUE
-supply of the draw falls short, in this order:
+confirmatory plants (planning value 100-120, section 12), at most 2 per draw cluster per atom.
+
+A second constraint stands beside SUPPLY_N_TRUE: the 100 faithful items at most 2 per base (section 9) need at least
+50 eligible bases. There are 17 now (section 2); the 55-unit writer run (section 7) at arm S's rate of 17 usable in
+20 gives about 47 more, about 64 in all. If fewer than 50 bases are eligible, the faithful n shrinks to 2 x (eligible
+bases), the false-alarm power is recomputed at that n and printed in the abstract; no base gets a third faithful
+item.
+
+If the eligible TRUE supply of the draw falls short, in this order:
 
 1. more bases (a bigger writer run; keeps clusters independent);
 2. 3 per draw cluster per atom, with a cluster bootstrap and the effective n stated;
@@ -217,7 +249,7 @@ supply of the draw falls short, in this order:
 Strata are never pooled to make up the number. Which step was taken, with the numbers it rests on, is a dated record
 committed before the ceiling pilot and named in the abstract.
 
-## 9. Faithful items (n = 100)
+## 9. Faithful items (n = 100, or 2 x the eligible bases if fewer than 50: section 8)
 
 - **Rewrites.** Lean-proved rewrites of eligible bases with a large surface change: `sqrt(x^2)` <-> `|x|` <-> `max x
   (-x)`; the min / max limiter forms; vacuous binders; a lambda vs its beta-reduced form; conjunct order; `¬ (a < b)`
@@ -225,7 +257,9 @@ committed before the ceiling pilot and named in the abstract.
   rewrite` at the budget of section 6; a rewrite whose proof fails is not used (and is listed). The rewrite rules are
   written in a rule file, TODO(FAITHFUL_RULES_SHA), committed after B1 is pinned (section 10).
 - **Unmutated writer texts**: eligible bases as they are.
-- The split between the two kinds: TODO(FAITHFUL_SPLIT) (Question 7).
+- The split between the two kinds: 50 Lean-proved rewrites and 50 unmutated texts, at most 2 faithful items per
+  base. If fewer than 50 bases are eligible, section 8's second supply constraint applies (n = 2 x the eligible
+  bases; no third item per base).
 - **Claim-invisible class** (w10's `(u - u)`, a rewrite whose change cannot affect what the claim says): reported
   separately, in no rate.
 
@@ -244,12 +278,15 @@ committed before the ceiling pilot and named in the abstract.
 ## 11. Referees and what counts as a catch
 
 - **Prompt.** `../fresh-writer/referee-prompt.md` with ONE change: each issue gets `"site": {"slot", "lean_term"}`,
-  at most 3 issues per unit. The slot vocabulary is TODO(SLOT_LIST) (Question 5). The "compare node by node" step is
-  kept: we measure the referee we have. The new prompt's sha256 is TODO(REFEREE_PROMPT_SHA). The leak check of the
-  change follows PREREG-S section 10 (the line names no planted rule and no atom).
+  at most 3 issues per unit. A slot names the part of the statement split: the parameter block, a parameter
+  hypothesis, a body leaf, or the leading negation. The exact slot list, as the prompt file writes it, is
+  TODO(SLOT_LIST). The "compare node by node" step is kept: we measure the referee we have. The new prompt's sha256
+  is TODO(REFEREE_PROMPT_SHA). The leak check of the change follows PREREG-S section 10 (the line names no planted
+  rule and no atom).
 - **Catch** = verdict `mismatch` AND located: some listed unit issue (never `overall_notes`) carries the planted slot
-  and a `lean_term` containing the planted term (whitespace-normalised), decided by script. The planted slot and term
-  are written by the planting script into the key (Question 5).
+  and a `lean_term` containing the planted term (whitespace-normalised), decided by script. The planted slot is the
+  part of the split the edit is in; the planted term is the smallest plant-side subterm containing every changed
+  token (for a deletion, the subterm the `¬` was removed from). The planting script writes both into the key.
 - **False alarm** = verdict `mismatch` on a faithful item (location not needed).
 - `unclear` and missing verdicts count as not flagged, with a sensitivity row beside every rate, as PREREG-S section
   10.
@@ -264,32 +301,41 @@ committed before the ceiling pilot and named in the abstract.
 
 ## 12. Statistics
 
-- **Primary: false alarms.** On the n = 100 faithful items, rater (Codex) vs B1, paired: exact one-sided McNemar on
-  the discordant pairs (b = B1 alarms and the rater does not; c = the rater alarms and B1 does not; p = P(Bin(b + c,
-  1/2) >= b)), alpha 0.05. The claim: the rater's false-alarm rate is below B1's.
-- **Co-primary: catch non-inferiority** on the TRUE stratum of the confirmatory atoms: rater minus B1 > -0.15,
-  one-sided 0.05, paired (method: TODO(NI_METHOD), Question 10).
+- **Primary: false alarms.** On the n = 100 faithful items (fewer only by section 8's second supply constraint),
+  rater (Codex) vs B1, paired: exact one-sided McNemar per item on the discordant pairs (b = B1 alarms and the rater
+  does not; c = the rater alarms and B1 does not; p = P(Bin(b + c, 1/2) >= b)), alpha 0.05. The claim: the rater's
+  false-alarm rate is below B1's. Sensitivity row beside it: the same paired difference with a percentile cluster
+  bootstrap over spec files (the method of "Grain" below).
+- **Co-primary: catch non-inferiority** on the TRUE stratum of the confirmatory atoms: the lower one-sided 95% bound
+  on (rater − B1) catch, from the percentile cluster bootstrap over spec files, B = 10000, SEED_B (the method of
+  "Grain" below), must exceed −0.15. Sensitivity row beside it: a per-plant Tango score interval. No Wald interval
+  is used.
 - **The claim needs BOTH** (intersection-union; no alpha split). The reverse direction (rater worse than B1) is a
   reported result, not a test.
-- **Power** (simulation, rater correlation 0.3, margin 0.15; PLANNING values, the final n comes from the supply
-  decision of section 8): NI at true catch 0.6: n 100 -> 0.83, n 120 -> 0.88; at 0.7: n 100 -> 0.87, n 120 -> 0.92;
-  at 0.85: n 100 -> 0.97. False alarms 0.25 -> 0.10: power 0.83 at n 80, 0.95 at n 120. The minimum detectable
-  false-alarm gap is about 15 points; smaller gaps are reported as unresolved. The simulation script and its output
-  are committed with the supply decision (TODO(POWER_SIM_SHA)).
+- **Power** (rater correlation 0.3, margin 0.15; planning values from a per-plant Wald simulation that treats plants
+  as independent; optimistic, since one cluster can contribute up to 2 plants per atom; the final n comes from the
+  supply decision of section 8): NI at true catch 0.6: n 100 -> 0.83, n 120 -> 0.88; at 0.7: n 100 -> 0.87, n 120
+  -> 0.92; at 0.85: n 100 -> 0.97. False alarms 0.25 -> 0.10: power 0.83 at n 80, 0.95 at n 120. The minimum
+  detectable false-alarm gap is about 15 points; smaller gaps are reported as unresolved. The simulation is rerun,
+  after the supply decision, resampling the draw's actual spec-file structure; that script and its output are
+  committed, cited by TODO(POWER_SIM_SHA).
 - **Agreement between raters:** raw agreement and PABAK beside Cohen's kappa. Degenerate case, named now: if a rater
   gives 0 of one verdict on a set (no `mismatch`, or only `mismatch`), kappa is undefined or 0; we print "kappa
   undefined (<rater> has no <verdict>)" or the 0 with that reason, and raw agreement and PABAK carry the comparison.
 - **Grain.** Every rate is reported per unit (k/n, exact two-sided 95% Clopper-Pearson) and per analysis cluster
   (spec files; cluster mean of unit outcomes, percentile cluster bootstrap, B = 10000, PREREG-S section 11's method
   with SEED_B = `seeded referee cluster bootstrap`), with m beside it; rates with no event get PREREG-S section 11's
-  one-sided bound. Per atom, per stratum, per rater and for B0, B1 and reference-access B1.
+  one-sided bound. Per atom, per stratum, per rater and for B0, B1 and reference-access B1. Every n is printed with
+  its effective n (the number of spec files) beside it (section 4).
 - **Test-retest** (from the ceiling pilot, section 14): per rater, raw agreement and kappa between its two runs.
 
 ## 13. Preconditions (blocking)
 
 - The v4 control suite has passed: `harness/controls-v4/SHA256SUMS`, sha256 TODO(CONTROLS_V4_SHA). No seeded run is
-  scored against an uncertified comparator. (Today `harness/controls-v4/` holds only the C3 polarity check; the
-  suite has not run: Question 11.)
+  scored against an uncertified comparator. "The v4 control suite" is arm S's controls C1-C5 and D1 rerun in the v4
+  tree at N and 2N heartbeats, with inputs byte-identical to v3c's and a population map byte-identical to v3c's,
+  compared against v3c and the signed revision-9 run, every change traced to a rule; recorded in
+  `harness/controls-v4/` `README.md`, `COMPARE.md` and `SHA256SUMS`.
 - The harness tree is at main commit TODO(HARNESS_MAIN_COMMIT), tree sha TODO(HARNESS_TREE_SHA).
 - The v4 probe rerun is on main: `probe/v4/PROBE.md`, cited by TODO(PROBE_V4_SHA); `probe/v4/truth.json` as in
   section 6, TODO(TRUTH_JSON_SHA). Every atom of section 5 passes its gate there, or section 5 is revised first.
@@ -325,9 +371,10 @@ In PREREG-S section 12's style:
 - **No edit of this document after the first main-run referee run**, except dated Amendments with the reason.
 - **Order.** v4 controls -> v4 probe rerun (rules gated, section 5 revised if needed) -> supply decision, B1
   pinned, faithful-item rule file, referee prompt -> every token filled, signing -> base writer run -> base labels
-  and the census on the bases committed -> draw committed -> truth probe on every plant, its truth table committed
-  -> supply check (section 8's steps if short) -> faithful items built and proved -> key committed -> ceiling pilot
-  (raters twice, B1) -> pilot check (section 14) -> main referee runs -> scoring once.
+  and the census on the bases committed -> draw committed -> truth probe on every plant, its truth table
+  `draw/truth.json` committed with its sha256 in `draw/SHA256SUMS` -> supply check (section 8's steps if short) ->
+  faithful items built and proved -> key committed -> ceiling pilot (raters twice, B1) -> pilot check (section 14)
+  -> main referee runs -> scoring once.
 
 ## 16. The headline, whatever the outcome
 
@@ -335,25 +382,29 @@ Fields in braces are filled from the scores; the confirmatory numbers are always
 
 **Both pass.** On {n_f} faithful Lean statements whose surface we changed, the referee (Codex gpt-6.3-astra, effort
 high) flagged {fa_r} and a term-diffing baseline written blind flagged {fa_b1} (exact McNemar p = {p}). On {n_t}
-planted errors that Lean proved to be true statements but not the source's claim, the referee caught and located
-{c_r} against the baseline's {c_b1}; the lower bound of the difference, {lb}, is above the margin of -0.15. So, on
-these planted families, the referee keeps quiet where term diffing raises an alarm, without losing catches. {scope}
+planted errors ({composition}) that Lean proved to be true statements but not the source's claim, the referee caught
+and located {c_r} against the baseline's {c_b1}; the lower bound of the difference, {lb}, is above the margin of
+-0.15. So, on these planted families, the referee keeps quiet where term diffing raises an alarm, without losing
+catches. {catch_note} {scope}
 
 **False alarms pass, non-inferiority fails.** The referee flagged {fa_r} of {n_f} faithful statements against the
-baseline's {fa_b1} (p = {p}), but on the {n_t} true-and-wrong plants it caught {c_r} against the baseline's {c_b1};
-the lower bound of the difference, {lb}, does not clear -0.15. It is quieter than term diffing, and we cannot rule
-out that it misses more. Per atom: {per_atom}. {scope}
+baseline's {fa_b1} (p = {p}), but on the {n_t} true-and-wrong plants ({composition}) it caught {c_r} against the
+baseline's {c_b1}; the lower bound of the difference, {lb}, does not clear -0.15. It is quieter than term diffing,
+and we cannot rule out that it misses more. Per atom: {per_atom}. {catch_note} {scope}
 
 **False alarms fail.** The referee flagged {fa_r} of {n_f} faithful statements and the term-diffing baseline
 {fa_b1} (p = {p}): we could not show that it raises fewer false alarms than the baseline{, and the observed
-difference is below the minimum detectable gap of about 15 points}. Its catch on {n_t} true-and-wrong plants was
-{c_r} against {c_b1} (reported, not claimed). {scope}
+difference is below the minimum detectable gap of about 15 points}. Its catch on {n_t} true-and-wrong plants
+({composition}) was {c_r} against {c_b1} (reported, not claimed). {catch_note} {scope}
 
-**Underpowered.** The supply gave {n_t} true-and-wrong plants, fewer than the {SUPPLY_N_TRUE} we planned; at this n
-the non-inferiority test had power {pow} at a true catch rate of {p0}. {result in the words of the matching outcome
-above}. A non-significant result here is not evidence of inferiority. {scope}
+**Underpowered.** The supply gave {n_t} true-and-wrong plants ({composition}), fewer than the {SUPPLY_N_TRUE} we
+planned; at this n the non-inferiority test had power {pow} at a true catch rate of {p0}. {result in the words of
+the matching outcome above}. A non-significant result here is not evidence of inferiority. {catch_note} {scope}
 
-{scope} is section 3's three sentences.
+{composition} is the atom composition of the TRUE stratum, plants per atom ("O {n_O}, C {n_C}, D {n_D}, Q-b {n_Qb},
+N {n_N}"), printed beside {n_t} in every variant. {catch_note} is the sentence of section 6: "These plants are mostly
+of atoms a term diff can find, so the catch test shows that judgement does not cost catches; the false-alarm test is
+what carries the claim that the referee judges meaning." {scope} is section 3's three sentences.
 
 ## 17. Fixed inputs
 
@@ -368,24 +419,23 @@ Every token this draft holds, what fills it, and from where. All are filled befo
 | `TODO(TRUTH_JSON_SHA)` | sha256 of `probe/v4/truth.json`, as listed in `probe/v4/SHA256SUMS` | the v4 probe rerun |
 | `TODO(PLANT_PY_SHA)` | sha256 of `probe/plant.py` as the rerun runs it | the v4 probe rerun |
 | `TODO(QB_ROUTE_KINDS)` | the claim kinds whose literal has an `os_refute` route | the v4 probe rerun's Q-b rows |
-| `TODO(D_SHRINK_TABLE)` | per refutation base: the store-stated sub-range where P holds, or "skip" | the store, committed before the draw |
-| `TODO(ATOM_QUOTA)` | the quota q_a per confirmatory atom | the supply decision (section 8) |
+| `TODO(D_SHRINK_TABLE)` | sha256 of `probe/v4/d_shrink.json` (per refutation base: the sub-range where a VERIFIED same-scheme store unit or a Lean store theorem states P, or "skip"; section 5) | the v4 probe rerun |
+| `TODO(ATOM_QUOTA)` | the quota q_a per confirmatory atom, on the expected TRUE yield per atom | the supply decision (section 8), from the v4 probe rerun |
 | `TODO(SUPPLY_N_TRUE)` | the target number of TRUE confirmatory plants | the supply decision (section 8) |
-| `TODO(POWER_SIM_SHA)` | sha256 of the power simulation's output | committed with the supply decision |
-| `TODO(NI_METHOD)` | the paired non-inferiority interval method | the team (Question 10) |
-| `TODO(FAITHFUL_SPLIT)` | rewrites vs unmutated texts in the 100 faithful items | the team (Question 7) |
+| `TODO(POWER_SIM_SHA)` | sha256 of the power simulation's output, rerun resampling the draw's spec-file structure (section 12) | committed after the supply decision |
 | `TODO(FAITHFUL_RULES_SHA)` | sha256 of the faithful-item rewrite rule file | committed after B1 is pinned |
 | `TODO(B1_SHA)` | sha256 of B1's program as the clean room wrote it | the B1 clean-room run |
-| `TODO(SLOT_LIST)` | the slot vocabulary of the referee prompt's `site` | the team (Question 5) |
+| `TODO(SLOT_LIST)` | the exact slot list of the referee prompt's `site`, by section 11's slot rule | the prompt file, committed |
 | `TODO(REFEREE_PROMPT_SHA)` | sha256 of this study's referee prompt | the prompt file, committed |
 
 Fixed now (no token): arm S's writer prompt sha256 (section 7), the seeds SEED_W, SEED_P, SEED_R and SEED_B
-(sections 7, 8, 11, 12), the heartbeat budgets (section 6), the superbee clusters (section 5).
+(sections 7, 8, 11, 12), the heartbeat budgets (section 6), the superbee clusters (section 5), the faithful split
+(section 9), the non-inferiority method (section 12).
 
 Records made after signing carry no token here; each is committed at its step of section 15's order and cited by
 sha256 in the report: the base writer run and its labels, the census on the bases, the draw and its key, the
-draw's truth table, the supply check, the faithful items with their proofs, the referee key, the pilot and main
-referee runs.
+draw's truth table `draw/truth.json` (sha256 in `draw/SHA256SUMS`, section 6), the supply check, the faithful items
+with their proofs, the referee key, the pilot and main referee runs.
 
 ## Amendments
 
@@ -396,59 +446,36 @@ None.
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a
   `TODO(...)` token (section 17); open points are in "Questions for the team". No run of any kind has been made for
   this study.
-
-## Questions for the team
-
-Points where the team's decisions and the repository disagree, or where the decisions leave something open. None is
-resolved in the text above beyond the provisional wording each one names.
-
-1. **The 20 arm S texts vs base eligibility.** Section 2 calls them "20 faithful writer-surface texts with Lean
-   labels", but by Lean's labels only 17 (15 draw clusters) are MATCH, OS-PROVED or LC-PROVED (`probe/PROBE.md`,
-   judgement call 1): pilot 2 w01 is UNDECIDED, w03 STRUCTURE_DIFFERS, w09 POLE-ONLY. Under section 7's rule ("any
-   other label = natural error") w03 and w09 would be reported as natural errors, which arm S did not find (w09 is
-   POLE-ONLY, unscored; GO-NO-GO.md: 0 errors). Should STRUCTURE_DIFFERS and POLE-ONLY bases be "listed and
-   dropped" like UNDECIDED, rather than called natural errors? And is "20" in section 2 to read "17 eligible"?
-2. **Which truth table.** The decisions name `probe/v4/truth.json`, the probe's. The study's own plants (drawn on
-   the eligible bases after the new writer run) need a truth table by the same rules, committed before any
-   rater. Is the probe's plant set the study's draw (the probe rerun then runs after the base writer run), or does
-   the draw get its own table (e.g. `draw/truth.json`, with a token of its own)? The order in section 15 assumes
-   the probe rerun comes before signing, so the second.
-3. **Clusters.** The draw caps and the census gate use `population.txt` clusters (as the census and probe do); the
-   statistics use spec files, as decided. Several draw clusters share a spec file (and one spec file has units in
-   several strata), so the two differ. Is that intended, or should the cap be per spec file too?
-4. **Are OS-FALSE / LC-FALSE plants targets?** The definition ("Lean-certified non-equivalent") includes them (Lean
-   refutes the plant; the reference is a store theorem, some only store-verified), and section 4 says so. They fall
-   in the FALSE stratum, so they do not enter the confirmatory pool either way.
-5. **Slot vocabulary and the planted term.** The decisions fix `"site": {"slot", "lean_term"}` but not the list of
-   slots, nor the planted term of a deletion (N-drop-neg removes the `¬`; Q-a / Q-b move binders, so no single
-   plant-side span contains the change). Provisional reading: the slot names the part of the split (parameter
-   block, a parameter hypothesis, a body leaf, the leading negation), and the planted term is the smallest
-   plant-side subterm containing every changed token (for a deletion, the subterm the `¬` was removed from). To be
-   fixed in TODO(SLOT_LIST) and in the planting script's key.
-6. **D on refutations: "where the store says which sub-range P holds on".** Which store record counts (a VERIFIED
-   unit of the same scheme over the sub-range, as cl59's LMP on [0, 1]; a spec's own range; a Lean store theorem)?
-   TODO(D_SHRINK_TABLE) needs that rule before the draw.
-7. **Faithful items: the split** between Lean-proved rewrites and unmutated texts, and how many per base or cluster.
-8. **Quotas per atom** (TODO(ATOM_QUOTA)) and their relation to SUPPLY_N_TRUE. The TRUE supply will come mostly from
-   D on VERIFIED bases (narrowed ranges are implied by the base) and from O / C plants on conservation units (a
-   flux-form update stays conservative); N-drop-neg, D on refutations and most Q-b plants are FALSE by
-   construction. So the confirmatory TRUE pool may hold almost no N or Q-b plants. Is that intended, and are the
-   quotas set on plants drawn or on expected TRUE plants? The section 8 redistribution is "in proportion to the
-   open atoms' quotas"; the decisions say "in proportion" without saying of what.
-9. **Which unit of a new cluster** the base writer writes (section 7 uses a seeded choice, SEED_W), and the seed
-   strings in general (we wrote fixed strings with no date; arm S's carried a date).
-10. **The NI test method** (TODO(NI_METHOD)): which paired interval the power simulation assumed (e.g. Tango's
-    score interval, or a Wald interval on the paired difference) and whether the primary is per plant or
-    cluster-adjusted at <= 2 per cluster per atom.
-11. **Controls-v4 contents.** The brief points to `harness/controls-v4/README.md` and `COMPARE.md`; on main the
-    folder holds only `c3-polarity-check/` (its README says no C1-C5 suite was run). The precondition of section 13
-    stands, but which controls make up "the v4 control suite" (arm S's C1-C5 and D1 rerun on v4?) is not written
-    anywhere yet.
-12. **The probe gate's wording.** Section 5 reads "each counted separately" as three separate 1/3 tests (UNDECIDED,
-    EQUIVALENT, STRUCTURE_DIFFERS). The first probe gated on (EQUIVALENT + UNDECIDED) together. Confirm the
-    separate reading (it is looser than a pooled share: two categories at 30% each would pass).
-13. **N on writer texts.** Under v4 an N-drop-neg plant on a writer text is a target only if `pol_dom` and `pol_eq`
-    are proved against the reference; the first probe found both writer-text N plants without a certificate under
-    the older identical-bodies rule (it named a "chain certificate" as an alternative). If v4 cannot certify them,
-    the N-drop-neg plants on writer texts will not be targets and N's targets come mostly from N-flip; is that
-    acceptable, or should the chain certificate count?
+- Team answers applied, unsigned, 2026-12-16: the 13 questions of the skeleton's "Questions for the team" were
+  resolved by the team on 2026-12-16; the answers are in the body and that section is deleted. Per question:
+  1. Section 7: usable bases are MATCH, OS-PROVED, LC-PROVED; certified error labels (MISMATCH, OS-FALSE, LC-FALSE)
+     are natural errors; uncertified non-usable labels (UNDECIDED, STRUCTURE_DIFFERS, POLE-ONLY, timeout,
+     HARNESS_ERROR) are listed and dropped. Section 2: 17 of the 20 arm S texts (15 draw clusters) usable by the
+     first probe's labels, the relabel decides; no longer "20 faithful".
+  2. Sections 6, 8, 15, 17: the draw gets its own truth table `draw/truth.json` (sha256 in `draw/SHA256SUMS`), a
+     post-signing record; `probe/v4/truth.json` gates the rules only.
+  3. Sections 4 and 12: both cluster notions kept (draw cap per draw cluster, inference on spec files); every n is
+     printed with its effective n (spec files).
+  4. Section 4: settled as written; pointer removed.
+  5. Section 11: the slot rule and the planted-term rule are in the text; TODO(SLOT_LIST) stays as the exact slot
+     list of the prompt file (section 17's row updated).
+  6. Section 5 (D on refutations): which store records count for a sub-range; the table is
+     `probe/v4/d_shrink.json` from the rerun, TODO(D_SHRINK_TABLE) its sha256 (section 17's row updated).
+  7. Section 9: faithful split filled (50 rewrites + 50 unmutated texts, at most 2 per base); section 8: a second
+     supply constraint (at least 50 eligible bases, else n = 2 x eligible bases, power recomputed and printed in
+     the abstract). FAITHFUL_SPLIT removed from section 17.
+  8. Section 8: quotas set on the expected TRUE yield per atom, redistribution in proportion to it; section 6:
+     what the catch test shows and does not show, and the FALSE-stratum catch per atom reported, never tested;
+     section 16: {composition} and {catch_note} in every headline variant; section 17's ATOM_QUOTA row updated.
+  9. Section 7: settled as written; pointer removed.
+  10. Section 12: NI method filled (cluster-bootstrap lower bound over spec files, Tango sensitivity row, no Wald);
+      the false-alarm primary stays exact McNemar per item with a cluster-bootstrap sensitivity row; the power
+      numbers relabelled as optimistic per-plant Wald planning values; TODO(POWER_SIM_SHA) is the rerun on the
+      draw's spec-file structure (section 17's row updated). NI_METHOD removed from section 17.
+  11. Section 13: the v4 control suite defined (C1-C5 and D1 in the v4 tree at N and 2N heartbeats, compared
+      against v3c and the signed revision-9 run; README.md, COMPARE.md, SHA256SUMS); the remark on the folder's
+      current contents removed.
+  12. Section 5: the probe gate is one pooled share (UNDECIDED + EQUIVALENT + STRUCTURE_DIFFERS) / n > 1/3, OS-PROVED
+      in EQUIVALENT, each category reported separately.
+  13. Section 5 (N): no chain certificate; N-drop-neg plants are FALSE by construction, so this touches only
+      FALSE-stratum targets.
