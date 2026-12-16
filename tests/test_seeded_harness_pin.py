@@ -3,8 +3,9 @@
 HARNESS_MAIN_COMMIT and HARNESS_TREE_SHA are read from the PREREG. Checks: (i) the harness tree at that commit is the
 pinned tree; (ii) the checked-out harness/ is that tree too (the harness is frozen: an edit under harness/ fails
 here); (iii) the pinned tree differs from the tree the v4 controls ran on (df1b2fc7, commit 1b138c98) only in the
-three referee-brief files section 13 names. Needs the git objects (CI checks out with fetch-depth 0); skipped with a
-reason only when they are missing, e.g. in a shallow clone. Fast, no Lean."""
+three referee-brief files section 13 names. Needs the git objects (CI checks out with fetch-depth 0): both commits
+must be on HEAD's history (conftest.assert_on_history) and a missing tree fails (conftest.fail_unless_shallow); the
+tests skip only in a shallow clone. Fast, no Lean."""
 from __future__ import annotations
 
 import re
@@ -12,6 +13,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from conftest import assert_on_history, fail_unless_shallow
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = "research/next-paper/seeded-referee/harness"
@@ -40,9 +42,11 @@ def pins() -> tuple[str, str]:
 @pytest.fixture(scope="module")
 def pinned() -> tuple[str, str]:
     commit, tree = pins()
-    missing = [s for s in (commit, tree, CONTROLS_COMMIT, CONTROLS_TREE) if not has_object(s)]
+    assert_on_history(commit)
+    assert_on_history(CONTROLS_COMMIT)
+    missing = [s for s in (tree, CONTROLS_TREE) if not has_object(s)]
     if missing:
-        pytest.skip(f"git objects missing (shallow clone?): {', '.join(m[:12] for m in missing)}")
+        fail_unless_shallow(f"tree objects missing: {', '.join(m[:12] for m in missing)}")
     return commit, tree
 
 
