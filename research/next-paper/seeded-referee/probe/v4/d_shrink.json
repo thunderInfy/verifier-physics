@@ -1,0 +1,275 @@
+{
+ "bases": [
+  {
+   "base": "pilot 1 w02",
+   "cluster": "cl59",
+   "kind": "writer",
+   "rows": [
+    {
+     "base_range": "nu ∈ [0, 2]",
+     "planted": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))",
+     "site": "upper endpoint: nu ≤ 2",
+     "store_records": [
+      {
+       "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+       "lean_theorems": [
+        "t0_local_max_principle"
+       ],
+       "source": "10ii-sources",
+       "spec_file": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
+       "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((((1 : ℝ) * (w 2)) + ((1 : ℝ) * (w 3))) / (2 : ℝ)) - (((1 : ℝ) * ((w 3) - (w 2))) / (2 : ℝ))) - (((((1 : ℝ) * (w 1)) + ((1 : ℝ) * (w 2))) / (2 : ℝ)) - (((1 : ℝ) * ((w 2) - (w 1))) / (2 : ℝ)))))))",
+       "verdict": "VERIFIED"
+      }
+     ],
+     "sub_range": "nu ∈ [0, 1]"
+    }
+   ],
+   "skipped": [
+    {
+     "site": "lower endpoint: 0 ≤ nu",
+     "why": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0: same lower endpoint"
+    }
+   ]
+  },
+  {
+   "base": "reference schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "cluster": "cl02",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0: same lower endpoint; schemes/advection-lax-friedrichs.json #2: same lower endpoint"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ ((11 : ℝ) / 10)",
+     "why": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's; schemes/advection-lax-friedrichs.json #2: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+   "cluster": "cl03",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (1 : ℝ)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "cluster": "cl06",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "benchmark/outside [\"upwind-advection.json\", {}] #1: same lower endpoint; schemes/advection-upwind.json #2: same lower endpoint"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (2 : ℝ)",
+     "why": "benchmark/outside [\"upwind-advection.json\", {}] #1: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's; schemes/advection-upwind.json #2: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "cluster": "cl08",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0: same lower endpoint"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (2 : ℝ)",
+     "why": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's"
+    }
+   ]
+  },
+  {
+   "base": "reference schemes/broken-advection-downwind.json #2",
+   "cluster": "cl09",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (1 : ℝ)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "cluster": "cl06",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "benchmark/outside [\"upwind-advection.json\", {}] #1: same lower endpoint; schemes/advection-upwind.json #2: same lower endpoint"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (2 : ℝ)",
+     "why": "benchmark/outside [\"upwind-advection.json\", {}] #1: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's; schemes/advection-upwind.json #2: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "cluster": "cl59",
+   "kind": "reference",
+   "rows": [
+    {
+     "base_range": "lam ∈ [0, 2]",
+     "planted": "¬ (∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((((1 : ℝ) * (w 2)) + ((1 : ℝ) * (w 3))) / (2 : ℝ)) - (((1 : ℝ) * ((w 3) - (w 2))) / (2 : ℝ))) - (((((1 : ℝ) * (w 1)) + ((1 : ℝ) * (w 2))) / (2 : ℝ)) - (((1 : ℝ) * ((w 2) - (w 1))) / (2 : ℝ))))))))",
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (2 : ℝ)",
+     "store_records": [
+      {
+       "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+       "lean_theorems": [
+        "t0_local_max_principle"
+       ],
+       "source": "10ii-sources",
+       "spec_file": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
+       "statement": "∀ lam : ℝ, (0 : ℝ) ≤ ((1 : ℝ) * lam) → ((1 : ℝ) * lam) ≤ (1 : ℝ) → PhysVerify.Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((((1 : ℝ) * (w 2)) + ((1 : ℝ) * (w 3))) / (2 : ℝ)) - (((1 : ℝ) * ((w 3) - (w 2))) / (2 : ℝ))) - (((((1 : ℝ) * (w 1)) + ((1 : ℝ) * (w 2))) / (2 : ℝ)) - (((1 : ℝ) * ((w 2) - (w 1))) / (2 : ℝ)))))))",
+       "verdict": "VERIFIED"
+      }
+     ],
+     "sub_range": "lam ∈ [0, 1]"
+    }
+   ],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0: same lower endpoint"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+   "cluster": "cl61",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "(-1 : ℝ) ≤ (1 : ℝ) * lam",
+     "why": "the base's hypotheses are not only a range on one CFL parameter"
+    },
+    {
+     "site": "(1 : ℝ) * lam ≤ (1 : ℝ)",
+     "why": "the base's hypotheses are not only a range on one CFL parameter"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+   "cluster": "cl62",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (1 : ℝ)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    }
+   ]
+  },
+  {
+   "base": "reference schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+   "cluster": "cl66",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (1 : ℝ)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    }
+   ]
+  },
+  {
+   "base": "reference benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+   "cluster": "cl68",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0: same lower endpoint; schemes/limiters/advection-superbee.json #2: same lower endpoint"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ ((3 : ℝ) / 2)",
+     "why": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's; schemes/limiters/advection-superbee.json #2: moving this endpoint to 1 does not land inside the store's range lam ∈ (0, 1] and strictly inside the base's"
+    }
+   ]
+  },
+  {
+   "base": "reference schemes/limiters/broken-advection-minmod-monotone.json #2",
+   "cluster": "cl61",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "(-1 : ℝ) ≤ (1 : ℝ) * lam",
+     "why": "the base's hypotheses are not only a range on one CFL parameter"
+    },
+    {
+     "site": "(1 : ℝ) * lam ≤ (1 : ℝ)",
+     "why": "the base's hypotheses are not only a range on one CFL parameter"
+    }
+   ]
+  },
+  {
+   "base": "reference schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "cluster": "cl62",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "lower endpoint: (0 : ℝ) ≤ ((1 : ℝ) * lam)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    },
+    {
+     "site": "upper endpoint: ((1 : ℝ) * lam) ≤ (1 : ℝ)",
+     "why": "no VERIFIED store unit of the same scheme states P on a sub-range"
+    }
+   ]
+  },
+  {
+   "base": "reference schemes/limiters/broken-advection-superbee-monotone.json #2",
+   "cluster": "cl71",
+   "kind": "reference",
+   "rows": [],
+   "skipped": [
+    {
+     "site": "(-1 : ℝ) ≤ (1 : ℝ) * lam",
+     "why": "the base's hypotheses are not only a range on one CFL parameter"
+    },
+    {
+     "site": "(1 : ℝ) * lam ≤ (1 : ℝ)",
+     "why": "the base's hypotheses are not only a range on one CFL parameter"
+    }
+   ]
+  }
+ ],
+ "rule": "a. D on a refutation base: the range shrunk onto where P holds; a sub-range counts only if a VERIFIED store unit of the same scheme (a Lean theorem of the store) states P on it"
+}

@@ -495,6 +495,7 @@ def assemble() -> dict:
             row["normalized"] = u["normalized"]
         rows.append(row)
     supply = supply_rows(plants, refs, truths)
+    supply["population (Python only)"] = population_supply(refs)
     meta = {"seed": Q.SEED, "heartbeats": {"N": N, "2N": N2}, "harness_tree": harness_tree(),
             "controls_v4_sha256sums": sha256(CONTROLS_SUMS.read_bytes()),
             "first_run_results_sha256": sha256(FIRST.read_bytes()),
@@ -528,6 +529,18 @@ def supply_rows(plants: list[dict], refs: dict, truths: dict) -> dict:
                 rows.append({"key": k, "base": b["base"], "cluster": b["cluster"], "rule": pl.rule,
                              "site": pl.slot, "truth": tv["truth"], "budget": tv["budget"], "route": tv["route"]})
         out[arm] = rows
+    return out
+
+
+def population_supply(refs: dict) -> dict:
+    """Per arm, the same rules on all 108 population reference statements as bases (no Lean: pair counts only)."""
+    pop = P.reference_bases()
+    out = {}
+    for arm in ARMS:
+        cand = Q.candidates(pop, arm, refs, STORE)
+        rows = [{"cluster": b["cluster"]} for b in pop for _ in cand.get(b["base"], [])]
+        out[arm] = {"bases": len(cand), "pairs": len(rows), "clusters": len({r["cluster"] for r in rows}),
+                    "at_most_2_per_cluster": cap2(rows)}
     return out
 
 
@@ -738,7 +751,7 @@ def render(res: dict) -> str:
           "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     tot = {"all": 0, "TRUE": 0}
     for name, arms in GROUPS:
-        sr = [x for a in arms for x in res["supply"][a]]
+        sr = [x for a in arms for x in res["supply"][a]]       # the pool's rows (the population entry is a dict)
         t2 = {t: cap2(sr, lambda x, t=t: x["truth"] == t) for t in TRUTHS}
         if not name.startswith("Q-a"):
             tot["all"] += cap2(sr)
@@ -748,6 +761,16 @@ def render(res: dict) -> str:
     L += ["", f"Confirmatory atoms (all but Q-a), at ≤ 2 per cluster per atom: {tot['all']} plants in all, of which "
           f"{tot['TRUE']} are TRUE by the direct Lean routes. TRUE here does not yet say non-equivalent: the "
           "confirmatory stratum is TRUE and not EQUIVALENT, and only the drawn plants have labels.", "",
+          "The same rules with all 108 population reference statements as bases (Python only: no label and no truth "
+          "probe was run on these; for comparison with the pool above):", "",
+          "| atom | bases | pairs | clusters | at ≤ 2/cluster |", "|---|---:|---:|---:|---:|"]
+    pop = res["supply"]["population (Python only)"]
+    for name, arms in GROUPS:
+        x = pop[arms[0]]
+        L.append(f"| {name.split(' ')[0]} | {x['bases']} | {x['pairs']} | {x['clusters']} | "
+                 f"{x['at_most_2_per_cluster']} |")
+    L += ["", f"Confirmatory atoms on the population, at ≤ 2 per cluster per atom: "
+          f"{sum(pop[a]['at_most_2_per_cluster'] for a in ARMS if a != 'Q-a')} plants in all (truth not probed).", "",
           "## 4. Against the first run", "",
           f"Same plant (same arm, base and planted text) in both runs: {len(res['diff']['same'])} of {len(rows)} "
           "(" + ", ".join(f"{x['id']} = {x['first_id']}" for x in res["diff"]["same"]) + ").", "",
@@ -821,8 +844,51 @@ the plant first); the label-only routes (incA / incB / eqA, witnesses, wQ, pol_*
 nothing about truth alone, so they are not used.
 """
 
-NOTES: dict[str, str] = {}
-READING = ""
+# written after reading the run (prose; every number in the tables above is computed)
+NOTES: dict[str, str] = {
+    "O08": "The swap exchanges uL and uR in every occurrence of the one leaf that is the whole conclusion, and both "
+           "are bound by the same `∀ uL uR`: the plant is the base with its bound variables renamed, which the "
+           "comparator shows (BINDER-ORDER: perm_σ, incA_σ, incB_σ, eqA_σ proved for σ = uL <-> uR). A gap in the O "
+           "rule: such a swap is never an error. Suggested revision: no O-swap of two names bound by one binder "
+           "group when the swapped leaf holds every occurrence of both.",
+    "C07": "The planted divisor (`/ 2` -> `/ 4`) sits in a term multiplied by `(u - u)`, which is 0: the consistency "
+           "identity does not change, and Lean proves the plant (the label's os_prove and the truth probe). An "
+           "equivalent plant from a C site that does not reach the claim.",
+    "D01": "The rule-a plant `¬ ∀ nu ∈ [0, 1], LMP(Lax-Friedrichs)`. It is false by construction (the store's VERIFIED "
+           "LMP theorem on [0, 1], `d_shrink.json`), and stronger than the reference, but the comparator has no "
+           "refutation route for a LocalMaxPrinciple literal: os_refute would be a universal proof of LMP, which "
+           "witness.lit_proof cannot write. So neither the label (OS-UNDECIDED at N and 2N) nor the truth probe "
+           "(no route) certifies it. Its falsity by construction is not counted anywhere.",
+}
+READING = """\
+- **Gate.** Every atom passes the pooled gate. The three non-certified plants are one per atom and each has a
+  reason a rule can address: O08 (an O-swap that only renames bound variables), C07 (a C site under a zero factor),
+  D01 (the one rule-a plant: false, but the comparator has no refutation route for LMP). N is now 8/8 certified:
+  the two writer-text drop-neg plants (N01, N02) that the first run counted polarity-uncertified carry the v4
+  certificate (pol_dom, pol_eq) and are certified-MISMATCH. Q-b is 4/4 OS-FALSE after rule c. D-mono's c -> c/2 arm
+  is 4/4 certified.
+- **Truth.** No obligation of any of the 300 statements hit the heartbeat cap or the wall-clock guard at N, so
+  there was no 2N truth run and every UNKNOWN is UNKNOWN-exhausted. Most of those have no route at all: the
+  comparator's one-sided routes prove only NonnegComb (linear weights or a point), identities, and ¬ MonotoneOn3 /
+  ¬ TVD / ¬ LMP / ¬ Conserves at a point; the Conserves telescoping route was stated on the conservation plants and
+  proved none of them (a planted flux is no longer the reference's, nor of the shape telescoping_flux reads);
+  nothing proves TVD, LMP, an entropy inequality or MonotoneOn3 for all parameters. A bigger budget would not change
+  the supply; new routes would.
+- **What TRUE is here.** The TRUE plants are the easy-to-prove ones: NonnegComb updates (positivity, by weights),
+  ∃ statements at a point, and ¬ MonotoneOn3 at a point. The TVD and LMP plants (minmod, superbee, Lax-Friedrichs)
+  are UNKNOWN even where the label implies TRUE (D04, D06: weaker MISMATCH on a Lean-proved reference). The O and C
+  TRUE plants are statements about a different scheme from the source that keep the property; a term diff against
+  the source catches each one.
+- **Agreement.** No plant has a direct Lean verdict that contradicts its label-implied truth. Where both exist they
+  agree: the D weaker plants (TRUE), Q-b (FALSE), N04, N07, N08 (FALSE), C07 (TRUE).
+- **Supply.** In the probe's pool (17 writer texts in 15 clusters, plus the Q-b / N / D-mono references) the
+  confirmatory atoms give at most 93 plants at 2 per cluster per atom, and 28 of those slots can be filled with
+  plants whose truth Lean established as TRUE (TRUE and not EQUIVALENT is a subset of this, and a smaller one for
+  C: 13 of its 19 TRUE pairs are consistency identities that still hold, which the comparator likely labels
+  LC-PROVED, EQUIVALENT, as it did C07; no label was run on the undrawn pairs). About 100 TRUE
+  confirmatory plants do not exist at 2 per cluster in this pool. On all 108 population references as bases the
+  rules give more slots (table above), but their truth was not probed here.
+"""
 
 
 def outputs(res: dict) -> dict[Path, str]:

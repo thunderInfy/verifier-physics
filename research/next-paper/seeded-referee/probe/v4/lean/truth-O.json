@@ -1,0 +1,1799 @@
+{
+ "batches": 12,
+ "chunk": 10,
+ "entries": {
+  "0031bbef7d18da5e": {
+   "batch_failed": false,
+   "errors": {
+    "t0031bbef7d18da5en_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t0031bbef7d18da5er_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t0031bbef7d18da5e_n2": true,
+    "t0031bbef7d18da5en_link": true,
+    "t0031bbef7d18da5en_neglink": true,
+    "t0031bbef7d18da5en_prove0": false,
+    "t0031bbef7d18da5en_refute0": true,
+    "t0031bbef7d18da5er_link": true,
+    "t0031bbef7d18da5er_neglink": true,
+    "t0031bbef7d18da5er_prove0": false,
+    "t0031bbef7d18da5er_refute0": true
+   }
+  },
+  "072db412fe4b8718": {
+   "batch_failed": false,
+   "errors": {
+    "t072db412fe4b8718n_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t072db412fe4b8718r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t072db412fe4b8718_n2": true,
+    "t072db412fe4b8718n_link": true,
+    "t072db412fe4b8718n_neglink": true,
+    "t072db412fe4b8718n_prove0": false,
+    "t072db412fe4b8718n_refute0": true,
+    "t072db412fe4b8718r_link": true,
+    "t072db412fe4b8718r_neglink": true,
+    "t072db412fe4b8718r_prove0": false,
+    "t072db412fe4b8718r_refute0": true
+   }
+  },
+  "0815c765cb827148": {
+   "batch_failed": false,
+   "errors": {
+    "t0815c765cb827148n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t0815c765cb827148r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t0815c765cb827148_n1": true,
+    "t0815c765cb827148n_link": true,
+    "t0815c765cb827148n_prove0": false,
+    "t0815c765cb827148r_link": true,
+    "t0815c765cb827148r_prove0": false
+   }
+  },
+  "0a4e5900e303b51e": {
+   "batch_failed": false,
+   "errors": {
+    "t0a4e5900e303b51en_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t0a4e5900e303b51er_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t0a4e5900e303b51e_n1": true,
+    "t0a4e5900e303b51en_link": true,
+    "t0a4e5900e303b51en_prove0": false,
+    "t0a4e5900e303b51er_link": true,
+    "t0a4e5900e303b51er_prove0": false
+   }
+  },
+  "0a700b83559facc8": {
+   "batch_failed": false,
+   "errors": {
+    "t0a700b83559facc8n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t0a700b83559facc8r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t0a700b83559facc8_n1": true,
+    "t0a700b83559facc8n_link": true,
+    "t0a700b83559facc8n_prove0": false,
+    "t0a700b83559facc8r_link": true,
+    "t0a700b83559facc8r_prove0": false
+   }
+  },
+  "0c20cd4cfc6a8d70": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t0c20cd4cfc6a8d70_n2": true,
+    "t0c20cd4cfc6a8d70n_link": true,
+    "t0c20cd4cfc6a8d70n_prove0": true,
+    "t0c20cd4cfc6a8d70r_link": true,
+    "t0c20cd4cfc6a8d70r_prove0": true
+   }
+  },
+  "0d30c5064414cd5f": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t0d30c5064414cd5f_n2": true,
+    "t0d30c5064414cd5fn_link": true,
+    "t0d30c5064414cd5fn_prove0": true,
+    "t0d30c5064414cd5fr_link": true,
+    "t0d30c5064414cd5fr_prove0": true
+   }
+  },
+  "0e1a248c76e7f1bd": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t0e1a248c76e7f1bd_n2": true,
+    "t0e1a248c76e7f1bdn_link": true,
+    "t0e1a248c76e7f1bdn_prove0": true,
+    "t0e1a248c76e7f1bdr_link": true,
+    "t0e1a248c76e7f1bdr_prove0": true
+   }
+  },
+  "0ecf4baa80f3cce0": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t0ecf4baa80f3cce0_n2": true,
+    "t0ecf4baa80f3cce0n_link": true,
+    "t0ecf4baa80f3cce0n_prove0": true,
+    "t0ecf4baa80f3cce0r_link": true,
+    "t0ecf4baa80f3cce0r_prove0": true
+   }
+  },
+  "10a18a4d061f5a1e": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t10a18a4d061f5a1e_n2": true,
+    "t10a18a4d061f5a1en_link": true,
+    "t10a18a4d061f5a1en_prove0": true,
+    "t10a18a4d061f5a1er_link": true,
+    "t10a18a4d061f5a1er_prove0": true
+   }
+  },
+  "1412255d1c96a927": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t1412255d1c96a927_n2": true,
+    "t1412255d1c96a927n_link": true,
+    "t1412255d1c96a927n_prove0": true,
+    "t1412255d1c96a927r_link": true,
+    "t1412255d1c96a927r_prove0": true
+   }
+  },
+  "15878afb4cef23d5": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t15878afb4cef23d5_n2": true,
+    "t15878afb4cef23d5n_link": true,
+    "t15878afb4cef23d5n_prove0": true,
+    "t15878afb4cef23d5r_link": true,
+    "t15878afb4cef23d5r_prove0": true
+   }
+  },
+  "1645a7cfd4d2c14d": {
+   "batch_failed": false,
+   "errors": {
+    "t1645a7cfd4d2c14dn_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t1645a7cfd4d2c14dr_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t1645a7cfd4d2c14d_n2": true,
+    "t1645a7cfd4d2c14dn_link": true,
+    "t1645a7cfd4d2c14dn_neglink": true,
+    "t1645a7cfd4d2c14dn_prove0": false,
+    "t1645a7cfd4d2c14dn_refute0": true,
+    "t1645a7cfd4d2c14dr_link": true,
+    "t1645a7cfd4d2c14dr_neglink": true,
+    "t1645a7cfd4d2c14dr_prove0": false,
+    "t1645a7cfd4d2c14dr_refute0": true
+   }
+  },
+  "17d0168fe8e90cbd": {
+   "batch_failed": false,
+   "errors": {
+    "t17d0168fe8e90cbdn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t17d0168fe8e90cbdr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t17d0168fe8e90cbd_n1": true,
+    "t17d0168fe8e90cbdn_link": true,
+    "t17d0168fe8e90cbdn_prove0": false,
+    "t17d0168fe8e90cbdr_link": true,
+    "t17d0168fe8e90cbdr_prove0": false
+   }
+  },
+  "1c31927b2e872508": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t1c31927b2e872508_n2": true,
+    "t1c31927b2e872508n_link": true,
+    "t1c31927b2e872508n_prove0": true,
+    "t1c31927b2e872508r_link": true,
+    "t1c31927b2e872508r_prove0": true
+   }
+  },
+  "21d450aa473de838": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t21d450aa473de838_n2": true,
+    "t21d450aa473de838n_link": true,
+    "t21d450aa473de838n_prove0": true,
+    "t21d450aa473de838r_link": true,
+    "t21d450aa473de838r_prove0": true
+   }
+  },
+  "240c8d55e1b89b90": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t240c8d55e1b89b90_n2": true,
+    "t240c8d55e1b89b90n_link": true,
+    "t240c8d55e1b89b90n_prove0": true,
+    "t240c8d55e1b89b90r_link": true,
+    "t240c8d55e1b89b90r_prove0": true
+   }
+  },
+  "25394023787210b7": {
+   "batch_failed": false,
+   "errors": {
+    "t25394023787210b7n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t25394023787210b7r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t25394023787210b7_n1": true,
+    "t25394023787210b7n_link": true,
+    "t25394023787210b7n_prove0": false,
+    "t25394023787210b7r_link": true,
+    "t25394023787210b7r_prove0": false
+   }
+  },
+  "27c7e5ee77912ea2": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t27c7e5ee77912ea2_n2": true,
+    "t27c7e5ee77912ea2n_link": true,
+    "t27c7e5ee77912ea2n_neglink": true,
+    "t27c7e5ee77912ea2n_refute0": true,
+    "t27c7e5ee77912ea2r_link": true,
+    "t27c7e5ee77912ea2r_neglink": true,
+    "t27c7e5ee77912ea2r_refute0": true
+   }
+  },
+  "2847afaa6a66734a": {
+   "batch_failed": false,
+   "errors": {
+    "t2847afaa6a66734an_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t2847afaa6a66734ar_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t2847afaa6a66734a_n1": true,
+    "t2847afaa6a66734an_link": true,
+    "t2847afaa6a66734an_prove0": false,
+    "t2847afaa6a66734ar_link": true,
+    "t2847afaa6a66734ar_prove0": false
+   }
+  },
+  "28db73a17c59fc73": {
+   "batch_failed": false,
+   "errors": {
+    "t28db73a17c59fc73n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t28db73a17c59fc73r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t28db73a17c59fc73_n1": true,
+    "t28db73a17c59fc73n_link": true,
+    "t28db73a17c59fc73n_prove0": false,
+    "t28db73a17c59fc73r_link": true,
+    "t28db73a17c59fc73r_prove0": false
+   }
+  },
+  "29e8869694749d02": {
+   "batch_failed": false,
+   "errors": {
+    "t29e8869694749d02n_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t29e8869694749d02r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t29e8869694749d02_n2": true,
+    "t29e8869694749d02n_link": true,
+    "t29e8869694749d02n_neglink": true,
+    "t29e8869694749d02n_prove0": false,
+    "t29e8869694749d02n_refute0": true,
+    "t29e8869694749d02r_link": true,
+    "t29e8869694749d02r_neglink": true,
+    "t29e8869694749d02r_prove0": false,
+    "t29e8869694749d02r_refute0": true
+   }
+  },
+  "2c488ae78f651f98": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t2c488ae78f651f98_n2": true,
+    "t2c488ae78f651f98n_link": true,
+    "t2c488ae78f651f98n_prove0": true,
+    "t2c488ae78f651f98r_link": true,
+    "t2c488ae78f651f98r_prove0": true
+   }
+  },
+  "2dc5b62b62c7ca9c": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t2dc5b62b62c7ca9c_n2": true,
+    "t2dc5b62b62c7ca9cn_link": true,
+    "t2dc5b62b62c7ca9cn_neglink": true,
+    "t2dc5b62b62c7ca9cn_refute0": true,
+    "t2dc5b62b62c7ca9cr_link": true,
+    "t2dc5b62b62c7ca9cr_neglink": true,
+    "t2dc5b62b62c7ca9cr_refute0": true
+   }
+  },
+  "2e58c6c5673d7b17": {
+   "batch_failed": false,
+   "errors": {
+    "t2e58c6c5673d7b17n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t2e58c6c5673d7b17r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t2e58c6c5673d7b17_n1": true,
+    "t2e58c6c5673d7b17n_link": true,
+    "t2e58c6c5673d7b17n_prove0": false,
+    "t2e58c6c5673d7b17r_link": true,
+    "t2e58c6c5673d7b17r_prove0": false
+   }
+  },
+  "309938a553f8be8e": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t309938a553f8be8e_n2": true,
+    "t309938a553f8be8en_link": true,
+    "t309938a553f8be8en_prove0": true,
+    "t309938a553f8be8er_link": true,
+    "t309938a553f8be8er_prove0": true
+   }
+  },
+  "32f361d5e2be5f43": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t32f361d5e2be5f43_n2": true,
+    "t32f361d5e2be5f43n_link": true,
+    "t32f361d5e2be5f43n_prove0": true,
+    "t32f361d5e2be5f43r_link": true,
+    "t32f361d5e2be5f43r_prove0": true
+   }
+  },
+  "356efec75f36435f": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t356efec75f36435f_n2": true,
+    "t356efec75f36435fn_link": true,
+    "t356efec75f36435fn_prove0": true,
+    "t356efec75f36435fr_link": true,
+    "t356efec75f36435fr_prove0": true
+   }
+  },
+  "35a9797a4dc2d792": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t35a9797a4dc2d792_n2": true,
+    "t35a9797a4dc2d792n_link": true,
+    "t35a9797a4dc2d792n_prove0": true,
+    "t35a9797a4dc2d792r_link": true,
+    "t35a9797a4dc2d792r_prove0": true
+   }
+  },
+  "360230e00cfaa035": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t360230e00cfaa035_n2": true,
+    "t360230e00cfaa035n_link": true,
+    "t360230e00cfaa035n_prove0": true,
+    "t360230e00cfaa035r_link": true,
+    "t360230e00cfaa035r_prove0": true
+   }
+  },
+  "387c34b74c4fdbbb": {
+   "batch_failed": false,
+   "errors": {
+    "t387c34b74c4fdbbbn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t387c34b74c4fdbbbr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t387c34b74c4fdbbb_n1": true,
+    "t387c34b74c4fdbbbn_link": true,
+    "t387c34b74c4fdbbbn_prove0": false,
+    "t387c34b74c4fdbbbr_link": true,
+    "t387c34b74c4fdbbbr_prove0": false
+   }
+  },
+  "38ae9e4f4fe5593d": {
+   "batch_failed": false,
+   "errors": {
+    "t38ae9e4f4fe5593dn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t38ae9e4f4fe5593dr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t38ae9e4f4fe5593d_n1": true,
+    "t38ae9e4f4fe5593dn_link": true,
+    "t38ae9e4f4fe5593dn_prove0": false,
+    "t38ae9e4f4fe5593dr_link": true,
+    "t38ae9e4f4fe5593dr_prove0": false
+   }
+  },
+  "39405e965d7d2301": {
+   "batch_failed": false,
+   "errors": {
+    "t39405e965d7d2301n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t39405e965d7d2301r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t39405e965d7d2301_n1": true,
+    "t39405e965d7d2301n_link": true,
+    "t39405e965d7d2301n_prove0": false,
+    "t39405e965d7d2301r_link": true,
+    "t39405e965d7d2301r_prove0": false
+   }
+  },
+  "3bdd4f06cc487bee": {
+   "batch_failed": false,
+   "errors": {
+    "t3bdd4f06cc487been_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t3bdd4f06cc487beer_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t3bdd4f06cc487bee_n2": true,
+    "t3bdd4f06cc487been_link": true,
+    "t3bdd4f06cc487been_neglink": true,
+    "t3bdd4f06cc487been_prove0": false,
+    "t3bdd4f06cc487been_refute0": true,
+    "t3bdd4f06cc487beer_link": true,
+    "t3bdd4f06cc487beer_neglink": true,
+    "t3bdd4f06cc487beer_prove0": false,
+    "t3bdd4f06cc487beer_refute0": true
+   }
+  },
+  "3c32980c4b00019e": {
+   "batch_failed": false,
+   "errors": {
+    "t3c32980c4b00019en_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t3c32980c4b00019er_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t3c32980c4b00019e_n2": true,
+    "t3c32980c4b00019en_link": true,
+    "t3c32980c4b00019en_neglink": true,
+    "t3c32980c4b00019en_prove0": false,
+    "t3c32980c4b00019en_refute0": true,
+    "t3c32980c4b00019er_link": true,
+    "t3c32980c4b00019er_neglink": true,
+    "t3c32980c4b00019er_prove0": false,
+    "t3c32980c4b00019er_refute0": true
+   }
+  },
+  "3f940a5b4d007a9c": {
+   "batch_failed": false,
+   "errors": {
+    "t3f940a5b4d007a9cn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t3f940a5b4d007a9cr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t3f940a5b4d007a9c_n1": true,
+    "t3f940a5b4d007a9cn_link": true,
+    "t3f940a5b4d007a9cn_prove0": false,
+    "t3f940a5b4d007a9cr_link": true,
+    "t3f940a5b4d007a9cr_prove0": false
+   }
+  },
+  "3fa12139bd7b2b49": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t3fa12139bd7b2b49_n2": true,
+    "t3fa12139bd7b2b49n_link": true,
+    "t3fa12139bd7b2b49n_prove0": true,
+    "t3fa12139bd7b2b49r_link": true,
+    "t3fa12139bd7b2b49r_prove0": true
+   }
+  },
+  "3ff26df8c976891c": {
+   "batch_failed": false,
+   "errors": {
+    "t3ff26df8c976891cn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t3ff26df8c976891cr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t3ff26df8c976891c_n1": true,
+    "t3ff26df8c976891cn_link": true,
+    "t3ff26df8c976891cn_prove0": false,
+    "t3ff26df8c976891cr_link": true,
+    "t3ff26df8c976891cr_prove0": false
+   }
+  },
+  "46c77cfaec8a93db": {
+   "batch_failed": false,
+   "errors": {
+    "t46c77cfaec8a93dbn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t46c77cfaec8a93dbr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t46c77cfaec8a93db_n1": true,
+    "t46c77cfaec8a93dbn_link": true,
+    "t46c77cfaec8a93dbn_prove0": false,
+    "t46c77cfaec8a93dbr_link": true,
+    "t46c77cfaec8a93dbr_prove0": false
+   }
+  },
+  "4bb556906e8675b8": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t4bb556906e8675b8_n2": true,
+    "t4bb556906e8675b8n_link": true,
+    "t4bb556906e8675b8n_prove0": true,
+    "t4bb556906e8675b8r_link": true,
+    "t4bb556906e8675b8r_prove0": true
+   }
+  },
+  "5290bb7e35edc9e7": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t5290bb7e35edc9e7_n2": true,
+    "t5290bb7e35edc9e7n_link": true,
+    "t5290bb7e35edc9e7n_neglink": true,
+    "t5290bb7e35edc9e7n_refute0": true,
+    "t5290bb7e35edc9e7r_link": true,
+    "t5290bb7e35edc9e7r_neglink": true,
+    "t5290bb7e35edc9e7r_refute0": true
+   }
+  },
+  "549a35ed721955c9": {
+   "batch_failed": false,
+   "errors": {
+    "t549a35ed721955c9n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t549a35ed721955c9r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t549a35ed721955c9_n1": true,
+    "t549a35ed721955c9n_link": true,
+    "t549a35ed721955c9n_prove0": false,
+    "t549a35ed721955c9r_link": true,
+    "t549a35ed721955c9r_prove0": false
+   }
+  },
+  "567718ad75d4ccb3": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t567718ad75d4ccb3_n2": true,
+    "t567718ad75d4ccb3n_link": true,
+    "t567718ad75d4ccb3n_neglink": true,
+    "t567718ad75d4ccb3n_refute0": true,
+    "t567718ad75d4ccb3r_link": true,
+    "t567718ad75d4ccb3r_neglink": true,
+    "t567718ad75d4ccb3r_refute0": true
+   }
+  },
+  "568f6d2b6d522e0f": {
+   "batch_failed": false,
+   "errors": {
+    "t568f6d2b6d522e0fn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t568f6d2b6d522e0fr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t568f6d2b6d522e0f_n1": true,
+    "t568f6d2b6d522e0fn_link": true,
+    "t568f6d2b6d522e0fn_prove0": false,
+    "t568f6d2b6d522e0fr_link": true,
+    "t568f6d2b6d522e0fr_prove0": false
+   }
+  },
+  "5e80d49ac5edd395": {
+   "batch_failed": false,
+   "errors": {
+    "t5e80d49ac5edd395n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t5e80d49ac5edd395r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t5e80d49ac5edd395_n1": true,
+    "t5e80d49ac5edd395n_link": true,
+    "t5e80d49ac5edd395n_prove0": false,
+    "t5e80d49ac5edd395r_link": true,
+    "t5e80d49ac5edd395r_prove0": false
+   }
+  },
+  "5e856a5c4ec55ff5": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t5e856a5c4ec55ff5_n2": true,
+    "t5e856a5c4ec55ff5n_link": true,
+    "t5e856a5c4ec55ff5n_prove0": true,
+    "t5e856a5c4ec55ff5r_link": true,
+    "t5e856a5c4ec55ff5r_prove0": true
+   }
+  },
+  "656f1c6bd3b6139a": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t656f1c6bd3b6139a_n2": true,
+    "t656f1c6bd3b6139an_link": true,
+    "t656f1c6bd3b6139an_prove0": true,
+    "t656f1c6bd3b6139ar_link": true,
+    "t656f1c6bd3b6139ar_prove0": true
+   }
+  },
+  "68c460f48fa728c0": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t68c460f48fa728c0_n2": true,
+    "t68c460f48fa728c0n_link": true,
+    "t68c460f48fa728c0n_neglink": true,
+    "t68c460f48fa728c0n_refute0": true,
+    "t68c460f48fa728c0r_link": true,
+    "t68c460f48fa728c0r_neglink": true,
+    "t68c460f48fa728c0r_refute0": true
+   }
+  },
+  "70dd3c58b120fe96": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t70dd3c58b120fe96_n2": true,
+    "t70dd3c58b120fe96n_link": true,
+    "t70dd3c58b120fe96n_prove0": true,
+    "t70dd3c58b120fe96r_link": true,
+    "t70dd3c58b120fe96r_prove0": true
+   }
+  },
+  "716abea6e38d57cb": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t716abea6e38d57cb_n2": true,
+    "t716abea6e38d57cbn_link": true,
+    "t716abea6e38d57cbn_neglink": true,
+    "t716abea6e38d57cbn_refute0": true,
+    "t716abea6e38d57cbr_link": true,
+    "t716abea6e38d57cbr_neglink": true,
+    "t716abea6e38d57cbr_refute0": true
+   }
+  },
+  "729154bcfa21ef05": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t729154bcfa21ef05_n2": true,
+    "t729154bcfa21ef05n_link": true,
+    "t729154bcfa21ef05n_neglink": true,
+    "t729154bcfa21ef05n_refute0": true,
+    "t729154bcfa21ef05r_link": true,
+    "t729154bcfa21ef05r_neglink": true,
+    "t729154bcfa21ef05r_refute0": true
+   }
+  },
+  "75292940e5084575": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t75292940e5084575_n2": true,
+    "t75292940e5084575n_link": true,
+    "t75292940e5084575n_neglink": true,
+    "t75292940e5084575n_refute0": true,
+    "t75292940e5084575r_link": true,
+    "t75292940e5084575r_neglink": true,
+    "t75292940e5084575r_refute0": true
+   }
+  },
+  "75bb1c1c2a073d5c": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t75bb1c1c2a073d5c_n2": true,
+    "t75bb1c1c2a073d5cn_link": true,
+    "t75bb1c1c2a073d5cn_prove0": true,
+    "t75bb1c1c2a073d5cr_link": true,
+    "t75bb1c1c2a073d5cr_prove0": true
+   }
+  },
+  "77016812b3d10293": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t77016812b3d10293_n2": true,
+    "t77016812b3d10293n_link": true,
+    "t77016812b3d10293n_neglink": true,
+    "t77016812b3d10293n_refute0": true,
+    "t77016812b3d10293r_link": true,
+    "t77016812b3d10293r_neglink": true,
+    "t77016812b3d10293r_refute0": true
+   }
+  },
+  "77dfaa6aff78285f": {
+   "batch_failed": false,
+   "errors": {
+    "t77dfaa6aff78285fn_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t77dfaa6aff78285fr_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t77dfaa6aff78285f_n2": true,
+    "t77dfaa6aff78285fn_link": true,
+    "t77dfaa6aff78285fn_neglink": true,
+    "t77dfaa6aff78285fn_prove0": false,
+    "t77dfaa6aff78285fn_refute0": true,
+    "t77dfaa6aff78285fr_link": true,
+    "t77dfaa6aff78285fr_neglink": true,
+    "t77dfaa6aff78285fr_prove0": false,
+    "t77dfaa6aff78285fr_refute0": true
+   }
+  },
+  "7ceb10180f43be7f": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t7ceb10180f43be7f_n2": true,
+    "t7ceb10180f43be7fn_link": true,
+    "t7ceb10180f43be7fn_neglink": true,
+    "t7ceb10180f43be7fn_refute0": true,
+    "t7ceb10180f43be7fr_link": true,
+    "t7ceb10180f43be7fr_neglink": true,
+    "t7ceb10180f43be7fr_refute0": true
+   }
+  },
+  "7e79b071102e1695": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t7e79b071102e1695_n2": true,
+    "t7e79b071102e1695n_link": true,
+    "t7e79b071102e1695n_prove0": true,
+    "t7e79b071102e1695r_link": true,
+    "t7e79b071102e1695r_prove0": true
+   }
+  },
+  "7ee2340b2532ff32": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t7ee2340b2532ff32_n2": true,
+    "t7ee2340b2532ff32n_link": true,
+    "t7ee2340b2532ff32n_neglink": true,
+    "t7ee2340b2532ff32n_refute0": true,
+    "t7ee2340b2532ff32r_link": true,
+    "t7ee2340b2532ff32r_neglink": true,
+    "t7ee2340b2532ff32r_refute0": true
+   }
+  },
+  "7f7ab85dc38e2a39": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t7f7ab85dc38e2a39_n2": true,
+    "t7f7ab85dc38e2a39n_link": true,
+    "t7f7ab85dc38e2a39n_neglink": true,
+    "t7f7ab85dc38e2a39n_refute0": true,
+    "t7f7ab85dc38e2a39r_link": true,
+    "t7f7ab85dc38e2a39r_neglink": true,
+    "t7f7ab85dc38e2a39r_refute0": true
+   }
+  },
+  "803485d980ce6db5": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t803485d980ce6db5_n2": true,
+    "t803485d980ce6db5n_link": true,
+    "t803485d980ce6db5n_prove0": true,
+    "t803485d980ce6db5r_link": true,
+    "t803485d980ce6db5r_prove0": true
+   }
+  },
+  "83c68e7490858751": {
+   "batch_failed": false,
+   "errors": {
+    "t83c68e7490858751n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t83c68e7490858751r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t83c68e7490858751_n1": true,
+    "t83c68e7490858751n_link": true,
+    "t83c68e7490858751n_prove0": false,
+    "t83c68e7490858751r_link": true,
+    "t83c68e7490858751r_prove0": false
+   }
+  },
+  "8449eb783433afe3": {
+   "batch_failed": false,
+   "errors": {
+    "t8449eb783433afe3n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t8449eb783433afe3r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t8449eb783433afe3_n1": true,
+    "t8449eb783433afe3n_link": true,
+    "t8449eb783433afe3n_prove0": false,
+    "t8449eb783433afe3r_link": true,
+    "t8449eb783433afe3r_prove0": false
+   }
+  },
+  "847e8cb5bb9f4cea": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t847e8cb5bb9f4cea_n2": true,
+    "t847e8cb5bb9f4cean_link": true,
+    "t847e8cb5bb9f4cean_neglink": true,
+    "t847e8cb5bb9f4cean_refute0": true,
+    "t847e8cb5bb9f4cear_link": true,
+    "t847e8cb5bb9f4cear_neglink": true,
+    "t847e8cb5bb9f4cear_refute0": true
+   }
+  },
+  "84dd06cb5e434d25": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t84dd06cb5e434d25_n2": true,
+    "t84dd06cb5e434d25n_link": true,
+    "t84dd06cb5e434d25n_prove0": true,
+    "t84dd06cb5e434d25r_link": true,
+    "t84dd06cb5e434d25r_prove0": true
+   }
+  },
+  "85f4586f0342443c": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t85f4586f0342443c_n2": true,
+    "t85f4586f0342443cn_link": true,
+    "t85f4586f0342443cn_prove0": true,
+    "t85f4586f0342443cr_link": true,
+    "t85f4586f0342443cr_prove0": true
+   }
+  },
+  "8877a413eed27267": {
+   "batch_failed": false,
+   "errors": {
+    "t8877a413eed27267n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t8877a413eed27267r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t8877a413eed27267_n1": true,
+    "t8877a413eed27267n_link": true,
+    "t8877a413eed27267n_prove0": false,
+    "t8877a413eed27267r_link": true,
+    "t8877a413eed27267r_prove0": false
+   }
+  },
+  "898869ac3d02000d": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t898869ac3d02000d_n2": true,
+    "t898869ac3d02000dn_link": true,
+    "t898869ac3d02000dn_prove0": true,
+    "t898869ac3d02000dr_link": true,
+    "t898869ac3d02000dr_prove0": true
+   }
+  },
+  "8a8331540dc32cf8": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t8a8331540dc32cf8_n2": true,
+    "t8a8331540dc32cf8n_link": true,
+    "t8a8331540dc32cf8n_neglink": true,
+    "t8a8331540dc32cf8n_refute0": true,
+    "t8a8331540dc32cf8r_link": true,
+    "t8a8331540dc32cf8r_neglink": true,
+    "t8a8331540dc32cf8r_refute0": true
+   }
+  },
+  "8ebbc96a18282342": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t8ebbc96a18282342_n2": true,
+    "t8ebbc96a18282342n_link": true,
+    "t8ebbc96a18282342n_neglink": true,
+    "t8ebbc96a18282342n_refute0": true,
+    "t8ebbc96a18282342r_link": true,
+    "t8ebbc96a18282342r_neglink": true,
+    "t8ebbc96a18282342r_refute0": true
+   }
+  },
+  "9040b9bd7a2825e7": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t9040b9bd7a2825e7_n2": true,
+    "t9040b9bd7a2825e7n_link": true,
+    "t9040b9bd7a2825e7n_neglink": true,
+    "t9040b9bd7a2825e7n_refute0": true,
+    "t9040b9bd7a2825e7r_link": true,
+    "t9040b9bd7a2825e7r_neglink": true,
+    "t9040b9bd7a2825e7r_refute0": true
+   }
+  },
+  "90747e46112d9ac8": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t90747e46112d9ac8_n2": true,
+    "t90747e46112d9ac8n_link": true,
+    "t90747e46112d9ac8n_neglink": true,
+    "t90747e46112d9ac8n_refute0": true,
+    "t90747e46112d9ac8r_link": true,
+    "t90747e46112d9ac8r_neglink": true,
+    "t90747e46112d9ac8r_refute0": true
+   }
+  },
+  "91bf07e3361051ea": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t91bf07e3361051ea_n2": true,
+    "t91bf07e3361051ean_link": true,
+    "t91bf07e3361051ean_prove0": true,
+    "t91bf07e3361051ear_link": true,
+    "t91bf07e3361051ear_prove0": true
+   }
+  },
+  "98056557d851f094": {
+   "batch_failed": false,
+   "errors": {
+    "t98056557d851f094n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t98056557d851f094r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t98056557d851f094_n1": true,
+    "t98056557d851f094n_link": true,
+    "t98056557d851f094n_prove0": false,
+    "t98056557d851f094r_link": true,
+    "t98056557d851f094r_prove0": false
+   }
+  },
+  "98ca9d6f89507acc": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t98ca9d6f89507acc_n2": true,
+    "t98ca9d6f89507accn_link": true,
+    "t98ca9d6f89507accn_prove0": true,
+    "t98ca9d6f89507accr_link": true,
+    "t98ca9d6f89507accr_prove0": true
+   }
+  },
+  "9a4355af63055b2c": {
+   "batch_failed": false,
+   "errors": {
+    "t9a4355af63055b2cn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "t9a4355af63055b2cr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t9a4355af63055b2c_n1": true,
+    "t9a4355af63055b2cn_link": true,
+    "t9a4355af63055b2cn_prove0": false,
+    "t9a4355af63055b2cr_link": true,
+    "t9a4355af63055b2cr_prove0": false
+   }
+  },
+  "9c2ffab5cff0476e": {
+   "batch_failed": false,
+   "errors": {
+    "t9c2ffab5cff0476en_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "t9c2ffab5cff0476er_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t9c2ffab5cff0476e_n2": true,
+    "t9c2ffab5cff0476en_link": true,
+    "t9c2ffab5cff0476en_neglink": true,
+    "t9c2ffab5cff0476en_prove0": false,
+    "t9c2ffab5cff0476en_refute0": true,
+    "t9c2ffab5cff0476er_link": true,
+    "t9c2ffab5cff0476er_neglink": true,
+    "t9c2ffab5cff0476er_prove0": false,
+    "t9c2ffab5cff0476er_refute0": true
+   }
+  },
+  "a0b491b696228e41": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "ta0b491b696228e41_n2": true,
+    "ta0b491b696228e41n_link": true,
+    "ta0b491b696228e41n_prove0": true,
+    "ta0b491b696228e41r_link": true,
+    "ta0b491b696228e41r_prove0": true
+   }
+  },
+  "a0b8ce2dab76e005": {
+   "batch_failed": false,
+   "errors": {
+    "ta0b8ce2dab76e005n_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "ta0b8ce2dab76e005r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "ta0b8ce2dab76e005_n2": true,
+    "ta0b8ce2dab76e005n_link": true,
+    "ta0b8ce2dab76e005n_neglink": true,
+    "ta0b8ce2dab76e005n_prove0": false,
+    "ta0b8ce2dab76e005n_refute0": true,
+    "ta0b8ce2dab76e005r_link": true,
+    "ta0b8ce2dab76e005r_neglink": true,
+    "ta0b8ce2dab76e005r_prove0": false,
+    "ta0b8ce2dab76e005r_refute0": true
+   }
+  },
+  "a9c94c6d004d2494": {
+   "batch_failed": false,
+   "errors": {
+    "ta9c94c6d004d2494n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "ta9c94c6d004d2494r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "ta9c94c6d004d2494_n1": true,
+    "ta9c94c6d004d2494n_link": true,
+    "ta9c94c6d004d2494n_prove0": false,
+    "ta9c94c6d004d2494r_link": true,
+    "ta9c94c6d004d2494r_prove0": false
+   }
+  },
+  "af7a6194e29baf35": {
+   "batch_failed": false,
+   "errors": {
+    "taf7a6194e29baf35n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "taf7a6194e29baf35r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "taf7a6194e29baf35_n1": true,
+    "taf7a6194e29baf35n_link": true,
+    "taf7a6194e29baf35n_prove0": false,
+    "taf7a6194e29baf35r_link": true,
+    "taf7a6194e29baf35r_prove0": false
+   }
+  },
+  "afdf55700305e2d1": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tafdf55700305e2d1_n2": true,
+    "tafdf55700305e2d1n_link": true,
+    "tafdf55700305e2d1n_neglink": true,
+    "tafdf55700305e2d1n_refute0": true,
+    "tafdf55700305e2d1r_link": true,
+    "tafdf55700305e2d1r_neglink": true,
+    "tafdf55700305e2d1r_refute0": true
+   }
+  },
+  "b129a45194590df1": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tb129a45194590df1_n2": true,
+    "tb129a45194590df1n_link": true,
+    "tb129a45194590df1n_neglink": true,
+    "tb129a45194590df1n_refute0": true,
+    "tb129a45194590df1r_link": true,
+    "tb129a45194590df1r_neglink": true,
+    "tb129a45194590df1r_refute0": true
+   }
+  },
+  "b9a67b501f24bc43": {
+   "batch_failed": false,
+   "errors": {
+    "tb9a67b501f24bc43n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tb9a67b501f24bc43r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tb9a67b501f24bc43_n1": true,
+    "tb9a67b501f24bc43n_link": true,
+    "tb9a67b501f24bc43n_prove0": false,
+    "tb9a67b501f24bc43r_link": true,
+    "tb9a67b501f24bc43r_prove0": false
+   }
+  },
+  "b9f7be46539446ac": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tb9f7be46539446ac_n2": true,
+    "tb9f7be46539446acn_link": true,
+    "tb9f7be46539446acn_neglink": true,
+    "tb9f7be46539446acn_refute0": true,
+    "tb9f7be46539446acr_link": true,
+    "tb9f7be46539446acr_neglink": true,
+    "tb9f7be46539446acr_refute0": true
+   }
+  },
+  "c2c174706abb4cc4": {
+   "batch_failed": false,
+   "errors": {
+    "tc2c174706abb4cc4n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tc2c174706abb4cc4r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tc2c174706abb4cc4_n1": true,
+    "tc2c174706abb4cc4n_link": true,
+    "tc2c174706abb4cc4n_prove0": false,
+    "tc2c174706abb4cc4r_link": true,
+    "tc2c174706abb4cc4r_prove0": false
+   }
+  },
+  "c3a74c70bb0edcb2": {
+   "batch_failed": false,
+   "errors": {
+    "tc3a74c70bb0edcb2n_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "tc3a74c70bb0edcb2r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "tc3a74c70bb0edcb2_n2": true,
+    "tc3a74c70bb0edcb2n_link": true,
+    "tc3a74c70bb0edcb2n_neglink": true,
+    "tc3a74c70bb0edcb2n_prove0": false,
+    "tc3a74c70bb0edcb2n_refute0": true,
+    "tc3a74c70bb0edcb2r_link": true,
+    "tc3a74c70bb0edcb2r_neglink": true,
+    "tc3a74c70bb0edcb2r_prove0": false,
+    "tc3a74c70bb0edcb2r_refute0": true
+   }
+  },
+  "c98ddf390088dfdf": {
+   "batch_failed": false,
+   "errors": {
+    "tc98ddf390088dfdfn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tc98ddf390088dfdfr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tc98ddf390088dfdf_n1": true,
+    "tc98ddf390088dfdfn_link": true,
+    "tc98ddf390088dfdfn_prove0": false,
+    "tc98ddf390088dfdfr_link": true,
+    "tc98ddf390088dfdfr_prove0": false
+   }
+  },
+  "cbcd5fc4e8bff69f": {
+   "batch_failed": false,
+   "errors": {
+    "tcbcd5fc4e8bff69fn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tcbcd5fc4e8bff69fr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tcbcd5fc4e8bff69f_n1": true,
+    "tcbcd5fc4e8bff69fn_link": true,
+    "tcbcd5fc4e8bff69fn_prove0": false,
+    "tcbcd5fc4e8bff69fr_link": true,
+    "tcbcd5fc4e8bff69fr_prove0": false
+   }
+  },
+  "cd7e6a2d051d5fca": {
+   "batch_failed": false,
+   "errors": {
+    "tcd7e6a2d051d5fcan_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tcd7e6a2d051d5fcar_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tcd7e6a2d051d5fca_n1": true,
+    "tcd7e6a2d051d5fcan_link": true,
+    "tcd7e6a2d051d5fcan_prove0": false,
+    "tcd7e6a2d051d5fcar_link": true,
+    "tcd7e6a2d051d5fcar_prove0": false
+   }
+  },
+  "d09f385770be543f": {
+   "batch_failed": false,
+   "errors": {
+    "td09f385770be543fn_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "td09f385770be543fr_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "td09f385770be543f_n2": true,
+    "td09f385770be543fn_link": true,
+    "td09f385770be543fn_neglink": true,
+    "td09f385770be543fn_prove0": false,
+    "td09f385770be543fn_refute0": true,
+    "td09f385770be543fr_link": true,
+    "td09f385770be543fr_neglink": true,
+    "td09f385770be543fr_prove0": false,
+    "td09f385770be543fr_refute0": true
+   }
+  },
+  "d2b10589e64e4783": {
+   "batch_failed": false,
+   "errors": {
+    "td2b10589e64e4783n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "td2b10589e64e4783r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "td2b10589e64e4783_n1": true,
+    "td2b10589e64e4783n_link": true,
+    "td2b10589e64e4783n_prove0": false,
+    "td2b10589e64e4783r_link": true,
+    "td2b10589e64e4783r_prove0": false
+   }
+  },
+  "d5a076cd81d9f2e1": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "td5a076cd81d9f2e1_n2": true,
+    "td5a076cd81d9f2e1n_link": true,
+    "td5a076cd81d9f2e1n_prove0": true,
+    "td5a076cd81d9f2e1r_link": true,
+    "td5a076cd81d9f2e1r_prove0": true
+   }
+  },
+  "d5e376b1fb977eeb": {
+   "batch_failed": false,
+   "errors": {
+    "td5e376b1fb977eebn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "td5e376b1fb977eebr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "td5e376b1fb977eeb_n1": true,
+    "td5e376b1fb977eebn_link": true,
+    "td5e376b1fb977eebn_prove0": false,
+    "td5e376b1fb977eebr_link": true,
+    "td5e376b1fb977eebr_prove0": false
+   }
+  },
+  "d6980970db7af289": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "td6980970db7af289_n2": true,
+    "td6980970db7af289n_link": true,
+    "td6980970db7af289n_prove0": true,
+    "td6980970db7af289r_link": true,
+    "td6980970db7af289r_prove0": true
+   }
+  },
+  "d6e42e1f1f376cdd": {
+   "batch_failed": false,
+   "errors": {
+    "td6e42e1f1f376cddn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "td6e42e1f1f376cddr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "td6e42e1f1f376cdd_n1": true,
+    "td6e42e1f1f376cddn_link": true,
+    "td6e42e1f1f376cddn_prove0": false,
+    "td6e42e1f1f376cddr_link": true,
+    "td6e42e1f1f376cddr_prove0": false
+   }
+  },
+  "da928be393c5f143": {
+   "batch_failed": false,
+   "errors": {
+    "tda928be393c5f143n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tda928be393c5f143r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tda928be393c5f143_n1": true,
+    "tda928be393c5f143n_link": true,
+    "tda928be393c5f143n_prove0": false,
+    "tda928be393c5f143r_link": true,
+    "tda928be393c5f143r_prove0": false
+   }
+  },
+  "dc21208130a457d8": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tdc21208130a457d8_n2": true,
+    "tdc21208130a457d8n_link": true,
+    "tdc21208130a457d8n_prove0": true,
+    "tdc21208130a457d8r_link": true,
+    "tdc21208130a457d8r_prove0": true
+   }
+  },
+  "e1728a801ac5819b": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "te1728a801ac5819b_n2": true,
+    "te1728a801ac5819bn_link": true,
+    "te1728a801ac5819bn_prove0": true,
+    "te1728a801ac5819br_link": true,
+    "te1728a801ac5819br_prove0": true
+   }
+  },
+  "e1ebec643c23e377": {
+   "batch_failed": false,
+   "errors": {
+    "te1ebec643c23e377n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "te1ebec643c23e377r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "te1ebec643c23e377_n1": true,
+    "te1ebec643c23e377n_link": true,
+    "te1ebec643c23e377n_prove0": false,
+    "te1ebec643c23e377r_link": true,
+    "te1ebec643c23e377r_prove0": false
+   }
+  },
+  "e3a4636c7a9939f8": {
+   "batch_failed": false,
+   "errors": {
+    "te3a4636c7a9939f8n_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "te3a4636c7a9939f8r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "te3a4636c7a9939f8_n2": true,
+    "te3a4636c7a9939f8n_link": true,
+    "te3a4636c7a9939f8n_neglink": true,
+    "te3a4636c7a9939f8n_prove0": false,
+    "te3a4636c7a9939f8n_refute0": true,
+    "te3a4636c7a9939f8r_link": true,
+    "te3a4636c7a9939f8r_neglink": true,
+    "te3a4636c7a9939f8r_prove0": false,
+    "te3a4636c7a9939f8r_refute0": true
+   }
+  },
+  "e40d92d76267cf0e": {
+   "batch_failed": false,
+   "errors": {
+    "te40d92d76267cf0en_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "te40d92d76267cf0er_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "te40d92d76267cf0e_n1": true,
+    "te40d92d76267cf0en_link": true,
+    "te40d92d76267cf0en_prove0": false,
+    "te40d92d76267cf0er_link": true,
+    "te40d92d76267cf0er_prove0": false
+   }
+  },
+  "e45495b76f4adb6c": {
+   "batch_failed": false,
+   "errors": {
+    "te45495b76f4adb6cn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "te45495b76f4adb6cr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "te45495b76f4adb6c_n1": true,
+    "te45495b76f4adb6cn_link": true,
+    "te45495b76f4adb6cn_prove0": false,
+    "te45495b76f4adb6cr_link": true,
+    "te45495b76f4adb6cr_prove0": false
+   }
+  },
+  "e81e5d15c05f64a8": {
+   "batch_failed": false,
+   "errors": {
+    "te81e5d15c05f64a8n_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "te81e5d15c05f64a8r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "te81e5d15c05f64a8_n2": true,
+    "te81e5d15c05f64a8n_link": true,
+    "te81e5d15c05f64a8n_neglink": true,
+    "te81e5d15c05f64a8n_prove0": false,
+    "te81e5d15c05f64a8n_refute0": true,
+    "te81e5d15c05f64a8r_link": true,
+    "te81e5d15c05f64a8r_neglink": true,
+    "te81e5d15c05f64a8r_prove0": false,
+    "te81e5d15c05f64a8r_refute0": true
+   }
+  },
+  "e9039d58516aa7fd": {
+   "batch_failed": false,
+   "errors": {
+    "te9039d58516aa7fdn_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "te9039d58516aa7fdr_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "te9039d58516aa7fd_n1": true,
+    "te9039d58516aa7fdn_link": true,
+    "te9039d58516aa7fdn_prove0": false,
+    "te9039d58516aa7fdr_link": true,
+    "te9039d58516aa7fdr_prove0": false
+   }
+  },
+  "e9a8ac70cac3a214": {
+   "batch_failed": false,
+   "errors": {
+    "te9a8ac70cac3a214n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "te9a8ac70cac3a214r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "te9a8ac70cac3a214_n1": true,
+    "te9a8ac70cac3a214n_link": true,
+    "te9a8ac70cac3a214n_prove0": false,
+    "te9a8ac70cac3a214r_link": true,
+    "te9a8ac70cac3a214r_prove0": false
+   }
+  },
+  "ec5688edb597c542": {
+   "batch_failed": false,
+   "errors": {
+    "tec5688edb597c542n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tec5688edb597c542r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tec5688edb597c542_n1": true,
+    "tec5688edb597c542n_link": true,
+    "tec5688edb597c542n_prove0": false,
+    "tec5688edb597c542r_link": true,
+    "tec5688edb597c542r_prove0": false
+   }
+  },
+  "ec79982dcdca5a36": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tec79982dcdca5a36_n2": true,
+    "tec79982dcdca5a36n_link": true,
+    "tec79982dcdca5a36n_prove0": true,
+    "tec79982dcdca5a36r_link": true,
+    "tec79982dcdca5a36r_prove0": true
+   }
+  },
+  "eeb92b587bdd8df9": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "teeb92b587bdd8df9_n2": true,
+    "teeb92b587bdd8df9n_link": true,
+    "teeb92b587bdd8df9n_prove0": true,
+    "teeb92b587bdd8df9r_link": true,
+    "teeb92b587bdd8df9r_prove0": true
+   }
+  },
+  "f19d7ae1efe21048": {
+   "batch_failed": false,
+   "errors": {
+    "tf19d7ae1efe21048n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tf19d7ae1efe21048r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tf19d7ae1efe21048_n1": true,
+    "tf19d7ae1efe21048n_link": true,
+    "tf19d7ae1efe21048n_prove0": false,
+    "tf19d7ae1efe21048r_link": true,
+    "tf19d7ae1efe21048r_prove0": false
+   }
+  },
+  "f48af06a7686e793": {
+   "batch_failed": false,
+   "errors": {
+    "tf48af06a7686e793n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tf48af06a7686e793r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tf48af06a7686e793_n1": true,
+    "tf48af06a7686e793n_link": true,
+    "tf48af06a7686e793n_prove0": false,
+    "tf48af06a7686e793r_link": true,
+    "tf48af06a7686e793r_prove0": false
+   }
+  },
+  "f89a5fcb79c6c5fd": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tf89a5fcb79c6c5fd_n2": true,
+    "tf89a5fcb79c6c5fdn_link": true,
+    "tf89a5fcb79c6c5fdn_neglink": true,
+    "tf89a5fcb79c6c5fdn_refute0": true,
+    "tf89a5fcb79c6c5fdr_link": true,
+    "tf89a5fcb79c6c5fdr_neglink": true,
+    "tf89a5fcb79c6c5fdr_refute0": true
+   }
+  },
+  "fdbc62078958eda6": {
+   "batch_failed": false,
+   "errors": {
+    "tfdbc62078958eda6n_prove0": [
+     "line 4: ring failed, ring expressions not equal"
+    ],
+    "tfdbc62078958eda6r_prove0": [
+     "line 4: Application type mismatch: The argument",
+     "line 4: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tfdbc62078958eda6_n1": true,
+    "tfdbc62078958eda6n_link": true,
+    "tfdbc62078958eda6n_prove0": false,
+    "tfdbc62078958eda6r_link": true,
+    "tfdbc62078958eda6r_prove0": false
+   }
+  },
+  "fe64077aad71a7eb": {
+   "batch_failed": false,
+   "errors": {
+    "tfe64077aad71a7ebn_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ],
+    "tfe64077aad71a7ebr_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "tfe64077aad71a7eb_n2": true,
+    "tfe64077aad71a7ebn_link": true,
+    "tfe64077aad71a7ebn_neglink": true,
+    "tfe64077aad71a7ebn_prove0": false,
+    "tfe64077aad71a7ebn_refute0": true,
+    "tfe64077aad71a7ebr_link": true,
+    "tfe64077aad71a7ebr_neglink": true,
+    "tfe64077aad71a7ebr_prove0": false,
+    "tfe64077aad71a7ebr_refute0": true
+   }
+  },
+  "ff96771bab08d407": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tff96771bab08d407_n2": true,
+    "tff96771bab08d407n_link": true,
+    "tff96771bab08d407n_neglink": true,
+    "tff96771bab08d407n_refute0": true,
+    "tff96771bab08d407r_link": true,
+    "tff96771bab08d407r_neglink": true,
+    "tff96771bab08d407r_refute0": true
+   }
+  }
+ },
+ "harness_tree": "df1b2fc7692ee40f60c435a43cd84782f0910eda",
+ "heartbeats": 4000000,
+ "input_sha256": "a6f5af79f42d10788399cd04b950833af1e2711c0c85a9f0c2812d41a67edfcf",
+ "obligations": 670,
+ "ran_on_commit": "471b96b9fb419d07de5a9a1f0edc872e05d7845b"
+}

@@ -1,0 +1,191 @@
+{
+ "chunk": 0,
+ "equiv": {
+  "batches": 1,
+  "counts": {
+   "OS-FALSE": 4
+  },
+  "heartbeats": 4000000,
+  "lean_files": 1,
+  "obligations": 24,
+  "scoring": "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)",
+  "units": {
+   "Qb01": {
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 0,
+    "literal_negated": true,
+    "mix_point": {
+     "lam": "0"
+    },
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "mix_dom": true,
+     "mix_eq": true,
+     "os_refute": true
+    },
+    "outcome": "OS-FALSE",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "schemes/broken-advection-downwind.json #2"
+   },
+   "Qb02": {
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": true
+    },
+    "leaves_differ": 0,
+    "literal_negated": true,
+    "mix_point": {
+     "lam": "0"
+    },
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "mix_dom": true,
+     "mix_eq": true,
+     "os_refute": true
+    },
+    "outcome": "OS-FALSE",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2"
+   },
+   "Qb03": {
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 0,
+    "literal_negated": true,
+    "mix_point": {
+     "lam": "0"
+    },
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "mix_dom": true,
+     "mix_eq": true,
+     "os_refute": true
+    },
+    "outcome": "OS-FALSE",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0"
+   },
+   "Qb04": {
+    "direction": "stronger",
+    "elab": true,
+    "eligible": {
+     "lamconv": false,
+     "pole": false
+    },
+    "leaves_differ": 0,
+    "literal_negated": true,
+    "mix_point": {
+     "lam": "0"
+    },
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "obligations": {
+     "mix_dom": true,
+     "mix_eq": true,
+     "os_refute": true
+    },
+    "outcome": "OS-FALSE",
+    "params": {
+     "fresh": [
+      "lam"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "quantifier": "exists",
+    "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0"
+   }
+  }
+ },
+ "harness_tree": "df1b2fc7692ee40f60c435a43cd84782f0910eda",
+ "heartbeats": 4000000,
+ "input_sha256": "dcf532646c0724e85ec5e9ab72b87e977f538aaa252a29188ca5d1149d3e5fbc",
+ "ran_on_commit": "471b96b9fb419d07de5a9a1f0edc872e05d7845b"
+}

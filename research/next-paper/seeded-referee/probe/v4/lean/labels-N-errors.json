@@ -1,0 +1,89 @@
+{
+ "eqA_u002 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u002_p021 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u002_p102 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u002_p120 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u002_p201 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u002_p210 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u005 (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "eqA_u005_p021 (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "eqA_u005_p102 (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "eqA_u005_p120 (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "eqA_u005_p201 (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "eqA_u005_p210 (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "incA_u002_p102 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u002_p120 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u002_p201 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u002_p210 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u005_p102 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u005_p120 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u005_p201 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u005_p210 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u002_p102 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u002_p120 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u002_p201 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u002_p210 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u005_p102 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u005_p120 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u005_p201 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u005_p210 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_eq_u002 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ]
+}

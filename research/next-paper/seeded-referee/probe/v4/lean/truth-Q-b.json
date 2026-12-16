@@ -1,0 +1,65 @@
+{
+ "batches": 1,
+ "chunk": 0,
+ "entries": {
+  "1c2217801de2e77a": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t1c2217801de2e77ar_link": true,
+    "t1c2217801de2e77ar_neglink": true,
+    "t1c2217801de2e77ar_refute0": true
+   }
+  },
+  "1ec867e8721f3f88": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t1ec867e8721f3f88r_link": true,
+    "t1ec867e8721f3f88r_neglink": true,
+    "t1ec867e8721f3f88r_refute0": true
+   }
+  },
+  "3f16f425275c07cf": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t3f16f425275c07cfr_link": true,
+    "t3f16f425275c07cfr_neglink": true,
+    "t3f16f425275c07cfr_refute0": true
+   }
+  },
+  "47a0f8ceb1b24895": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t47a0f8ceb1b24895r_link": true,
+    "t47a0f8ceb1b24895r_neglink": true,
+    "t47a0f8ceb1b24895r_refute0": true
+   }
+  },
+  "516804587c16b0c5": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t516804587c16b0c5r_link": true,
+    "t516804587c16b0c5r_neglink": true,
+    "t516804587c16b0c5r_refute0": true
+   }
+  },
+  "e7c2c830353c8ff1": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "te7c2c830353c8ff1r_link": true,
+    "te7c2c830353c8ff1r_neglink": true,
+    "te7c2c830353c8ff1r_refute0": true
+   }
+  }
+ },
+ "harness_tree": "df1b2fc7692ee40f60c435a43cd84782f0910eda",
+ "heartbeats": 4000000,
+ "input_sha256": "6721700cc6f36477f9da7ac4bb1d0e2c82b2110b3c3936d9a8377bb611f13a5a",
+ "obligations": 18,
+ "ran_on_commit": "471b96b9fb419d07de5a9a1f0edc872e05d7845b"
+}

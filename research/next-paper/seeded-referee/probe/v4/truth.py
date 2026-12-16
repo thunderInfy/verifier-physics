@@ -39,13 +39,13 @@ def sha256(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def route_name(quant: str, neg: bool, proof: str, conserves: str | None = None) -> str:
+def route_name(quant: str, neg: bool, proof: str, conserves: str | None = None, nparams: int = 1) -> str:
     if conserves:
         return f"conserves_of_telescoping (Φ from {conserves})"
     if quant == "exists":
         return "point (witness.decide at a domain point)"
     if "subst_vars" in proof:
-        return "pinned point"
+        return "pinned point" if nparams else "no parameter (witness.decide on the literal)"
     if "nonnegComb_of" in proof:
         return "NonnegComb weights (linear update)"
     return "identity (leaf battery)"
@@ -72,7 +72,7 @@ def routes(text: str, ref_body=None) -> dict:
         out["notes"].append(f"os_prove search failed in Python: {type(ex).__name__}")
     if pr:
         out["prove"].append({"statement": pr["statement"], "proof": pr["proof"],
-                             "route": route_name(q, neg, pr["proof"])})
+                             "route": route_name(q, neg, pr["proof"], nparams=len(names))})
     elif not neg and q == "forall" and W.kind(body) == "Conserves":
         seen = set()
         for who, rb in (("the statement itself", body), ("its unit's reference", ref_body)):
@@ -92,7 +92,7 @@ def routes(text: str, ref_body=None) -> dict:
         out["notes"].append(f"os_refute search failed in Python: {type(ex).__name__}")
     if rf:
         out["refute"].append({"statement": rf["statement"], "proof": rf["proof"],
-                              "route": route_name(flip, not neg, rf["proof"]),
+                              "route": route_name(flip, not neg, rf["proof"], nparams=len(names)),
                               **({"point": {k: str(v) for k, v in rf["point"].items()}} if rf.get("point") else {})})
         out["neglink"] = (f"¬ ({text}) ↔ ({rf['statement']})", S.NF_TAC)
     if not out["prove"] and not out["refute"]:

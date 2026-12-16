@@ -1,0 +1,8 @@
+{
+ "incB_u000 (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u000n (batch 0)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ]
+}

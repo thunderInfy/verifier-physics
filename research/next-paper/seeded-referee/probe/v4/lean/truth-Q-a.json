@@ -1,0 +1,35 @@
+{
+ "batches": 1,
+ "chunk": 0,
+ "entries": {
+  "42d6a4c56e6f08c7": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t42d6a4c56e6f08c7r_link": true,
+    "t42d6a4c56e6f08c7r_prove0": true
+   }
+  },
+  "6469797a76d2bd10": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t6469797a76d2bd10r_link": true,
+    "t6469797a76d2bd10r_prove0": true
+   }
+  },
+  "af1016c681fd9814": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "taf1016c681fd9814r_link": true,
+    "taf1016c681fd9814r_prove0": true
+   }
+  }
+ },
+ "harness_tree": "df1b2fc7692ee40f60c435a43cd84782f0910eda",
+ "heartbeats": 4000000,
+ "input_sha256": "1daec4ffdeac6fe3ca665cf172b54c0443443f03a4baca4370f0100ce50ef439",
+ "obligations": 6,
+ "ran_on_commit": "471b96b9fb419d07de5a9a1f0edc872e05d7845b"
+}

@@ -1,0 +1,233 @@
+{
+ "batches": 1,
+ "chunk": 0,
+ "entries": {
+  "00e7e78af0b4a1c6": {
+   "batch_failed": false,
+   "errors": {
+    "t00e7e78af0b4a1c6r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t00e7e78af0b4a1c6r_link": true,
+    "t00e7e78af0b4a1c6r_neglink": true,
+    "t00e7e78af0b4a1c6r_prove0": false,
+    "t00e7e78af0b4a1c6r_refute0": true
+   }
+  },
+  "071e2f29fa580624": {
+   "batch_failed": false,
+   "errors": {
+    "t071e2f29fa580624r_prove0": [
+     "line 8: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "t071e2f29fa580624r_link": true,
+    "t071e2f29fa580624r_neglink": true,
+    "t071e2f29fa580624r_prove0": false,
+    "t071e2f29fa580624r_refute0": true
+   }
+  },
+  "1419aa6e523b0538": {
+   "batch_failed": false,
+   "errors": {
+    "t1419aa6e523b0538r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t1419aa6e523b0538r_link": true,
+    "t1419aa6e523b0538r_neglink": true,
+    "t1419aa6e523b0538r_prove0": false,
+    "t1419aa6e523b0538r_refute0": true
+   }
+  },
+  "200b15f174e08bfe": {
+   "batch_failed": false,
+   "errors": {
+    "t200b15f174e08bfer_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t200b15f174e08bfer_link": true,
+    "t200b15f174e08bfer_neglink": true,
+    "t200b15f174e08bfer_prove0": false,
+    "t200b15f174e08bfer_refute0": true
+   }
+  },
+  "22bf4b0edb919c69": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t22bf4b0edb919c69r_link": true,
+    "t22bf4b0edb919c69r_neglink": true,
+    "t22bf4b0edb919c69r_refute0": true
+   }
+  },
+  "5d3168ee539640dd": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t5d3168ee539640ddr_link": true,
+    "t5d3168ee539640ddr_neglink": true,
+    "t5d3168ee539640ddr_refute0": true
+   }
+  },
+  "78f405bd8cb75450": {
+   "batch_failed": false,
+   "errors": {
+    "t78f405bd8cb75450r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t78f405bd8cb75450r_link": true,
+    "t78f405bd8cb75450r_neglink": true,
+    "t78f405bd8cb75450r_prove0": false,
+    "t78f405bd8cb75450r_refute0": true
+   }
+  },
+  "8207935b7366f186": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t8207935b7366f186r_link": true,
+    "t8207935b7366f186r_neglink": true,
+    "t8207935b7366f186r_refute0": true
+   }
+  },
+  "92d79f2f3bf720e6": {
+   "batch_failed": false,
+   "errors": {
+    "t92d79f2f3bf720e6r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "t92d79f2f3bf720e6r_link": true,
+    "t92d79f2f3bf720e6r_neglink": true,
+    "t92d79f2f3bf720e6r_prove0": false,
+    "t92d79f2f3bf720e6r_refute0": true
+   }
+  },
+  "979b3e766c65b905": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "t979b3e766c65b905r_link": true,
+    "t979b3e766c65b905r_neglink": true,
+    "t979b3e766c65b905r_refute0": true
+   }
+  },
+  "a96ccfcff4a42561": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "ta96ccfcff4a42561r_link": true,
+    "ta96ccfcff4a42561r_neglink": true,
+    "ta96ccfcff4a42561r_refute0": true
+   }
+  },
+  "b17f1e2e53ad0ea8": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tb17f1e2e53ad0ea8r_link": true,
+    "tb17f1e2e53ad0ea8r_neglink": true,
+    "tb17f1e2e53ad0ea8r_refute0": true
+   }
+  },
+  "b3f15f4f0fadc837": {
+   "batch_failed": false,
+   "errors": {
+    "tb3f15f4f0fadc837r_prove0": [
+     "line 8: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tb3f15f4f0fadc837r_link": true,
+    "tb3f15f4f0fadc837r_neglink": true,
+    "tb3f15f4f0fadc837r_prove0": false,
+    "tb3f15f4f0fadc837r_refute0": true
+   }
+  },
+  "b55ef8cc0db43883": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tb55ef8cc0db43883r_link": true,
+    "tb55ef8cc0db43883r_neglink": true,
+    "tb55ef8cc0db43883r_refute0": true
+   }
+  },
+  "c7e331e13485fe45": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tc7e331e13485fe45r_link": true,
+    "tc7e331e13485fe45r_neglink": true,
+    "tc7e331e13485fe45r_refute0": true
+   }
+  },
+  "c813c86fa486b949": {
+   "batch_failed": false,
+   "errors": {
+    "tc813c86fa486b949r_prove0": [
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+     "line 8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
+   },
+   "results": {
+    "tc813c86fa486b949r_link": true,
+    "tc813c86fa486b949r_neglink": true,
+    "tc813c86fa486b949r_prove0": false,
+    "tc813c86fa486b949r_refute0": true
+   }
+  },
+  "ccbd16fd74c7931c": {
+   "batch_failed": false,
+   "errors": {
+    "tccbd16fd74c7931cr_prove0": [
+     "line 8: `simp` made no progress"
+    ]
+   },
+   "results": {
+    "tccbd16fd74c7931cr_link": true,
+    "tccbd16fd74c7931cr_neglink": true,
+    "tccbd16fd74c7931cr_prove0": false,
+    "tccbd16fd74c7931cr_refute0": true
+   }
+  },
+  "f0d6a8b8d99249ee": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tf0d6a8b8d99249eer_link": true,
+    "tf0d6a8b8d99249eer_neglink": true,
+    "tf0d6a8b8d99249eer_refute0": true
+   }
+  },
+  "f1eebc17d6d7143a": {
+   "batch_failed": false,
+   "errors": {},
+   "results": {
+    "tf1eebc17d6d7143a_n2": true,
+    "tf1eebc17d6d7143an_link": true,
+    "tf1eebc17d6d7143an_neglink": true,
+    "tf1eebc17d6d7143an_refute0": true,
+    "tf1eebc17d6d7143ar_link": true,
+    "tf1eebc17d6d7143ar_neglink": true,
+    "tf1eebc17d6d7143ar_refute0": true
+   }
+  }
+ },
+ "harness_tree": "df1b2fc7692ee40f60c435a43cd84782f0910eda",
+ "heartbeats": 4000000,
+ "input_sha256": "3ec34e24b7407ef5d409a5ac8d571086dca2cba3186e81afe5b1f5683addb7d4",
+ "obligations": 70,
+ "ran_on_commit": "471b96b9fb419d07de5a9a1f0edc872e05d7845b"
+}

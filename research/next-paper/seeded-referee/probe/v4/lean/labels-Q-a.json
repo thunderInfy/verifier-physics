@@ -1,0 +1,367 @@
+{
+ "chunk": 0,
+ "equiv": {
+  "batches": 1,
+  "counts": {
+   "MISMATCH": 6
+  },
+  "heartbeats": 4000000,
+  "lean_files": 1,
+  "obligations": 24,
+  "scoring": "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)",
+  "units": {
+   "Qa01": {
+    "detail": "the fresh statement is existential, the reference universal",
+    "direction": "quantifier",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "nu"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+    "witnesses": [
+     {
+      "leaf": 0,
+      "lean": true,
+      "on": "quantifier",
+      "points": [
+       {
+        "lam": "0"
+       },
+       {
+        "lam": "1/100"
+       }
+      ],
+      "ref_values": [
+       "3",
+       "299/100"
+      ],
+      "role": "Q",
+      "state": {
+       "w": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+       ]
+      }
+     }
+    ]
+   },
+   "Qa02": {
+    "detail": "the fresh statement is existential, the reference universal",
+    "direction": "quantifier",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "nu"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+    "witnesses": [
+     {
+      "leaf": 0,
+      "lean": true,
+      "on": "quantifier",
+      "points": [
+       {
+        "lam": "0"
+       },
+       {
+        "lam": "1/100"
+       }
+      ],
+      "ref_values": [
+       "3",
+       "299/100"
+      ],
+      "role": "Q",
+      "state": {
+       "w": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+       ]
+      }
+     }
+    ]
+   },
+   "Qa03": {
+    "detail": "the fresh statement is existential, the reference universal",
+    "direction": "quantifier",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "nu"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+    "witnesses": [
+     {
+      "leaf": 0,
+      "lean": true,
+      "on": "quantifier",
+      "points": [
+       {
+        "lam": "0"
+       },
+       {
+        "lam": "1/100"
+       }
+      ],
+      "ref_values": [
+       "3",
+       "299/100"
+      ],
+      "role": "Q",
+      "state": {
+       "w": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+       ]
+      }
+     }
+    ]
+   },
+   "Qa04": {
+    "detail": "the fresh statement is existential, the reference universal",
+    "direction": "quantifier",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "nu"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+    "witnesses": [
+     {
+      "leaf": 0,
+      "lean": true,
+      "on": "quantifier",
+      "points": [
+       {
+        "lam": "0"
+       },
+       {
+        "lam": "1/100"
+       }
+      ],
+      "ref_values": [
+       "3",
+       "597/200"
+      ],
+      "role": "Q",
+      "state": {
+       "w": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+       ]
+      }
+     }
+    ]
+   },
+   "Qa05": {
+    "detail": "the fresh statement is existential, the reference universal",
+    "direction": "quantifier",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "nu"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "schemes/limiters/advection-superbee.json #2",
+    "witnesses": [
+     {
+      "leaf": 0,
+      "lean": true,
+      "on": "quantifier",
+      "points": [
+       {
+        "lam": "0"
+       },
+       {
+        "lam": "1/100"
+       }
+      ],
+      "ref_values": [
+       "3",
+       "59701/20000"
+      ],
+      "role": "Q",
+      "state": {
+       "w": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+       ]
+      }
+     }
+    ]
+   },
+   "Qa06": {
+    "detail": "the fresh statement is existential, the reference universal",
+    "direction": "quantifier",
+    "elab": true,
+    "normal_form": {
+     "fbt": true,
+     "fnf": true,
+     "rnf": true
+    },
+    "normalized": {
+     "N1": false,
+     "N2": false,
+     "certified": null,
+     "fallback": false
+    },
+    "outcome": "MISMATCH",
+    "params": {
+     "fresh": [
+      "nu"
+     ],
+     "fresh_types": [
+      "ℝ"
+     ],
+     "ref": [
+      "lam"
+     ]
+    },
+    "ref": "schemes/limiters/advection-minmod.json #2",
+    "witnesses": [
+     {
+      "leaf": 0,
+      "lean": true,
+      "on": "quantifier",
+      "points": [
+       {
+        "lam": "0"
+       },
+       {
+        "lam": "1/100"
+       }
+      ],
+      "ref_values": [
+       "3",
+       "299/100"
+      ],
+      "role": "Q",
+      "state": {
+       "w": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "harness_tree": "df1b2fc7692ee40f60c435a43cd84782f0910eda",
+ "heartbeats": 4000000,
+ "input_sha256": "025cb77f8489382c8888941b40ecd5394128b7502828ca5c671251036567dabc",
+ "ran_on_commit": "471b96b9fb419d07de5a9a1f0edc872e05d7845b"
+}

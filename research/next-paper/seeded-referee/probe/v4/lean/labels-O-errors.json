@@ -1,0 +1,125 @@
+{
+ "eqA_u000 (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "eqA_u000 (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u000n (batch 0)": [
+  "line 9: unsolved goals"
+ ],
+ "eqA_u000n (batch 1)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u000n (batch 2)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u000n (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001 (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001 (batch 2)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001 (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p102 (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p120 (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p201 (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001_p210 (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001n (batch 0)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001n (batch 1)": [
+  "line 9: `simp` made no progress"
+ ],
+ "eqA_u001n (batch 2)": [
+  "line 9: `simp` made no progress"
+ ],
+ "incA_u001_p102 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u001_p120 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u001_p201 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incA_u001_p210 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u000n (batch 1)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u000n (batch 2)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001 (batch 2)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p102 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p120 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p201 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001_p210 (batch 3)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "incB_u001n (batch 1)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "lc_eq_u000n (batch 1)": [
+  "line 9: `simp` made no progress"
+ ],
+ "lc_eq_u000n (batch 2)": [
+  "line 9: `simp` made no progress"
+ ],
+ "lc_eq_u001n (batch 1)": [
+  "line 9: `simp` made no progress"
+ ],
+ "os_prove_u000n (batch 1)": [
+  "line 4: ring failed, ring expressions not equal"
+ ],
+ "os_prove_u000n (batch 2)": [
+  "line 4: ring failed, ring expressions not equal"
+ ],
+ "os_prove_u001n (batch 1)": [
+  "line 4: ring failed, ring expressions not equal"
+ ],
+ "pole_eq_u000n (batch 1)": [
+  "line 9: `simp` made no progress"
+ ],
+ "pole_eq_u000n (batch 2)": [
+  "line 9: `simp` made no progress"
+ ],
+ "pole_eq_u001 (batch 3)": [
+  "line 9: `simp` made no progress"
+ ],
+ "pole_eq_u001n (batch 1)": [
+  "line 9: `simp` made no progress"
+ ],
+ "pole_incB_u000n (batch 1)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_incB_u000n (batch 2)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ],
+ "pole_incB_u001n (batch 1)": [
+  "line 6: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+ ]
+}
