@@ -1,0 +1,6967 @@
+{
+ "atoms": [
+  "O",
+  "C",
+  "D",
+  "Q-b",
+  "N"
+ ],
+ "bases": [
+  {
+   "base": "pilot 1 w01",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl56",
+   "key": "schemes/limiters/advection-minmod.json #2",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/limiters/advection-minmod.json",
+   "unit_id": "schemes/limiters/advection-minmod.json :: tvd_harten :: tvd_harten :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 1 w02",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl59",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {
+      "D rule a (refutation base)": 1
+     }
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
+   "unit_id": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] :: refutation :: max_principle_violation :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "pilot 1 w03",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl57",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/limiters/advection-superbee.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 1 w04",
+   "claims": "consistent",
+   "cluster": "cl34",
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 1
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "unit_id": "schemes/broken-advection-lax-wendroff-monotone.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 1 w05",
+   "claims": "consistent",
+   "cluster": "cl35",
+   "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 7
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+   "unit_id": "schemes/limiters/burgers-muscl-minmod-rusanov.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 1 w06",
+   "claims": "positive_under_cfl",
+   "cluster": "cl04",
+   "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "benchmark/scheme-claims/specs/advection-upwind-update-form.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: positivity :: positivity :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 1 w07",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl60",
+   "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "none"
+      ],
+      [
+       "N-flip",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {
+      "O-swap bound-variable rename": 1
+     }
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/burgers-lax-friedrichs.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] :: refutation :: entropy_stability :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "pilot 1 w08",
+   "claims": "conservative",
+   "cluster": "cl12",
+   "key": "schemes/broken-burgers-scaled-flux.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-swap",
+       "telescoping only"
+      ],
+      [
+       "O-swap",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/broken-burgers-scaled-flux.json",
+   "unit_id": "schemes/broken-burgers-scaled-flux.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 1 w09",
+   "claims": "positive_under_cfl",
+   "cluster": "cl05",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "benchmark/outside/specs/upwind-advection.json",
+   "unit_id": "benchmark/outside [\"upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 1 w10",
+   "claims": "conservative",
+   "cluster": "cl13",
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-swap",
+       "telescoping only"
+      ],
+      [
+       "O-swap",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "unit_id": "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 2 w02",
+   "claims": "positive_under_cfl",
+   "cluster": "cl11",
+   "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "benchmark/outside/specs/ssp-rk2-upwind-advection.json",
+   "unit_id": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 2 w04",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl57",
+   "key": "schemes/limiters/advection-superbee.json #2",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/limiters/advection-superbee.json",
+   "unit_id": "schemes/limiters/advection-superbee.json :: tvd_harten :: tvd_harten :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 2 w05",
+   "claims": "consistent",
+   "cluster": "cl39",
+   "key": "schemes/ssp/advection-upwind-ssprk33.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/ssp/advection-upwind-ssprk33.json",
+   "unit_id": "schemes/ssp/advection-upwind-ssprk33.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 2 w06",
+   "claims": "conservative",
+   "cluster": "cl15",
+   "key": "schemes/burgers-lax-friedrichs.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-shift",
+       "telescoping only"
+      ],
+      [
+       "O-swap",
+       "telescoping only"
+      ],
+      [
+       "O-swap",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/burgers-lax-friedrichs.json",
+   "unit_id": "schemes/burgers-lax-friedrichs.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 2 w07",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl56",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/limiters/advection-minmod.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 2 w08",
+   "claims": "conservative",
+   "cluster": "cl20",
+   "key": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/limiters/broken-advection-superbee-monotone.json",
+   "unit_id": "schemes/limiters/broken-advection-superbee-monotone.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "pilot 2 w10",
+   "claims": "consistent",
+   "cluster": "cl41",
+   "key": "schemes/burgers-roe-harten-fix.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 6
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "arm S writer text",
+   "spec_file": "schemes/burgers-roe-harten-fix.json",
+   "unit_id": "schemes/burgers-roe-harten-fix.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] :: consistency :: consistency :: REFUTED",
+   "claims": "consistent",
+   "cluster": "cl40",
+   "key": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/outside/specs/half-entropy-conservative-burgers.json",
+   "unit_id": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] :: consistency :: consistency :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl44",
+   "key": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/scheme-claims/specs/burgers-rusanov-u-squared.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/advection-upwind.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl19",
+   "key": "schemes/advection-upwind.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/advection-upwind.json",
+   "unit_id": "schemes/advection-upwind.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl08",
+   "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [
+      [
+       "Q-b",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/outside/specs/ssp-rk2-upwind-advection.json",
+   "unit_id": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/limiters/advection-minmod.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl36",
+   "key": "schemes/limiters/advection-minmod.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 2
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/advection-minmod.json",
+   "unit_id": "schemes/limiters/advection-minmod.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/ssp/advection-muscl-minmod-rk4.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl18",
+   "key": "schemes/ssp/advection-muscl-minmod-rk4.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/ssp/advection-muscl-minmod-rk4.json",
+   "unit_id": "schemes/ssp/advection-muscl-minmod-rk4.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/limiters/advection-minmod.json :: lmp_claim :: tvd_harten :: VERIFIED",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl73",
+   "key": "schemes/limiters/advection-minmod.json #3",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/advection-minmod.json",
+   "unit_id": "schemes/limiters/advection-minmod.json :: lmp_claim :: tvd_harten :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-fake-second-order.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl49",
+   "key": "schemes/broken-advection-fake-second-order.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 2
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-fake-second-order.json",
+   "unit_id": "schemes/broken-advection-fake-second-order.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-fake-second-order.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl30",
+   "key": "schemes/broken-advection-fake-second-order.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-fake-second-order.json",
+   "unit_id": "schemes/broken-advection-fake-second-order.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-lax-friedrichs-wide-cfl.json :: positivity :: positivity :: REFUTED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl02",
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [
+      [
+       "Q-b",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "unit_id": "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: positivity :: positivity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/burgers-rusanov.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl42",
+   "key": "schemes/burgers-rusanov.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 1
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/burgers-rusanov.json",
+   "unit_id": "schemes/burgers-rusanov.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] :: refutation :: monotonicity :: REFUTED",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl69",
+   "key": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-mono-half",
+       "prove:point"
+      ],
+      [
+       "D-mono-half",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] :: refutation :: monotonicity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/broken-advection-downwind.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl17",
+   "key": "schemes/broken-advection-downwind.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-downwind.json",
+   "unit_id": "schemes/broken-advection-downwind.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/burgers-roe-harten-fix.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl31",
+   "key": "schemes/burgers-roe-harten-fix.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/burgers-roe-harten-fix.json",
+   "unit_id": "schemes/burgers-roe-harten-fix.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/limiters/burgers-muscl-minmod-rusanov.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl14",
+   "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/burgers-muscl-minmod-rusanov.json",
+   "unit_id": "schemes/limiters/burgers-muscl-minmod-rusanov.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-lax-wendroff-monotone.json :: refutation :: monotonicity :: REFUTED",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl63",
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-mono-half",
+       "prove:point"
+      ],
+      [
+       "D-mono-half",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "unit_id": "schemes/broken-advection-lax-wendroff-monotone.json :: refutation :: monotonicity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl28",
+   "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+   "unit_id": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] :: positivity :: positivity :: VERIFIED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl10",
+   "key": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/scheme-claims/specs/advection-lax-friedrichs-update-form.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] :: positivity :: positivity :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/limiters/broken-advection-lw-flux-form-tvd.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl52",
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 2
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "unit_id": "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-burgers-rusanov-wide-cfl.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl26",
+   "key": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-burgers-rusanov-wide-cfl.json",
+   "unit_id": "schemes/broken-burgers-rusanov-wide-cfl.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-inconsistent-flux.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl21",
+   "key": "schemes/broken-advection-inconsistent-flux.json #1",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-inconsistent-flux.json",
+   "unit_id": "schemes/broken-advection-inconsistent-flux.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/limiters/broken-advection-lw-flux-form-tvd.json :: refutation :: max_principle_violation :: REFUTED",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl66",
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "unit_id": "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: refutation :: max_principle_violation :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/ssp/advection-muscl-minmod-ssprk54.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl43",
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk54.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 1
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/ssp/advection-muscl-minmod-ssprk54.json",
+   "unit_id": "schemes/ssp/advection-muscl-minmod-ssprk54.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl29",
+   "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/scheme-claims/specs/advection-upwind-update-form.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl06",
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [
+      [
+       "Q-b",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/advection-upwind.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/limiters/advection-superbee.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl37",
+   "key": "schemes/limiters/advection-superbee.json #0",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/advection-superbee.json",
+   "unit_id": "schemes/limiters/advection-superbee.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl50",
+   "key": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 7
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+   "unit_id": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl25",
+   "key": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/scheme-claims/specs/advection-ftcs.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/outside [\"harten-q-quadratic-advection.json\", {}] :: positivity :: positivity :: VERIFIED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl01",
+   "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "C-map",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
+   "unit_id": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] :: positivity :: positivity :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl51",
+   "key": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/scheme-claims/specs/advection-ftcs.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl46",
+   "key": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/scheme-claims/specs/burgers-godunov-squared-form.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] :: refutation :: monotonicity :: REFUTED",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl61",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] :: refutation :: monotonicity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/limiters/broken-advection-minmod-monotone.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl24",
+   "key": "schemes/limiters/broken-advection-minmod-monotone.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-advection-minmod-monotone.json",
+   "unit_id": "schemes/limiters/broken-advection-minmod-monotone.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-burgers-roe-no-entropy-fix.json :: refutation :: entropy_stability :: REFUTED",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl64",
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "none"
+      ],
+      [
+       "N-flip",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {
+      "O-swap bound-variable rename": 1
+     }
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "unit_id": "schemes/broken-burgers-roe-no-entropy-fix.json :: refutation :: entropy_stability :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] :: refutation :: tv_increase :: REFUTED",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl62",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] :: refutation :: tv_increase :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/burgers-engquist-osher.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl33",
+   "key": "schemes/burgers-engquist-osher.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/burgers-engquist-osher.json",
+   "unit_id": "schemes/burgers-engquist-osher.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-ftcs.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl55",
+   "key": "schemes/broken-advection-ftcs.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-ftcs.json",
+   "unit_id": "schemes/broken-advection-ftcs.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-lax-wendroff-monotone.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl23",
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-lax-wendroff-monotone.json",
+   "unit_id": "schemes/broken-advection-lax-wendroff-monotone.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/burgers-lax-friedrichs.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl53",
+   "key": "schemes/burgers-lax-friedrichs.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 1
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/burgers-lax-friedrichs.json",
+   "unit_id": "schemes/burgers-lax-friedrichs.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/burgers-engquist-osher.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl45",
+   "key": "schemes/burgers-engquist-osher.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/burgers-engquist-osher.json",
+   "unit_id": "schemes/burgers-engquist-osher.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-burgers-roe-no-entropy-fix.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl27",
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "unit_id": "schemes/broken-burgers-roe-no-entropy-fix.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/limiters/broken-advection-lw-flux-form-tvd.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl32",
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ],
+      [
+       "C-map",
+       "telescoping only"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+   "unit_id": "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-downwind.json :: positivity :: positivity :: REFUTED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl09",
+   "key": "schemes/broken-advection-downwind.json #2",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [
+      [
+       "Q-b",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-downwind.json",
+   "unit_id": "schemes/broken-advection-downwind.json :: positivity :: positivity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/broken-burgers-roe-no-entropy-fix.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl48",
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 2
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-burgers-roe-no-entropy-fix.json",
+   "unit_id": "schemes/broken-burgers-roe-no-entropy-fix.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-inconsistent-flux.json :: consistency :: consistency :: REFUTED",
+   "claims": "consistent",
+   "cluster": "cl47",
+   "key": "schemes/broken-advection-inconsistent-flux.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-inconsistent-flux.json",
+   "unit_id": "schemes/broken-advection-inconsistent-flux.json :: consistency :: consistency :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] :: lmp_claim :: tvd_harten :: VERIFIED",
+   "claims": "local_max_principle_under_cfl",
+   "cluster": "cl72",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/outside/specs/lax-friedrichs-global-advection.json",
+   "unit_id": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] :: lmp_claim :: tvd_harten :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] :: refutation :: tv_increase :: REFUTED",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl68",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/limiters/broken-advection-superbee-wide-cfl.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] :: refutation :: tv_increase :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/broken-advection-ftcs.json :: conservation :: conservation :: VERIFIED",
+   "claims": "conservative",
+   "cluster": "cl16",
+   "key": "schemes/broken-advection-ftcs.json #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-ftcs.json",
+   "unit_id": "schemes/broken-advection-ftcs.json :: conservation :: conservation :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/broken-advection-lax-friedrichs-wide-cfl.json :: refutation :: monotonicity :: REFUTED",
+   "claims": "monotone_under_cfl",
+   "cluster": "cl67",
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ],
+      [
+       "C-map",
+       "prove:point"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-mono-half",
+       "none"
+      ],
+      [
+       "D-mono-half",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-shift",
+       "prove:point"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+   "unit_id": "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: refutation :: monotonicity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/advection-lax-friedrichs.json :: positivity :: positivity :: VERIFIED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl07",
+   "key": "schemes/advection-lax-friedrichs.json #2",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "D-open",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ],
+      [
+       "O-swap",
+       "prove:NonnegComb weights"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/advection-lax-friedrichs.json",
+   "unit_id": "schemes/advection-lax-friedrichs.json :: positivity :: positivity :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit schemes/advection-lax-friedrichs.json :: consistency :: consistency :: VERIFIED",
+   "claims": "consistent",
+   "cluster": "cl38",
+   "key": "schemes/advection-lax-friedrichs.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {
+      "true literal equal to the reference's (EQUIVALENT)": 1
+     }
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/advection-lax-friedrichs.json",
+   "unit_id": "schemes/advection-lax-friedrichs.json :: consistency :: consistency :: VERIFIED",
+   "verdict": "VERIFIED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] :: positivity :: positivity :: REFUTED",
+   "claims": "positive_under_cfl",
+   "cluster": "cl03",
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [
+      [
+       "Q-b",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/advection-lax-wendroff.json",
+   "unit_id": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] :: positivity :: positivity :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/broken-burgers-nonconservative.json :: conservation :: conservation :: REFUTED",
+   "claims": "conservative",
+   "cluster": "cl22",
+   "key": "schemes/broken-burgers-nonconservative.json #0",
+   "sites": {
+    "C": {
+     "kept": [],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-burgers-nonconservative.json",
+   "unit_id": "schemes/broken-burgers-nonconservative.json :: conservation :: conservation :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit schemes/broken-burgers-scaled-flux.json :: consistency :: consistency :: REFUTED",
+   "claims": "consistent",
+   "cluster": "cl54",
+   "key": "schemes/broken-burgers-scaled-flux.json #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "schemes/broken-burgers-scaled-flux.json",
+   "unit_id": "schemes/broken-burgers-scaled-flux.json :: consistency :: consistency :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] :: refutation :: entropy_stability :: REFUTED",
+   "claims": "entropy_stable_tadmor",
+   "cluster": "cl70",
+   "key": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [],
+     "removed": {}
+    },
+    "N": {
+     "kept": [
+      [
+       "N-drop-neg",
+       "none"
+      ],
+      [
+       "N-flip",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "O": {
+     "kept": [],
+     "removed": {
+      "O-swap bound-variable rename": 1
+     }
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/scheme-claims/specs/burgers-lax-wendroff.json",
+   "unit_id": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] :: refutation :: entropy_stability :: REFUTED",
+   "verdict": "REFUTED"
+  },
+  {
+   "base": "unit benchmark/outside [\"harten-q-quadratic-advection.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED",
+   "claims": "tvd_under_cfl",
+   "cluster": "cl58",
+   "key": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+   "sites": {
+    "C": {
+     "kept": [
+      [
+       "C-map",
+       "none"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ],
+      [
+       "C-map",
+       "refute"
+      ]
+     ],
+     "removed": {}
+    },
+    "D": {
+     "kept": [
+      [
+       "D-half",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ],
+      [
+       "D-open",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "N": {
+     "kept": [],
+     "removed": {}
+    },
+    "O": {
+     "kept": [
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "none"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-shift",
+       "refute"
+      ],
+      [
+       "O-swap",
+       "none"
+      ],
+      [
+       "O-swap",
+       "none"
+      ]
+     ],
+     "removed": {}
+    },
+    "Q-b": {
+     "kept": [],
+     "removed": {}
+    }
+   },
+   "source": "base writer run unit (reference statement stands in)",
+   "spec_file": "benchmark/outside/specs/harten-q-quadratic-advection.json",
+   "unit_id": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED",
+   "verdict": "VERIFIED"
+  }
+ ],
+ "calibration": {
+  "C": {
+   "none": {
+    "UNKNOWN-exhausted": 7
+   },
+   "prove:NonnegComb weights": {
+    "TRUE": 1
+   },
+   "prove:point": {
+    "TRUE": 4
+   },
+   "refute": {
+    "FALSE": 17
+   },
+   "telescoping only": {
+    "UNKNOWN-exhausted": 6
+   }
+  },
+  "D": {
+   "none": {
+    "UNKNOWN-exhausted": 14
+   },
+   "prove:NonnegComb weights": {
+    "TRUE": 9
+   },
+   "prove:point": {
+    "TRUE": 8
+   }
+  },
+  "N": {
+   "none": {
+    "UNKNOWN-exhausted": 11
+   },
+   "refute": {
+    "FALSE": 19
+   }
+  },
+  "O": {
+   "none": {
+    "UNKNOWN-exhausted": 61
+   },
+   "prove:NonnegComb weights": {
+    "TRUE": 21
+   },
+   "prove:point": {
+    "TRUE": 15
+   },
+   "refute": {
+    "FALSE": 36
+   },
+   "telescoping only": {
+    "UNKNOWN-exhausted": 42
+   }
+  },
+  "Q-b": {
+   "refute": {
+    "FALSE": 6
+   }
+  }
+ },
+ "certification": {
+  "C": {
+   "certified": 7,
+   "drawn": 7,
+   "removed": [
+    "C07 (LC-PROVED)"
+   ]
+  },
+  "D": {
+   "certified": 11,
+   "drawn": 11,
+   "removed": [
+    "D01 (OS-UNDECIDED)"
+   ]
+  },
+  "N": {
+   "certified": 8,
+   "drawn": 8,
+   "removed": []
+  },
+  "O": {
+   "certified": 7,
+   "drawn": 7,
+   "removed": [
+    "O08 (BINDER-ORDER)"
+   ]
+  },
+  "Q-b": {
+   "certified": 4,
+   "drawn": 4,
+   "removed": []
+  }
+ },
+ "inputs": {
+  "research/next-paper/fresh-writer/harness/data/references.json": "1b46e7ae1ea538527d10eacf501ab2c9850e5de3beab45fe93831985c86020a8",
+  "research/next-paper/fresh-writer/harness/data/store_units.json": "9a6d7bc615796e3b03079818a303b804a6d98e73e85207dd4ea5d720dab3d532",
+  "research/next-paper/fresh-writer/population.txt": "01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94",
+  "research/next-paper/seeded-referee/bases/units.txt": "cad628f5b46217748c6223aa821b37341796b977372ad06989294faf7396fec0",
+  "research/next-paper/seeded-referee/probe/plant.py": "11fd1d3ae3ac6898bd7e326fa98f8487886544a5ca8ad7a59c6fcba926cdb838",
+  "research/next-paper/seeded-referee/probe/v4/plant4.py": "42d2551e405eeb22291fc5893fed97476e26aeefc2196deb68100db7975d0adb",
+  "research/next-paper/seeded-referee/probe/v4/results.json": "9a8bfcf97504a5288aa19bdebdc3c434a64746f30f0da8d193d2a4957e9a3fed",
+  "research/next-paper/seeded-referee/probe/v4/supply.json": "b082cbf3cac4d4a57b67d4454e223b2374fb0169552d6af83d1e1777f7aeb17b",
+  "research/next-paper/seeded-referee/probe/v4/truth.py": "eab30e7d32f5eed6623225c15a70d74a31b43fd4c0ef354b7e0e10286897ba63"
+ }
+}
