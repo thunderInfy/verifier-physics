@@ -476,26 +476,38 @@ def _pinned_planner(commit: str):
     return mod
 
 
+# Theorems the judge states now that the paper's run (PAPER_STORE) did not measure, each by its text sha, with why.
+# Replay answers them as failed, so none can give a label; they are left out of the pinned run's counts. Any other
+# unmeasured theorem fails _measured_lean.
+NOT_IN_PAPER_RUN = {
+    "0e469869c24c69072323": "s0_consistency_0 of the max-form Godunov flux for Burgers (benchmark/scheme-claims), "
+                            "with the pinned planner's proof: stated since the normal form takes sqrt(u^4/4) to "
+                            "u^2/2 (2026-12-16)",
+    "1c53352f88734bbb68c9": "s0_consistency_0_sqrt, its side theorem (2026-12-16)",
+}
+
+
 def _measured_lean(pairs: list):
     """Run lean_cert.certify on (spec, report) pairs with every Lean call answered by the measured run
     (lean_measured_b2cafbe.json, `measure_lean.Replay`): the labels are lean_cert's own, from the theorems' measured
     statuses. One certify call per spec, as measure_lean.py runs them; the proofs are the planner's at the
     commit the run was collected at (`_pinned_planner`), so later planner fixes don't touch the pinned
-    numbers. Fails if a theorem the judge states now was not measured. Returns ([(theorem name, record) per
-    pair], store)."""
+    numbers. Fails if a theorem the judge states now was not measured, unless it is in NOT_IN_PAPER_RUN.
+    Returns ([(theorem name, record) per pair, measured theorems only], store, [names of the unmeasured])."""
     from physverify.schemes import lean_cert
     ml = _measure_lean()
-    store, used, missing = ml.load_store(PAPER_STORE), [], 0
+    store, used, unmeasured, missing = ml.load_store(PAPER_STORE), [], [], 0
     planner = _pinned_planner(store["commit"])
     for pair in pairs:
         with ml.Replay(store) as rp:
             lean_cert.certify([pair], planner=planner)
-        missing += len(rp.pending)
-        used.append([(n, store["theorems"].get(h)) for n, h in rp.used])
+        missing += len(set(rp.pending) - set(NOT_IN_PAPER_RUN))
+        used.append([(n, store["theorems"][h]) for n, h in rp.used if h not in rp.pending])
+        unmeasured += [n for n, h in rp.used if h in rp.pending]
     if missing:
         raise RuntimeError(f"{missing} theorems are not in lean_measured_b2cafbe.json: the judge now states "
                            "theorems the paper's run did not measure")
-    return used, store
+    return used, store, unmeasured
 
 
 def lean_replay() -> dict:
@@ -506,8 +518,8 @@ def lean_replay() -> dict:
     measured = {uid for uid, s in _measure_lean().load_store(PAPER_STORE)["specs"].items() if s["kind"] == "schemes"}
     paths = [p for p in sorted(S.glob("*.json")) + sorted(S.glob("*/*.json")) if str(p.relative_to(ROOT)) in measured]
     pairs = [(spec, check(spec)) for spec in map(load, paths)]
-    used, store = _measured_lean(pairs)
-    th = [(p, n, t) for p, u in zip(paths, used) for n, t in u]
+    used, store, _ = _measured_lean(pairs)
+    th =[(p, n, t) for p, u in zip(paths, used) for n, t in u]
     rus = [n for p, n, _ in th if p.name == "broken-burgers-rusanov-wide-cfl.json" and "_monotonicity" in n]
     out = {"specs": str(len(paths)), "theorems stated": str(len(th)),
            "specs in schemes/identity": str(sum(p.parent.name == "identity" for p in paths)),
@@ -685,7 +697,7 @@ def bench_lean_labels() -> dict:
     from physverify.claimkinds import KINDS
     data, keys, pairs = _bench_pairs()
     projected = copy.deepcopy(pairs)
-    used, _ = _measured_lean(pairs)
+    used, _, unmeasured = _measured_lean(pairs)
     m = _reading_labels(data, keys, pairs)
     stated = _stating_lean(projected)
     p = _reading_labels(data, keys, projected)
@@ -697,6 +709,7 @@ def bench_lean_labels() -> dict:
     return {"readings": str(len(m["rows"])), "decisive verdicts": str(len(decisive)),
             "theorems stated": str(len(recs)),
             "theorems accepted": str(sum(t["status"] == "accepted" for t in recs)),
+            "stated now, not measured by the pinned run (NOT_IN_PAPER_RUN)": ", ".join(unmeasured) or "none",
             "theorems not accepted": "; ".join(sorted({f"{n}: {t['status']}" for u in used for n, t in u
                                                        if t["status"] != "accepted"})) or "none",
             "decisive with a Lean label": str(len(label)),

@@ -1362,7 +1362,34 @@ def test_lean_labels_come_from_the_measured_run():
     the projected one (every stated theorem taken as accepted)."""
     out = _out("bench_lean_labels")
     assert int(out["decisive with a Lean label"]) <= int(out["projected (every stated theorem accepted): decisive with a Lean label"])
-    assert out["theorems stated"] == out["projected: theorems stated"]
+    # the projection states with today's judge; the pinned run's counts leave out what it did not measure
+    unmeasured = out["stated now, not measured by the pinned run (NOT_IN_PAPER_RUN)"]
+    assert unmeasured == "s0_consistency_0, s0_consistency_0_sqrt"
+    assert int(out["theorems stated"]) + len(unmeasured.split(", ")) == int(out["projected: theorems stated"])
+
+
+def test_only_the_listed_theorems_may_be_missing_from_the_pinned_run(monkeypatch):
+    """The max-form Godunov spec of the benchmark states two consistency theorems the paper's run did not measure
+    (the normal form's exact square root, 2026-12-16). They are listed in NOT_IN_PAPER_RUN and left out of the
+    pinned counts; with the list empty, the replay of that spec fails as before."""
+    pn = _paper_numbers()
+    from physverify.schemes import bench
+    data = json.loads((pn.B / "claims.json").read_text())
+
+    def pairs():
+        groups: dict = {}
+        for c in bench.components(data):
+            if "unformalized" not in c and c["spec"] == "specs/burgers-godunov.json":
+                groups.setdefault(bench._key(c), (c, []))[1].append(c["claim"])
+        specs = [bench._spec(pn.B, c["spec"], c.get("override", {}), list(dict.fromkeys(n))) for c, n in groups.values()]
+        return [(s, pn.check(s)) for s in specs]
+
+    used, _, unmeasured = pn._measured_lean(pairs())
+    assert unmeasured == ["s0_consistency_0", "s0_consistency_0_sqrt"]
+    assert all(t is not None for u in used for _, t in u)
+    monkeypatch.setattr(pn, "NOT_IN_PAPER_RUN", {})
+    with pytest.raises(RuntimeError, match="did not measure"):
+        pn._measured_lean(pairs())
 
 
 def test_the_repository_says_who_the_readers_are():
@@ -1837,7 +1864,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "20\\,412", "27\\,572"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "20\\,469", "27\\,658"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]

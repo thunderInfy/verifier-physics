@@ -70,6 +70,16 @@ Lean store (131 units): one claim moves, `consistent` of `benchmark/scheme-claim
 {}]`, UNKNOWN to VERIFIED. The `consistency` check behind it asks Lean for two new theorems (`s0_consistency_0`
 and `s0_consistency_0_sqrt`), so the store cannot be carried: it needs a real run. No other unit changes.
 
+The real run, in two passes on the lean-build VM. The first, with the normal form alone, had 687 of 688 theorems
+accepted: Lean rejected `s0_consistency_0`, since its simp set and `ring` cannot show sqrt(u^4/4) = u^2/2. That
+was a gap in the untrusted Lean planner, not in the verdict. The planner now tries, before `ring`, to rewrite each
+sqrt(arg) whose normal form is r^2 with r non-negative by form (the case where `poly.sqrt` returns r): arg = r^2 by
+`ring`, then `Real.sqrt_sq` with `positivity`, each step inside `try` (`lean_planner._exact_root_steps`). The rerun
+with that step accepted all 688 theorems and all 24 registry theorems (`lean_measured_61e36eb.json`, 131 specs,
+5,103 Lean-seconds). The store on main is carried from it at the same key (`lean_measured_key_9df7d9435cbd.json`:
+688 theorems, 0 re-run, 0 claims and 0 checks differ). The 686 theorem files of the previous run on main are all
+among the 688, and the registry is unchanged.
+
 ## Unchanged, and why
 
 `entropy_stable_tadmor` and `selects_entropy_solution_semidiscrete` of `godunov-max-form` stay UNKNOWN. Tadmor's
