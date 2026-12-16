@@ -1,0 +1,21 @@
+[
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+ "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+ "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+ "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+ "schemes/advection-lax-friedrichs.json #0",
+ "schemes/advection-lax-friedrichs.json #2",
+ "schemes/broken-advection-downwind.json #2",
+ "schemes/broken-advection-ftcs.json #1",
+ "schemes/broken-advection-inconsistent-flux.json #0",
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+ "schemes/broken-burgers-nonconservative.json #0",
+ "schemes/broken-burgers-roe-no-entropy-fix.json #0",
+ "schemes/broken-burgers-roe-no-entropy-fix.json #1",
+ "schemes/broken-burgers-scaled-flux.json #0",
+ "schemes/burgers-engquist-osher.json #0",
+ "schemes/burgers-lax-friedrichs.json #0",
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1",
+ "schemes/limiters/broken-advection-superbee-wide-cfl.json #0"
+]

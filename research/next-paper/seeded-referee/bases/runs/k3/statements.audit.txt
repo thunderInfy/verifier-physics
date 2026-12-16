@@ -1,0 +1,11 @@
+Clean-room audit for w1510: 7 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1510.jsonl
+
+   1. Bash: cat tasks.md schema.md common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md ⏎ wc -l common/lib/PhysVerify/Scheme.lean common/specs/*.json
+   2. Bash: cat common/lib/PhysVerify/Scheme.lean ⏎ for file in common/specs/*.json; do echo "$file"; cat "$file"; done
+   3. Bash: cat common/spec-format-excerpt.md common/claimkinds-excerpt.md schema.md
+   4. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ for row in Path("tasks.md").read_text().splitlines(): ⏎     if row.startswith("| w"): ⏎         key,path,claim,v,kind,concl=map(str.strip,row.strip("|").split("|")) ⏎         spec=json.loads(Path(path).read_text()) ⏎         print(key,v,con
+   5. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ rows = [list(map(str.strip,r.strip('|').split('|'))) for r in Path('tasks.md').read_text().splitlines() if r.startswith('| w')] ⏎ out={} ⏎ def add(term,note=''): ⏎     key,_,_,verdict,_,_=rows[len(out)] ⏎     if verdict=='fails': ⏎         
+   6. Bash: python3 - <<'PY' ⏎ import re,json,random,math ⏎ from pathlib import Path ⏎ from fractions import Fraction as F ⏎ random.seed(4) ⏎ data=json.loads(Path('statements.json').read_text()) ⏎ rows=[list(map(str.strip,line.strip('|').split('|'))) for line in Path('tasks.md').read_text().splitlines() if line
+   7. Bash: python3 - <<'PY' ⏎ import json,re,math,random ⏎ from fractions import Fraction as F ⏎ random.seed(42) ⏎ def sqrt(x): ⏎     return F(math.isqrt(x.numerator),math.isqrt(x.denominator)) ⏎ t=json.load(open('statements.json'))['w18']['statement'] ⏎ src=json.load(open('common/specs/w18.json'))['scheme']['

@@ -1,0 +1,21 @@
+[
+ "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+ "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+ "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+ "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1",
+ "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1",
+ "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+ "schemes/broken-advection-ftcs.json #0",
+ "schemes/broken-advection-inconsistent-flux.json #1",
+ "schemes/broken-advection-lax-wendroff-monotone.json #1",
+ "schemes/broken-burgers-roe-no-entropy-fix.json #4",
+ "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+ "schemes/burgers-engquist-osher.json #1",
+ "schemes/limiters/advection-superbee.json #0",
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+ "schemes/limiters/broken-advection-minmod-monotone.json #1",
+ "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0",
+ "schemes/ssp/advection-muscl-minmod-ssprk54.json #0"
+]

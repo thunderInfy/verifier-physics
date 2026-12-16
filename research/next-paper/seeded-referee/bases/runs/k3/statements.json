@@ -1,0 +1,74 @@
+{
+  "w01": {
+    "statement": "¬ (∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (w 3 - w 2)))",
+    "notes": "The coefficient of the right neighbor is −nu."
+  },
+  "w02": {
+    "statement": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))",
+    "notes": ""
+  },
+  "w03": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + (1 : ℝ) / 2 * (1 - lam) * (up1 - u0)) - (um1 + (1 : ℝ) / 2 * (1 - lam) * (u0 - um1))))",
+    "notes": "The argument of Conserves is the increment. The TVD range is irrelevant to conservation."
+  },
+  "w04": {
+    "statement": "¬ (∀ u : ℝ, u = (-1 : ℝ) * u)",
+    "notes": ""
+  },
+  "w05": {
+    "statement": "¬ (∀ lam u : ℝ, (101 : ℝ) / 100 * (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = u ^ 2 / 2)",
+    "notes": "The factor 1.01 is exactly 101/100. The identity already fails at lam = 1 and u = 1."
+  },
+  "w06": {
+    "statement": "∀ nu : ℝ, 0 ≤ nu → nu ≤ (433 : ℝ) / 500 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * (w 3 - w 1) / 2 + (nu ^ 2 + (1 : ℝ) / 4) * (w 3 - 2 * w 2 + w 1) / 2)",
+    "notes": "Cancelling lam in the flux difference gives this polynomial update, including its continuous extension to nu = 0."
+  },
+  "w07": {
+    "statement": "∀ nu : ℝ, -1 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (1 + nu) / 2 * w 1 + (1 - nu) / 2 * w 3)",
+    "notes": "The two weights follow by cancelling lam in the update. This includes nu = 0 and the negative half of the range."
+  },
+  "w08": {
+    "statement": "∀ lam u : ℝ, (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = u ^ 2 / 2",
+    "notes": "The jump term vanishes on equal states, including at lam = 0 under Lean’s convention for division."
+  },
+  "w09": {
+    "statement": "¬ (∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - nu * (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - nu * (w 2 - w 1) / 2))))",
+    "notes": "The right weight nu * (nu - 1) / 2 is negative in the interior of the interval."
+  },
+  "w10": {
+    "statement": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - Real.sqrt (((u + u) / 2) ^ 2) * (u - u) / 2 = u ^ 2 / 2",
+    "notes": ""
+  },
+  "w11": {
+    "statement": "∀ lam u : ℝ, (u + u) / 2 - (u - u) / (2 * lam) = u",
+    "notes": "The jump term vanishes on equal states, including at lam = 0 under Lean’s convention for division."
+  },
+  "w12": {
+    "statement": "¬ (∀ lam : ℝ, 0 < lam → lam ≤ (11 : ℝ) / 10 → Scheme.MonotoneOn3 (fun _ : ℝ => True) (fun um1 u0 up1 => u0 - lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + u0) / 2 - (u0 - um1) / (2 * lam)))))",
+    "notes": "The derivative of f is 1 everywhere, so the CFL condition is the same at every state and can be placed outside MonotoneOn3."
+  },
+  "w13": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * (((u0 ^ 2 + up1 ^ 2) / 4 - Real.sqrt (((u0 + up1) / 2) ^ 2) * (up1 - u0) / 2) - ((um1 ^ 2 + u0 ^ 2) / 4 - Real.sqrt (((um1 + u0) / 2) ^ 2) * (u0 - um1) / 2)))",
+    "notes": ""
+  },
+  "w14": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + up1) / 2 - (um1 + u0) / 2))",
+    "notes": ""
+  },
+  "w15": {
+    "statement": "¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - lam * (uL + uR) * (uR ^ 2 - uL ^ 2) / 8) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+    "notes": "I take lam positive with no upper bound because entropy_stability gives no cfl. The default pair gives v = u and entropy potential u³/6. At uL = −1 and uR = 1, Q = −2/3 for every real lam."
+  },
+  "w16": {
+    "statement": "∀ u : ℝ, ((u + Real.sqrt (u ^ 2)) / 2) ^ 2 / 2 + ((u - Real.sqrt (u ^ 2)) / 2) ^ 2 / 2 = u ^ 2 / 2",
+    "notes": ""
+  },
+  "w17": {
+    "statement": "¬ (∀ nu : ℝ, 0 ≤ nu → nu ≤ (3 : ℝ) / 2 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))))))))",
+    "notes": "Each minmod is expanded using min and max. The right interface uses indices 1, 2, 3 and the left uses 0, 1, 2."
+  },
+  "w18": {
+    "statement": "¬ (∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((u0 + Real.sqrt (u0 ^ 2)) / 2 * (u0 - um1) + (u0 - Real.sqrt (u0 ^ 2)) / 2 * (up1 - u0))))",
+    "notes": "Subtracting the old value leaves the increment shown. On the two-cell periodic state (0, 1) its sum is −lam."
+  }
+}

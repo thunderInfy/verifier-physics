@@ -1,0 +1,78 @@
+{
+  "w01": {
+    "statement": "∀ lam u : ℝ, (u + u) / 2 - lam * (u - u) / 4 = u",
+    "notes": ""
+  },
+  "w02": {
+    "statement": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 4 * (u - u) = u ^ 2 / 2",
+    "notes": ""
+  },
+  "w03": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (up1 - u0)) - u0)",
+    "notes": ""
+  },
+  "w04": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))) - u0)",
+    "notes": ""
+  },
+  "w05": {
+    "statement": "¬ (∀ u : ℝ, (u ^ 2 + u * u + u ^ 2) / 12 = u ^ 2 / 2)",
+    "notes": "At u = 1 the numerical flux is 1/4 and the PDE flux is 1/2."
+  },
+  "w06": {
+    "statement": "∃ nu : ℝ, 0 ≤ nu ∧ nu ≤ (11 / 10 : ℝ) ∧ nu ≠ 0 ∧ ¬ Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / (2 * nu)) - ((w 1 + w 2) / 2 - (w 2 - w 1) / (2 * nu))))",
+    "notes": "The nonzero witness nu = 11/10 avoids division by zero. The coefficient of w 3 is then -1/20."
+  },
+  "w07": {
+    "statement": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 2 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 2 * (u - u) = u ^ 2",
+    "notes": ""
+  },
+  "w08": {
+    "statement": "∃ nu : ℝ, 0 ≤ nu ∧ nu ≤ 2 ∧ ¬ Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + (w 2 - nu * (w 2 - w 1) - nu * (w 2 - nu * (w 2 - w 1) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+    "notes": "At nu = 2 the coefficient of w 1 is -2."
+  },
+  "w09": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2) ^ 2) / 4 - max (abs (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) (abs (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2)) / 2 * (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2 - (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2))) - (((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) ^ 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2) / 4 - max (abs (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2)) (abs (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) / 2 * (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))))) - u0)",
+    "notes": ""
+  },
+  "w10": {
+    "statement": "∃ lam : ℝ, 0 < lam ∧ ¬ Scheme.MonotoneOn3 (fun u : ℝ => lam * abs u ≤ 1) (fun (um1 u0 up1 : ℝ) => u0 - lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (Real.sqrt (u0 ^ 2) + Real.sqrt (up1 ^ 2) + Real.sqrt ((Real.sqrt (u0 ^ 2) - Real.sqrt (up1 ^ 2)) ^ 2)) / 4 * (up1 - u0)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (Real.sqrt (um1 ^ 2) + Real.sqrt (u0 ^ 2) + Real.sqrt ((Real.sqrt (um1 ^ 2) - Real.sqrt (u0 ^ 2)) ^ 2)) / 4 * (u0 - um1))))",
+    "notes": "For lam = 1, increasing the stencil from (0, 3/4, 0) to (0, 1, 0) decreases the update from 3/16 to 0."
+  },
+  "w11": {
+    "statement": "∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) = u",
+    "notes": ""
+  },
+  "w12": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (u0 - um1)) - u0)",
+    "notes": ""
+  },
+  "w13": {
+    "statement": "∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧ ¬ Scheme.MonotoneOn3 (fun _ : ℝ => True) (fun (um1 u0 up1 : ℝ) => u0 - lam * (((u0 + up1) / 2 - lam * (up1 - u0) / 2) - ((um1 + u0) / 2 - lam * (u0 - um1) / 2)))",
+    "notes": "Since the flux derivative is 1, the CFL bound is independent of the state. At lam = 1/2 the update decreases from 0 to -1/8 as (0, 0, 0) increases to (0, 0, 1)."
+  },
+  "w14": {
+    "statement": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+    "notes": ""
+  },
+  "w15": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2) ^ 2) / 4 - abs (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2)) / 4 * (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2 - (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2))) - (((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) ^ 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2) / 4 - abs (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) / 4 * (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))))) - u0)",
+    "notes": ""
+  },
+  "w16": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (((u0 + up1) / 2 - lam * (up1 - u0) / 4) - ((um1 + u0) / 2 - lam * (u0 - um1) / 4))) - u0)",
+    "notes": ""
+  },
+  "w17": {
+    "statement": "∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (u - u) = u",
+    "notes": ""
+  },
+  "w18": {
+    "statement": "∀ nu : ℝ, -1 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)",
+    "notes": "With a = -1/2, substituting nu = a * lam gives the displayed update on the full signed range."
+  },
+  "w19": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (Real.sqrt (((u0 + up1) / 2) ^ 2) + (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2) + Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (up1 - u0) / 2) - ((um1 ^ 2 + u0 ^ 2) / 4 - (Real.sqrt (((um1 + u0) / 2) ^ 2) + (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2) + Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (u0 - um1) / 2))) - u0)",
+    "notes": ""
+  }
+}

@@ -1,0 +1,103 @@
+{
+ "duplicates": {
+  "w01": [
+   "schemes/broken-advection-fake-second-order.json #0"
+  ],
+  "w02": [
+   "schemes/burgers-rusanov.json #0"
+  ],
+  "w03": [
+   "schemes/broken-advection-downwind.json #1"
+  ],
+  "w04": [
+   "schemes/ssp/advection-muscl-minmod-rk4.json #1"
+  ],
+  "w05": [
+   "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0"
+  ],
+  "w06": [
+   "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2"
+  ],
+  "w07": [
+   "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0"
+  ],
+  "w08": [
+   "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0"
+  ],
+  "w09": [
+   "schemes/limiters/burgers-muscl-minmod-rusanov.json #1"
+  ],
+  "w10": [
+   "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0"
+  ],
+  "w11": [
+   "schemes/limiters/advection-minmod.json #0"
+  ],
+  "w12": [
+   "schemes/advection-upwind.json #1"
+  ],
+  "w13": [
+   "schemes/broken-advection-lax-wendroff-monotone.json #2"
+  ],
+  "w14": [
+   "schemes/limiters/advection-minmod.json #3"
+  ],
+  "w15": [
+   "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1"
+  ],
+  "w16": [
+   "schemes/broken-advection-fake-second-order.json #1"
+  ],
+  "w17": [
+   "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0"
+  ],
+  "w18": [
+   "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0"
+  ],
+  "w19": [
+   "schemes/burgers-roe-harten-fix.json #1"
+  ]
+ },
+ "ids": {
+  "w01": "schemes/broken-advection-fake-second-order.json #0",
+  "w02": "schemes/burgers-rusanov.json #0",
+  "w03": "schemes/broken-advection-downwind.json #1",
+  "w04": "schemes/ssp/advection-muscl-minmod-rk4.json #1",
+  "w05": "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+  "w06": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+  "w07": "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0",
+  "w08": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+  "w09": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1",
+  "w10": "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+  "w11": "schemes/limiters/advection-minmod.json #0",
+  "w12": "schemes/advection-upwind.json #1",
+  "w13": "schemes/broken-advection-lax-wendroff-monotone.json #2",
+  "w14": "schemes/limiters/advection-minmod.json #3",
+  "w15": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+  "w16": "schemes/broken-advection-fake-second-order.json #1",
+  "w17": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0",
+  "w18": "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+  "w19": "schemes/burgers-roe-harten-fix.json #1"
+ },
+ "input_sha256": {
+  "w01": "d5b44730c58563e8060d123db04ad5351e47ddecbefa6b8cfff90df97172a38c",
+  "w02": "f5d03831867376192c6613e402ffe45707a5a1aaaabfe4e7da78be40f6aad458",
+  "w03": "d2ddbfa197da58ef15fb2ca2ff57d35bdc221ca0213c3a723eb26d54f7c17afb",
+  "w04": "f6507360ba1e877404561042d8d8ab35c8c80eb8ab6c56faf5a3008ff72267de",
+  "w05": "cf51918afd9834a8b984887e614a032fe44ac41175700011d53347412f33c538",
+  "w06": "fba8c79613e8307c51841c33fef6c1d929a638e467b3d249a5b19bc8566d7cbb",
+  "w07": "592e04872e6167ef704f8df0e236e4d632324ebe00c1f6da4684310c9b50d36a",
+  "w08": "6da71d933a938812d8f22112cdfdbd51eee29d0fdc2c0aca313d982659a9ad85",
+  "w09": "1c025ce2748d611d7f5e0e6afed2731bc8c8ca87e0b2e90c8772a3b3ad594ff7",
+  "w10": "378a0e44a433dacee12b52369980d3c9fbe3f9dc94c07cb3d9572696e7d57a03",
+  "w11": "733f5f279a92841900f729eda8770370214a32085b452bedef762736d3d9914f",
+  "w12": "4b0d233e9106a94c69bfe0a7fc89002012a158c54ea4dd800454bcd4ae0ec835",
+  "w13": "57cadf4625b6a8b5e3e7773c16e18ff33a07dd12610173746eeb0e3341e72111",
+  "w14": "48a078aecd4aaf8c20b50b0b12e09b5ad474a70b77139d9e9afcf7dac196a8e6",
+  "w15": "1110ad84c1f9ea78ca0ec56777a9e2c8566ba24bd892986d834af0841d1944ea",
+  "w16": "5d958636af0ca71cae9f238b025b97cbcd09efd774856ded6462a10e1c7512a5",
+  "w17": "8256536276178f74e0cdb31c38b2a96e628c5f77457f3467ed7ad78b454ba58b",
+  "w18": "d7082b755720c3aaea6dbfb08dea3613f7f05264172302df20db131f19201ea1",
+  "w19": "d807e733c5a6633b51ae25019fc14a60b1d43d29bfbe65dcc50a59291e5356ac"
+ }
+}

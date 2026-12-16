@@ -1,0 +1,103 @@
+{
+ "duplicates": {
+  "w01": [
+   "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0"
+  ],
+  "w02": [
+   "schemes/broken-burgers-rusanov-wide-cfl.json #1"
+  ],
+  "w03": [
+   "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1"
+  ],
+  "w04": [
+   "schemes/ssp/advection-muscl-minmod-ssprk54.json #0"
+  ],
+  "w05": [
+   "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0"
+  ],
+  "w06": [
+   "schemes/broken-advection-inconsistent-flux.json #1"
+  ],
+  "w07": [
+   "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0"
+  ],
+  "w08": [
+   "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0"
+  ],
+  "w09": [
+   "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0"
+  ],
+  "w10": [
+   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0"
+  ],
+  "w11": [
+   "schemes/burgers-engquist-osher.json #1"
+  ],
+  "w12": [
+   "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1"
+  ],
+  "w13": [
+   "schemes/broken-advection-lax-wendroff-monotone.json #1"
+  ],
+  "w14": [
+   "schemes/limiters/advection-superbee.json #0"
+  ],
+  "w15": [
+   "schemes/limiters/broken-advection-minmod-monotone.json #1"
+  ],
+  "w16": [
+   "schemes/broken-advection-ftcs.json #0"
+  ],
+  "w17": [
+   "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3"
+  ],
+  "w18": [
+   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0"
+  ],
+  "w19": [
+   "schemes/broken-burgers-roe-no-entropy-fix.json #4"
+  ]
+ },
+ "ids": {
+  "w01": "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}] #0",
+  "w02": "schemes/broken-burgers-rusanov-wide-cfl.json #1",
+  "w03": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #1",
+  "w04": "schemes/ssp/advection-muscl-minmod-ssprk54.json #0",
+  "w05": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #0",
+  "w06": "schemes/broken-advection-inconsistent-flux.json #1",
+  "w07": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #0",
+  "w08": "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+  "w09": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #0",
+  "w10": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}] #0",
+  "w11": "schemes/burgers-engquist-osher.json #1",
+  "w12": "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}] #1",
+  "w13": "schemes/broken-advection-lax-wendroff-monotone.json #1",
+  "w14": "schemes/limiters/advection-superbee.json #0",
+  "w15": "schemes/limiters/broken-advection-minmod-monotone.json #1",
+  "w16": "schemes/broken-advection-ftcs.json #0",
+  "w17": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #3",
+  "w18": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+  "w19": "schemes/broken-burgers-roe-no-entropy-fix.json #4"
+ },
+ "input_sha256": {
+  "w01": "7c39c70b4827dfb2c751fe6294f58da0c6e3f2f4f7dc5af66d530367d6954647",
+  "w02": "8338994df7ffdc82704bca2fc9d1963896379f35fdbb547e95195df6811f89e3",
+  "w03": "a6c241185bf476efa4371b45b44fdf87a9ae24ed62611639e9a5891a96bf4106",
+  "w04": "12b68c5ce29eb245a63af3d1c4f9b6ba91f30f8cb97a5f69c6c59b7d18200240",
+  "w05": "c769418e8e4e7dcbd0bafe75f1ef9605e18eafe02720591619a78da3bbe4eeea",
+  "w06": "78e3c543ec8f404f21c4feea3dd71819d1dc0dd1568787809ffc3c254b2c6c34",
+  "w07": "bc3a2226c60b92d6327e19fc47cabafc649262d5ea2aa0b178c4d4e2fbe6811e",
+  "w08": "82cf26c7ebab39c86f282d999993498964ac7d2c1e34d9180cd090eb63ff9c32",
+  "w09": "64d0eb86ca0a67e05d50a0c7fd04027cf3244969ef422c6a4c6ca92d8ed22ab7",
+  "w10": "973a78294a6e58b77499e7ac39286513cb6fd3caccd4db06c530bb2a91e01b5f",
+  "w11": "a09b73774eed5bf9a96d3e939701093bcce94e45621b67e5d99c975c759288e5",
+  "w12": "15d23064f4f2604b59754355b2854616b041d70290c3c1d188b1efbca87745d3",
+  "w13": "5fd02cbc4649408e379f45bf892bb80fddbb14fd1c1be148ef6b7992476e49ef",
+  "w14": "d7916dc3f2a74e7c5dc666c383b7cc084cbe7241297b8bbbc7a8ea9bd58c3a00",
+  "w15": "ad7806b672ee9c6919194ca27fb9e8dd2e1cbb6155279ed773c79da48487c5cf",
+  "w16": "756fcaaea052eaa436067ac32cf11c5690edee5f1d54bd62e92e9a6c47314706",
+  "w17": "385ae70f1baa4a74a166b78ebfda2791084766bfa93cadbf9259bf79ef94ae8d",
+  "w18": "ec1b32d9025ef8d0b0565e958d8356f7fcbdbba5c3b9f3c4a253791714fcd267",
+  "w19": "f0a6a0b72800df6ad147211b8d09264075b30f6e920a3aa3693cdcf5a8f5e37c"
+ }
+}

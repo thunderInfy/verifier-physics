@@ -1,0 +1,21 @@
+[
+ "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}] #0",
+ "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+ "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}] #0",
+ "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}] #0",
+ "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}] #0",
+ "schemes/advection-upwind.json #1",
+ "schemes/broken-advection-downwind.json #1",
+ "schemes/broken-advection-fake-second-order.json #0",
+ "schemes/broken-advection-fake-second-order.json #1",
+ "schemes/broken-advection-lax-friedrichs-wide-cfl.json #2",
+ "schemes/broken-advection-lax-wendroff-monotone.json #2",
+ "schemes/burgers-roe-harten-fix.json #1",
+ "schemes/burgers-rusanov.json #0",
+ "schemes/limiters/advection-minmod.json #0",
+ "schemes/limiters/advection-minmod.json #3",
+ "schemes/limiters/broken-advection-lw-flux-form-tvd.json #0",
+ "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1",
+ "schemes/limiters/burgers-muscl-minmod-rusanov.json #1",
+ "schemes/ssp/advection-muscl-minmod-rk4.json #1"
+]

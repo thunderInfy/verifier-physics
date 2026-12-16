@@ -1,0 +1,99 @@
+{
+ "duplicates": {
+  "w01": [
+   "schemes/broken-advection-downwind.json #2"
+  ],
+  "w02": [
+   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0"
+  ],
+  "w03": [
+   "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1"
+  ],
+  "w04": [
+   "schemes/broken-advection-inconsistent-flux.json #0"
+  ],
+  "w05": [
+   "schemes/broken-burgers-scaled-flux.json #0"
+  ],
+  "w06": [
+   "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1"
+  ],
+  "w07": [
+   "schemes/advection-lax-friedrichs.json #2"
+  ],
+  "w08": [
+   "schemes/burgers-lax-friedrichs.json #0"
+  ],
+  "w09": [
+   "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0"
+  ],
+  "w10": [
+   "schemes/broken-burgers-roe-no-entropy-fix.json #0"
+  ],
+  "w11": [
+   "schemes/advection-lax-friedrichs.json #0"
+  ],
+  "w12": [
+   "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3"
+  ],
+  "w13": [
+   "schemes/broken-burgers-roe-no-entropy-fix.json #1"
+  ],
+  "w14": [
+   "schemes/broken-advection-ftcs.json #1"
+  ],
+  "w15": [
+   "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0"
+  ],
+  "w16": [
+   "schemes/burgers-engquist-osher.json #0"
+  ],
+  "w17": [
+   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+   "schemes/limiters/broken-advection-superbee-wide-cfl.json #0"
+  ],
+  "w18": [
+   "schemes/broken-burgers-nonconservative.json #0"
+  ]
+ },
+ "ids": {
+  "w01": "schemes/broken-advection-downwind.json #2",
+  "w02": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}] #0",
+  "w03": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #1",
+  "w04": "schemes/broken-advection-inconsistent-flux.json #0",
+  "w05": "schemes/broken-burgers-scaled-flux.json #0",
+  "w06": "benchmark/outside [\"harten-q-quadratic-advection.json\", {}] #1",
+  "w07": "schemes/advection-lax-friedrichs.json #2",
+  "w08": "schemes/burgers-lax-friedrichs.json #0",
+  "w09": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}] #0",
+  "w10": "schemes/broken-burgers-roe-no-entropy-fix.json #0",
+  "w11": "schemes/advection-lax-friedrichs.json #0",
+  "w12": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #3",
+  "w13": "schemes/broken-burgers-roe-no-entropy-fix.json #1",
+  "w14": "schemes/broken-advection-ftcs.json #1",
+  "w15": "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}] #0",
+  "w16": "schemes/burgers-engquist-osher.json #0",
+  "w17": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}] #0",
+  "w18": "schemes/broken-burgers-nonconservative.json #0"
+ },
+ "input_sha256": {
+  "w01": "6f294dde7a44cdd61dfbe0b6a6b508b4dc008b54648e30e5c929c79bc05400e6",
+  "w02": "968caae24d65b50959edf132a8ee7d358da22bb7fb4d45dc81dd2304209e4ecc",
+  "w03": "4ece0bc30cded2c544d076b48f187e9a48547f4e8728a0b0d480fce6398d33ad",
+  "w04": "1eff4ff206d70eb0c9bed5090b4e8be22286ff8c70e8367c795bc9ab61ebf8ba",
+  "w05": "4f56da7506f6091aef62349d431f42f7c73ec0de142259df0245b749b17e0f50",
+  "w06": "40a44ded31cc07c0f217a02979b5e20c6058a7182cac5b54d0c7d6deb75c02e0",
+  "w07": "b4ac553f892989338dbc886d329dda152a47fc5e15273ecb3320a22b36e42fea",
+  "w08": "1e6859aad272516b050c34a3a4da2f30469ba556a0f0bfd8de50c0ad76059b95",
+  "w09": "46d649b8fe329b53ee5c241dc28d83674db84ceb50e9b3e2499a64e79ad45516",
+  "w10": "8ab12e8c3ebfa8969525b5c80d5bfeec421025f52856cbbcd011efb0bcabcc1a",
+  "w11": "eeda8a95aaee4e5dd80ab0e312f52197d6359965e7f45ab661b99cc0a4a36694",
+  "w12": "cd87521f6114b7e58a46b16661e4ff07275c10284ee58ab834e461e1e99a06b8",
+  "w13": "4c49573b523ba7b088d073ce45f67261e5394a45a3e325e33a5744b296b79e94",
+  "w14": "c9b7d4d12ae31aba4752b738c5715b7ec293ce41a6902ef4b1b386f5a8307447",
+  "w15": "d46d5d59975f3d0d8a1fa6bf436c5cec559f888f7473b1c8caa5e766f6035717",
+  "w16": "6645f17cbfc44bc18431c462c10ae63f21f267598abc1cf0a6dc625ff24cae22",
+  "w17": "5108dde0a36cd7b8f80d30f66d3127c380e6e74c1bf03fc3266e269cace06c69",
+  "w18": "a1ca7e260d5275a586363dd7ab3f08c9c46db8ba81252aef26115d45549fd3da"
+ }
+}

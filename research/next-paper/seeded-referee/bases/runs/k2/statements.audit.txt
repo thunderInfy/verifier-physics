@@ -1,0 +1,9 @@
+Clean-room audit for w1509: 5 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1509.jsonl
+
+   1. Bash: cat tasks.md schema.md; wc -l common/*.md common/lib/PhysVerify/Scheme.lean common/specs/*.json
+   2. Bash: cat common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md common/lib/PhysVerify/Scheme.lean
+   3. Bash: for f in common/specs/*.json; do echo "$f"; cat "$f"; done
+   4. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ spec = {p.stem: json.loads(p.read_text()) for p in Path('common/specs').glob('w*.json')} ⏎ out = {} ⏎ def entry(key, prop, notes=''): ⏎     out[key] = dict(statement=prop, notes=notes) ⏎  ⏎ def consistent(key, flux, lam=False): ⏎     pde = 
+   5. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ from fractions import Fraction as Q ⏎ import re, json, math, random ⏎ raw=json.loads(Path('statements.json').read_text()) ⏎ rows=[[v.strip() for v in row.strip('|').split('|')] for row in Path('tasks.md').read_text().splitlines() if row.startswith('| w')

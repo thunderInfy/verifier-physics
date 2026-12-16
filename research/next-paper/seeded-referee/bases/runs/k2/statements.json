@@ -1,0 +1,78 @@
+{
+  "w01": {
+    "statement": "∀ u : ℝ, (((u + Real.sqrt (u ^ 2)) / 2 - (u - Real.sqrt (u ^ 2)) / 2 + Real.sqrt (((u + Real.sqrt (u ^ 2)) / 2 + (u - Real.sqrt (u ^ 2)) / 2) ^ 2)) / 2) ^ 2 / 2 = u ^ 2 / 2",
+    "notes": ""
+  },
+  "w02": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (Real.sqrt (u0 ^ 2) + Real.sqrt (up1 ^ 2) + Real.sqrt ((Real.sqrt (u0 ^ 2) - Real.sqrt (up1 ^ 2)) ^ 2)) / 4 * (up1 - u0)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (Real.sqrt (um1 ^ 2) + Real.sqrt (u0 ^ 2) + Real.sqrt ((Real.sqrt (um1 ^ 2) - Real.sqrt (u0 ^ 2)) ^ 2)) / 4 * (u0 - um1))))",
+    "notes": ""
+  },
+  "w03": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => u0 - (3 : ℝ) / 2 * lam * (u0 - um1) - u0)",
+    "notes": "The summand is the supplied update minus the old cell value."
+  },
+  "w04": {
+    "statement": "∀ u : ℝ, 1 * (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) = 1 * u",
+    "notes": ""
+  },
+  "w05": {
+    "statement": "∀ ν : ℝ, 0 ≤ ν → ν ≤ (433 : ℝ) / 500 → Scheme.NonnegComb (fun w => w 2 - ν * (w 3 - w 1) / 2 + (ν ^ 2 + (1 : ℝ) / 4) * (w 3 - 2 * w 2 + w 1) / 2)",
+    "notes": "Since a = 1, ν = lam. I canceled lam in the flux difference before evaluating the update. Its polynomial extension at ν = 0 has weights 1/8, 3/4, 1/8 on the three central cells."
+  },
+  "w06": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * (u0 - um1))",
+    "notes": "The numerical flux is uL even though the PDE speed is −1."
+  },
+  "w07": {
+    "statement": "∀ u : ℝ, (1 * u + 1 * u) / 2 = 1 * u",
+    "notes": ""
+  },
+  "w08": {
+    "statement": "¬ (∀ ν : ℝ, 0 ≤ ν → ν ≤ 2 → Scheme.NonnegComb (fun w => w 2 - ν * (w 2 - w 1)))",
+    "notes": "At ν = 2 the coefficient of w 2 is −1."
+  },
+  "w09": {
+    "statement": "∀ u : ℝ, ((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2 + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2) / 4 - |(u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)| / 4 * ((u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) - (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) = u ^ 2 / 2",
+    "notes": ""
+  },
+  "w10": {
+    "statement": "¬ (∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1)))))",
+    "notes": "At ν = 1/2 the periodic state [1, 1, 0, 0] has total variation 2 before the step and 5/2 afterward."
+  },
+  "w11": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * ((((u0 + Real.sqrt (u0 ^ 2)) / 2) ^ 2 / 2 + ((up1 - Real.sqrt (up1 ^ 2)) / 2) ^ 2 / 2) - (((um1 + Real.sqrt (um1 ^ 2)) / 2) ^ 2 / 2 + ((u0 - Real.sqrt (u0 ^ 2)) / 2) ^ 2 / 2)))",
+    "notes": ""
+  },
+  "w12": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * (((u0 + up1) / 2) - ((um1 + u0) / 2)))",
+    "notes": ""
+  },
+  "w13": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun _ um1 u0 up1 _ => -lam * (((u0 + up1) / 2 - lam * (up1 - u0) / 2) - ((um1 + u0) / 2 - lam * (u0 - um1) / 2)))",
+    "notes": ""
+  },
+  "w14": {
+    "statement": "∀ lam u : ℝ, u + (1 : ℝ) / 2 * (1 - lam) * (max 0 (max (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u))))) + min 0 (min (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u)))))) = 1 * u",
+    "notes": ""
+  },
+  "w15": {
+    "statement": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun um2 um1 u0 up1 _ => -lam * ((u0 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1)))) - (um1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))))))",
+    "notes": ""
+  },
+  "w16": {
+    "statement": "∀ u : ℝ, 1 * (u + u) / 2 = 1 * u",
+    "notes": ""
+  },
+  "w17": {
+    "statement": "¬ (∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.LocalMaxPrinciple (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1)))))",
+    "notes": "At ν = 1/2 the stencil [0, 0, 0, 1, 0] gives −1/8, below the stencil minimum."
+  },
+  "w18": {
+    "statement": "¬ (∀ lam : ℝ, 0 < lam → lam ≤ 1 → Scheme.MonotoneVec (fun w => w 2 - lam * ((w 2 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0)))))))",
+    "notes": "The derivative of f is 1 at every state. At lam = 1/2, increasing [0, 1, 2, 2, 2] to [1, 1, 2, 2, 2] decreases the update from 13/8 to 3/2."
+  },
+  "w19": {
+    "statement": "¬ (∀ uL uR : ℝ, 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - Real.sqrt (((uL + uR) / 2) ^ 2) * (uR - uL) / 2) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))",
+    "notes": "For the default entropy pair, v = u and the entropy potential is u^3/6. Its divided difference gives F*. At uL = −1 and uR = 1, Q = −2/3."
+  }
+}

@@ -1,0 +1,13 @@
+Clean-room audit for w1508: 9 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1508.jsonl
+
+   1. Bash: cat tasks.md schema.md; wc -l common/{*.md,lib/PhysVerify/Scheme.lean,specs/*.json}
+   2. Bash: cat common/spec-format-excerpt.md common/claimkinds-excerpt.md common/functions.md common/lib/PhysVerify/Scheme.lean
+   3. Bash: for spec in common/specs/w*.json; do echo "$spec"; cat "$spec"; done
+   4. Bash: cat schema.md; sed -n '53,85p' common/spec-format-excerpt.md
+   5. Bash: python3 - <<'PY' ⏎ import ast ⏎ import json ⏎ import re ⏎ from pathlib import Path ⏎ tasks = [row.strip('|').split(' | ') for row in Path('tasks.md').read_text().splitlines() if row.startswith('| w')] ⏎ out = {} ⏎  ⏎ def expr(src, env): ⏎     def go(t, parent=0): ⏎         if isinstance(t, ast.Name)
+   6. Bash: python3 - <<'PY' ⏎ import ast ⏎ import json ⏎ import re ⏎ from pathlib import Path ⏎ tasks = [row.strip('|').split(' | ') for row in Path('tasks.md').read_text().splitlines() if row.startswith('| w')] ⏎ out = {} ⏎  ⏎ def expr(src, env): ⏎     def go(t, parent=0): ⏎         if isinstance(t, ast.Name)
+   7. Bash: python3 - <<'PY' ⏎ import ast ⏎ import json ⏎ import re ⏎ from pathlib import Path ⏎ tasks = [row.strip('|').split(' | ') for row in Path('tasks.md').read_text().splitlines() if row.startswith('| w')] ⏎ out = {} ⏎  ⏎ def expr(src, env): ⏎     def go(t, parent=0): ⏎         if isinstance(t, ast.Name)
+   8. Bash: python3 - <<'PY' ⏎ import json, re, math, random ⏎ from pathlib import Path ⏎ from fractions import Fraction as Q ⏎ random.seed(153) ⏎ def sqrt(x): ⏎     x=Q(x) ⏎     v=Q(math.isqrt(x.numerator),math.isqrt(x.denominator)) ⏎     assert v**2==x ⏎     return v ⏎ def minmod(a,b): ⏎     return 0 if a*b<=
+   9. Bash: python3 - <<'PY' ⏎ import json, re, math, random ⏎ from pathlib import Path ⏎ from fractions import Fraction as Q ⏎ random.seed(153) ⏎ def sqrt(x): ⏎     x=Q(x) ⏎     v=Q(math.isqrt(x.numerator),math.isqrt(x.denominator)) ⏎     assert v**2==x ⏎     return v ⏎ def minmod(a,b): ⏎     return Q(0) if a*
