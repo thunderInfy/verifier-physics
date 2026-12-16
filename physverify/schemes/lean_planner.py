@@ -9,7 +9,7 @@ from fractions import Fraction
 
 from ..expr import E, lit, parse, substitute, to_str, var, variables
 from . import checks, poly as P, univariate
-from .lean_cert import poly_lean, rat, real
+from .lean_cert import IFACE, Unsupported, poly_lean, rat, real
 
 def _first(*alts: tuple[str, ...]) -> str:
     """`first | ...` over tactic chains. Each chain's steps are joined by `<;>`, so a step that closes the
@@ -66,6 +66,47 @@ def _phi(spec: dict, L: dict) -> list[str]:
     return out
 
 
+def _sqrt_nodes(e: E) -> list:
+    """The sqrt nodes of e, outermost first."""
+    return ([e] if e.kind == "sqrt" else []) + [s for y in e.args for s in _sqrt_nodes(y)]
+
+
+def _exact_root(arg: E, L: dict) -> P.Poly | None:
+    """r when the normal form of arg (interface variables read as the state variable, as the statement
+    reads them) is r^2 with r non-negative by form, the case where `poly.sqrt` returns r; else None."""
+    try:
+        t = P.from_expr(substitute(arg, {f"{c}{s}": var(c) for c in L["state"] for s in IFACE}),
+                        positive=L["positive"])
+    except P.Undecided:
+        return None
+    root = P.square_root(t)
+    return root if root is not None and P._obviously_nonneg(root) else None
+
+
+def _exact_root_steps(L: dict, k: int) -> str:
+    """For each square root in the consistency statement whose argument is an exact square of a
+    non-negative-by-form r: `try` rewriting sqrt(arg) to r (arg = r^2 by RING, then Real.sqrt_sq),
+    outermost first. A step that fails leaves the goal as it was."""
+    names = {b: b for b in L["binders"]}
+    names.update({c: f"(q {j})" for j, c in enumerate(L["state"])})
+    stmt = {**names, **{f"{c}{s}": f"(q {j})" for j, c in enumerate(L["state"]) for s in IFACE}}
+    steps, seen = [], set()
+    for node in _sqrt_nodes(L["nf"][k]) + _sqrt_nodes(L["flux"][k]):
+        try:
+            arg = _r(node.args[0], stmt, L)
+            root = _exact_root(node.args[0], L)
+            rhs = None if root is None else poly_lean(root, names)
+        except Unsupported:
+            continue
+        if rhs is None or arg in seen:
+            continue
+        seen.add(arg)
+        h = f"hK{len(steps)}"
+        steps.append(f"try (have {h} : Real.sqrt {arg} = {rhs} := (by rw [show {arg} = {rhs} ^ (2 : ℕ) by "
+                     f"{RING}]; exact Real.sqrt_sq (by positivity)); rw [{h}])\n")
+    return "".join(steps)
+
+
 def proof(spec: dict, L: dict, r: dict, k: int) -> str:
     check, w = r["check"], r["witness"]
     m = L["m"]
@@ -82,7 +123,7 @@ def proof(spec: dict, L: dict, r: dict, k: int) -> str:
         return (f"intro h\nhave := h {_args(L, env)} {len(cells) - 1} {u} {dom}\n"
                 "simp [stepSum, Fin.sum_univ_succ] at this\nnorm_num at this")
     if check == "consistency" and r["status"] == checks.VERIFIED:
-        return f"{_intro_binders(L)} q hq\n" + RING
+        return f"{_intro_binders(L)} q hq\n" + _exact_root_steps(L, k) + RING
     if check == "consistency":
         pt = {x: Fraction(v) for x, v in w["point"].items()}
         q = [pt.get(c, Fraction(1 if c in L["dom"] else 0)) for c in L["state"]]

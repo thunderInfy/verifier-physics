@@ -110,3 +110,17 @@ def test_godunov_max_form_is_consistent_and_a_broken_twin_is_refuted():
                    flux.replace(" + sqrt((((", " - sqrt((((", 1)):           # min(a, b) = (a + b - |a - b|)/2
         twin = {**spec, "scheme": {**spec["scheme"], "numerical_flux": broken}}
         assert checks.consistency(twin)["status"] == checks.REFUTED, broken
+
+
+def test_lean_proof_rewrites_only_the_nonnegative_exact_root():
+    """The planner's consistency proof for the max form rewrites sqrt(arg) = u^2/2 before `ring` (Lean's
+    simp set cannot); sqrt(u^2), whose root u can be negative, gets no step."""
+    from physverify.schemes import lean_cert, lean_planner
+    spec = load(MAX_FORM)
+    obs = lean_cert.obligations(spec, checks.consistency(spec), "s0")
+    proof = dict((n, p) for n, _, p in obs)["s0_consistency_0"]
+    steps = [line for line in proof.splitlines() if line.startswith("try (have ")]
+    assert len(steps) == 1 and steps[0].startswith("try (have hK0 : Real.sqrt ")
+    assert " = (((1 : ℝ) / 2) * (q 0) ^ (2 : ℕ)) := (by rw [show " in steps[0]
+    assert steps[0].endswith("exact Real.sqrt_sq (by positivity)); rw [hK0])")
+    assert proof.endswith(lean_planner.RING)
