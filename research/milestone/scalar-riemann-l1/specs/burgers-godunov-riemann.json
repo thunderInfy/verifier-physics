@@ -1,0 +1,43 @@
+{
+ "name": "Godunov for Burgers, F = max(f(max(uL, 0)), f(min(uR, 0))) with max(a, b) = (a + b + |a - b|)/2: L1 Riemann study",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2"
+ },
+ "named_claims": [
+  "conservative",
+  "converges_to_riemann_solution"
+ ],
+ "claims": {
+  "riemann": {
+   "cfl": "1",
+   "x0": "1/2",
+   "lams": [
+    "2/5",
+    "37/100"
+   ],
+   "cases": [
+    {
+     "name": "shock",
+     "uL": "2",
+     "uR": "1",
+     "T": "1/7"
+    },
+    {
+     "name": "one-sided rarefaction",
+     "uL": "1",
+     "uR": "2",
+     "T": "1/7"
+    },
+    {
+     "name": "transonic rarefaction",
+     "uL": "-1",
+     "uR": "2",
+     "T": "1/7"
+    }
+   ]
+  }
+ }
+}

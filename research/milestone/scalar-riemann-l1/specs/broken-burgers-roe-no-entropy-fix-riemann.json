@@ -1,0 +1,31 @@
+{
+ "name": "BROKEN: Roe (Murman) flux for Burgers without an entropy fix: L1 Riemann study on transonic data",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
+ },
+ "named_claims": [
+  "conservative",
+  "converges_to_riemann_solution"
+ ],
+ "claims": {
+  "riemann": {
+   "cfl": "1",
+   "x0": "1/2",
+   "lams": [
+    "2/5",
+    "37/100"
+   ],
+   "cases": [
+    {
+     "name": "transonic rarefaction",
+     "uL": "-1",
+     "uR": "2",
+     "T": "1/7"
+    }
+   ]
+  }
+ }
+}

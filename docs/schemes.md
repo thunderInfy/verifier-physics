@@ -62,7 +62,7 @@ code: an `exact` verdict that Lean has not replayed rests on this Python.
 | `hyperbolic` (systems) | hyperbolicity | equivalent | exact |
 | `positive_depth_under_cfl` (systems) | depth_positivity (Riemann runs) | necessary | empirical |
 | | depth_positivity_exact | equivalent | exact |
-| `converges_to_riemann_solution` (systems) | riemann_l1 | necessary | empirical |
+| `converges_to_riemann_solution` (systems; scalar Burgers) | riemann_l1 (scalar: `scalar_riemann.study`, exact cell averages of the entropy solution, boundary certificate before each run) | necessary | empirical |
 | `stated_identity` | stated_identity | equivalent | exact Python (the `poly.py` normal form is trusted); no Lean meaning |
 
 SSP and class claims: [class-theorems.md](class-theorems.md).
@@ -145,6 +145,18 @@ the error changed by under 10%, `UNKNOWN` otherwise. Two state pairs, (-1, 1) an
 fix is `REFUTED_EMPIRICALLY` (its error on (-1, 1) is exactly T at both dt/dx and on every grid: the step is a
 fixed point). Roe with Harten's fix, Engquist-Osher, Rusanov and Lax-Friedrichs are `NOT_REFUTED`, at observed
 order about 0.8, still rising at N = 1600; we have not pinned down the asymptotic rate.
+
+**Scalar Riemann L1 (`scalar_riemann.py`, row riemann_l1).** For Burgers and `claims.riemann` = {cfl, x0, lams,
+cases: [{name, uL, uR, T}]}, the L1 error at T against the exact cell averages of the entropy solution (shock or
+centred fan, integrated in closed form with Fractions; `burgers_riemann_averages` takes any cell edges, so it can
+score any solver's cell averages). Each case at dt/dx 2/5 and 37/100, each checked exactly against
+dt/dx·max|u0| <= cfl. Before each run an exact certificate: with steps = ceil(T·N/lam) and stencil radius r, at
+least r·steps + 1 cells on each side of x0 hold the far-field value, so the run on [0, 1] equals the whole-line
+run bit for bit; if it fails the row is `UNKNOWN` and nothing runs. After the run both boundary cells must hold uL
+and uR exactly. Verdict as for the systems study (falling at order >= 0.3: `NOT_REFUTED`; settled within 10%:
+`REFUTED_EMPIRICALLY`). The twin in `research/milestone/scalar-riemann-l1/specs/`: the Godunov flux is
+`NOT_REFUTED`, the Roe flux without a fix on (-1, 2) `REFUTED_EMPIRICALLY` (a stationary expansion shock, L1 near
+T). Preregistered order bands and the tables: `research/milestone/scalar-riemann-l1/`.
 
 ## Entropy
 

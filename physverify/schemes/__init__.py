@@ -41,7 +41,7 @@ from ..defined import (as_written, denominator_nodes, monomial_in, not_decided, 
                        zero_state)
 from ..expr import lit, parse, substitute
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
-from . import harten_class, ssp_class
+from . import harten_class, scalar_riemann, ssp_class
 
 CLASS_ONLY = {"ssp_class_preserves": ssp_class.ssp_class, "ssp_coefficient": ssp_class.ssp_coefficient,
               "tvd_monotone_class": harten_class.monotone_class, "tvd_limiter_class": harten_class.limiter_class}
@@ -541,6 +541,7 @@ def _nonempty(spec: dict, rows: list[dict]) -> list[dict]:
 # it returns for a spec. Every other checker returns one row, named after the function.
 ROWS_OF = {("convergence", "studies"): convergence.study_keys,
            ("systems", "riemann_studies"): lambda spec: ["depth_positivity", "riemann_l1"],
+           ("scalar_riemann", "study"): lambda spec: ["riemann_l1"],
            ("shock", "study"): lambda spec: ["shock_speed"],
            ("entropy", "study"): lambda spec: ["entropy_rarefaction"]}
 
@@ -656,6 +657,8 @@ def _rows(spec: dict, names, shock_grids, rarefaction_grids, riemann_grids) -> l
         run(fixedjump.stationary_shock_rh_violation, spec)
     if "entropy_rarefaction" in params:
         run(entropy.study, spec, rarefaction_grids)
+    if "riemann" in params:                               # the scalar riemann_l1 (systems: systems.check_all)
+        run(scalar_riemann.study, spec, riemann_grids)
     if "consistent_order" in params or "consistent_order_p" in names:
         run(linear.truncation_order, spec)
         if "converges_order_p" in names:
