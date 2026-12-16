@@ -1,0 +1,35 @@
+{
+ "claims": {
+  "stated_identity": {
+   "branches": [
+    {
+     "target": "uL^2/2",
+     "when": [
+      "uL + uR >= 0"
+     ]
+    },
+    {
+     "target": "uR^2/2",
+     "when": [
+      "0 >= uL + uR"
+     ]
+    }
+   ],
+   "form": "flux_equality",
+   "let": {
+    "q_hat": "(uL + uR)/2"
+   },
+   "lhs": "uL^2/2 + min(q_hat, 0)*(uR - uL)"
+  }
+ },
+ "name": "BA-04 part 2 and BA-03 reading B: the Roe solver's flux in wave form, f(uL) + min(q_hat, 0) (uR - uL) with q_hat = (uL + uR)/2, equals the single-wave flux F* = f(uL) if s >= 0, f(uR) if s <= 0, for all states",
+ "named_claims": [
+  "stated_identity"
+ ],
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
+ }
+}

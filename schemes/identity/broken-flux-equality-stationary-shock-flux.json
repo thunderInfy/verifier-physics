@@ -1,0 +1,22 @@
+{
+ "claims": {
+  "stated_identity": {
+   "domain": [
+    "uL > uR"
+   ],
+   "form": "flux_equality",
+   "lhs": "uL^2/2",
+   "target": "uR^2/2"
+  }
+ },
+ "name": "BROKEN twin of BA-01 part 2: f(uL) = f(uR) for all shock data (the condition s = 0 dropped)",
+ "named_claims": [
+  "stated_identity"
+ ],
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
+ }
+}

@@ -137,6 +137,10 @@ def identity_rows(spec: dict) -> list[dict]:
         own = schemes[ref] if isinstance(ref, str) else {"scheme": ref}
         if not isinstance(own["scheme"], dict) or not isinstance(s["stated_identity"], dict):
             raise ValueError(f"identities.{slug}: scheme and stated_identity must be objects")
+        lets = list(s["stated_identity"].get("let", {}))
+        if lets != sorted(lets):        # `dump` sorts keys, and a later let may use an earlier one
+            raise ValueError(f"identities.{slug}: let names must be in sorted order (the rows are written with "
+                             f"sorted keys, which would change the order of substitution): {lets}")
         row = copy.deepcopy({"name": s["name"], "pde": spec["system"]["pde"], "scheme": own["scheme"]})
         row.update(copy.deepcopy({"params": own["params"]} if "params" in own else {}))
         row.update(named_claims=["stated_identity"], claims={"stated_identity": copy.deepcopy(s["stated_identity"])})

@@ -1,0 +1,27 @@
+{
+ "claims": {
+  "stated_identity": {
+   "domain": [
+    "0 > uL",
+    "uR > 0"
+   ],
+   "form": "flux_equality",
+   "let": {
+    "q_m": "(uL + uR)/2",
+    "s1": "(uL + q_m)/2"
+   },
+   "lhs": "uL^2/2 + s1*(q_m - uL)",
+   "target": "godunov"
+  }
+ },
+ "name": "BROKEN twin of BA-09 reading B: the two-wave fix with q_m = (uL + uR)/2 (the full-HLL middle state) instead of the sonic point",
+ "named_claims": [
+  "stated_identity"
+ ],
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
+ }
+}

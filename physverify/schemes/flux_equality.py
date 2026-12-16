@@ -281,7 +281,8 @@ def _hook(assign: dict, extra: list):
 
 def _cells(exprs: list[E], base: list) -> list[tuple[list, list]]:
     """[(conditions, [(N, Dn) for each expression])] for the closed sign cells of every |x| in exprs inside the
-    conjunction `base`, those with a point over Q; together they cover base."""
+    conjunction `base`, those with a point over Q; together they cover base, except the cells on which a
+    denominator normalises to 0 (identity.ZeroDenominator): the expressions have a value nowhere on those."""
     extra = [_poly(lin) for lin, _ in base]
     todo, out = [{}], []
     while todo:
@@ -296,6 +297,8 @@ def _cells(exprs: list[E], base: list) -> list[tuple[list, list]]:
             todo += [{**assign, checks._key(sp.x): (sp.x, s)} for s in (1, -1)]
             if len(todo) + len(out) > limits.MAX_SIGN_CELLS:
                 raise P.Undecided(f"more than {limits.MAX_SIGN_CELLS} sign cells (limits.MAX_SIGN_CELLS)")
+            continue
+        except I.ZeroDenominator:
             continue
         out.append((conds, vals))
     return out

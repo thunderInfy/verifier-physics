@@ -73,6 +73,32 @@ def test_every_old_row_is_generated_unchanged_and_judged_the_same(spec, reports)
         assert schemes.check(old) == reports[slug], slug
 
 
+def test_every_identity_row_is_the_bench_file_and_judged_as_expected(spec, checked):
+    """The flux-equality identities of the milestone claims: each generated row is schemes/identity/<slug>.json
+    (the bench copy tests/test_stated_identity.py reads, with its expected verdict) and the committed generated
+    file."""
+    from test_stated_identity import EXPECTED
+    rows = dict(zip(S.identity_slugs(spec), S.identity_rows(spec)))
+    assert len(rows) == 28 and set(rows) <= set(EXPECTED)
+    for slug, row in rows.items():
+        path = ROOT / "schemes" / "identity" / f"{slug}.json"
+        assert row == json.loads(path.read_text()) == json.loads((OUT / f"{slug}.json").read_text()), slug
+        (v,) = checked(schemes.load(path))["claims"]
+        assert v["verdict"] == EXPECTED[slug], slug
+
+
+def test_identity_rows_refuse_what_the_format_does_not_say(spec):
+    for change in (lambda s: s["identities"][0].update(slug=s["schemes"][0]["slug"]),    # a scheme's file
+                   lambda s: s["identities"][0].update(scheme="roe"),                     # no such scheme
+                   lambda s: s["identities"][0].update(claims={}),                        # a typo'd key
+                   # dump sorts keys: lets out of order would be substituted in another order
+                   lambda s: s["identities"][0]["stated_identity"].update(let={"b": "uL", "a": "b"})):
+        s = copy.deepcopy(spec)
+        change(s)
+        with pytest.raises(ValueError):
+            S.identity_rows(s)
+
+
 def test_godunov_verdicts_as_observed(reports):
     got = {v["claim"]: v["verdict"] for v in reports["godunov"]["claims"]}
     assert got == GODUNOV

@@ -317,6 +317,435 @@
    }
   }
  ],
+ "identities": [
+  {
+   "slug": "flux-equality-murman-godunov-shock",
+   "name": "BA-01 part 1, reading B: the single-wave (Roe/Murman) flux equals the Godunov flux for shock data uL > uR",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov",
+    "domain": [
+     "uL > uR"
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-stationary-shock-flux",
+   "name": "BA-01 part 2: for shock data with s = (uL + uR)/2 = 0, f(uL) = f(uR) (the two branches of F* agree)",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "lhs": "uL^2/2",
+    "target": "uR^2/2",
+    "domain": [
+     "uL > uR",
+     "uL + uR >= 0",
+     "0 >= uL + uR"
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-stationary-shock-flux",
+   "name": "BROKEN twin of BA-01 part 2: f(uL) = f(uR) for all shock data (the condition s = 0 dropped)",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "lhs": "uL^2/2",
+    "target": "uR^2/2",
+    "domain": [
+     "uL > uR"
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-murman-godunov-left-state-nonnegative",
+   "name": "BA-02 part 1, reading A: the single-wave flux equals the Godunov flux when the wave lies right of the interface, uL >= 0",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov",
+    "domain": [
+     "uL >= 0"
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-murman-godunov-right-state-nonpositive",
+   "name": "BA-02 part 1, reading A: the single-wave flux equals the Godunov flux when the wave lies left of the interface, uR <= 0",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov",
+    "domain": [
+     "0 >= uR"
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-murman-godunov-rarefaction",
+   "name": "BA-02 part 1, reading B: the single-wave flux equals the Godunov flux for all rarefaction data uR > uL, transonic included",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov",
+    "domain": [
+     "uR > uL"
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-murman-godunov-transonic",
+   "name": "BA-08 part 2, at the flux level: at a transonic rarefaction (uL < 0 < uR) the single-wave flux is not the Godunov flux; stated as the equality, whose REFUTED is the printed claim at a point",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov",
+    "domain": [
+     "0 > uL",
+     "uR > 0"
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-murman-godunov-plane",
+   "name": "BROKEN: the single-wave flux equals the Godunov flux for all states (the twin of the three restricted statements)",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov"
+   }
+  },
+  {
+   "slug": "broken-flux-equality-hll-single-wave",
+   "name": "BA-03, reading A: the full HLL flux (s1 = min(uL, uR), s2 = max(uL, uR), F = f(uL) if s1 >= 0, f(uR) if s2 <= 0) equals the single-wave flux for all states",
+   "scheme": {
+    "numerical_flux": "((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "branches": [
+     {
+      "when": [
+       "uL + uR >= 0"
+      ],
+      "target": "uL^2/2"
+     },
+     {
+      "when": [
+       "0 >= uL + uR"
+      ],
+      "target": "uR^2/2"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-hll-godunov-nonnegative-states",
+   "name": "Twin of BA-03 reading A: the full HLL flux equals the Godunov flux when uL >= 0 and uR >= 0",
+   "scheme": {
+    "numerical_flux": "((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov",
+    "domain": [
+     "uL >= 0",
+     "uR >= 0"
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-roe-average-rankine-hugoniot",
+   "name": "BA-04 part 1 (and BA-06 part 1): q_hat = (uL + uR)/2 satisfies the Rankine-Hugoniot condition, (f(uR) - f(uL))/(uR - uL) = (uL + uR)/2",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "lhs": "(uR^2/2 - uL^2/2)/(uR - uL)",
+    "target": "(uL + uR)/2"
+   }
+  },
+  {
+   "slug": "broken-flux-equality-roe-average-rankine-hugoniot",
+   "name": "BROKEN twin of BA-04 part 1: the Rankine-Hugoniot speed claimed to be uL + uR (the factor 1/2 dropped)",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "lhs": "(uR^2/2 - uL^2/2)/(uR - uL)",
+    "target": "uL + uR"
+   }
+  },
+  {
+   "slug": "flux-equality-roe-single-wave",
+   "name": "BA-04 part 2 and BA-03 reading B: the Roe solver's flux in wave form, f(uL) + min(q_hat, 0) (uR - uL) with q_hat = (uL + uR)/2, equals the single-wave flux F* = f(uL) if s >= 0, f(uR) if s <= 0, for all states",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "q_hat": "(uL + uR)/2"
+    },
+    "lhs": "uL^2/2 + min(q_hat, 0)*(uR - uL)",
+    "branches": [
+     {
+      "when": [
+       "uL + uR >= 0"
+      ],
+      "target": "uL^2/2"
+     },
+     {
+      "when": [
+       "0 >= uL + uR"
+      ],
+      "target": "uR^2/2"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-roe-single-wave",
+   "name": "BROKEN twin of BA-04 part 2: the same with the two branches of F* swapped",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "q_hat": "(uL + uR)/2"
+    },
+    "lhs": "uL^2/2 + min(q_hat, 0)*(uR - uL)",
+    "branches": [
+     {
+      "when": [
+       "uL + uR >= 0"
+      ],
+      "target": "uR^2/2"
+     },
+     {
+      "when": [
+       "0 >= uL + uR"
+      ],
+      "target": "uL^2/2"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-one-wave-hll-single-wave",
+   "name": "BA-06 part 2: the one-wave HLL solver, its speed from conservation s = (f(uR) - f(uL))/(uR - uL) and its wave the whole jump, has the single-wave flux, for all states with uL != uR",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "s": "(uR^2/2 - uL^2/2)/(uR - uL)"
+    },
+    "lhs": "uL^2/2 + min(s, 0)*(uR - uL)",
+    "branches": [
+     {
+      "when": [
+       "uL + uR >= 0"
+      ],
+      "target": "uL^2/2"
+     },
+     {
+      "when": [
+       "0 >= uL + uR"
+      ],
+      "target": "uR^2/2"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-one-wave-hll-single-wave",
+   "name": "BROKEN twin of BA-06 part 2: the one wave given the speed s = uR, not the one conservation fixes",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "s": "uR"
+    },
+    "lhs": "uL^2/2 + min(s, 0)*(uR - uL)",
+    "branches": [
+     {
+      "when": [
+       "uL + uR >= 0"
+      ],
+      "target": "uL^2/2"
+     },
+     {
+      "when": [
+       "0 >= uL + uR"
+      ],
+      "target": "uR^2/2"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-hll-middle-state",
+   "name": "BA-07: with s1 = min(uL, uR), s2 = max(uL, uR) the HLL middle state, (s2 uR - s1 uL - (f(uR) - f(uL)))/(s2 - s1), is (uL + uR)/2 for every uL != uR",
+   "scheme": {
+    "numerical_flux": "((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "s1": "min(uL, uR)",
+     "s2": "max(uL, uR)"
+    },
+    "lhs": "(s2*uR - s1*uL - (uR^2/2 - uL^2/2))/(s2 - s1)",
+    "target": "(uL + uR)/2"
+   }
+  },
+  {
+   "slug": "broken-flux-equality-hll-middle-state",
+   "name": "BROKEN twin of BA-07: the same middle state claimed with the speeds s1 = uL/2, s2 = uR/2",
+   "scheme": {
+    "numerical_flux": "((uR/2)*uL^2/2 - (uL/2)*uR^2/2 + (uL/2)*(uR/2)*(uR - uL))/((uR/2) - (uL/2))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "s1": "uL/2",
+     "s2": "uR/2"
+    },
+    "lhs": "(s2*uR - s1*uL - (uR^2/2 - uL^2/2))/(s2 - s1)",
+    "target": "(uL + uR)/2"
+   }
+  },
+  {
+   "slug": "flux-equality-hll-sonic-speeds-middle-state",
+   "name": "BA-11: with the speeds s1 = uL/2, s2 = uR/2, conservation gives the HLL middle state q_m = 0, for every uL != uR",
+   "scheme": {
+    "numerical_flux": "((uR/2)*uL^2/2 - (uL/2)*uR^2/2 + (uL/2)*(uR/2)*(uR - uL))/((uR/2) - (uL/2))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "s1": "uL/2",
+     "s2": "uR/2"
+    },
+    "lhs": "(s2*uR - s1*uL - (uR^2/2 - uL^2/2))/(s2 - s1)",
+    "target": "0"
+   }
+  },
+  {
+   "slug": "broken-flux-equality-hll-sonic-speeds-middle-state",
+   "name": "BROKEN twin of BA-11: the usual speeds s1 = min(uL, uR), s2 = max(uL, uR) claimed to give q_m = 0",
+   "scheme": {
+    "numerical_flux": "((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "s1": "min(uL, uR)",
+     "s2": "max(uL, uR)"
+    },
+    "lhs": "(s2*uR - s1*uL - (uR^2/2 - uL^2/2))/(s2 - s1)",
+    "target": "0"
+   }
+  },
+  {
+   "slug": "flux-equality-hll-sonic-speeds-godunov-transonic",
+   "name": "BA-11, as a solver: the HLL flux with s1 = uL/2, s2 = uR/2 equals the Godunov flux at a transonic rarefaction uL < 0 < uR",
+   "scheme": {
+    "numerical_flux": "((uR/2)*uL^2/2 - (uL/2)*uR^2/2 + (uL/2)*(uR/2)*(uR - uL))/((uR/2) - (uL/2))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov",
+    "domain": [
+     "0 > uL",
+     "uR > 0"
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-hll-sonic-speeds-godunov-plane",
+   "name": "BROKEN twin: the HLL flux with s1 = uL/2, s2 = uR/2 equals the Godunov flux for all states",
+   "scheme": {
+    "numerical_flux": "((uR/2)*uL^2/2 - (uL/2)*uR^2/2 + (uL/2)*(uR/2)*(uR - uL))/((uR/2) - (uL/2))"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov"
+   }
+  },
+  {
+   "slug": "flux-equality-entropy-fix-godunov-transonic",
+   "name": "BA-09 reading B and BA-10 part 3: the two-wave entropy fix with q_m = 0, whose flux at x/t = 0 is f(uL) + s1 (q_m - uL) with s1 = (uL + q_m)/2 < 0 < s2, equals the Godunov flux at a transonic rarefaction (row scheme: the solver the fix modifies)",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "q_m": "0",
+     "s1": "(uL + q_m)/2"
+    },
+    "lhs": "uL^2/2 + s1*(q_m - uL)",
+    "target": "godunov",
+    "domain": [
+     "0 > uL",
+     "uR > 0"
+    ]
+   }
+  },
+  {
+   "slug": "broken-flux-equality-entropy-fix-godunov-transonic",
+   "name": "BROKEN twin of BA-09 reading B: the two-wave fix with q_m = (uL + uR)/2 (the full-HLL middle state) instead of the sonic point",
+   "scheme": "broken-roe-no-entropy-fix",
+   "stated_identity": {
+    "form": "flux_equality",
+    "let": {
+     "q_m": "(uL + uR)/2",
+     "s1": "(uL + q_m)/2"
+    },
+    "lhs": "uL^2/2 + s1*(q_m - uL)",
+    "target": "godunov",
+    "domain": [
+     "0 > uL",
+     "uR > 0"
+    ]
+   }
+  },
+  {
+   "slug": "flux-equality-godunov-max-form",
+   "name": "The Godunov row as written, max(f(max(uL, 0)), f(min(uR, 0))) with max(a, b) = (a + b + |a - b|)/2, equals the Godunov flux",
+   "scheme": "godunov",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov"
+   }
+  },
+  {
+   "slug": "flux-equality-godunov-square-form",
+   "name": "The square form of the Godunov flux, ((p - q + |p + q|)/2)^2/2 with p = max(uL, 0), q = min(uR, 0), equals the Godunov flux",
+   "scheme": {
+    "numerical_flux": "((max(uL, 0) - min(uR, 0) + abs(max(uL, 0) + min(uR, 0)))/2)^2/2"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov"
+   }
+  },
+  {
+   "slug": "flux-equality-godunov-max-form-square-form",
+   "name": "The two written forms of the Godunov flux are equal: the max form (the row as written) and the square form",
+   "scheme": "godunov",
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "((max(uL, 0) - min(uR, 0) + abs(max(uL, 0) + min(uR, 0)))/2)^2/2"
+   }
+  },
+  {
+   "slug": "broken-flux-equality-godunov-min-form",
+   "name": "BROKEN: min(f(max(uL, 0)), f(min(uR, 0))), max replaced by min, claimed to be the Godunov flux",
+   "scheme": {
+    "numerical_flux": "(max(uL, 0)^2/2 + min(uR, 0)^2/2 - abs(max(uL, 0)^2/2 - min(uR, 0)^2/2))/2"
+   },
+   "stated_identity": {
+    "form": "flux_equality",
+    "target": "godunov"
+   }
+  }
+ ],
  "solver_binding": {
   "code": "clawpack.pyclaw",
   "solver": "ClawSolver1D",

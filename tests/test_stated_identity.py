@@ -25,6 +25,36 @@ EXPECTED = {
     "broken-viscosity-lax-friedrichs": C.REFUTED,     # Q = lam*a^2 is Lax-Wendroff's
     "amplification-upwind": C.VERIFIED,
     "broken-amplification-upwind": C.REFUTED,
+    # flux_equality: the Burgers milestone claims (research/milestone-burgers/CLAIMS.md), generated from
+    # specs/burgers.json `identities`; a BROKEN twin for each
+    "flux-equality-murman-godunov-shock": C.VERIFIED,                      # BA-01 part 1 B
+    "flux-equality-stationary-shock-flux": C.VERIFIED,                     # BA-01 part 2
+    "broken-flux-equality-stationary-shock-flux": C.REFUTED,
+    "flux-equality-murman-godunov-left-state-nonnegative": C.VERIFIED,     # BA-02 part 1 A
+    "flux-equality-murman-godunov-right-state-nonpositive": C.VERIFIED,
+    "broken-flux-equality-murman-godunov-rarefaction": C.REFUTED,          # BA-02 part 1 B
+    "broken-flux-equality-murman-godunov-transonic": C.REFUTED,            # BA-08 part 2: the printed claim
+    "broken-flux-equality-murman-godunov-plane": C.REFUTED,
+    "broken-flux-equality-hll-single-wave": C.REFUTED,                     # BA-03 A, the full HLL flux
+    "flux-equality-hll-godunov-nonnegative-states": C.VERIFIED,
+    "flux-equality-roe-average-rankine-hugoniot": C.VERIFIED,              # BA-04 part 1, BA-06 part 1
+    "broken-flux-equality-roe-average-rankine-hugoniot": C.REFUTED,
+    "flux-equality-roe-single-wave": C.VERIFIED,                           # BA-04 part 2, BA-03 B
+    "broken-flux-equality-roe-single-wave": C.REFUTED,
+    "flux-equality-one-wave-hll-single-wave": C.VERIFIED,                  # BA-06 part 2
+    "broken-flux-equality-one-wave-hll-single-wave": C.REFUTED,
+    "flux-equality-hll-middle-state": C.VERIFIED,                          # BA-07
+    "broken-flux-equality-hll-middle-state": C.REFUTED,
+    "flux-equality-hll-sonic-speeds-middle-state": C.VERIFIED,             # BA-11
+    "broken-flux-equality-hll-sonic-speeds-middle-state": C.REFUTED,
+    "flux-equality-hll-sonic-speeds-godunov-transonic": C.VERIFIED,        # BA-11 as a solver
+    "broken-flux-equality-hll-sonic-speeds-godunov-plane": C.REFUTED,
+    "flux-equality-entropy-fix-godunov-transonic": C.VERIFIED,             # BA-09 B, BA-10 part 3
+    "broken-flux-equality-entropy-fix-godunov-transonic": C.REFUTED,
+    "flux-equality-godunov-max-form": C.VERIFIED,                          # the written forms of Godunov
+    "flux-equality-godunov-square-form": C.VERIFIED,
+    "flux-equality-godunov-max-form-square-form": C.VERIFIED,
+    "broken-flux-equality-godunov-min-form": C.REFUTED,
 }
 
 

@@ -1,0 +1,24 @@
+{
+ "claims": {
+  "stated_identity": {
+   "domain": [
+    "uL > uR",
+    "uL + uR >= 0",
+    "0 >= uL + uR"
+   ],
+   "form": "flux_equality",
+   "lhs": "uL^2/2",
+   "target": "uR^2/2"
+  }
+ },
+ "name": "BA-01 part 2: for shock data with s = (uL + uR)/2 = 0, f(uL) = f(uR) (the two branches of F* agree)",
+ "named_claims": [
+  "stated_identity"
+ ],
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
+ }
+}

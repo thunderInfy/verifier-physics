@@ -54,6 +54,10 @@ TS = [Fraction(x) for x in (1, "1/2", 2, "1/3", 3, -1, "-1/2", -2)]     # z = ((
 
 # ---------------------------------------------------------------- rational functions over poly.py
 
+class ZeroDenominator(P.Undecided):
+    """A denominator normalises to 0: the expression has a value nowhere (on a sign cell: nowhere on the cell)."""
+
+
 def rational(e: E, sqrt=None) -> tuple[P.Poly, P.Poly]:
     """(N, Dn) with e = N/Dn wherever every denominator in e is non-zero. Raises P.Undecided. `sqrt(node)`, if
     given, returns (n, d) for every sqrt node instead (flux_equality: |x| on a sign cell)."""
@@ -71,12 +75,12 @@ def rational(e: E, sqrt=None) -> tuple[P.Poly, P.Poly]:
     if k == "div":
         (n1, d1), (n2, d2) = rec(a[0]), rec(a[1])
         if not n2:
-            raise P.Undecided("division by an expression that normalises to 0")
+            raise ZeroDenominator("division by an expression that normalises to 0")
         return P.mul(n1, d2), P.mul(d1, n2)
     if k == "powi":
         n, d = rec(a[0])
         if e.q < 0 and not n:                         # 0^(-k) = 1/0: without this, 1/(0^(-1)) would be read as 0
-            raise P.Undecided("division by an expression that normalises to 0")
+            raise ZeroDenominator("division by an expression that normalises to 0")
         return (P.power(n, e.q), P.power(d, e.q)) if e.q >= 0 else (P.power(d, -e.q), P.power(n, -e.q))
     if k == "sqrt" and sqrt is not None:
         return sqrt(e)
