@@ -3032,10 +3032,13 @@ at once in its section 9.6.
 Of the \rn{policy2.disagree} items on which the readers still differ, \rn{policy2.dis.hypotheses} differ in the
 slot \code{hypotheses}, \rn{policy2.dis.quantifier} in \code{quantifier}, \rn{policy2.dis.classparams} in
 \code{class\_params}, \rn{policy2.dis.alternative} in \code{alternative}, and \rn{policy2.dis.rest} in each of the
-other eight slots; an item can differ in several. A secondary endpoint, chosen after round 1 and no part of the
-bar, is the share of claims that both readers send to the same entry of the table that maps a reading to a claim
-kind: \rn{policy2.secondary}, of which \rn{policy2.secondary.miss} are two readers agreeing that the table has no
-entry.\repro{tests/test_paper_numbers.py::test_reading_policy_round_two_prints_its_count_and_its_four_limits}
+other eight slots; an item can differ in several. A slot counts as differing whenever the readers give different
+numbers of claims for the sentence, or one of them gives a reason code, or their claims, compared one to one in a
+fixed sort order set mostly by other slots, are paired differently from how this slot alone would pair them; so
+these per-slot counts are upper bounds on disagreement within the slot. A secondary endpoint, chosen after round 1
+and no part of the bar, is the share of claims that both readers send to the same entry of the table that maps a
+reading to a claim kind: \rn{policy2.secondary}, of which \rn{policy2.secondary.miss} are two readers agreeing
+that the table has no entry.\repro{tests/test_paper_numbers.py::test_reading_policy_round_two_prints_its_count_and_its_four_limits}
 
 \paragraph{Round 2: limits stated in the preregistration.} The revision was written from the disagreements of
 round 1 on these same sentences, by a session that had read both readings of every disagreeing item, so a pass
