@@ -694,7 +694,9 @@ def guards() -> None:
         sys.exit("refused: draw.py is not committed as it is (commit the rule before any Lean run)")
 
 
-def run(jobs: int) -> int:
+def run(jobs: int, hold: tuple[str, ...] = ()) -> int:
+    """hold: base ids whose Lean calls this invocation does not start (scheduling only: each site's calls are alone
+    in their batch, so no verdict depends on when they run; the held bases stay open and the run reports them)."""
     guards()
     meta = {**run_meta(), "jobs": jobs}
     print(f"run meta: {json.dumps(meta, ensure_ascii=False)}", flush=True)
@@ -713,7 +715,7 @@ def run(jobs: int) -> int:
                 stop = "truth contradiction: " + "; ".join(f"{x['atom']} {x['base']} {x['sid'][:60]}" for x in contra)
             if len(he) > 2 and not stop:
                 stop = f"{len(he)} HARNESS_ERROR (more than 2)"
-            todo = [] if stop else [m for m in book.missing() if (m[0], m[1]) not in inflight]
+            todo = [] if stop else [m for m in book.missing() if (m[0], m[1]) not in inflight and m[3] not in hold]
             for kind, key, atom, b, sid in todo:
                 st = book.sites[(atom, b, sid)]
                 fut = ex.submit(run_job, kind, key, st["plant"].planted, st["unit"], meta)
@@ -735,7 +737,8 @@ def run(jobs: int) -> int:
                     print(f"{datetime.now(timezone.utc):%H:%M:%S} done  {kind} {key} {r['run']['seconds']} s: {what}",
                           flush=True)
     left = book.missing()
-    print(f"sites known: {len(book.known())}; Lean calls still needed: {len(left)}", flush=True)
+    print(f"sites known: {len(book.known())}; Lean calls still needed: {len(left)}"
+          + (f" (held bases: {', '.join(sorted({m[3] for m in left if m[3] in hold}))})" if hold else ""), flush=True)
     if stop:
         print(f"STOPPED by a stop rule of section 15: {stop}", flush=True)
         return 3
@@ -1118,6 +1121,7 @@ def main(argv=None) -> int:
     g.add_argument("--assemble", action="store_true")
     g.add_argument("--check", action="store_true")
     ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--hold", default="", help="comma-separated base ids whose Lean calls --run does not start")
     a = ap.parse_args(argv)
     if a.dry_run:
         sys.stdout.write(order_only())
@@ -1127,7 +1131,7 @@ def main(argv=None) -> int:
         print(f"wrote {OUT['order'].relative_to(ROOT)} sha256 {sha_file(OUT['order'])}")
         return 0
     if a.run:
-        return run(a.jobs)
+        return run(a.jobs, tuple(x.strip() for x in a.hold.split(",") if x.strip()))
     if a.assemble:
         recs = load_cache()
         files = consolidate(recs)
