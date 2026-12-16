@@ -1,0 +1,4 @@
+# seeded-referee bases: draw clusters left with no usable base after the selection (2); written by select_bases.py, do not edit
+# cluster | reason | its unit ids
+cl65 | no row outside the pilots: its 1 unit(s) are pilot units, the writer text of each dropped as a base (pilot 2 w03 (STRUCTURE_DIFFERS)) | schemes/broken-burgers-roe-no-entropy-fix.json :: refutation :: monotonicity :: REFUTED
+cl71 | no row outside the pilots: its 1 unit(s) are pilot units, the writer text of each dropped as a base (pilot 2 w01 (UNDECIDED)) | schemes/limiters/broken-advection-superbee-monotone.json :: refutation :: monotonicity :: REFUTED
