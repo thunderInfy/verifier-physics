@@ -18,9 +18,15 @@ obligation sent again after a resume counts again.
 > an obligation not proved with a heartbeat error is run once more at 8000000
 
 (ii) An obligation is a heartbeat failure if any of its error lines (leanrun's per-theorem lines, at most three, each
-the first line of Lean's message) contains `maximum number of heartbeats`. Its other lines do not matter.
+the first line of Lean's message) contains `maximum number of heartbeats` (the elaborator's heartbeat error) or
+`(kernel) deterministic timeout` (the kernel's). Its other lines do not matter. The match is on each line's message
+text, not on its `error:` prefix. The kernel case was added on 16 Dec 2026, see "Widening of reading a" below.
 
-(iii) `heartbeat_to_8M`: the obligations sent to an 8000000 batch, per family.
+(iii) `heartbeat_to_8M`: the obligations sent to an 8000000 batch because a line held the elaborator's phrase, per
+family. `kernel_heartbeat_retry`: those sent because of the kernel line alone. An obligation with both lines is
+counted under `heartbeat_to_8M` only, so the two counters add up to the obligations sent to 8000000 batches. The
+cause is written when the obligation is sent (`retry_causes` on the 8000000 call line, `retry_cause` on its decision
+record), and `path_counts` reads those fields. It does not re-read the error text.
 
 Evidence that a heartbeat error reaches this check. We read the sources of the pinned toolchain
 (`leanprover/lean4:v4.30.0-rc1`, `~/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/src/lean/`) on 16 Dec 2026; line
@@ -47,20 +53,51 @@ numbers are those files'.
   isMaxRecDepth`, `isMaxHeartbeat` l.657-661 checks that kind). Only `tryCatchRuntimeEx` (l.794-800) catches it.
   Section 5's text depends on this: "a heartbeat timeout inside one alternative ends the whole `first`".
 
+Evidence for the kernel line (same toolchain sources, read on 16 Dec 2026):
+- The kernel's budget is the same option. `Lean/AddDecl.lean` l.24 (`Kernel.Environment.addDecl`) and l.28
+  (`Environment.addDeclAux`) pass `(Core.getMaxHeartbeats opts).toUSize` to `addDeclCore`, and
+  `Core.getMaxHeartbeats` is `maxHeartbeats.get opts * 1000` (`Lean/CoreM.lean` l.173-174). The preamble's
+  `set_option maxHeartbeats 8000000` therefore raises the kernel's budget as well as the elaborator's.
+- The message. `Kernel.Exception.toMessageData` renders `deterministicTimeout` as the plain string
+  `"(kernel) deterministic timeout"` (`Lean/Message.lean` l.810). `throwKernelException` throws it with
+  `Lean.throwError` (`Lean/Exception.lean` l.193-196), and `addDecl`'s `doAdd` reaches it through
+  `ofExceptKernelException` (`Lean/AddDecl.lean` l.175-176). The message has no tag, so its kind is anonymous
+  (`MessageData.kind`, `Lean/Message.lean` l.191-195), `errorNameOfKind?` returns nothing, and the line is printed
+  with a plain `error:` prefix. leanrun's `_own_errors` regex reads it, and so would a reader of coded
+  `error(<name>):` lines, because we match the message text.
+- Checked with the pinned toolchain's `lean` on a core-only file (no Mathlib, our file, outside the study; nothing
+  committed). A theorem whose proof term the kernel must reduce (`slowLen 6000 = 6000` by `Eq.refl`, the proof
+  assigned by a tactic without an elaborator check), under `set_option maxHeartbeats 200 in`, printed
+  `<file>:15:8: error: (kernel) deterministic timeout`. Line 15 is the theorem's own first line, the line with
+  its name, so leanrun reports it as `line 1: (kernel) deterministic timeout` for that theorem. The same theorem
+  under `set_option maxHeartbeats 4000000 in` was accepted with no axioms.
+
 Residual cases (verdicts follow section 5's text; none are retried beyond it):
 - From section 5's own text: a tactic that does catch the heartbeat exception and reports a failure of its own
-  gives no heartbeat line, so the obligation is `rejected` with no 8000000 run.
-- The kernel has its own timeout. `Lean/AddDecl.lean` l.24 and l.28 pass `maxHeartbeats` to the kernel's
-  `addDeclCore`, and a kernel timeout is rendered as `(kernel) deterministic timeout` (`Lean/Message.lean` l.810),
-  without the phrase. An obligation that times out in the kernel is `rejected` and gets no 8000000 run. The kernel
-  is C++, and its sources are not shipped in the toolchain, so we checked the message only, not the kernel code.
-  `grep -r "(kernel) deterministic timeout" log_dir/errors/` finds such cases. No counter does.
+  gives no heartbeat line, so the obligation is `rejected` with no 8000000 run. This holds for either line.
 - `_own_errors` keeps at most three error lines per theorem (leanrun.py l.121). A heartbeat error that comes after
   three other errors inside the same theorem is not among them, so it is not seen. We have not met this case.
 - `synthInstance.maxHeartbeats` (typeclass search; `Lean/Meta/SynthInstance.lean` l.195) goes through the same
   `throwMaxHeartbeat` and prints the phrase. Such an obligation goes to 8000000, but the preamble does not set that
   option, so its limit is the same in both runs and the second run fails the same way (reason `heartbeat`). That
   costs one run. It does not change the verdict.
+
+### Widening of reading a (16 Dec 2026)
+
+This entry widens reading (a). Before it, only the elaborator's phrase `maximum number of heartbeats` counted as a
+heartbeat error, so an obligation that timed out in the kernel was `rejected` with no 8000000 run. Now an error line
+holding `(kernel) deterministic timeout` counts too, and such an obligation goes to the 8000000 run exactly as an
+elaborator heartbeat failure does: the same batch, the same reading b fallbacks, and a heartbeat or kernel timeout at
+8000000 is final (reason `heartbeat`). No other verdict changes.
+
+Why: section 5 says "heartbeat error", not "the elaborator's heartbeat message". The kernel's budget is the same
+`maxHeartbeats` option (`Lean/AddDecl.lean` l.24 and l.28), so the retry at 8000000 gives the kernel twice the budget
+as well, and a kernel timeout is exactly the kind of failure the retry exists for. The line format comes from
+`Lean/Message.lean` l.810 (evidence above). The new counter `kernel_heartbeat_retry` shows how often the widening was
+used.
+
+The team made this decision on 16 Dec 2026, before any study obligation had run. RULES.md is not changed. The report
+cites this entry by the git commit that adds it.
 
 ## b. The 8000000 run
 
@@ -156,14 +193,17 @@ rejections decided in a runner call of one obligation: `silent` and `batch_size`
 ## Counters and the log fields they read
 
 `batches.jsonl` has one line per event, each with a `kind`: `run_start` (the CLI, at each start: `pin`, `time`,
-`argv`), `call` (one runner call: `batch`, `trigger`, `heartbeats`, `n`, `names`, `site_keys`, `outcome`, ...) and
-`env_abort` (written before the exception propagates). Each `decisions.jsonl` record has `batch`, `trigger`,
-`batch_size` and `decided_by` (`verdict`, `solo_wall_clock`, `solo_not_reached`). Families come from `site_key`
+`argv`), `call` (one runner call: `batch`, `trigger`, `heartbeats`, `n`, `names`, `site_keys`, `outcome`, ...; at
+8000000 also `retry_causes`, one entry per obligation in `names` order, `heartbeat_to_8M` or `kernel_heartbeat_retry`)
+and `env_abort` (written before the exception propagates). Each `decisions.jsonl` record has `batch`, `trigger`,
+`batch_size`, `decided_by` (`verdict`, `solo_wall_clock`, `solo_not_reached`) and `retry_cause` (null if it was
+decided at 4000000). Families come from `site_key`
 (`F6-negate@1.0` -> `F6`).
 
 | counter | per | read from |
 |---|---|---|
-| `heartbeat_to_8M` | family | `call` lines with `trigger` `heartbeat_to_8M`, one per `site_keys` entry |
+| `heartbeat_to_8M` | family | `call` lines with `trigger` `heartbeat_to_8M`, one per `site_keys` entry whose `retry_causes` entry is `heartbeat_to_8M` (every entry of a line with no `retry_causes`, written before the widening) |
+| `kernel_heartbeat_retry` | family | the same lines, one per `site_keys` entry whose `retry_causes` entry is `kernel_heartbeat_retry` |
 | `batch8M_batchfailed_to_solo` | family | `call` lines with that `trigger` |
 | `batchfailed_to_solo` | family | `call` lines with that `trigger` (4000000, wall clock) |
 | `solo_timeout` | family | decisions with `decided_by` `solo_wall_clock` |

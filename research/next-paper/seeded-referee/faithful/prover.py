@@ -3,8 +3,8 @@
 
 Section 5's route, as implemented here:
   1. all obligations of a call in ONE batch through `../harness/leanrun.py` `run` at `maxHeartbeats` 4000000;
-  2. the rejected ones whose error lines hold a heartbeat error (HEARTBEAT_ERROR) once more, as ONE batch, at
-     8000000; whatever that batch says is final;
+  2. the rejected ones whose error lines hold a heartbeat error (HEARTBEAT_ERROR or KERNEL_TIMEOUT, reading a)
+     once more, as ONE batch, at 8000000; whatever that batch says is final;
   3. a batch that raises `leanrun.BatchFailed` on the wall-clock guard (or on another harness failure, reading d):
      each of its obligations alone, at the same budget (an obligation that fails alone at 4000000 with a heartbeat
      error still goes to step 2); one that hits the guard alone has failed, reason `timeout`.
@@ -23,7 +23,11 @@ directory) is the reference: each reading with the section 5 text it reads, verb
 (`path_counts`) that shows whether it was used. The letters and content here are the same:
   a. "An obligation not proved with a heartbeat error": an obligation counts as a heartbeat failure if ANY of its
      error lines (leanrun's `{name: [error lines]}`, at most three per theorem, each the first line of Lean's message)
-     contains HEARTBEAT_ERROR. Its other lines do not matter.
+     contains HEARTBEAT_ERROR (the elaborator's) or KERNEL_TIMEOUT (the kernel's: its budget is the same
+     `maxHeartbeats` option, so the 8000000 preamble raises it too; widened 2026-12-16, READINGS.md). Its other
+     lines do not matter; the match is on each line's text, not on its `error:` prefix. Why it went to 8000000 is
+     recorded (`retry_cause`, TO_8M or KERNEL_RETRY, see `retry_cause()`): both lines on one obligation count as
+     TO_8M only.
   b. The 8000000 run is one batch of all heartbeat failures of the call, whether they failed in the 4000000 batch or
      alone after a BatchFailed. A BatchFailed of the 8000000 batch sends each of its obligations alone at 8000000;
      alone + BatchFailed at 8000000 is `timeout`. A heartbeat failure at 8000000 is final (reason `heartbeat`).
@@ -58,11 +62,13 @@ directory) is the reference: each reading with the section 5 text it reads, verb
 
 Run records and per-path counters. Every line of `batches.jsonl` has a `kind`: `run_start` (the CLI, at each start:
 pin, time, argv), `call` (one runner call: `trigger`, the reason it was sent, see TRIGGERS; `heartbeats`, `names`,
-`site_keys`, `outcome`, ...) or `env_abort` (reading d's missing toolchain, written before the exception is raised
-again). Every decision record has `trigger` and `batch` (the call that decided it), `batch_size` and `decided_by`
-(`verdict`: the runner returned a verdict for it; `solo_wall_clock` / `solo_not_reached`: alone, the call raised
-BatchFailed, reading c / d). `path_counts(log_dir)` counts each path per family from those fields, over every run on
-the log directory (a resumed run appends), and the CLI writes it into `--out`. Counters count sends: an obligation
+`site_keys`, `outcome`, ...; a call at 8000000 also has `retry_causes`, one RETRY_CAUSES entry per obligation, in
+`names` order) or `env_abort` (reading d's missing toolchain, written before the exception is raised again). Every
+decision record has `trigger` and `batch` (the call that decided it), `batch_size`, `decided_by` (`verdict`: the
+runner returned a verdict for it; `solo_wall_clock` / `solo_not_reached`: alone, the call raised BatchFailed, reading
+c / d) and `retry_cause` (why it went to 8000000; null if decided at 4000000). `path_counts(log_dir)` counts each
+path per family from those fields, over every run on the log directory (a resumed run appends), and the CLI writes
+it into `--out`. Counters count sends: an obligation
 sent again after a resume counts again. A kill between `_settle` and `_flush` leaves decision lines whose results
 never reached the cache file; on resume those obligations are decided again, so a statement can have two decision
 lines (decision-based counters count both; verdicts are unaffected). `duplicate_decisions` counts such statements.
@@ -119,6 +125,8 @@ HEARTBEATS = 4_000_000                  # RULES.md section 5's budget (= leanrun
 RETRY_HEARTBEATS = 8_000_000            # the one retry, for heartbeat errors only
 HEARTBEAT_ERROR = "maximum number of heartbeats"   # in Lean's message "(deterministic) timeout at `...`, maximum
                                                    # number of heartbeats (N) has been reached" (PROVER_SMOKE.md)
+KERNEL_TIMEOUT = "(kernel) deterministic timeout"  # the kernel's heartbeat error (Lean/Message.lean l.810); its
+                                                   # budget is maxHeartbeats too (reading a, widened 2026-12-16)
 WALL_CLOCK = "timeout"                  # leanrun's BatchFailed message for the wall-clock guard
 ENVIRONMENT = ("Lean not available", "Mathlib not built")      # BatchFailed messages: no Lean ran (reading d)
 REASONS = ("proved", f"proved at {RETRY_HEARTBEATS}", "rejected", "heartbeat", "timeout")
@@ -131,6 +139,9 @@ _IMPORT = re.compile(r"(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(.+)")
 # why a runner call was sent (`trigger` on every call line and decision record)
 FIRST = "batch4M"                                   # a prove call's batch at 4000000
 TO_8M = "heartbeat_to_8M"                           # the heartbeat failures at 8000000 (reading b)
+KERNEL_RETRY = "kernel_heartbeat_retry"             # retry cause: the kernel line only (TO_8M as a cause: the
+                                                    # elaborator phrase, with or without the kernel line)
+RETRY_CAUSES = (TO_8M, KERNEL_RETRY)                # `retry_causes` on 8000000 call lines, `retry_cause` on records
 SOLO_TRIGGERS = ("batchfailed_to_solo",             # alone at 4000000 after the batch hit the wall-clock guard
                  "batch8M_batchfailed_to_solo",     # alone at 8000000 after the 8000000 batch hit it (reading b)
                  "not_reached_to_solo",             # alone after another harness BatchFailed, either budget (d)
@@ -138,13 +149,25 @@ SOLO_TRIGGERS = ("batchfailed_to_solo",             # alone at 4000000 after the
 TRIGGERS = (FIRST, TO_8M) + SOLO_TRIGGERS
 DECIDED_BY = ("verdict", "solo_wall_clock", "solo_not_reached")
 # path_counts' counters: per family, then whole-run
-FAMILY_COUNTERS = (TO_8M, "batch8M_batchfailed_to_solo", "batchfailed_to_solo", "solo_timeout",
+FAMILY_COUNTERS = (TO_8M, KERNEL_RETRY, "batch8M_batchfailed_to_solo", "batchfailed_to_solo", "solo_timeout",
                    "not_reached_to_solo", "not_reached_solo_rejected", "silent_to_solo", "silent_solo")
 RUN_COUNTERS = ("env_aborts", "resumes", "duplicate_decisions")
 
 
+def retry_cause(lines: list[str]) -> str | None:
+    """Reading a: TO_8M if an error line contains HEARTBEAT_ERROR (the elaborator's phrase; a kernel line beside it
+    changes nothing), KERNEL_RETRY if none does but one contains KERNEL_TIMEOUT, None if neither (not a heartbeat
+    error). Matched on each line's message text, whatever its prefix."""
+    if any(HEARTBEAT_ERROR in ln for ln in lines):
+        return TO_8M
+    if any(KERNEL_TIMEOUT in ln for ln in lines):
+        return KERNEL_RETRY
+    return None
+
+
 def is_heartbeat_error(lines: list[str]) -> bool:
-    return any(HEARTBEAT_ERROR in ln for ln in lines)
+    """A heartbeat error in section 5's sense (reading a): the elaborator's phrase or the kernel's timeout line."""
+    return retry_cause(lines) is not None
 
 
 def is_silent(lines: list[str]) -> bool:
@@ -311,6 +334,7 @@ class Prover:
         self.records: list[dict] = []
         self.calls: list[dict] = []
         self._decided: dict[str, dict] = {}            # this call's decisions, by name
+        self._causes: dict[str, str] = {}              # this call's 8000000 obligations: name -> RETRY_CAUSES entry
         self._batch = (0, FIRST, 0)                     # (index, trigger, size) of the runner call being settled
         self._tmp = None
         if self.log_dir is not None:
@@ -336,6 +360,8 @@ class Prover:
         call = {"kind": "call", "batch": idx, "trigger": trigger, "heartbeats": heartbeats, "n": len(items),
                 "alone": len(items) == 1, "names": [o["name"] for o in obl],
                 "site_keys": [o.get("site_key") for o in obl]}
+        if heartbeats == RETRY_HEARTBEATS:                          # why each was sent to 8000000 (reading a)
+            call["retry_causes"] = [self._causes[o["name"]] for o in obl]
         self._batch = (idx, trigger, len(items))
         try:
             got = self.runner(items, heartbeats, log=log, stats=stats)
@@ -421,7 +447,8 @@ class Prover:
                "statement": o["statement"], "result": status == "ok", "reason": reason,
                "silent": reason == "rejected" and is_silent(errs), "heartbeats": heartbeats,
                "batch": self._batch[0], "trigger": self._batch[1], "batch_size": self._batch[2],
-               "decided_by": decided_by, "errors": errs, "attempts": attempts[o["name"]], "pin": self.pin}
+               "decided_by": decided_by, "retry_cause": self._causes.get(o["name"]), "errors": errs,
+               "attempts": attempts[o["name"]], "pin": self.pin}
         self._decided[o["name"]] = rec
         self.records.append(rec)
         self.disk[o["statement"]] = rec["result"]
@@ -439,10 +466,11 @@ class Prover:
             raise ValueError("obligation names must be unique within a call")
         if not obligations:
             return {}
-        self._decided = {}
+        self._decided, self._causes = {}, {}
         attempts: dict[str, list] = {n: [] for n in names}
         self._stage(obligations, HEARTBEATS, attempts, FIRST)
         retry = [o for o in obligations if o["name"] not in self._decided]     # heartbeat failures at 4000000
+        self._causes = {o["name"]: retry_cause(attempts[o["name"]][-1]["errors"]) for o in retry}
         if retry:
             self._stage(retry, RETRY_HEARTBEATS, attempts, TO_8M)
         missing = set(names) - set(self._decided)
@@ -495,8 +523,10 @@ def path_counts(log_dir: Path) -> dict:
     """The per-path counters (READINGS.md) over every run on `log_dir`, from its files only (a resumed run appends to
     them, so the counts are cumulative):
       per family, from the `call` lines of batches.jsonl (one per obligation sent, by the line's `trigger` and the
-      obligation's `site_keys` entry): heartbeat_to_8M, batchfailed_to_solo, batch8M_batchfailed_to_solo,
-      not_reached_to_solo, silent_to_solo;
+      obligation's `site_keys` entry): batchfailed_to_solo, batch8M_batchfailed_to_solo, not_reached_to_solo,
+      silent_to_solo; and, from the `heartbeat_to_8M` lines, by the obligation's `retry_causes` entry:
+      heartbeat_to_8M (the elaborator's phrase, with or without the kernel line; also every entry of a line with no
+      `retry_causes`, written before reading a was widened) and kernel_heartbeat_retry (the kernel line only);
       per family, from decisions.jsonl: solo_timeout (`decided_by` solo_wall_clock), not_reached_solo_rejected
       (`decided_by` solo_not_reached), silent_solo (`silent` and `batch_size` 1);
       whole run, from batches.jsonl: env_aborts (`env_abort` lines), resumes (`run_start` lines minus one),
@@ -513,7 +543,11 @@ def path_counts(log_dir: Path) -> dict:
 
     lines = read_jsonl(Path(log_dir) / "batches.jsonl")
     for c in _call_lines(lines):
-        if c.get("trigger") == TO_8M or c.get("trigger") in SOLO_TRIGGERS:
+        if c.get("trigger") == TO_8M:                  # split by each obligation's recorded cause (reading a); a
+            causes = c.get("retry_causes") or [TO_8M] * len(c["site_keys"])   # line from before the widening: TO_8M
+            for sk, cause in zip(c["site_keys"], causes, strict=True):
+                bump(sk, cause)
+        elif c.get("trigger") in SOLO_TRIGGERS:
             for sk in c["site_keys"]:
                 bump(sk, c["trigger"])
     decisions = read_jsonl(Path(log_dir) / "decisions.jsonl")
@@ -560,6 +594,9 @@ def main(argv: list[str] | None = None, runner=leanrun.run, pin: dict | None = N
                                  "silent_rejections": silent, "path_counts": paths, "pin": prove.pin,
                                  "lean_calls": len(prove.calls), "decided_this_run": len(prove.records)})
     print(f"silent rejections per family: {json.dumps(silent)} (total {sum(silent.values())})")
+    kernel = {f: cs[KERNEL_RETRY] for f, cs in paths["per_family"].items()}
+    print(f"{KERNEL_RETRY} per family (sent to {RETRY_HEARTBEATS} on a kernel timeout line only): "
+          f"{json.dumps(kernel)} (total {sum(kernel.values())})")
     print("paths per family (cumulative over this log dir):")
     for f, cs in paths["per_family"].items():
         print(f"  {f}: " + ", ".join(f"{k} {v}" for k, v in cs.items()))

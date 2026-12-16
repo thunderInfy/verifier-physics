@@ -39,6 +39,11 @@ def hb_line(hb: int) -> str:
     return f"line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats ({hb // 1000}) has been reached"
 
 
+# Lean prints a kernel timeout as `<file>:L:C: error: (kernel) deterministic timeout` (Lean/Message.lean l.810, no
+# error name), on the theorem's first line; leanrun's _own_errors turns that into this line (READINGS.md, reading a).
+KERNEL_LINE = "line 1: (kernel) deterministic timeout"
+
+
 class FakeLean:
     """leanrun.run's interface. verdict(statement, heartbeats) -> "ok" | "reject" | "heartbeat" | "silent";
     batch_fails(names,
@@ -67,6 +72,10 @@ class FakeLean:
             out[n] = v == "ok"
             if v == "heartbeat":
                 errs[n] = [hb_line(heartbeats)]
+            elif v == "kernel":                        # the kernel's heartbeat error (reading a, widened)
+                errs[n] = [KERNEL_LINE]
+            elif v == "both":                          # the elaborator's phrase and the kernel line
+                errs[n] = [KERNEL_LINE, hb_line(heartbeats)]
             elif v == "reject":
                 errs[n] = ["line 2: unsolved goals"]
             elif v == "silent":                        # rejected, no error line: leanrun's placeholder only
@@ -130,8 +139,68 @@ def test_other_rejection_never_retried():
 
 def test_heartbeat_check_reads_every_error_line():
     assert PR.is_heartbeat_error(["line 3: unsolved goals", hb_line(M4)])
+    assert PR.is_heartbeat_error(["line 3: unsolved goals", KERNEL_LINE])
     assert not PR.is_heartbeat_error(["line 3: unsolved goals", "line 1: (kernel) deep recursion detected"])
+    assert not PR.is_heartbeat_error(["line 1: (kernel) excessive memory consumption detected"])
     assert not PR.is_heartbeat_error([])
+    assert PR.retry_cause([KERNEL_LINE]) == PR.KERNEL_RETRY
+    assert PR.retry_cause([hb_line(M4)]) == PR.retry_cause([KERNEL_LINE, hb_line(M4)]) == PR.TO_8M
+    assert PR.retry_cause(["line 2: unsolved goals"]) is None
+
+
+def test_kernel_line_as_leanrun_parses_it():
+    """The line Lean prints for a kernel timeout (Message.lean l.810, plain `error:`, on the theorem's first line),
+    read by the harness's own _own_errors, is KERNEL_LINE, and counts as a heartbeat error; the check reads the
+    message text, so a coded prefix would match too."""
+    log = "/tmp/batch.lean:41:8: error: (kernel) deterministic timeout\n"
+    assert PR.leanrun._own_errors(log, 41, 45) == [KERNEL_LINE]
+    assert PR.retry_cause(PR.leanrun._own_errors(log, 41, 45)) == PR.KERNEL_RETRY
+    assert PR.retry_cause(["line 1: error(lean.x): (kernel) deterministic timeout"]) == PR.KERNEL_RETRY
+
+
+def test_kernel_timeout_retried_once_at_8m(tmp_path):
+    """Reading a, widened 2026-12-16: a kernel timeout at 4M goes to the 8M batch with the elaborator's heartbeat
+    failures; proved there -> proved at 8M; a kernel timeout again at 8M is final (`heartbeat`); both lines on one
+    obligation count under heartbeat_to_8M only. The cause is on the call line and the decision records."""
+    lean = FakeLean(table(a=("kernel", "ok"), b=("kernel", "kernel"), c=("both", "ok"), d="reject", e="ok"))
+    log = tmp_path / "log"
+    pr = PR.make_prove(None, runner=lean, log_dir=log)
+    assert pr(fobl(a="F1@0>lhs", b="F1@1>rhs", c="F2-swap@1", d="F3-name@1", e="F4@0")) == \
+        {"a": True, "b": False, "c": True, "d": False, "e": True}
+    assert lean.calls == [(M4, ["a", "b", "c", "d", "e"]), (M8, ["a", "b", "c"])]        # one batch, once
+    r = by_name(pr)
+    assert (r["a"]["reason"], r["a"]["heartbeats"], r["a"]["retry_cause"]) == ("proved at 8000000", M8,
+                                                                                 PR.KERNEL_RETRY)
+    assert (r["b"]["reason"], r["b"]["heartbeats"], r["b"]["result"]) == ("heartbeat", M8, False)
+    assert r["b"]["errors"] == [KERNEL_LINE] and [a["heartbeats"] for a in r["b"]["attempts"]] == [M4, M8]
+    assert (r["c"]["reason"], r["c"]["retry_cause"]) == ("proved at 8000000", PR.TO_8M)
+    assert (r["d"]["reason"], r["d"]["retry_cause"], r["e"]["retry_cause"]) == ("rejected", None, None)
+    bat = PR.read_jsonl(log / "batches.jsonl")
+    assert "retry_causes" not in bat[0]
+    assert (bat[1]["trigger"], bat[1]["retry_causes"]) == (PR.TO_8M, [PR.KERNEL_RETRY, PR.KERNEL_RETRY, PR.TO_8M])
+    assert PR.path_counts(log)["per_family"] == _want(F1__kernel_heartbeat_retry=2, F2__heartbeat_to_8M=1)
+
+
+def test_kernel_timeout_single_counters(tmp_path):
+    """One kernel timeout: kernel_heartbeat_retry 1, heartbeat_to_8M 0; then one obligation with both lines:
+    heartbeat_to_8M 1, kernel_heartbeat_retry 0."""
+    PR.make_prove(None, runner=FakeLean(table(a=("kernel", "ok"))), log_dir=tmp_path / "k")(fobl(a="F5-and@1.0"))
+    assert PR.path_counts(tmp_path / "k")["per_family"] == _want(F5__kernel_heartbeat_retry=1)
+    PR.make_prove(None, runner=FakeLean(table(a=("both", "both"))), log_dir=tmp_path / "b")(fobl(a="F5-and@1.0"))
+    assert PR.path_counts(tmp_path / "b")["per_family"] == _want(F5__heartbeat_to_8M=1)
+
+
+def test_kernel_timeout_alone_after_batchfailed_goes_to_8m(tmp_path):
+    """Reading b's fallbacks hold for the kernel line: the 4M batch hits the guard, a alone times out in the kernel
+    and goes to the 8M batch; the 8M batch of one hits the guard: timeout (reading c)."""
+    lean = FakeLean(table(a=("kernel", "ok")), batch_fails=lambda ns, hb: len(ns) > 1 or hb == M8)
+    pr = PR.make_prove(None, runner=lean, log_dir=tmp_path / "log")
+    assert pr(fobl(a="F6-negate@1.0", b="F6-negate@2.0")) == {"a": False, "b": True}
+    assert lean.calls == [(M4, ["a", "b"]), (M4, ["a"]), (M4, ["b"]), (M8, ["a"])]
+    r = by_name(pr)["a"]
+    assert (r["reason"], r["heartbeats"], r["retry_cause"]) == ("timeout", M8, PR.KERNEL_RETRY)
+    assert PR.path_counts(tmp_path / "log")["per_family"] == _want(F6__batchfailed_to_solo=2,
+                                                                   F6__kernel_heartbeat_retry=1, F6__solo_timeout=1)
 
 
 def test_batch_failed_goes_solo_then_timeout():
@@ -618,6 +687,9 @@ COUNTER_SCENARIOS = {
     # 4M: a heartbeat; the 8M batch proves it
     "heartbeat_to_8M": (dict(a="F1@0>lhs", b="F2-swap@1.1"), dict(a=("heartbeat", "ok")), lambda ns, hb: False,
                         _want(F1__heartbeat_to_8M=1)),
+    # 4M: a kernel timeout (reading a, widened); the 8M batch proves it
+    "kernel_heartbeat_retry": (dict(a="F2-swap@1.1", b="F1@0>lhs"), dict(a=("kernel", "ok")), lambda ns, hb: False,
+                               _want(F2__kernel_heartbeat_retry=1)),
     # the 4M batch hits the guard; each alone; b alone hits it again: timeout
     "batchfailed_to_solo + solo_timeout": (
         dict(a="F3-name@1", b="F4@0"), {}, lambda ns, hb: hb == M4 and (len(ns) > 1 or ns == ["b"]),
@@ -772,6 +844,7 @@ def test_cli_resume_counts_cumulatively(tmp_path, capsys):
     assert len(starts) == 2 and all(s["pin"] == PR.pin() and s["argv"] == argv and s["time"] for s in starts)
     printed = capsys.readouterr().out
     assert "env_aborts 1, resumes 1" in printed and "heartbeat_to_8M" in printed
+    assert "kernel_heartbeat_retry per family" in printed and "kernel_heartbeat_retry 0" in printed
     # the selection equals the uninterrupted run's
     ref, ref_failed, _ = RW.fixpoint(bases, PR.make_prove(None, runner=FakeLean(_verdict)))
     assert (TF._dump(out["selection"]), out["failed"]) == (TF._dump(ref), ref_failed)
@@ -787,6 +860,11 @@ def test_path_counts_reads_older_call_lines(tmp_path):
     pr = PR.make_prove(None, runner=FakeLean(), log_dir=log)
     pr(fobl(a="F1@0>lhs"))
     assert pr.calls[0]["batch"] == 8
+    # an 8M call line from before reading a was widened has no `retry_causes`: every entry is heartbeat_to_8M
+    with (log / "batches.jsonl").open("a") as f:
+        f.write(json.dumps({"kind": "call", "batch": 9, "trigger": PR.TO_8M, "heartbeats": M8, "n": 2,
+                            "names": ["x", "y"], "site_keys": ["F1@0>lhs", "F2-swap@1"]}) + "\n")
+    assert PR.path_counts(log)["per_family"] == _want(F1__heartbeat_to_8M=1, F2__heartbeat_to_8M=1)
 
 
 # ---------------------------------------------------------------- end to end with rewrite.fixpoint
