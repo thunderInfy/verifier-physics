@@ -179,7 +179,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Per-system spec generator: one data file per system (`specs/burgers.json`) turned into scheme rows, the solver binding and the Lean statements | generator untrusted (generated files are checked byte for byte by `python -m physverify.spec SPEC --check`); the rendering `lean_statements.md` is what a human reads, evidence and not a proof, with the Lean text the kernel checks next to each statement | `physverify/spec/`, `specs/generated/` |
 | Link from a real solver to a checked scheme: PyClaw's classic solver on Burgers (`burgers_1D_py`, Clawpack 5.15.0). The flux link runs the pinned upstream file on exact inputs; the configuration check reads a setup script with `ast` (not Fortran kernels, not what a caller changes afterwards) and decides in exact arithmetic the fixed step, the CFL bound at Riemann data and a boundary certificate (hypotheses H7, H6, H11 of `research/milestone-burgers/CONVERGENCE_SCOPE.md`). Each run gets a summary line: COVERED, NOT COVERED (naming the hypotheses that fail: the cited theorem does not cover that run, which does not make it wrong) or UNDETERMINED. The run in `research/milestone/clawpack-link/` is float evidence | exact (tested, not proven) | `physverify/solvers/clawpack.py`, `physverify/solvers/hypotheses.py`, pins in `physverify/solvers/vendor/clawpack/PINS.json` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 20,015 of 27,112 code lines (74%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 20,412 of 27,572 code lines (74%) are trusted today.
 
 ## What is not verified
 
