@@ -260,6 +260,7 @@ def test_load_cache(tmp_path):
 # ---------------------------------------------------------------- the pin
 
 SCHEME_KEY = "lean/PhysVerify/Scheme.lean"
+HARTEN_KEY = "lean/PhysVerify/Harten.lean"
 BACKEND_KEY = "physverify/lean_backend.py"
 LEANRUN_KEY = "research/next-paper/seeded-referee/harness/leanrun.py"
 
@@ -321,13 +322,43 @@ def test_pin_sources_on_the_repo():
     not compared here, so that a later edit of lean_backend.py fails no test, only the old caches.)"""
     from physverify import lean_backend
     p = PR.pin()
-    assert set(p["sources_sha256"]) == {SCHEME_KEY, BACKEND_KEY, LEANRUN_KEY}
+    assert PR.HARNESS_MODULES == (PR.leanrun.MODULE,) == ("PhysVerify.Scheme",)
+    assert set(p["sources_sha256"]) == {SCHEME_KEY, HARTEN_KEY, BACKEND_KEY, LEANRUN_KEY}   # Scheme imports Harten
     assert all(p["sources_sha256"][k] == _file_sha(ROOT / k) for k in p["sources_sha256"])
     src = PR.sources()
     assert src[SCHEME_KEY] == Path(lean_backend.LEAN_DIR) / "PhysVerify" / "Scheme.lean"
+    assert src[HARTEN_KEY] == Path(lean_backend.LEAN_DIR) / "PhysVerify" / "Harten.lean"
     assert src[BACKEND_KEY] == Path(lean_backend.__file__).resolve()
     assert src[LEANRUN_KEY] == Path(PR.leanrun.__file__).resolve()
     assert not any(k.startswith("/") or ".." in k for k in src)
+
+
+def test_pin_follows_imports_transitively(tmp_path):
+    """Scheme imports A (after comments and Mathlib imports), A imports Sub.B; Mathlib imports, a commented-out
+    import and an `import` after the header are not followed. All three local files are pinned; editing B, two
+    imports away, refuses the cache. A followed import with no file is an error."""
+    lean = _lean_fixture(tmp_path / "lean", scheme="import Mathlib.Data.Real.Basic\n-- local\nimport PhysVerify.A\n"
+                         "/- import PhysVerify.Gone -/\n-- import PhysVerify.Gone\n\n/-! doc -/\nnamespace X\n"
+                         "import PhysVerify.Gone\n")
+    (lean / "PhysVerify" / "A.lean").write_text("module\n\npublic import PhysVerify.Sub.B\nimport Mathlib.Tactic.Ring\n"
+                                               "theorem t : True := trivial\n")
+    (lean / "PhysVerify" / "Sub").mkdir()
+    (lean / "PhysVerify" / "Sub" / "B.lean").write_text("import PhysVerify.A\n-- B\n")     # a cycle is fine
+    a_key, b_key = "lean/PhysVerify/A.lean", "lean/PhysVerify/Sub/B.lean"
+    assert set(PR.lean_modules(lean)) == {SCHEME_KEY, a_key, b_key}
+    p = PR.pin(lean)
+    assert {k: v for k, v in p["sources_sha256"].items() if k.startswith("lean/")} == \
+        {k: _file_sha(tmp_path / k) for k in (SCHEME_KEY, a_key, b_key)}
+    cache = tmp_path / "cache.json"
+    PR.make_prove(cache, runner=FakeLean(), pin=p)(obl("a"))
+    (lean / "PhysVerify" / "Sub" / "B.lean").write_text("import PhysVerify.A\n-- B, edited\n")
+    now = PR.pin(lean)
+    assert PR.pin_diff(p, now) == ["sources_sha256"]
+    with pytest.raises(PR.PinMismatch, match="sources_sha256"):
+        PR.make_prove(cache, runner=FakeLean(), pin=now)
+    (lean / "PhysVerify" / "Sub" / "B.lean").write_text("import PhysVerify.Missing\n")
+    with pytest.raises(ValueError, match="PhysVerify.Missing"):
+        PR.pin(lean)
 
 
 def test_cache_round_trip_same_pin_resumes(tmp_path):
@@ -675,6 +706,42 @@ def test_env_abort_mid_solo_leaves_solo_decisions_only(tmp_path):
     pc = PR.path_counts(tmp_path / "log")
     assert pc["env_aborts"] == 1
     assert pc["per_family"] == _want(F1__batchfailed_to_solo=1, F2__batchfailed_to_solo=1)   # c never sent alone
+
+
+def test_kill_between_settle_and_flush_duplicates_decisions(tmp_path, monkeypatch):
+    """The 4M batch hits the guard; a alone is proved and flushed; b alone times out and the process dies after
+    `_settle` wrote its decision line, before `_flush`. On resume b is decided again: two decision lines for st_b,
+    solo_timeout counts it twice, duplicate_decisions is 1, and the cache holds the last line's verdict."""
+    cache, log = tmp_path / "cache.json", tmp_path / "log"
+    fails = lambda ns, hb: hb == M4 and (len(ns) > 1 or ns == ["b"])
+    real_flush, flushes = PR.Prover._flush, []
+
+    def dying_flush(self):
+        flushes.append(1)
+        if len(flushes) == 2:
+            raise KeyboardInterrupt("killed")
+        real_flush(self)
+
+    monkeypatch.setattr(PR.Prover, "_flush", dying_flush)
+    obls = fobl(a="F1@0>lhs", b="F3-name@1")
+    with pytest.raises(KeyboardInterrupt):
+        PR.make_prove(cache, runner=FakeLean(batch_fails=fails), log_dir=log)(obls)
+    monkeypatch.setattr(PR.Prover, "_flush", real_flush)
+    assert PR.load_cache(cache) == {"st_a": True}
+    assert [d["statement"] for d in PR.read_jsonl(log / "decisions.jsonl")] == ["st_a", "st_b"]
+    assert PR.path_counts(log)["duplicate_decisions"] == 0
+    done = PR.load_cache(cache)
+    again = FakeLean(batch_fails=fails)
+    assert PR.make_prove(cache, runner=again, log_dir=log)([o for o in obls if o["statement"] not in done]) == \
+        {"b": False}
+    assert again.calls == [(M4, ["b"])]
+    dec = PR.read_jsonl(log / "decisions.jsonl")
+    assert [d["statement"] for d in dec] == ["st_a", "st_b", "st_b"]
+    pc = PR.path_counts(log)
+    assert pc["duplicate_decisions"] == 1
+    assert pc["per_family"]["F3"]["solo_timeout"] == 2                  # counters count sends
+    last = {d["statement"]: d["result"] for d in dec}
+    assert PR.load_cache(cache) == last == {"st_a": True, "st_b": False}
 
 
 def test_cli_resume_counts_cumulatively(tmp_path, capsys):

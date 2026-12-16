@@ -22,6 +22,46 @@ the first line of Lean's message) contains `maximum number of heartbeats`. Its o
 
 (iii) `heartbeat_to_8M`: the obligations sent to an 8000000 batch, per family.
 
+Evidence that a heartbeat error reaches this check. We read the sources of the pinned toolchain
+(`leanprover/lean4:v4.30.0-rc1`, `~/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/src/lean/`) on 16 Dec 2026; line
+numbers are those files'.
+- The phrase has one source. `maximum number of heartbeats` occurs once in the toolchain's Lean sources:
+  `Lean/CoreM.lean` l.471, in `throwMaxHeartbeat` (l.467-473), which throws ``Exception.error (← getRef) <| .tagged
+  `runtime.maxHeartbeats m!"..."`` (l.470), i.e. with tag `runtime.maxHeartbeats`. The elaborator's checks reach it through `checkMaxHeartbeatsCore`
+  (l.475-479; `checkMaxHeartbeats`, l.481-482, for `maxHeartbeats`). l.470-471 end in a `\` line continuation, so
+  "(deterministic) timeout ..., maximum number of heartbeats (N) has been reached" is the message's first line, the
+  one leanrun keeps. The `Use set_option ...` note comes on the next line (l.472).
+- It prints as a plain `: error:` line. `SerialMessage.toString` (`Lean/Message.lean` l.528-541) passes
+  `errorNameOfKind? msg.kind` to `mkErrorStringWithPos` (l.538), and that function writes ` error(<name>):` if it is
+  given a name and ` error:` if not (l.30-41, label at l.36-38). `errorNameOfKind?` (l.506-508) returns a name only
+  when the kind's last component is `errorNameSuffix` = `"_namedError"` (l.465). The heartbeat message's kind
+  (`MessageData.kind`, l.191-195: the tag) is `runtime.maxHeartbeats`. `throwNestedTacticEx` may add `nested`
+  prefix components (stripped by `stripNestedTags`, l.482-497), but the last component stays `maxHeartbeats`. So
+  there is no coded prefix: the line is `<file>:<line>:<col>: error: (deterministic) timeout ...`, which leanrun's
+  `_own_errors` regex `:(\d+):(\d+): error: ?(.*)` reads.
+- The smoke run saw it. In PROVER_SMOKE.md section 2, leanrun's `log=` file (its parsed lines) held
+  ``line 1: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000) has been reached`` (and the same
+  line at 2000).
+- It is not caught on the way. `Core.tryCatch`, the `try`/`catch` of every monad built on `CoreM`, throws runtime
+  exceptions again (`Lean/CoreM.lean` l.780-787; `Exception.isRuntime` l.771-772 is `isMaxHeartbeat ||
+  isMaxRecDepth`, `isMaxHeartbeat` l.657-661 checks that kind). Only `tryCatchRuntimeEx` (l.794-800) catches it.
+  Section 5's text depends on this: "a heartbeat timeout inside one alternative ends the whole `first`".
+
+Residual cases (verdicts follow section 5's text; none are retried beyond it):
+- From section 5's own text: a tactic that does catch the heartbeat exception and reports a failure of its own
+  gives no heartbeat line, so the obligation is `rejected` with no 8000000 run.
+- The kernel has its own timeout. `Lean/AddDecl.lean` l.24 and l.28 pass `maxHeartbeats` to the kernel's
+  `addDeclCore`, and a kernel timeout is rendered as `(kernel) deterministic timeout` (`Lean/Message.lean` l.810),
+  without the phrase. An obligation that times out in the kernel is `rejected` and gets no 8000000 run. The kernel
+  is C++, and its sources are not shipped in the toolchain, so we checked the message only, not the kernel code.
+  `grep -r "(kernel) deterministic timeout" log_dir/errors/` finds such cases. No counter does.
+- `_own_errors` keeps at most three error lines per theorem (leanrun.py l.121). A heartbeat error that comes after
+  three other errors inside the same theorem is not among them, so it is not seen. We have not met this case.
+- `synthInstance.maxHeartbeats` (typeclass search; `Lean/Meta/SynthInstance.lean` l.195) goes through the same
+  `throwMaxHeartbeat` and prints the phrase. Such an obligation goes to 8000000, but the preamble does not set that
+  option, so its limit is the same in both runs and the second run fails the same way (reason `heartbeat`). That
+  costs one run. It does not change the verdict.
+
 ## b. The 8000000 run
 
 (i)
@@ -62,6 +102,10 @@ ran but leanrun could not attribute a theorem (`Lean did not reach ...`, `Lean s
 handled like a wall-clock BatchFailed (each obligation alone, same budget), and an obligation that still raises it
 alone is `rejected`, with the message as its error line. `timeout` stays the wall-clock reason only.
 
+The solo runs after a not-reached batch cost compute but cannot change a verdict: a rejection alone is still a
+rejection, and an obligation that Lean never attempted has not failed a proof. Section 5 says "nothing else is
+retried", and this is not a retry of a decided obligation, because no obligation of such a batch had a verdict.
+
 (iii) `not_reached_to_solo` (obligations sent alone after such a batch, either budget), `not_reached_solo_rejected`
 (decided `rejected` that way, `decided_by` = `solo_not_reached`), `env_aborts` (whole run).
 
@@ -101,6 +145,10 @@ nonzero `silent_solo` is a reason to read the error files (`log_dir/errors/`), n
 only of honest silent rejections also goes solo: that costs time but gives the same verdicts. Verdicts are not
 affected: a silent solo is still `rejected`.
 
+The solo runs after an all-silent batch cost compute but cannot change a verdict either: a rejection alone is still a
+rejection, and an obligation that Lean never attempted has not failed a proof. The quote above, "nothing else is
+retried", is still kept: an all-silent batch gives no obligation a verdict, so no decided obligation is run again.
+
 (iii) `silent_to_solo` (obligations sent alone after an all-silent batch, either budget), `silent_solo` (silent
 rejections decided in a runner call of one obligation: `silent` and `batch_size` 1). The CLI's older
 `silent_rejections` counts every silent rejection, alone or not.
@@ -125,6 +173,7 @@ rejections decided in a runner call of one obligation: `silent` and `batch_size`
 | `silent_solo` | family | decisions with `silent` true and `batch_size` 1 |
 | `env_aborts` | run | `env_abort` lines |
 | `resumes` | run | `run_start` lines minus one |
+| `duplicate_decisions` | run | statements with more than one line in `decisions.jsonl` |
 
 `path_counts` also gives `run_starts` and `distinct_pins` (the distinct pins of the `run_start` lines; the CLI warns
 when there is more than one, since that means the log directory mixes runs under different pins).
@@ -146,5 +195,12 @@ Known effects of resuming after an environment abort:
   can change only a `timeout` outcome.
 - Heartbeat failures at 4000000 whose 8000000 run had not finished run at 4000000 again before going to 8000000.
   Heartbeats are deterministic, so this costs time but gives the same results.
+- Duplicate decisions. A kill between `_settle` and `_flush` (an interrupt or a crash of the process, not an
+  environment abort, which raises before `_settle`) leaves decision lines whose results never reached the cache
+  file. On resume those obligations are decided again and appear twice in `decisions.jsonl`, so the decision-based
+  counters (`solo_timeout`, `not_reached_solo_rejected`, `silent_solo`) count them twice: counters count sends.
+  Verdicts are unaffected, and the last line per statement is the one in the cache. `path_counts` reports
+  `duplicate_decisions`, the number of statements with more than one decision line over the whole log directory
+  (test `test_kill_between_settle_and_flush_duplicates_decisions`).
 
 The `resumes` counter shows that a run was resumed; `env_aborts` shows why.

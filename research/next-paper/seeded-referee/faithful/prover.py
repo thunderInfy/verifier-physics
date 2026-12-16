@@ -63,7 +63,9 @@ again). Every decision record has `trigger` and `batch` (the call that decided i
 (`verdict`: the runner returned a verdict for it; `solo_wall_clock` / `solo_not_reached`: alone, the call raised
 BatchFailed, reading c / d). `path_counts(log_dir)` counts each path per family from those fields, over every run on
 the log directory (a resumed run appends), and the CLI writes it into `--out`. Counters count sends: an obligation
-sent again after a resume counts again.
+sent again after a resume counts again. A kill between `_settle` and `_flush` leaves decision lines whose results
+never reached the cache file; on resume those obligations are decided again, so a statement can have two decision
+lines (decision-based counters count both; verdicts are unaffected). `duplicate_decisions` counts such statements.
 
 Caching is all-or-nothing per runner call: an obligation reaches the cache file or `decisions.jsonl` only through
 `_settle`, which runs only after the runner returned for the call that decides it (or raised a non-environment
@@ -75,10 +77,12 @@ per obligation), so that can change a `timeout` outcome only. The `resumes` coun
 The pin. A verdict holds only for the Lean toolchain, the Mathlib rev, the harness preamble and the sources it was
 made with. `pin()` reads them from the repository: `toolchain` (`lean/lean-toolchain`, stripped), `mathlib` (the
 `rev` of the `mathlib` package in `lean/lake-manifest.json`), `preamble_sha256`, the sha256 of `leanrun.preamble(N)`
-for both budgets, keyed by N as a string, and `sources_sha256`, the sha256 of `lean/PhysVerify/Scheme.lean` (the
-module every batch imports), `physverify/lean_backend.py` (theorem template, deny list, error check) and the
-harness's `leanrun.py`, keyed by repository-relative path (`sources()`; found through `lean_backend.LEAN_DIR`,
-`lean_backend.__file__` and `leanrun.__file__`). This is deliberately conservative: any edit to those files, even a
+for both budgets, keyed by N as a string, and `sources_sha256`, the sha256 of the Lean modules every batch imports
+(`leanrun.MODULE`, `PhysVerify.Scheme`) and of every `PhysVerify.*` module they import, followed transitively through
+the files' import lines (today `lean/PhysVerify/Scheme.lean` and `lean/PhysVerify/Harten.lean`), of
+`physverify/lean_backend.py` (theorem template, deny list, error check) and of the harness's `leanrun.py`, keyed by
+repository-relative path (`sources()`; found through `lean_backend.LEAN_DIR`, `lean_backend.__file__` and
+`leanrun.__file__`). This is deliberately conservative: any edit to those files, even a
 comment, invalidates a cache and the run is redone. `lean/` is `physverify.lean_backend.LEAN_DIR`, the directory
 every Lean run uses. Both
 preamble texts are hashed as Lean sees them rather than one hash of a heartbeat-free part: cutting the
@@ -96,9 +100,11 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -120,7 +126,8 @@ LEANRUN_NO_ERROR = "no error inside the declaration (rejected for its axioms)"  
                                                    # rejected theorem with no error line of its own (reading f)
 ALL_SILENT = "every obligation rejected, none with an error line (reading f)"
 PIN_FIELDS = ("toolchain", "mathlib", "preamble_sha256", "sources_sha256")
-SCHEME_LEAN = ("PhysVerify", "Scheme.lean")         # under lean/: the module every batch imports (leanrun.MODULE)
+HARNESS_MODULES = (leanrun.MODULE,)                 # the module(s) every batch file imports (PhysVerify.Scheme)
+_IMPORT = re.compile(r"(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(.+)")
 # why a runner call was sent (`trigger` on every call line and decision record)
 FIRST = "batch4M"                                   # a prove call's batch at 4000000
 TO_8M = "heartbeat_to_8M"                           # the heartbeat failures at 8000000 (reading b)
@@ -133,7 +140,7 @@ DECIDED_BY = ("verdict", "solo_wall_clock", "solo_not_reached")
 # path_counts' counters: per family, then whole-run
 FAMILY_COUNTERS = (TO_8M, "batch8M_batchfailed_to_solo", "batchfailed_to_solo", "solo_timeout",
                    "not_reached_to_solo", "not_reached_solo_rejected", "silent_to_solo", "silent_solo")
-RUN_COUNTERS = ("env_aborts", "resumes")
+RUN_COUNTERS = ("env_aborts", "resumes", "duplicate_decisions")
 
 
 def is_heartbeat_error(lines: list[str]) -> bool:
@@ -161,14 +168,52 @@ def _sha256_file(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def lean_imports(text: str) -> list[str]:
+    """The modules a Lean file's header imports: its `import` commands (with the `public` / `private` / `meta` /
+    `all` modifiers), read up to the first command that is not `module`, `prelude` or an import. Comments are
+    skipped (block comments taken as not nested)."""
+    text = re.sub(r"/-.*?-/", " ", text, flags=re.S)
+    out = []
+    for ln in text.splitlines():
+        ln = ln.split("--", 1)[0].strip()
+        if not ln or ln in ("module", "prelude"):
+            continue
+        m = _IMPORT.fullmatch(ln)
+        if not m:
+            break
+        out += m.group(1).split()
+    return out
+
+
+def lean_modules(lean: Path, roots=HARNESS_MODULES) -> dict[str, Path]:
+    """{path relative to the parent of `lean`: file} of the modules `roots` reach through import lines, roots
+    included: every import whose first component is a root's (`PhysVerify`) is followed, recursively; the others
+    (Mathlib) are pinned by the Mathlib rev. A followed module with no file under `lean` is a ValueError."""
+    pkgs = {r.split(".")[0] for r in roots}
+    out: dict[str, Path] = {}
+    todo = list(roots)
+    while todo:
+        mod = todo.pop()
+        f = lean.joinpath(*mod.split(".")[:-1], mod.split(".")[-1] + ".lean")
+        key = Path(lean.name, f.relative_to(lean)).as_posix()
+        if key in out:
+            continue
+        if not f.is_file():
+            raise ValueError(f"module {mod}: no file {f}")
+        out[key] = f
+        todo += [m for m in lean_imports(f.read_text()) if m.split(".")[0] in pkgs]
+    return out
+
+
 def sources(lean: Path | None = None) -> dict[str, Path]:
-    """{repository-relative path: file} of the sources a verdict depends on: `lean/PhysVerify/Scheme.lean` (keyed
+    """{repository-relative path: file} of the sources a verdict depends on: the Lean modules the harness imports
+    (HARNESS_MODULES = leanrun.MODULE) and every local module they import, transitively (`lean_modules`; keyed
     relative to the parent of `lean`, i.e. the repository root for lean_backend.LEAN_DIR), lean_backend.py and
     leanrun.py (keyed relative to lean_backend.ROOT, the repository root)."""
     from physverify import lean_backend
     lean = Path(lean) if lean is not None else lean_dir()
     root = Path(lean_backend.ROOT).resolve()
-    out = {Path(lean.name, *SCHEME_LEAN).as_posix(): lean.joinpath(*SCHEME_LEAN)}
+    out = lean_modules(lean)
     for f in (lean_backend.__file__, leanrun.__file__):
         f = Path(f).resolve()
         try:
@@ -455,7 +500,9 @@ def path_counts(log_dir: Path) -> dict:
       per family, from decisions.jsonl: solo_timeout (`decided_by` solo_wall_clock), not_reached_solo_rejected
       (`decided_by` solo_not_reached), silent_solo (`silent` and `batch_size` 1);
       whole run, from batches.jsonl: env_aborts (`env_abort` lines), resumes (`run_start` lines minus one),
-      run_starts, distinct_pins (over the `run_start` lines; more than one means the log directory mixes pins).
+      run_starts, distinct_pins (over the `run_start` lines; more than one means the log directory mixes pins);
+      whole run, from decisions.jsonl: duplicate_decisions (statements with more than one decision line: decided
+      again after a kill between `_settle` and `_flush`; the decision-based counters above count them twice).
     A site_key of None counts under family "?"."""
     import rewrite as RW
     fam = {f: dict.fromkeys(FAMILY_COUNTERS, 0) for f in RW.FAMILIES}
@@ -469,7 +516,8 @@ def path_counts(log_dir: Path) -> dict:
         if c.get("trigger") == TO_8M or c.get("trigger") in SOLO_TRIGGERS:
             for sk in c["site_keys"]:
                 bump(sk, c["trigger"])
-    for r in read_jsonl(Path(log_dir) / "decisions.jsonl"):
+    decisions = read_jsonl(Path(log_dir) / "decisions.jsonl")
+    for r in decisions:
         if r.get("decided_by") == "solo_wall_clock":
             bump(r["site_key"], "solo_timeout")
         elif r.get("decided_by") == "solo_not_reached":
@@ -477,9 +525,11 @@ def path_counts(log_dir: Path) -> dict:
         if r.get("silent") and r.get("batch_size") == 1:
             bump(r["site_key"], "silent_solo")
     starts = [x for x in lines if x.get("kind") == "run_start"]
+    per_statement = Counter(r["statement"] for r in decisions)
     return {"per_family": fam,
             "env_aborts": sum(x.get("kind") == "env_abort" for x in lines),
             "resumes": max(len(starts) - 1, 0),
+            "duplicate_decisions": sum(n > 1 for n in per_statement.values()),
             "run_starts": len(starts),
             "distinct_pins": len({json.dumps(x.get("pin"), sort_keys=True) for x in starts})}
 
@@ -513,7 +563,8 @@ def main(argv: list[str] | None = None, runner=leanrun.run, pin: dict | None = N
     print("paths per family (cumulative over this log dir):")
     for f, cs in paths["per_family"].items():
         print(f"  {f}: " + ", ".join(f"{k} {v}" for k, v in cs.items()))
-    print(f"env_aborts {paths['env_aborts']}, resumes {paths['resumes']}")
+    print(f"env_aborts {paths['env_aborts']}, resumes {paths['resumes']}, "
+          f"duplicate_decisions {paths['duplicate_decisions']}")
     if paths["distinct_pins"] > 1:
         print(f"prover: warning: {args.log_dir} holds runs under {paths['distinct_pins']} pins", file=sys.stderr)
     return 0
