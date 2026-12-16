@@ -12,7 +12,9 @@ Usage (from the repository root):
       [--out items.json] [--obligations obligations.json]
   uv run python research/next-paper/seeded-referee/faithful/rewrite.py --dryrun    # DRYRUN.md's table
 
-failed.json: [{"base": ..., "site_key": ...}], the rewrites whose proof failed (RULES.md section 6).
+failed.json: [{"base": ..., "site_key": ...}], the rewrites whose proof failed (RULES.md section 6). `fixpoint` (a
+function, not on the command line) is section 6's loop with the prover passed in and a cache of proof results by
+statement.
 """
 
 from __future__ import annotations
@@ -775,6 +777,53 @@ def obligations(result: dict, bases: list[dict]) -> list[dict]:
             out.append({"name": name, "item": it["id"], "base": it["base"], "site_key": it["site_key"],
                         "statement": stmt, "proof": proof})
     return out
+
+
+# ---------------------------------------------------------------- failed proofs (RULES.md section 6)
+
+def fixpoint(bases: list[dict], prove, cache: dict | None = None,
+             site_cache: dict | None = None) -> tuple[dict, list[dict], dict]:
+    """RULES.md section 6's loop: select with the failed set, prove the selected rewrites (main and pilot), add the
+    failed ones to the failed set, select again, until every selected rewrite is proved.
+
+    prove(obligations) -> {name: bool} is passed in (at execution the Lean batch runner; in the tests a fake); it gets
+    obligation dicts as `obligations` writes them and must answer every name it gets, and nothing else. cache maps an
+    obligation's exact statement `(base) ↔ (rewrite)` to its result; it is filled in place, so a run can be resumed
+    from it, and a statement in it is never sent to prove again (nor twice in one batch). Each round proves every
+    selected rewrite before the selection is recomputed. Returns (the final selection, the final failed set as
+    [{"base", "site_key"}] sorted, the cache); the selection is `select(bases, failed=<that set>)`. Pure apart from
+    prove: no Lean, no subprocess, no network here."""
+    cache = {} if cache is None else cache
+    site_cache = {} if site_cache is None else site_cache
+    failed: set[tuple[str, str]] = set()
+    rounds = 0
+    while True:
+        res = select(bases, sorted(failed), site_cache)
+        obl = obligations(res, bases)
+        todo: dict[str, dict] = {}
+        for o in obl:
+            if o["statement"] not in cache and o["statement"] not in todo:
+                todo[o["statement"]] = o
+        if todo:
+            got = prove([dict(o) for o in todo.values()])
+            sent = {o["name"] for o in todo.values()}
+            if set(got) != sent:
+                raise ValueError(f"prove answered {sorted(set(got) ^ sent)[:5]} not as sent")
+            for st, o in todo.items():
+                if not isinstance(got[o["name"]], bool):
+                    raise ValueError(f"prove gave a non-bool for {o['name']}")
+                cache[st] = got[o["name"]]
+        new = {(o["base"], o["site_key"]) for o in obl if not cache[o["statement"]]}
+        if not new:
+            return res, [{"base": b, "site_key": k} for b, k in sorted(failed)], cache
+        # select never picks a failed site, so the set grows every round; it is bounded by the number of sites
+        if new & failed:
+            raise RuntimeError("a failed site was selected again")
+        failed |= new
+        rounds += 1
+        n_sites = sum(len(site_cache[(b["id"], b["statement"])][0]) for b in bases)
+        if rounds > n_sites:
+            raise RuntimeError(f"no fixpoint after {rounds} rounds ({n_sites} sites)")
 
 
 # ---------------------------------------------------------------- dry run (DRYRUN.md)
