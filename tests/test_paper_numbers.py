@@ -369,9 +369,11 @@ def test_lean_stores_are_named_explicitly():
     lean_measured_key_60c39062c670.json, a fifth link, to the code that reads ssp at cfl 0 as lam in [0, 0], makes a
     VERIFIED resting on a restriction not read as a bound UNKNOWN (schemes._not_decided) and answers half an entropy
     pair MALFORMED (schemes._half_entropy_pair), 2026-12-13: the theorem files are the same, and no verdict and no
-    label differs. The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
+    label differs. Then lean_measured_key_fad96b379913.json, a sixth link, to the code with the scalar Burgers
+    Riemann L1 study (schemes/scalar_riemann.py and its routing in schemes._rows, 2026-12-16): the theorem files are
+    the same, and no verdict and no label differs. The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_60c39062c670.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_fad96b379913.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_ff34f79.json"
     real, now = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("ff34f79", "key_7e7607526bbd"))
     c0 = now["carried"]
@@ -394,11 +396,16 @@ def test_lean_stores_are_named_explicitly():
     assert (c3["from"], c3["measured_store"], c3["theorems_rerun"], len(c3["chain"])) == (
         "lean_measured_key_e46df24736e9.json", "lean_measured_ff34f79.json", 0, 4)
     assert c3["from_key"] == third["key"] != fourth["key"] and (c3["claims_changed"], c3["checks_changed"]) == ([], [])
-    cur = json.loads(pn.MAIN_STORE.read_text())
-    c4 = cur["carried"]
+    fifth = json.loads((PAPER / "lean_measured_key_60c39062c670.json").read_text())
+    c4 = fifth["carried"]
     assert (c4["from"], c4["measured_store"], c4["theorems_rerun"], len(c4["chain"])) == (
         "lean_measured_key_0dd032186b63.json", "lean_measured_ff34f79.json", 0, 5)
-    assert c4["from_key"] == fourth["key"] != cur["key"] and (c4["claims_changed"], c4["checks_changed"]) == ([], [])
+    assert c4["from_key"] == fourth["key"] != fifth["key"] and (c4["claims_changed"], c4["checks_changed"]) == ([], [])
+    cur = json.loads(pn.MAIN_STORE.read_text())
+    c5 = cur["carried"]
+    assert (c5["from"], c5["measured_store"], c5["theorems_rerun"], len(c5["chain"])) == (
+        "lean_measured_key_60c39062c670.json", "lean_measured_ff34f79.json", 0, 6)
+    assert c5["from_key"] == fifth["key"] != cur["key"] and (c5["claims_changed"], c5["checks_changed"]) == ([], [])
     before = json.loads((PAPER / "lean_measured_91f73b8.json").read_text())      # the run before: same theorem files
     assert set(before["theorems"]) == set(real["theorems"])
     assert {k: v for k, v in before["registry"]["theorems"].items() if k != "orbit_excluded"} == \
@@ -1287,7 +1294,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_60c39062c670.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_fad96b379913.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("ff34f79", "ff34f79")
     assert out["main: theorems re-run since the measured commit"] == "0"
@@ -1809,7 +1816,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "19\\,910", "26\\,849"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "19\\,913", "27\\,009"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
