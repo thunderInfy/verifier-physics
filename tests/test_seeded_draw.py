@@ -15,14 +15,42 @@ ROOT = Path(__file__).resolve().parents[1]
 DRAW = ROOT / "research/next-paper/seeded-referee/draw"
 
 
+STUDIES = ROOT / "research/next-paper"
+
+
+def _study_modules() -> dict:
+    """The modules in sys.modules loaded from a file under research/next-paper/ (harnesses, probes: imported by bare
+    names such as `equiv`, which differ between studies and between the frozen and the v4 harness)."""
+    out = {}
+    for k, m in list(sys.modules.items()):
+        f = getattr(m, "__file__", None)
+        if f and Path(f).resolve().is_relative_to(STUDIES):
+            out[k] = m
+    return out
+
+
 @pytest.fixture(scope="module")
 def D():
+    """draw.py as a fresh process sees it. Other test modules leave other trees' `equiv` / `witness` / ... in
+    sys.modules at collection (tests/test_seeded_probe.py, tests/test_seeded_key.py), which probe/v4/probe.py refuses;
+    they are set aside while the draw's tests run and put back after."""
     sys.dont_write_bytecode = True
-    spec = importlib.util.spec_from_file_location("seeded_draw", DRAW / "draw.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["seeded_draw"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    saved = _study_modules()
+    for k in saved:
+        del sys.modules[k]
+    path = list(sys.path)
+    try:
+        spec = importlib.util.spec_from_file_location("seeded_draw", DRAW / "draw.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["seeded_draw"] = mod
+        spec.loader.exec_module(mod)
+        yield mod
+    finally:
+        for k in _study_modules():
+            del sys.modules[k]
+        sys.modules.pop("seeded_draw", None)
+        sys.modules.update(saved)
+        sys.path[:] = path
 
 
 def h(s: str) -> str:
