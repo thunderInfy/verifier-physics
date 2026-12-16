@@ -18,7 +18,9 @@ every Lean attempt and the pin. With `log_dir`, records go to `log_dir/decisions
 are written atomically (temp file + rename) after every runner call; a crashed run resumes with
 `fixpoint(bases, make_prove(...), cache=load_cache(path))`.
 
-Reading of RULES.md section 5 (the points the text leaves open; the rule file is not changed):
+Reading of RULES.md section 5 (the points the text leaves open; the rule file is not changed). READINGS.md (this
+directory) is the reference: each reading with the section 5 text it reads, verbatim, and the run-record counter
+(`path_counts`) that shows whether it was used. The letters and content here are the same:
   a. "An obligation not proved with a heartbeat error": an obligation counts as a heartbeat failure if ANY of its
      error lines (leanrun's `{name: [error lines]}`, at most three per theorem, each the first line of Lean's message)
      contains HEARTBEAT_ERROR. Its other lines do not matter.
@@ -50,12 +52,35 @@ Reading of RULES.md section 5 (the points the text leaves open; the rule file is
      machine fault shows at execution. Honest rejections can also be silent (an error printed with a code,
      `error(lean.xxx):`, which leanrun's regex does not read, on a theorem that still has an axiom report; an
      error in the preamble, which lies outside every theorem; a statement that elaborates with `sorryAx`). A batch
-     made only of those goes solo too: costly, not wrong, each comes back silent and rejected.
+     made only of those goes solo too: costly, not wrong, each comes back silent and rejected. So the `silent`
+     flag and the `silent_solo` counter count those honest rejections together with a Lean that died without
+     output: a nonzero count is a flag to read the error files, not proof of a crash. Verdicts are unaffected.
 
-The pin. A verdict holds only for the Lean toolchain, the Mathlib rev and the harness preamble it was made with.
-`pin()` reads them from the repository: `toolchain` (`lean/lean-toolchain`, stripped), `mathlib` (the `rev` of the
-`mathlib` package in `lean/lake-manifest.json`), and `preamble_sha256`, the sha256 of `leanrun.preamble(N)` for both
-budgets, keyed by N as a string. `lean/` is `physverify.lean_backend.LEAN_DIR`, the directory every Lean run uses. Both
+Run records and per-path counters. Every line of `batches.jsonl` has a `kind`: `run_start` (the CLI, at each start:
+pin, time, argv), `call` (one runner call: `trigger`, the reason it was sent, see TRIGGERS; `heartbeats`, `names`,
+`site_keys`, `outcome`, ...) or `env_abort` (reading d's missing toolchain, written before the exception is raised
+again). Every decision record has `trigger` and `batch` (the call that decided it), `batch_size` and `decided_by`
+(`verdict`: the runner returned a verdict for it; `solo_wall_clock` / `solo_not_reached`: alone, the call raised
+BatchFailed, reading c / d). `path_counts(log_dir)` counts each path per family from those fields, over every run on
+the log directory (a resumed run appends), and the CLI writes it into `--out`. Counters count sends: an obligation
+sent again after a resume counts again.
+
+Caching is all-or-nothing per runner call: an obligation reaches the cache file or `decisions.jsonl` only through
+`_settle`, which runs only after the runner returned for the call that decides it (or raised a non-environment
+BatchFailed on it alone); `_flush` runs after that. A call that raises (an environment BatchFailed, any other error)
+settles nothing. On resume, obligations that were mid-way through the solo runs of a batch when an environment abort
+hit are sent again as a fresh batch, not alone; only the wall-clock guard depends on the batch size (900 s + 5 s
+per obligation), so that can change a `timeout` outcome only. The `resumes` counter shows that it happened.
+
+The pin. A verdict holds only for the Lean toolchain, the Mathlib rev, the harness preamble and the sources it was
+made with. `pin()` reads them from the repository: `toolchain` (`lean/lean-toolchain`, stripped), `mathlib` (the
+`rev` of the `mathlib` package in `lean/lake-manifest.json`), `preamble_sha256`, the sha256 of `leanrun.preamble(N)`
+for both budgets, keyed by N as a string, and `sources_sha256`, the sha256 of `lean/PhysVerify/Scheme.lean` (the
+module every batch imports), `physverify/lean_backend.py` (theorem template, deny list, error check) and the
+harness's `leanrun.py`, keyed by repository-relative path (`sources()`; found through `lean_backend.LEAN_DIR`,
+`lean_backend.__file__` and `leanrun.__file__`). This is deliberately conservative: any edit to those files, even a
+comment, invalidates a cache and the run is redone. `lean/` is `physverify.lean_backend.LEAN_DIR`, the directory
+every Lean run uses. Both
 preamble texts are hashed as Lean sees them rather than one hash of a heartbeat-free part: cutting the
 `set_option maxHeartbeats` line out would be our own transformation, and both texts are what verdicts depend on.
 The cache file is `{"pin": pin, "results": {statement: bool}}`; `load_cache` returns the results only if the file's
@@ -74,6 +99,7 @@ import os
 import sys
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -93,7 +119,21 @@ REASONS = ("proved", f"proved at {RETRY_HEARTBEATS}", "rejected", "heartbeat", "
 LEANRUN_NO_ERROR = "no error inside the declaration (rejected for its axioms)"   # leanrun's log= line for a
                                                    # rejected theorem with no error line of its own (reading f)
 ALL_SILENT = "every obligation rejected, none with an error line (reading f)"
-PIN_FIELDS = ("toolchain", "mathlib", "preamble_sha256")
+PIN_FIELDS = ("toolchain", "mathlib", "preamble_sha256", "sources_sha256")
+SCHEME_LEAN = ("PhysVerify", "Scheme.lean")         # under lean/: the module every batch imports (leanrun.MODULE)
+# why a runner call was sent (`trigger` on every call line and decision record)
+FIRST = "batch4M"                                   # a prove call's batch at 4000000
+TO_8M = "heartbeat_to_8M"                           # the heartbeat failures at 8000000 (reading b)
+SOLO_TRIGGERS = ("batchfailed_to_solo",             # alone at 4000000 after the batch hit the wall-clock guard
+                 "batch8M_batchfailed_to_solo",     # alone at 8000000 after the 8000000 batch hit it (reading b)
+                 "not_reached_to_solo",             # alone after another harness BatchFailed, either budget (d)
+                 "silent_to_solo")                  # alone after an all-silent batch, either budget (f)
+TRIGGERS = (FIRST, TO_8M) + SOLO_TRIGGERS
+DECIDED_BY = ("verdict", "solo_wall_clock", "solo_not_reached")
+# path_counts' counters: per family, then whole-run
+FAMILY_COUNTERS = (TO_8M, "batch8M_batchfailed_to_solo", "batchfailed_to_solo", "solo_timeout",
+                   "not_reached_to_solo", "not_reached_solo_rejected", "silent_to_solo", "silent_solo")
+RUN_COUNTERS = ("env_aborts", "resumes")
 
 
 def is_heartbeat_error(lines: list[str]) -> bool:
@@ -117,8 +157,29 @@ def lean_dir() -> Path:
     return Path(lean_backend.LEAN_DIR)
 
 
+def _sha256_file(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def sources(lean: Path | None = None) -> dict[str, Path]:
+    """{repository-relative path: file} of the sources a verdict depends on: `lean/PhysVerify/Scheme.lean` (keyed
+    relative to the parent of `lean`, i.e. the repository root for lean_backend.LEAN_DIR), lean_backend.py and
+    leanrun.py (keyed relative to lean_backend.ROOT, the repository root)."""
+    from physverify import lean_backend
+    lean = Path(lean) if lean is not None else lean_dir()
+    root = Path(lean_backend.ROOT).resolve()
+    out = {Path(lean.name, *SCHEME_LEAN).as_posix(): lean.joinpath(*SCHEME_LEAN)}
+    for f in (lean_backend.__file__, leanrun.__file__):
+        f = Path(f).resolve()
+        try:
+            out[f.relative_to(root).as_posix()] = f
+        except ValueError:
+            raise ValueError(f"{f} is not inside the repository {root}") from None
+    return out
+
+
 def pin(lean: Path | None = None) -> dict:
-    """{toolchain, mathlib, preamble_sha256} read from the repository (module docstring)."""
+    """{toolchain, mathlib, preamble_sha256, sources_sha256} read from the repository (module docstring)."""
     lean = Path(lean) if lean is not None else lean_dir()
     manifest = json.loads((lean / "lake-manifest.json").read_text())
     revs = [p.get("rev") for p in manifest.get("packages", []) if p.get("name") == "mathlib"]
@@ -127,7 +188,8 @@ def pin(lean: Path | None = None) -> dict:
     return {"toolchain": (lean / "lean-toolchain").read_text().strip(),
             "mathlib": revs[0],
             "preamble_sha256": {str(hb): hashlib.sha256(leanrun.preamble(hb).encode()).hexdigest()
-                                for hb in (HEARTBEATS, RETRY_HEARTBEATS)}}
+                                for hb in (HEARTBEATS, RETRY_HEARTBEATS)},
+            "sources_sha256": {k: _sha256_file(f) for k, f in sorted(sources(lean).items())}}
 
 
 _pin = pin                                          # `pin` is shadowed by load_cache's argument
@@ -175,6 +237,20 @@ def write_json_atomic(path: Path, data) -> None:
         raise
 
 
+def read_jsonl(path: Path) -> list[dict]:
+    path = Path(path)
+    return [json.loads(ln) for ln in path.read_text().splitlines() if ln.strip()] if path.exists() else []
+
+
+def _call_lines(lines: list[dict]) -> list[dict]:
+    """The runner-call lines of batches.jsonl (`kind` "call"; a line with no `kind` is an older call line)."""
+    return [x for x in lines if x.get("kind", "call") == "call"]
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 class Prover:
     """`prove(obligations) -> {name: bool}` for `rewrite.fixpoint`; see the module docstring. `records` holds every
     decided obligation's record, `calls` every runner call, over the prover's life."""
@@ -190,34 +266,40 @@ class Prover:
         self.records: list[dict] = []
         self.calls: list[dict] = []
         self._decided: dict[str, dict] = {}            # this call's decisions, by name
+        self._batch = (0, FIRST, 0)                     # (index, trigger, size) of the runner call being settled
         self._tmp = None
         if self.log_dir is not None:
             (self.log_dir / "errors").mkdir(parents=True, exist_ok=True)
-            bl = self.log_dir / "batches.jsonl"
-            self._n0 = len(bl.read_text().splitlines()) if bl.exists() else 0   # a resumed run keeps numbering
+            self._n0 = max((c["batch"] for c in _call_lines(read_jsonl(self.log_dir / "batches.jsonl"))),
+                           default=0)                  # a resumed run keeps numbering
         else:
             self._tmp = tempfile.TemporaryDirectory(prefix="sr-prover-")
             self._n0 = 0
 
     # ------------------------------------------------------------ one runner call
-    def _call(self, obl: list[dict], heartbeats: int, alone: bool) -> dict[str, tuple[str, list[str]]] | str:
+    def _call(self, obl: list[dict], heartbeats: int, trigger: str) -> dict[str, tuple[str, list[str]]] | str:
         """{name: ("ok" | "rejected", error lines)} of one batch, or the BatchFailed message (reading d: raised
-        again if it is an ENVIRONMENT one), or ALL_SILENT for a batch of more than one that is all silent
-        rejections (reading f)."""
+        again if it is an ENVIRONMENT one, after an `env_abort` line), or ALL_SILENT for a batch of more than one
+        that is all silent rejections (reading f)."""
+        assert trigger in TRIGGERS, trigger
         idx = self._n0 + len(self.calls) + 1
         errdir = self.log_dir / "errors" if self.log_dir is not None else Path(self._tmp.name)
         log = errdir / f"batch{idx:05d}-{heartbeats}.json"
         items = [(o["name"], o["statement"], o["proof"]) for o in obl]
         stats: dict = {}
         t0 = time.monotonic()
-        call = {"batch": idx, "heartbeats": heartbeats, "n": len(items), "alone": alone,
-                "names": [o["name"] for o in obl]}
+        call = {"kind": "call", "batch": idx, "trigger": trigger, "heartbeats": heartbeats, "n": len(items),
+                "alone": len(items) == 1, "names": [o["name"] for o in obl],
+                "site_keys": [o.get("site_key") for o in obl]}
+        self._batch = (idx, trigger, len(items))
         try:
             got = self.runner(items, heartbeats, log=log, stats=stats)
         except leanrun.BatchFailed as ex:
             call |= {"outcome": "BatchFailed", "detail": str(ex)[:500], "seconds": round(time.monotonic() - t0, 1)}
             self._note_call(call)
             if str(ex).startswith(ENVIRONMENT):
+                self._log_line({"kind": "env_abort", "batch": idx, "trigger": trigger, "heartbeats": heartbeats,
+                                "detail": str(ex)[:500], "time": _now()})
                 raise                                  # reading d: no Lean ran, not a proof result
             return str(ex)
         call |= {"outcome": "ran", "seconds": round(time.monotonic() - t0, 1), "lean_files": stats.get("lean_files")}
@@ -237,36 +319,50 @@ class Prover:
 
     def _note_call(self, call: dict) -> None:
         self.calls.append(call)
+        self._log_line(call)
+
+    def _log_line(self, line: dict) -> None:
         if self.log_dir is not None:
             with (self.log_dir / "batches.jsonl").open("a") as f:
-                f.write(json.dumps(call, ensure_ascii=False, sort_keys=True) + "\n")
+                f.write(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n")
 
-    def _run(self, obl: list[dict], heartbeats: int, attempts: dict) -> bool:
-        """One runner call; settles what it decides and rewrites the cache file. False on a BatchFailed or an
-        all-silent batch (reading f; nothing settled), except for a batch of one, which is then decided: `timeout` on the wall-clock guard (reading c),
-        `rejected` on another harness BatchFailed (reading d)."""
-        res = self._call(obl, heartbeats, alone=len(obl) == 1)
+    def _run(self, obl: list[dict], heartbeats: int, attempts: dict, trigger: str) -> str | None:
+        """One runner call; settles what it decides and rewrites the cache file. Returns None, or the BatchFailed
+        message / ALL_SILENT of a batch of more than one (nothing settled). A batch of one is always decided:
+        `timeout` on the wall-clock guard (reading c), `rejected` on another harness BatchFailed (reading d)."""
+        res = self._call(obl, heartbeats, trigger)
+        decided_by = "verdict"
         if isinstance(res, str):
             if len(obl) > 1:
-                return False
+                return res
+            decided_by = "solo_wall_clock" if res == WALL_CLOCK else "solo_not_reached"
             res = {obl[0]["name"]: ("timeout" if res == WALL_CLOCK else "rejected",
                                     [f"leanrun BatchFailed, run alone: {res[:300]}"])}
         for o in obl:
             status, errs = res[o["name"]]
             attempts[o["name"]].append({"heartbeats": heartbeats, "batch_size": len(obl), "outcome": status,
                                         "errors": errs})
-            self._settle(o, status, errs, heartbeats, attempts)
+            self._settle(o, status, errs, heartbeats, attempts, decided_by)
         self._flush()
-        return True
+        return None
 
-    def _stage(self, obl: list[dict], heartbeats: int, attempts: dict) -> None:
-        """One budget: the batch, then each obligation alone if the batch raised BatchFailed."""
-        if not self._run(obl, heartbeats, attempts):
-            for o in obl:
-                self._run([o], heartbeats, attempts)
+    def _stage(self, obl: list[dict], heartbeats: int, attempts: dict, trigger: str) -> None:
+        """One budget: the batch, then each obligation alone if the batch raised BatchFailed or was all silent."""
+        failed = self._run(obl, heartbeats, attempts, trigger)
+        if failed is None:
+            return
+        if failed == WALL_CLOCK:
+            solo = "batchfailed_to_solo" if heartbeats == HEARTBEATS else "batch8M_batchfailed_to_solo"
+        elif failed == ALL_SILENT:
+            solo = "silent_to_solo"
+        else:
+            solo = "not_reached_to_solo"
+        for o in obl:
+            self._run([o], heartbeats, attempts, solo)
 
     # ------------------------------------------------------------ decisions
-    def _settle(self, o: dict, status: str, errs: list[str], heartbeats: int, attempts: dict) -> None:
+    def _settle(self, o: dict, status: str, errs: list[str], heartbeats: int, attempts: dict,
+                decided_by: str) -> None:
         """Record the obligation if this attempt decides it (everything except a heartbeat failure at 4000000)."""
         if status == "rejected" and heartbeats == HEARTBEATS and is_heartbeat_error(errs):
             return                                                  # goes to the 8000000 batch
@@ -279,7 +375,8 @@ class Prover:
         rec = {"name": o["name"], "item": o.get("item"), "base": o.get("base"), "site_key": o.get("site_key"),
                "statement": o["statement"], "result": status == "ok", "reason": reason,
                "silent": reason == "rejected" and is_silent(errs), "heartbeats": heartbeats,
-               "errors": errs, "attempts": attempts[o["name"]], "pin": self.pin}
+               "batch": self._batch[0], "trigger": self._batch[1], "batch_size": self._batch[2],
+               "decided_by": decided_by, "errors": errs, "attempts": attempts[o["name"]], "pin": self.pin}
         self._decided[o["name"]] = rec
         self.records.append(rec)
         self.disk[o["statement"]] = rec["result"]
@@ -299,10 +396,10 @@ class Prover:
             return {}
         self._decided = {}
         attempts: dict[str, list] = {n: [] for n in names}
-        self._stage(obligations, HEARTBEATS, attempts)
+        self._stage(obligations, HEARTBEATS, attempts, FIRST)
         retry = [o for o in obligations if o["name"] not in self._decided]     # heartbeat failures at 4000000
         if retry:
-            self._stage(retry, RETRY_HEARTBEATS, attempts)
+            self._stage(retry, RETRY_HEARTBEATS, attempts, TO_8M)
         missing = set(names) - set(self._decided)
         if missing:
             raise RuntimeError(f"undecided obligations {sorted(missing)[:5]}")
@@ -349,6 +446,44 @@ def silent_counts(decisions: Path, pin: dict) -> dict[str, int]:
     return out
 
 
+def path_counts(log_dir: Path) -> dict:
+    """The per-path counters (READINGS.md) over every run on `log_dir`, from its files only (a resumed run appends to
+    them, so the counts are cumulative):
+      per family, from the `call` lines of batches.jsonl (one per obligation sent, by the line's `trigger` and the
+      obligation's `site_keys` entry): heartbeat_to_8M, batchfailed_to_solo, batch8M_batchfailed_to_solo,
+      not_reached_to_solo, silent_to_solo;
+      per family, from decisions.jsonl: solo_timeout (`decided_by` solo_wall_clock), not_reached_solo_rejected
+      (`decided_by` solo_not_reached), silent_solo (`silent` and `batch_size` 1);
+      whole run, from batches.jsonl: env_aborts (`env_abort` lines), resumes (`run_start` lines minus one),
+      run_starts, distinct_pins (over the `run_start` lines; more than one means the log directory mixes pins).
+    A site_key of None counts under family "?"."""
+    import rewrite as RW
+    fam = {f: dict.fromkeys(FAMILY_COUNTERS, 0) for f in RW.FAMILIES}
+
+    def bump(site_key, counter: str) -> None:
+        f = family_of(site_key) if site_key else "?"
+        fam.setdefault(f, dict.fromkeys(FAMILY_COUNTERS, 0))[counter] += 1
+
+    lines = read_jsonl(Path(log_dir) / "batches.jsonl")
+    for c in _call_lines(lines):
+        if c.get("trigger") == TO_8M or c.get("trigger") in SOLO_TRIGGERS:
+            for sk in c["site_keys"]:
+                bump(sk, c["trigger"])
+    for r in read_jsonl(Path(log_dir) / "decisions.jsonl"):
+        if r.get("decided_by") == "solo_wall_clock":
+            bump(r["site_key"], "solo_timeout")
+        elif r.get("decided_by") == "solo_not_reached":
+            bump(r["site_key"], "not_reached_solo_rejected")
+        if r.get("silent") and r.get("batch_size") == 1:
+            bump(r["site_key"], "silent_solo")
+    starts = [x for x in lines if x.get("kind") == "run_start"]
+    return {"per_family": fam,
+            "env_aborts": sum(x.get("kind") == "env_abort" for x in lines),
+            "resumes": max(len(starts) - 1, 0),
+            "run_starts": len(starts),
+            "distinct_pins": len({json.dumps(x.get("pin"), sort_keys=True) for x in starts})}
+
+
 def main(argv: list[str] | None = None, runner=leanrun.run, pin: dict | None = None) -> int:
     import rewrite as RW
     ap = argparse.ArgumentParser(description="RULES.md section 6's fixpoint with section 5's Lean prover")
@@ -366,12 +501,21 @@ def main(argv: list[str] | None = None, runner=leanrun.run, pin: dict | None = N
     except PinMismatch as ex:
         print(f"prover: {ex}", file=sys.stderr)
         return 2
+    prove._log_line({"kind": "run_start", "pin": prove.pin, "time": _now(),
+                     "argv": list(sys.argv[1:] if argv is None else argv)})
     res, failed, cache = RW.fixpoint(bases, prove, cache=load_cache(args.cache, prove.pin))
     silent = silent_counts(args.log_dir / "decisions.jsonl", prove.pin)
+    paths = path_counts(args.log_dir)
     write_json_atomic(args.out, {"selection": res, "failed": failed, "per_family": family_counts(res),
-                                 "silent_rejections": silent, "pin": prove.pin,
+                                 "silent_rejections": silent, "path_counts": paths, "pin": prove.pin,
                                  "lean_calls": len(prove.calls), "decided_this_run": len(prove.records)})
     print(f"silent rejections per family: {json.dumps(silent)} (total {sum(silent.values())})")
+    print("paths per family (cumulative over this log dir):")
+    for f, cs in paths["per_family"].items():
+        print(f"  {f}: " + ", ".join(f"{k} {v}" for k, v in cs.items()))
+    print(f"env_aborts {paths['env_aborts']}, resumes {paths['resumes']}")
+    if paths["distinct_pins"] > 1:
+        print(f"prover: warning: {args.log_dir} holds runs under {paths['distinct_pins']} pins", file=sys.stderr)
     return 0
 
 

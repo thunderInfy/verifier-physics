@@ -10,7 +10,13 @@ Pin of these results (`prover.pin()` on that tree, read afterwards; the smoke wa
 unchanged): toolchain `leanprover/lean4:v4.30.0-rc1`, Mathlib `f369f66ea08e49c46a2fffaceb6699e6bef11555`,
 preamble_sha256 `4000000`: `7812c55ceae90c92cc551bb0a0df7d48e1c84f653cd988b9c3aa0f1954b393fd`, `8000000`:
 `acae62593eeb01dcffab1b474ee9b7e36342098cd7024d4d43e6415846f792e0` (section 2's runs used preambles at 1000 and
-2000, which this pin does not cover). Its cache files were in the old pinless format; `load_cache` now refuses them.
+2000, which this pin does not cover), sources_sha256 (added to the pin afterwards; the three files are unchanged
+between 6e80849e and the commit that added it): `lean/PhysVerify/Scheme.lean`:
+`6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3`, `physverify/lean_backend.py`:
+`f17b3d4a9624d69485022974e42a7896155651acff9616aa526951403ebdbb87`,
+`research/next-paper/seeded-referee/harness/leanrun.py`:
+`d64fecaacb13d1f71b3c54f5c86efe34b0204313379a7efbc3b5ba9420939162`. Its cache files were in the old pinless format;
+`load_cache` now refuses them.
 
 ## 1. Section 5's route at 4000000
 

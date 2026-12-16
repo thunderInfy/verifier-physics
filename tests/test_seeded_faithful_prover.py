@@ -259,12 +259,19 @@ def test_load_cache(tmp_path):
 
 # ---------------------------------------------------------------- the pin
 
-def _lean_fixture(d: Path, toolchain="leanprover/lean4:v9.9.9", rev="abc123") -> Path:
+SCHEME_KEY = "lean/PhysVerify/Scheme.lean"
+BACKEND_KEY = "physverify/lean_backend.py"
+LEANRUN_KEY = "research/next-paper/seeded-referee/harness/leanrun.py"
+
+
+def _lean_fixture(d: Path, toolchain="leanprover/lean4:v9.9.9", rev="abc123", scheme="-- a module\n") -> Path:
     d.mkdir(parents=True, exist_ok=True)
     (d / "lean-toolchain").write_text(toolchain + "\n")
     (d / "lake-manifest.json").write_text(json.dumps(
         {"version": "1.1.0", "packages": [{"name": "plausible", "rev": "fff"}, {"name": "mathlib", "rev": rev},
                                           {"name": "aesop", "rev": "eee"}]}))
+    (d / "PhysVerify").mkdir(exist_ok=True)
+    (d / "PhysVerify" / "Scheme.lean").write_text(scheme)
     return d
 
 
@@ -272,11 +279,18 @@ def _pre_sha(hb: int) -> str:
     return hashlib.sha256(PR.leanrun.preamble(hb).encode()).hexdigest()
 
 
+def _file_sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
 def test_pin_reads_the_lean_files(tmp_path):
     lean = _lean_fixture(tmp_path / "lean")
     p = PR.pin(lean)
     assert p == {"toolchain": "leanprover/lean4:v9.9.9", "mathlib": "abc123",
-                 "preamble_sha256": {"4000000": _pre_sha(M4), "8000000": _pre_sha(M8)}}
+                 "preamble_sha256": {"4000000": _pre_sha(M4), "8000000": _pre_sha(M8)},
+                 "sources_sha256": {SCHEME_KEY: hashlib.sha256(b"-- a module\n").hexdigest(),
+                                    BACKEND_KEY: _file_sha(ROOT / BACKEND_KEY),
+                                    LEANRUN_KEY: _file_sha(ROOT / LEANRUN_KEY)}}
     assert set(p) == set(PR.PIN_FIELDS) and p["preamble_sha256"]["4000000"] != p["preamble_sha256"]["8000000"]
     (lean / "lake-manifest.json").write_text(json.dumps({"packages": [{"name": "aesop", "rev": "eee"}]}))
     with pytest.raises(ValueError, match="mathlib"):
@@ -301,6 +315,21 @@ def test_pin_on_the_repo_is_lemmas_checks():
     assert p["preamble_sha256"] == {"4000000": _pre_sha(M4), "8000000": _pre_sha(M8)}
 
 
+def test_pin_sources_on_the_repo():
+    """sources_sha256 on this repository: the three files, keyed by repository-relative path, found through
+    lean_backend.LEAN_DIR, lean_backend.__file__ and leanrun.__file__. (PROVER_SMOKE.md records them for its tree;
+    not compared here, so that a later edit of lean_backend.py fails no test, only the old caches.)"""
+    from physverify import lean_backend
+    p = PR.pin()
+    assert set(p["sources_sha256"]) == {SCHEME_KEY, BACKEND_KEY, LEANRUN_KEY}
+    assert all(p["sources_sha256"][k] == _file_sha(ROOT / k) for k in p["sources_sha256"])
+    src = PR.sources()
+    assert src[SCHEME_KEY] == Path(lean_backend.LEAN_DIR) / "PhysVerify" / "Scheme.lean"
+    assert src[BACKEND_KEY] == Path(lean_backend.__file__).resolve()
+    assert src[LEANRUN_KEY] == Path(PR.leanrun.__file__).resolve()
+    assert not any(k.startswith("/") or ".." in k for k in src)
+
+
 def test_cache_round_trip_same_pin_resumes(tmp_path):
     lean = _lean_fixture(tmp_path / "lean")
     p = PR.pin(lean)
@@ -317,7 +346,7 @@ def test_cache_round_trip_same_pin_resumes(tmp_path):
     assert again.calls == [] and (TF._dump(res2), failed2, out2) == (TF._dump(res), failed, out)
 
 
-@pytest.mark.parametrize("change", ["toolchain", "mathlib", "preamble"])
+@pytest.mark.parametrize("change", ["toolchain", "mathlib", "preamble", "scheme", "lean_backend", "leanrun"])
 def test_changed_pin_refused(tmp_path, monkeypatch, change):
     lean = _lean_fixture(tmp_path / "lean")
     cache = tmp_path / "cache.json"
@@ -327,10 +356,19 @@ def test_changed_pin_refused(tmp_path, monkeypatch, change):
         _lean_fixture(lean, toolchain="leanprover/lean4:v9.9.10")
     elif change == "mathlib":
         _lean_fixture(lean, rev="abc124")
-    else:
+    elif change == "preamble":
         real = PR.leanrun.preamble
         monkeypatch.setattr(PR.leanrun, "preamble", lambda hb: real(hb) + "theorem extra : True := trivial\n")
+    elif change == "scheme":
+        _lean_fixture(lean, scheme="-- a module, one comment more\n")
+    else:                                  # the same file read with one byte more, as an edit would leave it
+        key = BACKEND_KEY if change == "lean_backend" else LEANRUN_KEY
+        real_sha = PR._sha256_file
+        monkeypatch.setattr(PR, "_sha256_file", lambda p: real_sha(p) if not str(p).endswith(key)
+                            else hashlib.sha256(Path(p).read_bytes() + b"\n").hexdigest())
     field = {"preamble": "preamble_sha256"}.get(change, change)
+    if change in ("scheme", "lean_backend", "leanrun"):
+        field = "sources_sha256"
     now = PR.pin(lean)
     assert PR.pin_diff(json.loads(before)["pin"], now) == [field]
     with pytest.raises(PR.PinMismatch, match=field) as ex:
@@ -515,6 +553,175 @@ def test_fixpoint_resume_from_cache_file(tmp_path):
     assert PR.load_cache(cache) == ref_cache
 
 
+# ---------------------------------------------------------------- per-path counters (READINGS.md)
+
+ENV = "Lean not available: [Errno 2] lake"
+NOT_REACHED = "Lean did not reach b (no error of its own, no axiom report)"
+
+
+def fobl(**site_keys: str) -> list[dict]:
+    """Obligations named by the keywords, each with its site key (its family)."""
+    return [{"name": n, "item": n.upper(), "base": "b", "site_key": sk, "statement": f"st_{n}",
+             "proof": "first | rfl"} for n, sk in site_keys.items()]
+
+
+def _zero() -> dict:
+    return {f: dict.fromkeys(PR.FAMILY_COUNTERS, 0) for f in RW.FAMILIES}
+
+
+def _want(**nonzero) -> dict:
+    """{family: {counter: n}} with every other counter 0; keys like F1__heartbeat_to_8M=1."""
+    out = _zero()
+    for k, v in nonzero.items():
+        f, c = k.split("__")
+        out[f][c] = v
+    return out
+
+
+def _silent_or_ok(lean, silent_alone):
+    """All silent while more than one obligation is sent; alone, silent for `silent_alone`, else ok."""
+    return lambda st, hb: "silent" if len(lean.calls[-1][1]) > 1 or st.removeprefix("st_") in silent_alone else "ok"
+
+
+COUNTER_SCENARIOS = {
+    # 4M: a heartbeat; the 8M batch proves it
+    "heartbeat_to_8M": (dict(a="F1@0>lhs", b="F2-swap@1.1"), dict(a=("heartbeat", "ok")), lambda ns, hb: False,
+                        _want(F1__heartbeat_to_8M=1)),
+    # the 4M batch hits the guard; each alone; b alone hits it again: timeout
+    "batchfailed_to_solo + solo_timeout": (
+        dict(a="F3-name@1", b="F4@0"), {}, lambda ns, hb: hb == M4 and (len(ns) > 1 or ns == ["b"]),
+        _want(F3__batchfailed_to_solo=1, F4__batchfailed_to_solo=1, F4__solo_timeout=1)),
+    # both heartbeat at 4M; the 8M batch hits the guard; each alone at 8M is proved
+    "batch8M_batchfailed_to_solo": (
+        dict(a="F1@0>lhs", b="F2-swap@1"), dict(a=("heartbeat", "ok"), b=("heartbeat", "ok")),
+        lambda ns, hb: hb == M8 and len(ns) > 1,
+        _want(F1__heartbeat_to_8M=1, F2__heartbeat_to_8M=1, F1__batch8M_batchfailed_to_solo=1,
+              F2__batch8M_batchfailed_to_solo=1)),
+    # leanrun could not attribute b: each alone; b alone again: rejected (reading d)
+    "not_reached": (dict(a="F2-swap@1", b="F6-negate@1.0"), {}, lambda ns, hb: "b" in ns and NOT_REACHED,
+                    _want(F2__not_reached_to_solo=1, F6__not_reached_to_solo=1,
+                          F6__not_reached_solo_rejected=1)),
+    # all silent: each alone; a alone silent again (reading f)
+    "silent": (dict(a="F5-and@1.0", b="F1@2>rhs"), ("silent alone", "a"), lambda ns, hb: False,
+               _want(F5__silent_to_solo=1, F1__silent_to_solo=1, F5__silent_solo=1)),
+}
+
+
+@pytest.mark.parametrize("scenario", list(COUNTER_SCENARIOS))
+def test_each_path_counted_once_in_its_family(tmp_path, scenario):
+    sks, verdicts, fails, want = COUNTER_SCENARIOS[scenario]
+    lean = FakeLean(batch_fails=fails)
+    lean.verdict = _silent_or_ok(lean, verdicts[1:]) if isinstance(verdicts, tuple) else table(**verdicts)
+    pr = PR.make_prove(None, runner=lean, log_dir=tmp_path / "log")
+    pr(fobl(**sks))
+    pc = PR.path_counts(tmp_path / "log")
+    assert pc["per_family"] == want
+    assert (pc["env_aborts"], pc["resumes"], pc["run_starts"]) == (0, 0, 0)
+    # every call line names its trigger and the obligations' site keys; every decision its deciding call
+    bat = PR.read_jsonl(tmp_path / "log" / "batches.jsonl")
+    assert all(b["kind"] == "call" and b["trigger"] in PR.TRIGGERS and len(b["site_keys"]) == b["n"] for b in bat)
+    dec = PR.read_jsonl(tmp_path / "log" / "decisions.jsonl")
+    calls = {b["batch"]: b for b in bat}
+    assert all(d["decided_by"] in PR.DECIDED_BY and calls[d["batch"]]["trigger"] == d["trigger"]
+               and calls[d["batch"]]["n"] == d["batch_size"] and d["name"] in calls[d["batch"]]["names"]
+               for d in dec)
+
+
+def test_counters_count_sends_not_obligations(tmp_path):
+    """Two prove calls on one log dir, each sending a heartbeat failure to 8M: the counter is 2."""
+    for _ in range(2):
+        PR.make_prove(None, runner=FakeLean(table(a=("heartbeat", "ok"))), log_dir=tmp_path / "log")(
+            fobl(a="F1@0>lhs"))
+    assert PR.path_counts(tmp_path / "log")["per_family"] == _want(F1__heartbeat_to_8M=2)
+
+
+def test_env_abort_line_and_all_or_nothing_cache(tmp_path):
+    """The 4M batch is decided, the 8M batch raises an environment BatchFailed: an env_abort line is written, the
+    cache and decisions.jsonl hold exactly the 4M-decided statements (the heartbeat ones are absent), and a resumed
+    prover sends only the undecided ones."""
+    cache, log = tmp_path / "cache.json", tmp_path / "log"
+    obls = fobl(a="F1@0>lhs", b="F2-swap@1", c="F5-and@1.0", d="F6-negate@1.0")
+    verdicts = table(b=("heartbeat", "ok"), c="reject", d=("heartbeat", "heartbeat"))
+    lean = FakeLean(verdicts, batch_fails=lambda ns, hb: hb == M8 and ENV)
+    with pytest.raises(PR.leanrun.BatchFailed, match="Lean not available"):
+        PR.make_prove(cache, runner=lean, log_dir=log)(obls)
+    assert lean.calls == [(M4, ["a", "b", "c", "d"]), (M8, ["b", "d"])]
+    assert PR.load_cache(cache) == {"st_a": True, "st_c": False}
+    assert [d["statement"] for d in PR.read_jsonl(log / "decisions.jsonl")] == ["st_a", "st_c"]
+    bat = PR.read_jsonl(log / "batches.jsonl")
+    assert [b["kind"] for b in bat] == ["call", "call", "env_abort"]
+    assert bat[2]["batch"] == bat[1]["batch"] == 2 and bat[2]["detail"].startswith("Lean not available")
+    pc = PR.path_counts(log)
+    assert pc["env_aborts"] == 1 and pc["per_family"] == _want(F2__heartbeat_to_8M=1, F6__heartbeat_to_8M=1)
+    # resumed (as rewrite.fixpoint does: statements in the cache are not sent): only b and d, numbering continues
+    done = PR.load_cache(cache)
+    again = FakeLean(verdicts)
+    pr2 = PR.make_prove(cache, runner=again, log_dir=log)
+    assert pr2([o for o in obls if o["statement"] not in done]) == {"b": True, "d": False}
+    assert again.calls == [(M4, ["b", "d"]), (M8, ["b", "d"])]
+    assert PR.load_cache(cache) == {"st_a": True, "st_b": True, "st_c": False, "st_d": False}
+    assert [c["batch"] for c in pr2.calls] == [3, 4]
+    assert PR.path_counts(log)["per_family"] == _want(F2__heartbeat_to_8M=2, F6__heartbeat_to_8M=2)
+
+
+def test_env_abort_mid_solo_leaves_solo_decisions_only(tmp_path):
+    """The 4M batch hits the guard; a alone is decided, b alone meets a missing toolchain: only a is cached."""
+    cache = tmp_path / "cache.json"
+    lean = FakeLean(batch_fails=lambda ns, hb: len(ns) > 1 or (ns == ["b"] and ENV))
+    with pytest.raises(PR.leanrun.BatchFailed):
+        PR.make_prove(cache, runner=lean, log_dir=tmp_path / "log")(fobl(a="F1@0>lhs", b="F2-swap@1", c="F3-name@1"))
+    assert lean.calls == [(M4, ["a", "b", "c"]), (M4, ["a"]), (M4, ["b"])]
+    assert PR.load_cache(cache) == {"st_a": True}
+    pc = PR.path_counts(tmp_path / "log")
+    assert pc["env_aborts"] == 1
+    assert pc["per_family"] == _want(F1__batchfailed_to_solo=1, F2__batchfailed_to_solo=1)   # c never sent alone
+
+
+def test_cli_resume_counts_cumulatively(tmp_path, capsys):
+    """A CLI run that ends on an environment abort at its first 8M batch, then a resumed run: one run_start line per
+    start (pin, time, argv), resumes 1, env_aborts 1, and the counters cover both runs' sends."""
+    bases = TF._mixed_bases()
+    (tmp_path / "bases.json").write_text(json.dumps(bases, ensure_ascii=False))
+    log = tmp_path / "log"
+    argv = ["--bases", str(tmp_path / "bases.json"), "--out", str(tmp_path / "items.json"), "--cache",
+            str(tmp_path / "cache.json"), "--log-dir", str(log)]
+    first = FakeLean(_verdict, batch_fails=lambda ns, hb: hb == M8 and ENV)
+    with pytest.raises(PR.leanrun.BatchFailed):
+        PR.main(argv, runner=first)
+    pc1 = PR.path_counts(log)
+    assert (pc1["run_starts"], pc1["resumes"], pc1["env_aborts"]) == (1, 0, 1)
+    sent8_first = sum(len(ns) for hb, ns in first.calls if hb == M8)
+    assert sent8_first > 0 and sum(c[PR.TO_8M] for c in pc1["per_family"].values()) == sent8_first
+    second = FakeLean(_verdict)
+    assert PR.main(argv, runner=second) == 0
+    out = json.loads((tmp_path / "items.json").read_text())
+    pc = out["path_counts"]
+    assert pc == PR.path_counts(log)
+    assert (pc["run_starts"], pc["resumes"], pc["env_aborts"], pc["distinct_pins"]) == (2, 1, 1, 1)
+    sent8 = sum(len(ns) for hb, ns in first.calls + second.calls if hb == M8)     # no solo runs here: all batches
+    assert sum(c[PR.TO_8M] for c in pc["per_family"].values()) == sent8 > sent8_first
+    assert all(pc["per_family"][f][PR.TO_8M] >= pc1["per_family"][f][PR.TO_8M] for f in RW.FAMILIES)
+    starts = [b for b in PR.read_jsonl(log / "batches.jsonl") if b["kind"] == "run_start"]
+    assert len(starts) == 2 and all(s["pin"] == PR.pin() and s["argv"] == argv and s["time"] for s in starts)
+    printed = capsys.readouterr().out
+    assert "env_aborts 1, resumes 1" in printed and "heartbeat_to_8M" in printed
+    # the selection equals the uninterrupted run's
+    ref, ref_failed, _ = RW.fixpoint(bases, PR.make_prove(None, runner=FakeLean(_verdict)))
+    assert (TF._dump(out["selection"]), out["failed"]) == (TF._dump(ref), ref_failed)
+
+
+def test_path_counts_reads_older_call_lines(tmp_path):
+    """A call line without `kind` (the format before run_start/env_abort lines) still numbers batches; with no
+    `trigger` it counts towards no path."""
+    log = tmp_path / "log"
+    log.mkdir()
+    (log / "batches.jsonl").write_text(json.dumps({"batch": 7, "heartbeats": M4, "n": 1, "names": ["x"]}) + "\n")
+    assert PR.path_counts(log)["per_family"] == _zero()
+    pr = PR.make_prove(None, runner=FakeLean(), log_dir=log)
+    pr(fobl(a="F1@0>lhs"))
+    assert pr.calls[0]["batch"] == 8
+
+
 # ---------------------------------------------------------------- end to end with rewrite.fixpoint
 
 def test_fixpoint_with_prover_equals_select_of_its_failed_set(tmp_path):
@@ -548,6 +755,34 @@ def test_cli_with_fake_runner(tmp_path):
     lean2 = FakeLean(_verdict)
     assert PR.main(argv, runner=lean2) == 0 and lean2.calls == []
     assert json.loads((tmp_path / "items.json").read_text())["failed"] == out["failed"]
+
+
+# ---------------------------------------------------------------- READINGS.md
+
+def _norm(s: str) -> str:
+    return " ".join(s.split())
+
+
+def test_readings_md_quotes_section_5_verbatim():
+    """READINGS.md: RULES.md's sha256 as in SHA256SUMS; readings a-f, each quoting RULES.md section 5 verbatim (line
+    breaks as spaces) and naming its counters; the same letters as prover.py's docstring; every counter documented."""
+    text = (FAITHFUL / "READINGS.md").read_text()
+    rules = (FAITHFUL / "RULES.md").read_bytes()
+    sha = hashlib.sha256(rules).hexdigest()
+    sums = dict(ln.split()[::-1] for ln in (FAITHFUL / "SHA256SUMS").read_text().splitlines() if ln.strip())
+    assert sums["RULES.md"] == sha and f"RULES.md sha256 `{sha}`" in text
+    sec5 = rules.decode().split("## 5. Lean proof route", 1)[1].split("\n## 6.", 1)[0]
+    heads = re.findall(r"^## ([a-z])\. ", text, flags=re.M)
+    assert heads == list("abcdef")
+    parts = re.split(r"^## [a-z]\. .*$", text, flags=re.M)[1:7]
+    for letter, part in zip(heads, parts):
+        quotes = re.findall(r"^> (.+)$", part, flags=re.M)
+        assert quotes, letter
+        assert all(_norm(q) in _norm(sec5) for q in quotes), letter
+        assert re.search(r"\(iii\).*`(" + "|".join(PR.FAMILY_COUNTERS + PR.RUN_COUNTERS) + ")`", part, flags=re.S)
+    doc = PR.__doc__
+    assert re.findall(r"^  ([a-z])\. ", doc, flags=re.M) == list("abcdef") and "READINGS.md" in doc
+    assert all(f"`{c}`" in text for c in PR.FAMILY_COUNTERS + PR.RUN_COUNTERS)
 
 
 # ---------------------------------------------------------------- the heartbeat message

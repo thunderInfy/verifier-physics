@@ -1,0 +1,150 @@
+# Readings of RULES.md section 5 (the prover's route)
+
+16 Dec 2026. RULES.md sha256 `25968aa9fe5145b08bffec8b40868447fc749cda2ee664e2ccb11a2f6aee8a50` (the line in
+`SHA256SUMS`, this directory); RULES.md is not changed. The team approved these readings before any study obligation
+was run, and the report cites this file by its git commit.
+
+Section 5 fixes the route (4000000, one retry at 8000000 for heartbeat errors, solo runs after a wall-clock
+BatchFailed) but leaves some points open. `prover.py` implements readings a-f below; its docstring has the same
+letters and content and points here. Each reading gives (i) the section 5 text it reads, quoted verbatim (RULES.md's
+line breaks are spaces here), (ii) the reading and (iii) the run-record counter that shows whether it was used.
+Counters come from `prover.path_counts(log_dir)`, which the CLI writes into `--out` (`path_counts`) and prints. They
+are cumulative over every run on the log directory (a resumed run appends to the same files). They count sends, so an
+obligation sent again after a resume counts again.
+
+## a. What counts as a heartbeat failure
+
+(i)
+> an obligation not proved with a heartbeat error is run once more at 8000000
+
+(ii) An obligation is a heartbeat failure if any of its error lines (leanrun's per-theorem lines, at most three, each
+the first line of Lean's message) contains `maximum number of heartbeats`. Its other lines do not matter.
+
+(iii) `heartbeat_to_8M`: the obligations sent to an 8000000 batch, per family.
+
+## b. The 8000000 run
+
+(i)
+> an obligation not proved with a heartbeat error is run once more at 8000000; nothing else is retried. If a batch fails on the wall-clock guard (BatchFailed), each obligation of it is run alone
+
+(ii) The 8000000 run is one batch of all the call's heartbeat failures, whether they failed in the 4000000 batch or
+alone after a BatchFailed. If that batch hits the wall-clock guard, each of its obligations runs alone at 8000000. A
+heartbeat failure at 8000000 is final (reason `heartbeat`).
+
+(iii) `heartbeat_to_8M` (the batch); `batch8M_batchfailed_to_solo` (alone at 8000000 after the 8000000 batch hit the
+guard).
+
+## c. A batch of one obligation
+
+(i)
+> If a batch fails on the wall-clock guard (BatchFailed), each obligation of it is run alone; one that fails alone on the wall-clock guard has failed (timeout).
+
+(ii) A batch of one obligation that hits the wall-clock guard counts as that obligation run alone: it is `timeout`
+straight away and is not run a second time.
+
+(iii) `solo_timeout`: every `timeout` decision (`decided_by` = `solo_wall_clock`). Reading c was used for the ones
+whose decision record has `trigger` `batch4M` or `heartbeat_to_8M` (a batch that had one obligation from the start).
+The rest come from a solo run.
+
+## d. BatchFailed messages other than the wall-clock guard
+
+(i)
+> If a batch fails on the wall-clock guard (BatchFailed), each obligation of it is run alone
+
+and
+
+> so a route that fails there for a reason of form (a lemma name, an elaboration) fails like any other proof (section 6), and is reported per family.
+
+(ii) leanrun raises BatchFailed with the message `timeout` for the wall-clock guard; that is section 5's case. Its
+other messages are of two kinds. The toolchain is missing (`Lean not available`, `Mathlib not built`): no Lean ran,
+so nothing is recorded, the exception ends the run, and the run resumes after the fix (an environment abort). Lean
+ran but leanrun could not attribute a theorem (`Lean did not reach ...`, `Lean stopped before ...`): the batch is
+handled like a wall-clock BatchFailed (each obligation alone, same budget), and an obligation that still raises it
+alone is `rejected`, with the message as its error line. `timeout` stays the wall-clock reason only.
+
+(iii) `not_reached_to_solo` (obligations sent alone after such a batch, either budget), `not_reached_solo_rejected`
+(decided `rejected` that way, `decided_by` = `solo_not_reached`), `env_aborts` (whole run).
+
+## e. The wall-clock limit
+
+(i)
+> If a batch fails on the wall-clock guard (BatchFailed)
+
+(ii) Section 5 sets no limit. The limit is leanrun's own default, 900 s + 5 s per obligation of the batch.
+
+(iii) `batchfailed_to_solo` (alone at 4000000 after the 4000000 batch hit the guard),
+`batch8M_batchfailed_to_solo`, `solo_timeout`: all zero means the guard never fired, so the limit did not matter.
+
+## f. Silent rejections
+
+(i)
+> nothing else is retried.
+
+and
+
+> so a route that fails there for a reason of form (a lemma name, an elaboration) fails like any other proof (section 6)
+
+(ii) A batch of more than one obligation in which every obligation is rejected and none has an error line of its own
+is handled like a non-wall-clock harness BatchFailed (reading d): each obligation alone, same budget. That is what
+leanrun returns when Lean dies without output (out of memory, a signal). Alone, a rejection with no error line stays
+`rejected`. Every `rejected` record with no error line has `"silent": true`.
+
+leanrun also returns a rejection with no error line for three honest failures that we found:
+1. an error printed with a code, `error(lean.xxx):`, which leanrun's per-theorem regex (`: error: ?(.*)`) does not
+   read, on a theorem that still has an axiom report;
+2. a failing preamble: its error lies outside every theorem's lines, and lean_backend then rejects every theorem;
+3. an axiom such as `sorryAx` coming from the statement itself (it elaborates with `sorry`), so the theorem is
+   rejected for its axioms with no error inside it.
+
+So the `silent` flag and the `silent_solo` counter count these together with a Lean that died without output. A
+nonzero `silent_solo` is a reason to read the error files (`log_dir/errors/`), not proof of a crash. A batch made
+only of honest silent rejections also goes solo: that costs time but gives the same verdicts. Verdicts are not
+affected: a silent solo is still `rejected`.
+
+(iii) `silent_to_solo` (obligations sent alone after an all-silent batch, either budget), `silent_solo` (silent
+rejections decided in a runner call of one obligation: `silent` and `batch_size` 1). The CLI's older
+`silent_rejections` counts every silent rejection, alone or not.
+
+## Counters and the log fields they read
+
+`batches.jsonl` has one line per event, each with a `kind`: `run_start` (the CLI, at each start: `pin`, `time`,
+`argv`), `call` (one runner call: `batch`, `trigger`, `heartbeats`, `n`, `names`, `site_keys`, `outcome`, ...) and
+`env_abort` (written before the exception propagates). Each `decisions.jsonl` record has `batch`, `trigger`,
+`batch_size` and `decided_by` (`verdict`, `solo_wall_clock`, `solo_not_reached`). Families come from `site_key`
+(`F6-negate@1.0` -> `F6`).
+
+| counter | per | read from |
+|---|---|---|
+| `heartbeat_to_8M` | family | `call` lines with `trigger` `heartbeat_to_8M`, one per `site_keys` entry |
+| `batch8M_batchfailed_to_solo` | family | `call` lines with that `trigger` |
+| `batchfailed_to_solo` | family | `call` lines with that `trigger` (4000000, wall clock) |
+| `solo_timeout` | family | decisions with `decided_by` `solo_wall_clock` |
+| `not_reached_to_solo` | family | `call` lines with that `trigger` |
+| `not_reached_solo_rejected` | family | decisions with `decided_by` `solo_not_reached` |
+| `silent_to_solo` | family | `call` lines with that `trigger` |
+| `silent_solo` | family | decisions with `silent` true and `batch_size` 1 |
+| `env_aborts` | run | `env_abort` lines |
+| `resumes` | run | `run_start` lines minus one |
+
+`path_counts` also gives `run_starts` and `distinct_pins` (the distinct pins of the `run_start` lines; the CLI warns
+when there is more than one, since that means the log directory mixes runs under different pins).
+
+## Caching is all-or-nothing per runner call
+
+Nothing from a runner call reaches the cache file or `decisions.jsonl` unless the runner returned for it. `_settle`,
+the only place that writes a decision, runs only after the runner returned for the call that decides the obligation,
+or after it raised a non-environment BatchFailed on that obligation alone (readings c, d). `_flush` rewrites the
+cache file after that. A call that raises (an environment BatchFailed or any other error) settles nothing, and a
+heartbeat failure at 4000000 is never cached (it is undecided until its 8000000 run). The test
+`test_env_abort_line_and_all_or_nothing_cache` decides a 4000000 batch and then aborts the 8000000 batch on a
+missing toolchain. Afterwards the cache holds exactly the 4000000-decided statements, and a resumed prover sends
+only the undecided ones.
+
+Known effects of resuming after an environment abort:
+- Obligations that were in the middle of the solo runs of a batch when the abort hit are sent again on resume as a
+  fresh batch, not alone. Only the wall-clock guard depends on the batch size (900 s + 5 s per obligation), so this
+  can change only a `timeout` outcome.
+- Heartbeat failures at 4000000 whose 8000000 run had not finished run at 4000000 again before going to 8000000.
+  Heartbeats are deterministic, so this costs time but gives the same results.
+
+The `resumes` counter shows that a run was resumed; `env_aborts` shows why.
