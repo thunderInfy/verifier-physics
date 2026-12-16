@@ -121,17 +121,17 @@ def full_routes(text: str, key: str, ref: dict, spec_of) -> dict:
 
 
 def all_items(tag: str, R: dict) -> list[tuple[str, str, str]]:
-    out = [(f"{tag}_{c}", stmt, proof) for c, stmt, proof in R["certs"]]
-    out += items(f"{tag}r", R["raw"])
-    if R["norm"]:
-        out += items(f"{tag}n", R["norm"])
-    return out
+    norm = items(f"{tag}n", R["norm"]) if R["norm"] else []
+    out = [(f"{tag}_{c}", stmt, proof) for c, stmt, proof in R["certs"]] if norm else []
+    return out + items(f"{tag}r", R["raw"]) + norm
 
 
 def full_verdict(tag: str, R: dict, res: dict, errs: dict, batch_failed: bool) -> dict:
     raw = verdict(f"{tag}r", R["raw"], res, errs, batch_failed)
     if not R["norm"]:
         return {**raw, "decided_by": "raw text"}
+    if not items(f"{tag}n", R["norm"]):
+        return {**raw, "decided_by": "raw text (no route on the normalized text)"}
     certs = {c: ("timeout" if batch_failed else "proved" if res.get(f"{tag}_{c}") else
                  "timeout" if HEARTBEAT_ERR.search(" ".join(errs.get(f"{tag}_{c}", []))) else "failed")
              for c, _, _ in R["certs"]}
@@ -146,8 +146,11 @@ def full_verdict(tag: str, R: dict, res: dict, errs: dict, batch_failed: bool) -
 
 
 def items(tag: str, r: dict) -> list[tuple[str, str, str]]:
-    """The Lean items of one statement's routes, named `<tag>_<role>`."""
+    """The Lean items of one statement's routes, named `<tag>_<role>` (none if no route can be stated: the link
+    alone says nothing about truth)."""
     out = []
+    if not r["prove"] and not r["refute"]:
+        return out
     if r["link"]:
         out.append((f"{tag}_link", r["link"][0], r["link"][1]))
     if r["neglink"]:
