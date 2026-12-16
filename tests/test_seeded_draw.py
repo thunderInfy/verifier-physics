@@ -1,0 +1,109 @@
+"""The seeded-referee draw (research/next-paper/seeded-referee/draw/draw.py, PREREG.md section 8).
+
+Synthetic tests of the rule (hash keys, rounds 1-4 under K2, the reach, steps 2-4 of section 8), and the committed
+candidate order `draw/order.txt` against the code (Python only, no Lean)."""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+DRAW = ROOT / "research/next-paper/seeded-referee/draw"
+
+
+@pytest.fixture(scope="module")
+def D():
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("seeded_draw", DRAW / "draw.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["seeded_draw"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def h(s: str) -> str:
+    return hashlib.sha256(s.encode()).hexdigest()
+
+
+def test_hash_keys(D):
+    assert D.SEED_P == "seeded referee plants"
+    assert D.cluster_key("O", "cl05") == h("seeded referee plants\nO\ncl05")
+    assert D.base_key("k1 w08") == h("seeded referee plants\nk1 w08")
+    assert D.site_key("k1 w08", "C-map: x: 2 -> 1") == h("seeded referee plants\nk1 w08\nC-map: x: 2 -> 1")
+
+
+def _pl(table):
+    return lambda b, s: table.get((b, s))
+
+
+def test_rounds_two_bases(D):
+    # cluster A: bases a1 (sites: no, yes, no, yes, yes) and a2 (yes, yes); cluster B: b1 (no, no); cluster C: c1 (yes)
+    tab = {("a1", "s1"): False, ("a1", "s2"): True, ("a1", "s3"): False, ("a1", "s4"): True, ("a1", "s5"): True,
+           ("a2", "t1"): True, ("a2", "t2"): True, ("b1", "u1"): False, ("b1", "u2"): False, ("c1", "v1"): True}
+    sites = {"a1": ["s1", "s2", "s3", "s4", "s5"], "a2": ["t1", "t2"], "b1": ["u1", "u2"], "c1": ["v1"]}
+    cl = [("A", ["a1", "a2"]), ("B", ["b1"]), ("C", ["c1"])]
+    r = D.draw_rounds(cl, sites, _pl(tab))
+    assert [(p["round"], p["base"], p["site"]) for p in r["plants"]] == [
+        (1, "a1", "s2"), (1, "c1", "v1"), (2, "a2", "t1"), (3, "a1", "s4"), (4, "a2", "t2")]
+    assert [(x["round"], x["base"], x["site"]) for x in r["reached"]] == [
+        (1, "a1", "s1"), (1, "a1", "s2"), (1, "b1", "u1"), (1, "b1", "u2"), (1, "c1", "v1"), (2, "a2", "t1"),
+        (3, "a1", "s3"), (3, "a1", "s4"), (4, "a2", "t2")]
+    # a1's fifth site is past K2: never reached; c1 has one site: no second plant
+    assert {(x["base"], x["site"]) for x in r["reached"]} == D.prefix_reach(sites, _pl(tab))
+    assert D.capacity(sites, _pl(tab)) == len(r["plants"]) == 5
+
+
+def test_single_plantable_base_skipped_in_round_2(D):
+    # cluster A: a1 has no plantable site, a2 has two: a2 is the cluster's only plantable base
+    tab = {("a1", "s1"): False, ("a2", "t1"): True, ("a2", "t2"): True}
+    sites = {"a1": ["s1"], "a2": ["t1", "t2"]}
+    r = D.draw_rounds([("A", ["a1", "a2"])], sites, _pl(tab))
+    assert [(p["round"], p["base"], p["site"]) for p in r["plants"]] == [(1, "a2", "t1"), (3, "a2", "t2")]
+
+
+def test_needs_stops_at_unknown_and_at_k(D):
+    sites = {"a": ["1", "2", "3", "4"], "b": ["1", "2"], "c": ["1", "2", "3"]}
+    tab = {("a", "1"): True, ("a", "2"): False, ("b", "1"): True, ("b", "2"): True, ("c", "1"): False}
+    assert D.needs(sites, _pl(tab)) == [("a", "3"), ("c", "2")]
+    with pytest.raises(AssertionError):
+        D.draw_rounds([("A", ["a"])], sites, _pl(tab))
+
+
+def test_allocate_moves_nothing_when_quota_is_capacity(D):
+    m = {"O": 25, "C": 41, "D": 8, "Q-b": 3, "N": 13}
+    c = {"O": 40, "C": 50, "D": 12, "Q-b": 3, "N": 13}
+    a = D.allocate(m, c, c)
+    assert a["draw"] == c and a["S"] == 0 and a["unplaced"] == 0
+    assert a["open"] == ["O", "C", "N"]
+
+
+def test_allocate_redistributes_as_written(D):
+    # a closed atom short by 5, redistributed to the open atoms by quota, capped at capacity
+    m = {"O": 25, "C": 41, "D": 8, "Q-b": 3, "N": 13}
+    q = {"O": 10, "C": 10, "D": 10, "Q-b": 0, "N": 0}
+    c = {"O": 12, "C": 20, "D": 5, "Q-b": 0, "N": 0}
+    a = D.allocate(m, q, c)
+    assert a["S"] == 5 and a["draw"]["D"] == 5
+    assert a["draw"]["O"] == 12 and a["draw"]["C"] == 13 and a["unplaced"] == 0
+
+
+def test_plantable_test(D):
+    assert D.plantable_of("O", "certified-MISMATCH", "TRUE") == (True, "S2")
+    assert D.plantable_of("C", "certified-MISMATCH", "UNKNOWN-exhausted")[0]
+    assert not D.plantable_of("D", "certified-MISMATCH", "UNKNOWN-timeout")[0]
+    assert not D.plantable_of("O", "certified-MISMATCH", "FALSE")[0]
+    assert not D.plantable_of("O", "certified-FALSE", "FALSE")[0]
+    assert not D.plantable_of("C", "EQUIVALENT", "TRUE")[0]
+    assert D.plantable_of("N", "certified-FALSE", "FALSE")[0]
+    assert D.plantable_of("Q-b", "certified-MISMATCH", "UNKNOWN-timeout")[0]
+    assert not D.plantable_of("N", "UNDECIDED", "UNKNOWN-exhausted")[0]
+    assert D.plantable_of("Q-a", "certified-MISMATCH", "TRUE")[0]
+    assert not D.plantable_of("Q-a", "STRUCTURE_DIFFERS", "TRUE")[0]
+
+
+def test_order_txt_is_the_code(D):
+    assert D.order_only() == (DRAW / "order.txt").read_text(encoding="utf-8")
