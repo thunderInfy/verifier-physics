@@ -1,0 +1,96 @@
+{
+ "entries": {
+  "085b599a3f267b98": {
+   "heartbeats": 8000000,
+   "input_sha256": "c5c13d5263d760a8b30274a053db892bb2db5a833dc61681fd853ce3312bec0a",
+   "key": "085b599a3f267b98",
+   "kind": "truth-8M",
+   "out": {
+    "batch_failed": null,
+    "errors": {
+     "t085b599a3f267b98n_prove0": [
+      "line 4: unsolved goals"
+     ],
+     "t085b599a3f267b98n_refute0": [
+      "line 4: unsolved goals"
+     ],
+     "t085b599a3f267b98r_prove0": [
+      "line 4: Application type mismatch: The argument",
+      "line 4: unsolved goals"
+     ]
+    },
+    "results": {
+     "t085b599a3f267b98_n1": true,
+     "t085b599a3f267b98n_link": true,
+     "t085b599a3f267b98n_neglink": true,
+     "t085b599a3f267b98n_prove0": false,
+     "t085b599a3f267b98n_refute0": false,
+     "t085b599a3f267b98r_link": true,
+     "t085b599a3f267b98r_prove0": false
+    }
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 498.4,
+    "start": "2026-12-16T19:26:46Z"
+   },
+   "statement_sha256": "fd68a75f5ab66010d0ad188eae1fc7941b9bb13ef80e856c0fba4911dfafad2b",
+   "unit": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1"
+  },
+  "8e320eff4b93c1e5": {
+   "heartbeats": 8000000,
+   "input_sha256": "11718c33f9b841c9fc68fbb4f832fecbcb6bbf422b48e75927877ef2a9643d6f",
+   "key": "8e320eff4b93c1e5",
+   "kind": "truth-8M",
+   "out": {
+    "batch_failed": "timeout",
+    "errors": {},
+    "results": {}
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 1055.4,
+    "start": "2026-12-16T19:45:22Z"
+   },
+   "statement_sha256": "8682ec6a7e83e455c7c397f07dd7e9bfcc4fae8471d8f112486617da1ffc155a",
+   "unit": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1"
+  },
+  "fd5079c4f9f66dc2": {
+   "heartbeats": 8000000,
+   "input_sha256": "b06e057002054289787cd903a3acd6d83e5029291214daedbb5ec279ca6d189d",
+   "key": "fd5079c4f9f66dc2",
+   "kind": "truth-8M",
+   "out": {
+    "batch_failed": "timeout",
+    "errors": {},
+    "results": {}
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 1056.3,
+    "start": "2026-12-16T21:29:50Z"
+   },
+   "statement_sha256": "af4b3a5b087de99efaf8f674040449933dae19cd5dbf951a5047f34330ce3b63",
+   "unit": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1"
+  }
+ },
+ "what": "seeded-referee draw, Lean calls truth-8M (one site per batch), written by draw.py --assemble from its run cache; each entry: input_sha256 of the exact input, the run's HEAD, harness tree, clean-tree line, Lean version, and the call's output"
+}

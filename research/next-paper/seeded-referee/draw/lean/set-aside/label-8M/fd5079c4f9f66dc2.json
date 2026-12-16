@@ -1,0 +1,24 @@
+{
+ "heartbeats": 8000000,
+ "input_sha256": "c02e57f19d4de09dfd71bcff52fab2f45a475daa9aaae9e50ade3603f126c1c6",
+ "key": "fd5079c4f9f66dc2",
+ "kind": "label-8M",
+ "out": {
+  "batch_failed": "Lean did not reach elab_u000 (no error of its own, no axiom report)",
+  "equiv": null,
+  "errors": {}
+ },
+ "run": {
+  "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+  "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+  "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+  "jobs": 2,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+  "local_changes": 0,
+  "seconds": 1.8,
+  "start": "2026-12-16T20:34:46Z"
+ },
+ "statement_sha256": "af4b3a5b087de99efaf8f674040449933dae19cd5dbf951a5047f34330ce3b63",
+ "unit": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1"
+}

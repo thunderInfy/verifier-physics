@@ -1,0 +1,303 @@
+{
+ "entries": {
+  "085b599a3f267b98": {
+   "heartbeats": 8000000,
+   "input_sha256": "0529d945fc2b96ed060896cd07c4133a50b3e2b4b5bd4343c49b31e014687aa5",
+   "key": "085b599a3f267b98",
+   "kind": "label-8M",
+   "out": {
+    "batch_failed": "timeout",
+    "equiv": null,
+    "errors": {}
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 1116.3,
+    "start": "2026-12-16T19:26:46Z"
+   },
+   "statement_sha256": "fd68a75f5ab66010d0ad188eae1fc7941b9bb13ef80e856c0fba4911dfafad2b",
+   "unit": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1"
+  },
+  "2bbafa353c869f4d": {
+   "heartbeats": 8000000,
+   "input_sha256": "9cc1b473ec28b27cb64f48a834113d508067bafffa67a1c6fbca336a90b44367",
+   "key": "2bbafa353c869f4d",
+   "kind": "label-8M",
+   "out": {
+    "batch_failed": null,
+    "equiv": {
+     "counts": {
+      "UNDECIDED": 1
+     },
+     "heartbeats": 8000000,
+     "lean_files": 1,
+     "normalizer": {
+      "applied": 0,
+      "certified": 0,
+      "escapes": [],
+      "uncertified": []
+     },
+     "obligations": 7,
+     "scoring": "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)",
+     "units": {
+      "2bbafa353c869f4d": {
+       "elab": true,
+       "eligible": {
+        "lamconv": false,
+        "pole": false
+       },
+       "leaves_differ": 1,
+       "literal_negated": true,
+       "next": "located reads",
+       "normal_form": {
+        "fbt": true,
+        "fnf": true,
+        "rnf": true
+       },
+       "normalized": {
+        "N1": false,
+        "N2": false,
+        "certified": null,
+        "fallback": false
+       },
+       "obligations": {
+        "eqA": false,
+        "incA": true,
+        "incB": true
+       },
+       "outcome": "UNDECIDED",
+       "params": {
+        "fresh": [
+         "lam"
+        ],
+        "fresh_types": [
+         "ℝ"
+        ],
+        "ref": [
+         "lam"
+        ]
+       },
+       "quantifier": "exists",
+       "ref": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0",
+       "witnesses": []
+      }
+     }
+    },
+    "errors": {
+     "eqA_u000": [
+      "line 9: unsolved goals"
+     ]
+    }
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: clean (exit 0)",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "23bb155c303dcb464c55d8d73f06b603f68ad11e",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 55.0,
+    "start": "2026-12-16T17:54:04Z"
+   },
+   "statement_sha256": "87df5ea4e93ff50f261fbc50272b73b63fbbdef42efc4e70ee8bad449dfc0037",
+   "unit": "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}] #0"
+  },
+  "8e320eff4b93c1e5": {
+   "heartbeats": 8000000,
+   "input_sha256": "875678c9cb49afb88c6927e7e89376cb8f0be702777d72b2b0b6c192f26bd2c7",
+   "key": "8e320eff4b93c1e5",
+   "kind": "label-8M",
+   "out": {
+    "batch_failed": "timeout",
+    "equiv": null,
+    "errors": {}
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 1116.6,
+    "start": "2026-12-16T19:35:04Z"
+   },
+   "statement_sha256": "8682ec6a7e83e455c7c397f07dd7e9bfcc4fae8471d8f112486617da1ffc155a",
+   "unit": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1"
+  },
+  "9f5dec74f7c479ab": {
+   "heartbeats": 8000000,
+   "input_sha256": "fa26e65c624852d251ff43d8622e5aceb8c238ca9ec4b0f25e0e87c047bddf97",
+   "key": "9f5dec74f7c479ab",
+   "kind": "label-8M",
+   "out": {
+    "batch_failed": "timeout",
+    "equiv": null,
+    "errors": {}
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 1120.4,
+    "start": "2026-12-16T21:35:14Z"
+   },
+   "statement_sha256": "256f54257e5dca557e8cf9bf104a33a2c002aa6d3ff1b69c177839100b491b58",
+   "unit": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1"
+  },
+  "a80e692173edd6e4": {
+   "heartbeats": 8000000,
+   "input_sha256": "70a161e026cc9b280095e2e41fb39cc86052968656d9bf4e565b9953bde08a92",
+   "key": "a80e692173edd6e4",
+   "kind": "label-8M",
+   "out": {
+    "batch_failed": "timeout",
+    "equiv": null,
+    "errors": {}
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 1119.6,
+    "start": "2026-12-16T21:11:10Z"
+   },
+   "statement_sha256": "70089961dfb52fdb68610b16e8b010d4070d0eb47d790cb880f153d1c1deeadb",
+   "unit": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json #1"
+  },
+  "d34bf5a6fd208d81": {
+   "heartbeats": 8000000,
+   "input_sha256": "295c92daefc60f2d52f08eba3fc3e29f34a86aa75b4ad1471d5e7898f6edca42",
+   "key": "d34bf5a6fd208d81",
+   "kind": "label-8M",
+   "out": {
+    "batch_failed": null,
+    "equiv": {
+     "counts": {
+      "UNDECIDED": 1
+     },
+     "heartbeats": 8000000,
+     "lean_files": 1,
+     "normalizer": {
+      "applied": 1,
+      "certified": 1,
+      "escapes": [],
+      "uncertified": []
+     },
+     "obligations": 13,
+     "scoring": "per-direction v4, revision 9 (N1/N2, MINMAX_TAC, LC split; v4: polarity certificate)",
+     "units": {
+      "d34bf5a6fd208d81": {
+       "certificates": {
+        "n2_u000": true
+       },
+       "elab": true,
+       "eligible": {
+        "lamconv": false,
+        "pole": false
+       },
+       "leaves_differ": 1,
+       "literal_negated": false,
+       "next": "located reads",
+       "normal_form": {
+        "fbt": true,
+        "fnf": true,
+        "rnf": true
+       },
+       "normalized": {
+        "N1": false,
+        "N2": true,
+        "certified": true,
+        "fallback": false
+       },
+       "normalized_a": "1",
+       "normalized_text": "(∀ (lam : ℝ), ((0 ≤ ((1 : ℝ) * lam)) → ((((1 : ℝ) * lam) ≤ 1) → (Scheme.LocalMaxPrinciple (fun (w : ((Fin 5) → ℝ)) => ((w 2) - (((1 : ℝ) * lam) * (((w 2) + ((((1 / 2) : ℝ) * (1 - ((1 : ℝ) * lam))) * ((max 0 (min ((w 3) - (w 2)) ((w 2) - (w 1)))) + (min 0 (max ((w 3) - (w 2)) ((w 1) - (w 1))))))) - ((w 1) + ((((1 / 2) : ℝ) * (1 - ((1 : ℝ) * lam))) * ((max 0 (min ((w 2) - (w 1)) ((w 1) - (w 0)))) + (min 0 (max ((w 2) - (w 1)) ((w 1) - (w 0)))))))))))))))",
+       "obligations": {
+        "eqA": false,
+        "incA": true,
+        "incB": true
+       },
+       "outcome": "UNDECIDED",
+       "params": {
+        "fresh": [
+         "lam"
+        ],
+        "fresh_types": [
+         "ℝ"
+        ],
+        "ref": [
+         "lam"
+        ]
+       },
+       "quantifier": "forall",
+       "ref": "schemes/limiters/advection-minmod.json #3",
+       "witnesses": []
+      }
+     }
+    },
+    "errors": {
+     "eqA_u000": [
+      "line 9: unsolved goals"
+     ],
+     "eqA_u000n": [
+      "line 9: unsolved goals"
+     ]
+    }
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: clean (exit 0)",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "23bb155c303dcb464c55d8d73f06b603f68ad11e",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 71.2,
+    "start": "2026-12-16T18:39:28Z"
+   },
+   "statement_sha256": "1e4432ddd71ee91737c3119a05c411e20d90489b44de9707d68b5d6657f03403",
+   "unit": "schemes/limiters/advection-minmod.json #3"
+  },
+  "fd5079c4f9f66dc2": {
+   "heartbeats": 8000000,
+   "input_sha256": "c02e57f19d4de09dfd71bcff52fab2f45a475daa9aaae9e50ade3603f126c1c6",
+   "key": "fd5079c4f9f66dc2",
+   "kind": "label-8M",
+   "out": {
+    "batch_failed": "timeout",
+    "equiv": null,
+    "errors": {}
+   },
+   "run": {
+    "clean_tree": "git diff --quiet 5698904ad02481e3fcb619dc50c0a7ad0f0838d4 HEAD -- physverify lean research/next-paper/seeded-referee/harness: differs (exit 1): physverify/spec/__init__.py, physverify/spec/__main__.py, physverify/spec/plain.py",
+    "harness_tree": "4258cad3fc5a7dc751b6820d8dbd08e9705f4121",
+    "head": "13896cbb0d2cab6488906d7c2667b41cf5b0da0c",
+    "jobs": 2,
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "local_changes": 0,
+    "seconds": 1120.5,
+    "start": "2026-12-16T21:16:33Z"
+   },
+   "statement_sha256": "af4b3a5b087de99efaf8f674040449933dae19cd5dbf951a5047f34330ce3b63",
+   "unit": "schemes/limiters/burgers-muscl-minmod-rusanov.json #1"
+  }
+ },
+ "what": "seeded-referee draw, Lean calls label-8M (one site per batch), written by draw.py --assemble from its run cache; each entry: input_sha256 of the exact input, the run's HEAD, harness tree, clean-tree line, Lean version, and the call's output"
+}
