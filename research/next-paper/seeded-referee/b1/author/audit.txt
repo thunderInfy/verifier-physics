@@ -1,0 +1,40 @@
+Clean-room audit for w1491: 36 tool calls; 1 touch a path outside /work, 0 use the network, 12 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1491.jsonl
+
+   1. Bash: wc -lc common/lib/PhysVerify/Scheme.lean common/*.md examples/*; cat common/lib/PhysVerify/Scheme.lean
+   2. Bash: cat common/*.md; cat examples/e01.json examples/e04.json
+   3. Bash: python3 - <<'PY' ⏎ import json ⏎ for i in range(1,13): ⏎  d=json.load(open(f'examples/e{i:02d}.json')) ⏎  if i in (1,4):continue ⏎  print(d['id'],d['claim_kind']) ⏎  s=d['spec'];print({k:v for k,v in s.items() if k not in ('named_claims','claims','test')},{k:v for k,v in s.get('claims',{}).items() i
+   4. Bash: cat examples/e02.json examples/e11.json; python3 -V
+   5. Bash: cat common/spec-format-excerpt.md
+   6. Bash: cat > b1.py <<'PY' ⏎ """Check PhysVerify scheme statements against a spec or a reference. ⏎  ⏎ python3 b1.py BUNDLE [--reference REFDIR] [--out FILE] ⏎  ⏎ Writes UTF-8 review JSON (units in tag order with encoding, meaning, verdict, ⏎ source-localized issues and notes, followed by overall_notes). On
+   7. Bash: cat >> b1.py <<'PY' ⏎  ⏎  ⏎ # A polynomial is a sorted tuple of (monomial, coefficient). Non-polynomial ⏎ # operations are atoms with canonical polynomials as their arguments. ⏎ ZERO = () ⏎ ONE = (((), F(1)),) ⏎  ⏎  ⏎ def const(c): ⏎     return (((), F(c)),) if c else ZERO ⏎  ⏎  ⏎ def number(p): ⏎  
+   8. Bash: python3 -B - <<'PY' ⏎ import b1,json ⏎ for i in range(1,13): ⏎  s=json.load(open(f'examples/e{i:02d}.json'))['statement'] ⏎  t=b1.Parser(s).parse() ⏎  print(i,t.op) ⏎ print(b1.formula("minmod(u0 - um1, up1-u0)")) ⏎ PY
+   9. Bash: cat >> b1.py <<'PY' ⏎  ⏎  ⏎ @dataclass ⏎ class Outer: ⏎     text: str ⏎     neg: bool ⏎     params: list ⏎     hyps: list ⏎     body: T ⏎  ⏎  ⏎ @dataclass ⏎ class Clause: ⏎     pred: str ⏎     exprs: list ⏎     domain: T = None ⏎     term: T = None ⏎     types: tuple = () ⏎  ⏎  ⏎ @dataclass ⏎ class 
+  10. Bash: python3 -B - <<'PY' ⏎ import b1 as b,json ⏎ for i in range(1,13): ⏎  d=json.load(open(f'examples/e{i:02d}.json')) ⏎  a=b.outer(d['statement']) ⏎  r=b.read_model(b.outer(d['reference_statement'])) ⏎  s=b.make_spec(d['spec'],d['claim_kind'],a) ⏎  x=b.read_model(a,s) ⏎  g=b.Algebra() ⏎  print(i,x.names
+  11. Bash: cat >> b1.py <<'PY' ⏎  ⏎  ⏎ def brief(t, limit=110): ⏎     s = " ".join(str(t).split()) ⏎     return s if len(s) <= limit else s[:limit-1] + "…" ⏎  ⏎  ⏎ def locate(a, b, alg): ⏎     """Descend through unchanged contexts, allowing commuted operands.""" ⏎     if alg.poly(a) == alg.poly(b): ⏎         r
+  12. Bash: python3 -B - <<'PY' ⏎ import b1 as b,json ⏎ for i in range(1,13): ⏎  d=json.load(open(f'examples/e{i:02d}.json')) ⏎  a=b.outer(d['statement']) ⏎  r=b.read_model(b.outer(d['reference_statement'])) ⏎  s=b.make_spec(d['spec'],d['claim_kind'],a) ⏎  for e in [r,s]: ⏎   x=b.read_model(a,e) ⏎   issues=b.co
+  13. Bash: cat >> b1.py <<'PY' ⏎  ⏎  ⏎ # Only plain mode needs to infer polarity. A finite search can refute a ⏎ # universal condition exactly. Passing the search is not a proof of it. ⏎ def evaluate(t, env): ⏎     op = t.op ⏎     if op == "v": ⏎         return env[t.val] ⏎     if op == "n": ⏎         return t
+  14. Bash: cat > /tmp/mkbundle.py <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ def write(root,t,k,s,x,r): ⏎  p=Path('/tmp')/root ⏎  for sub in ['common/specs','bundles/x/statements','ref']: ⏎   (p/sub).mkdir(parents=True,exist_ok=True) ⏎  (p/'common/specs'/f'{t}.json').write_text(json.dumps(s)) ⏎  for sub   <-- outside /work: /f; tmp: /tmp, /tmp/check.sh, /tmp/mkbundle.py, /tmp/plain1, /tmp/ref1
+  15. Bash: cat >/tmp/testmore.py <<'PY' ⏎ from mkbundle import write ⏎ i=0 ⏎ def case(k,s,ref,x=None,bad=False): ⏎  global i ⏎  i+=1 ⏎  write("more",f'test-{i:02d}-{"bad" if bad else "ok"}',k,s,x or ref,ref) ⏎ s=dict(pde=dict(flux='-2*u'),scheme=dict(numerical_flux='-2*uR'),claims=dict(positive_cfl=['-1','0'],   <-- tmp: /tmp/more., /tmp/more.sh, /tmp/testmore.py
+  16. Bash: head -50 /tmp/more.p; head -140 /tmp/plain1   <-- tmp: /tmp/more.p, /tmp/plain1
+  17. Bash: grep -nE '^(class |def | +def )' b1.py
+  18. Edit: /work/b1.py
+  19. Edit: /work/b1.py
+  20. Edit: /work/b1.py
+  21. Edit: /work/b1.py
+  22. Bash: sh /tmp/more.sh; sh /tmp/check.sh   <-- tmp: /tmp/check.sh, /tmp/more.sh
+  23. Bash: cat >> /tmp/testmore.py <<'PY' ⏎ s=dict(pde=dict(flux='2*u'),scheme=dict(numerical_flux='2*uL'),claims=dict(tvd_cfl=['0','1'])) ⏎ r='∀ lam : ℝ, 0 ≤ lam → 2*lam ≤ 1 → TVD (fun w : Fin 5 → ℝ => w 2 - lam * (2*w 2 - 2*w 1))' ⏎ case('tvd_under_cfl',s,r,'∀ ν ∈ Set.Icc (0 : ℝ) 1, TVD (fun w => w 2 - ν * (   <-- tmp: /tmp/more.sh, /tmp/testmore.py
+  24. Bash: sed -n '1460,1588p' b1.py
+  25. Edit: /work/b1.py
+  26. Bash: sh /tmp/more.sh   <-- tmp: /tmp/more.sh
+  27. Bash: cat >/tmp/long.py <<'PY' ⏎ from mkbundle import write ⏎ def rec(n): ⏎  if n==0:return '(w 2 - w 1)' ⏎  else:return f'(max {rec(n-1)} {rec(n-1)})' ⏎ x='∀ lam : ℝ, lam > 0 → TVD (fun w : Fin 5 → ℝ => w 2 - lam * '+rec(10)+')' ⏎ print(len(x)) ⏎ write('big','long','tvd_under_cfl',{},x,x) ⏎ PY ⏎ python3    <-- tmp: /tmp/big, /tmp/big/ref, /tmp/long.py
+  28. Edit: /work/b1.py
+  29. Edit: /work/b1.py
+  30. Bash: sh /tmp/more.sh; sh /tmp/check.sh   <-- tmp: /tmp/check.sh, /tmp/more.sh
+  31. Edit: /work/b1.py
+  32. Bash: sh /tmp/check.sh; sh /tmp/more.sh   <-- tmp: /tmp/check.sh, /tmp/more.sh
+  33. Bash: wc -lc b1.py; sed -n '1,39p' b1.py; sed -n '85,146p' /tmp/plain1   <-- tmp: /tmp/plain1
+  34. Edit: /work/b1.py
+  35. Bash: cat >> /tmp/testmore.py <<'PY' ⏎ s=dict(pde=dict(flux='u'),scheme=dict(numerical_flux='uL'),claims=dict(tvd_cfl=['0','1'])) ⏎ r='∀ q : Fin 1 → ℝ, True → q 0 = q 0' ⏎ case('consistent',s,r,'∀ x : ℝ, x = x') ⏎ case('consistent',s,r,r.replace('= q 0','= q 0 + 1/0'),True) ⏎ r='∀ lam : ℝ, 0 ≤ lam → lam ≤   <-- tmp: /tmp/check.sh, /tmp/more., /tmp/more.sh, /tmp/more/bundles/x/statements, /tmp/testmore.py
+  36. Bash: mkdir -p /tmp/partial ⏎ cp /tmp/ex/ref/e0[13579].lean /tmp/partial/ ⏎ python3 b1.py /tmp/ex --reference /tmp/partial --out /tmp/combined ⏎ python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ def read(x):return json.loads(Path('/tmp/'+x).read_text())['units'] ⏎ for a,b,c in zip(read('combined   <-- tmp: /tmp, /tmp/combined, /tmp/ex, /tmp/ex/ref/e0, /tmp/partial
