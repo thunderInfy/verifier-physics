@@ -834,7 +834,75 @@ with their proofs, the referee key, the pilot and main referee runs.
 
 ## Amendments
 
-None.
+### Amendment 1 (2026-12-16): the harness reads Lean's coded error lines; the bases are relabelled
+
+- **Reason.** Section 15's HARNESS_ERROR rule fired on the bases: the first base labelling (`bases/labels.json`, by
+  the section 13 tree `babfdda317dd6f45c3ff6fd42daaceb1b54b81ce`) has 6 HARNESS_ERROR labels, more than 2. The cause
+  is a reader bug in `harness/leanrun.py`. This Lean (v4.30.0-rc1) prints some errors with a code,
+  `error(lean.synthInstanceFailed): ...`, and leanrun's per-theorem error reader read only plain `error:` lines. A
+  rejected theorem whose only errors were coded and which had no `#print axioms` report then failed the whole batch
+  ("Lean did not reach ...", BatchFailed), with no verdicts. We found this before any plant was drawn and before any
+  rater saw anything.
+- **Change.** The harness reads coded error lines: a theorem whose only errors are coded is an ordinary ELAB
+  rejection. Nothing else in the harness changed. The harness pin of section 13 becomes main commit
+  `5698904ad02481e3fcb619dc50c0a7ad0f0838d4`, harness tree `4258cad3fc5a7dc751b6820d8dbd08e9705f4121` (it differs from
+  `babfdda3` in `leanrun.py`, now sha256 `38bf509475db150802780ea11f23a3a11a81d6cb38e57a8fe725e7045cf75f21`, and in
+  `harness/CODED_ERRORS.md`; `tests/test_seeded_harness_pin.py` checks this). The v4 controls C1-C5 and D1 were rerun
+  on the new tree at N and 2N: every equiv file and errors file is byte-identical to the one listed in
+  `harness/controls-v4/SHA256SUMS` (sha256 `463855a357ece72def955a7080af97222f73524026a5d1d524052fb98f6f3e69`), with
+  no control HARNESS_ERROR. The record is `harness/CODED_ERRORS.md` section 4 (sha256
+  `de5db39fa80eb81d2c8ec1f55378798c3256013034425a6fd9d2929e5df5cd61`, added in commit
+  `b3587955`). Section 7's eligibility and section 8's draw use the relabel of all 76 bases on the new tree,
+  `bases/relabel-a1/labels.json` (sha256 `6939afe6d38cc8d7baf112310a6c55f58341d7f843277fd5bfd154dfcb2036a2`; one
+  batch per writer run, no split, same budget; `bases/relabel-a1/SHA256SUMS` lists its Lean records). The first
+  labelling, `bases/labels.json` (sha256 `d7dbf6b8ddcb6f5080d3af12771a47120acc1f56aaae9ff029cab96d9e98ab59`), stays
+  committed and is reported beside it. `bases/relabel-a1/COMPARE.md` (sha256
+  `9ee85839d659b744837551b1b459f376fbd94f090e562a05c72696ddaeda0d72`) compares the two: 6 of 77 unit keys changed
+  label, all of them the former HARNESS_ERROR texts; every other label, the 52 usable bases and the 50 of 73 draw
+  clusters with a plantable base are unchanged.
+- **What the 6 were.** `harness/CODED_ERRORS.md` (commit `b3587955`) puts all 6 in its class B: each text elaborates
+  as written, and the harness's N1 rewrite breaks it. N1 lifts the typed domain of a `Conserves` statement to
+  `Fin 1 → ℝ` but not the increment when the increment's binders are untyped, so the rewritten text does not
+  elaborate. The rewrite is then uncertified and the raw text decides the unit, as it always does then. This
+  amendment does NOT change the N1 normaliser; those texts' labels are what the fixed reader gives:
+  STRUCTURE_DIFFERS, `bound variable type: ℝ vs ((Fin 1) → ℝ)`, dropped. Known limitation: in the relabel, 11 bases
+  carry that message, the 6 and the 5 that the first labelling already labelled so for the same reason: k2 w02, w03,
+  w06, w11, w12, w13, w15 and k3 w03, w13, w14, w18 (unit keys in `bases/relabel-a1/COMPARE.md`, "The N1 limitation
+  in the relabel"). They are dropped because of this one N1 limitation (the increment is not lifted when its binders
+  are untyped), not because the texts are wrong. The limitation can only shrink the base pool: a dropped base is
+  never a verdict. The paper reports it as a harness limitation. Any change to the normaliser would be a separate
+  amendment with its own control rerun.
+- **HARNESS_ERROR count.** 0 on the bases after the relabel (6 in the first labelling). From now on section 15's
+  count runs over the plants and bases of the study together, starting from the relabel's 0.
+- **Faithful-item prover.** It imports the harness's `leanrun`, so it reads coded lines too. Its cache pin records
+  `leanrun.py`'s sha256, so no cache made with the old reader is reused.
+- **Reporting commitment** (no rule change; section 5's gate still counts every plant as written above). The plant
+  labelling reports per atom, as a separate disclosed sub-row, (i) the STRUCTURE_DIFFERS plants whose reason is a
+  `Fin 1` bound-variable-type mismatch and (ii) the plants whose N1 certificate failed while their base's passed. Any
+  nonzero count gets one line in the paper. The reason: the same N1 limitation could in principle make the harness,
+  not the planted error, decide a plant. Plants are token edits of certified bases (section 5, `check_plant`), so we
+  expect zero, and no v4 probe label has that reason (none of the 47 probe label records has an N1 fallback or a
+  `Fin 1` reason).
+- **Census gate on the relabelled bases** (`census/BASES-a1.md`, sha256
+  `21ef0efc77f31f699245f58914b7083072b078f89cc0389b990ad17c81319cd2`; the same counts as on the first labelling,
+  since the usable bases are the same 52). m_a, the draw clusters with an eligible site under the final rules (an
+  upper bound on the plantable clusters, decided at the draw): O 25, C 41, D 8 (both arms; the D-mono arm 0), Q-b 3,
+  N 13; Q-a (anchor, outside the pool) 8. O, C and N are open (m_a >= 10). D and Q-b are under 10: the quotas are
+  non-binding (q_a = c_a, section 8 step 1), so they are drawn at capacity and reported with their m_a (section 15).
+- **Direction.** The old reader could not produce a false PROVED. Each theorem's verdict is computed in
+  `physverify/lean_backend.py` `check_batch`, whose error pattern matches coded lines too, and which also rejects a
+  theorem without a clean axiom report (after an elaboration error Lean either adds the declaration with `sorryAx` or
+  does not add it). leanrun only copies that verdict. So the bug could yield only a silent rejection (axiom report
+  present) or a whole-batch "did not reach" (no report): it could change a rejection's class, never a proof. The
+  v4 probe and the v4 controls ran on the old reader and kept no raw Lean output; the proxy check in
+  `bases/relabel-a1/COMPARE.md` (rejections with no error line the reader saw, and failed batches) finds no hit in
+  either.
+- **Disclosure, same date (not a change to this text).** The faithful-item prover's reading (a) of `faithful/RULES.md`
+  section 5 was widened: an obligation that failed with a kernel `(kernel) deterministic timeout` is also rerun at
+  8000000 heartbeats, since the kernel takes the same `maxHeartbeats` option, so under the rule's own words this is a
+  heartbeat error (`faithful/READINGS.md` at commit `b708a108`). This is a change to verdict logic before the draw,
+  made before any study obligation ran. In the same vein, the prover's cache pin now also covers `prover.py` itself,
+  so a cache made before any change to verdict logic is refused; no study cache existed before (commit `5da03d20`).
 
 ## Revisions of the draft
 
