@@ -1,0 +1,700 @@
+{
+ "meta": {
+  "B": 2000,
+  "B_big": 10000,
+  "R": 4000,
+  "inputs": {
+   "power/DECISION_RULE.md": "494c7b9912a51fb527de6436f5c7645241f53fa79acab53c0260ddd630df50a8",
+   "power/SHA256SUMS": "2a6a2120f86438f3f6ba0655e6c0ad513a6294663626c1570b8c14e65eb1f246",
+   "power/sim.py": "473f739ec3ebe82d8ca132f62cd2a0c63e6038a877842ce4905ce81a9d424f5a",
+   "power/structure.json": "e77202b0894ff23e15af3f46a5f33d95ef5396432b11ea93c3326b327763019f"
+  },
+  "latent_rho": {
+   "fa": 0.5611,
+   "null": 0.4746,
+   "plan": 0.4751
+  },
+  "margin": -0.15,
+  "null_cell": {
+   "icc": 0.1,
+   "p_b": 0.7,
+   "p_r": 0.55,
+   "rho": 0.3
+  },
+  "numpy": "2.5.5",
+  "planning_cell": {
+   "icc": 0.1,
+   "p": 0.7,
+   "rho": 0.3
+  },
+  "quick": false,
+  "seed_b": "seeded referee cluster bootstrap",
+  "seed_int": "103194844915850509220502811745564360360554320156502841326279773667382407959653",
+  "seed_text": "seeded referee power sim extra"
+ },
+ "row1_size": {
+  "methods_holding_size_S2_K2": [
+   "t",
+   "stud"
+  ],
+  "rows": [
+   {
+    "cap": "K2",
+    "method": "pct2000",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0076,
+     "passes": 2552,
+     "rate": 0.638
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0038,
+     "passes": 252,
+     "rate": 0.063
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "pct10000",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0076,
+     "passes": 2549,
+     "rate": 0.6372
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0038,
+     "passes": 253,
+     "rate": 0.0633
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "t",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0078,
+     "passes": 2378,
+     "rate": 0.5945
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0035,
+     "passes": 206,
+     "rate": 0.0515
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "bca",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0077,
+     "passes": 2477,
+     "rate": 0.6192
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0041,
+     "passes": 283,
+     "rate": 0.0707
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "stud",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0078,
+     "passes": 2289,
+     "rate": 0.5723
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0037,
+     "passes": 227,
+     "rate": 0.0568
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K1",
+    "method": "pct2000",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0079,
+     "passes": 1905,
+     "rate": 0.4763
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0038,
+     "passes": 242,
+     "rate": 0.0605
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K1",
+    "method": "pct10000",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0079,
+     "passes": 1905,
+     "rate": 0.4763
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0038,
+     "passes": 241,
+     "rate": 0.0602
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "pct2000",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0053,
+     "passes": 3478,
+     "rate": 0.8695
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0034,
+     "passes": 200,
+     "rate": 0.05
+    },
+    "stratum": "S3"
+   },
+   {
+    "cap": "K2",
+    "method": "pct10000",
+    "power": {
+     "R": 4000,
+     "mcse": 0.0053,
+     "passes": 3479,
+     "rate": 0.8698
+    },
+    "size": {
+     "R": 4000,
+     "mcse": 0.0035,
+     "passes": 203,
+     "rate": 0.0508
+    },
+    "stratum": "S3"
+   }
+  ],
+  "size_S2_K2_pct2000_above_0.07": false
+ },
+ "row2_added_spec_files": {
+  "first_k_reaching_0.8": 16,
+  "median_spec_file": {
+   "base_names": [
+    "pilot 1 w06",
+    "unit benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: conservation :: conservation :: VERIFIED"
+   ],
+   "expected_S2_K2": 3.749,
+   "expected_range": [
+    0.803,
+    13.667
+   ],
+   "n_positive": 21,
+   "n_specs": 39,
+   "spec": "benchmark/scheme-claims/specs/advection-upwind-update-form.json"
+  },
+  "rows": [
+   {
+    "R": 4000,
+    "k": 0,
+    "m_mean": 19.35,
+    "mcse": 0.0076,
+    "n_mean": 85.48,
+    "passes": 2552,
+    "rate": 0.638
+   },
+   {
+    "R": 4000,
+    "k": 4,
+    "m_mean": 23.18,
+    "mcse": 0.0073,
+    "n_mean": 98.46,
+    "passes": 2772,
+    "rate": 0.693
+   },
+   {
+    "R": 4000,
+    "k": 8,
+    "m_mean": 27.01,
+    "mcse": 0.0069,
+    "n_mean": 111.56,
+    "passes": 2969,
+    "rate": 0.7422
+   },
+   {
+    "R": 4000,
+    "k": 12,
+    "m_mean": 30.81,
+    "mcse": 0.0065,
+    "n_mean": 124.5,
+    "passes": 3130,
+    "rate": 0.7825
+   },
+   {
+    "R": 4000,
+    "k": 16,
+    "m_mean": 34.64,
+    "mcse": 0.0061,
+    "n_mean": 137.53,
+    "passes": 3274,
+    "rate": 0.8185
+   }
+  ]
+ },
+ "row3_no_neg_false_alarms": {
+  "faithful_n": {
+   "mean": 99.91,
+   "q05": 100,
+   "q95": 100
+  },
+  "full": {
+   "exact_at_100": 0.9437,
+   "exact_over_n": 0.9435,
+   "sim": {
+    "R": 4000,
+    "mcse": 0.0036,
+    "passes": 3785,
+    "rate": 0.9463
+   }
+  },
+  "no_neg": {
+   "exact_over_n": 0.8698,
+   "sim": {
+    "R": 4000,
+    "mcse": 0.0052,
+    "passes": 3497,
+    "rate": 0.8742
+   }
+  },
+  "no_neg_n": {
+   "mean": 77.26,
+   "q05": 72,
+   "q95": 82
+  }
+ },
+ "row4_unclear": [
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0076,
+    "passes": 2552,
+    "rate": 0.638
+   },
+   "fa_full": {
+    "exact_over_n": 0.9435,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0036,
+     "passes": 3785,
+     "rate": 0.9463
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.8698,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0052,
+     "passes": 3497,
+     "rate": 0.8742
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.0
+  },
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0078,
+    "passes": 2281,
+    "rate": 0.5703
+   },
+   "fa_full": {
+    "exact_over_n": 0.9037,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0046,
+     "passes": 3620,
+     "rate": 0.905
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.8102,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0062,
+     "passes": 3232,
+     "rate": 0.808
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.0
+  },
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0079,
+    "passes": 1852,
+    "rate": 0.463
+   },
+   "fa_full": {
+    "exact_over_n": 0.6241,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0076,
+     "passes": 2542,
+     "rate": 0.6355
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.5126,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0079,
+     "passes": 2073,
+     "rate": 0.5182
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.05
+  },
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0077,
+    "passes": 1602,
+    "rate": 0.4005
+   },
+   "fa_full": {
+    "exact_over_n": 0.5268,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0079,
+     "passes": 2135,
+     "rate": 0.5337
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.426,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0078,
+     "passes": 1756,
+     "rate": 0.439
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.05
+  },
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0072,
+    "passes": 1196,
+    "rate": 0.299
+   },
+   "fa_full": {
+    "exact_over_n": 0.2498,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0068,
+     "passes": 1000,
+     "rate": 0.25
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.2004,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0063,
+     "passes": 800,
+     "rate": 0.2
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.1
+  },
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0067,
+    "passes": 957,
+    "rate": 0.2392
+   },
+   "fa_full": {
+    "exact_over_n": 0.1813,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0061,
+     "passes": 739,
+     "rate": 0.1847
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.1478,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0057,
+     "passes": 604,
+     "rate": 0.151
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.1
+  },
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0044,
+    "passes": 342,
+    "rate": 0.0855
+   },
+   "fa_full": {
+    "exact_over_n": 0.0102,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0015,
+     "passes": 38,
+     "rate": 0.0095
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.0112,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0016,
+     "passes": 42,
+     "rate": 0.0105
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.2
+  },
+  {
+   "catch_S2_K2": {
+    "R": 4000,
+    "mcse": 0.0038,
+    "passes": 240,
+    "rate": 0.06
+   },
+   "fa_full": {
+    "exact_over_n": 0.0055,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0012,
+     "passes": 24,
+     "rate": 0.006
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.0066,
+    "sim": {
+     "R": 4000,
+     "mcse": 0.0012,
+     "passes": 23,
+     "rate": 0.0057
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.2
+  }
+ ],
+ "row5_joint": [
+  {
+   "catch": {
+    "R": 4000,
+    "mcse": 0.0076,
+    "passes": 2552,
+    "rate": 0.638
+   },
+   "fa": {
+    "R": 4000,
+    "mcse": 0.0036,
+    "passes": 3785,
+    "rate": 0.9463
+   },
+   "joint": {
+    "R": 4000,
+    "mcse": 0.0077,
+    "passes": 2418,
+    "rate": 0.6045
+   },
+   "product_of_marginals": 0.6037,
+   "u_B1": 0.0,
+   "u_rater": 0.0
+  },
+  {
+   "catch": {
+    "R": 4000,
+    "mcse": 0.0079,
+    "passes": 1852,
+    "rate": 0.463
+   },
+   "fa": {
+    "R": 4000,
+    "mcse": 0.0076,
+    "passes": 2542,
+    "rate": 0.6355
+   },
+   "joint": {
+    "R": 4000,
+    "mcse": 0.0072,
+    "passes": 1168,
+    "rate": 0.292
+   },
+   "product_of_marginals": 0.2942,
+   "u_B1": 0.0,
+   "u_rater": 0.05
+  },
+  {
+   "catch": {
+    "R": 4000,
+    "mcse": 0.0077,
+    "passes": 1602,
+    "rate": 0.4005
+   },
+   "fa": {
+    "R": 4000,
+    "mcse": 0.0079,
+    "passes": 2135,
+    "rate": 0.5337
+   },
+   "joint": {
+    "R": 4000,
+    "mcse": 0.0065,
+    "passes": 864,
+    "rate": 0.216
+   },
+   "product_of_marginals": 0.2138,
+   "u_B1": 0.05,
+   "u_rater": 0.05
+  }
+ ],
+ "row6_spec_file_source": {
+  "by_dir": {
+   "benchmark/outside/specs": 8,
+   "benchmark/outside/specs/a2": 2,
+   "benchmark/outside_v2/posthoc_specs": 1,
+   "benchmark/outside_v2/specs": 10,
+   "benchmark/outside_v2/specs/a2": 2,
+   "benchmark/published/specs": 24,
+   "benchmark/published/specs/1b_fv": 11,
+   "benchmark/published/specs/1b_ssp": 2,
+   "benchmark/scheme-claims/specs": 8,
+   "papers/sclit-2027": 2,
+   "schemes": 17,
+   "schemes/identity": 13,
+   "schemes/limiters": 9,
+   "schemes/ssp": 8,
+   "schemes/systems": 4
+  },
+  "categories": {
+   "already used by a current base": 39,
+   "ineligible: every unit's cluster already holds a base (same store statement; select_bases.py takes one base per uncovered cluster)": 5,
+   "ineligible: no population unit (other)": 0,
+   "ineligible: system spec (the population drops systems, select_pilot.py)": 4,
+   "no reference: in the store, but no whole-statement `proven (Lean)` verdict of a population check": 19,
+   "no reference: never measured in the pinned store (MAIN_STORE)": 54,
+   "no reference: other": 0,
+   "qualifies": 0
+  },
+  "files_with_reference": 48,
+  "other_kind_files_with_reference": 0,
+  "other_spec_shaped_files": 154,
+  "qualifying_files": [],
+  "qualifying_population_units": 0,
+  "qualifying_reference_units": 0,
+  "reference_units": 129,
+  "research_copies_excluded": 42,
+  "scheme_spec_files": 121,
+  "store": "papers/scheme-claims/lean_measured_key_60c39062c670.json",
+  "unused_with_reference": {
+   "schemes/ssp/advection-muscl-minmod-negative-weights.json": {
+    "category": "ineligible: every unit's cluster already holds a base (same store statement; select_bases.py takes one base per uncovered cluster)",
+    "clusters": [
+     "cl18",
+     "cl43"
+    ],
+    "population_units": 2,
+    "reference_units": 2
+   },
+   "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json": {
+    "category": "ineligible: every unit's cluster already holds a base (same store statement; select_bases.py takes one base per uncovered cluster)",
+    "clusters": [
+     "cl18",
+     "cl43"
+    ],
+    "population_units": 2,
+    "reference_units": 2
+   },
+   "schemes/ssp/advection-muscl-minmod-ssprk33.json": {
+    "category": "ineligible: every unit's cluster already holds a base (same store statement; select_bases.py takes one base per uncovered cluster)",
+    "clusters": [
+     "cl18",
+     "cl43"
+    ],
+    "population_units": 2,
+    "reference_units": 2
+   },
+   "schemes/ssp/advection-upwind-rk4.json": {
+    "category": "ineligible: every unit's cluster already holds a base (same store statement; select_bases.py takes one base per uncovered cluster)",
+    "clusters": [
+     "cl19",
+     "cl39"
+    ],
+    "population_units": 2,
+    "reference_units": 2
+   },
+   "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json": {
+    "category": "ineligible: every unit's cluster already holds a base (same store statement; select_bases.py takes one base per uncovered cluster)",
+    "clusters": [
+     "cl19",
+     "cl39"
+    ],
+    "population_units": 2,
+    "reference_units": 2
+   },
+   "schemes/systems/broken-shallow-water-elliptic.json": {
+    "category": "ineligible: system spec (the population drops systems, select_pilot.py)",
+    "clusters": [],
+    "population_units": 0,
+    "reference_units": 2
+   },
+   "schemes/systems/broken-shallow-water-nonconservative.json": {
+    "category": "ineligible: system spec (the population drops systems, select_pilot.py)",
+    "clusters": [],
+    "population_units": 0,
+    "reference_units": 1
+   },
+   "schemes/systems/shallow-water-lax-friedrichs.json": {
+    "category": "ineligible: system spec (the population drops systems, select_pilot.py)",
+    "clusters": [],
+    "population_units": 0,
+    "reference_units": 2
+   },
+   "schemes/systems/shallow-water-rusanov.json": {
+    "category": "ineligible: system spec (the population drops systems, select_pilot.py)",
+    "clusters": [],
+    "population_units": 0,
+    "reference_units": 2
+   }
+  },
+  "used_spec_files": 39
+ }
+}
