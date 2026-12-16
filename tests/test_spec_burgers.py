@@ -106,6 +106,21 @@ def test_identity_rows_refuse_what_the_format_does_not_say(spec):
             S.identity_rows(s)
 
 
+def test_a_license_is_about_the_flux_with_its_params():
+    """Found in review: a scheme licensed by an identity about another scheme with the same text and other
+    params (a*uL with a = 1 and a = 2)."""
+    two = {"format": S.FORMAT, "system": {"slug": "adv", "name": "x", "pde": {"flux": "a*u"}}, "schemes": [
+        {"slug": "a", "name": "a", "scheme": {"numerical_flux": "a*uL"}, "named_claims": [], "params": {"a": "1"}},
+        {"slug": "b", "name": "b", "scheme": {"numerical_flux": "a*uL"}, "named_claims": [], "params": {"a": "2"},
+         "licensed_by": {"identities": ["id"], "note": "x"}}],
+           "identities": [{"slug": "id", "name": "x", "scheme": "a",
+                           "stated_identity": {"form": "flux_equality", "target": "uL"}}]}
+    with pytest.raises(ValueError, match="no flux_equality identity of its flux"):
+        S.licenses(two)
+    two["schemes"][1]["params"] = {"a": "1"}
+    assert S.licenses(two)["b"]["identities"] == {"id": "VERIFIED"}
+
+
 def test_godunov_verdicts_as_observed(reports):
     got = {v["claim"]: v["verdict"] for v in reports["godunov-max-form"]["claims"]}
     assert got == GODUNOV

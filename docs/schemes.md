@@ -285,8 +285,9 @@ nothing. The quasilinear upwind scheme on Burgers freezes the Lax shock 1 | 0, s
 
 `stated_identity` checks a formula a paper prints, not a property of the scheme. `form` picks the identity:
 `entropy_balance` (the semi-discrete entropy balance on the 3-point stencil), `entropy_pair`
-(q' = eta' f'), `viscosity_form` (F = (f(uL) + f(uR))/2 - Q (uR - uL)/2) or `amplification` (the stated g is
-the symbol of a linear update).
+(q' = eta' f'), `viscosity_form` (F = (f(uL) + f(uR))/2 - Q (uR - uL)/2), `amplification` (the stated g is
+the symbol of a linear update) or `flux_equality` (a flux equals a formula or the Godunov flux on a region, by
+branches; [below](#the-flux_equality-form-flux_equalitypy)).
 
 LHS - RHS is brought to N/Dn over the normal form of `poly.py`. Division by a sum is allowed here, and the
 identity then holds wherever every denominator is non-zero. `VERIFIED`: N normalises to 0. `REFUTED`: an exact
@@ -298,6 +299,83 @@ Not covered: systems, fully discrete identities summed over the grid, stencils w
 balance form, non-rational entropies. In `benchmark/outside`, identity (3.3) of
 `fjordholm_mishra_tadmor_2012_tecno:04` as transcribed is `REFUTED` and is `VERIFIED` with the minus sign that
 the paper's Lemma 3.2 uses.
+
+### The flux_equality form (`flux_equality.py`)
+
+Added 2026-12-16 for the Burgers milestone (`research/milestone-burgers/CLAIMS.md`): most of its printed claims say
+that a numerical flux equals a formula, or the exact (Godunov) flux, on a region of states, split by sign branches.
+The code is `physverify/schemes/flux_equality.py`; tests are `tests/test_flux_equality.py`, and the bench rows are in
+`tests/test_stated_identity.py` (`FLUX_EQUALITY`).
+
+This form is not yet in `docs/spec-format.md` or in the claim-kinds registry (`physverify/claimkinds.py`, rendered
+in `docs/claim-kinds.md`). Both are files a spec writer is given. Their sha256 are recorded in the reading-policy
+preregistration, and `tests/test_spec_format_doc.py` holds `docs/spec-format.md` true of the pinned checkers, which
+do not read the keys below. Adding the form there needs a dated amendment first.
+
+#### The block
+
+```json
+{"stated_identity": {"form": "flux_equality",
+                     "lhs": "optional: an expression in uL, uR (lam, params, lets); default scheme.numerical_flux",
+                     "target": "an expression, or \"godunov\"",
+                     "branches": [{"when": ["p > q", "p >= q"], "target": "an expression"}],
+                     "domain": ["p > q", "p >= q"],
+                     "let": {"name": "expression"}}}
+```
+
+- Give exactly one of `target` and `branches`.
+- `target: "godunov"` generates the exact Riemann flux of `pde.flux` as branches (`godunov_branches`). This is only
+  done for a quadratic flux a*u^2 + b*u + c with rational a != 0. There the sonic point s = -b/(2a) is exact and
+  f'' = 2a has a fixed sign. Any other flux is refused (UNKNOWN), and no sonic point is guessed. For Burgers, f = u^2/2:
+
+  | when | target |
+  |---|---|
+  | uR >= uL, uL >= 0 | f(uL) |
+  | uR >= uL, 0 >= uR | f(uR) |
+  | 0 > uL, uR > 0 | f(0) = 0 |
+  | uL > uR, uL + uR >= 0 | f(uL) |
+  | uL > uR, 0 > uL + uR | f(uR) |
+
+  A concave flux (a < 0) gets the mirror image: for uL <= uR, the lesser of f(uL) and f(uR); for uL > uR, the
+  sonic value when uR < s < uL.
+- `when` and `domain` conditions are "p > q" or "p >= q". They must be affine in the variables to be decided;
+  otherwise the answer is UNKNOWN. A `when` must have a constant denominator. `let` names are put into `lhs`, the
+  targets and the `when` conditions, in order. In `specs/<system>.json` they must be in sorted order, because the
+  generated rows are written with sorted keys.
+
+#### The decision (exact rationals only)
+
+1. **Each branch, on the domain.** The conditions become a disjunction of conjunctions of affine inequalities.
+   Every |x| = sqrt(x^(2k)) in LHS - target is split into the closed cells x >= 0 and x <= 0. An x that is not affine
+   is split through affine factors found by exact division (for example |f(p) - f(q)| = |(p - q)(p + q)|/2). If no
+   such factorisation is found, the answer is UNKNOWN. A cell with no point over Q is dropped (Fourier-Motzkin). So
+   is a cell on which a written denominator normalises to 0: nothing has a value there. The cells kept cover the
+   branch.
+
+   On each kept piece, LHS - target = N/Dn. The piece's affine hull is computed exactly from its implicit
+   equalities. If N vanishes on the hull, the identity holds there. If a written denominator vanishes on the whole
+   hull, the piece has no state with a value. Otherwise a grid with deg + 1 values per free coordinate, inside the
+   relative interior, holds a point where N, Dn and every written denominator are non-zero (the combinatorial
+   Nullstellensatz). `replay.compare` then evaluates LHS and the target as written at that point, inside the domain
+   and the branch, before REFUTED is answered.
+2. **Cover.** A state of the domain that no branch covers, where LHS has a value, is a gap. It is decided the same
+   way and replayed (the point is in the domain, LHS is defined there, and every branch fails one of its
+   conditions). The answer is MALFORMED: the claim states no target at that point. A gap is never reported as
+   REFUTED.
+3. **VERIFIED** needs every non-empty branch to hold on every piece and no gap. It also goes through
+   `identity._verified`, so the stated domain must have a point. A branch that meets the domain in no state is
+   listed as empty, with its conflicting conditions.
+
+The precedence is REFUTED, then a gap (MALFORMED), then UNKNOWN (something not decided), then VERIFIED. The
+witness lists every branch with its result (`holds`, `refuted`, `empty: ...`, `undecided: ...`).
+
+#### In the per-system spec
+
+`specs/burgers.json` has `identities`, one stated-identity row each, generated into `specs/generated/burgers/`.
+Each identity gives a `scheme`: either the slug of a scheme of the spec (whose block and params the row carries) or a
+block of its own. A scheme may carry `licensed_by: {"identities": [...], "note": "..."}`: the identities that license
+how its flux is written. The generator checks that each one is a flux_equality about that flux and is VERIFIED, and
+`MANIFEST.json` records them.
 
 ## Scope
 

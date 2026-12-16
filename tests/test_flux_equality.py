@@ -48,7 +48,7 @@ def test_the_generated_godunov_flux_of_other_quadratic_fluxes(pde, flux):
     assert run({"target": "godunov"}, flux=flux, pde=pde)["status"] == checks.VERIFIED
 
 
-@pytest.mark.parametrize("pde", ["u^3/3", "u", "a*u^2"])
+@pytest.mark.parametrize("pde", ["u^3/3", "u", "a*u^2", "u^3/u", "sqrt(u^4)"])   # u^3/u: no value at 0
 def test_godunov_refuses_a_flux_whose_sonic_point_it_cannot_state(pde):
     r = run({"target": "godunov"}, pde=pde)
     assert r["status"] == checks.UNKNOWN and "quadratic" in r["detail"]
@@ -148,3 +148,24 @@ def test_the_exact_division_behind_the_sign_of_a_product():
     q = FE._quotient(x, L, identity._linear(L))
     assert q == FE.P.add(FE.P.var("uL"), FE.P.var("uR"), -1)
     assert FE._quotient(FE.P.add(x, FE.P.const(1)), L, identity._linear(L)) is None
+
+
+# ---------------------------------------------------------------- found in review (codex exec, 2026-12-16)
+
+def test_a_let_may_not_rename_a_variable():
+    """A let uL = 1 rewrote the generated Godunov conditions but not their targets: a false VERIFIED."""
+    r = run({"target": "godunov", "let": {"uL": "1", "uR": "1"}}, flux="uL^2/2")
+    assert r["status"] == checks.UNKNOWN and "may not be named like a variable" in r["detail"]
+
+
+def test_a_cancelled_denominator_of_a_when_condition_is_kept():
+    """1/(1/uL) normalises to uL; the only state of the domain, uL = 0, gives the condition no value."""
+    r = run({"lhs": "0", "domain": ["uL >= 0", "0 >= uL"], "branches": [{"when": ["1/(1/uL) >= 0"], "target": "0"}]})
+    assert r["status"] == checks.MALFORMED and "empty domain" in r["detail"]
+
+
+def test_a_counterexample_gives_every_written_denominator_a_value():
+    """The claim is about the states where every denominator is non-zero, the other branches' targets' too: the
+    only state of the first branch, uL = 0, is no state of the claim."""
+    r = run({"lhs": "0", "branches": [{"when": ["uL >= 0", "0 >= uL"], "target": "1"}, {"when": [], "target": "0/uL"}]})
+    assert r["status"] == checks.VERIFIED, r["detail"]

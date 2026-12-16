@@ -37,7 +37,7 @@ from fractions import Fraction
 from itertools import product
 
 from .. import limits
-from ..defined import denominator_nodes
+from ..defined import as_written, denominator_nodes
 from ..expr import E, lit, substitute, to_str, var, variables
 from . import checks, identity as I, poly as P, replay
 from .checks import REFUTED, UNKNOWN, result
@@ -61,7 +61,10 @@ class _Split(Exception):
 # ---------------------------------------------------------------- the Godunov flux as branches (data)
 
 def _quadratic(f: E) -> tuple[Fraction, Fraction] | None:
-    """(a, b) with f = a*u^2 + b*u + c, a != 0, all rational; None for any other flux."""
+    """(a, b) with f = a*u^2 + b*u + c, a != 0, all rational; None for any other flux, and for one written with a
+    denominator in u (u^3/u normalises to u^2 but has no value at u = 0, perhaps the sonic point)."""
+    if denominator_nodes(f) or "sqrt" in to_str(f):
+        return None
     co = {}
     for m, c in P.from_expr(f).items():
         if m == ():
@@ -96,11 +99,20 @@ def godunov_branches(f: E) -> list[tuple[list[str], E]]:
 
 # ---------------------------------------------------------------- the block
 
+RESERVED = ("u", "uL", "uR", "lam", "nu")     # a let may not rename a variable (nor the generated branches')
+
+
 def _text(spec: dict, s) -> E:
-    """The expression s with the spec's params and the block's lets put in (as identity._stated)."""
+    """The expression s with the spec's params and the block's lets put in (as identity._stated). A let named
+    like a variable or a param is refused: it would rewrite the generated Godunov conditions and not their
+    targets (review, 2026-12-16)."""
     if not isinstance(s, str):
         raise P.Undecided(f"{s!r} is not an expression")
     e = checks._expr(spec, s)
+    names = list(I._block(spec).get("let", {}))
+    bad = [n for n in names if n in RESERVED or n in spec.get("params", {})]
+    if bad:
+        raise P.Undecided(f"let {bad}: a let may not be named like a variable or a param")
     lets = [(n, checks._expr(spec, d)) for n, d in I._block(spec).get("let", {}).items()]
     for n, d in reversed(lets):
         e = substitute(e, {n: d})
@@ -388,11 +400,21 @@ def _grid_point(hull, polys: list) -> dict | None:
 
 # ---------------------------------------------------------------- decisions
 
-def _decide_branch(lhs: E, target: E, conds: list, lam: list) -> tuple | None:
-    """None if LHS = target wherever every denominator is non-zero on the branch (conds: domain and when, as
-    (text, p - q, strict)); else (point, LHS - target there by the normal form)."""
-    resid = I._sub(lhs, target)
-    exprs = [resid, *denominator_nodes(resid)]
+def _written(exprs: list[E]) -> list[E]:
+    """Every denominator the expressions write (identity.WRITTEN), each once: LHS, all targets, the domain and the
+    when conditions. A witness has all of them non-zero, so it is a state of the claim whichever branch holds there,
+    and a piece where one of them vanishes everywhere has no such state."""
+    out: dict = {}
+    for e in exprs:
+        for d in denominator_nodes(e):
+            out.setdefault(as_written(d), d)
+    return list(out.values())
+
+
+def _decide_branch(lhs: E, target: E, conds: list, lam: list, written: list[E]) -> tuple | None:
+    """None if LHS = target wherever every written denominator is non-zero on the branch (conds: domain and when,
+    as (text, p - q, strict)); else (point, LHS - target there by the normal form)."""
+    exprs = [I._sub(lhs, target), *written]
     for base in _split(conds):
         for cell, vals in _cells(exprs, base + lam):
             (N, Dn), dens = vals[0], [p for nd in vals[1:] for p in nd]
@@ -406,13 +428,13 @@ def _decide_branch(lhs: E, target: E, conds: list, lam: list) -> tuple | None:
     return None
 
 
-def _gap(lhs: E, whens: list, dom: list, lam: list) -> dict | None:
-    """A state of the domain, outside every branch, where LHS and its denominators have a value; None if there is
-    none."""
+def _gap(lhs: E, whens: list, dom: list, lam: list, written: list[E]) -> dict | None:
+    """A state of the domain, outside every branch, where LHS and every written denominator have a non-zero
+    value; None if there is none."""
     negs = [_negation(w) for w in whens]
     if any(not n for n in negs):
         return None                            # a branch with no condition covers everything
-    exprs = [lhs, *denominator_nodes(lhs)]
+    exprs = [lhs, *written]
     for base in _split(dom):
         for pick in product(*negs):
             conds = base + list(pick) + lam
@@ -426,19 +448,24 @@ def _gap(lhs: E, whens: list, dom: list, lam: list) -> dict | None:
     return None
 
 
-def _replay_gap(spec: dict, lhs: E, rows: list, pt: dict) -> tuple[dict, Fraction]:
-    """The gap point, replayed: in the stated domain, LHS has a value, and every branch fails a condition."""
-    full = checks._completed(pt, lhs)
+def _replay_written(written: list[E], full: dict) -> None:
+    for d in written:
+        replay.require(f"{as_written(d)} (a denominator the spec writes)", replay.value(d, full), "!=", 0)
+
+
+def _replay_gap(spec: dict, lhs: E, rows: list, pt: dict, written: list[E]) -> tuple[dict, Fraction]:
+    """The gap point, replayed: in the stated domain, LHS and every written denominator have a value (non-zero),
+    and every branch has a condition that is false there (evaluated, not a failed evaluation)."""
+    full = checks._completed(pt, lhs, *written)
     if "lam" in full:
         replay.require(I.LAM, 0, "<", full["lam"])
     replay.inside(I._domain_as_written(spec), full)
+    _replay_written(written, full)
     v = replay.value(lhs, full)
     for when, _ in rows:
-        try:
-            replay.inside(_as_written(spec, when), full)
-        except replay.Failed:
-            continue
-        raise replay.Failed(f"the point lies in the branch {when}")
+        conds = _as_written(spec, when)
+        if all(replay.RELS[rel](replay.value(q, full), replay.value(p, full)) for _, q, rel, p in conds):
+            raise replay.Failed(f"the point lies in the branch {when}")
     return full, v
 
 
@@ -455,10 +482,11 @@ def check(spec: dict) -> dict:
     except P.Undecided as ex:
         return result("stated_identity", UNKNOWN, claim, str(ex))
     every = [lhs, *(t for _, t in rows), *(e for _, e, _ in dom), *(e for w in whens for _, e, _ in w)]
+    written = _written(every)
     lam = [({"lam": Fraction(1)}, True)] if "lam" in set().union(*(variables(e) for e in every)) else []
     block = I._block(spec)
     wit = {"lhs": to_str(lhs), "target": block.get("target", "branches"), "branches": []}
-    assumptions = _assumptions(spec, lhs, rows)
+    assumptions = _assumptions(spec, lhs, rows, written)
     hit, undecided = None, []
     for (when, target), conds in zip(rows, whens):
         entry = {"when": when, "target": to_str(target)}
@@ -468,7 +496,7 @@ def check(spec: dict) -> dict:
             if kind == "empty":
                 entry["result"] = "empty: no state satisfies all of: " + "; ".join(got)
                 continue
-            found = _decide_branch(lhs, target, dom + conds, lam)
+            found = _decide_branch(lhs, target, dom + conds, lam, written)
         except (P.Undecided, I._Cap) as ex:
             entry["result"] = f"undecided: {ex}"
             undecided.append(str(ex))
@@ -477,17 +505,17 @@ def check(spec: dict) -> dict:
         if found is not None and hit is None:
             hit = (when, target, *found)
     if hit is not None:
-        return _refuted(spec, claim, lhs, hit, wit, assumptions)
+        return _refuted(spec, claim, lhs, hit, wit, assumptions, written)
     try:
-        gap = _gap(lhs, whens, dom, lam)
+        gap = _gap(lhs, whens, dom, lam, written)
     except (P.Undecided, I._Cap) as ex:
         gap, undecided = None, undecided + [f"cover: {ex}"]
     if gap is not None:
-        return _gap_row(spec, claim, lhs, rows, gap, wit, assumptions)
+        return _gap_row(spec, claim, lhs, rows, gap, wit, assumptions, written)
     if undecided:
         return result("stated_identity", UNKNOWN, claim, "not decided: " + "; ".join(undecided), wit, assumptions)
     try:
-        conds = I._conditions(spec, [lhs, *(t for _, t in rows)], lam=True)
+        conds = I._conditions(spec, [lhs, *(t for _, t in rows), *(e for w in whens for _, e, _ in w)], lam=True)
     except P.Undecided as ex:
         return result("stated_identity", UNKNOWN, claim, f"every branch holds, but the stated domain was not "
                       f"decided ({ex})", wit, assumptions)
@@ -496,9 +524,9 @@ def check(spec: dict) -> dict:
                        f"{len(rows)}), and {COVER}", wit, assumptions + [COVER], conds)
 
 
-def _assumptions(spec: dict, lhs: E, rows: list) -> list[str]:
+def _assumptions(spec: dict, lhs: E, rows: list, written: list[E]) -> list[str]:
     exprs = [lhs, *(t for _, t in rows)]
-    out = [I.DENOMINATORS] if any(denominator_nodes(e) for e in exprs) else []
+    out = [I.DENOMINATORS] if written else []
     if I._block(spec).get("domain"):
         out.append("states in the domain " + ", ".join(I._block(spec)["domain"]))
     if any("sqrt" in to_str(e) for e in exprs):
@@ -506,12 +534,13 @@ def _assumptions(spec: dict, lhs: E, rows: list) -> list[str]:
     return out
 
 
-def _refuted(spec: dict, claim: str, lhs: E, hit: tuple, wit: dict, assumptions: list) -> dict:
+def _refuted(spec: dict, claim: str, lhs: E, hit: tuple, wit: dict, assumptions: list, written: list[E]) -> dict:
     when, target, pt, val = hit
     try:
-        full = checks._completed(pt, lhs, target)
+        full = checks._completed(pt, lhs, target, *written)
         region = I._domain_as_written(spec) + _as_written(spec, when)
         region += [(I.LAM, 0, "<", var("lam"))] if "lam" in full else []
+        _replay_written(written, full)
         a, b = replay.compare(lhs, "!=", target, full, region)
         replay.agree("LHS - target", val, a - b)
     except checks.NOT_CONFIRMED as ex:
@@ -524,9 +553,10 @@ def _refuted(spec: dict, claim: str, lhs: E, hit: tuple, wit: dict, assumptions:
                   assumptions)
 
 
-def _gap_row(spec: dict, claim: str, lhs: E, rows: list, pt: dict, wit: dict, assumptions: list) -> dict:
+def _gap_row(spec: dict, claim: str, lhs: E, rows: list, pt: dict, wit: dict, assumptions: list,
+             written: list[E]) -> dict:
     try:
-        full, v = _replay_gap(spec, lhs, rows, pt)
+        full, v = _replay_gap(spec, lhs, rows, pt, written)
     except checks.NOT_CONFIRMED as ex:
         return checks.unconfirmed("stated_identity", ex, claim, wit, assumptions)
     wit["gap"] = {"point": checks._fmt(pt), "LHS": str(v)}

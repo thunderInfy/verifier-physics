@@ -165,7 +165,8 @@ def licenses(spec: dict) -> dict:
             row = rows.get(name)
             block = row["claims"]["stated_identity"] if row else {}
             lhs = row is not None and row["scheme"] == s["scheme"] and "lhs" not in block
-            if block.get("form") != "flux_equality" or not (lhs or block.get("target") == s["scheme"].get(
+            same = row is not None and row.get("params") == s.get("params")      # the flux as the row reads it
+            if block.get("form") != "flux_equality" or not same or not (lhs or block.get("target") == s["scheme"].get(
                     "numerical_flux")):
                 raise ValueError(f"schemes.{s['slug']}.licensed_by: {name!r} is no flux_equality identity of its flux")
             got[name] = next(r["status"] for r in check(row)["checks"] if r["check"] == "stated_identity")
