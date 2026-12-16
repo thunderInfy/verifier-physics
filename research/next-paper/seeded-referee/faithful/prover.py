@@ -86,10 +86,11 @@ made with. `pin()` reads them from the repository: `toolchain` (`lean/lean-toolc
 for both budgets, keyed by N as a string, and `sources_sha256`, the sha256 of the Lean modules every batch imports
 (`leanrun.MODULE`, `PhysVerify.Scheme`) and of every `PhysVerify.*` module they import, followed transitively through
 the files' import lines (today `lean/PhysVerify/Scheme.lean` and `lean/PhysVerify/Harten.lean`), of
-`physverify/lean_backend.py` (theorem template, deny list, error check) and of the harness's `leanrun.py`, keyed by
-repository-relative path (`sources()`; found through `lean_backend.LEAN_DIR`, `lean_backend.__file__` and
-`leanrun.__file__`). This is deliberately conservative: any edit to those files, even a
-comment, invalidates a cache and the run is redone. `lean/` is `physverify.lean_backend.LEAN_DIR`, the directory
+`physverify/lean_backend.py` (theorem template, deny list, error check), of the harness's `leanrun.py` and of this
+file, `prover.py` (its logic decides verdicts: which errors go to 8000000, the solo fallbacks), keyed by
+repository-relative path (`sources()`; found through `lean_backend.LEAN_DIR`, `lean_backend.__file__`,
+`leanrun.__file__` and `__file__`; prover.py joined the pin on 16 Dec 2026, before any study obligation ran). This is
+deliberately conservative: any edit to those files, even a comment, invalidates a cache and the run is redone. `lean/` is `physverify.lean_backend.LEAN_DIR`, the directory
 every Lean run uses. Both
 preamble texts are hashed as Lean sees them rather than one hash of a heartbeat-free part: cutting the
 `set_option maxHeartbeats` line out would be our own transformation, and both texts are what verdicts depend on.
@@ -231,13 +232,13 @@ def lean_modules(lean: Path, roots=HARNESS_MODULES) -> dict[str, Path]:
 def sources(lean: Path | None = None) -> dict[str, Path]:
     """{repository-relative path: file} of the sources a verdict depends on: the Lean modules the harness imports
     (HARNESS_MODULES = leanrun.MODULE) and every local module they import, transitively (`lean_modules`; keyed
-    relative to the parent of `lean`, i.e. the repository root for lean_backend.LEAN_DIR), lean_backend.py and
-    leanrun.py (keyed relative to lean_backend.ROOT, the repository root)."""
+    relative to the parent of `lean`, i.e. the repository root for lean_backend.LEAN_DIR), lean_backend.py,
+    leanrun.py and this file, prover.py (keyed relative to lean_backend.ROOT, the repository root)."""
     from physverify import lean_backend
     lean = Path(lean) if lean is not None else lean_dir()
     root = Path(lean_backend.ROOT).resolve()
     out = lean_modules(lean)
-    for f in (lean_backend.__file__, leanrun.__file__):
+    for f in (lean_backend.__file__, leanrun.__file__, __file__):
         f = Path(f).resolve()
         try:
             out[f.relative_to(root).as_posix()] = f

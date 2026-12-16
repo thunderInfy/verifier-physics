@@ -244,3 +244,13 @@ Known effects of resuming after an environment abort:
   (test `test_kill_between_settle_and_flush_duplicates_decisions`).
 
 The `resumes` counter shows that a run was resumed; `env_aborts` shows why.
+
+## The pin covers prover.py
+
+A cache holds only under the pin it was made with (`prover.pin()`, PinMismatch otherwise; prover.py's docstring).
+`sources_sha256` covers the Lean modules every batch imports (transitively), `physverify/lean_backend.py`, the
+harness's `leanrun.py` and `research/next-paper/seeded-referee/faithful/prover.py`, whose logic decides verdicts
+(which errors go to 8000000, the solo fallbacks), so a cache made before a change to these readings is refused. Any
+edit to prover.py, even a comment, invalidates caches.
+
+16 Dec 2026: prover.py joined the pin, after the widening of reading a and before any study obligation ran.

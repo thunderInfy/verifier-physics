@@ -332,6 +332,7 @@ SCHEME_KEY = "lean/PhysVerify/Scheme.lean"
 HARTEN_KEY = "lean/PhysVerify/Harten.lean"
 BACKEND_KEY = "physverify/lean_backend.py"
 LEANRUN_KEY = "research/next-paper/seeded-referee/harness/leanrun.py"
+PROVER_KEY = "research/next-paper/seeded-referee/faithful/prover.py"
 
 
 def _lean_fixture(d: Path, toolchain="leanprover/lean4:v9.9.9", rev="abc123", scheme="-- a module\n") -> Path:
@@ -360,7 +361,8 @@ def test_pin_reads_the_lean_files(tmp_path):
                  "preamble_sha256": {"4000000": _pre_sha(M4), "8000000": _pre_sha(M8)},
                  "sources_sha256": {SCHEME_KEY: hashlib.sha256(b"-- a module\n").hexdigest(),
                                     BACKEND_KEY: _file_sha(ROOT / BACKEND_KEY),
-                                    LEANRUN_KEY: _file_sha(ROOT / LEANRUN_KEY)}}
+                                    LEANRUN_KEY: _file_sha(ROOT / LEANRUN_KEY),
+                                    PROVER_KEY: _file_sha(ROOT / PROVER_KEY)}}
     assert set(p) == set(PR.PIN_FIELDS) and p["preamble_sha256"]["4000000"] != p["preamble_sha256"]["8000000"]
     (lean / "lake-manifest.json").write_text(json.dumps({"packages": [{"name": "aesop", "rev": "eee"}]}))
     with pytest.raises(ValueError, match="mathlib"):
@@ -386,19 +388,22 @@ def test_pin_on_the_repo_is_lemmas_checks():
 
 
 def test_pin_sources_on_the_repo():
-    """sources_sha256 on this repository: the three files, keyed by repository-relative path, found through
-    lean_backend.LEAN_DIR, lean_backend.__file__ and leanrun.__file__. (PROVER_SMOKE.md records them for its tree;
-    not compared here, so that a later edit of lean_backend.py fails no test, only the old caches.)"""
+    """sources_sha256 on this repository: the five files, keyed by repository-relative path, found through
+    lean_backend.LEAN_DIR, lean_backend.__file__, leanrun.__file__ and prover.__file__. (PROVER_SMOKE.md records them
+    for its tree; not compared here, so that a later edit of lean_backend.py or prover.py fails no test, only the old
+    caches.)"""
     from physverify import lean_backend
     p = PR.pin()
     assert PR.HARNESS_MODULES == (PR.leanrun.MODULE,) == ("PhysVerify.Scheme",)
-    assert set(p["sources_sha256"]) == {SCHEME_KEY, HARTEN_KEY, BACKEND_KEY, LEANRUN_KEY}   # Scheme imports Harten
+    assert set(p["sources_sha256"]) == {SCHEME_KEY, HARTEN_KEY, BACKEND_KEY, LEANRUN_KEY,    # Scheme imports Harten
+                                        PROVER_KEY}
     assert all(p["sources_sha256"][k] == _file_sha(ROOT / k) for k in p["sources_sha256"])
     src = PR.sources()
     assert src[SCHEME_KEY] == Path(lean_backend.LEAN_DIR) / "PhysVerify" / "Scheme.lean"
     assert src[HARTEN_KEY] == Path(lean_backend.LEAN_DIR) / "PhysVerify" / "Harten.lean"
     assert src[BACKEND_KEY] == Path(lean_backend.__file__).resolve()
     assert src[LEANRUN_KEY] == Path(PR.leanrun.__file__).resolve()
+    assert src[PROVER_KEY] == Path(PR.__file__).resolve() == FAITHFUL / "prover.py"
     assert not any(k.startswith("/") or ".." in k for k in src)
 
 
@@ -446,7 +451,8 @@ def test_cache_round_trip_same_pin_resumes(tmp_path):
     assert again.calls == [] and (TF._dump(res2), failed2, out2) == (TF._dump(res), failed, out)
 
 
-@pytest.mark.parametrize("change", ["toolchain", "mathlib", "preamble", "scheme", "lean_backend", "leanrun"])
+@pytest.mark.parametrize("change", ["toolchain", "mathlib", "preamble", "scheme", "lean_backend", "leanrun",
+                                    "prover"])
 def test_changed_pin_refused(tmp_path, monkeypatch, change):
     lean = _lean_fixture(tmp_path / "lean")
     cache = tmp_path / "cache.json"
@@ -462,12 +468,12 @@ def test_changed_pin_refused(tmp_path, monkeypatch, change):
     elif change == "scheme":
         _lean_fixture(lean, scheme="-- a module, one comment more\n")
     else:                                  # the same file read with one byte more, as an edit would leave it
-        key = BACKEND_KEY if change == "lean_backend" else LEANRUN_KEY
+        key = {"lean_backend": BACKEND_KEY, "leanrun": LEANRUN_KEY, "prover": PROVER_KEY}[change]
         real_sha = PR._sha256_file
         monkeypatch.setattr(PR, "_sha256_file", lambda p: real_sha(p) if not str(p).endswith(key)
                             else hashlib.sha256(Path(p).read_bytes() + b"\n").hexdigest())
     field = {"preamble": "preamble_sha256"}.get(change, change)
-    if change in ("scheme", "lean_backend", "leanrun"):
+    if change in ("scheme", "lean_backend", "leanrun", "prover"):
         field = "sources_sha256"
     now = PR.pin(lean)
     assert PR.pin_diff(json.loads(before)["pin"], now) == [field]

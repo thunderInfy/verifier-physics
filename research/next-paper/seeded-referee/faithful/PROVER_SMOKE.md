@@ -21,6 +21,10 @@ widened it, so all four files are as the smoke run had them): `lean/PhysVerify/H
 `d64fecaacb13d1f71b3c54f5c86efe34b0204313379a7efbc3b5ba9420939162`. Its cache files were in the old pinless format;
 `load_cache` now refuses them.
 
+Since 16 Dec 2026 the pin also covers `research/next-paper/seeded-referee/faithful/prover.py` itself (READINGS.md,
+"The pin covers prover.py"). The smoke ran under the earlier pin, from an uncommitted `prover.py` that has been edited
+since, so no hash of it is recorded here; its caches would be refused on that field as well, which is expected.
+
 ## 1. Section 5's route at 4000000
 
 Command (from the repository root): `uv run python /tmp/w1507-smoke.py /tmp/w1507-smoke-out`. The script builds each
