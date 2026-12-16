@@ -21,9 +21,11 @@ B1_SHA = `03117f5189eb74202227302d9db1e21fb73646e24bf2bd732022cd8cf04c277e` (sha
 | output sha256 | as B1_SHA |
 
 `audit.txt` is the office's audit of the run, unchanged: one call names a path outside `/work` (a fragment `/f` in a
-`/tmp` helper script, call 14), none uses the network. The clean-room manifest (`b1.py.clean.json`) is not committed:
-its `owner` field holds a name this repository may not contain, so it cannot go in unchanged. The values above are
-copied from it.
+`/tmp` helper script, call 14), none uses the network. `b1.py.clean.json` is the manifest in the public form the
+office's save-as step writes (team instead of the spawning agent, no prompt text but its sha256, home and clean-room
+paths shortened); the office wrote it but could not commit it (`research/` is gitignored), and it is copied here
+unchanged. The raw manifest stays outside the repository: its `owner` field holds a name this repository may not
+contain. The values above are read from the manifest.
 
 ## How to run
 
