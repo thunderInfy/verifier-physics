@@ -145,3 +145,94 @@ def test_probe_helpers():
     assert PR.token_diff(UPW, swap)["hunks"] == 3      # w 2 / w 2 / w 1 indices exchanged
     q = PR.qa_trivial(P.plants_Q(UPW)[0].planted)
     assert q["trivial"] is True and q["point"] == "nu = 0"
+
+
+# ---------------------------------------------------------------- the rerun's revised rules (probe/v4/plant4.py)
+
+def _load_v4():
+    """plant4.py imports the v4 harness's witness.py; the first run's probe.py (loaded above) has the frozen tree's
+    witness / equiv in sys.modules, so they are set aside while plant4 loads and put back after."""
+    names = ("witness", "equiv", "leanrun", "store_units", "normalize")
+    saved = {k: sys.modules.pop(k) for k in names if k in sys.modules}
+    path = list(sys.path)
+    try:
+        return _load("plant4", PROBE / "v4" / "plant4.py")
+    finally:
+        sys.path[:] = path
+        for k in names:
+            sys.modules.pop(k, None)
+        sys.modules.update(saved)
+
+
+Q = _load_v4()
+LMP_BODY = "Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - lam * (w 2 - w 1))"
+LMP_REF = f"¬ (∀ (lam : ℝ), 0 ≤ lam → lam ≤ 2 → {LMP_BODY})"
+POS_REF = "¬ (∀ (lam : ℝ), 0 ≤ lam → lam ≤ 2 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - lam * (w 2 - w 1)))"
+
+
+def _unit(key, statement, source="store"):
+    return {"key": key, "verdict": "VERIFIED", "source": source, "statement": statement, "theorems": [["t", "0"]]}
+
+
+def test_rule_a_d_shrinks_a_refutation_onto_a_store_range():
+    other = LMP_BODY.replace("w 1", "w 3")
+    store = [_unit("A", f"∀ (lam : ℝ), 0 ≤ lam → lam ≤ 1 → {LMP_BODY}"),
+             _unit("other scheme", f"∀ (lam : ℝ), 0 ≤ lam → lam ≤ 1 → {other}")]
+    r = Q.shrink_sites(LMP_REF, LMP_REF, store)
+    assert [p.planted for p in r["plants"]] == [f"¬ (∀ (lam : ℝ), 0 ≤ lam → lam ≤ 1 → {LMP_BODY})"]
+    assert r["plants"][0].rule == "D-shrink"
+    (row,) = r["rows"]
+    assert (row["base_range"], row["sub_range"]) == ("lam ∈ [0, 2]", "lam ∈ [0, 1]")
+    assert [s["key"] for s in row["store_records"]] == ["A"]          # the other scheme's unit does not count
+    assert [s for s, _ in r["skipped"]] == ["lower endpoint: 0 ≤ lam"]  # same lower endpoint: nothing to shrink
+
+
+def test_rule_a_needs_a_store_record_inside_the_range():
+    # only a spec range (no store unit), a store unit of another scheme, or one whose range leaves out lam = 0
+    # (`0 < lam`: [0, 1] is not inside (0, 1]): no plant, every site listed
+    other = LMP_BODY.replace("w 1", "w 3")
+    for store in ([], [_unit("B", f"∀ (lam : ℝ), 0 ≤ lam → lam ≤ 1 → {other}")],
+                  [_unit("C", f"∀ (lam : ℝ), 0 < lam → 0 ≤ lam → lam ≤ 1 → {LMP_BODY}")]):
+        r = Q.shrink_sites(LMP_REF, LMP_REF, store)
+        assert r["plants"] == [] and len(r["skipped"]) == 2
+    assert Q.shrink_sites(UPW, UPW, [])["not_refutation"]              # a VERIFIED base keeps plant.plants_D
+
+
+def test_rule_a_on_the_writer_refutation_cl59():
+    refs = Q.refs_all()
+    (b,) = [b for b in P.writer_bases() if b["base"] == "pilot 1 w02"]
+    (p,) = Q.candidates([b], "D", refs)["pilot 1 w02"]
+    assert p.rule == "D-shrink" and (p.original_term, p.planted_term) == ("2", "1")
+    assert "nu ≤ 1 → Scheme.LocalMaxPrinciple" in p.planted
+    assert '"lax-friedrichs-global-advection.json", {}] #0' in p.note   # the store's VERIFIED LMP unit on [0, 1]
+
+
+def test_rule_b_drops_the_d_mono_strictness_arm():
+    ps = Q.candidates([{"base": "m", "key": "m", "statement": MONO}], "D-mono", {})["m"]
+    assert [p.rule for p in ps] == ["D-mono-half"]
+
+
+def test_rule_c_q_b_past_the_whole_parameter_block():
+    (qb,) = Q.plants_Qb(ENT)
+    assert qb.planted == "∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), ¬ (0 ≤ (uR - uL) * (uR + uL) / 2)"
+    P.check_plant(ENT, qb)
+    assert Q.refutation_route(qb.planted) is None                      # no route: the entropy literal is not read
+    (qp,) = Q.plants_Qb(POS_REF)
+    assert qp.planted == ("∀ (lam : ℝ), 0 ≤ lam → lam ≤ 2 → ¬ Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => "
+                          "w 2 - lam * (w 2 - w 1))")
+    route = Q.refutation_route(qp.planted)                             # lam = 0: the identity update, NonnegComb
+    assert route and route["point"] == {"lam": 0}
+    assert Q.refutation_route(Q.plants_Qb(LMP_REF)[0].planted) is None   # LMP: no route, left out
+    assert Q.plants_Qb(UPW) == []                                      # not a refutation
+    bases = [{"base": "pos", "key": "pos", "statement": POS_REF}, {"base": "lmp", "key": "lmp", "statement": LMP_REF}]
+    assert list(Q.candidates(bases, "Q-b", {})) == ["pos"]
+
+
+def test_rule_d_superbee_out_of_o_and_c_only():
+    sb = {"base": "pilot 9 w01", "key": "schemes/limiters/advection-superbee.json #2", "statement": COEF}
+    plain = {**sb, "base": "pilot 9 w02", "key": "schemes/advection-upwind.json #2"}
+    assert Q.is_superbee(sb) and not Q.is_superbee(plain)
+    for arm in ("O", "C"):
+        assert list(Q.candidates([sb, plain], arm, {})) == ["pilot 9 w02"]
+    refs = {sb["key"]: {"statement": COEF}, plain["key"]: {"statement": COEF}}
+    assert list(Q.candidates([sb, plain], "D", refs)) == ["pilot 9 w01", "pilot 9 w02"]
