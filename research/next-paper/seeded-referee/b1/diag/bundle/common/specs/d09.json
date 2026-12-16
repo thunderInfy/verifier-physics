@@ -1,0 +1,22 @@
+{
+  "pde": {
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "3/2"
+  },
+  "scheme": {
+    "update": "u0 - a*lam*(u0 - um1)"
+  },
+  "named_claims": [
+    "consistent",
+    "conservative",
+    "positive_under_cfl"
+  ],
+  "claims": {
+    "positive_cfl": [
+      "0",
+      "1"
+    ]
+  }
+}

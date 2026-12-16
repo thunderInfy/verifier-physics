@@ -1,0 +1,25 @@
+{
+  "pde": {
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
+  },
+  "scheme": {
+    "numerical_flux": "a*uL"
+  },
+  "named_claims": [
+    "von_neumann_stable_under_cfl",
+    "positive_under_cfl"
+  ],
+  "claims": {
+    "von_neumann_cfl": [
+      "0",
+      "1"
+    ],
+    "positive_cfl": [
+      "0",
+      "1"
+    ]
+  }
+}

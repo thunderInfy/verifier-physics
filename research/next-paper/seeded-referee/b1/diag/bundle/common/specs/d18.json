@@ -1,0 +1,44 @@
+{
+  "pde": {
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
+  },
+  "scheme": {
+    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+  },
+  "named_claims": [
+    "consistent",
+    "conservative",
+    "positive_under_cfl",
+    "converges_order_p",
+    "monotone_under_cfl",
+    "consistent_order_p",
+    "von_neumann_stable_under_cfl",
+    "stable_for_small_cfl"
+  ],
+  "claims": {
+    "positive_cfl": [
+      "-1",
+      "1"
+    ],
+    "order": {
+      "combined": 1
+    },
+    "monotone_cfl": "1",
+    "consistent_order": 1,
+    "von_neumann_cfl": [
+      "-1",
+      "1"
+    ]
+  },
+  "test": {
+    "problem": {
+      "kind": "advection-sine",
+      "speed": 1
+    },
+    "T": 0.25,
+    "lam": 0.5
+  }
+}

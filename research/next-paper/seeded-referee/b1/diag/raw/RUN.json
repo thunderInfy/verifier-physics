@@ -1,0 +1,39 @@
+{
+ "b1": "/home/quetictech/dev/office/state/clean/w1491/b1.py (read-only clean-room copy; ../author/b1.py is not on this branch)",
+ "b1_sha256": "03117f5189eb74202227302d9db1e21fb73646e24bf2bd732022cd8cf04c277e",
+ "python": "3.12.15",
+ "commands": {
+  "plain-1": [
+   "python3",
+   "-I",
+   "b1.py",
+   "research/next-paper/seeded-referee/b1/diag/bundle",
+   "--out",
+   "research/next-paper/seeded-referee/b1/diag/raw/plain-1.json"
+  ],
+  "plain-2": [
+   "python3",
+   "-I",
+   "b1.py",
+   "research/next-paper/seeded-referee/b1/diag/bundle",
+   "--out",
+   "research/next-paper/seeded-referee/b1/diag/raw/plain-2.json"
+  ],
+  "reference": [
+   "python3",
+   "-I",
+   "b1.py",
+   "research/next-paper/seeded-referee/b1/diag/bundle",
+   "--reference",
+   "research/next-paper/seeded-referee/b1/diag/bundle/bundles/x/statements",
+   "--out",
+   "research/next-paper/seeded-referee/b1/diag/raw/reference.json"
+  ]
+ },
+ "plain_runs_byte_identical": true,
+ "sha256": {
+  "plain-1": "bffd8ac3e7e266ff40e2e2793f9988640963be104ac91468fba2b9e0c3b13654",
+  "plain-2": "bffd8ac3e7e266ff40e2e2793f9988640963be104ac91468fba2b9e0c3b13654",
+  "reference": "c4fe1b63a1f27956cb3ead93f635f2fc9d724b0715d4d9ede90e92e21cb41c42"
+ }
+}

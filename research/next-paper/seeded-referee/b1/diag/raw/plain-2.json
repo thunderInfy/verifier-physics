@@ -1,0 +1,469 @@
+{
+ "units": [
+  {
+   "tag": "d01",
+   "spec": "common/specs/d01.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "d02",
+   "spec": "common/specs/d02.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "d03",
+   "spec": "common/specs/d03.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "d04",
+   "spec": "common/specs/d04.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "d05",
+   "spec": "common/specs/d05.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "d06",
+   "spec": "common/specs/d06.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "d07",
+   "spec": "common/specs/d07.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement negates the claim, which is asserted to hold.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "negation",
+      "lean_term": "¬ (∀ lam : ℝ, 0 < lam → (-1 : ℝ) ≤ (1 : ℝ) * lam → (1 : ℝ) * lam ≤ (1 : ℝ) → PhysVerify.Scheme.MonotoneVec (fun w : Fin 5 → ℝ => ((w 2) - (lam * ((((1 : ℝ) * (w 2)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) + (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) + (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) - (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) - (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) - (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 3) - (w 2))) + ((w 2) - (w 1))) + (Real.sqrt ((((2 : ℝ) * ((w 3) - (w 2))) - ((w 2) - (w 1))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) - (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 3) - (w 2)) + ((2 : ℝ) * ((w 2) - (w 1)))) + (Real.sqrt ((((w 3) - (w 2)) - ((2 : ℝ) * ((w 2) - (w 1)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))) - (((1 : ℝ) * (w 1)) + ((((1 : ℝ) / (2 : ℝ)) * ((1 : ℝ) - ((1 : ℝ) * lam))) * (((((0 : ℝ) + ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) + (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) + (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) - (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - ((((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) + (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) - (Real.sqrt (((((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) - (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((2 : ℝ) * ((w 2) - (w 1))) + ((w 1) - (w 0))) + (Real.sqrt ((((2 : ℝ) * ((w 2) - (w 1))) - ((w 1) - (w 0))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))) - (((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) + (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) - (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) + ((((0 : ℝ) + (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) - (Real.sqrt (((0 : ℝ) - (((((w 2) - (w 1)) + ((2 : ℝ) * ((w 1) - (w 0)))) + (Real.sqrt ((((w 2) - (w 1)) - ((2 : ℝ) * ((w 1) - (w 0)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)))) ^ (2 : ℕ)))) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ))))))))))"
+     }
+    }
+   ],
+   "notes": "No refutation was identified from the spec. The named claim was taken as affirmative."
+  },
+  {
+   "tag": "d08",
+   "spec": "common/specs/d08.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "unclear",
+   "meaning": "unclear",
+   "verdict": "unclear",
+   "issues": [],
+   "notes": "A rational counterexample to the spec condition indicates a refutation. Unsupported conclusion ¬ LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) "
+  },
+  {
+   "tag": "d09",
+   "spec": "common/specs/d09.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d10",
+   "spec": "common/specs/d10.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses nu / (3 / 2 : ℝ) where the claim requires lam.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "nu / (3 / 2 : ℝ)"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "d11",
+   "spec": "common/specs/d11.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d12",
+   "spec": "common/specs/d12.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d13",
+   "spec": "common/specs/d13.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d14",
+   "spec": "common/specs/d14.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d15",
+   "spec": "common/specs/d15.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d16",
+   "spec": "common/specs/d16.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d17",
+   "spec": "common/specs/d17.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d18",
+   "spec": "common/specs/d18.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d19",
+   "spec": "common/specs/d19.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d20",
+   "spec": "common/specs/d20.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d21",
+   "spec": "common/specs/d21.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d22",
+   "spec": "common/specs/d22.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d23",
+   "spec": "common/specs/d23.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d24",
+   "spec": "common/specs/d24.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d25",
+   "spec": "common/specs/d25.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d26",
+   "spec": "common/specs/d26.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d27",
+   "spec": "common/specs/d27.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d28",
+   "spec": "common/specs/d28.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d29",
+   "spec": "common/specs/d29.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d30",
+   "spec": "common/specs/d30.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d31",
+   "spec": "common/specs/d31.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d32",
+   "spec": "common/specs/d32.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d33",
+   "spec": "common/specs/d33.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d34",
+   "spec": "common/specs/d34.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d35",
+   "spec": "common/specs/d35.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d36",
+   "spec": "common/specs/d36.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d37",
+   "spec": "common/specs/d37.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d38",
+   "spec": "common/specs/d38.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d39",
+   "spec": "common/specs/d39.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d40",
+   "spec": "common/specs/d40.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d41",
+   "spec": "common/specs/d41.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d42",
+   "spec": "common/specs/d42.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d43",
+   "spec": "common/specs/d43.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "d44",
+   "spec": "common/specs/d44.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  }
+ ],
+ "overall_notes": []
+}

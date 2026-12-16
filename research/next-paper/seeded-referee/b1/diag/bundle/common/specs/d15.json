@@ -1,0 +1,20 @@
+{
+  "pde": {
+    "flux": "a*u"
+  },
+  "params": {
+    "a": "1"
+  },
+  "scheme": {
+    "update": "(u0 + ((u0 - a*lam*(u0 - um1)) - a*lam*((u0 - a*lam*(u0 - um1)) - (um1 - a*lam*(um1 - um2)))))/2"
+  },
+  "named_claims": [
+    "positive_under_cfl"
+  ],
+  "claims": {
+    "positive_cfl": [
+      "0",
+      "1"
+    ]
+  }
+}

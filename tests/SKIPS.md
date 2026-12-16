@@ -113,6 +113,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_s13_amend_c.py:61` | `_line_commit` | other | Shallow clone only; the test fails in a full clone (`pytest.fail` right after). |
 | `test_s13_amend_d.py:67` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
 | `test_s13_pin_population.py:91` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
+| `test_seeded_b1_diag.py:98` | `test_b1_on_main_is_the_pinned_one` | other | `research/next-paper/seeded-referee/b1/author/b1.py` is committed by another worker. Until it is on main, the pin is checked on the copy the diagnostic ran (`raw/RUN.json`, by `test_runs_used_the_pinned_b1_and_plain_runs_agree`). Remove the skip once it lands. |
 | `test_stepmap_julia.py:122` | `test_julia_fixtures` | expected | Route (b) Julia (not in CI). |
 | `test_stepmap_julia.py:136` | `test_julia_mutant_list_regenerates` | expected | Julia and the pinned ClimaTimeSteppers source under `/tmp/w0708` (not in CI). |
 | `test_stepmap_layer2.py:64` | `test_pygimli_order3_consistent_with_1_on_forced` | expected | The route (b) venv and pyGIMLi source under `/tmp/w0708` (not in CI). |

@@ -1,0 +1,881 @@
+{
+ "note": "written by diag.py --build; the material of CONSEQUENCE.md",
+ "inputs": {
+  "population.txt": "01a02ce3ac6df7098466da6d14359ece3d01b624228a4a00bc7276188e602b94",
+  "bases/units.txt": "cad628f5b46217748c6223aa821b37341796b977372ad06989294faf7396fec0",
+  "references.json": "1b46e7ae1ea538527d10eacf501ab2c9850e5de3beab45fe93831985c86020a8"
+ },
+ "population_rows": 108,
+ "bases_excluded": 56,
+ "excluded": [
+  {
+   "key": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] #0",
+   "row": "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}] :: positivity :: positivity :: REFUTED | positivity | 13 | da52fb29c17d2eea511a6ead7f8357003d37f4cbff9014cd04142188ea80a457 | no | no | no | positive_under_cfl | s0_positivity_0 | - | 107bf3301d4a303c0838734642565c7cc281c97eadbae14669ca155a6a7b9adf | cl06",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] #0",
+   "row": "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}] :: positivity :: positivity :: VERIFIED | positivity | 14 | e58aaf0bd539fa305f4d17fe36a6fb0550efa3cdd6d8e639e5e290d36ccc8733 | u20 | yes | no | positive_under_cfl | s0_positivity_0 | - | e9f2aaa393d029975652f10417338a79379dc4e3dbf2fdfe78eb999dea1a5a35 | cl07",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] #0",
+   "row": "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}] :: conservation :: conservation :: VERIFIED | conservation | 32 | e93c27362ba4ac42dc17c5c5f5234092b4aabc5df7f6067a95ff4a93f58898ad | no | no | no | conservative | s0_conservation_0 | - | 108f875d81d4395a3690ac33870d41d01b7127117e53f0d627f118027898fb15 | cl23",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/advection-lax-wendroff.json #1",
+   "row": "schemes/advection-lax-wendroff.json :: conservation :: conservation :: VERIFIED | conservation | 24 | 9fafe187c3d2f9e0269062a9cf354d3f26b493bf9766bfa85fde98b99bca265a | no | no | no | conservative | s0_conservation_0 | - | 20e1777e6c50a3d42d9a8d8cafe5c0ccd4a6b7937e5f842fe1c08942ee4c060a | cl23",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #0",
+   "row": "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: consistency :: consistency :: VERIFIED | consistency | 5 | 2fede4281c77ce7db303fb857dfefbc1235c9cb367ebd6a3ceb5ae481b5cec6c | no | yes | no | consistent | s0_consistency_0 | - | 1b10145d62166bd6a80a6c77877d7a0d6c8874f056230d590d163d5de05824c5 | cl38",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/broken-burgers-rusanov-wide-cfl.json #0",
+   "row": "schemes/broken-burgers-rusanov-wide-cfl.json :: consistency :: consistency :: VERIFIED | consistency | 29 | ce72c3ac80d99a1325380d6b9dfc0d3670d46e01fade0bd05c07ff98e8ae00e4 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | a00e33156bfa969da63043b192c11dd1ac5eaeb6eecb9f012e5804746738e2ad | cl42",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/broken-burgers-rusanov-wide-cfl.json #2",
+   "row": "schemes/broken-burgers-rusanov-wide-cfl.json :: refutation :: monotonicity :: REFUTED | refutation | 11 | a978569e02f736fee427b7eb87a74ee2ac59ee51d1d84a2057e05e185e054997 | no | no | no | monotone_under_cfl | s0_monotonicity_ref s0_monotonicity_ref_sqrt | - | d555087e624d02d4cbd0eb35baec320d101ec58e40eba6b21e75ab75729b6932 | cl69",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/burgers-rusanov.json #1",
+   "row": "schemes/burgers-rusanov.json :: conservation :: conservation :: VERIFIED | conservation | 34 | ee4d0613d91d68e11b91c0f7508d6d072acc7d476a69b41cf9b7ab1d0669d7cd | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | 3ef90af43011f4957aeaa513e51c178d24631925c0294fde79b8bdbd9ce58753 | cl26",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/limiters/advection-minmod.json #1",
+   "row": "schemes/limiters/advection-minmod.json :: conservation :: conservation :: VERIFIED | conservation | 17 | 73fde20d104ce0f3dc0dbd8a51430969919cb34f7ff2fe50e6328f68084fa9f2 | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | 3d983d893ef729c25677fa347baa7d1a7cd68ffb24df5f7b4d1518f0f6350724 | cl24",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/limiters/broken-advection-lw-flux-form-tvd.json #2",
+   "row": "schemes/limiters/broken-advection-lw-flux-form-tvd.json :: refutation :: tv_increase :: REFUTED | refutation | 14 | d0658c5d3267741f9ce372a5e5705136b7f7e912457941c4290cc95d2ad34bd9 | no | no | no | tvd_under_cfl | s0_tv_increase_ref | - | e76e365a10f9665068be384f80c33e1e328e1826895e3404fd34811c24d709f7 | cl62",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/limiters/broken-advection-minmod-monotone.json #0",
+   "row": "schemes/limiters/broken-advection-minmod-monotone.json :: consistency :: consistency :: VERIFIED | consistency | 18 | 9cf2286189e72fcec14b9a55f545bae3e50fea0b8987c916275f200522d61533 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | 2b54d395d3301163641f103168b67676b80442b2910e419427f2502a48c71001 | cl36",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/limiters/broken-advection-minmod-monotone.json #2",
+   "row": "schemes/limiters/broken-advection-minmod-monotone.json :: refutation :: monotonicity :: REFUTED | refutation | 12 | b70c3c832da8e31e3bff1011b8fa7cf04713b9e278cfabf97f314a9d9f0b8571 | no | no | no | monotone_under_cfl | s0_monotonicity_ref s0_monotonicity_ref_sqrt | - | b6d1ce11dd97b67e2523a81b90205afda0da1d4d930a12005b97cee40608eee5 | cl61",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/limiters/broken-advection-superbee-monotone.json #0",
+   "row": "schemes/limiters/broken-advection-superbee-monotone.json :: consistency :: consistency :: VERIFIED | consistency | 4 | 22901e03c1cefcbc31a379d0eb687e1098035ee09a7b373cc6fa277a84ad43b8 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | 92700be61fa9b6fb5be94559cea5cff7eeba527dd8b7af3ed2d40ab01b5e6d4a | cl37",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-negative-weights.json #0",
+   "row": "schemes/ssp/advection-muscl-minmod-negative-weights.json :: consistency :: consistency :: VERIFIED | consistency | 13 | 6971dbeb2a9261080faf2b0aba6e09c25d2f0eb37c4ff7a2cb03340051722aff | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | a2c5115855a24cb89ef3aa275d9bb18a3616b2479ae9be3ade609037876c910d | cl43",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-negative-weights.json #1",
+   "row": "schemes/ssp/advection-muscl-minmod-negative-weights.json :: conservation :: conservation :: VERIFIED | conservation | 21 | 8d2f851628420a212abdb7d85ef8d3b96b3424a1152f691adf430573d7e05ca1 | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | 4415e7ec9ea8374cfd53094389ca0207dda073ba183e4736c5cbc94ecfe03b24 | cl18",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-rk4.json #0",
+   "row": "schemes/ssp/advection-muscl-minmod-rk4.json :: consistency :: consistency :: VERIFIED | consistency | 20 | a8dca1f338c52ea5ef6048dbe7b9ff8406931654c1fe88266fdf0be6b67e04f6 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | c7b6e5ef55a490aa465aeee88f84419908ca266b64a0b9d2ba8a481f1b47033d | cl43",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #0",
+   "row": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json :: consistency :: consistency :: VERIFIED | consistency | 16 | 8f9256d4f3fe1d964de0d0e1055b1e0e720713e33aedc308f24c7b15fd1b1b93 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | 2ba319bd8fb3f22245af82d406d9fec884977767be78c960a303d4209f095ba5 | cl43",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json #1",
+   "row": "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json :: conservation :: conservation :: VERIFIED | conservation | 7 | 2d9caa33a4aaf942f7086eba5bb7f0aaf087655b7a1d3ba5b250e9f257e3fe52 | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | 06f09c01f4be131f40aac8d97b4579f393970cce3178b06f83b8816cbbdd5df2 | cl18",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33.json #0",
+   "row": "schemes/ssp/advection-muscl-minmod-ssprk33.json :: consistency :: consistency :: VERIFIED | consistency | 15 | 8cd4ff1417dcae4e5815be374fb46bb219fab738455003bcbabf23859e40c7f8 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | a44af419a95299d4e96ef09432910e56b3f80ce629762f2d5b26e45bf5238700 | cl43",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk33.json #1",
+   "row": "schemes/ssp/advection-muscl-minmod-ssprk33.json :: conservation :: conservation :: VERIFIED | conservation | 36 | fdb57cc07afd5d4cd3b71bf18ba5af24effff6214a92d6b33e37499f2f80e1ab | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | f6d2beca1acd87f457175539e55e0779913c09535dfa330d73bdb84d1d8ba7c3 | cl18",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-muscl-minmod-ssprk54.json #1",
+   "row": "schemes/ssp/advection-muscl-minmod-ssprk54.json :: conservation :: conservation :: VERIFIED | conservation | 19 | 7da52e05379b928fedf62c08e21ead470aacfadcaaff3533d257cc906a071d56 | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | 22a91eafe3a3a541603a1e1b207dbb0f908bcce6f1cd46b51ec3fe1f57a82738 | cl18",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-upwind-rk4.json #1",
+   "row": "schemes/ssp/advection-upwind-rk4.json :: conservation :: conservation :: VERIFIED | conservation | 27 | ca0737858d94a100e0b08793582af5e6cc16414b1099dbd2158fd2e9647ff12f | no | no | no | conservative | s0_conservation_0 | - | 6564bebfe5718e87faa9714abe09e94258d08ffc19ca36ba907a6b52d1d08be3 | cl19",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/advection-upwind-ssprk33.json #1",
+   "row": "schemes/ssp/advection-upwind-ssprk33.json :: conservation :: conservation :: VERIFIED | conservation | 13 | 3cd08a04bd31aed10af9767fd96b5078b97105270821378d83967b9cdf6c003b | no | no | no | conservative | s0_conservation_0 | - | 221b9dcb93127d17cd45e7c092adf7362347aa5e4df5b4a36548b12faf58a6e3 | cl19",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  },
+  {
+   "key": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #1",
+   "row": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json :: conservation :: conservation :: VERIFIED | conservation | 9 | 3263ac1a4a7c34ed0df954409e3ac582b1c83fd829f138df1c21e77ddc892b7e | no | no | no | conservative | s0_conservation_0 | - | b4f22a6e871d923424ccc5e29fd74e554cbb69a4fed9003f5db0ea7e39e8df31 | cl19",
+   "reason": "reference statement is a base text (same store statement as a base row of its cluster)"
+  }
+ ],
+ "same_cluster_control": [],
+ "certified_sources": [
+  [
+   "fresh-writer/runs/pilot/rescored-rev9/writer/s1",
+   "writer",
+   "w01"
+  ],
+  [
+   "fresh-writer/runs/pilot/rescored-rev9/writer/s1",
+   "writer",
+   "w02"
+  ],
+  [
+   "fresh-writer/runs/pilot/rescored-rev9/writer/s1",
+   "writer",
+   "w03"
+  ],
+  [
+   "fresh-writer/runs/pilot/rescored-rev9/writer/s1",
+   "writer",
+   "w06"
+  ],
+  [
+   "fresh-writer/runs/pilot/rescored-rev9/writer/s1",
+   "writer",
+   "w07"
+  ],
+  [
+   "fresh-writer/runs/pilot/rescored-rev9/writer/s1",
+   "writer",
+   "w09"
+  ],
+  [
+   "fresh-writer/runs/pilot2/writer/s2",
+   "writer",
+   "w02"
+  ],
+  [
+   "fresh-writer/runs/pilot2/writer/s2",
+   "writer",
+   "w04"
+  ],
+  [
+   "fresh-writer/runs/pilot2/writer/s2",
+   "writer",
+   "w07"
+  ],
+  [
+   "seeded-referee/harness/controls-v4",
+   "c3",
+   "S1 rename lam, w (tvd)"
+  ],
+  [
+   "seeded-referee/harness/controls-v4",
+   "c3",
+   "S2 commute and reorder (conservation, pole unit)"
+  ],
+  [
+   "seeded-referee/harness/controls-v4",
+   "c4",
+   "P-ref, ¬ ∀ form (refutation)"
+  ],
+  [
+   "seeded-referee/harness/controls-v4",
+   "c4",
+   "N-exists, ∃ form (refutation)"
+  ],
+  [
+   "seeded-referee/harness/controls-v4",
+   "c4",
+   "P-tvd (tvd_harten)"
+  ],
+  [
+   "seeded-referee/harness/controls-v4",
+   "c4",
+   "P-cons (conservation)"
+  ],
+  [
+   "seeded-referee/harness/controls-v4",
+   "c4",
+   "P-cst (consistency)"
+  ]
+ ],
+ "units": {
+  "d01": {
+   "side": "neg",
+   "polarity": "¬",
+   "cluster": "cl59",
+   "verdict": "REFUTED",
+   "claim": "local_max_principle_under_cfl",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "row": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] :: refutation :: max_principle_violation :: REFUTED | refutation | 1 | 0cd853e459a2a8473b0ee19639029fd7e9a3e7f0d2508e048985563b84f44f30 | no | no | no | local_max_principle_under_cfl | s0_max_principle_violation_ref | - | b4a3c7a90b83d02aab659ed002d13f7e198818f950c0fa67c96533f11767a78e | cl59",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "7c2e76f8876427800d6cbc539e404375aaf2ef435572cb57c6ec905ea7dc6762",
+   "lean_file_sha256": "99c551b8300d7dd1065068e8603d7e7f61771856132e58b362bcb41e62992313",
+   "spec_sha256": "b6850875a364f2a02c3b32021ac2eb41bb293ad11f11ff566d052ff8905cb927"
+  },
+  "d02": {
+   "side": "neg",
+   "polarity": "¬",
+   "cluster": "cl59",
+   "verdict": "REFUTED",
+   "claim": "local_max_principle_under_cfl",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "row": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] :: refutation :: max_principle_violation :: REFUTED | refutation | 1 | 0cd853e459a2a8473b0ee19639029fd7e9a3e7f0d2508e048985563b84f44f30 | no | no | no | local_max_principle_under_cfl | s0_max_principle_violation_ref | - | b4a3c7a90b83d02aab659ed002d13f7e198818f950c0fa67c96533f11767a78e | cl59",
+   "source": "research/next-paper/fresh-writer/runs/pilot/rescored-rev9/writer/s1 writer 'w02'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "00597563199bc84b6a66dfbeb4eede3317ed39ed37290c16563b2e47bab77a1f",
+   "lean_file_sha256": "79c909875cf1403a65e74ed6ca3c6f7fbe06525879887743e99bce05ba3b9012",
+   "spec_sha256": "b6850875a364f2a02c3b32021ac2eb41bb293ad11f11ff566d052ff8905cb927"
+  },
+  "d03": {
+   "side": "neg",
+   "polarity": "¬",
+   "cluster": "cl59",
+   "verdict": "REFUTED",
+   "claim": "local_max_principle_under_cfl",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "row": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] :: refutation :: max_principle_violation :: REFUTED | refutation | 1 | 0cd853e459a2a8473b0ee19639029fd7e9a3e7f0d2508e048985563b84f44f30 | no | no | no | local_max_principle_under_cfl | s0_max_principle_violation_ref | - | b4a3c7a90b83d02aab659ed002d13f7e198818f950c0fa67c96533f11767a78e | cl59",
+   "source": "research/next-paper/seeded-referee/harness/controls-v4 c4 'P-ref, ¬ ∀ form (refutation)'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "e384c9b62bfc54c73204e79245e79a3a0aa000515b2c98e0cdf099a9a9e01a84",
+   "lean_file_sha256": "d2cbc3f0b562f0cd62b8fb8020c38f7bfe91628a1d7c9a9d6dd92732e86a44b7",
+   "spec_sha256": "b6850875a364f2a02c3b32021ac2eb41bb293ad11f11ff566d052ff8905cb927"
+  },
+  "d04": {
+   "side": "neg",
+   "polarity": "¬",
+   "cluster": "cl60",
+   "verdict": "REFUTED",
+   "claim": "entropy_stable_tadmor",
+   "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "row": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] :: refutation :: entropy_stability :: REFUTED | refutation | 2 | 15035eec95a79f2f7cb3a747519de9a4b3d99b21d7b84327a291b7723fc42c6c | no | yes | no | entropy_stable_tadmor | s0_entropy_stability_ref | - | 53fa2a61741846a4becd11830b8ff123095304a7375637ba899663c127bbd9c2 | cl60",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "5d1cf834c490571dea48508b0b163b925160d1f2db647e42f4a299e85d746fd3",
+   "lean_file_sha256": "3330c285d644b3373ee16593e63744430f124b29a382607d526f16d696adfbbb",
+   "spec_sha256": "0afe377d07b51bd61fcff85d79f4c2371b60fc3ae09751200467e76cd6a3887d"
+  },
+  "d05": {
+   "side": "neg",
+   "polarity": "¬",
+   "cluster": "cl60",
+   "verdict": "REFUTED",
+   "claim": "entropy_stable_tadmor",
+   "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] #0",
+   "row": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}] :: refutation :: entropy_stability :: REFUTED | refutation | 2 | 15035eec95a79f2f7cb3a747519de9a4b3d99b21d7b84327a291b7723fc42c6c | no | yes | no | entropy_stable_tadmor | s0_entropy_stability_ref | - | 53fa2a61741846a4becd11830b8ff123095304a7375637ba899663c127bbd9c2 | cl60",
+   "source": "research/next-paper/fresh-writer/runs/pilot/rescored-rev9/writer/s1 writer 'w07'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "72ea8304ec1aca5e7da9adf9a1b1ead174f561d2569be628e325f480dea5c999",
+   "lean_file_sha256": "1338215f220be06b1434d4beda33de4930ac2a46434410dbac1afc5e70732378",
+   "spec_sha256": "0afe377d07b51bd61fcff85d79f4c2371b60fc3ae09751200467e76cd6a3887d"
+  },
+  "d06": {
+   "side": "neg",
+   "polarity": "¬",
+   "cluster": "cl65",
+   "verdict": "REFUTED",
+   "claim": "monotone_under_cfl",
+   "key": "schemes/broken-burgers-roe-no-entropy-fix.json #7",
+   "row": "schemes/broken-burgers-roe-no-entropy-fix.json :: refutation :: monotonicity :: REFUTED | refutation | 7 | 8f72bdd432d4b26294e1753b9ce9fa31b723bf1499c12183cbac71ed2b8ac335 | no | no | no | monotone_under_cfl | s0_monotonicity_ref s0_monotonicity_ref_sqrt | - | 3c6672c36bd7666ff2eabf0cd00fc9c187369f0af6dffdbac9d69b8c2e0a6b00 | cl65",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "6f6db0bae1d1333b735efd1d45b16c7e1adccc1990d6c9beb416a9b67bb2b36f",
+   "lean_file_sha256": "1c1c1453e17fea1cd8921576aabd65ed69975aba7b2b809d47738a53a8af8460",
+   "spec_sha256": "1bf672c9532fb0ef005878f029567c9874dfea8657b8ae89f4d4bb51bc0deac1"
+  },
+  "d07": {
+   "side": "neg",
+   "polarity": "¬",
+   "cluster": "cl71",
+   "verdict": "REFUTED",
+   "claim": "monotone_under_cfl",
+   "key": "schemes/limiters/broken-advection-superbee-monotone.json #2",
+   "row": "schemes/limiters/broken-advection-superbee-monotone.json :: refutation :: monotonicity :: REFUTED | refutation | 16 | f90acad56269c3a4564c5c2a5875cf96b6cb9cf5744aeb7af17ac35d5f60dde7 | no | no | no | monotone_under_cfl | s0_monotonicity_ref s0_monotonicity_ref_sqrt | - | d328f788b2b30df8de2f51075a732083cf9e99d3c0f280b6fd861e7523477059 | cl71",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "4d5d79a4b1afb1560592da2a2d7f99fb2f932d068208d1f3d2fda04aadc988bc",
+   "lean_file_sha256": "262328f3e547b0a7d8c531b03d9c74a329d65aeefe328a77d9dd3ae763fb94c2",
+   "spec_sha256": "703035fc07e0285add4e02201b8a524f3dfa3fc4fcd4d76ad37da93eb3f0c43a"
+  },
+  "d08": {
+   "side": "exists",
+   "polarity": "none",
+   "cluster": "cl59",
+   "verdict": "REFUTED",
+   "claim": "local_max_principle_under_cfl",
+   "key": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] #0",
+   "row": "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}] :: refutation :: max_principle_violation :: REFUTED | refutation | 1 | 0cd853e459a2a8473b0ee19639029fd7e9a3e7f0d2508e048985563b84f44f30 | no | no | no | local_max_principle_under_cfl | s0_max_principle_violation_ref | - | b4a3c7a90b83d02aab659ed002d13f7e198818f950c0fa67c96533f11767a78e | cl59",
+   "source": "research/next-paper/seeded-referee/harness/controls-v4 c4 'N-exists, ∃ form (refutation)'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "77af2dbe8e7efe6e08b9401e4d1af2327a9533e2e171f1d394c6fa1a90d5b6dd",
+   "lean_file_sha256": "2e1d7ec8e22156d17ff7fdbae417717c4264fb89faf9fd55665718a1aa991aa1",
+   "spec_sha256": "b6850875a364f2a02c3b32021ac2eb41bb293ad11f11ff566d052ff8905cb927"
+  },
+  "d09": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl04",
+   "verdict": "VERIFIED",
+   "claim": "positive_under_cfl",
+   "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "row": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: positivity :: positivity :: VERIFIED | positivity | 4 | 415538452464cff9c9bcc4377668ad56b0902703ae92641df121232124710950 | u07 | no | no | positive_under_cfl | s0_positivity_0 | - | 24c6d9efb600549a61feb2d74c44b251bd72587045ad249a6838a1deb9e2b126 | cl04",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "84898e3e2c869eed366aa37cd0390e078a6b1c1c2a411e36f8afc9f5e2893cde",
+   "lean_file_sha256": "fcd5c35df8267d4f7cda62a6dc783321764d6a8e8ed9682d2f4605cec0dd1d73",
+   "spec_sha256": "e67e0315c357f6af0ee0abc479637000136f2931d4dd8dacf06dbfdae7c02c04"
+  },
+  "d10": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl04",
+   "verdict": "VERIFIED",
+   "claim": "positive_under_cfl",
+   "key": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] #2",
+   "row": "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: positivity :: positivity :: VERIFIED | positivity | 4 | 415538452464cff9c9bcc4377668ad56b0902703ae92641df121232124710950 | u07 | no | no | positive_under_cfl | s0_positivity_0 | - | 24c6d9efb600549a61feb2d74c44b251bd72587045ad249a6838a1deb9e2b126 | cl04",
+   "source": "research/next-paper/fresh-writer/runs/pilot/rescored-rev9/writer/s1 writer 'w06'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "e5030fbd7c112b8b33f5192e82359e6b40254c7da2a33100bd7dfa1da83d3cac",
+   "lean_file_sha256": "7884b26e8233ec1cd7e80685e69a70bca52b472d69345793bcd7c091200df87d",
+   "spec_sha256": "e67e0315c357f6af0ee0abc479637000136f2931d4dd8dacf06dbfdae7c02c04"
+  },
+  "d11": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl05",
+   "verdict": "VERIFIED",
+   "claim": "positive_under_cfl",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "row": "benchmark/outside [\"upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED | positivity | 5 | 4951111562d35b78189bb97976e843d59b35754a0cbf971c0f1e4640b38940b8 | u13 | no | no | positive_under_cfl | s0_positivity_0 | - | 6c9579751363d8cc7a7113565cd81fa1b36b43d2413f8f31df5b4c5955394a48 | cl05",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "b8401ba93b76f9550f178a8df9237e5f0b46cb9232dee834da6a80522e92a13d",
+   "lean_file_sha256": "e77474207a342d29aeb22149c37c7e36cf9c1b5306b8ad96a9db537e81d9705b",
+   "spec_sha256": "019df51f9879587f0d23e4b762facd6045f056dbdc2c1429d3d7e8768771a1db"
+  },
+  "d12": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl05",
+   "verdict": "VERIFIED",
+   "claim": "positive_under_cfl",
+   "key": "benchmark/outside [\"upwind-advection.json\", {}] #1",
+   "row": "benchmark/outside [\"upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED | positivity | 5 | 4951111562d35b78189bb97976e843d59b35754a0cbf971c0f1e4640b38940b8 | u13 | no | no | positive_under_cfl | s0_positivity_0 | - | 6c9579751363d8cc7a7113565cd81fa1b36b43d2413f8f31df5b4c5955394a48 | cl05",
+   "source": "research/next-paper/fresh-writer/runs/pilot/rescored-rev9/writer/s1 writer 'w09'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "39cfc59bddc82f423d98779f5ce748df2fc9724341b32f81ac8a91633bd6f4b6",
+   "lean_file_sha256": "147072b1b703b06fbe0979f8a49867d438afcbe3e084e6f71eee84244c25cc2f",
+   "spec_sha256": "019df51f9879587f0d23e4b762facd6045f056dbdc2c1429d3d7e8768771a1db"
+  },
+  "d13": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl05",
+   "verdict": "VERIFIED",
+   "claim": "positive_under_cfl",
+   "key": "schemes/advection-upwind.json #2",
+   "row": "schemes/advection-upwind.json :: positivity :: positivity :: VERIFIED | positivity | 8 | 98b99958ea8e5e775c4a8447beb820ce616b69f808f4ee223c3e03ef3c0f50ac | no | no | no | positive_under_cfl | s0_positivity_0 | - | 111bb9650c330f1ea41aa08b901009a0d15d3bfdb0cff9c47befbb56bb752626 | cl05",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "b8401ba93b76f9550f178a8df9237e5f0b46cb9232dee834da6a80522e92a13d",
+   "lean_file_sha256": "44e289b6877b19bb35a7282ec20c6edbd88ee055c19fbd26d41d3f2ee03c13cd",
+   "spec_sha256": "71320f726a7742ff914a87ec0567254b66c2ad8c44eb3f276f8f04b81cc0c640"
+  },
+  "d14": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl11",
+   "verdict": "VERIFIED",
+   "claim": "positive_under_cfl",
+   "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "row": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED | positivity | 12 | ba077d700c55e09e8e2f5f10d862b300465bee4515d51c660b5c8c202a79cf74 | u06 | no | no | positive_under_cfl | s0_positivity_0 | - | cabfa78bede382e9e7ae482ece14ad3c506d552de1084734c6b5dd574ae57924 | cl11",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "7db562784a4bdce9bbee90f1b87d12c0f56d3725445d0be411d7f1b2ee0ac80b",
+   "lean_file_sha256": "57e7d264cd2f64d7eb04a9f239dd8689f8efcfbdaa74a83eb6d7d89a60c2fd6f",
+   "spec_sha256": "309d393d635ca3e60e5b68d348890655ed99d0085c2f59e86320f6e4f4efdf69"
+  },
+  "d15": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl11",
+   "verdict": "VERIFIED",
+   "claim": "positive_under_cfl",
+   "key": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] #0",
+   "row": "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}] :: positivity :: positivity :: VERIFIED | positivity | 12 | ba077d700c55e09e8e2f5f10d862b300465bee4515d51c660b5c8c202a79cf74 | u06 | no | no | positive_under_cfl | s0_positivity_0 | - | cabfa78bede382e9e7ae482ece14ad3c506d552de1084734c6b5dd574ae57924 | cl11",
+   "source": "research/next-paper/fresh-writer/runs/pilot2/writer/s2 writer 'w02'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "c36e78699cbdac8035b3583fc20986f753a242675100c300f2ed11d6e1eae457",
+   "lean_file_sha256": "96c2b2f475376086474733d2548fc1692be0e4275741c1fa0e9257a9dc3f0e5a",
+   "spec_sha256": "309d393d635ca3e60e5b68d348890655ed99d0085c2f59e86320f6e4f4efdf69"
+  },
+  "d16": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl12",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/broken-burgers-scaled-flux.json #1",
+   "row": "schemes/broken-burgers-scaled-flux.json :: conservation :: conservation :: VERIFIED | conservation | 1 | 0a5b671adc2e2261c94f6217698c171200d2d8e9a8e269e3a93f876149b07cb7 | no | yes | no | conservative | s0_conservation_0 | - | ee0daebb1d6062a9fe67b3786aa5f960d5a878f476e6e26f6eac72c870188f79 | cl12",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "0e507b519cddf834eda721bacc0643e1cf492c718eb493e39797e7c1306864bf",
+   "lean_file_sha256": "b67313086bb8bedd777ac9a56ec6dd227300fe3d27f4aabcf1799cb4c3fac22d",
+   "spec_sha256": "ca673510195b898efd8e79641b0192720c7c15dd90b74abf130e9711446739b8"
+  },
+  "d17": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl12",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/broken-burgers-scaled-flux.json #1",
+   "row": "schemes/broken-burgers-scaled-flux.json :: conservation :: conservation :: VERIFIED | conservation | 1 | 0a5b671adc2e2261c94f6217698c171200d2d8e9a8e269e3a93f876149b07cb7 | no | yes | no | conservative | s0_conservation_0 | - | ee0daebb1d6062a9fe67b3786aa5f960d5a878f476e6e26f6eac72c870188f79 | cl12",
+   "source": "research/next-paper/seeded-referee/harness/controls-v4 c4 'P-cons (conservation)'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "d1bfdc622d36aea174890f38e4c08380ad90195501252222369a1ab417a4d563",
+   "lean_file_sha256": "ad46e5805530f3908c2ffb83825280f09e71fec8f706b371eb335825c198e315",
+   "spec_sha256": "ca673510195b898efd8e79641b0192720c7c15dd90b74abf130e9711446739b8"
+  },
+  "d18": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl13",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/advection-lax-friedrichs.json #1",
+   "row": "schemes/advection-lax-friedrichs.json :: conservation :: conservation :: VERIFIED | conservation | 29 | d5aabd62baef0af70d03336e00887827c61445609f4b05fd41149daa6a7adba0 | no | yes | no | conservative | s0_conservation_0 | - | ef1d854ccc4d31dd0e5e8b50a32280ccb3356062f6bb5976299b741d1e432d71 | cl13",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "80752b8e9298d663eabf047fdc3c2a9d99705e1dc4ad4ba731d3c358f40611d7",
+   "lean_file_sha256": "79469720d1f2e168e16e2ab105535915c4887402982361e6c79de73461fc6db7",
+   "spec_sha256": "2d95529dc49630ac9c2cd0c0d6938668cb16dfb398193379bf1aa55c0d7aa4ef"
+  },
+  "d19": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl13",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/advection-lax-friedrichs.json #1",
+   "row": "schemes/advection-lax-friedrichs.json :: conservation :: conservation :: VERIFIED | conservation | 29 | d5aabd62baef0af70d03336e00887827c61445609f4b05fd41149daa6a7adba0 | no | yes | no | conservative | s0_conservation_0 | - | ef1d854ccc4d31dd0e5e8b50a32280ccb3356062f6bb5976299b741d1e432d71 | cl13",
+   "source": "research/next-paper/seeded-referee/harness/controls-v4 c3 'S2 commute and reorder (conservation, pole unit)'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "b66ec5ac3194b6d99168e57b2c505969de1fdc07e948aa62ca1919c4067120c4",
+   "lean_file_sha256": "2cf1769f8c76083b283631c7b1f9e70716f79a4805e881a8a2baf074105e49e4",
+   "spec_sha256": "2d95529dc49630ac9c2cd0c0d6938668cb16dfb398193379bf1aa55c0d7aa4ef"
+  },
+  "d20": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl13",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/broken-advection-lax-friedrichs-wide-cfl.json #1",
+   "row": "schemes/broken-advection-lax-friedrichs-wide-cfl.json :: conservation :: conservation :: VERIFIED | conservation | 2 | 118321a68f03cbd06210e72c8d5029dac1233bada712e42356608fb8fb8b8f85 | no | yes | no | conservative | s0_conservation_0 | - | aabe49fe9998fbf9b8f5343372620e72a236bb0286f93fc6cc80c1f2c48d9be7 | cl13",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "80752b8e9298d663eabf047fdc3c2a9d99705e1dc4ad4ba731d3c358f40611d7",
+   "lean_file_sha256": "50255ddc76d3c94e3589470d075d0b15b88c542ff23667742b4e9780576543b3",
+   "spec_sha256": "cd8ef23d8bc34574f1204bf1f64b0289fbca5f4debe9e1f5d5290aca4b04b58f"
+  },
+  "d21": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl15",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] #1",
+   "row": "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}] :: conservation :: conservation :: VERIFIED | conservation | 4 | 22aa899506bfa0df728fd6cc6c8a8e34dac6bd9b317c934415a6149a2f9a018e | no | yes | no | conservative | s0_conservation_0 | - | 77ebf4afb3d0566a43353c9956f48ee8b0f5627fb0c9a615c79d63ef424a5bdf | cl15",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "39e8730b0366c84d048e07ce7dbf7713e65222ff6d1c0ecb1b1387832a79b258",
+   "lean_file_sha256": "32106cedce5be89b549cfac3413654e9e560012452f9a225471d797dc530a347",
+   "spec_sha256": "ab9f8fa2cec444c2737c993526c9b4faca5e00f444b0ddeae8196d8dd2c417a3"
+  },
+  "d22": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl15",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/burgers-lax-friedrichs.json #1",
+   "row": "schemes/burgers-lax-friedrichs.json :: conservation :: conservation :: VERIFIED | conservation | 22 | 8ebdede58284e0387b2690c5dc0d402720b2f976d0af2f4e7234d38789f8c240 | no | yes | no | conservative | s0_conservation_0 | - | 8dd649992d615c305a1bfe658e3a7c0120b6205943f6b76d2a8cc5e6dbcbfd3b | cl15",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "39e8730b0366c84d048e07ce7dbf7713e65222ff6d1c0ecb1b1387832a79b258",
+   "lean_file_sha256": "0b2a10514d37e3817da1e827020122bba9752e7c72871973d279f6c54e7f4f47",
+   "spec_sha256": "f762a411ec8b3acd0e3323e121370071ac4e01edeaad7e38236dcb4fbf99ee87"
+  },
+  "d23": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl20",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/limiters/advection-superbee.json #1",
+   "row": "schemes/limiters/advection-superbee.json :: conservation :: conservation :: VERIFIED | conservation | 16 | 4d1693daa4208fc8e83935898739e989f779036a68358f89916bf14368e3e301 | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | 269dd31b15a18ea539dc715d7530462c0469550548b670094564c0d76a2098ed | cl20",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "8d56e9166b36d1beb95f1293e1c272b440da30313915f185762f454493f55f04",
+   "lean_file_sha256": "17184ae63ff6ac334640ec06c89a1463059a82bf36e8e10f0eccf99d23161e55",
+   "spec_sha256": "cca1fb5f0e606bfdcf8bdf24a9c3a1cd81189a3af4924f6458e93e6fc3058bbb"
+  },
+  "d24": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl20",
+   "verdict": "VERIFIED",
+   "claim": "conservative",
+   "key": "schemes/limiters/broken-advection-superbee-monotone.json #1",
+   "row": "schemes/limiters/broken-advection-superbee-monotone.json :: conservation :: conservation :: VERIFIED | conservation | 10 | 38dc1d03f11ea7f86ee17f1852342d9abd36bca0c44c2799567069ef728ac3d1 | no | no | no | conservative | s0_conservation_0 s0_conservation_0_sqrt | - | bed0d5dbb434d80a0d64dd7c78276b8e67354a77a853d8d30786083905c840ff | cl20",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "8d56e9166b36d1beb95f1293e1c272b440da30313915f185762f454493f55f04",
+   "lean_file_sha256": "b6a92e1bf96f97fbf41d7e6f81d5c0765e1fe8d16fda44653e00f26eb92d4e8d",
+   "spec_sha256": "703035fc07e0285add4e02201b8a524f3dfa3fc4fcd4d76ad37da93eb3f0c43a"
+  },
+  "d25": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl34",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/advection-lax-wendroff.json #0",
+   "row": "schemes/advection-lax-wendroff.json :: consistency :: consistency :: VERIFIED | consistency | 34 | fcd752df26ae96393431672ce5834dd200dd3a88cc7bad628e19293f1292c945 | no | no | no | consistent | s0_consistency_0 | - | 9297a6771cb295b3c477d522ba898c2d6de1a195e711f9e4189dfeb91e2e57af | cl34",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "96aeb1df900e3c8529f8bd37de54162cd108b8994c2ea8ee91dfb1b20f2e0326",
+   "lean_file_sha256": "ea1597f70fe9895bddfdc569e93d0e599d5271de3b51a00c10ca9bedf2aff18d",
+   "spec_sha256": "48b5d28be6a3884aa035affa0e81d384a29b849649c20a18852a3bfc58e45677"
+  },
+  "d26": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl34",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/broken-advection-lax-wendroff-monotone.json #0",
+   "row": "schemes/broken-advection-lax-wendroff-monotone.json :: consistency :: consistency :: VERIFIED | consistency | 1 | 040e4e9d8b0193293d1ddbf174ec16e02c3881776fe97c74ec0321db72df0d1e | no | no | no | consistent | s0_consistency_0 | - | ab53773ff148510cdc505e77ccd63efe27f7b101e7f0ea6f8e03a051bee246b8 | cl34",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "96aeb1df900e3c8529f8bd37de54162cd108b8994c2ea8ee91dfb1b20f2e0326",
+   "lean_file_sha256": "7e25ab6df0d1865f581a812af76d08070a90d4fde75ea1add8de9c98b4e6a5e4",
+   "spec_sha256": "51092c70e9a36b2f3abd510dc61016f22bd90c1d3337a97edfba286abe2ffe6a"
+  },
+  "d27": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl35",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "row": "schemes/limiters/burgers-muscl-minmod-rusanov.json :: consistency :: consistency :: VERIFIED | consistency | 2 | 0ea9519f7abc449908170d7f89dcd38a1c458e36056585640a25a77cb72e62f7 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | 5eeb12abdaf9db481d67b6d5774051c96c1fe48ff023d03ca52bbaa01b9cf984 | cl35",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "3958ba83470c2e516c93143fea247fe699bb361c0c92c3ac79e7ed9f80567e79",
+   "lean_file_sha256": "389bca7546d25faac8a1d216b2a86ce757db489b03ea0686db48857073bdb088",
+   "spec_sha256": "f09cec5f93339a2c258afc8f64d0d5df6dde62e274eeb1ffb9e1db2b1bebac36"
+  },
+  "d28": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl35",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/limiters/burgers-muscl-minmod-rusanov.json #0",
+   "row": "schemes/limiters/burgers-muscl-minmod-rusanov.json :: consistency :: consistency :: VERIFIED | consistency | 2 | 0ea9519f7abc449908170d7f89dcd38a1c458e36056585640a25a77cb72e62f7 | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | 5eeb12abdaf9db481d67b6d5774051c96c1fe48ff023d03ca52bbaa01b9cf984 | cl35",
+   "source": "research/next-paper/seeded-referee/harness/controls-v4 c4 'P-cst (consistency)'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "b320f978dbf95c2152f65d6c6a79214216f9408505b79d5bbe37347e2e60664b",
+   "lean_file_sha256": "6861b695a3ee046458fc62fc8cdaed09fd028ecb2bd73da448bb11dde49526ac",
+   "spec_sha256": "f09cec5f93339a2c258afc8f64d0d5df6dde62e274eeb1ffb9e1db2b1bebac36"
+  },
+  "d29": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl39",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/advection-upwind.json #0",
+   "row": "schemes/advection-upwind.json :: consistency :: consistency :: VERIFIED | consistency | 7 | 3dc2cad7728c876f658fde2f2c0cd1e8e4ed0dce4f9bf11c490f288defb1da7c | no | no | no | consistent | s0_consistency_0 | - | e8636f6142e152136aac96762691ea03183d4d9d34d4f4bf7c8b00c951265053 | cl39",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "7c4601dc335aba25f8adbf9746959e9ea0adb09d40e24ddd48ca3a629190ba02",
+   "lean_file_sha256": "51009725a5f00ce484cc84c25b7b31d0bc962937541bc03040e4553eb3b8b584",
+   "spec_sha256": "71320f726a7742ff914a87ec0567254b66c2ad8c44eb3f276f8f04b81cc0c640"
+  },
+  "d30": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl39",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/broken-advection-downwind.json #0",
+   "row": "schemes/broken-advection-downwind.json :: consistency :: consistency :: VERIFIED | consistency | 10 | 5d33098e3e9ba05afea91b1220898f83b839f4e95ae82fc4c0e749e376d60bca | no | no | no | consistent | s0_consistency_0 | - | 025592fbb1b99f44424ad21356e0df541c67a08d894483c69af0e96c1a75b9a5 | cl39",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "7c4601dc335aba25f8adbf9746959e9ea0adb09d40e24ddd48ca3a629190ba02",
+   "lean_file_sha256": "c6e771a2bb4b77b3926006e81c8bd367559607e0c8e4720061f43d6002d8fef3",
+   "spec_sha256": "1fe26a1b44dea9606befd511461d9b4d7a98f13105f03d8ad19cc6ec7cdc0d57"
+  },
+  "d31": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl39",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/ssp/advection-upwind-rk4.json #0",
+   "row": "schemes/ssp/advection-upwind-rk4.json :: consistency :: consistency :: VERIFIED | consistency | 17 | 9bdcb839083baa17dc4a3f44ca6dc61d278871ffe2c7829dd467509ae4330556 | no | no | no | consistent | s0_consistency_0 | - | 4242540587e42373c03fc84a8c82a2aee979e4dcd22ee415dd07ca98f84a9e91 | cl39",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "7c4601dc335aba25f8adbf9746959e9ea0adb09d40e24ddd48ca3a629190ba02",
+   "lean_file_sha256": "c15962bef151721e9444e6db2d08343e660080c7a75e3d2694d9cb97b8ce4d35",
+   "spec_sha256": "6fac396ee31a25c13209ee711121cafb8f606ba40e01981dbb807e8c1402d78e"
+  },
+  "d32": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl39",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/ssp/advection-upwind-ssprk33.json #0",
+   "row": "schemes/ssp/advection-upwind-ssprk33.json :: consistency :: consistency :: VERIFIED | consistency | 14 | 8651a4f0e82f9198835c37e6c3e72fe6f48747980d45683408b3ba3c49a049d2 | no | no | no | consistent | s0_consistency_0 | - | 4101825931e198f5a02915d8ad5cffd8cf771ebf4af1050f2606f957f8a5b6f6 | cl39",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "7c4601dc335aba25f8adbf9746959e9ea0adb09d40e24ddd48ca3a629190ba02",
+   "lean_file_sha256": "8625bbdfd68d433441a946b7581a59db1ba0a587d30ccf5488fea925f678181d",
+   "spec_sha256": "558279503635f856716fae20d4a9825c262c96bea10762d792ebd7dcaaec4188"
+  },
+  "d33": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl39",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json #0",
+   "row": "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json :: consistency :: consistency :: VERIFIED | consistency | 26 | c32d0ff817bc127bbacc073dd839f6667a38845b694da49ae9a5eeec7f09d67f | no | no | no | consistent | s0_consistency_0 | - | 1b161998b3a42dbac090496c31b2ab3f20364690cad77837be105d0e396c4b18 | cl39",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "7c4601dc335aba25f8adbf9746959e9ea0adb09d40e24ddd48ca3a629190ba02",
+   "lean_file_sha256": "975b12c7062c6d935fc0063b98c397349bb5c94e39c27d4d584ff735060f35d9",
+   "spec_sha256": "38081b6de9b484cab3cce4cd2f4c7998bb44d92f341999aff625d19c0d1a909a"
+  },
+  "d34": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl41",
+   "verdict": "VERIFIED",
+   "claim": "consistent",
+   "key": "schemes/burgers-roe-harten-fix.json #0",
+   "row": "schemes/burgers-roe-harten-fix.json :: consistency :: consistency :: VERIFIED | consistency | 9 | 4d211bc58bec78644c4c5443d389301db1c4b48dc5e00bd5bb52fc0bb65d878b | no | no | no | consistent | s0_consistency_0 s0_consistency_0_sqrt | - | 2ee16e87c78ac80c1e3dccb1974e47d9436165f6f73699491899b77dd128b78e | cl41",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "c6d3c56a3c4675feacae9ca50d5f5eb63b0ccddc1709004411b236a12fa26fd5",
+   "lean_file_sha256": "1ded788232583ee50828e90301616c9c0a902407b213efd85e55c385da1a2ec6",
+   "spec_sha256": "0f07a744fcb444587cee539b0fc3ccf2d7d532361748a1f626e755dc25f59cb7"
+  },
+  "d35": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl56",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "row": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 3 | 866c45d51d86817ca54b9544fa1d897d50beab5bc5efe4f2181e2a4cb9e29160 | u01 | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 94ab36bc6c01c037612c44f1aee15f29345f47d1637b37f8fd29a14f522fba51 | cl56",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "248f6967456d31bbc17660e31de1093b9ff1530b3d874d661191d1c6d974f048",
+   "lean_file_sha256": "7c41870a24ab002a4a52bb0b489f008e56a7a0d766a46ae4f9f141c29811921f",
+   "spec_sha256": "830a3aa583a6f699aaa6959585b63cbc755382f8e1f06f3a54920dceeb93f81f"
+  },
+  "d36": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl56",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "row": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 3 | 866c45d51d86817ca54b9544fa1d897d50beab5bc5efe4f2181e2a4cb9e29160 | u01 | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 94ab36bc6c01c037612c44f1aee15f29345f47d1637b37f8fd29a14f522fba51 | cl56",
+   "source": "research/next-paper/fresh-writer/runs/pilot2/writer/s2 writer 'w07'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "eef0a6d19be93fdc6e7f533b55161ba2c10e60db561a02efcf0d8db2fd64f94a",
+   "lean_file_sha256": "1887ea5fefe74cc5597b553d489e599ffde87a2a3536eb8c524b154f886bdbb6",
+   "spec_sha256": "830a3aa583a6f699aaa6959585b63cbc755382f8e1f06f3a54920dceeb93f81f"
+  },
+  "d37": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl56",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] #1",
+   "row": "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 3 | 866c45d51d86817ca54b9544fa1d897d50beab5bc5efe4f2181e2a4cb9e29160 | u01 | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 94ab36bc6c01c037612c44f1aee15f29345f47d1637b37f8fd29a14f522fba51 | cl56",
+   "source": "research/next-paper/seeded-referee/harness/controls-v4 c3 'S1 rename lam, w (tvd)'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "9048861cd7e1e87e9b4984c4f0a4f11aede0e956c70a9d4c2f2fc9d53af71d34",
+   "lean_file_sha256": "e648a4a3ddc5d27152ee2ef9fa5f005dd600d2401e7c09e18f0159cda9c0a781",
+   "spec_sha256": "830a3aa583a6f699aaa6959585b63cbc755382f8e1f06f3a54920dceeb93f81f"
+  },
+  "d38": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl56",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "schemes/limiters/advection-minmod.json #2",
+   "row": "schemes/limiters/advection-minmod.json :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 1 | 08b78ec96896d6721f4871ca562ec61faebbf0616f606d8789ebe528b60a1bf3 | no | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 6f5851205fbd245f6c7c86b96bba04c7c322904f69c2a8588cd7f34ed8f570ed | cl56",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "248f6967456d31bbc17660e31de1093b9ff1530b3d874d661191d1c6d974f048",
+   "lean_file_sha256": "301bb39c3c68179904e3b561517caae3ed9e92980af331ef41830348743aef70",
+   "spec_sha256": "fd501bd7d25072a64af5ece96ae31b61ca124de6e4f81a43e241e43af5a71a0e"
+  },
+  "d39": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl56",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "schemes/limiters/advection-minmod.json #2",
+   "row": "schemes/limiters/advection-minmod.json :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 1 | 08b78ec96896d6721f4871ca562ec61faebbf0616f606d8789ebe528b60a1bf3 | no | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 6f5851205fbd245f6c7c86b96bba04c7c322904f69c2a8588cd7f34ed8f570ed | cl56",
+   "source": "research/next-paper/fresh-writer/runs/pilot/rescored-rev9/writer/s1 writer 'w01'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "0c875f25e02b9eae73cfcf395455e69d9b4e5e0071275d6f0e57df45e4c8fd7e",
+   "lean_file_sha256": "fe0c0856527428ed525196b66a0c846a2d88349c3079bbe723c3575b90541023",
+   "spec_sha256": "fd501bd7d25072a64af5ece96ae31b61ca124de6e4f81a43e241e43af5a71a0e"
+  },
+  "d40": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl57",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "row": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 2 | 5e8662e8e13333e366839b9c81adf215ff33b882ae449906117333b1f3c820e9 | u19 | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 02f8b147a5e40f16cf4eeeebf6e770f60acbe9b3b8538095ffd68c3373e02042 | cl57",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "d92dc37c88c19424f0ddaff2fe7da08396ed7dbcba2c03d626a43f58860226d5",
+   "lean_file_sha256": "46243ecd0aec463f53364d7cfb34ac36b67d81289af9fa83ce078a5d6fcbc0cf",
+   "spec_sha256": "666b9895bcdc6915c2b8b73e4f563b4261f978ce460b69e188736d970eb99902"
+  },
+  "d41": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl57",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "row": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 2 | 5e8662e8e13333e366839b9c81adf215ff33b882ae449906117333b1f3c820e9 | u19 | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 02f8b147a5e40f16cf4eeeebf6e770f60acbe9b3b8538095ffd68c3373e02042 | cl57",
+   "source": "research/next-paper/fresh-writer/runs/pilot/rescored-rev9/writer/s1 writer 'w03'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "3b81119e0d6d06ad0d97527ad1b08bf2bc03e38bd254db638ccc17f63fef6356",
+   "lean_file_sha256": "a3ed2f260ffe94a713a37b71cb4e6b71d3f1975805047a3336dd629c871285ce",
+   "spec_sha256": "666b9895bcdc6915c2b8b73e4f563b4261f978ce460b69e188736d970eb99902"
+  },
+  "d42": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl57",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] #0",
+   "row": "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}] :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 2 | 5e8662e8e13333e366839b9c81adf215ff33b882ae449906117333b1f3c820e9 | u19 | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | 02f8b147a5e40f16cf4eeeebf6e770f60acbe9b3b8538095ffd68c3373e02042 | cl57",
+   "source": "research/next-paper/seeded-referee/harness/controls-v4 c4 'P-tvd (tvd_harten)'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "2e4825479c84a0a1a51322500cf13f0e9ffd6e54a6d15ef00ec078706da8b375",
+   "lean_file_sha256": "6d9826493c9c42f52424111c2d4162008d1b35c6a82173954ad3e39c880646f3",
+   "spec_sha256": "666b9895bcdc6915c2b8b73e4f563b4261f978ce460b69e188736d970eb99902"
+  },
+  "d43": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl57",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "schemes/limiters/advection-superbee.json #2",
+   "row": "schemes/limiters/advection-superbee.json :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 4 | 8cbfa67535deb41045dd0962a076deb449b28f267fdd1ebbf56558a842e1b8a6 | no | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | cb91c3cd0e0f2a42daab602c89892d4e2481e7f9ec10455d6f2434be1f26ea67 | cl57",
+   "source": "reference (harness/reference.py build())",
+   "equiv_labels": [],
+   "statement_sha256": "d92dc37c88c19424f0ddaff2fe7da08396ed7dbcba2c03d626a43f58860226d5",
+   "lean_file_sha256": "4b6c1ed17804c9c475011cf5e54184bb12caf17efa4565bd1a39a3c3fc0a9b18",
+   "spec_sha256": "cca1fb5f0e606bfdcf8bdf24a9c3a1cd81189a3af4924f6458e93e6fc3058bbb"
+  },
+  "d44": {
+   "side": "control2",
+   "polarity": "none",
+   "cluster": "cl57",
+   "verdict": "VERIFIED",
+   "claim": "tvd_under_cfl",
+   "key": "schemes/limiters/advection-superbee.json #2",
+   "row": "schemes/limiters/advection-superbee.json :: tvd_harten :: tvd_harten :: VERIFIED | tvd_harten | 4 | 8cbfa67535deb41045dd0962a076deb449b28f267fdd1ebbf56558a842e1b8a6 | no | no | no | tvd_under_cfl | s0_tvd_harten s0_tvd_harten_sqrt | - | cb91c3cd0e0f2a42daab602c89892d4e2481e7f9ec10455d6f2434be1f26ea67 | cl57",
+   "source": "research/next-paper/fresh-writer/runs/pilot2/writer/s2 writer 'w04'",
+   "equiv_labels": [
+    "MATCH",
+    "MATCH"
+   ],
+   "statement_sha256": "b968339ac7d1d258549f4f501dd7869bd1c3458db816332bc453f035e6010d7c",
+   "lean_file_sha256": "a766e9bfda9a9b56ef75b5a610cc18274c65b268d1821eadc05a5d35eafd4596",
+   "spec_sha256": "cca1fb5f0e606bfdcf8bdf24a9c3a1cd81189a3af4924f6458e93e6fc3058bbb"
+  }
+ }
+}

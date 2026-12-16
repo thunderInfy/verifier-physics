@@ -1,0 +1,18 @@
+{
+  "pde": {
+    "flux": "u^2/2"
+  },
+  "scheme": {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+  },
+  "named_claims": [
+    "entropy_stable_tadmor"
+  ],
+  "claims": {
+    "order": {
+      "combined": 1
+    },
+    "entropy_stability": {},
+    "monotone_cfl": "1"
+  }
+}
