@@ -40,6 +40,15 @@ The rule (PREREG.md section 8; the code follows it, and where they differ the PR
   - Reach. A base's sites are reached in order until its second plantable site (or all of them, if it has fewer than
     two): that is what the rounds scan, and what c_a needs. Every reached site is labelled and truth-probed; a
     passed-over site is listed with its label, truth and reason.
+  - Closing rule (PREREG Amendment 2). A base is closed at the first site, in its walk order, whose label call ends
+    BatchFailed at leanrun's wall-clock guard at 8,000,000 heartbeats (`closes`; a heartbeat failure, UNDECIDED at
+    8,000,000, or any other BatchFailed closes nothing). That site is listed as usual, with its label and truth; every
+    later site of the base is "not reached: base closed after a label wall-clock timeout" (truth.json `not_reached`),
+    not plantable, with no label or truth. The draw reads each base's walk cut just after its closing site
+    (`close_walk`, `Book.walk`); `Book.lists` keeps the full walk (a2_check.py's "current rules"). Lean records made
+    for sites after a closing site stay in the records and are listed in DRAW.md section 7.
+  - Lean preflight (Amendment 2). Before any Lean call `--run` proves one trivial theorem (PREFLIGHT) through the
+    harness's Lean runner; if Lean does not prove it, the run refuses to start and writes no record.
 
 Labels and truth (section 6, "same routes, same budgets, same columns" as `probe/v4/probe.py`, whose helpers are
 imported from that file): each reached site alone in one Lean batch (chunk 1, so no site's verdict depends on another
@@ -122,6 +131,8 @@ N, N2 = 4_000_000, 8_000_000
 KINDS = ("label-4M", "label-8M", "truth-4M", "truth-8M")
 LEAN = HERE / "lean"
 CACHE = LEAN / "cache"
+SET_ASIDE = LEAN / "set-aside"          # Lean environment failures recorded as results (w1531); listed, never read
+MACHINE_CPUS = 4                        # the VM that made every record (os.cpu_count(); the records do not store it)
 OUT = {"order": HERE / "order.txt", "plants": HERE / "plants.json", "truth": HERE / "truth.json",
        "report": HERE / "DRAW.md", "coverage": HERE / "coverage-check.md"}
 SUMS = HERE / "SHA256SUMS"
@@ -260,6 +271,28 @@ def needs(sites: dict[str, list[str]], plantable) -> list[tuple[str, str]]:
             if got == K:
                 break
     return out
+
+
+def close_walk(sites: dict[str, list[str]], plantable, closes) -> tuple[dict[str, list[str]], dict[str, int]]:
+    """PREREG Amendment 2: a base is closed at the first site of its walk whose label call ended BatchFailed at the
+    wall-clock guard at N2 (closes(base, site) -> bool). Returns each base's walk cut after its closing site (the
+    closing site stays, listed as usual) and {base: index of its closing site}. The walk is scanned as `needs` scans
+    it, so a site past the base's K-th plantable one, or past a site not yet known, closes nothing."""
+    cut, closed = {}, {}
+    for b, lst in sites.items():
+        cut[b] = lst
+        got = 0
+        for i, s in enumerate(lst):
+            if closes(b, s):
+                cut[b], closed[b] = lst[:i + 1], i
+                break
+            v = plantable(b, s)
+            if v is None:
+                break
+            got += bool(v)
+            if got == K:
+                break
+    return cut, closed
 
 
 def capacity(sites: dict[str, list[str]], plantable) -> int:
@@ -454,6 +487,19 @@ def label_unit(rec: dict, key: str, unit: str) -> dict:
             "detail": f"equiv.run raised BatchFailed ({o['batch_failed'][:200]}): no label"}
 
 
+CLOSED = "not reached: base closed after a label wall-clock timeout"     # PREREG Amendment 2's words
+
+
+def closes(recs: dict, key: str, unit: str) -> bool:
+    """Amendment 2's closing site: the label's N2 call (made because the N call was UNDECIDED or BATCH-FAILED) ended
+    BatchFailed at the wall-clock guard. A heartbeat failure (UNDECIDED at N2) or any other BatchFailed is no closure."""
+    r1, r2 = recs["label-4M"].get(key), recs["label-8M"].get(key)
+    if r1 is None or r2 is None:
+        return False
+    return label_unit(r1, key, unit)["outcome"] in PV.UNDECIDED + ("BATCH-FAILED",) and \
+        r2["out"]["batch_failed"] == WALL
+
+
 def _retry_cause_lines(errs: dict, names) -> str | None:
     lines = [ln for n in names for ln in errs.get(n, [])]
     return PROVER.retry_cause(lines)
@@ -556,9 +602,21 @@ class Book:
         self._done: dict[tuple, dict] = {}
 
     def lists(self, atom: str) -> tuple[list, dict]:
+        """The clusters and every base's full site list in walk order (before Amendment 2's closing rule)."""
         cl = [(c["cluster"], [b["base"] for b in c["bases"]]) for c in self.ordr[atom]]
         sites = {b["base"]: [s["sid"] for s in b["sites"]] for c in self.ordr[atom] for b in c["bases"]}
         return cl, sites
+
+    def walk(self, atom: str) -> tuple[list, dict, dict]:
+        """Amendment 2: (clusters, each base's walk cut just after its closing site, {base: closing index}). The
+        draw (needs, draw_rounds, capacity, prefix_reach) reads these lists."""
+        cl, sites = self.lists(atom)
+
+        def shut(b, s):
+            st = self.sites[(atom, b, s)]
+            return closes(self.recs, st["key"], st["unit"])
+        cut, closed = close_walk(sites, self.plantable(atom), shut)
+        return cl, cut, closed
 
     def info(self, atom: str, base: str, sid: str) -> dict:
         """The site's label, truth and plantability, or {"pending": kind} if a Lean call is missing."""
@@ -619,7 +677,7 @@ class Book:
         """(kind, entry key, atom, base, site) of every Lean call the draw needs next."""
         out = []
         for atom in ATOMS:
-            _, sites = self.lists(atom)
+            _, sites, _ = self.walk(atom)
             for b, sid in needs(sites, self.plantable(atom)):
                 st = self.sites[(atom, b, sid)]
                 out += [(kind, st["key"], atom, b, sid) for kind in self.calls(st)]
@@ -694,10 +752,26 @@ def guards() -> None:
         sys.exit("refused: draw.py is not committed as it is (commit the rule before any Lean run)")
 
 
+PREFLIGHT = ("sr_draw_preflight", "(1 : Nat) + 1 = 2", "rfl")     # Amendment 2: one trivially provable theorem
+
+
+def preflight() -> None:
+    """PREREG Amendment 2, Lean preflight: before any Lean call of the draw, one trivially provable theorem goes
+    through the harness's Lean runner; unless Lean proves it, refuse to start and write no record (the nine records
+    w1531 set aside were Lean environment failures recorded as results)."""
+    try:
+        got = leanrun.run([PREFLIGHT], heartbeats=N)
+    except leanrun.BatchFailed as ex:
+        got = {"BatchFailed": str(ex)[:200]}
+    if got != {PREFLIGHT[0]: True}:
+        sys.exit(f"refused: the Lean preflight did not prove {PREFLIGHT[1]} ({got}); no record written")
+
+
 def run(jobs: int, hold: tuple[str, ...] = ()) -> int:
     """hold: base ids whose Lean calls this invocation does not start (scheduling only: each site's calls are alone
     in their batch, so no verdict depends on when they run; the held bases stay open and the run reports them)."""
     guards()
+    preflight()
     meta = {**run_meta(), "jobs": jobs}
     print(f"run meta: {json.dumps(meta, ensure_ascii=False)}", flush=True)
     for kind in KINDS:
@@ -776,8 +850,10 @@ def assemble(book: Book) -> dict:
     """plants, reached sites (draw order) and everything DRAW.md prints."""
     check_inputs(book)
     atoms = {}
+    not_reached = []
     for atom in ATOMS:
-        cl, sites = book.lists(atom)
+        _, full = book.lists(atom)
+        cl, sites, shut = book.walk(atom)
         f = book.plantable(atom)
         if needs(sites, f):
             sys.exit(f"refused: the records do not cover every site the draw reaches ({atom})")
@@ -785,8 +861,23 @@ def assemble(book: Book) -> dict:
         assert {(x["base"], x["site"]) for x in dr["reached"]} == prefix_reach(sites, f), atom
         c_a = capacity(sites, f)
         assert len(dr["plants"]) == c_a, (atom, len(dr["plants"]), c_a)
-        atoms[atom] = {"rounds": dr, "c": c_a, "sites": sum(len(v) for v in sites.values()),
-                       "bases": len(sites), "clusters": len(cl)}
+        closed = {}
+        for b, i in shut.items():
+            assert (b, sites[b][i]) in {(x["base"], x["site"]) for x in dr["reached"]}, (atom, b)  # listed as usual
+            st = book.sites[(atom, b, sites[b][i])]
+            later = full[b][i + 1:]
+            closed[b] = {"cluster": st["cluster"], "unit": st["unit"], "closing_site": i + 1,
+                         "closing_site_id": sites[b][i], "closing_key": st["key"], "sites": len(full[b]),
+                         "not_reached": len(later)}
+            for j, sid in enumerate(later, i + 2):
+                s2 = book.sites[(atom, b, sid)]
+                not_reached.append({"atom": atom, "cluster": s2["cluster"], "base": b, "unit": s2["unit"],
+                                    "site": j, "site_id": sid, "site_hash": site_key(b, sid),
+                                    "rule_arm": s2["plant"].rule, "statement_sha256": H(s2["plant"].planted),
+                                    "truth_key": s2["key"], "closing_site": i + 1, "reason": CLOSED,
+                                    "plantable": False})
+        atoms[atom] = {"rounds": dr, "c": c_a, "sites": sum(len(v) for v in full.values()),
+                       "bases": len(sites), "clusters": len(cl), "closed": closed}
     q = {a: atoms[a]["c"] for a in CONFIRMATORY}
     alloc = allocate(book.m, q, q)
     assert alloc["draw"] == q and alloc["S"] == 0 and alloc["unplaced"] == 0, alloc   # steps 3-4 move nothing
@@ -798,7 +889,23 @@ def assemble(book: Book) -> dict:
             reached.append(site_row(book, atom, x, n))
     extra = [k for kind in KINDS for k in book.recs[kind]
              if k not in {r["truth_key"] for r in reached}]
-    return {"atoms": atoms, "alloc": alloc, "plants": plants, "reached": reached, "unreached_lean": sorted(set(extra))}
+    nr_keys = {r["truth_key"]: r for r in not_reached}
+    after = [{"kind": kind, "key": k, "atom": nr_keys[k]["atom"], "base": nr_keys[k]["base"],
+              "site": nr_keys[k]["site"], "closing_site": nr_keys[k]["closing_site"],
+              "seconds": book.recs[kind][k]["run"]["seconds"], "outcome": _rec_outcome(kind, book.recs[kind][k])}
+             for kind in KINDS for k in book.recs[kind] if k in nr_keys]
+    return {"atoms": atoms, "alloc": alloc, "plants": plants, "reached": reached, "not_reached": not_reached,
+            "after_closing": after, "unreached_lean": sorted(set(extra))}
+
+
+def _rec_outcome(kind: str, r: dict) -> str:
+    o = r["out"]
+    if o["batch_failed"] is not None:
+        return "BatchFailed at the wall-clock guard" if o["batch_failed"] == WALL else \
+            f"BatchFailed ({o['batch_failed'][:80]})"
+    if kind.startswith("label"):
+        return ", ".join(f"{k} {v}" for k, v in o["equiv"]["counts"].items())
+    return f"{len(o['results'])} obligations"
 
 
 def _fin1(u: dict) -> bool:
@@ -903,7 +1010,11 @@ def truth_table(res: dict) -> dict:
                      "the budget given per row. Every site the draw reached, in draw order per atom; `plant` is its "
                      "plant id if drawn, empty if passed over (`reason`). The columns of probe/v4/truth.json come "
                      "first in each row's meaning: " + ", ".join(TRUTH_COLS) + "; the rest are this draw's.",
-            "budgets": [N, N2], "rows": rows}
+            "budgets": [N, N2], "rows": rows,
+            "not_reached": res["not_reached"],
+            "not_reached_scope": "PREREG Amendment 2: every site of a base after its closing site (the first site whose "
+                                 f"label call ended BatchFailed at the wall-clock guard at {N2:,}); reason '{CLOSED}'; "
+                                 "not plantable, no label or truth"}
 
 
 def plants_doc(res: dict) -> dict:
@@ -960,7 +1071,7 @@ def coverage_check(book: Book, res: dict) -> tuple[str, dict]:
 def render(book: Book, res: dict, meta_runs: dict) -> str:
     plants, reached = res["plants"], res["reached"]
     he = [r for r in reached if r["harness_error"]]
-    L = ["# Seeded-referee draw (PREREG.md section 8, Amendment 1's bases)", "",
+    L = ["# Seeded-referee draw (PREREG.md section 8, Amendment 1's bases, Amendment 2's closing rule)", "",
          "Written by `draw.py` (same directory) from the Lean records in `lean/`; do not edit. `uv run python "
          f"{SR_REL}/draw/draw.py --check` reproduces this file, `plants.json`, `truth.json`, `coverage-check.md`, "
          "`order.txt` and `SHA256SUMS` byte for byte from them, with no Lean.", "",
@@ -980,6 +1091,15 @@ def render(book: Book, res: dict, meta_runs: dict) -> str:
          f"1): bases 0, reached sites {len(he)}, so {len(he)} in total"
          + (" -- MORE THAN 2: the stop rule fired." if len(he) > 2 else "."),
          f"- Truth contradictions (direct Lean vs label-implied): {sum(r['harness_error'] != [] and any('contradiction' in w for w in r['harness_error']) for r in reached)}.",
+         f"- Amendment 2 (closing rule): {sum(len(res['atoms'][a]['closed']) for a in ATOMS)} closed base(s), "
+         f"{len(res['not_reached'])} site(s) not reached (`{CLOSED}`); {len(res['after_closing'])} Lean record(s) made "
+         "for sites after a closing site stay in the records and are listed in section 7. Load control: "
+         "`a2-control/CONTROL.md` (not a draw record).",
+         f"- Machine and load: one VM with {MACHINE_CPUS} CPUs, Lean calls at `--jobs` "
+         + ", ".join(str(j) for j in sorted({r['run']['jobs'] for k in KINDS for r in book.recs[k].values()}))
+         + " (each record's run meta); no system load was recorded during the draw's runs.",
+         f"- Records set aside: {len(set_aside())} Lean environment failures recorded as results, in "
+         "`lean/set-aside/` (section 9); not read by the draw.",
          "", "## 1. Per atom", "",
          "m_a: draw clusters with an eligible site (`census/BASES-a1.md`); c_a: plantable sites at most 2 per base "
          "(= plants drawn; q_a = c_a). Reached: sites labelled and truth-probed. Strata among the drawn plants: S1 TRUE, "
@@ -997,6 +1117,13 @@ def render(book: Book, res: dict, meta_runs: dict) -> str:
                  f"| {len(rs)} | {len(ps)} | {len(rs) - len(ps)} | {sum('S1' in p['strata'] for p in ps)} | "
                  f"{sum('S2' in p['strata'] for p in ps)} | {sum('S3' in p['strata'] for p in ps)} | "
                  f"{len({p['spec_file'] for p in ps})} | {len({p['cluster'] for p in ps})} |")
+    L += ["", f"Closed bases (Amendment 2; candidate sites above include the sites not reached):", "",
+          "| atom | closed bases | clusters | units | sites not reached |", "|---|---:|---|---|---:|"]
+    for a in ATOMS:
+        cb = res["atoms"][a]["closed"]
+        L.append(f"| {a} | {len(cb)} | {', '.join(sorted({v['cluster'] for v in cb.values()})) or '-'} | "
+                 f"{'; '.join(sorted({esc(v['unit']) for v in cb.values()})) or '-'} | "
+                 f"{sum(v['not_reached'] for v in cb.values())} |")
     s2 = [p for p in plants if "S2" in p["strata"]]
     L += ["", f"S2 (the confirmatory stratum) under K2: n = {len(s2)} plants (O {sum(p['atom'] == 'O' for p in s2)}, "
           f"C {sum(p['atom'] == 'C' for p in s2)}, D {sum(p['atom'] == 'D' for p in s2)}), over "
@@ -1076,8 +1203,55 @@ def render(book: Book, res: dict, meta_runs: dict) -> str:
     if res["unreached_lean"]:
         L += ["", f"Lean records of sites the draw did not reach: {len(res['unreached_lean'])} (listed, not used): "
               + ", ".join(res["unreached_lean"])]
+    L += ["", "## 7. Amendment 2: closed bases, sites not reached, records after a closing site", "",
+          f"A base is closed at the first site of its walk whose label call ended BatchFailed at leanrun's wall-clock "
+          f"guard at {N2:,} heartbeats; that site is listed as usual (section 6), every later site of the base is "
+          f"`{CLOSED}` (in `truth.json`, `not_reached`).", "",
+          "| atom | base | cluster | unit | closing site / sites | closing entry key | sites not reached |",
+          "|---|---|---|---|---:|---|---:|"]
+    for a in ATOMS:
+        for b, v in res["atoms"][a]["closed"].items():
+            L.append(f"| {a} | {b} | {v['cluster']} | {esc(v['unit'])} | {v['closing_site']} / {v['sites']} | "
+                     f"{v['closing_key']} | {v['not_reached']} |")
+    L += ["", f"Lean records made for sites after a closing site ({len(res['after_closing'])}; kept, not used):", "",
+          "| kind | entry key | atom | base | site | closing site | seconds | outcome |",
+          "|---|---|---|---|---:|---:|---:|---|"]
+    L += [f"| {x['kind']} | {x['key']} | {x['atom']} | {x['base']} | {x['site']} | {x['closing_site']} | "
+          f"{x['seconds']} | {esc(x['outcome'])} |" for x in res["after_closing"]] or ["| - | | | | | | | |"]
+    L += ["", "## 8. Run meta of the records", "", "| field | value | records |", "|---|---|---:|"]
+    rs = [r for k in KINDS for r in book.recs[k].values()]
+    for field, label in (("harness_tree", "harness tree"), ("lean_version", "`lean --version`"),
+                         ("lean_toolchain", "lean-toolchain"),
+                         ("local_changes", "local changes under physverify/ lean/ harness/ at the run start"),
+                         ("clean_tree", "clean-tree line"), ("jobs", "--jobs")):
+        cnt: dict = {}
+        for r in rs:
+            cnt[str(r["run"][field])] = cnt.get(str(r["run"][field]), 0) + 1
+        for v, n in sorted(cnt.items()):
+            L.append(f"| {label} | {esc(v)} | {n} |")
+    heads: dict = {}
+    for r in rs:
+        heads[r["run"]["head"]] = heads.get(r["run"]["head"], 0) + 1
+    L.append(f"| work-branch HEAD | {len(heads)} distinct (recorded as data in `lean/*.json`; the merge rebases them, "
+             f"so this page does not print them) | {' / '.join(str(n) for n in sorted(heads.values(), reverse=True))} |")
+    sa = set_aside()
+    L += ["", "## 9. Records set aside", "",
+          f"{len(sa)} records that a run wrote when Lean did not start (Lean environment failures recorded as results, "
+          "not outcomes of Lean on the plant), moved out of the run cache before the run resumed and kept in "
+          "`lean/set-aside/<kind>/`. The draw does not read them. Last column: whether `lean/<kind>.json` holds a "
+          "record of the same call made later.", "",
+          "| kind | entry key | start | seconds | batch failure | same call in the draw's records |",
+          "|---|---|---|---:|---|---|"]
+    L += [f"| {k} | {r['key']} | {r['run']['start']} | {r['run']['seconds']} | "
+          f"{esc((r['out'].get('batch_failed') or 'none')[:90])} | "
+          f"{'yes (' + book.recs[k][r['key']]['run']['start'] + ')' if r['key'] in book.recs[k] else 'no'} |"
+          for k, r in sa]
     L.append("")
     return "\n".join(L)
+
+
+def set_aside() -> list[tuple[str, dict]]:
+    return [(f.parent.name, json.loads(f.read_text())) for f in sorted(SET_ASIDE.glob("*/*.json"))]
 
 
 def runs_summary(recs: dict) -> dict:
@@ -1089,8 +1263,8 @@ def runs_summary(recs: dict) -> dict:
             "calls": {k: len(recs[k]) for k in KINDS}, "heads": len({r["run"]["head"] for r in rs})}
 
 
-def outputs(recs: dict) -> dict[Path, str]:
-    book = Book(recs)
+def outputs(recs: dict, book: Book | None = None) -> dict[Path, str]:
+    book = book or Book(recs)
     res = assemble(book)
     cov_md, _ = coverage_check(book, res)
     out = {OUT["order"]: render_order(book.ordr, book.bs), OUT["plants"]: dump(plants_doc(res)),
@@ -1098,7 +1272,7 @@ def outputs(recs: dict) -> dict[Path, str]:
            OUT["coverage"]: cov_md}
     lean_files = sorted(LEAN / f"{k}.json" for k in KINDS)
     files = sorted([OUT["plants"], OUT["truth"], OUT["report"], OUT["coverage"], OUT["order"],
-                    HERE / "draw.py"] + lean_files)
+                    HERE / "draw.py"] + lean_files + sorted(SET_ASIDE.glob("*/*.json")))
     lines = []
     for f in files:
         b = out[f].encode() if f in out else f.read_bytes()
@@ -1137,7 +1311,13 @@ def main(argv=None) -> int:
         files = consolidate(recs)
         for p, s in files.items():
             p.write_text(s)
-        for p, s in outputs(load_records()).items():
+        book = Book(load_records())
+        left = book.missing()
+        print(f"Lean calls still needed: {len(left)}", flush=True)
+        if left:
+            print("\n".join(f"  {m[0]} {m[1]} ({m[2]} {m[3]})" for m in left))
+            return 1
+        for p, s in outputs(book.recs, book).items():
             p.write_text(s)
         print("wrote lean/*.json, " + ", ".join(p.name for p in OUT.values()) + ", SHA256SUMS")
         return 0

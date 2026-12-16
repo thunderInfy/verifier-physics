@@ -133,6 +133,67 @@ def test_plantable_test(D):
     assert not D.plantable_of("Q-a", "STRUCTURE_DIFFERS", "TRUE")[0]
 
 
+def _label(outcome=None, batch_failed=None, key="k"):
+    if batch_failed is not None:
+        return {"out": {"batch_failed": batch_failed}}
+    return {"out": {"batch_failed": None, "equiv": {"units": {key: {"outcome": outcome}}}}}
+
+
+def test_wall_clock_8m_label_at_site_k_closes_the_base(D):
+    """Amendment 2: the site whose 8M label ended at the wall-clock guard is listed; later sites are not reached."""
+    sites = {"a": ["1", "2", "3", "4"], "b": ["1", "2", "3"]}
+    tab = {("a", "1"): False, ("a", "2"): False, ("b", "1"): False, ("b", "2"): True, ("b", "3"): True}
+    shut = {("a", "2")}
+    cut, closed = D.close_walk(sites, _pl(tab), lambda b, s: (b, s) in shut)
+    assert cut == {"a": ["1", "2"], "b": ["1", "2", "3"]} and closed == {"a": 1}
+    recs = {"label-4M": {"k": _label("UNDECIDED")}, "label-8M": {"k": _label(batch_failed=D.WALL)}}
+    assert D.closes(recs, "k", "u")
+    recs["label-4M"]["k"] = _label(batch_failed=D.WALL)          # BATCH-FAILED at 4M, wall clock again at 8M
+    assert D.closes(recs, "k", "u")
+    # a site past the base's K-th plantable site, or past one not yet known, closes nothing
+    cut, closed = D.close_walk({"b": ["1", "2", "3", "4"]}, _pl(tab), lambda b, s: s == "4")
+    assert closed == {} and cut == {"b": ["1", "2", "3", "4"]}
+    cut, closed = D.close_walk({"c": ["1", "2"]}, _pl({}), lambda b, s: s == "2")
+    assert closed == {}
+
+
+def test_4m_wall_clock_then_8m_success_leaves_the_base_open(D):
+    recs = {"label-4M": {"k": _label(batch_failed=D.WALL)}, "label-8M": {"k": _label("certified-MISMATCH")}}
+    assert not D.closes(recs, "k", "u")
+    recs["label-8M"]["k"] = _label("UNDECIDED")
+    assert not D.closes(recs, "k", "u")
+    assert not D.closes({"label-4M": {"k": _label(batch_failed=D.WALL)}, "label-8M": {}}, "k", "u")
+
+
+def test_heartbeat_failure_is_not_a_closure(D):
+    recs = {"label-4M": {"k": _label("UNDECIDED")}, "label-8M": {"k": _label("UNDECIDED")}}
+    assert not D.closes(recs, "k", "u")
+    recs["label-8M"]["k"] = _label(batch_failed="Lean did not reach elab_u000")     # another BatchFailed
+    assert not D.closes(recs, "k", "u")
+    sites = {"a": ["1", "2", "3"]}
+    cut, closed = D.close_walk(sites, _pl({("a", "1"): False, ("a", "2"): False}),
+                               lambda b, s: D.closes(recs, "k", "u"))
+    assert closed == {} and cut == sites
+
+
+@pytest.mark.parametrize("result", ["false", "batch_failed"])
+def test_preflight_failure_refuses_and_writes_no_record(D, monkeypatch, tmp_path, result):
+    def fake_run(items, heartbeats):
+        assert [i[0] for i in items] == [D.PREFLIGHT[0]]
+        if result == "false":
+            return {D.PREFLIGHT[0]: False}
+        raise D.leanrun.BatchFailed("Lean did not reach sr_draw_preflight")
+    monkeypatch.setattr(D, "guards", lambda: None)
+    monkeypatch.setattr(D, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(D.leanrun, "run", fake_run)
+    monkeypatch.setattr(D, "run_job", lambda *a, **k: pytest.fail("a Lean call after a failed preflight"))
+    with pytest.raises(SystemExit, match="refused: the Lean preflight"):
+        D.run(1)
+    assert list(tmp_path.iterdir()) == []
+    monkeypatch.setattr(D.leanrun, "run", lambda items, heartbeats: {D.PREFLIGHT[0]: True})
+    assert D.preflight() is None
+
+
 def test_order_txt_is_the_code(D):
     assert D.order_only() == (DRAW / "order.txt").read_text(encoding="utf-8")
 
