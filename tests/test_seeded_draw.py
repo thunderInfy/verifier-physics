@@ -217,6 +217,8 @@ def test_sha256sums_match_the_committed_records():
     names = {ln.split(maxsplit=1)[1] for ln in lines}
     for need in ("plants.json", "truth.json", "DRAW.md", "lean/label-4M.json", "lean/truth-4M.json"):
         assert need in names, need
+    set_aside = {str(p.relative_to(DRAW)) for p in (DRAW / "lean" / "set-aside").glob("*/*.json")}
+    assert len(set_aside) == 9 and set_aside <= names
     for ln in lines:
         h_, name = ln.split(maxsplit=1)
         assert hashlib.sha256((DRAW / name).read_bytes()).hexdigest() == h_, name
@@ -228,3 +230,41 @@ def test_check_reproduces_the_plant_list(D):
     want = D.outputs(D.load_records())
     bad = [p.name for p, s in want.items() if p.read_text(encoding="utf-8") != s]
     assert not bad, bad
+
+
+def test_committed_records_reproduce_a2_check(D):
+    """A2-CHECK.md (written from the run cache before Amendment 2 was committed) is rebuilt byte for byte from the
+    committed lean/*.json: the records assembled are the 427 the check read."""
+    spec = importlib.util.spec_from_file_location("sr_a2_check", DRAW / "a2_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mod)
+        recs = D.load_records()
+        assert sum(len(recs[k]) for k in D.KINDS) == 427
+        assert mod.build(recs, "the run cache `lean/cache/`") == (DRAW / "A2-CHECK.md").read_text(encoding="utf-8")
+    finally:
+        sys.modules.pop("sr_draw_a2", None)
+
+
+def test_closed_bases_as_assembled(D):
+    """Amendment 2 on the committed records: the four minmod MUSCL bases close at site 1; 452 sites not reached; the
+    five records made for sites after a closing site are kept and not used."""
+    res = D.assemble(D.Book(D.load_records()))
+    closed = {(a, b): (v["closing_site"], v["not_reached"]) for a in D.ATOMS for b, v in res["atoms"][a]["closed"].items()}
+    assert closed == {("O", "k1 w15"): (1, 211), ("O", "k1 w09"): (1, 211),
+                      ("C", "k1 w15"): (1, 15), ("C", "k1 w09"): (1, 15)}
+    assert len(res["not_reached"]) == 452
+    assert all(r["reason"] == D.CLOSED and not r["plantable"] for r in res["not_reached"])
+    assert len(res["after_closing"]) == 5
+    reached = {(r["atom"], r["base"]) for r in res["reached"]}
+    assert {(a, b) for a, b in closed} <= reached
+    s2 = [p for p in res["plants"] if "S2" in p["strata"]]
+    assert len(s2) == 105
+
+
+def test_supply_check_reproduces():
+    """draw/SUPPLY.md, the supply check (section 8) with the power resampled on the actual draw (section 12)."""
+    spec = importlib.util.spec_from_file_location("sr_supply", DRAW / "supply.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.render() == (DRAW / "SUPPLY.md").read_text(encoding="utf-8")

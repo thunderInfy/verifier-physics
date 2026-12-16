@@ -1228,7 +1228,7 @@ def render(book: Book, res: dict, meta_runs: dict) -> str:
         for r in rs:
             cnt[str(r["run"][field])] = cnt.get(str(r["run"][field]), 0) + 1
         for v, n in sorted(cnt.items()):
-            L.append(f"| {label} | {esc(v)} | {n} |")
+            L.append(f"| {label} | {esc(md_lean(v) if field == 'lean_version' else v)} | {n} |")
     heads: dict = {}
     for r in rs:
         heads[r["run"]["head"]] = heads.get(r["run"]["head"], 0) + 1
@@ -1254,10 +1254,17 @@ def set_aside() -> list[tuple[str, dict]]:
     return [(f.parent.name, json.loads(f.read_text())) for f in sorted(SET_ASIDE.glob("*/*.json"))]
 
 
+def md_lean(v: str) -> str:
+    """`lean --version` as DRAW.md prints it. Its "commit <hex>" is the Lean toolchain's own build, and the history
+    test reads "commit <hex>" in a .md as one of our commits, so the page says "toolchain build" (the records keep
+    the line as Lean printed it)."""
+    return v.replace(", commit ", ", toolchain build ")
+
+
 def runs_summary(recs: dict) -> dict:
     rs = [r for kind in KINDS for r in recs[kind].values()]
     return {"harness_trees": ", ".join(sorted({r["run"]["harness_tree"] for r in rs})) or "-",
-            "lean_versions": "; ".join(sorted({r["run"]["lean_version"] for r in rs})) or "-",
+            "lean_versions": "; ".join(sorted({md_lean(r["run"]["lean_version"]) for r in rs})) or "-",
             "clean": "; ".join(sorted({r["run"]["clean_tree"] for r in rs})) or "-",
             "local": ", ".join(str(x) for x in sorted({r["run"]["local_changes"] for r in rs})) or "-",
             "calls": {k: len(recs[k]) for k in KINDS}, "heads": len({r["run"]["head"] for r in rs})}

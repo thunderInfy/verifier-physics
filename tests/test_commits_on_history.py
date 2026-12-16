@@ -130,6 +130,10 @@ FROZEN_UPSTREAM = {
         ("714601b",),
         "the Lean toolchain's build commit in `lean --version`, recorded by mutate.py; the file is pinned by sha256 in "
         "the G1-enc PREREG.md section 9 (tests/test_g1enc_prereg.py)"),
+    "research/next-paper/seeded-referee/draw/lean/*.json": (
+        ("714601b",),
+        "the Lean toolchain's build commit in `lean --version`, in the seeded draw's Lean records (lean/<kind>.json "
+        "and lean/set-aside/); hashed by draw/SHA256SUMS"),
 }
 
 # every text source type we commit (from `git ls-files` extensions on 2026-12-06, plus the source types we may add)
