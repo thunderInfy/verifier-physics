@@ -3,7 +3,8 @@
 # Lean statements of the scheme rows (generated, untrusted)
 
 How to read an entry. The heading names the theorem; then the scheme, the check whose exact verdict the
-theorem would certify, the guarantee label a kernel acceptance gives, and the named claims of the scheme whose rows in
+theorem would certify, the guarantee label certify gives that check when the kernel accepts every theorem of its
+group (the check's own caveats kept), and the named claims of the scheme whose rows in
 the relation table (physverify/schemes/claims.py) read that check. "Statement" is the plain form; "Lean" is the text
 the kernel is given, which is what counts. The generator runs no Lean: nothing here says whether the kernel accepted
 a statement (`python -m physverify.schemes --lean` on the scheme rows does that).
@@ -14,7 +15,8 @@ applied ((fun q => True) u is True), hypotheses that are True are dropped, the n
 PhysVerify. are dropped, and the cell states of a scalar scheme are named by their cell: qm2 0, qm1 0, q0 0, qp1 0,
 qp2 0 (vectors of one component, Fin 1 → ℝ) are u_{j-2}, u_{j-1}, u_j, u_{j+1}, u_{j+2}, and q 0 is u. A variable
 v_x of a per-cell statement is x: there lam is dt/dx and w_m1, w_0, w_p1 stand for lam·u_{j-1}, lam·u_j,
-lam·u_{j+1} (checks._scaled). A theorem ending in _sqrt says that every square-root argument of its companion is >= 0
+lam·u_{j+1} (checks._scaled). A name is renamed only where its new name is no other name of the statement, and a
+`fun` is applied only where no name of an argument would be captured by a binder of its body. A theorem ending in _sqrt says that every square-root argument of its companion is >= 0
 on the companion's domain (Lean's sqrt is 0 below 0, so the companion alone could say less than it seems).
 
 Generated, untrusted: this rendering is evidence for a human reader, not a proof.
@@ -44,7 +46,7 @@ Predicates (definitions in lean/PhysVerify/Scheme.lean):
 
 ### s0_consistency_0
 
-scheme `engquist-osher`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `engquist-osher`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -63,7 +65,7 @@ Lean:
 
 ### s0_consistency_0_sqrt
 
-scheme `engquist-osher`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `engquist-osher`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -82,7 +84,7 @@ Lean:
 
 ### s0_conservation_0
 
-scheme `engquist-osher`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `engquist-osher`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -100,7 +102,7 @@ Lean:
 
 ### s0_conservation_0_sqrt
 
-scheme `engquist-osher`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `engquist-osher`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -122,7 +124,7 @@ Lean:
 
 ### s0_monotonicity_0
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -149,7 +151,7 @@ Lean:
 
 ### s0_monotonicity_1
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -176,7 +178,7 @@ Lean:
 
 ### s0_monotonicity_2
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -203,7 +205,7 @@ Lean:
 
 ### s0_monotonicity_3
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -230,7 +232,7 @@ Lean:
 
 ### s0_monotonicity_4
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -257,7 +259,7 @@ Lean:
 
 ### s0_monotonicity_5
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -284,7 +286,7 @@ Lean:
 
 ### s0_monotonicity_6
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -311,7 +313,7 @@ Lean:
 
 ### s0_monotonicity_7
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -338,7 +340,7 @@ Lean:
 
 ### s0_monotonicity_8
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -365,7 +367,7 @@ Lean:
 
 ### s0_monotonicity_9
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -392,7 +394,7 @@ Lean:
 
 ### s0_monotonicity_10
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -419,7 +421,7 @@ Lean:
 
 ### s0_monotonicity_11
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -446,7 +448,7 @@ Lean:
 
 ### s0_monotonicity_12
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -473,7 +475,7 @@ Lean:
 
 ### s0_monotonicity_13
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -500,7 +502,7 @@ Lean:
 
 ### s0_monotonicity_14
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -527,7 +529,7 @@ Lean:
 
 ### s0_monotonicity_15
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -554,7 +556,7 @@ Lean:
 
 ### s0_monotonicity_16
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -581,7 +583,7 @@ Lean:
 
 ### s0_monotonicity_17
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -608,7 +610,7 @@ Lean:
 
 ### s0_monotonicity_18
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -635,7 +637,7 @@ Lean:
 
 ### s0_monotonicity_19
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -662,7 +664,7 @@ Lean:
 
 ### s0_monotonicity_20
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -689,7 +691,7 @@ Lean:
 
 ### s0_monotonicity_21
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -716,7 +718,7 @@ Lean:
 
 ### s0_monotonicity_22
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -743,7 +745,7 @@ Lean:
 
 ### s0_monotonicity_23
 
-scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `engquist-osher`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -772,7 +774,7 @@ Lean:
 
 ### s1_consistency_0
 
-scheme `lax-friedrichs`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `lax-friedrichs`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -791,7 +793,7 @@ Lean:
 
 ### s1_conservation_0
 
-scheme `lax-friedrichs`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `lax-friedrichs`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -809,7 +811,7 @@ Lean:
 
 ### s1_monotonicity_0
 
-scheme `lax-friedrichs`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `lax-friedrichs`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -833,7 +835,7 @@ Lean:
 
 ### s1_monotonicity_1
 
-scheme `lax-friedrichs`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `lax-friedrichs`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -857,7 +859,7 @@ Lean:
 
 ### s1_monotonicity_2
 
-scheme `lax-friedrichs`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `lax-friedrichs`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -883,7 +885,7 @@ Lean:
 
 ### s2_consistency_0
 
-scheme `roe-harten-fix`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `roe-harten-fix`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -902,7 +904,7 @@ Lean:
 
 ### s2_consistency_0_sqrt
 
-scheme `roe-harten-fix`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `roe-harten-fix`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -923,7 +925,7 @@ Lean:
 
 ### s2_conservation_0
 
-scheme `roe-harten-fix`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `roe-harten-fix`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -941,7 +943,7 @@ Lean:
 
 ### s2_conservation_0_sqrt
 
-scheme `roe-harten-fix`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `roe-harten-fix`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -964,7 +966,7 @@ Lean:
 
 ### s2_entropy_stability_ref
 
-scheme `roe-harten-fix`, check `entropy_stability` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (SUFFICIENT)
+scheme `roe-harten-fix`, check `entropy_stability` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean); semi-discrete inequality only, time stepping not certified"; bears on: selects_entropy_solution_semidiscrete (SUFFICIENT)
 
 Statement:
 
@@ -984,7 +986,7 @@ Lean:
 
 ### s2_entropy_stability_ref_sqrt
 
-scheme `roe-harten-fix`, check `entropy_stability` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (SUFFICIENT)
+scheme `roe-harten-fix`, check `entropy_stability` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean); semi-discrete inequality only, time stepping not certified"; bears on: selects_entropy_solution_semidiscrete (SUFFICIENT)
 
 Statement:
 
@@ -1007,7 +1009,7 @@ Lean:
 
 ### s3_consistency_0
 
-scheme `rusanov`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `rusanov`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -1026,7 +1028,7 @@ Lean:
 
 ### s3_consistency_0_sqrt
 
-scheme `rusanov`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `rusanov`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -1047,7 +1049,7 @@ Lean:
 
 ### s3_conservation_0
 
-scheme `rusanov`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `rusanov`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -1065,7 +1067,7 @@ Lean:
 
 ### s3_conservation_0_sqrt
 
-scheme `rusanov`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `rusanov`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -1089,7 +1091,7 @@ Lean:
 
 ### s3_monotonicity_0
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1118,7 +1120,7 @@ Lean:
 
 ### s3_monotonicity_1
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1147,7 +1149,7 @@ Lean:
 
 ### s3_monotonicity_2
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1176,7 +1178,7 @@ Lean:
 
 ### s3_monotonicity_3
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1205,7 +1207,7 @@ Lean:
 
 ### s3_monotonicity_4
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1234,7 +1236,7 @@ Lean:
 
 ### s3_monotonicity_5
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1263,7 +1265,7 @@ Lean:
 
 ### s3_monotonicity_6
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1292,7 +1294,7 @@ Lean:
 
 ### s3_monotonicity_7
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1321,7 +1323,7 @@ Lean:
 
 ### s3_monotonicity_8
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1350,7 +1352,7 @@ Lean:
 
 ### s3_monotonicity_9
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1379,7 +1381,7 @@ Lean:
 
 ### s3_monotonicity_10
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1408,7 +1410,7 @@ Lean:
 
 ### s3_monotonicity_11
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1437,7 +1439,7 @@ Lean:
 
 ### s3_monotonicity_12
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1466,7 +1468,7 @@ Lean:
 
 ### s3_monotonicity_13
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1495,7 +1497,7 @@ Lean:
 
 ### s3_monotonicity_14
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1524,7 +1526,7 @@ Lean:
 
 ### s3_monotonicity_15
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1553,7 +1555,7 @@ Lean:
 
 ### s3_monotonicity_16
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1582,7 +1584,7 @@ Lean:
 
 ### s3_monotonicity_17
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1611,7 +1613,7 @@ Lean:
 
 ### s3_monotonicity_18
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1640,7 +1642,7 @@ Lean:
 
 ### s3_monotonicity_19
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1669,7 +1671,7 @@ Lean:
 
 ### s3_monotonicity_20
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1698,7 +1700,7 @@ Lean:
 
 ### s3_monotonicity_21
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1727,7 +1729,7 @@ Lean:
 
 ### s3_monotonicity_22
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1756,7 +1758,7 @@ Lean:
 
 ### s3_monotonicity_23
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1785,7 +1787,7 @@ Lean:
 
 ### s3_monotonicity_24
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1814,7 +1816,7 @@ Lean:
 
 ### s3_monotonicity_25
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1843,7 +1845,7 @@ Lean:
 
 ### s3_monotonicity_26
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1872,7 +1874,7 @@ Lean:
 
 ### s3_monotonicity_27
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1901,7 +1903,7 @@ Lean:
 
 ### s3_monotonicity_28
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1930,7 +1932,7 @@ Lean:
 
 ### s3_monotonicity_29
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1959,7 +1961,7 @@ Lean:
 
 ### s3_monotonicity_30
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -1988,7 +1990,7 @@ Lean:
 
 ### s3_monotonicity_31
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2017,7 +2019,7 @@ Lean:
 
 ### s3_monotonicity_32
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2046,7 +2048,7 @@ Lean:
 
 ### s3_monotonicity_33
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2075,7 +2077,7 @@ Lean:
 
 ### s3_monotonicity_34
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2104,7 +2106,7 @@ Lean:
 
 ### s3_monotonicity_35
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2133,7 +2135,7 @@ Lean:
 
 ### s3_monotonicity_36
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2162,7 +2164,7 @@ Lean:
 
 ### s3_monotonicity_37
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2191,7 +2193,7 @@ Lean:
 
 ### s3_monotonicity_38
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2220,7 +2222,7 @@ Lean:
 
 ### s3_monotonicity_39
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2249,7 +2251,7 @@ Lean:
 
 ### s3_monotonicity_40
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2278,7 +2280,7 @@ Lean:
 
 ### s3_monotonicity_41
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2307,7 +2309,7 @@ Lean:
 
 ### s3_monotonicity_42
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2336,7 +2338,7 @@ Lean:
 
 ### s3_monotonicity_43
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2365,7 +2367,7 @@ Lean:
 
 ### s3_monotonicity_44
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2394,7 +2396,7 @@ Lean:
 
 ### s3_monotonicity_45
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2423,7 +2425,7 @@ Lean:
 
 ### s3_monotonicity_46
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2452,7 +2454,7 @@ Lean:
 
 ### s3_monotonicity_47
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2481,7 +2483,7 @@ Lean:
 
 ### s3_monotonicity_48
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2510,7 +2512,7 @@ Lean:
 
 ### s3_monotonicity_49
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2539,7 +2541,7 @@ Lean:
 
 ### s3_monotonicity_50
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2568,7 +2570,7 @@ Lean:
 
 ### s3_monotonicity_51
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2597,7 +2599,7 @@ Lean:
 
 ### s3_monotonicity_52
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2626,7 +2628,7 @@ Lean:
 
 ### s3_monotonicity_53
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2655,7 +2657,7 @@ Lean:
 
 ### s3_monotonicity_54
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2684,7 +2686,7 @@ Lean:
 
 ### s3_monotonicity_55
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2713,7 +2715,7 @@ Lean:
 
 ### s3_monotonicity_56
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2742,7 +2744,7 @@ Lean:
 
 ### s3_monotonicity_57
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2771,7 +2773,7 @@ Lean:
 
 ### s3_monotonicity_58
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2800,7 +2802,7 @@ Lean:
 
 ### s3_monotonicity_59
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2829,7 +2831,7 @@ Lean:
 
 ### s3_monotonicity_60
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2858,7 +2860,7 @@ Lean:
 
 ### s3_monotonicity_61
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2887,7 +2889,7 @@ Lean:
 
 ### s3_monotonicity_62
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2916,7 +2918,7 @@ Lean:
 
 ### s3_monotonicity_63
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2945,7 +2947,7 @@ Lean:
 
 ### s3_monotonicity_64
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -2974,7 +2976,7 @@ Lean:
 
 ### s3_monotonicity_65
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3003,7 +3005,7 @@ Lean:
 
 ### s3_monotonicity_66
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3032,7 +3034,7 @@ Lean:
 
 ### s3_monotonicity_67
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3061,7 +3063,7 @@ Lean:
 
 ### s3_monotonicity_68
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3090,7 +3092,7 @@ Lean:
 
 ### s3_monotonicity_69
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3119,7 +3121,7 @@ Lean:
 
 ### s3_monotonicity_70
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3148,7 +3150,7 @@ Lean:
 
 ### s3_monotonicity_71
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3177,7 +3179,7 @@ Lean:
 
 ### s3_monotonicity_72
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3206,7 +3208,7 @@ Lean:
 
 ### s3_monotonicity_73
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3235,7 +3237,7 @@ Lean:
 
 ### s3_monotonicity_74
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3264,7 +3266,7 @@ Lean:
 
 ### s3_monotonicity_75
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3293,7 +3295,7 @@ Lean:
 
 ### s3_monotonicity_76
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3322,7 +3324,7 @@ Lean:
 
 ### s3_monotonicity_77
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3351,7 +3353,7 @@ Lean:
 
 ### s3_monotonicity_78
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3380,7 +3382,7 @@ Lean:
 
 ### s3_monotonicity_79
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3409,7 +3411,7 @@ Lean:
 
 ### s3_monotonicity_80
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3438,7 +3440,7 @@ Lean:
 
 ### s3_monotonicity_81
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3467,7 +3469,7 @@ Lean:
 
 ### s3_monotonicity_82
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3496,7 +3498,7 @@ Lean:
 
 ### s3_monotonicity_83
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3525,7 +3527,7 @@ Lean:
 
 ### s3_monotonicity_84
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3554,7 +3556,7 @@ Lean:
 
 ### s3_monotonicity_85
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3583,7 +3585,7 @@ Lean:
 
 ### s3_monotonicity_86
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3612,7 +3614,7 @@ Lean:
 
 ### s3_monotonicity_87
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3641,7 +3643,7 @@ Lean:
 
 ### s3_monotonicity_88
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3670,7 +3672,7 @@ Lean:
 
 ### s3_monotonicity_89
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3699,7 +3701,7 @@ Lean:
 
 ### s3_monotonicity_90
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3728,7 +3730,7 @@ Lean:
 
 ### s3_monotonicity_91
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3757,7 +3759,7 @@ Lean:
 
 ### s3_monotonicity_92
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3786,7 +3788,7 @@ Lean:
 
 ### s3_monotonicity_93
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3815,7 +3817,7 @@ Lean:
 
 ### s3_monotonicity_94
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3844,7 +3846,7 @@ Lean:
 
 ### s3_monotonicity_95
 
-scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `rusanov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3875,7 +3877,7 @@ Lean:
 
 ### s4_conservation_0
 
-scheme `godunov`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `godunov`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -3893,7 +3895,7 @@ Lean:
 
 ### s4_conservation_0_sqrt
 
-scheme `godunov`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `godunov`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -3917,7 +3919,7 @@ Lean:
 
 ### s4_monotonicity_0
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3945,7 +3947,7 @@ Lean:
 
 ### s4_monotonicity_1
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -3973,7 +3975,7 @@ Lean:
 
 ### s4_monotonicity_2
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4001,7 +4003,7 @@ Lean:
 
 ### s4_monotonicity_3
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4029,7 +4031,7 @@ Lean:
 
 ### s4_monotonicity_4
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4057,7 +4059,7 @@ Lean:
 
 ### s4_monotonicity_5
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4085,7 +4087,7 @@ Lean:
 
 ### s4_monotonicity_6
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4113,7 +4115,7 @@ Lean:
 
 ### s4_monotonicity_7
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4141,7 +4143,7 @@ Lean:
 
 ### s4_monotonicity_8
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4169,7 +4171,7 @@ Lean:
 
 ### s4_monotonicity_9
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4197,7 +4199,7 @@ Lean:
 
 ### s4_monotonicity_10
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4225,7 +4227,7 @@ Lean:
 
 ### s4_monotonicity_11
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4253,7 +4255,7 @@ Lean:
 
 ### s4_monotonicity_12
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4281,7 +4283,7 @@ Lean:
 
 ### s4_monotonicity_13
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4309,7 +4311,7 @@ Lean:
 
 ### s4_monotonicity_14
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4337,7 +4339,7 @@ Lean:
 
 ### s4_monotonicity_15
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4365,7 +4367,7 @@ Lean:
 
 ### s4_monotonicity_16
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4393,7 +4395,7 @@ Lean:
 
 ### s4_monotonicity_17
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4421,7 +4423,7 @@ Lean:
 
 ### s4_monotonicity_18
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4449,7 +4451,7 @@ Lean:
 
 ### s4_monotonicity_19
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4477,7 +4479,7 @@ Lean:
 
 ### s4_monotonicity_20
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4505,7 +4507,7 @@ Lean:
 
 ### s4_monotonicity_21
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4533,7 +4535,7 @@ Lean:
 
 ### s4_monotonicity_22
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4561,7 +4563,7 @@ Lean:
 
 ### s4_monotonicity_23
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4589,7 +4591,7 @@ Lean:
 
 ### s4_monotonicity_24
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4618,7 +4620,7 @@ Lean:
 
 ### s4_monotonicity_25
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4647,7 +4649,7 @@ Lean:
 
 ### s4_monotonicity_26
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4676,7 +4678,7 @@ Lean:
 
 ### s4_monotonicity_27
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4705,7 +4707,7 @@ Lean:
 
 ### s4_monotonicity_28
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4734,7 +4736,7 @@ Lean:
 
 ### s4_monotonicity_29
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4763,7 +4765,7 @@ Lean:
 
 ### s4_monotonicity_30
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4792,7 +4794,7 @@ Lean:
 
 ### s4_monotonicity_31
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4821,7 +4823,7 @@ Lean:
 
 ### s4_monotonicity_32
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4850,7 +4852,7 @@ Lean:
 
 ### s4_monotonicity_33
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4879,7 +4881,7 @@ Lean:
 
 ### s4_monotonicity_34
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4908,7 +4910,7 @@ Lean:
 
 ### s4_monotonicity_35
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4937,7 +4939,7 @@ Lean:
 
 ### s4_monotonicity_36
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4966,7 +4968,7 @@ Lean:
 
 ### s4_monotonicity_37
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -4995,7 +4997,7 @@ Lean:
 
 ### s4_monotonicity_38
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5024,7 +5026,7 @@ Lean:
 
 ### s4_monotonicity_39
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5053,7 +5055,7 @@ Lean:
 
 ### s4_monotonicity_40
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5082,7 +5084,7 @@ Lean:
 
 ### s4_monotonicity_41
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5111,7 +5113,7 @@ Lean:
 
 ### s4_monotonicity_42
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5140,7 +5142,7 @@ Lean:
 
 ### s4_monotonicity_43
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5169,7 +5171,7 @@ Lean:
 
 ### s4_monotonicity_44
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5198,7 +5200,7 @@ Lean:
 
 ### s4_monotonicity_45
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5227,7 +5229,7 @@ Lean:
 
 ### s4_monotonicity_46
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5256,7 +5258,7 @@ Lean:
 
 ### s4_monotonicity_47
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5285,7 +5287,7 @@ Lean:
 
 ### s4_monotonicity_48
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5314,7 +5316,7 @@ Lean:
 
 ### s4_monotonicity_49
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5343,7 +5345,7 @@ Lean:
 
 ### s4_monotonicity_50
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5372,7 +5374,7 @@ Lean:
 
 ### s4_monotonicity_51
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5401,7 +5403,7 @@ Lean:
 
 ### s4_monotonicity_52
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5430,7 +5432,7 @@ Lean:
 
 ### s4_monotonicity_53
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5459,7 +5461,7 @@ Lean:
 
 ### s4_monotonicity_54
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5488,7 +5490,7 @@ Lean:
 
 ### s4_monotonicity_55
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5517,7 +5519,7 @@ Lean:
 
 ### s4_monotonicity_56
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5546,7 +5548,7 @@ Lean:
 
 ### s4_monotonicity_57
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5575,7 +5577,7 @@ Lean:
 
 ### s4_monotonicity_58
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5604,7 +5606,7 @@ Lean:
 
 ### s4_monotonicity_59
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5633,7 +5635,7 @@ Lean:
 
 ### s4_monotonicity_60
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5662,7 +5664,7 @@ Lean:
 
 ### s4_monotonicity_61
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5691,7 +5693,7 @@ Lean:
 
 ### s4_monotonicity_62
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5720,7 +5722,7 @@ Lean:
 
 ### s4_monotonicity_63
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5749,7 +5751,7 @@ Lean:
 
 ### s4_monotonicity_64
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5778,7 +5780,7 @@ Lean:
 
 ### s4_monotonicity_65
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5807,7 +5809,7 @@ Lean:
 
 ### s4_monotonicity_66
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5836,7 +5838,7 @@ Lean:
 
 ### s4_monotonicity_67
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5865,7 +5867,7 @@ Lean:
 
 ### s4_monotonicity_68
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5894,7 +5896,7 @@ Lean:
 
 ### s4_monotonicity_69
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5923,7 +5925,7 @@ Lean:
 
 ### s4_monotonicity_70
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5952,7 +5954,7 @@ Lean:
 
 ### s4_monotonicity_71
 
-scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `godunov`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -5983,7 +5985,7 @@ Lean:
 
 ### s5_conservation_0
 
-scheme `broken-nonconservative`, check `conservation` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `broken-nonconservative`, check `conservation` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -6002,7 +6004,7 @@ Lean:
 
 ### s5_conservation_0_sqrt
 
-scheme `broken-nonconservative`, check `conservation` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `broken-nonconservative`, check `conservation` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -6021,7 +6023,7 @@ Lean:
 
 ### s5_monotonicity_0
 
-scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
+scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
 Statement:
 
@@ -6046,7 +6048,7 @@ Lean:
 
 ### s5_monotonicity_1
 
-scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
+scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
 Statement:
 
@@ -6071,7 +6073,7 @@ Lean:
 
 ### s5_monotonicity_2
 
-scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
+scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
 Statement:
 
@@ -6096,7 +6098,7 @@ Lean:
 
 ### s5_monotonicity_3
 
-scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
+scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
 Statement:
 
@@ -6121,7 +6123,7 @@ Lean:
 
 ### s5_monotonicity_4
 
-scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
+scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
 Statement:
 
@@ -6146,7 +6148,7 @@ Lean:
 
 ### s5_monotonicity_5
 
-scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
+scheme `broken-nonconservative`, check `monotonicity` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean, per cell; cover in exact Python)"; bears on: correct_shock_speed (SUFFICIENT), monotone_under_cfl (EQUIVALENT), selects_entropy_solution (SUFFICIENT)
 
 Statement:
 
@@ -6173,7 +6175,7 @@ Lean:
 
 ### s6_consistency_0
 
-scheme `broken-roe-no-entropy-fix`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `broken-roe-no-entropy-fix`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -6192,7 +6194,7 @@ Lean:
 
 ### s6_consistency_0_sqrt
 
-scheme `broken-roe-no-entropy-fix`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `broken-roe-no-entropy-fix`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -6211,7 +6213,7 @@ Lean:
 
 ### s6_conservation_0
 
-scheme `broken-roe-no-entropy-fix`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `broken-roe-no-entropy-fix`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -6229,7 +6231,7 @@ Lean:
 
 ### s6_conservation_0_sqrt
 
-scheme `broken-roe-no-entropy-fix`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+scheme `broken-roe-no-entropy-fix`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
 
 Statement:
 
@@ -6250,7 +6252,7 @@ Lean:
 
 ### s6_entropy_stability_ref
 
-scheme `broken-roe-no-entropy-fix`, check `entropy_stability` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: entropy_stable_tadmor (EQUIVALENT), selects_entropy_solution_semidiscrete (SUFFICIENT)
+scheme `broken-roe-no-entropy-fix`, check `entropy_stability` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean); semi-discrete inequality only, time stepping not certified"; bears on: entropy_stable_tadmor (EQUIVALENT), selects_entropy_solution_semidiscrete (SUFFICIENT)
 
 Statement:
 
@@ -6270,7 +6272,7 @@ Lean:
 
 ### s6_entropy_stability_ref_sqrt
 
-scheme `broken-roe-no-entropy-fix`, check `entropy_stability` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: entropy_stable_tadmor (EQUIVALENT), selects_entropy_solution_semidiscrete (SUFFICIENT)
+scheme `broken-roe-no-entropy-fix`, check `entropy_stability` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean); semi-discrete inequality only, time stepping not certified"; bears on: entropy_stable_tadmor (EQUIVALENT), selects_entropy_solution_semidiscrete (SUFFICIENT)
 
 Statement:
 
@@ -6289,7 +6291,7 @@ Lean:
 
 ### s6_monotonicity_ref
 
-scheme `broken-roe-no-entropy-fix`, check `monotonicity` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `broken-roe-no-entropy-fix`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -6308,7 +6310,7 @@ Lean:
 
 ### s6_monotonicity_ref_sqrt
 
-scheme `broken-roe-no-entropy-fix`, check `monotonicity` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
+scheme `broken-roe-no-entropy-fix`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: correct_shock_speed (SUFFICIENT), selects_entropy_solution (SUFFICIENT), monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -6329,7 +6331,7 @@ Lean:
 
 ### s6_steady_nonentropy_step_ref
 
-scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: selects_entropy_solution (NECESSARY)
+scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution (NECESSARY)
 
 Statement:
 
@@ -6355,7 +6357,7 @@ Lean:
 
 ### s6_steady_nonentropy_step_ref_sqrt
 
-scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: selects_entropy_solution (NECESSARY)
+scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution (NECESSARY)
 
 Statement:
 
@@ -6376,7 +6378,7 @@ Lean:
 
 ### s6_steady_nonentropy_step_semidiscrete_ref
 
-scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step_semidiscrete` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (NECESSARY)
+scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step_semidiscrete` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (NECESSARY)
 
 Statement:
 
@@ -6400,7 +6402,7 @@ Lean:
 
 ### s6_steady_nonentropy_step_semidiscrete_ref_sqrt
 
-scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step_semidiscrete` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (NECESSARY)
+scheme `broken-roe-no-entropy-fix`, check `steady_nonentropy_step_semidiscrete` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: selects_entropy_solution_semidiscrete (NECESSARY)
 
 Statement:
 
@@ -6423,7 +6425,7 @@ Lean:
 
 ### s7_consistency_0
 
-scheme `broken-rusanov-wide-cfl`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT)
+scheme `broken-rusanov-wide-cfl`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT)
 
 Statement:
 
@@ -6442,7 +6444,7 @@ Lean:
 
 ### s7_consistency_0_sqrt
 
-scheme `broken-rusanov-wide-cfl`, check `consistency` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT)
+scheme `broken-rusanov-wide-cfl`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT)
 
 Statement:
 
@@ -6463,7 +6465,7 @@ Lean:
 
 ### s7_conservation_0
 
-scheme `broken-rusanov-wide-cfl`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT)
+scheme `broken-rusanov-wide-cfl`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT)
 
 Statement:
 
@@ -6481,7 +6483,7 @@ Lean:
 
 ### s7_conservation_0_sqrt
 
-scheme `broken-rusanov-wide-cfl`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT)
+scheme `broken-rusanov-wide-cfl`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT)
 
 Statement:
 
@@ -6505,7 +6507,7 @@ Lean:
 
 ### s7_monotonicity_ref
 
-scheme `broken-rusanov-wide-cfl`, check `monotonicity` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: monotone_under_cfl (EQUIVALENT)
+scheme `broken-rusanov-wide-cfl`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -6524,7 +6526,7 @@ Lean:
 
 ### s7_monotonicity_ref_sqrt
 
-scheme `broken-rusanov-wide-cfl`, check `monotonicity` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: monotone_under_cfl (EQUIVALENT)
+scheme `broken-rusanov-wide-cfl`, check `monotonicity` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: monotone_under_cfl (EQUIVALENT)
 
 Statement:
 
@@ -6550,7 +6552,7 @@ Lean:
 
 ### s8_consistency_0
 
-scheme `broken-scaled-flux`, check `consistency` (REFUTED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: consistent (EQUIVALENT)
+scheme `broken-scaled-flux`, check `consistency` (REFUTED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT)
 
 Statement:
 
@@ -6570,7 +6572,7 @@ Lean:
 
 ### s8_conservation_0
 
-scheme `broken-scaled-flux`, check `conservation` (VERIFIED in exact Python), label if the kernel accepts: "proven (Lean)"; bears on: conservative (EQUIVALENT)
+scheme `broken-scaled-flux`, check `conservation` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: conservative (EQUIVALENT)
 
 Statement:
 

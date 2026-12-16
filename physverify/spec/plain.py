@@ -29,7 +29,8 @@ PREDICATES = {
     "LocalMaxPrinciple H": "H lies between any bounds of its stencil values",
     "MonotoneVec H": "H is non-decreasing in every stencil value"}
 LEGEND = """How to read an entry. The heading names the theorem; then the scheme, the check whose exact verdict the
-theorem would certify, the guarantee label a kernel acceptance gives, and the named claims of the scheme whose rows in
+theorem would certify, the guarantee label certify gives that check when the kernel accepts every theorem of its
+group (the check's own caveats kept), and the named claims of the scheme whose rows in
 the relation table (physverify/schemes/claims.py) read that check. "Statement" is the plain form; "Lean" is the text
 the kernel is given, which is what counts. The generator runs no Lean: nothing here says whether the kernel accepted
 a statement (`python -m physverify.schemes --lean` on the scheme rows does that).
@@ -40,7 +41,8 @@ applied ((fun q => True) u is True), hypotheses that are True are dropped, the n
 PhysVerify. are dropped, and the cell states of a scalar scheme are named by their cell: qm2 0, qm1 0, q0 0, qp1 0,
 qp2 0 (vectors of one component, Fin 1 → ℝ) are u_{j-2}, u_{j-1}, u_j, u_{j+1}, u_{j+2}, and q 0 is u. A variable
 v_x of a per-cell statement is x: there lam is dt/dx and w_m1, w_0, w_p1 stand for lam·u_{j-1}, lam·u_j,
-lam·u_{j+1} (checks._scaled). A theorem ending in _sqrt says that every square-root argument of its companion is >= 0
+lam·u_{j+1} (checks._scaled). A name is renamed only where its new name is no other name of the statement, and a
+`fun` is applied only where no name of an argument would be captured by a binder of its body. A theorem ending in _sqrt says that every square-root argument of its companion is >= 0
 on the companion's domain (Lean's sqrt is 0 below 0, so the companion alone could say less than it seems).
 
 Generated, untrusted: this rendering is evidence for a human reader, not a proof."""
@@ -212,50 +214,97 @@ def _subst(n, env: dict):
     return (k, *(_subst(x, env) if isinstance(x, tuple) else x for x in n[1:]))
 
 
-def clean(n, scalar: set):
-    """The plain form's tree: no brackets or ascriptions, applied `fun`s applied, (-1)*x as -x, the scalar cell
-    states (names in `scalar`, of type Fin 1 → ℝ) applied to 0 as one name."""
+def _ids(n, out: set) -> set:
+    """Every name in the tree: variables, binders, function names."""
+    if isinstance(n, tuple):
+        if n[0] == "id":
+            out.add(n[1])
+        out |= _bound(n, set(), deep=False)
+        for x in n[1:]:
+            for y in (x if isinstance(x, list) else [x]):
+                if isinstance(y, tuple):
+                    _ids(y, out)
+    return out
+
+
+def _bound(n, out: set, deep: bool = True) -> set:
+    """The names a binder in the tree binds (only at its root if not deep)."""
+    if isinstance(n, tuple):
+        if n[0] == "forall":
+            out |= {v for br, names, _ in n[1] if br != "[" for v in names}
+        if n[0] == "fun":
+            out |= set(n[1])
+        for x in n[1:] if deep else ():
+            for y in (x if isinstance(x, list) else [x]):
+                if isinstance(y, tuple):
+                    _bound(y, out)
+    return out
+
+
+def context(tree) -> dict:
+    """What the plain form renames in this statement: `scalar`, the names bound with type Fin 1 → ℝ, and `ren`, name
+    -> shown name: a scalar cell state by its cell (STATE), v_x as x, each only if the shown name is no other name
+    of the statement and no other rename's (so two names never print alike)."""
+    ids, scalar, ren = _ids(tree, set()), _scalar_names(tree, set()), {}
+    wanted = [(s, STATE[s]) for s in sorted(scalar) if s in STATE]
+    wanted += [(s, s[2:]) for s in sorted(ids) if s.startswith("v_") and len(s) > 2]
+    for s, shown in wanted:
+        if shown not in ids and shown not in ren.values():
+            ren[s] = shown
+    return {"scalar": scalar, "ren": ren}
+
+
+NONE = {"scalar": set(), "ren": {}}
+
+
+def clean(n, ctx: dict = NONE):
+    """The plain form's tree: no brackets or ascriptions, a `fun` applied to its arguments replaced by its body with
+    the arguments put in (before anything is renamed, and not where a name in an argument would be captured by a
+    binder of the body), (-1)*x as -x, a renamed scalar cell state applied to 0 as its shown name."""
     k = n[0]
     if k in ("paren", "ascr"):
-        return clean(n[1], scalar)
+        return clean(n[1], ctx)
     if k == "app":
-        head, args = clean(n[1], scalar), [clean(x, scalar) for x in n[2]]
-        if head[0] == "fun" and len(args) == len(head[1]):
-            return clean(_subst(head[3], dict(zip(head[1], args))), scalar)
-        if head[0] == "id" and head[1] in scalar and args == [("num", "0")]:
-            return ("id", STATE.get(head[1], head[1]))
+        head = n[1]
+        while head[0] == "paren":
+            head = head[1]
+        if head[0] == "fun" and len(n[2]) == len(head[1]):
+            free = set().union(*(_ids(x, set()) for x in n[2]))
+            if not free & _bound(head[3], set()):
+                return clean(_subst(head[3], dict(zip(head[1], n[2]))), ctx)
+        head, args = clean(n[1], ctx), [clean(x, ctx) for x in n[2]]
+        if head[0] == "id" and head[1] in ctx["scalar"] and head[1] in ctx["ren"] and args == [("num", "0")]:
+            return head
         return ("app", head, args)
     if k == "bin":
-        a, b = clean(n[2], scalar), clean(n[3], scalar)
+        a, b = clean(n[2], ctx), clean(n[3], ctx)
         if n[1] == "*" and a == ("neg", ("num", "1")):
             return ("neg", b)
         return ("bin", n[1], a, b)
     if k in ("not", "neg", "inv"):
-        return (k, clean(n[1], scalar))
+        return (k, clean(n[1], ctx))
     if k == "fun":
-        return ("fun", n[1], n[2], clean(n[3], scalar))
+        return ("fun", n[1], n[2], clean(n[3], ctx))
     if k == "forall":
-        return ("forall", n[1], clean(n[2], scalar))
+        return ("forall", n[1], clean(n[2], ctx))
     return n
 
 
-def _name(s: str, scalar: set) -> str:
-    if s in scalar:
-        return STATE.get(s, s)
-    if s.startswith("v_"):
-        return s[2:]
+def _name(s: str, ctx: dict) -> str:
+    if s in ctx["ren"]:
+        return ctx["ren"][s]
     return {"Real.sqrt": "sqrt"}.get(s, s.removeprefix("PhysVerify.Scheme.").removeprefix("PhysVerify."))
 
 
-def show(n, scalar: set) -> tuple[str, int]:
+def show(n, ctx: dict = NONE) -> tuple[str, int]:
     """(text, precedence) of a cleaned tree."""
     k = n[0]
 
     def wrap(x, p):
-        text, q = show(x, scalar)
+        text, q = show(x, ctx)
         return f"({text})" if q < p else text
     if k == "id":
-        return _name(n[1], scalar), 100
+        return _name(n[1], ctx), 100
     if k == "num":
         return n[1], 100
     if k == "neg":
@@ -272,23 +321,23 @@ def show(n, scalar: set) -> tuple[str, int]:
         rhs = wrap(n[3], 101 if n[3][0] == "neg" and p >= 65 else p + (assoc != "r"))      # 1 - (-1), not 1 - -1
         return wrap(n[2], p + (assoc != "l")) + op + rhs, p
     if k == "app":
-        return f"{wrap(n[1], 100)}({', '.join(show(x, scalar)[0] for x in n[2])})", 100
+        return f"{wrap(n[1], 100)}({', '.join(show(x, ctx)[0] for x in n[2])})", 100
     if k == "fun":
-        return f"({', '.join(_name(v, scalar) for v in n[1])}) ↦ {show(n[3], scalar)[0]}", 0
-    return "∀ " + _binders(n[1], scalar) + ", " + show(n[2], scalar)[0], 0
+        return f"({', '.join(_name(v, ctx) for v in n[1])}) ↦ {show(n[3], ctx)[0]}", 0
+    return "∀ " + _binders(n[1], ctx) + ", " + show(n[2], ctx)[0], 0
 
 
-def _binders(groups, scalar: set) -> str:
+def _binders(groups, ctx: dict) -> str:
     parts = []
     for br, names, typ in groups:
         if br == "[":
-            parts.append(f"[{show(clean(names, scalar), scalar)[0]}]")
+            parts.append(f"[{show(clean(names, ctx), ctx)[0]}]")
         elif typ == ("id", "ℝ"):
-            parts.append("real " + ", ".join(_name(v, scalar) for v in names))
+            parts.append("real " + ", ".join(_name(v, ctx) for v in names))
         elif typ == SCALAR:
-            parts.append("states " + ", ".join(_name(v, scalar) for v in names))
+            parts.append("states " + ", ".join(_name(v, ctx) for v in names))
         else:
-            parts.append(", ".join(names) + " : " + show(clean(typ, scalar), scalar)[0])
+            parts.append(", ".join(names) + " : " + show(clean(typ, ctx), ctx)[0])
     return "; ".join(parts)
 
 
@@ -306,17 +355,17 @@ def _scalar_names(n, out: set) -> set:
     return out
 
 
-def outline(n, scalar: set, depth: int = 0, then: bool = False) -> list[str]:
+def outline(n, ctx: dict, depth: int = 0, then: bool = False) -> list[str]:
     """The cleaned tree as indented lines: binders, each hypothesis ('if'), the conclusion ('then' after a
     hypothesis); a conjunction as a list of its parts; a negation as 'it is not the case that:'."""
     pad = "  " * depth
     if n[0] == "forall":
-        return [f"{pad}for all {_binders(n[1], scalar)}:"] + outline(n[2], scalar, depth + 1, then)
+        return [f"{pad}for all {_binders(n[1], ctx)}:"] + outline(n[2], ctx, depth + 1, then)
     if n[0] == "not":
-        return [f"{pad}it is not the case that:"] + outline(n[1], scalar, depth + 1)
+        return [f"{pad}it is not the case that:"] + outline(n[1], ctx, depth + 1)
     if n[0] == "bin" and n[1] == "→":
-        rest = outline(n[3], scalar, depth, True)
-        return rest if n[2] == ("id", "True") else [f"{pad}if {show(n[2], scalar)[0]}"] + rest
+        rest = outline(n[3], ctx, depth, True)
+        return rest if n[2] == ("id", "True") else [f"{pad}if {show(n[2], ctx)[0]}"] + rest
     if n[0] == "bin" and n[1] == "∧":
         parts, x = [], n
         while x[0] == "bin" and x[1] == "∧":
@@ -324,10 +373,10 @@ def outline(n, scalar: set, depth: int = 0, then: bool = False) -> list[str]:
             x = x[3]
         out = [f"{pad}{'then ' if then else ''}all of:"]
         for p in parts + [x]:
-            sub = outline(p, scalar, depth + 2)
+            sub = outline(p, ctx, depth + 2)
             out += [f"{pad}  - {sub[0].strip()}"] + sub[1:]
         return out
-    return [f"{pad}{'then ' if then else ''}{show(n, scalar)[0]}"]
+    return [f"{pad}{'then ' if then else ''}{show(n, ctx)[0]}"]
 
 
 def statement(text: str) -> list[str]:
@@ -337,8 +386,8 @@ def statement(text: str) -> list[str]:
         tree = parse(text)
     except ValueError as ex:
         return [f"(no plain form: {ex})"]
-    scalar = _scalar_names(tree, set())
-    return outline(clean(tree, scalar), scalar)
+    ctx = context(tree)
+    return outline(clean(tree, ctx), ctx)
 
 
 def render(statements: list[dict]) -> str:
@@ -355,8 +404,9 @@ def render(statements: list[dict]) -> str:
         mine = [s for s in statements if s["scheme"] == sc]
         lines += ["", f"## {sc}: {mine[0]['scheme_name']}"]
         for s in mine:
-            about = (f"scheme `{sc}`, check `{s['check']}` ({s['status']} in exact Python), label if the kernel "
-                     f"accepts: \"{s['label']}\"; bears on: {', '.join(s['claims']) or 'no named claim'}")
+            about = (f"scheme `{sc}`, check `{s['check']}` ({s['status']} in exact Python), label if every theorem "
+                     f"of this check's group is accepted: \"{s['label']}\"; bears on: "
+                     f"{', '.join(s['claims']) or 'no named claim'}")
             if "not_stated" in s:
                 lines += ["", f"- check `{s['check']}` ({s['status']}): no Lean statement: {s['not_stated']}"]
                 continue

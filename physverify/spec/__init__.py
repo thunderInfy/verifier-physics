@@ -16,6 +16,7 @@ import copy
 import functools
 import hashlib
 import json
+import math
 import re
 from fractions import Fraction
 
@@ -35,6 +36,30 @@ BINDING_KEYS = {"code", "solver", "riemann_solver", "scheme", "required"}
 REQUIRED = {"order": int, "limiters": str, "efix": bool, "cfl_max_le": str, "kernel_language": str,
             "source_split": int, "bc": list, "time_integrator": str}
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+SHARED_PATH = re.compile(r"test|claims\.[a-z0-9_]+")       # what a scheme may take from `shared`, nothing else
+
+
+def _no_duplicates(pairs: list) -> dict:
+    keys = [k for k, _ in pairs]
+    if len(set(keys)) != len(keys):
+        raise ValueError(f"spec: a key given twice in one object: {sorted({k for k in keys if keys.count(k) > 1})}")
+    return dict(pairs)
+
+
+def _float(text: str) -> float:
+    """A JSON number with a fraction or exponent, refused if the float it becomes does not print as the same
+    decimal: schemes.exact_numbers reads such a number as str(float), so 1.00000000000000001 would reach the checker
+    as 1.0. Such a number is written as a string ("1.00000000000000001")."""
+    x = float(text)
+    if not math.isfinite(x) or Fraction(str(x)) != Fraction(text):
+        raise ValueError(f"spec: the number {text} is not the float it would be read as ({x!r}); write it as a string")
+    return x
+
+
+def loads(spec_bytes: bytes) -> dict:
+    """The spec from its bytes, refusing a key given twice in one object (JSON keeps the last one silently) and a
+    decimal that a float would round (`_float`)."""
+    return json.loads(spec_bytes, object_pairs_hook=_no_duplicates, parse_float=_float)
 
 
 def _keys(d: dict, allowed: set, where: str, required: set = frozenset()) -> None:
@@ -50,6 +75,8 @@ def slugs(spec: dict) -> list[str]:
     _keys(spec, SPEC_KEYS, "spec", {"format", "system", "schemes"})
     if spec["format"] != FORMAT:
         raise ValueError(f"spec: format {spec['format']!r}, expected {FORMAT!r}")
+    if not isinstance(spec["system"].get("slug"), str) or not SLUG.fullmatch(spec["system"]["slug"]):
+        raise ValueError("system.slug: lower-case words joined by '-' (it names the output directory)")
     out = [s.get("slug") for s in spec["schemes"]]
     if any(not isinstance(s, str) or not SLUG.fullmatch(s) for s in out) or len(set(out)) != len(out):
         raise ValueError(f"spec: slugs must be distinct lower-case words joined by '-': {out}")
@@ -69,6 +96,8 @@ def scheme_rows(spec: dict) -> list[dict]:
                              "named_claims": s["named_claims"]})
         row.update(copy.deepcopy({k: s[k] for k in ("claims", "test", "params") if k in s}))
         for path in s.get("shared", []):
+            if not isinstance(path, str) or not SHARED_PATH.fullmatch(path):
+                raise ValueError(f"schemes.{s['slug']}: shared path {path!r} is not 'test' or 'claims.<key>'")
             *outer, key = path.split(".")
             src, dst = shared, row
             for k in outer:
@@ -112,6 +141,16 @@ def _bears_on(names: list, check_name: str) -> list[str]:
     return out
 
 
+def _label(make, label: str, r: dict) -> str:
+    """The guarantee certify gives the row when every theorem of this maker's group is accepted: the label with the
+    check's own caveat kept (the entropy check's "semi-discrete inequality only"); for the cells of a row whose TVD
+    theorem goes through Harten's lemma, the cells label alone (certify's `cells_guarantee`)."""
+    if make is lean_cert.cell_obligations and lean_cert._harten_form(r):
+        return label
+    g = r.get("guarantee") or ""
+    return label + g[len(C.EXACT):] if g.startswith(C.EXACT) else label
+
+
 def statements_of(names: list[str], rows: list[dict], reports: list[dict]) -> list[dict]:
     """The Lean statements lean_cert writes for the rows with these reports (as `check` gives them), one dict per
     theorem; a row lean_cert cannot state gives one dict with `not_stated` (certify's reason). The theorem names
@@ -123,7 +162,7 @@ def statements_of(names: list[str], rows: list[dict], reports: list[dict]) -> li
         for r in report["checks"]:
             for make, label in _jobs(r):
                 head = {"scheme": slug, "scheme_name": row["name"], "check": r["check"], "status": r["status"],
-                        "label": label, "claims": _bears_on(row.get("named_claims", []), r["check"])}
+                        "label": _label(make, label, r), "claims": _bears_on(row.get("named_claims", []), r["check"])}
                 try:
                     obs = make(spec, r, f"s{i}")
                 except (lean_cert.Unsupported, C.NotLinear, P.Undecided, KeyError, ValueError) as ex:
@@ -142,8 +181,10 @@ def lean_statements(spec: dict) -> list[dict]:
 
 def numerics_config(spec: dict) -> dict:
     """The solver binding, validated and normalised: every key the format names and no other, cfl_max_le as the
-    exact rational it names (> 0), bc sorted without repeats, and `spec_scheme` added: the generated row's name,
-    pde, scheme and params of the scheme the binding names (the flux the solver's implied flux must equal)."""
+    exact rational it names (> 0, and not above the bound scheme's claims.monotone_cfl when it has one), bc sorted
+    without repeats, and `spec_scheme` added: the generated row's name, pde, scheme and params of the scheme the
+    binding names (the flux the solver's implied flux must equal; that the named riemann_solver implies that flux
+    is the solver-link checker's question, not checked here)."""
     b = spec["solver_binding"]
     _keys(b, BINDING_KEYS, "solver_binding", BINDING_KEYS)
     req = b["required"]
@@ -152,15 +193,22 @@ def numerics_config(spec: dict) -> dict:
         if not isinstance(req[k], t) or (t is int and isinstance(req[k], bool)):
             raise ValueError(f"solver_binding.required.{k}: {req[k]!r} is not a {t.__name__}")
     cfl = Fraction(req["cfl_max_le"])
-    if cfl <= 0 or not req["bc"] or not all(isinstance(x, str) for x in req["bc"]):
-        raise ValueError("solver_binding.required: cfl_max_le must be > 0 and bc a non-empty list of names")
+    texts = [req[k] for k, t in REQUIRED.items() if t is str and k != "cfl_max_le"] + req["bc"]
+    if cfl <= 0 or req["order"] < 1 or req["source_split"] < 0 or not req["bc"] or not all(
+            isinstance(x, str) and x.strip() for x in texts):
+        raise ValueError("solver_binding.required: cfl_max_le > 0, order >= 1, source_split >= 0, and every name "
+                         "(bc a non-empty list of them) a non-empty string")
     names = slugs(spec)
     if b["scheme"] not in names:
         raise ValueError(f"solver_binding.scheme: {b['scheme']!r} is no scheme of the spec ({names})")
     row = scheme_rows(spec)[names.index(b["scheme"])]
     for k in ("code", "solver", "riemann_solver"):
-        if not isinstance(b[k], str) or not b[k]:
+        if not isinstance(b[k], str) or not b[k].strip():
             raise ValueError(f"solver_binding.{k}: not a name")
+    bound = row.get("claims", {}).get("monotone_cfl")
+    if bound is not None and cfl > Fraction(str(bound)):
+        raise ValueError(f"solver_binding.required.cfl_max_le = {cfl} is above the scheme's claimed monotone CFL "
+                         f"bound {bound}: the run would leave the range its claims are about")
     return {"code": b["code"], "solver": b["solver"], "riemann_solver": b["riemann_solver"], "scheme": b["scheme"],
             "required": {**req, "cfl_max_le": str(cfl), "bc": sorted(set(req["bc"]))},
             "spec_scheme": {k: row[k] for k in ("name", "pde", "scheme", "params") if k in row}}
@@ -179,7 +227,7 @@ def artifacts(spec_bytes: bytes) -> list[tuple[str, object]]:
     """(file name, thunk giving its bytes) for every generated file, cheapest first, MANIFEST.json last. The
     MANIFEST records the generator, the sha256 of the spec bytes and of every other file. The thunks let `--check`
     stop at the first differing file before the costly ones (lean_statements.md runs the checker on every row)."""
-    spec, sha = json.loads(spec_bytes), sha256(spec_bytes)
+    spec, sha = loads(spec_bytes), sha256(spec_bytes)
     head = (f"<!-- {LABEL}: written by {GENERATOR} from the spec with sha256 {sha}; do not edit -->\n\n")
     out = [("numerics_config.json", lambda: dump(numerics_config(spec)))]
     out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(slugs(spec), scheme_rows(spec))]

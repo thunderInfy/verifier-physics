@@ -83,18 +83,28 @@ def test_godunov_verdicts_as_observed(reports):
 
 def test_the_statements_are_the_ones_certify_hands_to_lean(spec, reports, monkeypatch):
     """lean_statements reuses lean_cert's statement makers with certify's choice of maker per row; certify over the
-    rows in spec order (Lean replaced by a stub that accepts nothing) is given exactly these theorems."""
+    rows in spec order (Lean replaced by a stub) is given exactly these theorems, and with a stub that accepts every
+    theorem each check row gets the guarantee label the rendering shows for it (caveats included)."""
     names, rows = S.slugs(spec), S.scheme_rows(spec)
     given = []
 
-    def stub(items, **_):
-        given.extend((n, s) for n, s, _ in items)
-        return {n: type("R", (), {"ok": False})() for n, _, _ in items}
-    monkeypatch.setattr(lean_cert.lean_backend, "check_batch", stub)
-    lean_cert.certify([(r, copy.deepcopy(reports[s])) for s, r in zip(names, rows)])
+    def stub(ok):
+        def batch(items, **_):
+            given.extend((n, s) for n, s, _ in items)
+            return {n: type("R", (), {"ok": ok})() for n, _, _ in items}
+        return batch
     ours = S.statements_of(names, rows, [reports[s] for s in names])
     assert not [s for s in ours if "not_stated" in s]
+    monkeypatch.setattr(lean_cert.lean_backend, "check_batch", stub(False))
+    lean_cert.certify([(r, copy.deepcopy(reports[s])) for s, r in zip(names, rows)])
     assert given == [(s["theorem"], s["statement"]) for s in ours] and len(given) == 241
+    monkeypatch.setattr(lean_cert.lean_backend, "check_batch", stub(True))
+    accepted = {s: copy.deepcopy(reports[s]) for s in names}
+    lean_cert.certify([(r, accepted[s]) for s, r in zip(names, rows)])
+    shown = {(s["scheme"], s["check"]): s["label"] for s in ours}
+    assert shown == {(s, r["check"]): r["guarantee"] for s in names for r in accepted[s]["checks"]
+                     if (s, r["check"]) in shown}
+    assert shown["broken-roe-no-entropy-fix", "entropy_stability"].startswith("proven (Lean); semi-discrete")
 
 
 def test_check_passes_on_the_committed_artifacts_and_fails_on_a_changed_copy(cached, tmp_path, capsys):
@@ -156,7 +166,7 @@ def test_the_plain_form_keeps_every_token_of_each_statement(spec, reports):
     ("((x)⁻¹ ^ (2 : ℕ))", "x⁻¹^2"),
 ])
 def test_the_plain_form_of_expressions(lean, shown):
-    assert plain.show(plain.clean(plain.parse(lean), set()), set())[0] == shown
+    assert plain.show(plain.clean(plain.parse(lean)))[0] == shown
     assert plain.lean_tokens(plain.parse(lean)) == plain.tokens(lean)
 
 
@@ -169,6 +179,22 @@ def test_the_plain_form_of_a_statement():
     assert plain.parse("a → b → c") == ("bin", "→", ("id", "a"), ("bin", "→", ("id", "b"), ("id", "c")))
     assert plain.parse("¬ a ∧ b")[0:2] == ("bin", "∧")
     assert plain.statement("∀ x, (")[0].startswith("(no plain form")
+
+
+def test_the_plain_form_applies_a_fun_before_renaming_and_never_merges_names():
+    """Found in review: a domain `fun q => 0 < q 0` applied to five cell states printed five times 'if 0 < u' (the
+    body was renamed before the arguments were put in); a capturing application and two names that strip to one
+    must not print alike."""
+    dom = "(fun q : Fin 1 → ℝ => 0 < q 0)"
+    lean = (f"∀ qm2 qm1 q0 qp1 qp2 : Fin 1 → ℝ, {dom} qm2 → {dom} qm1 → {dom} q0 → {dom} qp1 → {dom} qp2 → "
+            "0 ≤ (q0 0)")
+    assert plain.statement(lean) == ["for all states u_{j-2}, u_{j-1}, u_j, u_{j+1}, u_{j+2}:", "  if 0 < u_{j-2}",
+                                     "  if 0 < u_{j-1}", "  if 0 < u_j", "  if 0 < u_{j+1}", "  if 0 < u_{j+2}",
+                                     "  then 0 ≤ u_j"]
+    assert plain.statement("∀ y : ℝ, (fun x : ℝ => ∀ y : ℝ, x = y) y") == [
+        "for all real y:", "  ((x) ↦ ∀ real y, x = y)(y)"]
+    assert plain.statement("∀ lam v_lam : ℝ, 0 ≤ v_lam - lam") == ["for all real lam, v_lam:", "  0 ≤ v_lam - lam"]
+    assert plain.statement("∀ v_lam v_w_0 : ℝ, 0 ≤ v_lam * v_w_0") == ["for all real lam, w_0:", "  0 ≤ lam · w_0"]
 
 
 def test_numerics_config_is_the_binding_normalised(spec):
@@ -189,7 +215,8 @@ def test_numerics_config_is_the_binding_normalised(spec):
         return s
     assert S.numerics_config(with_required(cfl_max_le="2/4", bc=["periodic", "extrap", "periodic"]))["required"][
         "cfl_max_le"] == "1/2"
-    for bad in ({"order": True}, {"cfl_max_le": "0"}, {"bc": []}, {"efix": 1}, {"limter": "none"}):
+    for bad in ({"order": True}, {"cfl_max_le": "0"}, {"bc": []}, {"efix": 1}, {"limter": "none"}, {"order": -1},
+                {"bc": [""]}, {"kernel_language": " "}, {"cfl_max_le": "2"}):     # 2: above Godunov's claimed 1
         with pytest.raises(ValueError):
             S.numerics_config(with_required(**bad))
     s = copy.deepcopy(spec)
@@ -202,8 +229,25 @@ def test_scheme_rows_refuse_what_the_format_does_not_say(spec):
     for change in (lambda s: s["schemes"][0].update(claim={}),                      # a typo'd key
                    lambda s: s["schemes"][0]["claims"].update(shock_speed={}),     # shared and its own
                    lambda s: s["schemes"][1].update(slug=s["schemes"][0]["slug"]),  # two rows, one file
-                   lambda s: s.update(format="physverify.spec/2")):
+                   lambda s: s.update(format="physverify.spec/2"),
+                   # found in review: a shared `scheme` block next to an own `update` changed a verdict
+                   lambda s: (s["shared"].update(scheme={"numerical_flux": "u^2"}),
+                              s["schemes"][5]["shared"].append("scheme.numerical_flux")),
+                   lambda s: s["system"].update(slug="../../schemes")):    # the slug names the output directory
         s = copy.deepcopy(spec)
         change(s)
         with pytest.raises(ValueError):
             S.scheme_rows(s)
+
+
+def test_the_spec_bytes_refuse_duplicate_keys_and_rounded_decimals(tmp_path, capsys):
+    """Found in review: JSON keeps the last of two equal keys, and reads 1.00000000000000001 as the float 1.0, which
+    schemes.exact_numbers then reads as 1; both would hand the checker another spec than the one written."""
+    assert S.loads(SPEC.read_bytes()) == json.loads(SPEC.read_bytes())
+    with pytest.raises(ValueError, match="twice"):
+        S.loads(b'{"claims": {"monotone_cfl": "2", "monotone_cfl": "1"}}')
+    with pytest.raises(ValueError, match="write it as a string"):
+        S.loads(b'{"params": {"scale": 1.00000000000000001}}')
+    assert S.loads(b'{"test": {"T": 0.3, "mean": 0.5}}') == {"test": {"T": 0.3, "mean": 0.5}}
+    for argv in ([str(SPEC), "--chek"], [str(SPEC), "--out"], [str(SPEC), str(SPEC)]):   # never write on a typo
+        assert cli.main(argv) == 2

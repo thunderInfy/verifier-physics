@@ -178,7 +178,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Float64 studies | evidence only | `physverify/schemes/` |
 | Per-system spec generator: one data file per system (`specs/burgers.json`) turned into scheme rows, the solver binding and the Lean statements | generator untrusted (generated files are checked byte for byte by `python -m physverify.spec SPEC --check`); the rendering `lean_statements.md` is what a human reads, evidence and not a proof, with the Lean text the kernel checks next to each statement | `physverify/spec/`, `specs/generated/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,744 of 25,586 code lines (73%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,744 of 25,663 code lines (73%) are trusted today.
 
 ## What is not verified
 

@@ -8,25 +8,37 @@ reports).
 --check writes nothing: it regenerates in memory and exits 1 naming the first file that differs from DIR (or is
 missing, or is in DIR without being generated), 0 if every byte agrees. All I/O is here; the generators are pure."""
 
-import json
+
 import sys
 from pathlib import Path
 
-from . import artifacts
+from . import artifacts, loads
 
 
 def main(argv: list[str]) -> int:
-    paths = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--out")]
-    if len(paths) != 1:
+    args, out, check = list(argv), None, False
+    while "--out" in args:
+        i = args.index("--out")
+        if out is not None or i + 1 == len(args) or args[i + 1].startswith("--"):
+            args = ["--usage"]
+            break
+        out = Path(args.pop(i + 1))
+        args.pop(i)
+    if "--check" in args:
+        args.remove("--check")
+        check = True
+    if len(args) != 1 or args[0].startswith("--"):           # an unknown flag (--chek) must not write
         print(__doc__)
         return 2
-    spec_path = Path(paths[0])
+    spec_path = Path(args[0])
     data = spec_path.read_bytes()
-    out = (Path(argv[argv.index("--out") + 1]) if "--out" in argv
-           else spec_path.parent / "generated" / json.loads(data)["system"]["slug"])
+    out = out or spec_path.parent / "generated" / loads(data)["system"]["slug"]
+    if out.resolve() == spec_path.parent.resolve():
+        print(f"{out}: the spec's own directory, not an output directory")
+        return 2
     made = artifacts(data)
     names = {n for n, _ in made}
-    if "--check" in argv:
+    if check:
         extra = sorted(p.name for p in out.glob("*") if p.name not in names) if out.is_dir() else []
         if extra:
             print(f"{out / extra[0]}: in the directory, not generated")
