@@ -26,18 +26,22 @@ parentheses; if that fails too, the site is listed (`no well-formed text`) and n
 ## 2. Families, as rules
 
 A site is a node of the base's parse (with a source span) that matches an arm's pattern. Every arm lists its new tree;
-the new text is built from the source text of the matched subterms. In new text, a subterm is written as its text,
-inside parentheses unless it is a numeral, a name, `|x|`, an ascription `(x : T)` or `![...]` ("par(x)" below).
+the new text is built from the source text of the matched subterms. "par(x)" is x's text inside parentheses unless x
+is a numeral, a name, `|y|`, an ascription `(y : T)` or `![...]`. Where the rules below write a subterm without par,
+it is its text, with parentheses only where its place needs them: a premise (left of `→`) if it is a `→` or `↔`, a
+binder or an `if`; the conclusion C of a chain if it is a `↔`; an item of a `∧` chain if it is a `↔`, `→` or `∨`, a
+binder or an `if` (of a `∨` chain: `↔`, `→`, binder, `if`); an operand of an order relation if it is not arithmetic
+(a connective, relation, binder, `if` or `¬`); a binder type never. New `min` / `max` heads are written `min` / `max`.
 `min` / `max` are any application whose head is `min`, `max`, `Min.min` or `Max.max` with exactly two arguments.
 Order relations are `<`, `≤`, `>`, `≥`; `=`, `≠`, `∈` and `∉` are not.
 
 **F1, absolute value forms.** Forms of `|x|`: *abs* (`|x|` or `abs x`), *sqrt* (`Real.sqrt (x ^ 2)`, `Real.sqrt (x *
 x)`; `sqrt` under any namespace, the exponent the numeral 2), *max* (`max x (-x)` or `max (-x) x`). Arm `F1`: a node
-of one form becomes each of the two other forms (two sites per node), written `|par(x)|`, `Real.sqrt (par(x) ^ 2)`,
-`max par(x) (-par(x))`. Applies to every such node.
+of one form becomes each of the two other forms (two sites per node), written `|x|` (x's text), `Real.sqrt (par(x) ^
+2)`, `max par(x) (-par(x))`. Applies to every such node.
 
-**F2, min / max forms.** Never at a node that is an F1 form.
-- `F2-swap`: `min a b` -> `min b a`, `max a b` -> `max b a`, when a and b differ (parse).
+**F2, min / max forms.** Never at a node that is an F1 form, and never with an F1 form as the inner `min` / `max`.
+- `F2-swap`: `min a b` -> `min b a`, `max a b` -> `max b a` (the head as written), when a and b differ (parse).
 - `F2-distrib` (nesting): `max c (min a b)` -> `min (max c a) (max c b)`; `min c (max a b)` -> `max (min c a) (min c
   b)`; `max (min a b) c` -> `min (max a c) (max b c)`; `min (max a b) c` -> `max (min a c) (min b c)`.
 - `F2-collect` (the reverse): `min (max c a) (max c b)` -> `max c (min a b)`; `max (min c a) (min c b)` -> `min c (max
@@ -54,7 +58,8 @@ type.
   text. z is the first of `z`, `z0`, `z1`, ... that is no name token of the statement. One site per statement.
 - `F3-drop`: in a `∀` / `∃` node, every vacuous name whose group type is not a proposition (`S.is_prop`) and not an
   instance `[...]` is removed (an emptied group is removed; an emptied quantifier is replaced by its body). The
-  binder head is rewritten from its groups, `(names : T)`, `{names : T}`, `[T]`, or the bare names.
+  binder head is rewritten from its groups, `(names : T)` (also for a group written `names : T` without
+  parentheses), `{names : T}`, `[T]`, or the bare names, followed by `, ` and the body's text.
 - `F3-name`: a premise chain (below) `A1 → ... → Ak → C`, k >= 1, becomes `∀ (h1 : A1) ... (hk : Ak), C`, h1... the
   first k of `h1`, `h2`, ... that are no name token of the statement.
 - `F3-unname` (the reverse): a `∀` node all of whose groups are `(names : A)` with A a proposition and every name
@@ -68,8 +73,8 @@ one); maximal = its top `→` is not the right operand of a `→` whose left ope
 - `F4-reduce`: a redex `(fun x1 ... xm => b) a1 ... am` (exactly m arguments) becomes b with each free xi replaced by
   par(ai).
 - `F4-abstract` (the reverse): a maximal real-valued subterm L (`T.is_arith`, its parent not real-valued: the leaf
-  plant.py edits) and a name v bound by an enclosing `∀` / `∃` / `fun` group with a written type U, v free in L:
-  L becomes `(fun (v : U) => L) v`. One site per (L, v).
+  plant.py edits) and a name v bound by an enclosing `∀` / `∃` / `fun` group (its innermost binding) with a written
+  type U that is not a proposition, v free in L: L becomes `(fun (v : U) => L) v`. One site per (L, v).
 
 **F5, order of conjuncts, disjuncts and premises.**
 - `F5-premises`: a premise chain with k >= 2 premises: the premises in reverse order, C last.
@@ -107,7 +112,8 @@ well-formed text and has not failed its proof (section 6). The families of a bas
 
 1. Bases are ordered by H(SEED_P + "\n" + "faithful" + "\n" + base id). The usable sites of a family on a base are
    ordered by H(SEED_P + "\n" + "faithful" + "\n" + base id + "\n" + site key); the site key is the arm, `@`, the
-   node's path (child indices, `.`-joined, binder group types before the body), and for F1 `>` the target form, for
+   node's path (child indices, `.`-joined, binder group types before the body), and for F1 `>` the target form
+   (`abs`, `sqrt`, `max`), for `F2-distrib` `>` the argument position of the inner `min` / `max` (`1` or `2`), for
    `F4-abstract` `:` the name.
 2. Unmutated texts: the U first bases in the order (bases with no family first, then the others; each group in base
    order).
@@ -142,19 +148,26 @@ Proofs by family (`first | a | b` tries a, then b):
 - F3: `first | exact Iff.rfl | (simp only [forall_const, exists_const]; done) | (constructor <;> intro h <;> aesop)`.
   (F3-name / F3-unname are definitional: `∀ (h : A), C` is `A → C`.)
 - F4: `first | exact Iff.rfl | (simp only []; done)` (beta reduction is definitional).
-- F1, F2, F5, F6, by the site: `first | (simp only [L]; done) | (have site : ∀ X, (OLD) ~ (NEW) := (by intros; B);
-  simp only [site]; done)`, where OLD is the site's text, NEW its new text, `~` is `=` for a real-valued site (F1, F2)
+- F1, F2, F5, F6, by the site: `first | (have site : ∀ X, (OLD) ~ (NEW) := (by intros; B); simp only [site]; done)
+  | (simp only [L]; done)`, where OLD is the site's text, NEW its new text, `~` is `=` for a real-valued site (F1, F2)
   and `↔` for a proposition (F5, F6), X are the names bound around the site that occur in OLD or NEW (innermost
-  binding, outermost first, each with its written type), and L and B are the family's:
+  binding, outermost first, each as `(name : type)` with its written type, or bare if it has none; with no such name,
+  `∀ X,` is left out), and L and B are the family's:
   - F1: L = `Real.sqrt_sq_eq_abs, Real.sqrt_mul_self_eq_abs, abs_eq_max_neg`; B = `first | (simp only [L]; done) |
     (simp only [L, max_comm]; done) | (EQ_SQRT)`;
-  - F2: L = `min_comm, max_comm, max_min_distrib_left, max_min_distrib_right, min_max_distrib_left,
-    min_max_distrib_right`; B = `first | (simp only [L]; done) | (simp only [min_def, max_def]; split_ifs <;> first |
-    rfl | linarith) | (EQ)`;
+  - F2: L = `min_comm, max_comm`; B = `first | exact min_comm _ _ | exact max_comm _ _ | (rw [D]; done) | (rw [← D];
+    done) | ... | (simp only [L]; done) | (simp only [min_def, max_def]; split_ifs <;> first | rfl | linarith) |
+    (EQ)`, D running over `max_min_distrib_left`, `min_max_distrib_left`, `max_min_distrib_right`,
+    `min_max_distrib_right` in that order (each `rw [D]` then `rw [← D]`);
   - F5: L = `and_comm, and_left_comm, and_assoc, or_comm, or_left_comm, or_assoc`; B = `first | (simp only [L];
     done) | tauto`;
   - F6: L = `not_lt, not_le, gt_iff_lt, ge_iff_le`; B = `first | (simp only [L]; done) | (push_neg; exact Iff.rfl)`.
-  EQ and EQ_SQRT are the harness's leaf batteries (`../harness/structure.py`).
+  EQ and EQ_SQRT are the harness's leaf batteries (`../harness/structure.py`). The site route comes first, and no
+  simp set holds both directions of a rule (the distributivity lemmas are used by `rw` only), because a heartbeat
+  timeout inside one alternative ends the whole `first` (Lean counts heartbeats per declaration).
+- The exact statement and proof texts are those `rewrite.py --obligations` writes; they are not run before execution,
+  so a route that fails there for a reason of form (a lemma name, an elaboration) fails like any other proof
+  (section 6), and is reported per family.
 
 ## 6. Failures and listing
 
@@ -172,6 +185,8 @@ the next one in the fixed order; it never changes an unmutated text and never re
 Section 9 reads polarity on the item as presented (its text begins with `¬` or not). F1 and F2 rewrite a real-valued
 subterm, F4-abstract wraps one, and F3-add inserts its binder under the leading `¬`: none of them can add or remove a
 leading `¬`. F3-drop, F3-unname, F4-reduce, F5 and F6 can, and only when their site starts at the first character of
-the statement (a quantifier, redex, chain or relation that begins the statement). No rule, weight, order or family choice here was picked
-with the no-negation row's 0.3 negation-loss assumption in view, and the share of negated bases whose items lose the
-leading `¬` is not computed before the faithful items are built: it is measured at execution.
+the statement (a quantifier, redex, chain or relation that begins the statement).
+
+No rule, weight, order or family choice here was picked with the no-negation row's 0.3 negation-loss assumption in
+view, and the share of negated bases whose items lose the leading `¬` is not computed before the faithful items are
+built: it is measured at execution.
