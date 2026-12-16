@@ -41,6 +41,17 @@ target generated from pde.flux (the branch table in `docs/schemes.md`).
 | (item 7) | the written forms of the Godunov flux | `flux-equality-godunov-max-form`, `-square-form`, `-max-form-square-form` | VERIFIED (all three) | |
 | (item 7) | twin: max replaced by min | `broken-flux-equality-godunov-min-form` | REFUTED | uL = 1/2, uR = 1 |
 
+### Note: the normal form now closes the max form's UNKNOWNs
+
+The item 7 row stays as it is. When it was written, the scheme `godunov-max-form` (the same flux, written with max)
+had `consistent` UNKNOWN: F(u, u) - f(u) kept the atom sqrt(u^4/4), which the normal form did not reduce. Its
+`correct_shock_speed` and `selects_entropy_solution` were NOT_REFUTED, because their monotonicity rows also require
+consistency. The normal form now takes the square root of an exact square (`physverify/schemes/poly.py`, `sqrt`):
+sqrt(u^4/4) = u^2/2, which is non-negative by form. So `consistent` is VERIFIED and those two claims are VERIFIED
+too. `entropy_stable_tadmor` and the semi-discrete claim stay UNKNOWN: Tadmor's sign cells 2 to 5 get no
+certificate. That is a limit of the cells, not of the normal form. The broken twins stay REFUTED. All before and
+after verdicts are listed in `research/normal-form-sqrt/VERDICT_DIFF.md`.
+
 ## Not stated, and why
 
 - BA-05 (all parts) and BA-12 (all parts): statements about runs, limits and convergence, with PyClaw's

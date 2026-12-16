@@ -37,7 +37,7 @@ Predicates (definitions in lean/PhysVerify/Scheme.lean):
 | roe-harten-fix | 6 | 0 |
 | rusanov | 100 | 0 |
 | godunov | 40 | 0 |
-| godunov-max-form | 74 | 0 |
+| godunov-max-form | 76 | 0 |
 | broken-nonconservative | 8 | 0 |
 | broken-roe-no-entropy-fix | 12 | 0 |
 | broken-rusanov-wide-cfl | 6 | 0 |
@@ -4955,6 +4955,46 @@ Lean:
 ```
 
 ## godunov-max-form: Godunov, Burgers, in its max form F = max(f(max(uL, 0)), f(min(uR, 0))) with max(a, b) = (a + b + |a - b|)/2: the same flux as the godunov row (flux-equality-godunov-max-form-square-form), kept because its verdicts differ: how the flux is written moves them
+
+### s5_consistency_0
+
+scheme `godunov-max-form`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+
+Statement:
+
+```text
+for all real lam:
+  if 0 < lam
+  for all states u:
+    then (((u + sqrt(u^2)) / 2)^2 / 2 + ((u - sqrt(u^2)) / 2)^2 / 2 + sqrt((((u + sqrt(u^2)) / 2)^2 / 2 - ((u - sqrt(u^2)) / 2)^2 / 2)^2)) / 2 = u^2 / 2
+```
+
+Lean:
+
+```lean
+∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → ((((((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) + (((((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) + (Real.sqrt (((((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) - (((((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) ^ (2 : ℕ)))) / (2 : ℝ)) = (((q 0) ^ (2 : ℕ)) / (2 : ℝ))
+```
+
+### s5_consistency_0_sqrt
+
+scheme `godunov-max-form`, check `consistency` (VERIFIED in exact Python), label if every theorem of this check's group is accepted: "proven (Lean)"; bears on: consistent (EQUIVALENT), correct_shock_speed (required by its monotonicity, tvd_harten rows), selects_entropy_solution (required by its monotonicity row)
+
+Statement:
+
+```text
+for all real lam:
+  if 0 < lam
+  for all states u:
+    then all of:
+      - 0 ≤ u^2
+      - 0 ≤ (((u + sqrt(u^2)) / 2)^2 / 2 - ((u - sqrt(u^2)) / 2)^2 / 2)^2
+```
+
+Lean:
+
+```lean
+∀ (lam : ℝ), 0 < lam → ∀ q : Fin 1 → ℝ, (fun q : Fin 1 → ℝ => True) q → 0 ≤ ((q 0) ^ (2 : ℕ)) ∧ 0 ≤ (((((((q 0) + (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ)) - (((((q 0) - (Real.sqrt ((q 0) ^ (2 : ℕ)))) / (2 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ))) ^ (2 : ℕ))
+```
 
 ### s5_conservation_0
 

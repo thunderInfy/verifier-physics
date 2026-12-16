@@ -29,21 +29,20 @@ OLD = {"engquist-osher": "burgers-engquist-osher", "lax-friedrichs": "burgers-la
        "broken-roe-no-entropy-fix": "broken-burgers-roe-no-entropy-fix",
        "broken-rusanov-wide-cfl": "broken-burgers-rusanov-wide-cfl", "broken-scaled-flux": "broken-burgers-scaled-flux"}
 # what the checker said of the Godunov row in its max form (F = max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) =
-# (a + b + |a - b|)/2) on 2026-12-16; since then the row godunov-max-form. consistent and entropy_stable_tadmor are
-# UNKNOWN: the normal form of F(u, u) - f(u) keeps sqrt(u^4/4), which the polynomial fragment does not reduce to
-# u^2/2. correct_shock_speed and the entropy-solution claims rest on monotonicity, whose sufficiency row requires
-# consistency, so they stay at the empirical answer. Incomplete, never wrong: the finding is that the verdict
-# depends on how the flux is written.
-GODUNOV = {"consistent": "UNKNOWN", "conservative": "VERIFIED", "converges_order_p": "NOT_REFUTED",
-           "correct_shock_speed": "NOT_REFUTED", "entropy_stable_tadmor": "UNKNOWN",
-           "selects_entropy_solution": "NOT_REFUTED", "selects_entropy_solution_semidiscrete": "UNKNOWN",
+# (a + b + |a - b|)/2) on 2026-12-16; since then the row godunov-max-form. Until the normal form took the square root
+# of an exact square (poly.sqrt), consistent was UNKNOWN (F(u, u) - f(u) kept sqrt(u^4/4), not reduced to u^2/2), and
+# correct_shock_speed and selects_entropy_solution stayed at NOT_REFUTED (monotonicity's sufficiency row requires
+# consistency). Now sqrt(u^4/4) = u^2/2 (u^2/2 >= 0 by form) and those three are VERIFIED. entropy_stable_tadmor
+# and the semi-discrete claim stay UNKNOWN: Tadmor's sign cells 2-5 get no certificate (a cell limit, not the
+# normal form). Incomplete, never wrong: the verdict still depends on how the flux is written.
+GODUNOV = {"consistent": "VERIFIED", "conservative": "VERIFIED", "converges_order_p": "NOT_REFUTED",
+           "correct_shock_speed": "VERIFIED", "entropy_stable_tadmor": "UNKNOWN",
+           "selects_entropy_solution": "VERIFIED", "selects_entropy_solution_semidiscrete": "UNKNOWN",
            "monotone_under_cfl": "VERIFIED"}
 # the godunov row in the square form ((p - q + |p + q|)/2)^2/2, p = max(uL, 0), q = min(uR, 0), licensed by the
 # identities flux-equality-godunov-square-form and flux-equality-godunov-max-form-square-form (both VERIFIED), as
 # observed on 2026-12-16: every exact claim VERIFIED; converges_order_p has only the empirical study
-GODUNOV_SQUARE = {**GODUNOV, "consistent": "VERIFIED", "correct_shock_speed": "VERIFIED",
-                  "entropy_stable_tadmor": "VERIFIED", "selects_entropy_solution": "VERIFIED",
-                  "selects_entropy_solution_semidiscrete": "VERIFIED"}
+GODUNOV_SQUARE = {**GODUNOV, "entropy_stable_tadmor": "VERIFIED", "selects_entropy_solution_semidiscrete": "VERIFIED"}
 
 
 @pytest.fixture(scope="module")
@@ -125,7 +124,7 @@ def test_godunov_verdicts_as_observed(reports):
     got = {v["claim"]: v["verdict"] for v in reports["godunov-max-form"]["claims"]}
     assert got == GODUNOV
     rows = {r["check"]: r for r in reports["godunov-max-form"]["checks"]}
-    assert rows["consistency"]["status"] == "UNKNOWN" and "not decided" in rows["consistency"]["detail"]
+    assert rows["consistency"]["status"] == "VERIFIED" and "normalizes to 0" in rows["consistency"]["detail"]
     assert rows["conservation"]["status"] == rows["monotonicity"]["status"] == "VERIFIED"
     assert {v["claim"]: v["verdict"] for v in reports["godunov"]["claims"]} == GODUNOV_SQUARE
 
@@ -165,8 +164,9 @@ def test_the_statements_are_the_ones_certify_hands_to_lean(spec, reports, monkey
     monkeypatch.setattr(lean_cert.lean_backend, "check_batch", stub(False))
     lean_cert.certify([(r, copy.deepcopy(reports[s])) for s, r in zip(names, rows)])
     # 241 before the square form: the max form moved to godunov-max-form with the same statements; the other 40
-    # are those of the godunov row in the square form (consistency and Tadmor's check now VERIFIED, ...)
-    assert given == [(s["theorem"], s["statement"]) for s in ours] and len(given) == 281
+    # are those of the godunov row in the square form (consistency and Tadmor's check now VERIFIED, ...); 283 since
+    # the normal form took the square root of an exact square (godunov-max-form's consistency check, 2 more)
+    assert given == [(s["theorem"], s["statement"]) for s in ours] and len(given) == 283
     monkeypatch.setattr(lean_cert.lean_backend, "check_batch", stub(True))
     accepted = {s: copy.deepcopy(reports[s]) for s in names}
     lean_cert.certify([(r, accepted[s]) for s, r in zip(names, rows)])
