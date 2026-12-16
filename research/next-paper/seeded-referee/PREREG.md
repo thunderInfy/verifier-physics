@@ -47,7 +47,7 @@ The claim we would make needs both halves (section 12).
 Verbatim, and printed in the paper beside the headline:
 
 > The result holds for mutants produced by the five planted rule families on writer-surface bases, rated under
-> referee prompt TODO(REFEREE_PROMPT_SHA). It makes no claim about natural writer errors, which arm S did not produce
+> referee prompt 275c97810284561d8a583a7707a6c000d6df0363781da7b5d89143ce5c72a838. It makes no claim about natural writer errors, which arm S did not produce
 > at our scale.
 
 > Confirmatory catch is measured on plants whose truth Lean established.
@@ -95,8 +95,9 @@ beside it.
 > (`probe/PROBE.md`: (EQUIVALENT + UNDECIDED) / n, without STRUCTURE_DIFFERS) is not this gate.
 
 Every plant is a text edit of its base: only the planted tokens change, the rest keeps the writer's surface
-(`probe/PROBE.md`, judgement call 2; `probe/plant.py` `check_plant`). Rule code: `probe/plant.py` at
-TODO(PLANT_PY_SHA), function per atom as named below; the older mutation operators of `harness/mutants.py`
+(`probe/PROBE.md`, judgement call 2; `probe/plant.py` `check_plant`). Rule code: `probe/plant.py`, `probe/v4/plant4.py`
+and `probe/key.py` (section 11), pinned by TODO(RULES_SHA), the sha256 of `probe/v4/RULES.SHA256SUMS`, which lists
+the three; function per atom as named below; the older mutation operators of `harness/mutants.py`
 (`mutants`, `swap_w`, `literal_bound_sites`) are the prior art the rules were ported from.
 
 - **O, operator / update term perturbed** (`plant.plants_O`). In one leaf (a maximal real-valued subterm), swap two
@@ -254,7 +255,10 @@ Plants are stratified by truth, decided by direct Lean routes before any rater s
 **The draw.** Per atom, draw clusters in the order of `sha256(SEED_P + "\n" + <atom> + "\n" + <cluster>)`, SEED_P =
 `seeded referee plants`; one plant per cluster per round, a second round only to reach the quota; within a cluster
 with two bases the second plant goes on the second base; the site within a rule arm drawn the same way (keyed by base
-and site). No plant is redrawn for any Lean outcome. The plant list, with its key, is committed before the truth
+and site). BINDER-ORDER bases get no plant (section 7): if a cluster's second base is BINDER-ORDER, that base gets no
+plant, so the cluster gives one plant per atom; if a cluster's ONLY base is BINDER-ORDER, the cluster gets no plant
+and is listed with its reason in the coverage record beside `bases/uncovered.txt`'s clusters (not in the census on
+the bases, which records natural errors; section 7). No plant is redrawn for any Lean outcome. The plant list, with its key, is committed before the truth
 probe runs on it (a post-signing record). Its truth table is `draw/truth.json`, made by section 6's rules (same
 routes, same budgets, same columns) and committed with its sha256 in `draw/SHA256SUMS` before any rater sees a plant
 (a post-signing record; the probe's `probe/v4/truth.json` gates the rules only).
@@ -309,16 +313,81 @@ committed before the ceiling pilot and named in the abstract.
 
 ## 11. Referees and what counts as a catch
 
-- **Prompt.** `../fresh-writer/referee-prompt.md` with ONE change: each issue gets `"site": {"slot", "lean_term"}`,
-  at most 3 issues per unit. A slot names the part of the statement split: the parameter block, a parameter
-  hypothesis, a body leaf, or the leading negation. The exact slot list, as the prompt file writes it, is
-  TODO(SLOT_LIST). The "compare node by node" step is kept: we measure the referee we have. The new prompt's sha256
-  is TODO(REFEREE_PROMPT_SHA). The leak check of the change follows PREREG-S section 10 (the line names no planted
-  rule and no atom).
-- **Catch** = verdict `mismatch` AND located: some listed unit issue (never `overall_notes`) carries the planted slot
-  and a `lean_term` containing the planted term (whitespace-normalised), decided by script. The planted slot is the
-  part of the split the edit is in; the planted term is the smallest plant-side subterm containing every changed
-  token (for a deletion, the subterm the `¬` was removed from). The planting script writes both into the key.
+- **Prompt.** `referee-prompt.md` in this directory, sha256
+  `275c97810284561d8a583a7707a6c000d6df0363781da7b5d89143ce5c72a838` (this revision's commit), written by
+  `referee_prompt.py` from arm S's brief `../fresh-writer/referee-prompt.md` (sha256
+  `bbe6e5e05bb5b7b85eb9da1af3e362f872cce20223b90c1950860ae6b6ca3a77`, checked by the script) with ONE change, the
+  diff below and nothing else: each issue of the output schema gets `"site": {"slot": "...", "lean_term": "..."}`,
+  and one paragraph after the schema defines the slot kinds, asks for the smallest Lean subterm objected to, copied
+  verbatim from part 1, as `lean_term`, and allows at most 3 issues per unit. Everything else is arm S's brief byte
+  for byte: "Some bundles may contain errors, possibly none." and the "compare node by node" step are kept (we
+  measure the referee we have); `{N}` and the unit table are filled per bundle as in arm S. A slot is one of four
+  kinds, the parts of the statement split. The slot list, verbatim as the prompt writes it:
+
+  ```text
+  - `parameters`: the binder block;
+  - `hypothesis`: one hypothesis;
+  - `body`: the conclusion;
+  - `negation`: whether the statement begins with `¬`.
+  ```
+
+  Slot kinds carry no index: a referee that miscounts leaves would miss while B1, a script, never miscounts; the
+  planted term does the localising. The `negation` line is not the first wording ("the statement's leading `¬`,
+  present or missing"): the leak check judged "missing" a steer toward the atoms that remove a leading `¬`
+  (`referee-prompt-check.md`, (b)). The diff, `referee_prompt.DIFF` verbatim (`test_referee_prompt.py` checks it
+  against this block, and that the prompt changes only these two places):
+
+  ```diff
+  @@ referee-prompt.md l.144-144 @@
+  -          "lean_quote": "the Lean text, with file:line"
+  +          "lean_quote": "the Lean text, with file:line",
+  +          "site": {"slot": "parameters | hypothesis | body | negation", "lean_term": "Lean text, verbatim from part 1"}
+  @@ referee-prompt.md l.154-154 @@
+   ```
+  +
+  +Each issue's `site` says where it is in part 1. Its `slot` is one of:
+  +
+  +- `parameters`: the binder block;
+  +- `hypothesis`: one hypothesis;
+  +- `body`: the conclusion;
+  +- `negation`: whether the statement begins with `¬`.
+  +
+  +As its `lean_term`, quote the smallest Lean subterm you object to, copied verbatim from part 1. List at most 3 issues
+  +per unit.
+  ```
+
+  The leak check of the added lines (PREREG-S section 10's rule: they name no planted rule, no atom and no error
+  family) is `referee-prompt-check.md`: a word list from the atoms and the planting rules, each added line against
+  each atom and section 9's faithful-rewrite families, and a blind Codex run.
+- **Catch** = verdict `mismatch` AND some listed unit issue (never `overall_notes`) has `slot` equal to the planted
+  slot kind AND the planted term is a substring of its `lean_term` AND its `lean_term` is a substring of the plant's
+  `slot_text`, all after normalisation (below); decided by script. The planted term is the smallest plant-side
+  subterm containing every changed token. slot_text is the enclosing part of the split: for body, the maximal
+  real-valued leaf the edit is in (the leaf probe/plant.py edits); for hypothesis, that hypothesis; for parameters,
+  the parameter block; for negation, the whole statement. The key writes slot, planted_term and slot_text per item
+  (probe/key.py); the catch script imports key.normalise. For a plant that drops a leading `¬`, the key writes slot =
+  negation, planted_term = the subterm the `¬` was removed from, slot_text = the whole statement. The upper bound
+  (`lean_term` within `slot_text`) is there because without it, quoting the whole statement would always locate.
+- **The key's code.** `probe/key.py` is a pure function of (base, plant) that the team adds after the probe rerun;
+  `probe/plant.py` and `probe/v4/plant4.py` stay as the rerun ran them. The three files are pinned together by
+  TODO(RULES_SHA) (section 5).
+- **Normalisation** (`key.normalise`: one function, used by the key, the raters' scoring and B1's): whitespace
+  collapse, plus exactly these ASCII / Unicode alias pairs:
+  - `≤` `<=`
+  - `≥` `>=`
+  - `→` `->`
+  - `↔` `<->`
+  - `∧` `/\`
+  - `∨` `\/`
+  - `∀` `forall`
+  - `∃` `exists`
+  - `λ` `fun`
+
+  `!` (Bool.not) and `!=` (bne) are NOT aliases of `¬` and `≠`: a referee writing them has written a different term.
+  The reason for the pairs: a script baseline never writes the other spelling, so an un-normalised match would bias
+  against the LLM.
+- **Sensitivity row, location dropped**, beside the catch rate: catch = verdict `mismatch` alone, per rater and for
+  B1.
 - **False alarm** = verdict `mismatch` on a faithful item (location not needed).
 - `unclear` and missing verdicts count as not flagged, with a sensitivity row beside every rate, as PREREG-S section
   10.
@@ -329,7 +398,7 @@ committed before the ceiling pilot and named in the abstract.
   target share is drawn from 30-70% by `sha256(SEED_R + "\n" + <bundle number>)`, SEED_R = `seeded referee bundles`;
   the prompt says the share is unknown and varies; the key records it; the order within a bundle is seeded by SEED_R
   as PREREG-S section 10 (a). Bundle ids, file ids, the scan and the size limit as PREREG-S section 10, "Bundles"
-  (b)-(i). The key (labels, truth, planted slot and term per item, shares) is committed before any referee run.
+  (b)-(i). The key (labels, truth, planted slot, term and slot_text per item, shares) is committed before any referee run.
 
 ## 12. Statistics
 
@@ -466,7 +535,7 @@ Every token this draft holds, what fills it, and from where. All are filled befo
 | `TODO(HARNESS_TREE_SHA)` | `git rev-parse <commit>:research/next-paper/seeded-referee/harness` | that commit |
 | `TODO(PROBE_V4_SHA)` | sha256 of `probe/v4/PROBE.md` | the v4 probe rerun, on main |
 | `TODO(TRUTH_JSON_SHA)` | sha256 of `probe/v4/truth.json`, as listed in `probe/v4/SHA256SUMS` | the v4 probe rerun |
-| `TODO(PLANT_PY_SHA)` | sha256 of `probe/plant.py` as the rerun runs it | the v4 probe rerun |
+| `TODO(RULES_SHA)` | sha256 of `probe/v4/RULES.SHA256SUMS`, which lists `probe/plant.py`, `probe/v4/plant4.py` and `probe/key.py` (sections 5, 11) | the key.py follow-up after the v4 rerun, with a test that regenerating the plant list from main reproduces the rerun's ids, rules and texts |
 | `TODO(QB_ROUTE_KINDS)` | the claim kinds whose literal has an `os_refute` route | the v4 probe rerun's Q-b rows |
 | `TODO(D_SHRINK_TABLE)` | sha256 of `probe/v4/d_shrink.json` (per refutation base: the sub-range where a VERIFIED same-scheme store unit or a Lean store theorem states P, or "skip"; section 5) | the v4 probe rerun |
 | `TODO(ATOM_QUOTA)` | the quota q_a per confirmatory atom, on the expected TRUE yield per atom | the supply decision (section 8), from the v4 probe rerun |
@@ -474,8 +543,6 @@ Every token this draft holds, what fills it, and from where. All are filled befo
 | `TODO(POWER_SIM_SHA)` | sha256 of the output of the pre-signing power simulation on the EXPECTED structure (population draw cluster -> spec-file map, the v4 rerun's expected TRUE yield per atom, faithful n from the expected base count; rater correlation 0.3 and 0.6; script, inputs and seed pinned; section 12) | committed after the supply decision, before signing |
 | `TODO(FAITHFUL_RULES_SHA)` | sha256 of the faithful-item rewrite rule file | committed after B1 is pinned |
 | `TODO(B1_SHA)` | sha256 of B1's program as the clean room wrote it | the B1 clean-room run |
-| `TODO(SLOT_LIST)` | the exact slot list of the referee prompt's `site`, by section 11's slot rule | the prompt file, committed |
-| `TODO(REFEREE_PROMPT_SHA)` | sha256 of this study's referee prompt | the prompt file, committed |
 
 Fixed now (no token): arm S's writer prompt sha256 (section 7), the seeds SEED_W, SEED_P, SEED_R and SEED_B
 (sections 7, 8, 11, 12), the heartbeat budgets (section 6), the superbee clusters (section 5), the faithful split
@@ -483,7 +550,9 @@ Fixed now (no token): arm S's writer prompt sha256 (section 7), the seeds SEED_W
 `cad628f5b46217748c6223aa821b37341796b977372ad06989294faf7396fec0`, main commit
 `59f8ce07fe8fc0bc23cf20bc78d72ae64f7f8bf6`, section 7), and the v4 control suite: `harness/controls-v4/SHA256SUMS`
 sha256 `463855a357ece72def955a7080af97222f73524026a5d1d524052fb98f6f3e69`, added on main in commit
-`1b138c98107d64ddcd52910d8849f1874765fdaa` (section 13; formerly the token CONTROLS_V4_SHA).
+`1b138c98107d64ddcd52910d8849f1874765fdaa` (section 13; formerly the token CONTROLS_V4_SHA), and the referee prompt
+`referee-prompt.md`, sha256 `275c97810284561d8a583a7707a6c000d6df0363781da7b5d89143ce5c72a838`, with its slot list
+(sections 3 and 11; this revision's commit; formerly the tokens REFEREE_PROMPT_SHA and SLOT_LIST).
 
 Records made after signing carry no token here; each is committed at its step of section 15's order and cited by
 sha256 in the report: the base writer run and its labels, the census on the bases, the draw and its key, the
@@ -554,3 +623,23 @@ None.
   G. Sections 13 and 17: CONTROLS_V4_SHA filled with the sha256 of `harness/controls-v4/SHA256SUMS` on main and its
      main commit; its row moved to "Fixed now".
   H. Nothing else changed. No run of any kind has been made for this study.
+- Referee prompt, leak check and catch rule, unsigned, 2026-12-16: team decisions 1-6 applied; still a draft. Per
+  decision:
+  1. Section 11: this study's referee prompt `referee-prompt.md`, written by `referee_prompt.py` from arm S's brief
+     with one diff (each issue's `site`: four slot kinds, `lean_term` the smallest objected subterm verbatim from part
+     1, at most 3 issues per unit); the diff quoted in section 11 and checked by `test_referee_prompt.py`.
+  2. Section 11: leak check in `referee-prompt-check.md` (word list, line-by-atom and line-by-family table, one blind
+     Codex run); the `negation` line reworded from "the statement's leading `¬`, present or missing" to "whether the
+     statement begins with `¬`", for the reason given there.
+  3. Section 11: catch rule replaced (slot kind, planted term within `lean_term`, `lean_term` within `slot_text`,
+     after `key.normalise`); slot_text defined; `probe/key.py` named; the normalisation's nine alias pairs and the
+     `!` / `!=` exclusion; the location-dropped sensitivity row; slot kinds carry no index, with the reason. The
+     bundling line's key now also holds slot_text.
+  4. Sections 3, 5, 11, 17: SLOT_LIST and REFEREE_PROMPT_SHA filled and moved to "Fixed now"; the token PLANT_PY_SHA
+     renamed RULES_SHA, the sha256 of `probe/v4/RULES.SHA256SUMS` (`probe/plant.py`, `probe/v4/plant4.py`,
+     `probe/key.py`), one line in section 5 and its row in section 17.
+  5. Section 8: a BINDER-ORDER second base gets no plant (the cluster gives one plant per atom); a cluster whose only
+     base is BINDER-ORDER gets none and is listed in the coverage record beside `bases/uncovered.txt`'s clusters.
+  6. Revisions: this entry uses the new wording below; older entries keep theirs.
+  No plant has been drawn and no rater run made; the only runs are the probe's (section 5). (The leak check's blind
+  Codex run saw the prompt alone and rated no item.)
