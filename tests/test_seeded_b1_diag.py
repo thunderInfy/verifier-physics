@@ -8,8 +8,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 from conftest import _git, fail_unless_shallow, show_on_history
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,7 +92,5 @@ def test_runs_used_the_pinned_b1_and_plain_runs_agree():
 
 
 def test_b1_on_main_is_the_pinned_one():
-    if not B1_AUTHOR.is_file():
-        pytest.skip("b1/author/b1.py is not committed yet (another worker commits it); the diagnostic ran the "
-                    "read-only clean-room copy, whose sha raw/RUN.json records and the test above checks")
+    assert B1_AUTHOR.is_file(), "b1/author/b1.py must be committed"
     assert sha(B1_AUTHOR.read_bytes()) == B1_SHA256
