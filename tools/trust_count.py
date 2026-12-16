@@ -3,7 +3,8 @@
 The Size table of docs/TRUST.md, recounted by the rule that file states: lines that are not blank, not a comment
 and not part of a docstring, attributed to the top-level function or class they sit in (a method the table lists
 by itself, `Class.method`, is counted apart from its class); module-level statements are the file's "(module
-level)" row. The target and the T/U of each function are read from the table of docs/TRUST.md: this script
+level)" row. Files under a `vendor/` directory (upstream code we pin, not ours) are not counted. The target and the T/U of
+each function are read from the table of docs/TRUST.md: this script
 counts, it classifies nothing. It also says how many top-level names of the package are not in the table and how
 many names of the table are not in the code (--missing lists them). A development script: nothing imports it."""
 import ast, io, re, sys, tokenize
@@ -27,6 +28,8 @@ rows, missing, files = defaultdict(lambda: [0, 0, 0]), [], 0
 seen = set()
 for path in sorted(pkg.rglob("*.py")):
     rel = str(path.relative_to(pkg))
+    if "vendor" in path.relative_to(pkg).parts:     # upstream code, pinned by sha256: "Trusted outside the package"
+        continue
     src = path.read_text()
     tree = ast.parse(src)
     files += 1
