@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -200,7 +201,8 @@ def test_order_txt_is_the_code(D):
 
 def test_amendment_2_cites_the_cache_sums():
     """PREREG.md Amendment 2 cites the sha256 of draw/lean/CACHE-A2.SHA256SUMS (the 427 cached records as of the stop)
-    and no other sha256."""
+    in its bullets and, in the load-control result bullet only, the sha256 of draw/a2-control/SHA256SUMS (the
+    control's records, which that file lists and which match it); no other sha256."""
     import re
     prereg = (DRAW.parent / "PREREG.md").read_text(encoding="utf-8")
     am = prereg.split("\n### Amendment 2 (", 1)[1].split("\n## Revisions of the draft\n", 1)[0]
@@ -209,7 +211,16 @@ def test_amendment_2_cites_the_cache_sums():
     assert len(lines) == 427
     assert [ln.split("  ", 1)[1] for ln in lines] == sorted((ln.split("  ", 1)[1] for ln in lines),
                                                             key=lambda s: s.encode())
-    assert set(re.findall(r"\b[0-9a-f]{64}\b", am)) == {hashlib.sha256(sums.read_bytes()).hexdigest()}
+    rules, result = am.split("\n- **Load control, result (same date; not a change to this text).**", 1)
+    assert set(re.findall(r"\b[0-9a-f]{64}\b", rules)) == {hashlib.sha256(sums.read_bytes()).hexdigest()}
+    ctl = DRAW / "a2-control" / "SHA256SUMS"
+    assert set(re.findall(r"\b[0-9a-f]{64}\b", result)) == {hashlib.sha256(ctl.read_bytes()).hexdigest()}
+    listed = dict(reversed(ln.split("  ", 1)) for ln in ctl.read_text(encoding="utf-8").splitlines())
+    assert len(listed) == 6 and "CONTROL.md" in listed and "load-samples.txt" in listed
+    assert {n: hashlib.sha256((ctl.parent / n).read_bytes()).hexdigest() for n in listed} == listed
+    fin = sum(json.loads((ctl.parent / n).read_text(encoding="utf-8"))["out"]["batch_failed"] is None
+              for n in listed if n.endswith(".json"))
+    assert f"load-sensitive in practice: {fin} of the 4 closing-site label calls finished" in " ".join(result.split())
 
 
 def test_sha256sums_match_the_committed_records():

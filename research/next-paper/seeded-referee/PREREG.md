@@ -948,6 +948,15 @@ with their proofs, the referee key, the pilot and main referee runs.
 - **Lean preflight** (no rule change). Before any Lean call, `draw/draw.py` runs one fixed, trivially provable theorem
   through the harness. If Lean does not reach it, the draw refuses to start, so an unbuilt Lean cannot leave records
   that would be read as HARNESS_ERROR.
+- **Load control, result (same date; not a change to this text).** The closure is load-sensitive in practice: 2 of
+  the 4 closing-site label calls finished within twice the guard. O k1 w15 site 1 finished in 1,751.0 s and
+  C k1 w15 site 1 in 1,998.6 s, both MISMATCH. O k1 w09 site 1 and C k1 w09 site 1 ended BatchFailed at the doubled
+  guard (2,234.2 s and 2,237.0 s). The four original 8000000 calls had ended at the guard after 1,116-1,121 s. The
+  machine had 4 CPUs, and the 1-minute load average sampled every 60 s during the control ranged from 2.17 to 9.76
+  (mean 4.94, 78 samples). The records are in `draw/a2-control/`, committed in "Seeded draw: Amendment 2's load
+  control, the records" and listed in `draw/a2-control/SHA256SUMS` (sha256
+  `549ea7eeee3d7b87bb50d169ef3493252e229ae14a9ec993ae70f09615f17bff`); `draw/a2-control/CONTROL.md` gives each
+  call's load. As fixed above, the rule stands, and these records enter neither the draw nor any label.
 
 ## Revisions of the draft
 
