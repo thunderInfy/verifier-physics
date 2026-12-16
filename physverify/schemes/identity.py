@@ -15,6 +15,9 @@ the printed expressions in `claims.stated_identity`; the form fixes the identity
                    `nu` stands for lam*a when f = a*u is linear).
   amplification    the stated g(z, nu) equals the von Neumann symbol sum_k c_k(nu) z^k of a linear
                    constant-coefficient update, z = e^{i theta}, compared as Laurent polynomials in z.
+  flux_equality    the numerical flux (or a stated `lhs`) equals a stated target, piecewise by `branches`, or
+                   the Godunov flux of a quadratic pde flux, on the stated domain (flux_equality.py, decided there
+                   on sign cells and affine pieces; a gap in the cover of the branches is MALFORMED).
 
 `let` (optional) names subexpressions, substituted in order into later lets and the stated
 expressions (written in uL, uR; they are placed at each interface afterwards). `domain` (optional)
@@ -44,35 +47,39 @@ from ..expr import E, diff, intern, lit, substitute, var, variables
 from . import checks, linear, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 
-FORMS = ("entropy_balance", "entropy_pair", "viscosity_form", "amplification")
+FORMS = ("entropy_balance", "entropy_pair", "viscosity_form", "amplification", "flux_equality")
 VALUES = [Fraction(x) for x in (0, 1, -1, 2, "1/2", -2, "-1/2", 3)]
 TS = [Fraction(x) for x in (1, "1/2", 2, "1/3", 3, -1, "-1/2", -2)]     # z = ((1 - t^2) + 2ti)/(1 + t^2)
 
 
 # ---------------------------------------------------------------- rational functions over poly.py
 
-def rational(e: E) -> tuple[P.Poly, P.Poly]:
-    """(N, Dn) with e = N/Dn wherever every denominator in e is non-zero. Raises P.Undecided."""
+def rational(e: E, sqrt=None) -> tuple[P.Poly, P.Poly]:
+    """(N, Dn) with e = N/Dn wherever every denominator in e is non-zero. Raises P.Undecided. `sqrt(node)`, if
+    given, returns (n, d) for every sqrt node instead (flux_equality: |x| on a sign cell)."""
     k, a = e.kind, e.args
+    rec = lambda x: rational(x, sqrt)
     if k in ("add", "sub"):
-        (n1, d1), (n2, d2) = rational(a[0]), rational(a[1])
+        (n1, d1), (n2, d2) = rec(a[0]), rec(a[1])
         return P.add(P.mul(n1, d2), P.mul(n2, d1), 1 if k == "add" else -1), P.mul(d1, d2)
     if k == "neg":
-        n, d = rational(a[0])
+        n, d = rec(a[0])
         return P.scale(n, -1), d
     if k == "mul":
-        (n1, d1), (n2, d2) = rational(a[0]), rational(a[1])
+        (n1, d1), (n2, d2) = rec(a[0]), rec(a[1])
         return P.mul(n1, n2), P.mul(d1, d2)
     if k == "div":
-        (n1, d1), (n2, d2) = rational(a[0]), rational(a[1])
+        (n1, d1), (n2, d2) = rec(a[0]), rec(a[1])
         if not n2:
             raise P.Undecided("division by an expression that normalises to 0")
         return P.mul(n1, d2), P.mul(d1, n2)
     if k == "powi":
-        n, d = rational(a[0])
+        n, d = rec(a[0])
         if e.q < 0 and not n:                         # 0^(-k) = 1/0: without this, 1/(0^(-1)) would be read as 0
             raise P.Undecided("division by an expression that normalises to 0")
         return (P.power(n, e.q), P.power(d, e.q)) if e.q >= 0 else (P.power(d, -e.q), P.power(n, -e.q))
+    if k == "sqrt" and sqrt is not None:
+        return sqrt(e)
     return P.from_expr(e), P.const(1)                 # var, lit, sqrt; anything else raises Undecided
 
 
@@ -570,6 +577,9 @@ def stated_identity(spec: dict) -> dict:
     claim = f"stated identity ({form}): LHS - RHS = 0 for all states in the stated domain"
     if form not in FORMS:
         return result("stated_identity", UNKNOWN, claim, f"unknown form {form!r}; known: {FORMS}")
+    if form == "flux_equality":
+        from . import flux_equality                    # it builds on this module's helpers
+        return flux_equality.check(spec)
     try:
         if form == "amplification":
             return _amplification(spec, claim)

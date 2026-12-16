@@ -14,6 +14,7 @@
  },
  "generator": "physverify.spec",
  "label": "generated, untrusted: regenerate with python -m physverify.spec, never edit",
+ "licensed_by": {},
  "spec_sha256": "c56b8a5a7a3308e77e4f4aada0c35ea89dbfeaac61d52e4aaa6040b9f5f5c390",
  "system": "burgers"
 }

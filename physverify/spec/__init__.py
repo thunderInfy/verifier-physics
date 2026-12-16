@@ -6,9 +6,11 @@ committed artifacts byte for byte.
 
 The spec: `system` (slug, name, variables, `pde`), `shared` (blocks of row data that several schemes carry, in the
 shape of a row: `test`, `claims.<key>`), `schemes` (one entry per scheme: slug, name, `scheme`, `named_claims`,
-the shared blocks it takes, its own `claims`, `test`, `params`) and `solver_binding` (the run configuration a real
-code must use). No function here reads a file, the clock or the environment; each returns the same output for the
-same input."""
+the shared blocks it takes, its own `claims`, `test`, `params`, and `licensed_by`: the stated identities that license
+the way its flux is written), `identities` (stated identities about the system, one row each: slug, name, `scheme`,
+the slug of a scheme of the spec whose `scheme` block and params the row carries, or a `scheme` block of its own,
+and the `stated_identity` block) and `solver_binding` (the run configuration a real code must use). No function here
+reads a file, the clock or the environment; each returns the same output for the same input."""
 
 from __future__ import annotations
 
@@ -28,9 +30,11 @@ from .plain import render
 GENERATOR = "physverify.spec"
 FORMAT = "physverify.spec/1"
 LABEL = "generated, untrusted"
-SPEC_KEYS = {"format", "system", "shared", "schemes", "solver_binding"}
+SPEC_KEYS = {"format", "system", "shared", "schemes", "identities", "solver_binding"}
 SYSTEM_KEYS = {"slug", "name", "variables", "pde"}
-SCHEME_KEYS = {"slug", "name", "scheme", "named_claims", "shared", "claims", "test", "params"}
+SCHEME_KEYS = {"slug", "name", "scheme", "named_claims", "shared", "claims", "test", "params", "licensed_by"}
+IDENTITY_KEYS = {"slug", "name", "scheme", "stated_identity"}
+LICENSE_KEYS = {"identities", "note"}
 BINDING_KEYS = {"code", "solver", "riemann_solver", "scheme", "required"}
 # the required run configuration: key -> its JSON type (bool is not an int here)
 REQUIRED = {"order": int, "limiters": str, "efix": bool, "cfl_max_le": str, "kernel_language": str,
@@ -107,6 +111,62 @@ def scheme_rows(spec: dict) -> list[dict]:
             dst[key] = copy.deepcopy(src[key])
         rows.append(row)
     return rows
+
+
+def identity_slugs(spec: dict) -> list[str]:
+    """The slugs of the spec's identities in spec order (file names `<slug>.json`), distinct from the schemes'."""
+    out = [s.get("slug") if isinstance(s, dict) else None for s in spec.get("identities", [])]
+    taken = set(slugs(spec))
+    if any(not isinstance(s, str) or not SLUG.fullmatch(s) or s in taken for s in out) or len(set(out)) != len(out):
+        raise ValueError(f"identities: slugs must be distinct lower-case words joined by '-', no scheme's: {out}")
+    return out
+
+
+def identity_rows(spec: dict) -> list[dict]:
+    """One stated-identity row per entry of `identities`, in the format of schemes/identity/*.json: name, the
+    system's pde, the scheme block (of the named scheme, with its params, or the entry's own), named_claims
+    ["stated_identity"] and the block."""
+    names = identity_slugs(spec)
+    schemes = {s["slug"]: s for s in spec["schemes"]}
+    rows = []
+    for slug, s in zip(names, spec.get("identities", [])):
+        _keys(s, IDENTITY_KEYS, f"identities.{slug}", IDENTITY_KEYS)
+        ref = s["scheme"]
+        if isinstance(ref, str) and ref not in schemes:
+            raise ValueError(f"identities.{slug}: scheme {ref!r} is no scheme of the spec")
+        own = schemes[ref] if isinstance(ref, str) else {"scheme": ref}
+        if not isinstance(own["scheme"], dict) or not isinstance(s["stated_identity"], dict):
+            raise ValueError(f"identities.{slug}: scheme and stated_identity must be objects")
+        row = copy.deepcopy({"name": s["name"], "pde": spec["system"]["pde"], "scheme": own["scheme"]})
+        row.update(copy.deepcopy({"params": own["params"]} if "params" in own else {}))
+        row.update(named_claims=["stated_identity"], claims={"stated_identity": copy.deepcopy(s["stated_identity"])})
+        rows.append(row)
+    return rows
+
+
+def licenses(spec: dict) -> dict:
+    """scheme slug -> {"note", "identities": {identity slug: status}} for every scheme with `licensed_by`: each
+    licensing identity is a flux_equality row about that scheme's flux (it carries the scheme's block), and its
+    status as `check` gives it must be VERIFIED, else ValueError: a written form is only swapped in on a proven
+    equality."""
+    rows = dict(zip(identity_slugs(spec), identity_rows(spec)))
+    out = {}
+    for s in spec["schemes"]:
+        lic = s.get("licensed_by")
+        if lic is None:
+            continue
+        _keys(lic, LICENSE_KEYS, f"schemes.{s['slug']}.licensed_by", LICENSE_KEYS)
+        got = {}
+        for name in lic["identities"]:
+            row = rows.get(name)
+            if row is None or row["scheme"] != s["scheme"] or row["claims"]["stated_identity"].get("form") != \
+                    "flux_equality":
+                raise ValueError(f"schemes.{s['slug']}.licensed_by: {name!r} is no flux_equality identity of its flux")
+            got[name] = next(r["status"] for r in check(row)["checks"] if r["check"] == "stated_identity")
+            if got[name] != C.VERIFIED:
+                raise ValueError(f"schemes.{s['slug']}.licensed_by: {name} is {got[name]}, not VERIFIED")
+        out[s["slug"]] = {"note": lic["note"], "identities": got}
+    return out
 
 
 def _jobs(r: dict) -> list:
@@ -231,6 +291,7 @@ def artifacts(spec_bytes: bytes) -> list[tuple[str, object]]:
     head = (f"<!-- {LABEL}: written by {GENERATOR} from the spec with sha256 {sha}; do not edit -->\n\n")
     out = [("numerics_config.json", lambda: dump(numerics_config(spec)))]
     out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(slugs(spec), scheme_rows(spec))]
+    out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(identity_slugs(spec), identity_rows(spec))]
     out.append(("lean_statements.md", lambda: (head + render(lean_statements(spec))).encode()))
     made: dict = {}
 
@@ -243,5 +304,5 @@ def artifacts(spec_bytes: bytes) -> list[tuple[str, object]]:
     def manifest():
         return dump({"generator": GENERATOR, "label": f"{LABEL}: regenerate with python -m {GENERATOR}, never edit",
                      "spec_sha256": sha, "system": spec["system"].get("slug"),
-                     "files": {n: sha256(g()) for n, g in files}})
+                     "files": {n: sha256(g()) for n, g in files}, "licensed_by": licenses(spec)})
     return files + [("MANIFEST.json", manifest)]
