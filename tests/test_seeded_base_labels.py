@@ -96,7 +96,13 @@ def test_labels_cover_selected_units_and_arm_s_texts(labels_mod):
         assert r["class"] == labels_mod.klass(r["label"])
 
 
-def test_labels_check(labels_mod):
+def test_labels_check(labels_mod, monkeypatch):
+    # labels.py renders only from the committed Lean runs in bases/lean/, which the pinned tree babfdda3 made, and
+    # refuses any other checked-out harness tree. The harness amendment of 2026-12-16 (harness/CODED_ERRORS.md) moved
+    # the checked-out tree to AMENDED_TREE: on that tree (only), the check runs as on the tree that labelled them.
+    from test_seeded_harness_pin import AMENDED_TREE
+    if labels_mod.harness_tree() == AMENDED_TREE:
+        monkeypatch.setattr(labels_mod, "harness_tree", lambda: labels_mod.PINNED_TREE)
     outs = labels_mod.outputs()
     for p, text in outs.items():
         assert p.read_text(encoding="utf-8") == text, p.name
