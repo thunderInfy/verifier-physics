@@ -677,7 +677,7 @@ def guards() -> None:
         sys.exit("refused: probe/v4/RULES.SHA256SUMS is not RULES_SHA")
     for ln in RULES_SUMS.read_text().splitlines():
         h, f = ln.split(maxsplit=1)
-        if sha_file(ROOT / f.strip()) != h:
+        if sha_file(SR / f.strip()) != h:           # paths in RULES.SHA256SUMS are relative to the study's directory
             sys.exit(f"refused: {f} differs from RULES.SHA256SUMS")
     tree = git("rev-parse", f"HEAD:{SR_REL}/harness").stdout.strip()
     if tree != AMENDED_TREE:
