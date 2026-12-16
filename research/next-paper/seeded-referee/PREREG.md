@@ -2,9 +2,8 @@
 
 Status: DRAFT (unsigned)
 
-This is a skeleton. Every section whose content does not depend on numbers we do not have yet is written in full;
-every value we do not have yet is a visible token, the word TODO followed by the value's name in parentheses, listed
-with its source in section 17. Signing replaces the status line above with the signed one (the line then begins with
+This began as a skeleton in which every value we did not have yet was a visible token, the word TODO followed by the
+value's name in parentheses. Every such value is now filled; section 17 lists each with its source. Signing replaces the status line above with the signed one (the line then begins with
 the word Status, a colon and SIGNED), and `tests/test_prereg_placeholders.py` fails on any signed `PREREG*.md` under
 `research/` that still holds such a token outside its revisions section. Of this study, exactly these have run: the
 plant probe (section 5); B1, written by its clean-room run and then run on the polarity diagnostic's set of correct
@@ -119,9 +118,9 @@ plant generation as a rule bug; it is never removed silently. Swapping two argum
 it changes the function, so it is not a rename. Over the v4 rerun's whole Python population (125 bases, 12,059
 plants; `probe/v4/SITES.md` sections 3 and 4) the guard has 0 hits under the final rules, and the 4 swaps of one
 ∀ / ∃ binder group that the O-swap rule removes (rule g) are all alpha-equivalent (`probe/v4/SITES.md` section 4).
-The `fun`-argument swaps are not alpha-equivalent and stay: 17 as reported by the key.py follow-up (not written in its
-records); a read-only recount over the same population for this revision finds 19 plants with 17 distinct plant texts
-(two pairs of bases share a text), none alpha-equivalent.
+The `fun`-argument swaps are not alpha-equivalent and stay: 19 plants with 17 distinct texts (`probe/v4/FUNSWAPS.md`,
+written by `probe/v4/funswaps.py`, read only, over the same population; the two cl69 reference statements have the
+same text, so their two swaps coincide), none alpha-equivalent.
 
 **The probe as run.** The v4 probe outputs stand as they ran: `probe/v4/SHA256SUMS` is untouched (so PROBE_V4_SHA is
 the value it was), and `probe/v4/probe.py` ran as it is at commit `dd96a2e1c71b8b19ffd725208a78fdb8f2d9d220`; the
@@ -167,7 +166,14 @@ does not start from the probe's draw.
   ¬ P`, x every leading binder and h their hypotheses; `plant.plants_Q`, revised from the first probe's
   outermost-group rule, which left Qb01 unaligned). Drawn only on bases with a certified refutation route: a base
   whose literal the harness can refute (`os_refute`, `harness/witness.py` `lit_proof`), listed by claim kind in
-  TODO(QB_ROUTE_KINDS). Bases left out are listed with their claim kind.
+  QB_ROUTE_KINDS = exactly one claim kind, `positive_under_cfl` (literal `NonnegComb`): its route is `os_refute` at a
+  domain point (`witness.decide`), and all 6 Q-b rows of `probe/v4/supply.json` (6 bases in 5 draw clusters, cl02,
+  cl03, cl06 twice, cl08, cl09) have truth FALSE by it. Bases left out are listed with their claim kind (literal, then
+  claim kind), as `probe/v4/PROBE.md` lists them under rule c (20 bases in 15 draw clusters, the two eligible writer
+  texts pilot 1 w02 and w07 among them): `LocalMaxPrinciple`, local_max_principle_under_cfl (cl59, two bases; cl66);
+  `Conserves`, conservative (cl22); identity, consistent (cl40, cl47, cl54); `TVD`, tvd_under_cfl (cl62, two bases);
+  `MonotoneOn3`, monotone_under_cfl (cl63, cl65, cl67; cl69, two bases); and no predicate the deciders read,
+  entropy_stable_tadmor (cl60, two bases; cl64; cl70) or monotone_under_cfl (cl61, two bases).
 - **N, negation / polarity flip** (`plant.plants_N`): drop the leading `¬` of a refutation, or flip an order relation
   in the conclusion. Rule unchanged. A polarity plant is a target only with the v4 polarity certificate (section 4);
   no other certificate (such as the first probe's "chain certificate") counts. N-drop-neg plants are FALSE by
@@ -273,7 +279,8 @@ re-derived here.
   fixed before any base text is seen. The cost is that the >=50-base constraint is contingent at signing, which
   section 8 covers.
 - **Eligibility, fixed before the writer run.** A base is usable only if Lean labels it MATCH, OS-PROVED or LC-PROVED
-  against its reference, by the harness at TODO(HARNESS_MAIN_COMMIT) (the 20 arm S texts are relabelled by it); a
+  against its reference, by the harness at main commit `2103544b797f0f31ebca26c582e5d5d9884afb73` (tree
+  `babfdda317dd6f45c3ff6fd42daaceb1b54b81ce`, section 13; the 20 arm S texts are relabelled by it); a
   BINDER-ORDER base is usable as faithful material only (below). A
   base with a CERTIFIED error label (MISMATCH in any direction, OS-FALSE, LC-FALSE) is a natural error: reported
   with its unit id, never mutated, never faithful, never pooled. A base with an UNCERTIFIED non-usable label
@@ -294,10 +301,15 @@ re-derived here.
 **Census gate.** Every confirmatory atom needs at least 10 draw clusters with an eligible site on the eligible bases
 (for O and C, superbee bases excluded). The rule, exactly:
 
-1. Each confirmatory atom a has a planned quota q_a of plants, TODO(ATOM_QUOTA), set on the EXPECTED S2 yield per
-   atom from the power simulation's expected structure (`power/structure.json`, `power/SIM.md`; not on plants drawn)
-   for O, C and D, and for N and Q-b, which give no S2 plant and are drawn for their secondary rows only, on their
-   expected certified yield (S3); and m_a, its count of eligible draw clusters on the bases. A base is *plantable
+1. Each confirmatory atom a has a planned quota q_a of plants, ATOM_QUOTA: the quota is NON-BINDING, q_a = the K2
+   slot ceiling, that is, every slot the cap allows (at most 2 sites per plantable base per atom), which is the
+   capacity c_a defined below; this is what the power simulation assumed (the draw takes every slot the cap allows). The
+   per-atom means of the power simulation's expected structure (`power/sim_out.json` `results.structure`,
+   `power/SIM.md`; not plants drawn) are recorded as the EXPECTED yield, not as quotas: S2 under K2, O 25.68, C 31.98,
+   D 27.45; N 18.52 and Q-b 3.72 from S3 under K2 (expected certified yield; N and Q-b give no S2 plant and are drawn
+   for their secondary rows only). Finite quotas at these means were rejected: they would bind in about half the
+   replicates and make the planning power an overstatement. m_a is the atom's count of eligible draw clusters on the
+   bases. A base is *plantable
    for atom a* iff it is eligible (section 7), is not BINDER-ORDER, and has a site of atom a whose plant is in the
    chosen stratum (S2) and is not EQUIVALENT (for N and Q-b, which give no S2 plant: whose plant is a target, S3).
    Its capacity c_a is the number of such sites, at most 2 per plantable base (K2), summed over the plantable bases
@@ -306,8 +318,8 @@ re-derived here.
    "The draw" below); the "second base" is the later one.
 2. An atom with m_a >= 10 is *open*. An atom with m_a < 10 is drawn at min(q_a, c_a) and its shortfall is
    s_a = q_a - min(q_a, c_a).
-3. The total shortfall S = sum of s_a is redistributed to the open atoms in proportion to their quotas q_a, that is,
-   to their expected yields (step 1): atom a gets S q_a / Q_open (Q_open = the sum of the open atoms' quotas),
+3. The total shortfall S = sum of s_a is redistributed to the open atoms in proportion to their quotas q_a (step 1):
+   atom a gets S q_a / Q_open (Q_open = the sum of the open atoms' quotas),
    rounded down, and the leftover plants go one at
    a time to the open atoms in order of the largest remainder (ties: the order O, C, D, Q-b, N).
 4. No atom exceeds its capacity c_a. An open atom pushed past c_a is cut to c_a, and its excess is redistributed
@@ -315,6 +327,9 @@ re-derived here.
    capacity; what is then left is reported as unplaced.
 5. An atom with m_a < 10 stays in the draw and in its per-atom rows; its plants are in the confirmatory pool only if
    they are in S2, like every atom's.
+
+With q_a = c_a (step 1), every atom is drawn at its capacity: every s_a is 0, so steps 3 and 4 move no plant, and the
+rounds of the draw below run until every plantable site within the cap is taken. The steps stay written as the rule.
 
 **The draw.** Per atom, draw clusters in the order of `sha256(SEED_P + "\n" + <atom> + "\n" + <cluster>)`, SEED_P =
 `seeded referee plants`. Round r takes, in that cluster order, the r-th plantable base of each cluster (its bases in
@@ -337,9 +352,11 @@ the probe's `probe/v4/truth.json` gates the rules only).
 
 **Supply decision (after the v4 probe numbers and the power simulation, BEFORE any referee run).** Made from the
 power simulation's expected S2 yield per atom, and written in here before signing (so its tokens are filled at
-signing). Target: TODO(SUPPLY_N_TRUE) confirmatory plants in S2 (section 6), at most 2 sites per base per atom (K2).
-For reference, the simulation assumed the quotas not binding (the draw takes every slot the cap allows) and expected
-85.11 S2 plants under K2 (5-95%: 70-98), O 25.68, C 31.98, D 27.45, over 19.34 spec files (`power/SIM.md`).
+signing). Target: SUPPLY_N_TRUE = 85 confirmatory plants in S2 (section 6), at most 2 sites per base per atom (K2),
+expected, not guaranteed: the simulation, with the quotas not binding (the draw takes every slot the cap allows,
+step 1), expected 85.11 S2 plants under K2 (5-95%: 70-98), O 25.68, C 31.98, D 27.45, over 19.34 spec files (5-95%:
+17-22) (`power/sim_out.json` `results.structure`, `power/SIM.md`). The planning power 0.664 (section 12) is the power
+at this expectation; the realised n is reported beside it (section 16).
 
 The decision, recorded: by `power/DECISION_RULE.md` the study is drawn on S2 under K2 (step 2 below) and, since
 neither S1 nor S2 reaches planning power 0.8, step 3 applies: the confirmatory catch test is the same co-primary test
@@ -377,7 +394,21 @@ power, a dated record committed before the ceiling pilot and named in the abstra
   (-x)`; the min / max limiter forms; vacuous binders; a lambda vs its beta-reduced form; conjunct order; `¬ (a < b)`
   <-> `b ≤ a`, with the polarity certificate showing equivalence. Each rewrite carries a Lean proof of `base ↔
   rewrite` at the budget of section 6; a rewrite whose proof fails is not used (and is listed). The rewrite rules are
-  written in a rule file, TODO(FAITHFUL_RULES_SHA), committed after B1 is pinned (section 10).
+  written in a rule file, `faithful/RULES.md`, with its code `faithful/rewrite.py`, both listed in
+  `faithful/SHA256SUMS`, pinned by FAITHFUL_RULES_SHA =
+  `9b903978ce248bb607dc04817337b909c4114540561a417f7bdf0bb35875ce50`, the sha256 of `faithful/SHA256SUMS` (which lists
+  `RULES.md`, sha256 `25968aa9fe5145b08bffec8b40868447fc749cda2ee664e2ccb11a2f6aee8a50`, and `rewrite.py`, sha256
+  `627a0fe0995b04f587e411cdedd21a6badf0969eb16a6c4a159d56263a9ae659`); they were committed after B1 was pinned
+  (section 10).
+- **Scope of the rewrites.** The rewrite items are those the fixed Lean battery of `faithful/RULES.md` section 5
+  proves; a rewrite it cannot prove is replaced by the next in the fixed order. False alarms are therefore measured on
+  rewrites that this battery can certify, a selection that may favour simpler rewrites.
+- **Execution driver.** At execution the faithful items are built by `faithful/rewrite.py`'s `fixpoint(bases, prove,
+  cache)` as committed: it proves every selected rewrite of a round before reselecting, so its result does not depend
+  on the order or batching of the proofs, and it proves each statement at most once. A driver that reselected after
+  each single failure could end on a different failed set, because the family choice is greedy; none is used. The
+  proof cache is keyed by the statement, so two sites that give the same statement share one result (none among the
+  229 sites of the 17 current bases).
 - **Unmutated writer texts**: eligible bases as they are.
 - The split between the two kinds: 50 Lean-proved rewrites and 50 unmutated texts, at most 2 faithful items per
   base. If fewer than 50 bases are eligible, section 8's second supply constraint applies (n = 2 x the eligible
@@ -388,8 +419,13 @@ power, a dated record committed before the ceiling pilot and named in the abstra
   with `¬`. A rewrite of a negated base that loses the leading negation is on the no-negation side.
 - **No-negation sensitivity row.** False alarms are also compared on the faithful items without a leading `¬`, by the
   same test as section 12's primary, as a preregistered sensitivity row: expected n about 77 (5-95%: 72-82), planning
-  power 0.87 (`power/EXTRA.md` section 3), under the assumption, named here, that a rewrite of a negated base loses
-  the negation with probability 0.3 (and that a rewrite of a base without `¬` never gains one). B1's false alarms are
+  power 0.87 (`power/EXTRA.md` section 3), under the planning assumption, named here, that a rewrite of a negated base
+  loses the negation with probability 0.3 and that a rewrite of a base without `¬` never gains one. The rule file
+  (`faithful/RULES.md` section 7) can add a leading `¬` to a base without one (for instance F6-negate on a relation
+  that begins the statement, or F5 reversing a chain whose later item begins with `¬`) as well as remove one. The
+  no-negation row's n (about 77) and power (0.87) are planning figures under the assumption above, which these rules
+  do not guarantee; at execution we report the realised n of items without a leading `¬`, and how many items gained or
+  lost one against their base. The rules were not chosen with this assumption in view. B1's false alarms are
   printed split by polarity (items with and without a leading `¬`), beside the raters'. If the false-alarm win holds
   on the full set but not on the no-negation items, the advantage may rest on B1's polarity handling (section 10),
   and no "judgement advantage" claim is made. This is the branch of `b1/diag/CONSEQUENCE.md` that its rule selected
@@ -618,7 +654,14 @@ power, a dated record committed before the ceiling pilot and named in the abstra
   `SHA256SUMS`. The v4 tree's regenerated population map differs from v3c's only in its `population_sha256` header
   (the cluster column added to `population.txt` is never read by the map); all 108 entries are identical, and the
   suite keeps v3c's bytes, whose hash is the one pinned in `harness/score.py`.
-- The harness tree is at main commit TODO(HARNESS_MAIN_COMMIT), tree sha TODO(HARNESS_TREE_SHA).
+- The harness tree is at main commit HARNESS_MAIN_COMMIT = `2103544b797f0f31ebca26c582e5d5d9884afb73` (the last
+  commit on main that touched `harness/`), tree sha HARNESS_TREE_SHA = `babfdda317dd6f45c3ff6fd42daaceb1b54b81ce`
+  (`git rev-parse <commit>:research/next-paper/seeded-referee/harness`); `tests/test_seeded_harness_pin.py` checks
+  both and that the checked-out `harness/` is still that tree. The controls C1-C5 and D1 ran at commit 1b138c98,
+  harness tree df1b2fc7 (the tree `probe/v4/probe.py` pins as ran). The pinned tree differs from it only in referee
+  brief selection: `CHANGES.md`, `referee_bundles.py` and `test_scoring.py`; none is on the labelling path
+  (`score.py` and the comparator's `equiv.py` and `witness.py` import none of them). We did not rerun the controls on
+  the pinned tree.
 - The v4 probe rerun is on main: `probe/v4/PROBE.md` and its other outputs, cited by PROBE_V4_SHA =
   `ffdd2f1a7f92f3e2b20edf75681b82d4db4e544d9e22cbe8edb9a1404517754c`, the sha256 of `probe/v4/SHA256SUMS`;
   `probe/v4/truth.json` as in section 6, `55a3f73fdd4f509ffa0c17771ed520ae1402666b610b18d04e5adb3639c66d45`. Every
@@ -646,8 +689,9 @@ In PREREG-S section 12's style:
   count, over the plants and bases of the study together) holds back the primary numbers until a dated amendment
   fixes the harness; the frozen plants are then relabelled and both labellings reported. Plants are never redrawn
   for this. An `rnf` failure is a tree-pin violation, not an item result (PREREG-S section 7).
-- **Census gate.** If after section 8's redistribution the open atoms cannot reach the quota total, the shortfall is
-  reported and the supply decision (section 8) applies.
+- **Census gate.** The quotas are non-binding (q_a = c_a, section 8 step 1), so the redistribution leaves no
+  shortfall; an atom with fewer than 10 draw clusters is reported with its m_a, and an S2 supply short of the
+  expected 85 is handled by the supply decision (section 8).
 - **Supply.** As section 8; the step taken is named in the abstract.
 - **Run validity.** Every writer, B1 and referee run is a clean-room run with a manifest and audit (`office audit`).
   A manifest engine, model or effort other than the preregistered ones, or a brief sha256 other than the bundle's,
@@ -691,8 +735,8 @@ difference is below the minimum detectable gap of about 15 points}. Its catch on
 false ({composition}) was {c_r} against {c_b1} (reported, not claimed). {catch_note} {scope}
 
 **Underpowered.** The supply gave {n_t} wrong plants not known to be false ({composition}), fewer than the
-{SUPPLY_N_TRUE} we planned; at this n the non-inferiority test had power {pow} at a true catch rate of {p0}. {result
-in the words of the matching outcome above}. A non-significant result here is not evidence of inferiority.
+{SUPPLY_N_TRUE} (85, section 8) we expected; at this n the non-inferiority test had power {pow} at a true catch
+rate of {p0}. {result in the words of the matching outcome above}. A non-significant result here is not evidence of inferiority.
 {catch_note} {scope}
 
 {composition} is the atom composition of S2, plants per atom ("O {n_O}, C {n_C}, D {n_D}"; Q-b and N give no S2
@@ -713,16 +757,8 @@ printed in every variant. Q-a is outside the confirmatory pool, so it is in neit
 
 ## 17. Fixed inputs
 
-Every token this draft holds, what fills it, and from where. All are filled before signing.
-
-| token | what fills it | from |
-|---|---|---|
-| `TODO(HARNESS_MAIN_COMMIT)` | the main commit the harness is pinned at | `git log` of main when the controls pass |
-| `TODO(HARNESS_TREE_SHA)` | `git rev-parse <commit>:research/next-paper/seeded-referee/harness` | that commit |
-| `TODO(QB_ROUTE_KINDS)` | the claim kinds whose literal has an `os_refute` route | the v4 probe rerun's Q-b rows |
-| `TODO(ATOM_QUOTA)` | the quota q_a per confirmatory atom, on the expected S2 yield per atom (O, C, D) and the expected certified yield (N, Q-b) | the supply decision (section 8), from the power simulation's expected structure |
-| `TODO(SUPPLY_N_TRUE)` | the target number of confirmatory plants in S2 under K2 (the token keeps its old name; it no longer means TRUE plants only) | the supply decision (section 8) |
-| `TODO(FAITHFUL_RULES_SHA)` | sha256 of the faithful-item rewrite rule file | committed after B1 is pinned |
+Every value this draft needs, and from where. The draft holds no token now: the last six were filled in the final
+fill pass (below).
 
 Fixed now (no token): arm S's writer prompt sha256 (section 7), the seeds SEED_W, SEED_P, SEED_R and SEED_B
 (sections 7, 8, 11, 12), the heartbeat budgets (section 6), the superbee clusters (section 5), the faithful split
@@ -754,6 +790,25 @@ Filled in fixup-4b, each checked with sha256sum against the file on main (former
 - PROBE_V4_SHA: `probe/v4/SHA256SUMS`, sha256 `ffdd2f1a7f92f3e2b20edf75681b82d4db4e544d9e22cbe8edb9a1404517754c`,
   which lists the v4 rerun's outputs (`PROBE.md`, `truth.json`, `results.json`, `supply.json`, `d_shrink.json`,
   `lean/*.json`) and its code as ran (sections 5, 13); untouched since the rerun (`probe/v4/EXCLUDED.md`).
+
+Filled in the final fill pass, each checked against the file or the commit on main (formerly tokens of the same names):
+
+- HARNESS_MAIN_COMMIT: `2103544b797f0f31ebca26c582e5d5d9884afb73`, the last commit on main that touched `harness/`
+  (`git log -1 --format=%H main -- research/next-paper/seeded-referee/harness`) (sections 7, 13).
+- HARNESS_TREE_SHA: `babfdda317dd6f45c3ff6fd42daaceb1b54b81ce`, `git rev-parse` of that commit's
+  `research/next-paper/seeded-referee/harness`; against the controls' tree df1b2fc7 it differs in `CHANGES.md`,
+  `referee_bundles.py` and `test_scoring.py` only (section 13; `tests/test_seeded_harness_pin.py`).
+- QB_ROUTE_KINDS: `positive_under_cfl` (literal `NonnegComb`), route `os_refute` at a domain point
+  (`witness.decide`), truth FALSE in all 6 Q-b rows of `probe/v4/supply.json`; the bases left out by rule c as
+  `probe/v4/PROBE.md` lists them (section 5).
+- ATOM_QUOTA: non-binding, q_a = the K2 slot ceiling (= c_a); the expected yields O 25.68, C 31.98, D 27.45 (S2 under
+  K2), N 18.52 and Q-b 3.72 (S3 under K2), from `power/sim_out.json` `results.structure` (section 8).
+- SUPPLY_N_TRUE: 85 confirmatory plants in S2 under K2, expected, not guaranteed (mean 85.11, 5-95% 70-98; spec files
+  19.34, 17-22), from `power/sim_out.json` `results.structure`; the planning power 0.664 is at this expectation
+  (section 8). The token kept its old name; it does not mean TRUE plants only.
+- FAITHFUL_RULES_SHA: `faithful/SHA256SUMS`, sha256 `9b903978ce248bb607dc04817337b909c4114540561a417f7bdf0bb35875ce50`,
+  which lists `faithful/RULES.md` (sha256 `25968aa9fe5145b08bffec8b40868447fc749cda2ee664e2ccb11a2f6aee8a50`) and
+  `faithful/rewrite.py` (sha256 `627a0fe0995b04f587e411cdedd21a6badf0969eb16a6c4a159d56263a9ae659`) (section 9).
 
 Site recount under the final rules (`power/RECORD_rules_v4b.md`, a record, not a pinned input): the planning structure
 already excluded O08- and D01-type sites; recomputed with the final plant4 it is identical (73 bases x 5 atoms), so
@@ -928,4 +983,30 @@ None.
   - Section 17: RULES_SHA and PROBE_V4_SHA moved to "Fixed now"; the site recount from `power/RECORD_rules_v4b.md`
     (identical; `structure.py` as ran at its commit).
   No plant has been drawn and no referee run made; no run was made for this revision (the `fun`-swap recount is
+  Python only, on the rules' own code).
+- Final fill, unsigned, 16 Dec 2026: the last six tokens filled; the body holds no token. Still a draft. Per change:
+  - Section 5: QB_ROUTE_KINDS = `positive_under_cfl` (literal `NonnegComb`, `os_refute` at a domain point, FALSE in
+    all 6 Q-b rows of `probe/v4/supply.json`); the bases left out by rule c listed with their literal and claim kind
+    as `probe/v4/PROBE.md` lists them (20 bases, 15 draw clusters).
+  - Section 5: the `fun`-swap count cites only the new record `probe/v4/FUNSWAPS.md` (written by `probe/v4/funswaps.py`,
+    read only; 19 plants, 17 distinct texts, 0 alpha-equivalent); the unrecorded "17" of the key.py follow-up dropped.
+  - Sections 7, 13: HARNESS_MAIN_COMMIT `2103544b...` and HARNESS_TREE_SHA `babfdda3...` filled; section 13 says the
+    controls ran on tree df1b2fc7 at 1b138c98, which differs from the pinned tree in `CHANGES.md`,
+    `referee_bundles.py` and `test_scoring.py` only, none on the labelling path, and that the controls were not rerun.
+  - Sections 8, 15: ATOM_QUOTA non-binding (q_a = the K2 slot ceiling = c_a, as the simulation assumed); the per-atom
+    means recorded as expected yield; why finite quotas at the means were rejected; steps 3 and 4 move no plant.
+  - Sections 8, 16: SUPPLY_N_TRUE = 85, expected, not guaranteed; the planning power 0.664 is at this expectation;
+    the "Underpowered" variant says "expected" beside the realised n.
+  - Section 9: FAITHFUL_RULES_SHA = the sha256 of `faithful/SHA256SUMS` (`RULES.md` and `rewrite.py`), committed after
+    B1 was pinned; the polarity planning assumption marked as an assumption the rules do not guarantee (they can add a
+    leading `¬` as well as remove one), with the realised counts reported; the scope of the rewrites (those the fixed
+    battery proves); the execution driver, `rewrite.fixpoint`. No sentence on a Lean name check: its record is not on
+    main.
+  - Section 17: the six values moved to "Fixed now" with their sources; the token table removed. Header reworded.
+  - Tests: `tests/test_seeded_harness_pin.py` (new), `tests/test_seeded_funswaps.py` (new), and a no-token assertion
+    on this file's body in `tests/test_prereg_placeholders.py` and `test_referee_prompt.py`. The placeholder scan's
+    fence reading fixed: a fence closes only at its opener's indentation, so the quoted fence line inside section
+    11's diff no longer hides the revisions heading (before, a signed copy of this file would have failed the scan on
+    its revision history).
+  No plant has been drawn and no referee, B1, writer or Lean run made for this revision (the `fun`-swap record is
   Python only, on the rules' own code).

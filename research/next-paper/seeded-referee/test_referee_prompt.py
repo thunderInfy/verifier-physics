@@ -55,6 +55,7 @@ def test_prereg_pins_the_committed_prompt():
     digest = sha(RP.OUT.read_bytes())
     assert "TODO(REFEREE_PROMPT_SHA)" not in body(text)
     assert "TODO(PLANT_PY_SHA)" not in body(text) and body(text).count("TODO(RULES_SHA)") == 0
+    assert body(text).count("TODO(") == 0               # the final fill: no token left in the body
     assert sha((HERE / "probe" / "v4" / "RULES.SHA256SUMS").read_bytes()) in body(text)
     assert section(text, 3).count(digest) == 1          # the scope sentence
     assert section(text, 11).count(digest) == 1

@@ -20,14 +20,19 @@ HEADING = re.compile(r"(#{1,6})\s+(.*?)\s*#*\s*$")
 
 def judged_lines(lines: list[str]) -> list[tuple[int, str]]:
     """(line number, line) of every line outside the revisions section(s). A `#` line inside a fenced code block is
-    not a heading."""
+    not a heading. A fence closes only at its opener's indentation, so a quoted fence line inside the block (the
+    context line `   ``` ` of a diff in an indented block) does not close it."""
     out: list[tuple[int, str]] = []
     skip_level = 0                       # > 0 while inside a revisions section opened at that heading level
-    fence = False
+    fence: str | None = None             # the opener's indentation while inside a fenced block
     for i, line in enumerate(lines, 1):
-        if line.lstrip().startswith(("```", "~~~")):
-            fence = not fence
-        m = None if fence else HEADING.fullmatch(line)
+        stripped = line.lstrip()
+        indent = line[: len(line) - len(stripped)]
+        if fence is None and stripped.startswith(("```", "~~~")):
+            fence = indent
+        elif fence is not None and stripped.rstrip() in ("```", "~~~") and indent == fence:
+            fence = None
+        m = None if fence is not None else HEADING.fullmatch(line)
         if m:
             level = len(m.group(1))
             if skip_level and level <= skip_level:
@@ -63,6 +68,13 @@ def test_the_scan_finds_the_preregistrations():
     names = {p.relative_to(ROOT).as_posix() for p in prereg_files()}
     assert "research/next-paper/seeded-referee/PREREG.md" in names
     assert "research/next-paper/fresh-writer/PREREG-S.md" in names
+
+
+def test_seeded_prereg_body_has_no_token():
+    """The seeded-referee draft, signed or not, holds no token outside its revisions (all filled in the final fill)."""
+    lines = (ROOT / "research/next-paper/seeded-referee/PREREG.md").read_text(encoding="utf-8").splitlines()
+    left = [(n, line) for n, line in judged_lines(lines) if TOKEN in line]
+    assert left == [], left
 
 
 def test_check_fires_on_a_signed_text_with_a_token():
@@ -129,6 +141,16 @@ def test_a_hash_line_in_a_code_block_is_not_a_heading():
     assert leftover_tokens(text) == []
     text = "Status: SIGNED\n\n## 1. Body\n\n```text\n## Revisions of the draft\n```\n\nTODO(X)\n"
     assert leftover_tokens(text) == [(9, "TODO(X)")]
+
+
+def test_a_quoted_fence_inside_an_indented_block_does_not_close_it():
+    # section 11 of the seeded PREREG: a diff in a two-space-indented block quotes a closing fence as a context line
+    text = ("Status: SIGNED\n\n## 11. Prompt\n\n  ```diff\n  @@ x @@\n   ```\n  +a\n  ```\n\n"
+            "## Revisions of the draft\n\n- TODO(X) filled.\n")
+    assert leftover_tokens(text) == []
+    # and the block stays open past the quoted fence: a heading line there is not a heading
+    text = "Status: SIGNED\n\n  ```diff\n   ```\n## Revisions of the draft\n  ```\n\nTODO(X)\n"
+    assert leftover_tokens(text) == [(8, "TODO(X)")]
 
 
 def test_unsigned_text_with_tokens_in_and_outside_the_revisions_passes():
