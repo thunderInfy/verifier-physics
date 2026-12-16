@@ -176,8 +176,9 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Interval replay for trajectories, and mpmath under it | validated numerics; mpmath's rounding is tested, not proven, and is wrong for exp and log without our pad | `physverify/tools/enclosure.py` |
 | Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
+| Per-system spec generator: one data file per system (`specs/burgers.json`) turned into scheme rows, the solver binding and the Lean statements | generator untrusted (generated files are checked byte for byte by `python -m physverify.spec SPEC --check`); the rendering `lean_statements.md` is what a human reads, evidence and not a proof, with the Lean text the kernel checks next to each statement | `physverify/spec/`, `specs/generated/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,744 of 25,111 code lines (75%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,744 of 25,586 code lines (73%) are trusted today.
 
 ## What is not verified
 
