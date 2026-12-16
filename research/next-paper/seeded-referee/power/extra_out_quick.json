@@ -1,0 +1,593 @@
+{
+ "meta": {
+  "B": 200,
+  "B_big": 1000,
+  "R": 40,
+  "inputs": {
+   "power/DECISION_RULE.md": "494c7b9912a51fb527de6436f5c7645241f53fa79acab53c0260ddd630df50a8",
+   "power/SHA256SUMS": "2a6a2120f86438f3f6ba0655e6c0ad513a6294663626c1570b8c14e65eb1f246",
+   "power/sim.py": "473f739ec3ebe82d8ca132f62cd2a0c63e6038a877842ce4905ce81a9d424f5a",
+   "power/structure.json": "e77202b0894ff23e15af3f46a5f33d95ef5396432b11ea93c3326b327763019f"
+  },
+  "latent_rho": {
+   "fa": 0.5611,
+   "null": 0.4746,
+   "plan": 0.4751
+  },
+  "margin": -0.15,
+  "null_cell": {
+   "icc": 0.1,
+   "p_b": 0.7,
+   "p_r": 0.55,
+   "rho": 0.3
+  },
+  "numpy": "2.5.5",
+  "planning_cell": {
+   "icc": 0.1,
+   "p": 0.7,
+   "rho": 0.3
+  },
+  "quick": true,
+  "seed_b": "seeded referee cluster bootstrap",
+  "seed_int": "103194844915850509220502811745564360360554320156502841326279773667382407959653",
+  "seed_text": "seeded referee power sim extra"
+ },
+ "row1_size": {
+  "methods_holding_size_S2_K2": [
+   "pct2000",
+   "pct10000",
+   "t",
+   "bca",
+   "stud"
+  ],
+  "rows": [
+   {
+    "cap": "K2",
+    "method": "pct2000",
+    "power": {
+     "R": 40,
+     "mcse": 0.0765,
+     "passes": 25,
+     "rate": 0.625
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "pct10000",
+    "power": {
+     "R": 40,
+     "mcse": 0.0782,
+     "passes": 23,
+     "rate": 0.575
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0345,
+     "passes": 2,
+     "rate": 0.05
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "t",
+    "power": {
+     "R": 40,
+     "mcse": 0.079,
+     "passes": 21,
+     "rate": 0.525
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "bca",
+    "power": {
+     "R": 40,
+     "mcse": 0.0775,
+     "passes": 24,
+     "rate": 0.6
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "stud",
+    "power": {
+     "R": 40,
+     "mcse": 0.0787,
+     "passes": 22,
+     "rate": 0.55
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K1",
+    "method": "pct2000",
+    "power": {
+     "R": 40,
+     "mcse": 0.0782,
+     "passes": 23,
+     "rate": 0.575
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0523,
+     "passes": 5,
+     "rate": 0.125
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K1",
+    "method": "pct10000",
+    "power": {
+     "R": 40,
+     "mcse": 0.0787,
+     "passes": 22,
+     "rate": 0.55
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0523,
+     "passes": 5,
+     "rate": 0.125
+    },
+    "stratum": "S2"
+   },
+   {
+    "cap": "K2",
+    "method": "pct2000",
+    "power": {
+     "R": 40,
+     "mcse": 0.0523,
+     "passes": 35,
+     "rate": 0.875
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0,
+     "passes": 0,
+     "rate": 0.0
+    },
+    "stratum": "S3"
+   },
+   {
+    "cap": "K2",
+    "method": "pct10000",
+    "power": {
+     "R": 40,
+     "mcse": 0.0523,
+     "passes": 35,
+     "rate": 0.875
+    },
+    "size": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    },
+    "stratum": "S3"
+   }
+  ],
+  "size_S2_K2_pct2000_above_0.07": false
+ },
+ "row2_added_spec_files": {
+  "first_k_reaching_0.8": null,
+  "median_spec_file": {
+   "base_names": [
+    "pilot 1 w06",
+    "unit benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}] :: conservation :: conservation :: VERIFIED"
+   ],
+   "expected_S2_K2": 3.749,
+   "expected_range": [
+    0.803,
+    13.667
+   ],
+   "n_positive": 21,
+   "n_specs": 39,
+   "spec": "benchmark/scheme-claims/specs/advection-upwind-update-form.json"
+  },
+  "rows": [
+   {
+    "R": 40,
+    "k": 0,
+    "m_mean": 19.1,
+    "mcse": 0.0765,
+    "n_mean": 86.17,
+    "passes": 25,
+    "rate": 0.625
+   },
+   {
+    "R": 40,
+    "k": 4,
+    "m_mean": 22.82,
+    "mcse": 0.0754,
+    "n_mean": 98.55,
+    "passes": 26,
+    "rate": 0.65
+   },
+   {
+    "R": 40,
+    "k": 8,
+    "m_mean": 26.57,
+    "mcse": 0.0765,
+    "n_mean": 110.47,
+    "passes": 25,
+    "rate": 0.625
+   },
+   {
+    "R": 40,
+    "k": 12,
+    "m_mean": 30.43,
+    "mcse": 0.0706,
+    "n_mean": 123.92,
+    "passes": 29,
+    "rate": 0.725
+   },
+   {
+    "R": 40,
+    "k": 16,
+    "m_mean": 34.27,
+    "mcse": 0.0685,
+    "n_mean": 136.38,
+    "passes": 30,
+    "rate": 0.75
+   }
+  ]
+ },
+ "row3_no_neg_false_alarms": {
+  "faithful_n": {
+   "mean": 100.0,
+   "q05": 100,
+   "q95": 100
+  },
+  "full": {
+   "exact_at_100": 0.9437,
+   "exact_over_n": 0.9437,
+   "sim": {
+    "R": 40,
+    "mcse": 0.0523,
+    "passes": 35,
+    "rate": 0.875
+   }
+  },
+  "no_neg": {
+   "exact_over_n": 0.8703,
+   "sim": {
+    "R": 40,
+    "mcse": 0.0601,
+    "passes": 33,
+    "rate": 0.825
+   }
+  },
+  "no_neg_n": {
+   "mean": 77.33,
+   "q05": 74,
+   "q95": 82
+  }
+ },
+ "row4_unclear": [
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.0765,
+    "passes": 25,
+    "rate": 0.625
+   },
+   "fa_full": {
+    "exact_over_n": 0.9437,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0523,
+     "passes": 35,
+     "rate": 0.875
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.8703,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0601,
+     "passes": 33,
+     "rate": 0.825
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.0
+  },
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.079,
+    "passes": 21,
+    "rate": 0.525
+   },
+   "fa_full": {
+    "exact_over_n": 0.904,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0523,
+     "passes": 35,
+     "rate": 0.875
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.8108,
+    "sim": {
+     "R": 40,
+     "mcse": 0.066,
+     "passes": 31,
+     "rate": 0.775
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.0
+  },
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.0787,
+    "passes": 18,
+    "rate": 0.45
+   },
+   "fa_full": {
+    "exact_over_n": 0.6245,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0782,
+     "passes": 23,
+     "rate": 0.575
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.5131,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0787,
+     "passes": 18,
+     "rate": 0.45
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.05
+  },
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.0775,
+    "passes": 16,
+    "rate": 0.4
+   },
+   "fa_full": {
+    "exact_over_n": 0.5272,
+    "sim": {
+     "R": 40,
+     "mcse": 0.079,
+     "passes": 19,
+     "rate": 0.475
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.4263,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0775,
+     "passes": 16,
+     "rate": 0.4
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.05
+  },
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.0765,
+    "passes": 15,
+    "rate": 0.375
+   },
+   "fa_full": {
+    "exact_over_n": 0.25,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0754,
+     "passes": 14,
+     "rate": 0.35
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.2006,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0685,
+     "passes": 10,
+     "rate": 0.25
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.1
+  },
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.0725,
+    "passes": 12,
+    "rate": 0.3
+   },
+   "fa_full": {
+    "exact_over_n": 0.1814,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0685,
+     "passes": 10,
+     "rate": 0.25
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.1479,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0601,
+     "passes": 7,
+     "rate": 0.175
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.1
+  },
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.0416,
+    "passes": 3,
+    "rate": 0.075
+   },
+   "fa_full": {
+    "exact_over_n": 0.0102,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.0112,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    }
+   },
+   "u_B1": 0.0,
+   "u_rater": 0.2
+  },
+  {
+   "catch_S2_K2": {
+    "R": 40,
+    "mcse": 0.0416,
+    "passes": 3,
+    "rate": 0.075
+   },
+   "fa_full": {
+    "exact_over_n": 0.0055,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    }
+   },
+   "fa_no_neg": {
+    "exact_over_n": 0.0066,
+    "sim": {
+     "R": 40,
+     "mcse": 0.0247,
+     "passes": 1,
+     "rate": 0.025
+    }
+   },
+   "u_B1": 0.05,
+   "u_rater": 0.2
+  }
+ ],
+ "row5_joint": [
+  {
+   "catch": {
+    "R": 40,
+    "mcse": 0.0765,
+    "passes": 25,
+    "rate": 0.625
+   },
+   "fa": {
+    "R": 40,
+    "mcse": 0.0523,
+    "passes": 35,
+    "rate": 0.875
+   },
+   "joint": {
+    "R": 40,
+    "mcse": 0.0775,
+    "passes": 24,
+    "rate": 0.6
+   },
+   "product_of_marginals": 0.5469,
+   "u_B1": 0.0,
+   "u_rater": 0.0
+  },
+  {
+   "catch": {
+    "R": 40,
+    "mcse": 0.0787,
+    "passes": 18,
+    "rate": 0.45
+   },
+   "fa": {
+    "R": 40,
+    "mcse": 0.0782,
+    "passes": 23,
+    "rate": 0.575
+   },
+   "joint": {
+    "R": 40,
+    "mcse": 0.0725,
+    "passes": 12,
+    "rate": 0.3
+   },
+   "product_of_marginals": 0.2587,
+   "u_B1": 0.0,
+   "u_rater": 0.05
+  },
+  {
+   "catch": {
+    "R": 40,
+    "mcse": 0.0775,
+    "passes": 16,
+    "rate": 0.4
+   },
+   "fa": {
+    "R": 40,
+    "mcse": 0.079,
+    "passes": 19,
+    "rate": 0.475
+   },
+   "joint": {
+    "R": 40,
+    "mcse": 0.0601,
+    "passes": 7,
+    "rate": 0.175
+   },
+   "product_of_marginals": 0.19,
+   "u_B1": 0.05,
+   "u_rater": 0.05
+  }
+ ],
+ "row6_spec_file_source": {}
+}
