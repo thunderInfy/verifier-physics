@@ -546,6 +546,43 @@ def test_bundles_cut_in_shuffled_order(staged, tmp_path, monkeypatch):
         RB.build(root, {"r1": stage})
 
 
+def test_seeded_briefs_by_default_arm_s_by_parameter(bundled, staged, tmp_path):
+    """The bundle briefs are made from the seeded-referee brief (sha256 as its PREREG section 11), byte for byte
+    except the count and the table; arm S's brief only with arm_s=True."""
+    root, _, _, _ = bundled
+    seeded = (HERE.parent / "referee-prompt.md").read_bytes()
+    assert sha(seeded) == RB.SEEDED_PROMPT_SHA256 == "6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516"
+    assert RB.brief_prompt() == RB.seeded_prompt() == seeded
+    site = seeded.decode().split("```\n\nEach issue's `site`", 1)[1].split("\n\n`verdict`", 1)[0]
+    assert "List at most 3 issues per unit." in site
+    mp = json.loads((root / "bundle-map.json").read_text())
+    for bid, b in mp["bundles"].items():
+        brief = (root / "briefs" / f"{bid}.md").read_bytes()
+        n = len(b["files"])
+        fill = sorted((fid, line.strip("| ").split(" | ")[2]) for fid in b["files"]
+                      for line in brief.decode().splitlines() if line.startswith(f"| {fid} |"))
+        assert brief == RB.bundle_brief(seeded.decode(), fill) and len(fill) == n
+        assert ("Each issue's `site`" + site).encode() in brief and b'"site": {"slot"' in brief
+        rest = [x for x in seeded.decode().splitlines() if "{N}" not in x and "29 units" not in x
+                and not re.match(r"\| u\d\d \| common/specs/u\d\d\.json \|", x)]      # the count and the table
+        lines = brief.decode().splitlines()
+        assert all(x in lines for x in rest)
+    assert json.loads((root / "bundles.json").read_text())["referee_prompt_sha256"] == RB.SEEDED_PROMPT_SHA256
+    stage, man = staged
+    stm, recs = fabricated(man)
+    arm_s = RB.build(write_run(tmp_path / "run_s", "r1", man, stm, recs), {"r1": stage}, arm_s=True)
+    assert all(b'"site"' not in b["brief"] and b"For each of the" in b["brief"] for b in arm_s["bundles"])
+    assert sha(RB.brief_prompt(arm_s=True)) == sha(RB.PROMPT_OUT.read_bytes())
+
+
+def test_seeded_brief_refused_on_another_sha(monkeypatch, tmp_path):
+    p = tmp_path / "referee-prompt.md"
+    p.write_bytes((HERE.parent / "referee-prompt.md").read_bytes() + b"\n")
+    monkeypatch.setattr(RB, "SEEDED_PROMPT", p)
+    with pytest.raises(SC.Refused, match="PREREG section 11"):
+        RB.brief_prompt()
+
+
 def test_scan_catches_leaks(bundled):
     root, out, _, _ = bundled
     bid = next(iter(json.loads((root / "bundle-map.json").read_text())["bundles"]))

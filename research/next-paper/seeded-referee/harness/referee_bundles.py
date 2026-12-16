@@ -4,7 +4,11 @@ Usage:
   uv run python research/next-paper/seeded-referee/harness/referee_bundles.py --prompt --out <file>
   uv run python research/next-paper/seeded-referee/harness/referee_bundles.py --bundle
       --run research/next-paper/seeded-referee/runs/<run> --stage <writer run>=<its staged folder> [...]
-      --out /tmp/rb/<neutral name>
+      --out /tmp/rb/<neutral name> [--arm-s]
+
+The bundle briefs are made from the seeded-referee study's brief, `seeded-referee/referee-prompt.md` (sha256
+SEEDED_PROMPT_SHA256, the one its PREREG section 11 fixes; refused otherwise). `--arm-s` makes them from arm S's brief
+instead (below), only to re-run arm S's own records.
 
 --prompt writes <file> (never under the frozen fresh-writer/ tree, whose `referee-prompt.md` --bundle checks the
 brief against, read only): arm 10.ii's `prompt.md` (sha256 checked: PROMPT_SHA256) with section
@@ -77,6 +81,10 @@ FW = SC.FW                                 # the frozen arm S tree (read only; C
 PROMPT_IN = B.HERE / "prompt.md"
 PROMPT_OUT = FW / "referee-prompt.md"      # arm S's committed brief, read only: --prompt needs --out outside FW
 PROMPT_SHA256 = "27d360c396a3b2a46045c776d1f8f3df08a582b5ec45a3310244c583a591ea1f"     # PREREG-S sections 10, 15
+# The seeded-referee study's brief (its PREREG section 11: arm S's brief plus the `site` field), the default of
+# --bundle. Arm S's brief (PROMPT_OUT) stays reachable only for re-running arm S's own records (`--arm-s`).
+SEEDED_PROMPT = HERE.parent / "referee-prompt.md"
+SEEDED_PROMPT_SHA256 = "6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516"   # PREREG section 11
 MATCH_RULE_SHA256 = "8671ad85c65b3b625ab585fcbd5231240dc15bcff29a9316a21a70d4818ee822"  # section 10
 MATCH_RULE_HEAD = "**Match rule** (both parts, and the verdict). "
 SEED_R = "P2 arm S referee bundles, 2026-12-15"
@@ -192,6 +200,26 @@ def referee_prompt() -> bytes:
     if out.count("{N}") != 1:
         raise Refused("the output must hold exactly one {N}")
     return out.encode()
+
+
+def seeded_prompt() -> bytes:
+    """The seeded-referee brief, refused unless its sha256 is the one PREREG section 11 fixes."""
+    raw = SEEDED_PROMPT.read_bytes()
+    if sha256(raw) != SEEDED_PROMPT_SHA256:
+        raise Refused(f"{SEEDED_PROMPT.name} sha256 {sha256(raw)} is not {SEEDED_PROMPT_SHA256} (PREREG section 11)")
+    return raw
+
+
+def brief_prompt(arm_s: bool = False) -> bytes:
+    """The prompt the bundle briefs are made from: the seeded-referee brief, or (arm_s, only to re-run arm S's own
+    records) arm S's brief, which must be what --prompt writes and what is committed at PROMPT_OUT."""
+    if not arm_s:
+        return seeded_prompt()
+    prompt = referee_prompt()
+    on_disk = PROMPT_OUT.read_bytes() if PROMPT_OUT.is_file() else None
+    if on_disk != prompt:
+        raise Refused(f"{PROMPT_OUT} is not what --prompt writes; run --prompt and commit it first")
+    return prompt
 
 
 def bundle_brief(prompt: str, rows: list[tuple[str, str]]) -> bytes:
@@ -369,12 +397,10 @@ def load_runs(run_dir: Path, stages: dict[str, Path]) -> tuple[list, list[dict],
     return runs, units, specs, refs
 
 
-def build(run_dir: Path, stages: dict[str, Path]) -> dict:
-    """The bundles of a run, in memory: {"bundles": [(id, files, brief, members)], "map", "manifest"}."""
-    prompt = referee_prompt()
-    on_disk = PROMPT_OUT.read_bytes() if PROMPT_OUT.is_file() else None
-    if on_disk != prompt:
-        raise Refused(f"{PROMPT_OUT} is not what --prompt writes; run --prompt and commit it first")
+def build(run_dir: Path, stages: dict[str, Path], arm_s: bool = False) -> dict:
+    """The bundles of a run, in memory: {"bundles": [(id, files, brief, members)], "map", "manifest"}. The briefs
+    come from the seeded-referee brief; arm_s=True (only to re-run arm S's own records) from arm S's."""
+    prompt = brief_prompt(arm_s)
     runs, units, specs, refs = load_runs(run_dir, stages)
     stage0 = stages[runs[0].name]
     with_fn = {r.name: has_functions(stages[r.name]) for r in runs}
@@ -490,7 +516,7 @@ def spawn_commands(out: Path, bid: str, brief: Path, run_dir: Path) -> list[str]
     return lines
 
 
-def write_bundles(run_dir: Path, stages: dict[str, Path], out: Path) -> list[str]:
+def write_bundles(run_dir: Path, stages: dict[str, Path], out: Path, arm_s: bool = False) -> list[str]:
     """Build, stage, re-check the staged bytes, write the manifest, the map and the briefs; the spawn commands."""
     for p in (run_dir, out):
         if SC.inside_harness(p):
@@ -501,7 +527,7 @@ def write_bundles(run_dir: Path, stages: dict[str, Path], out: Path) -> list[str
         raise Refused(f"--out {out} exists and is not empty")
     if STAGE10.BUNDLE_ID.search(str(out).encode()) or re.search(r"pre-?fix|target|decoy", str(out)):
         raise Refused(f"--out {out} names a bundle id or a role; use a neutral name")
-    res = build(run_dir, stages)
+    res = build(run_dir, stages, arm_s)
     cmds = []
     try:
         for b in res["bundles"]:
@@ -534,6 +560,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--run", type=Path)
     ap.add_argument("--stage", action="append", default=[], metavar="RUN=DIR")
+    ap.add_argument("--arm-s", action="store_true", help="briefs from arm S's brief (only to re-run arm S's records)")
     a = ap.parse_args(argv)
     try:
         if a.prompt:
@@ -549,7 +576,7 @@ def main(argv=None) -> int:
         for s in a.stage:
             name, _, d = s.partition("=")
             stages[name] = Path(d).resolve()
-        cmds = write_bundles(a.run.resolve(), stages, a.out.resolve())
+        cmds = write_bundles(a.run.resolve(), stages, a.out.resolve(), a.arm_s)
     except Refused as ex:
         print(f"REFUSED: {ex}")
         return 1
