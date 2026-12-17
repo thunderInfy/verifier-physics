@@ -3021,7 +3021,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         assert gone not in tex, gone
     for said in ("\\paragraph{The rows of \\code{docs/FAULTS.md}.}", "By our reading of the other rows, \\rn{faults.otherpart} "
                  "are wrong verdicts or a wrong headline of other parts of the verifier",
-                 "The \\rn{faults.told} faults numbered in Section~\\ref{sec:trust} are \\rn{faults.told.rows} rows: "
+                 "The \\rn{faults.told} faults we number (1 to 7 in Section~\\ref{sec:trust}; 8 to 12 summarised there and told in full later in this appendix) are \\rn{faults.told.rows} rows: "
                  "\\rn{faults.told.scheme} on the exact scheme checks (faults 1 to 3 and 7), one on the Lean path, one on the "
                  "trajectory tool, five on the Julia source reader (faults 8 to 12), and \\rn{faults.told.emptyset} that we count "
                  "as one fault, fault 6, because they "
@@ -4426,7 +4426,7 @@ def test_pass9_corrections_of_fact():
                  "the verdict, which the checker could check and does not.",
                  "The \\rn{entropy.semi.verified} \\V{} verdicts of this claim on the example specs are all for Burgers' flux "
                  "$u^2/2$, which is strictly convex.",
-                 "It is not one of the faults numbered in Section~\\ref{sec:trust}: \\code{docs/FAULTS.md} has it as a row of an "
+                 "It is not one of the \\rn{faults.told} faults we number (faults 1 to 7 in Section~\\ref{sec:trust}, 8 to 12 in Appendix~\\ref{app:trust}): \\code{docs/FAULTS.md} has it as a row of an "
                  "assumption line, among the \\rn{faults.rest} of Appendix~\\ref{app:trust}; no stored \\V{} verdict rests on it "
                  "(each is for Burgers' flux).",
                  "The row \\code{selects\\_entropy\\_solution\\_semidiscrete} is verified only through Tadmor's test for one "
