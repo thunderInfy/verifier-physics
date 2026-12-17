@@ -2240,4 +2240,23 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   commit), `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line),
   `tests/test_spec_format_doc.py` (each tagged block against the code here; a main-only block on the working tree
   only), `tests/test_spec_format_raises.py` (the new rows of section 4 against the code here).
+- 2026-12-17, a change of bookkeeping only, written before the edit it declares. **The eight Burgers example specs
+  leave `schemes/`.** The eight hand-written Burgers rows under `schemes/` (`burgers-engquist-osher.json`,
+  `burgers-lax-friedrichs.json`, `burgers-roe-harten-fix.json`, `burgers-rusanov.json`,
+  `broken-burgers-nonconservative.json`, `broken-burgers-roe-no-entropy-fix.json`,
+  `broken-burgers-rusanov-wide-cfl.json`, `broken-burgers-scaled-flux.json`, each at the sha256 the line of
+  2026-11-30 records) are deleted: each is now a file generated from `specs/burgers.json` under
+  `specs/generated/burgers/`, with the same JSON (its keys in another order, so other bytes), and the checker gives
+  each the same verdicts and the same report as the file it replaces. The files a spec writer is given are the four
+  pages and `schemes/`, as the brief says, so the eight files leave that list: from 55 files (51 under `schemes/`)
+  to 47 (43). The generated files do not join it: the brief, whose hash the pin of the development rerun holds,
+  names only `schemes/` and the pages. The table of section 6 of `docs/spec-format.md` (the example specs) names the
+  five of them it listed by their generated path, and its header says so; no other text changes and no line moves:
+  `docs/spec-format.md` changes from sha256 `c165e27a2d04cb7142bab04b6422c6711b700c7c96d78e15e8be0b6754cde2b3` to
+  `docs/spec-format.md` (sha256 `5eb2a391aa460ee3b35fdb244210799c9a7a5228ad119349defb1e88a8c9b4ab`). The brief,
+  `benchmark/later_readings/spec_keys.json`, every pin, verdict file, bundle, layer-B file and results page are
+  unchanged, no recorded hash but this one changes, and no pinned run is re-scored; the writers of the pinned rounds
+  were given the eight files at the hashes of the line of 2026-11-30. **Tests that pin this:**
+  `tests/test_spec_writer_brief.py` (the list without the eight files; the file in the tree at the hash of this
+  line), `tests/test_writer_files.py` (the list).
 <!-- later-readings-followup:end -->
