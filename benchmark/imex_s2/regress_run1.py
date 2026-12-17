@@ -24,6 +24,9 @@ from physverify import identify, imex_box  # noqa: E402
 import run_s2  # noqa: E402
 
 TIMING = {"seconds", "elapsed", "wall_seconds", "time"}
+# top-level keys of reading (a) added after run 1, not in its record, so not compared: "steps" (2026-12-17, the
+# search steps used; outside the certificate)
+ADDED_A = {"steps"}
 
 
 def _clean(x):
@@ -76,6 +79,7 @@ def main(argv=None) -> int:
         if "a" in k["runs"]:
             v = imex_box.imex_order_box_lit(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"], lit["b_I"], k["p"])
             n_a += 1
+            v = {x: w for x, w in v.items() if x not in ADDED_A}
             bad += [f"{k['key']} (a){d}" for d in _diff(_clean(r["a"]["raw"]), _clean(v))]
         if "b" in k["runs"]:
             v = identify.decide_imex_b(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"], lit["b_I"], k["p"])

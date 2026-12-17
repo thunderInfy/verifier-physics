@@ -405,8 +405,10 @@ def imex_order_box(AE, bE, AI, bI, p: int, *, free_sets: list | None = None, ste
     """The verdict on "a pair in the printed box of (A_E, b_E, A_I, b_I) has IMEX order p" (reading (a); module
     docstring). Never raises on an input: a malformed one is UNKNOWN with "refused": True. Returns {"claim",
     "verdict", "text", "reason", "route", "n", "m", "jacobian_rank", "refused", "certificate", "witness_search",
-    "seconds"}; n and m are integers whenever the input got as far as counting them (None before); "seconds" is
-    the measured time, informational. free_sets and witness are rk_box.order's (free-set names such as
+    "steps", "seconds"}; n and m are integers whenever the input got as far as counting them (None before);
+    "steps" is the number of search steps used (the unit IMEX_MAX_STEPS counts; one more than the budget on a
+    step-limit hit; None if the input never reached the search), a deterministic work count outside the
+    certificate; "seconds" is the measured time, informational. free_sets and witness are rk_box.order's (free-set names such as
     "A_I[2][2]", "b_E[1]"); steps replaces IMEX_MAX_STEPS for this call."""
     return _run("imex_order_box", lambda: ImexProblem(AE, bE, AI, bI, p),
                 {"A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}, p, free_sets, steps, witness)
@@ -457,8 +459,8 @@ def imex_order_box_lit(literals: dict, AE, bE, AI, bI, p: int, *, free_sets: lis
 def _run(kind, build, inp, p, free_sets, steps, witness, extra=None) -> dict:
     from . import imex_box_recheck
     t0 = time.monotonic()
-    limit = IMEX_MAX_STEPS if steps is None else steps
-    out = {"claim": kind, "p": p, "route": None, "n": None, "m": None, "jacobian_rank": None, "refused": False,
+    limit, search = (IMEX_MAX_STEPS if steps is None else steps), None
+    out ={"claim": kind, "p": p, "route": None, "n": None, "m": None, "jacobian_rank": None, "refused": False,
            "certificate": None, "witness_search": None}
     cert: dict = {}
 
@@ -469,8 +471,8 @@ def _run(kind, build, inp, p, free_sets, steps, witness, extra=None) -> dict:
             if not ok:
                 verdict, reason, route = UNKNOWN, f"certificate failed re-check: {why}", None
                 cert.update(route=None, box=None)
-        out.update(verdict=verdict, route=route, reason=reason, refused=refused,
-                   certificate=cert or None, n=cert.get("n"), m=cert.get("m"),
+        out.update(verdict=verdict, route=route, reason=reason, refused=refused, certificate=cert or None,
+                   n=cert.get("n"), m=cert.get("m"), steps=None if search is None else search.steps,
                    text=text(verdict, route, p, cert, reason), seconds=time.monotonic() - t0)
         return out
 

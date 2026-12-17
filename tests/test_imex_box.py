@@ -15,10 +15,6 @@ from physverify import imex_box as IB
 from physverify import imex_box_recheck as IBR
 from physverify import irk_imex
 
-# CPU-time scale of the performance guards below: the 60 s wall-time limit the module had before its limit became a
-# step count (IMEX_MAX_STEPS). A guard only, never part of a verdict.
-CPU_BUDGET_SECONDS = 60.0
-
 getcontext().prec = 60
 R2 = Decimal(2).sqrt()
 
@@ -54,7 +50,21 @@ def run(pair, p, **kw):
     if v["certificate"] is not None and v["m"] is not None:
         assert type(v["certificate"]["n"]) is int and type(v["certificate"]["m"]) is int
         assert (v["certificate"]["n"], v["certificate"]["m"]) == (v["n"], v["m"])
+    # the work count is a top-level field only, never part of what the re-check reads
+    assert "steps" not in (v["certificate"] or {})
     return v
+
+
+def search_work(v):
+    """The work count of the performance guards below: the search steps of the verdict (v["steps"], the unit
+    IMEX_MAX_STEPS counts) minus the exact-witness candidates tried. What is left is one step per refutation
+    enclosure, Newton step, alternative free set and Krawczyk Jacobian row, the steps that carry the search's exact
+    arithmetic. A witness candidate is one exact evaluation of the conditions at a point and costs little; there
+    are at most MAX_WITNESS_POINTS = 512 of them, and every searched case below tries all 512, so counting them would
+    make the ceiling mostly a constant. The count depends on the input alone, so these guards are deterministic.
+    It bounds how many such steps the search takes, not what each costs: a slowdown inside a step (larger
+    fractions, a slower solve, the n = 48 vs n = 80 difference) does not move it."""
+    return v["steps"] - (v["witness_search"] or {}).get("points_tried", 0)
 
 
 # ---------------------------------------------------------------- stage 1 tables
@@ -189,21 +199,19 @@ def test_ars443_krawczyk_when_witness_skipped():
     dependent, and the exact Jacobian of the 20 conditions has rank 14 there. Route (a2) needs a square REGULAR
     system, so the verdict is UNKNOWN (only the witness (a1) decides ARS443 at order 3), inside the step limit.
 
-    Timing: the reason check (search exhausted, not "limit:") is what shows the search ended inside its own step
-    budget. The CPU-time bound (process_time, which load from other processes does not inflate; the code under test
-    is in-process and spawns nothing) is a performance-regression guard: this search should cost well under
-    CPU_BUDGET_SECONDS of CPU."""
+    Work: the reason check (search exhausted, not "limit:") is what shows the search ended inside its own step
+    budget. The work-count ceiling (search_work) is a performance-regression guard: measured 125 steps at p = 3
+    (20 refutation, 5 Newton, 20 free sets, 80 Krawczyk rows; no witness search), ceiling 190."""
     v = run(ars443(6), 2, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", 28, 6)
     assert len(v["certificate"]["search"]["free"]) == 6
     exact = {nm: x for nm, x in run(ars443(6), 3)["certificate"]["search"]["witness"].items()}
     assert _jacobian_rank(ars443(6), 3, exact) == (14, 20)
     assert _jacobian_rank(ars443(6), 2, exact) == (6, 6)
-    t = time.process_time()
     v = run(ars443(6), 3, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("UNKNOWN", None, 28, 20)
     assert v["reason"].startswith("no condition excluded over the box; ")
-    assert time.process_time() - t < CPU_BUDGET_SECONDS
+    assert search_work(v) <= 190, search_work(v)
 
 
 def test_wrong_digit_refuted_box_wide():
@@ -389,7 +397,7 @@ def test_refusals_and_limits():
     AE, bE, AI, bI = decimal_pair(MID_Q, 1)
     v = IB.imex_order_box(AE, bE, AI, bI, 4)              # stage-1 cap: refused, n counted, m not
     assert v["verdict"] == "UNKNOWN" and v["refused"] and (v["n"], v["m"]) == (2, None)
-    assert "IMEX_MAX_ORDER = 3" in v["reason"]
+    assert "IMEX_MAX_ORDER = 3" in v["reason"] and v["steps"] is None      # never reached the search
     v = IB.imex_order_box(AE, [0.0, 1.0], AI, bI, 2)      # binary floats: refused before counting
     assert v["verdict"] == "UNKNOWN" and v["refused"] and (v["n"], v["m"]) == (None, None)
     v = IB.imex_order_box(AI, bI, AE, bE, 2)              # A_E not strictly lower triangular
@@ -420,6 +428,7 @@ def test_the_step_limit_is_deterministic():
     assert a["reason"] == ("limit: more than 10 steps (exact witness; physverify/imex_box.py IMEX_MAX_STEPS); "
                            "n = 10, m = 6")
     assert a["verdict"] == "UNKNOWN" and _no_time(a) == _no_time(b)
+    assert a["steps"] == 11                                     # the step that went over the budget is counted
 
 
 def test_verdicts_do_not_depend_on_the_clock(monkeypatch):
@@ -443,16 +452,17 @@ def test_timing_large_pairs_krawczyk(s, n):
     (n = 80), m = 6: VERIFIED by Krawczyk well inside the step limit; order 3 is refuted box-wide (the pairs are
     not third order).
 
-    Timing: a performance-regression guard, Krawczyk at n = 80 must cost under a quarter of CPU_BUDGET_SECONDS. It
-    is measured as process CPU time, which load from other processes does not inflate (the code under test is
-    in-process and spawns nothing); the VERIFIED verdict already shows the module's own step budget was not hit."""
+    Work: the VERIFIED verdict already shows the module's own step budget was not hit. The work-count ceiling
+    (search_work) is a performance-regression guard: measured 21 steps at both sizes (6 refutation, 3 Newton, 6 free
+    sets, 6 Krawczyk rows; besides those, 512 witness candidates, 533 steps in all), ceiling 30. The count does not
+    grow with n here, so this guard does not see the extra cost of n = 80 over n = 48 (search_work). A second run
+    gives the same count (cheap here, about 0.3 s a run)."""
     AE, bE, AI, bI = imex_order2(s, seed=s)
     pair = printed(AE, bE) + printed(AI, bI)
-    t = time.process_time()
     v = run(pair, 2)
-    dt = time.process_time() - t
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", n, 6), v["reason"]
-    assert dt < CPU_BUDGET_SECONDS / 4, dt
+    assert search_work(v) <= 30, search_work(v)
+    assert run(pair, 2)["steps"] == v["steps"]
     v = run(pair, 3)
     assert (v["verdict"], v["route"]) == ("REFUTED", "box_wide")
 
@@ -462,16 +472,16 @@ def test_timing_degenerate_order3_six_stages():
     m = 20 at p = 3). The system is singular at every such pair (b_E = b_I, c_E = c_I), so no witness, every free set
     fails, UNKNOWN; the whole search still ends inside the step limit.
 
-    Timing: the "not limit" reason check is what shows the search ended inside the module's own step budget.
-    The CPU-time bound (half of CPU_BUDGET_SECONDS, process_time, which load from other processes does not inflate; the
-    code under test is in-process and spawns nothing) is a performance-regression guard on this slow path."""
+    Work: the "not limit" reason check is what shows the search ended inside the module's own step budget. The
+    work-count ceiling (search_work) is a performance-regression guard on this slow path: measured 148 steps (20
+    refutation, 29 Newton, 19 free sets, 80 Krawczyk rows; besides those, 512 witness candidates, 660 steps in all),
+    ceiling 220. One run costs about 12 s of CPU on an idle machine, so the count is not re-run for reproducibility
+    (test_the_step_limit_is_deterministic covers that on a cheap case)."""
     A, b = printed(*explicit_order3(6, seed=6))
-    t = time.process_time()
     v = run((A, b, A, b), 3)
-    dt = time.process_time() - t
     assert (v["verdict"], v["n"], v["m"]) == ("UNKNOWN", 42, 20)
     assert not v["reason"].startswith("limit")
-    assert dt < CPU_BUDGET_SECONDS / 2, dt
+    assert search_work(v) <= 220, search_work(v)
 
 
 # ---------------------------------------------------------------- the re-check: forgeries
