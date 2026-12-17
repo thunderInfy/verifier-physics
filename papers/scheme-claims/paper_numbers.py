@@ -4748,7 +4748,9 @@ NUMBERS = {
     "benchlean.refuted": ("bench_lean_labels", "decisive REFUTED with a Lean label"),
     "benchlean.unlabelled": ("bench_lean_labels",
                              lambda o: str(int(o["decisive verdicts"]) - int(o["decisive with a Lean label"]))),
+    # the theorems of our benchmark's specs that the pinned run measured; the judge on main states more (NOT_IN_PAPER_RUN)
     "benchlean.stated": ("bench_lean_labels", "theorems stated"),
+    "benchlean.stated.main": ("bench_lean_labels", "projected: theorems stated"),
     "benchlean.accepted": ("bench_lean_labels", "theorems accepted"),
     "benchlean.projected": ("bench_lean_labels", "projected (every stated theorem accepted): decisive with a Lean label"),
     "benchlean.projected.percell": ("bench_lean_labels", "projected: of which per cell"),

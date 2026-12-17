@@ -165,7 +165,9 @@ commit & date & what was run & result \\ \midrule
   (on main only if the merge's rebase kept its id); carried to main without re-running: the build checks that the store on main has the Lean key of the
   commit the PDF was built from and holds this run's theorems, each with the same text hash and status. Theorem
   texts are identical. After the row
-  above, the two incremental-form kinds and the all-$n$ layer were added: \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
+  above, the two incremental-form kinds and the all-$n$ layer were added, and, since the normal form takes the square
+  root of an exact square, the two consistency theorems of the Godunov flux for Burgers in its max form (one proved
+  with the planner's exact-root step): \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
   \rn{lean.main.theorems} accepted; \rn{lean.main.registry} meaning theorems accepted \\ \addlinespace
 current main (no commit) & not run & carried from the row above
   (file \code{lean\_\allowbreak measured\_\allowbreak\rn{lean.main.carried.from}.json}): theorem texts identical to that run; not re-run &

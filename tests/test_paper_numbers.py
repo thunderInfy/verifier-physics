@@ -3061,7 +3061,13 @@ def test_the_measured_lean_run_has_a_twin_on_main():
             "text hash and status. Theorem texts are identical.") in tex
     assert "this run's Lean key equals the key of the main commit" not in tex
     assert "lean.main.twin" not in tex
-    assert ("After the row above, the two incremental-form kinds and the all-$n$ layer were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
+    # (2026-12-17) the run at the normal form's exact square root added the max form's two consistency theorems
+    # (lean.main.theorems 686 -> 688); the row says so, and no longer lists only the earlier additions
+    assert ("After the row above, the two incremental-form kinds and the all-$n$ layer were added, and, since the "
+            "normal form takes the square root of an exact square, the two consistency theorems of the Godunov flux for "
+            "Burgers in its max form (one proved with the planner's exact-root step): \\rn{lean.main.specs} specs & "
+            "\\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
+    assert "the all-$n$ layer were added: \\rn{lean.main.specs} specs" not in tex
     assert ("The run of the fourth row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
             "names, the head of a work branch that was rebased onto main before its merge, so that commit is on main "
             "only if the rebase kept its id (it does when main has not moved past the branch's base). It is carried to main without re-running: the build checks that the store on main has the key "
@@ -3476,6 +3482,17 @@ def test_pass6_the_third_outside_read():
     assert b["projected (every stated theorem accepted): decisive with a Lean label"] == b["decisive with a Lean label"] == "18"
     assert b["labelled in the projection, not in the measured run"] == "none"
     assert (b["theorems stated"], b["theorems accepted"], b["decisive verdicts"]) == ("405", "403", "34")
+    # (2026-12-17) one number for the pinned run, one for the judge on main: since the normal form's exact square root
+    # the judge states the two NOT_IN_PAPER_RUN theorems, which the run never measured
+    assert b["projected: theorems stated"] == "407"
+    for said in ("the pinned run measured \\rn{benchlean.stated} theorems for our benchmark's specs, and Lean accepts "
+                 "\\rn{benchlean.accepted}",
+                 "The judge on main states \\rn{benchlean.stated.main} for the same specs: the two more are the "
+                 "consistency theorem of the Godunov flux for Burgers in its max form and its side theorem, stated since "
+                 "the normal form takes $\\sqrt{u^4/4}$ to $u^2/2$. The pinned run did not measure them, so they give no "
+                 "label and are not in its counts."):
+        assert said in tex, said
+    assert "the judge states \\rn{benchlean.stated} theorems" not in tex
     assert pn._value("lean.pin.notaccepted", _out("lean_current")) == "2"
     assert "The others are these" not in tex and "A generator in our Python" not in tex
     # the trial with Lean replaced: told once, in the limitations, in plain words; the abstract has no stand-in

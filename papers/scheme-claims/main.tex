@@ -3660,11 +3660,14 @@ decides the verdict on its own, so the other deciding checks may stay exact Pyth
 (truncation order, von Neumann stability, the frozen jump, the Lipschitz and scope checks of the shock
 rows, consistency of a recovered flux, the entropy check's \V{} cells) or are empirical (one \RE), and keep
 their exact-Python or empirical label. We count a \V{} reading if all its components carry a Lean label, and a \R{}
-reading if one of its refuting components does. Counted once for every spec that states it, the judge states
-\rn{benchlean.stated} theorems for our benchmark's specs, and Lean accepts
+reading if one of its refuting components does. Counted once for every spec that states it, the pinned run
+measured \rn{benchlean.stated} theorems for our benchmark's specs, and Lean accepts
 \rn{benchlean.accepted} (the companion's table of that run counts each distinct theorem once, so its row for our
 benchmark shows fewer); the two others are the two failed proofs of the pinned run
-(Appendix~\ref{app:certs}).
+(Appendix~\ref{app:certs}). The judge on main states \rn{benchlean.stated.main} for the same specs: the two more are
+the consistency theorem of the Godunov flux for Burgers in its max form and its side theorem, stated since the
+normal form takes $\sqrt{u^4/4}$ to $u^2/2$. The pinned run did not measure them, so they give no label and are not
+in its counts.
 Taking every stated theorem as accepted, as an earlier version of this paper did, gives the same
 \rn{benchlean.projected}, but with \rn{benchlean.projected.percell} per
 cell: superbee's TVD verdict (C21) has only the per-cell label in the measured run. On outside set 1 (development half),
