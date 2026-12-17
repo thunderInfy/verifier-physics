@@ -19,6 +19,11 @@ SCORED_COMMIT = "693daff646066e1f9e8b208f79104b32bbd37dd9"
 SCORE_COMMIT = "369ed42c494468b629f8e319c7f9ba71dfd9feab"
 
 
+def pytest_configure(config):
+    # Registered here, not in pyproject.toml: pyproject.toml is an input of paper_numbers.py's lean_replay hash.
+    config.addinivalue_line("markers", "slow: tests that take about a minute (deselect with -m 'not slow')")
+
+
 def _git(*args) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
 
