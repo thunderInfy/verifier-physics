@@ -1040,9 +1040,9 @@ H10_T = ("claw.tfinal = 0.5", "claw.tfinal = 0.25")     # N = 50: H11 certified 
 H10_CASES = {   # case: (swaps of setup_fixed_step.py, data_class verdict, value["cells"], argued steps, first-order tag)
     "face": ([], "PASS", "face", 1, None),
     "inside": ([H10_T, (H10_D, "(xc<=0.0025)*(-1.0) + (xc>0.0025)*1.0")], "PASS", "inside", 2, 100),
-    "centre": ([H10_T, (H10_D, "(xc<=0.005)*(-1.0) + (xc>0.005)*1.0")], "UNRESOLVED", "centre", 1, None),
+    "centre": ([H10_T, (H10_D, "(xc<=0.005)*(-1.0) + (xc>0.005)*1.0")], "PASS", "centre", 2, 100),
     "near centre": ([H10_T, (H10_D, "(xc<=0.0050000000000001)*(-1.0) + (xc>0.0050000000000001)*1.0")],
-                    "UNRESOLVED", "centre", 1, None),
+                    "PASS", "centre", 2, 100),
     "a=b=0": ([(H10_D, "(xc<=0)*0.0 + (xc>0)*0.0")], "PASS", "constant", 0, None),
     "constant": ([(H10_D, "(xc<=5)*(-1.0) + (xc>5)*(-1.0)")], "PASS", "constant", 1, None),
     "bc not certified": ([("claw.tfinal = 0.5", "claw.tfinal = 0.5\n    claw.num_output_times = 3")],
@@ -1106,8 +1106,20 @@ def test_h10_data_class_cases(tmp_path, case):
                                "H2, H6, H7, H8, H9, H10, H11 hold")
         assert text.endswith("; no first-order rate rests on this run: argued step not valid at this order (x0 "
                              "inside cell 100)")
-    if case in ("centre", "near centre"):
-        assert "within 1e-12 * max(1, |x0|) of the centre of cell 100" in dc["note"]
+    if case in ("centre", "near centre"):        # either state for cell 100: an argued O(Δx) change, as "inside"
+        tag = "argued step not valid at this order (x0 at the centre of cell 100)"
+        assert "within 1e-12 * max(1, |x0|) of the centre of cell 100" in dc["note"] and dc["value"]["cell"] == 100
+        assert "the run may give that cell either state (float rounding is not modelled)" in dc["note"]
+        assert "L1 contraction of a monotone conservative scheme keeps it O(Δx) for all steps" in dc["note"]
+        assert dc["argued"][-1]["order_1"] == tag and r["summary"]["first_order_rate"] == [tag]
+        assert text.startswith("COVERED (argued: H10 u0 not in L1(R), reduced to compact support by H11 and finite "
+                               "dependence cones; x0 at the centre of cell 100, an O(Δx) L1 change of the cell "
+                               "averages): H1, H2, H6, H7, H8, H9, H10, H11 hold")
+        assert text.endswith(f"; no first-order rate rests on this run: {tag}")
+    if case == "centre":                               # gap 0: exactly |a - b| * dx / 2 = 2 * 1/2 * 1/100
+        assert dc["value"]["bound"] == "1/100" and "* (1/2 + (0)/(1/100)) * 1/100 = 1/100)" in dc["note"]
+    if case == "near centre":                          # gap 10^-16: |a - b| * (1/2 + gap/dx) * dx
+        assert Fr(dc["value"]["bound"]) == 2 * (Fr(1, 2) + Fr(1, 10 ** 16) / Fr(1, 100)) * Fr(1, 100)
     if case == "a=b=0":
         assert text.startswith("COVERED: H1, H2, H6, H7, H8, H9, H10, H11 hold") and dc["value"]["L1"] == "u0 = 0"
     if case == "bc not certified":
@@ -1163,6 +1175,27 @@ def test_h10_mutant_without_bc_certificate_fails(tmp_path, monkeypatch):
     got = _h10_table(tmp_path)
     flipped = {c for c in got if got[c] != H10_TABLE[c]}
     assert "bc not certified" in flipped and got["bc not certified"] == ("PASS", "face", 1, None), got
+
+
+def test_h10_mutant_centre_without_order_1_tag_fails(tmp_path, monkeypatch):
+    """Mutant: the centre case keeps its argued note but drops the first-order tag. The summary then no longer says
+    that no first-order rate rests on the run, so test_h10_data_class_cases fails for both centre cases."""
+    _mutate(monkeypatch, C, "_h10_cells", '"note": note, "order_1": tag}', '"note": note}')
+    got = _h10_table(tmp_path)
+    flipped = {c for c in got if got[c] != H10_TABLE[c]}
+    assert flipped == {"centre", "near centre"} and got["centre"] == ("PASS", "centre", 2, None), got
+
+
+def test_h10_centre_bound_and_threshold():
+    """x0 1e-13 off a centre: the bound |a - b| * (1/2 + gap/dx) * dx, exactly. A grid so fine that the 1e-12
+    threshold reaches dx/2 (x0 on a face reads as 'centre'): UNRESOLVED, one cell no longer bounds the change."""
+    g = {"lower": Fr(-1), "upper": Fr(1), "num_cells": 200}
+    c = C._h10_cells({"left": Fr(3), "right": Fr(-1), "x0": Fr(1, 200) + Fr(1, 10 ** 13)}, g)
+    assert c["verdict"] == "PASS" and c["value"]["cells"] == "centre"
+    assert Fr(c["value"]["bound"]) == 4 * (Fr(1, 2) + Fr(1, 10 ** 11)) * Fr(1, 100)
+    fine = C._h10_cells({"left": Fr(-1), "right": Fr(1), "x0": Fr(0)},
+                        {"lower": Fr(0), "upper": Fr(1), "num_cells": 10 ** 12})
+    assert fine["verdict"] == "UNRESOLVED" and fine["argued"] == [] and "at least dx/2" in fine["note"]
 
 
 def test_h10_citations_point_at_the_text():

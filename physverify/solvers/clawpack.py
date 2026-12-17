@@ -1438,18 +1438,32 @@ def _h10_l1(config, data, g, bc) -> dict:
 def _h10_cells(data, g) -> dict:
     """H10's cell-average part, on the faces lower + k*dx (hypotheses.cell_place): x0 on a face or outside the
     window, PASS (exact); inside a cell off its centre, PASS with the argued note and the cell; within
-    1e-12 * max(1, |x0|) of a centre (the one float threshold), UNRESOLVED."""
+    1e-12 * max(1, |x0|) of the centre of cell k (the one float threshold), PASS with the argued note too: the run
+    may give cell k either state, and either way the data differ from the cell averages in cell k alone, by at most
+    |a - b| * (1/2 + gap/dx) * dx in L1 (gap = |x0 - centre|). Both argued cases carry the first-order tag.
+    UNRESOLVED only if that threshold reaches dx/2, where x0 need not lie in cell k."""
     a, b, x0, n = data["left"], data["right"], data["x0"], g["num_cells"]
     dx = (g["upper"] - g["lower"]) / n
     if a == b:
         return {"verdict": "PASS", "value": {"cells": "constant"}, "argued": [],
                 "note": "constant data: every cell average is the value the run sets, exactly"}
     p = H.cell_place(g["lower"], g["upper"], n, x0, Fraction(1, 10 ** 12) * max(1, abs(x0)))
-    k, where = p["cell"], p["where"]
-    if where == "centre":
+    k, where, gap = p["cell"], p["where"], p["gap"]
+    if where == "centre" and 2 * gap >= dx:
         return {"verdict": "UNRESOLVED", "value": {"cells": where, "cell": k}, "argued": [], "note": (
-            f"x0 = {x0} is within 1e-12 * max(1, |x0|) of the centre of cell {k} (distance {p['gap']}): the float "
-            f"comparison of that centre with x0 picks the cell's state, and float rounding is not modelled")}
+            f"x0 = {x0} is within 1e-12 * max(1, |x0|) of the centre of cell {k}, but its distance {gap} is at "
+            f"least dx/2 = {dx / 2}, so x0 need not lie in cell {k} and one cell does not bound the change")}
+    if where == "centre":
+        bound = abs(a - b) * (Fraction(1, 2) + gap / dx) * dx
+        tag = f"argued step not valid at this order (x0 at the centre of cell {k})"
+        note = (f"x0 = {x0} is within 1e-12 * max(1, |x0|) of the centre of cell {k} of {n} (distance gap = {gap}): "
+                f"the run may give that cell either state (float rounding is not modelled), and either way the "
+                f"data differ from the cell averages in cell {k} alone; {H10_CELL_ARGUED} (L1 change at most "
+                f"|a - b| * (1/2 + gap/dx) * dx = {abs(a - b)} * (1/2 + ({gap})/({dx})) * {dx} = {bound}). Convergence "
+                f"and the √Δx rate survive this O(Δx) change, a first-order rate does not: {tag}")
+        return {"verdict": "PASS", "value": {"cells": where, "cell": k, "bound": str(bound)}, "note": note,
+                "argued": [{"short": f"x0 at the centre of cell {k}, an O(Δx) L1 change of the cell averages",
+                            "note": note, "order_1": tag}]}
     if where in ("face", "outside"):
         return {"verdict": "PASS", "value": {"cells": where}, "argued": [], "note": (
             f"x0 = {x0} {'is on a face' if where == 'face' else 'lies outside the window'} of the grid of {n} cells "
@@ -1471,7 +1485,8 @@ def _h10_cells(data, g) -> dict:
 def _data_class(config, bc) -> dict:
     """H10, the class of the initial data, decided exactly on literal Riemann data u0 = a for x <= x0, b for x > x0
     (`bc` is H11's bc_certificate line). L∞: max(|a|, |b|), PASS. BV: TV(u0) = |a - b|, PASS. L1 (`_h10_l1`) and
-    the cell averages (`_h10_cells`): PASS, PASS with an argued note, or UNRESOLVED; never REFUTED. Periodic
+    the cell averages (`_h10_cells`; x0 inside a cell or at its centre is an argued O(Δx) L1 change, tagged not
+    valid for a first-order rate): PASS, PASS with an argued note, or UNRESOLVED; never REFUTED. Periodic
     boundaries, a boundary, data or a grid not read: UNRESOLVED. The line carries `argued`, a list of the argued steps. H10:
     hypothesis wording as cited in [S], not checked against [CM] or [K] (H10_CITED)."""
     want = "u0 in L1 ∩ L∞(R) for convergence, also BV for the √Δx rate, projected to cell averages ([S] Theorem 2.1)"

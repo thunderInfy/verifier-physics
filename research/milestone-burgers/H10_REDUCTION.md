@@ -93,7 +93,12 @@ s·T = 3/2 > 1 = x0 − L, with H11 CERTIFIED (test `test_h10_data_class_cases`,
    difference O(Δx) at every step (our argument, not a check). That is enough for convergence and for the √Δx
    rate. It is **not** enough for a first-order rate: the check tags it `argued step not valid at this order
    (x0 inside cell k)`, and no first-order-rate claim may rest on such a run. With x0 within 1e-12·max(1, |x0|)
-   of a centre, the float comparison decides the cell, and the check is UNRESOLVED.
+   of the centre of cell k (gap = |x0 − centre|), the float comparison decides which state the run gives cell k,
+   and float rounding is not modelled. Whichever state it gets, the discrete data differ from the projection in
+   cell k alone, by at most |a − b|·(1/2 + gap/Δx)·Δx in L1 (exactly |a − b|·Δx/2 at the centre itself), the
+   same O(Δx) change as above. The check passes it with the same argued note, the bound computed exactly, and
+   tags it `argued step not valid at this order (x0 at the centre of cell k)`. It is UNRESOLVED only if
+   1e-12·max(1, |x0|) reaches Δx/2, where x0 need not lie in cell k.
 
 Constant data (a = b) have no jump: the run and the entropy solution are that constant, and the cones constrain
 nothing (step 2 still makes the data compactly supported). For a = b = 0, u0 is in L1 and nothing is argued.
@@ -121,4 +126,4 @@ run".
 - A certificate that is not CERTIFIED, N not resolved, or a cone leaving the window (UNRESOLVED).
 - Float rounding of the run (not modelled), and the refinement itself (one run is one Δx; step 2 only shows that
   the reduction is uniform in Δx at fixed λ).
-- Any first-order rate when x0 lies inside a cell (step 6).
+- Any first-order rate when x0 lies inside a cell or at its centre (step 6).
