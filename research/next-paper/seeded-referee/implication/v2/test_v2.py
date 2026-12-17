@@ -196,6 +196,19 @@ def test_v1_modules_are_the_ones_imported():
     assert Path(RV.R.__file__).resolve() == (V1 / "run.py").resolve()
 
 
+def test_committed_report_is_the_committed_json_rendered():
+    """IMPLICATION.md is run_v2.report on the committed implication.json (no Lean), and SHA256SUMS pins both."""
+    import hashlib
+    data = json.loads((HERE / "implication.json").read_text())
+    refs, _ = RV.R.default_inputs()
+    md = RV.report(data["targets"], data["pin"], claim_of=lambda uk: (refs.get(uk) or {}).get("claim"))
+    assert (HERE / "IMPLICATION.md").read_text() == md
+    sums = dict(reversed(line.split("  ", 1)) for line in (HERE / "SHA256SUMS").read_text().splitlines())
+    for name in ("IMPLICATION.md", "implication.json"):
+        assert sums[f"v2/{name}"] == hashlib.sha256((HERE / name).read_bytes()).hexdigest(), name
+    assert data["label"] == RV.LABEL
+
+
 # ---------------------------------------------------------------- run_v2.py, with a fake runner (no Lean)
 
 def _key(tmp_path):
@@ -245,7 +258,7 @@ def test_run_v2_writes_outputs_beside_v1_and_is_resumable(tmp_path):
     assert rows["X09"]["printing"]["reason"] == PR.NOT_NEEDED and rows["X09"]["class"] == rows["X09"]["v1_class"]
     md = (out / "IMPLICATION.md").read_text()
     assert md.startswith(f"# Closed-implication sensitivity check, {RV.LABEL}")
-    assert f"no-unfolding constraint ({RV.LABEL})" in md
+    assert f"no-unfolding constraint ({RV.LABEL_INLINE})." in md and "(v2 (" not in md
     assert "## v1 class -> " in md and "## Printing checks" in md
     sums = (out / "SHA256SUMS").read_text()
     for n in ("v2/implication.json", "v2/IMPLICATION.md", "v2/RULES.md", "v2/printing.py", "v2/run_v2.py"):

@@ -9,7 +9,7 @@ to be implied; nothing here says it changes the meaning.
 ## Summary
 
 At least 2 of the 119 abstractable targets (A = 133 minus the 14 abstraction-failed ones),
-of 133 in all, are implied under the match rule's no-unfolding constraint (v2 (revised after v1's class counts)). This is a lower bound: a target
+of 133 in all, are implied under the match rule's no-unfolding constraint (v2, revised after v1's class counts). This is a lower bound: a target
 not shown is only not shown.
 
 | class | targets |
