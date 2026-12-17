@@ -3,8 +3,9 @@ exact (tested, not proven) for `exact_cases` and `spec_steps`; `float_study` is 
 
 What runs. The pinned vendored files pyclaw/solver.py (Solver: evolve_to_time, get_dt, the boundary fill),
 pyclaw/classic/solver.py (ClawSolver1D: step, setup, the `kernel_language == "Python"` branch of
-step_hyperbolic), pyclaw/state.py (State), pyclaw/limiters/tvd.py (imported by the classic solver) and
-riemann/burgers_1D_py.py are executed from their text, checked against PINS.json, without any edit. We call
+step_hyperbolic), pyclaw/state.py (State), pyclaw/cfl.py (CFL, the Courant-number holder), pyclaw/limiters/tvd.py
+(imported by the classic solver) and riemann/burgers_1D_py.py are executed from their text, checked against
+PINS.json, without any edit. We call
 `ClawSolver1D.evolve_to_time` as a PyClaw script would, with order 1, the Python kernel, a fixed dt and zero-order
 extrapolation (BC.extrap) at both ends, so the step is PyClaw's: the Riemann solve over every interface of qbc, the
 two fluctuation updates, the CFL number and its check, and PyClaw's own time bookkeeping.
@@ -25,11 +26,8 @@ computed value. The vendored code imports them by name through an import table (
 - clawpack.riemann.static: the tables num_eqn, num_waves, fwave for "burgers_1D". num_eqn and num_waves are the
   values the vendored Riemann file defines (1, 1); fwave=False is the static table's entry for this solver, and it
   is read only at order 2.
-- clawpack.pyclaw (the `claw_package`): `CFL`, a holder for one number, as pyclaw/cfl.py's CFL is on one process
-  (set_global_max stores, get_cached_max and get_global_max return, update_global_max stores). The step calls
-  update_global_max once, right after set_global_max(0.), with a value >= 0, so storing it and taking the max
-  with the held 0 agree;
-  `geometry.Patch` and `geometry.Domain`, the classes State.__init__ tests its first argument against.
+- clawpack.pyclaw (the `claw_package`): `CFL` is the vendored pyclaw/cfl.py class itself; `geometry.Patch` and
+  `geometry.Domain` are the classes State.__init__ tests its first argument against.
 - The patch: num_dim=1 and a grid with num_cells=[n], delta=[dx], dimensions=["x"], on_lower_boundary and
   on_upper_boundary [True] (one patch, both ends physical) and no gauges. These are exactly the grid attributes the
   step reads; cell centres are not read, the initial data are set here from the cell index.
@@ -66,8 +64,11 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 GODUNOV = ROOT / "specs" / "generated" / "burgers" / "godunov.json"
 PROBLEMS = ((Fraction(1), Fraction(0)), (Fraction(0), Fraction(1)), (Fraction(-1, 2), Fraction(1)),
             (Fraction(1), Fraction(-1)))
+CFL_FILE = "pyclaw/cfl.py"
 CASE_GRIDS, CASE_STEPS, LAM, X0 = (10, 20), 5, Fraction(2, 5), Fraction(1, 2)
-FLOAT_GRIDS, T = (100, 200, 400, 800), Fraction(1, 4)
+# Float study: T*N/LAM = 5N/8 steps, a whole number for N divisible by 8; cells of width 1/N on [LO, LO + LENGTH],
+# N cells each side of X0, more than the 5N/8 + 1 the boundary certificate asks for.
+FLOAT_GRIDS, T, LO, LENGTH = (80, 160, 320, 640, 1280, 2560, 5120), Fraction(1, 4), Fraction(-1, 2), 2
 _LOG_LINES = range(633, 635)                # pyclaw/solver.py: the "Step %i  CFL = %f ..." debug message
 
 
@@ -128,13 +129,6 @@ def _exec(rel: str, table: dict, name: str):
     return types.SimpleNamespace(**ns)
 
 
-def _cfl(cfl_desired):
-    """pyclaw/cfl.py's serial CFL holder (that file is not vendored)."""
-    box = {"v": cfl_desired}
-    return types.SimpleNamespace(get_cached_max=lambda: box["v"], get_global_max=lambda: box["v"],
-                                 set_global_max=lambda v: box.update(v=v), update_global_max=lambda v: box.update(v=v))
-
-
 def _ordered(make):
     def alloc(shape, order="C"):
         if order not in ("C", "F"):
@@ -152,8 +146,8 @@ def pyclaw(exact: bool) -> dict:
     g = rp.__globals__
     static = types.SimpleNamespace(num_eqn={"burgers_1D": g["num_eqn"]}, num_waves={"burgers_1D": g["num_waves"]},
                                    fwave={"burgers_1D": False})
-    pkg = types.SimpleNamespace(CFL=_cfl, geometry=types.SimpleNamespace(Patch=types.SimpleNamespace,
-                                                                         Domain=types.SimpleNamespace))
+    pkg = types.SimpleNamespace(geometry=types.SimpleNamespace(Patch=types.SimpleNamespace,
+                                                               Domain=types.SimpleNamespace))
 
     def no_reload(m):
         raise RuntimeError("importlib.reload is used by the Fortran path only")
@@ -162,22 +156,30 @@ def pyclaw(exact: bool) -> dict:
                  riemann=types.SimpleNamespace(static=static), pyclaw=pkg), "clawpack.pyclaw": pkg,
              "clawpack.pyclaw.util": types.SimpleNamespace(add_parent_doc=lambda cls: ""),
              "importlib": types.SimpleNamespace(reload=no_reload)}
+    pkg.CFL = _exec(CFL_FILE, {}, "clawpack.pyclaw.cfl").CFL
     table["clawpack.pyclaw.limiters"] = types.SimpleNamespace(tvd=_exec(TVD, table, "clawpack.pyclaw.limiters.tvd"))
     base = table["clawpack.pyclaw.solver"] = _exec(BASE, table, "clawpack.pyclaw.solver")
     classic = _exec(CLASSIC, table, "clawpack.pyclaw.classic.solver")
     state = _exec(STATE, table, "clawpack.pyclaw.state")
-    return {"ClawSolver1D": classic.ClawSolver1D, "BC": base.BC, "State": state.State, "rp": rp}
+    return {"ClawSolver1D": classic.ClawSolver1D, "BC": base.BC, "State": state.State, "rp": rp, "CFL": pkg.CFL}
 
 
-def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0) -> dict:
+def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0, lo=Fraction(0), length=1,
+        keep_steps: bool = True) -> dict:
     """evolve_to_time(tend) of the vendored ClawSolver1D (order 1, Python kernel, fixed dt, BC.extrap at both ends,
-    burgers_1D with problem_data efix) from u = uL in cells i < n*x0, uR elsewhere, on [0, 1] with dx = 1/n.
-    Returns the cells after every step (`steps`, recorded by a before_step hook and once at the end), PyClaw's
-    status and final time, or `refused` with PyClaw's exception text if evolve_to_time raises."""
+    burgers_1D with problem_data efix) on [lo, lo + length] with dx = 1/n (length*n cells), from u = uL in the
+    cells i with lo + i/n < x0, uR elsewhere. Returns the cells after every step (`steps`, recorded by a
+    before_step hook and once at the end; with keep_steps=False only the final cells, plus `ends`, the two boundary
+    cells after every step), PyClaw's status and final time. Anything evolve_to_time raises propagates (e.g.
+    PyClaw's refusal of a fixed dt that does not divide tend)."""
     P = pyclaw(exact)
     num = Exact if exact else float
     dx = Exact(1, n) if exact else float(Fraction(1, n))
-    grid = types.SimpleNamespace(num_cells=[n], delta=[dx], dimensions=["x"], on_lower_boundary=[True],
+    cells, k0 = Fraction(length) * n, (x0 - lo) * n
+    if cells.denominator != 1:
+        raise ValueError(f"length*n = {cells} is not a whole number of cells")
+    cells = int(cells)
+    grid = types.SimpleNamespace(num_cells=[cells], delta=[dx], dimensions=["x"], on_lower_boundary=[True],
                                  on_upper_boundary=[True], gauges=[])
     solver = P["ClawSolver1D"](riemann_solver=P["rp"], claw_package="clawpack.pyclaw")
     solver.kernel_language, solver.order, solver.dt_variable = "Python", 1, False
@@ -185,20 +187,19 @@ def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0) 
     solver.bc_lower[0] = solver.bc_upper[0] = P["BC"].extrap
     state = P["State"](types.SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
     state.problem_data["efix"] = efix
-    state.q[0, :] = [num(uL) if i < x0 * n else num(uR) for i in range(n)]
+    state.q[0, :] = [num(uL) if i < k0 else num(uR) for i in range(cells)]
     solution = types.SimpleNamespace(state=state, states=[state], t=state.t, num_aux=state.num_aux)
     seen = []
-    solver.before_step = lambda s, st: seen.append(list(st.q[0]))
-    try:
-        solver.evolve_to_time(solution, tend)
-    except Exception as ex:                 # PyClaw refuses the run (e.g. dt does not divide tend)
-        if exact:                           # an exact run has no refusal to report: anything raised is a failure
-            raise
-        return {"refused": str(ex), "steps": []}
-    steps = seen[1:] + [list(state.q[0])]
+    solver.before_step = lambda s, st: seen.append(list(st.q[0]) if keep_steps else (st.q[0, 0], st.q[0, -1]))
+    solver.evolve_to_time(solution, tend)
+    final = list(state.q[0])
+    if keep_steps:
+        steps, ends = seen[1:] + [final], None
+    else:
+        steps, ends = [final], seen[1:] + [(final[0], final[-1])]
     if exact and any(type(v) is not Exact for row in steps for v in row):
         raise TypeError("a cell left exact arithmetic")
-    return {"refused": None, "steps": steps, "t": solution.t, "status": dict(solver.status)}
+    return {"steps": steps, "ends": ends, "t": solution.t, "status": dict(solver.status)}
 
 
 def spec_steps(spec: dict, u0: list, lam, steps: int) -> list:
@@ -244,49 +245,57 @@ def cases_json(cases: list) -> str:
     return json.dumps(rows, sort_keys=True, indent=1) + "\n"
 
 
-def waves_inside(uL, uR, x0=X0, t=T) -> tuple:
-    """(lo, hi, inside): the exact extent at time t of the entropy solution's non-constant part (shock position, or
-    the fan's edges), and whether it lies strictly inside (0, 1), so the exact solution is uL, uR near the ends."""
-    lo, hi = (x0 + (uL + uR) / 2 * t,) * 2 if uL > uR else (x0 + uL * t, x0 + uR * t)
-    return lo, hi, 0 < lo and hi < 1
+def waves_inside(uL, uR, x0=X0, t=T, lo=0, hi=1) -> tuple:
+    """(a, b, inside): the exact extent at time t of the entropy solution's non-constant part (shock position, or
+    the fan's edges), and whether it lies strictly inside (lo, hi), so the exact solution is uL, uR near the ends."""
+    a, b = (x0 + (uL + uR) / 2 * t,) * 2 if uL > uR else (x0 + uL * t, x0 + uR * t)
+    return a, b, lo < a and b < hi
 
 
-def float_study(grids=FLOAT_GRIDS, lam=LAM, t=T) -> list:
-    """EMPIRICAL. Each problem in float64 on each grid at dt = float(lam/n) to tend = float(t), and the L1 error
-    against the exact cell averages. A grid where PyClaw refuses the fixed dt is reported, then rerun at the
-    scalar_riemann certificate's lam_used = t*n/ceil(t*n/lam) (`dt/dx used` says which). `ends` is the largest
-    distance of the two boundary cells from uL, uR after any step (0.0: they held uL, uR exactly throughout)."""
+def boundary_certificate(n: int, t=T, lam=LAM, x0=X0, lo=LO, length=LENGTH) -> dict:
+    """scalar_riemann.certificate for cells of width 1/n on [lo, lo + length]. That certificate is written for
+    [0, 1] with dx = 1/n' and uses only counts: the cells left and right of x0, and steps = ceil(t*n'/lam), against
+    the reach r*steps of a radius-r update. Our grid has the same counts as its grid with n' = length*n,
+    x0' = (x0 - lo)/length and t' = t/length (our problem scaled by 1/length in x and in t, which keeps dt/dx):
+    (x0 - lo)*n cells left, (lo + length - x0)*n right, ceil(t*n/lam) steps. So its `ok` is the condition on our
+    grid. r = 1: PyClaw's order-1 step changes a cell by the fluctuations at its two faces, each computed from the
+    two cells beside that face, and with BC.extrap the ghost next to an end cell is a copy of it."""
+    return certificate(int(Fraction(length) * n), (x0 - lo) / length, t / length, lam, 1)
+
+
+def float_study(grids=FLOAT_GRIDS, lam=LAM, t=T, lo=LO, length=LENGTH) -> list:
+    """EMPIRICAL. Each problem in float64 on each grid (cells of width 1/n on [lo, lo + length]) at dt = float(lam/n)
+    to tend = float(t), and the L1 error sum |u_i - a_i| / n against the exact cell averages a_i on the same cells.
+    t*n/lam must be a whole number of steps (else ValueError; PyClaw would refuse the fixed dt). `certificate` is
+    boundary_certificate's verdict: when True, this bounded run equals the whole-line run cell for cell. `ends` is
+    the largest distance of the two boundary cells from uL, uR after any step (0.0: they held uL, uR exactly)."""
     rows = []
     for uL, uR in PROBLEMS:
         prev = None
         for n in grids:
-            cert = certificate(n, X0, t, lam, 1)
-            row = {"case": f"uL={uL},uR={uR}", "N": n, "certificate": cert["ok"], "why": cert["why"],
-                   "waves": waves_inside(uL, uR, X0, t)}
-            used = lam
-            r = run(uL, uR, n, float(lam / n), float(t), exact=False)
-            if r["refused"]:
-                row["refused"], used = r["refused"], cert["lam_used"]
-                r = run(uL, uR, n, float(used / n), float(t), exact=False)
+            if (t * n / lam).denominator != 1:
+                raise ValueError(f"t*N/(dt/dx) = {t * n / lam} steps at N = {n} is not a whole number")
+            cert = boundary_certificate(n, t, lam, X0, lo, length)
+            r = run(uL, uR, n, float(lam / n), float(t), exact=False, lo=lo, length=length, keep_steps=False)
             u = r["steps"][-1]
-            exact = burgers_riemann_averages([Fraction(j, n) for j in range(n + 1)], t, uL, uR, X0)
+            exact = burgers_riemann_averages([lo + Fraction(j, n) for j in range(len(u) + 1)], t, uL, uR, X0)
             l1 = sum(abs(a - float(b)) for a, b in zip(u, exact)) / n
-            row.update(lam_used=used, steps=r["status"]["numsteps"], t_final=r["t"], cflmax=float(r["status"]["cflmax"]),
-                       ends=max(max(abs(s[0] - float(uL)), abs(s[-1] - float(uR))) for s in r["steps"]), L1=l1,
-                       order=None if prev is None or not (prev[0] > 0 and l1 > 0) else math.log2(prev[0] / l1),
-                       order_mixes_lam=prev is not None and prev[1] != used)
-            row.setdefault("refused", None)
-            rows.append(row)
-            prev = (l1, used)
+            rows.append({"case": f"uL={uL},uR={uR}", "N": n, "cells": len(u), "certificate": cert["ok"],
+                         "why": cert["why"], "cert_steps": cert["steps"], "reach": cert["reach"],
+                         "side": min(cert["left"], cert["right"]), "waves": waves_inside(uL, uR, X0, t, lo, lo + length),
+                         "steps": r["status"]["numsteps"], "t_final": r["t"], "cflmax": float(r["status"]["cflmax"]),
+                         "ends": max(max(abs(a - float(uL)), abs(b - float(uR))) for a, b in r["ends"]), "L1": l1,
+                         "order": None if prev is None or not (prev > 0 and l1 > 0) else math.log2(prev / l1)})
+            prev = l1
     return rows
 
 
 def table(rows: list) -> str:
-    out = ["| problem | N | dt/dx used | steps | t final | max CFL | end cells off by | L1 error | order |",
-           "|---|---|---|---|---|---|---|---|---|"]
+    out = ["| problem | N | cells | steps | t final | max CFL | certificate (reach < cells each side) | "
+           "end cells off by | L1 error | order |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        used = str(r["lam_used"]) + (" (2/5 refused)" if r["refused"] else "")
-        o = "" if r["order"] is None else f"{r['order']:.3f}" + (" (dt/dx differs)" if r["order_mixes_lam"] else "")
-        out.append(f"| {r['case']} | {r['N']} | {used} | {r['steps']} | {r['t_final']!r} | {r['cflmax']:.4f} | "
-                   f"{r['ends']:.1e} | {r['L1']:.6e} | {o} |")
+        o = "" if r["order"] is None else f"{r['order']:.3f}"
+        c = f"yes ({r['reach']} < {r['side']})" if r["certificate"] else f"NO ({r['why']})"
+        out.append(f"| {r['case']} | {r['N']} | {r['cells']} | {r['steps']} | {r['t_final']!r} | {r['cflmax']:.4f} | "
+                   f"{c} | {r['ends']:.1e} | {r['L1']:.6e} | {o} |")
     return "\n".join(out) + "\n"
