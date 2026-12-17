@@ -690,9 +690,11 @@ def test_crandall_majda_needs_conservation_and_consistency(verdicts):
     row = next(r for r in C.CLAIMS["selects_entropy_solution"][1] if r[0] == "monotonicity")
     table = {"c": ("test claim", (row,))}
     judge = lambda st: C.judge(["c"], [{"check": k, "status": x, "assumptions": []} for k, x in st.items()], table)[0]
-    ok = {"monotonicity": "VERIFIED", "conservation": "VERIFIED", "consistency": "VERIFIED"}
+    # (2026-12-17) the theorem assumes a Lipschitz numerical flux, so flux_lipschitz is a requirement too
+    ok = {"monotonicity": "VERIFIED", "conservation": "VERIFIED", "consistency": "VERIFIED", "flux_lipschitz": "VERIFIED"}
     assert judge(ok)["verdict"] == C.VERIFIED and "Crandall-Majda" in judge(ok)["assumes"][0]
-    for k, bad in (("conservation", "REFUTED"), ("consistency", "UNKNOWN"), ("consistency", None)):
+    for k, bad in (("conservation", "REFUTED"), ("consistency", "UNKNOWN"), ("consistency", None),
+                   ("flux_lipschitz", "UNKNOWN"), ("flux_lipschitz", None)):
         st = {**ok, k: bad} if bad else {x: y for x, y in ok.items() if x != k}
         assert judge(st)["verdict"] == C.UNKNOWN, (k, bad)
     # if a monotone, conservative, consistent scheme kept an expansion shock, the judge would say so loudly
