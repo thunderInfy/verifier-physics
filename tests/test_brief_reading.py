@@ -206,5 +206,12 @@ def test_network_call_refused(tmp_path):
 
 
 def test_synthetic_never_written_in_the_repo():
+    # runs/ holds the real runs once they are committed, so compare the tree instead of requiring it absent.
+    def tree():
+        d = BR / "runs"
+        return {str(f.relative_to(d)): f.read_bytes() for f in sorted(d.rglob("*")) if f.is_file()} if d.exists() else None
+
+    before = tree()
     p = run("synthetic.py", "--out", str(BR / "runs"))
-    assert p.returncode == 2 and not (BR / "runs").exists()
+    assert p.returncode == 2 and "never written inside the repository" in p.stderr
+    assert tree() == before
