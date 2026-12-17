@@ -275,7 +275,7 @@ def test_dedup_key_only_for_exact_refutations():
 # compares their records byte for byte, and pins the committed file's sha256. The full byte-for-byte check is
 # `python -m physverify.pools.refuted --check`; after a regeneration, move POOL_SHA256.
 ROOT = Path(__file__).resolve().parents[1]
-POOL_SHA256 = "6b8eea41f09c063cdfa2f95fe22efa881ba7c64c78c8f896bf2ba2fce3f02617"
+POOL_SHA256 = "fa05853203cb67f9a29ee1dd41a8abc83cb2f64f48b11d61340876e0272bfc8d"
 
 
 def test_committed_pool_sha256():
