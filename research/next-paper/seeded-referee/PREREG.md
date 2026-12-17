@@ -1075,6 +1075,29 @@ with their proofs, the referee key, the pilot and main referee runs.
   (`implication/implication.json`, `IMPLICATION.md`, `SHA256SUMS`) follow in a later commit, produced by the code
   as committed here.
 
+### Amendment 4 (2026-12-17): a reading of section 15's audit rule (the read is the event; the flag is evidence)
+
+- **Reason.** Section 15 (run validity) says "An audit showing a read outside `/work` (other than the session's own
+  config) or a network call makes the run FAILED likewise." The audit tool flags every argument of a shell call that
+  resolves outside `/work`, including tokens the call never opens as a file. One main-run referee session (the
+  descriptive rater on bundle r827362) was flagged on a `sed` address script.
+- **Reading.** The read is the event; the flag is evidence. Each flag is adjudicated by resolving, against the
+  working directory the session log establishes, every argument the flagged call actually opens. A flagged token
+  that the call does not open as a file (a `sed`, `awk` or `grep` script, a regular expression, a string literal) is
+  a false positive, and the run stands. If the command text and the log cannot settle it (a path built from a
+  variable the log does not resolve, an unknown working directory, any file access inside an interpreter call such
+  as `python -c`), the run is FAILED and rerun once unchanged, as section 15 says. The reading applies to every
+  writer, B1 and referee run.
+- **Who and how.** The adjudicator is a team member who has read no notice or output of the main run, and sees only
+  the flagged line and the call that set its working directory. The report quotes every flagged command and flag
+  verbatim, with the adjudication and who made it.
+- **Applied.** Bundle r827362, descriptive rater, call 5: `for f in s096909 s112525 s122038 s189009 s191027
+  s192987; do sed -n '/-- 1. The statement/,/-- 2. Its/p;/-- 3\./p' $f.lean | cat -n; done`, flagged token the
+  `sed` script; working directory `/work/bundles/x/statements` from call 4; every file opened is `$f.lean` there.
+  VALID.
+- **When.** Written on 2026-12-17 during the main run, before any scored number of the collector is read. No rule,
+  bar or decision changes.
+
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a
