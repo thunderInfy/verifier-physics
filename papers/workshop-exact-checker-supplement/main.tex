@@ -87,8 +87,9 @@ derives them again and compares.
 \toprule
 numbers (keys) & record read & function (\code{paper\_numbers.py}) and script or test \\ \midrule
 Rusanov at $c = 1$ and $c = 1/3$: \code{rusanov.c1.state}, \code{.before}, \code{.after}, \code{rusanov.third.cells},
-\code{.partials}; the refutations at $c = 334/1000$ and $c = 1/2$ (no key) & \code{schemes/\allowbreak{}burgers-rusanov.json},
-run by the monotonicity check at each bound &
+\code{.partials}; the refutations at $c = 334/1000$ and $c = 1/2$ (no key) & \code{specs/\allowbreak{}generated/\allowbreak{}burgers/\allowbreak{}rusanov.json}
+(generated from \code{specs/\allowbreak{}burgers.json}; the same bytes as \code{schemes/\allowbreak{}burgers-rusanov.json},
+which the earlier runs read), run by the monotonicity check at each bound &
 \code{rusanov\_bounds} \\
 \code{rusanov.c1.raised}; the Farkas identity of the paper's Section~3 & the same spec's update, evaluated
 exactly & \code{rusanov\_c1\_mechanism}; \code{farkas\_identity} (writes \code{farkas\_identity.tex}) \\
@@ -169,7 +170,9 @@ pair, so neither depends on where the bound is reached.
 
 \subsection*{What Lean checks of it}
 
-For the spec \code{schemes/\allowbreak{}burgers-rusanov.json} at $c = 1/3$, \code{tools/\allowbreak{}sign\_cover.py}
+For the spec \code{schemes/\allowbreak{}burgers-rusanov.json} at $c = 1/3$ (the path at the recorded run's commit; the
+same bytes are now \code{specs/\allowbreak{}generated/\allowbreak{}burgers/\allowbreak{}rusanov.json}, generated from
+\code{specs/\allowbreak{}burgers.json}), \code{tools/\allowbreak{}sign\_cover.py}
 (trusted Python) states one theorem per sign cell of the monotonicity check (\rn{rusanov.third.cells} cells) and one
 whole-domain theorem; Lean accepted the file with the standard axioms only (propext, Classical.choice, Quot.sound),
 by the checker's own acceptance rule (\code{lean\_backend.check\_batch}), on the record in
