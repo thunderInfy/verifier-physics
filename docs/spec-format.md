@@ -716,7 +716,7 @@ Raises (the message is the exception's text at the pin):
 | a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann` of a system: `g`, `cfl`, `cases`; main only, `riemann` of a scalar spec: `cases`, and `uL`, `uR`, `T` in each case; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
 | `smooth_truncation` given as a number | `TypeError: 'int' object is not subscriptable` |
 | an entry of `stated_identity.domain` without `>` or `>=` | `ValueError: not enough values to unpack (expected 2, got 1)`; at the pin only when the identity does not hold: there the domain was not read when it holds, and the claim was `VERIFIED`. Main only, the same in `flux_equality`, whether the identity holds or not |
-| main only, an entry of a `flux_equality` domain that is no string | `TypeError: argument of type 'int' is not iterable` (for a number) |
+| main only, an entry of a `flux_equality` domain that is no string | `TypeError` (Python's own message for a number, which differs between Python versions) |
 | a system: a constraint other than `"positive"`; lists of different lengths; a list flux without `pde.state` | `ValueError: unsupported domain constraints {...}; only "positive" (> 0) is supported`; `ValueError: state, flux and numerical flux must have the same number of components`; `KeyError: 'state'` |
 
 ```json invalid-spec

@@ -2233,7 +2233,7 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   keeps its number and text. No other text
   changes: `docs/spec-format.md` changes from sha256
   `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52` to `docs/spec-format.md` (sha256
-  `d5d7868c8ad4df86ff5e124d62fbed40e3702f3d19b6322d8bf2a1b3b8b56a60`). The frozen version, the document at the
+  `c165e27a2d04cb7142bab04b6422c6711b700c7c96d78e15e8be0b6754cde2b3`). The frozen version, the document at the
   pin of the development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. No
   pin, verdict file, bundle, layer-B file or results page is edited, no recorded hash or count changes, and no
   pinned run is re-scored. **Tests that pin this:** `tests/test_dev_pin.py` (the pinned hash at the checker
