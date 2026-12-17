@@ -2648,8 +2648,8 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     for said in ("an exact refutation prints a counterexample in rational numbers, and some verifications print an "
                  "exact identity.", "The other verifications rest on our exact computation alone.",
                  "\\item \\emph{An exact checker for a stated class of claims}",
-                 "\\item \\emph{Its holds/fails answers agree with two independent decision procedures on generated "
-                 "cases}", "\\item \\emph{The places where it stops}",
+                 "\\item \\emph{Its holds/fails answers agree with two decision procedures (the solvers z3 and cvc5), "
+                 "run on our parser's encoding, on generated cases}", "\\item \\emph{The places where it stops}",
                  "theorems that our code wrote from the certificates; our Python writes those statements."):
         assert said in abstract, said
     assert abstract.index("\\rn{lean.pin.accepted}") < abstract.index("our Python writes those statements")
@@ -3938,7 +3938,9 @@ def test_pass7_the_fourth_outside_read():
     assert "What the experiments established" not in intro and "\\paragraph{Plan.}" not in intro
     for said in ("an exact refutation prints a counterexample in rational numbers, and some verifications print an "
                  "exact identity.",
-                 "\\emph{Its holds/fails answers agree with two independent decision procedures on generated cases}",
+                 # clarity pass (2026-12-17): "independent" went; the two procedures are named and run on our encoding
+                 "\\emph{Its holds/fails answers agree with two decision procedures (the solvers z3 and cvc5), run on our "
+                 "parser's encoding, on generated cases}",
                  "\\emph{The places where it stops}",
                  "the \\rn{faults.told} faults we know of in the checking itself (Section~\\ref{sec:trust})",
                  "\\emph{A pilot of how much of what papers print can be stated at all}"):

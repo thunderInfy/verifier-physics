@@ -78,12 +78,14 @@
 Papers claim that numerical schemes are conservative, monotone or total-variation-diminishing under a CFL
 condition. Given a scheme's update formula and one such claim in a fixed formal language, our checker returns \V,
 \R{} or \U{} in exact rational arithmetic, printing the theorems a verdict rests on and, for a refutation, a
-rational counterexample. Against the SMT solvers z3 and cvc5, on \rn{diff.cases} generated cases in
+rational counterexample. It does not yet decide what papers print: on a confirmatory set of clean published
+sentences, read blind, it decides \rn{v4.r1.printed} of the \rn{v4.fields} scored fields (a sentence alone, or
+with its hypotheses) as printed. Against the SMT solvers z3 and cvc5, on \rn{diff.cases} generated cases in
 \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds its update-formula layer then had, no answer disagreed:
 \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker sentence, and \rn{diff.notcompared} could not
 be compared. This tests only the logic of a sentence already stated: on \rn{diff.empty.domain.agree} of
 \rn{diff.empty.domain} claims over an empty domain the solvers share the checker's wrong \V{}; the checker now answers such input as
-ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and five in a reader under development, which were fixed by refusing. On our own toys those five gave false yes verdicts (\V{} or \textsf{VERIFIED-UNDER}; for the fifth, 17 of 53 sweep toys in each of the reader's two stacks) and two false \R{}, each in both stacks it ran in: R16 of the 40 index-allowlist toys and D17 of A7's own 35 toys. On 40 adversarial toys written blind by another model family, the reader with these fixes gives a false yes on 22 and 25 and a false \R{} on 4 and 4 in its two stacks. A later gate keeps a yes only if Julia 1.10.14 loads and runs the flux at 28 fixed points and agrees with the reader's exact value there, a precondition and not a proof: of the \rn{ecj0.rest} cases given a yes on our toy sets and smaller generated sets, it keeps \rn{ecj0.kept}, and of the \rn{ecj0.false} on our toy sets that Julia's records show false it keeps none. Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
+ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and five in a reader under development, which were fixed by refusing. A later gate keeps a yes only if Julia 1.10.14 loads and runs the flux at 28 fixed points and agrees with the reader's exact value there, a precondition and not a proof: of the \rn{ecj0.rest} cases given a yes on our toy sets and smaller generated sets, it keeps \rn{ecj0.kept}, and of the \rn{ecj0.false} on our toy sets that Julia's records show false it keeps none. Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
 each only in part or as a special case; most often the sentence speaks of every scheme of some kind, and a
 verified special case leaves it open, so none is decided as printed. The readers, the checker's authors and the
 generator were automated sessions of one model family; no specialist read any reading.
@@ -130,9 +132,8 @@ records.
   counterexample in rational numbers, and some verifications print an exact identity. The other verifications
   rest on our exact computation alone. Lean accepted \rn{lean.pin.accepted} of \rn{lean.pin.theorems} theorems
   that our code wrote from the certificates; our Python writes those statements.
-\item \emph{Its holds/fails answers agree with two independent decision procedures on generated cases}
-  (Section~\ref{sec:differential}). The solvers z3 \cite{z3} and cvc5 \cite{cvc5} decided our encoding of each
-  case from a preregistered generator, a first-order sentence over the reals: on \rn{diff.cases} cases in
+\item \emph{Its holds/fails answers agree with two decision procedures (the solvers z3 and cvc5), run on our
+  parser's encoding, on generated cases} (Section~\ref{sec:differential}). They \cite{z3,cvc5} decided each case from a preregistered generator, a first-order sentence over the reals: on \rn{diff.cases} cases in
   \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds of the update-formula layer, no answer disagreed
   (Table~\ref{tab:diff}). An agreement checks only the logic of the stated sentence; a misformalization shared by
   spec and encoding passes.
@@ -997,7 +998,7 @@ answers \V. For part of the verdicts the Lean kernel replays the result again
 against a statement written from the spec (Appendix~\ref{app:trust}, Figure~\ref{fig:trust}). Table~\ref{tab:trust} lists each piece.
 
 \begin{table}[htbp]\footnotesize
-\caption{What a verdict rests on, how it has been tested and which faults are known (2026-11-30). ``No'' in the
+\caption{What a verdict rests on, how it has been tested and which faults are known, as of 2026-12-12 (the last change to this table). ``No'' in the
 second column means that a fault in the piece cannot change a verdict. ``Tested'' never means proven. The rows of
 the other parts of the verifier are in Table~\ref{tab:trustother}.}\label{tab:trust}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}
@@ -1224,7 +1225,8 @@ more: on the toys V1, V4 and V5 of the A4 amendment, main's \textsf{VERIFIED-UND
 counted them as right, because Julia had never run their claims and they were scored against their own
 expectation (\code{benchmark/ec\_s4/v4/out/a7/A4V\_SCORING.md} lists the toy sets scored that way). Round 2 is
 unchanged under A7, so no evaluated claim was affected under round 2's text-level check (fault 8); three verdicts on evaluated sets became \U, all for one cause
-(a method signature naming a type defined nowhere), a cost of the rule. Faults 8 to 12 have one shape: each time
+(a method signature naming a type defined nowhere), a cost of the rule. On our own toys these five faults gave false yes verdicts and two false \R{}, each in both
+stacks it ran in: R16 of the 40 index-allowlist toys (fault 10) and D17 of A7's own 35 toys (fault 12). Faults 8 to 12 have one shape: each time
 the reader certified code it had not read, or code Julia would not run (a rebound argument, skipped statements, a
 rebound index, a method Julia would not dispatch to, and in fault 12 dispatch types, type annotations and package
 code the reading never read). The design lesson: five times, on 2026-12-11 and 2026-12-12, a rule that listed the
