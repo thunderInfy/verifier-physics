@@ -5050,13 +5050,19 @@ def test_julia_reader_and_cross_family_text_rest_on_their_entries():
               "effort medium)",
               "So (a) here mostly measures agreement on refusing, as STEP 0 said it would; it says little about "
               "agreement on what a stated sentence means, for which (b) has n",
-              "settled by one exchange from the policy text; all four by the lead (technical)'s concession",
               "It is not independent confirmation. A full concession on all four splits could as well be deference "
               "as being wrong four times, and the reader should weigh it so: the robust number is the "
               "pre-reconciliation one,"):
         assert q in body and q in result, q
     assert f"the robust number is the pre-reconciliation one, {cp} of {cpn} on (c'), and the final (c') tally" in result
+    # the entry's own words name a role; the paper quotes the first half and says the second in plain words
+    assert "settled by one exchange from the policy text; all four by the lead (technical)'s concession" in result
+    assert "``settled by one exchange from the policy text'', all four by the same checker conceding." in body
+    assert "are sentences that neither reader states at all." in body
+    for role in ("lead (technical)", "two leads", "both readers stating none"):
+        assert role not in body, role
     for said in ("not distinguishable at this n", "two sessions of one model", "with no specialist",
+                 "two team members each wrote verdicts blind to the other's",
                  "misses only in that format sense", "need a checker outside the team"):
         assert said in body, said
     moved = _trust_app()                              # fault 8 and the Julia reader in full: app:trust since the move
