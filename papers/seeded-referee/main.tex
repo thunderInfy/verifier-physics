@@ -34,6 +34,11 @@
 \newcommand{\sens}{\emph{sensitivity}}
 % A verbatim quotation from the referee brief with its line range; tests/test_seeded_paper.py checks the text against
 % research/next-paper/seeded-referee/referee-prompt.md and that it lies on those lines.
+\newcommand{\briefq}[2]{``#2'' (\texttt{referee-prompt.md}, lines~#1)}
+% A sha256 printed as its first twelve characters (Table 1); the source keeps the full hash so the tests can check it.
+\def\shafirst#1#2#3#4#5#6#7#8#9{#1#2#3#4#5#6#7#8#9\shafirstrest}
+\def\shafirstrest#1#2#3#4\relax{#1#2#3}
+\newcommand{\shortsha}[1]{\texttt{\expandafter\shafirst#1\relax}}
 % The planted tokens of a plant, highlighted (used by numbers.tex's \ExPlant).
 \newcommand{\planted}[1]{\colorbox{yellow!40}{#1}}
 % Layout of the worked-example box (fig:example): a framed box and a list of labelled Lean texts.
@@ -42,7 +47,6 @@
   {\end{minipage}\end{lrbox}\fbox{\usebox{\examplesave}}}
 \newlist{leantexts}{description}{1}
 \setlist[leantexts]{style=nextline, leftmargin=1.2em, font=\normalfont\itshape}
-\newcommand{\briefq}[2]{``#2'' (\texttt{referee-prompt.md}, lines~#1)}
 \newcommand{\mainmd}{\url{https://github.com/thunderInfy/verifier-physics/blob/main/research/next-paper/seeded-referee/main/MAIN.md}}
 
 \title{A referee that stays quiet where term diffing raises false alarms\\[2pt]
@@ -106,10 +110,14 @@ catch note prints. Every output and the analysis are in the study's record (\mai
 \section{Design}\label{sec:design}
 
 \paragraph{Bases, plants and the key.}
-The bases are writer-surface Lean statements: texts that a writer model produced for store theorems about numerical
-schemes, each with a reference statement. A \emph{plant} is a base with one planted text edit; only the planted
-tokens change. A plant is a \emph{target} if Lean certifies it as not equivalent to its base's reference. Six atoms
-produce plants, the five planted rule families of the scope and the Q-a anchor:
+A \emph{spec file} states one numerical scheme (its name, flux, parameters and update) and the claims made about it.
+The \emph{store} is the project's Lean statements of those claims; the store's statement of a claim is its
+\emph{reference}. The \emph{writer} is a language model that was given a claim and wrote its own Lean statement of it;
+those texts are writer-surface, and they are the bases (Figure~\ref{fig:example} shows a reference and a base). A
+\emph{plant} is a base with one planted text edit; only the planted tokens change. A plant is a \emph{target} if Lean
+certifies it as not equivalent to its base's reference. Each plant comes from one \emph{atom}, a plant type: a fixed
+rule for where and how to edit. The scope's ``five planted rule families'' are five of the atoms; the sixth, Q-a, is
+the anchor, an easy plant type kept as a ceiling check, reported per atom and outside the confirmatory pool:
 \begin{itemize}
 \item \textbf{O}: swap two states in a leaf, or shift a stencil occurrence to its neighbour;
 \item \textbf{C}: change a closed numeric coefficient;
@@ -121,11 +129,26 @@ produce plants, the five planted rule families of the scope and the Q-a anchor:
 Each plant's truth status (proved true, proved false, or undecided) is set by direct Lean routes before any rater
 sees it, and the strata are nested: S1, targets
 proved true (\NSone); S2, targets proved true or left undecided by every applicable proof and refutation route, from
-O, C and D only (\NStwo); S3, every target of the confirmatory atoms, any truth (\NSthree). Every O, C and D target
-of the main run is in S2, so S2's composition is O \AtomOn, C \AtomCn, D \AtomDn. N and Q-b plants are never in S1
-or S2. The confirmatory stratum is S2 under cap K2 (at most two plants per base per atom). The \emph{faithful
-items} (\NFaithful) are Lean-proved surface rewrites of bases and unmutated base texts; a correct referee passes
-them. The main run has \NTargets{} targets and \NFaithful{} faithful items, mixed in \NBundles{} bundles whose target
+O, C and D only (\NStwo); S3, every target of the confirmatory atoms, any truth (\NSthree). S3 is reported only,
+never tested; its rates are in the study record's per-stratum tables, and Table~\ref{tab:atoms} gives catch per
+atom over all targets. Every O, C and D target of the main run is in S2, so S2's composition is O \AtomOn, C
+\AtomCn, D \AtomDn. N and Q-b plants are never in S1 or S2. The confirmatory stratum is S2 under cap K2 (at most two
+plants per base per atom).
+
+A planted error can be true. A target is a statement that is not the source's claim, and Lean may still prove it:
+a changed coefficient whose scheme still has the property is one (the C plant of Figure~\ref{fig:example}). S2 keeps
+exactly the targets Lean did not show to be false, in the preregistration's words plants ``that are not the source's
+claim and that Lean did not show false, which need reading against the source''; the false plants are reported per
+atom and not tested. Plants in S2 are not hard to find by other means. The preregistration says of the O and C
+plants there that they ``are statements about a different scheme from the source; a term diff against the source
+catches them'', and adds: ``We never call them subtle.''
+
+The \emph{faithful items} (\NFaithful) say what their base says; a correct referee passes them. \NFaithR{} are
+Lean-proved rewrites of a base, whose surface (its text) we changed without changing its meaning: an absolute value
+or a min or max written another way, a vacuous binder or premise name added or removed, a lambda applied or
+beta-reduced, conjuncts, disjuncts or premises in reverse order, an order relation written as a negated one or back
+(the six rule families of the faithful rules). The other \NFaithU{} are base texts as the writer wrote them,
+unmutated; their surface is the writer's own. The main run has \NTargets{} targets and \NFaithful{} faithful items, mixed in \NBundles{} bundles whose target
 share is seeded and unknown to the rater.
 
 \paragraph{What counts.}
@@ -133,18 +156,21 @@ A plant is \emph{caught} when the rater's verdict is a mismatch \emph{and} it na
 whose term contains the planted term and lies inside the slot's text; negation plants need only the negation slot.
 \emph{Location-dropped} catch counts the mismatch verdict alone. A \emph{false alarm} is a mismatch verdict on a
 faithful item. An unclear or missing verdict is not flagged. Rates are printed per item as $k/n$, with an exact two-sided
-Clopper--Pearson 95\% interval where the tables show one, and with $m$, the number of spec files (the analysis
-cluster).
+Clopper--Pearson 95\% interval where the tables show one, and with $m$, the number of spec files. The spec file is
+the analysis cluster because plants made from the same spec are about the same scheme and need not fail or pass
+independently; in the preregistration's words, ``the bootstrap over spec files absorbs the dependence between
+plants on a shared spec''.
 
 \paragraph{Roles.}
 \begin{itemize}
 \item \textbf{Rater A} (confirmatory): the referee prompt on Codex \texttt{gpt-6.3-astra}, effort high.
-\item \textbf{Rater B} (descriptive): the same prompt on Claude \texttt{claude-opus-5-5}, effort high. Never tested.
+\item \textbf{Rater B} (descriptive): the same prompt on Claude \texttt{claude-opus-5-5}, effort high. Descriptive: no
+  statistical test was run on it.
 \item \textbf{B1, plain}: a term-diffing normaliser written by a clean-room run (Codex \texttt{gpt-6.3-astra}, effort
   high) and pinned by sha256 before any faithful item existed. In plain mode it sees what the rater sees; it is the
   confirmatory comparator.
 \item \textbf{B1, reference}: the same code with access to the reference files. The preregistration calls it an
-  upper bound (it sees more than the rater); it is never tested.
+  upper bound (it sees more than the rater); it is descriptive: no statistical test was run on it.
 \item \textbf{B0}: a naive normalise-and-diff floor, deterministic; it was run twice per bundle and the two runs are
   byte-identical.
 \end{itemize}
@@ -200,9 +226,10 @@ the implication rule (v1) and the reference staging were not changed afterwards.
 result; a rerun of the same command, as a reproducibility check, gave byte-identical output.
 
 \begin{table}[t]
-\centering\small
+\centering\small\let\sha\shortsha
 \caption{Items committed before any main run ended, with the sha256 or string the study record prints; the B0 and
-scorer sha256s are computed from the committed files.}
+scorer sha256s are computed from the committed files. Each sha256 and commit id is shown by its first twelve
+characters; the full values are in this paper's source.}
 \label{tab:frozen}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}X@{}}
 \toprule
@@ -257,6 +284,14 @@ judges meaning.
 % END HEADLINE
 \end{quote}
 
+\noindent Two readings of the box. The \FAn{} faithful statements ``whose surface we changed'' are \NFaithR{}
+Lean-proved rewrites, whose text we changed without changing the meaning, and \NFaithU{} unmutated base texts, whose
+surface is the writer's own (Section~\ref{sec:design}). The headline's \DiffK/\DiffN{} counts, as section 16 of the
+preregistration defines it, only the S2 plants of O, C and D whose base has the verdict VERIFIED in the draw; plants
+of those atoms on other bases are left out, which is why the count is below the O and C plants alone (\AtomOn{} and
+\AtomCn). The headline's lower bound is on the difference of catch rates taken as means over spec files, not on the
+difference of the plant counts.
+
 \noindent Its scope, frozen in section 3 of the preregistration and printed beside it:
 \begin{enumerate}
 % BEGIN SCOPE
@@ -271,11 +306,6 @@ route sets.
 % END SCOPE
 \end{enumerate}
 
-\noindent The headline's \DiffK/\DiffN{} counts, as section 16 of the preregistration defines it, only the S2 plants of
-O, C and D whose base has the verdict VERIFIED in the draw; plants of those atoms on other bases are left out, which is
-why the count is below the O and C plants alone (\AtomOn{} and \AtomCn). The headline's lower bound is on the difference of catch
-rates taken as means over spec files, not on the difference of the plant counts.
-
 Table~\ref{tab:confirm} gives both tests and every role's rates on the two confirmatory sets. Rater A raised no
 false alarm (one-sided 95\% upper bound \FARaterOneSided); plain B1 raised \FABOneK. All \FAb{} discordant items are
 B1 alarms that the rater did not raise. On S2, rater A's catch is \CatchRaterK/\CatchN{} against plain B1's
@@ -283,7 +313,7 @@ B1 alarms that the rater did not raise. On S2, rater A's catch is \CatchRaterK/\
 upper bound is \CatchUB. Both tests pass, so the section 16 claim holds as preregistered. Its ``without losing
 catches'' is the co-primary test's sense: located catch on S2 non-inferior at the margin, not every B1 catch kept (by
 the per-plant count, B1 alone caught \TangoBOneOnly{} plants and rater A alone \TangoRaterOnly). B1 with reference
-access, not tested, raised \FABOneRefK{} false alarms and caught \CatchBOneRefK.
+access (descriptive: no statistical test was run on it) raised \FABOneRefK{} false alarms and caught \CatchBOneRefK.
 Figure~\ref{fig:scatter} puts the same counts on one plane.
 
 \begin{figure}[t]
@@ -320,7 +350,7 @@ Role & Status & False alarms, faithful ($m = \FAm$) & Catch, S2/K2 ($m = \CatchM
 \midrule
 Rater A & confirmatory & \kn{\FARaterK}{\FAn} \ci{\FARaterLo}{\FARaterHi} & \kn{\CatchRaterK}{\CatchN} \ci{\CatchRaterLo}{\CatchRaterHi} \\
 B1, plain & comparator & \kn{\FABOneK}{\FAn} \ci{\FABOneLo}{\FABOneHi} & \kn{\CatchBOneK}{\CatchN} \ci{\CatchBOneLo}{\CatchBOneHi} \\
-B1, reference & upper bound, not tested & \kn{\FABOneRefK}{\FAn} \ci{\FABOneRefLo}{\FABOneRefHi} & \kn{\CatchBOneRefK}{\CatchN} \ci{\CatchBOneRefLo}{\CatchBOneRefHi} \\
+B1, reference & upper bound, descriptive & \kn{\FABOneRefK}{\FAn} \ci{\FABOneRefLo}{\FABOneRefHi} & \kn{\CatchBOneRefK}{\CatchN} \ci{\CatchBOneRefLo}{\CatchBOneRefHi} \\
 Rater B & descriptive & \kn{\FARaterBK}{\FAn} \ci{\FARaterBLo}{\FARaterBHi} & \kn{\CatchRaterBK}{\CatchN} \ci{\CatchRaterBLo}{\CatchRaterBHi} \\
 B0 & floor & \kn{\FABZeroK}{\FAn} \ci{\FABZeroLo}{\FABZeroHi} & \kn{\CatchBZeroK}{\CatchN} \ci{\CatchBZeroLo}{\CatchBZeroHi} \\
 \bottomrule
@@ -331,8 +361,9 @@ B0 & floor & \kn{\FABZeroK}{\FAn} \ci{\FABZeroLo}{\FABZeroHi} & \kn{\CatchBZeroK
 \toprule
 Test & Result & Verdict \\
 \midrule
-Primary: false alarms & $n = \FAn$, $m = \FAm$; $b = \FAb$, $c = \FAc$; exact one-sided McNemar $p = \FAp$
-  ($= \FApExact$), $\alpha = \FAalpha$ & pass \\
+Primary: false alarms & $n = \FAn$, $m = \FAm$; $b = \FAb$, $c = \FAc$; exact one-sided McNemar $p = \FApSci$
+  ($= \FApExact$: all \FAb{} discordant items one way, the chance of \FAb{} fair coins all landing heads),
+  $\alpha = \FAalpha$ & pass \\
 Co-primary: catch on S2/K2 & $n = \CatchN$, $m = \CatchM$; estimate \CatchEst; lower bound \CatchLB{} ($= \CatchLBExact$,
   the \LBrank-th smallest of \BootB{} replicates) $>$ margin \Margin & pass \\
 Reverse direction & upper bound \CatchUB{} (reported, not a test) & --- \\
@@ -508,10 +539,14 @@ the brief's match rule allows.
 
 \section{Implication}\label{sec:implication}
 
-As a sensitivity reading only, we asked whether each plant still implies its reference once every opaque scheme
-function is abstracted: the committed rule (v1) proves \ImpVoneProved{} of its \ImpVoneAbs{} abstractable plants, and its variant ``v2 (revised
-after v1's class counts)'' proves at least \ImpVtwoProved{} of \ImpVtwoAbs{} abstractable plants (\ImpAll{} in all,
-counting the main run's targets and the burned pilot's), both Q-b and outside S2.
+The brief's match rule passes a statement that implies the claim's meaning, so a target that happens to imply its
+reference could be passed by a referee that follows the rule. This section asks how many targets are of that kind.
+The check runs on \ImpAll{} targets, every target of the main run and of the burned pilot. It replaces each scheme's
+update by an opaque function and asks Lean whether the plant implies its reference for every scheme; a target is
+\emph{abstractable} when that replacement succeeds, and a target that is not abstractable counts as not shown. As a sensitivity
+reading only: the committed rule (v1) proves \ImpVoneProved{} of its \ImpVoneAbs{} abstractable plants, and its
+variant ``v2 (revised after v1's class counts)'' proves at least \ImpVtwoProved{} of \ImpVtwoAbs{} abstractable
+plants, both Q-b and outside S2.
 
 \section{Limits}\label{sec:limits}
 
@@ -546,7 +581,16 @@ Every reading of the preregistration that the analysis relies on was decided by 
 notice. The lead wrote Amendment 6 (how the headline prints its catch note) after reading the raters' verdict counts
 and before any output was scored. It fixes, for each headline variant the analysis can compute, which text
 prints; it does not choose the variant. Amendment 5 (implication v2) was written after v1's class counts, which are not
-referee outputs. The full disclosure, the finish notices verbatim and every output are in the study record:
+referee outputs. The \NAmendments{} dated amendments, in order, after their headings in the preregistration:
+\begin{enumerate}
+\item the harness reads Lean's coded error lines; the bases are relabelled;
+\item a base whose label call meets the wall-clock guard at the last budget is closed;
+\item the ceiling pilot's targets;
+\item a reading of section 15's audit rule (the read is the event; the flag is evidence);
+\item implication rule v2, printing only, revised after v1's class counts;
+\item the headline's catch note is printed in full only when both tests pass.
+\end{enumerate}
+Only the last touches the result's wording. The full disclosure, the finish notices verbatim and every output are in the study record:
 \mainmd.
 
 \end{document}
