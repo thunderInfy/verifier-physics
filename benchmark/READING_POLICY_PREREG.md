@@ -2259,4 +2259,22 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   were given the eight files at the hashes of the line of 2026-11-30. **Tests that pin this:**
   `tests/test_spec_writer_brief.py` (the list without the eight files; the file in the tree at the hash of this
   line), `tests/test_writer_files.py` (the list).
+- 2026-12-17, after the line above, a change of bookkeeping only. **The row `shock_speed` of section 3.5 of
+  `docs/spec-format.md` no longer lists `conservative`.** The claims-table necessity sweep
+  (`docs/claims-necessity-sweep.md`) found the row wrong: the speed the float study `shock_speed` measures depends
+  on consistency as well as conservation, so a conservative but inconsistent flux moves the shock at the wrong
+  speed and the study refuted conservation for schemes the exact telescoping check proves conservative (9 mutants
+  of the refuted pool were `INCONSISTENT`). Conservation alone decides `conservative`, which the exact check reads,
+  so the study is no longer required for it; it stays a necessary row of `correct_shock_speed`. The row
+  `| shock_speed | conservative N; correct_shock_speed N | ...` becomes `| shock_speed | correct_shock_speed N | ...`;
+  it lies outside the region `claims-keys` from which `benchmark/later_readings/spec_keys.json` is generated, and no
+  line moves. No other text changes: `docs/spec-format.md` changes from sha256
+  `5eb2a391aa460ee3b35fdb244210799c9a7a5228ad119349defb1e88a8c9b4ab` to `docs/spec-format.md` (sha256
+  `d25259bbba5a13d3a408486857e1c5b59912f713c6f3f7de335bf715c345c7cf`). The brief,
+  `benchmark/later_readings/spec_keys.json`, every pin, verdict file, bundle, layer-B file and results page are
+  unchanged, no recorded hash but this one changes, and no pinned run is re-scored; the writers of the pinned rounds
+  were given the file at the hashes of earlier lines. The frozen version, the document at the pin of the
+  development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
+  this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
+  (the pinned hash at the checker commit).
 <!-- later-readings-followup:end -->
