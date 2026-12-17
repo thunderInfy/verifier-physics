@@ -109,7 +109,7 @@ def shock_scope_monotone(spec: dict) -> dict:
     """Each shock-study case (uL, uR, dt/dx) lies inside the monotone CFL region the monotonicity check
     certifies: lam*|f'(u)| <= c (c = claims.monotone_cfl) for every u between uR and uL. f' is affine
     (else the monotonicity check is UNKNOWN anyway), so the bound on the interval is its value at the
-    endpoints. A monotone consistent scheme keeps its values in [min, max] of the data (maximum
+    endpoints. A monotone conservative scheme keeps its values in [min, max] of the data (maximum
     principle), so every later stencil stays in the region as well."""
     check, claim = "shock_scope_monotone", "every dt/dx of the shock study is inside the certified monotone range"
     c, cases = spec.get("claims", {}).get("monotone_cfl"), _cases(spec)

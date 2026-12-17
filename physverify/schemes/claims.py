@@ -2,7 +2,7 @@
 
 A check returns its own status, but a check is evidence about a claim, not the claim. Tadmor's
 inequality is sufficient for "the method-of-lines scheme selects the entropy solution" (it says
-nothing about time stepping) and equivalent to "entropy stable in Tadmor's sense"; the shock-speed study is only necessary for "conservative". The
+nothing about time stepping) and equivalent to "entropy stable in Tadmor's sense"; the shock-speed study is only necessary for "correct_shock_speed". The
 relation lives here, in a fixed table, so no tool can report the strength of its own evidence.
 
 The guarantee is orthogonal to the relation, and it also comes from this table: a check listed as
@@ -61,7 +61,7 @@ _TADMOR = ("sufficiency needs the scheme to converge, and uses that for a convex
 
 _CRANDALL_MAJDA = ("Crandall-Majda (1980): a conservative, consistent, monotone scheme converges to the entropy "
                    "solution as dx -> 0 at fixed dt/dx (initial data in L1 and BV, with values in the CFL range; "
-                   "a monotone consistent scheme keeps them there by the maximum principle); also needs the "
+                   "a monotone conservative scheme keeps them there by the maximum principle); also needs the "
                    "conservation and consistency checks to pass")
 
 _STEADY_STEP = ("a scheme with a steady non-entropy step converges, trivially, to that step on its Riemann data "
@@ -181,9 +181,7 @@ CLAIMS = {
                    (("consistency", EQUIVALENT, ""),)),
     "conservative": ("the update is in flux form, so the total of u (of each component, for a system) is conserved "
                      "on periodic grids",
-                     (("conservation", EQUIVALENT, ""),
-                      ("shock_speed", NECESSARY, "a conservative scheme's translating shock profile moves at the "
-                       "Rankine-Hugoniot speed; a non-conservative one can match it by accident on one state pair"))),
+                     (("conservation", EQUIVALENT, ""),)),
     "positive_under_cfl": ("the linear update is a non-negative combination of u_{i-1}, u_i, u_{i+1} on the "
                            "claimed CFL range", (("positivity", EQUIVALENT, ""),)),
     "entropy_stable_tadmor": ("entropy stable in Tadmor's semi-discrete sense: Q = -[v](F - F*) >= 0",

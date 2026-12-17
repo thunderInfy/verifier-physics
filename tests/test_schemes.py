@@ -517,8 +517,8 @@ def test_harten_is_not_refuted_by_tadmor(results, verdicts):
 
 
 def test_conservation_claim_three_ways(verdicts):
-    """The shock speed is only necessary for conservation: on the conservative schemes it adds nothing
-    to the exact proof, and on the non-conservative one the exact refutation decides."""
+    """The telescoping check alone decides conservation (the shock speed does not bear on it): it
+    verifies the conservative schemes and refutes the non-conservative one."""
     v = verdicts["broken-burgers-nonconservative"]["conservative"]
     assert v["verdict"] == C.REFUTED and v["decided_by"] == ["conservation"]
     assert verdicts["broken-burgers-nonconservative"]["converges_order_p"]["verdict"] == C.NOT_REFUTED

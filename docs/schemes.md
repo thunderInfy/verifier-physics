@@ -29,7 +29,6 @@ code: an `exact` verdict that Lean has not replayed rests on this Python.
 |---|---|---|---|
 | `consistent` | consistency | equivalent | exact |
 | `conservative` | conservation (telescoping) | equivalent | exact |
-| | shock_speed (late window) | necessary | empirical |
 | `positive_under_cfl` | positivity | equivalent | exact |
 | `entropy_stable_tadmor` | entropy_stability (Tadmor) | equivalent | exact (semi-discrete) |
 | `selects_entropy_solution_semidiscrete` | entropy_stability (Tadmor) | sufficient | exact (semi-discrete) |

@@ -598,7 +598,7 @@ points (`um2`..`up2`, a flux in `uLL`..`uRR`) unless a row says otherwise. Form:
 | `shock_scope_monotone`, `shock_scope_tvd` | needed by the S rows of `correct_shock_speed`: every dt/dx of `shock_speed.cases` inside the verified `monotone_cfl` bound, or `tvd_cfl` range | as `monotonicity`; a*u | any |
 | `order/combined`, `order/space`, `order/time` | `converges_order_p` N | any (the test problems are for a*u and u^2/2) | any; float. `space` and `time` need an update that is linear in `lam` (else `UNKNOWN`) |
 | `order_l1/combined`, `order_linf/combined` | `converges_order_p_l1` N; `converges_order_p_linf` N | the same | any; float |
-| `shock_speed` | `conservative` N; `correct_shock_speed` N | any | any; float |
+| `shock_speed` | `correct_shock_speed` N | any | any; float |
 | `entropy_rarefaction` | `selects_entropy_solution` N | u^2/2 only | any; float |
 | `hyperbolicity` | `hyperbolic` E | a system of two components | reads the PDE only |
 | `depth_positivity_exact`, `depth_positivity` | `positive_depth_under_cfl` E; N (float) | shallow water | three points |
