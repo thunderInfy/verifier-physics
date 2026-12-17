@@ -182,7 +182,7 @@ usual update u_j − (k^n/Δx)(g(u_j, u_{j+1}) − g(u_{j−1}, u_j)) with (1.6)
 | [V] hypothesis | Class | What decides it, and the two runs |
 |---|---|---|
 | u^0 ∈ L^∞(ℝ^d) | (a) | H10 `data_class` (‖u^0‖_∞ = max(\|a\|, \|b\|) on literal Riemann data). Fixed: holds. Variable: the link leaves `data_class` undecided (NOT CERTIFIED), though the bound itself is the same arithmetic. |
-| u^0 ∈ L^1(ℝ^d), and the problem posed on all of ℝ^d | (a) for a fixed step; not decided for a variable step | H10 (L^1 by the argued reduction of H10_REDUCTION.md) with H11 `bc_certificate`. Both are built for a fixed Δt (N = T/Δt steps, cones at fixed λ). Fixed: ARGUED / CERTIFIED. Variable: NOT CERTIFIED. The certificate's proof counts steps only, so the logged number of accepted steps could stand in for N, but that is not checked today. |
+| u^0 ∈ L^1(ℝ^d), and the problem posed on all of ℝ^d | (a) for a fixed step; not decided for a variable step | H10 (L^1 by the argued reduction of H10_REDUCTION.md) with H11 `bc_certificate`. Both are built for a fixed Δt (N = T/Δt steps, cones at fixed λ). Fixed: ARGUED / CERTIFIED. Variable: NOT CERTIFIED. Extending either to a variable step is open and not claimed. |
 | u^0 ∈ BV(ℝ^d) (for the rate (1.9)) | (a) | H10 `data_class` (TV = \|a − b\|). Fixed: holds; variable: not decided by the link (as above). |
 | Regular triangulation (1.2), n_K ≤ n_0 | (a) | A uniform 1D grid: m(K) = Δx = h, m(e) = 1, n_K = 2, so a_− = a_+ = 1. Read from the setup's grid by the link (H10, H11 read the same grid); our reading, not a separate line. |
 | Scheme (1.3): explicit, conservative, cell averages at t = 0 | (b) and (a) | H2 (`checks.conservation`) on the spec; H8, H9 that the run computes it (order 1, the vendored step's fluxes equal the spec's F); cell averages: H10. |
@@ -195,9 +195,19 @@ usual update u_j − (k^n/Δx)(g(u_j, u_{j+1}) − g(u_{j−1}, u_j)) with (1.6)
 | Theorem 3.1: (3.1) a uniform bound, (3.2) L^1-Lipschitz in time, (3.3) an approximate entropy inequality | (c), supplied by [V] | Properties of the family u_h; [V] proves them for scheme (1.3) from Theorem 1.1's hypotheses ((2.24), (2.27) of Propositions 2.4-2.5, Proposition 4.1), so they add nothing to check once those hold. u^0 ∈ BV is H10, as above. |
 | Maximum principle | not a hypothesis | (2.23), a conclusion of Proposition 2.4 under (2.22), which (1.8) implies. |
 
-So with [V], what one run cannot reach today is (1.8), which both runs fail, the L^1 and whole-line parts for a
-variable step (not checked), and (1.11) (a refinement condition, of the same kind as H7's not-covered refinement
-but a different one). No coverage of a variable-Δt run by [V] is proposed.
+Outcome (2026-12-17):
+
+1. The adaptive setup (cfl_desired 0.9) is NOT COVERED. The variable-Δt theorem we can cite, [V] Theorem 1.1,
+   needs (1.8), which in 1D is max c_n* < 1/2: h_e^− = m(K)/m(∂K) = Δx/2 by (2.21), and for the Godunov flux of
+   Burgers sup |Q_e| over |u|, |v| ≤ ‖u^0‖_∞ is ‖u^0‖_∞ (our derivation, in the (1.8) row). The 1/2 is the price of
+   [V]'s multi-D mesh generality, not a property of the 1D scheme, whose monotone bound is 1 (H5).
+2. The fixed-step run fails (1.8) at max c_n* ≈ 0.50000000000000044 only because its float steps (Δt = 0.005) are
+   slightly above 1/200. This is not a near-miss: [V] is the wrong theorem for that run. Its coverage is H7 with
+   [S]/[CM] at CFL ≤ 1, unchanged.
+3. Extending the L^1 and whole-line parts (H10 reduction, H11 certificate) to a variable-Δt run is open; we do not
+   assert it.
+4. If adaptive Δt is taken up again, the first step is a cited convergence theorem for variable Δt at CFL ≤ 1 in
+   1D, not a proof of our own.
 
 ## 4. Labels in the report, and the two refinement studies
 
