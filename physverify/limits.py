@@ -25,8 +25,11 @@ MAX_EXPANSION_TERMS = 20_000      # terms of an exact expansion (a product of po
 MAX_COEFFICIENT_BITS = 20_000     # bits of a numerator or denominator of an exact coefficient
 MAX_PIECEWISE_DEPTH = 7           # nesting of abs, min, max, minmod, counted at parse. A resource limit: measured in
 # benchmark/differential/fix1/nesting_after.json (the walks share repeated subtrees), every probe of depths 2 to 7
-# and the balanced minmod tree of depth 3 gets an answer or a refusal within the sweep's 10 s; minmod 8 deep as a
-# numerical flux does not (exact algebra on the nested square roots), and minmod 7 deep there takes about 7.5 s.
+# and the balanced minmod tree of depth 3 gets an answer or a refusal within the sweep's 10 s. Depth 8 is measured
+# in benchmark/differential/fix1/nesting_after2.json (`minmod_as_numerical_flux_seconds`, 10 s and 2 GiB a probe):
+# minmod 8 deep as a numerical flux had no answer on physverify/ of 75a37a8 (its probe records "exception: the
+# process ended with code -11") and answers in 4.1 s after; minmod 7 deep there took 6.81 s before, 2.7 s after.
+# The observation that set the bound to 7 at commit 45dc512e (no answer in 10 s at depth 8) was never saved as data.
 # Before the walks shared subtrees (nesting_bound.json) minmod had no answer from depth 4 and the bound was 8.
 MAX_LEAN_TERM_CHARS = 1_000_000   # characters of one expression written as a Lean `Expr` term (expr.to_lean). The
 # term is a tree: a subexpression written several times is written out each time (minmod nested d deep: about
