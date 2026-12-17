@@ -1,0 +1,19 @@
+Clean-room audit for w1648: 13 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1648.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for file in common/{claimkinds-excerpt,spec-format-excerpt,functions}.md; do echo $file; cat -n $file; done; wc -cl bundles/x/statements/*.lean common/specs/*.json
+   3. Bash: for tag in s012903 s133615 s207217 s218346 s276653 s295514; do echo ==== $tag; cat -n common/specs/$tag.json; cat -n bundles/x/statements/$tag.lean; done
+   4. Bash: for tag in s012903 s133615 s207217 s218346 s276653 s295514; do echo ---- $tag; cat -n common/specs/$tag.json; cat -n bundles/x/statements/$tag.lean; done
+   5. Bash: for tag in s318931 s355268 s363552 s373139 s474701 s510225 s622908 s647857; do echo ---- $tag; cat -n common/specs/$tag.json; cat -n bundles/x/statements/$tag.lean | sed -n '1,10p,/-- 1./,/-- 2./p,/4. Decoded/,$p'; done
+   6. Bash: for tag in s318931 s355268 s363552 s373139 s474701 s510225 s622908 s647857; do echo ---- $tag;  cat -n bundles/x/statements/$tag.lean | sed -n '1,14p;/-- 1./,/-- 2./p;/4. Decoded/,$p'; done
+   7. Bash: for tag in s740066 s775342 s805833 s846140 s887119 s908089 s936800 s985620 s993240 s998801; do echo ---- $tag; cat -n common/specs/$tag.json; cat -n bundles/x/statements/$tag.lean | sed -n '1,14p;/-- 1./,/-- 2./p;/4. Decoded/,$p'; done
+   8. Bash: for file in bundles/x/statements/*.lean; do echo $file; cat -n $file | sed -n '/^ *[0-9]*[[:space:]]*def /,+1p'; done
+   9. Bash: python - <<'PY' ⏎ from itertools import product ⏎ def tv(v): ⏎  return sum(abs(r-l) for r,l in zip(v,v[-1:]+v[:-1])) ⏎ for n in range(3,8): ⏎  for u in product(range(5), repeat=n): ⏎   if min(u)!=0: continue ⏎   x,y=[[a*u[i-1]+b*u[i]-2*u[(i+1)%n] for i in range(n)] for a,b in [(6,12),(7,11)]] ⏎   if
+  10. Bash: python3 - <<'PY' ⏎ from itertools import product ⏎ def tv(v): ⏎  return sum(abs(r-l) for r,l in zip(v,v[-1:]+v[:-1])) ⏎ for n in range(3,8): ⏎  for u in product(range(5), repeat=n): ⏎   if min(u)!=0: continue ⏎   x,y=[[a*u[i-1]+b*u[i]-2*u[(i+1)%n] for i in range(n)] for a,b in [(6,12),(7,11)]] ⏎   i
+  11. Bash: python3 - <<'PY' ⏎ import json, pathlib ⏎ d={} ⏎ for p in sorted(pathlib.Path("common/specs").glob("*.json")): ⏎  t=p.stem ⏎  spec=p.read_text() ⏎  f='bundles/x/statements/'+t+'.lean' ⏎  line=pathlib.Path(f).read_text().splitlines() ⏎  kind=line[2].split(chr(96))[1] ⏎  n=next(i for i,s in enumerate(
+  12. Bash: python3 - <<'PY' ⏎ import json ⏎ print(json.dumps({p:open(p).read().splitlines() for p in ['common/claimkinds-excerpt.md','common/spec-format-excerpt.md','common/functions.md','common/lib/PhysVerify/Scheme.lean']},ensure_ascii=False)) ⏎ PY
+  13. Bash: cat > /work/review.json <<'END_REVIEW_JSON' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s012903", ⏎       "spec": "common/specs/s012903.json", ⏎       "kind": "local_max_principle_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues
+
+Manifest: /home/quetictech/dev/office/state/clean/w1648/manifest.json

@@ -1,0 +1,17 @@
+Clean-room audit for w1652: 11 tool calls; 1 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1652.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt.md,spec-format-excerpt.md,functions.md}; do echo "$f"; cat -n "$f"; done; wc -lc common/specs/* bundles/x/statements/*
+   3. Bash: for f in $(printf '%s\n' common/specs/*.json | sed -n '1,6p'); do t=$(basename "$f" .json); echo "$t"; cat -n "$f"; cat -n "bundles/x/statements/$t.lean"; done
+   4. Bash: for f in $(printf '%s\n' common/specs/*.json | sed -n '7,12p'); do t=$(basename "$f" .json); echo "$t"; cat -n "$f"; cat -n "bundles/x/statements/$t.lean"; done
+   5. Bash: for f in $(printf '%s\n' common/specs/*.json | sed -n '13,18p'); do t=$(basename "$f" .json); echo "$t"; cat -n "$f"; cat -n "bundles/x/statements/$t.lean"; done
+   6. Bash: for f in $(printf '%s\n' common/specs/*.json | sed -n '19,24p'); do t=$(basename "$f" .json); echo "$t"; cat -n "$f"; cat -n "bundles/x/statements/$t.lean"; done
+   7. Bash: for f in bundles/x/statements/*.lean; do sed -n '/^def /,+1p' "$f" | cut -c 1-215; done   <-- outside /work: /^def /,+1p
+   8. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ def term(id): ⏎     return Path(f'bundles/x/statements/s{id}.lean').read_text().split('Prop :=\n  ')[1].splitlines()[0] ⏎ def mm(a,b): ⏎     return f'(max 0 (min {a} {b}) + min 0 (max {a} {b}))' ⏎ def lim(a,b): ⏎     x=mm(f'(2 * {a})',b) ⏎     y=mm(a,f'(
+   9. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ paths=[Path('common/lib/PhysVerify/Scheme.lean'),Path('common/claimkinds-excerpt.md'),Path('common/spec-format-excerpt.md'),Path('common/functions.md')] ⏎ for f in sorted(Path('common/specs').glob('*.json')): ⏎     paths.extend([f, Path(f'b
+  10. Bash: cat > /work/review.json <<'END_REVIEW' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s039669", ⏎       "spec": "common/specs/s039669.json", ⏎       "kind": "entropy_stable_tadmor", ⏎       "encoding": "match", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         {
+  11. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json, re, collections ⏎ review=json.loads(Path('/work/review.json').read_text()) ⏎ tags="039669 097332 112036 117818 148424 190400 215051 225950 257627 290940 368035 480167 488064 488832 488998 509823 536764 571274 618509 668644 675579 708004 8518
+
+Manifest: /home/quetictech/dev/office/state/clean/w1652/manifest.json

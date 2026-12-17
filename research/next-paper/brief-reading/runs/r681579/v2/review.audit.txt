@@ -1,0 +1,21 @@
+Clean-room audit for w1650: 15 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1650.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt.md,spec-format-excerpt.md,functions.md}; do echo $f; cat -n $f; done
+   3. Bash: wc -lc common/specs/*.json bundles/x/statements/*.lean; cat -n bundles/x/statements/s059284.lean; cat -n common/specs/s059284.json
+   4. Bash: for t in s072224 s094769 s124903 s144808 s178125 s313213 s361212 s406428; do echo ======$t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean | sed -n '8,/-- 2./p; /4. Decoded/,$p'; done
+   5. Bash: for t in s072224 s094769 s124903 s144808 s178125 s313213 s361212 s406428; do echo tag-$t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean | sed -n '8,/-- 2./p; /4. Decoded/,$p'; done
+   6. Bash: for t in s416879 s420839 s435849 s483214 s536966 s571890 s574987 s590287; do echo tag-$t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean | sed -n '8,/-- 2./p; /4. Decoded/,$p'; done
+   7. Bash: for t in s682604 s765859 s790994 s868140 s898876 s980174 s990021 s999450; do echo tag-$t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean | sed -n '8,/-- 2./p; /4. Decoded/,$p'; done
+   8. Bash: cat bundles/x/statements/{s059284,s178125,s990021,s980174}.lean
+   9. Bash: for f in bundles/x/statements/*.lean; do echo $f; sed -n '/^def /{n;p;}' $f; done
+  10. Bash: python - <<'PY' ⏎ from fractions import Fraction as F ⏎ def tv(u): ⏎     return sum(abs(a-b) for a,b in zip(u,u[1:]+u[:1])) ⏎ def step(g,u,lam): ⏎     return [b-lam*(g(b,c)-g(a,b)) for a,b,c in zip(u[-1:]+u[:-1],u,u[1:]+u[:1])] ⏎ def roe(a,b,wrong=False): ⏎     s = abs(F(a+b,2)) ⏎     d = s/(2 if wr
+  11. Bash: python3 - <<'PY' ⏎ from fractions import Fraction as F ⏎ def tv(u): ⏎     return sum(abs(a-b) for a,b in zip(u,u[1:]+u[:1])) ⏎ def step(g,u,lam): ⏎     return [b-lam*(g(b,c)-g(a,b)) for a,b,c in zip(u[-1:]+u[:-1],u,u[1:]+u[:1])] ⏎ def roe(a,b,wrong=False): ⏎     s = abs(F(a+b,2)) ⏎     d = s/(2 if w
+  12. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ files=['common/lib/PhysVerify/Scheme.lean','common/spec-format-excerpt.md','common/claimkinds-excerpt.md','common/functions.md'] ⏎ for t,k in [["s059284","consistent"],["s072224","entropy_stable_tadmor"],["s094769","conservative"],["s124903
+  13. Bash: cat > /work/review.json <<'REVIEW_JSON' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s059284", ⏎       "spec": "common/specs/s059284.json", ⏎       "kind": "consistent", ⏎       "encoding": "mismatch", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         { ⏎     
+  14. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json,re,collections ⏎ order=[["s059284","consistent"],["s072224","entropy_stable_tadmor"],["s094769","conservative"],["s124903","local_max_principle_under_cfl"],["s144808","tvd_under_cfl"],["s178125","positive_under_cfl"],["s313213","conservative"
+  15. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json,re,collections ⏎ order=[["s059284","consistent"],["s072224","entropy_stable_tadmor"],["s094769","conservative"],["s124903","local_max_principle_under_cfl"],["s144808","tvd_under_cfl"],["s178125","positive_under_cfl"],["s313213","conservative"
+
+Manifest: /home/quetictech/dev/office/state/clean/w1650/manifest.json

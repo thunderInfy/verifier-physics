@@ -1,0 +1,25 @@
+Clean-room audit for w1651: 19 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1651.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt,spec-format-excerpt,functions}.md; do echo "$f"; nl -ba "$f"; done; wc -l common/specs/* bundles/x/statements/*
+   3. Bash: for f in bundles/x/statements/*.lean; do wc -c "$f"; done; nl -ba bundles/x/statements/s007722.lean; nl -ba bundles/x/statements/s260360.lean
+   4. Bash: for i in s007722 s153186 s212995 s220039 s528882 s639549 s783883 s982337; do echo "==== $i"; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,14p;/-- 1./,/-- 2./p;/_statement =/,$p'; done
+   5. Bash: for i in s124260 s476604 s837121 s317462 s662928 s726628 s802373; do echo "==== $i"; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,14p;/-- 1./,/-- 2./p;/_statement =/,$p'; done
+   6. Bash: for i in s016321 s143677 s435687 s635122; do echo "==== $i"; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,14p;/-- 1./,/-- 2./p;/_statement =/,$p'; done
+   7. Bash: for i in s248176 s326961 s628568 s816695 s928842 s260360; do echo "==== $i"; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,14p;/-- 1./,/-- 2./p;/_statement =/,$p'; done
+   8. Bash: for i in s982337 s528882 s662928 s124260; do nl -ba bundles/x/statements/$i.lean; done
+   9. Bash: python3 - <<'PY' ⏎ import json,pathlib,re ⏎ for f in sorted(pathlib.Path("bundles/x/statements").glob("*.lean")): ⏎  lines=f.read_text().splitlines() ⏎  k=lines[2].split("`")[1] ⏎  s=json.loads(pathlib.Path("common/specs",f.stem+'.json').read_text()) ⏎  p=next(i for i,l in enumerate(lines) if l.star
+  10. Bash: python3 - <<'PY' ⏎ import re,ast,pathlib,json ⏎ from fractions import Fraction as R ⏎ def node(op,*args): ⏎     a,*t=args ⏎     if op=='*': ⏎         if a==1:return t[0] ⏎         if t[0]==1:return a ⏎         if a==R(1,2):return ('/',t[0],2) ⏎     if op=='/' and all(isinstance(x,R) for x in args):r
+  11. Bash: python3 - <<'PY' ⏎ import re,ast,pathlib,json ⏎ from fractions import Fraction as R ⏎ def node(op,*args): ⏎     a,*t=args ⏎     if op=='-' and not t and isinstance(a,R): return -a ⏎     if op=='*': ⏎         if a==1:return t[0] ⏎         if t[0]==1:return a ⏎         if a==R(1,2):return ('/',t[0],2)
+  12. Bash: python3 - <<'PY' ⏎ import re,ast,pathlib,json ⏎ from fractions import Fraction as R ⏎ def node(op,*args): ⏎     a,*t=args ⏎     if op=='-' and not t and isinstance(a,R): return -a ⏎     if op=='*': ⏎         if a==1:return t[0] ⏎         if t[0]==1:return a ⏎         if a==R(1,2):return ('/',t[0],2)
+  13. Bash: for i in s016321 s212995 s326961 s635122; do sed -n '19,30p' bundles/x/statements/$i.lean; done
+  14. Bash: python3 - <<'PY' ⏎ import json,re,pathlib,collections ⏎ def read(path): ⏎     return pathlib.Path(path).read_text().splitlines() ⏎ P='positive_under_cfl' ⏎ C='conservative' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle_under_cfl' ⏎ I='consistent' ⏎ E='entropy_stable_tadmor' ⏎ M='monotone_under_cfl' ⏎
+  15. Bash: python3 - <<'PY' ⏎ import json,re,pathlib,collections ⏎ def read(path): ⏎     return pathlib.Path(path).read_text().splitlines() ⏎ P='positive_under_cfl' ⏎ C='conservative' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle_under_cfl' ⏎ I='consistent' ⏎ E='entropy_stable_tadmor' ⏎ M='monotone_under_cfl' ⏎
+  16. Bash: python3 - <<'PY' ⏎ import json,re,pathlib,collections ⏎ def read(path): ⏎     return pathlib.Path(path).read_text().splitlines() ⏎ P='positive_under_cfl' ⏎ C='conservative' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle_under_cfl' ⏎ I='consistent' ⏎ E='entropy_stable_tadmor' ⏎ M='monotone_under_cfl' ⏎
+  17. Bash: python3 - <<'PY' ⏎ import json,re,pathlib,collections ⏎ def read(path): ⏎     return pathlib.Path(path).read_text().splitlines() ⏎ P='positive_under_cfl' ⏎ C='conservative' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle_under_cfl' ⏎ I='consistent' ⏎ E='entropy_stable_tadmor' ⏎ M='monotone_under_cfl' ⏎
+  18. Bash: python3 - <<'PY' ⏎ import json,re,pathlib,collections ⏎ def read(path): ⏎     return pathlib.Path(path).read_text().splitlines() ⏎ P='positive_under_cfl' ⏎ C='conservative' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle_under_cfl' ⏎ I='consistent' ⏎ E='entropy_stable_tadmor' ⏎ M='monotone_under_cfl' ⏎
+  19. Bash: python3 - <<'PY' ⏎ import json,re,pathlib,collections ⏎ def read(path): ⏎     return pathlib.Path(path).read_text().splitlines() ⏎ P='positive_under_cfl' ⏎ C='conservative' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle_under_cfl' ⏎ I='consistent' ⏎ E='entropy_stable_tadmor' ⏎ M='monotone_under_cfl' ⏎
+
+Manifest: /home/quetictech/dev/office/state/clean/w1651/manifest.json

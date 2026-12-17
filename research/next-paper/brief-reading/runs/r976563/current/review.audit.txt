@@ -1,0 +1,18 @@
+Clean-room audit for w1647: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1647.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo $f; nl -ba "$f"; done
+   3. Bash: wc -lc common/specs/*.json bundles/x/statements/*.lean; nl -ba bundles/x/statements/s012903.lean; nl -ba common/specs/s012903.json
+   4. Bash: for i in s133615 s207217 s218346 s276653 s295514 s318931; do echo ==== $i; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,15p; /1. The statement/,/2. Its pieces/p; /4. Decoded/,$p'; done
+   5. Bash: for i in s133615 s207217 s218346 s276653 s295514 s318931; do echo ---- $i; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,15p; /1. The statement/,/2. Its pieces/p; /4. Decoded/,$p'; done
+   6. Bash: for i in s355268 s363552 s373139 s474701 s510225 s622908 s647857 s740066; do echo ---- $i; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,15p; /1. The statement/,/2. Its pieces/p; /4. Decoded/,$p'; done
+   7. Bash: for i in s775342 s805833 s846140 s887119 s908089 s936800 s985620 s993240 s998801; do echo ---- $i; nl -ba common/specs/$i.json; nl -ba bundles/x/statements/$i.lean | sed -n '9,15p; /1. The statement/,/2. Its pieces/p; /4. Decoded/,$p'; done
+   8. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; sed -n '3p;/-- 2\./,/-- 3\./{ /conclusion:/!p; }' "$f"; done
+   9. Bash: cat bundles/x/statements/s373139.lean bundles/x/statements/s908089.lean bundles/x/statements/s887119.lean
+  10. Bash: python3 - <<'PY' ⏎ import json ⏎ def read(f): ⏎     return open(f).read().splitlines() ⏎ tags=["s012903","s133615","s207217","s218346","s276653","s295514","s318931","s355268","s363552","s373139","s474701","s510225","s622908","s647857","s740066","s775342","s805833","s846140","s887119","s908089","s936
+  11. Bash: cat > /work/review.json <<'REVIEW_END' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s012903", ⏎       "spec": "common/specs/s012903.json", ⏎       "kind": "local_max_principle_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ 
+  12. Bash: python3 - <<'PY' ⏎ import json,re ⏎ from collections import Counter ⏎ def lines(path): ⏎     with open(path,encoding="utf-8") as f: return f.read().splitlines() ⏎ with open('/work/review.json',encoding="utf-8") as f: ⏎     data=json.load(f) ⏎ assert list(data)==['units','overall_notes'] ⏎ ids=['s'+x
+
+Manifest: /home/quetictech/dev/office/state/clean/w1647/manifest.json

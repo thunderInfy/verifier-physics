@@ -1,0 +1,17 @@
+Clean-room audit for w1643: 11 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1643.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo $f; nl -ba $f; done; wc -l common/specs/*.json bundles/x/statements/*.lean
+   3. Bash: wc -c bundles/x/statements/*.lean; for f in common/specs/*.json; do echo $f; nl -ba $f; done
+   4. Bash: for f in bundles/x/statements/*.lean; do echo $f; nl -ba $f | head -n 20; done
+   5. Bash: for f in bundles/x/statements/*.lean; do echo $f; awk '/-- 1\./{p=1} /-- 2\./{exit} p {print NR,$0}' $f; done
+   6. Bash: for f in bundles/x/statements/*.lean; do echo $f; awk '/-- 2\./{p=1} p {print NR,$0}' $f; done
+   7. Bash: for t in s039669 s097332 s117818 s225950 s368035 s488832 s869700; do echo "$t"; cat common/specs/$t.json; sed -n '/-- 1\./,/-- 2\./p' bundles/x/statements/$t.lean; done
+   8. Bash: python3 - <<'PY' ⏎ import glob,json ⏎ files=sorted(glob.glob('common/specs/*.json')+glob.glob('common/*.md')+glob.glob('common/lib/PhysVerify/*.lean')+glob.glob('bundles/x/statements/*.lean')) ⏎ print(json.dumps({f:open(f).read().splitlines() for f in files},ensure_ascii=False)) ⏎ PY
+   9. Bash: python3 - <<'PY' ⏎ import glob,json,re,ast ⏎ from fractions import Fraction as F ⏎ def op(x,a,b): ⏎     if x=='*' and a==1:return b ⏎     if x=='*' and b==1:return a ⏎     if x=='^' and a==1:return F(1) ⏎     if x=='/' and isinstance(a,F) and isinstance(b,F):return a/b ⏎     if x=='/' and b==2 and a
+  10. Bash: python3 - <<'PY' ⏎ from fractions import Fraction as F ⏎ def step(v,h): ⏎  return [h(*(v[(i+k)%len(v)] for k in [-2,-1,0,1,2])) for i in range(len(v))] ⏎ def tv(v):return sum(abs(x-y) for x,y in zip(v,v[1:]+v[:1])) ⏎ def mm(x,y):return max(0,min(x,y))+min(0,max(x,y)) ⏎ def sb(a,b,c): ⏎  x=mm(2*(c-b)
+  11. Bash: cat > /work/review.json <<'ENDJSON' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s039669", ⏎       "spec": "common/specs/s039669.json", ⏎       "kind": "entropy_stable_tadmor", ⏎       "encoding": "match", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         { ⏎ 
+
+Manifest: /home/quetictech/dev/office/state/clean/w1643/manifest.json

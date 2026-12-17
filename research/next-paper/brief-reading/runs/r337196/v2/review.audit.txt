@@ -1,0 +1,19 @@
+Clean-room audit for w1649: 13 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1649.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$f"; nl -ba "$f"; done
+   3. Bash: wc -lc bundles/x/statements/*.lean common/specs/*.json; nl -ba bundles/x/statements/s067617.lean; nl -ba common/specs/s067617.json
+   4. Bash: for tag in s067998 s198910 s213990 s243246 s259729 s318798 s428686 s446434; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean | sed -n '9,11p; /-- 1./,/-- 2./p; /4. Decoded/,$p'; done
+   5. Bash: for tag in s471167 s502128 s542985 s638861 s648562 s665533 s677180; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean | sed -n '9,11p; /-- 1./,/-- 2./p; /4. Decoded/,$p'; done
+   6. Bash: for tag in s788824 s806246 s901664 s902424 s910323 s949379 s964013 s966599; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean | sed -n '9,11p; /-- 1./,/-- 2./p; /4. Decoded/,$p'; done
+   7. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; nl -ba "$f" | sed -n '3p; /↦/p; /-- 3\./,/4. Decoded/p'; done
+   8. Bash: python - <<'PY' ⏎ from itertools import product ⏎ def tv(u): ⏎  return sum(abs(x-u[i-1]) for i,x in enumerate(u)) ⏎ def minmod(a,b): ⏎  return max(0,min(a,b))+min(0,max(a,b)) ⏎ def step(u,n,wrong): ⏎  v=[] ⏎  for i,t in enumerate(u): ⏎   a,b,c=u[(i+1)%len(u)]-t,t-u[i-1],u[i-1]-u[i-2] ⏎   d=(max(0,mi
+   9. Bash: python3 - <<'PY' ⏎ from itertools import product ⏎ def tv(u): ⏎  return sum(abs(x-u[i-1]) for i,x in enumerate(u)) ⏎ def minmod(a,b): ⏎  return max(0,min(a,b))+min(0,max(a,b)) ⏎ def step(u,n,wrong): ⏎  v=[] ⏎  for i,t in enumerate(u): ⏎   a,b,c=u[(i+1)%len(u)]-t,t-u[i-1],u[i-1]-u[i-2] ⏎   d=(max(0,m
+  10. Bash: nl -ba bundles/x/statements/s949379.lean | sed -n '24,31p'; nl -ba bundles/x/statements/s806246.lean | sed -n '19,30p'; nl -ba bundles/x/statements/s638861.lean | sed -n '24,34p'
+  11. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ out={} ⏎ for p in sorted(Path('common/specs').glob('s*.json')): ⏎  tag=p.stem ⏎  l=Path('bundles/x/statements/'+tag+'.lean').read_text().splitlines() ⏎  j=next(i for i,v in enumerate(l) if v.startswith('def '))+1 ⏎  out[tag]=dict(spec=p.rea
+  12. Bash: python3 - <<'PY' ⏎ from fractions import Fraction as R ⏎ def phi(l,r,bad): ⏎  v=abs((l+r)*R(1,2)) ⏎  h=R(1,2)-v ⏎  m=(h+abs(h)-bad*R(1,4))/2 ⏎  return (l*l+r*r)*R(1,4)-(v+m*m)*(r-l)/2 ⏎ u=[0,R(1,2),1] ⏎ print('s067998',[(phi(u[i-1],x,1)-phi(u[i-1],x,0)) for i,x in enumerate(u)],sum(phi(u[i-1],x,1)-p
+  13. Bash: cat > /work/review.json <<'REVIEW_EOF' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s067617", ⏎       "spec": "common/specs/s067617.json", ⏎       "kind": "consistent", ⏎       "encoding": "match", ⏎       "meaning": "match", ⏎       "verdict": "match", ⏎       "issues": [], ⏎       "notes": "With a =
+
+Manifest: /home/quetictech/dev/office/state/clean/w1649/manifest.json

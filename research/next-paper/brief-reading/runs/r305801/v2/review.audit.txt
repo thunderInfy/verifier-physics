@@ -1,0 +1,18 @@
+Clean-room audit for w1646: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1646.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for file in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$file"; nl -ba "$file"; done; wc -lc common/specs/*.json bundles/x/statements/*.lean
+   3. Bash: for tag in s064910 s089505 s113309 s113617 s149286 s240896; do echo ====="$tag"; nl -ba common/specs/"$tag".json; nl -ba bundles/x/statements/"$tag".lean; done
+   4. Bash: for tag in s064910 s089505 s113309 s113617 s149286 s240896; do echo ---"$tag"; nl -ba common/specs/"$tag".json; nl -ba bundles/x/statements/"$tag".lean; done
+   5. Bash: for tag in s246053 s247773 s285284 s336078 s365708 s368364 s429835 s460993; do echo ---"$tag"; nl -ba common/specs/"$tag".json; nl -ba bundles/x/statements/"$tag".lean; done
+   6. Bash: for tag in s492117 s531839 s551870 s596255 s622953; do echo ---"$tag"; nl -ba common/specs/"$tag".json; nl -ba bundles/x/statements/"$tag".lean; done
+   7. Bash: for tag in s717743 s789165 s793705 s853703 s854063 s913764; do echo ---"$tag"; nl -ba common/specs/"$tag".json; nl -ba bundles/x/statements/"$tag".lean; done
+   8. Bash: for file in bundles/x/statements/*.lean; do echo "$file"; awk '/-- 1\./{b=1}/-- 2\./{b=0} b&&/∀|∃/{print NR,$0}' "$file"; done
+   9. Bash: python3 -B - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ p=['common/lib/PhysVerify/Scheme.lean','common/claimkinds-excerpt.md','common/functions.md','common/spec-format-excerpt.md'] ⏎ for tag in ["s064910","s089505","s113309","s113617","s149286","s240896","s246053","s247773","s285284","s336078
+  10. Bash: python3 -B - <<'PY' ⏎ from fractions import Fraction as R ⏎ from pathlib import Path ⏎ import re ⏎ def parse(t): ⏎     s=next(line for line in Path("bundles/x/statements/s"+t+".lean").read_text().splitlines() if "⇒" not in line and line.startswith("  ") and ("∀" in line or "∃" in line)) ⏎     expr=s
+  11. Bash: cat > /work/review.json <<'REVIEW_END' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s064910", ⏎       "spec": "common/specs/s064910.json", ⏎       "kind": "positive_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "match", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         { ⏎ 
+  12. Bash: python3 -B - <<'PY' ⏎ import re,json ⏎ from pathlib import Path ⏎ from collections import Counter ⏎ r=json.loads(Path('/work/review.json').read_text()) ⏎ assert set(r)=={'units','overall_notes'} ⏎ tags=["s064910","s089505","s113309","s113617","s149286","s240896","s246053","s247773","s285284","s33607
+
+Manifest: /home/quetictech/dev/office/state/clean/w1646/manifest.json

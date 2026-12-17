@@ -1,0 +1,18 @@
+Clean-room audit for w1642: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1642.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt,spec-format-excerpt,functions}.md; do echo $f; nl -ba $f; done; nl -ba bundles/x/statements/s001681.lean; wc -lc bundles/x/statements/* common/specs/*
+   3. Bash: for t in s001681 s008409 s010668 s043618 s054111 s058195 s268812 s307535 s382758 s405093; do echo ==== $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean | sed -n '6,15p;/-- 1./,/-- 2./p;/4. Decoded/,$p'; done
+   4. Bash: for t in s001681 s008409 s010668 s043618 s054111 s058195 s268812 s307535 s382758 s405093; do echo TAG $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean | sed -n '6,15p;/-- 1./,/-- 2./p;/4. Decoded/,$p'; done
+   5. Bash: for t in s481373 s489310 s530674 s554719 s712424 s714834 s733001 s745902; do echo TAG $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean | sed -n '6,15p;/-- 1./,/-- 2./p;/4. Decoded/,$p'; done
+   6. Bash: for t in s820747 s853282 s857681 s886293 s890699 s962280 s966678; do echo TAG $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean | sed -n '6,15p;/-- 1./,/-- 2./p;/4. Decoded/,$p'; done
+   7. Bash: for t in s008409 s481373 s489310 s307535 s890699 s966678; do nl -ba bundles/x/statements/$t.lean | sed -n '1,32p'; done
+   8. Bash: for f in bundles/x/statements/*.lean; do sed -n '3p;/-- 1\. The statement\./{n;n;p;}' "$f"; done
+   9. Bash: sed -n '19,85p' common/spec-format-excerpt.md; sed -n '20,75p' common/claimkinds-excerpt.md
+  10. Bash: python - <<'PY' ⏎ import json, pathlib ⏎ P=pathlib.Path ⏎ def fetch(p):return P(p).read_text().splitlines() ⏎ a={} ⏎ for s in sorted(P('common/specs').glob('*.json')): ⏎  t=s.stem ⏎  l=fetch('bundles/x/statements/'+t+'.lean') ⏎  n=l.index('-- 1. The statement.')+3 ⏎  a[t]=[fetch(s),l[2].split('`')[1
+  11. Bash: python3 - <<'PY' ⏎ import json, pathlib ⏎ P=pathlib.Path ⏎ def fetch(p):return P(p).read_text().splitlines() ⏎ a={} ⏎ for s in sorted(P('common/specs').glob('*.json')): ⏎  t=s.stem ⏎  l=fetch('bundles/x/statements/'+t+'.lean') ⏎  n=l.index('-- 1. The statement.')+3 ⏎  a[t]=[fetch(s),l[2].split('`')[
+  12. Bash: cat > /work/review.json <<'REVIEW_JSON' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s001681", ⏎       "spec": "common/specs/s001681.json", ⏎       "kind": "positive_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         
+
+Manifest: /home/quetictech/dev/office/state/clean/w1642/manifest.json

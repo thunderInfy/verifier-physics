@@ -1,0 +1,18 @@
+Clean-room audit for w1645: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: /home/quetictech/dev/office/logs/sessions/w1645.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$f"; cat -n "$f"; done
+   3. Bash: for f in common/specs/*.json; do echo "$f"; cat -n "$f"; done; wc -lc bundles/x/statements/*.lean
+   4. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; cat -n "$f" | head -n 20; done
+   5. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; cat -n "$f" | sed -n '/-- 1\./,/-- 2\./p'; done
+   6. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; cat -n "$f" | sed -n '/-- 3\./,$p'; done
+   7. Bash: for f in bundles/x/statements/{s815729,s363174,s966265,s591329,s625266,s980420}.lean; do cat -n "$f" | sed -n '/-- 1\./,/-- 3\./p'; done
+   8. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json,re ⏎ for f in sorted(Path('bundles/x/statements').glob('*.lean')): ⏎  t=f.stem ⏎  s=json.loads(Path('common/specs/'+t+'.json').read_text()) ⏎  h=f.read_text() ⏎  body=h.split('statement : Prop :=\n')[1].split('\n')[0].strip() ⏎  layout=re.fin
+   9. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json,re ⏎ from collections import Counter ⏎ library='common/lib/PhysVerify/Scheme.lean' ⏎ formatfile='common/spec-format-excerpt.md' ⏎ registry='common/claimkinds-excerpt.md' ⏎ functions='common/functions.md' ⏎ def quote(file,start,end=None): ⏎   
+  10. Bash: python3 - <<'PY' ⏎ import json ⏎ data=json.load(open('review.json')) ⏎ for u in data['units']: ⏎  print(u['tag'],u['encoding'],u['meaning']) ⏎  print(u['notes'].split('common/')[0]) ⏎  for i in u['issues']:print('   ',i['what'],i['site']['slot'],i['site']['lean_term'][:32]) ⏎ PY
+  11. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json,re ⏎ from collections import Counter ⏎ library='common/lib/PhysVerify/Scheme.lean' ⏎ formatfile='common/spec-format-excerpt.md' ⏎ registry='common/claimkinds-excerpt.md' ⏎ functions='common/functions.md' ⏎ def quote(file,start,end=None): ⏎   
+  12. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ r=json.loads(Path('/work/review.json').read_text()) ⏎ assert list(r)==['units','overall_notes'] ⏎ assert ' '.join(u['tag'] for u in r['units'])=='s026538 s172240 s187126 s258826 s363174 s384024 s447029 s537558 s549920 s591329 s625047 s62526
+
+Manifest: /home/quetictech/dev/office/state/clean/w1645/manifest.json
