@@ -579,7 +579,7 @@ points (`um2`..`up2`, a flux in `uLL`..`uRR`) unless a row says otherwise. Form:
 | `consistency` | `consistent` E | any | F, or an update that is in flux form |
 | `conservation` | `conservative` E; `limit_is_weak_solution` S (needs `consistency`, `flux_lipschitz`) | any | any |
 | `positivity` | `positive_under_cfl` E | linear | any |
-| `monotonicity` | `monotone_under_cfl` E; `selects_entropy_solution` S (needs `conservation`, `consistency`); `correct_shock_speed` S (needs those two, `flux_lipschitz`, `shock_scope_monotone`) | three points: f' affine in u (a*u, u^2/2); five points: a*u only | any |
+| `monotonicity` | `monotone_under_cfl` E; `selects_entropy_solution` S (needs `conservation`, `consistency`, `flux_lipschitz`); `correct_shock_speed` S (needs those three, `shock_scope_monotone`) | three points: f' affine in u (a*u, u^2/2); five points: a*u only | any |
 | `entropy_stability` | `entropy_stable_tadmor` E; `selects_entropy_solution_semidiscrete` S | any with an entropy pair (the default pair exists for u^2/2 only) | F, two-point (`uL`, `uR`) |
 | `steady_nonentropy_step` | `selects_entropy_solution` N | nonlinear, f'' >= 0 by its form | any |
 | `steady_nonentropy_step_semidiscrete` | `selects_entropy_solution_semidiscrete` N | the same | F |

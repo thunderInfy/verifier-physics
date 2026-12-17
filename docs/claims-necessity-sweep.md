@@ -18,7 +18,7 @@ The sweep was done on 2026-12-17 against the table at that date: 56 rows before 
 | sound | 53 |
 | wrong, removed | 1 (`conservative` / `shock_speed`) |
 | wrong, left unchanged (the fix is in a checker, not the table) | 1 (`ssp_preserves` / `ssp_linear`) |
-| unclear, left unchanged | 1 (`selects_entropy_solution` / `monotonicity`) |
+| unclear, then fixed (`flux_lipschitz` required, 2026-12-17) | 1 (`selects_entropy_solution` / `monotonicity`) |
 
 Two sentences that named the wrong premise were reworded (text only, no verdict depends on them); they are
 listed after the table.
@@ -39,7 +39,7 @@ N = NECESSARY, S = SUFFICIENT, E = EQUIVALENT; "needs" = the row's `requires` li
 | 7 | `monotone_under_cfl` | `monotonicity` | E | sound | Exact monotonicity of H at the stated CFL is the claim. |
 | 8 | `selects_entropy_solution` | `entropy_rarefaction` | N | sound | A wrong rarefaction limit is not the entropy solution, whether the cause is entropy, consistency or conservation. |
 | 9 | `selects_entropy_solution` | `steady_nonentropy_step` | N | sound | A steady expansion shock is a non-entropy limit. |
-| 10 | `selects_entropy_solution` | `monotonicity` | S | **unclear** | Crandall–Majda needs a Lipschitz H; the row needs conservation and consistency but not `flux_lipschitz`, which the same theorem's row under `correct_shock_speed` needs. See below. |
+| 10 | `selects_entropy_solution` | `monotonicity` | S | **unclear -> fixed: `flux_lipschitz` required** | Crandall–Majda assumes a Lipschitz numerical flux, so the row now needs `flux_lipschitz` next to conservation and consistency, as the same theorem's row under `correct_shock_speed` does. See below. |
 | 11 | `selects_entropy_solution` | `stationary_rh_violation` | N | sound | A frozen jump with f(uL) != f(uR) is not a weak solution, so not the entropy solution. |
 | 12 | `consistent_order_p` | `truncation_order` | E | sound | The exact truncation order is the claim. |
 | 13 | `von_neumann_stable_under_cfl` | `von_neumann` | E | sound | The amplification-factor bound at the stated CFL is the claim. |
@@ -106,13 +106,34 @@ Removing the row would drop the only exact route for linear updates, so we left 
 `physverify/schemes/ssp.py` (`ssp_linear`/`_fe_linear`): UNKNOWN unless sum_k R_k = 1 for max_principle and tvd,
 as `_tvd_setup` does. Positivity needs no such guard. That file is outside this change.
 
-## Row 10, `selects_entropy_solution` / `monotonicity`: unclear
+## Row 10, `selects_entropy_solution` / `monotonicity`: unclear, then fixed
 
-Crandall–Majda assumes a Lipschitz numerical flux; the `correct_shock_speed` row that cites the same theorem needs
-`flux_lipschitz`, this one does not. In the current fragment (polynomial and |x| fluxes on bounded data) every H is
-locally Lipschitz on the range the maximum principle confines it to, so no spec can verify falsely today. Adding
-`flux_lipschitz` would turn the verdict to UNKNOWN on every spec that does not run that check, which changes
-verdicts beyond INCONSISTENT -> VERIFIED/REFUTED, so we left it and record it here.
+Crandall–Majda assumes a Lipschitz numerical flux, and the `correct_shock_speed` row that cites the same theorem
+needed `flux_lipschitz` while this one did not. The sweep first left it: in the current fragment every H is locally
+Lipschitz on the range the maximum principle confines it to. Since 2026-12-17 the row requires `flux_lipschitz` too.
+`schemes._rows` runs that check whenever a named claim's row needs it, so a spec does not have to list it.
+`flux_lipschitz` accepts polynomials, sums, products, non-negative integer powers, |.| written as sqrt(g^(2m)) and
+state-free factors, and a division only by a state-free monomial; anything else is UNKNOWN. Local Lipschitz is
+enough, since a monotone conservative scheme keeps every state in the hull of the data.
+
+What moved (verdicts before and after over `schemes/**/*.json`, `specs/generated/**`, every row of
+`specs/burgers.json` and both refuted pools):
+
+- No verdict and no `decided_by` changed (43 scheme files, 38 generated specs, 38 rows of `specs/burgers.json`). The
+  10 `selects_entropy_solution` verdicts VERIFIED by monotonicity already ran `flux_lipschitz` for
+  `correct_shock_speed`, and it is VERIFIED on each.
+- Both refuted pools re-score byte-identical (`--check`), so neither was regenerated.
+- `schemes/limiters/burgers-muscl-minmod-rusanov.json` and `broken-burgers-muscl-minmod-roe-no-entropy-fix.json` now
+  also run `flux_lipschitz` (VERIFIED by form); their `selects_entropy_solution` verdicts (UNKNOWN, REFUTED) are
+  decided elsewhere and do not move.
+- On the Lean store on main the four VERIFIED `selects_entropy_solution` verdicts that the monotonicity theorem proved
+  per cell (Burgers Engquist–Osher, Lax–Friedrichs, Rusanov, under the store's names for the hand files the
+  generated rows replaced, and the Engquist–Osher bench unit) now also rest on
+  `flux_lipschitz`, an exact Python check, so their label goes from the Lean one to exact
+  (`lean_measured_key_a416bf2fb703.json`; `benchmark/sign_cover/ASSURANCE.md`: whole domain 17 -> 13, its
+  CONDITIONAL sub-row 4 -> 0). The pinned run the papers print is unchanged.
+
+Findings (verdicts that went UNKNOWN): none.
 
 ## Sentences reworded (text only)
 

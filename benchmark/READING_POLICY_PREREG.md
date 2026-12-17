@@ -2277,4 +2277,21 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
   this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
   (the pinned hash at the checker commit).
+- 2026-12-17, after the line above, a change of bookkeeping only. **The row `monotonicity` of section 3.5 of
+  `docs/spec-format.md` lists `flux_lipschitz` for `selects_entropy_solution`.** The claims-table necessity sweep
+  (`docs/claims-necessity-sweep.md`, row 10) left the Crandall-Majda row of `selects_entropy_solution` without
+  `flux_lipschitz`, which the theorem assumes and the same theorem's row under `correct_shock_speed` requires; the
+  row now requires it. The text `selects_entropy_solution` S (needs `conservation`, `consistency`);
+  `correct_shock_speed` S (needs those two, `flux_lipschitz`, `shock_scope_monotone`) becomes
+  `selects_entropy_solution` S (needs `conservation`, `consistency`, `flux_lipschitz`); `correct_shock_speed` S
+  (needs those three, `shock_scope_monotone`); it lies outside the region `claims-keys` from which
+  `benchmark/later_readings/spec_keys.json` is generated, and no line moves. No other text changes:
+  `docs/spec-format.md` changes from sha256 `d25259bbba5a13d3a408486857e1c5b59912f713c6f3f7de335bf715c345c7cf` to
+  `docs/spec-format.md` (sha256 `c4f4a0d1ed525097daceaf68328d4257a7a575d693a5aadebee6417706dfe503`). The brief,
+  `benchmark/later_readings/spec_keys.json`, every pin, verdict file, bundle, layer-B file and results page are
+  unchanged, no recorded hash but this one changes, and no pinned run is re-scored; the writers of the pinned rounds
+  were given the file at the hashes of earlier lines. The frozen version, the document at the pin of the
+  development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
+  this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
+  (the pinned hash at the checker commit).
 <!-- later-readings-followup:end -->

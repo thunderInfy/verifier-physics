@@ -36,7 +36,7 @@ code: an `exact` verdict that Lean has not replayed rests on this Python.
 | `monotone_under_cfl` | monotonicity | equivalent | exact |
 | `selects_entropy_solution` | entropy_rarefaction | necessary | empirical |
 | | steady_nonentropy_step | necessary | exact |
-| | monotonicity (Crandall-Majda), only if conservation and consistency are VERIFIED | sufficient | exact |
+| | monotonicity (Crandall-Majda), only if conservation, consistency and flux_lipschitz are VERIFIED | sufficient | exact |
 | | stationary_rh_violation | necessary | exact |
 | `consistent_order_p` | truncation_order | equivalent | exact |
 | `von_neumann_stable_under_cfl` | von_neumann | equivalent | exact |
@@ -189,8 +189,10 @@ form asks for F(uL, uL) = F(uL, uR) = F(uR, uR) and does not need consistency. T
 entropy selection is the argument in `checks.steady_nonentropy_step`, carried as the row's premise.
 
 **Monotonicity** (`monotonicity`; exact, fully discrete). By Crandall and Majda (1980) a conservative,
-consistent, monotone scheme converges to the entropy solution (data in L1 ∩ BV). The row counts only when
-conservation and consistency are exactly `VERIFIED` on the same spec. The step from cell facts to the claim (a
+consistent, monotone scheme with a Lipschitz numerical flux converges to the entropy solution (data in
+L1 ∩ BV). The row counts only when conservation, consistency and `flux_lipschitz` are exactly `VERIFIED` on
+the same spec; local Lipschitz is enough, since a monotone conservative scheme keeps every state in the hull of
+the data. The step from cell facts to the claim (a
 continuous piecewise-polynomial H with non-negative partials on closed covering cells is non-decreasing) is
 trusted Python. The bounds in the specs are sharp:
 
