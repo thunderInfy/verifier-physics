@@ -93,6 +93,8 @@ proof idea, *out* = out of reach for now, *read* = a reading decision, not Lean 
 Totals of the table (computed): MAIN 232 = G1 111 + G2 63 + G3 58; PIN 161 = G1 90 + G2 20 + G3 51. "-" in the PIN
 column: the kind has no VERIFIED verdict in PAPER_STORE.
 
+Note (2026-12-17): the `selects_entropy_solution` row is stale. Its Crandall-Majda row (claims table row 10) now also requires `flux_lipschitz`, which has no Lean theorem, so those verdicts carry "exact", not a Lean level; this snapshot (2026-12-13) predates that change and was not recomputed.
+
 Two notes on the grading (judged):
 
 - **G1 through a meaning theorem.** For `del_equations`, `discrete_momentum_conserved`, `update_conserves` and
