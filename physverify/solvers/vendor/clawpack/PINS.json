@@ -26,6 +26,13 @@
    "module": "clawpack.pyclaw.limiters.tvd",
    "url": "https://raw.githubusercontent.com/clawpack/pyclaw/v5.15.0/src/pyclaw/limiters/tvd.py",
    "sha256": "58d51bc57363921884265d071a75683bda0a9c32e44dc14a41fd15cd7409cb87"
+  },
+  "pyclaw/cfl.py": {
+   "module": "clawpack.pyclaw.cfl",
+   "url": "https://raw.githubusercontent.com/clawpack/pyclaw/v5.15.0/src/pyclaw/cfl.py",
+   "sha256": "e2f197efb9f993e880799eb183ac95535c1cc51d30325dac7000ad6afeb21944",
+   "git_blob": "ec88f617ba9a26dab9ddf91f542f8f7c65c0a88f",
+   "checked": "2026-12-17, from the GitHub contents API at ref v5.15.0 (base64 content; its git blob sha1 equals git_blob above, 848 bytes); not compared with a PyPI install"
   }
  }
 }

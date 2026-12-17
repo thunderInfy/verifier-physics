@@ -29,7 +29,8 @@ def test_vendored_files_match_the_pins_and_any_installed_clawpack():
     Not installed (CI never installs it: it is no dependency) -> this test asserts the vendored pins only; that is
     the whole of what it checks there, not a skip."""
     pins = json.loads((C.VENDOR / "PINS.json").read_text())["files"]
-    assert set(pins) == {C.BURGERS, C.CLASSIC, C.BASE, C.STATE, C.TVD}
+    # pyclaw/cfl.py: run by the step bridge (physverify/solvers/pyclaw_step.py), not by clawpack.py
+    assert set(pins) == {C.BURGERS, C.CLASSIC, C.BASE, C.STATE, C.TVD, "pyclaw/cfl.py"}
     for rel, pin in pins.items():
         assert hashlib.sha256((C.VENDOR / rel).read_bytes()).hexdigest() == pin["sha256"], rel
     spec = importlib.util.find_spec("clawpack")
