@@ -3,7 +3,8 @@ numbers.tex from the study's analysis.json; these tests check that the committed
 writes now, that main.tex's body carries no digit outside a short list of names, that every generated macro is used
 (and every macro main.tex uses from numbers.tex is defined there), and that the section 16 headline and its scope, as
 main.tex prints them, equal the analysis output word for word. Bundle ids in the body must be the study's bundles,
-every quotation in the discussion's hypothesis paragraph must be a verbatim finish notice from MAIN.md, and the values
+every quotation in the discussion's notices paragraph must be a verbatim finish notice from MAIN.md, every quotation
+from the referee brief (\\briefq) must be the brief's text on the lines printed, and the values
 numbers.py reads from committed files rather than analysis.json (the B0 and scorer sha256s, the scorer's last-change
 commit and the first commit adding main-run outputs) are checked against the files and git."""
 import hashlib
@@ -29,6 +30,7 @@ ALLOWED = [
     r"gpt-6\.3-astra", r"claude-opus-5-5", r"\bsha256s?\b", r"SHA256SUMS",
     r"\bsection 1[56]\b", r"\bsection 3\b", r"\bAmendment [456]\b", r"\b95\\%",
     r"\\texttt\{b1/briefs/(?:plain|reference)\.md\}", r"\\texttt\{tests/test\\_seeded\\_b1\\_briefs\.py\}",
+    r"\\briefq\{\d+--\d+\}",  # a referee-brief line range, checked by test_brief_quotes_verbatim
 ]
 BUNDLE = re.compile(r"\br\d{6}\b")  # a bundle id: checked against the study's bundles, then removed
 COLSPEC = re.compile(r"\\begin\{tabularx?\}(\{\\linewidth\})?\{[^{}]*(\{[^{}]*\}[^{}]*)*\}")
@@ -132,18 +134,47 @@ def test_headline_verbatim():
 
 
 def test_hypothesis_quotes_verbatim():
-    """Each ``...'' quotation in the hypothesis paragraph is a finish notice's words, verbatim, from MAIN.md."""
+    """Each ``...'' quotation in the notices paragraph is a finish notice's words, verbatim, from MAIN.md."""
     text = _strip_comments((PAPER / "main.tex").read_text())
-    m = re.search(r"\\paragraph\{A hypothesis, untested\.\}(.*?)(?=\\paragraph|\\section)", text, re.S)
-    assert m, "main.tex has no hypothesis paragraph"
+    m = re.search(r"\\paragraph\{What the raters' notices say, and what is untested\.\}(.*?)(?=\\paragraph|\\section)",
+                  text, re.S)
+    assert m, "main.tex has no notices paragraph"
     para = m.group(1)
     assert "untested" in para
     quotes = [" ".join(q.split()) for q in re.findall(r"``(.*?)''", para, re.S)]
-    assert quotes, "the hypothesis paragraph quotes no finish notice"
+    assert quotes, "the notices paragraph quotes no finish notice"
     notices = (STUDY / "main" / "MAIN.md").read_text().split("## The finish notices, verbatim", 1)[1]
     notices = " ".join(" ".join(line.removeprefix(">") for line in notices.splitlines()).split())
     for q in quotes:
         assert q in notices, f"not a verbatim finish notice in MAIN.md: {q}"
+
+
+BRIEFQ = re.compile(r"\\briefq\{(\d+)--(\d+)\}\{((?:[^{}]|\{[^{}]*\})*)\}")
+
+
+def _flat(text: str) -> str:
+    return " ".join(text.split())
+
+
+def test_brief_quotes_verbatim():
+    """Every \\briefq quotation is the referee brief's own text (whitespace normalised) and lies on the lines the paper
+    prints; the brief is the one the paper and the study record pin (sha256 6839c539...)."""
+    brief = (STUDY / "referee-prompt.md").read_text()
+    sha = hashlib.sha256(brief.encode()).hexdigest()
+    assert sha.startswith("6839c539"), "referee-prompt.md is not the brief the study pinned"
+    text = _strip_comments((PAPER / "main.tex").read_text())
+    body = text.split("\\begin{document}", 1)[1]
+    assert re.search(rf"Referee prompt & \\sha\{{{sha}\}}", body), "the frozen-items table does not print the brief's sha256"
+    quotes = BRIEFQ.findall(body)
+    assert quotes, "main.tex quotes nothing from the referee brief"
+    assert len(quotes) == body.count("\\briefq{"), "a \\briefq call the test cannot parse"
+    lines = brief.splitlines()
+    for a, b, q in quotes:
+        a, b, q = int(a), int(b), _flat(q)
+        assert q in _flat(brief), f"not verbatim in referee-prompt.md: {q}"
+        assert q in _flat(" ".join(lines[a - 1:b])), f"quotation not on lines {a}-{b} of referee-prompt.md: {q}"
+        narrower = (_flat(" ".join(lines[a:b])), _flat(" ".join(lines[a - 1:b - 1])))
+        assert all(q not in s for s in narrower), f"lines {a}-{b} are wider than the quotation needs: {q}"
 
 
 def test_frozen_shas_are_the_files():

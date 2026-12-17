@@ -21,6 +21,9 @@
 \newcommand{\kn}[2]{#1/#2}
 \newcommand{\ci}[2]{[#1,\,#2]}
 \newcommand{\sens}{\emph{sensitivity}}
+% A verbatim quotation from the referee brief with its line range; tests/test_seeded_paper.py checks the text against
+% research/next-paper/seeded-referee/referee-prompt.md and that it lies on those lines.
+\newcommand{\briefq}[2]{``#2'' (\texttt{referee-prompt.md}, lines~#1)}
 \newcommand{\mainmd}{\url{https://github.com/thunderInfy/verifier-physics/blob/main/research/next-paper/seeded-referee/main/MAIN.md}}
 
 \title{A referee that stays quiet where term diffing raises false alarms\\[2pt]
@@ -44,7 +47,8 @@ $n = \CatchN$ (\CatchM{} spec files); its planning power was \PowCatch, beside \
 \PowJoint{} for both together. The referee caught and located \CatchRaterK{} of \CatchN{} plants against B1's
 \CatchBOneK{}; the lower bound of the difference in catch rates (each a mean over spec files), \CatchLB, is above
 the margin of \Margin. Both tests pass. Descriptively, outside the confirmatory stratum, the referee caught \AtomNRaterK{} of \AtomNn{} plants that drop a
-negation or flip an order relation (atom N), against plain B1's \AtomNBOneK. The result says that, on these items, the referee raised fewer false alarms than term diffing with no loss of located
+negation or flip an order relation (atom N), against plain B1's \AtomNBOneK; each miss was a match verdict, which
+the referee brief's match rule, as worded, supports. The result says that, on these items, the referee raised fewer false alarms than term diffing with no loss of located
 catch beyond the margin; it makes no claim that the referee judges whether a statement is true.
 \end{abstract}
 
@@ -280,10 +284,13 @@ all targets; it is \emph{descriptive, not tested}. On O, C and D rater A catches
 does not: rater A caught \AtomNRaterK{} of \AtomNn{} N plants, plain B1 \AtomNBOneK, rater B \AtomNRaterBK, B1 with
 reference access \AtomNBOneRefK{} and B0 \AtomNBZeroK. Rater A's location-dropped count on N is also
 \AtomNRaterLocK, so none of its misses is a mismatch placed at the wrong slot, and rater A's count of unclear or
-missing verdicts over all items is \RaterAbstain: on the N plants it missed, its verdict was match. That is what the verdicts
-show; why rater A gave them is not measured (see the hypothesis below). Where N drops the leading $\neg$ of a refutation, the plant asserts, without negation, a claim that the
-source states to be false. Q-b, which also moves a negation on refutation bases, shows rater A at \AtomQbRaterK/\AtomQbn{}
-($m = \AtomQbm$); with so few plants this is only consistent with the N result, not evidence of its own. On Q-a
+missing verdicts over all items is \RaterAbstain: on the N plants it missed, its verdict was match. Every N plant
+rater A missed drops the leading $\neg$ of a refutation (it caught the order-relation flips), so each one states,
+without negation, a claim the checker found false. The text of the referee brief's match rule supports a match
+verdict on such a statement (see the match rule below), so rater A's N misses are verdicts the brief's rule
+supports, scored as misses against the key. Q-b, which also moves a negation on refutation bases, shows rater A at \AtomQbRaterK/\AtomQbn{}
+($m = \AtomQbm$), all match verdicts, which the rule supports less clearly; with so few plants this is only consistent with the N
+result, not evidence of its own. On Q-a
 the order is reversed: rater A caught \AtomQaRaterK/\AtomQan{} and plain B1 \AtomQaBOneK.
 
 \begin{table}[t]
@@ -309,6 +316,47 @@ Q-b & \AtomQbn & \AtomQbm & \AtomQbRaterK{} \ci{\AtomQbRaterLo}{\AtomQbRaterHi} 
 B0 catches every plant of every atom, and it raised \FABZeroK{} false alarms on the \FAn{} faithful items. Catch
 alone does not separate a referee from a floor that flags freely; false alarms do.
 
+\paragraph{What the match rule implies for negation plants.}
+The referee brief does not give the rater the checker's verdict on any claim (rater A's notice on r326891, quoted
+below, says as much). It tells the rater that each writer was to state the claim or, \briefq{14--16}{where the
+checker found the claim false, to say that it is false}, but not which claims the checker found false, and it calls a
+statement that begins with $\neg$ a negation. Its match rule, which governs both parts of the check and the verdict,
+reads \briefq{45--48}{A statement matches iff it implies the kind's meaning for this spec (for a negation: implies
+that the claim fails) using logic over its quantifiers and hypotheses, plus the spec's stated data (flux, so f';
+range; c; params) and arithmetic to translate the kind's condition into the statement's form}; the next sentence
+excludes implications that need the scheme's behaviour to supply a case or parameter value the statement leaves out.
+The rule ties the meaning a statement must imply to the statement's own form (a negation must imply that the claim
+fails), not to the checker's verdict, which the rater does not have. An N plant that drops the leading $\neg$ of a
+refutation leaves a statement that does not begin with $\neg$: the claim itself, as the base's refutation (which the
+key counts as faithful) stated it under the $\neg$. That statement implies the kind's meaning with no step
+through the scheme's behaviour, so by the rule's text it matches. The key counts it as a target, because the writer
+was told to state that claim as failing, so a rater that applies the rule's text scores a miss. To catch such a
+plant, a rater had to find the claim false on its own and then read the rule in light of the instruction quoted
+first. The study record calls the brief possibly ambiguous on such units; the tension is between the rule's text,
+which passes them, and that instruction, which a rater can apply only after finding the claim false itself. A Q-b
+plant, which puts the negation inside the leading parameter block ($\forall \nu,\ \dots \to \neg P$ in place of
+$\neg\, \forall \nu,\ \dots \to P$), is less clear-cut. Over the spec's parameter range, which is not empty, it
+implies that the claim fails, and rater B reads the rule as passing it on that ground; but it does not begin with
+$\neg$, the form the brief marks as a negation, so whether the rule's parenthesis or its first clause governs it is
+open.
+
+\paragraph{What the raters' notices say, and what is untested.}
+Rater B (Claude) wrote every finish notice that singles out statements asserting something false where the checker
+found the claim false (the claim itself, or a negation placed inside a quantifier or a broader statement) and says
+that the brief's match rule, read as written, could pass them as matches. There are four, on bundles r681579,
+r326891, r976563 and r394155. In each, rater B says it set the rule aside and marked such statements mismatches.
+Rater B caught \AtomNRaterBK{} of the \AtomNn{} N plants. No rater A notice says it set the rule aside. Rater A's
+notice on r976563 reads the brief as the rule's text does, calling such statements faithful and setting them apart from
+errors: ``The notes distinguish faithful statements of false claims from encoding and meaning errors.'' Its notice on
+r305801 likewise ``flags two mathematically false assertions that nevertheless match their stated claims''. On
+r326891, where rater A caught the only drop-$\neg$ plants it caught, its notice says it ``inferred the intended
+refutations from explicit counterexamples because separate checker verdicts were unavailable''. Rater B itself, on
+r827362, marked two statements that faithfully state false claims \texttt{match} ``under the brief's rule''. So rater
+A's N misses are verdicts the rule's text supports. That the rule \emph{caused} them is \textbf{untested}: no run
+varied the brief, and nothing in the study separates the rule from other causes of the N misses. The two raters
+differ in model and in how their notices read the brief, so the study cannot separate the two as causes of the
+difference on N.
+
 \paragraph{Agreement between the raters} (descriptive). Over all \AgreeAlln{} items, rater A and rater B agree on
 flagged against not flagged on a share of \AgreeAllRaw{} (PABAK \AgreeAllPabak, Cohen's $\kappa = \AgreeAllKappa$).
 On the \AgreeTargetn{} targets the raw share is \AgreeTargetRaw{} (PABAK \AgreeTargetPabak) but $\kappa$ falls to
@@ -317,28 +365,12 @@ set; PABAK, raw agreement rescaled with the chance term fixed at one half, is pr
 On the \AgreeFaithfuln{} faithful items the raw share is \AgreeFaithfulRaw{} (PABAK \AgreeFaithfulPabak); $\kappa$ is
 undefined, as neither rater flagged any of them.
 
-\paragraph{A hypothesis, untested.}
-Rater B (Claude) wrote every finish notice that singles out statements asserting something false where the checker
-found the claim false (the claim itself, or a negation placed inside a quantifier or a broader statement) and says
-that a literal reading of the brief's match rule could pass them as matches. There are four, on bundles r681579,
-r326891, r976563 and r394155. In each, rater B says it departed from that reading and marked such statements
-mismatches. Rater B caught \AtomNRaterBK{} of the \AtomNn{} N plants. No
-rater A notice says it did this. Rater A's notice on r976563 calls such statements faithful and sets them apart from errors: ``The notes distinguish faithful
-statements of false claims from encoding and meaning errors.'' Its notice on r305801 likewise ``flags two
-mathematically false assertions that nevertheless match their stated claims''. Its notice on r326891 says that, for
-the two statements rater B singled out there, it ``inferred the intended refutations from explicit
-counterexamples'', without saying which verdict it gave. Rater B itself, on r827362, marked two statements that
-faithfully state false claims \texttt{match} ``under the brief's rule''. The study record concludes that
-the rater brief may be ambiguous on false-claim units. Our hypothesis is that rater A read the match rule literally
-on N plants and so called them matches. This is \textbf{untested}: no run varied the brief, and nothing in the study
-separates this reading from other causes of the N misses. The two raters also differ in model as well as in how
-their notices read the brief, so the study cannot separate the two as causes of the difference on N.
-
 \paragraph{Boundary.}
 What the result supports is that, on these faithful items, rater A raised fewer false alarms than plain B1, and that
 on S2 its located catch is non-inferior to B1's at the preregistered margin. It does not show that the referee
-judges whether a statement is true, and the N row argues against reading it that way: rater A missed most plants of
-an atom that changes what a statement asserts.
+judges whether a statement is true, and the N row argues against reading it that way: rater A passed most N plants,
+and every one it passed is a refutation turned into an assertion of a claim the checker found false, as the text of
+the brief's match rule allows.
 
 \section{Implication}\label{sec:implication}
 
@@ -356,7 +388,8 @@ counting the main run's targets and the burned pilot's), both Q-b and outside S2
   on N is not a result.
 \item One key, one domain: plants of five rule families on writer-surface statements about numerical schemes, with
   \NBundles{} bundles. The result makes no claim about natural writer errors.
-\item The match-rule hypothesis of Section~\ref{sec:discussion} is untested.
+\item That the brief's match rule caused rater A's N misses (Section~\ref{sec:discussion}) is untested: the rule's
+  text supports those verdicts, but rater A and rater B differ in model as well, and no run varied the brief.
 \item Deviations and notices recorded in the study record, each ruled on under section 15 of the preregistration:
   one rater B run had an audit flag on a call naming a path outside the sandbox's work directory; the flagged token
   was a \texttt{sed} address script, not a file the call opened, and it was adjudicated a false positive under
