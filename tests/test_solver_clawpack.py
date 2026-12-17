@@ -3,7 +3,9 @@ scheme: physverify/solvers/clawpack.py. The flux link runs the vendored upstream
 configuration link reads setup scripts with ast. Fixtures: tests/fixtures/clawpack (sources in their headers)."""
 import hashlib
 import importlib.util
+import inspect
 import json
+import textwrap
 from fractions import Fraction as Fr
 from pathlib import Path
 
@@ -304,7 +306,8 @@ def test_check_config_corrected_setup_is_the_scheme_but_not_the_theorem_run():
     v = C.check_config(C.read_setup(FIX / "setup_corrected.py"), REQUIRED)
     assert {x["field"] for x in v} >= set(REQUIRED["required"]) | {"code", "solver", "riemann_solver"}
     bad = {x["field"]: x["verdict"] for x in v if x["verdict"] not in ("PASS", "OPEN")}
-    assert bad == {"dt_variable": "REFUTED", "cfl_bound": "UNRESOLVED", "bc_certificate": "NOT_CERTIFIED"}, bad
+    assert bad == {"dt_variable": "REFUTED", "cfl_bound": "UNRESOLVED", "bc_certificate": "NOT_CERTIFIED",
+                   "data_class": "UNRESOLVED"}, bad
     by = {x["field"]: x for x in v}
     assert by["dt_variable"]["value"] is True and "evidence.txt, run 2" in by["dt_variable"]["note"]
     assert "1.6e+301" in by["dt_variable"]["note"] and "no VERIFIED convergence" in by["dt_variable"]["note"]
@@ -355,7 +358,9 @@ def test_check_config_upstream_fixtures():
 
 
 def test_check_config_single_fields(tmp_path):
-    assert all(x["verdict"] in ("PASS", "OPEN", "NOT_CERTIFIED") for x in _check(tmp_path, GOOD).values())
+    good = _check(tmp_path, GOOD)
+    assert all(x["verdict"] in ("PASS", "OPEN", "NOT_CERTIFIED") for k, x in good.items() if k != "data_class")
+    assert good["data_class"]["verdict"] == "UNRESOLVED" and "torus" in good["data_class"]["note"]   # periodic
     assert _check(tmp_path, GOOD[:3])["efix"]["verdict"] == "REFUTED"                        # efix unset: KeyError
     assert _check(tmp_path, GOOD + ["state.problem_data['efix'] = False"])["efix"]["verdict"] == "REFUTED"
     assert _check(tmp_path, GOOD[:2] + GOOD[3:])["bc"]["verdict"] == "REFUTED"                # no boundary condition
@@ -771,17 +776,50 @@ def test_a_failing_gate_leaves_the_inert_limiter_unresolved(tmp_path, monkeypatc
 FIXTURE_TABLE = {   # fixture: (limiters verdict, summary verdict, exit, how the summary text starts)
     "riemann_book_burgers_setup.py": ("PASS", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); "
                                       "not decided: H2 (conservation not checked); H6 (cfl_bound); H9 (implied flux, "
-                                      "efix); H11 (bc_certificate)."),
+                                      "efix); H10 (data_class); H11 (bc_certificate)."),
     "pyclaw_burgers_1d.py": ("UNRESOLVED", "UNDETERMINED", 3, "UNDETERMINED: no hypothesis fails; not decided: H2 "
-                             "(conservation not checked); H6 (cfl_max_le, cfl_bound); H7"),
+                             "(conservation not checked); H6 (cfl_max_le, cfl_bound); H7 (dt_variable, source_split, "
+                             "time_integrator, before_step); H8 (code, solver, order, limiters, kernel_language); H9 "
+                             "(implied flux, riemann_solver); H10 (data_class); H11 (bc, bc_certificate)"),
     "setup_default_order.py": ("REFUTED", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True, "
-                               "time_integrator='order 2'); H8 not met (order=2, limiters=1); not decided"),
+                               "time_integrator='order 2'); H8 not met (order=2, limiters=1); not decided: H6 "
+                               "(cfl_bound); H10 (data_class); H11 (bc_certificate)."),
     "setup_corrected.py": ("PASS", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); not decided: "
-                           "H6 (cfl_bound); H11 (bc_certificate)."),
+                           "H6 (cfl_bound); H10 (data_class); H11 (bc_certificate)."),
     "setup_computed.py": ("UNRESOLVED", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); not decided: "
-                          "H6 (cfl_bound); H7 (time_integrator); H8 (order, limiters); H11 (bc_certificate)."),
-    "setup_fixed_step.py": ("PASS", "COVERED", 0, "COVERED: H1, H2, H6, H7, H8, H9, H11 hold for this run"),
+                          "H6 (cfl_bound); H7 (time_integrator); H8 (order, limiters); H10 (data_class); H11 "
+                          "(bc_certificate)."),
+    "setup_fixed_step.py": ("PASS", "COVERED", 0, "COVERED (argued: H10 u0 not in L1(R), reduced to compact support "
+                            "by H11 and finite dependence cones): H1, H2, H6, H7, H8, H9, H10, H11 hold for this run "
+                            "(H3-H5 are decided on the spec: CONVERGENCE_SCOPE.md)"),
 }
+# The same summary lines before the H10 check (data_class) existed: only H10 moves. Each line above, with
+# "H10 (data_class); " taken out, still starts with the line here; the one COVERED run gains H10 and the argued tag.
+FIXTURE_BEFORE_H10 = {
+    "riemann_book_burgers_setup.py": "NOT COVERED: H7 not met (dt_variable=True); not decided: H2 (conservation not "
+                                     "checked); H6 (cfl_bound); H9 (implied flux, efix); H11 (bc_certificate).",
+    "pyclaw_burgers_1d.py": "UNDETERMINED: no hypothesis fails; not decided: H2 (conservation not checked); H6 "
+                            "(cfl_max_le, cfl_bound); H7",
+    "setup_default_order.py": "NOT COVERED: H7 not met (dt_variable=True, time_integrator='order 2'); H8 not met "
+                              "(order=2, limiters=1); not decided",
+    "setup_corrected.py": "NOT COVERED: H7 not met (dt_variable=True); not decided: H6 (cfl_bound); H11 "
+                          "(bc_certificate).",
+    "setup_computed.py": "NOT COVERED: H7 not met (dt_variable=True); not decided: H6 (cfl_bound); H7 "
+                         "(time_integrator); H8 (order, limiters); H11 (bc_certificate).",
+    "setup_fixed_step.py": "COVERED: H1, H2, H6, H7, H8, H9, H11 hold for this run",
+}
+
+
+@pytest.mark.parametrize("name", sorted(FIXTURE_BEFORE_H10))
+def test_fixture_summary_before_and_after_h10(name):
+    text = C.link(FIX / name, REQUIRED)["summary"]["text"]
+    if name == "setup_fixed_step.py":
+        assert text.replace(" (argued: H10 u0 not in L1(R), reduced to compact support by H11 and finite dependence "
+                            "cones)", "").replace("H9, H10, H11", "H9, H11").startswith(FIXTURE_BEFORE_H10[name])
+        assert not text.startswith(FIXTURE_BEFORE_H10[name])            # never plain COVERED with an argued step
+    else:
+        assert "H10 (data_class)" in text and text.replace("H10 (data_class); ", "").startswith(
+            FIXTURE_BEFORE_H10[name]), text
 
 
 @pytest.mark.parametrize("name", sorted(FIXTURE_TABLE))
@@ -993,3 +1031,131 @@ def test_bc_certificate_against_the_vendored_solver(tmp_path, monkeypatch, left,
     dx_l, q_l = _run(monkeypatch, -2.0, 2.0, 80, 0.025, tfinal, left, right, outputs)
     assert dx_s == dx_l and not numpy.array_equal(q_l, numpy.where(numpy.arange(80) < 40, left, right))
     assert (q_s.tobytes() == q_l[40 - n // 2:40 + n // 2].tobytes()) is equal
+
+
+# ------------------------------------------------------------------ the class of the data (H10)
+
+H10_D = "(xc<=0)*(-1.0) + (xc>0)*1.0"
+H10_T = ("claw.tfinal = 0.5", "claw.tfinal = 0.25")     # N = 50: H11 certified with x0 one cell off 0
+H10_CASES = {   # case: (swaps of setup_fixed_step.py, data_class verdict, value["cells"], argued steps, first-order tag)
+    "face": ([], "PASS", "face", 1, None),
+    "inside": ([H10_T, (H10_D, "(xc<=0.0025)*(-1.0) + (xc>0.0025)*1.0")], "PASS", "inside", 2, 100),
+    "centre": ([H10_T, (H10_D, "(xc<=0.005)*(-1.0) + (xc>0.005)*1.0")], "UNRESOLVED", "centre", 1, None),
+    "near centre": ([H10_T, (H10_D, "(xc<=0.0050000000000001)*(-1.0) + (xc>0.0050000000000001)*1.0")],
+                    "UNRESOLVED", "centre", 1, None),
+    "a=b=0": ([(H10_D, "(xc<=0)*0.0 + (xc>0)*0.0")], "PASS", "constant", 0, None),
+    "constant": ([(H10_D, "(xc<=5)*(-1.0) + (xc>5)*(-1.0)")], "PASS", "constant", 1, None),
+    "bc not certified": ([("claw.tfinal = 0.5", "claw.tfinal = 0.5\n    claw.num_output_times = 3")],
+                         "UNRESOLVED", "face", 0, None),
+    "outside": ([(H10_D, "(xc<=5)*(-1.0) + (xc>5)*1.0")], "UNRESOLVED", "outside", 0, None),
+    "cone leaves": ([(H10_D, "(xc<=0)*(-3.0) + (xc>0)*3.0")], "UNRESOLVED", "face", 0, None),
+    "periodic": ([("solver.bc_upper[0]=pyclaw.BC.extrap", "solver.bc_upper[0]=pyclaw.BC.periodic")],
+                 "UNRESOLVED", None, 0, None),
+    "non-literal data": ([(H10_D, "0.5*xc")], "UNRESOLVED", None, 0, None),
+}
+
+
+def _h10_link(tmp_path, case):
+    text = FIXED
+    for old, new in H10_CASES[case][0]:
+        assert text.count(old) == 1, old
+        text = text.replace(old, new)
+    p = tmp_path / "h10.py"
+    p.write_text(text)
+    r = C.link(p, REQUIRED)
+    return r, {v["field"]: v for v in r["verdicts"]}
+
+
+def _h10_row(tmp_path, case) -> tuple:
+    r, v = _h10_link(tmp_path, case)
+    dc = v["data_class"]
+    tags = r["summary"]["first_order_rate"]
+    return (dc["verdict"], (dc["value"] or {}).get("cells"), len(dc["argued"]),
+            int(tags[0].rsplit(" ", 1)[1].rstrip(")")) if tags else None)
+
+
+def _h10_table(tmp_path) -> dict:
+    return {case: _h10_row(tmp_path, case) for case in H10_CASES}
+
+
+@pytest.mark.parametrize("case", sorted(H10_CASES))
+def test_h10_data_class_cases(tmp_path, case):
+    """H10's decision table (case -> verdict, where x0 sits, argued steps, first-order tag). Never REFUTED; every
+    line carries the [S] label; an argued step never leaves a plain COVERED."""
+    r, v = _h10_link(tmp_path, case)
+    dc = v["data_class"]
+    assert _h10_row(tmp_path, case) == H10_CASES[case][1:]
+    assert "hypothesis wording as cited in [S], not checked against [CM] or [K]" in dc["note"]
+    assert "lines 40-43" in dc["note"] and "the initial data projected to cell averages" in dc["note"]
+    text = r["summary"]["text"]
+    assert (text.startswith("COVERED (argued: H10 ") if dc["argued"] and r["exit"] == 0 else
+            not text.startswith("COVERED (argued"))
+    assert len(r["summary"]["argued"]) == len(dc["argued"])
+    if case == "face":
+        assert "dx/2 = 1/200" in dc["note"] and "assumed" in dc["note"]
+        assert dc["value"]["cones"] == {"pde": "1/2", "scheme": "1"} and "H10_REDUCTION.md" in dc["note"]
+    if case == "inside":
+        assert dc["value"]["cell"] == 100 and dc["value"]["share"] == "1/4"
+        assert "L1 contraction of a monotone conservative scheme keeps it O(Δx) for all steps" in dc["note"]
+        assert "= 2 * 1/4 * 1/100 = 1/200" in dc["note"] and "the run sets that cell to the right state" in dc["note"]
+        assert r["summary"]["first_order_rate"] == ["argued step not valid at this order (x0 inside cell 100)"]
+        assert text.startswith("COVERED (argued: H10 u0 not in L1(R), reduced to compact support by H11 and finite "
+                               "dependence cones; x0 inside cell 100, an O(Δx) L1 change of the cell averages): H1, "
+                               "H2, H6, H7, H8, H9, H10, H11 hold")
+        assert text.endswith("; no first-order rate rests on this run: argued step not valid at this order (x0 "
+                             "inside cell 100)")
+    if case in ("centre", "near centre"):
+        assert "within 1e-12 * max(1, |x0|) of the centre of cell 100" in dc["note"]
+    if case == "a=b=0":
+        assert text.startswith("COVERED: H1, H2, H6, H7, H8, H9, H10, H11 hold") and dc["value"]["L1"] == "u0 = 0"
+    if case == "bc not certified":
+        assert "H11's bc_certificate is NOT_CERTIFIED" in dc["note"] and v["bc_certificate"]["verdict"] != "CERTIFIED"
+    if case == "cone leaves":                          # H11 certified, but max|u0| * T = 3/2 > 1 = x0 - lower
+        assert v["bc_certificate"]["verdict"] == "CERTIFIED"
+        assert "the pde cone leaves the window" in dc["note"] and "= 3/2" in dc["note"]
+    if case == "periodic":
+        assert "torus" in dc["note"]
+    if case == "non-literal data":
+        assert "only literal Riemann data are read" in dc["note"]
+
+
+def test_h10_cones_exact_and_both_sides():
+    from physverify.solvers import hypotheses as H
+    c = H.dependence_cones(Fr(0), Fr(1, 2), 100, Fr(1, 100), Fr(1), Fr(-1), Fr(1))
+    assert c == {"pde": Fr(1, 2), "scheme": Fr(1), "pde_inside": True, "scheme_inside": True}
+    c = H.dependence_cones(Fr(1, 2), Fr(1, 2), 100, Fr(1, 100), Fr(1), Fr(-1), Fr(1))   # the upper side leaves
+    assert c["pde_inside"] and not c["scheme_inside"]
+    assert H.cell_place(-1, 1, 200, Fr(1, 400), Fr(0))["share"] == Fr(1, 4)
+    assert H.cell_place(-1, 1, 200, Fr(-1), Fr(0))["where"] == "face"            # the end faces count
+    assert H.cell_place(-1, 1, 200, Fr(1), Fr(0))["where"] == "face"
+
+
+def _mutate(monkeypatch, mod, name, old, new):
+    """Replace mod.name by its source with `old` (occurring once) replaced by `new`, compiled in the module's names."""
+    src = textwrap.dedent(inspect.getsource(getattr(mod, name)))
+    assert src.count(old) == 1, old
+    scope = dict(vars(mod))
+    exec(compile(src.replace(old, new), f"<mutant {name}>", "exec"), scope)
+    monkeypatch.setattr(mod, name, scope[name])
+
+
+H10_TABLE = {case: row[1:] for case, row in H10_CASES.items()}
+
+
+def test_h10_mutant_centres_for_faces_fails(tmp_path, monkeypatch):
+    """Mutant: cell_place measures x0 from the centres instead of the faces. The face case reads as x0 inside a
+    cell (an argued step and a first-order tag it does not need), so test_h10_data_class_cases fails."""
+    from physverify.solvers import hypotheses as H
+    _mutate(monkeypatch, H, "cell_place", "s = (x0 - lower) / dx ", "s = (x0 - lower) / dx - Fraction(1, 2) ")
+    got = _h10_table(tmp_path)
+    flipped = {c for c in got if got[c] != H10_TABLE[c]}
+    assert "face" in flipped and got["face"] == ("PASS", "inside", 2, 99), got
+
+
+def test_h10_mutant_without_bc_certificate_fails(tmp_path, monkeypatch):
+    """Mutant: the L1 part no longer asks for H11's certificate. The run whose certificate is NOT_CERTIFIED then
+    passes H10 on the argued reduction it may not use, so test_h10_data_class_cases fails."""
+    _mutate(monkeypatch, C, "_h10_l1", 'if bc["verdict"] != "CERTIFIED":', "if False:")
+    got = _h10_table(tmp_path)
+    flipped = {c for c in got if got[c] != H10_TABLE[c]}
+    assert "bc not certified" in flipped and got["bc not certified"] == ("PASS", "face", 1, None), got

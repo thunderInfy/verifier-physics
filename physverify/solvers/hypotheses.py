@@ -1,6 +1,8 @@
-"""Exact decisions for two hypotheses of the cited convergence theorems on one run of a first-order scheme with a
-three-point stencil (research/milestone-burgers/CONVERGENCE_SCOPE.md, H7 with H6 at the data, and H11), from values
-a setup reader has already resolved to rationals. Nothing here knows a particular code: solvers/clawpack.py reads
+"""Exact decisions for hypotheses of the cited convergence theorems on one run of a first-order scheme with a
+three-point stencil (research/milestone-burgers/CONVERGENCE_SCOPE.md, H7 with H6 at the data, H11, and the parts of
+H10 that are arithmetic: where x0 sits on the grid, and the two dependence cones of
+research/milestone-burgers/H10_REDUCTION.md; H10's wording is as cited in [S], not checked against [CM] or [K]),
+from values a setup reader has already resolved to rationals. Nothing here knows a particular code: solvers/clawpack.py reads
 the values, decides whether they are resolved, and says what of the code each step rests on. Trust label: exact
 (tested, not proven). Every decision is in Fraction arithmetic; floating-point rounding of the run is not modelled.
 
@@ -50,6 +52,31 @@ def riemann_constant_cells(lower: Fraction, upper: Fraction, num_cells: int, x0:
     left = min(max(floor(s), 0), num_cells)
     right = min(max(num_cells - ceil(s), 0), num_cells)
     return left, right
+
+
+def cell_place(lower: Fraction, upper: Fraction, num_cells: int, x0: Fraction, tol: Fraction) -> dict:
+    """Where x0 sits on the uniform grid on [lower, upper], decided on the faces lower + k*dx, exactly: 'centre'
+    (within tol of the nearest cell centre, checked first), 'outside' (x0 < lower or x0 > upper), 'face' (x0 on a
+    face, the two ends included), else 'inside' cell k off its centre, with `share` = the part of cell k between
+    x0 and its nearer face, in cell widths (< 1/2: the part a centre comparison puts on the wrong side)."""
+    lower, upper, x0 = Fraction(lower), Fraction(upper), Fraction(x0)
+    dx = (upper - lower) / num_cells
+    s = (x0 - lower) / dx                               # x0 in cell widths from the lower edge
+    k = min(max(floor(s), 0), num_cells - 1)            # the cell holding x0, or the end cell nearest it
+    gap = abs(x0 - (lower + (k + Fraction(1, 2)) * dx))
+    where = "centre" if gap <= tol else "outside" if x0 < lower or x0 > upper else \
+        "face" if s.denominator == 1 else "inside"
+    return {"where": where, "cell": k, "gap": gap, "share": min(s - k, k + 1 - s) if where == "inside" else None}
+
+
+def dependence_cones(x0: Fraction, t_end: Fraction, steps: int, dx: Fraction, max_speed: Fraction,
+                     lower: Fraction, upper: Fraction) -> dict:
+    """The two dependence cones of H10_REDUCTION.md at the end time, as half-widths around x0: the PDE's,
+    max|f'| * T, and the scheme's, one cell per step, N * dx (= T/lam), each with whether [x0 - w, x0 + w] lies in
+    [lower, upper]."""
+    pde, scheme = Fraction(max_speed) * Fraction(t_end), steps * Fraction(dx)
+    inside = lambda w: Fraction(lower) <= Fraction(x0) - w and Fraction(x0) + w <= Fraction(upper)
+    return {"pde": pde, "scheme": scheme, "pde_inside": inside(pde), "scheme_inside": inside(scheme)}
 
 
 def dependence_certificate(steps: int, left: int, right: int, constant: bool) -> dict:
