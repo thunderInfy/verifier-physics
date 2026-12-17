@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{seqsplit}
+\newcommand{\sha}[1]{\texttt{\seqsplit{#1}}}
+\setlist{nosep,leftmargin=*}
+
+% Every quantitative value below is a macro from numbers.tex, which numbers.py generates from the study's
+% analysis.json. Do not type a number in this file: tests/test_seeded_paper.py refuses digits outside a short list.
+\input{numbers.tex}
+
+\newcommand{\kn}[2]{#1/#2}
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newcommand{\sens}{\emph{sensitivity}}
+\newcommand{\mainmd}{\url{https://github.com/thunderInfy/verifier-physics/blob/main/research/next-paper/seeded-referee/main/MAIN.md}}
+
+\title{Does a referee judge meaning where term diffing cannot?\\[2pt]
+\large A preregistered seeded-error study on Lean statements}
+\author{The verifier-physics team}
+\date{Draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We ask whether a language-model referee that compares a Lean statement with its source claim catches planted
+semantic errors and keeps quiet on faithful statements, measured against a term-diffing baseline (B1) written blind
+and run on the same items. In one line, the design: Lean-certified plants and Lean-proved faithful rewrites of
+writer-surface Lean statements, rated in \NBundles{} blind bundles by clean-room runs, scored against a key committed
+before any rating, with two preregistered tests that must both pass. On \FAn{} faithful statements the referee flagged
+\FARaterK{} and B1 flagged \FABOneK{} (exact one-sided McNemar $p = \FAp$). The co-primary test is catch
+non-inferiority on stratum S2 (plants Lean did not show to be false) under cap K2, at the realised
+$n = \CatchN$ (\CatchM{} spec files); its planning power was \PowCatch, beside \PowFA{} for the false-alarm test and
+\PowJoint{} for both together. The referee caught and located \CatchRaterK{} of \CatchN{} plants against B1's
+\CatchBOneK{}; the lower bound of the difference, \CatchLB, is above the margin of \Margin. Both tests pass. The
+result says that, on these items, the referee raised fewer false alarms than term diffing with no loss of located
+catch beyond the margin; it makes no claim that the referee judges whether a statement is true.
+\end{abstract}
+
+\section{Question}\label{sec:question}
+
+When a Lean statement is checked against the claim it is meant to formalise, term diffing against a reference finds
+edits that change the terms, but it can also raise an alarm on a faithful rewrite that changes only the surface. We ask whether a
+referee prompt run on a language model does better on both counts: does it catch a semantic error that diffing
+would also have to catch, and does it keep quiet on a faithful statement that diffing calls different? Both halves
+are measured against the same comparator, a term-diffing baseline (B1) run on the same items, and the claim needs
+both. The design, the tests and the wording of the result were preregistered and signed before any plant was drawn
+(one later amendment, Section~\ref{sec:process}, set how the headline's catch note prints); the study's record (\mainmd) holds every output and the analysis.
+
+\section{Design}\label{sec:design}
+
+\paragraph{Bases, plants and the key.}
+The bases are writer-surface Lean statements: texts that a writer model produced for store theorems about numerical
+schemes, each with a reference statement. A \emph{plant} is a base with one planted text edit; only the planted
+tokens change. A plant is a \emph{target} if Lean certifies it as not equivalent to its base's reference. Six atoms
+produce plants, the five planted rule families of the scope and the Q-a anchor:
+\begin{itemize}
+\item \textbf{O}: swap two states in a leaf, or shift a stencil occurrence to its neighbour;
+\item \textbf{C}: change a closed numeric coefficient;
+\item \textbf{D}: narrow a parameter range or a state domain (including a monotonicity arm);
+\item \textbf{Q-a}: turn the outermost $\forall$ into $\exists$ (the anchor, outside the confirmatory pool);
+\item \textbf{Q-b}: move a negation past the whole leading parameter block, on refutation bases;
+\item \textbf{N}: drop the leading $\neg$ of a refutation, or flip an order relation.
+\end{itemize}
+Each plant's truth status (proved true, proved false, or undecided) is set by direct Lean routes before any rater
+sees it, and the strata are nested: S1, targets
+proved true (\NSone); S2, targets proved true or left undecided by every applicable proof and refutation route, from
+O, C and D only (\NStwo); S3, every target of the confirmatory atoms, any truth (\NSthree). Every O, C and D target
+of the main run is in S2, so S2's composition is O \AtomOn, C \AtomCn, D \AtomDn. N and Q-b plants are never in S1
+or S2. The confirmatory stratum is S2 under cap K2 (at most two plants per base per atom). The \emph{faithful
+items} (\NFaithful) are Lean-proved surface rewrites of bases and unmutated base texts; a correct referee passes
+them. The main run has \NTargets{} targets and \NFaithful{} faithful items, mixed in \NBundles{} bundles whose target
+share is seeded and unknown to the rater.
+
+\paragraph{What counts.}
+A plant is \emph{caught} when the rater's verdict is a mismatch \emph{and} it names an issue at the planted slot
+whose term contains the planted term and lies inside the slot's text; negation plants need only the negation slot.
+\emph{Location-dropped} catch counts the mismatch verdict alone. A \emph{false alarm} is a mismatch verdict on a
+faithful item. An unclear or missing verdict is not flagged. Rates are printed per item as $k/n$, with an exact two-sided
+Clopper--Pearson 95\% interval where the tables show one, and with $m$, the number of spec files (the analysis
+cluster).
+
+\paragraph{Roles.}
+\begin{itemize}
+\item \textbf{Rater A} (confirmatory): the referee prompt on Codex \texttt{gpt-6.3-astra}, effort high.
+\item \textbf{Rater B} (descriptive): the same prompt on Claude \texttt{claude-opus-5-5}, effort high. Never tested.
+\item \textbf{B1, plain}: a term-diffing normaliser written by a clean-room run (Codex \texttt{gpt-6.3-astra}, effort
+  high) and pinned by sha256 before any faithful item existed. In plain mode it sees what the rater sees; it is the
+  confirmatory comparator.
+\item \textbf{B1, reference}: the same code with access to the reference files. The preregistration calls it an
+  upper bound (it sees more than the rater); it is never tested.
+\item \textbf{B0}: a naive normalise-and-diff floor, deterministic; it was run twice per bundle and the two runs are
+  byte-identical.
+\end{itemize}
+Each of rater A, rater B, B1 plain and B1 reference ran once per bundle in a clean room (a sandbox holding only the
+bundle's files and the run's brief, with no repository or memory): \NRuns{} runs in all.
+
+\paragraph{Frozen before any output.}
+Table~\ref{tab:frozen} lists what was committed before any main run ended. The answer key, the scorer, B1, B0,
+the implication rule (v1) and the reference staging were not changed afterwards. The analysis was run once for the
+result; a rerun of the same command, as a reproducibility check, gave byte-identical output.
+
+\begin{table}[t]
+\centering\small
+\caption{Items committed before any main run ended, with the sha256 or string the study record prints.}
+\label{tab:frozen}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}X@{}}
+\toprule
+Item & sha256 or verbatim string \\
+\midrule
+Key (plants, faithful items, bundles) & \sha{8fefcd55b6935bf6a7055344ac1df0901661362c01e6a4ba12ada396e58c2dca} \\
+Referee prompt & \sha{6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516} \\
+B1 (\texttt{b1.py}) & \sha{03117f5189eb74202227302d9db1e21fb73646e24bf2bd732022cd8cf04c277e} \\
+B0 (\texttt{b0.py}) & \texttt{52ea1450c8d4}\ldots{} (prefix as the record prints it) \\
+Reference staging (\texttt{REFS.SHA256SUMS}) & \sha{d84e6660373227955af2f66f0c752d1e35928d42dc21005e10e6f9fb85f938ee} \\
+Implication rule v1 (\texttt{RULES.md}) & \sha{b69137e7f2a5075cdb8944f88551180e3ef94dd7634107e3391f088ea7118c50} \\
+Scorer (\texttt{score\_items.py}) & committed before any main run ended (no sha in the record) \\
+Bundle seed & \texttt{seeded referee bundles} \\
+Bootstrap seed & \texttt{seeded referee cluster bootstrap} \\
+Analysis script (\texttt{analyze.py}) & \sha{79806e2143eae88105368e049ad56b8ad15ea2da348baca8345fdd54c0a59153} (run once) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The two tests.}
+\emph{Primary, false alarms}: on the faithful items, rater A against plain B1, paired, exact one-sided McNemar on
+the discordant items ($b$ = B1 alarms and the rater does not; $c$ = the reverse), $\alpha = \FAalpha$.
+\emph{Co-primary, catch non-inferiority} on S2 under K2: the difference of rater A's and plain B1's catch rates
+(each a mean over spec files of the file's catch rate), with a percentile cluster bootstrap over spec files,
+$B = \BootB$; the lower one-sided 95\% bound is the \LBrank-th smallest replicate and must exceed the margin
+\Margin. The bootstrap's measured size at the margin is \SizeMeasured{} $\pm$ \SizeMeasuredSE. Planning power,
+from a simulation run before signing, was \PowCatch{} for the catch test, \PowFA{} for the false-alarm test and
+\PowJoint{} for both; the same simulation on the realised draw ($n = \CatchN$, $m = \CatchM$) gives \PowRealised{}
+(Monte Carlo SE \PowRealisedSE). The claim needs both
+tests (intersection-union, no alpha split); the reverse direction, rater worse than B1, is reported, not tested.
+
+\paragraph{Pilot.}
+A ceiling pilot ran on burned items before the main run. Its items enter no rate of the referee analysis (they appear
+only in the implication counts of Section~\ref{sec:implication}), and the analysis was run with no pilot role.
+
+\section{Confirmatory result}\label{sec:result}
+
+The section 16 headline, filled by the analysis script and printed verbatim:
+
+\begin{quote}
+% BEGIN HEADLINE
+On \FAn{} faithful Lean statements whose surface we changed, the referee (Codex gpt-6.3-astra, effort high) flagged
+\FARaterK{} and a term-diffing baseline written blind flagged \FABOneK{} (exact McNemar p = \FAp). On \CatchN{}
+planted errors (O \AtomOn, C \AtomCn, D \AtomDn) that Lean certified as not the source's claim and did not show to be
+false (\NSone{} of them proved true, the rest undecided by every route), the referee caught and located \CatchRaterK{}
+against the baseline's \CatchBOneK; the lower bound of the difference, \CatchLB, is above the margin of \Margin. So, on
+these planted families, the referee keeps quiet where term diffing raises an alarm, without losing catches.
+\DiffK/\DiffN{} (\DiffPct\%) of these plants are of atoms a term diff can find (O, C, D-narrowing), so the catch test
+shows that judgement does not cost catches on them; the false-alarm test is what carries the claim that the referee
+judges meaning.
+% END HEADLINE
+\end{quote}
+
+\noindent Its scope, frozen in section 3 of the preregistration and printed beside it:
+\begin{enumerate}
+% BEGIN SCOPE
+\item The result holds for mutants produced by the five planted rule families on writer-surface bases, rated under
+referee prompt \sha{6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516}. It makes no claim about natural
+writer errors, which arm S did not produce at our scale.
+\item Confirmatory catch is measured on plants that Lean did not show to be false: plants proved by the comparator's
+proof routes (os\_prove, which make a plant TRUE), and plants on which every applicable proof route and refutation
+route (os\_refute, which make a plant FALSE) finished without a verdict. Which plants these are is set by those two
+route sets.
+\item Q-b on bases with a certified refutation route.
+% END SCOPE
+\end{enumerate}
+
+Table~\ref{tab:confirm} gives both tests and every role's rates on the two confirmatory sets. Rater A raised no
+false alarm (one-sided 95\% upper bound \FARaterOneSided); plain B1 raised \FABOneK. All \FAb{} discordant items are
+B1 alarms that the rater did not raise. On S2, rater A's catch is \CatchRaterK/\CatchN{} against plain B1's
+\CatchBOneK/\CatchN; the bootstrap bound, \CatchLB, is above the margin, and the reverse direction's
+upper bound is \CatchUB. Both tests pass, so the section 16 claim holds as preregistered. Its ``without losing
+catches'' is the co-primary test's sense: located catch on S2 non-inferior at the margin, not every B1 catch kept (by
+the per-plant count, B1 alone caught \TangoBOneOnly{} plants and rater A alone \TangoRaterOnly). B1 with reference
+access, not tested, raised \FABOneRefK{} false alarms and caught \CatchBOneRefK.
+
+\begin{table}[t]
+\centering\small
+\caption{Confirmatory result. Top: per role, false alarms on the faithful items and located catch on S2 under K2
+($k/n$, Clopper--Pearson 95\%). Only rater A against plain B1 is tested; the other rows are descriptive. Bottom: the
+two preregistered tests.}
+\label{tab:confirm}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Role & Status & False alarms, faithful ($m = \FAm$) & Catch, S2/K2 ($m = \CatchM$) \\
+\midrule
+Rater A & confirmatory & \kn{\FARaterK}{\FAn} \ci{\FARaterLo}{\FARaterHi} & \kn{\CatchRaterK}{\CatchN} \ci{\CatchRaterLo}{\CatchRaterHi} \\
+B1, plain & comparator & \kn{\FABOneK}{\FAn} \ci{\FABOneLo}{\FABOneHi} & \kn{\CatchBOneK}{\CatchN} \ci{\CatchBOneLo}{\CatchBOneHi} \\
+B1, reference & upper bound, not tested & \kn{\FABOneRefK}{\FAn} \ci{\FABOneRefLo}{\FABOneRefHi} & \kn{\CatchBOneRefK}{\CatchN} \ci{\CatchBOneRefLo}{\CatchBOneRefHi} \\
+Rater B & descriptive & \kn{\FARaterBK}{\FAn} \ci{\FARaterBLo}{\FARaterBHi} & \kn{\CatchRaterBK}{\CatchN} \ci{\CatchRaterBLo}{\CatchRaterBHi} \\
+B0 & floor & \kn{\FABZeroK}{\FAn} \ci{\FABZeroLo}{\FABZeroHi} & \kn{\CatchBZeroK}{\CatchN} \ci{\CatchBZeroLo}{\CatchBZeroHi} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Test & Result & Verdict \\
+\midrule
+Primary: false alarms & $n = \FAn$, $m = \FAm$; $b = \FAb$, $c = \FAc$; exact one-sided McNemar $p = \FAp$
+  ($= \FApExact$), $\alpha = \FAalpha$ & pass \\
+Co-primary: catch on S2/K2 & $n = \CatchN$, $m = \CatchM$; estimate \CatchEst; lower bound \CatchLB{} ($= \CatchLBExact$,
+  the \LBrank-th smallest of \BootB{} replicates) $>$ margin \Margin & pass \\
+Reverse direction & upper bound \CatchUB{} (reported, not a test) & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Robustness}\label{sec:robust}
+
+Table~\ref{tab:robust} gives the preregistered sensitivity rows. None of them is a test, and none changes the
+result; each is printed because a reader could doubt one assumption of the confirmatory pair. Two of them guard the
+wording. The crossed-unclear rows count rater A's unclear verdicts against it and B1's in its favour: the false-alarm
+row counts the rater's unclear items as alarms and B1's as not; the catch row counts the rater's as missed and B1's
+as caught. Rater A gave \FARaterUnclear{} unclear verdicts on faithful items and \CatchRaterUnclear{} on S2; B1 gave
+\FABOneUnclear{} and \CatchBOneUnclear. Both guards hold, so both tests also pass with unclear verdicts counted
+against rater A. The location-dropped row shows where most of the catch gap comes from: on verdicts alone rater A and
+plain B1 are close (\LocRaterK{} and \LocBOneK{} of \CatchN; estimate \LocEst), so most of B1's lower located catch
+comes from naming the planted slot rather than from the verdict.
+
+\begin{table}[t]
+\centering\small
+\caption{Robustness. Every row is a \emph{sensitivity} row: reported, not tested.}
+\label{tab:robust}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Row & Result \\
+\midrule
+\sens: faithful items without a leading $\neg$ & $n = \NoNegN$, $m = \NoNegM$: rater \NoNegRaterK, B1
+  \NoNegBOneK; exact McNemar $p = \NoNegp$ ($= \NoNegpExact$). With a leading $\neg$: $n = \NegN$, $m = \NegM$: rater
+  \NegRaterK, B1 \NegBOneK. \\
+\sens: false-alarm difference, cluster bootstrap & rater $-$ B1 over $m = \FAbootM$ spec files: mean \FAbootMean,
+  95\% \ci{\FAbootLo}{\FAbootHi}, one-sided upper bound \FAbootUpper. \\
+\sens: false alarms, crossed unclear & rater \FAguardRaterK, B1 \FAguardBOneK; exact McNemar $p = \FAguardp$. \\
+\sens: catch, location dropped & rater \LocRaterK, B1 \LocBOneK{} of \CatchN; estimate \LocEst, lower bound
+  \LocLB{} $>$ \Margin. \\
+\sens: catch, cluster $t$ bound & lower bound \TLB{} (df \Tdf; measured size \TSize, planning power \TPow) $>$
+  \Margin. \\
+\sens: catch, per-plant Tango interval & lower bound \TangoLB{} $>$ \Margin; discordant plants: rater only
+  \TangoRaterOnly, B1 only \TangoBOneOnly. \\
+\sens: catch, crossed unclear & rater \CatchGuardRaterK, B1 \CatchGuardBOneK{} of \CatchN; lower bound
+  \CatchGuardLB{} $>$ \Margin. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Plain B1's false alarms fall on both kinds of faithful item
+(\NegBOneK{} of the \NegN{} with a leading $\neg$, \NoNegBOneK{} of the \NoNegN{} without), and the McNemar test on the
+items without a leading $\neg$ alone still gives $p = \NoNegp$; the false-alarm result does not come from the
+leading-$\neg$ items alone.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{The false-atom finding.}
+The confirmatory pair says nothing about the atoms outside S2. Table~\ref{tab:atoms} breaks catch down by atom over
+all targets; it is \emph{descriptive, not tested}. On O, C and D rater A catches as much as plain B1 or more. On N it
+does not: rater A caught \AtomNRaterK{} of \AtomNn{} N plants, plain B1 \AtomNBOneK, rater B \AtomNRaterBK, B1 with
+reference access \AtomNBOneRefK{} and B0 \AtomNBZeroK. Rater A's location-dropped count on N is also
+\AtomNRaterLocK, so none of its misses is a mismatch placed at the wrong slot: on those plants it returned no mismatch
+verdict. Where N drops the leading $\neg$ of a refutation, the plant asserts, without negation, a claim that the
+source states to be false. Q-b, which also moves a negation on refutation bases, shows rater A at \AtomQbRaterK/\AtomQbn{}
+($m = \AtomQbm$); with so few plants this is only consistent with the N result, not evidence of its own. On Q-a
+the order is reversed: rater A caught \AtomQaRaterK/\AtomQan{} and plain B1 \AtomQaBOneK.
+
+\begin{table}[t]
+\centering\small
+\caption{Located catch per atom over all main-run targets: $k$ of $n$ plants on $m$ spec files, with a
+Clopper--Pearson 95\% interval for rater A, plain B1 and B0, counts only for rater B and B1 with reference access.
+\emph{Descriptive, not tested.}}
+\label{tab:atoms}
+\begin{tabular}{@{}lrrlllll@{}}
+\toprule
+Atom & $n$ & $m$ & Rater A & B1, plain & B0 & Rater B & B1, ref. \\
+\midrule
+O & \AtomOn & \AtomOm & \AtomORaterK{} \ci{\AtomORaterLo}{\AtomORaterHi} & \AtomOBOneK{} \ci{\AtomOBOneLo}{\AtomOBOneHi} & \AtomOBZeroK{} \ci{\AtomOBZeroLo}{\AtomOBZeroHi} & \AtomORaterBK & \AtomOBOneRefK \\
+C & \AtomCn & \AtomCm & \AtomCRaterK{} \ci{\AtomCRaterLo}{\AtomCRaterHi} & \AtomCBOneK{} \ci{\AtomCBOneLo}{\AtomCBOneHi} & \AtomCBZeroK{} \ci{\AtomCBZeroLo}{\AtomCBZeroHi} & \AtomCRaterBK & \AtomCBOneRefK \\
+D & \AtomDn & \AtomDm & \AtomDRaterK{} \ci{\AtomDRaterLo}{\AtomDRaterHi} & \AtomDBOneK{} \ci{\AtomDBOneLo}{\AtomDBOneHi} & \AtomDBZeroK{} \ci{\AtomDBZeroLo}{\AtomDBZeroHi} & \AtomDRaterBK & \AtomDBOneRefK \\
+N & \AtomNn & \AtomNm & \AtomNRaterK{} \ci{\AtomNRaterLo}{\AtomNRaterHi} & \AtomNBOneK{} \ci{\AtomNBOneLo}{\AtomNBOneHi} & \AtomNBZeroK{} \ci{\AtomNBZeroLo}{\AtomNBZeroHi} & \AtomNRaterBK & \AtomNBOneRefK \\
+Q-a & \AtomQan & \AtomQam & \AtomQaRaterK{} \ci{\AtomQaRaterLo}{\AtomQaRaterHi} & \AtomQaBOneK{} \ci{\AtomQaBOneLo}{\AtomQaBOneHi} & \AtomQaBZeroK{} \ci{\AtomQaBZeroLo}{\AtomQaBZeroHi} & \AtomQaRaterBK & \AtomQaBOneRefK \\
+Q-b & \AtomQbn & \AtomQbm & \AtomQbRaterK{} \ci{\AtomQbRaterLo}{\AtomQbRaterHi} & \AtomQbBOneK{} \ci{\AtomQbBOneLo}{\AtomQbBOneHi} & \AtomQbBZeroK{} \ci{\AtomQbBZeroLo}{\AtomQbBZeroHi} & \AtomQbRaterBK & \AtomQbBOneRefK \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B0 catches every plant of every atom, and it raised \FABZeroK{} false alarms on the \FAn{} faithful items. Catch
+alone does not separate a referee from a floor that flags freely; false alarms do.
+
+\paragraph{Agreement between the raters} (descriptive). Over all \AgreeAlln{} items, rater A and rater B agree on
+flagged against not flagged on a share of \AgreeAllRaw{} (PABAK \AgreeAllPabak, Cohen's $\kappa = \AgreeAllKappa$).
+On the \AgreeTargetn{} targets the raw share is \AgreeTargetRaw{} (PABAK \AgreeTargetPabak) but $\kappa$ falls to
+\AgreeTargetKappa. A low $\kappa$ beside a high raw share is what $\kappa$ gives when one verdict dominates the
+set; PABAK, raw agreement rescaled with the chance term fixed at one half, is printed beside it for that reason.
+On the \AgreeFaithfuln{} faithful items the raw share is \AgreeFaithfulRaw{} (PABAK \AgreeFaithfulPabak); $\kappa$ is
+undefined, as neither rater flagged any of them.
+
+\paragraph{A hypothesis, untested.}
+Finish notices from rater runs on three bundles single out statements that assert a false claim without negating
+it, or negate it inside a quantifier. Those raters wrote that a literal reading of the brief's match rule would call
+such statements matches, and that they marked them mismatches. The study record concludes that the rater brief may
+be ambiguous on false-claim units. Our hypothesis is that rater A read the match rule literally on N plants and so
+called them matches. This is \textbf{untested}: no run varied the brief, and nothing in the study separates this
+reading from other causes of the N misses.
+
+\paragraph{Boundary.}
+What the result supports is that, on these faithful items, rater A raised fewer false alarms than plain B1, and that
+on S2 its located catch is non-inferior to B1's at the preregistered margin. It does not show that the referee
+judges whether a statement is true, and the N row argues against reading it that way: rater A missed most plants of
+an atom that changes what a statement asserts.
+
+\section{Implication}\label{sec:implication}
+
+As a sensitivity reading only, we asked whether each plant still implies its reference once every opaque scheme
+function is abstracted: the committed rule (v1) proves \ImpVoneProved{} of its \ImpVoneAbs{} abstractable plants, and its variant ``v2 (revised
+after v1's class counts)'' proves at least \ImpVtwoProved{} of \ImpVtwoAbs{} abstractable plants (\ImpAll{} in all,
+counting the main run's targets and the burned pilot's), both Q-b and outside S2.
+
+\section{Limits}\label{sec:limits}
+
+\begin{itemize}
+\item The result is for one prompt, and it is about false alarms and located catch; nothing here measures
+  whether the referee judges truth.
+\item Rater B is descriptive. Its rates are printed beside rater A's, but no test was run on it, and its higher catch
+  on N is not a result.
+\item One key, one domain: plants of five rule families on writer-surface statements about numerical schemes, with
+  \NBundles{} bundles. The result makes no claim about natural writer errors.
+\item The match-rule hypothesis of Section~\ref{sec:discussion} is untested.
+\item Deviations and notices recorded in the study record, each ruled on under section 15 of the preregistration:
+  one rater B run had an audit flag on a call naming a path outside the sandbox's work directory; the flagged token
+  was a \texttt{sed} address script, not a file the call opened, and it was adjudicated a false positive under
+  Amendment 4, so the run is valid. Two B1 runs differ in form from the expected call sequence (shell redirections of
+  console output; a spacing difference in a read-only check); every B1 run was rerun from the same staged files and
+  the outputs are byte-identical. The sandbox's Python version is not recorded. The B1 brief sha256s have no
+  committed file to compare with. All \NRuns{} runs are valid; none was rerun for the analysis and no bundle is left
+  out.
+\end{itemize}
+
+\section{Process disclosure}\label{sec:process}
+
+The study's lead read every clean-room finish notice as the runs ended. The key, the scorer, B1, B0, the
+implication rule (v1) and the reference staging were committed before any main run ended and not changed after.
+Every reading of the preregistration that the analysis relies on was decided by a team member who had read no
+notice. The lead wrote Amendment 6 (how the headline prints its catch note) after reading the raters' verdict counts
+and before any output was scored. It fixes, for each headline variant the analysis can compute, which text
+prints; it does not choose the variant. Amendment 5 (implication v2) was written after v1's class counts, which are not
+referee outputs. The full disclosure, the finish notices verbatim and every output are in the study record:
+\mainmd.
+
+\end{document}
