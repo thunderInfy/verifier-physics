@@ -880,7 +880,7 @@ that print as it, and $C$ lies in that interval but is not its midpoint.
 numbers that print as it (half a unit of the last digit each way), and the dot is the exact value. (a) The spec of
 set 4 states the coefficient as the point \rv{v4.round.printed}; the checker's enclosure of $C$ lies in the box and
 off the point. (b) An entry of the classical RK4 method rounded to \rv{xc.ex.places} places, read as a box, as the
-cross-check of Section~\ref{sec:trust} reads every entry of $S$ or more significant digits; the witness of the
+cross-check of Appendix~\ref{app:trust} reads every entry of $S$ or more significant digits; the witness of the
 exact-witness step lies in it.}\label{fig:printedbox}
 \end{figure} An exact checker refuted a true statement read too literally: a misformalization of precision, not a
 checker fault or an error of the source. The second reader's two fields counted wrong are one claim, printed now as
@@ -1189,207 +1189,64 @@ it.\repro{tests/test_exact_decimals.py::test_no_pinned_spec_has_a_json_float} Ou
 while it implemented amendment (b). It is fixed: every JSON number of a spec is now read through its
 decimal text.\repro{tests/test_exact_decimals.py::test_the_fault_a_json_decimal_was_a_binary_float}
 
-\emph{Fault 8 (2026-12-11): a false \textsf{VERIFIED-UNDER} in the Julia source reader.} The reader of Julia
-source that we develop outside this paper's benchmarks (paragraph ``A reader of Julia source'' below) has a
-verdict \textsf{VERIFIED-UNDER}: verified under a hypothesis it states. Its step A4, as merged on 2026-12-11
-(commit \code{64d9d4df}), gave a false one. A4 read a log-mean helper's arguments $x, y$ as the call's arguments
-before it read the body's assignments, so a helper that rebinds its own argument (\code{y = 2*y}, before the
-switch on our toy W7, after it on W8) was read as the log mean of the call's $(x, y)$, while its log branch
-computes the log mean of $(x, 2y)$. Both toys came out \textsf{VERIFIED-UNDER}. A false verified verdict is the
-worst kind of fault we can have. The same step also gave labels that were not true over their whole region: on W1
-a threshold literal that Julia rounds to $1.0$, so that the log branch is never taken; on W2 a package's own
-number type, read as a float; and on V1 the label held at the BigFloat point $x = 101/99$, $y = 1$, where Julia
-takes the series branch, \rn{eca4.sliver} (relative) from the log mean, because a threshold literal was read at
-its decimal value and not at the value Julia's comparison executes with. Our own toys found all of them, while
-the amendment below was being written; none was found on an evaluation-set target, and on rerunning every set no
-verdict, reason, tag or label head changed. Whether round 2's unchanged verdicts are right was checked only by a
-text-level differential against Julia: Julia evaluated each case's printed text at 20 points, with \code{ln\_mean}
-replaced by the exact log mean, without loading the package. Round 2's cases were first generated in memory and not stored; we
-have since rerun it on regenerated, stored cases (\code{benchmark/ec\_s4/v4/out/r2\_stored/}, a new dated run that
-does not re-label the first) and put every yes through J0, which kept every case it checked end to end and left
-the rest untested (paragraph ``A Julia gate on every yes'' below). Its extension J0b then ran every yes case and
-kept all of them, but every one of them is labelled EC, so that run measures J0b's coverage, not its power to
-refuse a false yes (paragraph on J0b below). Each is fixed by refusing, in amendment entry
-\code{benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md} (commit \code{9b781ce3}; its
-code in \code{42e9caca} and \code{47ffca02}): a body that rebinds an argument and an argument type whose promotion
-the reader cannot read are \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
-leaves out the point. The \rn{eca4.merged.wrong} toys that A4 as merged answered \textsf{VERIFIED-UNDER} are all
-\U.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_sliver_point_is_outside_the_label_and_inside_the_decimal_reading}
+\emph{Faults 8 to 12 (2026-12-11 and 2026-12-12): false yes verdicts in a reader under development.} Outside
+this paper's benchmarks we develop a reader that reads an entropy-conservative flux from Julia source code and
+decides its claim (\code{benchmark/ec\_s4/}; development, not a result). Besides \V{} it has a verdict
+\textsf{VERIFIED-UNDER}: verified under a hypothesis it states. In two days we found five fault families in it, on
+our own toys and scratch sources. In each, the reader certified code it had not read, or code Julia would not run:
+an argument the helper rebinds (fault 8), statements it skipped (fault 9), an index name the body rebinds (fault
+10), a method Julia would not dispatch to (fault 11), and dispatch types, type annotations and package code it
+never read (fault 12). On those toys they gave false yes verdicts (\V{} or \textsf{VERIFIED-UNDER}) and two false
+\R. Each is fixed by refusing. On rerunning every set, none of them changed an evaluated claim under round 2's
+text-level check (Julia evaluated each case's printed text at 20 points, without loading the package). The five
+give one design rule (Figure~\ref{fig:allowdeny}): five times, a rule that listed the bad cases let a form no one
+had listed through, so the reader now certifies only the constructs on an explicit allowlist and refuses the
+rest. Appendix~\ref{app:trust} has each fault in full, with its toys, commits and records, and the reader's
+other limits.
 
-\emph{Fault 9 (2026-12-11): a second false \textsf{VERIFIED-UNDER} in the same reader.} A4 (since
-\code{64d9d4df}) read the statements of a helper before the switch one by one, skipped any it could not read and
-certified what was left; it did not look at the signature, and it read \code{abs} as Julia's own even where the
-package defines one. So five of our toys came out \textsf{VERIFIED-UNDER}, and Julia shows each is false: on Z2 a
-closure, and on Z4 a \code{let} block, rebinds a local the log branch reads, which then computes twice the log mean;
-on Z5 an anonymous function rebinds the argument $y$, so the log branch computes the log mean of $(x, 2y)$; on Z6 a
-return type \code{::Int} makes the call throw at every non-integer value; on Z7 the package's \code{abs} is the
-identity, so every $x < y$ takes the series branch. Before the fix A4 gave \textsf{VERIFIED-UNDER} on 11 of the
-12 toys Z1--Z12 written for it. Our own toys found it, while amendment entry
-\code{benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md} was being written; on rerunning every
-set no verdict, reason, tag or label changed, so no evaluated claim was affected under round 2's text-level
-check (fault 8). It is fixed by refusing (the entry's commit \code{109ffd64}; its code in \code{0c1a5a29}): the helper's body is read by an allowlist, and any
-definition, statement, expression or call the reading does not model is
-\U.\repro{tests/test_ec_s4_v4_a4l.py::test_julia_on_the_toys_main_read_wrongly}\repro{tests/test_ec_s4_v4_a4l.py::test_step2_record_against_main}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+% (a) a denylist
+\node[anchor=south] at (3.4,3.05) {(a) a denylist: refuse the listed forms};
+\fill[black!15] (0,0) rectangle (6.8,2.9);
+\draw (0,0) rectangle (6.8,2.9);
+\foreach \x/\y in {1.7/2.15, 5.05/2.15, 1.7/1.0} {
+  \fill[white] (\x,\y) ellipse (1.6 and 0.42);
+  \draw[black!60] (\x,\y) ellipse (1.6 and 0.42);
+  \node at (\x,\y) {listed: \U};
+}
+\fill (5.1,1.2) circle (2.5pt);
+\node[anchor=north,align=center,inner sep=2pt] at (5.1,1.08) {a form no one\\listed: \V};
+\node[anchor=south west,inner sep=2pt,text=black!70] at (0,0) {the rest: \V};
+% (b) an allowlist
+\begin{scope}[xshift=7.6cm]
+\node[anchor=south] at (3.4,3.05) {(b) an allowlist: accept only the listed forms};
+\draw (0,0) rectangle (6.8,2.9);
+\fill[black!15] (2.2,1.75) ellipse (2.0 and 0.85);
+\draw[black!60] (2.2,1.75) ellipse (2.0 and 0.85);
+\node[align=center] at (2.2,1.75) {listed, read\\and modelled: \V};
+\fill (5.1,1.2) circle (2.5pt);
+\node[anchor=north,align=center,inner sep=2pt] at (5.1,1.08) {the same\\form: \U};
+\node[anchor=south west,inner sep=2pt,text=black!70] at (0,0) {the rest: \U};
+\end{scope}
+\end{tikzpicture}
+\caption[Why faults 8 to 12 were fixed by refusing]{Why faults 8 to 12 were fixed by refusing (a schematic, no
+data). Each box is the set of forms the Julia source reader may meet; shaded: the reader says yes. (a) A denylist
+refuses the bad forms someone thought of and accepts the rest, so a form no one listed (the dot) is verified, rightly
+or not. (b) An allowlist accepts only the forms the reader reads and models, so the same form is \U. Five times a
+rule of kind (a) let unread code through; the reader now follows (b).}\label{fig:allowdeny}
+\end{figure}
 
-\emph{Fault 10 (2026-12-11): a false \V{}, and once a false \R, in the same reader.} The reader's step A2 (since \code{2cb78f9f}), which
-reads Julia's \code{SVector}, admitted an index \code{v[i]} whose name is a parameter declared an integer, and did
-not check that the body leaves that name alone. A body that rebinds it (\code{i = i / 1}, \code{i /= 1}, a tuple
-or \code{let} binding, a \code{local} declaration, or \code{orientation = orientation / 1} in the flux itself)
-makes the index the float $1.0$; the reader read it as index~1, while Julia (StaticArrays 1.9.26) throws an
-\code{ArgumentError} on an \code{SVector} indexed by a float, or does not load the method at all. So twelve of our
-toys came out \V, both with A2 alone and in the full reader, and in Julia none of their fluxes computes a value.
-Scratch sources showed it first, while amendment entry
-\code{benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md} was being written, and the entry's
-toys recorded it. The first fix (the entry's commit \code{cd787d45}; its code in \code{2d29c2fe}) made a rebound
-index name \U{} through A2's condition (viii). That condition was a denylist inside A2 and left the same hole open
-outside it: where no \code{SVector} appears A2 does not run, and neither does (viii). The toys of amendment entry
-\code{benchmark/prereg/20261212T012511Z-ec-s4-v4-index-allowlist.md} rebind the index in the same ways over a plain
-vector or an input, and main gave a wrong verdict on 15 of its 40: a false \V{} on 14, both with A2 alone and in
-the full reader (\textsf{VERIFIED-UNDER}, equally false, in the reader with A4), and a false \R{} on one, R16.
-R16 is the first wrong verdict of faults 8 to 11 that refutes: the reader printed a counterexample for a flux that
-computes no value in Julia, so a reader who takes a \R{} as a found error would look for an error that does not
-exist. That makes 27 toys in all. The second fix refuses across the whole reader (the entry's commit
-\code{16d5fda4}; its code in \code{3881ea14}): an index name is admitted only if it is a parameter declared an
-integer and every occurrence of it in the function is a read in a listed position. This allowlist replaces (viii)
-inside A2 and also runs where A2 does not. On rerunning every set after each fix, no verdict on an existing set
-changed and round 2 has no false verdict under its text-level check (fault 8), so no evaluated claim was affected at
-that level; all 27 toys are
-\U.\repro{tests/test_ec_s4_v4_a2x.py::test_main_record_shows_the_false_verified}\repro{tests/test_ec_s4_v4_ix.py::test_main_record_shows_the_false_verdicts}\repro{tests/test_ec_s4_v4_ix.py::test_step2_changes_only_where_explained}
-
-\emph{Fault 11 (2026-12-11): a false \V{} on a method Julia would not dispatch to.} When a called function has
-a single method, the reader's method resolution (since \code{22424c2b}, carried unchanged into v4) read that
-method whenever its declared types matched with their \code{\{\ldots\}} parameters dropped; the dispatch step A6
-judged only functions with two or more methods. On our toy K1 the only \code{cons2prim} takes
-\code{equations::CompressibleEulerEquations1D\{Float32\}}, and the reader read it for the claim's equations, which
-the reading models with Float64 numbers; Julia (1.10.14) has no method for those equations and throws a
-\code{MethodError}. So three of our toys came out \V{}: K1, its copy S1, and S2, which narrows the type through
-\code{where \{RealT <: Float32\}}. K1 was a gap the A6 entry disclosed; S2 showed up among the toys of amendment
-entry \code{benchmark/prereg/20261211T223154Z-ec-s4-v4-a6-single-method.md}, and the record written after main ran
-on them calls all three false. On rerunning every set, round 2 is unchanged and no set has a false verdict under
-the checks on record (for round 2, the text-level check of fault 8), so no
-evaluated claim was affected at that level. It is fixed by refusing (the entry's commit \code{3cf14112}; its code in
-\code{a06fb83e}): A6 judges a function's only method by the rule it applies to several, and a method it cannot
-show Julia calls is \U. Four of the new toys, whose method Julia does call, are refused too: a cost of the
-rule.\repro{tests/test_ec_s4_v4_a6s.py::test_main_record}\repro{tests/test_ec_s4_v4_a6s.py::test_step2_record}
-
-\emph{Fault 12 (2026-12-12): false \V{} verdicts where Julia dispatches, types or loads code differently.} To look
-for the next fault before it found us, we wrote a sweep of 53 toys over the Julia constructs the reader had not been
-tested on (keyword and default arguments, body macros and generated methods, bounds, \code{where} clauses,
-constructors, operator and conversion methods, \code{const} bindings, closures, \code{try}/\code{finally},
-broadcasting, type annotations), each with Julia's own answer. The sweep's entry is
-\code{benchmark/prereg/20261212T022126Z-ec-s4-v4-fifth-fault-sweep.md} (commit \code{185c01ce}). On main at
-\code{ce26492b} the reader gave a false yes on 17 of the 53 in each of its two stacks (\V, or
-\textsf{VERIFIED-UNDER} in the reader with A4, where Julia's flux is not entropy conservative or throws), and no
-false \R{}. Sixteen of these toys are false in both stacks; F48 is false in the full reader only, and F2 in the
-reader with A4 only, where it is the known shape of toy M6 in a stack without A6. One cause, three mechanisms. (a)
-Dispatch types were ignored where the reader resolves a helper, a constructor or the key: the only \code{ln\_mean}
-takes \code{Float32} arguments, the only one-argument constructor takes a \code{Float32}, or the key takes
-\code{CompressibleEulerEquations1D\{Float32\}}, and Julia has no method for the Float64 call. (b) Type annotations
-were skipped: a return type, a typed local or a type assertion that makes Julia throw. (c) Package code the reading
-never read changed what Julia runs: a method made by \code{eval(Meta.parse(\ldots))}, a method in an included file
-that is not \code{.jl}, Base and conversion methods (\code{literal\_pow}, \code{getindex}, \code{promote\_rule},
-\code{convert}, \code{/}) outside the closed lists of the package check, and a \code{const} binding over a function.
-Mechanisms (a) and (b) go back to the frozen reader's first commit, \code{22424c2b}. Amendment A7 refuses by default
-for all three (the entry's commit \code{e4b5a4b4}; its code in \code{7238732f}): one dispatch check at every method
-resolution the evaluation makes (A7a), no type annotation in any evaluated body (A7b), and only allowlisted
-top-level forms in every package file (A7c). Rerun under A7, with the index allowlist of fault 10, the 53 sweep toys
-give no false verdict in either stack, and the seven yeses left in each are entropy conservative in Julia. A7's own
-35 toys, on which main was false on 12 in each stack, were written together with the fix and are a regression set;
-the evidence for this fault and its fix is the sweep, written before A7. A7's rerun of the existing sets found three
-more: on the toys V1, V4 and V5 of the A4 amendment, main's \textsf{VERIFIED-UNDER} certified a flux whose only
-\code{ln\_mean} takes BigFloat or Float32 arguments, and Julia throws a \code{MethodError}. Every earlier rerun had
-counted them as right, because Julia had never run their claims and they were scored against their own
-expectation (\code{benchmark/ec\_s4/v4/out/a7/A4V\_SCORING.md} lists the toy sets scored that way). Round 2 is
-unchanged under A7, so no evaluated claim was affected under round 2's text-level check (fault 8); three verdicts on evaluated sets became \U, all for one cause
-(a method signature naming a type defined nowhere), a cost of the rule. On our own toys these five faults gave false yes verdicts and two false \R{}, each in both
-stacks it ran in: R16 of the 40 index-allowlist toys (fault 10) and D17 of A7's own 35 toys (fault 12). Faults 8 to 12 have one shape: each time
-the reader certified code it had not read, or code Julia would not run (a rebound argument, skipped statements, a
-rebound index, a method Julia would not dispatch to, and in fault 12 dispatch types, type annotations and package
-code the reading never read). The design lesson: five times, on 2026-12-11 and 2026-12-12, a rule that listed the
-bad cases let unread code through. So a reader may certify only the constructs on an explicit allowlist and must
-refuse everything else (refuse by default). For the index rule the move from a denylist to an allowlist had to be
-made twice: the first denylist sat inside A2, and the second fix is an allowlist of read positions that runs across
-the whole reader. A7 makes the same move for the remaining three mechanisms at once, across the whole
-reader.\repro{tests/test_ec_s4_v4_f5.py::test_main_record}\repro{tests/test_ec_s4_v4_a7.py::test_new_records_have_no_false_verdict}\repro{tests/test_ec_s4_v4_a7.py::test_step2}
-
-\paragraph{Our copy of SSPRK(5,4).} The 15-digit table of this method printed in our sources (two secondary
-sources, 2005 and 2009; we did not see the 2002 original) is off from the optimal method by about $10^{-14}$
-(measured). No double-precision computation can feel that; it matters only for what the printed digits certify.
-The details are a development finding, not a result (\code{benchmark/ssp54\_source\_check.md}). Read with the box
-semantics of the order kernel (\code{physverify/rk\_box.py}), each printed entry means the interval of half a unit
-in its last digit (a half-ulp), and each row sum is one more condition on that box. The printed entries differ
-from the optimal method by up to about \rn{ssp54.halfulps.about} half-ulps (measured: \rn{ssp54.halfulps}), and our
-kernel cannot certify any exact order-4 method inside the printed box (\U; the linearized shift is
-\rn{ssp54.shift} half-widths; not proven). A correct 15-digit rounding of the same method is \V{} by both of our
-independent checkers.\repro{paper_numbers.py::ssp54_source} Our stored table differs from the printed one in one
-entry, by $10^{-15}$, so that a row of its coefficients sums to exactly $1$: our exact consistency check refuses a
-row that sums to $1 + 10^{-15}$. No recorded verdict or printed number depends on that edit
-(\code{benchmark/ssp54\_dependents.md}), and under the box semantics the edit is not needed.
-
-\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).} We ran the box order kernel and a
-second checker, written by a separate clean-room model session (\code{secondmethod/}), on one shared set of
-\rn{xc.items} Butcher and Shu--Osher tables fixed before the run: exact tables, rounded copies, and seeded mutants
-of the rounded copies (\code{benchmark/crosscheck\_rk/RESULTS.md}). Both read the same typed input
-(\code{physverify/typed\_entry.py}): a decimal with fewer than $S = 6$ significant digits is the exact number
-written, a longer one its half-ulp box. So read, \rn{xc.exact} items are exact as written and \rn{xc.box} have at
-least one box entry: \rn{xc.box.order} order claims and \rn{xc.box.reach} claims about an SSP coefficient, which
-our kernel does not decide on a box. Measured: where both decide they disagree on \rn{xc.disagree} items, and on
-the \rn{xc.keyed} items with a known answer neither contradicts the key (\rn{xc.keymiss} misses). The case we
-required, SSPRK(3,3) with a typo in one coefficient and its integers written as `1.0' and `0.0', is \R{} by both:
-under the typed rule those entries are exact, and the order-1 condition $\sum_i b_i = 1$ already fails.
-
-Some decisions are one-sided, and they are not agreement. On \rn{xc.oursonly.verified} items (the two printings of
-SSPRK(5,4) at order 3) our kernel says \V{} and the second checker \U, so those \V{} have no independent key. The
-first run had \rn{xc.firstrun.secondonly} items on which the second checker said \V{} and ours \U: where short
-entries are exact, the box has fewer free entries than conditions, and our kernel had no way to certify such a box.
-We then added an exact-witness step to our kernel (try the simplest rationals in each box entry, check every order
-condition exactly at that point, and re-check the witness in the independent re-checker) and re-ran the whole set.
-An example from the set: the classical RK4 method rounded to \rn{xc.ex.places} places, with the entries of $A$
-written exactly, prints $b = (\rn{xc.ex.b})$. Each of these has $S$ or more significant digits, so each is a box;
-\rn{xc.ex.entry} is the box $[\rn{xc.ex.lo}, \rn{xc.ex.hi}]$, which contains \rn{xc.ex.entry.witness}
-(Figure~\ref{fig:printedbox}(b)). The first
-point the step tries, $b = (\rn{xc.ex.witness})$, lies in the box, and all \rn{xc.ex.conditions} order conditions up
-to order \rn{xc.ex.order} hold exactly there, so the box contains a method of order \rn{xc.ex.order}. A \V{} on a
-box reads `a method in the box has order $p$', with its witness; it never says that the printed method has order
-$p$. The step was designed after seeing these \rn{xc.firstrun.secondonly} items, so this shows only that it
-closes them; it is no evidence of reach on tables we have not seen. Those \rn{xc.firstrun.secondonly} items
-became \V{} by a witness, no other verdict moved, and the second checker now decides no item that ours leaves \U.
-Both checkers now say \V{} on these items, but our step was built while looking at them, so this is not
-independent agreement (judgement). Of our \rn{xc.box.verified} \V{} on the \rn{xc.box.order} order claims read as
-boxes, \rn{xc.witness.verified} rest on an exact witness and \rn{xc.krawczyk.verified} on a Krawczyk certificate;
-\rn{xc.box.refuted} are \R{} and \rn{xc.unknown} \U. The Krawczyk items and the first run's one-sided items are
-disjoint (\rn{xc.overlap} in common): the Krawczyk items were \V{} in the first run already, and every one-sided
-item of the first run is now \V{} by a witness. The step ran on \rn{xc.step.ran} items (a box, and no condition
-excluded over it). It found a witness on \rn{xc.witness.verified}. On \rn{xc.step.exhausted} it tried every
-candidate point without finding one, and Krawczyk then gave \V. On \rn{xc.witness.boundhit} it stopped at its bound
-of \rn{xc.witness.bound} points; of these, Krawczyk gave \V{} on \rn{xc.boundhit.krawczyk} and
-\rn{xc.boundhit.unknown} stayed \U.
-
-Ours is \U{} on \rn{xc.unknown} items in all, the same \rn{xc.boundhit.unknown}: Gill's table at order 4 in
-\rn{xc.unknown.gill} rounded copies with the structural entries exact (its exact entries involve $\sqrt 2$), and the
-two printings of SSPRK(5,4) at order 4. In each the witness search found none within its bound, and
-Table~\ref{tab:xc-unknown} gives, from the records, why no Krawczyk certificate closed it. On the keyed items ours
-is \U{} on \rn{xc.unknown.keyed} and the second checker on \rn{xc.second.unknown.keyed}, and they are the same
-items: the two longer roundings of Gill. The shortest has no key, because its entry \rn{xc.gill.short} has fewer
-than $S$ significant digits, so it is exact, and the exact method is not in the box. On the printed SSPRK(5,4) at
-order 4 the second checker ran \rn{xc.second.ssp54.seconds}\,s against a limit of \rn{xc.second.timeout}\,s, so
-whether it times out there depends on the machine (on the other printing it reached the limit). A timeout is
-recorded as its own verdict, TIMEOUT, never folded into \U, and SSPRK(5,4) has no key; so on a slower machine that
-item moves from \U{} to TIMEOUT for the second checker, and no disagreement or key count changes. The threshold $S$
-was varied (measured): at $S = 4$, \rn{xc.sfour.ours} of our verdicts and \rn{xc.sfour.second} of the second
-checker's change; at $S = 10$, which changes the typed input of \rn{xc.sten.changed} items, \rn{xc.sten.ours} and
-\rn{xc.sten.second}, with \rn{xc.sten.disagree} disagreements.\repro{paper_numbers.py::crosscheck_rk}
-
-\begin{table}[htbp]
-\centering\footnotesize
-\input{xc_unknown_table.tex}
-\caption[Where our order kernel stays UNKNOWN in the cross-check]{The \rv{xc.unknown} items of the cross-check on
-which our order kernel says \U{} (development, not a result), from \protect\code{results\_S6.jsonl}. In each the
-exact-witness search reached its bound of \rv{xc.witness.bound} points first. Places: decimal places of the box
-entries. Key: the known answer, where there is one. Why: the last clause of our kernel's reason, shortened. Second checker:
-its verdict and wall time; TIMEOUT is its own verdict at our limit of \rv{xc.second.timeout}\,s.}
-\label{tab:xc-unknown}
-\end{table}
+\emph{J0 and J0b: Julia runs every yes of the reader (a precondition, not a proof).} After faults 8 to 12 every
+yes of the reader goes through a gate, J0: a \V{} or \textsf{VERIFIED-UNDER} is kept only if Julia loads the package as recorded,
+evaluates the flux at 28 fixed points, names with \code{which()} the method the reader read, and agrees with the
+reader's exact value at the points it counts; otherwise the verdict is \U. J0b adds point builders for more systems
+and a call path for the normal-direction signature. Before the gate, the toy sets with Julia records had
+\rn{ecj0.false} cases with a false yes; after it, \rn{ecj0.false.after}. On round 2's stored cases J0b keeps all
+\rn{ecj0b.rtwos.kept} of the \rn{ecj0b.rtwos.yes} yes cases, but every one of them is labelled EC, so that run
+measures the gate's coverage, not its power to refuse a false yes. The gate compares values at its points only: it
+does not check other points, nor the series branch that a \textsf{VERIFIED-UNDER} leaves out.
+Appendix~\ref{app:trust} has the counts in full, what the gate refuses and why, and what it cannot catch.
 
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
@@ -1398,146 +1255,6 @@ division only by monomials, except in \code{stated\_identity}. Anything else is 
 above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only.
 The test against two SMT solvers covers \rn{diff.kinds} of the \rn{diff.schemekinds} scheme kinds
 (Section~\ref{sec:differential}, Table~\ref{tab:diff}); the other kinds were not compared.
-
-\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).} Outside this paper's benchmarks we also
-develop a reader that reads an entropy-conservative flux from Julia source code and decides its claim
-(\code{benchmark/ec\_s4/}). This reader is a prototype under active fault-finding. In two days we found five
-fault families in it, faults 8 to 12 of Section~\ref{sec:trust}: faults 8 to 11 on 2026-12-11 (fault 10 widened on
-2026-12-12) and fault 12 on 2026-12-12. Four of them first showed on toy sets we wrote to find faults, and fault 10
-on scratch sources; none changed an evaluated claim under round 2's text-level check (Julia evaluated each case's
-printed text at 20 points, with \code{ln\_mean} replaced by the exact log mean, without loading the package). Round 2 has since been rerun on stored cases, and J0 checked its yes verdicts end to end where it can run them, and its extension J0b all of them (fault 8; the paragraphs on J0 and J0b below).
-Checks that do not load and run the package miss whole families of faults: on
-40 adversarial toys written blind by another model family, the reader with A7 (main at \code{f8817824}) gave a false yes on 22 in the
-full reader and 25 in the reader with A4, and a false \R{} on 4 in each, where Julia loaded and ran each package;
-of 5 control toys, 4 were right and one refused in both
-(\code{benchmark/prereg/20261212T062203Z-ec-s4-v4-blind-codex1-record.md}, \code{benchmark/ec\_s4/v4/out/blind1/};
-nothing is fixed there). Where a called function has several methods, the reader must
-pick the one Julia runs. The frozen reader's most-specific rule ignores default-argument, vararg and keyword methods and
-\code{\{\ldots\}} type parameters, and can read a method Julia never dispatches to: on our toy M6, where a method
-with a default argument replaces the one the frozen reader reads, the frozen reader says \V{} of a method Julia
-never calls. The newer reader (v4 with its dispatch step A6) refuses that case (\U). On our sets, checked against
-Julia's \code{which()} for the \rn{ecdispatch.n}
-cases whose function has more than one method, \rn{ecdispatch.k} verdicts depend on it, and
-\rn{ecdispatch.nc} cases could not be checked (\code{benchmark/ec\_s4/v4/out/a6/WHICH\_A6.md}). This is tested
-on these sets, not proven: they are our own generated cases, and in every one of them the function has two
-methods.\repro{paper_numbers.py::ec_dispatch_which}\repro{tests/test_ec_s4_v4_a6_which.py::test_dead_method_toys_are_unknown_under_v4_a6}
-
-The newer reader also has a verdict \textsf{VERIFIED-UNDER}: verified under a hypothesis it states. For the
-log-mean helpers of entropy-conservative fluxes, which switch to a truncated series when their two arguments are
-close, the hypothesis is the log branch's, $H_L$: the switch quantity $q$ is at least the threshold, at every call
-of the helper. In physical terms $H_L$ leaves out nearly equal neighbouring states, that is smooth flow, which is
-exactly where the series branch runs, and the series branch's accuracy is not checked: it stays \U{} (``series
-branch''). So a \textsf{VERIFIED-UNDER} says nothing about smooth flow. We never put the frozen reader's (v3) and
-the newer reader's (v4) \V{} counts side by side without the \textsf{VERIFIED-UNDER} row: the drop in v4's \V{}
-is a relabelling to \textsf{VERIFIED-UNDER}, the same reading with its hypothesis now stated, not a loss. The refutations lost to the series branch are a real loss
-and are counted as one: on the not-EC cases of our second round of generated cases, \rn{eca4.loss} that were \R{}
-are now \U{} ``series branch'' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict
-among them under the text-level check of fault 8. These cases are now stored (\code{benchmark/ec\_s4/v4/out/r2\_stored/}),
-but J0 gates only yes verdicts, so it checked \rn{ecj0.rtwos.series.checked} of them: the text-level check is still
-their only one. This step gave a false \textsf{VERIFIED-UNDER} on two of our toys in its first version (fault 8
-above) and on five more until its helper body was read by an allowlist (fault 9), and the reader's index rule gave
-a wrong verdict on 27 (fault 10), its method resolution on three (fault 11), and its reading of dispatch types,
-type annotations and package code on 17 of the 53 toys of a sweep in each stack and on three of this step's own
-toys (fault 12); all five were found by our own toys and fixed by
-refusing.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_step2_record_against_main}
-
-\paragraph{A Julia gate on every yes (J0; a precondition, not a proof).} After faults 8 to 12 we put a gate, J0,
-in front of every yes of the reader (\code{benchmark/ec\_s4/v4/j0\_gate.py}, with its preregistration entry). A
-\V{} or \textsf{VERIFIED-UNDER} is kept only if Julia 1.10.14 (StaticArrays 1.9.26) loads the package as recorded,
-evaluates the flux at 28 fixed published points, Julia's \code{which()} names the method the reader read, and
-Julia's value agrees with the reader's exact value at every point counted (for \textsf{VERIFIED-UNDER}, the points
-where its hypothesis holds, at least 12 of them). Otherwise the verdict is \U. J0 is a precondition, not a proof:
-it checks the flux at those points only. We count cases, a case being a set and a key id: \rn{ecj0.ids.multi} key
-ids occur in more than one set, so ids alone would give \rn{ecj0.ids} with a yes and \rn{ecj0.ids.kept} kept. Applied
-retroactively to every recorded yes, on \rn{ecj0.yes} cases (\rn{ecj0.yes.rows} rows of a case and a stack;
-\code{benchmark/ec\_s4/v4/out/j0/J0\_RESULTS.md}, counted by \code{benchmark/ec\_s4/v4/j0\_cases.py}), J0 refused
-all \rn{ecj0.rtwo} of round 2's first run (\rn{ecj0.rtwo.rows} rows) as not materialisable: those cases were
-generated in memory and not stored. Round 2 was then rerun on regenerated, stored cases
-(\code{benchmark/ec\_s4/v4/out/r2\_stored/}; a new dated run, which does not re-label the first) and J0 gated every
-yes of it. Round 2 gave a yes on \rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 alone
-checked \rn{ecj0.rtwos.kept} of them end to end and kept all \rn{ecj0.rtwos.kept}; the other
-\rn{ecj0.rtwos.untested} are untested by J0 alone, not failed: \rn{ecj0.rtwos.nopoints} are on equations J0 has no
-point builder for (2D/3D Euler, shallow water), \rn{ecj0.rtwos.normal} use the normal-direction signature J0's
-driver does not call (harness fault, FAULTS row). \rn{ecj0.rtwos.false} false yes among those J0 checked. J0b,
-the next paragraph, runs all of them.
-The other \rn{ecj0.rest} cases (\rn{ecj0.rest.rows} rows) are on toy and generated sets whose bytes are on record.
-J0 keeps \rn{ecj0.kept} of them (\rn{ecj0.kept.rows} rows: \rn{ecj0.kept.v} \V{} only, \rn{ecj0.kept.vu}
-\textsf{VERIFIED-UNDER} only, and \rn{ecj0.kept.both} \V{} in one stack and \textsf{VERIFIED-UNDER} in the other)
-and refuses \rn{ecj0.rest.refused}; no case is kept in one stack and refused in another. It refuses
-\rn{ecj0.threw} because Julia threw (on loading, building the equations or at a point), \rn{ecj0.differential}
-because Julia's value differs from the reading's, \rn{ecj0.toofew} with too few points inside the stated hypothesis,
-and \rn{ecj0.nopoints} on systems J0's harness does not build (J0b builds them; next paragraph). The sets where the number of cases with a yes moved
-under J0 alone are: \rn{ecj0.moved}; in the other \rn{ecj0.samesets} it did not (the full table, per stack and verdict, is in the
-record). Before J0, the toy sets with Julia records had \rn{ecj0.false} cases with a false yes
-(\rn{ecj0.false.rows} rows): f5 \rn{ecj0.false.f5}, A7's toys \rn{ecj0.false.a7} and the blind set
-\rn{ecj0.false.blind}; after J0 they have \rn{ecj0.false.after} in either stack, and J0 keeps a yes on
-\rn{ecj0.after.f5}, \rn{ecj0.after.a7} and \rn{ecj0.after.blind} of their cases. Of the \rn{ecj0.cited} cases with a
-yes among the toys that faults 8 to 12 cite (in the stack each was cited in; \rn{ecj0.cited.rows} rows), J0 refuses
-\rn{ecj0.cited.refused}. The \rn{ecj0.cited.kept} it keeps are the A4 toys Z8 and Z9, which fault 9 tested but does
-not call false (it names Z2 and Z4--Z7): Julia's run of each is entropy conservative at the points and agrees with
-the reading. Among those it refuses, \rn{ecj0.cited.ecrefused} are also toys the paper does not call false (W2 of
-fault 8; Z1, Z3, Z11 and Z12 of fault 9), on which Julia's run is entropy conservative but J0 found no exact value
-for the reading. We call a yes that J0 refuses although Julia's run (J0's own, or an earlier Julia record) says
-entropy conservative an over-refusal; a yes on which J0 ran no Julia at all (no point builder for its equations, a
-signature its driver does not call, bytes not on record) is untested, and an untested yes is not counted as an
-over-refusal. Over every population this paragraph reports there are \rn{ecj0.over} over-refusals
-(\rn{ecj0.over.rows} rows), all \rn{ecj0.over.noexact} of them these cited toys, refused for want of an exact value
-for the reading; none is refused because Julia threw, because its value differs from the reading's, or for too few
-points. Among the retroactive yes cases there are \rn{ecj0.over.retro}, and under J0 alone \rn{ecj0.untested} are
-untested (\rn{ecj0.untested.rows} rows: round 2's first run and the \rn{ecj0.nopoints} without a point builder);
-round 2, stored has \rn{ecj0.over.rtwos}, its \rn{ecj0.rtwos.untested} refusals by J0 alone all being untested.
-With J0b (next paragraph) the untested retroactive cases are \rn{ecj0b.untested} (\rn{ecj0b.untested.rows} rows),
-round 2's first run only, and round 2, stored has \rn{ecj0b.rtwos.untested} untested and
-\rn{ecj0b.rtwos.refused} refused. Among the
-refusals, \rn{ecj0.noload} cases (\rn{ecj0.noload.rows} rows) are the reader saying yes to code that cannot load: the fragment uses a macro it never imports (\code{@load\_preference}, or \code{@muladd} imported only in a
-file nothing includes) or a type no file defines; we label them ``refused: fragment does not load as written''. A
-further \rn{ecj0.depot} cases were refused in J0's first run only because our Julia depot lacked
-MuladdMacro, a fault of our harness (Appendix~\ref{app:trust}); after the fix all pass, and no count here includes
-them as refusals. What J0 cannot catch: behaviour off its 28 points; which method a callee dispatches to (only the
-flux's own method is compared); code under \code{ext/}; the region a \textsf{VERIFIED-UNDER} excludes (nearly equal
-states, the series branch); anything Julia computes identically wrong in Float64 and BigFloat within its loose bound;
-any case whose bytes are not on record, which J0 refuses and does not check; and an equation it has no point
-builder for or a signature its driver does not call, which it leaves untested. It also compares values with the
-reading, not entropy conservation: on \rn{ecj0.keptnotec} kept cases (\rn{ecj0.keptnotec.rows} rows) J0's own
-Float64 run at the points is not entropy conservative. None of them is a false yes: in Julia's BigFloat (256-bit)
-run of the same method at the same points, and in the reader's exact values, the entropy residual is below
-\rn{ecj0.keptnotec.big} at every point the claim covers (\rn{ecj0.keptnotec.bignotec} cases not entropy conservative
-there). Both kept cases, the blind toys B27 and B37, amplify
-a Float64 rounding error on purpose (one adds $2^{54}$ times the rounding error of $u^2$, the other passes $\rho$
-through $(\rho+2^{53})-2^{53}$): the flux is entropy conservative in the reals, as the reader says, while its
-Float64 code is not, with relative residual up to \rn{ecj0.keptnotec.f64}, \rn{ecj0.keptnotec.ratio} times our
-Float64 bound of \rn{ecj0.ectol}. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
-measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
-
-\paragraph{J0b: J0 on more systems and in the normal direction (a precondition, not a proof).} J0b is J0 with point
-builders for 2D and 3D Euler, 1D and 2D shallow water and linear advection, 28 fixed points per system as for J0,
-and a second call path for a flux written with the normal-direction signature, called at a fixed list of normals
-(\code{benchmark/ec\_s4/v4/j0b\_gate.py}, with its preregistration entry; J0's own gate is unchanged and decides
-each call). On the sets J0 covers (RECORD \code{20261212T140022Z}), J0b keeps \rn{ecj0b.kept} of the
-\rn{ecj0.rest} cases (\rn{ecj0b.kept.rows} rows), where J0 alone kept \rn{ecj0.kept} (the RECORD's
-\rn{ecj0b.record.kept.rows} and \rn{ecj0b.record.jzero.kept.rows} rows also count the
-\rn{ecj0b.record.cited.rows} rows of the cited toys Z8 and Z9, which both keep and these counts leave out; the cases
-agree). The \rn{ecj0b.changed} it
-adds (\rn{ecj0b.changed.rows} rows) are frozen-toys keys that J0 had no point builder for: a primary and an S key
-each of \code{flux\_chandrashekar} (2D Euler, normal form), \code{flux\_central\_adv} (advection, normal form) and
-\code{flux\_fjordholm\_toy} (1D shallow water, orientation form). So frozen-toys moves \rn{ecj0b.moved.counts}, and no
-other set moves. Every other case keeps J0's verdict and reason; the \rn{ecj0.differential} cases refused on the
-differential are J0's; J0b refuses no case J0 kept, and it keeps \rn{ecj0b.false.kept} cases with a false yes on
-record. On round 2, stored (RECORD \code{20261212T172939Z}), J0b keeps all \rn{ecj0b.rtwos.kept} of the
-\rn{ecj0b.rtwos.yes} yes cases (\rn{ecj0b.rtwos.kept.rows} rows) and refuses \rn{ecj0b.rtwos.refused}, but all
-\rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run had no not-EC yes it could catch: it measures
-J0b's coverage, not its power to refuse a false yes. That power is shown only on fixtures and recorded rows: a
-perturbed normal-form flux fails the differential (\code{tests/test\_ec\_s4\_v4\_j0b.py}), and in the orientation
-form J0b gives J0's outcome, differential refusals included, on every 1D Euler and Burgers row of J0's sets whose
-bytes are on record. Of the
-round-2 cases, \rn{ecj0b.rtwos.normalform} are called in the normal form, among them the \rn{ecj0b.rtwos.fixed}
-Burgers cases (\rn{ecj0b.rtwos.fixed.rows} rows) that J0 refused with a MethodError; J0b keeps them, which closes
-J0's harness fault for round 2, stored (Appendix~\ref{app:trust}). What this does not show: J0b checks 28 fixed
-points per system, the listed orientations or normals, $\gamma = 1.4$, gravity $9.81$ and advection velocity
-$1.25$; it does not check other points, normals or parameter values, nor the series branch that a
-\textsf{VERIFIED-UNDER} excludes (nearly equal states, the common case in smooth flow). Round 2, stored is a new
-run on regenerated cases and does not re-label the first, in-memory run, whose \rn{ecj0.rtwo} cases stay
-untested.\repro{paper_numbers.py::ec_j0b}\repro{tests/test_ec_s4_v4_j0b.py::test_perturbed_flux_fails_the_differential}\repro{tests/test_ec_s4_v4_r2_stored_j0b.py::test_counts_are_the_recorded_ones}
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -3357,7 +3074,7 @@ stored, so its first run cannot be audited after the fact (fixed by a new dated 
 \code{benchmark/ec\_s4/v4/out/r2\_stored/}, which does not re-label the first; J0 kept every case of it that it
 checked end to end and left the rest untested, and J0b then kept every yes case of it, each one labelled EC, which
 measures J0b's coverage and not its power to refuse a false yes; paragraphs ``A Julia gate on every yes'' and
-``J0b'' of Section~\ref{sec:trust});
+``J0b'' below);
 J0's first Julia depot lacked MuladdMacro, so
 \rn{ecj0.depot} cases were refused for the environment alone (fixed; all pass, and none is counted as a J0
 refusal); J0's driver calls the flux with orientation 1, so the \rn{ecj0.rtwos.normal} round-2 cases with the
@@ -3581,6 +3298,350 @@ count of endpoints is a one-off: it is
 recorded in the test file and cannot be reproduced from the repository. The largest shortfall found is many orders
 of magnitude smaller than the gap between the two boxes that this verdict separates; we state that as a size and
 do not offer it as the reason. We have no bound on how one wrong endpoint would propagate.
+
+\paragraph{Faults 8 to 12, the Julia source reader and its gate, and the order kernel, in full.} Section~\ref{sec:trust} summarises these; the paragraphs below moved here from it unchanged.
+
+\emph{Fault 8 (2026-12-11): a false \textsf{VERIFIED-UNDER} in the Julia source reader.} The reader of Julia
+source that we develop outside this paper's benchmarks (paragraph ``A reader of Julia source'' below) has a
+verdict \textsf{VERIFIED-UNDER}: verified under a hypothesis it states. Its step A4, as merged on 2026-12-11
+(commit \code{64d9d4df}), gave a false one. A4 read a log-mean helper's arguments $x, y$ as the call's arguments
+before it read the body's assignments, so a helper that rebinds its own argument (\code{y = 2*y}, before the
+switch on our toy W7, after it on W8) was read as the log mean of the call's $(x, y)$, while its log branch
+computes the log mean of $(x, 2y)$. Both toys came out \textsf{VERIFIED-UNDER}. A false verified verdict is the
+worst kind of fault we can have. The same step also gave labels that were not true over their whole region: on W1
+a threshold literal that Julia rounds to $1.0$, so that the log branch is never taken; on W2 a package's own
+number type, read as a float; and on V1 the label held at the BigFloat point $x = 101/99$, $y = 1$, where Julia
+takes the series branch, \rn{eca4.sliver} (relative) from the log mean, because a threshold literal was read at
+its decimal value and not at the value Julia's comparison executes with. Our own toys found all of them, while
+the amendment below was being written; none was found on an evaluation-set target, and on rerunning every set no
+verdict, reason, tag or label head changed. Whether round 2's unchanged verdicts are right was checked only by a
+text-level differential against Julia: Julia evaluated each case's printed text at 20 points, with \code{ln\_mean}
+replaced by the exact log mean, without loading the package. Round 2's cases were first generated in memory and not stored; we
+have since rerun it on regenerated, stored cases (\code{benchmark/ec\_s4/v4/out/r2\_stored/}, a new dated run that
+does not re-label the first) and put every yes through J0, which kept every case it checked end to end and left
+the rest untested (paragraph ``A Julia gate on every yes'' below). Its extension J0b then ran every yes case and
+kept all of them, but every one of them is labelled EC, so that run measures J0b's coverage, not its power to
+refuse a false yes (paragraph on J0b below). Each is fixed by refusing, in amendment entry
+\code{benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md} (commit \code{9b781ce3}; its
+code in \code{42e9caca} and \code{47ffca02}): a body that rebinds an argument and an argument type whose promotion
+the reader cannot read are \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
+leaves out the point. The \rn{eca4.merged.wrong} toys that A4 as merged answered \textsf{VERIFIED-UNDER} are all
+\U.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_sliver_point_is_outside_the_label_and_inside_the_decimal_reading}
+
+\emph{Fault 9 (2026-12-11): a second false \textsf{VERIFIED-UNDER} in the same reader.} A4 (since
+\code{64d9d4df}) read the statements of a helper before the switch one by one, skipped any it could not read and
+certified what was left; it did not look at the signature, and it read \code{abs} as Julia's own even where the
+package defines one. So five of our toys came out \textsf{VERIFIED-UNDER}, and Julia shows each is false: on Z2 a
+closure, and on Z4 a \code{let} block, rebinds a local the log branch reads, which then computes twice the log mean;
+on Z5 an anonymous function rebinds the argument $y$, so the log branch computes the log mean of $(x, 2y)$; on Z6 a
+return type \code{::Int} makes the call throw at every non-integer value; on Z7 the package's \code{abs} is the
+identity, so every $x < y$ takes the series branch. Before the fix A4 gave \textsf{VERIFIED-UNDER} on 11 of the
+12 toys Z1--Z12 written for it. Our own toys found it, while amendment entry
+\code{benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md} was being written; on rerunning every
+set no verdict, reason, tag or label changed, so no evaluated claim was affected under round 2's text-level
+check (fault 8). It is fixed by refusing (the entry's commit \code{109ffd64}; its code in \code{0c1a5a29}): the helper's body is read by an allowlist, and any
+definition, statement, expression or call the reading does not model is
+\U.\repro{tests/test_ec_s4_v4_a4l.py::test_julia_on_the_toys_main_read_wrongly}\repro{tests/test_ec_s4_v4_a4l.py::test_step2_record_against_main}
+
+\emph{Fault 10 (2026-12-11): a false \V{}, and once a false \R, in the same reader.} The reader's step A2 (since \code{2cb78f9f}), which
+reads Julia's \code{SVector}, admitted an index \code{v[i]} whose name is a parameter declared an integer, and did
+not check that the body leaves that name alone. A body that rebinds it (\code{i = i / 1}, \code{i /= 1}, a tuple
+or \code{let} binding, a \code{local} declaration, or \code{orientation = orientation / 1} in the flux itself)
+makes the index the float $1.0$; the reader read it as index~1, while Julia (StaticArrays 1.9.26) throws an
+\code{ArgumentError} on an \code{SVector} indexed by a float, or does not load the method at all. So twelve of our
+toys came out \V, both with A2 alone and in the full reader, and in Julia none of their fluxes computes a value.
+Scratch sources showed it first, while amendment entry
+\code{benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md} was being written, and the entry's
+toys recorded it. The first fix (the entry's commit \code{cd787d45}; its code in \code{2d29c2fe}) made a rebound
+index name \U{} through A2's condition (viii). That condition was a denylist inside A2 and left the same hole open
+outside it: where no \code{SVector} appears A2 does not run, and neither does (viii). The toys of amendment entry
+\code{benchmark/prereg/20261212T012511Z-ec-s4-v4-index-allowlist.md} rebind the index in the same ways over a plain
+vector or an input, and main gave a wrong verdict on 15 of its 40: a false \V{} on 14, both with A2 alone and in
+the full reader (\textsf{VERIFIED-UNDER}, equally false, in the reader with A4), and a false \R{} on one, R16.
+R16 is the first wrong verdict of faults 8 to 11 that refutes: the reader printed a counterexample for a flux that
+computes no value in Julia, so a reader who takes a \R{} as a found error would look for an error that does not
+exist. That makes 27 toys in all. The second fix refuses across the whole reader (the entry's commit
+\code{16d5fda4}; its code in \code{3881ea14}): an index name is admitted only if it is a parameter declared an
+integer and every occurrence of it in the function is a read in a listed position. This allowlist replaces (viii)
+inside A2 and also runs where A2 does not. On rerunning every set after each fix, no verdict on an existing set
+changed and round 2 has no false verdict under its text-level check (fault 8), so no evaluated claim was affected at
+that level; all 27 toys are
+\U.\repro{tests/test_ec_s4_v4_a2x.py::test_main_record_shows_the_false_verified}\repro{tests/test_ec_s4_v4_ix.py::test_main_record_shows_the_false_verdicts}\repro{tests/test_ec_s4_v4_ix.py::test_step2_changes_only_where_explained}
+
+\emph{Fault 11 (2026-12-11): a false \V{} on a method Julia would not dispatch to.} When a called function has
+a single method, the reader's method resolution (since \code{22424c2b}, carried unchanged into v4) read that
+method whenever its declared types matched with their \code{\{\ldots\}} parameters dropped; the dispatch step A6
+judged only functions with two or more methods. On our toy K1 the only \code{cons2prim} takes
+\code{equations::CompressibleEulerEquations1D\{Float32\}}, and the reader read it for the claim's equations, which
+the reading models with Float64 numbers; Julia (1.10.14) has no method for those equations and throws a
+\code{MethodError}. So three of our toys came out \V{}: K1, its copy S1, and S2, which narrows the type through
+\code{where \{RealT <: Float32\}}. K1 was a gap the A6 entry disclosed; S2 showed up among the toys of amendment
+entry \code{benchmark/prereg/20261211T223154Z-ec-s4-v4-a6-single-method.md}, and the record written after main ran
+on them calls all three false. On rerunning every set, round 2 is unchanged and no set has a false verdict under
+the checks on record (for round 2, the text-level check of fault 8), so no
+evaluated claim was affected at that level. It is fixed by refusing (the entry's commit \code{3cf14112}; its code in
+\code{a06fb83e}): A6 judges a function's only method by the rule it applies to several, and a method it cannot
+show Julia calls is \U. Four of the new toys, whose method Julia does call, are refused too: a cost of the
+rule.\repro{tests/test_ec_s4_v4_a6s.py::test_main_record}\repro{tests/test_ec_s4_v4_a6s.py::test_step2_record}
+
+\emph{Fault 12 (2026-12-12): false \V{} verdicts where Julia dispatches, types or loads code differently.} To look
+for the next fault before it found us, we wrote a sweep of 53 toys over the Julia constructs the reader had not been
+tested on (keyword and default arguments, body macros and generated methods, bounds, \code{where} clauses,
+constructors, operator and conversion methods, \code{const} bindings, closures, \code{try}/\code{finally},
+broadcasting, type annotations), each with Julia's own answer. The sweep's entry is
+\code{benchmark/prereg/20261212T022126Z-ec-s4-v4-fifth-fault-sweep.md} (commit \code{185c01ce}). On main at
+\code{ce26492b} the reader gave a false yes on 17 of the 53 in each of its two stacks (\V, or
+\textsf{VERIFIED-UNDER} in the reader with A4, where Julia's flux is not entropy conservative or throws), and no
+false \R{}. Sixteen of these toys are false in both stacks; F48 is false in the full reader only, and F2 in the
+reader with A4 only, where it is the known shape of toy M6 in a stack without A6. One cause, three mechanisms. (a)
+Dispatch types were ignored where the reader resolves a helper, a constructor or the key: the only \code{ln\_mean}
+takes \code{Float32} arguments, the only one-argument constructor takes a \code{Float32}, or the key takes
+\code{CompressibleEulerEquations1D\{Float32\}}, and Julia has no method for the Float64 call. (b) Type annotations
+were skipped: a return type, a typed local or a type assertion that makes Julia throw. (c) Package code the reading
+never read changed what Julia runs: a method made by \code{eval(Meta.parse(\ldots))}, a method in an included file
+that is not \code{.jl}, Base and conversion methods (\code{literal\_pow}, \code{getindex}, \code{promote\_rule},
+\code{convert}, \code{/}) outside the closed lists of the package check, and a \code{const} binding over a function.
+Mechanisms (a) and (b) go back to the frozen reader's first commit, \code{22424c2b}. Amendment A7 refuses by default
+for all three (the entry's commit \code{e4b5a4b4}; its code in \code{7238732f}): one dispatch check at every method
+resolution the evaluation makes (A7a), no type annotation in any evaluated body (A7b), and only allowlisted
+top-level forms in every package file (A7c). Rerun under A7, with the index allowlist of fault 10, the 53 sweep toys
+give no false verdict in either stack, and the seven yeses left in each are entropy conservative in Julia. A7's own
+35 toys, on which main was false on 12 in each stack, were written together with the fix and are a regression set;
+the evidence for this fault and its fix is the sweep, written before A7. A7's rerun of the existing sets found three
+more: on the toys V1, V4 and V5 of the A4 amendment, main's \textsf{VERIFIED-UNDER} certified a flux whose only
+\code{ln\_mean} takes BigFloat or Float32 arguments, and Julia throws a \code{MethodError}. Every earlier rerun had
+counted them as right, because Julia had never run their claims and they were scored against their own
+expectation (\code{benchmark/ec\_s4/v4/out/a7/A4V\_SCORING.md} lists the toy sets scored that way). Round 2 is
+unchanged under A7, so no evaluated claim was affected under round 2's text-level check (fault 8); three verdicts on evaluated sets became \U, all for one cause
+(a method signature naming a type defined nowhere), a cost of the rule. On our own toys these five faults gave false yes verdicts and two false \R{}, each in both
+stacks it ran in: R16 of the 40 index-allowlist toys (fault 10) and D17 of A7's own 35 toys (fault 12). Faults 8 to 12 have one shape: each time
+the reader certified code it had not read, or code Julia would not run (a rebound argument, skipped statements, a
+rebound index, a method Julia would not dispatch to, and in fault 12 dispatch types, type annotations and package
+code the reading never read). The design lesson: five times, on 2026-12-11 and 2026-12-12, a rule that listed the
+bad cases let unread code through. So a reader may certify only the constructs on an explicit allowlist and must
+refuse everything else (refuse by default). For the index rule the move from a denylist to an allowlist had to be
+made twice: the first denylist sat inside A2, and the second fix is an allowlist of read positions that runs across
+the whole reader. A7 makes the same move for the remaining three mechanisms at once, across the whole
+reader.\repro{tests/test_ec_s4_v4_f5.py::test_main_record}\repro{tests/test_ec_s4_v4_a7.py::test_new_records_have_no_false_verdict}\repro{tests/test_ec_s4_v4_a7.py::test_step2}
+
+\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).} Outside this paper's benchmarks we also
+develop a reader that reads an entropy-conservative flux from Julia source code and decides its claim
+(\code{benchmark/ec\_s4/}). This reader is a prototype under active fault-finding. In two days we found five
+fault families in it, faults 8 to 12 above: faults 8 to 11 on 2026-12-11 (fault 10 widened on
+2026-12-12) and fault 12 on 2026-12-12. Four of them first showed on toy sets we wrote to find faults, and fault 10
+on scratch sources; none changed an evaluated claim under round 2's text-level check (Julia evaluated each case's
+printed text at 20 points, with \code{ln\_mean} replaced by the exact log mean, without loading the package). Round 2 has since been rerun on stored cases, and J0 checked its yes verdicts end to end where it can run them, and its extension J0b all of them (fault 8; the paragraphs on J0 and J0b below).
+Checks that do not load and run the package miss whole families of faults: on
+40 adversarial toys written blind by another model family, the reader with A7 (main at \code{f8817824}) gave a false yes on 22 in the
+full reader and 25 in the reader with A4, and a false \R{} on 4 in each, where Julia loaded and ran each package;
+of 5 control toys, 4 were right and one refused in both
+(\code{benchmark/prereg/20261212T062203Z-ec-s4-v4-blind-codex1-record.md}, \code{benchmark/ec\_s4/v4/out/blind1/};
+nothing is fixed there). Where a called function has several methods, the reader must
+pick the one Julia runs. The frozen reader's most-specific rule ignores default-argument, vararg and keyword methods and
+\code{\{\ldots\}} type parameters, and can read a method Julia never dispatches to: on our toy M6, where a method
+with a default argument replaces the one the frozen reader reads, the frozen reader says \V{} of a method Julia
+never calls. The newer reader (v4 with its dispatch step A6) refuses that case (\U). On our sets, checked against
+Julia's \code{which()} for the \rn{ecdispatch.n}
+cases whose function has more than one method, \rn{ecdispatch.k} verdicts depend on it, and
+\rn{ecdispatch.nc} cases could not be checked (\code{benchmark/ec\_s4/v4/out/a6/WHICH\_A6.md}). This is tested
+on these sets, not proven: they are our own generated cases, and in every one of them the function has two
+methods.\repro{paper_numbers.py::ec_dispatch_which}\repro{tests/test_ec_s4_v4_a6_which.py::test_dead_method_toys_are_unknown_under_v4_a6}
+
+The newer reader also has a verdict \textsf{VERIFIED-UNDER}: verified under a hypothesis it states. For the
+log-mean helpers of entropy-conservative fluxes, which switch to a truncated series when their two arguments are
+close, the hypothesis is the log branch's, $H_L$: the switch quantity $q$ is at least the threshold, at every call
+of the helper. In physical terms $H_L$ leaves out nearly equal neighbouring states, that is smooth flow, which is
+exactly where the series branch runs, and the series branch's accuracy is not checked: it stays \U{} (``series
+branch''). So a \textsf{VERIFIED-UNDER} says nothing about smooth flow. We never put the frozen reader's (v3) and
+the newer reader's (v4) \V{} counts side by side without the \textsf{VERIFIED-UNDER} row: the drop in v4's \V{}
+is a relabelling to \textsf{VERIFIED-UNDER}, the same reading with its hypothesis now stated, not a loss. The refutations lost to the series branch are a real loss
+and are counted as one: on the not-EC cases of our second round of generated cases, \rn{eca4.loss} that were \R{}
+are now \U{} ``series branch'' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict
+among them under the text-level check of fault 8. These cases are now stored (\code{benchmark/ec\_s4/v4/out/r2\_stored/}),
+but J0 gates only yes verdicts, so it checked \rn{ecj0.rtwos.series.checked} of them: the text-level check is still
+their only one. This step gave a false \textsf{VERIFIED-UNDER} on two of our toys in its first version (fault 8
+above) and on five more until its helper body was read by an allowlist (fault 9), and the reader's index rule gave
+a wrong verdict on 27 (fault 10), its method resolution on three (fault 11), and its reading of dispatch types,
+type annotations and package code on 17 of the 53 toys of a sweep in each stack and on three of this step's own
+toys (fault 12); all five were found by our own toys and fixed by
+refusing.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_step2_record_against_main}
+
+\paragraph{A Julia gate on every yes (J0; a precondition, not a proof).} After faults 8 to 12 we put a gate, J0,
+in front of every yes of the reader (\code{benchmark/ec\_s4/v4/j0\_gate.py}, with its preregistration entry). A
+\V{} or \textsf{VERIFIED-UNDER} is kept only if Julia 1.10.14 (StaticArrays 1.9.26) loads the package as recorded,
+evaluates the flux at 28 fixed published points, Julia's \code{which()} names the method the reader read, and
+Julia's value agrees with the reader's exact value at every point counted (for \textsf{VERIFIED-UNDER}, the points
+where its hypothesis holds, at least 12 of them). Otherwise the verdict is \U. J0 is a precondition, not a proof:
+it checks the flux at those points only. We count cases, a case being a set and a key id: \rn{ecj0.ids.multi} key
+ids occur in more than one set, so ids alone would give \rn{ecj0.ids} with a yes and \rn{ecj0.ids.kept} kept. Applied
+retroactively to every recorded yes, on \rn{ecj0.yes} cases (\rn{ecj0.yes.rows} rows of a case and a stack;
+\code{benchmark/ec\_s4/v4/out/j0/J0\_RESULTS.md}, counted by \code{benchmark/ec\_s4/v4/j0\_cases.py}), J0 refused
+all \rn{ecj0.rtwo} of round 2's first run (\rn{ecj0.rtwo.rows} rows) as not materialisable: those cases were
+generated in memory and not stored. Round 2 was then rerun on regenerated, stored cases
+(\code{benchmark/ec\_s4/v4/out/r2\_stored/}; a new dated run, which does not re-label the first) and J0 gated every
+yes of it. Round 2 gave a yes on \rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 alone
+checked \rn{ecj0.rtwos.kept} of them end to end and kept all \rn{ecj0.rtwos.kept}; the other
+\rn{ecj0.rtwos.untested} are untested by J0 alone, not failed: \rn{ecj0.rtwos.nopoints} are on equations J0 has no
+point builder for (2D/3D Euler, shallow water), \rn{ecj0.rtwos.normal} use the normal-direction signature J0's
+driver does not call (harness fault, FAULTS row). \rn{ecj0.rtwos.false} false yes among those J0 checked. J0b,
+the next paragraph, runs all of them.
+The other \rn{ecj0.rest} cases (\rn{ecj0.rest.rows} rows) are on toy and generated sets whose bytes are on record.
+J0 keeps \rn{ecj0.kept} of them (\rn{ecj0.kept.rows} rows: \rn{ecj0.kept.v} \V{} only, \rn{ecj0.kept.vu}
+\textsf{VERIFIED-UNDER} only, and \rn{ecj0.kept.both} \V{} in one stack and \textsf{VERIFIED-UNDER} in the other)
+and refuses \rn{ecj0.rest.refused}; no case is kept in one stack and refused in another. It refuses
+\rn{ecj0.threw} because Julia threw (on loading, building the equations or at a point), \rn{ecj0.differential}
+because Julia's value differs from the reading's, \rn{ecj0.toofew} with too few points inside the stated hypothesis,
+and \rn{ecj0.nopoints} on systems J0's harness does not build (J0b builds them; next paragraph). The sets where the number of cases with a yes moved
+under J0 alone are: \rn{ecj0.moved}; in the other \rn{ecj0.samesets} it did not (the full table, per stack and verdict, is in the
+record). Before J0, the toy sets with Julia records had \rn{ecj0.false} cases with a false yes
+(\rn{ecj0.false.rows} rows): f5 \rn{ecj0.false.f5}, A7's toys \rn{ecj0.false.a7} and the blind set
+\rn{ecj0.false.blind}; after J0 they have \rn{ecj0.false.after} in either stack, and J0 keeps a yes on
+\rn{ecj0.after.f5}, \rn{ecj0.after.a7} and \rn{ecj0.after.blind} of their cases. Of the \rn{ecj0.cited} cases with a
+yes among the toys that faults 8 to 12 cite (in the stack each was cited in; \rn{ecj0.cited.rows} rows), J0 refuses
+\rn{ecj0.cited.refused}. The \rn{ecj0.cited.kept} it keeps are the A4 toys Z8 and Z9, which fault 9 tested but does
+not call false (it names Z2 and Z4--Z7): Julia's run of each is entropy conservative at the points and agrees with
+the reading. Among those it refuses, \rn{ecj0.cited.ecrefused} are also toys the paper does not call false (W2 of
+fault 8; Z1, Z3, Z11 and Z12 of fault 9), on which Julia's run is entropy conservative but J0 found no exact value
+for the reading. We call a yes that J0 refuses although Julia's run (J0's own, or an earlier Julia record) says
+entropy conservative an over-refusal; a yes on which J0 ran no Julia at all (no point builder for its equations, a
+signature its driver does not call, bytes not on record) is untested, and an untested yes is not counted as an
+over-refusal. Over every population this paragraph reports there are \rn{ecj0.over} over-refusals
+(\rn{ecj0.over.rows} rows), all \rn{ecj0.over.noexact} of them these cited toys, refused for want of an exact value
+for the reading; none is refused because Julia threw, because its value differs from the reading's, or for too few
+points. Among the retroactive yes cases there are \rn{ecj0.over.retro}, and under J0 alone \rn{ecj0.untested} are
+untested (\rn{ecj0.untested.rows} rows: round 2's first run and the \rn{ecj0.nopoints} without a point builder);
+round 2, stored has \rn{ecj0.over.rtwos}, its \rn{ecj0.rtwos.untested} refusals by J0 alone all being untested.
+With J0b (next paragraph) the untested retroactive cases are \rn{ecj0b.untested} (\rn{ecj0b.untested.rows} rows),
+round 2's first run only, and round 2, stored has \rn{ecj0b.rtwos.untested} untested and
+\rn{ecj0b.rtwos.refused} refused. Among the
+refusals, \rn{ecj0.noload} cases (\rn{ecj0.noload.rows} rows) are the reader saying yes to code that cannot load: the fragment uses a macro it never imports (\code{@load\_preference}, or \code{@muladd} imported only in a
+file nothing includes) or a type no file defines; we label them ``refused: fragment does not load as written''. A
+further \rn{ecj0.depot} cases were refused in J0's first run only because our Julia depot lacked
+MuladdMacro, a fault of our harness (paragraph ``The rows of \code{docs/FAULTS.md}'' above); after the fix all pass, and no count here includes
+them as refusals. What J0 cannot catch: behaviour off its 28 points; which method a callee dispatches to (only the
+flux's own method is compared); code under \code{ext/}; the region a \textsf{VERIFIED-UNDER} excludes (nearly equal
+states, the series branch); anything Julia computes identically wrong in Float64 and BigFloat within its loose bound;
+any case whose bytes are not on record, which J0 refuses and does not check; and an equation it has no point
+builder for or a signature its driver does not call, which it leaves untested. It also compares values with the
+reading, not entropy conservation: on \rn{ecj0.keptnotec} kept cases (\rn{ecj0.keptnotec.rows} rows) J0's own
+Float64 run at the points is not entropy conservative. None of them is a false yes: in Julia's BigFloat (256-bit)
+run of the same method at the same points, and in the reader's exact values, the entropy residual is below
+\rn{ecj0.keptnotec.big} at every point the claim covers (\rn{ecj0.keptnotec.bignotec} cases not entropy conservative
+there). Both kept cases, the blind toys B27 and B37, amplify
+a Float64 rounding error on purpose (one adds $2^{54}$ times the rounding error of $u^2$, the other passes $\rho$
+through $(\rho+2^{53})-2^{53}$): the flux is entropy conservative in the reals, as the reader says, while its
+Float64 code is not, with relative residual up to \rn{ecj0.keptnotec.f64}, \rn{ecj0.keptnotec.ratio} times our
+Float64 bound of \rn{ecj0.ectol}. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
+measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
+
+\paragraph{J0b: J0 on more systems and in the normal direction (a precondition, not a proof).} J0b is J0 with point
+builders for 2D and 3D Euler, 1D and 2D shallow water and linear advection, 28 fixed points per system as for J0,
+and a second call path for a flux written with the normal-direction signature, called at a fixed list of normals
+(\code{benchmark/ec\_s4/v4/j0b\_gate.py}, with its preregistration entry; J0's own gate is unchanged and decides
+each call). On the sets J0 covers (RECORD \code{20261212T140022Z}), J0b keeps \rn{ecj0b.kept} of the
+\rn{ecj0.rest} cases (\rn{ecj0b.kept.rows} rows), where J0 alone kept \rn{ecj0.kept} (the RECORD's
+\rn{ecj0b.record.kept.rows} and \rn{ecj0b.record.jzero.kept.rows} rows also count the
+\rn{ecj0b.record.cited.rows} rows of the cited toys Z8 and Z9, which both keep and these counts leave out; the cases
+agree). The \rn{ecj0b.changed} it
+adds (\rn{ecj0b.changed.rows} rows) are frozen-toys keys that J0 had no point builder for: a primary and an S key
+each of \code{flux\_chandrashekar} (2D Euler, normal form), \code{flux\_central\_adv} (advection, normal form) and
+\code{flux\_fjordholm\_toy} (1D shallow water, orientation form). So frozen-toys moves \rn{ecj0b.moved.counts}, and no
+other set moves. Every other case keeps J0's verdict and reason; the \rn{ecj0.differential} cases refused on the
+differential are J0's; J0b refuses no case J0 kept, and it keeps \rn{ecj0b.false.kept} cases with a false yes on
+record. On round 2, stored (RECORD \code{20261212T172939Z}), J0b keeps all \rn{ecj0b.rtwos.kept} of the
+\rn{ecj0b.rtwos.yes} yes cases (\rn{ecj0b.rtwos.kept.rows} rows) and refuses \rn{ecj0b.rtwos.refused}, but all
+\rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run had no not-EC yes it could catch: it measures
+J0b's coverage, not its power to refuse a false yes. That power is shown only on fixtures and recorded rows: a
+perturbed normal-form flux fails the differential (\code{tests/test\_ec\_s4\_v4\_j0b.py}), and in the orientation
+form J0b gives J0's outcome, differential refusals included, on every 1D Euler and Burgers row of J0's sets whose
+bytes are on record. Of the
+round-2 cases, \rn{ecj0b.rtwos.normalform} are called in the normal form, among them the \rn{ecj0b.rtwos.fixed}
+Burgers cases (\rn{ecj0b.rtwos.fixed.rows} rows) that J0 refused with a MethodError; J0b keeps them, which closes
+J0's harness fault for round 2, stored (paragraph ``The rows of \code{docs/FAULTS.md}'' above). What this does not show: J0b checks 28 fixed
+points per system, the listed orientations or normals, $\gamma = 1.4$, gravity $9.81$ and advection velocity
+$1.25$; it does not check other points, normals or parameter values, nor the series branch that a
+\textsf{VERIFIED-UNDER} excludes (nearly equal states, the common case in smooth flow). Round 2, stored is a new
+run on regenerated cases and does not re-label the first, in-memory run, whose \rn{ecj0.rtwo} cases stay
+untested.\repro{paper_numbers.py::ec_j0b}\repro{tests/test_ec_s4_v4_j0b.py::test_perturbed_flux_fails_the_differential}\repro{tests/test_ec_s4_v4_r2_stored_j0b.py::test_counts_are_the_recorded_ones}
+
+\paragraph{Our copy of SSPRK(5,4).} The 15-digit table of this method printed in our sources (two secondary
+sources, 2005 and 2009; we did not see the 2002 original) is off from the optimal method by about $10^{-14}$
+(measured). No double-precision computation can feel that; it matters only for what the printed digits certify.
+The details are a development finding, not a result (\code{benchmark/ssp54\_source\_check.md}). Read with the box
+semantics of the order kernel (\code{physverify/rk\_box.py}), each printed entry means the interval of half a unit
+in its last digit (a half-ulp), and each row sum is one more condition on that box. The printed entries differ
+from the optimal method by up to about \rn{ssp54.halfulps.about} half-ulps (measured: \rn{ssp54.halfulps}), and our
+kernel cannot certify any exact order-4 method inside the printed box (\U; the linearized shift is
+\rn{ssp54.shift} half-widths; not proven). A correct 15-digit rounding of the same method is \V{} by both of our
+independent checkers.\repro{paper_numbers.py::ssp54_source} Our stored table differs from the printed one in one
+entry, by $10^{-15}$, so that a row of its coefficients sums to exactly $1$: our exact consistency check refuses a
+row that sums to $1 + 10^{-15}$. No recorded verdict or printed number depends on that edit
+(\code{benchmark/ssp54\_dependents.md}), and under the box semantics the edit is not needed.
+
+\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).} We ran the box order kernel and a
+second checker, written by a separate clean-room model session (\code{secondmethod/}), on one shared set of
+\rn{xc.items} Butcher and Shu--Osher tables fixed before the run: exact tables, rounded copies, and seeded mutants
+of the rounded copies (\code{benchmark/crosscheck\_rk/RESULTS.md}). Both read the same typed input
+(\code{physverify/typed\_entry.py}): a decimal with fewer than $S = 6$ significant digits is the exact number
+written, a longer one its half-ulp box. So read, \rn{xc.exact} items are exact as written and \rn{xc.box} have at
+least one box entry: \rn{xc.box.order} order claims and \rn{xc.box.reach} claims about an SSP coefficient, which
+our kernel does not decide on a box. Measured: where both decide they disagree on \rn{xc.disagree} items, and on
+the \rn{xc.keyed} items with a known answer neither contradicts the key (\rn{xc.keymiss} misses). The case we
+required, SSPRK(3,3) with a typo in one coefficient and its integers written as `1.0' and `0.0', is \R{} by both:
+under the typed rule those entries are exact, and the order-1 condition $\sum_i b_i = 1$ already fails.
+
+Some decisions are one-sided, and they are not agreement. On \rn{xc.oursonly.verified} items (the two printings of
+SSPRK(5,4) at order 3) our kernel says \V{} and the second checker \U, so those \V{} have no independent key. The
+first run had \rn{xc.firstrun.secondonly} items on which the second checker said \V{} and ours \U: where short
+entries are exact, the box has fewer free entries than conditions, and our kernel had no way to certify such a box.
+We then added an exact-witness step to our kernel (try the simplest rationals in each box entry, check every order
+condition exactly at that point, and re-check the witness in the independent re-checker) and re-ran the whole set.
+An example from the set: the classical RK4 method rounded to \rn{xc.ex.places} places, with the entries of $A$
+written exactly, prints $b = (\rn{xc.ex.b})$. Each of these has $S$ or more significant digits, so each is a box;
+\rn{xc.ex.entry} is the box $[\rn{xc.ex.lo}, \rn{xc.ex.hi}]$, which contains \rn{xc.ex.entry.witness}
+(Figure~\ref{fig:printedbox}(b)). The first
+point the step tries, $b = (\rn{xc.ex.witness})$, lies in the box, and all \rn{xc.ex.conditions} order conditions up
+to order \rn{xc.ex.order} hold exactly there, so the box contains a method of order \rn{xc.ex.order}. A \V{} on a
+box reads `a method in the box has order $p$', with its witness; it never says that the printed method has order
+$p$. The step was designed after seeing these \rn{xc.firstrun.secondonly} items, so this shows only that it
+closes them; it is no evidence of reach on tables we have not seen. Those \rn{xc.firstrun.secondonly} items
+became \V{} by a witness, no other verdict moved, and the second checker now decides no item that ours leaves \U.
+Both checkers now say \V{} on these items, but our step was built while looking at them, so this is not
+independent agreement (judgement). Of our \rn{xc.box.verified} \V{} on the \rn{xc.box.order} order claims read as
+boxes, \rn{xc.witness.verified} rest on an exact witness and \rn{xc.krawczyk.verified} on a Krawczyk certificate;
+\rn{xc.box.refuted} are \R{} and \rn{xc.unknown} \U. The Krawczyk items and the first run's one-sided items are
+disjoint (\rn{xc.overlap} in common): the Krawczyk items were \V{} in the first run already, and every one-sided
+item of the first run is now \V{} by a witness. The step ran on \rn{xc.step.ran} items (a box, and no condition
+excluded over it). It found a witness on \rn{xc.witness.verified}. On \rn{xc.step.exhausted} it tried every
+candidate point without finding one, and Krawczyk then gave \V. On \rn{xc.witness.boundhit} it stopped at its bound
+of \rn{xc.witness.bound} points; of these, Krawczyk gave \V{} on \rn{xc.boundhit.krawczyk} and
+\rn{xc.boundhit.unknown} stayed \U.
+
+Ours is \U{} on \rn{xc.unknown} items in all, the same \rn{xc.boundhit.unknown}: Gill's table at order 4 in
+\rn{xc.unknown.gill} rounded copies with the structural entries exact (its exact entries involve $\sqrt 2$), and the
+two printings of SSPRK(5,4) at order 4. In each the witness search found none within its bound, and
+Table~\ref{tab:xc-unknown} gives, from the records, why no Krawczyk certificate closed it. On the keyed items ours
+is \U{} on \rn{xc.unknown.keyed} and the second checker on \rn{xc.second.unknown.keyed}, and they are the same
+items: the two longer roundings of Gill. The shortest has no key, because its entry \rn{xc.gill.short} has fewer
+than $S$ significant digits, so it is exact, and the exact method is not in the box. On the printed SSPRK(5,4) at
+order 4 the second checker ran \rn{xc.second.ssp54.seconds}\,s against a limit of \rn{xc.second.timeout}\,s, so
+whether it times out there depends on the machine (on the other printing it reached the limit). A timeout is
+recorded as its own verdict, TIMEOUT, never folded into \U, and SSPRK(5,4) has no key; so on a slower machine that
+item moves from \U{} to TIMEOUT for the second checker, and no disagreement or key count changes. The threshold $S$
+was varied (measured): at $S = 4$, \rn{xc.sfour.ours} of our verdicts and \rn{xc.sfour.second} of the second
+checker's change; at $S = 10$, which changes the typed input of \rn{xc.sten.changed} items, \rn{xc.sten.ours} and
+\rn{xc.sten.second}, with \rn{xc.sten.disagree} disagreements.\repro{paper_numbers.py::crosscheck_rk}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\input{xc_unknown_table.tex}
+\caption[Where our order kernel stays UNKNOWN in the cross-check]{The \rv{xc.unknown} items of the cross-check on
+which our order kernel says \U{} (development, not a result), from \protect\code{results\_S6.jsonl}. In each the
+exact-witness search reached its bound of \rv{xc.witness.bound} points first. Places: decimal places of the box
+entries. Key: the known answer, where there is one. Why: the last clause of our kernel's reason, shortened. Second checker:
+its verdict and wall time; TIMEOUT is its own verdict at our limit of \rv{xc.second.timeout}\,s.}
+\label{tab:xc-unknown}
+\end{table}
 
 \paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
 an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says

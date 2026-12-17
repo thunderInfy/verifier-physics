@@ -2266,6 +2266,13 @@ def _pilot() -> str:
     return " ".join(tex[a:tex.index("\\section{", a)].split())
 
 
+def _trust_app() -> str:
+    """The appendix section app:trust, whitespace squeezed. The structure pass after the outsider read of build
+    7c6b0b6 moved there, word for word, faults 8 to 12 in full, the Julia source reader with its gate (J0, J0b),
+    our copy of SSPRK(5,4) and the order-kernel cross-check; sec:trust keeps a summary of each and a schematic."""
+    return _section("app:trust")
+
+
 def test_units_table_is_the_frozen_record():
     """The one sentence that the results carry through every counting unit, pinned to the frozen files of outside
     set 1 (held-out half): the sentence printed is the item file's, character for character once the markup is
@@ -2894,12 +2901,14 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "A third fault of the Julia source reader under development",
         "A fourth fault of the Julia source reader under development",
         "A fifth fault of the Julia source reader under development"] and t["told: Julia reader"] == "5"
-    assert "\\emph{Fault 8 (2026-12-11): a false \\textsf{VERIFIED-UNDER} in the Julia source reader.}" in _body()
-    assert "\\emph{Fault 9 (2026-12-11): a second false \\textsf{VERIFIED-UNDER} in the same reader.}" in _body()
-    assert "\\emph{Fault 10 (2026-12-11): a false \\V{}, and once a false \\R, in the same reader.}" in _body()
-    assert "\\emph{Fault 11 (2026-12-11): a false \\V{} on a method Julia would not dispatch to.}" in _body()
+    moved = _trust_app()                                     # faults 8 to 12 in full: app:trust since the structure pass
+    assert "\\emph{Fault 8 (2026-12-11): a false \\textsf{VERIFIED-UNDER} in the Julia source reader.}" in moved
+    assert "\\emph{Fault 9 (2026-12-11): a second false \\textsf{VERIFIED-UNDER} in the same reader.}" in moved
+    assert "\\emph{Fault 10 (2026-12-11): a false \\V{}, and once a false \\R, in the same reader.}" in moved
+    assert "\\emph{Fault 11 (2026-12-11): a false \\V{} on a method Julia would not dispatch to.}" in moved
     assert ("\\emph{Fault 12 (2026-12-12): false \\V{} verdicts where Julia dispatches, types or loads code "
-            "differently.}") in _body()
+            "differently.}") in moved
+    assert "\\emph{Faults 8 to 12 (2026-12-11 and 2026-12-12): false yes verdicts" in _section("sec:trust")
     assert (t["told"], t["told rows"]) == ("12", "14") and 4 + 1 + 1 + 1 + 5 == 12 and 4 + 1 + 1 + 3 + 5 == 14
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
     # the row of 2026-11-30 on the convexity that `selects_entropy_solution_semidiscrete` assumes and does not
@@ -3005,8 +3014,8 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert ("the first wrong verdict the replay caught, and a wrong \\R{} where fault 1 is a wrong \\V") in appendix
     assert "No scheme check uses the interval library." in appendix
     trust = _section("sec:trust")
-    heads = re.findall(r"\\emph\{Fault (\d+)", trust)
-    assert heads == [str(k) for k in range(1, int(t["told"]) + 1)], heads
+    heads = re.findall(r"\\emph\{Fault (\d+)", trust) + re.findall(r"\\emph\{Fault (\d+)", _trust_app())
+    assert heads == [str(k) for k in range(1, int(t["told"]) + 1)], heads           # 1-7 in the body, 8-12 moved
     for gone in ("three faults", "Two faults in the checking itself", "First fault:", "Second fault:", "A related fault:",
                  "The second fault", "The first fault", "The related fault"):
         assert gone not in tex, gone
@@ -4833,7 +4842,7 @@ def test_the_cross_check_paragraph_reads_its_page():
     from physverify import rk_box
     assert val("xc.witness.bound") == str(rk_box.MAX_WITNESS_POINTS)
     assert (val("xc.second.ssp54.seconds"), val("xc.second.timeout")) == ("899.4", "900")
-    trust = _section("sec:trust")
+    trust = _trust_app()                                              # the cross-check in full: app:trust
     for said in ("\\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).}",
                  "written by a separate clean-room model session (\\code{secondmethod/})",
                  "where both decide they disagree on \\rn{xc.disagree} items",
@@ -4859,8 +4868,10 @@ def test_the_cross_check_paragraph_reads_its_page():
                  "\\rn{xc.sten.second}", "Ours is \\U{} on \\rn{xc.unknown} items in all"):
         assert said in trust, said
     # never a claim that no witness exists, and the old plan sentence is gone
+    # the paragraph itself (app:trust says "has no witness" elsewhere, of other items) and the body section
+    xc = trust[trust.index("\\paragraph{A cross-check"):trust.index("\\paragraph{The semi-discrete caveat.}")]
     for gone in ("no exact-witness step", "team's plan", "no witness exists", "has no witness"):
-        assert gone not in trust, gone
+        assert gone not in xc and gone not in _section("sec:trust"), gone
     # the second checker came from a clean-room session (its manifest)
     clean = json.loads((ROOT / "secondmethod" / "secondmethod_rk.py.clean.json").read_text())
     assert clean["save_as"] == "secondmethod/secondmethod_rk.py"
@@ -4908,12 +4919,13 @@ def test_the_cross_check_paragraph_after_the_outsider_read():
     assert len(rows) == n("xc.unknown")
     assert rows[0]["why"] == "7 box entries for 8 conditions: no square system to certify"
     assert all("shift of 1.35 half-widths" in r["why"] for r in rows[3:])
-    trust = _section("sec:trust")
+    trust = _trust_app()                                  # moved to app:trust, followed there by the semi-discrete caveat
+    end = "\\paragraph{The semi-discrete caveat.}"
     a = trust.index("\\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).}")
-    p = trust[a:trust.index("\\paragraph{Scope.}")]
+    p = trust[a:trust.index(end)]
     # three parts, in order
     raw = _tex_sources()["main.tex"]
-    para = raw[raw.index("\\paragraph{A cross-check of the order kernel"):raw.index("\\paragraph{Scope.}")]
+    para = raw[raw.index("\\paragraph{A cross-check of the order kernel"):raw.index(end)]
     parts = [b for b in para.split("\n\n") if b.strip() and not b.lstrip().startswith("\\begin{table}")]
     assert len(parts) == 3, len(parts)
     assert "\\rn{xc.keymiss}" in parts[0] and "is \\R{} by both" in parts[0]
@@ -4952,7 +4964,7 @@ def test_the_ssprk54_paragraph_leads_with_the_plain_point():
     s = _out("ssp54_source")
     assert (pn._value("ssp54.halfulps", s), pn._value("ssp54.halfulps.about", s), pn._value("ssp54.shift", s)) == (
         "17.7", "18", "1.35")
-    trust = _section("sec:trust")
+    trust = _trust_app()                                              # moved to app:trust in the structure pass
     p = trust[trust.index("\\paragraph{Our copy of SSPRK(5,4).}"):trust.index("\\paragraph{A cross-check")]
     assert p.index("by about $10^{-14}$") < p.index("No double-precision computation can feel that") < p.index(
         "box semantics") < p.index("half-ulps (measured: \\rn{ssp54.halfulps})")
@@ -5045,12 +5057,14 @@ def test_julia_reader_and_cross_family_text_rest_on_their_entries():
         assert q in body and q in result, q
     assert f"the robust number is the pre-reconciliation one, {cp} of {cpn} on (c'), and the final (c') tally" in result
     for said in ("not distinguishable at this n", "two sessions of one model", "with no specialist",
-                 "misses only in that format sense", "need a checker outside the team",
-                 "\\emph{Fault 8 (2026-12-11)", "found by our own toys and fixed by refusing",
+                 "misses only in that format sense", "need a checker outside the team"):
+        assert said in body, said
+    moved = _trust_app()                              # fault 8 and the Julia reader in full: app:trust since the move
+    for said in ("\\emph{Fault 8 (2026-12-11)", "found by our own toys and fixed by refusing",
                  "on our toy M6", "refuses that case (\\U)", "nearly equal neighbouring states, that is smooth flow",
                  "We never put the frozen reader's (v3) and the newer reader's (v4) \\V{} counts side by side without "
                  "the \\textsf{VERIFIED-UNDER} row"):
-        assert said in body, said
+        assert said in moved, said
 
 
 def test_fault_9_rests_on_its_entry():
@@ -5058,7 +5072,7 @@ def test_fault_9_rests_on_its_entry():
     it calls false are the five the entry calls false on main and the five with a Julia check in the result file;
     "11 of the 12" is the result file's main column; the commits are on main's history, the entry's commit is the
     one that added the entry file and the code commit names the entry. The FAULTS.md row names the same commits."""
-    body = " ".join(_body().split())
+    body = _trust_app()                                             # faults 8 to 12 in full: app:trust
     start = body.index("\\emph{Fault 9 (2026-12-11)")
     para = body[start:body.index("\\emph{Fault 10 (2026-12-11)", start)]
     entry_name = "20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md"
@@ -5105,7 +5119,7 @@ def test_fault_10_rests_on_its_records():
     file; the first fix commit added `rebound_indexes`, the second added index_allowlist.py; all are on main's
     history. The sentence making the faults one shape and the design lesson are in the fault 11 paragraph
     (test_fault_11_rests_on_its_records)."""
-    body = " ".join(_body().split())
+    body = _trust_app()                                             # faults 8 to 12 in full: app:trust
     start = body.index("\\emph{Fault 10 (2026-12-11)")
     para = body[start:body.index("\\emph{Fault 11 (2026-12-11)", start)]
     out = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "a2x"
@@ -5198,7 +5212,7 @@ def test_fault_11_rests_on_its_records():
     "changed no claim"). The introducing commit is the frozen reader's (its resolve), the entry's commit added the
     entry file, the fix commit added `single_method`; all three are on main's history. The sentence making the
     faults one shape and the design lesson moved to the fault 12 paragraph (test_fault_12_rests_on_its_records)."""
-    body = " ".join(_body().split())
+    body = _trust_app()                                             # faults 8 to 12 in full: app:trust
     start = body.index("\\emph{Fault 11 (2026-12-11)")
     para = body[start:body.index("\\emph{Fault 12 (2026-12-12)", start)]
     out = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "a6"
@@ -5266,7 +5280,7 @@ def test_fault_12_rests_on_its_records():
     its file), main at the sweep (ce26492b, before index_allowlist.py existed) and the frozen reader's first commit;
     all on main's history. The paragraph ends with the sentence making faults 8 to 12 one shape and the design
     lesson."""
-    body = " ".join(_body().split())
+    body = _trust_app()                                             # faults 8 to 12 in full: app:trust
     start = body.index("\\emph{Fault 12 (2026-12-12)")
     para = body[start:body.index("\\paragraph{", start)]
     v4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -5386,7 +5400,7 @@ def test_fault_12_rests_on_its_records():
     assert "ecj0.rtwos.kept" not in workshop
     reader = body[body.index("\\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).}"):]
     assert ("This reader is a prototype under active fault-finding. In two days we found five fault families in it, "
-            "faults 8 to 12 of Section~\\ref{sec:trust}") in reader
+            "faults 8 to 12 above") in reader                      # moved with faults 8 to 12 to app:trust
 
 
 ROUND2_STORED = ("Round 2 gave a yes on \\rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 "
@@ -5423,7 +5437,7 @@ def test_j0_counts_cases_and_round_two_is_stored():
     assert ("which does not re-label the first; J0 kept every case of it that it checked end to end and left the "
             "rest untested, and J0b then kept every yes case of it, each one labelled EC, which measures J0b's "
             "coverage and not its power to refuse a false yes; paragraphs ``A Julia gate on every yes'' and ``J0b'' "
-            "of Section~\\ref{sec:trust}); J0's") in tex
+            "below); J0's") in tex                                  # both paragraphs moved to app:trust, after it
     assert ".);" not in tex and ": Round 2" not in tex
     for gone in ("no end-to-end recheck has been run", "No end-to-end recheck", "so J0 could not run them",
                  "nothing loads and runs them", "whose cases are stored", "yes verdicts whose"):
