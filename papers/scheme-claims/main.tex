@@ -299,7 +299,35 @@ premise and its uncertified cover.
 % ====================================================================================================
 \section{Method}\label{sec:method}
 
-\paragraph{The parts.} The checker follows the idea of certifying algorithms \cite{mcconnell2011}: a search may be
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=0.32cm,
+  stage/.style={draw, rounded corners=2pt, align=left, text width=2.45cm, minimum height=3.1cm, inner sep=3pt,
+    anchor=north, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  arr/.style={-{Stealth[length=4pt]}, thick}]
+\node[stage] (sen) {\textbf{sentence}\\[1pt] printed in a paper\\[2pt] \emph{by:} its authors; we copy it
+  with its source\\[2pt] \emph{can go wrong:} it may mean more than one thing};
+\node[stage, right=of sen] (rea) {\textbf{reading}\\[1pt] one formal meaning: \emph{named claims} (a claim kind and
+  its parameters) on a \emph{spec}, the scheme's formulas\\[2pt] \emph{by:} a language-model session\\[2pt]
+  \emph{can go wrong:} a wrong meaning or formula; nothing checks it};
+\node[stage, right=of rea] (chk) {\textbf{checks}\\[1pt] exact tests on the spec; an untrusted \emph{search}
+  returns a \emph{witness}, a small checker confirms it\\[2pt] \emph{by:} the checker\\[2pt] \emph{can go wrong:}
+  the faults of Section~\ref{sec:trust}};
+\node[stage, right=of chk] (jud) {\textbf{judge}\\[1pt] turns check results into a verdict through the
+  \emph{relation table} (which check bears on which named claim)\\[2pt] \emph{by:} trusted code\\[2pt]
+  \emph{can go wrong:} a wrong row of the table};
+\node[stage, right=of jud] (ver) {\textbf{verdict, label}\\[1pt] \V, \R{} or \U; the \emph{label} says
+  what it rests on: ``exact'', ``proven (Lean)'' or ``empirical''\\[2pt] \emph{then:} \emph{Lean} replays part of
+  the certificates against statements our Python writes};
+\draw[arr] (sen.east) -- (rea.west); \draw[arr] (rea.east) -- (chk.west); \draw[arr] (chk.east) -- (jud.west);
+\draw[arr] (jud.east) -- (ver.west);
+\end{tikzpicture}
+\caption{The parts in the order a sentence meets them, with who does each step and what can go wrong there. A
+reading can also \emph{narrow} its sentence, fixing what the sentence leaves free, and then states a special case
+(Section~\ref{sec:v3}). Figure~\ref{fig:trust} in Appendix~\ref{app:trust} has the checks' trust chain in
+full.}\label{fig:parts}
+\end{figure}
+
+\paragraph{The parts.} Figure~\ref{fig:parts} shows them in order. The checker follows the idea of certifying algorithms \cite{mcconnell2011}: a search may be
 complicated and untrusted if its output carries a \emph{certificate}, a witness that a simple program can confirm. \emph{Exact checks}
 on the update formula, in rational arithmetic, return such a witness with every refutation and with part of the
 verifications; the others (a sign decided over a range; the \emph{cover}, that the pieces into which a check cuts the set of
@@ -317,6 +345,20 @@ Appendix~\ref{app:pilot}; its last three rows are the blind sets). A \emph{pin} 
 are read from. Appendix~\ref{app:pilot} gives the words of the outside sets in full. The claim kinds (Table~\ref{tab:families})
 cover several topics. SSP (strong-stability-preserving) time stepping, by Runge--Kutta methods built from forward-Euler
 steps so that they keep what forward Euler keeps, is the topic of one.
+
+\paragraph{The units we count.} The results count in these units, and use these words for them only.
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{sentence}: one claim as its source prints it (or as we wrote it, in our own benchmark).\\
+\textbf{field}: a sentence of an outside set scored alone, or scored with the hypotheses its source states; each
+sentence gives two fields, and a field is the unit that is scored (Table~\ref{tab:units}).\\
+\textbf{reading}: one formal meaning of a sentence, written for one field; a field may have several.\\
+\textbf{named claim}: a claim kind with its parameters, applied to a spec; a reading is a conjunction of named
+claims.\\
+\textbf{case}: in the differential test, a spec and a claim kind with its parameters; in the Julia gate J0
+(Section~\ref{sec:trust}), a pair (set, key id).\\
+\textbf{row}: in J0, a case under one stack (one version) of the reader, so one case can give several rows;
+elsewhere a row is a line of a table.}}
 
 \subsection{Claims and readings}\label{sec:readings}
 
@@ -780,7 +822,8 @@ and low coverage: few claims get a kind, and each that does narrows its sentence
 soundness result: nothing decided is no evidence about wrong verdicts either
 way.\repro{tests/test_paper_numbers.py::test_v4_is_read_and_scored_and_decides_nothing_as_printed}
 
-Two blind binners put each claim without a kind into four bins, an interpretation under fixed rules
+Two blind binners put each claim without a kind into four bins, an interpretation under fixed rules:
+X, not checkable as stated; K, an existing kind fits; F, a new kind inside the current format; L, a new layer
 (Table~\ref{tab:vfour}). X and K are stable across the binners; F and L trade against each other. On the four bins
 they agree on a share \rn{v4.bins.raw} of the \rn{v4.bins.claims} claims (kappa \rn{v4.bins.kappa}); of the
 \rn{v4.bins.disagree} disagreements \rn{v4.bins.disagree.fl} are at the F/L boundary and \rn{v4.bins.disagree.kl}
