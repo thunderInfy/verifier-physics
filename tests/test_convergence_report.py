@@ -65,7 +65,7 @@ def test_each_broken_scheme_fails_its_named_hypothesis(committed):
     assert set(BROKEN) == {s for s in got if s.startswith("broken-")}
     for slug, named in BROKEN.items():
         rows = by_id(got[slug])
-        failing = {h for h in named if rows[h]["status"] == V.NOT_CERTIFIED and "fails" in rows[h].get("short", "")}
+        failing = {h for h in named if rows[h]["status"] == V.REFUTED and "fails" in rows[h].get("short", "")}
         assert failing, f"{slug}: none of {sorted(named)} fails ({[(h, rows[h]['status']) for h in sorted(named)]})"
         assert got[slug]["verdict"].startswith("theorem not shown to apply: ")
         assert "does not by itself imply non-convergence" in got[slug]["verdict"]
@@ -112,15 +112,94 @@ def test_a_named_lean_theorem_is_kernel_accepted_in_the_measured_store(committed
     named = 0
     for s in committed["schemes"]:
         for r in s["hypotheses"]:
+            lt = r.get("lean")
             if r["assurance"].startswith(V.LEAN):
-                ours, theirs = r["assurance"].split()[2], r["assurance"].split()[-1]
-                assert f"\n### {ours}\n" in statements, (s["slug"], r["id"], ours)
-                assert theirs in accepted, (s["slug"], r["id"], theirs)
-                assert ours.split("_", 1)[1] == theirs.split("_", 1)[1], (ours, theirs)
-                named += 1
+                assert lt and lt["cited_in"] == "assurance", (s["slug"], r["id"])
             else:
                 assert r["assurance"] in (V.EXACT, V.BY_ARGUMENT, V.AN_INPUT, V.NONE), (s["slug"], r["id"])
+            if not lt:
+                continue
+            ours, theirs = lt["theorem"], lt["store_theorem"]
+            assert f"\n### {ours}\n" in statements, (s["slug"], r["id"], ours)
+            assert theirs in accepted, (s["slug"], r["id"], theirs)
+            assert ours.split("_", 1)[1] == theirs.split("_", 1)[1], (ours, theirs)
+            assert ours in r[lt["cited_in"]], (s["slug"], r["id"])
+            named += 1
     assert named > 0
+
+
+def _cited(committed) -> list:
+    return [(s["slug"], r) for s in committed["schemes"] for r in s["hypotheses"] if r.get("lean")]
+
+
+def _statement(md: str, name: str) -> str:
+    """The section of lean_statements.md under `### name`, up to the next heading."""
+    return md.split(f"\n### {name}\n", 1)[1].split("\n#", 1)[0]
+
+
+def test_every_negation_theorem_is_labelled_as_one(committed):
+    """A cited theorem whose statement is a negation (read from the statement, as lean_statements.md renders it, not
+    from its name) says so right after its name, wherever the row cites it; one that is not a negation never does."""
+    statements = (OUT / "lean_statements.md").read_text()
+    seen = set()
+    for slug, r in _cited(committed):
+        lt = r["lean"]
+        negated = "it is not the case that:" in _statement(statements, lt["theorem"])
+        assert lt["negation"] == negated, (slug, r["id"], lt["theorem"])
+        text = r[lt["cited_in"]]
+        labelled = f"{lt['theorem']} (states the negation of " in text
+        assert labelled == negated, (slug, r["id"], text)
+        if negated:
+            seen.add(lt["theorem"])
+    assert seen == {"s6_conservation_0", "s7_monotonicity_ref", "s8_monotonicity_ref", "s9_consistency_0"}
+
+
+def test_a_refuted_check_is_never_certified_or_not_certified(committed):
+    """REFUTED (the check refuted the hypothesis) is its own status: a flux-level row whose check is REFUTED is
+    REFUTED, and only such rows are."""
+    check = {"H2": "conservation", "H3": "consistency", "H5": "monotonicity"}
+    n = 0
+    for s in committed["schemes"]:
+        for h, name in check.items():
+            r = by_id(s)[h]
+            refuted = r["reason"].startswith(f"checks.{name} REFUTED")
+            assert (r["status"] == V.REFUTED) == refuted, (s["slug"], h, r["status"], r["reason"])
+            n += refuted
+        assert all(r["status"] != V.REFUTED for r in s["hypotheses"] if r["id"] not in check), s["slug"]
+    assert n >= 4
+
+
+def test_negation_reads_the_whole_statement():
+    assert V.negation("¬ (∀ x, p x)")
+    assert not V.negation("¬ (a) ∧ (b)")
+    assert not V.negation("0 ≤ x")
+    assert not V.negation("(¬ (a))")
+
+
+NO_H5 = {"roe-harten-fix", "broken-nonconservative", "broken-scaled-flux", "broken-rusanov-wide-cfl",
+         "broken-roe-no-entropy-fix"}
+
+
+def test_the_gaps_say_when_the_argued_steps_have_no_support(committed):
+    """Where H5 is not certified or fails (or, for broken-nonconservative, H2 fails and H3 does not apply), the H4 and
+    H6 gaps say the argued step has no support, and why; where H2, H3 and H5 hold, they do not."""
+    for s in committed["schemes"]:
+        gap = {g.split(":", 1)[0]: g for g in s["gaps"]}
+        st = {h: by_id(s)[h]["status"] for h in ("H2", "H3", "H5")}
+        if s["slug"] in NO_H5:
+            assert st["H5"] != V.CERTIFIED or s["slug"] == "broken-nonconservative", s["slug"]
+            assert set(st.values()) != {V.CERTIFIED}, s["slug"]
+            for h in ("H4", "H6"):
+                assert "has no support" in gap[h], (s["slug"], h, gap[h])
+            for h in ("H3", "H5"):
+                if st[h] != V.CERTIFIED:
+                    want = f"{h} fails (REFUTED)" if st[h] == V.REFUTED else f"{h} is not certified"
+                    assert want in gap["H6"], (s["slug"], gap["H6"])
+            assert not by_id(s)["H6"].get("argued_in"), s["slug"]
+        else:
+            assert set(st.values()) == {V.CERTIFIED}, s["slug"]
+            assert not any("has no support" in g for g in s["gaps"]), s["slug"]
+            assert by_id(s)["H6"].get("argued_in"), s["slug"]
 
 
 def test_the_store_is_the_one_the_paper_reads():
@@ -153,7 +232,26 @@ def test_the_tested_pointers_are_about_the_study_fluxes(committed):
     assert tested == set(V.TESTED)
 
 
-@pytest.mark.parametrize("fixture", ["setup_fixed_step.py", "setup_corrected.py", "setup_computed.py"])
+def test_the_pyclaw_pointer_is_on_the_rows_whose_flux_that_study_ran(committed):
+    """The PyClaw float study (research/milestone/pyclaw-step) ran the godunov row's step (pyclaw_step.GODUNOV is
+    that generated row), so its TESTED pointer is on godunov and on godunov-max-form (equal by the licence) only,
+    labelled TESTED (float, on those data and grids), with no observed order in it."""
+    from physverify.solvers import pyclaw_step as P
+    assert P.GODUNOV.resolve() == (OUT / "godunov.json").resolve()
+    assert (ROOT / V.PYCLAW).is_file()
+    got = {s["slug"] for s in committed["schemes"] if "TESTED (float" in s["tested"]}
+    assert got == {"godunov", "godunov-max-form"}
+    for s in committed["schemes"]:
+        if s["slug"] not in got:     # the "none:" text names the study only to say which flux it ran
+            assert s["tested"].startswith(("none:", V.RESULTS)), s["slug"]
+        else:
+            assert "TESTED (float, on those data and grids)" in s["tested"]
+            after = s["tested"].split(V.PYCLAW, 1)[1]
+            assert not re.search(r"orders?\s*(of\s*)?[≈=~]|\b\d\.\d", after), (s["slug"], after)
+            assert "none of them is the cited theorem" in after, s["slug"]
+
+
+@pytest.mark.parametrize("fixture",["setup_fixed_step.py", "setup_corrected.py", "setup_computed.py"])
 def test_run_mode_gives_the_links_own_verdicts(committed, fixture):
     spec = S.loads(SPEC.read_bytes())
     required = V.required_for(spec, "godunov", S.numerics_config(spec))
@@ -170,7 +268,8 @@ def test_run_mode_gives_the_links_own_verdicts(committed, fixture):
             continue
         h = r["id"]
         broken = h in res["summary"]["not met"] or h in res["summary"]["not decided"]
-        assert (r["status"] == V.NOT_CERTIFIED) == broken, (fixture, h, r["status"])
+        assert (r["status"] in (V.NOT_CERTIFIED, V.REFUTED)) == broken, (fixture, h, r["status"])
+        assert (r["status"] == V.REFUTED) == (h in res["summary"]["not met"]), (fixture, h, r["status"])
         if r["status"] == V.CERTIFIED:
             assert all(ln["verdict"] in ("PASS", "CERTIFIED") for ln in r["link_lines"]) and r["link_lines"]
 

@@ -38,6 +38,7 @@ PAPER_NUMBERS = "papers/scheme-claims/paper_numbers.py"
 SCHEME_LEAN = "lean/PhysVerify/Scheme.lean"
 
 CERTIFIED, NOT_CERTIFIED, ARGUED, INPUT, PER_RUN = "CERTIFIED", "NOT CERTIFIED", "ARGUED", "INPUT", "decided per run"
+REFUTED = "REFUTED"  # the check refuted the hypothesis (NOT CERTIFIED: no support either way)
 LEAN, EXACT, BY_ARGUMENT, AN_INPUT, NONE = ("Lean theorem", "exact check (exact arithmetic in Python, not Lean)",
                                             "argued", "input", "not certified")
 LINK = "exact check (the solver link's per-field check of the run's setup, physverify/solvers/clawpack.py; not proven)"
@@ -88,25 +89,29 @@ _STUDY = (f"{RESULTS} (specs in research/milestone/scalar-riemann-l1/specs/): ri
           "preregistered Riemann cases (shock, one-sided and transonic rarefaction), so converges_to_riemann_solution "
           "is NOT_REFUTED (empirical, never VERIFIED). The observed orders in that file are TESTED on those data and "
           "grids; none of them is the cited theorem.")
+PYCLAW = "research/milestone/pyclaw-step/README.md"
+# PyClaw's classic step (never rerun here): section 1 equals the godunov row's update exactly (TESTED, 8 cases),
+# section 2 runs it in float64. tests/test_convergence_report.py checks that the bridge's row is the godunov row.
+_PYCLAW = (f"Also TESTED (float, on those data and grids): {PYCLAW}, section 2, ran PyClaw's classic order-1 solver "
+           "(Python kernel, efix on), whose step equals the godunov row's update cell for cell on that file's 8 exact "
+           "cases (section 1: TESTED, not a proof), in float64 on its four Riemann problems to T = 1/4 at dt/dx = "
+           "2/5, N = 80 to 5120, with a boundary certificate on every row. Its observed L1 errors hold for those data "
+           "and grids only; none of them is the cited theorem.")
 TESTED = {
-    "godunov-max-form": f"{_STUDY} The study's flux is this row's.",
+    "godunov-max-form": f"{_STUDY} The study's flux is this row's. {_PYCLAW} That run's flux is the godunov row's, "
+                        "equal to this one by the identity flux-equality-godunov-max-form-square-form (VERIFIED, the "
+                        "godunov row's licence).",
     "godunov": f"{_STUDY} The study ran this flux in its max form (the row godunov-max-form), equal to this one by "
-               "the identity flux-equality-godunov-max-form-square-form (VERIFIED, the row's licence).",
+               f"the identity flux-equality-godunov-max-form-square-form (VERIFIED, the row's licence). {_PYCLAW} That "
+               "run's flux is this row's.",
     "broken-roe-no-entropy-fix": f"{RESULTS}: on the transonic rarefaction (uL, uR) = (-1, 2) the study is "
                                  "REFUTED_EMPIRICALLY, as preregistered: the L1 error against the entropy solution "
                                  "stays above the preregistered floor and changes by less than the 10% threshold "
                                  "from N = 400 to N = 800. An empirical refutation, separate from the hypotheses.",
 }
-NO_STUDY = f"none: the study in {RESULTS} ran Godunov and Roe without an entropy fix only."
+NO_STUDY = (f"none: the study in {RESULTS} ran Godunov and Roe without an entropy fix only, and {PYCLAW} ran "
+            "PyClaw's Godunov step only.")
 
-GAPS = [
-    f"H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is argued, "
-    f"through H5 and H6 ({SCOPE}, section 3, H4 row).",
-    f"H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum principle "
-    f"({SCOPE}, section 3, H6 row).",
-    f"H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in {H10_REDUCTION}.",
-    "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link).",
-]
 
 
 # ------------------------------------------------------------------ the Lean store (reads files)
@@ -125,11 +130,26 @@ def _suffixes(names, check: str) -> list:
     return sorted(m.group(1) for n in names if (m := pat.match(n)) and not m.group(1).startswith(("semidiscrete",)))
 
 
+def negation(statement: str) -> bool:
+    """True when the Lean statement is a negation as a whole: '¬ (...)' with the parenthesis opened after '¬'
+    closing at the very end (read from the statement text, never from the theorem's name)."""
+    s = statement.strip()
+    if not s.startswith("¬ (") or not s.endswith(")"):
+        return False
+    depth = 0
+    for i, ch in enumerate(s[2:], 2):
+        depth += {"(": 1, ")": -1}.get(ch, 0)
+        if depth == 0:
+            return i == len(s) - 1
+    return False
+
+
 def lean_evidence(slugs: list, rows: list, statements: list, root: Path = ROOT) -> dict:
     """slug -> check -> what the measured Lean store holds for an equal row: the schemes/*.json file it ran, its
-    status and guarantee for the check, the theorem names of lean_statements.md for that check, and `accepted`:
-    True only when every one of the store's theorems for the check was accepted by the kernel and their names are
-    exactly those lean_statements.md gives the check (up to the row index prefix)."""
+    status and guarantee for the check, the theorem names of lean_statements.md for that check, which of them state
+    a negation (`negated`, from the statement text), and `accepted`: True only when every one of the store's
+    theorems for the check was accepted by the kernel and their names are exactly those lean_statements.md gives the
+    check (up to the row index prefix)."""
     store = json.loads(store_path(root).read_text())
     files = {p: json.loads((root / p).read_text()) for p in store["specs"] if p.startswith("schemes/")
              and (root / p).is_file()}
@@ -142,12 +162,12 @@ def lean_evidence(slugs: list, rows: list, statements: list, root: Path = ROOT) 
         names = [n for n, _ in entry["theorems"]]
         ok = {n: store["theorems"].get(sha, {}).get("status") == "accepted" for n, sha in entry["theorems"]}
         for c in entry["checks"]:
-            ours = [s["theorem"] for s in statements if s["scheme"] == slug and s["check"] == c["check"]
-                    and "theorem" in s]
+            mine = [s for s in statements if s["scheme"] == slug and s["check"] == c["check"] and "theorem" in s]
+            ours = [s["theorem"] for s in mine]
             theirs = [n for n in names if _suffixes([n], c["check"])]
             out.setdefault(slug, {})[c["check"]] = {
                 "file": hits[0], "status": c["status"], "guarantee": c["guarantee"], "theorems": ours,
-                "store_theorems": theirs,
+                "negated": [negation(s["statement"]) for s in mine], "store_theorems": theirs,
                 "accepted": bool(theirs) and all(ok[n] for n in theirs)
                 and _suffixes(theirs, c["check"]) == _suffixes(ours, c["check"])}
     return out
@@ -168,15 +188,71 @@ def _flux_results(row: dict, report: dict) -> dict:
     return out
 
 
-def _lean(ev: dict | None, status: str) -> str | None:
-    """'<first theorem> (...)' when the store holds a kernel-accepted Lean theorem of the check, with the status the
-    exact check gives now and the plain label 'proven (Lean)'; None otherwise."""
+def _lean(ev: dict | None, status: str) -> dict | None:
+    """The first theorem of the check when the store holds kernel-accepted Lean theorems of it, with the status the
+    exact check gives now and the plain label 'proven (Lean)': {theorem, store_theorem, file, negation, companions};
+    None otherwise. `negation` is read from the statement text (`negation`), never from the name."""
     if not ev or not ev["accepted"] or ev["status"] != status or ev["guarantee"] != "proven (Lean)" or not ev["theorems"]:
         return None
-    rest = len(ev["theorems"]) - 1
-    return (f"{ev['theorems'][0]}{f' (with {rest} companion theorem' + 's' * (rest > 1) + ')' if rest else ''} of "
-            f"lean_statements.md, kernel-accepted in the measured Lean run of {ev['file']}, an equal row, where it is "
-            f"named {ev['store_theorems'][0]}")
+    first = ev["theorems"][0]
+    same = [n for n in ev["store_theorems"] if n.split("_", 1)[1] == first.split("_", 1)[1]]
+    if any(ev["negated"][1:]):
+        raise ValueError(f"{first}: a companion theorem states a negation; the report would not label it")
+    return {"theorem": first, "store_theorem": same[0], "file": ev["file"], "negation": ev["negated"][0],
+            "companions": len(ev["theorems"]) - 1}
+
+
+def _lean_text(lt: dict, negates: str | None = None) -> str:
+    """'<theorem> (states the negation of ...) (with N companion theorems) of lean_statements.md, kernel-accepted in
+    the measured Lean run of <file> (the same statement is named <name> in that run's per-scheme file)'. A negation
+    theorem always says what it negates; `negates` is that, in the hypothesis's words."""
+    if lt["negation"] and not negates:
+        raise ValueError(f"{lt['theorem']} states a negation and the row does not say of what")
+    rest = lt["companions"]
+    side = f" (with {rest} companion theorem{'s' * (rest > 1)}{', not a negation' * lt['negation']})" if rest else ""
+    return (f"{lt['theorem']}{f' (states the negation of {negates})' if lt['negation'] else ''}{side} of "
+            f"lean_statements.md, kernel-accepted in the measured Lean run of {lt['file']}"
+            + (f" (the same statement is named {lt['store_theorem']} in that run's per-scheme file)"
+               if lt["store_theorem"] != lt["theorem"] else ""))
+
+
+def _missing(rows: list, needed: tuple) -> str:
+    """'' when every hypothesis in `needed` is CERTIFIED among `rows`, else e.g. 'H5 fails (REFUTED) and H3 is not
+    certified'."""
+    st = {r["id"]: r["status"] for r in rows}
+    bad = [f"{h} fails (REFUTED)" if st[h] == REFUTED else f"{h} is not certified" for h in needed
+           if st[h] != CERTIFIED]
+    return " and ".join(bad)
+
+
+def gaps(rows: list, c) -> list:
+    """The scheme's gaps: the argued steps, each said to have no support when a hypothesis it goes through is not
+    CERTIFIED for this scheme (H4's step needs H5 and H6; H6's extension needs H5's maximum principle, which needs H3
+    and H5), the H10 reductions, and the run-level hypotheses."""
+    st = {r["id"]: r["status"] for r in rows}
+    h4 = f"{SCOPE}, section 3, H4 row"
+    if st["H4"] == ARGUED:
+        g4 = (f"H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is "
+              f"argued, through H5 and H6 ({h4}).")
+    elif st["H2"] != CERTIFIED:
+        g4 = (f"H4: H2 {'fails' if st['H2'] == REFUTED else 'is not certified'}, so no numerical flux is established, "
+              f"the Lipschitz check does not apply and the argued step to Lipschitz on [min u0, max u0] has no support.")
+    elif st["H5"] != CERTIFIED:
+        why = (f"fails here (REFUTED under the claimed CFL c = {c})" if st["H5"] == REFUTED else
+               "is not certified here (no CFL bound claimed)" if c is None else "is not certified here")
+        g4 = (f"H4: the argued step to Lipschitz on [min u0, max u0] (from locally Lipschitz, the H4 row's check) "
+              f"goes through H5, which {why}, so that step has no support ({h4}).")
+    else:
+        g4 = "H4: the Lipschitz check itself is not certified (H4 row); there is no step to argue."
+    miss = _missing(rows, ("H3", "H5"))
+    g6 = (f"H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum "
+          f"principle ({SCOPE}, section 3, H6 row)." if not miss else
+          f"H6: the extension of the CFL condition from the data to every step would go through H5's maximum "
+          f"principle (the range a monotone consistent scheme keeps), and {miss}, so the extension has no support; a "
+          "run's cfl_bound line covers the run's data only.")
+    return [g4, g6, f"H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in "
+            f"{H10_REDUCTION}.", "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run "
+            "mode: the solver link)."]
 
 
 def _row(hid: str, level: str, text: str, status: str, assurance: str, reason: str, **extra) -> dict:
@@ -197,24 +273,28 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
         lt = _lean(ev.get("conservation"), "VERIFIED")
         rows.append(_row("H2", *words["H2"], CERTIFIED, EXACT, f"checks.conservation: {cons['detail']}"
                          + (f" (assumed: {'; '.join(cons['assumptions'])})" if cons.get("assumptions") else ""),
-                         note=f"Lean theorem {lt} states Conserves (the periodic sum is kept), a consequence of flux "
-                              "form, not flux form itself; so H2's assurance stays the exact check." if lt else None))
+                         note=f"Lean theorem {_lean_text(lt)} states Conserves (the periodic sum is kept), a "
+                              "consequence of flux form, not flux form itself; so H2's assurance stays the exact "
+                              "check." if lt else None, lean=lt and dict(lt, cited_in="note")))
     else:
         lt = _lean(ev.get("conservation"), cons["status"])
-        rows.append(_row("H2", *words["H2"], NOT_CERTIFIED, EXACT if cons["status"] == "REFUTED" else NONE,
+        rows.append(_row("H2", *words["H2"], REFUTED if cons["status"] == "REFUTED" else NOT_CERTIFIED,
+                         EXACT if cons["status"] == "REFUTED" else NONE,
                          f"checks.conservation {cons['status']}: {cons.get('detail', '')}",
                          short="H2 fails: the update is not in flux form (checks.conservation REFUTED)"
                          if cons["status"] == "REFUTED" else f"H2 not certified (checks.conservation {cons['status']})",
-                         note=f"Lean theorem {lt} states that the update does not conserve (not Conserves); flux form "
-                              f"implies Conserves (conserves_of_telescoping, {SCHEME_LEAN}), so flux form fails too, "
-                              "but no single Lean theorem states the failure of H2." if lt else None))
+                         note=f"Lean theorem {_lean_text(lt, 'Conserves: the update does not keep the periodic sum')}"
+                              f"; flux form implies Conserves (conserves_of_telescoping, {SCHEME_LEAN}), so flux form "
+                              "fails too, but no single Lean theorem states the failure of H2, so H2's assurance stays "
+                              "the exact check." if lt else None, lean=lt and dict(lt, cited_in="note")))
     cst = res["consistency"]
     lt = _lean(ev.get("consistency"), cst["status"])
     if cst["status"] in ("VERIFIED", "REFUTED"):
-        rows.append(_row("H3", *words["H3"], CERTIFIED if cst["status"] == "VERIFIED" else NOT_CERTIFIED,
-                         f"{LEAN} {lt}" if lt else EXACT, f"checks.consistency {cst['status']}: {cst['detail']}",
+        rows.append(_row("H3", *words["H3"], CERTIFIED if cst["status"] == "VERIFIED" else REFUTED,
+                         f"{LEAN} {_lean_text(lt, 'H3')}" if lt else EXACT,
+                         f"checks.consistency {cst['status']}: {cst['detail']}",
                          short="H3 fails: F(u, u) differs from f(u) (checks.consistency REFUTED)"
-                         if cst["status"] == "REFUTED" else None))
+                         if cst["status"] == "REFUTED" else None, lean=lt and dict(lt, cited_in="assurance")))
     else:
         rows.append(_row("H3", *words["H3"], NOT_CERTIFIED, NONE,
                          f"checks.consistency {cst['status']}: {cst.get('detail', '')}",
@@ -230,9 +310,12 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                          f"shockspeed.flux_lipschitz {lip['status']}: {lip.get('detail', '')}",
                          short=f"H4 not certified (shockspeed.flux_lipschitz {lip['status']})"))
     elif mono["status"] != "VERIFIED":
+        h5 = (f"which fails here (checks.monotonicity REFUTED under the claimed c = {c})"
+              if mono["status"] == "REFUTED" else "which is not certified here (no CFL bound claimed)" if c is None
+              else f"which is not certified here (checks.monotonicity {mono['status']})")
         rows.append(_row("H4", *words["H4"], NOT_CERTIFIED, NONE, "shockspeed.flux_lipschitz VERIFIED: F is locally "
-                         "Lipschitz by form (exact check); the step to Lipschitz on [min u0, max u0] goes through H5, "
-                         "which is not certified here, so it has no support",
+                         f"Lipschitz by form (exact check); the step to Lipschitz on [min u0, max u0] goes through H5, "
+                         f"{h5}, so it has no support",
                          short="H4 not certified (locally Lipschitz by form only; the argued step needs H5)"))
     else:
         rows.append(_row("H4", *words["H4"], ARGUED, BY_ARGUMENT, "shockspeed.flux_lipschitz VERIFIED: F is locally "
@@ -248,20 +331,25 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                               "the CFL region by the cells is exact Python, so no single Lean theorem states H5"
                          if per_cell and ev["monotonicity"]["accepted"] else None))
     elif mono["status"] == "REFUTED":
-        rows.append(_row("H5", *words["H5"], NOT_CERTIFIED, f"{LEAN} {lt}" if lt else EXACT,
+        rows.append(_row("H5", *words["H5"], REFUTED,
+                         f"{LEAN} {_lean_text(lt, f'H5 under the claimed CFL c = {c}')}" if lt else EXACT,
                          f"checks.monotonicity REFUTED under the claimed c = {c}: {mono['detail']} (a smaller c is "
                          "not decided by this row)",
                          short=f"H5 fails under the claimed CFL c = {c} (checks.monotonicity REFUTED; counterexample "
-                               "in the H5 row)"))
+                               "in the H5 row)", lean=lt and dict(lt, cited_in="assurance")))
     else:
         rows.append(_row("H5", *words["H5"], NOT_CERTIFIED, NONE,
                          f"checks.monotonicity {mono['status']}: {mono.get('detail', '')}",
                          short="H5 not certified: no CFL bound claimed (claims.monotone_cfl)" if c is None
                          else f"H5 not certified (checks.monotonicity {mono['status']})"))
     sc = res["shock_scope_monotone"]
+    unsupported = _missing(rows, ("H3", "H5"))
     rows.append(_row("H6", *words["H6"], PER_RUN, NONE, "a run's data and λ decide it (the solver link's cfl_bound "
-                     "line, for a fixed step); the extension to every step is argued", argued_in=f"{SCOPE}, section 3, "
-                     "H6 row", note=f"the spec's own shock-study cases (shockspeed.shock_scope_monotone): "
+                     "line, for a fixed step); the extension to every step is argued" if not unsupported else
+                     "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); "
+                     f"the extension to every step goes through H5's maximum principle, and {unsupported}, so it has "
+                     "no support for this scheme", argued_in=f"{SCOPE}, section 3, H6 row" if not unsupported else None,
+                     note=f"the spec's own shock-study cases (shockspeed.shock_scope_monotone): "
                      f"{sc['status']}: {sc.get('detail', '')}. A note on the spec's study, not a hypothesis of a run."))
     rows.append(_row("H7", *words["H7"], PER_RUN, NONE, "checks.update builds this update from the spec by "
                      "construction (not a check); for a run, the link's dt_variable and time_integrator lines. One "
@@ -273,13 +361,13 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                      argued_in=H10_REDUCTION))
     rows.append(_row("H11", *words["H11"], PER_RUN, NONE, "the link's bc and bc_certificate lines."))
     return {"slug": slug, "name": row["name"], "monotone_cfl": c, "hypotheses": rows,
-            "verdict": verdict(rows, c), "tested": TESTED.get(slug, NO_STUDY), "gaps": GAPS}
+            "verdict": verdict(rows, c), "tested": TESTED.get(slug, NO_STUDY), "gaps": gaps(rows, c)}
 
 
 def verdict(rows: list, c) -> str:
     """The flux-level verdict line: H2-H5 hold under c, or the hypotheses that fail or are not certified."""
     flux = [r for r in rows if r["id"] in ("H2", "H3", "H4", "H5")]
-    bad = [r for r in flux if r["status"] == NOT_CERTIFIED]
+    bad = [r for r in flux if r["status"] in (REFUTED, NOT_CERTIFIED)]
     if not bad:
         return (f"flux-level hypotheses H2-H5 hold under CFL c = {c}, H4 through an argued step (the run-level "
                 "hypotheses are decided per run)")
@@ -315,9 +403,11 @@ def required_for(spec: dict, slug: str, numerics: dict) -> dict:
 
 
 def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
-    """The scheme's report with H6-H11 decided from the link's per-field verdicts (status: NOT CERTIFIED when a line
-    is REFUTED or the hypothesis is not decided, ARGUED when every line holds and the step to the theorem is argued,
-    CERTIFIED otherwise) and the link's lines for H1 and H2 added; `lines` keeps each verdict as the link gives it."""
+    """The scheme's report with H6-H11 decided from the link's per-field verdicts (status: REFUTED when a line is
+    REFUTED (the link's "not met"); NOT CERTIFIED when the hypothesis is not decided, or for H6 when the spec-level
+    row says its argued extension has no support for the scheme; ARGUED when every line holds and the step to the
+    theorem is argued, CERTIFIED otherwise) and the link's lines for H1 and H2 added; `lines` keeps each verdict as
+    the link gives it."""
     lines: dict = {}
     for line in res["flux"] + res["verdicts"]:
         name = line.get("check", line.get("field"))
@@ -333,11 +423,14 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
         open_ = s["not decided"].get(h)
         if r["level"] == "run":
             if bad:
-                r.update(status=NOT_CERTIFIED, assurance=NONE, reason=f"fails for this run: {', '.join(bad)}"
+                r.update(status=REFUTED, assurance=LINK, reason=f"fails for this run: {', '.join(bad)}"
                          + (f"; not decided by the link: {', '.join(open_)}" if open_ else ""))
             elif open_ or not mine:
                 r.update(status=NOT_CERTIFIED, assurance=NONE, reason="not decided by the link: "
                          + (", ".join(open_) if open_ else "no line"))
+            elif h == "H6" and not r.get("argued_in"):
+                r.update(status=NOT_CERTIFIED, assurance=NONE, reason="every link line holds at the data; the "
+                         "extension to every step has no support for this scheme (the spec-level H6 row says why)")
             elif h in RUN_ARGUED and (h != "H10" or any(a.startswith("H10") for a in s["argued"])):
                 r.update(status=ARGUED, assurance=BY_ARGUMENT, argued_in=RUN_ARGUED[h],
                          reason="every link line holds" + ("; " + "; ".join(a for a in s["argued"] if a.startswith(h))
@@ -366,9 +459,10 @@ def render(rep: dict, head: str = "") -> str:
     c = rep["cited"]
     out = [head + f"# Convergence report: {rep['system']}", "",
            f"Generated from the spec, untrusted: evidence that points at checks; the hypotheses and their wording are "
-           f"those of {rep['scope']} (section 3). Statuses: CERTIFIED (by the check named), NOT CERTIFIED (with the "
-           "reason), ARGUED (the step is an argument, in the file named), INPUT, decided per run. Assurance: a Lean "
-           "theorem (named only when the kernel accepted a theorem of exactly that property for an equal row), an "
+           f"those of {rep['scope']} (section 3). Statuses: CERTIFIED (by the check named), REFUTED (the check named "
+           "refuted the hypothesis), NOT CERTIFIED (no support either way, with the reason), ARGUED (the step is an argument, in the file named), INPUT, decided per run. Assurance: a Lean "
+           "theorem (named only when the kernel accepted a theorem of exactly that property, or of its negation, "
+           "which the row then says, for an equal row), an "
            "exact check, argued, input, or not certified.", "",
            f"## Theorem: {c['label']}", "", f"- {c['K']}", f"- {c['CM']}", ""]
     out += [f"- Provenance: {p}" for p in c["provenance"]] + [f"- Source: {c['source']}.", ""]
