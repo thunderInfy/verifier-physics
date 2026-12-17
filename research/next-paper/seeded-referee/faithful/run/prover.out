@@ -1,0 +1,12 @@
+2026-12-17T01:32:36Z prover pid 2025622 started
+silent rejections per family: {"F1": 0, "F2": 0, "F3": 0, "F4": 0, "F5": 0, "F6": 0} (total 0)
+kernel_heartbeat_retry per family (sent to 8000000 on a kernel timeout line only): {"F1": 0, "F2": 0, "F3": 0, "F4": 0, "F5": 0, "F6": 0} (total 0)
+paths per family (cumulative over this log dir):
+  F1: heartbeat_to_8M 0, kernel_heartbeat_retry 0, batch8M_batchfailed_to_solo 0, batchfailed_to_solo 0, solo_timeout 0, not_reached_to_solo 0, not_reached_solo_rejected 0, silent_to_solo 0, silent_solo 0
+  F2: heartbeat_to_8M 0, kernel_heartbeat_retry 0, batch8M_batchfailed_to_solo 0, batchfailed_to_solo 0, solo_timeout 0, not_reached_to_solo 0, not_reached_solo_rejected 0, silent_to_solo 0, silent_solo 0
+  F3: heartbeat_to_8M 0, kernel_heartbeat_retry 0, batch8M_batchfailed_to_solo 0, batchfailed_to_solo 0, solo_timeout 0, not_reached_to_solo 0, not_reached_solo_rejected 0, silent_to_solo 0, silent_solo 0
+  F4: heartbeat_to_8M 0, kernel_heartbeat_retry 0, batch8M_batchfailed_to_solo 0, batchfailed_to_solo 0, solo_timeout 0, not_reached_to_solo 0, not_reached_solo_rejected 0, silent_to_solo 0, silent_solo 0
+  F5: heartbeat_to_8M 0, kernel_heartbeat_retry 0, batch8M_batchfailed_to_solo 0, batchfailed_to_solo 0, solo_timeout 0, not_reached_to_solo 0, not_reached_solo_rejected 0, silent_to_solo 0, silent_solo 0
+  F6: heartbeat_to_8M 0, kernel_heartbeat_retry 0, batch8M_batchfailed_to_solo 0, batchfailed_to_solo 0, solo_timeout 0, not_reached_to_solo 0, not_reached_solo_rejected 0, silent_to_solo 0, silent_solo 0
+env_aborts 0, resumes 0, duplicate_decisions 0
+2026-12-17T01:33:36Z prover exit 0

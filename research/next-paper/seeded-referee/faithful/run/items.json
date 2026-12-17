@@ -1,0 +1,4925 @@
+{
+ "decided_this_run": 62,
+ "failed": [
+  {
+   "base": "k2 w17",
+   "site_key": "F5-premises@0.1"
+  },
+  {
+   "base": "k3 w02",
+   "site_key": "F5-premises@1"
+  },
+  {
+   "base": "s1 w02",
+   "site_key": "F5-premises@0.1"
+  }
+ ],
+ "lean_calls": 2,
+ "path_counts": {
+  "distinct_pins": 1,
+  "duplicate_decisions": 0,
+  "env_aborts": 0,
+  "per_family": {
+   "F1": {
+    "batch8M_batchfailed_to_solo": 0,
+    "batchfailed_to_solo": 0,
+    "heartbeat_to_8M": 0,
+    "kernel_heartbeat_retry": 0,
+    "not_reached_solo_rejected": 0,
+    "not_reached_to_solo": 0,
+    "silent_solo": 0,
+    "silent_to_solo": 0,
+    "solo_timeout": 0
+   },
+   "F2": {
+    "batch8M_batchfailed_to_solo": 0,
+    "batchfailed_to_solo": 0,
+    "heartbeat_to_8M": 0,
+    "kernel_heartbeat_retry": 0,
+    "not_reached_solo_rejected": 0,
+    "not_reached_to_solo": 0,
+    "silent_solo": 0,
+    "silent_to_solo": 0,
+    "solo_timeout": 0
+   },
+   "F3": {
+    "batch8M_batchfailed_to_solo": 0,
+    "batchfailed_to_solo": 0,
+    "heartbeat_to_8M": 0,
+    "kernel_heartbeat_retry": 0,
+    "not_reached_solo_rejected": 0,
+    "not_reached_to_solo": 0,
+    "silent_solo": 0,
+    "silent_to_solo": 0,
+    "solo_timeout": 0
+   },
+   "F4": {
+    "batch8M_batchfailed_to_solo": 0,
+    "batchfailed_to_solo": 0,
+    "heartbeat_to_8M": 0,
+    "kernel_heartbeat_retry": 0,
+    "not_reached_solo_rejected": 0,
+    "not_reached_to_solo": 0,
+    "silent_solo": 0,
+    "silent_to_solo": 0,
+    "solo_timeout": 0
+   },
+   "F5": {
+    "batch8M_batchfailed_to_solo": 0,
+    "batchfailed_to_solo": 0,
+    "heartbeat_to_8M": 0,
+    "kernel_heartbeat_retry": 0,
+    "not_reached_solo_rejected": 0,
+    "not_reached_to_solo": 0,
+    "silent_solo": 0,
+    "silent_to_solo": 0,
+    "solo_timeout": 0
+   },
+   "F6": {
+    "batch8M_batchfailed_to_solo": 0,
+    "batchfailed_to_solo": 0,
+    "heartbeat_to_8M": 0,
+    "kernel_heartbeat_retry": 0,
+    "not_reached_solo_rejected": 0,
+    "not_reached_to_solo": 0,
+    "silent_solo": 0,
+    "silent_to_solo": 0,
+    "solo_timeout": 0
+   }
+  },
+  "resumes": 0,
+  "run_starts": 1
+ },
+ "per_family": {
+  "F1": {
+   "failed": 0,
+   "proved": 6
+  },
+  "F2": {
+   "failed": 0,
+   "proved": 9
+  },
+  "F3": {
+   "failed": 0,
+   "proved": 13
+  },
+  "F4": {
+   "failed": 0,
+   "proved": 13
+  },
+  "F5": {
+   "failed": 3,
+   "proved": 8
+  },
+  "F6": {
+   "failed": 0,
+   "proved": 7
+  }
+ },
+ "pin": {
+  "mathlib": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
+  "preamble_sha256": {
+   "4000000": "7812c55ceae90c92cc551bb0a0df7d48e1c84f653cd988b9c3aa0f1954b393fd",
+   "8000000": "acae62593eeb01dcffab1b474ee9b7e36342098cd7024d4d43e6415846f792e0"
+  },
+  "sources_sha256": {
+   "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
+   "lean/PhysVerify/Scheme.lean": "6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3",
+   "physverify/lean_backend.py": "f17b3d4a9624d69485022974e42a7896155651acff9616aa526951403ebdbb87",
+   "research/next-paper/seeded-referee/faithful/prover.py": "6d056a2a135b4457afd354679fe80ac2f9dea3409a1c41d74a28dc8135ce748d",
+   "research/next-paper/seeded-referee/harness/leanrun.py": "38bf509475db150802780ea11f23a3a11a81d6cb38e57a8fe725e7045cf75f21"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1"
+ },
+ "selection": {
+  "R": 50,
+  "U": 50,
+  "bases": [
+   {
+    "base": "k3 w05",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U01",
+     "R03"
+    ]
+   },
+   {
+    "base": "s1 w02",
+    "families": [
+     "F3",
+     "F4",
+     "F6"
+    ],
+    "items": [
+     "U02",
+     "R04"
+    ]
+   },
+   {
+    "base": "k1 w08",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U03",
+     "R05"
+    ]
+   },
+   {
+    "base": "s2 w05",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U04",
+     "R06"
+    ]
+   },
+   {
+    "base": "s1 w06",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U05",
+     "R07"
+    ]
+   },
+   {
+    "base": "s1 w01",
+    "families": [
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U06",
+     "R08"
+    ]
+   },
+   {
+    "base": "s1 w05",
+    "families": [
+     "F1",
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U07",
+     "R09"
+    ]
+   },
+   {
+    "base": "s2 w10",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U08",
+     "R10"
+    ]
+   },
+   {
+    "base": "k1 w03",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U09",
+     "R11"
+    ]
+   },
+   {
+    "base": "k2 w17",
+    "families": [
+     "F3",
+     "F4",
+     "F6"
+    ],
+    "items": [
+     "U10",
+     "R12"
+    ]
+   },
+   {
+    "base": "k1 w17",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U11",
+     "R13"
+    ]
+   },
+   {
+    "base": "k3 w04",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U12",
+     "R14"
+    ]
+   },
+   {
+    "base": "s2 w02",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U13",
+     "R15"
+    ]
+   },
+   {
+    "base": "k2 w04",
+    "families": [
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U14",
+     "R16"
+    ]
+   },
+   {
+    "base": "s1 w03",
+    "families": [
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U15",
+     "R17"
+    ]
+   },
+   {
+    "base": "s2 w06",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U16",
+     "R18"
+    ]
+   },
+   {
+    "base": "k1 w16",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U17",
+     "R19"
+    ]
+   },
+   {
+    "base": "k3 w15",
+    "families": [
+     "F3",
+     "F4",
+     "F6"
+    ],
+    "items": [
+     "U18",
+     "R20"
+    ]
+   },
+   {
+    "base": "k1 w02",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U19",
+     "R21"
+    ]
+   },
+   {
+    "base": "k2 w16",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U20",
+     "R22"
+    ]
+   },
+   {
+    "base": "k2 w09",
+    "families": [
+     "F1",
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U21",
+     "R23"
+    ]
+   },
+   {
+    "base": "k1 w14",
+    "families": [
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U22",
+     "R24"
+    ]
+   },
+   {
+    "base": "s1 w04",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U23",
+     "R25"
+    ]
+   },
+   {
+    "base": "s1 w08",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U24",
+     "R26"
+    ]
+   },
+   {
+    "base": "k1 w01",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U25",
+     "R27"
+    ]
+   },
+   {
+    "base": "k1 w19",
+    "families": [
+     "F1",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U26",
+     "R28"
+    ]
+   },
+   {
+    "base": "k1 w11",
+    "families": [
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U27",
+     "R29"
+    ]
+   },
+   {
+    "base": "k1 w05",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U28",
+     "R30"
+    ]
+   },
+   {
+    "base": "s1 w09",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U29",
+     "R31"
+    ]
+   },
+   {
+    "base": "k1 w07",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U30",
+     "R32"
+    ]
+   },
+   {
+    "base": "k2 w08",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U31",
+     "R33"
+    ]
+   },
+   {
+    "base": "k3 w17",
+    "families": [
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U32",
+     "R34"
+    ]
+   },
+   {
+    "base": "k1 w15",
+    "families": [
+     "F1",
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U33",
+     "R35"
+    ]
+   },
+   {
+    "base": "k3 w01",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U34",
+     "R36"
+    ]
+   },
+   {
+    "base": "k1 w04",
+    "families": [
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U35",
+     "R37"
+    ]
+   },
+   {
+    "base": "k2 w18",
+    "families": [
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U36",
+     "R38"
+    ]
+   },
+   {
+    "base": "s1 w07",
+    "families": [
+     "F3",
+     "F4",
+     "F6"
+    ],
+    "items": [
+     "U37",
+     "R39"
+    ]
+   },
+   {
+    "base": "k3 w02",
+    "families": [
+     "F3",
+     "F4",
+     "F6"
+    ],
+    "items": [
+     "U38",
+     "R40"
+    ]
+   },
+   {
+    "base": "k2 w07",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U39",
+     "R41"
+    ]
+   },
+   {
+    "base": "s2 w08",
+    "families": [
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U40",
+     "R42"
+    ]
+   },
+   {
+    "base": "k3 w10",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U41",
+     "R43"
+    ]
+   },
+   {
+    "base": "k1 w12",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U42",
+     "R44"
+    ]
+   },
+   {
+    "base": "k3 w08",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U43",
+     "R45"
+    ]
+   },
+   {
+    "base": "k1 w09",
+    "families": [
+     "F1",
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U44",
+     "R46"
+    ]
+   },
+   {
+    "base": "k3 w09",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U45",
+     "R47"
+    ]
+   },
+   {
+    "base": "k1 w18",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U46",
+     "R48"
+    ]
+   },
+   {
+    "base": "k2 w14",
+    "families": [
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U47",
+     "R49"
+    ]
+   },
+   {
+    "base": "s1 w10",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U48",
+     "R50"
+    ]
+   },
+   {
+    "base": "k3 w11",
+    "families": [
+     "F3",
+     "F4"
+    ],
+    "items": [
+     "U49"
+    ]
+   },
+   {
+    "base": "k2 w10",
+    "families": [
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "U50"
+    ]
+   },
+   {
+    "base": "s2 w07",
+    "families": [
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "R01"
+    ]
+   },
+   {
+    "base": "s2 w04",
+    "families": [
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "items": [
+     "R02"
+    ]
+   }
+  ],
+  "claim_invisible": [
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.0>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.0>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "|Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "max (Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) (-(Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)))",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.0>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.0>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w02",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.0>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.0>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "|Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "max (Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) (-(Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)))",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.0>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.0>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "|u|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w07",
+    "family": "F1",
+    "new": "max u (-u)",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (u ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.1.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "k3 w10",
+    "family": "F1",
+    "new": "|(u + u) / 2|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "k3 w10",
+    "family": "F1",
+    "new": "max ((u + u) / 2) (-((u + u) / 2))",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0>max"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "|(u + u) / 2|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "max ((u + u) / 2) (-((u + u) / 2))",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.0>max"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "|(u + u) / 2|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.0.0.0.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "max ((u + u) / 2) (-((u + u) / 2))",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.0.0.0.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "|((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.0.0.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "max (((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)) (-(((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)))",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.0.0.0.1>max"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "|(u + u) / 2|",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.0.0.0.1.1.0.1>abs"
+   },
+   {
+    "arm": "F1",
+    "base": "s2 w10",
+    "family": "F1",
+    "new": "max ((u + u) / 2) (-((u + u) / 2))",
+    "reason": "claim-invisible",
+    "site": "Real.sqrt (((u + u) / 2) ^ 2)",
+    "site_key": "F1@1.0.1.0.0.1.0.0.0.1.1.0.1>max"
+   }
+  ],
+  "eligible": 52,
+  "items": [
+   {
+    "base": "k3 w05",
+    "id": "U01",
+    "kind": "unmutated",
+    "text": "¬ (∀ lam u : ℝ, (101 : ℝ) / 100 * (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = u ^ 2 / 2)"
+   },
+   {
+    "base": "s1 w02",
+    "id": "U02",
+    "kind": "unmutated",
+    "text": "¬ (∀ (nu : ℝ), 0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))"
+   },
+   {
+    "base": "k1 w08",
+    "id": "U03",
+    "kind": "unmutated",
+    "text": "∃ nu : ℝ, 0 ≤ nu ∧ nu ≤ 2 ∧ ¬ Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + (w 2 - nu * (w 2 - w 1) - nu * (w 2 - nu * (w 2 - w 1) - (w 1 - nu * (w 1 - w 0))))) / 2)"
+   },
+   {
+    "base": "s2 w05",
+    "id": "U04",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, (fun (uL uR : ℝ) => (1 : ℝ) * uL) u u = (1 : ℝ) * u"
+   },
+   {
+    "base": "s1 w06",
+    "id": "U05",
+    "kind": "unmutated",
+    "text": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1))"
+   },
+   {
+    "base": "s1 w01",
+    "id": "U06",
+    "kind": "unmutated",
+    "text": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))"
+   },
+   {
+    "base": "s1 w05",
+    "id": "U07",
+    "kind": "unmutated",
+    "text": "∀ (u : ℝ), ((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2 + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2) / 4 - max (abs (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) (abs (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) / 2 * ((u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) - (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) = u ^ 2 / 2"
+   },
+   {
+    "base": "s2 w10",
+    "id": "U08",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, ((u ^ 2 + u ^ 2) / 4 - (Real.sqrt (((u + u) / 2) ^ 2) + ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2) + Real.sqrt ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * ((1 : ℝ) / 2))) * (u - u) / 2) = u ^ 2 / 2"
+   },
+   {
+    "base": "k1 w03",
+    "id": "U09",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (up1 - u0)) - u0)"
+   },
+   {
+    "base": "k2 w17",
+    "id": "U10",
+    "kind": "unmutated",
+    "text": "¬ (∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.LocalMaxPrinciple (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1)))))"
+   },
+   {
+    "base": "k1 w17",
+    "id": "U11",
+    "kind": "unmutated",
+    "text": "∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (u - u) = u"
+   },
+   {
+    "base": "k3 w04",
+    "id": "U12",
+    "kind": "unmutated",
+    "text": "¬ (∀ u : ℝ, u = (-1 : ℝ) * u)"
+   },
+   {
+    "base": "s2 w02",
+    "id": "U13",
+    "kind": "unmutated",
+    "text": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)"
+   },
+   {
+    "base": "k2 w04",
+    "id": "U14",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, 1 * (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) = 1 * u"
+   },
+   {
+    "base": "s1 w03",
+    "id": "U15",
+    "kind": "unmutated",
+    "text": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))"
+   },
+   {
+    "base": "s2 w06",
+    "id": "U16",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))))"
+   },
+   {
+    "base": "k1 w16",
+    "id": "U17",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (((u0 + up1) / 2 - lam * (up1 - u0) / 4) - ((um1 + u0) / 2 - lam * (u0 - um1) / 4))) - u0)"
+   },
+   {
+    "base": "k3 w15",
+    "id": "U18",
+    "kind": "unmutated",
+    "text": "¬ (∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - lam * (uL + uR) * (uR ^ 2 - uL ^ 2) / 8) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))"
+   },
+   {
+    "base": "k1 w02",
+    "id": "U19",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 4 * (u - u) = u ^ 2 / 2"
+   },
+   {
+    "base": "k2 w16",
+    "id": "U20",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, 1 * (u + u) / 2 = 1 * u"
+   },
+   {
+    "base": "k2 w09",
+    "id": "U21",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, ((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2 + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2) / 4 - |(u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)| / 4 * ((u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) - (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) = u ^ 2 / 2"
+   },
+   {
+    "base": "k1 w14",
+    "id": "U22",
+    "kind": "unmutated",
+    "text": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))"
+   },
+   {
+    "base": "s1 w04",
+    "id": "U23",
+    "kind": "unmutated",
+    "text": "∀ (lam u : ℝ), (u + u) / 2 - lam * (u - u) / 2 = u"
+   },
+   {
+    "base": "s1 w08",
+    "id": "U24",
+    "kind": "unmutated",
+    "text": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((101 / 100 : ℝ) * (u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam))))"
+   },
+   {
+    "base": "k1 w01",
+    "id": "U25",
+    "kind": "unmutated",
+    "text": "∀ lam u : ℝ, (u + u) / 2 - lam * (u - u) / 4 = u"
+   },
+   {
+    "base": "k1 w19",
+    "id": "U26",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (Real.sqrt (((u0 + up1) / 2) ^ 2) + (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2) + Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (up1 - u0) / 2) - ((um1 ^ 2 + u0 ^ 2) / 4 - (Real.sqrt (((um1 + u0) / 2) ^ 2) + (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2) + Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (u0 - um1) / 2))) - u0)"
+   },
+   {
+    "base": "k1 w11",
+    "id": "U27",
+    "kind": "unmutated",
+    "text": "∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) = u"
+   },
+   {
+    "base": "k1 w05",
+    "id": "U28",
+    "kind": "unmutated",
+    "text": "¬ (∀ u : ℝ, (u ^ 2 + u * u + u ^ 2) / 12 = u ^ 2 / 2)"
+   },
+   {
+    "base": "s1 w09",
+    "id": "U29",
+    "kind": "unmutated",
+    "text": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))"
+   },
+   {
+    "base": "k1 w07",
+    "id": "U30",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 2 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 2 * (u - u) = u ^ 2"
+   },
+   {
+    "base": "k2 w08",
+    "id": "U31",
+    "kind": "unmutated",
+    "text": "¬ (∀ ν : ℝ, 0 ≤ ν → ν ≤ 2 → Scheme.NonnegComb (fun w => w 2 - ν * (w 2 - w 1)))"
+   },
+   {
+    "base": "k3 w17",
+    "id": "U32",
+    "kind": "unmutated",
+    "text": "¬ (∀ nu : ℝ, 0 ≤ nu → nu ≤ (3 : ℝ) / 2 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))))))))"
+   },
+   {
+    "base": "k1 w15",
+    "id": "U33",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2) ^ 2) / 4 - abs (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2)) / 4 * (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2 - (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2))) - (((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) ^ 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2) / 4 - abs (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) / 4 * (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))))) - u0)"
+   },
+   {
+    "base": "k3 w01",
+    "id": "U34",
+    "kind": "unmutated",
+    "text": "¬ (∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (w 3 - w 2)))"
+   },
+   {
+    "base": "k1 w04",
+    "id": "U35",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))) - u0)"
+   },
+   {
+    "base": "k2 w18",
+    "id": "U36",
+    "kind": "unmutated",
+    "text": "¬ (∀ lam : ℝ, 0 < lam → lam ≤ 1 → Scheme.MonotoneVec (fun w => w 2 - lam * ((w 2 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0)))))))"
+   },
+   {
+    "base": "s1 w07",
+    "id": "U37",
+    "kind": "unmutated",
+    "text": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))"
+   },
+   {
+    "base": "k3 w02",
+    "id": "U38",
+    "kind": "unmutated",
+    "text": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))"
+   },
+   {
+    "base": "k2 w07",
+    "id": "U39",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, (1 * u + 1 * u) / 2 = 1 * u"
+   },
+   {
+    "base": "s2 w08",
+    "id": "U40",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => -(lam * ((u0 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))) + min 0 (min (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))))) - (um1 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))) + min 0 (min (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))))))))"
+   },
+   {
+    "base": "k3 w10",
+    "id": "U41",
+    "kind": "unmutated",
+    "text": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - Real.sqrt (((u + u) / 2) ^ 2) * (u - u) / 2 = u ^ 2 / 2"
+   },
+   {
+    "base": "k1 w12",
+    "id": "U42",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (u0 - um1)) - u0)"
+   },
+   {
+    "base": "k3 w08",
+    "id": "U43",
+    "kind": "unmutated",
+    "text": "∀ lam u : ℝ, (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = u ^ 2 / 2"
+   },
+   {
+    "base": "k1 w09",
+    "id": "U44",
+    "kind": "unmutated",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2) ^ 2) / 4 - max (abs (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) (abs (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2)) / 2 * (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2 - (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2))) - (((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) ^ 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2) / 4 - max (abs (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2)) (abs (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) / 2 * (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))))) - u0)"
+   },
+   {
+    "base": "k3 w09",
+    "id": "U45",
+    "kind": "unmutated",
+    "text": "¬ (∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - nu * (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - nu * (w 2 - w 1) / 2))))"
+   },
+   {
+    "base": "k1 w18",
+    "id": "U46",
+    "kind": "unmutated",
+    "text": "∀ nu : ℝ, -1 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)"
+   },
+   {
+    "base": "k2 w14",
+    "id": "U47",
+    "kind": "unmutated",
+    "text": "∀ lam u : ℝ, u + (1 : ℝ) / 2 * (1 - lam) * (max 0 (max (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u))))) + min 0 (min (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u)))))) = 1 * u"
+   },
+   {
+    "base": "s1 w10",
+    "id": "U48",
+    "kind": "unmutated",
+    "text": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => -lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + u0) / 2 - (u0 - um1) / (2 * lam))))"
+   },
+   {
+    "base": "k3 w11",
+    "id": "U49",
+    "kind": "unmutated",
+    "text": "∀ lam u : ℝ, (u + u) / 2 - (u - u) / (2 * lam) = u"
+   },
+   {
+    "base": "k2 w10",
+    "id": "U50",
+    "kind": "unmutated",
+    "text": "¬ (∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1)))))"
+   },
+   {
+    "arm": "F2-distrib",
+    "base": "s2 w07",
+    "ctx": [
+     [
+      "w",
+      "Fin 5 → ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R01",
+    "kind": "rewrite",
+    "new": "min (max 0 (w 3 - w 2)) (max 0 (w 2 - w 1))",
+    "round": 1,
+    "site": "max 0 (min (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-distrib@1.1.1.1.1.1.1.0.1.1.0>2",
+    "sort": "term",
+    "text": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (min (max 0 (w 3 - w 2)) (max 0 (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 - nu) / 2 * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))"
+   },
+   {
+    "arm": "F3-name",
+    "base": "s2 w04",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F3",
+    "id": "R02",
+    "kind": "rewrite",
+    "new": "∀ (h1 : 0 ≤ nu) (h2 : nu ≤ 1), Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+    "round": 1,
+    "site": "0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+    "site_key": "F3-name@1",
+    "sort": "other",
+    "text": "∀ nu : ℝ, ∀ (h1 : 0 ≤ nu) (h2 : nu ≤ 1), Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k3 w05",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R03",
+    "kind": "rewrite",
+    "new": "(fun (u : ℝ) => u ^ 2 / 2) u",
+    "round": 1,
+    "site": "u ^ 2 / 2",
+    "site_key": "F4-abstract@0.1.1:u",
+    "sort": "other",
+    "text": "¬ (∀ lam u : ℝ, (101 : ℝ) / 100 * (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = (fun (u : ℝ) => u ^ 2 / 2) u)"
+   },
+   {
+    "arm": "F6-negate",
+    "base": "s1 w02",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F6",
+    "id": "R04",
+    "kind": "rewrite",
+    "new": "¬ (2 < nu)",
+    "round": 1,
+    "site": "nu ≤ 2",
+    "site_key": "F6-negate@0.1.1.0",
+    "sort": "prop",
+    "text": "¬ (∀ (nu : ℝ), 0 ≤ nu → ¬ (2 < nu) → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2))))"
+   },
+   {
+    "arm": "F5-and",
+    "base": "k1 w08",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R05",
+    "kind": "rewrite",
+    "new": "¬ Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + (w 2 - nu * (w 2 - w 1) - nu * (w 2 - nu * (w 2 - w 1) - (w 1 - nu * (w 1 - w 0))))) / 2) ∧ nu ≤ 2 ∧ 0 ≤ nu",
+    "round": 1,
+    "site": "0 ≤ nu ∧ nu ≤ 2 ∧ ¬ Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + (w 2 - nu * (w 2 - w 1) - nu * (w 2 - nu * (w 2 - w 1) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+    "site_key": "F5-and@1",
+    "sort": "prop",
+    "text": "∃ nu : ℝ, ¬ Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + (w 2 - nu * (w 2 - w 1) - nu * (w 2 - nu * (w 2 - w 1) - (w 1 - nu * (w 1 - w 0))))) / 2) ∧ nu ≤ 2 ∧ 0 ≤ nu"
+   },
+   {
+    "arm": "F3-add",
+    "base": "s2 w05",
+    "ctx": [],
+    "family": "F3",
+    "id": "R06",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ u : ℝ, (fun (uL uR : ℝ) => (1 : ℝ) * uL) u u = (1 : ℝ) * u",
+    "round": 1,
+    "site": "∀ u : ℝ, (fun (uL uR : ℝ) => (1 : ℝ) * uL) u u = (1 : ℝ) * u",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ u : ℝ, (fun (uL uR : ℝ) => (1 : ℝ) * uL) u u = (1 : ℝ) * u"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "s1 w06",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ],
+     [
+      "w",
+      "Fin 5 → ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R07",
+    "kind": "rewrite",
+    "new": "(fun (nu : ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1)) nu",
+    "round": 1,
+    "site": "w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1)",
+    "site_key": "F4-abstract@1.1.1.1.1:nu",
+    "sort": "other",
+    "text": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => (fun (nu : ℝ) => w 2 - (3 / 2 : ℝ) * (nu / (3 / 2 : ℝ)) * (w 2 - w 1)) nu)"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w01",
+    "ctx": [
+     [
+      "w",
+      "Fin 5 → ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R08",
+    "kind": "rewrite",
+    "new": "max (w 1 - w 0) (w 2 - w 1)",
+    "round": 1,
+    "site": "max (w 2 - w 1) (w 1 - w 0)",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2",
+    "sort": "term",
+    "text": "∀ (nu : ℝ), 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 1 - w 0) (w 2 - w 1))))))"
+   },
+   {
+    "arm": "F1",
+    "base": "s1 w05",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F1",
+    "id": "R09",
+    "kind": "rewrite",
+    "new": "Real.sqrt ((u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2)",
+    "round": 1,
+    "site": "abs (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)",
+    "site_key": "F1@1.0.1.0.0.2>sqrt",
+    "sort": "term",
+    "text": "∀ (u : ℝ), ((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2 + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2) / 4 - max (abs (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) (Real.sqrt ((u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2)) / 2 * ((u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) - (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) = u ^ 2 / 2"
+   },
+   {
+    "arm": "F3-add",
+    "base": "s2 w10",
+    "ctx": [],
+    "family": "F3",
+    "id": "R10",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ u : ℝ, ((u ^ 2 + u ^ 2) / 4 - (Real.sqrt (((u + u) / 2) ^ 2) + ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2) + Real.sqrt ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * ((1 : ℝ) / 2))) * (u - u) / 2) = u ^ 2 / 2",
+    "round": 1,
+    "site": "∀ u : ℝ, ((u ^ 2 + u ^ 2) / 4 - (Real.sqrt (((u + u) / 2) ^ 2) + ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2) + Real.sqrt ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * ((1 : ℝ) / 2))) * (u - u) / 2) = u ^ 2 / 2",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ u : ℝ, ((u ^ 2 + u ^ 2) / 4 - (Real.sqrt (((u + u) / 2) ^ 2) + ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2) + Real.sqrt ((((1 : ℝ) / 2) - Real.sqrt (((u + u) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * ((1 : ℝ) / 2))) * (u - u) / 2) = u ^ 2 / 2"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k1 w03",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R11",
+    "kind": "rewrite",
+    "new": "(fun (u0 : ℝ) => (u0 - lam * (up1 - u0)) - u0) u0",
+    "round": 1,
+    "site": "(u0 - lam * (up1 - u0)) - u0",
+    "site_key": "F4-abstract@1.2.1:u0",
+    "sort": "other",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (fun (u0 : ℝ) => (u0 - lam * (up1 - u0)) - u0) u0)"
+   },
+   {
+    "arm": "F6-negate",
+    "base": "k2 w17",
+    "ctx": [
+     [
+      "ν",
+      "ℝ"
+     ]
+    ],
+    "family": "F6",
+    "id": "R12",
+    "kind": "rewrite",
+    "new": "¬ (ν < 0)",
+    "round": 1,
+    "site": "0 ≤ ν",
+    "site_key": "F6-negate@0.1.0",
+    "sort": "prop",
+    "text": "¬ (∀ ν : ℝ, ¬ (ν < 0) → ν ≤ 1 → Scheme.LocalMaxPrinciple (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1)))))"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k1 w17",
+    "ctx": [],
+    "family": "F3",
+    "id": "R13",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (u - u) = u",
+    "round": 1,
+    "site": "∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (u - u) = u",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (u - u) = u"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k3 w04",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R14",
+    "kind": "rewrite",
+    "new": "(fun (u : ℝ) => (-1 : ℝ) * u) u",
+    "round": 1,
+    "site": "(-1 : ℝ) * u",
+    "site_key": "F4-abstract@0.1.1:u",
+    "sort": "other",
+    "text": "¬ (∀ u : ℝ, u = (fun (u : ℝ) => (-1 : ℝ) * u) u)"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "s2 w02",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R15",
+    "kind": "rewrite",
+    "new": "nu ≤ 1 → 0 ≤ nu → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+    "round": 1,
+    "site": "0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)",
+    "site_key": "F5-premises@1",
+    "sort": "prop",
+    "text": "∀ nu : ℝ, nu ≤ 1 → 0 ≤ nu → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 2)"
+   },
+   {
+    "arm": "F2-distrib",
+    "base": "k2 w04",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R16",
+    "kind": "rewrite",
+    "new": "max (min 0 (u - u)) (min 0 (u - u))",
+    "round": 1,
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-distrib@1.0.1.1.0.1>2",
+    "sort": "term",
+    "text": "∀ u : ℝ, 1 * (u + (max 0 (min (u - u) (u - u)) + max (min 0 (u - u)) (min 0 (u - u))) / 2) = 1 * u"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "s1 w03",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R17",
+    "kind": "rewrite",
+    "new": "nu ≤ 1 → 0 ≤ nu → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+    "round": 1,
+    "site": "0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+    "site_key": "F5-premises@1",
+    "sort": "prop",
+    "text": "∀ (nu : ℝ), nu ≤ 1 → 0 ≤ nu → Scheme.TVD (fun (w : Fin 5 → ℝ) => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))"
+   },
+   {
+    "arm": "F3-add",
+    "base": "s2 w06",
+    "ctx": [],
+    "family": "F3",
+    "id": "R18",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))))",
+    "round": 1,
+    "site": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))))",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => - (lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))))"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k1 w16",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R19",
+    "kind": "rewrite",
+    "new": "(fun (up1 : ℝ) => (u0 - lam * (((u0 + up1) / 2 - lam * (up1 - u0) / 4) - ((um1 + u0) / 2 - lam * (u0 - um1) / 4))) - u0) up1",
+    "round": 1,
+    "site": "(u0 - lam * (((u0 + up1) / 2 - lam * (up1 - u0) / 4) - ((um1 + u0) / 2 - lam * (u0 - um1) / 4))) - u0",
+    "site_key": "F4-abstract@1.2.1:up1",
+    "sort": "other",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (fun (up1 : ℝ) => (u0 - lam * (((u0 + up1) / 2 - lam * (up1 - u0) / 4) - ((um1 + u0) / 2 - lam * (u0 - um1) / 4))) - u0) up1)"
+   },
+   {
+    "arm": "F6-negate",
+    "base": "k3 w15",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ]
+    ],
+    "family": "F6",
+    "id": "R20",
+    "kind": "rewrite",
+    "new": "¬ (lam ≤ 0)",
+    "round": 1,
+    "site": "0 < lam",
+    "site_key": "F6-negate@0.1.0",
+    "sort": "prop",
+    "text": "¬ (∀ lam : ℝ, ¬ (lam ≤ 0) → ∀ uL uR : ℝ, 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - lam * (uL + uR) * (uR ^ 2 - uL ^ 2) / 8) - (uL ^ 2 + uL * uR + uR ^ 2) / 6))"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k1 w02",
+    "ctx": [],
+    "family": "F3",
+    "id": "R21",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 4 * (u - u) = u ^ 2 / 2",
+    "round": 1,
+    "site": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 4 * (u - u) = u ^ 2 / 2",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 4 * (u - u) = u ^ 2 / 2"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k2 w16",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R22",
+    "kind": "rewrite",
+    "new": "(fun (u : ℝ) => 1 * (u + u) / 2) u",
+    "round": 1,
+    "site": "1 * (u + u) / 2",
+    "site_key": "F4-abstract@1.0:u",
+    "sort": "other",
+    "text": "∀ u : ℝ, (fun (u : ℝ) => 1 * (u + u) / 2) u = 1 * u"
+   },
+   {
+    "arm": "F1",
+    "base": "k2 w09",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F1",
+    "id": "R23",
+    "kind": "rewrite",
+    "new": "max ((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) (-((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)))",
+    "round": 1,
+    "site": "|(u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)|",
+    "site_key": "F1@1.0.1.0.0>max",
+    "sort": "term",
+    "text": "∀ u : ℝ, ((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2 + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) ^ 2) / 4 - max ((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) (-((u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) + (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2))) / 4 * ((u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2) - (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) = u ^ 2 / 2"
+   },
+   {
+    "arm": "F2-distrib",
+    "base": "k1 w14",
+    "ctx": [
+     [
+      "w",
+      "Fin 5 → ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R24",
+    "kind": "rewrite",
+    "new": "max (min 0 (w 3 - w 2)) (min 0 (w 2 - w 1))",
+    "round": 1,
+    "site": "min 0 (max (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-distrib@1.1.1.1.1.1.1.0.1.1.1>2",
+    "sort": "term",
+    "text": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + max (min 0 (w 3 - w 2)) (min 0 (w 2 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))"
+   },
+   {
+    "arm": "F3-add",
+    "base": "s1 w04",
+    "ctx": [],
+    "family": "F3",
+    "id": "R25",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ (lam u : ℝ), (u + u) / 2 - lam * (u - u) / 2 = u",
+    "round": 1,
+    "site": "∀ (lam u : ℝ), (u + u) / 2 - lam * (u - u) / 2 = u",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ (lam u : ℝ), (u + u) / 2 - lam * (u - u) / 2 = u"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "s1 w08",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R26",
+    "kind": "rewrite",
+    "new": "(fun (u0 : ℝ) => -lam * (((101 / 100 : ℝ) * (u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))) u0",
+    "round": 1,
+    "site": "-lam * (((101 / 100 : ℝ) * (u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))",
+    "site_key": "F4-abstract@1.2.1:u0",
+    "sort": "other",
+    "text": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => (fun (u0 : ℝ) => -lam * (((101 / 100 : ℝ) * (u0 ^ 2 + up1 ^ 2) / 4 - (up1 - u0) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + u0 ^ 2) / 4 - (u0 - um1) / (2 * lam)))) u0)"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k1 w01",
+    "ctx": [],
+    "family": "F3",
+    "id": "R27",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ lam u : ℝ, (u + u) / 2 - lam * (u - u) / 4 = u",
+    "round": 1,
+    "site": "∀ lam u : ℝ, (u + u) / 2 - lam * (u - u) / 4 = u",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ lam u : ℝ, (u + u) / 2 - lam * (u - u) / 4 = u"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w19",
+    "ctx": [
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ]
+    ],
+    "family": "F1",
+    "id": "R28",
+    "kind": "rewrite",
+    "new": "|(um1 + u0) / 2|",
+    "round": 1,
+    "site": "Real.sqrt (((um1 + u0) / 2) ^ 2)",
+    "site_key": "F1@1.2.1.0.1.1.1.1.0.0.0>abs",
+    "sort": "term",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (Real.sqrt (((u0 + up1) / 2) ^ 2) + (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2) + Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (up1 - u0) / 2) - ((um1 ^ 2 + u0 ^ 2) / 4 - (|(um1 + u0) / 2| + (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2) + Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (u0 - um1) / 2))) - u0)"
+   },
+   {
+    "arm": "F2-distrib",
+    "base": "k1 w11",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R29",
+    "kind": "rewrite",
+    "new": "max (min 0 (u - u)) (min 0 (u - u))",
+    "round": 1,
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-distrib@1.0.1.1.1>2",
+    "sort": "term",
+    "text": "∀ lam u : ℝ, u + (1 / 2 : ℝ) * (1 - lam) * (max 0 (min (u - u) (u - u)) + max (min 0 (u - u)) (min 0 (u - u))) = u"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k1 w05",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R30",
+    "kind": "rewrite",
+    "new": "(fun (u : ℝ) => (u ^ 2 + u * u + u ^ 2) / 12) u",
+    "round": 1,
+    "site": "(u ^ 2 + u * u + u ^ 2) / 12",
+    "site_key": "F4-abstract@0.1.0:u",
+    "sort": "other",
+    "text": "¬ (∀ u : ℝ, (fun (u : ℝ) => (u ^ 2 + u * u + u ^ 2) / 12) u = u ^ 2 / 2)"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "s1 w09",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R31",
+    "kind": "rewrite",
+    "new": "nu ≤ 1 → 0 ≤ nu → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))",
+    "round": 1,
+    "site": "0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))",
+    "site_key": "F5-premises@1",
+    "sort": "prop",
+    "text": "∀ (nu : ℝ), nu ≤ 1 → 0 ≤ nu → Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 1))"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k1 w07",
+    "ctx": [],
+    "family": "F3",
+    "id": "R32",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ u : ℝ, (u ^ 2 + u ^ 2) / 2 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 2 * (u - u) = u ^ 2",
+    "round": 1,
+    "site": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 2 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 2 * (u - u) = u ^ 2",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ u : ℝ, (u ^ 2 + u ^ 2) / 2 - (Real.sqrt (u ^ 2) + Real.sqrt (u ^ 2) + Real.sqrt ((Real.sqrt (u ^ 2) - Real.sqrt (u ^ 2)) ^ 2)) / 2 * (u - u) = u ^ 2"
+   },
+   {
+    "arm": "F6-negate",
+    "base": "k2 w08",
+    "ctx": [
+     [
+      "ν",
+      "ℝ"
+     ]
+    ],
+    "family": "F6",
+    "id": "R33",
+    "kind": "rewrite",
+    "new": "¬ (ν < 0)",
+    "round": 1,
+    "site": "0 ≤ ν",
+    "site_key": "F6-negate@0.1.0",
+    "sort": "prop",
+    "text": "¬ (∀ ν : ℝ, ¬ (ν < 0) → ν ≤ 2 → Scheme.NonnegComb (fun w => w 2 - ν * (w 2 - w 1)))"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "k3 w17",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R34",
+    "kind": "rewrite",
+    "new": "nu ≤ (3 : ℝ) / 2 → 0 ≤ nu → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+    "round": 1,
+    "site": "0 ≤ nu → nu ≤ (3 : ℝ) / 2 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))",
+    "site_key": "F5-premises@0.1",
+    "sort": "prop",
+    "text": "¬ (∀ nu : ℝ, nu ≤ (3 : ℝ) / 2 → 0 ≤ nu → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 : ℝ) / 2 * (1 - nu) * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))))))))"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w15",
+    "ctx": [
+     [
+      "um2",
+      "ℝ"
+     ],
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F1",
+    "id": "R35",
+    "kind": "rewrite",
+    "new": "Real.sqrt ((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) ^ 2)",
+    "round": 1,
+    "site": "abs (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2))",
+    "site_key": "F1@1.2.1.0.1.1.1.1.0.0>sqrt",
+    "sort": "term",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2) ^ 2) / 4 - abs (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2)) / 4 * (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2 - (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2))) - (((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) ^ 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2) / 4 - Real.sqrt ((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) ^ 2) / 4 * (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))))) - u0)"
+   },
+   {
+    "arm": "F6-negate",
+    "base": "k3 w01",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F6",
+    "id": "R36",
+    "kind": "rewrite",
+    "new": "¬ (1 < nu)",
+    "round": 1,
+    "site": "nu ≤ 1",
+    "site_key": "F6-negate@0.1.1.0",
+    "sort": "prop",
+    "text": "¬ (∀ nu : ℝ, 0 ≤ nu → ¬ (1 < nu) → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (w 3 - w 2)))"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w04",
+    "ctx": [
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R37",
+    "kind": "rewrite",
+    "new": "max (u0 - um1) (up1 - u0)",
+    "round": 1,
+    "site": "max (up1 - u0) (u0 - um1)",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.1.2",
+    "sort": "term",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (u0 - um1) (up1 - u0))) / 2) - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))) - u0)"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "k2 w18",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R38",
+    "kind": "rewrite",
+    "new": "lam ≤ 1 → 0 < lam → Scheme.MonotoneVec (fun w => w 2 - lam * ((w 2 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+    "round": 1,
+    "site": "0 < lam → lam ≤ 1 → Scheme.MonotoneVec (fun w => w 2 - lam * ((w 2 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))",
+    "site_key": "F5-premises@0.1",
+    "sort": "prop",
+    "text": "¬ (∀ lam : ℝ, lam ≤ 1 → 0 < lam → Scheme.MonotoneVec (fun w => w 2 - lam * ((w 2 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0)))))))"
+   },
+   {
+    "arm": "F6-negate",
+    "base": "s1 w07",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "uL",
+      "ℝ"
+     ],
+     [
+      "uR",
+      "ℝ"
+     ]
+    ],
+    "family": "F6",
+    "id": "R39",
+    "kind": "rewrite",
+    "new": "¬ (-(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6) < 0)",
+    "round": 1,
+    "site": "0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6)",
+    "site_key": "F6-negate@0.1.1.1",
+    "sort": "prop",
+    "text": "¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), ¬ (-(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6) < 0))"
+   },
+   {
+    "arm": "F6-negate",
+    "base": "k3 w02",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F6",
+    "id": "R40",
+    "kind": "rewrite",
+    "new": "¬ (nu < 0)",
+    "round": 1,
+    "site": "0 ≤ nu",
+    "site_key": "F6-negate@1.0",
+    "sort": "prop",
+    "text": "∀ nu : ℝ, ¬ (nu < 0) → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k2 w07",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R41",
+    "kind": "rewrite",
+    "new": "(fun (u : ℝ) => 1 * u) u",
+    "round": 1,
+    "site": "1 * u",
+    "site_key": "F4-abstract@1.1:u",
+    "sort": "other",
+    "text": "∀ u : ℝ, (1 * u + 1 * u) / 2 = (fun (u : ℝ) => 1 * u) u"
+   },
+   {
+    "arm": "F2-distrib",
+    "base": "s2 w08",
+    "ctx": [
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R42",
+    "kind": "rewrite",
+    "new": "max (min 0 (up1 - u0)) (min 0 (2 * (u0 - um1)))",
+    "round": 1,
+    "site": "min 0 (max (up1 - u0) (2 * (u0 - um1)))",
+    "site_key": "F2-distrib@1.2.1.0.1.0.1.1.1.2.2.1>2",
+    "sort": "term",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => -(lam * ((u0 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))) + min 0 (min (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + max (min 0 (up1 - u0)) (min 0 (2 * (u0 - um1))))))) - (um1 + (1 - lam) / 2 * (max 0 (max (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))) + min 0 (min (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))))))))"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k3 w10",
+    "ctx": [],
+    "family": "F3",
+    "id": "R43",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - Real.sqrt (((u + u) / 2) ^ 2) * (u - u) / 2 = u ^ 2 / 2",
+    "round": 1,
+    "site": "∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - Real.sqrt (((u + u) / 2) ^ 2) * (u - u) / 2 = u ^ 2 / 2",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ u : ℝ, (u ^ 2 + u ^ 2) / 4 - Real.sqrt (((u + u) / 2) ^ 2) * (u - u) / 2 = u ^ 2 / 2"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k1 w12",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R44",
+    "kind": "rewrite",
+    "new": "(fun (um1 : ℝ) => (u0 - lam * (u0 - um1)) - u0) um1",
+    "round": 1,
+    "site": "(u0 - lam * (u0 - um1)) - u0",
+    "site_key": "F4-abstract@1.2.1:um1",
+    "sort": "other",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (fun (um1 : ℝ) => (u0 - lam * (u0 - um1)) - u0) um1)"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k3 w08",
+    "ctx": [],
+    "family": "F3",
+    "id": "R45",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ lam u : ℝ, (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = u ^ 2 / 2",
+    "round": 1,
+    "site": "∀ lam u : ℝ, (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = u ^ 2 / 2",
+    "site_key": "F3-add@",
+    "sort": "other",
+    "text": "∀ (z : ℝ), ∀ lam u : ℝ, (u ^ 2 + u ^ 2) / 4 - (u - u) / (2 * lam) = u ^ 2 / 2"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w09",
+    "ctx": [
+     [
+      "um2",
+      "ℝ"
+     ],
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ]
+    ],
+    "family": "F1",
+    "id": "R46",
+    "kind": "rewrite",
+    "new": "max (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) (-(um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))",
+    "round": 1,
+    "site": "abs (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2)",
+    "site_key": "F1@1.2.1.0.1.1.1.1.0.0.1>max",
+    "sort": "term",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * ((((u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2 + (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2) ^ 2) / 4 - max (abs (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) (abs (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2)) / 2 * (up1 - (max 0 (min (up2 - up1) (up1 - u0)) + min 0 (max (up2 - up1) (up1 - u0))) / 2 - (u0 + (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2))) - (((um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) ^ 2 + (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2) ^ 2) / 4 - max (max (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2) (-(um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))) (abs (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2)) / 2 * (u0 - (max 0 (min (up1 - u0) (u0 - um1)) + min 0 (max (up1 - u0) (u0 - um1))) / 2 - (um1 + (max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2))))) - u0)"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "k3 w09",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R47",
+    "kind": "rewrite",
+    "new": "nu ≤ 1 → 0 ≤ nu → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - nu * (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - nu * (w 2 - w 1) / 2)))",
+    "round": 1,
+    "site": "0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - nu * (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - nu * (w 2 - w 1) / 2)))",
+    "site_key": "F5-premises@0.1",
+    "sort": "prop",
+    "text": "¬ (∀ nu : ℝ, nu ≤ 1 → 0 ≤ nu → Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - nu * (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - nu * (w 2 - w 1) / 2))))"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "k1 w18",
+    "ctx": [
+     [
+      "nu",
+      "ℝ"
+     ]
+    ],
+    "family": "F5",
+    "id": "R48",
+    "kind": "rewrite",
+    "new": "nu ≤ 1 → -1 ≤ nu → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)",
+    "round": 1,
+    "site": "-1 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)",
+    "site_key": "F5-premises@1",
+    "sort": "prop",
+    "text": "∀ nu : ℝ, nu ≤ 1 → -1 ≤ nu → Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)"
+   },
+   {
+    "arm": "F2-distrib",
+    "base": "k2 w14",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "R49",
+    "kind": "rewrite",
+    "new": "max (min 0 (u - u)) (min 0 (2 * (u - u)))",
+    "round": 1,
+    "site": "min 0 (max (u - u) (2 * (u - u)))",
+    "site_key": "F2-distrib@1.0.1.1.0.2.2.1>2",
+    "sort": "term",
+    "text": "∀ lam u : ℝ, u + (1 : ℝ) / 2 * (1 - lam) * (max 0 (max (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + max (min 0 (u - u)) (min 0 (2 * (u - u))))) + min 0 (min (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u)))))) = 1 * u"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "s1 w10",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "R50",
+    "kind": "rewrite",
+    "new": "(fun (up1 : ℝ) => -lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + u0) / 2 - (u0 - um1) / (2 * lam)))) up1",
+    "round": 1,
+    "site": "-lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + u0) / 2 - (u0 - um1) / (2 * lam)))",
+    "site_key": "F4-abstract@1.2.1:up1",
+    "sort": "other",
+    "text": "∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) (fun (_um2 um1 u0 up1 _up2 : ℝ) => (fun (up1 : ℝ) => -lam * (((u0 + up1) / 2 - (up1 - u0) / (2 * lam)) - ((um1 + u0) / 2 - (u0 - um1) / (2 * lam)))) up1)"
+   }
+  ],
+  "listed": [
+   {
+    "base": "k1 w01",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w01",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w01",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w01",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w02",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w02",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w02",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w03",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w03",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w03",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w03",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w04",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w04",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w04",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w04",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.1"
+   },
+   {
+    "base": "k1 w04",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w04",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w04",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w05",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w05",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w05",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w05",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w07",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w07",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w07",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w08",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w08",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.0.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.0.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.1.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.2.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.2.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.0.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.0.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.1.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.2.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.2.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w09",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.1.1.0.1"
+   },
+   {
+    "base": "k1 w09",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w09",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w11",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w11",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.1"
+   },
+   {
+    "base": "k1 w11",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w11",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w11",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w12",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w12",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w12",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w12",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w14",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w14",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w14",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w14",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1"
+   },
+   {
+    "base": "k1 w14",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.0.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.0.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.0.0.1.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up2 - up1) (up1 - u0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up2 - up1) (up1 - u0))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.0.1.1.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.0.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.0.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.0.1.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k1 w15",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.1.1.0.1"
+   },
+   {
+    "base": "k1 w15",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w15",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w16",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w16",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w16",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w16",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w17",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w17",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w17",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w17",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w18",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w18",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w19",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w19",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k1 w19",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w04",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w04",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.1"
+   },
+   {
+    "base": "k2 w04",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w04",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w04",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w07",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w07",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w07",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w07",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w08",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w08",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.0.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.0.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.0.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.0.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.0.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.0.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w09",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.1.1.0.1"
+   },
+   {
+    "base": "k2 w09",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w09",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w10",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w10",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u)))))",
+    "site_key": "F2-swap@1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "max (min (2 * (u - u)) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (u - u)) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "min (max (2 * (u - u)) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (u - u)) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "max (min (u - u) (2 * (u - u))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (2 * (u - u)))",
+    "site_key": "F2-swap@1.0.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "min (max (u - u) (2 * (u - u))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (2 * (u - u)))",
+    "site_key": "F2-swap@1.0.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u)))))",
+    "site_key": "F2-swap@1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "max (min (2 * (u - u)) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (u - u)) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "min (max (2 * (u - u)) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (u - u)) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "max (min (u - u) (2 * (u - u))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (2 * (u - u)))",
+    "site_key": "F2-swap@1.0.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "family": "F2",
+    "new": "min (max (u - u) (2 * (u - u))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (2 * (u - u)))",
+    "site_key": "F2-swap@1.0.1.1.1.2.2.1"
+   },
+   {
+    "base": "k2 w14",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w14",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w14",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w16",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w16",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w16",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w16",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w17",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k2 w17",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "k2 w17",
+    "family": "F5",
+    "new": "ν ≤ 1 → 0 ≤ ν → Scheme.LocalMaxPrinciple (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1))))",
+    "reason": "proof failed",
+    "site": "0 ≤ ν → ν ≤ 1 → Scheme.LocalMaxPrinciple (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1))))",
+    "site_key": "F5-premises@0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w18",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@0.1.1.1.1.0.1.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w18",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@0.1.1.1.1.0.1.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w18",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@0.1.1.1.1.0.1.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w18",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@0.1.1.1.1.0.1.1.1.1.1.1"
+   },
+   {
+    "base": "k2 w18",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w01",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w01",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w02",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w02",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "k3 w02",
+    "family": "F5",
+    "new": "nu ≤ 1 → 0 ≤ nu → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))",
+    "reason": "proof failed",
+    "site": "0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple (fun w : Fin 5 → ℝ => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))",
+    "site_key": "F5-premises@1"
+   },
+   {
+    "base": "k3 w04",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w04",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w04",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w04",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w05",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w05",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w05",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w05",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w08",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w08",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w08",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w08",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w09",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w09",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w10",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w10",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w10",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w11",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w11",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w11",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w11",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w15",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w15",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "k3 w15",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.0.1.1.1.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k3 w17",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@0.1.1.1.1.1.1.1.1.1.1.1.2.2.1"
+   },
+   {
+    "base": "k3 w17",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w01",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w01",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w01",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w01",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1"
+   },
+   {
+    "base": "s1 w01",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w02",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w02",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "arm": "F5-premises",
+    "base": "s1 w02",
+    "family": "F5",
+    "new": "nu ≤ 2 → 0 ≤ nu → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))",
+    "reason": "proof failed",
+    "site": "0 ≤ nu → nu ≤ 2 → Scheme.LocalMaxPrinciple (fun (w : Fin 5 → ℝ) => w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)))",
+    "site_key": "F5-premises@0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w03",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.2.1"
+   },
+   {
+    "base": "s1 w03",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w04",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w04",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w04",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w04",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.0.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.0.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.0.0.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "max (abs (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) (abs (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2))",
+    "reason": "surface change < 3 tokens",
+    "site": "max (abs (u + (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2)) (abs (u - (max 0 (min (u - u) (u - u)) + min 0 (max (u - u) (u - u))) / 2))",
+    "site_key": "F2-swap@1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.1.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.2.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.0.0.2.1.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.0.1.0.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "max (min (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.1.1.0.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s1 w05",
+    "family": "F2",
+    "new": "min (max (u - u) (u - u)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u - u) (u - u))",
+    "site_key": "F2-swap@1.0.1.1.1.1.0.1"
+   },
+   {
+    "base": "s1 w05",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w05",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w06",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w06",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w07",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w07",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w07",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w08",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w08",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w08",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w08",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w09",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w09",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w10",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w10",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w10",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s1 w10",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w02",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w02",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (2 * (w 3 - w 2)) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (2 * (w 2 - w 1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (2 * (w 2 - w 1)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (2 * (w 2 - w 1)) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w04",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (2 * (w 1 - w 0))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1.2.2.1"
+   },
+   {
+    "base": "s2 w04",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w05",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w05",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w05",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w05",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w06",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w06",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w06",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w06",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w07",
+    "family": "F2",
+    "new": "max (min (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w07",
+    "family": "F2",
+    "new": "min (max (w 3 - w 2) (w 2 - w 1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 3 - w 2) (w 2 - w 1))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w07",
+    "family": "F2",
+    "new": "max (min (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w07",
+    "family": "F2",
+    "new": "min (max (w 2 - w 1) (w 1 - w 0)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (w 2 - w 1) (w 1 - w 0))",
+    "site_key": "F2-swap@1.1.1.1.1.1.1.1.1.1.1"
+   },
+   {
+    "base": "s2 w07",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1)))))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (2 * (up1 - u0)) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (up1 - u0)) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (2 * (up1 - u0)) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (up1 - u0)) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (2 * (u0 - um1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (2 * (u0 - um1)))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (2 * (u0 - um1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (2 * (u0 - um1)))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (up1 - u0)) (u0 - um1)) + min 0 (max (2 * (up1 - u0)) (u0 - um1))) (max 0 (min (up1 - u0) (2 * (u0 - um1))) + min 0 (max (up1 - u0) (2 * (u0 - um1)))))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (2 * (up1 - u0)) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (up1 - u0)) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (2 * (up1 - u0)) (u0 - um1)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (up1 - u0)) (u0 - um1))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (up1 - u0) (2 * (u0 - um1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (up1 - u0) (2 * (u0 - um1)))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (up1 - u0) (2 * (u0 - um1))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (up1 - u0) (2 * (u0 - um1)))",
+    "site_key": "F2-swap@1.2.1.0.1.0.1.1.1.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (max (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (max (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2)))))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (2 * (u0 - um1)) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (u0 - um1)) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (2 * (u0 - um1)) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (u0 - um1)) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (2 * (um1 - um2))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (2 * (um1 - um2)))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (2 * (um1 - um2))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (2 * (um1 - um2)))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.0.2.2.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (min (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2))))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (min (max 0 (min (2 * (u0 - um1)) (um1 - um2)) + min 0 (max (2 * (u0 - um1)) (um1 - um2))) (max 0 (min (u0 - um1) (2 * (um1 - um2))) + min 0 (max (u0 - um1) (2 * (um1 - um2)))))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (2 * (u0 - um1)) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (2 * (u0 - um1)) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.2.1.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (2 * (u0 - um1)) (um1 - um2)) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (2 * (u0 - um1)) (um1 - um2))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.2.1.1"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "max (min (u0 - um1) (2 * (um1 - um2))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "max 0 (min (u0 - um1) (2 * (um1 - um2)))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.2.2.0"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "s2 w08",
+    "family": "F2",
+    "new": "min (max (u0 - um1) (2 * (um1 - um2))) 0",
+    "reason": "surface change < 3 tokens",
+    "site": "min 0 (max (u0 - um1) (2 * (um1 - um2)))",
+    "site_key": "F2-swap@1.2.1.0.1.1.1.1.1.2.2.1"
+   },
+   {
+    "base": "s2 w08",
+    "family": "F1",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w08",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w08",
+    "family": "F6",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w10",
+    "family": "F2",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w10",
+    "family": "F5",
+    "reason": "no site"
+   },
+   {
+    "base": "s2 w10",
+    "family": "F6",
+    "reason": "no site"
+   }
+  ],
+  "n": 100,
+  "n_target": 100,
+  "pilot": [
+   {
+    "base": "s2 w07",
+    "id": "PU01",
+    "kind": "unmutated",
+    "text": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 - nu) / 2 * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))"
+   },
+   {
+    "base": "s2 w04",
+    "id": "PU02",
+    "kind": "unmutated",
+    "text": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))) + min 0 (min (max 0 (min (2 * (w 3 - w 2)) (w 2 - w 1)) + min 0 (max (2 * (w 3 - w 2)) (w 2 - w 1))) (max 0 (min (w 3 - w 2) (2 * (w 2 - w 1))) + min 0 (max (w 3 - w 2) (2 * (w 2 - w 1))))))) - (w 1 + (1 - nu) / 2 * (max 0 (max (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0))))) + min 0 (min (max 0 (min (2 * (w 2 - w 1)) (w 1 - w 0)) + min 0 (max (2 * (w 2 - w 1)) (w 1 - w 0))) (max 0 (min (w 2 - w 1) (2 * (w 1 - w 0))) + min 0 (max (w 2 - w 1) (2 * (w 1 - w 0)))))))))"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k2 w10",
+    "ctx": [],
+    "family": "F3",
+    "id": "PR01",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1))))",
+    "round": 1,
+    "site": "∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1))))",
+    "site_key": "F3-add@0",
+    "sort": "other",
+    "text": "¬ (∀ (z : ℝ), ∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1)))))"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k3 w11",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "PR02",
+    "kind": "rewrite",
+    "new": "(fun (u : ℝ) => (u + u) / 2 - (u - u) / (2 * lam)) u",
+    "round": 1,
+    "site": "(u + u) / 2 - (u - u) / (2 * lam)",
+    "site_key": "F4-abstract@1.0:u",
+    "sort": "other",
+    "text": "∀ lam u : ℝ, (fun (u : ℝ) => (u + u) / 2 - (u - u) / (2 * lam)) u = u"
+   },
+   {
+    "arm": "F1",
+    "base": "k1 w19",
+    "ctx": [
+     [
+      "u0",
+      "ℝ"
+     ],
+     [
+      "up1",
+      "ℝ"
+     ]
+    ],
+    "family": "F1",
+    "id": "PR03",
+    "kind": "rewrite",
+    "new": "|(1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)|",
+    "round": 1,
+    "site": "Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)) ^ 2)",
+    "site_key": "F1@1.2.1.0.1.1.0.1.0.0.1.0.0.0.1>abs",
+    "sort": "term",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (u0 - lam * (((u0 ^ 2 + up1 ^ 2) / 4 - (Real.sqrt (((u0 + up1) / 2) ^ 2) + (((1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2) + |(1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)|) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (up1 - u0) / 2) - ((um1 ^ 2 + u0 ^ 2) / 4 - (Real.sqrt (((um1 + u0) / 2) ^ 2) + (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2) + Real.sqrt (((1 / 2 : ℝ) - Real.sqrt (((um1 + u0) / 2) ^ 2)) ^ 2)) / 2) ^ 2 / (2 * (1 / 2 : ℝ))) * (u0 - um1) / 2))) - u0)"
+   },
+   {
+    "arm": "F2-swap",
+    "base": "k2 w14",
+    "ctx": [
+     [
+      "u",
+      "ℝ"
+     ]
+    ],
+    "family": "F2",
+    "id": "PR04",
+    "kind": "rewrite",
+    "new": "max (u - u) (2 * (u - u))",
+    "round": 1,
+    "site": "max (2 * (u - u)) (u - u)",
+    "site_key": "F2-swap@1.0.1.1.1.2.1.1.2",
+    "sort": "term",
+    "text": "∀ lam u : ℝ, u + (1 : ℝ) / 2 * (1 - lam) * (max 0 (max (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (2 * (u - u)) (u - u))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u))))) + min 0 (min (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (u - u) (2 * (u - u)))) (max 0 (min (u - u) (2 * (u - u))) + min 0 (max (u - u) (2 * (u - u)))))) = 1 * u"
+   },
+   {
+    "arm": "F3-add",
+    "base": "k3 w04",
+    "ctx": [],
+    "family": "F3",
+    "id": "PR05",
+    "kind": "rewrite",
+    "new": "∀ (z : ℝ), ∀ u : ℝ, u = (-1 : ℝ) * u",
+    "round": 1,
+    "site": "∀ u : ℝ, u = (-1 : ℝ) * u",
+    "site_key": "F3-add@0",
+    "sort": "other",
+    "text": "¬ (∀ (z : ℝ), ∀ u : ℝ, u = (-1 : ℝ) * u)"
+   },
+   {
+    "arm": "F4-abstract",
+    "base": "k1 w12",
+    "ctx": [
+     [
+      "lam",
+      "ℝ"
+     ],
+     [
+      "um1",
+      "ℝ"
+     ],
+     [
+      "u0",
+      "ℝ"
+     ]
+    ],
+    "family": "F4",
+    "id": "PR06",
+    "kind": "rewrite",
+    "new": "(fun (lam : ℝ) => (u0 - lam * (u0 - um1)) - u0) lam",
+    "round": 1,
+    "site": "(u0 - lam * (u0 - um1)) - u0",
+    "site_key": "F4-abstract@1.2.1:lam",
+    "sort": "other",
+    "text": "∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) (fun (um2 um1 u0 up1 up2 : ℝ) => (fun (lam : ℝ) => (u0 - lam * (u0 - um1)) - u0) lam)"
+   }
+  ],
+  "rules": "RULES.md",
+  "rules_sha256": "25968aa9fe5145b08bffec8b40868447fc749cda2ee664e2ccb11a2f6aee8a50",
+  "seed": "seeded referee plants",
+  "shortfall": {
+   "pilot_rewrites": 0,
+   "pilot_unmutated": 4,
+   "rewrites": 0,
+   "unmutated": 0
+  }
+ },
+ "silent_rejections": {
+  "F1": 0,
+  "F2": 0,
+  "F3": 0,
+  "F4": 0,
+  "F5": 0,
+  "F6": 0
+ }
+}
