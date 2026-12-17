@@ -303,9 +303,11 @@ RUSANOV_C1_TEX = HERE / "rusanov_c1_figure.tex"
 def _rusanov_c1_tex(t: dict | None = None) -> str:
     """Two TikZ panels for the checker's counterexample at c = 1: H as a function of u_i with the neighbours and
     lam held at the witness's values. Left, the whole sign cell [u_{i+1}, u_{i-1}]: a parabola, its top, the found
-    state and a small rectangle that marks the right panel. Right, the interval C1_WINDOW about the state on its
-    own axes: the curve, the checker's two points, and the tangent at the found state (dashed). Each curve goes
-    through 96 exact samples of the spec's own update (`_rusanov_c1_samples`); floats appear only as coordinates."""
+    state and a small rectangle that marks the right panel. Right, the interval C1_WINDOW about the state, drawn as
+    H minus T, T the tangent at the found state (dashed, the line 0): at the scale of H the curve and T cannot be
+    told apart. It shows the checker's two points and splits the change of H into the part along T and the part from
+    the bend. H values carry their decimals. Each curve goes through 96 exact samples of the spec's own update
+    (`_rusanov_c1_samples`); floats appear only as coordinates and printed decimals."""
     t = t or rusanov_c1_mechanism()
     um1, u0, up1 = map(Fraction, t["state"].split(", "))
     u1, h0, h1 = Fraction(t["raised u_i"]), Fraction(t["H before"]), Fraction(t["H after"])
@@ -313,13 +315,14 @@ def _rusanov_c1_tex(t: dict | None = None) -> str:
     hl, hr = Fraction(t["H at the left end u_i = u_{i+1}"]), Fraction(t["H at the right end u_i = u_{i-1}"])
     frac = lambda q: f"$\\tfrac{{{q.numerator}}}{{{q.denominator}}}$"
     change = lambda q: f"${'+' if q > 0 else '-'}\\tfrac{{{abs(q.numerator)}}}{{{q.denominator}}}$"
+    dec = lambda q: f"{frac(q)}\\,$\\approx {float(q):.3f}$"      # a fraction with its decimal, for comparing at a glance
     lo, hi = u0 + C1_WINDOW[0], u0 + C1_WINDOW[1]
     A, B = _rusanov_c1_samples(up1, um1), _rusanov_c1_samples(lo, hi)
     assert up1 < top < u0 < u1 < um1 and lo < u0 < u1 < hi
     out = ["% generated from the checker's witness by `paper_numbers.py --write-table`; do not edit",
            "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\scriptsize,>={Stealth[length=4pt]}]"]
     # ---- panel A: the whole cell
-    WA, HA = 6.2, 3.5
+    WA, HA = 5.8, 3.5
     ya0 = min(hl, hr) - (htop - min(hl, hr)) / 8
     xa = lambda u: WA * float((u - up1) / (um1 - up1))
     ya = lambda h: HA * float((h - ya0) / (htop - ya0))
@@ -332,38 +335,41 @@ def _rusanov_c1_tex(t: dict | None = None) -> str:
             f"\\node[anchor=north east,inner sep=0pt] at ({WA + 0.3:.3f},-0.78) {{$u_i = u_{{i-1}}$}};",
             f"\\node[anchor=north] at ({xa(top):.3f},-0.78) {{the top, $u_i = u^*$}};"]
     for h in (hl, h0, htop):
-        out.append(f"\\draw (0,{ya(h):.3f}) -- (-0.08,{ya(h):.3f}) node[left,inner sep=1.5pt] {{{frac(h)}}};")
+        out.append(f"\\draw (0,{ya(h):.3f}) -- (-0.08,{ya(h):.3f}) node[left,inner sep=1.5pt] {{{dec(h)}}};")
     out += [f"\\draw[black!40,densely dotted] (0,{ya(h0):.3f}) -- ({xa(u0):.3f},{ya(h0):.3f});",
-            f"\\node[right,inner sep=2pt] at ({WA:.3f},{ya(hr):.3f}) {{{frac(hr)}}};",
-            f"\\node[align=center] at ({xa(top) / 2 + 0.25:.3f},{0.2 * HA:.3f}) {{raising $u_i$\\\\raises $H$}};",
-            f"\\node[align=center] at ({(xa(top) + WA) / 2 - 0.25:.3f},{0.2 * HA:.3f}) {{raising $u_i$\\\\lowers $H$}};",
+            f"\\node[right,inner sep=2pt] at ({WA:.3f},{ya(hr):.3f}) {{{dec(hr)}}};",
+            f"\\node[align=center] at ({xa(top) / 2 + 0.25:.3f},{0.11 * HA:.3f}) {{raising $u_i$\\\\raises $H$}};",
+            f"\\node[align=center] at ({(xa(top) + WA) / 2 - 0.4:.3f},{0.11 * HA:.3f}) {{raising $u_i$\\\\lowers $H$}};",
             f"\\fill ({xa(u0):.3f},{ya(h0):.3f}) circle (1.6pt);",
             f"\\draw ({xa(lo):.3f},{ya(B[-1][1]):.3f}) rectangle ({xa(hi):.3f},{ya(B[0][1]):.3f});",
-            f"\\node[anchor=south west,inner sep=1pt] at ({xa(hi) + 0.05:.3f},{ya(B[0][1]) + 0.1:.3f}) {{found state}};"]
-    # ---- panel B: the checker's pair
-    WB, HB, X0 = 4.6, 3.5, 8.7
-    yb0 = B[-1][1] - (B[0][1] - B[-1][1]) / 5
-    xb = lambda u: WB * float((u - lo) / (hi - lo))
-    yb = lambda h: HB * float((h - yb0) / (B[0][1] - yb0))
+            f"\\node[anchor=north east,inner sep=1pt] at ({xa(lo) - 0.02:.3f},{ya(B[-1][1]):.3f}) {{found state}};"]
+    # ---- panel B: the checker's pair, drawn as H minus T, the tangent at the found state (at the scale of H the
+    # curve and T cannot be told apart). T is exact; so is every plotted difference and the split of the change.
+    WB, HB, X0 = 4.6, 3.5, 8.6
     tan = lambda u: h0 + d * (u - u0)
+    D = [(u, h - tan(u)) for u, h in B]
+    along, bend = tan(u1) - h0, h1 - tan(u1)
+    assert along + bend == h1 - h0 and bend < 0 and all(y <= 0 for _, y in D)
+    ybot, ytop = min(y for _, y in D) * Fraction(23, 20), -min(y for _, y in D) * Fraction(3, 10)
+    xb = lambda u: WB * float((u - lo) / (hi - lo))
+    yb = lambda y: HB * float((y - ybot) / (ytop - ybot))
     out += [f"\\begin{{scope}}[shift={{({X0},0)}}]",
-            f"\\draw[black!50] (0,0) -- ({WB:.3f},0); \\draw[black!50,->] (0,0) -- (0,{HB + 0.45:.3f}) node[above] {{$H$}};",
-            f"\\draw[dashed] ({xb(lo):.4f},{yb(tan(lo)):.4f}) -- ({xb(hi):.4f},{yb(tan(hi)):.4f});",
-            "\\draw[thick] plot coordinates {" + " ".join(f"({xb(u):.4f},{yb(h):.4f})" for u, h in B) + "};"]
+            f"\\draw[black!50] (0,0) -- ({WB:.3f},0); \\draw[black!50,->] (0,0) -- (0,{HB + 0.45:.3f}) node[above] {{$H - T$}};",
+            f"\\draw[dashed] ({xb(lo):.4f},{yb(0):.4f}) -- ({xb(hi):.4f},{yb(0):.4f});",
+            "\\draw[thick] plot coordinates {" + " ".join(f"({xb(u):.4f},{yb(y):.4f})" for u, y in D) + "};"]
     for u in (u0, u1):
         out.append(f"\\draw ({xb(u):.3f},0) -- ({xb(u):.3f},-0.08) node[anchor=north,inner sep=1.5pt] {{{frac(u)}}};")
-    for h in (h0, h1):
-        out.append(f"\\draw (0,{yb(h):.3f}) -- (-0.08,{yb(h):.3f}) node[left,inner sep=1.5pt] {{{frac(h)}}};")
-    out += [f"\\draw[black!40,densely dotted] (0,{yb(h0):.3f}) -- ({xb(u1):.3f},{yb(h0):.3f});",
-            f"\\draw[black!40,densely dotted] (0,{yb(h1):.3f}) -- ({xb(u1):.3f},{yb(h1):.3f});",
-            f"\\fill ({xb(u0):.3f},{yb(h0):.3f}) circle (1.6pt) node[above right,inner sep=3pt] {{as found}};",
-            f"\\fill ({xb(u1):.3f},{yb(h1):.3f}) circle (1.6pt) node[below left,inner sep=3pt] {{raised}};",
+    out += [f"\\draw (0,{yb(0):.3f}) -- (-0.08,{yb(0):.3f}) node[left,inner sep=1.5pt] {{$0$}};",
+            f"\\draw (0,{yb(bend):.3f}) -- (-0.08,{yb(bend):.3f}) node[left,inner sep=1.5pt] {{{change(bend)}}};",
+            f"\\draw[black!40,densely dotted] (0,{yb(bend):.3f}) -- ({xb(u1):.3f},{yb(bend):.3f});",
+            f"\\fill ({xb(u0):.3f},{yb(0):.3f}) circle (1.6pt) node[above,inner sep=3pt] {{as found}};",
+            f"\\fill ({xb(u1):.3f},{yb(bend):.3f}) circle (1.6pt) node[below left,inner sep=3pt] {{raised}};",
             f"\\draw[->] ({xb(u0):.3f},0.32) -- ({xb(u1):.3f},0.32) node[midway,above,inner sep=2pt] {{{change(u1 - u0)}}};",
-            f"\\draw[->] ({xb(u1):.3f},{yb(h0):.3f}) -- ({xb(u1):.3f},{yb(h1) + 0.07:.3f}) "
-            f"node[midway,right,inner sep=2pt] {{{change(h1 - h0)}}};",
-            f"\\node[anchor=south west,inner sep=1pt,align=left] at (0.3,{HB + 0.1:.3f}) {{dashed: the tangent at the found state,\\\\"
-            f"$\\partial H/\\partial u_i = 1 - w_i + "
-            f"\\tfrac12 w_{{i+1}} - \\tfrac12 w_{{i-1}} = {'-' if d < 0 else ''}\\tfrac{{{abs(d.numerator)}}}{{{d.denominator}}}$}};",
+            f"\\node[anchor=south west,inner sep=1pt,align=left] at (0.7,{HB + 0.1:.3f}) {{dashed: $T$, the tangent at the found\\\\"
+            f"state, slope $\\partial H/\\partial u_i = {'-' if d < 0 else ''}\\tfrac{{{abs(d.numerator)}}}{{{d.denominator}}}$}};",
+            f"\\node[anchor=north west,inner sep=0pt,align=left] at (-0.6,-0.5) {{$H$ as found {dec(h0)},\\\\"
+            f"raised {dec(h1)}: a change of {change(h1 - h0)},\\\\"
+            f"{change(along)} along $T$ and {change(bend)} from the bend}};",
             "\\end{scope}"]
     return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
 
@@ -2304,6 +2310,116 @@ def _differential_unknowns(res: dict, group: int) -> dict:
             "unknown: witness where a denominator vanishes": n("C"),
             "unknown: invalid entropy pair": n("B-pair", "B-convexity"), "unknown: not an entropy pair": n("B-pair"),
             "unknown: eta'' >= 0 false": n("B-convexity")}
+
+
+DIFFERENTIAL_BAR_TEX = HERE / "differential_bar_figure.tex"
+
+
+def _differential_bar_tex(d: dict | None = None) -> str:
+    """Section 4's compared run as one stacked bar, each case the same width: agreements, the one case consistent on
+    a weaker sentence, the disagreements (none: no width) and the cases not compared; below, the not compared
+    enlarged and split by reason (only sufficient / the checker said UNKNOWN, itself split into coverage loss and
+    invalid entropy pair / both solvers timed out). Every count is read from `differential()`; the parts must add
+    up to the run."""
+    d = d or differential()
+    n = lambda k: 0 if d[k] == "none" else int(d[k])
+    cases, agree, weaker, disagree, nc = (n(k) for k in ("cases", "agreement", "consistent (weaker sentence)",
+                                                          "disagreement", "not compared"))
+    suff, unk, both = (n(f"not compared: {k}") for k in ("sufficient", "checker_undecided", "both_timeout"))
+    cov, pair = n("unknown: coverage loss"), n("unknown: invalid entropy pair")
+    assert agree + weaker + disagree + nc == cases and suff + unk + both == nc and cov + pair == unk
+    W, H, Z0, ZY = 15.0, 0.6, 3.0, -1.9          # bar width and height (cm); the enlarged bar's left end and its top
+    HL = 0.8                                      # the enlarged bar's height: room for its two-line labels
+    x = lambda k: W * k / cases                   # the top bar: k cases from its left end
+    z = lambda k: Z0 + (W - Z0) * k / nc          # the enlarged bar: k of the not compared from its left end
+    word = lambda k: "none" if k == 0 else str(k)
+    xa, xw = x(agree), x(agree + weaker + disagree)
+    out = ["% generated from benchmark/differential/results_full.json by `paper_numbers.py --write-table`; do not edit",
+           "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize]",
+           f"\\fill[black!12] (0,0) rectangle ({xa:.3f},{H});",
+           f"\\fill[black] ({xa:.3f},0) rectangle ({xw:.3f},{H});",
+           f"\\fill[black!35] ({xw:.3f},0) rectangle ({W},{H});",
+           f"\\draw (0,0) rectangle ({W},{H}); \\draw ({xw:.3f},0) -- ({xw:.3f},{H});",
+           f"\\node at ({xa / 2:.3f},{H / 2}) {{{agree} agree with the checker}};",
+           f"\\draw ({xa:.3f},{H}) -- ({xa:.3f},{H + 0.3}) node[anchor=south east,inner sep=1pt,xshift=3pt] "
+           f"{{{word(weaker)} consistent on a weaker sentence; {word(disagree)} disagree}};",
+           f"\\node[anchor=north east,inner sep=2pt] at ({W - 0.05},-0.05) {{{nc} not compared}};",
+           f"\\draw[densely dashed,black!60] ({xw:.3f},0) -- ({Z0},{ZY}) ({W},0) -- ({W},{ZY});"]
+    parts = [(0, suff, "black!20", f"{suff} the sentence is only sufficient"),
+             (suff, suff + cov, "black!40", f"{cov} coverage\\\\loss"),
+             (suff + cov, unk + suff, "black!25", f"{pair} invalid\\\\entropy pair"),
+             (suff + unk, nc, "black!55", None)]
+    for a, b, fill, label in parts:
+        out.append(f"\\fill[{fill}] ({z(a):.3f},{ZY - HL:.3f}) rectangle ({z(b):.3f},{ZY});")
+        if label:
+            out.append(f"\\node[align=center,inner sep=1pt] at ({(z(a) + z(b)) / 2:.3f},{ZY - HL / 2:.3f}) {{{label}}};")
+    out += [f"\\draw ({Z0},{ZY - HL:.3f}) rectangle ({W},{ZY});"]
+    out += [f"\\draw ({z(k):.3f},{ZY - HL:.3f}) -- ({z(k):.3f},{ZY});" for k in (suff, suff + cov, suff + unk)]
+    out += [f"\\draw[decorate,decoration={{brace,mirror,amplitude=3pt}}] ({z(suff):.3f},{ZY - HL - 0.08:.3f}) -- "
+            f"({z(suff + unk):.3f},{ZY - HL - 0.08:.3f});",
+            f"\\node[anchor=north,inner sep=1pt] at ({(z(suff) + z(suff + unk)) / 2:.3f},{ZY - HL - 0.22:.3f}) "
+            f"{{{unk} the checker said \\U}};",
+            f"\\node[anchor=south east,inner sep=2pt,align=right] at ({W - 0.05},{ZY:.3f}) "
+            f"{{{both} both solvers\\\\timed out}};",
+            f"\\node[left,align=right,inner sep=4pt] at ({Z0},{ZY - HL / 2:.3f}) {{the {nc} not compared,\\\\by reason}};",
+            "\\end{tikzpicture}"]
+    return "\n".join(out) + "\n"
+
+
+PRINTED_INTERVAL_TEX = HERE / "printed_interval_figure.tex"
+
+
+def _printed_interval_tex(v4: dict | None = None, xc: dict | None = None) -> str:
+    """A printed decimal is an interval: two rulers, each around one printed number, with its half-unit box (the
+    numbers that print as it) and the exact value as a dot. (a) Set 4's SSP coefficient, printed 1.508 and stated as
+    the exact point, against the checker's enclosure of C (outside_v4_result); (b) one entry of RK4 rounded to 6
+    places, read as a box, against the witness the step found in it (crosscheck_rk). The box ends, the half unit and
+    the exact values are read from those functions and asserted against each other here."""
+    v4 = v4 or outside_v4_result()
+    xc = xc or crosscheck_rk()
+    W, G = 7.0, 1.0                               # one ruler's width and the gap between the two (cm)
+
+    def panel(x0, s, exact, exact_tex, ends, title, note):
+        dec = len(s.split(".")[1])
+        ulp, p = Fraction(1, 10 ** dec), Fraction(s)
+        lo, hi = p - ulp / 2, p + ulp / 2
+        assert lo <= exact <= hi, (s, exact)
+        assert ends is None or (Fraction(ends[0]), Fraction(ends[1])) == (lo, hi), (s, ends)
+        X = lambda v: x0 + W * float((v - (p - 3 * ulp / 2)) / (3 * ulp))
+        fmt = lambda v, k: f"{v.numerator / v.denominator:.{k}f}"
+        lo_s, hi_s = ends or (fmt(lo, dec + 1), fmt(hi, dec + 1))
+        o = [f"\\node[anchor=south,align=center] at ({x0 + W / 2:.3f},1.55) {{{title}}};",
+             f"\\fill[black!12] ({X(lo):.3f},-0.18) rectangle ({X(hi):.3f},0.18);",
+             f"\\draw[black!50] ({X(lo):.3f},-0.18) rectangle ({X(hi):.3f},0.18);",
+             f"\\draw ({X(p - 3 * ulp / 2):.3f},0) -- ({X(p + 3 * ulp / 2):.3f},0);"]
+        for t in (p - ulp, p, p + ulp):
+            strong = t == p
+            o.append(f"\\draw{'[very thick]' if strong else ''} ({X(t):.3f},-0.1) -- ({X(t):.3f},0.1) "
+                     f"node[pos=0,below=2pt,{'' if strong else 'text=black!55'}] {{{fmt(t, dec)}}};")
+        o += [f"\\node[anchor=south east,inner sep=1pt,font=\\scriptsize] at ({X(lo):.3f},0.18) {{{lo_s}}};",
+              f"\\node[anchor=south west,inner sep=1pt,font=\\scriptsize] at ({X(hi):.3f},0.18) {{{hi_s}}};",
+              f"\\draw[black!60] ({X(exact):.3f},0) -- ({X(exact):.3f},0.95);",
+              f"\\fill ({X(exact):.3f},0) circle (2pt);",
+              f"\\node[anchor=south,inner sep=1pt] at ({X(exact):.3f},0.95) {{{exact_tex}}};",
+              f"\\node[anchor=north,align=center,text width={W - 0.4}cm] at ({x0 + W / 2:.3f},-0.75) {{{note}}};"]
+        return o
+
+    C, printed, bound = Fraction(v4["rounding: C"]), v4["rounding: printed"], Fraction(v4["rounding: bound"])
+    assert Fraction(1, 2 * 10 ** len(printed.split(".")[1])) == bound      # the bound is half a unit of the last digit
+    entry, wit = xc["example: entry"], Fraction(xc["example: entry witness"])
+    out = ["% generated from paper_numbers.py outside_v4_result and crosscheck_rk by `--write-table`; do not edit",
+           "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize]"]
+    out += panel(0.0, printed, C, f"$C \\approx {v4['rounding: C']}$", None,
+                 f"(a) the spec states $C = {printed}$, a point",
+                 f"$C$ is not the point {printed}: \\R. It lies in the box of the numbers that print as {printed}, "
+                 "so the row is labelled printed rounding.")
+    out += panel(W + G, entry, wit, f"${xc['example: entry witness']}$, the witness",
+                 (xc["example: entry lo"], xc["example: entry hi"]),
+                 f"(b) RK4 at {xc['example: places']} places: an entry of $b$ read as a box",
+                 f"The witness lies in the box, and the order conditions hold exactly there: \\V{{}} for a method "
+                 "in the box, not for the printed one.")
+    out.append("\\end{tikzpicture}")
+    return "\n".join(out) + "\n"
 
 
 def differential_fix1() -> dict:
@@ -5653,6 +5769,8 @@ if __name__ == "__main__":
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
         RUSANOV_SHARP_TEX.write_text(_rusanov_sharp_tex())
         RUSANOV_LINE_TEX.write_text(_rusanov_line_tex())
+        DIFFERENTIAL_BAR_TEX.write_text(_differential_bar_tex())
+        PRINTED_INTERVAL_TEX.write_text(_printed_interval_tex())
         IV_FAULT_TEX.write_text(_iv_fault_tex())
         DEVRERUN_SIX_FILE.write_text(_devrerun_six_tex())
         XC_UNKNOWN_FILE.write_text(_xc_unknown_tex())

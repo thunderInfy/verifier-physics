@@ -697,6 +697,14 @@ def test_rusanov_c1_figure_is_the_parabola_of_the_specs_update():
     assert tex.count("plot coordinates") == 2 and "dashed" in tex and "magnified" not in tex
     for q in ("21}{40", "1361}{1600", "1161}{1600", "1199}{1600", "-\\tfrac{17}{40}", "raises $H$", "lowers $H$"):
         assert q in tex, q
+    # clarity pass (2026-12-17): at the scale of H the curve and its tangent were one line, so the right panel draws
+    # H minus the tangent T and splits the change into the part along T and the part from the bend (exact), and the
+    # H values carry rounded decimals
+    along, bend = d * (u1 - u0), h1 - (h0 + d * (u1 - u0))
+    assert along + bend == h1 - h0 and (along, bend) == (F(-17, 4000), F(-1, 20000))
+    for q in ("$H - T$", "-\\tfrac{17}{4000}$ along $T$", "-\\tfrac{1}{20000}$ from the bend", "\\approx 0.760",
+              "\\approx 0.756"):
+        assert q in tex, q
     main = " ".join(_tex_sources()["main.tex"].split())
     assert "a derivation in the paper's generator, not a checker verdict" in main
     assert "the checker certified the pair only, and other neighbours move the top" in main
@@ -1052,12 +1060,15 @@ def test_generated_tables_match_their_sources():
         _out("rusanov_bounds"), _out("rusanov_sharp_family")), hint
     assert (PAPER / "rusanov_line_figure.tex").read_text() == pn._rusanov_line_tex(_out("rusanov_bounds")), hint
     assert (PAPER / "iv_fault_figure.tex").read_text() == pn._iv_fault_tex(), hint
+    assert (PAPER / "differential_bar_figure.tex").read_text() == pn._differential_bar_tex(_out("differential")), hint
+    assert (PAPER / "printed_interval_figure.tex").read_text() == pn._printed_interval_tex(
+        _out("outside_v4_result"), _out("crosscheck_rk")), hint
     assert (PAPER / "timeline_table.tex").read_text() == pn._timeline_tex(_out("timeline")), hint
     assert (PAPER / "rusanov_excerpt.tex").read_text() == pn._rusanov_excerpt_tex(_out("rusanov_excerpt")), hint
     tex = _tex_sources()["main.tex"]    # the paper and its companion (lean_measured_table is input there)
     for name in ("bench_table", "bench_counts_table", "lean_measured_table", "outside_property_table",
                  "v2_topic_table", "outside_example_sentence", "outside_example_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure", "rusanov_sharp_figure",
-                 "rusanov_line_figure", "iv_fault_figure", "units_sentence", "units_table", "policy_reading_table", "verdict_words_table",
+                 "rusanov_line_figure", "iv_fault_figure", "differential_bar_figure", "printed_interval_figure", "units_sentence", "units_table", "policy_reading_table", "verdict_words_table",
                  "claim_families_table", "unstatable_table", "printed_statements_table",
                  "printed_statements_heldout_table", "farkas_identity", "set_three_example", "timeline_table",
                  "rusanov_excerpt"):

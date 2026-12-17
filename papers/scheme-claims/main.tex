@@ -8,7 +8,7 @@
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit}
+\usetikzlibrary{arrows.meta,positioning,fit,decorations.pathreplacing}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
@@ -255,8 +255,10 @@ the pair only.\repro{tests/test_paper_numbers.py::test_rusanov_c1_figure_is_the_
 \caption{The checker's counterexample to ``monotone for CFL $\le 1$'', at $\lambda = 1$: the new middle value $H$
 as a function of $u_i$, the neighbours held at their values in the checker's state (\rv{rusanov.c1.state}). Left:
 the whole sign cell; right of the parabola's top, $u^*$ = \rv{rusanov.c1.top.u}, raising $u_i$ lowers $H$. Right:
-the checker's pair, with the tangent at the found state (dashed); $H$ changes by \rv{rusanov.c1.drop}. All values
-are exact rationals.}\label{fig:rusanovc1}
+the checker's pair, drawn as $H$ minus $T$, the tangent at the found state (dashed, the line $0$), because at the
+scale of $H$ the curve and $T$ cannot be told apart. $H$ changes by \rv{rusanov.c1.drop}, nearly all of it along
+$T$; the bend of the parabola adds the rest. All values are exact rationals; the decimals next to them are
+rounded.}\label{fig:rusanovc1}
 \end{figure}
 
 \paragraph{The verdict.} The relation table (Section~\ref{sec:judge}) says that the monotonicity check is \EQV{}
@@ -349,7 +351,7 @@ steps so that they keep what forward Euler keeps, is the topic of one.
 \paragraph{The units we count.} The results count in these units, and use these words for them only.
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
-\textbf{sentence}: one claim as its source prints it (or as we wrote it, in our own benchmark).\\
+\textbf{sentence}: one claim as its source prints it (or as we wrote it, in our benchmark).\\
 \textbf{field}: a sentence of an outside set scored alone, or scored with the hypotheses its source states; each
 sentence gives two fields, and a field is the unit that is scored (Table~\ref{tab:units}).\\
 \textbf{reading}: one formal meaning of a sentence, written for one field; a field may have several.\\
@@ -576,9 +578,17 @@ is non-empty and every term has a value on it (\code{ENCODING.md}, section 2), b
 denominator in a state, by a solver's witness checked exactly. A solver cannot decide this from the sentence. The
 rule is ours, written after faults 1, 2 and 6 (Section~\ref{sec:trust}) were known.
 
-\paragraph{The result.} Table~\ref{tab:diff} has every outcome. Four sentences below and the
-clauses under them are generated from the data (\code{benchmark/differential/RESULTS\_FULL.md}); none ships
-without its clauses.\repro{tests/test_paper_numbers.py::test_the_differential_sentences_are_the_generated_ones}
+\paragraph{The result.} No compared case disagrees. Figure~\ref{fig:diffbar} draws the compared run, and
+Table~\ref{tab:diff} has every outcome. Three sentences below are generated from the data, and the blind spot is
+printed from the same rows, split by cause. None ships without its clauses. The data:
+\code{benchmark/differential/RESULTS\_FULL.md}.\repro{tests/test_paper_numbers.py::test_the_differential_sentences_are_the_generated_ones}
+\begin{figure}[t]
+\centering
+\input{differential_bar_figure.tex}
+\caption{The compared run of the test against two SMT solvers: \rv{diff.cases} generated cases, each the same
+width. Below, the \rv{diff.notcompared} not compared, enlarged and split by reason. No case disagrees.
+Table~\ref{tab:diff} has every outcome, and the counts kept apart from the compared run.}\label{fig:diffbar}
+\end{figure}
 \begin{table}[t]\small
 \caption{The test against two SMT solvers: every outcome. The first block partitions the compared run; the other
 blocks are counted apart and are not added to it. The text below gives each row with its clauses, and
@@ -626,8 +636,7 @@ cases & \rv{fix1.oos} \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\begin{itemize}
-\item \emph{The compared run.} Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds}
+\paragraph{The compared run.} Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds}
   of \rn{diff.schemekinds} scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent
   with it on a weaker sentence, \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared
   (\rn{diff.nc.sufficient} the sentence is only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out). Of the \rn{diff.nc.unknown},
@@ -639,36 +648,35 @@ After a fix of the checker, a judged run on \rn{fix1.oos} compared cases that th
 \rn{fix1.oos.unknown.after} such case (from \rn{fix1.oos.unknown.before}) and \rn{fix1.disagree} disagreements; the
 \rn{fix1.partial} emptying spellings that the fix calls ill-posed because a denominator vanishes on the domain are
 in sample.
-  \begin{itemize}
-  \item \emph{Not compared, by reason.} \rn{diff.nc.sufficient}: the solvers answer \emph{fails} on a sentence that
-    is only sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}); a sufficient sentence that
-    fails says nothing of the claim, so no comparison with the checker exists, whatever it answered.
-    \rn{diff.nc.unknown}: the checker answered \U{} and the solvers decided; an investigation after the run
-    (\code{UNKNOWN\_INVESTIGATION.md}, no verdict changed) split them. In \rn{diff.nc.unknown.coverage} the sentence is equivalent to the
-    claim: a coverage loss of the checker; the solvers did better there. In \rn{diff.nc.unknown.pair} the declared
-    entropy pair is invalid (\rn{diff.nc.unknown.notpair} not an entropy pair, \rn{diff.nc.unknown.convexity} with
-    $\eta'' \ge 0$ false): our encoding puts the pair conditions in the conclusion, so the solvers say \emph{fails}
-    where both sides should have said ill-posed, a fault of our encoding (\code{docs/FAULTS.md}); the
-    preregistration set that reading before the run, and we have not changed it.
-    \rn{diff.nc.timeout}: both solvers timed out at the
-    \rn{diff.limit}~s limit, so there is no solver answer to compare.
-  \item \emph{Timeouts.} \rn{diff.timeout.any} compared cases had at least one solver time out at
+
+\paragraph{Why a case is not compared.} When the solvers answer \emph{fails} on a sentence that is only
+sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}), the failure says nothing of the claim, so
+no comparison with the checker exists, whatever it answered. Where the checker answered \U{} and the solvers decided,
+an investigation after the run (\code{UNKNOWN\_INVESTIGATION.md}, no verdict changed) split the cases. Where the
+sentence is equivalent to the claim, the \U{} is a coverage loss of the checker; the solvers did better there. In
+\rn{diff.nc.unknown.pair} the declared entropy pair is invalid (\rn{diff.nc.unknown.notpair} not an entropy pair,
+\rn{diff.nc.unknown.convexity} with $\eta'' \ge 0$ false). Our encoding puts the pair conditions in the conclusion,
+so the solvers say \emph{fails} where both sides should have said ill-posed: a fault of our encoding
+(\code{docs/FAULTS.md}); the preregistration set that reading before the run, and we have not changed it. In the last
+group both solvers timed out at the \rn{diff.limit}~s limit, so there is no solver answer to compare.
+
+\paragraph{Timeouts.} \rn{diff.timeout.any} compared cases had at least one solver time out at
     \rn{diff.limit}~s; \rn{diff.timeout.other} of them were decided by the other solver and compared as above,
     \rn{diff.timeout.both} were undecided by both (the group ``both solvers timed out''). This count overlaps the
     groups above and is not added to them. Of the \rn{diff.agree} agreements, \rn{diff.agree.both} were decided by
     both solvers and \rn{diff.agree.one} by one solver alone, the other having timed out.
-  \item \emph{What agreement means.} The solvers decide our encoding of the stated sentence
+
+\paragraph{What agreement means, and what was tested.} The solvers decide our encoding of the stated sentence
     (\code{ENCODING.md}), not the intent of a paper: an agreement checks the logic of that sentence, and a
-    misformalization shared by the spec and the encoding passes.
-  \item \emph{Coverage.} \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds that the update-formula layer of the scheme
+    misformalization shared by the spec and the encoding passes. The run covers \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds that the update-formula layer of the scheme
     checker had at the run; the other kinds were not tested. On the step ratio $\lambda = \Delta t/\Delta x$ the encoding assumes only this: for
     a spec that divides by an expression in $\lambda$ alone, the quantifier runs over the $\lambda$ at which that
     expression is non-zero (\code{ENCODING.md}, convention 1); \code{monotone\_under\_cfl} and
     \code{entropy\_stable\_tadmor} assume $\lambda > 0$ (convention 7; section 4, item 5); for the ranges of
     \code{positive\_cfl}, \code{von\_neumann\_cfl} and \code{tvd\_cfl}, $\lambda > 0$ is not assumed
     (convention 6).
-  \end{itemize}
-\item \emph{The blind spot.} On \rn{diff.empty.domain.agree} of the \rn{diff.empty.domain} spellings with an empty
+
+\paragraph{The blind spot.} On \rn{diff.empty.domain.agree} of the \rn{diff.empty.domain} spellings with an empty
   domain (a reversed range or a negative bound), the solvers agree with the checker's wrong \V;
   the well-formedness rule flags all \rn{diff.empty.domain.flagged}. The \rn{diff.undefined} \code{uR/uR} spellings have an undefined
   term, not an empty domain: the domain is not empty, but a term is undefined where $u_R = 0$ (the checker said \U,
@@ -682,7 +690,8 @@ in sample.
   answered as ill-posed) and are not counted in the compared run. The rule that flags them is
   the test's (\code{ENCODING.md}, section 2), decided before any solver is asked; the checker's own well-formedness
   layer is described in Section~\ref{sec:judge}.
-\item \emph{Power, in sample.} Of \rn{diff.power.instances} instances of \rn{diff.power.wrong} known wrong answers,
+
+\paragraph{Power, in sample.} Of \rn{diff.power.instances} instances of \rn{diff.power.wrong} known wrong answers,
   run at the commit before each fix, \rn{diff.power.wfonly} are caught only by the well-formedness rule and
   \rn{diff.power.solvers} by the solvers' answer as well; \rn{diff.power.missed} is missed. The
   \rn{diff.power.wrong} wrong answers are \rn{diff.power.inputs} inputs from \rn{diff.power.rows} rows of
@@ -690,7 +699,6 @@ in sample.
   them in view: ``caught'' shows that the rule catches what it was built for, and it is not an estimate of the power
   against faults we do not know. The only out-of-sample test of the checker's answers is the \rn{diff.cases}
   generated cases of the compared run.
-\end{itemize}
 
 \paragraph{After the run.} \code{RESULTS\_FULL.md} has the table per kind, every timeout case by case and every case's sentence. Most of the cases the checker left at \U{} and the solvers decided are of
 \code{entropy\_stable\_tadmor}. The investigation traces each to where the checker gives up; where the declared
@@ -863,7 +871,18 @@ verdict ``\rn{label.vfour.chandra}'': the spec states
 that an SSP coefficient equals \rn{v4.round.printed}, as the source prints; the checker encloses it exactly ($C$ is
 about \rn{v4.round.C}) and refutes the equality. The difference, about \rn{v4.round.diff}, is within half a unit
 of the last printed digit, so the preregistered rule labels the row printed rounding; the \R{}
-is kept as recorded. An exact checker refuted a true statement read too literally: a misformalization of precision, not a
+is kept as recorded. Figure~\ref{fig:printedbox}(a) draws it: a printed decimal means the interval of numbers
+that print as it, and $C$ lies in that interval but is not its midpoint.
+\begin{figure}[t]
+\centering
+\input{printed_interval_figure.tex}
+\caption{A printed decimal is an interval. Each ruler is centred on one printed number; the shaded box holds the
+numbers that print as it (half a unit of the last digit each way), and the dot is the exact value. (a) The spec of
+set 4 states the coefficient as the point \rv{v4.round.printed}; the checker's enclosure of $C$ lies in the box and
+off the point. (b) An entry of the classical RK4 method rounded to \rv{xc.ex.places} places, read as a box, as the
+cross-check of Section~\ref{sec:trust} reads every entry of $S$ or more significant digits; the witness of the
+exact-witness step lies in it.}\label{fig:printedbox}
+\end{figure} An exact checker refuted a true statement read too literally: a misformalization of precision, not a
 checker fault or an error of the source. The second reader's two fields counted wrong are one claim, printed now as
 ``\rn{label.vfour.spiteri}'': its class spec admits
 negative coefficients but drops the sentence's second operator $\tilde L$; the writer marked the data slot
@@ -1327,7 +1346,8 @@ We then added an exact-witness step to our kernel (try the simplest rationals in
 condition exactly at that point, and re-check the witness in the independent re-checker) and re-ran the whole set.
 An example from the set: the classical RK4 method rounded to \rn{xc.ex.places} places, with the entries of $A$
 written exactly, prints $b = (\rn{xc.ex.b})$. Each of these has $S$ or more significant digits, so each is a box;
-\rn{xc.ex.entry} is the box $[\rn{xc.ex.lo}, \rn{xc.ex.hi}]$, which contains \rn{xc.ex.entry.witness}. The first
+\rn{xc.ex.entry} is the box $[\rn{xc.ex.lo}, \rn{xc.ex.hi}]$, which contains \rn{xc.ex.entry.witness}
+(Figure~\ref{fig:printedbox}(b)). The first
 point the step tries, $b = (\rn{xc.ex.witness})$, lies in the box, and all \rn{xc.ex.conditions} order conditions up
 to order \rn{xc.ex.order} hold exactly there, so the box contains a method of order \rn{xc.ex.order}. A \V{} on a
 box reads `a method in the box has order $p$', with its witness; it never says that the printed method has order
