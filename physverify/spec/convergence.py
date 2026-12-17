@@ -244,10 +244,32 @@ def _missing(rows: list, needed: tuple) -> str:
     return " and ".join(bad)
 
 
+# What H6's extension to every step goes through: the maximum principle of a monotone scheme in conservation form
+# with a consistent flux (H2 gives the numerical flux H3 is about; H5 the monotonicity).
+MAX_PRINCIPLE = ("H2", "H3", "H5")
+
+
+def _scope_detail(sc: dict, row: dict, c, rows: list) -> str:
+    """The detail of the shock-scope note, saying which of its two conditions is missing when the check gives one
+    detail for both (no claimed bound, or no shock-study cases), and, when the scheme claims a bound that H5 does not
+    certify, that the range the note compares with is the claimed one."""
+    detail = sc.get("detail", "")
+    cases = row.get("claims", {}).get("shock_speed", {}).get("cases")
+    if sc["status"] == "NOT_APPLICABLE" and (c is None or not cases):
+        detail = " and ".join(x for x in ("no monotone CFL bound is claimed (claims.monotone_cfl)" * (c is None),
+                                          "the scheme lists no shock-study cases (claims.shock_speed.cases)"
+                                          * (not cases)) if x)
+    h5 = {r["id"]: r["status"] for r in rows}["H5"]
+    if c is not None and h5 != CERTIFIED:
+        detail += (f"; the claimed bound is c = {c}, which the H5 row "
+                   + ("refutes" if h5 == REFUTED else "does not certify") + ", so no monotone range is certified")
+    return detail
+
+
 def gaps(rows: list, c) -> list:
     """The scheme's gaps: the argued steps, each said to have no support when a hypothesis it goes through is not
-    CERTIFIED for this scheme (H4's step needs H5 and H6; H6's extension needs H5's maximum principle, which needs H3
-    and H5), the H10 reductions, and the run-level hypotheses."""
+    CERTIFIED for this scheme (H4's step needs H5 and H6; H6's extension needs H5's maximum principle, which needs H2,
+    H3 and H5: MAX_PRINCIPLE), the H10 reductions, and the run-level hypotheses."""
     st = {r["id"]: r["status"] for r in rows}
     h4 = f"{SCOPE}, section 3, H4 row"
     if st["H4"] == ARGUED:
@@ -263,7 +285,7 @@ def gaps(rows: list, c) -> list:
               f"goes through H5, which {why}, so that step has no support ({h4}).")
     else:
         g4 = "H4: the Lipschitz check itself is not certified (H4 row); there is no step to argue."
-    miss = _missing(rows, ("H3", "H5"))
+    miss = _missing(rows, MAX_PRINCIPLE)
     g6 = (f"H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum "
           f"principle ({SCOPE}, section 3, H6 row)." if not miss else
           f"H6: the extension of the CFL condition from the data to every step would go through H5's maximum "
@@ -362,14 +384,15 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                          short="H5 not certified: no CFL bound claimed (claims.monotone_cfl)" if c is None
                          else f"H5 not certified (checks.monotonicity {mono['status']})"))
     sc = res["shock_scope_monotone"]
-    unsupported = _missing(rows, ("H3", "H5"))
+    unsupported = _missing(rows, MAX_PRINCIPLE)
     rows.append(_row("H6", *words["H6"], PER_RUN, NONE, "a run's data and λ decide it (the solver link's cfl_bound "
                      "line, for a fixed step); the extension to every step is argued" if not unsupported else
                      "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); "
                      f"the extension to every step goes through H5's maximum principle, and {unsupported}, so it has "
                      "no support for this scheme", argued_in=f"{SCOPE}, section 3, H6 row" if not unsupported else None,
                      note=f"the spec's own shock-study cases (shockspeed.shock_scope_monotone): "
-                     f"{sc['status']}: {sc.get('detail', '')}. A note on the spec's study, not a hypothesis of a run."))
+                     f"{sc['status']}: {_scope_detail(sc, row, c, rows)}. A note on the spec's study, not a hypothesis "
+                     "of a run."))
     rows.append(_row("H7", *words["H7"], PER_RUN, NONE, "checks.update builds this update from the spec by "
                      "construction (not a check); for a run, the link's dt_variable and time_integrator lines. One "
                      "run is one Δx: no run decides the refinement itself."))

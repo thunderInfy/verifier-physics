@@ -347,7 +347,7 @@
      "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
      "id": "H6",
      "level": "run",
-     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: no monotone CFL bound (claims.monotone_cfl) or no shock study cases. A note on the spec's study, not a hypothesis of a run.",
+     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: no monotone CFL bound is claimed (claims.monotone_cfl). A note on the spec's study, not a hypothesis of a run.",
      "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H5 is not certified, so it has no support for this scheme",
      "status": "decided per run"
     },
@@ -743,7 +743,7 @@
   {
    "gaps": [
     "H4: H2 fails, so no numerical flux is established, the Lipschitz check does not apply and the argued step to Lipschitz on [min u0, max u0] has no support.",
-    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone consistent scheme keeps), and H3 is not certified, so the extension has no support; a run's cfl_bound line covers the run's data only.",
+    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone consistent scheme keeps), and H2 fails (REFUTED) and H3 is not certified, so the extension has no support; a run's cfl_bound line covers the run's data only.",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -808,7 +808,7 @@
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: outside the certified monotone range: (uL, uR) = (1, 0), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (2, 1/2), dt/dx = 2/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (1, -1), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (1, -1/2), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H3 is not certified, so it has no support for this scheme",
+     "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H2 fails (REFUTED) and H3 is not certified, so it has no support for this scheme",
      "status": "decided per run"
     },
     {
@@ -942,7 +942,7 @@
      "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
      "id": "H6",
      "level": "run",
-     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact). A note on the spec's study, not a hypothesis of a run.",
+     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact); the claimed bound is c = 1, which the H5 row refutes, so no monotone range is certified. A note on the spec's study, not a hypothesis of a run.",
      "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H5 fails (REFUTED), so it has no support for this scheme",
      "status": "decided per run"
     },
@@ -1077,7 +1077,7 @@
      "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
      "id": "H6",
      "level": "run",
-     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: no monotone CFL bound (claims.monotone_cfl) or no shock study cases. A note on the spec's study, not a hypothesis of a run.",
+     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: the scheme lists no shock-study cases (claims.shock_speed.cases); the claimed bound is c = 1, which the H5 row refutes, so no monotone range is certified. A note on the spec's study, not a hypothesis of a run.",
      "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H5 fails (REFUTED), so it has no support for this scheme",
      "status": "decided per run"
     },
@@ -1204,7 +1204,7 @@
      "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
      "id": "H6",
      "level": "run",
-     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: no monotone CFL bound (claims.monotone_cfl) or no shock study cases. A note on the spec's study, not a hypothesis of a run.",
+     "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: no monotone CFL bound is claimed (claims.monotone_cfl) and the scheme lists no shock-study cases (claims.shock_speed.cases). A note on the spec's study, not a hypothesis of a run.",
      "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H3 fails (REFUTED) and H5 is not certified, so it has no support for this scheme",
      "status": "decided per run"
     },

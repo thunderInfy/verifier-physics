@@ -191,7 +191,7 @@ def test_the_gaps_say_when_the_argued_steps_have_no_support(committed):
             assert set(st.values()) != {V.CERTIFIED}, s["slug"]
             for h in ("H4", "H6"):
                 assert "has no support" in gap[h], (s["slug"], h, gap[h])
-            for h in ("H3", "H5"):
+            for h in V.MAX_PRINCIPLE:
                 if st[h] != V.CERTIFIED:
                     want = f"{h} fails (REFUTED)" if st[h] == V.REFUTED else f"{h} is not certified"
                     assert want in gap["H6"], (s["slug"], gap["H6"])
@@ -200,6 +200,27 @@ def test_the_gaps_say_when_the_argued_steps_have_no_support(committed):
             assert set(st.values()) == {V.CERTIFIED}, s["slug"]
             assert not any("has no support" in g for g in s["gaps"]), s["slug"]
             assert by_id(s)["H6"].get("argued_in"), s["slug"]
+
+
+def test_the_nonconservative_h6_reason_names_h2_and_h3(committed):
+    """H6's extension needs H2 as well as H3 and H5: for broken-nonconservative (H2 REFUTED, H3 not certified, H5
+    certified) the H6 row and gap name both, from the statuses the report computes."""
+    s = [s for s in committed["schemes"] if s["slug"] == "broken-nonconservative"][0]
+    want = "H2 fails (REFUTED) and H3 is not certified"
+    assert want in by_id(s)["H6"]["reason"], by_id(s)["H6"]["reason"]
+    assert want in [g for g in s["gaps"] if g.startswith("H6:")][0]
+
+
+def test_the_shock_scope_note_says_which_condition_is_missing(committed):
+    """The note never gives the check's either-or detail ("no monotone CFL bound ... or no shock study cases"), and
+    a claimed bound that H5 refutes is called refuted there."""
+    got = {s["slug"]: by_id(s) for s in committed["schemes"]}
+    for slug, rows in got.items():
+        assert " or no shock study cases" not in rows["H6"]["note"], slug
+    note = got["broken-rusanov-wide-cfl"]["H6"]["note"]
+    assert "no shock-study cases" in note and "c = 1, which the H5 row refutes" in note, note
+    assert "no monotone CFL bound" not in note, note
+    assert "which the H5 row refutes" in got["broken-roe-no-entropy-fix"]["H6"]["note"]
 
 
 def test_the_store_is_the_one_the_paper_reads():
