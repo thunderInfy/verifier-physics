@@ -51,10 +51,10 @@ PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's se
 
 A4REC = "benchmark/ec_s4/v4/out/STEP2_A4.md"
 PAPER_ITEMS = [
-    dict(file=SC, anchor=r"and five in a reader under development, which were fixed by refusing", kind="yes-false",
-         section="Abstract",
-         text="We know of \\rn{faults.told} faults ..., and in a reader under development two false VERIFIED-UNDER "
-              "verdicts and three false V verdicts (all six fixed).",
+    dict(file=SC, anchor=r"and five in a reader of Julia source under development, which were fixed by refusing",
+         kind="yes-false", section="Abstract",
+         text="We know of \\rn{faults.told} faults ..., and in a reader of Julia source under development two false "
+              "VERIFIED-UNDER verdicts and three false V verdicts (all six fixed).",
          macros=["faults.told"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"],
          note="The words 'two ... three ... (all six fixed)' are literals, not macros: they count fault rows, not "
