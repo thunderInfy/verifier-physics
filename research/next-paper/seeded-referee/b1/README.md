@@ -168,3 +168,5 @@ So B1's examples show one clean O, one D-mono, and weak look-alikes of C, D and 
 3. The engine and effort of the B1 run: settled, PREREG.md section 10 now names `gpt-6.3-astra` at effort high.
 4. The spec-file sharing between examples and population units (above).
 5. The atom tags (above) are our judgement; the `(weak)` ones especially are a call for the team.
+
+`run-brief-pilot.md` is the clean-room brief the two ceiling-pilot B1 runs used (sha256 c2702901...e27e2, the manifests' brief_sha256); it runs b1.py once, unmodified, in plain mode.
