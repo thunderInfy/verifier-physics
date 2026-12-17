@@ -109,7 +109,8 @@ role 2 on the statement only, role 1 equal (no issue, noted); the same with role
 from role 1); role 2 on the reference only (no issue, noted); both roles equal after `normalise`, the statement listing
 role 2 first (match); and two definitions of the same role (unread).
 
-B0 has not been run on any pilot or main bundle.
+B0 was run on the 9 main bundles, twice each, byte-identical (`runs/main/`, PROVENANCE.json); it was not run on any
+pilot bundle.
 
 ## The twelve example pairs
 
