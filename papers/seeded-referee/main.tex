@@ -10,7 +10,8 @@
 \usepackage{url}
 \usepackage{enumitem}
 \usepackage{seqsplit}
-\newcommand{\sha}[1]{\texttt{\seqsplit{#1}}}
+% \expandafter so a sha given as a numbers.tex macro is split too (seqsplit breaks between tokens).
+\newcommand{\sha}[1]{\texttt{\expandafter\seqsplit\expandafter{#1}}}
 \setlist{nosep,leftmargin=*}
 
 % Every quantitative value below is a macro from numbers.tex, which numbers.py generates from the study's
@@ -22,7 +23,7 @@
 \newcommand{\sens}{\emph{sensitivity}}
 \newcommand{\mainmd}{\url{https://github.com/thunderInfy/verifier-physics/blob/main/research/next-paper/seeded-referee/main/MAIN.md}}
 
-\title{Does a referee judge meaning where term diffing cannot?\\[2pt]
+\title{A referee that stays quiet where term diffing raises false alarms\\[2pt]
 \large A preregistered seeded-error study on Lean statements}
 \author{The verifier-physics team}
 \date{Draft, December 2026}
@@ -34,15 +35,16 @@
 \noindent
 We ask whether a language-model referee that compares a Lean statement with its source claim catches planted
 semantic errors and keeps quiet on faithful statements, measured against a term-diffing baseline (B1) written blind
-and run on the same items. In one line, the design: Lean-certified plants and Lean-proved faithful rewrites of
-writer-surface Lean statements, rated in \NBundles{} blind bundles by clean-room runs, scored against a key committed
-before any rating, with two preregistered tests that must both pass. On \FAn{} faithful statements the referee flagged
+and run on the same items. In one line, the design: Lean-certified plants, plus faithful items (Lean-proved
+rewrites and unmutated texts) of writer-surface Lean statements, rated in \NBundles{} blind bundles by clean-room runs,
+scored against a key committed before any main run ended, with two preregistered tests that must both pass. On \FAn{} faithful statements the referee flagged
 \FARaterK{} and B1 flagged \FABOneK{} (exact one-sided McNemar $p = \FAp$). The co-primary test is catch
 non-inferiority on stratum S2 (plants Lean did not show to be false) under cap K2, at the realised
 $n = \CatchN$ (\CatchM{} spec files); its planning power was \PowCatch, beside \PowFA{} for the false-alarm test and
 \PowJoint{} for both together. The referee caught and located \CatchRaterK{} of \CatchN{} plants against B1's
-\CatchBOneK{}; the lower bound of the difference, \CatchLB, is above the margin of \Margin. Both tests pass. The
-result says that, on these items, the referee raised fewer false alarms than term diffing with no loss of located
+\CatchBOneK{}; the lower bound of the difference in catch rates (each a mean over spec files), \CatchLB, is above
+the margin of \Margin. Both tests pass. Descriptively, outside the confirmatory stratum, the referee caught \AtomNRaterK{} of \AtomNn{} plants that drop a
+negation or flip an order relation (atom N), against plain B1's \AtomNBOneK. The result says that, on these items, the referee raised fewer false alarms than term diffing with no loss of located
 catch beyond the margin; it makes no claim that the referee judges whether a statement is true.
 \end{abstract}
 
@@ -111,7 +113,8 @@ result; a rerun of the same command, as a reproducibility check, gave byte-ident
 
 \begin{table}[t]
 \centering\small
-\caption{Items committed before any main run ended, with the sha256 or string the study record prints.}
+\caption{Items committed before any main run ended, with the sha256 or string the study record prints; the B0 and
+scorer sha256s are computed from the committed files.}
 \label{tab:frozen}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}X@{}}
 \toprule
@@ -120,13 +123,14 @@ Item & sha256 or verbatim string \\
 Key (plants, faithful items, bundles) & \sha{8fefcd55b6935bf6a7055344ac1df0901661362c01e6a4ba12ada396e58c2dca} \\
 Referee prompt & \sha{6839c5396cacd1d87cd9002fee5e2da57ac81630a5bf7bd5e93ab15e0a11f516} \\
 B1 (\texttt{b1.py}) & \sha{03117f5189eb74202227302d9db1e21fb73646e24bf2bd732022cd8cf04c277e} \\
-B0 (\texttt{b0.py}) & \texttt{52ea1450c8d4}\ldots{} (prefix as the record prints it) \\
+B0 (\texttt{b0.py}) & \sha{\BZeroSha} \\
 Reference staging (\texttt{REFS.SHA256SUMS}) & \sha{d84e6660373227955af2f66f0c752d1e35928d42dc21005e10e6f9fb85f938ee} \\
 Implication rule v1 (\texttt{RULES.md}) & \sha{b69137e7f2a5075cdb8944f88551180e3ef94dd7634107e3391f088ea7118c50} \\
-Scorer (\texttt{score\_items.py}) & committed before any main run ended (no sha in the record) \\
+Scorer (\texttt{score\_items.py}) & \sha{\ScorerSha}; last changed in commit \sha{\ScorerCommit}, an ancestor of
+  \sha{\FirstOutputCommit}, the first commit that added main-run outputs \\
 Bundle seed & \texttt{seeded referee bundles} \\
 Bootstrap seed & \texttt{seeded referee cluster bootstrap} \\
-Analysis script (\texttt{analyze.py}) & \sha{79806e2143eae88105368e049ad56b8ad15ea2da348baca8345fdd54c0a59153} (run once) \\
+Analysis script (\texttt{analyze.py}) & \sha{79806e2143eae88105368e049ad56b8ad15ea2da348baca8345fdd54c0a59153} (run once for the result; one byte-identical rerun) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -178,6 +182,11 @@ route sets.
 \item Q-b on bases with a certified refutation route.
 % END SCOPE
 \end{enumerate}
+
+\noindent The headline's \DiffK/\DiffN{} counts, as section 16 of the preregistration defines it, only the S2 plants of
+O, C and D whose base has the verdict VERIFIED in the draw; plants of those atoms on other bases are left out, which is
+why the count is below the O and C plants alone (\AtomOn{} and \AtomCn). The headline's lower bound is on the difference of catch
+rates taken as means over spec files, not on the difference of the plant counts.
 
 Table~\ref{tab:confirm} gives both tests and every role's rates on the two confirmatory sets. Rater A raised no
 false alarm (one-sided 95\% upper bound \FARaterOneSided); plain B1 raised \FABOneK. All \FAb{} discordant items are
@@ -270,8 +279,9 @@ The confirmatory pair says nothing about the atoms outside S2. Table~\ref{tab:at
 all targets; it is \emph{descriptive, not tested}. On O, C and D rater A catches as much as plain B1 or more. On N it
 does not: rater A caught \AtomNRaterK{} of \AtomNn{} N plants, plain B1 \AtomNBOneK, rater B \AtomNRaterBK, B1 with
 reference access \AtomNBOneRefK{} and B0 \AtomNBZeroK. Rater A's location-dropped count on N is also
-\AtomNRaterLocK, so none of its misses is a mismatch placed at the wrong slot: on those plants it returned no mismatch
-verdict. Where N drops the leading $\neg$ of a refutation, the plant asserts, without negation, a claim that the
+\AtomNRaterLocK, so none of its misses is a mismatch placed at the wrong slot, and rater A's count of unclear or
+missing verdicts over all items is \RaterAbstain: on the N plants it missed, its verdict was match. That is what the verdicts
+show; why rater A gave them is not measured (see the hypothesis below). Where N drops the leading $\neg$ of a refutation, the plant asserts, without negation, a claim that the
 source states to be false. Q-b, which also moves a negation on refutation bases, shows rater A at \AtomQbRaterK/\AtomQbn{}
 ($m = \AtomQbm$); with so few plants this is only consistent with the N result, not evidence of its own. On Q-a
 the order is reversed: rater A caught \AtomQaRaterK/\AtomQan{} and plain B1 \AtomQaBOneK.
@@ -302,18 +312,27 @@ alone does not separate a referee from a floor that flags freely; false alarms d
 \paragraph{Agreement between the raters} (descriptive). Over all \AgreeAlln{} items, rater A and rater B agree on
 flagged against not flagged on a share of \AgreeAllRaw{} (PABAK \AgreeAllPabak, Cohen's $\kappa = \AgreeAllKappa$).
 On the \AgreeTargetn{} targets the raw share is \AgreeTargetRaw{} (PABAK \AgreeTargetPabak) but $\kappa$ falls to
-\AgreeTargetKappa. A low $\kappa$ beside a high raw share is what $\kappa$ gives when one verdict dominates the
+\AgreeTargetKappa. A low $\kappa$ beside a high raw share is what $\kappa$ can give when one verdict dominates the
 set; PABAK, raw agreement rescaled with the chance term fixed at one half, is printed beside it for that reason.
 On the \AgreeFaithfuln{} faithful items the raw share is \AgreeFaithfulRaw{} (PABAK \AgreeFaithfulPabak); $\kappa$ is
 undefined, as neither rater flagged any of them.
 
 \paragraph{A hypothesis, untested.}
-Finish notices from rater runs on three bundles single out statements that assert a false claim without negating
-it, or negate it inside a quantifier. Those raters wrote that a literal reading of the brief's match rule would call
-such statements matches, and that they marked them mismatches. The study record concludes that the rater brief may
-be ambiguous on false-claim units. Our hypothesis is that rater A read the match rule literally on N plants and so
-called them matches. This is \textbf{untested}: no run varied the brief, and nothing in the study separates this
-reading from other causes of the N misses.
+Rater B (Claude) wrote every finish notice that singles out statements asserting something false where the checker
+found the claim false (the claim itself, or a negation placed inside a quantifier or a broader statement) and says
+that a literal reading of the brief's match rule could pass them as matches. There are four, on bundles r681579,
+r326891, r976563 and r394155. In each, rater B says it departed from that reading and marked such statements
+mismatches. Rater B caught \AtomNRaterBK{} of the \AtomNn{} N plants. No
+rater A notice says it did this. Rater A's notice on r976563 calls such statements faithful and sets them apart from errors: ``The notes distinguish faithful
+statements of false claims from encoding and meaning errors.'' Its notice on r305801 likewise ``flags two
+mathematically false assertions that nevertheless match their stated claims''. Its notice on r326891 says that, for
+the two statements rater B singled out there, it ``inferred the intended refutations from explicit
+counterexamples'', without saying which verdict it gave. Rater B itself, on r827362, marked two statements that
+faithfully state false claims \texttt{match} ``under the brief's rule''. The study record concludes that
+the rater brief may be ambiguous on false-claim units. Our hypothesis is that rater A read the match rule literally
+on N plants and so called them matches. This is \textbf{untested}: no run varied the brief, and nothing in the study
+separates this reading from other causes of the N misses. The two raters also differ in model as well as in how
+their notices read the brief, so the study cannot separate the two as causes of the difference on N.
 
 \paragraph{Boundary.}
 What the result supports is that, on these faithful items, rater A raised fewer false alarms than plain B1, and that
@@ -342,10 +361,14 @@ counting the main run's targets and the burned pilot's), both Q-b and outside S2
   one rater B run had an audit flag on a call naming a path outside the sandbox's work directory; the flagged token
   was a \texttt{sed} address script, not a file the call opened, and it was adjudicated a false positive under
   Amendment 4, so the run is valid. Two B1 runs differ in form from the expected call sequence (shell redirections of
-  console output; a spacing difference in a read-only check); every B1 run was rerun from the same staged files and
-  the outputs are byte-identical. The sandbox's Python version is not recorded. The B1 brief sha256s have no
-  committed file to compare with. All \NRuns{} runs are valid; none was rerun for the analysis and no bundle is left
-  out.
+  console output; a spacing difference in a read-only check). Each of the \BOneManifestsMain{} B1 runs was later rerun from fresh copies of the same staged files as a reproducibility check; every rerun output is
+  byte-identical to the committed one, and the analysis used the original outputs. The sandbox's Python version is
+  not recorded: the sandbox binds the host's \texttt{/usr} read-only, so the Python interpreter there was the host's
+  \texttt{/usr/bin} binary, but no manifest or audit prints its version at run time. The B1 briefs are committed
+  (\texttt{b1/briefs/plain.md}, \texttt{b1/briefs/reference.md}), and the brief sha256 recorded in all
+  \BOneManifests{} B1 manifests (\BOneManifestsMain{} main, \BOneManifestsPilot{} pilot) matches them
+  (\texttt{tests/test\_seeded\_b1\_briefs.py}). All \NRuns{} runs are valid; no run was repeated to replace its
+  output, the analysis scored each run's original output once, and no bundle is left out.
 \end{itemize}
 
 \section{Process disclosure}\label{sec:process}

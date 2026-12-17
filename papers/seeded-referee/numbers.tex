@@ -179,6 +179,7 @@
 \newcommand{\AtomQbBZeroLo}{0.292}% grain.b0.targets_caught[atom Q-b] cp95
 \newcommand{\AtomQbBZeroHi}{1.000}% grain.b0.targets_caught[atom Q-b] cp95
 \newcommand{\AtomNRaterLocK}{4}% grain.rater.targets_caught[atom N] location_dropped k (verdict mismatch alone)
+\newcommand{\RaterAbstain}{0}% grain.rater.abstentions.all: unclear + missing, every item
 \newcommand{\AgreeAlln}{221}% agreement.sets.all.flagged_vs_not.n
 \newcommand{\AgreeAllRaw}{0.941}% agreement.sets.all.flagged_vs_not.raw_agreement
 \newcommand{\AgreeAllPabak}{0.882}% agreement.sets.all.flagged_vs_not.pabak
@@ -195,3 +196,10 @@
 \newcommand{\ImpVoneProved}{0}% implication.json v1: 'match-rule-ambiguous: proved'
 \newcommand{\ImpVtwoAbs}{119}% implication/v2/implication.json: targets minus 'abstraction failed'
 \newcommand{\ImpVtwoProved}{2}% implication/v2/implication.json: 'match-rule-ambiguous: proved'
+\newcommand{\BZeroSha}{52ea1450c8d4a85447e93f0d7fbaf58fe4c11ffd3b8979567058d4b3faab143b}% sha256 of b0/b0.py
+\newcommand{\ScorerSha}{95599d5016da512d3b820f68859af94b8d7658aed6a90ad5caa3e64d980e45ea}% sha256 of scoring/score_items.py
+\newcommand{\ScorerCommit}{0fc541a5b7f4a48edc86547138596f817b897ce2}% last commit changing scoring/score_items.py (checked by the test)
+\newcommand{\FirstOutputCommit}{2aa16a6df0eb58b8826a28f6efab676e25b5cf19}% first commit adding main-run outputs (checked by the test)
+\newcommand{\BOneManifests}{20}% B1 manifests (main + pilot) whose brief_sha256 was checked
+\newcommand{\BOneManifestsMain}{18}% B1 manifests under main/ (one per B1 run; each was rerun)
+\newcommand{\BOneManifestsPilot}{2}% B1 manifests under pilot/

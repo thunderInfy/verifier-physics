@@ -6,6 +6,11 @@ does not hold a value as a number, it is derived here from analysis.json's own f
 The one exception is the implication sentence's denominators (all targets, abstractable targets), which
 analysis.json holds only for the main run's targets: they are counted from the two implication.json files that
 analysis.json names, after checking that each file's sha256 equals the `file_sha256` analysis.json records.
+Three more groups are read from committed files, not analysis.json: the full sha256 of b0/b0.py and of the scorer
+(scoring/score_items.py); the number of B1 clean-room manifests, each checked here to record the sha256 of the
+committed brief for its mode (b1/briefs/plain.md or reference.md); and two commit ids (the scorer's last change, the
+first main-output commit), held as constants below because numbers.tex must not depend on the clone's depth;
+tests/test_seeded_paper.py checks them against git.
 
 Rounding, fixed:
 - counts: integers, as stored;
@@ -32,6 +37,15 @@ ANALYSIS = STUDY / "main" / "analysis.json"
 IMPLICATION = {"v1": STUDY / "implication" / "implication.json",
                "v2": STUDY / "implication" / "v2" / "implication.json"}
 OUT = HERE / "numbers.tex"
+B0_PY = STUDY / "b0" / "b0.py"
+SCORER = STUDY / "scoring" / "score_items.py"
+B1_BRIEFS = {"b1": STUDY / "b1" / "briefs" / "plain.md", "b1-ref": STUDY / "b1" / "briefs" / "reference.md"}
+# Two commits of main's history, kept here as constants so that numbers.tex does not depend on the clone's depth;
+# tests/test_seeded_paper.py checks both against git: SCORER_COMMIT is the last commit that changed SCORER
+# (`git log --format=%H -- <SCORER>`, first line), FIRST_MAIN_OUTPUT_COMMIT the earliest commit that added a file
+# under main/r*/ (a main-run output), and the first is an ancestor of the second.
+SCORER_COMMIT = "0fc541a5b7f4a48edc86547138596f817b897ce2"
+FIRST_MAIN_OUTPUT_COMMIT = "2aa16a6df0eb58b8826a28f6efab676e25b5cf19"
 
 ATOMS = {"C": "atom C", "D": "atom D", "N": "atom N", "O": "atom O", "Qa": "atom Q-a", "Qb": "atom Q-b"}
 ROLES = {"Rater": "rater", "RaterB": "descriptive", "BOne": "b1", "BOneRef": "b1_ref", "BZero": "b0"}
@@ -215,6 +229,8 @@ def numbers() -> list[tuple[str, str, str]]:
             add(f"Atom{a_mac}{r_mac}Hi", r3(u["cp95"][1]), f"grain.{role}.targets_caught[{a_set}] cp95")
     add("AtomNRaterLocK", unit("rater", "targets_caught", "atom N", "location_dropped")["k"],
         "grain.rater.targets_caught[atom N] location_dropped k (verdict mismatch alone)")
+    ab = g["rater"]["abstentions"]["all"]
+    add("RaterAbstain", ab["unclear"] + ab["missing"], "grain.rater.abstentions.all: unclear + missing, every item")
 
     # ---- agreement between rater A and rater B (descriptive)
     ag = a["agreement"]
@@ -249,6 +265,25 @@ def numbers() -> list[tuple[str, str, str]]:
     v2p = counts["v2"][2]
     if not v2p or any(x["atom"] != "Q-b" or x["stratum"] == "S2" for x in v2p):
         raise SystemExit("numbers.py: the text says every v2 proved target is Q-b and outside S2; it is not so")
+
+    # ---- frozen files: full sha256 of B0 and the scorer as committed; the scorer's freezing commit (constants above)
+    add("BZeroSha", hashlib.sha256(B0_PY.read_bytes()).hexdigest(), "sha256 of b0/b0.py")
+    add("ScorerSha", hashlib.sha256(SCORER.read_bytes()).hexdigest(), "sha256 of scoring/score_items.py")
+    add("ScorerCommit", SCORER_COMMIT, "last commit changing scoring/score_items.py (checked by the test)")
+    add("FirstOutputCommit", FIRST_MAIN_OUTPUT_COMMIT, "first commit adding main-run outputs (checked by the test)")
+
+    # ---- B1 brief sha256s: every B1 clean-room manifest (main and pilot) against the committed briefs
+    found = {"main": 0, "pilot": 0}
+    for stage in found:
+        for mode, brief in B1_BRIEFS.items():
+            sha = hashlib.sha256(brief.read_bytes()).hexdigest()
+            for m in sorted((STUDY / stage).glob(f"*/{mode}/*.clean.json")):
+                if json.loads(m.read_text())["brief_sha256"] != sha:
+                    raise SystemExit(f"numbers.py: {m} records a brief sha256 other than {brief.name}'s")
+                found[stage] += 1
+    add("BOneManifests", found["main"] + found["pilot"], "B1 manifests (main + pilot) whose brief_sha256 was checked")
+    add("BOneManifestsMain", found["main"], "B1 manifests under main/ (one per B1 run; each was rerun)")
+    add("BOneManifestsPilot", found["pilot"], "B1 manifests under pilot/")
     return out
 
 

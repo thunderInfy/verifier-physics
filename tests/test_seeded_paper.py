@@ -2,11 +2,18 @@
 numbers.tex from the study's analysis.json; these tests check that the committed numbers.tex is what numbers.py
 writes now, that main.tex's body carries no digit outside a short list of names, that every generated macro is used
 (and every macro main.tex uses from numbers.tex is defined there), and that the section 16 headline and its scope, as
-main.tex prints them, equal the analysis output word for word."""
+main.tex prints them, equal the analysis output word for word. Bundle ids in the body must be the study's bundles,
+every quotation in the discussion's hypothesis paragraph must be a verbatim finish notice from MAIN.md, and the values
+numbers.py reads from committed files rather than analysis.json (the B0 and scorer sha256s, the scorer's last-change
+commit and the first commit adding main-run outputs) are checked against the files and git."""
+import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 from pathlib import Path
+
+from conftest import assert_on_history, fail_unless_shallow
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "papers" / "seeded-referee"
@@ -21,7 +28,9 @@ ALLOWED = [
     r"\bS[123]\b", r"\bK2\b", r"\bB[01]\b", r"\bb[01]\.py\b", r"\bv[12]\b",
     r"gpt-6\.3-astra", r"claude-opus-5-5", r"\bsha256s?\b", r"SHA256SUMS",
     r"\bsection 1[56]\b", r"\bsection 3\b", r"\bAmendment [456]\b", r"\b95\\%",
+    r"\\texttt\{b1/briefs/(?:plain|reference)\.md\}", r"\\texttt\{tests/test\\_seeded\\_b1\\_briefs\.py\}",
 ]
+BUNDLE = re.compile(r"\br\d{6}\b")  # a bundle id: checked against the study's bundles, then removed
 COLSPEC = re.compile(r"\\begin\{tabularx?\}(\{\\linewidth\})?\{[^{}]*(\{[^{}]*\}[^{}]*)*\}")
 REFLABEL = re.compile(r"\\(?:ref|label)\{[^}]*\}")
 HEX = re.compile(r"\b[0-9a-f]{12,64}\b")
@@ -53,6 +62,11 @@ def _body() -> str:
     return _strip_comments(text.split("\\begin{document}", 1)[1])
 
 
+def _bundles() -> set[str]:
+    inputs = json.loads((STUDY / "main" / "analysis.json").read_text())["inputs"]["rater"]
+    return {f["bundle"] for f in inputs["files"]}
+
+
 def test_numbers_tex_regenerates_byte_identical():
     assert _numbers_module().render() == (PAPER / "numbers.tex").read_text(), f"numbers.tex is stale; {HINT}"
 
@@ -64,6 +78,10 @@ def test_no_typed_digits_in_body():
         if re.search(r"\d", h):
             assert h in known, f"hex {h} in main.tex is not printed in MAIN.md or PREREG.md"
     body = HEX.sub(" ", body)
+    bundles = _bundles()
+    for b in BUNDLE.findall(body):
+        assert b in bundles, f"{b} in main.tex is not one of the study's bundles"
+    body = BUNDLE.sub(" ", body)
     body = COLSPEC.sub(" ", body)
     body = REFLABEL.sub(" ", body)
     for pattern in ALLOWED:
@@ -111,3 +129,48 @@ def test_headline_verbatim():
     m = re.search(r"^## Section 16 headline: both_pass\n\n(.+)$", main_md, re.M)
     assert m, "MAIN.md has no section 16 headline paragraph"
     assert printed == " ".join(m.group(1).split())
+
+
+def test_hypothesis_quotes_verbatim():
+    """Each ``...'' quotation in the hypothesis paragraph is a finish notice's words, verbatim, from MAIN.md."""
+    text = _strip_comments((PAPER / "main.tex").read_text())
+    m = re.search(r"\\paragraph\{A hypothesis, untested\.\}(.*?)(?=\\paragraph|\\section)", text, re.S)
+    assert m, "main.tex has no hypothesis paragraph"
+    para = m.group(1)
+    assert "untested" in para
+    quotes = [" ".join(q.split()) for q in re.findall(r"``(.*?)''", para, re.S)]
+    assert quotes, "the hypothesis paragraph quotes no finish notice"
+    notices = (STUDY / "main" / "MAIN.md").read_text().split("## The finish notices, verbatim", 1)[1]
+    notices = " ".join(" ".join(line.removeprefix(">") for line in notices.splitlines()).split())
+    for q in quotes:
+        assert q in notices, f"not a verbatim finish notice in MAIN.md: {q}"
+
+
+def test_frozen_shas_are_the_files():
+    mod, macros = _numbers_module(), _macros()
+    assert macros["BZeroSha"] == hashlib.sha256(mod.B0_PY.read_bytes()).hexdigest()
+    assert macros["BZeroSha"].startswith("52ea1450c8d4"), "B0's sha256 is not the one the study record prints"
+    assert macros["ScorerSha"] == hashlib.sha256(mod.SCORER.read_bytes()).hexdigest()
+
+
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+
+
+def test_scorer_frozen_before_main_outputs():
+    """The scorer's last change is an ancestor of the first commit that added main-run outputs, and numbers.py names
+    both commits correctly."""
+    mod = _numbers_module()
+    scorer = assert_on_history(mod.SCORER_COMMIT)
+    first = assert_on_history(mod.FIRST_MAIN_OUTPUT_COMMIT)
+    last = _git("log", "-1", "--format=%H", "--", str(mod.SCORER.relative_to(ROOT))).stdout.strip()
+    if not last:
+        fail_unless_shallow("no commit changes scoring/score_items.py")
+    assert last == scorer, f"score_items.py last changed in {last}, not {scorer}: update numbers.py"
+    added = _git("log", "--diff-filter=A", "--format=%H", "--",
+                 ":(glob)research/next-paper/seeded-referee/main/r*/**").stdout.split()
+    if not added:
+        fail_unless_shallow("no commit adds main-run outputs")
+    assert added[-1] == first, f"the first commit adding main-run outputs is {added[-1]}, not {first}"
+    assert _git("merge-base", "--is-ancestor", scorer, first).returncode == 0, \
+        "the scorer's last change is not an ancestor of the first main-output commit"
