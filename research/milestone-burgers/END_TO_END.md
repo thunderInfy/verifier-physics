@@ -41,9 +41,9 @@ The link's summary vocabulary is COVERED / NOT COVERED / UNDETERMINED; it never 
 | file | sha256 |
 |---|---|
 | `specs/burgers.json` | `4461ad50b0c3806be8a9df6f546beddda2791a5747a019d0143c1d95fe00d868` |
-| `specs/generated/burgers/MANIFEST.json` | `d5278dad1316be94d8b1e28d2c371977f05fcddcb8de4c2532680c7f3d0787eb` |
+| `specs/generated/burgers/MANIFEST.json` | `f52e4ca3df63a8361af6323a24d2277155117b0c854ff6338cec6806f89bb7e0` |
 | `specs/generated/burgers/numerics_config.json` | `06a1f3fb2ca1d49dd0c5dbe22ee7ad006484eac5a0102b23c0796ddd248a5bfc` |
-| `specs/generated/burgers/convergence_report.json` | `7e3dafceb22c67efc2b77ecaeb9b10e2c10a35053d11a00439ab814bf533cd6b` |
+| `specs/generated/burgers/convergence_report.json` | `b4e898549a5b82663104ad9f1fff76c5732df461be3022f70a901264b5478f9f` |
 | `specs/generated/burgers/godunov.json` | `d0d21f222bd7d0e55899e6df7796d370f8e14efec262ac4a0fedf752ee7cef30` |
 | `tests/fixtures/clawpack/riemann_book_burgers_setup.py` | `56a7954d62d8678d5da2833c3b7d9d7c247cdc546461654871a36e77aaec98a4` |
 | `tests/fixtures/clawpack/setup_corrected.py` | `76c8f256c82b3a703229927ceae908d32654993e3ad39b349d4b50018c74234a` |
