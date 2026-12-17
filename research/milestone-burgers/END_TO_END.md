@@ -28,6 +28,7 @@ The link's summary vocabulary is COVERED / NOT COVERED / UNDETERMINED; it never 
 | 3 | the convergence theorem | CITED | research/milestone-burgers/CONVERGENCE_SCOPE.md, section 2 |
 | 4 | H6 for `setup_fixed_step.py` | ARGUED (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row (the CFL condition at every step, from the data)) | ARGUED |
 | 4 | H7 for `setup_fixed_step.py` | EXACT | CERTIFIED |
+| 4 | H7v for `setup_fixed_step.py` | EXACT | CERTIFIED |
 | 4 | H8 for `setup_fixed_step.py` | EXACT | CERTIFIED |
 | 4 | H9 for `setup_fixed_step.py` | EXACT | CERTIFIED |
 | 4 | H10 for `setup_fixed_step.py` | ARGUED (research/milestone-burgers/H10_REDUCTION.md) | ARGUED |
@@ -141,6 +142,7 @@ required configuration: the generated numerics_config.json of specs/burgers.json
 | H5 | CERTIFIED | EXACT | no link line |
 | H6 | NOT CERTIFIED | not decided | not decided by the link: cfl_bound |
 | H7 | REFUTED | not met (EXACT refutation) | fails for this run: dt_variable=True |
+| H7v | NOT CERTIFIED | not decided | per-step CFL check not decided: efix: `efix` is a parameter of setup() (default False): the caller chooses it; grid: num_cells: `N` is a parameter of setup() (default 500): the caller chooses it; initial data: `q_l` is a parameter of setup(): the caller chooses it; `q_r` is a parameter of setup(): the caller chooses it. H7 itself is unchanged: coverage of a variable-Δt run needs a variable-Δt convergence theorem we have not cited |
 | H8 | CERTIFIED | EXACT | every link line holds |
 | H9 | NOT CERTIFIED | not decided | not decided by the link: implied flux, efix |
 | H10 | NOT CERTIFIED | not decided | not decided by the link: data_class |
@@ -192,6 +194,7 @@ required configuration: the generated numerics_config.json of specs/burgers.json
 | H5 | CERTIFIED | EXACT | no link line |
 | H6 | NOT CERTIFIED | not decided | not decided by the link: cfl_bound |
 | H7 | REFUTED | not met (EXACT refutation) | fails for this run: dt_variable=True |
+| H7v | NOT CERTIFIED | not decided | per-step CFL check not decided: grid: num_cells: `N` is a parameter of setup() (default 500): the caller chooses it; initial data: `q_l` is a parameter of setup(): the caller chooses it; `q_r` is a parameter of setup(): the caller chooses it. H7 itself is unchanged: coverage of a variable-Δt run needs a variable-Δt convergence theorem we have not cited |
 | H8 | CERTIFIED | EXACT | every link line holds |
 | H9 | CERTIFIED | EXACT | every link line holds |
 | H10 | NOT CERTIFIED | not decided | not decided by the link: data_class |
@@ -242,6 +245,7 @@ required configuration: the generated numerics_config.json of specs/burgers.json
 | H5 | CERTIFIED | EXACT | no link line |
 | H6 | ARGUED | ARGUED (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row (the CFL condition at every step, from the data)) | every link line holds; the step from the data to every step is argued |
 | H7 | CERTIFIED | EXACT | every link line holds; one run is one Δx: the refinement itself is not decided |
+| H7v | CERTIFIED | EXACT | per-step CFL check passed, exact on the logged accepted steps, with the step's own speed s_n and with the initial-hull speed s_0*: 100 accepted steps, 0 rejected attempts (not logged); Δx = 5764607523034235/576460752303423488 (≈ 0.01); k_- = min Δt_n = 180143985094817/36028797018963968 (≈ 0.0049999999999999212), k_+ = max Δt_n = 45035996273705/9007199254740992 (≈ 0.0050000000000000044), max c_n = 576460752303424/1152921504606847 (≈ 0.50000000000000044), ε = c_mono - max c_n = 576460752303423/1152921504606847 (≈ 0.49999999999999956); initial hull: s_0* = sup\|f'\| over [min u^0, max u^0] = 1, max c_n* = max Δt_n/Δx · s_0* = 576460752303424/1152921504606847 (≈ 0.50000000000000044), ε* = c_mono - max c_n* = 576460752303423/1152921504606847 (≈ 0.49999999999999956) (c_max = cfl_max = 1, c_mono = 1, the H5 row's bound). H7 itself is unchanged: coverage of a variable-Δt run needs a variable-Δt convergence theorem we have not cited |
 | H8 | CERTIFIED | EXACT | every link line holds |
 | H9 | CERTIFIED | EXACT | every link line holds |
 | H10 | ARGUED | ARGUED (research/milestone-burgers/H10_REDUCTION.md) | every link line holds; H10: u0 is not in L1(R); H11's `bc_certificate` shows the run equals the whole-line run for N steps, and with fixed λ the numerical domain of dependence is finite, so the run equals the run from a compactly supported (L1 ∩ L∞ ∩ BV) modification of u0 — our argument, not a cited step (research/milestone-burgers/H10_REDUCTION.md; PDE cone max\|f'(u)\| * T = 1 * 1/2 = 1/2 (f'(u) = u on [min u0, max u0]), scheme cone N * dx = 100 * 1/100 = 1 (= T/λ), on each side of x0 = 0, in the window [-1, 1] where bc_certificate holds) |
@@ -296,6 +300,7 @@ required configuration: the generated numerics_config.json of specs/burgers.json
 | H5 | CERTIFIED | EXACT | no link line |
 | H6 | ARGUED | ARGUED (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row (the CFL condition at every step, from the data)) | every link line holds; the step from the data to every step is argued |
 | H7 | CERTIFIED | EXACT | every link line holds; one run is one Δx: the refinement itself is not decided |
+| H7v | CERTIFIED | EXACT | per-step CFL check passed, exact on the logged accepted steps, with the step's own speed s_n and with the initial-hull speed s_0*: 100 accepted steps, 0 rejected attempts (not logged); Δx = 5764607523034235/576460752303423488 (≈ 0.01); k_- = min Δt_n = 180143985094817/36028797018963968 (≈ 0.0049999999999999212), k_+ = max Δt_n = 45035996273705/9007199254740992 (≈ 0.0050000000000000044), max c_n = 576460752303424/1152921504606847 (≈ 0.50000000000000044), ε = c_mono - max c_n = 576460752303423/1152921504606847 (≈ 0.49999999999999956); initial hull: s_0* = sup\|f'\| over [min u^0, max u^0] = 1, max c_n* = max Δt_n/Δx · s_0* = 576460752303424/1152921504606847 (≈ 0.50000000000000044), ε* = c_mono - max c_n* = 576460752303423/1152921504606847 (≈ 0.49999999999999956) (c_max = cfl_max = 1, c_mono = 1, the H5 row's bound). H7 itself is unchanged: coverage of a variable-Δt run needs a variable-Δt convergence theorem we have not cited |
 | H8 | CERTIFIED | EXACT | every link line holds |
 | H9 | REFUTED | not met (EXACT refutation) | fails for this run: implied flux fails at (uL, uR) = (-1, 2), efix=False |
 | H10 | ARGUED | ARGUED (research/milestone-burgers/H10_REDUCTION.md) | every link line holds; H10: u0 is not in L1(R); H11's `bc_certificate` shows the run equals the whole-line run for N steps, and with fixed λ the numerical domain of dependence is finite, so the run equals the run from a compactly supported (L1 ∩ L∞ ∩ BV) modification of u0 — our argument, not a cited step (research/milestone-burgers/H10_REDUCTION.md; PDE cone max\|f'(u)\| * T = 1 * 1/2 = 1/2 (f'(u) = u on [min u0, max u0]), scheme cone N * dx = 100 * 1/100 = 1 (= T/λ), on each side of x0 = 0, in the window [-1, 1] where bc_certificate holds) |
