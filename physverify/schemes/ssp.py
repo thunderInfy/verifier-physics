@@ -545,10 +545,28 @@ def stability_polynomial(K) -> list:
 
 
 _LINEAR_EQ = ("the update is linear: u^{n+1}_i = sum_k R_k(nu) u_{i+k}^n, with R(z) the method's stability "
-              "polynomial applied to the forward-Euler operator and sum_k R_k = 1; every R_k >= 0 is a convex "
-              "combination of shifts, which keeps positivity, the global maximum principle and the total variation; a "
-              "negative R_k(nu) breaks positivity and the maximum principle on the unit data e_k, and TVD on the box data "
-              "of width w on N >= 2w periodic cells")
+              "polynomial applied to the forward-Euler operator; with every R_k >= 0 it keeps positivity (any sum S = "
+              "sum_k R_k), the total variation if S <= 1 (TV(u^{n+1}) <= S TV(u^n)) and the global maximum principle if "
+              "S = 1 (a convex combination of shifts); a negative R_k(nu) breaks positivity and, with S = 1, the "
+              "maximum principle on the unit data e_k, and TVD on the box data of width w on N >= 2w periodic cells")
+
+
+def _sum_condition(prop: str, S: list, cfl: Fraction) -> str:
+    """'' if S(nu) = sum_k R_k(nu) meets what `prop` needs on [0, cfl], else the reason it does not.
+    positivity: nothing (a non-negative combination of non-negative values is non-negative).
+    max_principle: S = 1, since with S != 1 a constant state c is not kept (it goes to S c).
+    tvd: S <= 1, since TV(sum_k R_k shift_k u) <= sum_k R_k TV(shift_k u) = S TV(u) for R_k >= 0."""
+    if prop == "positivity" or S == [Fraction(1)] or cfl == 0:
+        return ""
+    if prop == "max_principle":
+        return (f"sum_k R_k(nu) = {U.show(S)}, not 1: the convex-combination reading needs constants preserved "
+                "(a consistent forward-Euler step)")
+    d = U.nonneg_on(U.add([Fraction(1)], [-x for x in S]), Fraction(0), cfl)
+    if d["nonneg"]:
+        return ""
+    x = d["counterexample"]["x"]
+    return (f"sum_k R_k(nu) = {U.show(S)} is {U.ev(S, x)} > 1 at nu = {x}: TV(u^{{n+1}}) <= sum_k R_k TV(u^n) "
+            "needs the sum <= 1")
 
 
 def _fe_linear(spec: dict):
@@ -571,8 +589,10 @@ def _fe_linear(spec: dict):
 def ssp_linear(spec: dict) -> dict:
     """Exact for linear constant-coefficient schemes: expand R(nu D) in the shift, decide every coefficient
     R_k(nu) >= 0 on [0, cfl] (Bernstein, else square-free + Sturm); a negative one gives exact data on
-    which one Runge-Kutta step (computed stage by stage) breaks the property. The verdict is about the new
-    step u^{n+1}; intermediate stages are not constrained."""
+    which one Runge-Kutta step (computed stage by stage) breaks the property. R_k >= 0 alone is not enough:
+    the sum S(nu) = sum_k R_k(nu) must be 1 for max_principle and <= 1 for tvd (`_sum_condition`; UNKNOWN
+    otherwise, as linear._tvd_setup does). The verdict is about the new step u^{n+1}; intermediate stages
+    are not constrained."""
     got, bad = _config(spec, "ssp_linear")
     if bad:
         return bad
@@ -593,7 +613,15 @@ def ssp_linear(spec: dict) -> dict:
         for k, p in power.items():
             total[k] = U.add(total.get(k, []), [g * x for x in p])
     R = {k: U.trim(p) for k, p in total.items() if U.trim(p)}
-    wit = {"stability polynomial": U.show(gam, "z"), "R_k(nu)": {str(k): U.show(p) for k, p in sorted(R.items())}}
+    S: list = []
+    for p in R.values():
+        S = U.add(S, p)
+    S = U.trim(S)
+    wit = {"stability polynomial": U.show(gam, "z"), "R_k(nu)": {str(k): U.show(p) for k, p in sorted(R.items())},
+           "sum_k R_k(nu)": U.show(S)}
+    why = _sum_condition(prop, S, cfl)
+    if why:
+        return result("ssp_linear", UNKNOWN, claim, why, wit)
     for k in sorted(R):
         b = checks.bernstein(R[k] or [Fraction(0)], Fraction(0), cfl) if cfl > 0 else [U.ev(R[k], Fraction(0))]
         if min(b) >= 0:
@@ -606,11 +634,17 @@ def ssp_linear(spec: dict) -> dict:
             replay.in_range("nu", nu, 0, cfl)
         except checks.NOT_CONFIRMED as ex:
             return checks.unconfirmed("ssp_linear", ex, claim, wit)
-        return _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit)
+        return _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit, S == [Fraction(1)])
+    if S == [Fraction(1)] or cfl == 0:
+        why = f"sum_k R_k{'' if cfl else '(0)'} = 1: one step is a convex combination of shifts"
+    elif prop == "positivity":
+        why = (f"sum_k R_k(nu) = {U.show(S)}, which positivity does not need: one step is a non-negative combination "
+               "of shifts")
+    else:
+        why = (f"sum_k R_k(nu) = {U.show(S)} <= 1 on [0, {cfl}]: TV(u^{{n+1}}) <= sum_k R_k TV(u^n) <= TV(u^n)")
     return result("ssp_linear", VERIFIED, claim,
-                  f"every R_k(nu) >= 0 on [0, {cfl}] and sum_k R_k = 1: one step is a convex combination of shifts "
-                  "(the verdict is about the new step u^{n+1}; intermediate stages are not constrained)", wit,
-                  [_LINEAR_EQ])
+                  f"every R_k(nu) >= 0 on [0, {cfl}] and {why} (the verdict is about the new step u^{{n+1}}; "
+                  "intermediate stages are not constrained)", wit, [_LINEAR_EQ])
 
 
 def rk_stages(spec: dict, K, u: list, lam: Fraction) -> list | None:
@@ -657,7 +691,7 @@ def _violates(prop: str, u: list, v: list) -> str:
     return ""
 
 
-def _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit) -> dict:
+def _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit, sum_one: bool = True) -> dict:
     ks = sorted(R)
     w = ks[-1] - ks[0] + 1
     if prop == "tvd":
@@ -679,7 +713,8 @@ def _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit) -> dict:
                counterexample={"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(nu / a),
                                "u^{n+1}": [str(x) for x in v]})
     if not why:
-        return result("ssp_linear", UNKNOWN, claim, f"R_{k}({nu}) < 0 but the data did not break {prop} (a bug)", wit)
+        return result("ssp_linear", UNKNOWN, claim, f"R_{k}({nu}) < 0 but the data did not break {prop} " + (
+            "(a bug)" if sum_one else "(sum_k R_k <= 1 but not identically 1: a negative R_k need not raise the total variation)"), wit)
     return result("ssp_linear", REFUTED, claim,
                   f"R_{k}(nu) = {U.ev(R[k], nu)} < 0 at nu = {nu}; on the periodic state {[str(x) for x in u]} one step "
                   f"gives {[str(x) for x in v]}: {why}", wit, [_LINEAR_EQ])

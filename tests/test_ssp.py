@@ -288,6 +288,59 @@ def test_readme_search_count_is_what_ssp_violation_prints(stem):
     assert "the third stage is (3/4, −1/4, 1/2), with a negative cell, and the new step is (3/8, 1/4, 3/8)" in readme
 
 
+def _probe(update: str, prop: str, cfl: str = "1/2") -> dict:
+    """SSPRK(3,3) on a linear advection update (a = 1), the probe of docs/claims-necessity-sweep.md, row 41."""
+    spec = {"name": "probe", "pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"update": update},
+            "named_claims": ["ssp_preserves"], "claims": {"ssp": {"method": "ssprk33", "property": prop, "cfl": cfl}}}
+    rep = schemes.check(spec)
+    return {"checks": {r["check"]: r for r in rep["checks"]}, "verdict": rep["claims"][0]["verdict"]}
+
+
+GROW, DAMP, FLUX = "u0 - lam*a*(u0 - um1) + lam*u0/10", "u0 - lam*a*(u0 - um1) - lam*u0/10", "u0 - lam*a*(u0 - um1)"
+
+
+@pytest.mark.parametrize("update, prop, linear, violation, verdict", [
+    # sum_k R_k(nu) = R(nu/10) > 1: neither property is decided by ssp_linear; ssp_violation refutes both
+    (GROW, "max_principle", "UNKNOWN", "REFUTED", "REFUTED"),
+    (GROW, "tvd", "UNKNOWN", "REFUTED", "REFUTED"),
+    # sum_k R_k(nu) = R(-nu/10) < 1: a constant state is not kept, so no maximum principle ...
+    (DAMP, "max_principle", "UNKNOWN", "REFUTED", "REFUTED"),
+    # ... but TV(u^{n+1}) <= S TV(u^n) <= TV(u^n): a damped TVD step is TVD
+    (DAMP, "tvd", "VERIFIED", "UNKNOWN", "VERIFIED"),
+    (DAMP, "positivity", "VERIFIED", "UNKNOWN", "VERIFIED"),
+    # flux form, sum_k R_k = 1
+    (FLUX, "max_principle", "VERIFIED", "UNKNOWN", "VERIFIED"),
+    (FLUX, "tvd", "VERIFIED", "UNKNOWN", "VERIFIED"),
+    (FLUX, "positivity", "VERIFIED", "UNKNOWN", "VERIFIED"),
+])
+def test_ssp_linear_guards_the_coefficient_sum(update, prop, linear, violation, verdict):
+    """Non-negative R_k keep max_principle only if sum_k R_k = 1 and tvd only if sum_k R_k <= 1 (positivity
+    needs nothing). Before the guard the first three rows were VERIFIED by ssp_linear and REFUTED by
+    ssp_violation, an INCONSISTENT claim."""
+    got = _probe(update, prop)
+    st = got["checks"]
+    assert (st["ssp_linear"]["status"], st["ssp_violation"]["status"], got["verdict"]) == (linear, violation, verdict)
+    detail = st["ssp_linear"]["detail"]
+    if update == FLUX:
+        assert "sum_k R_k = 1" in detail and st["ssp_linear"]["witness"]["sum_k R_k(nu)"] == "1"
+    elif linear == "UNKNOWN":
+        assert ("not 1" if prop == "max_principle" else "needs the sum <= 1") in detail
+    elif prop == "tvd":
+        assert "<= 1 on [0, 1/2]" in detail
+    else:
+        assert "which positivity does not need" in detail
+
+
+def test_ssp_linear_tvd_below_one_with_a_negative_coefficient_is_not_a_bug():
+    """sum_k R_k <= 1 but not 1 and a negative R_k: the box data need not raise the total variation, so
+    ssp_linear says UNKNOWN without calling it a bug; ssp_violation still finds a step that does."""
+    st = _probe("u0 - lam*a*(u0 - um1) - lam*u0", "tvd", "2")["checks"]
+    assert st["ssp_linear"]["status"] == "UNKNOWN" and "not identically 1" in st["ssp_linear"]["detail"]
+    assert "bug" not in st["ssp_linear"]["detail"] and st["ssp_violation"]["status"] == "REFUTED"
+    st = _probe(DAMP, "tvd", "2")["checks"]          # here the box data do raise it
+    assert st["ssp_linear"]["status"] == st["ssp_violation"]["status"] == "REFUTED"
+
+
 def test_forward_euler_form():
     assert ssp.forward_euler_form(schemes.load(ROOT / "schemes/advection-upwind.json")) == ""
     assert "lam" in ssp.forward_euler_form(schemes.load(ROOT / "schemes/limiters/advection-minmod.json"))
