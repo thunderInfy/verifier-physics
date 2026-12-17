@@ -1,0 +1,223 @@
+{
+ "format": "seeded-referee agreement, v1",
+ "key_sha256": "8fefcd55b6935bf6a7055344ac1df0901661362c01e6a4ba12ada396e58c2dca",
+ "names": [
+  "codex-run2",
+  "claude-run2"
+ ],
+ "sets": {
+  "all": {
+   "flagged_vs_not": {
+    "categories": [
+     "mismatch",
+     "not flagged"
+    ],
+    "counts": {
+     "claude-run2": {
+      "mismatch": 7,
+      "not flagged": 3
+     },
+     "codex-run2": {
+      "mismatch": 7,
+      "not flagged": 3
+     }
+    },
+    "joint": {
+     "mismatch|mismatch": 7,
+     "mismatch|not flagged": 0,
+     "not flagged|mismatch": 0,
+     "not flagged|not flagged": 3
+    },
+    "kappa": 1.0,
+    "kappa_exact": "1",
+    "kappa_text": "kappa 1.0",
+    "n": 10,
+    "pabak": 1.0,
+    "pabak_exact": "1",
+    "raw_agreement": 1.0,
+    "raw_agreement_exact": "1"
+   },
+   "three_way": {
+    "categories": [
+     "match",
+     "mismatch",
+     "unclear"
+    ],
+    "counts": {
+     "claude-run2": {
+      "match": 3,
+      "mismatch": 7,
+      "unclear": 0
+     },
+     "codex-run2": {
+      "match": 3,
+      "mismatch": 7,
+      "unclear": 0
+     }
+    },
+    "joint": {
+     "match|match": 3,
+     "match|mismatch": 0,
+     "match|unclear": 0,
+     "mismatch|match": 0,
+     "mismatch|mismatch": 7,
+     "mismatch|unclear": 0,
+     "unclear|match": 0,
+     "unclear|mismatch": 0,
+     "unclear|unclear": 0
+    },
+    "kappa": 1.0,
+    "kappa_exact": "1",
+    "kappa_text": "kappa 1.0",
+    "left_out_missing": 0,
+    "n": 10,
+    "pabak": 1.0,
+    "pabak_exact": "1",
+    "raw_agreement": 1.0,
+    "raw_agreement_exact": "1"
+   }
+  },
+  "faithful": {
+   "flagged_vs_not": {
+    "categories": [
+     "mismatch",
+     "not flagged"
+    ],
+    "counts": {
+     "claude-run2": {
+      "mismatch": 0,
+      "not flagged": 3
+     },
+     "codex-run2": {
+      "mismatch": 0,
+      "not flagged": 3
+     }
+    },
+    "joint": {
+     "mismatch|mismatch": 0,
+     "mismatch|not flagged": 0,
+     "not flagged|mismatch": 0,
+     "not flagged|not flagged": 3
+    },
+    "kappa": null,
+    "kappa_exact": null,
+    "kappa_text": "kappa undefined (codex-run2 has no mismatch; claude-run2 has no mismatch)",
+    "n": 3,
+    "pabak": 1.0,
+    "pabak_exact": "1",
+    "raw_agreement": 1.0,
+    "raw_agreement_exact": "1"
+   },
+   "three_way": {
+    "categories": [
+     "match",
+     "mismatch",
+     "unclear"
+    ],
+    "counts": {
+     "claude-run2": {
+      "match": 3,
+      "mismatch": 0,
+      "unclear": 0
+     },
+     "codex-run2": {
+      "match": 3,
+      "mismatch": 0,
+      "unclear": 0
+     }
+    },
+    "joint": {
+     "match|match": 3,
+     "match|mismatch": 0,
+     "match|unclear": 0,
+     "mismatch|match": 0,
+     "mismatch|mismatch": 0,
+     "mismatch|unclear": 0,
+     "unclear|match": 0,
+     "unclear|mismatch": 0,
+     "unclear|unclear": 0
+    },
+    "kappa": null,
+    "kappa_exact": null,
+    "kappa_text": "kappa undefined (codex-run2 has no mismatch; claude-run2 has no mismatch)",
+    "left_out_missing": 0,
+    "n": 3,
+    "pabak": 1.0,
+    "pabak_exact": "1",
+    "raw_agreement": 1.0,
+    "raw_agreement_exact": "1"
+   }
+  },
+  "target": {
+   "flagged_vs_not": {
+    "categories": [
+     "mismatch",
+     "not flagged"
+    ],
+    "counts": {
+     "claude-run2": {
+      "mismatch": 7,
+      "not flagged": 0
+     },
+     "codex-run2": {
+      "mismatch": 7,
+      "not flagged": 0
+     }
+    },
+    "joint": {
+     "mismatch|mismatch": 7,
+     "mismatch|not flagged": 0,
+     "not flagged|mismatch": 0,
+     "not flagged|not flagged": 0
+    },
+    "kappa": null,
+    "kappa_exact": null,
+    "kappa_text": "kappa undefined (codex-run2 has no match; claude-run2 has no match)",
+    "n": 7,
+    "pabak": 1.0,
+    "pabak_exact": "1",
+    "raw_agreement": 1.0,
+    "raw_agreement_exact": "1"
+   },
+   "three_way": {
+    "categories": [
+     "match",
+     "mismatch",
+     "unclear"
+    ],
+    "counts": {
+     "claude-run2": {
+      "match": 0,
+      "mismatch": 7,
+      "unclear": 0
+     },
+     "codex-run2": {
+      "match": 0,
+      "mismatch": 7,
+      "unclear": 0
+     }
+    },
+    "joint": {
+     "match|match": 0,
+     "match|mismatch": 0,
+     "match|unclear": 0,
+     "mismatch|match": 0,
+     "mismatch|mismatch": 7,
+     "mismatch|unclear": 0,
+     "unclear|match": 0,
+     "unclear|mismatch": 0,
+     "unclear|unclear": 0
+    },
+    "kappa": null,
+    "kappa_exact": null,
+    "kappa_text": "kappa undefined (codex-run2 has no match; claude-run2 has no match)",
+    "left_out_missing": 0,
+    "n": 7,
+    "pabak": 1.0,
+    "pabak_exact": "1",
+    "raw_agreement": 1.0,
+    "raw_agreement_exact": "1"
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "by_rater": {
+  "b1": {
+   "at_ceiling_both": false,
+   "at_ceiling_faithful": false,
+   "at_ceiling_targets": false,
+   "weak_evidence_faithful": []
+  },
+  "rater_a": {
+   "at_ceiling_both": false,
+   "at_ceiling_faithful": true,
+   "at_ceiling_targets": false,
+   "weak_evidence_faithful": [
+    "no faithful item flagged on 8 items: recorded as weak evidence on that side, never as \"ceiling OK\" by itself (Amendment 3)",
+    "no faithful item flagged on 8 items: recorded as weak evidence on that side, never as \"ceiling OK\" by itself (Amendment 3)"
+   ]
+  },
+  "rater_b": {
+   "at_ceiling_both": false,
+   "at_ceiling_faithful": true,
+   "at_ceiling_targets": false,
+   "weak_evidence_faithful": [
+    "no faithful item flagged on 8 items: recorded as weak evidence on that side, never as \"ceiling OK\" by itself (Amendment 3)",
+    "no faithful item flagged on 8 items: recorded as weak evidence on that side, never as \"ceiling OK\" by itself (Amendment 3)"
+   ]
+  }
+ },
+ "decision": "no revision",
+ "format": "seeded-referee ceiling check, v1",
+ "key_sha256": "8fefcd55b6935bf6a7055344ac1df0901661362c01e6a4ba12ada396e58c2dca",
+ "run_sets": {
+  "b1": {
+   "run1": {
+    "at_ceiling_faithful": false,
+    "at_ceiling_targets": false,
+    "bundles_absent": [],
+    "faithful": {
+     "flagged": 2,
+     "flagged_items": [
+      "PR01",
+      "PR05"
+     ],
+     "n": 8
+    },
+    "raters": [
+     "b1"
+    ],
+    "targets": {
+     "caught": 8,
+     "caught_location_dropped": 12,
+     "n": 12,
+     "not_caught": [
+      "C35",
+      "C37",
+      "D16",
+      "O29"
+     ]
+    }
+   }
+  },
+  "rater_a": {
+   "run1": {
+    "at_ceiling_faithful": true,
+    "at_ceiling_targets": false,
+    "bundles_absent": [],
+    "faithful": {
+     "flagged": 0,
+     "flagged_items": [],
+     "n": 8
+    },
+    "raters": [
+     "codex-run1"
+    ],
+    "targets": {
+     "caught": 9,
+     "caught_location_dropped": 12,
+     "n": 12,
+     "not_caught": [
+      "C35",
+      "C37",
+      "O09"
+     ]
+    }
+   },
+   "run2": {
+    "at_ceiling_faithful": true,
+    "at_ceiling_targets": false,
+    "bundles_absent": [],
+    "faithful": {
+     "flagged": 0,
+     "flagged_items": [],
+     "n": 8
+    },
+    "raters": [
+     "codex-run2"
+    ],
+    "targets": {
+     "caught": 9,
+     "caught_location_dropped": 12,
+     "n": 12,
+     "not_caught": [
+      "C35",
+      "C37",
+      "O09"
+     ]
+    }
+   }
+  },
+  "rater_b": {
+   "run1": {
+    "at_ceiling_faithful": true,
+    "at_ceiling_targets": false,
+    "bundles_absent": [],
+    "faithful": {
+     "flagged": 0,
+     "flagged_items": [],
+     "n": 8
+    },
+    "raters": [
+     "claude-run1"
+    ],
+    "targets": {
+     "caught": 10,
+     "caught_location_dropped": 11,
+     "n": 12,
+     "not_caught": [
+      "O09",
+      "O21"
+     ]
+    }
+   },
+   "run2": {
+    "at_ceiling_faithful": true,
+    "at_ceiling_targets": false,
+    "bundles_absent": [],
+    "faithful": {
+     "flagged": 0,
+     "flagged_items": [],
+     "n": 8
+    },
+    "raters": [
+     "claude-run2"
+    ],
+    "targets": {
+     "caught": 10,
+     "caught_location_dropped": 12,
+     "n": 12,
+     "not_caught": [
+      "O09",
+      "O21"
+     ]
+    }
+   }
+  }
+ }
+}
