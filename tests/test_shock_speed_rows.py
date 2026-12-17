@@ -100,6 +100,36 @@ def test_limit_is_weak_solution_row():
         assert _verdict("limit_is_weak_solution", _exact(load(scheme_file(bad))))["verdict"] == C.UNKNOWN
 
 
+def _entropy_rows(spec: dict) -> list[dict]:
+    """The exact checks the monotonicity row of selects_entropy_solution reads (Crandall-Majda)."""
+    return [checks.consistency(spec), checks.conservation(spec), shockspeed.flux_lipschitz(spec),
+            checks.monotonicity(spec)]
+
+
+def test_selects_entropy_solution_monotone_row_keeps_a_flux_in_the_fragment():
+    spec = load(scheme_file("burgers-lax-friedrichs"))
+    v = _verdict("selects_entropy_solution", _entropy_rows(spec))
+    assert v["verdict"] == C.VERIFIED and v["decided_by"] == ["monotonicity"]
+    assert "flux_lipschitz" in C.rests_on("selects_entropy_solution", v["decided_by"])
+    assert any("Crandall-Majda" in a and "flux_lipschitz" in a for a in v["assumes"])
+
+
+def test_selects_entropy_solution_monotone_row_needs_flux_lipschitz():
+    """Lax-Friedrichs for Burgers plus uL*uR/uR - uL, which is 0 where it is defined: the exact checks see the same
+    polynomial flux (consistent, conservative, monotone), but by form it divides by a state, outside the Lipschitz
+    rules, so the Crandall-Majda row gives nothing and names the missing requirement."""
+    spec = load(scheme_file("burgers-lax-friedrichs"))
+    spec["scheme"] = {"numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam) + uL*uR/uR - uL"}
+    rows = _entropy_rows(spec)
+    assert {r["check"]: r["status"] for r in rows} == {"consistency": checks.VERIFIED, "conservation": checks.VERIFIED,
+                                                       "flux_lipschitz": checks.UNKNOWN, "monotonicity": checks.VERIFIED}
+    v = _verdict("selects_entropy_solution", rows)
+    assert v["verdict"] == C.UNKNOWN
+    assert [e["unmet"] for e in v["evidence"] if e["check"] == "monotonicity"] == [["flux_lipschitz: UNKNOWN"]]
+    # an exp in the flux is outside the rules as well
+    assert _lip("(uL^2 + uR^2)/4 - (uR - uL)/(2*lam) + (uR - uL)^2*exp(uL)") == checks.UNKNOWN
+
+
 def _lip(flux: str, update: bool = False) -> str:
     spec = {"pde": {"flux": "u^2/2"}, "scheme": {("update" if update else "numerical_flux"): flux}}
     return shockspeed.flux_lipschitz(spec)["status"]

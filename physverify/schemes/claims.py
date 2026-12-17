@@ -61,8 +61,10 @@ _TADMOR = ("sufficiency needs the scheme to converge, and uses that for a convex
 
 _CRANDALL_MAJDA = ("Crandall-Majda (1980): a conservative, consistent, monotone scheme converges to the entropy "
                    "solution as dx -> 0 at fixed dt/dx (initial data in L1 and BV, with values in the CFL range; "
-                   "a monotone conservative scheme keeps them there by the maximum principle); also needs the "
-                   "conservation and consistency checks to pass")
+                   "a monotone conservative scheme keeps them there by the maximum principle); the theorem assumes a "
+                   "Lipschitz numerical flux; also needs the conservation, consistency and flux_lipschitz checks to "
+                   "pass (the flux need only be Lipschitz on the hull of the data, where the maximum principle of a "
+                   "monotone conservative scheme keeps every later state, so locally Lipschitz is enough)")
 
 _STEADY_STEP = ("a scheme with a steady non-entropy step converges, trivially, to that step on its Riemann data "
                 "(a non-entropy weak solution if the scheme is conservative and f(uL) = f(uR), otherwise not even "
@@ -200,7 +202,8 @@ CLAIMS = {
                                  (("entropy_rarefaction", NECESSARY, "on the spec's rarefaction data only"),
                                   # exact: its failure refutes; finding no steady step gives nothing
                                   ("steady_nonentropy_step", NECESSARY, _STEADY_STEP),
-                                  ("monotonicity", SUFFICIENT, _CRANDALL_MAJDA, ("conservation", "consistency")),
+                                  ("monotonicity", SUFFICIENT, _CRANDALL_MAJDA,
+                                   ("conservation", "consistency", "flux_lipschitz")),
                                   # exact: its failure refutes; finding no fixed jump gives nothing
                                   ("stationary_rh_violation", NECESSARY, _FIXED_JUMP_ENTROPY))),
     "consistent_order_p": ("the local truncation error is O(dx^p) at fixed dt/dx for the claimed p (linear schemes)",
