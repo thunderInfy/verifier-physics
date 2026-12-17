@@ -1,5 +1,9 @@
 """physverify/pools/refuted.py on hand-written rows and check reports: the operators' outputs, their skips, the
-mutant key and the dedup rule. No spec row is mutated and no mutant is checked here."""
+mutant key and the dedup rule; then the committed pool file (a subset regenerated, the rest pinned by sha256)."""
+import hashlib
+import json
+from pathlib import Path
+
 import pytest
 
 from physverify import expr as X
@@ -263,3 +267,35 @@ def test_dedup_key_only_for_exact_refutations():
     float_row["evidence"] = [{"check": "order_study", "relation": "requires", "status": "REFUTED",
                               "polarity": "refuted", "guarantee": "empirical"}]
     assert R.checker_path(float_row) == []
+
+
+# ---------------------------------------------------------------- the committed pool (commit 2)
+# The whole run checks 64 inputs and takes several minutes, over the ~3 min budget for one test, so the test does
+# not regenerate the whole file: it reruns a fixed subset of mutants (refuted.SUBSET, through `--check-subset`),
+# compares their records byte for byte, and pins the committed file's sha256. The full byte-for-byte check is
+# `python -m physverify.pools.refuted --check`; after a regeneration, move POOL_SHA256.
+ROOT = Path(__file__).resolve().parents[1]
+POOL_SHA256 = "6b8eea41f09c063cdfa2f95fe22efa881ba7c64c78c8f896bf2ba2fce3f02617"
+
+
+def test_committed_pool_sha256():
+    assert hashlib.sha256((ROOT / R.OUT).read_bytes()).hexdigest() == POOL_SHA256
+
+
+def test_check_subset_reproduces_the_committed_records(capsys):
+    assert R.main(["--root", str(ROOT), "--check-subset"]) == 0
+    assert "matches" in capsys.readouterr().out
+
+
+def test_committed_pool_summary_and_gate_line():
+    doc = json.loads((ROOT / R.OUT).read_bytes())
+    s = doc["summary"]
+    assert s["union: exact bases (distinct)"] == len(doc["union_dedup_keys"])
+    assert s["exact bases (distinct)"] == len({b["dedup_key"] for b in doc["bases"]})
+    gate = "MET" if s["union: exact bases (distinct)"] >= R.GATE else "NOT MET"
+    assert doc["summary_lines"][-1] == f"gate (>= {R.GATE} distinct exact bases): {gate}"
+    for b in doc["bases"] + doc["existing_pool"]["bases"]:
+        assert b["verdict"] == "REFUTED" and b["guarantee"].startswith("exact")
+        assert b["negation"].startswith("It is not the case that")
+        assert b["dedup_key"].startswith(b["claim"] + " | ")
+    assert set(R.SUBSET) <= {m["id"] for m in doc["mutants"]}

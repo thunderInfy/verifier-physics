@@ -16,12 +16,14 @@ base's verdict is the checker's, copied; this file makes the inputs and counts w
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from dataclasses import dataclass
 from fractions import Fraction
+from pathlib import Path
 from typing import Callable
 
-from physverify import expr as X
+from physverify import expr as X, schemes, spec as S
 from physverify.expr import E
 from physverify.schemes import checks, claims as C, poly as P
 
@@ -572,3 +574,241 @@ def dedup_key(claim: dict, check_rows: list) -> str | None:
     classes = [failing_class(e.split(" ")[0], (by_check.get(e.split(" ")[0]) or {}).get("witness") or {})
                for e in path]
     return f"{claim['claim']} | {' + '.join(path)} | {'; '.join(classes)}"
+
+
+# ---------------------------------------------------------------- the generator (milestone M5, commit 2)
+
+SPEC = "specs/burgers.json"
+OUT = "benchmark/pools/refuted-burgers.json"
+CORRECT = ("engquist-osher", "lax-friedrichs", "roe-harten-fix", "rusanov", "godunov", "godunov-max-form")
+GATE = 40
+SUBSET = ("lax-friedrichs/scale_physical", "rusanov/widen_cfl")     # what the test reruns (`main --check-subset`)
+
+
+def _spec(root: Path) -> tuple[dict, dict, bytes]:
+    data = (root / SPEC).read_bytes()
+    spec = S.loads(data)
+    rows = dict(zip(S.slugs(spec), S.scheme_rows(spec)))
+    ids = dict(zip(S.identity_slugs(spec), S.identity_rows(spec)))
+    return rows, ids, data
+
+
+def mutants(rows: dict) -> tuple[list, list]:
+    """(made, skipped): every (scheme, operator) of CORRECT x OPERATORS in that order. made: (id, scheme, op, row);
+    skipped: (id, scheme, operator, reason). A mutant whose `mutant_key` an earlier one has is skipped as "same
+    mutant as <id>" (one mutant), unless it names a claim the earlier one does not (then it is checked too)."""
+    made, skipped, seen = [], [], {}
+    for slug in CORRECT:
+        for op in OPERATORS:
+            mid = f"{slug}/{op.name}"
+            try:
+                m = mutate(rows[slug], op)
+            except Skip as ex:
+                skipped.append((mid, slug, op.name, str(ex)))
+                continue
+            key = mutant_key(m)
+            first = seen.get(key)
+            if first and set(m["named_claims"]) <= set(first[3]["named_claims"]):
+                skipped.append((mid, slug, op.name, f"same mutant as {first[0]}"))
+                continue
+            seen.setdefault(key, (mid, slug, op, m))
+            made.append((mid, slug, op, m))
+    return made, skipped
+
+
+def _flux_text(row: dict) -> str:
+    s = row["scheme"]
+    return f"F(uL, uR) = {s['numerical_flux']}" if "numerical_flux" in s else f"H = {s['update']}"
+
+
+def negation(row: dict, claim: str) -> str:
+    """The faithful negated claim: "It is not the case that" + the claim's statement (claims.CLAIMS) for the row."""
+    said = C.CLAIMS[claim][0]
+    extra = ""
+    if claim == "monotone_under_cfl":
+        extra = f", with c = {row['claims']['monotone_cfl']}"
+    return f"It is not the case that, for the scheme {_flux_text(row)}{extra}, {said}."
+
+
+def _witnesses(path: list, check_rows: list) -> dict:
+    """Each check on the path's witness, less its "cells" (the whole piecewise case split of H or Q, up to 36 KB a
+    base; the checker rebuilds it from the input)."""
+    by = {r["check"]: r for r in check_rows}
+    out = {}
+    for e in path:
+        w = (by.get(e.split(" ")[0]) or {}).get("witness")
+        out[e.split(" ")[0]] = {k: v for k, v in w.items() if k != "cells"} if isinstance(w, dict) else w
+    return out
+
+
+def judge(mid: str, slug: str, op: str, row: dict) -> dict:
+    """One input checked: its claims' verdicts, the exact bases it gives and its float-only refutations."""
+    import sys
+    print(f"checking {mid}", file=sys.stderr, flush=True)
+    rec = {"id": mid, "base_scheme": slug, "operator": op, "input": _flux_text(row), "bases": [], "float_only": []}
+    try:
+        report = schemes.check(row)
+    except ValueError as ex:                    # the checker refuses the input (parser or bounds): no verdict
+        rec["verdicts"] = {c: f"refused: {ex}" for c in row["named_claims"]}
+        return rec
+    rec["verdicts"] = {c["claim"]: c["verdict"] for c in report["claims"]}
+    for c in report["claims"]:
+        key = dedup_key(c, report["checks"])
+        if key is not None:
+            path = checker_path(c)
+            rec["bases"].append({
+                "id": f"{mid}/{c['claim']}", "base_scheme": slug, "operator": op, "mutant_flux": _flux_text(row),
+                "claim": c["claim"], "verdict": c["verdict"], "guarantee": c["guarantee"], "checker_path": path,
+                "failing_class": key.split(" | ")[2], "witness": _witnesses(path, report["checks"]),
+                "dedup_key": key, "negation": negation(row, c["claim"])})
+        elif c["verdict"] == C.REFUTED_EMPIRICALLY or (c["verdict"] == C.REFUTED and not exact_refuted(c)):
+            rec["float_only"].append({"id": f"{mid}/{c['claim']}", "claim": c["claim"], "verdict": c["verdict"],
+                                      "guarantee": c["guarantee"]})
+    return rec
+
+
+def _distinct(bases: list) -> list:
+    return sorted({b["dedup_key"] for b in bases})
+
+
+def _expected(op: Operator, row: dict, verdicts: dict) -> tuple[list, list]:
+    """(expected but not refuted, refuted but not expected) for one checked mutant, over its named claims."""
+    named = [c for c in op.expected_refutes if c in row["named_claims"]]
+    exact = {c for c, v in verdicts.items() if v == C.REFUTED}
+    missed = [c for c in named if c not in exact]
+    if op.expected_mode == "any" and len(missed) < len(named):
+        missed = []
+    extra = sorted(exact - set(op.expected_refutes))
+    return missed, extra
+
+
+def build(root: Path, only: tuple = ()) -> dict:
+    """The pool document. only: restrict the mutants to these ids (and skip the existing pool): the test's subset."""
+    rows, ids, data = _spec(root)
+    made, skipped = mutants(rows)
+    if only:
+        made = [m for m in made if m[0] in only]
+    checked = [judge(mid, slug, op.name, m) for mid, slug, op, m in made]
+    existing = [] if only else (
+        [judge(f"scheme/{s}", s, "none (hand-written)", r) for s, r in rows.items() if s.startswith("broken-")] +
+        [judge(f"identity/{s}", s, "none (hand-written)", r) for s, r in ids.items() if s.startswith("broken-")])
+    bases = sorted((b for r in checked for b in r["bases"]), key=lambda b: b["id"])
+    old = sorted((b for r in existing for b in r["bases"]), key=lambda b: b["id"])
+    by_op = {op.name: {"made": 0, "skipped": 0, C.MALFORMED: 0, C.INCONSISTENT: 0, "exact bases": 0}
+             for op in OPERATORS}
+    for mid, slug, op, reason in skipped:
+        by_op[op]["skipped"] += 1
+    for r in checked:
+        by_op[r["operator"]]["made"] += 1
+        by_op[r["operator"]]["exact bases"] += len(r["bases"])
+        for v in (C.MALFORMED, C.INCONSISTENT):
+            by_op[r["operator"]][v] += any(x == v for x in r["verdicts"].values())
+    reasons: dict = {}
+    for mid, slug, op, reason in skipped:
+        reasons.setdefault("same mutant as an earlier one" if reason.startswith("same mutant as") else reason,
+                           []).append(mid)
+    ops = {op.name: op for op in OPERATORS}
+    rows_of = {mid: m for mid, slug, op, m in made}
+    missed, unexpected = [], []
+    for r in checked:
+        miss, extra = _expected(ops[r["operator"]], rows_of[r["id"]], r["verdicts"])
+        missed += [f"{r['id']}: {c} ({r['verdicts'].get(c)})" for c in miss]
+        unexpected += [f"{r['id']}: {c}" for c in extra]
+    new_keys, old_keys = _distinct(bases), _distinct(old)
+    union = sorted(set(new_keys) | set(old_keys))
+    summary = {
+        "mutants attempted": len(CORRECT) * len(OPERATORS),
+        "mutants made (checked)": len(checked),
+        "mutants skipped": len(skipped),
+        "skipped by reason": {k: sorted(v) for k, v in sorted(reasons.items())},
+        "mutants with a MALFORMED claim": sum(any(v == C.MALFORMED for v in r["verdicts"].values()) for r in checked),
+        "mutants with an INCONSISTENT claim": sum(any(v == C.INCONSISTENT for v in r["verdicts"].values())
+                                                  for r in checked),
+        "by operator": by_op,
+        "exact bases (before dedup)": len(bases),
+        "exact bases (distinct)": len(new_keys),
+        "float-only refutations": len([f for r in checked for f in r["float_only"]]),
+        "existing pool: exact bases (before dedup)": len(old),
+        "existing pool: exact bases (distinct)": len(old_keys),
+        "union: exact bases (distinct)": len(union),
+        "expected but not refuted": missed,
+        "refuted but not expected": unexpected,
+    }
+    gate = "MET" if len(union) >= GATE else "NOT MET"
+    lines = [f"mutants: {summary['mutants made (checked)']} made, {summary['mutants skipped']} skipped, of "
+             f"{summary['mutants attempted']} (scheme, operator) pairs",
+             f"MALFORMED: {summary['mutants with a MALFORMED claim']} mutants; INCONSISTENT: "
+             f"{summary['mutants with an INCONSISTENT claim']} mutants",
+             f"exact bases from mutants: {len(bases)} before dedup, {len(new_keys)} distinct",
+             f"float-only refutations (not counted): {summary['float-only refutations']}",
+             f"existing pool (broken-* schemes and identities): {len(old)} exact bases, {len(old_keys)} distinct",
+             f"union: {len(union)} distinct exact bases",
+             f"gate (>= {GATE} distinct exact bases): {gate}"]
+    return {
+        "about": ("The pool of exactly refuted Burgers bases grown by the mutation operators of "
+                  "physverify/pools/refuted.py (milestone M5), generated by `python -m physverify.pools.refuted`. A "
+                  "base is (mutant, named claim) with the claim REFUTED, guarantee exact, by physverify.schemes.check; "
+                  "bases are one base when their dedup_key is equal (the rule in `dedup_key`'s docstring, fixed "
+                  "before any mutant was generated)."),
+        "spec": {"path": SPEC, "sha256": hashlib.sha256(data).hexdigest(), "schemes": list(CORRECT)},
+        "operators": [{"name": op.name, "label": op.label, "precondition": op.precondition,
+                       "expected_refutes": list(op.expected_refutes), "expected_mode": op.expected_mode,
+                       "source": op.source} for op in OPERATORS],
+        "dedup_rule": " ".join(dedup_key.__doc__.split()),
+        "summary_lines": lines,
+        "summary": summary,
+        "mutants": sorted(({k: r[k] for k in ("id", "base_scheme", "operator", "input", "verdicts")} for r in checked),
+                          key=lambda r: r["id"]),
+        "skipped": [{"id": mid, "reason": reason} for mid, slug, op, reason in sorted(skipped)],
+        "bases": bases,
+        "float_only": sorted((f for r in checked for f in r["float_only"]), key=lambda f: f["id"]),
+        "existing_pool": {"inputs": sorted(({k: r[k] for k in ("id", "input", "verdicts")} for r in existing),
+                                           key=lambda r: r["id"]),
+                          "bases": old},
+        "union_dedup_keys": union,
+    }
+
+
+def dump(doc: dict) -> bytes:
+    return (json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False, default=str) + "\n").encode()
+
+
+def _records(doc: dict, only: tuple) -> bytes:
+    """The parts of a pool document that belong to the mutants `only`, dumped: what --check-subset compares."""
+    mine = lambda r: r["id"] in only or r["id"].rsplit("/", 1)[0] in only
+    return dump({k: [r for r in doc[k] if mine(r)] for k in ("mutants", "bases", "float_only")})
+
+
+def check_subset(root: Path, only: tuple = SUBSET) -> bool:
+    """Regenerate the mutants `only` and compare their records with the committed file's, byte for byte."""
+    committed = json.loads((root / OUT).read_bytes())
+    return _records(build(root, only), only) == _records(committed, only)
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="grow the refuted Burgers pool by the mutation operators")
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--check", action="store_true", help="regenerate and compare with the committed file, byte "
+                    "for byte")
+    ap.add_argument("--check-subset", action="store_true", help=f"regenerate only {', '.join(SUBSET)} and compare "
+                    "their records with the committed file's")
+    a = ap.parse_args(argv)
+    root = Path(a.root)
+    if a.check_subset:
+        same = check_subset(root)
+        print("refuted pool subset: " + ("matches" if same else f"DIFFERS from {OUT}"))
+        return 0 if same else 1
+    out = dump(build(root))
+    if a.check:
+        same = (root / OUT).read_bytes() == out
+        print("refuted pool: " + ("matches" if same else f"DIFFERS from {OUT}"))
+        return 0 if same else 1
+    (root / OUT).parent.mkdir(parents=True, exist_ok=True)
+    (root / OUT).write_bytes(out)
+    print("\n".join(json.loads(out)["summary_lines"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
