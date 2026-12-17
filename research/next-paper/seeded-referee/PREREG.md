@@ -965,6 +965,46 @@ with their proofs, the referee key, the pilot and main referee runs.
   guard would not have changed the plants at these four sites (the sites after them were not labelled, and nothing is
   claimed about them).
 
+### Amendment 3 (2026-12-17): the ceiling pilot's 12 targets
+
+- **Reason.** Section 14 says SEED_P (the key `pilot`) draws the pilot's 12 targets "from the same pools", but no step
+  of section 8 drew them. The draw took every slot (the quotas are non-binding, q_a = c_a, section 8 step 1), so
+  there is no spare S2 pool to take them from. This amendment fixes how they are taken.
+- **Quotas.** Proportional to the drawn S2 mix by largest remainder: quota_a = 12 x n_a / 105 for the atoms O, C and
+  D, with n_a the atom's S2 plants in `draw/plants.json`, rounded down; the plants left over go one at a time to the
+  largest remainders, ties in the order O, C, D (as in section 8 step 3). With n = 46 / 39 / 20 this gives 5 O
+  (remainder 0.257), 4 + 1 = 5 C (0.457) and 2 D (0.286).
+- **Selection.** One pass over the 105 S2 plants in ascending hex order of `sha256(SEED_P + "\npilot\n" + <plant
+  id>)`, SEED_P = `seeded referee plants`, plant ids as in `draw/plants.json`. A plant is taken if its atom's quota
+  is not yet full and its base is not yet the base of a pilot target. If the pass ends with a quota not full, the
+  key is not built, and we stop and amend.
+- **Burned.** The 12 pilot targets are in no confirmatory or reported rate of the main run (section 14). The main
+  run's S2 n becomes 93 (41 O / 34 C / 18 D). The targets come from S2 only because the pilot asks whether the
+  confirmatory test is at ceiling; N, Q-b and Q-a lie outside that pool and keep all their plants.
+- **Count bars.** No bar or decision rule in this text is fixed as a count at 105 or at the S2 n: the confirmatory
+  bars are a rate and tests (the margin -0.15 on the catch difference, the ceil(0.05 B)-th replicate, alpha 0.05).
+  The counts that do appear are not functions of the S2 n and stand unchanged: SUPPLY_N_TRUE = 85, an expectation
+  that selects section 16's "Underpowered" wording (93 is above it, as 105 was); the HARNESS_ERROR count of more than
+  2, over all plants and bases (section 15); and the census gate's 10 draw clusters per atom.
+- **Shared bases.** A pilot target's base may also carry main items. Pilot and main runs share no context: every
+  referee and B1 run is a fresh clean-room session per bundle (section 15, run validity), and no bundle holds both
+  pilot and main items.
+- **When.** Written on 2026-12-17, after the faithful items were built and proved, before the key (section 15) and
+  before any rater, B1 or referee output on a plant or faithful item. The realised-draw power at n = 93 is recomputed
+  by the supply check's own resample (`draw/supply.py`'s `resample`, its seed and settings, the 93 S2 plants of the
+  main run in their spec files) as a dated record in `key/POWER93.md`. That figure, not `draw/SUPPLY.md`'s 0.753 at
+  n = 105, is the realised-draw power the abstract prints beside the planning power of sections 12 and 16.
+- **Record, not a rule change: the pilot's faithful side.** The pilot has 8 faithful items (6 rewrites, 2 unmutated),
+  not section 14's 12. `faithful/RULES.md` section 4 takes the pilot's unmutated texts only from bases whose
+  unmutated text is not a main item, and 2 of the 52 eligible bases qualify (`faithful/run/FAITHFUL.md`). The ceiling
+  condition "no faithful item flagged" is weak evidence on few items: at a false-alarm rate of 0.25, P(no flag) is
+  0.56 on 2 items, 0.10 on 8 and 0.032 on 12. A pilot with no faithful item flagged is recorded as weak evidence on
+  that side, never as "ceiling OK" by itself. On rewrites whose proof times out: section 9 says "a rewrite whose
+  proof fails is not used (and is listed)"; `faithful/RULES.md` section 5 says "If a batch fails on the wall-clock
+  guard (BatchFailed), each obligation of it is run alone; one that fails alone on the wall-clock guard has failed
+  (timeout)", and section 6 "A rewrite whose proof fails is not used and is listed with its Lean result." The run
+  had 0 timeouts (`faithful/run/FAITHFUL.md`, column "timeout").
+
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a

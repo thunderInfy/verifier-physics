@@ -206,6 +206,7 @@ def test_amendment_2_cites_the_cache_sums():
     import re
     prereg = (DRAW.parent / "PREREG.md").read_text(encoding="utf-8")
     am = prereg.split("\n### Amendment 2 (", 1)[1].split("\n## Revisions of the draft\n", 1)[0]
+    am = am.split("\n### Amendment 3 (", 1)[0]          # Amendment 3 (the pilot targets) cites no file of the draw
     sums = DRAW / "lean" / "CACHE-A2.SHA256SUMS"
     lines = sums.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 427
