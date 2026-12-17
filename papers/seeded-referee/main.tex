@@ -61,29 +61,21 @@
 \noindent
 We planted small errors in Lean statements, which a machine can check, and asked a language-model referee and a
 term-diffing tool to find them. We also showed both of them faithful statements, which say what their source claim
-says, to count false alarms. The referee reads each statement beside the claim it is meant to formalise and gives a
-verdict, match or mismatch; the tool, B1, is a term-diffing baseline written blind and run on the same items. The
-statements are writer-surface: Lean texts that a language model (the writer) produced for claims about numerical
-schemes. In one line, the design: Lean-certified plants, plus faithful items (Lean-proved
-rewrites and unmutated texts), rated in \NBundles{} blind bundles by clean-room runs,
-scored against a key committed before any main run ended, with two preregistered tests that must both pass. On \FAn{}
-faithful statements the referee flagged \FARaterK{} and B1 flagged \FABOneK{} (exact one-sided McNemar
-$p = \FApSci$: on all \FAb{} items where the two disagree, B1 flagged and the referee did not, which, if neither were
-better, is as likely as \FAb{} fair coins all landing heads). Plants come from a spec file, the file that states one
-scheme and its claims; plants from one file are not independent, so rates are averaged per file, and cap K2 keeps at
-most two plants per base and plant type. The co-primary test is catch
-non-inferiority on stratum S2 (plants Lean did not show to be false) under cap K2, at the realised
-$n = \CatchN$ (\CatchM{} spec files); its planning power was \PowCatch, beside \PowFA{} for the false-alarm test and
-\PowJoint{} for both together. (Planning power is the chance that a test passes if the effect planned for is real; it
-is a design figure, not a result.) The referee caught and located \CatchRaterK{} of \CatchN{} plants (a mismatch
-verdict that names the planted spot) against B1's \CatchBOneK. On verdicts alone the two are close (\LocRaterK{} and
-\LocBOneK{} of \CatchN); most of the gap is in naming where the error is. The lower bound of the difference in catch
-rates (each a mean over spec files), \CatchLB, is above the margin of \Margin. Both tests pass. Descriptively, outside
-the confirmatory stratum, the referee caught \AtomNRaterK{} of \AtomNn{} plants that drop a negation or flip an order
-relation (the N plants), against plain B1's \AtomNBOneK; each miss was a match verdict, which the referee brief's match
-rule, as worded, supports. The result says that, on these items, the referee raised fewer false alarms than term
-diffing with no loss of located catch beyond the margin; it makes no claim that the referee judges whether a statement
-is true.
+says, to count false alarms. The referee answers match or mismatch for each statement beside its claim; the tool, B1,
+is a term-diffing baseline written blind. On \FAn{} faithful statements the referee flagged \FARaterK{} and B1 flagged
+\FABOneK{} (exact one-sided McNemar $p = \FApSci$; on all \FAb{} items where the two disagree, B1 flagged and the
+referee did not). Catch is tested on S2, the plants Lean did not show to be false. The supply steps taken were a
+second site per base and plant type (cap K2) and a smaller-n test: the confirmatory catch test is the same
+co-primary test (section 12) on S2 under K2 at the realised $n = \CatchN$. Its planning power (the chance of passing if the planned effect is real, a
+design figure) is \PowCatch, beside \PowFA{} for the false-alarm test and \PowJoint{} for both; on the realised draw
+it is \PowRealised. The referee caught and located \CatchRaterK{} of \CatchN{} plants (a mismatch naming the planted
+spot) against B1's \CatchBOneK. On verdicts alone the two are close (\LocRaterK{} and \LocBOneK); most of the gap is
+in naming where the error is. The lower bound of the catch difference, \CatchLB, is above the margin, \Margin; both
+tests pass.
+Descriptively, the referee caught \AtomNRaterK{} of \AtomNn{} plants that drop a negation or flip an order relation,
+against B1's \AtomNBOneK; each miss was a match verdict, which the referee brief's match rule, as worded, supports.
+On these items the referee raised fewer false alarms than term diffing with no loss of located catch beyond the
+margin; this makes no claim that the referee judges whether a statement is true.
 \end{abstract}
 
 \section{Question}\label{sec:question}
