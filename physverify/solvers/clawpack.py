@@ -1472,14 +1472,15 @@ def _data_class(config, bc) -> dict:
     """H10, the class of the initial data, decided exactly on literal Riemann data u0 = a for x <= x0, b for x > x0
     (`bc` is H11's bc_certificate line). L∞: max(|a|, |b|), PASS. BV: TV(u0) = |a - b|, PASS. L1 (`_h10_l1`) and
     the cell averages (`_h10_cells`): PASS, PASS with an argued note, or UNRESOLVED; never REFUTED. Periodic
-    boundaries, data or a grid not read: UNRESOLVED. The line carries `argued`, a list of the argued steps. H10:
+    boundaries, a boundary, data or a grid not read: UNRESOLVED. The line carries `argued`, a list of the argued steps. H10:
     hypothesis wording as cited in [S], not checked against [CM] or [K] (H10_CITED)."""
     want = "u0 in L1 ∩ L∞(R) for convergence, also BV for the √Δx rate, projected to cell averages ([S] Theorem 2.1)"
     tail = f"{H10_LABEL}. {H10_CITED}"
     unset = {"status": "unset"}
     q, gr = config.get("q0", unset), config.get("grid", unset)
-    why = "a periodic boundary: the data live on a torus, outside R" if "periodic" in \
-        (_bc_name(config, "bc_lower"), _bc_name(config, "bc_upper")) else \
+    ends = (_bc_name(config, "bc_lower"), _bc_name(config, "bc_upper"))
+    why = "a periodic boundary: the data live on a torus, outside R" if "periodic" in ends else \
+        "a boundary condition not read as a named PyClaw BC (it may be periodic)" if None in ends else \
         f"initial data: {q.get('why', 'not read')}; only literal Riemann data are read" if q["status"] != "set" else \
         f"grid: {gr.get('why', 'not read')}" if gr["status"] != "set" else None
     if why:

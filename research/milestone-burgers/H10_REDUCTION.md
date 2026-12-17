@@ -115,7 +115,8 @@ run".
 
 ## Not covered
 
-- Periodic boundaries: the data live on a torus, outside R (UNRESOLVED).
+- Periodic boundaries: the data live on a torus, outside R (UNRESOLVED). So is a boundary condition not read as a
+  named PyClaw BC (a raw number such as 2.0 may be periodic to PyClaw).
 - Data other than literal Riemann data (UNRESOLVED: the setup reader reads only those).
 - A certificate that is not CERTIFIED, N not resolved, or a cone leaving the window (UNRESOLVED).
 - Float rounding of the run (not modelled), and the refinement itself (one run is one Δx; step 2 only shows that

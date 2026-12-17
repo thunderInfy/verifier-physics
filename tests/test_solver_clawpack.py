@@ -1051,6 +1051,8 @@ H10_CASES = {   # case: (swaps of setup_fixed_step.py, data_class verdict, value
     "cone leaves": ([(H10_D, "(xc<=0)*(-3.0) + (xc>0)*3.0")], "UNRESOLVED", "face", 0, None),
     "periodic": ([("solver.bc_upper[0]=pyclaw.BC.extrap", "solver.bc_upper[0]=pyclaw.BC.periodic")],
                  "UNRESOLVED", None, 0, None),
+    "bc not read": ([(H10_D, "(xc<=0)*0.0 + (xc>0)*0.0"),     # 2.0 == BC.periodic to PyClaw, not a name here
+                     ("solver.bc_upper[0]=pyclaw.BC.extrap", "solver.bc_upper[0]=2.0")], "UNRESOLVED", None, 0, None),
     "non-literal data": ([(H10_D, "0.5*xc")], "UNRESOLVED", None, 0, None),
 }
 
@@ -1115,6 +1117,8 @@ def test_h10_data_class_cases(tmp_path, case):
         assert "the pde cone leaves the window" in dc["note"] and "= 3/2" in dc["note"]
     if case == "periodic":
         assert "torus" in dc["note"]
+    if case == "bc not read":                          # zero data, which would pass L1 and the cells, still fail closed
+        assert "not read as a named PyClaw BC (it may be periodic)" in dc["note"]
     if case == "non-literal data":
         assert "only literal Riemann data are read" in dc["note"]
 
