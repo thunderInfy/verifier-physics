@@ -1,0 +1,17 @@
+Clean-room audit for w1600: 13 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1600.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt,spec-format-excerpt,functions}.md; do echo $f; cat -n $f; done; wc -lc common/specs/* bundles/x/statements/*
+   3. Bash: for t in s007722 s016321 s124260 s143677 s153186 s212995 s220039; do echo ==== $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   4. Bash: for t in s007722 s016321 s124260 s143677 s153186 s212995 s220039; do echo tag $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   5. Bash: for t in s248176 s260360 s317462 s326961 s435687 s476604 s528882; do echo tag $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   6. Bash: for t in s628568 s635122 s639549 s662928 s726628 s783883; do echo tag $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   7. Bash: for t in s802373 s816695 s837121 s928842 s982337; do echo tag $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   8. Bash: python - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ for p in sorted(Path("bundles/x/statements").glob('*.lean')): ⏎  l=p.read_text().splitlines() ⏎  j=json.load(open('common/specs/'+p.stem+'.json')) ⏎  print(p.stem,l[2].split('`')[1],j.get('params'),j['scheme'],{k:v for k,v in j['claims'].ite
+   9. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ for p in sorted(Path("bundles/x/statements").glob('*.lean')): ⏎  l=p.read_text().splitlines() ⏎  j=json.load(open('common/specs/'+p.stem+'.json')) ⏎  print(p.stem,l[2].split('`')[1],j.get('params'),j['scheme'],{k:v for k,v in j['claims'].it
+  10. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json,re ⏎ def part(t): ⏎  return Path('bundles/x/statements/s'+t+'.lean').read_text().split('-- 1. The statement.')[1].splitlines()[2].strip() ⏎ mm=lambda a,b:f'(max 0 (min ({a}) ({b})) + min 0 (max ({a}) ({b})))' ⏎ stenc=['um2','um1','u0','up1','
+  11. Bash: cat -n common/claimkinds-excerpt.md; cat -n common/spec-format-excerpt.md | sed -n '10,16p;27,33p;55,65p;70,80p'
+  12. Bash: python3 - <<'PY' ⏎ import json ⏎ print(json.dumps({p:open(p).read().splitlines() for p in ["common/claimkinds-excerpt.md","common/spec-format-excerpt.md","common/lib/PhysVerify/Scheme.lean","common/functions.md","common/specs/s007722.json","bundles/x/statements/s007722.lean","common/specs/s016321.js
+  13. Bash: cat > /work/review.json <<'REVIEW' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s007722", ⏎       "spec": "common/specs/s007722.json", ⏎       "kind": "positive_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         { ⏎  

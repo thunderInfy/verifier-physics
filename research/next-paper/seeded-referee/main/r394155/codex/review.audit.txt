@@ -1,0 +1,14 @@
+Clean-room audit for w1610: 10 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1610.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt.md,spec-format-excerpt.md,functions.md}; do echo "$f"; nl -ba "$f"; done; wc -lc bundles/x/statements/* common/specs/*
+   3. Bash: for t in s026538 s172240 s187126 s258826 s363174 s384024; do echo "-----$t"; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   4. Bash: for t in s447029 s537558 s549920 s591329 s625047 s625266; do echo "-----$t"; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   5. Bash: for t in s626787 s666853 s718398 s736166 s815729 s831038; do echo "-----$t"; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   6. Bash: for t in s868920 s896019 s966265 s980420 s991955 s994573; do echo "-----$t"; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   7. Bash: for f in bundles/x/statements/*.lean; do printf "%s " "${f##*/}"; sed -n '/^def .*_statement/{n;p;}' "$f" | cut -c1-180; done
+   8. Bash: nl -ba common/lib/PhysVerify/Scheme.lean | sed -n '19,44p;53,74p'; nl -ba common/spec-format-excerpt.md | sed -n '10,16p;53,64p;71,74p'
+   9. Bash: python3 -B - <<'PY' ⏎ import json ⏎ print(json.dumps({p:open(p).read().splitlines() for p in ["common/specs/s026538.json","bundles/x/statements/s026538.lean","common/specs/s172240.json","bundles/x/statements/s172240.lean","common/specs/s187126.json","bundles/x/statements/s187126.lean","common/specs/
+  10. Bash: python3 -B - <<'PY' ⏎ from pathlib import Path ⏎ import json, re, collections ⏎ review=json.loads(r'''{"units":[{"tag":"s026538","spec":"common/specs/s026538.json","kind":"positive_under_cfl","encoding":"mismatch","meaning":"match","verdict":"mismatch","issues":[{"part":"encoding","severity":"wrong 

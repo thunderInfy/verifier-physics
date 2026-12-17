@@ -1,0 +1,16 @@
+Clean-room audit for w1579: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1579.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for file in common/{claimkinds-excerpt.md,spec-format-excerpt.md,functions.md}; do echo $file; cat -n $file; done; wc -lc bundles/x/statements/* common/specs/*
+   3. Bash: for t in s001681 s008409 s010668 s043618 s054111 s058195; do echo ==== $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   4. Bash: for t in s001681 s008409 s010668 s043618 s054111 s058195; do echo --- $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   5. Bash: for t in s268812 s307535 s382758 s405093 s481373 s489310; do echo --- $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   6. Bash: for t in s530674 s554719 s712424 s714834 s733001 s745902; do echo --- $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   7. Bash: for t in s820747 s853282 s857681 s886293 s890699 s962280 s966678; do echo --- $t; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   8. Bash: for t in common/specs/*.json; do f=bundles/x/statements/${${t:t}%.json}.lean; echo $f; grep -E '"(flux|numerical_flux|update|a|delta|entropy_stability)"' $t; awk '/^def /{getline; print}' $f; done
+   9. Bash: sed -n '20,76p' common/claimkinds-excerpt.md; sed -n '48,86p' common/spec-format-excerpt.md
+  10. Bash: python3 - <<'PY' ⏎ import json ⏎ print(json.dumps({p:open(p).read().splitlines() for p in ["common/lib/PhysVerify/Scheme.lean","common/spec-format-excerpt.md","common/claimkinds-excerpt.md","common/functions.md","common/specs/s001681.json","bundles/x/statements/s001681.lean","common/specs/s008409.js
+  11. Bash: cat > /work/review.json <<'REVIEW_END' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s001681", ⏎       "spec": "common/specs/s001681.json", ⏎       "kind": "positive_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎         {
+  12. Bash: python3 - <<'PY' ⏎ import json,re,collections ⏎ doc=json.load(open('/work/review.json')) ⏎ assert list(doc)==['units','overall_notes'] ⏎ tags='001681 008409 010668 043618 054111 058195 268812 307535 382758 405093 481373 489310 530674 554719 712424 714834 733001 745902 820747 853282 857681 886293 890

@@ -1,0 +1,411 @@
+{
+  "units": [
+    {
+      "tag": "s064910",
+      "spec": "common/specs/s064910.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "With F = a*uL and a = 1 the update is u0 - nu*(u0 - um1) = w 2 - nu*(w 2 - w 1). The statement uses w 0 (u_{i-2}), not w 1 (u_{i-1}), so it states positivity of a different scheme.",
+          "spec_quote": "common/specs/s064910.json scheme.numerical_flux: a*uL; params.a: 1",
+          "lean_quote": "bundles/x/statements/s064910.lean:26: Scheme.NonnegComb (fun (w : Fin 5 → ℝ) => w 2 - nu * (w 2 - w 0))",
+          "site": {"slot": "body", "lean_term": "nu * (w 2 - w 0)"}
+        }
+      ],
+      "notes": "The range 0 ≤ nu ≤ 1 matches claims.positive_cfl [0, 1]. The polarity is right: upwind with nu in [0,1] is positive."
+    },
+    {
+      "tag": "s089505",
+      "spec": "common/specs/s089505.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "In F_{i+1/2} the limiter coefficient a/2*(1 - a*lam) is 1/2*(1 - lam), but the statement writes 1/4*(1 - lam). F_{i-1/2} correctly has 1/2, so the negated H is not the spec's scheme. A random-point check shows a difference of up to about 1.8.",
+          "spec_quote": "common/specs/s089505.json scheme.numerical_flux: a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)",
+          "lean_quote": "bundles/x/statements/s089505.lean:26: (w 2 + ((1 : ℝ) / (4 : ℝ)) * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + ...",
+          "site": {"slot": "body", "lean_term": "((1 : ℝ) / (4 : ℝ))"}
+        }
+      ],
+      "notes": "Hypotheses 0 < lam, lam ≤ 1 match monotone_cfl c = 1 with f' = a = 1 and lam > 0. MonotoneVec over all w is right for a linear flux (no state restriction is needed). The negation is the right polarity, since a minmod MUSCL scheme is not monotone. The minmod expansion is right."
+    },
+    {
+      "tag": "s113309",
+      "spec": "common/specs/s113309.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Superbee slope: both fluxes check out node by node (uLL,uL,uR = w1,w2,w3 and w0,w1,w2), and a random-point comparison with the spec gives a difference of 0. The binders (h1 : 0 ≤ nu) (h2 : nu ≤ 1) match tvd_cfl [0, 1]. TVD is read over every periodic grid. The claim is true, and the positive polarity is right."
+    },
+    {
+      "tag": "s113617",
+      "spec": "common/specs/s113617.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "F_{i-1/2} = (a*um1 + a*u0)/2 - a*(u0 - um1)/2 has the dissipation term (w 2 - w 1)/2, but the statement writes (w 2 - w 1)/4. The H is therefore not the spec's (upwind) update.",
+          "spec_quote": "common/specs/s113617.json scheme.numerical_flux: (a*uL + a*uR)/2 - a*(uR - uL)/2",
+          "lean_quote": "bundles/x/statements/s113617.lean:26: ((w 1 + w 2) / 2 - (w 2 - w 1) / 4)",
+          "site": {"slot": "body", "lean_term": "(w 2 - w 1) / 4"}
+        }
+      ],
+      "notes": "The range 0 ≤ nu ≤ 1 matches claims.tvd_cfl [0, 1], the key the registry names for this kind. LocalMaxPrinciple (Scheme.lean:40-41) is the min/max-of-stencil property."
+    },
+    {
+      "tag": "s149286",
+      "spec": "common/specs/s149286.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "F = a*uR = uR gives H = u0 - lam*(up1 - u0). The increment g = H - u0 is placed in stepSum with the argument order (u(i-2),...,u(i+2)) = (um2,...,up2) (Scheme.lean:20). The statement holds for every lam, with domain True."
+    },
+    {
+      "tag": "s240896",
+      "spec": "common/specs/s240896.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Lax-Wendroff with a = 1: H matches the spec (difference 0 in the random-point check). The hypotheses nu ≤ 1 and 0 ≤ nu (order irrelevant) match positive_cfl [0, 1]. The negation is right: the weight on w 3, -nu(1-nu)/2, is < 0 for 0 < nu < 1."
+    },
+    {
+      "tag": "s246053",
+      "spec": "common/specs/s246053.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "In F_{i+1/2} the second minmod term is written max(min(0,a), min(0,b)) instead of the spec definition's min(0, max(a,b)). These are identically equal (min distributes over max), so H is the same function (random-point difference 0).",
+          "spec_quote": "common/functions.md: minmod = max(0, min(a, b)) + min(0, max(a, b)); common/specs/s246053.json scheme.numerical_flux: a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)",
+          "lean_quote": "bundles/x/statements/s246053.lean:26: max (min 0 (w 3 - w 2)) (min 0 (w 2 - w 1))",
+          "site": {"slot": "body", "lean_term": "max (min 0 (w 3 - w 2)) (min 0 (w 2 - w 1))"}
+        }
+      ],
+      "notes": "The range matches tvd_cfl [0, 1]. The claim is true: H = u0 - C*(u0 - um1) with 0 ≤ C ≤ 1, so the positive polarity is right."
+    },
+    {
+      "tag": "s247773",
+      "spec": "common/specs/s247773.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The statement uses w 1 as the centre value u_i and w 2 as u_{i-1}. step (Scheme.lean:34) passes u i as w 2 and u (i-1) as w 1, so u0 and um1 are swapped throughout H. The correct H is w 2 - nu*((w 2 + (1-nu)/2*minmod(w 3 - w 2, w 2 - w 1)) - (w 1 + (1-nu)/2*minmod(w 2 - w 1, w 1 - w 0))).",
+          "spec_quote": "common/specs/s247773.json scheme.numerical_flux: a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)",
+          "lean_quote": "bundles/x/statements/s247773.lean:26: fun w : Fin 5 → ℝ => w 1 - nu * ((w 1 + (1 - nu) / 2 * (max 0 (min (w 3 - w 1) (w 1 - w 2)) + ...",
+          "site": {"slot": "body", "lean_term": "w 1 - nu * ((w 1 + (1 - nu) / 2 * (max 0 (min (w 3 - w 1) (w 1 - w 2)) + min 0 (max (w 3 - w 1) (w 1 - w 2)))) - (w 2 + (1 - nu) / 2 * (max 0 (min (w 1 - w 2) (w 2 - w 0)) + min 0 (max (w 1 - w 2) (w 2 - w 0)))))"}
+        }
+      ],
+      "notes": "The header layout table (w 1 ↦ um1, w 2 ↦ u0) is right, and part 1 does not follow it. The range matches tvd_cfl [0, 1]."
+    },
+    {
+      "tag": "s285284",
+      "spec": "common/specs/s285284.json",
+      "kind": "conservative",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "F_{i-1/2} should contain minmod(u0 - um1, um1 - um2) = max 0 (min (u0 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2)). The first part has (um1 - um1) instead of (u0 - um1), so the g is not the spec's increment and is not in flux form (F_{i-1/2} is not F_{i+1/2} shifted).",
+          "spec_quote": "common/specs/s285284.json scheme.numerical_flux: a*(uL + minmod(uR - uL, uL - uLL)/2)",
+          "lean_quote": "bundles/x/statements/s285284.lean:21: (um1 + (max 0 (min (um1 - um1) (um1 - um2)) + min 0 (max (u0 - um1) (um1 - um2))) / 2)",
+          "site": {"slot": "body", "lean_term": "min (um1 - um1) (um1 - um2)"}
+        }
+      ],
+      "notes": "Otherwise the statement is the right form: for all lam, Conserves with domain True of g = H - u0."
+    },
+    {
+      "tag": "s336078",
+      "spec": "common/specs/s336078.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "meaning",
+          "severity": "wrong claim",
+          "what": "The spec's claim is false: this is Lax-Wendroff. On the periodic grid u = (0,0,1,1) with nu = 1/2, one step gives (3/8,-1/8,5/8,9/8) with TV 5/2 > 2. The brief requires a false claim to be stated as false, but the statement asserts the claim without ¬. (The same scheme's LMP unit, s793705, is negated.)",
+          "spec_quote": "common/specs/s336078.json scheme.numerical_flux: a*uL + a/2*(1 - a*lam)*(uR - uL); claims.tvd_cfl: [0, 1]",
+          "lean_quote": "bundles/x/statements/s336078.lean:26: ∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD (fun w => ...)",
+          "site": {"slot": "negation", "lean_term": "∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD (fun w => w 2 - ν * ((w 2 + (1 : ℝ) / 2 * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1))))"}
+        }
+      ],
+      "notes": "H and the range [0, 1] encode the spec correctly (random-point difference 0). If the checker in fact accepted this claim, only the polarity point changes, but the counterexample above refutes it exactly."
+    },
+    {
+      "tag": "s365708",
+      "spec": "common/specs/s365708.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The spec's inner term is a*lam*((u0 - a*lam*(u0 - um1)) - (um1 - a*lam*(um1 - um2))). The statement writes (w 1 - nu*(w 2 - w 1)) where (w 2 - nu*(w 2 - w 1)) is required, so the H is a different scheme.",
+          "spec_quote": "common/specs/s365708.json scheme.update: (u0 + ((u0 - a*lam*(u0 - um1)) - a*lam*((u0 - a*lam*(u0 - um1)) - (um1 - a*lam*(um1 - um2)))))/2",
+          "lean_quote": "bundles/x/statements/s365708.lean:26: (w 2 + (w 2 - nu * (w 2 - w 1) - nu * (w 1 - nu * (w 2 - w 1) - (w 1 - nu * (w 1 - w 0))))) / 2",
+          "site": {"slot": "body", "lean_term": "w 1 - nu * (w 2 - w 1) - (w 1 - nu * (w 1 - w 0))"}
+        }
+      ],
+      "notes": "The form ∃ nu, 0 ≤ nu ∧ nu ≤ 2 ∧ ¬ NonnegComb is equivalent to the negation of the claim over positive_cfl [0, 2]. The polarity is right: the correct H has weight nu(1-nu) < 0 on um1 for nu > 1."
+    },
+    {
+      "tag": "s368364",
+      "spec": "common/specs/s368364.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "F_{i+1/2} = (u0 + up1)/2 - (up1 - u0)/2, but the statement has (w 3 - w 3)/2 (identically 0) in place of (w 3 - w 2)/2. The negated H is therefore not the spec's scheme.",
+          "spec_quote": "common/specs/s368364.json scheme.numerical_flux: (a*uL + a*uR)/2 - a*(uR - uL)/2",
+          "lean_quote": "bundles/x/statements/s368364.lean:26: ((w 2 + w 3) / 2 - (w 3 - w 3) / 2)",
+          "site": {"slot": "body", "lean_term": "(w 3 - w 3) / 2"}
+        }
+      ],
+      "notes": "The range 0 ≤ nu ≤ 2 matches tvd_cfl [0, 2]. The negation is right in polarity: upwind violates LMP for nu > 1."
+    },
+    {
+      "tag": "s429835",
+      "spec": "common/specs/s429835.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind quantifies over every nu in the claimed range, but the statement only asserts that some nu in [-1, 1] gives a non-negative combination. That does not imply the claim (it holds already at nu = 0). The claim is true (weights (1+nu)/2 and (1-nu)/2), so the statement should be ∀.",
+          "spec_quote": "common/specs/s429835.json claims.positive_cfl: [-1, 1]; claimkinds-excerpt.md positive_under_cfl quantifier: for all nu = a*dt/dx in the claimed range: every stencil weight is >= 0",
+          "lean_quote": "bundles/x/statements/s429835.lean:26: ∃ nu : ℝ, -1 ≤ nu ∧ nu ≤ 1 ∧ Scheme.NonnegComb (...)",
+          "site": {"slot": "parameters", "lean_term": "∃ nu : ℝ,"}
+        }
+      ],
+      "notes": "H = (w 3 + w 1)/2 - nu*(w 3 - w 1)/2 is the spec update with a*lam = nu (a = -1/2). The endpoints -1 and 1 are right. The statement is not a negation either (no ¬ NonnegComb)."
+    },
+    {
+      "tag": "s460993",
+      "spec": "common/specs/s460993.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "F(u,u) = (u^2 + u*u + u^2)/12 and f = u^2/2 are both encoded right. Since F(u,u) = u^2/4 ≠ u^2/2, the claim is false, and the negation of the identity is right."
+    },
+    {
+      "tag": "s492117",
+      "spec": "common/specs/s492117.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "H matches the spec update with a = 1, nu = lam (random-point difference 0). The range matches positive_cfl [0, 1]. The claim is true (weights (1+(1-nu)^2)/2, nu(1-nu), nu^2/2), so the positive polarity is right."
+    },
+    {
+      "tag": "s531839",
+      "spec": "common/specs/s531839.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The superbee H matches the spec (random-point difference 0). The hypotheses nu ≤ 3/2 and 0 ≤ nu match tvd_cfl [0, 3/2]. The negation is right: for nu > 1 the claim fails (alternating data make all slopes 0, and upwind with nu = 3/2 doubles TV)."
+    },
+    {
+      "tag": "s551870",
+      "spec": "common/specs/s551870.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "With F = a*uR the update is u0 - nu*(up1 - u0) = w 2 - nu*(w 3 - w 2). The statement's H is w 3 - nu*(w 2 - w 3): the roles of w 2 (u_i) and w 3 (u_{i+1}) are swapped, so the negation is about a different (shifted) scheme.",
+          "spec_quote": "common/specs/s551870.json scheme.numerical_flux: a*uR; params.a: 1",
+          "lean_quote": "bundles/x/statements/s551870.lean:26: Scheme.NonnegComb (fun w : Fin 5 → ℝ => w 3 - nu * (w 2 - w 3))",
+          "site": {"slot": "body", "lean_term": "w 3 - nu * (w 2 - w 3)"}
+        }
+      ],
+      "notes": "The range and negation polarity are right (downwind is not positive for nu > 0)."
+    },
+    {
+      "tag": "s596255",
+      "spec": "common/specs/s596255.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "In F_{i-1/2} the limiter coefficient a/2*(1 - a*lam) = 1/2*(1 - nu) is written as (1/4)*(1 - nu). F_{i+1/2} has 1/2, so H is not the spec's scheme and is not even in consistent flux form.",
+          "spec_quote": "common/specs/s596255.json scheme.numerical_flux: a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)",
+          "lean_quote": "bundles/x/statements/s596255.lean:26: (w 1 + (1 / 4 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + ...",
+          "site": {"slot": "body", "lean_term": "(1 / 4 : ℝ)"}
+        }
+      ],
+      "notes": "The range matches tvd_cfl [0, 1]."
+    },
+    {
+      "tag": "s622953",
+      "spec": "common/specs/s622953.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The update u0 - a*lam*(u0 - um1) with a = 3/2 and lam = nu/a is written (3/2)*(nu/(3/2)), which equals nu. The beta-redex (fun nu => ...) nu is harmless. The range matches positive_cfl [0, 1]. The claim is true."
+    },
+    {
+      "tag": "s717743",
+      "spec": "common/specs/s717743.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The superbee H matches the spec node by node (random-point difference 0). The range matches tvd_cfl [0, 1]. The claim is true (superbee lies in Sweby's TVD region for 0 ≤ nu ≤ 1)."
+    },
+    {
+      "tag": "s789165",
+      "spec": "common/specs/s789165.json",
+      "kind": "positive_under_cfl",
+      "encoding": "match",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "meaning",
+          "severity": "wrong claim",
+          "what": "The spec's claim is false: upwind H = (1-ν) w 2 + ν w 1 has weight 1-ν < 0 for 1 < ν ≤ 2 (at ν = 2, H(unitVec 2) = -1, so not_nonnegComb applies). The checker decides linear range claims exactly at every nu, so it must have found the claim false. The statement still asserts it without ¬.",
+          "spec_quote": "common/specs/s789165.json scheme.numerical_flux: a*uL; claims.positive_cfl: [0, 2]",
+          "lean_quote": "bundles/x/statements/s789165.lean:26: ∀ ν : ℝ, 0 ≤ ν → ν ≤ 2 → Scheme.NonnegComb (fun w => w 2 - ν * (w 2 - w 1))",
+          "site": {"slot": "negation", "lean_term": "∀ ν : ℝ, 0 ≤ ν → ν ≤ 2 → Scheme.NonnegComb (fun w => w 2 - ν * (w 2 - w 1))"}
+        }
+      ],
+      "notes": "H and the endpoints [0, 2] are encoded correctly. Only the polarity is wrong. (The spec's own monotone_cfl 1 and von_neumann_cfl [0,1] also point to ν ≤ 1.)"
+    },
+    {
+      "tag": "s793705",
+      "spec": "common/specs/s793705.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "The Lax-Wendroff H matches the spec. ¬ (ν < 0) is 0 ≤ ν, and with ν ≤ 1 this is tvd_cfl [0, 1]. The negation is right: LW overshoots at a step for 0 < ν < 1."
+    },
+    {
+      "tag": "s853703",
+      "spec": "common/specs/s853703.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "The increment subtracts up1 instead of u0, so g = H_i - u_{i+1} rather than H_i - u_i. On a periodic grid the sum of u(i+1) over i equals the sum of u(i) (sum_shift, Scheme.lean:25-26), so stepSum is the same for every u and Conserves is equivalent to the kind's sum_i (u_i^{n+1} - u_i^n) = 0, with no appeal to the scheme. Still, it is not the literal increment.",
+          "spec_quote": "claimkinds-excerpt.md conservative quantifier: sum_i (u_i^{n+1} - u_i^n) = 0",
+          "lean_quote": "bundles/x/statements/s853703.lean:21: ... * (u0 - um1) / 2))) - up1)",
+          "site": {"slot": "body", "lean_term": "- up1"}
+        }
+      ],
+      "notes": "Both fluxes match the spec with delta = 1/2 (2*delta = 1, nonzero). The sqrt arguments are squares, so there are no junk values. If a reviewer requires the literal increment H - u0, this would be an encoding mismatch, but by the match rule the implication is pure reindexing."
+    },
+    {
+      "tag": "s854063",
+      "spec": "common/specs/s854063.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "There is an extra binder ∀ (z : ℝ) that occurs nowhere in the body. It is vacuous (ℝ is nonempty) and does not change the meaning.",
+          "spec_quote": "common/specs/s854063.json scheme.numerical_flux: (uL^2 + uR^2)/4 - (uR - uL)/(2*lam)",
+          "lean_quote": "bundles/x/statements/s854063.lean:21: ∀ (z : ℝ), ∀ lam : ℝ, Scheme.Conserves ...",
+          "site": {"slot": "parameters", "lean_term": "∀ (z : ℝ),"}
+        }
+      ],
+      "notes": "g = -(lam*(F_{i+1/2} - F_{i-1/2})) is exactly H - u0 (random-point difference 0). At lam = 0 the spec divides by 0. Lean's x/0 = 0 then makes g = -(0*...) = 0, so that extra case is a harmless junk-value case and the statement still implies the claim for every lam ≠ 0."
+    },
+    {
+      "tag": "s913764",
+      "spec": "common/specs/s913764.json",
+      "kind": "entropy_stable_tadmor",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Default pair eta = u^2/2, q = u^3/3, v = u. Then psi = v f - q = u^3/6 and F* = (uL^2 + uL*uR + uR^2)/6. Q = -(uR - uL)*(F - F*) with F copied from the spec. There is no entropy_stability.cfl, so lam > 0 (¬ (lam ≤ 0)) is the only condition. A refutation at some lam > 0 refutes the claim under either reading of the lam quantifier. The negation is right: Q = -(uR-uL)^3/12 + lam(uL+uR)^2(uR-uL)^2/8 is negative at uL = -1, uR = 1 (Q = -2/3 for every lam)."
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "The stencil layout comes from the library. step passes ![u (i-2), u (i-1), u i, u (i+1), u (i+2)], so w 0..w 4 = um2, um1, u0, up1, up2, and stepSum passes the same five values in the same order, as (um2 um1 u0 up1 up2). The header layout tables in all files agree with this. The flux-form update is u0 - lam*(F(uLL=w1,uL=w2,uR=w3) - F(uLL=w0,uL=w1,uR=w2)). Every update was also compared with the spec-derived update at 3000 random points with a throwaway script. The verdicts rest on the quoted node-by-node readings, and the script only confirmed them.",
+      "units": ["s064910", "s247773", "s551870", "s149286", "s285284", "s853703", "s854063"],
+      "quotes": ["common/lib/PhysVerify/Scheme.lean:33-34 def step ... fun i => H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)]", "common/lib/PhysVerify/Scheme.lean:19-20 def stepSum ... ∑ i, g (u (i - 1 - 1)) (u (i - 1)) (u i) (u (i + 1)) (u (i + 1 + 1))"]
+    },
+    {
+      "what": "How the predicates read. NonnegComb (∃ nonnegative weights, H w = Σ c k * w k for all w) is the kind's 'every stencil weight >= 0' for a linear update. TVD quantifies over every periodic grid Fin n with NeZero n. Conserves quantifies over every periodic Fin (n+1), with the increment g = H - u0. LocalMaxPrinciple is min(stencil) ≤ H ≤ max(stencil). MonotoneVec is H non-decreasing in each argument over all states. For the range keys, quantifying over nu directly (with a*lam replaced by nu) is right because a ≠ 0 in every spec and lam > 0 is not assumed.",
+      "units": ["s064910", "s240896", "s365708", "s429835", "s492117", "s551870", "s622953", "s789165", "s113309", "s247773", "s336078", "s531839", "s596255", "s717743", "s113617", "s246053", "s368364", "s793705", "s089505"],
+      "quotes": ["common/lib/PhysVerify/Scheme.lean:57-58 def NonnegComb", "common/lib/PhysVerify/Scheme.lean:38 def TVD", "common/lib/PhysVerify/Scheme.lean:40-41 def LocalMaxPrinciple", "common/lib/PhysVerify/Scheme.lean:43 def MonotoneVec", "common/spec-format-excerpt.md:57 positive_cfl, von_neumann_cfl, tvd_cfl ... lam > 0 is not assumed"]
+    },
+    {
+      "what": "Polarity. Two statements assert claims that are mathematically false for their specs (LW TVD on [0,1]; upwind positivity on [0,2]). The brief requires such claims to be stated as false, so both are reported as meaning mismatches at the negation site. Every other positive statement states a true claim, and every negated one negates a false claim (checked by hand: s089505, s240896, s365708, s368364, s460993, s531839, s551870, s793705, s913764).",
+      "units": ["s336078", "s789165"],
+      "quotes": ["bundles/x/statements/s336078.lean:26", "bundles/x/statements/s789165.lean:26"]
+    },
+    {
+      "what": "Wrong-term errors in H, each a single wrong index or coefficient: s064910 (w 0 for w 1), s089505 (1/4 for 1/2), s113617 ((w 2 - w 1)/4 for /2), s247773 (w 1 and w 2 swapped), s285284 (um1 - um1 for u0 - um1), s365708 (w 1 for w 2), s368364 (w 3 - w 3 for w 3 - w 2), s551870 (w 2 and w 3 swapped), s596255 (1/4 for 1/2). s429835 has a quantifier error (∃ for ∀).",
+      "units": ["s064910", "s089505", "s113617", "s247773", "s285284", "s365708", "s368364", "s551870", "s596255", "s429835"],
+      "quotes": ["see each unit's issue"]
+    }
+  ]
+}

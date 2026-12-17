@@ -1,0 +1,516 @@
+{
+ "units": [
+  {
+   "tag": "s067617",
+   "spec": "common/specs/s067617.json",
+   "kind": "consistent",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement introduces an additional parameter u.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "parameters",
+      "lean_term": "lam u : ℝ"
+     }
+    },
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The flux identity uses u where the claim requires (1 * q.0).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "u"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s067998",
+   "spec": "common/specs/s067998.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s198910",
+   "spec": "common/specs/s198910.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s213990",
+   "spec": "common/specs/s213990.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s243246",
+   "spec": "common/specs/s243246.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses u0 where the claim requires qm1.0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "u0"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s259729",
+   "spec": "common/specs/s259729.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s318798",
+   "spec": "common/specs/s318798.json",
+   "kind": "consistent",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement introduces an additional parameter u.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "parameters",
+      "lean_term": "lam u : ℝ"
+     }
+    },
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The flux identity uses u + u where the claim requires (1 * (q.0 + q.0)).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "u + u"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s428686",
+   "spec": "common/specs/s428686.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses u0 + u0 where the claim requires (1 * (qm1.0 + q0.0)).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "u0 + u0"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s446434",
+   "spec": "common/specs/s446434.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses u0 where the claim requires qm1.0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "u0"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s471167",
+   "spec": "common/specs/s471167.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 1 where the claim requires u0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s502128",
+   "spec": "common/specs/s502128.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "s542985",
+   "spec": "common/specs/s542985.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 1 where the claim requires (1 * u0).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 1"
+     }
+    }
+   ],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "s638861",
+   "spec": "common/specs/s638861.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The restriction -1 ≤ nu excludes cases from the required parameter or state premises ((-1 ≤ (-1/2 * lam)), ((-1/2 * lam) ≤ 1)).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "nu"
+     }
+    },
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses nu where the claim requires (-1/2 * lam).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "nu"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s648562",
+   "spec": "common/specs/s648562.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s665533",
+   "spec": "common/specs/s665533.json",
+   "kind": "consistent",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The negated claim allows a witness outside the required parameter or state premises. It need not satisfy (0 < lam).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "¬ (∀ lam u : ℝ, (101 : ℝ) / 100 * (u ^ 2 + u ^ 2) / 2 - (u - u) / (2 * lam) = u ^ 2 / 2)"
+     }
+    },
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The flux identity uses 2 where the claim requires 4.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "2"
+     }
+    }
+   ],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "s677180",
+   "spec": "common/specs/s677180.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s788824",
+   "spec": "common/specs/s788824.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The restriction nu < 1 excludes cases from the required parameter or state premises ((0 ≤ (1 * lam)), ((1 * lam) ≤ 1)).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "nu < 1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s806246",
+   "spec": "common/specs/s806246.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The entropy inequality has the opposite direction.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "0 ≥ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - lam * (uL + uR) * (uR ^ 2 - uL ^ 2) / 8) - (uL ^ 2 + uL * uR + uR ^ 2) / 6)"
+     }
+    }
+   ],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "s901664",
+   "spec": "common/specs/s901664.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The restriction 0 < nu excludes cases from the required parameter or state premises ((0 ≤ (1 * lam)), ((1 * lam) ≤ 1)).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "0 < nu"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s902424",
+   "spec": "common/specs/s902424.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 1 where the claim requires um2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s910323",
+   "spec": "common/specs/s910323.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses u0 where the claim requires qm1.0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "u0"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s949379",
+   "spec": "common/specs/s949379.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The quantifier for nu is ∃ where the claim requires ∀.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "parameters",
+      "lean_term": "∃"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s964013",
+   "spec": "common/specs/s964013.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement negates the claim, which is asserted to hold.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "negation",
+      "lean_term": "¬ (∀ lam : ℝ, 0 < lam → lam ≤ 1 → Scheme.MonotoneVec (fun w => w 3 - lam * ((w 2 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0)))))))"
+     }
+    },
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 3 where the claim requires u0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 3"
+     }
+    }
+   ],
+   "notes": "No refutation was identified from the spec. The named claim was taken as affirmative."
+  },
+  {
+   "tag": "s966599",
+   "spec": "common/specs/s966599.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  }
+ ],
+ "overall_notes": []
+}

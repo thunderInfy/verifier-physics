@@ -1,0 +1,411 @@
+{
+ "units": [
+  {
+   "tag": "s001681",
+   "spec": "common/specs/s001681.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The restriction nu ≤ (1 / 2) excludes cases from the required parameter or state premises (0 ≤ nu, nu ≤ 1).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "1 / 2"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s008409",
+   "spec": "common/specs/s008409.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s010668",
+   "spec": "common/specs/s010668.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s043618",
+   "spec": "common/specs/s043618.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The restriction 0 < nu excludes cases from the required parameter or state premises (0 ≤ nu, nu ≤ 1).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "0 < nu"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s054111",
+   "spec": "common/specs/s054111.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s058195",
+   "spec": "common/specs/s058195.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s268812",
+   "spec": "common/specs/s268812.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s307535",
+   "spec": "common/specs/s307535.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement asserts the claim, but the required conclusion is its failure.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "negation",
+      "lean_term": "∀ lam : ℝ, 0 < lam → ∀ uL uR : ℝ, 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - lam * (uL + uR) * (uR ^ 2 - uL ^ 2) / 8) - (uL ^ 2 + uL * uR + uR ^ 2) / 6)"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s382758",
+   "spec": "common/specs/s382758.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s405093",
+   "spec": "common/specs/s405093.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s481373",
+   "spec": "common/specs/s481373.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses um1 where the claim requires u0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "um1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s489310",
+   "spec": "common/specs/s489310.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s530674",
+   "spec": "common/specs/s530674.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 1 where the claim requires 0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s554719",
+   "spec": "common/specs/s554719.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses um1 where the claim requires u0.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "um1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s712424",
+   "spec": "common/specs/s712424.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s714834",
+   "spec": "common/specs/s714834.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses min (max 0 (w 3 - w 2)) (max 0 (w 2 - w 1)) where the claim requires max 0 (min (w 3 - w 2) (w 2 - w 1)).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "min (max 0 (w 3 - w 2)) (max 0 (w 2 - w 1))"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s733001",
+   "spec": "common/specs/s733001.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s745902",
+   "spec": "common/specs/s745902.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s820747",
+   "spec": "common/specs/s820747.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s853282",
+   "spec": "common/specs/s853282.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s857681",
+   "spec": "common/specs/s857681.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s886293",
+   "spec": "common/specs/s886293.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s890699",
+   "spec": "common/specs/s890699.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement asserts the claim, but the required conclusion is its failure.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "negation",
+      "lean_term": "∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6)"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s962280",
+   "spec": "common/specs/s962280.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s966678",
+   "spec": "common/specs/s966678.json",
+   "kind": "positive_under_cfl",
+   "encoding": "unclear",
+   "meaning": "unclear",
+   "verdict": "unclear",
+   "issues": [],
+   "notes": "Unsupported conclusion ¬ Scheme.NonnegComb (fun w : Fin 5 → ℝ => (w 2 + (w 2 - nu * (w 2 - w 1) - nu * (w 2 - nu "
+  }
+ ],
+ "overall_notes": []
+}

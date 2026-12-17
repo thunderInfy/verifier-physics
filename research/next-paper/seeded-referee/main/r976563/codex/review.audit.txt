@@ -1,0 +1,16 @@
+Clean-room audit for w1608: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1608.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo $f; nl -ba $f; done
+   3. Bash: wc -lc bundles/x/statements/*.lean; for f in common/specs/*.json; do echo $f; nl -ba "$f"; done; nl -ba bundles/x/statements/s012903.lean
+   4. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; nl -ba "$f" | sed -n '9,/-- 2\./p' | grep -E '↦|_statement| :=|∀|¬|=>| 0 ≤|^ ....[0-9][[:space:]]+\('; done
+   5. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; nl -ba "$f" | sed -n '1,4p;/-- 1\./,/-- 2\./p;/-- 3\./,$p'; done
+   6. Bash: for t in 276653 355268 363552 373139 647857 805833 887119 908089; do nl -ba bundles/x/statements/s$t.lean | sed -n '/-- 2\./,/-- 3\./p'; done
+   7. Bash: python3 - <<'PY' ⏎ import ast,re,json ⏎ from pathlib import Path ⏎ from fractions import Fraction ⏎ def binop(op,x,y): ⏎     if op=='*' and x=='1':return y ⏎     if op=='/' and x=='3' and y=='2':return '3/2' ⏎     if op=='/' and x=='1' and y=='2':return '1/2' ⏎     if op=='max' and y==('neg',x):retu
+   8. Bash: for t in 805833 207217 218346 846140 012903 474701; do echo "$t"; nl -ba bundles/x/statements/s$t.lean | sed -n '/-- 1\./,/-- 2\./p'; done
+   9. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ files=['common/claimkinds-excerpt.md','common/spec-format-excerpt.md','common/functions.md','common/lib/PhysVerify/Scheme.lean'] ⏎ d={p:Path(p).read_text().splitlines() for p in files} ⏎ for t in ["s012903","s133615","s207217","s218346","s2
+  10. Bash: python3 - <<'PY' ⏎ from itertools import product ⏎ def tv(w):return sum(abs(w[i]-w[i-1]) for i in range(len(w))) ⏎ for n in range(3,8): ⏎  for w in product(range(5), repeat=n): ⏎   if w[0]!=0:continue ⏎   for j in range(1,4): ⏎    # nu = j/4, times 64 ⏎    d=j*(4-j) ⏎    def step(k):return [64*w[i]-
+  11. Bash: cat > /work/review.json <<'REVIEW_JSON' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s012903", ⏎       "spec": "common/specs/s012903.json", ⏎       "kind": "local_max_principle_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "match", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎ 
+  12. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ from collections import Counter ⏎ import json,re ⏎ report=json.loads(Path('/work/review.json').read_text()) ⏎ assert set(report)=={'units','overall_notes'} ⏎ tags="012903 133615 207217 218346 276653 295514 318931 355268 363552 373139 474701 510225 622908

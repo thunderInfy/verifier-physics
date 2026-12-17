@@ -1,0 +1,15 @@
+Clean-room audit for w1604: 11 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1604.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for file in common/{claimkinds-excerpt.md,spec-format-excerpt.md,functions.md}; do echo "$file"; nl -ba "$file"; done; wc -lc bundles/x/statements/* common/specs/*
+   3. Bash: for tag in s039669 s097332 s112036 s117818 s148424 s190400; do echo ===$tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean; done
+   4. Bash: for tag in s039669 s097332 s112036 s117818 s148424 s190400; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean; done
+   5. Bash: for tag in s215051 s225950 s257627 s290940 s368035 s480167; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean; done
+   6. Bash: for tag in s488064 s488832 s488998 s509823 s536764 s571274; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean; done
+   7. Bash: for tag in s618509 s668644 s675579 s708004 s851880 s869700; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean; done
+   8. Bash: for tag in s039669 s097332 s112036 s117818 s148424 s190400 s215051 s225950 s257627 s290940 s368035 s480167 s488064 s488832 s488998 s509823 s536764 s571274 s618509 s668644 s675579 s708004 s851880 s869700; do echo $tag; sed -n '/^def .*statement/{n;p;}' bundles/x/statements/$tag.lean; done
+   9. Bash: python3 -B - <<'PY' ⏎ import json ⏎ print(json.dumps({p:open(p).read().splitlines() for p in ["common/specs/s039669.json","bundles/x/statements/s039669.lean","common/specs/s097332.json","bundles/x/statements/s097332.lean","common/specs/s112036.json","bundles/x/statements/s112036.lean","common/specs/
+  10. Bash: cat > /work/review.json <<'END_OF_REVIEW' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s039669", ⏎       "spec": "common/specs/s039669.json", ⏎       "kind": "entropy_stable_tadmor", ⏎       "encoding": "match", ⏎       "meaning": "mismatch", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎       
+  11. Bash: python3 -B - <<'PY' ⏎ import json,re,collections ⏎ d=json.load(open('review.json')) ⏎ assert set(d)=={'units','overall_notes'} ⏎ tags="s039669 s097332 s112036 s117818 s148424 s190400 s215051 s225950 s257627 s290940 s368035 s480167 s488064 s488832 s488998 s509823 s536764 s571274 s618509 s668644 s6755

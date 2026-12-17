@@ -1,0 +1,19 @@
+Clean-room audit for w1603: 15 tool calls; 1 touch a path outside /work, 0 use the network, 3 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1603.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md
+   2. Bash: cd /work/common/specs; for f in *.json; do echo "== $f"; cat $f; echo; done
+   3. Bash: cd /work/common/specs && tail -n +1 *.json
+   4. Bash: cd /work/bundles/x/statements && cat -n s008158.lean s021311.lean s061058.lean
+   5. Bash: for f in s096909 s112525 s122038 s189009 s191027 s192987; do sed -n '/-- 1. The statement/,/-- 2. Its/p;/-- 3\./p' $f.lean | cat -n; done   <-- outside /work: /-- 1. The statement/,/-- 2. Its/p;/-- 3\./p
+   6. Bash: grep -n -A12 -- '-- 1. The statement' s096909.lean s112525.lean s122038.lean s189009.lean s191027.lean s192987.lean | grep -v -- '-- 2\.' 
+   7. Bash: grep -n -A14 -- '-- 1. The statement' s195993.lean s219849.lean s231276.lean s291676.lean s295073.lean s301155.lean | grep -v -- '-- 2\.' | grep -v 'Decoded' 
+   8. Bash: grep -n -A16 -- '-- 1. The statement' s510590.lean s541783.lean s692614.lean s737580.lean s740719.lean | grep -v -- '-- 2\.' | grep -v 'Decoded' 
+   9. Bash: grep -n -A20 -- '-- 1. The statement' s765993.lean s811537.lean s878436.lean s961869.lean s974419.lean | grep -v -- '-- 2\.' | grep -v 'Decoded' ; head -22 s112525.lean
+  10. Bash: cd /work/common && grep -n "^def\|NonnegComb.step_nonneg" lib/PhysVerify/Scheme.lean; grep -n "consistent\|tvd_cfl\|lam > 0\|quantifier" claimkinds-excerpt.md spec-format-excerpt.md | head -30
+  11. Bash: mkdir -p /tmp/rv && cat > /tmp/rv/mk.py <<'EOF' ⏎ import json ⏎ S="bundles/x/statements/" ⏎ def U(tag,kind,enc,mean,issues,notes): ⏎     v="mismatch" if "mismatch" in (enc,mean) else ("unclear" if "unclear" in (enc,mean) else "match") ⏎     return {"tag":tag,"spec":f"common/specs/{tag}.json","kind":   <-- tmp: /tmp/rv, /tmp/rv/mk.py
+  12. Bash: grep -n "nu = 0 belongs" /work/common/spec-format-excerpt.md; grep -n "lam\*abs(uL)" /work/common/spec-format-excerpt.md
+  13. Write: /tmp/rv/mk.py   <-- tmp: /tmp/rv/mk.py
+  14. Bash: python3 -I /tmp/rv/mk.py && python3 -I -c "import json;d=json.load(open('/work/review.json'));print([u['tag'] for u in d['units']])"   <-- tmp: /tmp/rv/mk.py
+  15. Bash: cd /work && python3 -I -c " ⏎ import json ⏎ d=json.load(open('review.json')) ⏎ for u in d['units']: ⏎     t=open('bundles/x/statements/'+u['tag']+'.lean').read() ⏎     for i in u['issues']: ⏎         print(u['tag'], i['site']['lean_term'] in t) ⏎ "

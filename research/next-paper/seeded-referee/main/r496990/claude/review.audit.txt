@@ -1,0 +1,17 @@
+Clean-room audit for w1580: 13 tool calls; 0 touch a path outside /work, 0 use the network, 7 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1580.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md
+   2. Bash: cd /work/bundles/x/statements; for f in s001681 s008409 s010668 s043618; do echo "=== $f"; cat -n $f.lean; echo; cat /work/common/specs/$f.json; done
+   3. Bash: cd /work/bundles/x/statements; cat -n s001681.lean s008409.lean; cat /work/common/specs/s001681.json /work/common/specs/s008409.json
+   4. Bash: cd /work/bundles/x/statements; for f in s010668 s043618 s054111 s058195 s268812 s307535; do echo "=== $f"; grep -n -A3 '^-- 1\.' $f.lean; python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k:d[k] for k in d if k not in ('test',)}))" /work/common/specs/$f.json; done
+   5. Write: /tmp/show.py   <-- tmp: /tmp/show.py
+   6. Bash: python3 -I /tmp/show.py s010668 s043618 s054111 s058195 s268812 s307535   <-- tmp: /tmp/show.py
+   7. Bash: python3 -I /tmp/show.py s382758 s405093 s481373 s489310 s530674 s554719 s712424   <-- tmp: /tmp/show.py
+   8. Bash: python3 -I /tmp/show.py s714834 s733001 s745902 s820747 s853282 s857681   <-- tmp: /tmp/show.py
+   9. Bash: python3 -I /tmp/show.py s886293 s890699 s962280 s966678   <-- tmp: /tmp/show.py
+  10. Grep: /work/bundles/x/statements
+  11. Write: /tmp/mk.py   <-- tmp: /tmp/mk.py
+  12. Bash: python3 -I /tmp/mk.py && python3 -I -c "import json;d=json.load(open('/work/review.json'));print([u['tag'] for u in d['units']])"   <-- tmp: /tmp/mk.py
+  13. Bash: cd /work && python3 -I -c " ⏎ import json ⏎ d=json.load(open('review.json')) ⏎ for u in d['units']: ⏎     t=open('bundles/x/statements/%s.lean'%u['tag']).read() ⏎     for i in u['issues']: ⏎         print(u['tag'], i['site']['lean_term'] in t) ⏎ "

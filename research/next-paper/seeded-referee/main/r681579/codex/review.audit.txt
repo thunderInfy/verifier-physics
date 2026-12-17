@@ -1,0 +1,15 @@
+Clean-room audit for w1581: 11 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1581.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt.md,spec-format-excerpt.md,functions.md}; do echo $f; cat -n $f; done; wc -cl bundles/x/statements/*.lean; cat -n bundles/x/statements/s059284.lean
+   3. Bash: for tag in s059284 s072224 s094769 s124903 s144808 s178125 s313213 s361212; do echo "==== $tag"; cat -n common/specs/$tag.json; cat -n bundles/x/statements/$tag.lean | sed -n '9,10p;11,15{ /↦/p; }; /-- 1./,/-- 2./p; /4. Decoded/,$p'; done
+   4. Bash: for tag in s406428 s416879 s420839 s435849 s483214 s536966 s571890 s574987; do echo "==== $tag"; cat -n common/specs/$tag.json; cat -n bundles/x/statements/$tag.lean | sed -n '9,10p;11,15{ /↦/p; }; /-- 1./,/-- 2./p; /4. Decoded/,$p'; done
+   5. Bash: for tag in s590287 s682604 s765859 s790994 s868140 s898876 s980174 s990021 s999450; do echo "==== $tag"; cat -n common/specs/$tag.json; cat -n bundles/x/statements/$tag.lean | sed -n '9,10p;11,15{ /↦/p; }; /-- 1./,/-- 2./p; /4. Decoded/,$p'; done
+   6. Bash: for tag in s059284 s980174 s990021 s178125 s124903 s416879; do cat -n bundles/x/statements/$tag.lean; done
+   7. Bash: for f in bundles/x/statements/*.lean; do sed -n '3p;/^  .*[∀∃]/p' "$f" | head -2; done
+   8. Bash: cat -n common/claimkinds-excerpt.md; cat -n common/spec-format-excerpt.md | sed -n '50,85p'
+   9. Bash: python3 - <<'PY' ⏎ import json ⏎ print(json.dumps({f:open(f).read().splitlines() for f in ["common/lib/PhysVerify/Scheme.lean","common/claimkinds-excerpt.md","common/spec-format-excerpt.md","common/functions.md","common/specs/s059284.json","bundles/x/statements/s059284.lean","common/specs/s072224.js
+  10. Bash: cat > /work/review.json <<'REVIEW_END' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s059284", ⏎       "spec": "common/specs/s059284.json", ⏎       "kind": "consistent", ⏎       "encoding": "match", ⏎       "meaning": "match", ⏎       "verdict": "match", ⏎       "issues": [], ⏎       "notes": "See cons
+  11. Bash: python3 - <<'PY' ⏎ import json,re ⏎ from collections import Counter ⏎ from pathlib import Path ⏎ data=json.loads(Path("review.json").read_text()) ⏎ assert set(data)=={'units','overall_notes'} ⏎ tags=["s059284","s072224","s094769","s124903","s144808","s178125","s313213","s361212","s406428","s416879",

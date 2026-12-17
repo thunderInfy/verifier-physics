@@ -1,0 +1,6 @@
+Clean-room audit for w1627: 2 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1627.jsonl
+
+   1. Bash: python3 -I /work/b1.py /work --reference /work/ref --out /work/b1.json
+   2. Bash: python3 -c "import json;json.load(open('/work/b1.json','rb'))" && python3 -c "import hashlib;print(hashlib.sha256(open('/work/b1.json','rb').read()).hexdigest())"

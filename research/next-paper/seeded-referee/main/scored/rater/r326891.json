@@ -1,0 +1,711 @@
+{
+ "aggregates": {
+  "abstentions": {
+   "all": {
+    "missing": 0,
+    "n": 24,
+    "unclear": 0
+   },
+   "by_kind": {
+    "faithful": {
+     "missing": 0,
+     "n": 9,
+     "unclear": 0
+    },
+    "target": {
+     "missing": 0,
+     "n": 15,
+     "unclear": 0
+    }
+   },
+   "by_polarity": {
+    "all": {
+     "leading_neg": {
+      "missing": 0,
+      "n": 6,
+      "unclear": 0
+     },
+     "no_leading_neg": {
+      "missing": 0,
+      "n": 18,
+      "unclear": 0
+     }
+    },
+    "faithful": {
+     "leading_neg": {
+      "missing": 0,
+      "n": 2,
+      "unclear": 0
+     },
+     "no_leading_neg": {
+      "missing": 0,
+      "n": 7,
+      "unclear": 0
+     }
+    },
+    "target": {
+     "leading_neg": {
+      "missing": 0,
+      "n": 4,
+      "unclear": 0
+     },
+     "no_leading_neg": {
+      "missing": 0,
+      "n": 11,
+      "unclear": 0
+     }
+    }
+   },
+   "targets_by_item_stratum": {
+    "S2": {
+     "missing": 0,
+     "n": 11,
+     "unclear": 0
+    },
+    "S3": {
+     "missing": 0,
+     "n": 3,
+     "unclear": 0
+    },
+    "anchor": {
+     "missing": 0,
+     "n": 1,
+     "unclear": 0
+    }
+   },
+   "targets_by_stratum": {
+    "S1": {
+     "missing": 0,
+     "n": 2,
+     "unclear": 0
+    },
+    "S2": {
+     "missing": 0,
+     "n": 11,
+     "unclear": 0
+    },
+    "S3": {
+     "missing": 0,
+     "n": 14,
+     "unclear": 0
+    }
+   }
+  },
+  "crossed_unclear": {
+   "caught_location_dropped_unclear_as_caught": {
+    "k": 15,
+    "n": 15
+   },
+   "caught_location_dropped_unclear_as_not_caught": {
+    "k": 15,
+    "n": 15
+   },
+   "caught_unclear_as_caught": {
+    "k": 14,
+    "n": 15
+   },
+   "caught_unclear_as_not_caught": {
+    "k": 14,
+    "n": 15
+   },
+   "false_alarms_unclear_as_flagged": {
+    "k": 0,
+    "n": 9
+   },
+   "false_alarms_unclear_as_not_flagged": {
+    "k": 0,
+    "n": 9
+   }
+  },
+  "faithful_false_alarms": {
+   "k": 0,
+   "n": 9,
+   "rate": 0.0,
+   "sensitivity_excl_unclear_missing": {
+    "dropped_unclear_missing": 0,
+    "k": 0,
+    "n": 9,
+    "rate": 0.0
+   }
+  },
+  "malformed": {
+   "issues_not_a_list": 0,
+   "over_issue_cap": 0
+  },
+  "targets_caught": {
+   "k": 14,
+   "n": 15,
+   "rate": 0.933333,
+   "sensitivity_excl_unclear_missing": {
+    "dropped_unclear_missing": 0,
+    "k": 14,
+    "n": 15,
+    "rate": 0.933333
+   }
+  },
+  "targets_caught_location_dropped": {
+   "k": 15,
+   "n": 15,
+   "rate": 1.0,
+   "sensitivity_excl_unclear_missing": {
+    "dropped_unclear_missing": 0,
+    "k": 15,
+    "n": 15,
+    "rate": 1.0
+   }
+  },
+  "targets_located": {
+   "k": 14,
+   "n": 15
+  }
+ },
+ "bundle": "r326891",
+ "duplicate_tags": [],
+ "extra_tags": [],
+ "format": "seeded-referee item scores, v1",
+ "items": [
+  {
+   "atom": "C",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s225950",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "C12",
+   "kind": "target",
+   "leading_neg": true,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "C",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s869700",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "C14",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "C",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s708004",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "C39",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "D",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s668644",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "D03",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "hypothesis",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "D",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s675579",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "D06",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "hypothesis",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "D",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s480167",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "D08",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "hypothesis",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "N",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s215051",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "N04",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "negation",
+   "strata": [
+    "S3"
+   ],
+   "stratum": "S3",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "N",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s536764",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "N05",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "negation",
+   "strata": [
+    "S3"
+   ],
+   "stratum": "S3",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "N",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s039669",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "N07",
+   "kind": "target",
+   "leading_neg": true,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S3"
+   ],
+   "stratum": "S3",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "O",
+   "caught": false,
+   "caught_location_dropped": true,
+   "file_id": "s368035",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "O10",
+   "kind": "target",
+   "leading_neg": false,
+   "located": false,
+   "located_by_issue": [],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "O",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s851880",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "O19",
+   "kind": "target",
+   "leading_neg": true,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "O",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s488832",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "O20",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "O",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s097332",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "O32",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "O",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s488998",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "O45",
+   "kind": "target",
+   "leading_neg": true,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "body",
+   "strata": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "stratum": "S2",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": "Q-a",
+   "caught": true,
+   "caught_location_dropped": true,
+   "file_id": "s117818",
+   "flagged": true,
+   "issues_malformed": false,
+   "item_id": "Qa05",
+   "kind": "target",
+   "leading_neg": false,
+   "located": true,
+   "located_by_issue": [
+    0
+   ],
+   "missing_reason": null,
+   "n_issues": 1,
+   "over_issue_cap": false,
+   "slot": "parameters",
+   "strata": [],
+   "stratum": "anchor",
+   "verdict": "mismatch",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s571274",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "R15",
+   "kind": "faithful",
+   "leading_neg": false,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s148424",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "R29",
+   "kind": "faithful",
+   "leading_neg": false,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s488064",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "R43",
+   "kind": "faithful",
+   "leading_neg": false,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s290940",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "U05",
+   "kind": "faithful",
+   "leading_neg": false,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s112036",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "U23",
+   "kind": "faithful",
+   "leading_neg": false,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s190400",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "U32",
+   "kind": "faithful",
+   "leading_neg": true,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s509823",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "U44",
+   "kind": "faithful",
+   "leading_neg": false,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s257627",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "U45",
+   "kind": "faithful",
+   "leading_neg": true,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  },
+  {
+   "atom": null,
+   "false_alarm": false,
+   "file_id": "s618509",
+   "flagged": false,
+   "issues_malformed": false,
+   "item_id": "U47",
+   "kind": "faithful",
+   "leading_neg": false,
+   "missing_reason": null,
+   "n_issues": 0,
+   "over_issue_cap": false,
+   "strata": [],
+   "stratum": "none",
+   "verdict": "match",
+   "verdict_raw": null
+  }
+ ],
+ "key_sha256": "8fefcd55b6935bf6a7055344ac1df0901661362c01e6a4ba12ada396e58c2dca",
+ "malformed_units": 0,
+ "parse_error": null,
+ "rater": "codex",
+ "review_sha256": "e477522d5a1a5e20f91f05ecb62cc3c77cccfa7ba3df4e153c8d3e6545b1b244",
+ "run": "main"
+}

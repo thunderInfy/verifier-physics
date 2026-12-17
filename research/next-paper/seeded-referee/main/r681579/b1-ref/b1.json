@@ -1,0 +1,363 @@
+{
+ "units": [
+  {
+   "tag": "s059284",
+   "spec": "common/specs/s059284.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s072224",
+   "spec": "common/specs/s072224.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s094769",
+   "spec": "common/specs/s094769.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s124903",
+   "spec": "common/specs/s124903.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The restriction nu < 1 excludes cases from the required parameter or state premises (0 ≤ nu, nu ≤ 1).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "nu < 1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s144808",
+   "spec": "common/specs/s144808.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s178125",
+   "spec": "common/specs/s178125.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The quantifier for nu is ∃ where the claim requires ∀.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "parameters",
+      "lean_term": "∃"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s313213",
+   "spec": "common/specs/s313213.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s361212",
+   "spec": "common/specs/s361212.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s406428",
+   "spec": "common/specs/s406428.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 0 where the claim requires 1.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "0"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s416879",
+   "spec": "common/specs/s416879.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s420839",
+   "spec": "common/specs/s420839.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s435849",
+   "spec": "common/specs/s435849.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s483214",
+   "spec": "common/specs/s483214.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s536966",
+   "spec": "common/specs/s536966.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s571890",
+   "spec": "common/specs/s571890.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The restriction nu ≤ (1 / 2) excludes cases from the required parameter or state premises (0 ≤ nu, nu ≤ 1).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "1 / 2"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s574987",
+   "spec": "common/specs/s574987.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s590287",
+   "spec": "common/specs/s590287.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s682604",
+   "spec": "common/specs/s682604.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 1 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s765859",
+   "spec": "common/specs/s765859.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "weaker than claimed",
+     "what": "The quantifier for nu is ∃ where the claim requires ∀.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "parameters",
+      "lean_term": "∃"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s790994",
+   "spec": "common/specs/s790994.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s868140",
+   "spec": "common/specs/s868140.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s898876",
+   "spec": "common/specs/s898876.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s980174",
+   "spec": "common/specs/s980174.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 3 - nu * (((w 3 + w 2) / 2 - (w 2 - w 3) / 2) - ((w 1 + w 3) / 2 - (w 3 - w 1) / 2)) where the claim requires w 2 - nu * (((w 2 + w 3) / 2 - (w 3 - w 2) / 2) - ((w 1 + w 2) / 2 - (w 2 - w 1) / 2)).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 3 - nu * (((w 3 + w 2) / 2 - (w 2 - w 3) / 2) - ((w 1 + w 3) / 2 - (w 3 - w 1) / 2))"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s990021",
+   "spec": "common/specs/s990021.json",
+   "kind": "positive_under_cfl",
+   "encoding": "unclear",
+   "meaning": "unclear",
+   "verdict": "unclear",
+   "issues": [],
+   "notes": "Unsupported conclusion ¬ Scheme.NonnegComb (fun w => w 2 - ν * (w 2 - w 1))"
+  },
+  {
+   "tag": "s999450",
+   "spec": "common/specs/s999450.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  }
+ ],
+ "overall_notes": []
+}

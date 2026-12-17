@@ -1,0 +1,27 @@
+Clean-room audit for w1601: 23 tool calls; 0 touch a path outside /work, 0 use the network, 18 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1601.jsonl
+
+   1. Bash: cd /work/common; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md; cat -n lib/PhysVerify/Scheme.lean
+   2. Bash: cd /work; for t in s007722 s016321 s124260 s143677 s153186; do echo "=== $t"; cat common/specs/$t.json; echo; cat -n bundles/x/statements/$t.lean; done
+   3. Bash: cd /work && for t in s007722 s016321 s124260 s143677 s153186; do echo "=== $t"; cat common/specs/$t.json; echo; cat -n bundles/x/statements/$t.lean; done
+   4. Bash: cd /work && cat common/specs/s007722.json bundles/x/statements/s007722.lean common/specs/s016321.json bundles/x/statements/s016321.lean
+   5. Bash: cat > /tmp/show.sh <<'EOF' ⏎ for t in "$@"; do echo "=================== $t"; python3 -c "import json,sys;d=json.load(open('common/specs/'+sys.argv[1]+'.json'));d.pop('test',None);print(json.dumps(d))" $t; grep -n "↦" bundles/x/statements/$t.lean | tr '\n' ' '; echo; awk '/^-- 1\./{p=1} /^-- 2\./{p=   <-- tmp: /tmp/show.sh
+   6. Write: /tmp/show.py   <-- tmp: /tmp/show.py
+   7. Bash: python3 /tmp/show.py s124260 s143677 s153186 s212995 s220039   <-- tmp: /tmp/show.py
+   8. Bash: python3 /tmp/show.py s248176 s260360 s317462 s326961 s435687 s476604   <-- tmp: /tmp/show.py
+   9. Bash: python3 /tmp/show.py s528882 s628568 s635122 s639549 s662928 s726628   <-- tmp: /tmp/show.py
+  10. Bash: python3 /tmp/show.py s783883 s802373 s816695 s837121 s928842 s982337   <-- tmp: /tmp/show.py
+  11. Write: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  12. Bash: python3 /tmp/chk.py   <-- tmp: /tmp/chk.py
+  13. Edit: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  14. Bash: python3 /tmp/chk.py   <-- tmp: /tmp/chk.py
+  15. Bash: sed -i 's/\[A-Za-z_\]\[A-Za-z_0-9\]\*/[A-Za-z_ν][A-Za-z_0-9]*/; s/re.match(r.\[A-Za-z_\\d\]|Real., p)/re.match(r"[A-Za-z_ν\\d]|Real", p)/' /tmp/chk.py && grep -n "ν" /tmp/chk.py | head -3 && python3 /tmp/chk.py   <-- tmp: /tmp/chk.py
+  16. Edit: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  17. Edit: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  18. Bash: python3 /tmp/chk.py   <-- tmp: /tmp/chk.py
+  19. Grep: /work/bundles/x/statements
+  20. Write: /tmp/gen.py   <-- tmp: /tmp/gen.py
+  21. Bash: python3 /tmp/gen.py && python3 -m json.tool /work/review.json > /dev/null && echo valid   <-- tmp: /tmp/gen.py
+  22. Write: /tmp/v.py   <-- tmp: /tmp/v.py
+  23. Bash: python3 /tmp/v.py   <-- tmp: /tmp/v.py

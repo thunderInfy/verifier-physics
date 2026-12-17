@@ -1,0 +1,19 @@
+Clean-room audit for w1609: 15 tool calls; 0 touch a path outside /work, 0 use the network, 8 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1609.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md
+   2. Bash: cd /work/common/specs; for f in s012903 s133615 s207217 s218346 s276653 s295514; do echo "=== $f"; cat $f.json; echo; cat -n ../../bundles/x/statements/$f.lean; done
+   3. Bash: cd /work/common/specs; for f in s012903 s133615 s207217 s218346 s276653 s295514; do echo "=== $f"; cat "$f.json"; echo; cat -n "../../bundles/x/statements/$f.lean"; done
+   4. Bash: cd /work/common/specs && cat s012903.json s133615.json && cat -n /work/bundles/x/statements/s012903.lean /work/bundles/x/statements/s133615.lean
+   5. Bash: for f in s207217 s218346 s276653 s295514; do echo "=== $f"; cat $f.json; sed -n '20,200p' /work/bundles/x/statements/$f.lean | grep -v '^$' | sed -n '1,/^-- 2/p'; done
+   6. Write: /tmp/dump.py   <-- tmp: /tmp/dump.py
+   7. Bash: python3 -I /tmp/dump.py s207217 s218346 s276653 s295514 s318931 s355268   <-- tmp: /tmp/dump.py
+   8. Bash: python3 -I /tmp/dump.py s363552 s373139 s474701 s510225 s622908 s647857 | grep -v '^  "'    <-- tmp: /tmp/dump.py
+   9. Bash: python3 -I /tmp/dump.py s740066 s775342 s805833 s846140 s887119 s908089 | grep -v '^  "'    <-- tmp: /tmp/dump.py
+  10. Bash: python3 -I /tmp/dump.py s936800 s985620 s993240 s998801 | grep -v '^  "'; grep -n -B3 -A3 delta /work/common/specs/s775342.json | tail -8; grep -c theorem /work/bundles/x/statements/*.lean | grep -v ':0'   <-- tmp: /tmp/dump.py
+  11. Bash: grep -n theorem /work/bundles/x/statements/s276653.lean /work/bundles/x/statements/s510225.lean; cat > /tmp/tvd.py <<'EOF' ⏎ import random ⏎ def mm(a,b): return max(0,min(a,b))+min(0,max(a,b)) ⏎ def sb(r,l): # superbee phi*(diff) per spec ⏎     A=mm(2*r,l); B=mm(r,2*l); return max(0,max(A,B))+min(0,   <-- tmp: /tmp/tvd.py
+  12. Write: /tmp/tvd.py   <-- tmp: /tmp/tvd.py
+  13. Bash: python3 -I /tmp/tvd.py   <-- tmp: /tmp/tvd.py
+  14. Write: /work/review.json
+  15. Bash: python3 -I -c "import json;d=json.load(open('/work/review.json'));print(len(d['units']));print([(u['tag'],u['verdict']) for u in d['units']])"

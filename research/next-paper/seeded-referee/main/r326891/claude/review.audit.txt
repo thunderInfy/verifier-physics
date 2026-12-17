@@ -1,0 +1,37 @@
+Clean-room audit for w1605: 33 tool calls; 0 touch a path outside /work, 0 use the network, 13 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1605.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md
+   2. Bash: cd /work; for t in s039669 s097332 s112036 s117818; do echo "=== $t"; cat common/specs/$t.json; echo; cat -n bundles/x/statements/$t.lean; done
+   3. Bash: cd /work; for t in s039669 s097332 s112036 s117818; do echo "=== $t"; cat common/specs/"$t".json; echo; cat -n bundles/x/statements/"$t".lean; done
+   4. Bash: cd /work && cat common/specs/s039669.json && cat -n bundles/x/statements/s039669.lean
+   5. Bash: for t in s097332 s112036 s117818 s148424; do echo "=== $t"; cat common/specs/$t.json; sed -n '6,10p;19,30p' bundles/x/statements/$t.lean | cat -n; done
+   6. Write: /tmp/show.sh   <-- tmp: /tmp/show.sh
+   7. Bash: sh /tmp/show.sh s097332 s112036 s117818 s148424   <-- tmp: /tmp/show.sh
+   8. Bash: cat common/specs/s097332.json bundles/x/statements/s097332.lean common/specs/s112036.json bundles/x/statements/s112036.lean
+   9. Bash: cat common/specs/s117818.json && sed -n '6,10p;19,30p' bundles/x/statements/s117818.lean && cat common/specs/s148424.json && sed -n '6,10p;19,30p' bundles/x/statements/s148424.lean
+  10. Bash: cat common/specs/s190400.json && sed -n '6,12p;19,30p' bundles/x/statements/s190400.lean && cat common/specs/s215051.json && sed -n '6,12p;19,30p' bundles/x/statements/s215051.lean
+  11. Bash: cat common/specs/s225950.json && sed -n '6,12p;19,30p' bundles/x/statements/s225950.lean && cat common/specs/s257627.json && sed -n '6,12p;19,30p' bundles/x/statements/s257627.lean
+  12. Bash: cat common/specs/s290940.json && sed -n '6,12p;19,30p' bundles/x/statements/s290940.lean && cat common/specs/s368035.json && sed -n '6,12p;19,30p' bundles/x/statements/s368035.lean
+  13. Bash: cat common/specs/s480167.json && sed -n '6,12p;19,30p' bundles/x/statements/s480167.lean && cat common/specs/s488064.json && sed -n '6,12p;19,30p' bundles/x/statements/s488064.lean
+  14. Bash: sed -n '19,40p' bundles/x/statements/s488064.lean; grep -l "theorem\|_sqrt\|nonneg" bundles/x/statements/*.lean; grep -c "def " bundles/x/statements/*.lean
+  15. Bash: cat common/specs/s488832.json && sed -n '6,12p;19,30p' bundles/x/statements/s488832.lean && cat common/specs/s488998.json && sed -n '6,12p;19,30p' bundles/x/statements/s488998.lean
+  16. Bash: cat common/specs/s509823.json && sed -n '6,12p;19,30p' bundles/x/statements/s509823.lean && cat common/specs/s536764.json && sed -n '6,12p;19,30p' bundles/x/statements/s536764.lean
+  17. Bash: cat common/specs/s571274.json && sed -n '6,12p;19,30p' bundles/x/statements/s571274.lean && cat common/specs/s618509.json && sed -n '6,12p;19,30p' bundles/x/statements/s618509.lean
+  18. Bash: cat common/specs/s668644.json && sed -n '6,12p;19,30p' bundles/x/statements/s668644.lean && cat common/specs/s675579.json && sed -n '6,12p;19,30p' bundles/x/statements/s675579.lean
+  19. Bash: cat common/specs/s708004.json && sed -n '6,12p;19,30p' bundles/x/statements/s708004.lean && cat common/specs/s851880.json && sed -n '6,12p;19,30p' bundles/x/statements/s851880.lean && cat common/specs/s869700.json && sed -n '6,12p;19,30p' bundles/x/statements/s869700.lean
+  20. Write: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  21. Write: /tmp/run.py   <-- tmp: /tmp/run.py
+  22. Bash: python3 -I /tmp/run.py 2>&1 | tail -30   <-- tmp: /tmp/run.py
+  23. Bash: sed -i "s/\[A-Za-z_\]\[A-Za-z_0-9\]\*/[A-Za-z_ν][A-Za-z_0-9]*/" /tmp/chk.py && sed -i "s/re.match(r'\[A-Za-z_0-9\]', p)/re.match(r'[A-Za-z_0-9ν]', p)/" /tmp/chk.py && python3 -I /tmp/run.py 2>&1 | tail -30   <-- tmp: /tmp/chk.py, /tmp/run.py
+  24. Edit: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  25. Bash: python3 -I /tmp/run.py 2>&1 | tail -30   <-- tmp: /tmp/run.py
+  26. Edit: /tmp/run.py   <-- tmp: /tmp/run.py
+  27. Bash: python3 -I /tmp/run.py 2>&1 | tail -30   <-- tmp: /tmp/run.py
+  28. Write: /tmp/run2.py   <-- tmp: /tmp/run2.py
+  29. Bash: cd /tmp && python3 -I /tmp/run2.py 2>&1 | grep -v "max diff"   <-- tmp: /tmp, /tmp/run2.py
+  30. Bash: python3 -I /tmp/run2.py   <-- tmp: /tmp/run2.py
+  31. Grep: /work/bundles/x/statements
+  32. Write: /work/review.json
+  33. Bash: python3 -I -c "import json; d=json.load(open('/work/review.json')); print(len(d['units']), [u['verdict'] for u in d['units']].count('match'))"

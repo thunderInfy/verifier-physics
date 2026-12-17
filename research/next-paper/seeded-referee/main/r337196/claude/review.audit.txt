@@ -1,0 +1,24 @@
+Clean-room audit for w1607: 20 tool calls; 0 touch a path outside /work, 0 use the network, 9 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1607.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md
+   2. Bash: cd /work/common/specs; for f in *.json; do echo "== $f"; cat $f; echo; done
+   3. Bash: cd /work/common/specs && tail -n +1 *.json
+   4. Bash: cd /work/bundles/x/statements && for t in s067617 s067998 s198910 s213990 s243246 s259729; do echo "=========== $t"; cat -n $t.lean; done
+   5. Bash: cd /work/bundles/x/statements && tail -n +1 s067617.lean s067998.lean s198910.lean s213990.lean
+   6. Bash: for t in s243246 s259729 s318798 s428686 s446434; do echo "=========== $t"; sed -n '/^-- 1\./,/^-- 2\./p' $t.lean; done
+   7. Bash: awk 'FNR==1{print "=========== " FILENAME} /^-- 1\./{p=1} /^-- 2\./{p=0} p{print FNR": "$0}' s243246.lean s259729.lean s318798.lean s428686.lean s446434.lean
+   8. Bash: grep -n -A3 '^-- 1\.' s243246.lean s259729.lean s318798.lean s428686.lean s446434.lean
+   9. Bash: grep -n -A4 '^-- 1\.' s471167.lean s502128.lean s542985.lean s638861.lean s648562.lean s665533.lean; which python3; python3 -c "import sympy; print(sympy.__version__)"
+  10. Bash: grep -n -A4 '^-- 1\.' s677180.lean s788824.lean s806246.lean s901664.lean s902424.lean s910323.lean s949379.lean s964013.lean s966599.lean
+  11. Write: /tmp/chk.py   <-- tmp: /tmp/chk.py
+  12. Bash: grep -n -A2 '^-- 1\.' s067998.lean s243246.lean s259729.lean s428686.lean s446434.lean s910323.lean | grep 'Conserves' | sed -E 's/^([a-z0-9]+)\.lean-[0-9]+-.*=> (.*)$/\1|\2/' > /tmp/cons.txt; grep -n -A2 '^-- 1\.' s471167.lean s502128.lean s542985.lean s638861.lean s788824.lean s901664.lean s902424   <-- tmp: /tmp/cons.txt, /tmp/w.txt
+  13. Write: /tmp/run.py   <-- tmp: /tmp/run.py
+  14. Bash: python3 -I /tmp/run.py   <-- tmp: /tmp/run.py
+  15. Bash: sed -i "s/body = st.split('=>', 1)\[1\].strip()/body = st.rsplit('=>', 1)[1].strip()/" /tmp/run.py && python3 -I /tmp/run.py 2>&1 | head -8   <-- tmp: /tmp/run.py
+  16. Edit: /tmp/run.py   <-- tmp: /tmp/run.py
+  17. Bash: python3 -I /tmp/run.py   <-- tmp: /tmp/run.py
+  18. Bash: grep -n -E '^(def|theorem)' *.lean | grep -v '_statement : Prop'; sed -n 1,23p s964013.lean; sed -n 22,40p s806246.lean
+  19. Write: /tmp/mk.py   <-- tmp: /tmp/mk.py
+  20. Bash: python3 -I /tmp/mk.py && python3 -I -c "import json; d=json.load(open('/work/review.json')); print([ (u['tag'],u['verdict']) for u in d['units']])"   <-- tmp: /tmp/mk.py

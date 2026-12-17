@@ -1,0 +1,17 @@
+Clean-room audit for w1582: 13 tool calls; 0 touch a path outside /work, 0 use the network, 2 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1582.jsonl
+
+   1. Bash: cd /work/common; cat lib/PhysVerify/Scheme.lean; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md
+   2. Bash: cd /work/common/specs; for f in *.json; do echo "== $f"; cat $f; echo; done
+   3. Bash: cd /work/bundles/x/statements; for f in s059284 s072224 s094769 s124903 s144808; do echo "=========== $f"; cat -n $f.lean; done
+   4. Bash: cd /work/common/specs && tail -n +1 *.json
+   5. Bash: cd /work/bundles/x/statements && for f in s059284 s072224 s094769 s124903 s144808 s178125; do echo "=========== $f"; cat -n "$f.lean"; done
+   6. Bash: cd /work/bundles/x/statements && grep -n "" s059284.lean s072224.lean s094769.lean s124903.lean s144808.lean s178125.lean
+   7. Bash: for t in s313213 s361212 s406428 s416879 s420839 s435849 s483214 s536966 s571890 s574987; do echo "=== $t"; awk '/^-- 1. The statement/{p=1} /^-- 2\./{p=0} p{print FILENAME":"FNR": "$0}' $t.lean; done
+   8. Bash: grep -n -A3 "^-- 1. The statement" s313213.lean s361212.lean s406428.lean s416879.lean s420839.lean s435849.lean s483214.lean s536966.lean s571890.lean s574987.lean
+   9. Bash: grep -n -A4 "^-- 1. The statement" s590287.lean s682604.lean s765859.lean s790994.lean s868140.lean s898876.lean s980174.lean s990021.lean s999450.lean
+  10. Bash: mkdir -p /tmp/rv && cat > /tmp/rv/mk.py <<'EOF' ⏎ import json ⏎ U=[] ⏎ def u(tag,kind,enc,mean,issues=(),notes=""): ⏎     v="mismatch" if "mismatch" in (enc,mean) else ("unclear" if "unclear" in (enc,mean) else "match") ⏎     U.append(dict(tag=tag,spec=f"common/specs/{tag}.json",kind=kind,encoding=e   <-- tmp: /tmp/rv, /tmp/rv/mk.py
+  11. Bash: ls /tmp/rv 2>/dev/null; echo ok   <-- tmp: /tmp/rv
+  12. Write: /work/review.json
+  13. Bash: python3 -I -c "import json;d=json.load(open('/work/review.json'));print(len(d['units']),sum(u['verdict']=='mismatch' for u in d['units']))"

@@ -1,0 +1,16 @@
+Clean-room audit for w1602: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1602.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$f"; nl -ba "$f"; done ⏎ wc -c common/specs/* bundles/x/statements/*
+   3. Bash: for f in common/specs/*.json; do echo "$f"; nl -ba "$f"; done
+   4. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; nl -ba "$f" | head -n 17; done
+   5. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; nl -ba "$f" | sed -n '18,$p' | sed '/Part 2\|## 2/,$d'; done
+   6. Bash: for f in bundles/x/statements/*.lean; do t=$(basename "$f" .lean); echo "$t"; grep -nE '"(flux|numerical_flux|update|a)"' "common/specs/$t.json"; grep -n -A3 -E '("tvd_cfl"|"positive_cfl"|"entropy_stability")' "common/specs/$t.json" | head -n 4; grep -n -A1 '^def ' "$f"; done
+   7. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ def line(tag): ⏎  return Path(f'bundles/x/statements/s{tag}.lean').read_text().split(' : Prop :=\n')[1].splitlines()[0].strip() ⏎ def mm(x,y): return f'(max 0 (min {x} {y}) + min 0 (max {x} {y}))' ⏎ def slopes(k): ⏎  return f'(w {k+1} - w {k})', f'(w {k}
+   8. Bash: nl -ba common/claimkinds-excerpt.md | sed -n '20,49p;61,75p' ⏎ nl -ba common/spec-format-excerpt.md | sed -n '8,17p;51,75p'
+   9. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ for p in sorted(Path('bundles/x/statements').glob('*.lean')): ⏎  line=p.read_text().split(' : Prop :=\n')[1].splitlines()[0].strip() ⏎  print(p.stem,line[:60],line.count('(')-line.count(')')) ⏎ PY
+  10. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ S='common/lib/PhysVerify/Scheme.lean' ⏎ K='common/claimkinds-excerpt.md' ⏎ F='common/spec-format-excerpt.md' ⏎ M='common/functions.md' ⏎ C='conservative' ⏎ I='consistent' ⏎ P='positive_under_cfl' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle
+  11. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ S='common/lib/PhysVerify/Scheme.lean' ⏎ K='common/claimkinds-excerpt.md' ⏎ F='common/spec-format-excerpt.md' ⏎ M='common/functions.md' ⏎ C='conservative' ⏎ I='consistent' ⏎ P='positive_under_cfl' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle
+  12. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ S='common/lib/PhysVerify/Scheme.lean' ⏎ K='common/claimkinds-excerpt.md' ⏎ F='common/spec-format-excerpt.md' ⏎ M='common/functions.md' ⏎ C='conservative' ⏎ I='consistent' ⏎ P='positive_under_cfl' ⏎ T='tvd_under_cfl' ⏎ L='local_max_principle

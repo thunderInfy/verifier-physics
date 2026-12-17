@@ -1,0 +1,28 @@
+Clean-room audit for w1599: 24 tool calls; 0 touch a path outside /work, 0 use the network, 7 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1599.jsonl
+
+   1. Read: /work/common/lib/PhysVerify/Scheme.lean
+   2. Read: /work/common/claimkinds-excerpt.md
+   3. Read: /work/common/spec-format-excerpt.md
+   4. Read: /work/common/functions.md
+   5. Bash: cd /work/bundles/x/statements; for f in s064910 s089505 s113309 s113617 s149286; do echo "=== $f"; cat -n $f.lean; echo "--- spec"; cat /work/common/specs/$f.json; echo; done
+   6. Bash: cd /work/bundles/x/statements && wc -l *.lean && cat -n s064910.lean && cat /work/common/specs/s064910.json
+   7. Bash: sed -n '24,34p' s089505.lean s113309.lean s113617.lean s149286.lean && cat /work/common/specs/s089505.json /work/common/specs/s113309.json /work/common/specs/s113617.json /work/common/specs/s149286.json
+   8. Bash: python3 -I -c ' ⏎ import glob,re ⏎ for p in sorted(glob.glob("*.lean")): ⏎     t=open(p).read().splitlines() ⏎     s=[i for i,l in enumerate(t) if l.startswith("-- 1.")][0] ⏎     e=[i for i,l in enumerate(t) if l.startswith("-- 2.")][0] ⏎     print("=====",p) ⏎     for i in range(s,e): print(i+1, t[   <-- tmp: /tmp/stmts.txt
+   9. Grep: /work/bundles/x/statements
+  10. Read: /work/bundles/x/statements/s113309.lean
+  11. Read: /work/bundles/x/statements/s531839.lean
+  12. Read: /work/bundles/x/statements/s717743.lean
+  13. Read: /work/bundles/x/statements/s853703.lean
+  14. Bash: cd /work/common/specs && python3 -I -c " ⏎ import json,glob ⏎ for p in sorted(glob.glob('*.json')): ⏎     d=json.load(open(p)); print(p, json.dumps({k:v for k,v in d.items()})) ⏎ "
+  15. Write: /tmp/chk/chk.py   <-- tmp: /tmp/chk/chk.py
+  16. Write: /tmp/chk/extract.py   <-- tmp: /tmp/chk/extract.py
+  17. Bash: cd /tmp/chk && python3 -I extract.py && python3 -I chk.py cases.json   <-- tmp: /tmp/chk
+  18. Bash: python3 -I /tmp/chk/extract.py && python3 -I /tmp/chk/chk.py /tmp/chk/cases.json   <-- tmp: /tmp/chk/cases.json, /tmp/chk/chk.py, /tmp/chk/extract.py
+  19. Edit: /tmp/chk/extract.py   <-- tmp: /tmp/chk/extract.py
+  20. Bash: python3 -I /tmp/chk/extract.py && python3 -I /tmp/chk/chk.py /tmp/chk/cases.json   <-- tmp: /tmp/chk/cases.json, /tmp/chk/chk.py, /tmp/chk/extract.py
+  21. Grep: /work/bundles/x/statements
+  22. Write: /work/review.json
+  23. Edit: /work/review.json
+  24. Bash: python3 -I -c "import json;d=json.load(open('/work/review.json'));print(len(d['units']));print([(u['tag'],u['verdict']) for u in d['units']])"

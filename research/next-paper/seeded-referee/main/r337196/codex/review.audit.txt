@@ -1,0 +1,15 @@
+Clean-room audit for w1606: 11 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1606.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/{claimkinds-excerpt.md,spec-format-excerpt.md,functions.md}; do echo $f; cat -n "$f"; done; wc -lc bundles/x/statements/* common/specs/*
+   3. Bash: for t in s067617 s198910 s213990 s318798 s648562 s665533 s677180 s966599; do echo "====$t"; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   4. Bash: for t in s067998 s243246 s259729 s428686 s446434 s910323; do echo "====$t"; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   5. Bash: for t in s471167 s788824 s949379 s638861; do echo "====$t"; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   6. Bash: for t in s502128 s542985 s901664 s902424 s806246 s964013; do echo "====$t"; cat -n common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   7. Bash: for f in bundles/x/statements/*; do echo $f; sed -n '/^-- 1\./,/^-- 2\./p' "$f" | sed -n '3p'; done
+   8. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json, difflib ⏎ def lean(t): ⏎     return Path('bundles/x/statements/s'+t+'.lean').read_text().split('-- 1. The statement.\n')[1].splitlines()[1].strip() ⏎ u='um2 um1 u0 up1 up2'.split() ⏎ w=['w '+str(i) for i in range(5)] ⏎ def mm(x,y): ⏎     ret
+   9. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ f=[Path('common')/p for p in ['lib/PhysVerify/Scheme.lean','claimkinds-excerpt.md','spec-format-excerpt.md','functions.md']] ⏎ f+=sorted(Path('common/specs').glob('s*.json'))+sorted(Path('bundles/x/statements').glob('s*.lean')) ⏎ print(json
+  10. Bash: python3 - <<'PY' ⏎ from fractions import Fraction as R ⏎ from itertools import chain ⏎ def mm(x,y):return max(0,min(x,y))+min(0,max(x,y)) ⏎ def c067998(x,y,delta): ⏎     s=abs(x+y)/2 ⏎     return (x*x+y*y)/4 - (s+((delta-s+abs(R(1,2)-s))/2)**2)*(y-x)/2 ⏎ u=list(map(R,[0,'1/2',1])) ⏎ err=sum(c067998(
+  11. Bash: cat > /work/review.json <<'REVIEW_END' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s067617", ⏎       "spec": "common/specs/s067617.json", ⏎       "kind": "consistent", ⏎       "encoding": "match", ⏎       "meaning": "match", ⏎       "verdict": "match", ⏎       "issues": [], ⏎       "notes": "With a =

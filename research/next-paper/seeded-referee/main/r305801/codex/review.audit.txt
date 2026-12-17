@@ -1,0 +1,17 @@
+Clean-room audit for w1598: 13 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1598.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo $f; nl -ba $f; done; wc -lc common/specs/* bundles/x/statements/*
+   3. Bash: for t in s064910 s089505 s113309 s113617 s149286; do echo =====$t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   4. Bash: for t in s064910 s089505 s113309 s113617 s149286; do echo $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   5. Bash: for t in s240896 s246053 s247773 s285284 s336078 s365708; do echo $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   6. Bash: for t in s368364 s429835 s460993 s492117 s531839 s551870; do echo $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   7. Bash: for t in s596255 s622953 s717743 s789165 s793705; do echo $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   8. Bash: for t in s853703 s854063 s913764; do echo $t; nl -ba common/specs/$t.json; nl -ba bundles/x/statements/$t.lean; done
+   9. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; sed -n '/^def /{n;p;}' "$f" | cut -c 1-400; done
+  10. Bash: python3 - <<'PY' ⏎ import json,pathlib ⏎ def mm(x,y): return f'(max 0 (min {x} {y}) + min 0 (max {x} {y}))' ⏎ def flux(i,c): ⏎     x,y=f'(w {i+1} - w {i})', f'(w {i} - w {i-1})' ⏎     p,q=mm(f'(2 * {x})', y), mm(x, f'(2 * {y})') ⏎     return f'(w {i} + {c} * (max 0 (max {p} {q}) + min 0 (min {p} {q}
+  11. Bash: nl -ba common/claimkinds-excerpt.md | sed -n '20,75p'; nl -ba common/lib/PhysVerify/Scheme.lean | sed -n '19,43p;57,71p'
+  12. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ files=['common/lib/PhysVerify/Scheme.lean','common/spec-format-excerpt.md','common/claimkinds-excerpt.md','common/functions.md'] ⏎ for t in '064910 089505 113309 113617 149286 240896 246053 247773 285284 336078 365708 368364 429835 460993 4
+  13. Bash: cat > /work/review.json <<'REVIEW_JSON_END' ⏎ { ⏎   "units": [ ⏎     { ⏎       "tag": "s064910", ⏎       "spec": "common/specs/s064910.json", ⏎       "kind": "positive_under_cfl", ⏎       "encoding": "mismatch", ⏎       "meaning": "match", ⏎       "verdict": "mismatch", ⏎       "issues": [ ⏎        
