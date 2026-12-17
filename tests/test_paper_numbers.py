@@ -378,9 +378,11 @@ def test_lean_stores_are_named_explicitly():
     max form two new consistency theorems, one of them proved with the planner's exact-root step):
     lean_measured_key_9df7d9435cbd.json, in one link at the same code, no theorem re-run and no verdict changed; the
     run at ff34f79 and its seven carried stores stay as the record of that run (its 686 theorem files are all among
-    the new 688, and the registry is the same). The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
+    the new 688, and the registry is the same). Then lean_measured_key_e155cd5068e9.json, a second link, to the code
+    without the shock-speed row of conservative (schemes/claims.py CLAIMS, 2026-12-17): the theorem files are the
+    same, and no verdict and no label differs. The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_9df7d9435cbd.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_e155cd5068e9.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_61e36eb.json"
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
@@ -388,6 +390,11 @@ def test_lean_stores_are_named_explicitly():
         "lean_measured_61e36eb.json", "lean_measured_61e36eb.json", 0, 1)
     assert c7["from_key"] == run2["key"] == cur2["key"] and "carried" not in run2
     assert (c7["claims_changed"], c7["checks_changed"]) == ([], [])
+    cur3 = json.loads(pn.MAIN_STORE.read_text())
+    c8 = cur3["carried"]
+    assert (c8["from"], c8["measured_store"], c8["theorems_rerun"], len(c8["chain"])) == (
+        "lean_measured_key_9df7d9435cbd.json", "lean_measured_61e36eb.json", 0, 2)
+    assert c8["from_key"] == cur2["key"] != cur3["key"] and (c8["claims_changed"], c8["checks_changed"]) == ([], [])
     real, now = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("ff34f79", "key_7e7607526bbd"))
     c0 = now["carried"]
     assert (c0["from"], c0["measured_store"], c0["theorems_rerun"], len(c0["chain"])) == (
@@ -1315,7 +1322,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_9df7d9435cbd.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_e155cd5068e9.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("61e36eb", "61e36eb")
     assert out["main: theorems re-run since the measured commit"] == "0"
@@ -1864,7 +1871,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "20\\,752", "29\\,299"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "20\\,750", "29\\,297"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]

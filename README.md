@@ -75,7 +75,7 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | Claim kind | Layer | Decided by | Lean meaning theorem |
 |---|---|---|---|
 | `consistent` | schemes | exact Python | none (gloss only) |
-| `conservative` | schemes | exact Python or float study | `conserves_of_telescoping` |
+| `conservative` | schemes | exact Python | `conserves_of_telescoping` |
 | `positive_under_cfl` | schemes | exact Python | `NonnegComb.step_nonneg` |
 | `entropy_stable_tadmor` | schemes | exact Python | none (gloss only) |
 | `selects_entropy_solution_semidiscrete` | schemes | exact Python | none (gloss only) |
@@ -180,7 +180,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Convergence report from the spec: the cited theorem ([K] as stated in [S], [CM]) and hypotheses H1-H11 of each scheme, each with what discharges it (a named Lean theorem, an exact check, an argument, an input, or nothing); run mode fills the run-level rows from the solver link | generator untrusted (checked byte for byte by the same `--check`); the report is evidence that points at checks, it decides nothing, and a hypothesis it does not certify says nothing about convergence | `physverify/spec/convergence.py`, `specs/generated/burgers/convergence_report.md` |
 | Link from a real solver to a checked scheme: PyClaw's classic solver on Burgers (`burgers_1D_py`, Clawpack 5.15.0). The flux link runs the pinned upstream file on exact inputs; the configuration check reads a setup script with `ast` (not Fortran kernels, not what a caller changes afterwards) and decides in exact arithmetic the fixed step, the CFL bound at Riemann data and a boundary certificate (hypotheses H7, H6, H11 of `research/milestone-burgers/CONVERGENCE_SCOPE.md`), and the class of the data (H10: L∞ and BV exactly; L1 only through an argued reduction to compactly supported data, `research/milestone-burgers/H10_REDUCTION.md`, whose two dependence cones it decides exactly). Each run gets a summary line: COVERED, COVERED (argued: ...) when a hypothesis holds only through that argued step, NOT COVERED (naming the hypotheses that fail: the cited theorem does not cover that run, which does not make it wrong) or UNDETERMINED. The run in `research/milestone/clawpack-link/` is float evidence | exact (tested, not proven) | `physverify/solvers/clawpack.py`, `physverify/solvers/hypotheses.py`, pins in `physverify/solvers/vendor/clawpack/PINS.json` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 20,752 of 29,299 code lines (71%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 20,750 of 29,297 code lines (71%) are trusted today.
 
 ## What is not verified
 
@@ -257,6 +257,7 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 20,752 of 29,299 c
 | [docs/claim-kinds.md](docs/claim-kinds.md) | every claim kind in full (generated) |
 | [docs/claim-kind-counts.md](docs/claim-kind-counts.md) | why the papers say 27, 36 and 47 claim kinds: what each number counts, and when each kind was added |
 | [docs/kind-exclusions.md](docs/kind-exclusions.md) | which kinds exclude part of their class (the audit of amendment (a)); only the order barrier does |
+| [docs/claims-necessity-sweep.md](docs/claims-necessity-sweep.md) | every row of the check-to-claim table, sound or not: does the check rest on a property the claim does not assert |
 | [docs/benchmarks.md](docs/benchmarks.md) | the benchmark sets, who read what, the canonical tally, the mutation run |
 | [docs/FAULTS.md](docs/FAULTS.md) | faults found, one row each with its status (not all are fixed) |
 | [docs/TRUST.md](docs/TRUST.md) | which function is trusted, which is re-checked and by what |

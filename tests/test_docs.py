@@ -11,7 +11,7 @@ PAGES = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
 EXPECTED_DOCS = {"FAULTS.md", "benchmarks.md", "claim-kinds.md", "class-theorems.md", "derivations.md",
                  "lean-certificates.md", "limiters.md", "reconstruction.md", "reconstruction-spec-format.md", "schemes.md", "spec-format.md", "systems.md", "theories.md",
                  "variational.md", "TRUST.md", "ALL_N_LAYER.md", "dev-rerun-wrong-fields.md",
-                 "kind-exclusions.md", "claim-kind-counts.md"}
+                 "kind-exclusions.md", "claim-kind-counts.md", "claims-necessity-sweep.md"}
 
 
 def _slug(heading: str) -> str:
@@ -60,7 +60,7 @@ def test_the_index_lists_every_docs_file():
 
 
 def test_the_front_page_stays_short():
-    assert len((ROOT / "README.md").read_text().splitlines()) <= 271  # was 260; +1 all-n docs row, +4 generated all-n kind rows, +1 dev-rerun docs row, +1 kind-exclusions row, +1 claim-kind-counts row, +1 spec-generator trust row, +1 solver-link trust row, +1 convergence-report trust row
+    assert len((ROOT / "README.md").read_text().splitlines()) <= 272  # was 260; +1 all-n docs row, +4 generated all-n kind rows, +1 dev-rerun docs row, +1 kind-exclusions row, +1 claim-kind-counts row, +1 spec-generator trust row, +1 solver-link trust row, +1 convergence-report trust row, +1 claims-necessity-sweep row
 
 
 def test_short_claim_kinds_table_is_generated():
@@ -80,7 +80,8 @@ def test_short_claim_kinds_table_is_generated():
         assert rk.decided_by(name) == "float study only"
         assert {claims.GUARANTEE[c] for c, *_ in claims.CLAIMS[name][1]} == {claims.EMPIRICAL}
     assert rk.decided_by("consistent") == "exact Python"
-    assert rk.decided_by("conservative") == "exact Python or float study"
+    assert rk.decided_by("conservative") == "exact Python"  # the shock-speed study no longer bears on it (2026-12-17)
+    assert rk.decided_by("correct_shock_speed") == "exact Python or float study"
 
 
 def test_short_table_write_is_clean_and_idempotent(tmp_path, monkeypatch):
