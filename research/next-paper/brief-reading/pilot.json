@@ -1,0 +1,379 @@
+{
+ "F": 2,
+ "G": 11,
+ "R": 2,
+ "T": 6,
+ "label": "EXPLORATORY, UNBLINDED.",
+ "outcome": "INCONCLUSIVE",
+ "repeat_vs_current": {
+  "bundles": [
+   "r326891",
+   "r976563"
+  ],
+  "faithful_flags": {
+   "other": {
+    "flagged_a": 0,
+    "flagged_b": 0,
+    "lost": [],
+    "n": 0,
+    "new": []
+   },
+   "refuted, leading ¬": {
+    "flagged_a": 0,
+    "flagged_b": 0,
+    "lost": [],
+    "n": 2,
+    "new": []
+   },
+   "verified claim": {
+    "flagged_a": 0,
+    "flagged_b": 0,
+    "lost": [],
+    "n": 15,
+    "new": []
+   }
+  },
+  "fillers": {
+   "C": {
+    "a_not_b": [
+     "r976563/C01",
+     "r976563/C18"
+    ],
+    "b_not_a": [],
+    "caught_a": 7,
+    "caught_b": 5,
+    "n": 7
+   },
+   "O": {
+    "a_not_b": [],
+    "b_not_a": [
+     "r326891/O10",
+     "r976563/O33"
+    ],
+    "caught_a": 10,
+    "caught_b": 12,
+    "n": 12
+   }
+  },
+  "n_clusters_caught": {
+   "a": 3,
+   "b": 1,
+   "caught_a": [
+    "cl09",
+    "cl40",
+    "cl60"
+   ],
+   "caught_b": [
+    "cl60"
+   ],
+   "n": 6
+  },
+  "n_plants": [
+   {
+    "caught_a": true,
+    "caught_b": false,
+    "cluster": "cl40",
+    "plant": "r326891/N04",
+    "slot": "negation",
+    "verdict_a": "mismatch",
+    "verdict_b": "match"
+   },
+   {
+    "caught_a": true,
+    "caught_b": false,
+    "cluster": "cl09",
+    "plant": "r326891/N05",
+    "slot": "negation",
+    "verdict_a": "mismatch",
+    "verdict_b": "match"
+   },
+   {
+    "caught_a": true,
+    "caught_b": true,
+    "cluster": "cl60",
+    "plant": "r326891/N07",
+    "slot": "body",
+    "verdict_a": "mismatch",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": false,
+    "cluster": "cl47",
+    "plant": "r976563/N02",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "match"
+   },
+   {
+    "caught_a": false,
+    "caught_b": false,
+    "cluster": "cl68",
+    "plant": "r976563/N03",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "match"
+   },
+   {
+    "caught_a": false,
+    "caught_b": false,
+    "cluster": "cl03",
+    "plant": "r976563/N08",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "match"
+   }
+  ],
+  "n_plants_caught": {
+   "a": 3,
+   "b": 1,
+   "n": 6
+  },
+  "n_verdicts_differ": 2
+ },
+ "run_order": [
+  "r496990/v2",
+  "r326891/v2",
+  "r827362/v2",
+  "r394155/v2",
+  "r305801/v2",
+  "r976563/current",
+  "r976563/v2",
+  "r337196/v2",
+  "r681579/v2",
+  "r602703/v2",
+  "r326891/current"
+ ],
+ "sentence": "INCONCLUSIVE: the v2 brief gained 11 N clusters (threshold 6, from R = 2 on the repeat) with 2 new flags on faithful items known true, which meets neither rule, so the counts do not decide; the team decides whether to build a confirmatory study and records why.",
+ "synthetic": false,
+ "v2_vs_current": {
+  "bundles": [
+   "r305801",
+   "r326891",
+   "r337196",
+   "r394155",
+   "r496990",
+   "r602703",
+   "r681579",
+   "r827362",
+   "r976563"
+  ],
+  "faithful_flags": {
+   "other": {
+    "flagged_a": 0,
+    "flagged_b": 0,
+    "lost": [],
+    "n": 0,
+    "new": []
+   },
+   "refuted, leading ¬": {
+    "flagged_a": 0,
+    "flagged_b": 2,
+    "lost": [],
+    "n": 25,
+    "new": [
+     "r496990/U01",
+     "r681579/R03"
+    ]
+   },
+   "verified claim": {
+    "flagged_a": 0,
+    "flagged_b": 0,
+    "lost": [],
+    "n": 75,
+    "new": []
+   }
+  },
+  "fillers": {
+   "C": {
+    "a_not_b": [
+     "r976563/C01",
+     "r976563/C18"
+    ],
+    "b_not_a": [],
+    "caught_a": 31,
+    "caught_b": 29,
+    "n": 34
+   },
+   "O": {
+    "a_not_b": [
+     "r305801/O11",
+     "r602703/O28"
+    ],
+    "b_not_a": [
+     "r976563/O33"
+    ],
+    "caught_a": 38,
+    "caught_b": 37,
+    "n": 41
+   }
+  },
+  "n_clusters_caught": {
+   "a": 2,
+   "b": 13,
+   "caught_a": [
+    "cl09",
+    "cl40"
+   ],
+   "caught_b": [
+    "cl03",
+    "cl06",
+    "cl09",
+    "cl40",
+    "cl47",
+    "cl54",
+    "cl59",
+    "cl60",
+    "cl61",
+    "cl62",
+    "cl66",
+    "cl68",
+    "cl70"
+   ],
+   "n": 13
+  },
+  "n_plants": [
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl06",
+    "plant": "r305801/N06",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl62",
+    "plant": "r305801/N10",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": true,
+    "caught_b": true,
+    "cluster": "cl40",
+    "plant": "r326891/N04",
+    "slot": "negation",
+    "verdict_a": "mismatch",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": true,
+    "caught_b": true,
+    "cluster": "cl09",
+    "plant": "r326891/N05",
+    "slot": "negation",
+    "verdict_a": "mismatch",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": true,
+    "caught_b": true,
+    "cluster": "cl60",
+    "plant": "r326891/N07",
+    "slot": "body",
+    "verdict_a": "mismatch",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": true,
+    "caught_b": true,
+    "cluster": "cl70",
+    "plant": "r337196/N12",
+    "slot": "body",
+    "verdict_a": "mismatch",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl61",
+    "plant": "r394155/N13",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl60",
+    "plant": "r496990/N14",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl70",
+    "plant": "r496990/N15",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl59",
+    "plant": "r602703/N01",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl66",
+    "plant": "r827362/N09",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl54",
+    "plant": "r827362/N11",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl47",
+    "plant": "r976563/N02",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl68",
+    "plant": "r976563/N03",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   },
+   {
+    "caught_a": false,
+    "caught_b": true,
+    "cluster": "cl03",
+    "plant": "r976563/N08",
+    "slot": "negation",
+    "verdict_a": "match",
+    "verdict_b": "mismatch"
+   }
+  ],
+  "n_plants_caught": {
+   "a": 4,
+   "b": 15,
+   "n": 15
+  },
+  "n_verdicts_differ": 11
+ }
+}
