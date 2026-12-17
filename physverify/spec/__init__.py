@@ -10,7 +10,9 @@ the shared blocks it takes, its own `claims`, `test`, `params`, and `licensed_by
 the way its flux is written), `identities` (stated identities about the system, one row each: slug, name, `scheme`,
 the slug of a scheme of the spec whose `scheme` block and params the row carries, or a `scheme` block of its own,
 and the `stated_identity` block) and `solver_binding` (the run configuration a real code must use). No function here
-reads a file, the clock or the environment; each returns the same output for the same input."""
+reads a file, the clock or the environment; each returns the same output for the same input. One exception, in
+convergence.py: the convergence report reads the measured Lean store and schemes/*.json (`lean_evidence`) to name a
+Lean theorem only when the kernel accepted one for an equal row."""
 
 from __future__ import annotations
 
@@ -299,7 +301,12 @@ def artifacts(spec_bytes: bytes) -> list[tuple[str, object]]:
     out = [("numerics_config.json", lambda: dump(numerics_config(spec)))]
     out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(slugs(spec), scheme_rows(spec))]
     out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(identity_slugs(spec), identity_rows(spec))]
-    out.append(("lean_statements.md", lambda: (head + render(lean_statements(spec))).encode()))
+    names, rows = slugs(spec), scheme_rows(spec)
+    reports = functools.cache(lambda: [check(r) for r in rows])
+    stmts = functools.cache(lambda: statements_of(names, rows, reports()))
+    out.append(("lean_statements.md", lambda: (head + render(stmts())).encode()))
+    from . import convergence
+    out += convergence.artifacts(spec, sha, head, names, rows, reports, stmts)
     made: dict = {}
 
     def get(name, make):

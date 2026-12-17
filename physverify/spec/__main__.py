@@ -1,12 +1,14 @@
 """Usage: python -m physverify.spec SPEC.json [--out DIR] [--check]
 
 Writes the artifacts generated from SPEC.json (physverify.spec.artifacts: one scheme row `<slug>.json` per scheme,
-numerics_config.json, lean_statements.md, MANIFEST.json with the spec's sha256) into DIR, by default
+numerics_config.json, lean_statements.md, convergence_report.json and .md, MANIFEST.json with the spec's sha256)
+into DIR, by default
 specs/generated/<system slug>/ next to the spec. Nothing else in DIR is touched (a stale file there is what --check
 reports).
 
 --check writes nothing: it regenerates in memory and exits 1 naming the first file that differs from DIR (or is
-missing, or is in DIR without being generated), 0 if every byte agrees. All I/O is here; the generators are pure."""
+missing, or is in DIR without being generated), 0 if every byte agrees. All I/O is here, except that the convergence report reads the measured Lean store
+(physverify.spec.convergence.lean_evidence); the other generators are pure."""
 
 
 import sys

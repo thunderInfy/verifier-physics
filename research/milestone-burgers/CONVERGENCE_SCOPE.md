@@ -101,6 +101,9 @@ to the code.
   run, which keeps PyClaw's variable dt) is a run the cited theorem does not cover, not a wrong run: the report
   never says that its code or its results are wrong.
 
+The report itself is generated from specs/burgers.json: `specs/generated/burgers/convergence_report.md` (and
+`.json`), by `physverify/spec/convergence.py`; `--run SETUP.py` fills the run rows from one solver-link run.
+
 [K] bounds the L1 error by C_T·Δx^(1/2) for BV data. That is an upper bound for all BV data; [S] shows it is
 attained for some data. For a first-order scheme on data whose solution has a few shocks, observed L1 rates are
 typically about 1 (the literature has O(Δx) and O(Δx·|log Δx|) results for piecewise smooth solutions, e.g. Teng
