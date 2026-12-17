@@ -275,7 +275,7 @@ def test_dedup_key_only_for_exact_refutations():
 # compares their records byte for byte, and pins the committed file's sha256. The full byte-for-byte check is
 # `python -m physverify.pools.refuted --check`; after a regeneration, move POOL_SHA256.
 ROOT = Path(__file__).resolve().parents[1]
-POOL_SHA256 = "fa05853203cb67f9a29ee1dd41a8abc83cb2f64f48b11d61340876e0272bfc8d"
+POOL_SHA256 = "704c4bd5bd4bd8bfade472fe4043a3ae2c9b63ff911130ee38e74476b6de6a6e"
 
 
 def test_committed_pool_sha256():
@@ -299,3 +299,22 @@ def test_committed_pool_summary_and_gate_line():
         assert b["negation"].startswith("It is not the case that")
         assert b["dedup_key"].startswith(b["claim"] + " | ")
     assert set(R.SUBSET) <= {m["id"] for m in doc["mutants"]}
+
+
+# The nine mutants that were INCONSISTENT on `conservative` while the shock-speed study was NECESSARY for it: the
+# telescoping check verified them and the float study refuted the speed. With that row gone the exact check decides.
+CONSERVATIVE_ONCE_INCONSISTENT = [f"{s}/scale_physical" for s in R.CORRECT] + \
+    ["godunov/max_to_min", "godunov-max-form/max_to_min", "engquist-osher/nonconservative"]
+
+
+def test_committed_pool_conservative_is_decided_by_telescoping_alone():
+    doc = json.loads((ROOT / R.OUT).read_bytes())
+    by_id = {m["id"]: m for m in doc["mutants"]}
+    assert len(CONSERVATIVE_ONCE_INCONSISTENT) == 9
+    for mid in CONSERVATIVE_ONCE_INCONSISTENT:
+        assert by_id[mid]["verdicts"]["conservative"] == "VERIFIED", mid
+    s = doc["summary"]
+    assert (s["exact bases (before dedup)"], s["exact bases (distinct)"], s["union: exact bases (distinct)"]) == \
+        (115, 28, 37)
+    assert s["mutants with an INCONSISTENT claim"] == 0
+    assert not any("INCONSISTENT" in v for m in doc["mutants"] for v in m.get("verdicts", {}).values())

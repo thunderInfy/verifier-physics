@@ -6068,7 +6068,7 @@
    "input": "H = u0 - lam*(((u0 + sqrt(u0^2))/2)^2/2 + ((up1 - sqrt(up1^2))/2)^2/2 - (((u0 + sqrt(u0^2))/2)^2/2 + ((um1 - sqrt(um1^2))/2)^2/2))",
    "operator": "nonconservative",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED",
@@ -6084,7 +6084,7 @@
    "input": "F(uL, uR) = ((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + (uL^2/2 + uR^2/2)/2/100",
    "operator": "scale_physical",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED_EMPIRICALLY",
@@ -6180,7 +6180,7 @@
    "input": "F(uL, uR) = (((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 - sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2",
    "operator": "max_to_min",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED",
@@ -6212,7 +6212,7 @@
    "input": "F(uL, uR) = (((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2 + (uL^2/2 + uR^2/2)/2/100",
    "operator": "scale_physical",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED_EMPIRICALLY",
@@ -6324,7 +6324,7 @@
    "input": "F(uL, uR) = (((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 - sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2",
    "operator": "max_to_min",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED",
@@ -6356,7 +6356,7 @@
    "input": "F(uL, uR) = (((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 + (uL^2/2 + uR^2/2)/2/100",
    "operator": "scale_physical",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED_EMPIRICALLY",
@@ -6484,7 +6484,7 @@
    "input": "F(uL, uR) = 101/100*((uL^2 + uR^2)/4) - (uR - uL)/(2*lam)",
    "operator": "scale_physical",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED_EMPIRICALLY",
@@ -6614,7 +6614,7 @@
    "input": "F(uL, uR) = 101/100*((uL^2 + uR^2)/4) - (sqrt(((uL + uR)/2)^2) + ((delta - sqrt(((uL + uR)/2)^2) + sqrt((delta - sqrt(((uL + uR)/2)^2))^2))/2)^2/(2*delta))*(uR - uL)/2",
    "operator": "scale_physical",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED_EMPIRICALLY",
@@ -6740,7 +6740,7 @@
    "input": "F(uL, uR) = 101/100*((uL^2 + uR^2)/4) - (sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4*(uR - uL)",
    "operator": "scale_physical",
    "verdicts": {
-    "conservative": "INCONSISTENT",
+    "conservative": "VERIFIED",
     "consistent": "REFUTED",
     "converges_order_p": "REFUTED_EMPIRICALLY",
     "correct_shock_speed": "REFUTED_EMPIRICALLY",
@@ -7043,14 +7043,14 @@
     "skipped": 5
    },
    "max_to_min": {
-    "INCONSISTENT": 2,
+    "INCONSISTENT": 0,
     "MALFORMED": 0,
     "exact bases": 12,
     "made": 3,
     "skipped": 3
    },
    "nonconservative": {
-    "INCONSISTENT": 1,
+    "INCONSISTENT": 0,
     "MALFORMED": 0,
     "exact bases": 19,
     "made": 6,
@@ -7064,7 +7064,7 @@
     "skipped": 5
    },
    "scale_physical": {
-    "INCONSISTENT": 6,
+    "INCONSISTENT": 0,
     "MALFORMED": 0,
     "exact bases": 16,
     "made": 6,
@@ -7090,7 +7090,7 @@
   "existing pool: exact bases (before dedup)": 22,
   "existing pool: exact bases (distinct)": 15,
   "expected but not refuted": [
-   "engquist-osher/nonconservative: conservative (INCONSISTENT)",
+   "engquist-osher/nonconservative: conservative (VERIFIED)",
    "lax-friedrichs/nonconservative: conservative (VERIFIED)"
   ],
   "float-only refutations": 25,
@@ -7098,7 +7098,7 @@
   "mutants made (checked)": 50,
   "mutants skipped": 22,
   "mutants with a MALFORMED claim": 0,
-  "mutants with an INCONSISTENT claim": 9,
+  "mutants with an INCONSISTENT claim": 0,
   "refuted but not expected": [
    "engquist-osher/scale_physical: entropy_stable_tadmor",
    "engquist-osher/scale_physical: monotone_under_cfl",
@@ -7196,7 +7196,7 @@
  },
  "summary_lines": [
   "mutants: 50 made, 22 skipped, of 72 (scheme, operator) pairs",
-  "MALFORMED: 0 mutants; INCONSISTENT: 9 mutants",
+  "MALFORMED: 0 mutants; INCONSISTENT: 0 mutants",
   "exact bases from mutants: 115 before dedup, 28 distinct",
   "float-only refutations (not counted): 25",
   "existing pool (broken-* schemes and identities): 22 exact bases, 15 distinct",
