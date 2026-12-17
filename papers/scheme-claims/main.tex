@@ -649,16 +649,16 @@ After a fix of the checker, a judged run on \rn{fix1.oos} compared cases that th
 \rn{fix1.partial} emptying spellings that the fix calls ill-posed because a denominator vanishes on the domain are
 in sample.
 
-\paragraph{Why a case is not compared.} When the solvers answer \emph{fails} on a sentence that is only
-sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}), the failure says nothing of the claim, so
-no comparison with the checker exists, whatever it answered. Where the checker answered \U{} and the solvers decided,
-an investigation after the run (\code{UNKNOWN\_INVESTIGATION.md}, no verdict changed) split the cases. Where the
-sentence is equivalent to the claim, the \U{} is a coverage loss of the checker; the solvers did better there. In
-\rn{diff.nc.unknown.pair} the declared entropy pair is invalid (\rn{diff.nc.unknown.notpair} not an entropy pair,
+\paragraph{Why a case is not compared.} In \rn{diff.nc.sufficient} cases the solvers answer \emph{fails} on a
+sentence that is only sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}); the failure says
+nothing of the claim, so no comparison with the checker exists, whatever it answered. In \rn{diff.nc.unknown} the
+checker answered \U{} and the solvers decided; an investigation after the run (\code{UNKNOWN\_INVESTIGATION.md}, no
+verdict changed) split them. In \rn{diff.nc.unknown.coverage} the sentence is equivalent to the claim, so the \U{} is
+a coverage loss of the checker; the solvers did better there. In \rn{diff.nc.unknown.pair} the declared entropy pair is invalid (\rn{diff.nc.unknown.notpair} not an entropy pair,
 \rn{diff.nc.unknown.convexity} with $\eta'' \ge 0$ false). Our encoding puts the pair conditions in the conclusion,
 so the solvers say \emph{fails} where both sides should have said ill-posed: a fault of our encoding
-(\code{docs/FAULTS.md}); the preregistration set that reading before the run, and we have not changed it. In the last
-group both solvers timed out at the \rn{diff.limit}~s limit, so there is no solver answer to compare.
+(\code{docs/FAULTS.md}); the preregistration set that reading before the run, and we have not changed it. In the remaining
+\rn{diff.nc.timeout} cases both solvers timed out at the \rn{diff.limit}~s limit, so there is no solver answer to compare.
 
 \paragraph{Timeouts.} \rn{diff.timeout.any} compared cases had at least one solver time out at
     \rn{diff.limit}~s; \rn{diff.timeout.other} of them were decided by the other solver and compared as above,
