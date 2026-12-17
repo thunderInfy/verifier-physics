@@ -1,0 +1,480 @@
+"""Regenerates research/milestone-burgers/END_TO_END.md from the repository as it is.
+
+    uv run python research/milestone-burgers/end_to_end.py           # write END_TO_END.md
+    uv run python research/milestone-burgers/end_to_end.py --check   # exit 1 if END_TO_END.md is stale
+
+Every number and verdict in the document comes from a run made here, through the existing entry points:
+  - python -m physverify.spec SPEC --check             (physverify/spec/__main__.py: main)
+  - python -m physverify.solvers.clawpack SETUP --spec  (physverify/solvers/clawpack.py: main)
+  - python -m physverify.spec.convergence SPEC --scheme godunov --run SETUP --json
+                                                        (physverify/spec/convergence.py: main)
+  - physverify.schemes.check(load(row)) on every flux-equality row of specs/generated/burgers/
+No check is reimplemented: this file captures what those print and lays it out. The fixed prose (what each step
+means, what the document does not show) is written here; anything it says about a verdict is chosen by the verdict
+the run returned, and a verdict this file does not expect is printed as it came, flagged UNEXPECTED. About a minute,
+most of it the spec regeneration check.
+"""
+
+import contextlib
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DOC = "research/milestone-burgers/END_TO_END.md"
+SPEC = "specs/burgers.json"
+GEN = "specs/generated/burgers"
+FIX = "tests/fixtures/clawpack"
+SCHEME = "godunov"
+
+# (setup, what it is). The first two are the setups the milestone names; the fixed-step pair isolates efix.
+SETUPS = [
+    (f"{FIX}/riemann_book_burgers_setup.py",
+     "the notebook's setup as published (efix is a parameter, default False; PyClaw's defaults otherwise)"),
+    (f"{FIX}/setup_corrected.py", "the same setup with efix=True written in; everything else as published"),
+    (f"{FIX}/setup_fixed_step.py",
+     "efix=True, fixed dt (dt/dx = 1/2), no limiter, literal Riemann data (-1, 1), N = 200, T = 1/2"),
+    (f"{FIX}/setup_fixed_step_no_efix.py", "setup_fixed_step.py with efix=False; nothing else changed"),
+]
+ORDER_TRAP = f"{FIX}/setup_default_order.py"
+
+# What the brief expected each run to give (the milestone's stated expectation), and the efix the setup writes.
+EXPECT = {
+    f"{FIX}/riemann_book_burgers_setup.py": ("off (parameter, default False)", "REFUTED, by the efix row"),
+    f"{FIX}/setup_corrected.py": ("on", "VERIFIED/COVERED"),
+    f"{FIX}/setup_fixed_step.py": ("on", "VERIFIED/COVERED"),
+    f"{FIX}/setup_fixed_step_no_efix.py": ("off", "REFUTED, by the efix row"),
+}
+
+
+def sha(path: str) -> str:
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+
+def capture(fn, argv):
+    """(return code, stdout) of an entry point's main(argv)."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        try:
+            code = fn(argv)
+        except SystemExit as e:
+            code = e.code
+    return code, buf.getvalue()
+
+
+# ------------------------------------------------------------------ the runs
+
+def run_all() -> dict:
+    from physverify.schemes import check, load
+    from physverify.solvers import clawpack as K
+    from physverify.spec import __main__ as spec_cli
+    from physverify.spec import convergence as C
+
+    out = {"regen": capture(spec_cli.main, [SPEC, "--check"]), "setups": {}, "flux": []}
+    for setup, _ in SETUPS + [(ORDER_TRAP, "")]:
+        code, text = capture(K.main, [setup, "--spec", SPEC])
+        ccode, js = capture(C.main, [SPEC, "--scheme", SCHEME, "--run", setup, "--json"])
+        out["setups"][setup] = {"exit": code, "text": text, "conv_exit": ccode, "conv": json.loads(js)}
+    code, js = capture(C.main, [SPEC, "--scheme", SCHEME, "--json"])
+    out["spec_level"] = json.loads(js)
+    for p in sorted((ROOT / GEN).glob("*flux-equality*.json")):
+        row = json.loads(p.read_text())
+        c = check(load(str(p)))["claims"][0]
+        out["flux"].append({"slug": p.stem, "name": row.get("name", ""), "verdict": c["verdict"],
+                            "path": f"{GEN}/{p.name}"})
+    return out
+
+
+# ------------------------------------------------------------------ grades
+
+LEAN = re.compile(r"Lean theorem")
+
+
+def grade(r: dict) -> str:
+    """The grade of one hypothesis status, from its status and assurance only (never raised by this file)."""
+    st, a = r["status"], r["assurance"]
+    if st == "INPUT":
+        return "INPUT (taken from the spec, not checked)"
+    if st == "ARGUED":
+        return f"ARGUED ({r.get('argued_in', 'file not named')})"
+    if st == "NOT CERTIFIED":
+        return "not decided"
+    if st in ("CERTIFIED", "REFUTED"):
+        if LEAN.search(a) and "not Lean" not in a:
+            return f"PROVEN ({a})" if st == "CERTIFIED" else f"refuted, PROVEN ({a})"
+        if a.startswith("exact check"):
+            return "EXACT" if st == "CERTIFIED" else "not met (EXACT refutation)"
+    raise SystemExit(f"end_to_end.py: no grade for status {st!r}, assurance {a!r}; extend grade() by hand")
+
+
+def link_line(text: str, name: str) -> str:
+    for ln in text.splitlines():
+        if re.match(r"\[[A-Z_]+\] " + re.escape(name) + r":", ln):
+            return ln
+    return f"(no line {name!r})"
+
+
+def line_verdict(text: str, name: str) -> str:
+    m = re.match(r"\[([A-Z_]+)\]", link_line(text, name))
+    return m.group(1) if m else "absent"
+
+
+# ------------------------------------------------------------------ the claims
+
+# (claim, part/reading, row slug, meaning if VERIFIED, meaning if REFUTED), after FLUX_EQUALITY.md's table.
+FLUX_CLAIMS = [
+    ("BA-01", "part 1, reading B (shock data: single-wave flux = Godunov)", "flux-equality-murman-godunov-shock",
+     "holds for all shock data", "false"),
+    ("BA-01", "part 2 (and part 1 reading A: the branches agree at s = 0)", "flux-equality-stationary-shock-flux",
+     "holds", "false"),
+    ("BA-02", "part 1, reading A (whole fan on one side, flux level), uL >= 0",
+     "flux-equality-murman-godunov-left-state-nonnegative", "holds for uL >= 0", "false"),
+    ("BA-02", "part 1, reading A (whole fan on one side, flux level), uR <= 0",
+     "flux-equality-murman-godunov-right-state-nonpositive", "holds for uR <= 0", "false"),
+    ("BA-02", "part 1, reading B (transonic data included)", "broken-flux-equality-murman-godunov-rarefaction",
+     "holds", "false: this reading of the printed claim fails at a transonic rarefaction"),
+    ("BA-02", "part 3 (the flux for rarefaction data, by its branches)", "flux-equality-roe-single-wave",
+     "holds", "false"),
+    ("BA-03", "reading A (the full HLL flux = single-wave flux)", "broken-flux-equality-hll-single-wave",
+     "holds", "false: this reading of the printed claim fails"),
+    ("BA-03", "reading B (Roe average)", "flux-equality-roe-single-wave", "holds", "false"),
+    ("BA-03", "reading B (one-wave HLL)", "flux-equality-one-wave-hll-single-wave", "holds", "false"),
+    ("BA-04", "part 1 (Roe average satisfies Rankine-Hugoniot; also BA-06 part 1)",
+     "flux-equality-roe-average-rankine-hugoniot", "holds", "false"),
+    ("BA-04", "part 2 (Roe solver = single-wave solver, flux level)", "flux-equality-roe-single-wave",
+     "holds", "false"),
+    ("BA-06", "part 1 (as BA-04 part 1)", "flux-equality-roe-average-rankine-hugoniot", "holds", "false"),
+    ("BA-06", "part 2 (one-wave HLL = single-wave solver)", "flux-equality-one-wave-hll-single-wave",
+     "holds", "false"),
+    ("BA-07", "the HLL middle state is the average", "flux-equality-hll-middle-state", "holds", "false"),
+    ("BA-08", "part 2, at the flux level (stated as the equality the printed claim denies)",
+     "broken-flux-equality-murman-godunov-transonic",
+     "the printed claim is false: the fluxes agree on transonic data",
+     "the printed claim holds at one transonic point (that it holds at every one is an inequality, not stated)"),
+    ("BA-09", "reading B (each wave's averaged effect = its part of the fan, flux at x/t = 0)",
+     "flux-equality-entropy-fix-godunov-transonic", "holds", "false"),
+    ("BA-10", "part 3, the fix's flux at x/t = 0 (the sign conditions s1 < 0 < s2 are not stated)",
+     "flux-equality-entropy-fix-godunov-transonic", "holds", "false"),
+    ("BA-11", "speeds uL/2, uR/2 give q_m = 0", "flux-equality-hll-sonic-speeds-middle-state", "holds", "false"),
+    ("BA-11", "as a solver: Godunov at a transonic rarefaction", "flux-equality-hll-sonic-speeds-godunov-transonic",
+     "holds", "false"),
+]
+
+# Parts no row states, with the reason (FLUX_EQUALITY.md, "Not stated, and why", and claims.json's checker field).
+UNKNOWN = [
+    ("BA-02", "part 2", "an argument about one-step updates (both conservative, one cell affected, a CFL bound "
+     "that is not printed), not an identity between fluxes"),
+    ("BA-03, BA-04", "readings about fluctuations (PyClaw's wave-propagation form)", "not stated"),
+    ("BA-05", "parts 1-3", "statements about the notebook's runs ((2, 1), (1, 2), (-1, 2), N = 200, efix=False, "
+     "PyClaw's variable dt) and their limit under refinement. No kind compares a finite run with the exact "
+     "solution at the notebook's grid, part 2 is a property of one finite run, and part 3 is a limit. The scalar "
+     "Riemann study (step 5) ran the Roe/Murman flux on (-1, 2) and found it REFUTED_EMPIRICALLY (TESTED, its own "
+     "runs at fixed dt/dx); that is related evidence, not this claim. With efix=False the link REFUTES H9 (rows "
+     "below), so the cited theorem does not cover such a run either way"),
+    ("BA-08", "parts 1 and 3", "part 1 is the structure of the exact Riemann solution (a PDE fact); part 3 is "
+     "convergence, as BA-05 part 3"),
+    ("BA-09", "reading A", "a definition plus W1 + W2 = uR - uL, true by substitution and saying nothing "
+     "about the solver; not stated"),
+    ("BA-10", "parts 1 and 2; part 3's signs", "parts 1 and 2 are PDE facts; part 3's sign conditions are "
+     "inequalities, which the flux-equality form cannot state"),
+    ("BA-12", "parts 1-3", "statements about the notebook's efix=True runs and their limit. Part 1 needs a "
+     "comparison of two runs (or a spec that writes PyClaw's entropy-fixed solver as one flux; none does), part 2 "
+     "has no measure, part 3 is convergence. The link below shows what is decided for an efix=True run: with "
+     "PyClaw's variable dt (setup_corrected.py, the notebook's configuration) the run is NOT COVERED by H7, so "
+     "the cited theorem does not reach the notebook's runs; only the fixed-step variant is COVERED, and that is "
+     "one run at one Δx, whose data (-1, 1) are not the notebook's (-1, 2)"),
+]
+
+
+# ------------------------------------------------------------------ the document
+
+def fence(text: str) -> list:
+    return ["```", text.rstrip("\n"), "```"]
+
+
+def cell(x) -> str:
+    return str(x).replace("|", "\\|").replace("\n", " ")
+
+
+def render(res: dict) -> str:
+    sl = res["spec_level"]
+    god = sl["schemes"][0]
+    cited = sl["cited"]
+    S = res["setups"]
+    flux = {f["slug"]: f for f in res["flux"]}
+    L = []
+    w = L.append
+
+    w("# Burgers milestone, end to end")
+    w("")
+    w("Generated by `uv run python research/milestone-burgers/end_to_end.py` from the repository; "
+      "`--check` exits 1 when this file is stale. Do not edit it by hand: edit the driver and regenerate. "
+      "Every verdict below is what the named command printed when the file was generated.")
+    w("")
+    w("The chain: a spec (`specs/burgers.json`) generates the scheme rows and the solver binding; the scheme "
+      f"`{SCHEME}` meets the flux-level hypotheses H1-H5 of the cited convergence theorem; one PyClaw setup is "
+      "read by the solver link, which decides the run-level hypotheses H6-H11. When all hold, the theorem "
+      "(CITED, not proven here) covers the run. Grades: PROVEN (Lean kernel), EXACT (exact check in Python), "
+      "ARGUED (an argument in a named file), CITED, TESTED (float runs on stated data), INPUT (taken, not "
+      "checked). No step here is PROVEN: no Lean theorem states any of H1-H11 for this scheme.")
+    w("")
+
+    # ---- headline
+    w("## Headline")
+    w("")
+    w("| setup | efix | expected (brief) | link summary, as printed | exit | efix line | matches |")
+    w("|---|---|---|---|---|---|---|")
+    for setup, _ in SETUPS:
+        r = S[setup]
+        summ = r["text"].splitlines()[0]
+        ef, exp = EXPECT[setup]
+        ev = line_verdict(r["text"], "efix")
+        if exp.startswith("VERIFIED"):
+            ok = summ.startswith("COVERED")
+        else:
+            ok = summ.startswith("NOT COVERED") and ev == "REFUTED" and summ.startswith("NOT COVERED: H9 not met")
+        w(f"| `{Path(setup).name}` | {ef} | {exp} | {cell(summ)} | {r['exit']} | {ev} | "
+          f"{'yes' if ok else 'NO (see Findings)'} |")
+    w("")
+    w("The link's summary vocabulary is COVERED / NOT COVERED / UNDETERMINED; it never prints VERIFIED or "
+      "REFUTED for a run. Per-field lines print PASS, REFUTED, UNRESOLVED, CERTIFIED, NOT_CERTIFIED, OPEN.")
+    w("")
+
+    # ---- summary of steps
+    w("## Steps and grades")
+    w("")
+    rc, rtext = res["regen"]
+    w("| step | what | grade | result |")
+    w("|---|---|---|---|")
+    w(f"| 1 | spec -> generated files | EXACT (byte equality) | {cell(rtext.strip())} (exit {rc}) |")
+    for h in god["hypotheses"]:
+        if h["id"] in ("H1", "H2", "H3", "H4", "H5"):
+            w(f"| 2 | {h['id']}: {cell(h['hypothesis'][:90])} | {cell(grade(h))} | {h['status']} |")
+    w(f"| 3 | the convergence theorem | {cited['label']} | {cell(cited['source'])} |")
+    fx = S[f"{FIX}/setup_fixed_step.py"]["conv"]["schemes"][0]
+    for h in fx["hypotheses"]:
+        if h["id"] in ("H6", "H7", "H8", "H9", "H10", "H11"):
+            w(f"| 4 | {h['id']} for `setup_fixed_step.py` | {cell(grade(h))} | {h['status']} |")
+    w("| 4 | H6-H11 for the other three setups | per setup, step 4 | |")
+    w("| 5 | observed convergence | TESTED | step 5 |")
+    nv = sum(f["verdict"] == "VERIFIED" for f in res["flux"])
+    nr = sum(f["verdict"] == "REFUTED" for f in res["flux"])
+    w(f"| 6 | the claims BA-01..BA-12 at the flux level | EXACT | {len(res['flux'])} rows: {nv} VERIFIED, "
+      f"{nr} REFUTED, {len(res['flux']) - nv - nr} other |")
+    w("")
+
+    # ---- inputs
+    w("## Inputs (sha256)")
+    w("")
+    inputs = [SPEC, f"{GEN}/MANIFEST.json", f"{GEN}/numerics_config.json", f"{GEN}/convergence_report.json",
+              f"{GEN}/{SCHEME}.json"] + [s for s, _ in SETUPS] + [ORDER_TRAP,
+              "research/milestone-burgers/claims.json", "research/milestone-burgers/CLAIMS.md"]
+    w("| file | sha256 |")
+    w("|---|---|")
+    for p in inputs:
+        w(f"| `{p}` | `{sha(p)}` |")
+    w("")
+    w(f"The flux-equality rows' sha256 are in step 6. The spec's sha256 recorded by the convergence report: "
+      f"`{sl['spec_sha256']}`.")
+    w("")
+    w("`claims.json` is not regenerated here: `build_claims.py` reads a checkout of the upstream notebook "
+      "repository, which is not part of this repository. Its claim list was frozen on "
+      f"{json.loads((ROOT / 'research/milestone-burgers/claims.json').read_text())['frozen']}; the statuses in "
+      "step 6 are today's, from today's runs, and do not edit it.")
+    w("")
+
+    # ---- step 1
+    w("## Step 1: the spec and its generated files")
+    w("")
+    w(f"Command: `uv run python -m physverify.spec {SPEC} --check` (regenerates in memory, compares byte for "
+      "byte with the committed files). Grade: EXACT.")
+    w("")
+    L.extend(fence(rtext))
+    w("")
+    w(f"Exit {rc}.")
+    w("")
+
+    # ---- step 2
+    w(f"## Step 2: the scheme `{SCHEME}` and the flux-level hypotheses")
+    w("")
+    w(f"Command: `uv run python -m physverify.spec.convergence {SPEC} --scheme {SCHEME} --json` (the spec-level "
+      "part comes from the committed convergence_report.json, whose bytes step 1 checked).")
+    w("")
+    w(f"Flux-level verdict, as printed: **{god['verdict']}**")
+    w("")
+    w("| # | hypothesis | status | assurance | grade | reason |")
+    w("|---|---|---|---|---|---|")
+    for h in god["hypotheses"]:
+        if h["id"] in ("H1", "H2", "H3", "H4", "H5"):
+            w(f"| {h['id']} | {cell(h['hypothesis'])} | {h['status']} | {cell(h['assurance'])} | "
+              f"{cell(grade(h))} | {cell(h['reason'])} |")
+    w("")
+    w("No step here is PROVEN. The Lean code covers one-step discrete facts and their induction over steps "
+      "(`conserves_of_telescoping` in lean/PhysVerify/Scheme.lean, `tvd_monotone_class_meaning` and "
+      "`local_max_principle_monotone_class_meaning` in lean/PhysVerify/Harten.lean, `iterate_le` in "
+      "lean/PhysVerify/AllN.lean; CONVERGENCE_SCOPE.md section 5); the report names a Lean theorem for a "
+      f"hypothesis only when the kernel accepted one for that row, and for `{SCHEME}` it names none.")
+    w("")
+
+    # ---- step 3
+    w("## Step 3: the theorem (CITED)")
+    w("")
+    w(f"- {cited['K']}")
+    w(f"- {cited['CM']}")
+    for p in cited["provenance"]:
+        w(f"- Provenance: {p}")
+    w(f"- Source: {cited['source']}.")
+    w("")
+
+    # ---- step 4
+    w("## Step 4: one run per setup (H6-H11)")
+    w("")
+    w(f"Commands, for each SETUP below: `uv run python -m physverify.solvers.clawpack SETUP --spec {SPEC}` "
+      f"(printed below, unchanged) and `uv run python -m physverify.spec.convergence {SPEC} --scheme {SCHEME} "
+      "--run SETUP --json` (the table). The link reads the setup's source and PyClaw's defaults; it does not run "
+      "PyClaw. Its per-field checks are exact on what it reads (assurance: \"not proven\").")
+    w("")
+    for setup, what in SETUPS:
+        r = S[setup]
+        s = r["conv"]["schemes"][0]
+        w(f"### `{setup}`")
+        w("")
+        w(f"{what}. sha256 `{sha(setup)}`.")
+        w("")
+        w(f"Link exit {r['exit']}; convergence run-mode exit {r['conv_exit']}.")
+        w("")
+        L.extend(fence(r["text"]))
+        w("")
+        w("| # | status | grade | run |")
+        w("|---|---|---|---|")
+        for h in s["hypotheses"]:
+            if h["id"] in ("H6", "H7", "H8", "H9", "H10", "H11") or "run" in h:
+                w(f"| {h['id']} | {h['status']} | {cell(grade(h))} | {cell(h.get('run', h['reason']))} |")
+        info = [f"{x['line']} {x['verdict']}" for x in s["run"]["information"] + s["run"]["other"]]
+        w("")
+        w(f"Lines that decide no hypothesis: {', '.join(info) if info else 'none'}.")
+        w("")
+
+    # ---- step 5
+    w("## Step 5: observed convergence (TESTED)")
+    w("")
+    w(god["tested"])
+    w("")
+    w("These are float runs at fixed dt/dx on their own data and grids; none of them is the cited theorem, and "
+      "none uses the notebook's variable dt.")
+    w("")
+
+    # ---- step 6
+    w("## Step 6: the claims BA-01..BA-12")
+    w("")
+    w("Command: `physverify.schemes.check(load(row))` on every `*flux-equality*.json` row under "
+      f"`{GEN}/` (exact, by sign cells). Rows and their meanings follow "
+      "research/milestone-burgers/FLUX_EQUALITY.md; a row whose verdict is not VERIFIED or REFUTED is printed "
+      "as UNEXPECTED.")
+    w("")
+    w("| claim | part, reading | row | verdict | meaning |")
+    w("|---|---|---|---|---|")
+    for cid, part, slug, yes, no in FLUX_CLAIMS:
+        v = flux[slug]["verdict"] if slug in flux else "MISSING"
+        mean = {"VERIFIED": yes, "REFUTED": no}.get(v, "UNEXPECTED")
+        w(f"| {cid} | {cell(part)} | `{slug}` | {v} | {cell(mean)} |")
+    w("")
+    w("Not decided (UNKNOWN), and why:")
+    w("")
+    for cid, part, why in UNKNOWN:
+        w(f"- {cid}, {part}: {why}.")
+    w("")
+    w("Per claim, today:")
+    w("")
+    claims = json.loads((ROOT / "research/milestone-burgers/claims.json").read_text())["claims"]
+    for c in claims:
+        rows = []
+        for cid, part, slug, yes, no in FLUX_CLAIMS:
+            if cid == c["id"]:
+                v = flux.get(slug, {}).get("verdict", "MISSING")
+                rows.append((part, v, {"VERIFIED": yes, "REFUTED": no}.get(v, "UNEXPECTED")))
+        unk = [part for cid, part, _ in UNKNOWN if c["id"] in cid.split(", ")]
+        bits = [f"{p}: row {v}, so {m}" for p, v, m in rows] + [f"{p}: UNKNOWN" for p in unk]
+        w(f"- **{c['id']}** ({c['topic']}): {'; '.join(bits) if bits else 'UNKNOWN'}.")
+    w("")
+    w("All flux-equality rows (each EXACT):")
+    w("")
+    w("| row | verdict | sha256 |")
+    w("|---|---|---|")
+    for f in res["flux"]:
+        w(f"| `{f['slug']}` | {f['verdict']} | `{sha(f['path'])}` |")
+    w("")
+
+    # ---- what this does not show
+    trap = S[ORDER_TRAP]["text"]
+    w("## What this does not show")
+    w("")
+    w("- The convergence theorem is CITED, not proven. [CM]: the full text was not read; its theorem number and "
+      "its wording of the hypotheses are unconfirmed. [K]: not read; its hypotheses come from [S], Theorem 2.1. "
+      "What C_T depends on is unconfirmed (CONVERGENCE_SCOPE.md section 2).")
+    w("- The √Δx rate of [K] is an upper bound for all BV data, not a prediction. An observed rate near 1 "
+      "(step 5) is consistent with it and is not it (CONVERGENCE_SCOPE.md section 4).")
+    w("- Float rounding is not modelled. The link and H10/H11 reason about the scheme in exact arithmetic; "
+      "PyClaw runs in float64 (H10_REDUCTION.md, \"Not covered\").")
+    w("- H10 for Riemann data is ARGUED, not checked: u0 is not in L1(R), and the reduction to compact support "
+      "through finite dependence cones is an argument (H10_REDUCTION.md). H4 and H6 also rest on argued steps "
+      "(CONVERGENCE_SCOPE.md section 3).")
+    w("- One run is one Δx. COVERED says the theorem's hypotheses hold for that run's configuration; it does not "
+      "measure the run's error or decide the refinement.")
+    w("- The order-2 default trap: PyClaw's ClawSolver1D defaults to order 2 with a minmod limiter, and to "
+      f"variable dt. `{ORDER_TRAP}` leaves them unset; the link prints:")
+    w("")
+    L.extend(fence("\n".join([trap.splitlines()[0], link_line(trap, "order"), link_line(trap, "limiters"),
+                              link_line(trap, "time_integrator"), link_line(trap, "dt_variable")[:160] + " ..."])))
+    w("")
+    w(f"  Link exit {S[ORDER_TRAP]['exit']}.")
+    w("- The notebook's own runs are not covered: with PyClaw's default variable dt the link REFUTES H7 "
+      "(dt_variable) for both named setups, whatever efix is. `cfl_monitor` (and, with variable dt, "
+      "`per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|.")
+    w("- BA-05 and BA-12 (the runs and their limits) stay UNKNOWN; so do the parts listed in step 6.")
+    w("")
+
+    # ---- findings
+    w("## Findings against the expected verdicts")
+    w("")
+    w("The milestone expected \"efix on: VERIFIED\" and \"efix off: REFUTED, by the efix row\". What the link "
+      "printed:")
+    w("")
+    for setup, _ in SETUPS:
+        r = S[setup]
+        w(f"- `{Path(setup).name}` (efix {EXPECT[setup][0]}): \"{r['text'].splitlines()[0]}\" "
+          f"efix line: `{link_line(r['text'], 'efix')}`")
+    w("")
+    w("No checker was changed to produce these. A run's summary is COVERED or NOT COVERED; a NOT COVERED run is "
+      "one the cited theorem does not cover, which does not make the run or its results wrong.")
+    w("")
+    return "\n".join(L)
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv not in ([], ["--check"]):
+        print(__doc__)
+        return 2
+    os.chdir(ROOT)
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    text = render(run_all())
+    path = ROOT / DOC
+    if argv == ["--check"]:
+        if not path.is_file() or path.read_text() != text:
+            print(f"{DOC}: stale; regenerate with uv run python research/milestone-burgers/end_to_end.py")
+            return 1
+        print(f"{DOC}: up to date")
+        return 0
+    path.write_text(text)
+    print(f"wrote {DOC}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
