@@ -2212,4 +2212,32 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   re-scored. **Tests that pin this:** `tests/test_dev_pin.py` (the pinned hash at the checker commit),
   `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line),
   `tests/test_spec_format_raises.py` (the three places against the code here).
+- 2026-12-16, a change of bookkeeping only, written before the edit it declares. **The scalar Riemann scope and
+  the form `flux_equality` in `docs/spec-format.md`.** Two parts of main after dbcf669 that the document did not
+  state are added, each marked main only. (i) The float study `riemann_l1` of a scalar spec
+  (`physverify/schemes/scalar_riemann.py`, Burgers' flux u^2/2 only): the fluxes, schemes and (uL, uR) cases it
+  covers, the fields of `claims.riemann` it reads, and that it is empirical and bears on
+  `converges_to_riemann_solution` as a necessary row, so the claim is never `VERIFIED`. (ii) The form
+  `flux_equality` of `stated_identity` (`physverify/schemes/flux_equality.py`, `identity.ZeroDenominator`): its
+  keys `lhs`, `target` (an expression or `"godunov"`) and `branches`, its domain (the states of `domain` where
+  every denominator is non-zero), how a zero denominator is answered, and rows of section 4 for its malformed
+  inputs and raises. The text that moves: one sentence added to each of the two paragraphs of the introduction
+  (the first rewrapped within its six lines, its two links to section 7 now plain text), four tagged blocks with
+  their prose in section 3.3 (a scalar `riemann_l1` spec; `flux_equality` `VERIFIED`, `REFUTED` with its witness,
+  and a denominator that vanishes somewhere), rows of sections 3.2, 3.5 and 4, a paragraph of section 4, a clause
+  of section 5 and a paragraph of section 7 (a block whose comment starts with "main only:" is run on the working
+  tree only, and the three new keys are asked of the working tree only). The new keys are in a table of their own
+  in section 3.2 (region `main-only-keys`), outside the region `claims-keys` from which
+  `benchmark/later_readings/spec_keys.json` is generated, so that file and its recorded hash are unchanged. Lines 1
+  to 343 keep their count, so every line that a builder quotes by number (lines 42-50, 234-238, 271-294, 313-343)
+  keeps its number and text. No other text
+  changes: `docs/spec-format.md` changes from sha256
+  `f385fc7c7ada1825dea15e7d0b4f77c58d5a0b36aad97e9c1607ef82222d3e52` to `docs/spec-format.md` (sha256
+  `d5d7868c8ad4df86ff5e124d62fbed40e3702f3d19b6322d8bf2a1b3b8b56a60`). The frozen version, the document at the
+  pin of the development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. No
+  pin, verdict file, bundle, layer-B file or results page is edited, no recorded hash or count changes, and no
+  pinned run is re-scored. **Tests that pin this:** `tests/test_dev_pin.py` (the pinned hash at the checker
+  commit), `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line),
+  `tests/test_spec_format_doc.py` (each tagged block against the code here; a main-only block on the working tree
+  only), `tests/test_spec_format_raises.py` (the new rows of section 4 against the code here).
 <!-- later-readings-followup:end -->
