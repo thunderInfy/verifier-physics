@@ -163,6 +163,74 @@ def _rusanov_sharp_tex(bounds: dict | None = None, family: dict | None = None) -
     return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
 
 
+RUSANOV_LINE_TEX = HERE / "rusanov_line_figure.tex"
+# the Lean theorem of the sharp record, up to its update H: the figure's shaded label says this and no more
+SHARP_STATEMENT_HEAD = ("∀ c : ℝ, ((1 : ℝ) / 3) < c → ¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 "
+                        "(fun x : ℝ => 0 ≤ c + ((-1 : ℝ) * lam * x) ∧ 0 ≤ c + (lam * x)) (fun um1 u0 up1 : ℝ => ")
+
+
+def _rusanov_line_tex(bounds: dict | None = None) -> str:
+    """Section 2's number line for the bound c of "monotone for CFL <= c": the checker's verdict at each bound it was
+    asked about (rusanov_bounds), each refutation with its state, and c > 1/3 shaded with the statement of the Lean
+    theorem of the sharp record (SHARP_RECORD), which the function reads and checks. 334/1000 is 1/1500 right of 1/3,
+    so a zoom below the line shows the two."""
+    bounds = bounds or rusanov_bounds()
+    rec = json.loads(SHARP_RECORD.read_text(encoding="utf-8"))
+    thm = rec["theorems"][0]
+    assert rec["row"]["guarantee"] == "proven (Lean)" and thm["lean"]["accepted"]
+    assert thm["statement"].startswith(SHARP_STATEMENT_HEAD)
+    assert set(thm["lean"]["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
+    third, c334 = Fraction(1, 3), Fraction(334, 1000)
+    st = lambda c: bounds[f"c={c} status"]
+    assert st("1/3") == checks.VERIFIED and st("334/1000") == st("1/2") == st("1") == checks.REFUTED
+    q = lambda s: (lambda f: f"{'-' if f < 0 else ''}\\tfrac{{{abs(f.numerator)}}}{{{f.denominator}}}"
+                   if f.denominator > 1 else str(f))(Fraction(s))
+    state = lambda c: ", ".join(q(s) for s in bounds[f"c={c} state"].split(", "))
+    assert all(bounds[f"c={c} raised"] == "u0" for c in ("1", "1/2", "334/1000"))
+    pair = lambda c: (f"$\\lambda = {q(bounds[f'c={c} lam'])}$, $(u_{{i-1}}, u_i, u_{{i+1}})$\\\\$= ({state(c)})$;\\\\"
+                      f"raising $u_i$ by ${q(bounds[f'c={c} by'])}$ lowers $H$")
+    X, END = 12.4, Fraction(11, 10)                 # cm per unit of c; the line runs from 0 to 1.1
+    x = lambda c: f"{X * float(c):.4f}"
+    mark = lambda c: "fill=white" if st(c) == checks.VERIFIED else "fill=black"
+    out = ["% generated from the checker's verdicts and the sharp record by `paper_numbers.py --write-table`; do not edit",
+           "\\begin{tikzpicture}[font=\\scriptsize,>={Stealth[length=4pt]}]",
+           f"\\fill[black!12] ({x(third)},-0.13) rectangle ({x(END)},0.13);",
+           f"\\draw[->] (0,0) -- ({X * float(END) + 0.3:.4f},0) node[right] {{$c$}};"]
+    for c, lab in ((0, "$0$"), (third, "$\\tfrac13$"), (Fraction(1, 2), "$\\tfrac12$"), (1, "$1$")):
+        out.append(f"\\draw ({x(c)},0.13) -- ({x(c)},-0.13) node[below,inner sep=2pt] {{{lab}}};")
+    out += [f"\\draw[{mark('1/3')}] ({x(third)},0) circle (2.2pt);",
+            f"\\node[anchor=south east,align=right,inner sep=2pt] at ({x(third)},0.25) {{$c = \\tfrac13$: {VERDICT_TEX[st('1/3')]}\\\\"
+            f"{bounds['c=1/3 cells']} sign cells, {bounds['c=1/3 partials certified']} partials\\\\"
+            f"certified by Farkas identities}};",
+            f"\\draw[black!50] ({x(third)},0.25) -- ({x(third)},0.1);"]
+    for c, cv in (("1/2", Fraction(1, 2)), ("1", Fraction(1))):
+        out += [f"\\draw[{mark(c)}] ({x(cv)},0) circle (2.2pt);",
+                f"\\node[anchor=south,align=center,inner sep=2pt] at ({x(cv)},0.25) {{$c = {q(c)}$: {VERDICT_TEX[st(c)]}\\\\{pair(c)}}};",
+                f"\\draw[black!50] ({x(cv)},0.25) -- ({x(cv)},0.1);"]
+    # the zoom: [1/3 - 1/1500, 334/1000 + 1/1500] drawn 7 cm wide below the line
+    lo, hi, W, Y0, X0 = third - Fraction(1, 1500), c334 + Fraction(1, 1500), 7.0, -2.2, 0.6
+    z = lambda c: f"{X0 + W * float((c - lo) / (hi - lo)):.4f}"
+    gap = c334 - third
+    out += [f"\\draw[black!50] ({x(third)},-0.55) -- ({X0:.4f},{Y0 + 0.2:.4f});",
+            f"\\draw[black!50] ({x(third)},-0.55) -- ({X0 + W:.4f},{Y0 + 0.2:.4f});",
+            f"\\fill[black!12] ({z(third)},{Y0 - 0.13:.4f}) rectangle ({X0 + W:.4f},{Y0 + 0.13:.4f});",
+            f"\\draw ({X0:.4f},{Y0:.4f}) -- ({X0 + W:.4f},{Y0:.4f});"]
+    for c, cv, lab in (("1/3", third, "$\\tfrac13$"), ("334/1000", c334, "$\\tfrac{334}{1000}$")):
+        out += [f"\\draw ({z(cv)},{Y0 + 0.13:.4f}) -- ({z(cv)},{Y0 - 0.13:.4f});",
+                f"\\draw[{mark(c)}] ({z(cv)},{Y0:.4f}) circle (2.2pt);",
+                f"\\node[anchor=north {'east' if cv == third else 'west'},inner sep=3pt] at ({z(cv)},{Y0 - 0.1:.4f}) "
+                f"{{{lab}: {VERDICT_TEX[st(c)]}}};"]
+    out += [f"\\draw[<->] ({z(third)},{Y0 + 0.3:.4f}) -- ({z(c334)},{Y0 + 0.3:.4f}) node[midway,above,inner sep=1pt] {{${q(gap)}$}};",
+            f"\\node[anchor=north west,align=left,inner sep=1pt] at ({X0:.4f},{Y0 - 0.6:.4f}) {{Zoom, $c$ from $\\tfrac13 - {q(third - lo)}$ to $\\tfrac{{334}}{{1000}} + {q(hi - c334)}$. At $c = \\tfrac{{334}}{{1000}}$:\\\\"
+            f"{pair('334/1000')}}};",
+            f"\\node[anchor=north west,align=left,text width=7.4cm,inner sep=1pt] at ({X0 + W + 0.3:.4f},{Y0 + 0.55:.4f}) "
+            "{\\textbf{Shaded}, every $c > \\tfrac13$: Lean accepts, from its standard axioms,\\\\"
+            "\\mbox{$\\forall c \\in \\mathbb{R},\\ \\tfrac13 < c \\to \\neg\\bigl(\\forall \\lambda > 0,\\ "
+            "\\mathtt{MonotoneOn3}\\ (\\lambda|u| \\le c)\\ H\\bigr)$}\\\\"
+            "with $H$ the spec's own update (label ``proven (Lean)'')};"]
+    return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
+
+
 def _rusanov_c1_cell(um1: Fraction, u0: Fraction, up1: Fraction, lam: Fraction):
     """(H, atoms) of the sign cell of the spec's update that holds the state with every atom strictly positive:
     on {atom >= 0} the update equals the polynomial H (checks.sign_cells, the split the monotonicity check uses)."""
@@ -5584,6 +5652,7 @@ if __name__ == "__main__":
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
         RUSANOV_SHARP_TEX.write_text(_rusanov_sharp_tex())
+        RUSANOV_LINE_TEX.write_text(_rusanov_line_tex())
         IV_FAULT_TEX.write_text(_iv_fault_tex())
         DEVRERUN_SIX_FILE.write_text(_devrerun_six_tex())
         XC_UNKNOWN_FILE.write_text(_xc_unknown_tex())

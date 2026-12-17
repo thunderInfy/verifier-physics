@@ -189,7 +189,21 @@ cell.}\label{fig:scheme}
 % ====================================================================================================
 \section{One claim from its wording to a verdict}\label{sec:example}
 
-Our example: \emph{``Rusanov's scheme for Burgers' equation is monotone for CFL $\le 1$.''}
+Our example: \emph{``Rusanov's scheme for Burgers' equation is monotone for CFL $\le 1$.''} We expected the
+bound $1$ to hold. The checker refuted it with an exact counterexample. We then guessed $1/2$, and it refuted that
+too. Asked about $1/3$, it certified the bound, and a bound only $1/1500$ above $1/3$ already fails. Lean then
+accepted a theorem that every bound above $1/3$ fails (Figure~\ref{fig:rusanovline}).\repro{paper_numbers.py::rusanov_bounds} This section follows the
+first sentence from its wording to the verdict \R{}, and then the bound $1/3$.
+
+\begin{figure}[htbp]\centering
+\input{rusanov_line_figure.tex}
+\caption{The bound $c$ in ``monotone for CFL $\le c$'' for Rusanov's scheme on Burgers' equation: the checker's
+verdict at each bound we asked about, each \R{} with its exact decreasing pair (all at $\lambda = 1$), and the
+\V{} at $1/3$ with its certificate. Open mark: \V; filled: \R. The zoom shows $1/3$ and $334/1000$, which are
+$1/1500$ apart. The shaded part, every $c > 1/3$, is the statement of the Lean theorem of the parametric check
+(Appendix~\ref{app:example}); the marks are verdicts of the checker, the shading is that one
+theorem.}\label{fig:rusanovline}
+\end{figure}
 
 \paragraph{The equation and the scheme.} Burgers' equation is the conservation law $u_t + f(u)_x = 0$ with flux
 $f(u) = u^2/2$. A finite-volume scheme divides the line into cells of width $\Delta x$ and advances cell averages
@@ -901,7 +915,7 @@ sentence (\code{RESULTS\_special\_unscored.md}).
 
 The companion lists the places where the checker, or a rule we adopted because of it, showed
 us wrong. One is the worked example: we expected the bound $1$ to hold and then guessed $1/2$; the check refuted both and
-certified $1/3$.\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third}
+certified $1/3$ (Figure~\ref{fig:rusanovline}).\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third}
 
 \subsection{Literal readings with a counterexample (not a score)}\label{sec:printed}
 

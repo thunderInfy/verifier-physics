@@ -1050,13 +1050,14 @@ def test_generated_tables_match_their_sources():
     assert (PAPER / "rusanov_c1_figure.tex").read_text() == pn._rusanov_c1_tex(_out("rusanov_c1_mechanism")), hint
     assert (PAPER / "rusanov_sharp_figure.tex").read_text() == pn._rusanov_sharp_tex(
         _out("rusanov_bounds"), _out("rusanov_sharp_family")), hint
+    assert (PAPER / "rusanov_line_figure.tex").read_text() == pn._rusanov_line_tex(_out("rusanov_bounds")), hint
     assert (PAPER / "iv_fault_figure.tex").read_text() == pn._iv_fault_tex(), hint
     assert (PAPER / "timeline_table.tex").read_text() == pn._timeline_tex(_out("timeline")), hint
     assert (PAPER / "rusanov_excerpt.tex").read_text() == pn._rusanov_excerpt_tex(_out("rusanov_excerpt")), hint
     tex = _tex_sources()["main.tex"]    # the paper and its companion (lean_measured_table is input there)
     for name in ("bench_table", "bench_counts_table", "lean_measured_table", "outside_property_table",
                  "v2_topic_table", "outside_example_sentence", "outside_example_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure", "rusanov_sharp_figure",
-                 "iv_fault_figure", "units_sentence", "units_table", "policy_reading_table", "verdict_words_table",
+                 "rusanov_line_figure", "iv_fault_figure", "units_sentence", "units_table", "policy_reading_table", "verdict_words_table",
                  "claim_families_table", "unstatable_table", "printed_statements_table",
                  "printed_statements_heldout_table", "farkas_identity", "set_three_example", "timeline_table",
                  "rusanov_excerpt"):

@@ -1,0 +1,31 @@
+% generated from the checker's verdicts and the sharp record by `paper_numbers.py --write-table`; do not edit
+\begin{tikzpicture}[font=\scriptsize,>={Stealth[length=4pt]}]
+\fill[black!12] (4.1333,-0.13) rectangle (13.6400,0.13);
+\draw[->] (0,0) -- (13.9400,0) node[right] {$c$};
+\draw (0.0000,0.13) -- (0.0000,-0.13) node[below,inner sep=2pt] {$0$};
+\draw (4.1333,0.13) -- (4.1333,-0.13) node[below,inner sep=2pt] {$\tfrac13$};
+\draw (6.2000,0.13) -- (6.2000,-0.13) node[below,inner sep=2pt] {$\tfrac12$};
+\draw (12.4000,0.13) -- (12.4000,-0.13) node[below,inner sep=2pt] {$1$};
+\draw[fill=white] (4.1333,0) circle (2.2pt);
+\node[anchor=south east,align=right,inner sep=2pt] at (4.1333,0.25) {$c = \tfrac13$: \V\\32 sign cells, 96 partials\\certified by Farkas identities};
+\draw[black!50] (4.1333,0.25) -- (4.1333,0.1);
+\draw[fill=black] (6.2000,0) circle (2.2pt);
+\node[anchor=south,align=center,inner sep=2pt] at (6.2000,0.25) {$c = \tfrac{1}{2}$: \R\\$\lambda = 1$, $(u_{i-1}, u_i, u_{i+1})$\\$= (-\tfrac{47}{100}, \tfrac{49}{100}, \tfrac{1}{50})$;\\raising $u_i$ by $\tfrac{1}{100}$ lowers $H$};
+\draw[black!50] (6.2000,0.25) -- (6.2000,0.1);
+\draw[fill=black] (12.4000,0) circle (2.2pt);
+\node[anchor=south,align=center,inner sep=2pt] at (12.4000,0.25) {$c = 1$: \R\\$\lambda = 1$, $(u_{i-1}, u_i, u_{i+1})$\\$= (\tfrac{39}{40}, \tfrac{19}{20}, \tfrac{1}{40})$;\\raising $u_i$ by $\tfrac{1}{100}$ lowers $H$};
+\draw[black!50] (12.4000,0.25) -- (12.4000,0.1);
+\draw[black!50] (4.1333,-0.55) -- (0.6000,-2.0000);
+\draw[black!50] (4.1333,-0.55) -- (7.6000,-2.0000);
+\fill[black!12] (2.9333,-2.3300) rectangle (7.6000,-2.0700);
+\draw (0.6000,-2.2000) -- (7.6000,-2.2000);
+\draw (2.9333,-2.0700) -- (2.9333,-2.3300);
+\draw[fill=white] (2.9333,-2.2000) circle (2.2pt);
+\node[anchor=north east,inner sep=3pt] at (2.9333,-2.3000) {$\tfrac13$: \V};
+\draw (5.2667,-2.0700) -- (5.2667,-2.3300);
+\draw[fill=black] (5.2667,-2.2000) circle (2.2pt);
+\node[anchor=north west,inner sep=3pt] at (5.2667,-2.3000) {$\tfrac{334}{1000}$: \R};
+\draw[<->] (2.9333,-1.9000) -- (5.2667,-1.9000) node[midway,above,inner sep=1pt] {$\tfrac{1}{1500}$};
+\node[anchor=north west,align=left,inner sep=1pt] at (0.6000,-2.8000) {Zoom, $c$ from $\tfrac13 - \tfrac{1}{1500}$ to $\tfrac{334}{1000} + \tfrac{1}{1500}$. At $c = \tfrac{334}{1000}$:\\$\lambda = 1$, $(u_{i-1}, u_i, u_{i+1})$\\$= (-\tfrac{834499}{2500000}, \tfrac{834833}{2500000}, -\tfrac{834499}{2500000})$;\\raising $u_i$ by $\tfrac{1}{100000}$ lowers $H$};
+\node[anchor=north west,align=left,text width=7.4cm,inner sep=1pt] at (7.9000,-1.6500) {\textbf{Shaded}, every $c > \tfrac13$: Lean accepts, from its standard axioms,\\\mbox{$\forall c \in \mathbb{R},\ \tfrac13 < c \to \neg\bigl(\forall \lambda > 0,\ \mathtt{MonotoneOn3}\ (\lambda|u| \le c)\ H\bigr)$}\\with $H$ the spec's own update (label ``proven (Lean)'')};
+\end{tikzpicture}
