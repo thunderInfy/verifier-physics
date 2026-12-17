@@ -166,10 +166,13 @@ _SSP = ("the SSP class theorem (PhysVerify.SSP.ssp_preserves_meaning, proven in 
         "certificate runs on [0, cfl / C]. Sufficient only: C = 0 (classical RK4) or an uncertified forward-Euler "
         "step says nothing")
 _SSP_LINEAR = ("linear constant-coefficient schemes only: the Runge-Kutta step is R(nu D), R the stability "
-               "polynomial and nu D the forward-Euler operator, a linear scheme u_i' = sum_k R_k(nu) u_{i+k} with "
-               "sum_k R_k = 1; all R_k >= 0 on [0, cfl] is equivalent to positivity and to the global maximum "
-               "principle (unit data, N at least the stencil width) and to TVD (box data, N >= 2w), as for "
-               "tvd_linear")
+               "polynomial and nu D the forward-Euler operator, a linear scheme u_i' = sum_k R_k(nu) u_{i+k}. With "
+               "every R_k >= 0 on [0, cfl] the step keeps positivity (no condition on the sum), keeps the global "
+               "maximum principle if also S = sum_k R_k(nu) = 1, and is TVD if also S <= 1 on [0, cfl] "
+               "(TV(sum_k R_k shift_k u) <= S TV(u) when every R_k >= 0); a negative R_k gives exact data (unit "
+               "data, N at least the stencil width; box data, N >= 2w, for TVD, as for tvd_linear) on which one "
+               "step, computed stage by stage, breaks the property. The check decides the signs of the R_k only; "
+               "it does not test S")
 _SSP_VIOLATION = ("one explicit periodic rational state and a nu in (0, cfl] whose Runge-Kutta step, computed stage "
                   "by stage in Fraction arithmetic, breaks the property")
 
