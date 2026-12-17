@@ -63,3 +63,8 @@ checked: no advection verdict had been seen. This is the "second PDE" of item 1.
     the same way as the Burgers broken rows (`refuted.judge`, operator "none (hand-written)"). The Burgers side of
     the union is the committed refuted-burgers.json as it stands (its sha256 is recorded in the output), not a
     rerun.
+
+Outcome (2026-12-17, benchmark/pools/refuted-advection.json, generated with the rule above unchanged):
+the union reaches 45 distinct exact bases under the frozen reading and 42 under the coarse reading, so the gate is
+MET on both. Advection adds 12 distinct exact bases (12 coarse), of which 4 collapse into Burgers bases under (b);
+11 mutants were made and 25 (scheme, operator) pairs skipped with their own reasons; 0 MALFORMED, 0 INCONSISTENT.
