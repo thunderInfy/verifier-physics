@@ -7,16 +7,20 @@ function.
 Inputs: one directory of scored files (one per bundle) per role. Main roles: --rater (confirmatory, Codex),
 --descriptive (Claude), --b1 (B1 plain), optional --b0 and --b1-ref (reference-access B1; "not run" when absent).
 Optional pilot roles (--pilot-rater, --pilot-descriptive, --pilot-b1) feed a separate block: the pilot is burned
-(section 14) and is in no main rate. Optional --implication <implication.json> adds the implication sensitivity rows.
+(section 14) and is in no main rate. Optional --implication-v1 <implication/implication.json> (the committed rule) and
+--implication-v2 <implication/v2/implication.json> (PREREG Amendment 5's printing-only variant) each add their own
+block of implication sensitivity rows, side by side; v2 never replaces v1.
 
 Refusals (exit 2, nothing written): a scored file against another key, files against mixed keys, a bundle or item
 scored twice in one role, a role holding a bundle of another run (a pilot file given to a main role, or the reverse),
-an unknown bundle, a file whose items are not its bundle's.
+an unknown bundle, a file whose items are not its bundle's, an implication file that is not the rule its flag names or
+does not cover every key target, and a section 16 catch-note wording without exactly one "(O, C, D-narrowing)"
+(PREREG Amendment 6).
 
 Usage (from the repository root):
   uv run python research/next-paper/seeded-referee/analysis/analyze.py --rater D1 --descriptive D2 --b1 D3 \\
-      [--b0 D] [--b1-ref D] [--pilot-rater D --pilot-descriptive D --pilot-b1 D] [--implication F] [--B 10000] \\
-      --out analysis.json [--md analysis.md]
+      [--b0 D] [--b1-ref D] [--pilot-rater D --pilot-descriptive D --pilot-b1 D] [--implication-v1 F] [--implication-v2 F] \\
+      [--B 10000] --out analysis.json [--md analysis.md]
 """
 
 from __future__ import annotations
@@ -70,6 +74,14 @@ UNFILLED_POW = ("UNFILLED: power at the analysed n needs draw/supply.py's resamp
 VARIANTS = {"both_pass": "Both pass.", "fa_pass_ni_fail": "False alarms pass, non-inferiority fails.",
             "fa_fail": "False alarms fail.", "underpowered": "Underpowered."}
 NOT_RUN = "not run"
+CATCH_MARKER = "(O, C, D-narrowing)"            # PREREG Amendment 6: the clause ends here outside "Both pass."
+IMPLICATION = {   # flag -> (the file's "rule" field, label); v2 is printed beside v1, never instead of it (Amendment 5)
+    "v1": ("implication/RULES.md", "v1: the committed rule (implication/RULES.md); sensitivity / descriptive "
+                                   "(implication, not a test)"),
+    "v2": ("implication/v2/RULES.md", "v2: PREREG Amendment 5's printing-only variant (revised after v1's class "
+                                      "counts), beside v1, never instead of it; sensitivity / descriptive "
+                                      "(implication, not a test)")}
+NO_IMPLICATION = "implication results not given"
 
 
 class Refused(RuntimeError):
@@ -523,23 +535,45 @@ def agreement_rows(A: dict, Bm: dict, names: tuple, ids: set) -> dict:
             "sets": res}
 
 
-def implication_rows(path: Path, key: dict, blocks: dict) -> dict:
+def read_implication(path: Path, version: str) -> dict:
+    """One implication output, v1 (`implication/run.py`) or v2 (`implication/v2/run_v2.py`). Both write the same
+    layout (`rule`, `target_ids`, `targets`: one record per target with `item_id` and `class`; v2 adds `label` and
+    per-target `printing`), so one reader serves both; the file's `rule` must be the one its flag names, so a v1 file
+    given as v2 (or the reverse) is refused (Reading A8)."""
+    want = IMPLICATION[version][0]
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        raise Refused(f"implication {version}: {path}: not readable JSON ({ex.__class__.__name__})")
+    if not isinstance(data, dict) or data.get("rule") != want:
+        got = data.get("rule") if isinstance(data, dict) else None
+        raise Refused(f"implication {version}: {path} is not a {want} output (its rule is {got!r})")
+    if not isinstance(data.get("targets"), list) or not isinstance(data.get("target_ids"), list):
+        raise Refused(f"implication {version}: {path} has no targets / target_ids lists")
+    for r in data["targets"]:
+        if not isinstance(r, dict) or not isinstance(r.get("item_id"), str) or not isinstance(r.get("class"), str):
+            raise Refused(f"implication {version}: {path}: a target record without item_id and class")
+    return data
+
+
+def implication_rows(path: Path, version: str, key: dict, blocks: dict) -> dict:
     """blocks: {"main": (targets, {role: recs}), "pilot": (...)}. SENSITIVITY / DESCRIPTIVE only."""
     sys.path.insert(0, str(SR / "implication"))
     import abstract as AB  # noqa: E402  (imports the harness term code; loaded only here)
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    known = set(data.get("target_ids", []))
+    data = read_implication(path, version)
+    known = set(data["target_ids"])
     need = sorted(it["item_id"] for it in key["items"] if it["kind"] == "target" and it["item_id"] not in known)
     if need:
-        raise Refused(f"implication: {len(need)} key targets are not in its target_ids (e.g. {need[:3]})")
-    cls = {r["item_id"]: r["class"] for r in data.get("targets", [])}
-    out = {"label": "sensitivity / descriptive (implication, not a test)", "file_sha256": file_sha(Path(path))}
+        raise Refused(f"implication {version}: {len(need)} key targets are not in its target_ids (e.g. {need[:3]})")
+    cls = {r["item_id"]: r["class"] for r in data["targets"]}
+    out = {"version": version, "label": IMPLICATION[version][1], "rule": data["rule"],
+           "file_sha256": file_sha(Path(path))}
     for run, (targets, roles) in blocks.items():
         ids = [t["item_id"] for t in targets]
         try:
             kept = AB.drop_ambiguous(ids, Path(path))
         except KeyError as ex:
-            raise Refused(f"implication: {ex}")
+            raise Refused(f"implication {version}: {ex}")
         kt = [t for t in targets if t["item_id"] in kept]
         rows = {}
         for role, recs in roles.items():
@@ -652,10 +686,24 @@ def pct(k: int, n: int) -> str:
 
 
 def mdg_clause(fa_b1: int, fa_r: int, n: int) -> tuple[Fraction, bool]:
-    """(observed gap (fa_b1 - fa_r) / n, keep the minimum-detectable-gap clause): kept iff the gap is below 15/100
-    (Reading A5); a gap in the rater's disfavour is below it."""
+    """(observed gap (fa_b1 - fa_r) / n, keep the minimum-detectable-gap clause): kept iff the gap's magnitude is
+    below 15/100 (Reading A5), in either direction; a rater that alarms 15 points or more above B1 does not get it."""
     gap = Fraction(fa_b1 - fa_r, n) if n else Fraction(0)
-    return gap, gap < MDG
+    return gap, abs(gap) < MDG
+
+
+def catch_note(parts: dict, note_key: str, inner: str, share: str) -> str:
+    """{catch_note} (PREREG Amendment 6). The wording {diffable_share} selects (`note_key`, read from section 16 on
+    every run). Under "Both pass." it is printed whole; under every other outcome (and "Underpowered.", which follows
+    the outcome it reports, `inner`) only its first clause, up to and including "(O, C, D-narrowing)", ending in a
+    full stop. The marker must occur exactly once in the selected wording, else a refusal."""
+    wording = parts["catch_notes"][note_key]
+    if inner != "both_pass":
+        if wording.count(CATCH_MARKER) != 1:
+            raise Refused(f"section 16's {note_key} 1/2 catch-note wording holds {CATCH_MARKER!r} "
+                          f"{wording.count(CATCH_MARKER)} times, not once (Amendment 6)")
+        wording = wording[:wording.index(CATCH_MARKER) + len(CATCH_MARKER)] + "."
+    return wording.replace("{diffable_share}", share)
 
 
 def plant_verdicts() -> dict:
@@ -678,7 +726,7 @@ def headline(parts: dict, fa: dict, ni: dict, s2_pairs: list, R: dict, Bm: dict,
     k_diff = sum(1 for it in s2_pairs if it["atom"] in DIFFABLE and verdicts.get(it["item_id"]) == "VERIFIED")
     share = f"{k_diff}/{n_t} ({pct(k_diff, n_t)})" if n_t else "UNFILLED: no paired S2 items"
     note_key = ">=" if n_t and Fraction(k_diff, n_t) >= Fraction(1, 2) else "<"
-    catch_note = parts["catch_notes"][note_key].replace("{diffable_share}", share)
+    note = catch_note(parts, note_key, inner, share)
     powered = n_t == 93 and m_t == 20
     pw = POWER93_FILL if powered else {"pow": UNFILLED_POW, "p0": UNFILLED_POW}
     fields = {"n_f": str(prim_f["n"]), "fa_r": str(prim_f["fa_r"]), "fa_b1": str(prim_f["fa_b1"]),
@@ -686,12 +734,13 @@ def headline(parts: dict, fa: dict, ni: dict, s2_pairs: list, R: dict, Bm: dict,
               "composition": f"O {comp['O']}, C {comp['C']}, D {comp['D']}",
               "n_s1": str(sum(1 for it in s2_pairs if "S1" in it["strata"])),
               "c_r": str(prim_n.get("c_r", 0)), "c_b1": str(prim_n.get("c_b1", 0)), "lb": fmt_lb(prim_n.get("lb")),
-              "per_atom": "; ".join(per_atom), "diffable_share": share, "catch_note": catch_note,
+              "per_atom": "; ".join(per_atom), "diffable_share": share, "catch_note": note,
               "scope": parts["scope"], "SUPPLY_N_TRUE": str(SUPPLY_N_TRUE), "pow": pw["pow"], "p0": pw["p0"]}
     gap, keep = mdg_clause(prim_f["fa_b1"], prim_f["fa_r"], prim_f["n"])
     text = fill(parts, name, inner, fields, keep)
     return {"variant": name, "matching_outcome": inner, "n_supply_key_main_S2": n_supply,
-            "fields": fields, "mdg_clause_kept": keep, "observed_fa_gap": r6(gap), "text": text,
+            "fields": fields, "catch_note_wording": note_key, "catch_note_whole": inner == "both_pass",
+            "mdg_clause_kept": keep, "observed_fa_gap": r6(gap), "text": text,
             "abstract_catch_test": parts["abstract_line"], "fixed_planning_powers": dict(FIXED),
             "realised_draw_power": (f"{POWER93_LINE} (key/POWER93.md)" if powered else UNFILLED_POW),
             "unfilled": sorted(k for k, v in fields.items() if v.startswith("UNFILLED"))}
@@ -699,7 +748,9 @@ def headline(parts: dict, fa: dict, ni: dict, s2_pairs: list, R: dict, Bm: dict,
 
 # ---------------------------------------------------------------- the whole analysis
 
-def analyse(key: dict, key_sha: str, roles: dict, B: int, implication: Path | None) -> dict:
+def analyse(key: dict, key_sha: str, roles: dict, B: int, implication: dict | None = None) -> dict:
+    """implication: {"v1": Path or None, "v2": Path or None}."""
+    implication = implication or {}
     keyed = {it["item_id"]: it for it in key["items"]}
     if len(keyed) != len(key["items"]):
         raise Refused("the key repeats an item id")
@@ -744,13 +795,12 @@ def analyse(key: dict, key_sha: str, roles: dict, B: int, implication: Path | No
         out["pilot"] = block
     else:
         out["pilot"] = NOT_RUN
-    if implication is not None:
-        blocks = {"main": (main_t, {r: roles[r]["recs"] for r in ("rater", "descriptive", "b1")})}
-        if pil:
-            blocks["pilot"] = (p_t, {r.removeprefix("pilot_"): pil[r]["recs"] for r in pil})
-        out["implication"] = implication_rows(implication, key, blocks)
-    else:
-        out["implication"] = "implication results not given"
+    blocks = {"main": (main_t, {r: roles[r]["recs"] for r in ("rater", "descriptive", "b1")})}
+    if pil:
+        blocks["pilot"] = (p_t, {r.removeprefix("pilot_"): pil[r]["recs"] for r in pil})
+    for v in IMPLICATION:
+        path = implication.get(v)
+        out[f"implication_{v}"] = implication_rows(path, v, key, blocks) if path is not None else NO_IMPLICATION
     return out
 
 
@@ -845,11 +895,13 @@ def render(o: dict) -> str:
         L.append(f"- {nm}: flagged vs not {t['flagged_vs_not']['kappa_text']}, raw "
                  f"{t['flagged_vs_not']['raw_agreement']}, PABAK {t['flagged_vs_not']['pabak']}; three-way "
                  f"{t['three_way']['kappa_text']}")
-    L += ["", "## Implication (sensitivity / descriptive)", ""]
-    im = o["implication"]
-    if isinstance(im, str):
-        L.append(im)
-    else:
+    for v in IMPLICATION:
+        im = o[f"implication_{v}"]
+        L += ["", f"## Implication {v} (sensitivity / descriptive)", ""]
+        if isinstance(im, str):
+            L.append(f"{v}: {im}")
+            continue
+        L += [f"{im['label']}. File sha256 `{im['file_sha256']}`.", ""]
         for run in ("main", "pilot"):
             if run in im:
                 L.append(f"- {run}: kept {im[run]['kept']} of {im[run]['targets']}; classes {im[run]['class_counts']}")
@@ -875,7 +927,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     for r in MAIN_ROLES + PILOT_ROLES:
         ap.add_argument("--" + r.replace("_", "-"), type=Path, default=None)
-    ap.add_argument("--implication", type=Path, default=None)
+    ap.add_argument("--implication-v1", type=Path, default=None)
+    ap.add_argument("--implication-v2", type=Path, default=None)
     ap.add_argument("--B", type=int, default=10000)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--md", type=Path, default=None)
@@ -888,7 +941,7 @@ def main(argv: list[str] | None = None) -> int:
             raise Refused("--B must be at least 1")
         key, sha = SI.load_key()
         roles = load_roles({r: getattr(a, r) for r in MAIN_ROLES + PILOT_ROLES}, key, sha)
-        out = analyse(key, sha, roles, a.B, a.implication)
+        out = analyse(key, sha, roles, a.B, {"v1": a.implication_v1, "v2": a.implication_v2})
         js = dumps(out)
         md = render(json.loads(js))
     except (Refused, SI.KeyRefused, AG.Refused) as ex:

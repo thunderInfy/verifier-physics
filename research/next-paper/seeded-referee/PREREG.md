@@ -1131,6 +1131,20 @@ with their proofs, the referee key, the pilot and main referee runs.
   (`implication/v2/test_v2.py`) are committed first; the results (`implication/v2/implication.json`,
   `IMPLICATION.md`, `SHA256SUMS`) follow in a later commit, produced by the code as committed here.
 
+### Amendment 6 (2026-12-17): {catch_note} is printed in full only under 'Both pass'.
+
+Section 16 attaches {catch_note} to every variant, but both preregistered wordings end in an inference: the >= 1/2
+wording says the catch test shows that judgement does not cost catches, and both say the false-alarm test carries the
+claim that the referee judges meaning. Under 'False alarms pass, non-inferiority fails' the first contradicts the
+paragraph it ends, and under 'False alarms fail' the second does. Rule: under 'Both pass', {catch_note} is printed as
+section 16 gives it (the wording chosen by {diffable_share}). Under every other variant, {catch_note} is the first
+clause of the wording that {diffable_share} selects, up to and including '(O, C, D-narrowing)', ending in a full
+stop; nothing else changes. 'Underpowered' follows the outcome it reports. Section 6's 'the first wording of
+{catch_note} is expected' sentence is unchanged; it predicts the share, not the outcome. Disclosure: the CEO wrote
+this amendment after reading the main runs' rater notices (verdict counts per unit, not scored against the key), and
+after the analysis script's Readings were drafted; the rule is the same for every outcome and was fixed without
+knowing which variant obtains. Proposed by the CTO, worded by the CEO.
+
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a

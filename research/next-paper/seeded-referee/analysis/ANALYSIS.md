@@ -12,26 +12,33 @@ Inputs pinned and imported, not copied: `key/key.json` (through `score_items.loa
 `power/extra.py`) and `power/extra.py` (`alt_lbs`, the t bound), `draw/plants.json` (each plant's base verdict, for
 {diffable_share}), `key/POWER93.md`'s line (quoted as a constant), and PREREG.md itself (section 16's templates and
 section 3's scope are read from it on every run, so the text printed is the signed text).
-`implication/abstract.py` is imported only when `--implication` is given.
+`implication/abstract.py` is imported only when `--implication-v1` or `--implication-v2` is given.
 
 ## Use
 
 ```
 uv run python research/next-paper/seeded-referee/analysis/analyze.py \
     --rater DIR --descriptive DIR --b1 DIR [--b0 DIR] [--b1-ref DIR] \
-    [--pilot-rater DIR --pilot-descriptive DIR --pilot-b1 DIR] [--implication implication.json] \
+    [--pilot-rater DIR --pilot-descriptive DIR --pilot-b1 DIR] \
+    [--implication-v1 implication/implication.json] [--implication-v2 implication/v2/implication.json] \
     [--B 10000] --out analysis.json [--md analysis.md]
 ```
 
-Each DIR holds one `score_items.py` output per bundle (`*.json`). Roles not given print "not run"; without
-`--implication` the implication block reads "implication results not given". `--B` exists for tests; the study's B
+Each DIR holds one `score_items.py` output per bundle (`*.json`). Roles not given print "not run". The two
+implication flags are independent: `--implication-v1` takes the committed rule's output (implication/RULES.md),
+`--implication-v2` the output of PREREG Amendment 5's printing-only variant (implication/v2/RULES.md). Each gives its
+own block (`implication_v1`, `implication_v2` in the JSON, one Markdown section each, v1 first); a flag not given
+leaves its block reading "implication results not given". `--B` exists for tests; the study's B
 is 10000. The JSON has sorted keys (`indent=1`, UTF-8, trailing newline); the Markdown report is rendered from the
 JSON alone; two runs on the same input are byte-identical (tested).
 
 A refusal prints `refused: ...` and exits 2 without writing anything. Tested (`test_refusals_write_nothing`,
-`test_implication_rows`): a scored file against another key, files naming different keys, a bundle scored twice in
-one role, an item scored twice in one role, a pilot file given to a main role, a main file given to a pilot role, an
-empty directory, and an implication file missing a key target. Also refused, not separately tested: a file that is
+`test_implication_fails_closed`, `test_catch_note_marker_refusal`): a scored file against another key, files naming
+different keys, a bundle scored twice in one role, an item scored twice in one role, a pilot file given to a main
+role, a main file given to a pilot role, an empty directory, an implication file (v1 or v2) missing a key target's
+record, an implication file whose `rule` is not the one its flag names (a v1 file given as v2 or the reverse, or no
+`rule`), an implication file that is not JSON, and a section 16 catch-note wording that does not hold
+"(O, C, D-narrowing)" exactly once (Amendment 6). Also refused, not separately tested: a file that is
 not JSON or not a `score_items.py` output, an unknown bundle, a file whose items are not its bundle's, and a main
 role holding a burned item (on the signed key every burned item is a pilot-run item, so the run check refuses
 first).
@@ -53,7 +60,7 @@ first).
 | the reverse direction is reported, not a test | one-sided upper bound from `one_sided` | `...reverse_direction_reported_only` |
 | Power: 0.66, 0.944, 0.605 printed | constant `FIXED` | `headline.fixed_planning_powers`, `headline.abstract_catch_test` |
 | power resampled on the actual draw (section 17 record, printed beside) | `key/POWER93.md`'s line at n = 93, 20 spec files, else UNFILLED (A13) | `headline.realised_draw_power` |
-| minimum detectable false-alarm gap about 15 points; smaller gaps unresolved | `headline` keeps the template's clause iff the gap is below 15/100 (A5) | `headline.mdg_clause_kept` |
+| minimum detectable false-alarm gap about 15 points; smaller gaps unresolved | `mdg_clause`: `headline` keeps the template's clause iff the gap's magnitude is below 15/100 (A5) | `headline.mdg_clause_kept` |
 | Agreement: raw, PABAK, Cohen's kappa, the degenerate case named | `agreement_rows` -> `scoring/agreement.py` `agreement` (its R12/R13) | `agreement` (main), `pilot.agreement` |
 | Grain: per unit (k/n, exact two-sided 95% Clopper-Pearson) | `unit_row` -> `clopper_pearson` | `grain.<role>....unit` |
 | Grain: per cluster (spec-file mean, percentile cluster bootstrap, B = 10000, SEED_B `seeded referee cluster bootstrap`), m beside it | `cluster_row` -> `cluster_scores`, `replicate_sums` (exact; the 250th and 9751st of 10000) | `grain.<role>....cluster` |
@@ -63,7 +70,8 @@ first).
 | section 11 rows beside the primaries: location dropped, unclear/missing excluded, abstentions, crossed-unclear guard and counts | `three`, `grain`, `false_alarms`, `non_inferiority` (using `score_items` `abstain`, `polarity`, `aggregates`) | `crossed_unclear_guard`, `crossed_unclear_counts`, `*_wording_allowed` |
 | section 14: the pilot is burned | `burned_ids`, `analyse` (pilot roles in a separate block) | `pilot`, `main_items.burned_excluded` |
 | section 16: the headline in the variant the outcome gives, every field filled | `prereg_parts`, `variant`, `fill`, `headline` | `headline` |
-| implication sensitivity rows (implication/RULES.md) | `implication_rows` -> `abstract.drop_ambiguous` (A8) | `implication` |
+| section 16's {catch_note}, as PREREG Amendment 6 restricts it | `catch_note` | `headline.fields.catch_note`, `headline.catch_note_whole`, `headline.catch_note_wording` |
+| implication sensitivity rows: v1 (implication/RULES.md) and, beside it, v2 (Amendment 5, implication/v2/RULES.md) | `read_implication`, `implication_rows` -> `abstract.drop_ambiguous` (A8) | `implication_v1`, `implication_v2` |
 
 ## Readings
 
@@ -89,11 +97,14 @@ seen, and it is applied uniformly. Each is tested.
 - **A4. Missing counts as not flagged and not caught,** in every primary. Section 11: "`unclear` and missing verdicts
   count as not flagged ... The primary counts stay so." The unclear/missing-excluded rows sit beside every rate.
   Tests: `test_crossed_unclear_flips_false_alarm_wording`, `test_crossed_unclear_flips_catch_wording`.
-- **A5. The minimum-detectable-gap clause in "False alarms fail." is printed iff the observed gap, (fa_b1 - fa_r) /
-  n_f, is below 15/100.** The template: "{, and the observed difference is below the minimum detectable gap of about
-  15 points}"; section 12: "The minimum detectable false-alarm gap is about 15 points; smaller gaps are reported as
-  unresolved." "About" is read as exactly 15 points, the only number given. A gap in the wrong direction (the rater
-  alarms more) is below 15 points, so the clause stays. Tests: `test_mdg_boundary_and_number_formats`,
+- **A5. The minimum-detectable-gap clause in "False alarms fail." is printed iff the magnitude of the observed gap,
+  |fa_b1 - fa_r| / n_f, is below 15/100.** The template: "{, and the observed difference is below the minimum
+  detectable gap of about 15 points}"; section 12: "The minimum detectable false-alarm gap is about 15 points; smaller
+  gaps are reported as unresolved." "Below the minimum detectable gap" is a statement about magnitude: it says the
+  difference is too small to resolve, in either direction. A rater that alarms 20 points more than B1 has a gap the
+  study can resolve, so it does not get the clause; neither does one that alarms 15 points more. "About" is read as
+  exactly 15 points, the only number given. Tests: `test_mdg_boundary_and_number_formats` (gaps of +15/100 and
+  -15/100 drop the clause, +14/100 and -14/100 keep it, as do the same edges at n_f = 50 and 20),
   `test_underpowered_and_mdg_clause`, `test_fa_fail`.
 - **A6. Number formats.** {p}: four decimals, or two significant figures in e-notation below 0.0001 (the template
   reads "p = {p}", so "p = < 0.0001" is not used). {lb}: three decimals, never "-0.000". Percentages in
@@ -102,9 +113,16 @@ seen, and it is applied uniformly. Each is tested.
 - **A7. {diffable_share} is counted over the paired S2 plants** ({n_t}, the plants whose catch was tested), with a
   plant's base verdict from `draw/plants.json`. Section 16: "{diffable_share} = (S2 plants of O, C and D on VERIFIED
   bases) / (all S2 plants)". The ">= 1/2" note is chosen by the exact fraction. Test: `test_both_pass`.
-- **A8. The implication rows fail closed.** implication/RULES.md's rows are sensitivity / descriptive. A file that
-  does not cover every key target, or that `abstract.drop_ambiguous` cannot read, is a refusal, not a partial row.
-  Test: `test_implication_rows`.
+- **A8. The implication rows fail closed, for each version.** Both are sensitivity / descriptive. `--implication-v1`
+  reads the committed rule's output (implication/RULES.md); `--implication-v2` reads PREREG Amendment 5's
+  printing-only variant (implication/v2/RULES.md), which the amendment says is reported beside v1, never instead of
+  it. The two files share one layout, so one reader (`read_implication`) serves both, and each file's `rule` field
+  must be the one its flag names. Each block is computed from its own file only, is labelled with its version and
+  rule, and carries its file's sha256; v1's block is printed first and neither replaces the other. For either
+  file, a file that is not JSON, names another rule, does not cover every key target, or that
+  `abstract.drop_ambiguous` cannot read, is a refusal, not a partial row. Tests: `test_implication_rows`,
+  `test_implication_fails_closed`, `test_reader_takes_the_committed_layouts` (the committed matcher outputs, keys
+  only).
 - **A9. Agreement is over the items both raters scored**, the rest listed. Section 12 gives no rule for a rater
   missing a bundle; pairing as in A1 keeps kappa's table a table of pairs (agreement.py's R12 handles missing
   verdicts inside a scored bundle). Test: `test_left_out_bundle_pairs_only_common_items`.
@@ -128,16 +146,18 @@ seen, and it is applied uniformly. Each is tested.
   "Underpowered." with n below 85, which the committed key (93) does not give, so on the signed key this field is
   never printed in the headline text. Test: `test_both_pass` (n = 93: filled from POWER93.md).
 
-## Two places where section 16's wording does not fit every outcome (not changed; PREREG is not edited here)
+## Section 16's wording against every outcome
 
-1. **The ">= 1/2" catch note in the failing variants.** Its text, "so the catch test shows that judgement does not
-   cost catches on them", is attached to every variant by "{catch_note}". In "False alarms pass, non-inferiority
-   fails." (where the catch test did not show that) and in "False alarms fail." (where the catch result is
-   "reported, not claimed") the sentence contradicts the paragraph it ends. On the signed key {diffable_share} is
-   64 of 93 S2 plants (69%) if every plant is paired, so the ">= 1/2" note is the one printed. The script prints the
-   preregistered text as written. A dated amendment before the main run could restrict that note to "Both pass." (and
-   use the "< 1/2" wording or a neutral one elsewhere); that is the team's decision.
-2. **{scope} is "section 3's three sentences"**; section 3's third quoted block is the fragment "Q-b on bases with a
+1. **{catch_note} is settled by PREREG Amendment 6 (2026-12-17).** Under "Both pass." it is printed as section 16
+   gives it, in the wording {diffable_share} selects; under every other variant ("Underpowered." following the
+   outcome it reports) it is only the first clause of that wording, up to and including "(O, C, D-narrowing)",
+   ending in a full stop. `catch_note` cuts the clause from the section 16 text read on each run, not from a
+   retyped copy, and refuses (exit 2) if the selected wording does not hold "(O, C, D-narrowing)" exactly once.
+   On the signed key {diffable_share} is 64 of 93 S2 plants (69%) if every plant is paired, so the ">= 1/2"
+   wording is the one selected. Tests: `test_catch_note_by_variant_and_wording` (each variant, Underpowered under
+   each outcome, times both wordings, against the section 16 bullets read independently), `test_both_pass`,
+   `test_fa_pass_ni_fail`, `test_fa_fail`, `test_catch_note_marker_refusal`.
+2. **{scope} is "section 3's three sentences"** (not changed; PREREG is not amended for it); section 3's third quoted block is the fragment "Q-b on bases with a
    certified refutation route." The script prints the three quoted blocks verbatim, joined by spaces.
 
 ## Cross-check with an independent implementation (Codex)

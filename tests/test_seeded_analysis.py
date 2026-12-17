@@ -258,14 +258,16 @@ def test_both_pass(tmp_path, D):
     k = sum(1 for it in S2 if plants.get(it["item_id"]) == "VERIFIED")
     assert f["diffable_share"].startswith(f"{k}/{len(S2)} (")
     assert ("so the catch test shows" in f["catch_note"]) == (2 * k >= len(S2))
+    assert h["catch_note_whole"] and f["catch_note"].endswith("the referee judges meaning.")  # Amendment 6
     assert "{" not in h["text"] and "Lean certified as not the source's claim" in h["text"]
     assert h["text"].endswith("Q-b on bases with a certified refutation route.")
     assert h["fixed_planning_powers"] == {"catch_planning_power": "0.66", "fa_planning_power": "0.944",
                                           "joint_planning_power": "0.605"}
     assert a["inputs"]["b0"] == "not run" and a["inputs"]["b1_ref"] == "not run"
-    assert a["implication"] == "implication results not given"
+    assert a["implication_v1"] == a["implication_v2"] == "implication results not given"
     md = (tmp_path / "a.md").read_text(encoding="utf-8")
-    for s in ("0.66", "0.944", "0.605", "b0: not run", "implication results not given", h["text"]):
+    for s in ("0.66", "0.944", "0.605", "b0: not run", "v1: implication results not given",
+              "v2: implication results not given", h["text"]):
         assert s in md
 
 
@@ -287,6 +289,9 @@ def test_fa_pass_ni_fail(tmp_path, D):
     n = {x: sum(1 for it in S2 if it["atom"] == x) for x in "OCD"}
     assert h["fields"]["per_atom"] == "; ".join(f"{x} 0/{n[x]} against {n[x]}/{n[x]}" for x in "OCD")
     assert h["fields"]["c_r"] == "0" and h["fields"]["lb"] == "-1.000" and "{" not in h["text"]
+    note = h["fields"]["catch_note"]  # Amendment 6: the first clause only
+    assert not h["catch_note_whole"] and note.endswith("a term diff can find (O, C, D-narrowing).")
+    assert "does not cost catches" not in h["text"] and "judges meaning" not in h["text"]
 
 
 def test_fa_fail(tmp_path, D):
@@ -295,6 +300,7 @@ def test_fa_fail(tmp_path, D):
     assert a["primary_false_alarms"]["primary"]["discordant"] == 0 and not a["primary_false_alarms"]["passes"]
     assert h["variant"] == "fa_fail" and h["fields"]["p"] == "1.0000"
     assert h["mdg_clause_kept"] and "below the minimum detectable gap of about 15 points" in h["text"]
+    assert h["fields"]["catch_note"].endswith("(O, C, D-narrowing).") and "judges meaning" not in h["text"]
 
 
 FILL_CODE = r"""
@@ -328,16 +334,118 @@ def test_underpowered_and_mdg_clause():
     assert "the baseline. Its catch" in out["fa_fail_drop"]
 
 
+MDG_CASES = [  # (fa_b1, fa_r, n_f) -> clause kept: |fa_b1 - fa_r| / n_f < 15/100 (Reading A5, a magnitude)
+    ((14, 0, 100), True), ((0, 14, 100), True), ((15, 0, 100), False), ((0, 15, 100), False),
+    ((44, 30, 100), True), ((30, 44, 100), True), ((45, 30, 100), False), ((30, 45, 100), False),
+    ((7, 0, 50), True), ((0, 7, 50), True), ((8, 0, 50), False), ((0, 8, 50), False),
+    ((3, 0, 20), False), ((0, 3, 20), False), ((0, 20, 100), False), ((30, 10, 100), False), ((0, 9, 100), True),
+    ((0, 0, 0), True)]
+
+
 def test_mdg_boundary_and_number_formats():
-    """A5: the clause stays below a 15-point gap and goes at exactly 15; A6: p, lb and percentage formats."""
-    out = call("out = {'mdg': [A.mdg_clause(*v)[1] for v in [(14, 0, 100), (15, 0, 100), (30, 10, 100), (0, 9, 100),"
-               " (0, 0, 0)]], 'p': [A.fmt_p(x) for x in (1.0, 0.0173448, 0.0001, 0.0000999, 2.0 ** -100)],"
+    """A5: the clause stays while the gap's magnitude is below 15 points, either direction, and goes at exactly
+    +-15/100 (a rater alarming 15 or 20 points more than B1 does not get it); A6: p, lb and percentage formats."""
+    out = call(f"out = {{'mdg': [A.mdg_clause(*v) for v, _ in {MDG_CASES!r}],"
+               " 'p': [A.fmt_p(x) for x in (1.0, 0.0173448, 0.0001, 0.0000999, 2.0 ** -100)],"
                " 'lb': [A.fmt_lb(x) for x in (-0.0004, 0.1235, -0.15, None)],"
                " 'pct': [A.pct(1, 8), A.pct(3, 8), A.pct(64, 93), A.pct(1, 3)]}")
-    assert out["mdg"] == [True, False, False, True, True]
+    assert [kept for _, kept in out["mdg"]] == [want for _, want in MDG_CASES]
+    for ((b1, r, n), _), (gap, _) in zip(MDG_CASES, out["mdg"]):
+        assert Fraction(gap) == (Fraction(b1 - r, n) if n else 0)
     assert out["p"] == ["1.0000", "0.0173", "0.0001", "1.0e-04", "7.9e-31"]
     assert out["lb"][:3] == ["0.000", "0.123", "-0.150"] and out["lb"][3].startswith("UNFILLED")
     assert out["pct"] == ["13%", "38%", "69%", "33%"]
+
+
+# ---------------------------------------------------------------- {catch_note} (PREREG Amendment 6)
+
+CLAUSE = "SHARE of these plants are of atoms a term diff can find (O, C, D-narrowing)."
+NOTE_CODE = r"""
+parts = A.prereg_parts()
+f = {k: "X" for k in ("n_f", "fa_r", "fa_b1", "p", "n_t", "composition", "n_s1", "c_r", "c_b1", "lb", "per_atom",
+                      "diffable_share", "pow", "p0", "SUPPLY_N_TRUE")}
+f["scope"] = "SCOPE"
+out = {"wordings": parts["catch_notes"], "cases": []}
+for inner in ("both_pass", "fa_pass_ni_fail", "fa_fail"):
+    for name in (inner, "underpowered"):
+        for key in (">=", "<"):
+            note = A.catch_note(parts, key, inner, "SHARE")
+            out["cases"].append([inner, name, key, note, A.fill(parts, name, inner, dict(f, catch_note=note), True)])
+"""
+
+
+def prereg_notes() -> dict:
+    """Section 16's two wordings, read here independently of analyze.py (the bullet lines, joined)."""
+    text = (SR / "PREREG.md").read_text(encoding="utf-8")
+    s16 = text[text.index("\n## 16."):text.index("\n## 17.")]
+    out = {}
+    for key, nxt in ((">=", "- {diffable_share} < 1/2"), ("<", "\n\n")):
+        start = s16.index(f"- {{diffable_share}} {key} 1/2: \"") + len(f"- {{diffable_share}} {key} 1/2: \"")
+        body = s16[start:s16.index(nxt, start)]
+        out[key] = " ".join(body.split()).rstrip('"').replace("{diffable_share}", "SHARE")
+    return out
+
+
+def test_catch_note_by_variant_and_wording():
+    """Amendment 6: under "Both pass." {catch_note} is section 16's wording whole; under every other variant
+    (Underpowered following the outcome it reports) it is the first clause of the selected wording, up to and
+    including "(O, C, D-narrowing)", ending in a full stop. Every variant x both {diffable_share} wordings."""
+    out = call(NOTE_CODE)
+    want = prereg_notes()
+    assert {k: v.replace("{diffable_share}", "SHARE") for k, v in out["wordings"].items()} == want
+    assert want[">="].endswith("so the catch test shows that judgement does not cost catches on them; the false-alarm "
+                               "test is what carries the claim that the referee judges meaning.")
+    assert want["<"].endswith("the catch result is reported per atom, and the false-alarm test is what carries the "
+                              "claim that the referee judges meaning.")
+    assert len(out["cases"]) == 12
+    for inner, name, key, note, text in out["cases"]:
+        assert "{" not in text and text.endswith(" SCOPE")
+        if inner == "both_pass":
+            assert note == want[key]
+        else:
+            assert note == CLAUSE and want[key].startswith(CLAUSE[:-1])
+            assert "judges meaning" not in text and "does not cost catches" not in text
+        assert text.endswith(f"{note} SCOPE")
+        assert text.startswith("The supply gave") == (name == "underpowered")
+
+
+REFUSE_NOTE_CODE = r"""
+from pathlib import Path
+parts = A.prereg_parts()
+res = {}
+for label, edit in (("none", lambda w: w.replace("(O, C, D-narrowing)", "(O, C, D)")),
+                    ("twice", lambda w: w + " (O, C, D-narrowing)")):
+    bad = dict(parts, catch_notes={k: edit(v) for k, v in parts["catch_notes"].items()})
+    for inner in ("both_pass", "fa_pass_ni_fail", "fa_fail"):
+        for key in (">=", "<"):
+            try:
+                A.catch_note(bad, key, inner, "S")
+                res[f"{label} {inner} {key}"] = "ok"
+            except A.Refused as ex:
+                res[f"{label} {inner} {key}"] = "refused: " + str(ex)
+tmp = Path(TMP)
+text = A.PREREG.read_text(encoding="utf-8")
+tmp.write_text(text.replace("find (O, C, D-narrowing)", "find (O, C, D)"), encoding="utf-8")
+A.PREREG = tmp
+rc = A.main(ARGS)
+out = {"res": res, "rc": rc, "written": Path(ARGS[ARGS.index("--out") + 1]).exists()}
+"""
+
+
+def test_catch_note_marker_refusal(tmp_path, D):
+    """Amendment 6's clause is cut at "(O, C, D-narrowing)": a selected wording without it, or with it twice, is a
+    refusal outside "Both pass." (where the whole wording is printed); end to end, exit 2 and nothing written."""
+    out_p = tmp_path / "r.json"
+    args = ["--rater", str(D["flag_all"]), "--descriptive", str(D["ideal"]), "--b1", str(D["b1"]), "--B", "200",
+            "--out", str(out_p)]
+    code = f"TMP = {str(tmp_path / 'PREREG.md')!r}\nARGS = {args!r}\n" + REFUSE_NOTE_CODE
+    out = call(code)
+    for k, v in out["res"].items():
+        if " both_pass " in k:
+            assert v == "ok", k
+        else:
+            assert v.startswith("refused: ") and "not once (Amendment 6)" in v, k
+    assert out["rc"] == 2 and not out["written"]
 
 
 # ---------------------------------------------------------------- the crossed-unclear guard (wording only)
@@ -456,34 +564,105 @@ def test_refusals_write_nothing(tmp_path, D, case):
 
 # ---------------------------------------------------------------- implication sensitivity rows
 
-def test_implication_rows(tmp_path, D):
-    targets = [it for it in KEY["items"] if it["kind"] == "target"]
-    proved = {it["item_id"] for it in S2[:5]} | {it["item_id"] for it in targets if it["run"] == "pilot"}
+TARGETS = [it for it in KEY["items"] if it["kind"] == "target"]
+RULE = {"v1": "implication/RULES.md", "v2": "implication/v2/RULES.md"}
+
+
+def imp_file(path: Path, version: str, proved: set, drop_first: bool = False, rule: str | None = None) -> Path:
+    """A synthetic implication output in the layout run.py (v1) or v2/run_v2.py (v2) writes; v2's extra keys
+    (`label`, per-target `printing`) are included so the reader is tested on them."""
     recs = [{"item_id": it["item_id"], "class": ("match-rule-ambiguous: proved" if it["item_id"] in proved
-                                                 else "not shown: timeout")} for it in targets]
-    imp = tmp_path / "implication.json"
-    imp.write_text(json.dumps({"targets": recs, "target_ids": [it["item_id"] for it in targets]}), encoding="utf-8")
-    a = ok(tmp_path, D["miss_s2"], D["b1"], D["ideal"], "--implication", str(imp), "--pilot-rater", str(D["pilot"]),
-           "--pilot-descriptive", str(D["pilot"]), "--pilot-b1", str(D["pilot"]))
-    im = a["implication"]
-    assert im["label"].startswith("sensitivity / descriptive")
-    assert im["main"]["kept"] == len(MAIN_T) - 5 and len(im["main"]["dropped_proved"]) == 5
-    assert im["main"]["class_counts"] == {"match-rule-ambiguous: proved": 5, "not shown: timeout": len(MAIN_T) - 5}
-    assert im["main"]["rows"]["rater"]["S2_catch"]["k"] == 0 and im["main"]["rows"]["rater"]["S2_catch"]["n"] == len(S2) - 5
-    assert im["main"]["rows"]["b1"]["S2_catch"]["k"] == len(S2) - 5
-    assert im["pilot"]["kept"] == 0
-    # a target with no record fails closed
-    bad = tmp_path / "bad.json"
-    bad.write_text(json.dumps({"targets": recs[1:], "target_ids": [it["item_id"] for it in targets]}), encoding="utf-8")
-    p, out = analyse(tmp_path, D["ideal"], D["b1"], D["ideal"], "--implication", str(bad), name="refused")
-    assert p.returncode == 2 and "no implication record" in p.stderr and not out.exists()
+                                                 else "not shown: timeout")} for it in TARGETS]
+    if version == "v2":
+        for r in recs:
+            r["printing"] = {"applied": False}
+    data = {"rule": rule or RULE[version], "targets": recs[1:] if drop_first else recs,
+            "target_ids": [it["item_id"] for it in TARGETS]}
+    if version == "v2":
+        data["label"] = "v2 (revised after v1's class counts)"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+def test_implication_rows(tmp_path, D):
+    """Reading A8: v1 and v2 each give their own block, side by side, labelled; v2 never replaces v1."""
+    pilot_t = {it["item_id"] for it in TARGETS if it["run"] == "pilot"}
+    v1 = imp_file(tmp_path / "v1.json", "v1", {it["item_id"] for it in S2[:5]} | pilot_t)
+    v2 = imp_file(tmp_path / "v2.json", "v2", {it["item_id"] for it in S2[:12]})
+    pil = ["--pilot-rater", str(D["pilot"]), "--pilot-descriptive", str(D["pilot"]), "--pilot-b1", str(D["pilot"])]
+    a = ok(tmp_path, D["miss_s2"], D["b1"], D["ideal"], "--implication-v1", str(v1), "--implication-v2", str(v2), *pil)
+    for v, k, pk in (("v1", 5, 0), ("v2", 12, len([t for t in TARGETS if t["run"] == "pilot"]))):
+        im = a[f"implication_{v}"]
+        assert im["version"] == v and im["rule"] == RULE[v] and im["label"].startswith(f"{v}: ")
+        assert "sensitivity / descriptive" in im["label"]
+        assert im["main"]["kept"] == len(MAIN_T) - k and len(im["main"]["dropped_proved"]) == k
+        assert im["main"]["class_counts"] == {"match-rule-ambiguous: proved": k, "not shown: timeout": len(MAIN_T) - k}
+        assert im["main"]["rows"]["rater"]["S2_catch"] == {**im["main"]["rows"]["rater"]["S2_catch"], "k": 0,
+                                                           "n": len(S2) - k}
+        assert im["main"]["rows"]["b1"]["S2_catch"]["k"] == len(S2) - k
+        assert im["pilot"]["kept"] == pk
+    assert "never instead of it" in a["implication_v2"]["label"]
+    md = (tmp_path / "a.md").read_text(encoding="utf-8")
+    assert md.index("## Implication v1") < md.index("## Implication v2")
+    # each flag alone: the other block reads "not given", and the given block is the same as with both
+    a1 = ok(tmp_path, D["miss_s2"], D["b1"], D["ideal"], "--implication-v1", str(v1), *pil, name="only1")
+    a2 = ok(tmp_path, D["miss_s2"], D["b1"], D["ideal"], "--implication-v2", str(v2), *pil, name="only2")
+    assert a1["implication_v1"] == a["implication_v1"] and a1["implication_v2"] == "implication results not given"
+    assert a2["implication_v2"] == a["implication_v2"] and a2["implication_v1"] == "implication results not given"
+
+
+@pytest.mark.parametrize("case", ["v1_missing_record", "v2_missing_record", "v1_given_as_v2", "v2_given_as_v1",
+                                  "no_rule", "not_json"])
+def test_implication_fails_closed(tmp_path, D, case):
+    """Reading A8, for each of v1 and v2: a target with no record, a file of the other rule (or none), or a file
+    that is not JSON is a refusal (exit 2, nothing written), never a partial row."""
+    good1 = imp_file(tmp_path / "g1.json", "v1", set())
+    good2 = imp_file(tmp_path / "g2.json", "v2", set())
+    flags = {"v1": good1, "v2": good2}
+    if case == "v1_missing_record":
+        flags["v1"], want = imp_file(tmp_path / "b.json", "v1", set(), drop_first=True), "no implication record"
+    if case == "v2_missing_record":
+        flags["v2"], want = imp_file(tmp_path / "b.json", "v2", set(), drop_first=True), "no implication record"
+    if case == "v1_given_as_v2":
+        flags["v2"], want = good1, "implication v2: "
+    if case == "v2_given_as_v1":
+        flags["v1"], want = good2, "implication v1: "
+    if case == "no_rule":
+        b = json.loads(good2.read_text(encoding="utf-8"))
+        del b["rule"]
+        (bad := tmp_path / "b.json").write_text(json.dumps(b), encoding="utf-8")
+        flags["v2"], want = bad, "is not a implication/v2/RULES.md output"
+    if case == "not_json":
+        (bad := tmp_path / "b.json").write_text("{", encoding="utf-8")
+        flags["v1"], want = bad, "not readable JSON"
+    p, out = analyse(tmp_path, D["ideal"], D["b1"], D["ideal"], "--implication-v1", str(flags["v1"]),
+                     "--implication-v2", str(flags["v2"]), name="refused")
+    assert p.returncode == 2 and want in p.stderr, p.stderr
+    assert not out.exists() and not out.with_suffix(".md").exists()
+
+
+READ_COMMITTED = r"""
+out = {v: sorted(A.read_implication(A.SR / f, v)) for v, f in (("v1", "implication/implication.json"),
+                                                               ("v2", "implication/v2/implication.json"))}
+"""
+
+
+def test_reader_takes_the_committed_layouts():
+    """The one reader accepts both committed implication outputs (matcher output, no rater data): same layout, v2
+    with its extra keys. Only the keys are compared here."""
+    out = call(READ_COMMITTED)
+    assert {"rule", "target_ids", "targets"} <= set(out["v1"]) and {"rule", "target_ids", "targets"} <= set(out["v2"])
+    assert "label" in out["v2"]
 
 
 # ---------------------------------------------------------------- determinism
 
 def test_byte_identical_reruns(tmp_path, D):
-    _, o1 = analyse(tmp_path, D["miss_two"], D["b1"], D["ideal"], name="x1")
-    _, o2 = analyse(tmp_path, D["miss_two"], D["b1"], D["ideal"], name="x2")
+    v1 = imp_file(tmp_path / "v1.json", "v1", {it["item_id"] for it in S2[:3]})
+    v2 = imp_file(tmp_path / "v2.json", "v2", {it["item_id"] for it in S2[:7]})
+    imp = ("--implication-v1", str(v1), "--implication-v2", str(v2))
+    _, o1 = analyse(tmp_path, D["miss_two"], D["b1"], D["ideal"], *imp, name="x1")
+    _, o2 = analyse(tmp_path, D["miss_two"], D["b1"], D["ideal"], *imp, name="x2")
     assert o1.read_bytes() == o2.read_bytes()
     assert o1.with_suffix(".md").read_bytes() == o2.with_suffix(".md").read_bytes()
     assert o1.read_bytes().endswith(b"}\n")
