@@ -11,7 +11,8 @@ Three more groups are read from committed files, not analysis.json: the full sha
 committed brief for its mode (b1/briefs/plain.md or reference.md); and two commit ids (the scorer's last change, the
 first main-output commit), held as constants below because numbers.tex must not depend on the clone's depth;
 tests/test_seeded_paper.py checks them against git. A last group is counted or copied from the committed key
-(key/key.json), the base statements (faithful/run/bases.json), the scored outputs (main/scored/<role>/), the
+(key/key.json), the base statements (faithful/run/bases.json), the worked example's reference statement
+(fresh-writer/harness/data/references.json), the scored outputs (main/scored/<role>/), the
 preregistration's amendment headings and arm S's pilot 2 GO-NO-GO.md: the faithful split, the number of amendments,
 arm S's scored units, and the texts and verdicts of the items the paper shows as examples (EXAMPLE, NEGATION,
 QB_EXAMPLE below; their texts are checked against each other before they are printed).
@@ -55,8 +56,9 @@ KEY = STUDY / "key" / "key.json"
 BASES = STUDY / "faithful" / "run" / "bases.json"
 PREREG = STUDY / "PREREG.md"
 ARM_S = ROOT / "research" / "next-paper" / "fresh-writer" / "runs" / "pilot2" / "GO-NO-GO.md"
-# The paper's worked example (Section 2): one base, an S2 plant on it, a Lean-proved rewrite of it and its unmutated
-# text, all four from the main run; and the negation table (Section 5): a refutation base's unmutated text and the
+REFERENCES = ROOT / "research" / "next-paper" / "fresh-writer" / "harness" / "data" / "references.json"
+# The paper's worked example (Section 2): one base with its reference, an S2 plant on it that Lean proved true, a
+# Lean-proved rewrite of it and its unmutated text, all from the main run; and the negation table (Section 5): a refutation base's unmutated text and the
 # N plant that drops its leading negation, plus one Q-b plant. (bundle, item id) as in key/key.json.
 EXAMPLE = {"Plant": ("r394155", "C17"), "Rewrite": ("r496990", "R48"), "Unmut": ("r602703", "U46")}
 NEGATION = {"Base": ("r681579", "U12"), "Plant": ("r976563", "N02")}
@@ -345,9 +347,13 @@ def numbers() -> list[tuple[str, str, str]]:
     ref = bases[ex["Plant"]["base"]]
     if any(i["base"] != ex["Plant"]["base"] for i in ex.values()) or ex["Unmut"]["statement"] != ref:
         raise SystemExit("numbers.py: the worked example's items do not share one base, or U is not the base text")
-    if ex["Plant"]["atom"] not in ("O", "C") or ex["Plant"]["stratum"] != "S2" or ex["Rewrite"]["family"] == "unmutated":
-        raise SystemExit("numbers.py: the worked example's plant is not an S2 O/C plant, or R is not a rewrite")
-    add("ExRef", lean_tex(ref), f"faithful/run/bases.json: base {ex['Plant']['base']}")
+    if (ex["Plant"]["atom"] not in ("O", "C") or ex["Plant"]["stratum"] != "S2" or ex["Plant"]["truth"] != "TRUE"
+            or ex["Rewrite"]["family"] == "unmutated"):
+        raise SystemExit("numbers.py: the worked example's plant is not a TRUE S2 O/C plant, or R is not a rewrite")
+    reference = json.loads(REFERENCES.read_text())["references"][ex["Plant"]["unit_key"]]
+    add("ExReference", lean_tex(reference["statement"]),
+        "fresh-writer/harness/data/references.json: the example's unit_key, statement")
+    add("ExBase", lean_tex(ref), f"faithful/run/bases.json: base {ex['Plant']['base']}")
     add("ExPlant", lean_tex(ex["Plant"]["statement"], planted(ref, ex["Plant"])),
         f"key.json: {' '.join(EXAMPLE['Plant'])}, planted term highlighted")
     add("ExRewrite", lean_tex(ex["Rewrite"]["statement"]), f"key.json: {' '.join(EXAMPLE['Rewrite'])}")

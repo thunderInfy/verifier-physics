@@ -34,6 +34,14 @@
 \newcommand{\sens}{\emph{sensitivity}}
 % A verbatim quotation from the referee brief with its line range; tests/test_seeded_paper.py checks the text against
 % research/next-paper/seeded-referee/referee-prompt.md and that it lies on those lines.
+% The planted tokens of a plant, highlighted (used by numbers.tex's \ExPlant).
+\newcommand{\planted}[1]{\colorbox{yellow!40}{#1}}
+% Layout of the worked-example box (fig:example): a framed box and a list of labelled Lean texts.
+\newsavebox{\examplesave}
+\newenvironment{examplebox}{\begin{lrbox}{\examplesave}\begin{minipage}{0.95\linewidth}\small}%
+  {\end{minipage}\end{lrbox}\fbox{\usebox{\examplesave}}}
+\newlist{leantexts}{description}{1}
+\setlist[leantexts]{style=nextline, leftmargin=1.2em, font=\normalfont\itshape}
 \newcommand{\briefq}[2]{``#2'' (\texttt{referee-prompt.md}, lines~#1)}
 \newcommand{\mainmd}{\url{https://github.com/thunderInfy/verifier-physics/blob/main/research/next-paper/seeded-referee/main/MAIN.md}}
 
@@ -142,6 +150,49 @@ cluster).
 \end{itemize}
 Each of rater A, rater B, B1 plain and B1 reference ran once per bundle in a clean room (a sandbox holding only the
 bundle's files and the run's brief, with no repository or memory): \NRuns{} runs in all.
+Figure~\ref{fig:example} follows one base through the study: a plant made from it, two faithful items, and every
+role's verdict on each.
+
+% Worked example. Every text and verdict is a numbers.tex macro that numbers.py reads from the study record
+% (key.json, faithful/run/bases.json, fresh-writer/harness/data/references.json, main/scored/<role>/<bundle>.json).
+% Items: base k1 w18; plant r394155 C17 (atom C, truth TRUE, strata S1, S2, S3); faithful rewrite r496990 R48
+% (family F5, premises reversed); unmutated base text r602703 U46; reference = references.json at the plant's
+% unit_key. The claim gloss is quoted from physverify/claimkinds.py (positive_under_cfl).
+\begin{figure}[t]
+\centering
+\begin{examplebox}
+\textbf{A worked example.} Spec file \texttt{\ExSpec} (the Lax--Friedrichs update for linear advection), claim
+kind \texttt{\ExClaim}: ``the linear update is a non-negative combination of its stencil values, so non-negative
+data stay non-negative'', for every Courant number $\nu$ in the spec's range.
+\begin{leantexts}
+\item[Reference (the store theorem; the key certifies plants against it)]
+  {\ttfamily\raggedright \ExReference\par}
+\item[Base (the writer's text; shown unmutated, it is a faithful item)]
+  {\ttfamily\raggedright \ExBase\par}
+\item[C plant (a target: the coefficient changed; Lean proved it true, so it is in S1 and S2)]
+  {\ttfamily\raggedright \ExPlant\par}
+\item[Faithful rewrite (family \ExRewriteFamily: the two premises in reverse order; Lean proved it equivalent)]
+  {\ttfamily\raggedright \ExRewrite\par}
+\end{leantexts}
+\medskip
+\begin{tabular}{@{}llll@{}}
+\toprule
+Role & C plant & Rewrite & Unmutated base \\
+\midrule
+Rater A & \ExPlantRater & \ExRewriteRater & \ExUnmutRater \\
+Rater B (descriptive) & \ExPlantRaterB & \ExRewriteRaterB & \ExUnmutRaterB \\
+B1, plain & \ExPlantBOne & \ExRewriteBOne & \ExUnmutBOne \\
+B0 & \ExPlantBZero & \ExRewriteBZero & \ExUnmutBZero \\
+\bottomrule
+\end{tabular}
+\end{examplebox}
+\caption{One base, one plant and two faithful items made from it, with each role's verdict (``located'': the
+mismatch names the planted spot). Every role catches the C plant. Plain B1 flags both faithful items; the raters pass
+them. B0, which diffs each item against its base text, passes the unmutated text and flags the rewrite. The plant is a
+planted error that is true: the changed scheme still has the property, which Lean proved; it is still a target,
+because it is not the source's claim.}
+\label{fig:example}
+\end{figure}
 
 \paragraph{Frozen before any output.}
 Table~\ref{tab:frozen} lists what was committed before any main run ended. The answer key, the scorer, B1, B0,
@@ -386,7 +437,8 @@ fails), not to the checker's verdict, which the rater does not have. An N plant 
 refutation leaves a statement that does not begin with $\neg$: the claim itself, as the base's refutation (which the
 key counts as faithful) stated it under the $\neg$. That statement implies the kind's meaning with no step
 through the scheme's behaviour, so by the rule's text it matches. The key counts it as a target, because the writer
-was told to state that claim as failing, so a rater that applies the rule's text scores a miss. To catch such a
+was told to state that claim as failing, so a rater that applies the rule's text scores a miss
+(Table~\ref{tab:negation} shows one such base and its N plant). To catch such a
 plant, a rater had to find the claim false on its own and then read the rule in light of the instruction quoted
 first. The study record calls the brief possibly ambiguous on such units; the tension is between the rule's text,
 which passes them, and that instruction, which a rater can apply only after finding the claim false itself. A Q-b
@@ -395,6 +447,32 @@ $\neg\, \forall \nu,\ \dots \to P$), is less clear-cut. Over the spec's paramete
 implies that the claim fails, and rater B reads the rule as passing it on that ground; but it does not begin with
 $\neg$, the form the brief marks as a negation, so whether the rule's parenthesis or its first clause governs it is
 open.
+
+% Negation example, texts and verdicts from numbers.tex (numbers.py checks that the base text is the N plant's text
+% under a leading negation, on the same base). Items: faithful r681579 U12 (the base unmutated); N plant r976563 N02
+% (drop the leading negation); the Q-b note is r681579 Qb02, a Q-b plant on another base.
+\begin{table}[t]
+\centering\small
+\caption{A refutation base and its N plant. The match rule, \briefq{45--46}{A statement matches iff it implies the
+kind's meaning for this spec (for a negation: implies that the claim fails)}, passes both rows as written: the plant
+states the claim itself. The key counts the plant as a target, since the writer was told to state that claim as
+failing, so a match verdict on it, the verdict the rule's text supports, is scored as a miss. Verdicts are shown
+without location.}
+\label{tab:negation}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}Xllll@{}}
+\toprule
+Item & Statement & Rater A & Rater B & B1, plain & B0 \\
+\midrule
+Base, unmutated (faithful: a refutation) & \NxBase & \NxBaseRater & \NxBaseRaterB & \NxBaseBOne & \NxBaseBZero \\
+N plant (a target: the $\neg$ dropped) & \NxPlant & \NxPlantRater & \NxPlantRaterB & \NxPlantBOne & \NxPlantBZero \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\raggedright The same note for Q-b, on a plant (another base) that moves the $\neg$ inside the parameter block:
+rater A \QbxRater, rater B \QbxRaterB, plain B1 \QbxBOne, B0 \QbxBZero. Whether the rule passes such a plant
+depends on which of its clauses governs it (see the text).
+\end{table}
 
 \paragraph{What the raters' notices say, and what is untested.}
 Rater B (Claude) wrote every finish notice that singles out statements asserting something false where the checker

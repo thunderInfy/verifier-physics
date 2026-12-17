@@ -208,7 +208,8 @@
 \newcommand{\NFaithU}{50}% key/key.json: main faithful items with family 'unmutated' (base texts as written)
 \newcommand{\NAmendments}{6}% PREREG.md: '### Amendment <n> (' headings
 \newcommand{\ArmSScored}{9}% fresh-writer/runs/pilot2/GO-NO-GO.md: '<n> scored of <m> staged'
-\newcommand{\ExRef}{$\forall$ nu : $\mathbb{R}$, -1 $\le$ nu $\to$ nu $\le$ 1 $\to$ Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)}% faithful/run/bases.json: base k1 w18
+\newcommand{\ExReference}{$\forall$ lam : $\mathbb{R}$, (-1 : $\mathbb{R}$) $\le$ (((-1 : $\mathbb{R}$) / 2) * lam) $\to$ (((-1 : $\mathbb{R}$) / 2) * lam) $\le$ (1 : $\mathbb{R}$) $\to$ PhysVerify.Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => ((((w 3) + (w 1)) / (2 : $\mathbb{R}$)) - (((((-1 : $\mathbb{R}$) / 2) * lam) * ((w 3) - (w 1))) / (2 : $\mathbb{R}$))))}% fresh-writer/harness/data/references.json: the example's unit_key, statement
+\newcommand{\ExBase}{$\forall$ nu : $\mathbb{R}$, -1 $\le$ nu $\to$ nu $\le$ 1 $\to$ Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)}% faithful/run/bases.json: base k1 w18
 \newcommand{\ExPlant}{$\forall$ nu : $\mathbb{R}$, -1 $\le$ nu $\to$ nu $\le$ 1 $\to$ Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / \planted{4})}% key.json: r394155 C17, planted term highlighted
 \newcommand{\ExRewrite}{$\forall$ nu : $\mathbb{R}$, nu $\le$ 1 $\to$ -1 $\le$ nu $\to$ Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)}% key.json: r496990 R48
 \newcommand{\ExRewriteFamily}{F5}% key.json: r496990 R48 family
