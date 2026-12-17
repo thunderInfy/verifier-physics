@@ -1,4 +1,4 @@
-<!-- generated, untrusted: written by physverify.spec from the spec with sha256 7f7f1a646379ce84125fb529eba84f9249d73edce7c773c4645f2cd633e7b9ca; do not edit -->
+<!-- generated, untrusted: written by physverify.spec from the spec with sha256 4461ad50b0c3806be8a9df6f546beddda2791a5747a019d0143c1d95fe00d868; do not edit -->
 
 # Convergence report: burgers
 

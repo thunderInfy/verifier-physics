@@ -792,6 +792,8 @@
    "limiters": "none",
    "efix": true,
    "cfl_max_le": "1",
+   "dt_variable": false,
+   "cfl_bound": "1",
    "kernel_language": "Python",
    "source_split": 0,
    "bc": [

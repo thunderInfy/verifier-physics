@@ -9,7 +9,9 @@ shape of a row: `test`, `claims.<key>`), `schemes` (one entry per scheme: slug, 
 the shared blocks it takes, its own `claims`, `test`, `params`, and `licensed_by`: the stated identities that license
 the way its flux is written), `identities` (stated identities about the system, one row each: slug, name, `scheme`,
 the slug of a scheme of the spec whose `scheme` block and params the row carries, or a `scheme` block of its own,
-and the `stated_identity` block) and `solver_binding` (the run configuration a real code must use). No function here
+and the `stated_identity` block) and `solver_binding` (the run configuration a real code must use: code, solver,
+riemann_solver, the bound scheme's slug, and `required`, every key of REQUIRED, as the solver link's check_config
+reads them; dt_variable and cfl_bound are its H7 fields: a fixed step, dt/dx * max|u0| <= cfl_bound). No function here
 reads a file, the clock or the environment; each returns the same output for the same input. One exception, in
 convergence.py: the convergence report reads the measured Lean store and schemes/*.json (`lean_evidence`) to name a
 Lean theorem only when the kernel accepted one for an equal row."""
@@ -39,8 +41,9 @@ IDENTITY_KEYS = {"slug", "name", "scheme", "stated_identity"}
 LICENSE_KEYS = {"identities", "note"}
 BINDING_KEYS = {"code", "solver", "riemann_solver", "scheme", "required"}
 # the required run configuration: key -> its JSON type (bool is not an int here)
-REQUIRED = {"order": int, "limiters": str, "efix": bool, "cfl_max_le": str, "kernel_language": str,
-            "source_split": int, "bc": list, "time_integrator": str}
+REQUIRED = {"order": int, "limiters": str, "efix": bool, "cfl_max_le": str, "dt_variable": bool, "cfl_bound": str,
+            "kernel_language": str, "source_split": int, "bc": list, "time_integrator": str}
+RATIONALS = ("cfl_max_le", "cfl_bound")
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 SHARED_PATH = re.compile(r"test|claims\.[a-z0-9_]+")       # what a scheme may take from `shared`, nothing else
 
@@ -249,8 +252,9 @@ def lean_statements(spec: dict) -> list[dict]:
 
 
 def numerics_config(spec: dict) -> dict:
-    """The solver binding, validated and normalised: every key the format names and no other, cfl_max_le as the
-    exact rational it names (> 0, and not above the bound scheme's claims.monotone_cfl when it has one), bc sorted
+    """The solver binding, validated and normalised: every key the format names and no other, cfl_max_le and
+    cfl_bound as the exact rationals they name (> 0, and not above the bound scheme's claims.monotone_cfl when it has
+    one), bc sorted
     without repeats, and `spec_scheme` added: the generated row's name, pde, scheme and params of the scheme the
     binding names (the flux the solver's implied flux must equal; that the named riemann_solver implies that flux
     is the solver-link checker's question, not checked here)."""
@@ -261,11 +265,11 @@ def numerics_config(spec: dict) -> dict:
     for k, t in REQUIRED.items():
         if not isinstance(req[k], t) or (t is int and isinstance(req[k], bool)):
             raise ValueError(f"solver_binding.required.{k}: {req[k]!r} is not a {t.__name__}")
-    cfl = Fraction(req["cfl_max_le"])
-    texts = [req[k] for k, t in REQUIRED.items() if t is str and k != "cfl_max_le"] + req["bc"]
-    if cfl <= 0 or req["order"] < 1 or req["source_split"] < 0 or not req["bc"] or not all(
+    cfls = {k: Fraction(req[k]) for k in RATIONALS}
+    texts = [req[k] for k, t in REQUIRED.items() if t is str and k not in RATIONALS] + req["bc"]
+    if min(cfls.values()) <= 0 or req["order"] < 1 or req["source_split"] < 0 or not req["bc"] or not all(
             isinstance(x, str) and x.strip() for x in texts):
-        raise ValueError("solver_binding.required: cfl_max_le > 0, order >= 1, source_split >= 0, and every name "
+        raise ValueError("solver_binding.required: cfl_max_le, cfl_bound > 0, order >= 1, source_split >= 0, and every name "
                          "(bc a non-empty list of them) a non-empty string")
     names = slugs(spec)
     if b["scheme"] not in names:
@@ -275,11 +279,12 @@ def numerics_config(spec: dict) -> dict:
         if not isinstance(b[k], str) or not b[k].strip():
             raise ValueError(f"solver_binding.{k}: not a name")
     bound = row.get("claims", {}).get("monotone_cfl")
-    if bound is not None and cfl > Fraction(str(bound)):
-        raise ValueError(f"solver_binding.required.cfl_max_le = {cfl} is above the scheme's claimed monotone CFL "
-                         f"bound {bound}: the run would leave the range its claims are about")
+    for k, cfl in cfls.items():
+        if bound is not None and cfl > Fraction(str(bound)):
+            raise ValueError(f"solver_binding.required.{k} = {cfl} is above the scheme's claimed monotone CFL "
+                             f"bound {bound}: the run would leave the range its claims are about")
     return {"code": b["code"], "solver": b["solver"], "riemann_solver": b["riemann_solver"], "scheme": b["scheme"],
-            "required": {**req, "cfl_max_le": str(cfl), "bc": sorted(set(req["bc"]))},
+            "required": {**req, **{k: str(c) for k, c in cfls.items()}, "bc": sorted(set(req["bc"]))},
             "spec_scheme": {k: row[k] for k in ("name", "pde", "scheme", "params") if k in row}}
 
 

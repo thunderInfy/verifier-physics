@@ -5,7 +5,9 @@
    "extrap",
    "periodic"
   ],
+  "cfl_bound": "1",
   "cfl_max_le": "1",
+  "dt_variable": false,
   "efix": true,
   "kernel_language": "Python",
   "limiters": "none",

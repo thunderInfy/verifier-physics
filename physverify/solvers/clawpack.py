@@ -78,7 +78,7 @@ STATE = "pyclaw/state.py"
 _A = "((uL + sqrt(uL^2))/2)^2/2"
 _B = "((uR - sqrt(uR^2))/2)^2/2"
 GODUNOV_BURGERS = f"({_A} + {_B} + sqrt(({_A} - {_B})^2))/2"
-# The numerical flux of schemes/broken-burgers-roe-no-entropy-fix.json (a test keeps the two equal).
+# The numerical flux of specs/generated/burgers/broken-roe-no-entropy-fix.json (a test keeps the two equal).
 ROE_NO_FIX = "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
 SCHEME_FLUXES = {"godunov": GODUNOV_BURGERS}
 MAX_REFINEMENTS = 8
@@ -1774,7 +1774,7 @@ def link(setup, required: dict, function: str | None = None) -> dict:
         flux += [conservation(efix), implied_flux_matches(spec, efix)]
         if not efix:
             flux.append({**implied_flux_matches(ROE_NO_FIX, False), "check": "implied flux (information)",
-                         "note": "equal means the refutations of schemes/broken-burgers-roe-no-entropy-fix.json "
+                         "note": "equal means the refutations of specs/generated/burgers/broken-roe-no-entropy-fix.json "
                                  "apply to this run"})
     else:
         flux.append({"check": "implied flux", "verdict": "UNRESOLVED", "why": f"efix not known: {how}",
@@ -1786,20 +1786,50 @@ def link(setup, required: dict, function: str | None = None) -> dict:
             "exit": {"COVERED": 0, "NOT COVERED": 1, "UNDETERMINED": 3}[s["verdict"]]}
 
 
+def spec_binding(path) -> tuple[dict | None, str]:
+    """(the generated numerics_config.json of the spec at `path`, the spec's sha256), or (None, why) when the
+    generated directory (specs/generated/<system slug>/ next to the spec) was not written from these spec bytes: its
+    MANIFEST.json names another spec_sha256, or another sha256 for numerics_config.json."""
+    from ..spec import loads, sha256
+    data = Path(path).read_bytes()
+    try:
+        out = Path(path).parent / "generated" / loads(data)["system"]["slug"]
+        manifest, cfg = json.loads((out / "MANIFEST.json").read_text()), (out / "numerics_config.json").read_bytes()
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return None, f"{path}: no generated binding could be read for it ({e}); regenerate with python -m physverify.spec"
+    if manifest.get("spec_sha256") != sha256(data) or manifest.get("files", {}).get("numerics_config.json") != sha256(cfg):
+        return None, (f"{out / 'MANIFEST.json'} does not record the spec {path} (sha256 {sha256(data)}) and the "
+                      f"numerics_config.json beside it; regenerate with python -m physverify.spec {path}")
+    return json.loads(cfg), sha256(data)
+
+
 def main(argv=None) -> int:
-    """python -m physverify.solvers.clawpack SETUP.py --required REQUIRED.json [--function NAME] [--json]
-    Prints `link`'s summary line, flux link and configuration verdicts and returns its exit code."""
+    """python -m physverify.solvers.clawpack SETUP.py (--spec SPEC.json | --required REQUIRED.json) [--function NAME]
+    [--json]
+    Prints `link`'s summary line, flux link and configuration verdicts and returns its exit code. --spec reads the
+    required configuration from the spec's generated numerics_config.json (`spec_binding`; exit 2 if it was not
+    generated from these spec bytes) and names the spec's sha256 in the report."""
     ap = argparse.ArgumentParser(prog="python -m physverify.solvers.clawpack")
     ap.add_argument("setup")
-    ap.add_argument("--required", required=True)
+    given = ap.add_mutually_exclusive_group(required=True)
+    given.add_argument("--spec")
+    given.add_argument("--required")
     ap.add_argument("--function")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    res = link(a.setup, json.loads(Path(a.required).read_text()), a.function)
+    required, sha = spec_binding(a.spec) if a.spec else (json.loads(Path(a.required).read_text()), None)
+    if required is None:
+        print(sha)
+        return 2
+    res = link(a.setup, required, a.function)
+    if sha:
+        res["spec"] = {"path": a.spec, "sha256": sha}
     if a.json:
         print(json.dumps(res, indent=1, default=str))
         return res["exit"]
     print(res["summary"]["text"])
+    if sha:
+        print(f"required configuration: the generated numerics_config.json of {a.spec}, sha256 {sha}")
     for f in res["flux"]:
         print(f"[{f['verdict']}] {f['check']}: {f.get('claim', '')}")
         for k in ("how", "why", "note", "differs on", "counterexample", "if efix=True", "if efix=False"):

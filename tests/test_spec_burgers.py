@@ -1,6 +1,6 @@
-"""specs/burgers.json and its generated artifacts (physverify.spec): the generated scheme rows are today's
-schemes/burgers-*.json and broken-burgers-*.json files and the checker says the same of them; the committed artifacts
-are what the generator writes, byte for byte; the generators are pure; the Lean statements are the ones lean_cert's
+"""specs/burgers.json and its generated artifacts (physverify.spec): the generated scheme rows (the only copy since
+the hand-written schemes/burgers-*.json and broken-burgers-*.json files were deleted) get the verdicts pinned below;
+the committed artifacts are what the generator writes, byte for byte; the generators are pure; the Lean statements are the ones lean_cert's
 certify hands to Lean; the plain rendering keeps every token of each statement; and what the checker says of the
 new Godunov row, as observed on 2026-12-16 (not tuned)."""
 from __future__ import annotations
@@ -22,12 +22,23 @@ from physverify.spec import plain
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "specs" / "burgers.json"
 OUT = ROOT / "specs" / "generated" / "burgers"
-# the hand-written file each generated row replaces (they are deleted once the spec is reviewed)
-OLD = {"engquist-osher": "burgers-engquist-osher", "lax-friedrichs": "burgers-lax-friedrichs",
-       "roe-harten-fix": "burgers-roe-harten-fix", "rusanov": "burgers-rusanov",
-       "broken-nonconservative": "broken-burgers-nonconservative",
-       "broken-roe-no-entropy-fix": "broken-burgers-roe-no-entropy-fix",
-       "broken-rusanov-wide-cfl": "broken-burgers-rusanov-wide-cfl", "broken-scaled-flux": "broken-burgers-scaled-flux"}
+# what the checker says of the rows that replaced hand-written files (schemes/burgers-<slug>.json and
+# broken-burgers-*.json, deleted 2026-12-17): the verdicts those files got, recorded before they were deleted
+V, NR = "VERIFIED", "NOT_REFUTED"
+ENTROPY = {"entropy_stable_tadmor": V, "selects_entropy_solution": V, "selects_entropy_solution_semidiscrete": V}
+MONOTONE = {"consistent": V, "conservative": V, "converges_order_p": NR, "correct_shock_speed": V, **ENTROPY,
+            "monotone_under_cfl": V}
+VERDICTS = {
+    "engquist-osher": MONOTONE, "lax-friedrichs": MONOTONE, "rusanov": {**MONOTONE, "correct_shock_speed": NR},
+    "roe-harten-fix": {"consistent": V, "conservative": V, "converges_order_p": NR, "correct_shock_speed": NR,
+                       "selects_entropy_solution": NR, "selects_entropy_solution_semidiscrete": "UNKNOWN"},
+    "broken-nonconservative": {"conservative": "REFUTED", "converges_order_p": NR, "correct_shock_speed": "REFUTED",
+                               "monotone_under_cfl": V, "selects_entropy_solution": "REFUTED"},
+    "broken-roe-no-entropy-fix": {"consistent": V, "conservative": V, "converges_order_p": NR,
+                                  "correct_shock_speed": NR, **dict.fromkeys(ENTROPY, "REFUTED"),
+                                  "monotone_under_cfl": "REFUTED"},
+    "broken-rusanov-wide-cfl": {"consistent": V, "conservative": V, "monotone_under_cfl": "REFUTED"},
+    "broken-scaled-flux": {"consistent": "REFUTED", "conservative": V, "converges_order_p": "REFUTED_EMPIRICALLY"}}
 # what the checker said of the Godunov row in its max form (F = max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) =
 # (a + b + |a - b|)/2) on 2026-12-16; since then the row godunov-max-form. Until the normal form took the square root
 # of an exact square (poly.sqrt), consistent was UNKNOWN (F(u, u) - f(u) kept sqrt(u^4/4), not reduced to u^2/2), and
@@ -60,24 +71,21 @@ def reports(spec) -> dict:
 def cached(spec, reports, monkeypatch):
     """physverify.spec with `check` answered from `reports` for the spec's own rows (the real check otherwise), so
     the tests that regenerate everything do not run the checker again: check is deterministic, and the first test
-    compares its reports on the old and the generated rows."""
+    checks the committed rows are the generated ones."""
     known = {json.dumps(r, sort_keys=True): reports[s] for s, r in zip(S.slugs(spec), S.scheme_rows(spec))}
     real = S.check
     monkeypatch.setattr(S, "check", lambda row: copy.deepcopy(known.get(json.dumps(row, sort_keys=True))) or real(row))
     return S
 
 
-def test_every_old_row_is_generated_unchanged_and_judged_the_same(spec, reports):
-    """The definition of done: each generated row equals today's file (as loaded, and as JSON), the committed
-    generated file loads to the same dict, and check() gives the same report on both."""
+def test_every_scheme_row_is_the_committed_file_and_gets_its_pinned_verdicts(spec, reports):
     rows = dict(zip(S.slugs(spec), S.scheme_rows(spec)))
-    assert set(rows) == set(OLD) | {"godunov", "godunov-max-form"}
-    for slug, name in OLD.items():
-        path = ROOT / "schemes" / f"{name}.json"
-        old = schemes.load(path)
-        assert rows[slug] == json.loads(path.read_text()), slug
-        assert schemes.exact_numbers(rows[slug]) == old == schemes.load(OUT / f"{slug}.json"), slug
-        assert schemes.check(old) == reports[slug], slug
+    assert set(rows) == set(VERDICTS) | {"godunov", "godunov-max-form"}
+    for slug, row in rows.items():
+        assert row == json.loads((OUT / f"{slug}.json").read_text()), slug
+        assert schemes.exact_numbers(row) == schemes.load(OUT / f"{slug}.json"), slug
+    for slug, want in VERDICTS.items():
+        assert {v["claim"]: v["verdict"] for v in reports[slug]["claims"]} == want, slug
 
 
 def test_every_identity_row_is_generated_and_judged_as_expected(spec, checked):
@@ -269,8 +277,8 @@ def test_the_plain_form_applies_a_fun_before_renaming_and_never_merges_names():
 def test_numerics_config_is_the_binding_normalised(spec):
     got = S.numerics_config(spec)
     assert set(got) == {"code", "solver", "riemann_solver", "scheme", "required", "spec_scheme"}
-    assert got["required"] == {"order": 1, "limiters": "none", "efix": True, "cfl_max_le": "1",
-                               "kernel_language": "Python", "source_split": 0, "bc": ["extrap", "periodic"],
+    assert got["required"] == {"order": 1, "limiters": "none", "efix": True, "cfl_max_le": "1", "dt_variable": False,
+                               "cfl_bound": "1", "kernel_language": "Python", "source_split": 0, "bc": ["extrap", "periodic"],
                                "time_integrator": "forward_euler"}
     assert (got["code"], got["solver"], got["riemann_solver"], got["scheme"]) == (
         "clawpack.pyclaw", "ClawSolver1D", "burgers_1D_py", "godunov")
@@ -285,7 +293,8 @@ def test_numerics_config_is_the_binding_normalised(spec):
     assert S.numerics_config(with_required(cfl_max_le="2/4", bc=["periodic", "extrap", "periodic"]))["required"][
         "cfl_max_le"] == "1/2"
     for bad in ({"order": True}, {"cfl_max_le": "0"}, {"bc": []}, {"efix": 1}, {"limter": "none"}, {"order": -1},
-                {"bc": [""]}, {"kernel_language": " "}, {"cfl_max_le": "2"}):     # 2: above Godunov's claimed 1
+                {"bc": [""]}, {"kernel_language": " "}, {"cfl_max_le": "2"},      # 2: above Godunov's claimed 1
+                {"dt_variable": 0}, {"cfl_bound": "0"}, {"cfl_bound": "2"}):
         with pytest.raises(ValueError):
             S.numerics_config(with_required(**bad))
     s = copy.deepcopy(spec)

@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import inspect
 import json
+import shutil
 import textwrap
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -18,7 +19,8 @@ from physverify.solvers import clawpack as C
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures" / "clawpack"
-REQUIRED = json.loads((FIX / "required_godunov.json").read_text())
+SPEC = ROOT / "specs" / "burgers.json"
+REQUIRED, SPEC_SHA = C.spec_binding(SPEC)      # the generated specs/generated/burgers/numerics_config.json
 f = lambda u: u * u / 2
 godunov = lambda l, r: max(f(max(l, 0)), f(min(r, 0)))
 
@@ -128,7 +130,7 @@ def test_efix_true_implied_flux_is_godunov_exactly():
 
 
 def test_efix_false_implied_flux_is_the_broken_roe_spec_flux():
-    spec = json.loads((ROOT / "schemes" / "broken-burgers-roe-no-entropy-fix.json").read_text())
+    spec = json.loads((ROOT / "specs" / "generated" / "burgers" / "broken-roe-no-entropy-fix.json").read_text())
     assert spec["scheme"]["numerical_flux"] == C.ROE_NO_FIX
     assert C.implied_flux_matches(C.ROE_NO_FIX, False)["verdict"] == "PASS"
     r = C.implied_flux_matches(C.ROE_NO_FIX, True)
@@ -297,7 +299,7 @@ def test_check_config_default_order_setup_is_refuted():
     assert "PyClaw's default, pyclaw/classic/solver.py:80" in v["order"]["note"]
     assert v["limiters"]["verdict"] == "REFUTED" and v["limiters"]["value"] == 1
     assert v["time_integrator"]["verdict"] == "REFUTED"
-    assert C.main([str(FIX / "setup_default_order.py"), "--required", str(FIX / "required_godunov.json")]) == 1
+    assert C.main([str(FIX / "setup_default_order.py"), "--spec", str(SPEC)]) == 1
 
 
 def test_check_config_corrected_setup_is_the_scheme_but_not_the_theorem_run():
@@ -318,7 +320,7 @@ def test_check_config_corrected_setup_is_the_scheme_but_not_the_theorem_run():
            "(pyclaw/classic/solver.py:354)" in by["limiters"]["note"]
     assert by["cfl_monitor"]["note"].startswith("theorem hypothesis, see CONVERGENCE_SCOPE.md")
     assert "`N` is a parameter of setup()" in by["bc_certificate"]["note"]
-    assert C.main([str(FIX / "setup_corrected.py"), "--required", str(FIX / "required_godunov.json")]) == 1
+    assert C.main([str(FIX / "setup_corrected.py"), "--spec", str(SPEC)]) == 1
 
 
 def test_check_config_fixed_step_setup_passes_and_certifies_the_boundary():
@@ -332,7 +334,27 @@ def test_check_config_fixed_step_setup_passes_and_certifies_the_boundary():
     assert v["cfl_bound"]["value"] == "1/2" and "= 1/2 <= 1" in v["cfl_bound"]["note"]
     assert v["bc_certificate"]["verdict"] == "CERTIFIED"
     assert v["bc_certificate"]["value"] == {"steps": 100, "left": 100, "right": 100}
-    assert C.main([str(FIX / "setup_fixed_step.py"), "--required", str(FIX / "required_godunov.json")]) == 0
+    assert C.main([str(FIX / "setup_fixed_step.py"), "--spec", str(SPEC)]) == 0
+
+
+def test_spec_names_its_sha_and_refuses_a_spec_its_binding_was_not_generated_from(tmp_path, capsys):
+    setup = str(FIX / "setup_fixed_step.py")
+    assert C.main([setup, "--spec", str(SPEC)]) == 0
+    assert f"sha256 {SPEC_SHA}" in capsys.readouterr().out and SPEC_SHA == hashlib.sha256(SPEC.read_bytes()).hexdigest()
+    (tmp_path / "req.json").write_text(json.dumps(REQUIRED))                    # --required still works
+    assert C.main([setup, "--required", str(tmp_path / "req.json")]) == 0 and "sha256" not in capsys.readouterr().out
+    shutil.copytree(SPEC.parent / "generated" / "burgers", tmp_path / "generated" / "burgers")
+    spec, data = tmp_path / "burgers.json", SPEC.read_bytes()
+    i = data.index(b'"cfl_bound"') + 1
+    for changed in (data[:i] + b"C" + data[i + 1:], b"x" + data[1:]):          # one byte flipped; the JSON broken
+        spec.write_bytes(changed)
+        assert C.main([setup, "--spec", str(spec)]) == 2
+        assert "regenerate with python -m physverify.spec" in capsys.readouterr().out
+    spec.write_bytes(data)
+    assert C.main([setup, "--spec", str(spec)]) == 0
+    cfg = tmp_path / "generated" / "burgers" / "numerics_config.json"
+    cfg.write_text(cfg.read_text().replace('"cfl_bound": "1"', '"cfl_bound": "2"'))   # binding edited by hand
+    assert C.main([setup, "--spec", str(spec)]) == 2
 
 
 def test_check_config_computed_value_is_unresolved():
@@ -344,7 +366,7 @@ def test_check_config_computed_value_is_unresolved():
     # minmod acts depends on the unresolved order
     assert {k for k, x in v.items() if x["verdict"] == "REFUTED"} == {"dt_variable"}
     assert v["limiters"]["verdict"] == "UNRESOLVED" and "whether it acts depends on the order" in v["limiters"]["note"]
-    assert C.main([str(FIX / "setup_computed.py"), "--required", str(FIX / "required_godunov.json")]) == 1
+    assert C.main([str(FIX / "setup_computed.py"), "--spec", str(SPEC)]) == 1
 
 
 def test_check_config_upstream_fixtures():
@@ -554,7 +576,7 @@ def test_flux_link_needs_the_vendored_riemann_solver(tmp_path):
 
 
 def test_cli_flux_link_lines(capsys):
-    assert C.main([str(FIX / "riemann_book_burgers_setup.py"), "--required", str(FIX / "required_godunov.json")]) == 1
+    assert C.main([str(FIX / "riemann_book_burgers_setup.py"), "--spec", str(SPEC)]) == 1
     out = capsys.readouterr().out
     assert "[UNRESOLVED] implied flux" in out and "if efix=False: REFUTED" in out and "if efix=True: PASS" in out
 
@@ -774,21 +796,23 @@ def test_a_failing_gate_leaves_the_inert_limiter_unresolved(tmp_path, monkeypatc
 
 # ------------------------------------------------------------------ the summary line per run
 
-FIXTURE_TABLE = {   # fixture: (limiters verdict, summary verdict, exit, how the summary text starts)
+# fixture: (limiters verdict, summary verdict, exit, how the summary text starts). Within a hypothesis the
+# fields come in the order of the required configuration: sorted, as in the generated numerics_config.json
+FIXTURE_TABLE = {
     "riemann_book_burgers_setup.py": ("PASS", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); "
                                       "not decided: H2 (conservation not checked); H6 (cfl_bound); H9 (implied flux, "
                                       "efix); H10 (data_class); H11 (bc_certificate)."),
     "pyclaw_burgers_1d.py": ("UNRESOLVED", "UNDETERMINED", 3, "UNDETERMINED: no hypothesis fails; not decided: H2 "
-                             "(conservation not checked); H6 (cfl_max_le, cfl_bound); H7 (dt_variable, source_split, "
-                             "time_integrator, before_step); H8 (code, solver, order, limiters, kernel_language); H9 "
+                             "(conservation not checked); H6 (cfl_bound, cfl_max_le); H7 (dt_variable, source_split, "
+                             "time_integrator, before_step); H8 (code, solver, kernel_language, limiters, order); H9 "
                              "(implied flux, riemann_solver); H10 (data_class); H11 (bc, bc_certificate)"),
     "setup_default_order.py": ("REFUTED", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True, "
-                               "time_integrator='order 2'); H8 not met (order=2, limiters=1); not decided: H6 "
+                               "time_integrator='order 2'); H8 not met (limiters=1, order=2); not decided: H6 "
                                "(cfl_bound); H10 (data_class); H11 (bc_certificate)."),
     "setup_corrected.py": ("PASS", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); not decided: "
                            "H6 (cfl_bound); H10 (data_class); H11 (bc_certificate)."),
     "setup_computed.py": ("UNRESOLVED", "NOT COVERED", 1, "NOT COVERED: H7 not met (dt_variable=True); not decided: "
-                          "H6 (cfl_bound); H7 (time_integrator); H8 (order, limiters); H10 (data_class); H11 "
+                          "H6 (cfl_bound); H7 (time_integrator); H8 (limiters, order); H10 (data_class); H11 "
                           "(bc_certificate)."),
     "setup_fixed_step.py": ("PASS", "COVERED", 0, "COVERED (argued: H10 u0 not in L1(R), reduced to compact support "
                             "by H11 and finite dependence cones): H1, H2, H6, H7, H8, H9, H10, H11 hold for this run "
@@ -800,13 +824,13 @@ FIXTURE_BEFORE_H10 = {
     "riemann_book_burgers_setup.py": "NOT COVERED: H7 not met (dt_variable=True); not decided: H2 (conservation not "
                                      "checked); H6 (cfl_bound); H9 (implied flux, efix); H11 (bc_certificate).",
     "pyclaw_burgers_1d.py": "UNDETERMINED: no hypothesis fails; not decided: H2 (conservation not checked); H6 "
-                            "(cfl_max_le, cfl_bound); H7",
+                            "(cfl_bound, cfl_max_le); H7",
     "setup_default_order.py": "NOT COVERED: H7 not met (dt_variable=True, time_integrator='order 2'); H8 not met "
-                              "(order=2, limiters=1); not decided",
+                              "(limiters=1, order=2); not decided",
     "setup_corrected.py": "NOT COVERED: H7 not met (dt_variable=True); not decided: H6 (cfl_bound); H11 "
                           "(bc_certificate).",
     "setup_computed.py": "NOT COVERED: H7 not met (dt_variable=True); not decided: H6 (cfl_bound); H7 "
-                         "(time_integrator); H8 (order, limiters); H11 (bc_certificate).",
+                         "(time_integrator); H8 (limiters, order); H11 (bc_certificate).",
     "setup_fixed_step.py": "COVERED: H1, H2, H6, H7, H8, H9, H11 hold for this run",
 }
 
@@ -831,16 +855,16 @@ def test_fixture_verdict_table(name, capsys):
     s = res["summary"]
     assert (s["verdict"], res["exit"]) == (verdict, code) and s["text"].startswith(start), s["text"]
     assert ("does not make the run or its results wrong" in s["text"]) is (verdict == "NOT COVERED")
-    assert C.main([str(FIX / name), "--required", str(FIX / "required_godunov.json")]) == code
+    assert C.main([str(FIX / name), "--spec", str(SPEC)]) == code
     assert capsys.readouterr().out.splitlines()[0] == s["text"]
 
 
 def test_summary_json_keeps_the_line_verdicts(capsys):
-    assert C.main([str(FIX / "setup_default_order.py"), "--required", str(FIX / "required_godunov.json"), "--json"]) == 1
+    assert C.main([str(FIX / "setup_default_order.py"), "--spec", str(SPEC), "--json"]) == 1
     res = json.loads(capsys.readouterr().out)
     assert res["summary"]["verdict"] == "NOT COVERED"
     assert res["summary"]["not met"] == {"H7": ["dt_variable=True", "time_integrator='order 2'"],
-                                         "H8": ["order=2", "limiters=1"]}
+                                         "H8": ["limiters=1", "order=2"]}
     assert {x["field"]: x["verdict"] for x in res["verdicts"]}["order"] == "REFUTED"     # line names unchanged
 
 
