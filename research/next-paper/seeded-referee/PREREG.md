@@ -956,7 +956,14 @@ with their proofs, the referee key, the pilot and main referee runs.
   (mean 4.94, 78 samples). The records are in `draw/a2-control/`, committed in "Seeded draw: Amendment 2's load
   control, the records" and listed in `draw/a2-control/SHA256SUMS` (sha256
   `549ea7eeee3d7b87bb50d169ef3493252e229ae14a9ec993ae70f09615f17bff`); `draw/a2-control/CONTROL.md` gives each
-  call's load. As fixed above, the rule stands, and these records enter neither the draw nor any label.
+  call's load. As fixed above, the rule stands, and these records enter neither the draw nor any label. What the
+  control can and cannot say: the split follows the unit, not the load at the start of a call. Both k1 w15 calls (the
+  minmod MUSCL Roe unit without an entropy fix) finished, C k1 w15 from a 1-minute load of 5.63; both k1 w09 calls
+  (the minmod MUSCL Rusanov unit) ended at the doubled guard, O k1 w09 from 1.52. So the control does not separate
+  machine load from the cost of each unit: "load-sensitive" here means sensitive to the guard, and the cause is not
+  attributed. Both calls that finished are MISMATCH, so neither closing site would have been plantable, and a longer
+  guard would not have changed the plants at these four sites (the sites after them were not labelled, and nothing is
+  claimed about them).
 
 ## Revisions of the draft
 
