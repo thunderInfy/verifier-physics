@@ -823,7 +823,7 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-628-cmp_eq_ne]",
   "closed_since": "tests/test_narrowing.py::test_mutation_each_property_is_judged_by_its_own_violation",
   "resited": {
-   "id": "physverify/schemes/ssp.py:655:12:cmp_eq_ne",
+   "id": "physverify/schemes/ssp.py:689:12:cmp_eq_ne",
    "orig": "if prop == \"tvd\" and replay.total_variation(v) > replay.total_variation(u):",
    "mut": "if prop != \"tvd\" and replay.total_variation(v) > replay.total_variation(u):",
    "rewritten_in": "e5929dc4",
