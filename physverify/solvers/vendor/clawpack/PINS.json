@@ -1,5 +1,5 @@
 {
- "about": "Upstream Clawpack files, byte for byte, that physverify/solvers/clawpack.py executes (riemann/burgers_1D_py.py) or reads with ast without running them (the PyClaw solver and state files: defaults, the BC and limiter numbers, the classic 1D step it quotes). Licence: BSD 3-Clause, LICENSE in this directory (Clawpack's, identical in clawpack/riemann and clawpack/pyclaw at v5.15.0). Release: clawpack 5.15.0 from PyPI, whose installed copies have these sha256 values; the GitHub tags v5.15.0 of clawpack/riemann and clawpack/pyclaw serve the same bytes at the urls below (checked 2026-12-16).",
+ "about": "Upstream Clawpack files, byte for byte, that physverify/solvers/clawpack.py executes (riemann/burgers_1D_py.py) or reads with ast without running them (the PyClaw solver and state files: defaults, the BC and limiter numbers, the classic 1D step it quotes); physverify/solvers/pyclaw_step.py runs those PyClaw files unedited (the step bridge). Licence: BSD 3-Clause, LICENSE in this directory (Clawpack's, identical in clawpack/riemann and clawpack/pyclaw at v5.15.0). Release: clawpack 5.15.0 from PyPI, whose installed copies have these sha256 values; the GitHub tags v5.15.0 of clawpack/riemann and clawpack/pyclaw serve the same bytes at the urls below (checked 2026-12-16).",
  "release": "clawpack 5.15.0",
  "files": {
   "riemann/burgers_1D_py.py": {
