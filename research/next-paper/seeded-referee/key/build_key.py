@@ -660,7 +660,8 @@ def report(key: dict, sums: bytes) -> str:
     L += ["", f"Every target's site equals plants.json's ({key['site_crosscheck']['plants_json']} of "
           f"{len(tg)}); {key['site_crosscheck']['probe_v4']['agree']} targets match a probe rerun plant by "
           "(base text, plant text), and every one of those agrees with `probe/v4/sites.json`. Targets whose "
-          f"planted_term equals slot_text after normalisation: {eq}.", "",
+          f"planted_term equals slot_text after normalisation (a referee's lean_term then matches only if it is that "
+          f"text; `probe/key.py`'s `catch`): {eq}.", "",
           "### SiteErrors", ""]
     L += [f"- {e['item_id']} ({e['atom']}, {e['stratum']}): {e['error']}" for e in key["site_errors"]] or ["None."]
     t = key["text_checks"]

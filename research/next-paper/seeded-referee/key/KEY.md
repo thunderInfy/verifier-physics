@@ -96,3 +96,100 @@ section was committed. The items, the pilot and the checks were not changed.
 
 **What the key does not say.** It states no expected performance, and nothing in a bundle or brief says how many
 items in it are wrong.
+
+## Report
+
+SHA256SUMS sha256: `e946ba9f16f68b50c07846f0e3326bee0162b863f9e2bf24cc12b4caf3a16cb9`
+
+Written by `build_key.py --write` (2026-12-17); `--check` rebuilds it. Everything below is generated from `key.json`. SHA256SUMS lists every file of this folder but this one, whose report carries its sha256 above; `key.json` carries the sha256 of the Rule section (`rule.key_md_rule_sha256`).
+
+### Counts
+
+| | pilot | main |
+|---|---:|---:|
+| items | 20 | 221 |
+| targets | 12 | 121 |
+| faithful items | 8 | 100 |
+| bases | 18 | 52 |
+| bundles | 2 | 9 |
+| targets, atom C | 5 | 34 |
+| targets, atom D | 2 | 18 |
+| targets, atom N | 0 | 15 |
+| targets, atom O | 5 | 41 |
+| targets, atom Q-a | 0 | 10 |
+| targets, atom Q-b | 0 | 3 |
+| targets, stratum S2 | 12 | 93 |
+| targets, stratum S3 | 0 | 18 |
+| targets, stratum anchor | 0 | 10 |
+| S2 targets, atom C | 5 | 34 |
+| S2 targets, atom D | 2 | 18 |
+| S2 targets, atom O | 5 | 41 |
+| faithful, family F1 | 1 | 5 |
+| faithful, family F2 | 1 | 8 |
+| faithful, family F3 | 2 | 11 |
+| faithful, family F4 | 2 | 11 |
+| faithful, family F5 | 0 | 8 |
+| faithful, family F6 | 0 | 7 |
+| faithful, family unmutated | 2 | 50 |
+| leading `¬`, targets | 5 | 28 |
+| leading `¬`, faithful | 2 | 25 |
+
+### The pilot's 12 targets (Amendment 3)
+
+S2 n {'O': 46, 'C': 39, 'D': 20}; quotas {'O': 5, 'C': 5, 'D': 2}. In pass order (ascending sha256(SEED_P + "\npilot\n" + id)):
+
+| plant | atom | base |
+|---|---|---|
+| O21 | O | k1 w14 |
+| D12 | D | k1 w18 |
+| C11 | C | s2 w02 |
+| O31 | O | k2 w18 |
+| D16 | D | s2 w07 |
+| O09 | O | s1 w08 |
+| O17 | O | k3 w01 |
+| O29 | O | s1 w10 |
+| C06 | C | s1 w07 |
+| C37 | C | k2 w17 |
+| C35 | C | k2 w10 |
+| C38 | C | k1 w16 |
+
+The pass took its 12th plant at position 23 of 105; 11 plants before it were passed over (quota full or base already taken).
+
+### Bundles
+
+| # | id | run | units | targets | faithful | drawn share | drawn count | allowed | realised share | bytes |
+|---:|---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| 1 | r523051 | pilot | 10 | 5 | 5 | 0.384 | 4 | 5-7 | 0.500 | 45715 |
+| 2 | r727260 | pilot | 10 | 7 | 3 | 0.351 | 4 | 7-7 | 0.700 | 46601 |
+| 3 | r496990 | main | 25 | 12 | 13 | 0.480 | 12 | 8-17 | 0.480 | 81123 |
+| 4 | r681579 | main | 25 | 10 | 15 | 0.389 | 10 | 8-17 | 0.400 | 78331 |
+| 5 | r305801 | main | 25 | 13 | 12 | 0.506 | 13 | 8-17 | 0.520 | 84686 |
+| 6 | r602703 | main | 25 | 8 | 17 | 0.326 | 8 | 8-17 | 0.320 | 83571 |
+| 7 | r827362 | main | 25 | 15 | 10 | 0.587 | 15 | 14-17 | 0.600 | 79886 |
+| 8 | r326891 | main | 24 | 15 | 9 | 0.500 | 12 | 15-16 | 0.625 | 80088 |
+| 9 | r337196 | main | 24 | 16 | 8 | 0.671 | 16 | 16-16 | 0.667 | 83511 |
+| 10 | r976563 | main | 24 | 16 | 8 | 0.316 | 8 | 16-16 | 0.667 | 79621 |
+| 11 | r394155 | main | 24 | 16 | 8 | 0.302 | 7 | 16-16 | 0.667 | 83507 |
+
+Every bundle's realised share lies in 30-70%. 5 of 11 bundles hold a count other than the drawn one (clamped to the allowed range): r523051 (4 drawn, 5 held), r727260 (4 drawn, 7 held), r326891 (12 drawn, 15 held), r976563 (8 drawn, 16 held), r394155 (7 drawn, 16 held). Largest bundle: 84686 bytes (limit 300000).
+
+### Sites (probe/key.py `site`)
+
+| atom | parameters | hypothesis | body | negation | none (SiteError) |
+|---|---:|---:|---:|---:|---:|
+| C | 0 | 0 | 39 | 0 | 0 |
+| D | 0 | 20 | 0 | 0 | 0 |
+| N | 0 | 0 | 2 | 13 | 0 |
+| O | 0 | 0 | 46 | 0 | 0 |
+| Q-a | 10 | 0 | 0 | 0 | 0 |
+| Q-b | 0 | 0 | 0 | 3 | 0 |
+
+Every target's site equals plants.json's (133 of 133); 15 targets match a probe rerun plant by (base text, plant text), and every one of those agrees with `probe/v4/sites.json`. Targets whose planted_term equals slot_text after normalisation (a referee's lean_term then matches only if it is that text; `probe/key.py`'s `catch`): 39.
+
+### SiteErrors
+
+None.
+
+### Text checks
+
+No two item texts are byte-identical, no item text is a store or reference statement, and no target text is a base text. Item texts equal to a reference statement after `key.normalise`: none.
