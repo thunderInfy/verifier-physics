@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from physverify.schemes.claims import CLAIMS
+
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "benchmark" / "differential"
 PREREG = "benchmark/prereg/20261212T170451Z-p1-rerun-on-head.md"
@@ -86,7 +88,10 @@ def test_lean_column_is_lean_results_json_joined_by_kind():
     """The Lean column regenerates from benchmark/sign_cover/lean_results.json: the monotone_under_cfl cell is the
     median / max over exactly the accepted records there that serve a verdict (today all eight u*_monotonicity_whole
     files; the two n* NEGATIVE records are rejected and serve none), every other row of the full set is "–", and
-    the numbers keys of the column print the same values."""
+    the numbers keys of the column print the same values. monotone_under_cfl is the only kind the column joins: the
+    selects_entropy_solution verdicts reused the same theorems until the Crandall-Majda row came to need
+    flux_lipschitz, which no Lean theorem covers, so they serve no kind with no row any more (the no-row note is
+    checked on a synthetic kind in test_a_kind_with_theorems_but_no_row_is_noted)."""
     results = json.loads((ROOT / "benchmark" / "sign_cover" / "lean_results.json").read_text())
     lean = TABLES.lean_cover()
     accepted = {t["name"]: t["seconds"] for t in results["theorems"].values() if t["status"] == "accepted"}
@@ -101,8 +106,12 @@ def test_lean_column_is_lean_results_json_joined_by_kind():
     for k in res["sets"]["full"]["per_kind"]:
         if k["kind"] != "monotone_under_cfl":
             assert k["kind"] not in lean["kinds"] and TABLES.lean_cell(k["kind"], lean) == "–", k["kind"]
-    assert "selects_entropy_solution" in lean["kinds"] and "selects_entropy_solution" not in {
-        k["kind"] for s in res["sets"].values() for k in s["per_kind"]}
+    scored = {k["kind"] for s in res["sets"].values() for k in s["per_kind"]}
+    assert set(lean["kinds"]) == {"monotone_under_cfl"} <= scored
+    assert "selects_entropy_solution" not in lean["kinds"] and "selects_entropy_solution" not in scored
+    cm = next(r for r in CLAIMS["selects_entropy_solution"][1] if r[0] == "monotonicity")
+    assert "flux_lipschitz" in cm[3]
+    assert "no row: not a kind of these sets" not in (OUT / "TABLES.md").read_text()
     numbers = dict(re.findall(r"^\\pnset\{([^}]+)\}\{([^}]*)\}", (ROOT / "papers" / "scheme-claims" / "numbers.tex")
                               .read_text(), re.M))
     assert (numbers["p1.lean.mono.med"], numbers["p1.lean.mono.max"], numbers["p1.lean.mono.n"],
@@ -131,6 +140,20 @@ def test_a_theorem_not_accepted_shows_its_status_not_a_time():
     assert "| no accepted theorem; 1 rejected |" in md
     tex = TABLES.tex(res, lean)
     assert r"(\rv{p1.lean.mono.n}); \rv{p1.lean.mono.notacc} not accepted" in tex
+
+
+def test_a_kind_with_theorems_but_no_row_is_noted():
+    """A kind whose verdicts rest on whole-domain theorems but that no set scores gets a no-row note naming how many
+    of its theorems also serve a kind that has a row. Synthetic entries: no real kind is in that state today."""
+    e = lambda unit: {"unit": unit, "status": "accepted", "seconds": 2.0, "name": f"{unit}_whole", "theorems": 2,
+                      "verdicts": ["VERIFIED"]}
+    lean = {"host": {"name": "h", "machine": "m", "cpus": 8}, "unused": [],
+            "kinds": {"monotone_under_cfl": [e("a"), e("b")], "a_kind_no_set_scores": [e("a"), e("c")]}}
+    res = json.loads((OUT / "rerun.json").read_text())
+    notes = "\n".join(TABLES.lean_notes(res, lean))
+    assert ("- Theorems of a_kind_no_set_scores (no row: not a kind of these sets, so its verdicts are not in the "
+            "table; 1 of its 2 theorems also serve the monotone_under_cfl verdicts of that row), slowest first:") in notes
+    assert "Theorems of monotone_under_cfl, slowest first:" in notes
 
 
 def test_kind_ids_agree():
