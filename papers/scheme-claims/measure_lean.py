@@ -212,15 +212,10 @@ def _scheme_checks(pairs) -> list:
              **({"lean": r["lean"]} if "lean" in r else {})} for _, rep in pairs for r in rep["checks"] if "lean" in r]
 
 
-# The hand-written scheme rows that rows generated from specs/burgers.json replaced (deleted 2026-12-17; the same JSON,
-# keys sorted). Measured stores and records name these units by the old path, so the old path stays the unit's id and
-# the spec is read from the generated file.
-REPLACED = {f"schemes/{old}.json": f"specs/generated/burgers/{new}.json" for old, new in (
-    ("burgers-engquist-osher", "engquist-osher"), ("burgers-lax-friedrichs", "lax-friedrichs"),
-    ("burgers-roe-harten-fix", "roe-harten-fix"), ("burgers-rusanov", "rusanov"),
-    ("broken-burgers-nonconservative", "broken-nonconservative"),
-    ("broken-burgers-roe-no-entropy-fix", "broken-roe-no-entropy-fix"),
-    ("broken-burgers-rusanov-wide-cfl", "broken-rusanov-wide-cfl"), ("broken-burgers-scaled-flux", "broken-scaled-flux"))}
+# The hand-written scheme rows that rows generated from specs/burgers.json replaced (deleted 2026-12-17; the same
+# bytes). Measured stores and records name these units by the old path, so the old path stays the unit's id and the
+# spec is read from the generated file. The one map, with the hand files' sha256, is physverify/spec/replaced.py.
+from physverify.spec.replaced import REPLACED  # noqa: E402
 
 
 def old_name(text: str) -> str:

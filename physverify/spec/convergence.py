@@ -14,8 +14,9 @@ own per-field verdicts (physverify/solvers/clawpack.py, `link`, called as is):
 Without --fresh the spec-level part comes from the committed convergence_report.json when its spec_sha256 is the
 spec's (otherwise, or with --fresh, it is recomputed: about a minute, the checker on every row).
 
-`lean_evidence` is the one function here that reads files (the measured Lean store and schemes/*.json); `report`
-and `render` are pure."""
+`lean_evidence` is the one function here that reads files (the measured Lean store, the schemes/*.json files it ran
+and, for the hand files the spec replaced, the generated rows with the same bytes: replaced.py); `report` and
+`render` are pure."""
 
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ from pathlib import Path
 
 from ..schemes import checks as C
 from ..schemes import exact_numbers, shockspeed
+from .replaced import HAND_FILES, REPLACED, same_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 FORMAT = "physverify.spec.convergence/1"
@@ -144,18 +146,32 @@ def negation(statement: str) -> bool:
     return False
 
 
+def _store_rows(store: dict, root: Path) -> dict:
+    """store path -> (the row it ran, the file that holds those bytes today) for the store's schemes/ entries: the
+    file itself when it exists; for a hand file the spec replaced (replaced.HAND_FILES), the generated file, only when
+    its bytes have the hand file's sha256 (replaced.same_bytes), never on the path alone."""
+    out = {}
+    for p in store["specs"]:
+        if not p.startswith("schemes/"):
+            continue
+        if (root / p).is_file():
+            out[p] = (json.loads((root / p).read_text()), p)
+        elif p in HAND_FILES and same_bytes(p, root):
+            out[p] = (json.loads((root / REPLACED[p]).read_text()), REPLACED[p])
+    return out
+
+
 def lean_evidence(slugs: list, rows: list, statements: list, root: Path = ROOT) -> dict:
-    """slug -> check -> what the measured Lean store holds for an equal row: the schemes/*.json file it ran, its
-    status and guarantee for the check, the theorem names of lean_statements.md for that check, which of them state
-    a negation (`negated`, from the statement text), and `accepted`: True only when every one of the store's
-    theorems for the check was accepted by the kernel and their names are exactly those lean_statements.md gives the
-    check (up to the row index prefix)."""
+    """slug -> check -> what the measured Lean store holds for an equal row: the schemes/*.json file it ran (`file`,
+    the store's path) and the file with those bytes today (`now`), its status and guarantee for the check, the
+    theorem names of lean_statements.md for that check, which of them state a negation (`negated`, from the statement
+    text), and `accepted`: True only when every one of the store's theorems for the check was accepted by the kernel
+    and their names are exactly those lean_statements.md gives the check (up to the row index prefix)."""
     store = json.loads(store_path(root).read_text())
-    files = {p: json.loads((root / p).read_text()) for p in store["specs"] if p.startswith("schemes/")
-             and (root / p).is_file()}
+    files = _store_rows(store, root)
     out: dict = {}
     for slug, row in zip(slugs, rows):
-        hits = sorted(p for p, r in files.items() if r == row)
+        hits = sorted(p for p, (r, _) in files.items() if r == row)
         if not hits:
             continue
         entry = store["specs"][hits[0]]
@@ -166,7 +182,8 @@ def lean_evidence(slugs: list, rows: list, statements: list, root: Path = ROOT) 
             ours = [s["theorem"] for s in mine]
             theirs = [n for n in names if _suffixes([n], c["check"])]
             out.setdefault(slug, {})[c["check"]] = {
-                "file": hits[0], "status": c["status"], "guarantee": c["guarantee"], "theorems": ours,
+                "file": hits[0], "now": files[hits[0]][1], "status": c["status"], "guarantee": c["guarantee"],
+                "theorems": ours,
                 "negated": [negation(s["statement"]) for s in mine], "store_theorems": theirs,
                 "accepted": bool(theirs) and all(ok[n] for n in theirs)
                 and _suffixes(theirs, c["check"]) == _suffixes(ours, c["check"])}
@@ -198,13 +215,14 @@ def _lean(ev: dict | None, status: str) -> dict | None:
     same = [n for n in ev["store_theorems"] if n.split("_", 1)[1] == first.split("_", 1)[1]]
     if any(ev["negated"][1:]):
         raise ValueError(f"{first}: a companion theorem states a negation; the report would not label it")
-    return {"theorem": first, "store_theorem": same[0], "file": ev["file"], "negation": ev["negated"][0],
-            "companions": len(ev["theorems"]) - 1}
+    return {"theorem": first, "store_theorem": same[0], "file": ev["file"], "now": ev.get("now", ev["file"]),
+            "negation": ev["negated"][0], "companions": len(ev["theorems"]) - 1}
 
 
 def _lean_text(lt: dict, negates: str | None = None) -> str:
     """'<theorem> (states the negation of ...) (with N companion theorems) of lean_statements.md, kernel-accepted in
-    the measured Lean run of <file> (the same statement is named <name> in that run's per-scheme file)'. A negation
+    the measured Lean run of <file> (that file's bytes are now <generated file>, when the spec replaced it) (the same
+    statement is named <name> in that run's per-scheme file)'. A negation
     theorem always says what it negates; `negates` is that, in the hypothesis's words."""
     if lt["negation"] and not negates:
         raise ValueError(f"{lt['theorem']} states a negation and the row does not say of what")
@@ -212,6 +230,7 @@ def _lean_text(lt: dict, negates: str | None = None) -> str:
     side = f" (with {rest} companion theorem{'s' * (rest > 1)}{', not a negation' * lt['negation']})" if rest else ""
     return (f"{lt['theorem']}{f' (states the negation of {negates})' if lt['negation'] else ''}{side} of "
             f"lean_statements.md, kernel-accepted in the measured Lean run of {lt['file']}"
+            + (f" (that file's bytes are now {lt['now']})" if lt.get("now", lt["file"]) != lt["file"] else "")
             + (f" (the same statement is named {lt['store_theorem']} in that run's per-scheme file)"
                if lt["store_theorem"] != lt["theorem"] else ""))
 

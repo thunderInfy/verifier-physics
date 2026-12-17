@@ -13,8 +13,9 @@ and the `stated_identity` block) and `solver_binding` (the run configuration a r
 riemann_solver, the bound scheme's slug, and `required`, every key of REQUIRED, as the solver link's check_config
 reads them; dt_variable and cfl_bound are its H7 fields: a fixed step, dt/dx * max|u0| <= cfl_bound). No function here
 reads a file, the clock or the environment; each returns the same output for the same input. One exception, in
-convergence.py: the convergence report reads the measured Lean store and schemes/*.json (`lean_evidence`) to name a
-Lean theorem only when the kernel accepted one for an equal row."""
+convergence.py: the convergence report reads the measured Lean store and the files it ran (`lean_evidence`; a
+replaced hand file through replaced.py, only when the generated file has its sha256) to name a Lean theorem only when
+the kernel accepted one for an equal row."""
 
 from __future__ import annotations
 

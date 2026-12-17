@@ -39,14 +39,33 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 1,
+      "file": "schemes/burgers-engquist-osher.json",
+      "negation": false,
+      "now": "specs/generated/burgers/engquist-osher.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s0_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s0_conservation_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-engquist-osher.json (that file's bytes are now specs/generated/burgers/engquist-osher.json) states Conserves (the periodic sum is kept), a consequence of flux form, not flux form itself; so H2's assurance stays the exact check.",
      "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s0_consistency_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-engquist-osher.json (that file's bytes are now specs/generated/burgers/engquist-osher.json)",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 1,
+      "file": "schemes/burgers-engquist-osher.json",
+      "negation": false,
+      "now": "specs/generated/burgers/engquist-osher.json",
+      "store_theorem": "s0_consistency_0",
+      "theorem": "s0_consistency_0"
+     },
      "level": "spec",
      "reason": "checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
      "status": "CERTIFIED"
@@ -65,6 +84,7 @@
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
+     "note": "the measured Lean run has kernel-accepted theorems for each cell, but the cover of the CFL region by the cells is exact Python, so no single Lean theorem states H5",
      "reason": "checks.monotonicity: monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1 (c = claims.monotone_cfl = 1); every partial of H is >= 0 on each of 8 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
      "status": "CERTIFIED"
     },
@@ -146,14 +166,33 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 0,
+      "file": "schemes/burgers-lax-friedrichs.json",
+      "negation": false,
+      "now": "specs/generated/burgers/lax-friedrichs.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s1_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s1_conservation_0 of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-lax-friedrichs.json (that file's bytes are now specs/generated/burgers/lax-friedrichs.json) (the same statement is named s0_conservation_0 in that run's per-scheme file) states Conserves (the periodic sum is kept), a consequence of flux form, not flux form itself; so H2's assurance stays the exact check.",
      "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0; every denominator the spec writes is non-zero: 2 * lam)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s1_consistency_0 of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-lax-friedrichs.json (that file's bytes are now specs/generated/burgers/lax-friedrichs.json) (the same statement is named s0_consistency_0 in that run's per-scheme file)",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 0,
+      "file": "schemes/burgers-lax-friedrichs.json",
+      "negation": false,
+      "now": "specs/generated/burgers/lax-friedrichs.json",
+      "store_theorem": "s0_consistency_0",
+      "theorem": "s1_consistency_0"
+     },
      "level": "spec",
      "reason": "checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
      "status": "CERTIFIED"
@@ -172,6 +211,7 @@
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
+     "note": "the measured Lean run has kernel-accepted theorems for each cell, but the cover of the CFL region by the cells is exact Python, so no single Lean theorem states H5",
      "reason": "checks.monotonicity: monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1 (c = claims.monotone_cfl = 1); every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
      "status": "CERTIFIED"
     },
@@ -253,14 +293,33 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 1,
+      "file": "schemes/burgers-roe-harten-fix.json",
+      "negation": false,
+      "now": "specs/generated/burgers/roe-harten-fix.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s2_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s2_conservation_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-roe-harten-fix.json (that file's bytes are now specs/generated/burgers/roe-harten-fix.json) (the same statement is named s0_conservation_0 in that run's per-scheme file) states Conserves (the periodic sum is kept), a consequence of flux form, not flux form itself; so H2's assurance stays the exact check.",
      "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s2_consistency_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-roe-harten-fix.json (that file's bytes are now specs/generated/burgers/roe-harten-fix.json) (the same statement is named s0_consistency_0 in that run's per-scheme file)",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 1,
+      "file": "schemes/burgers-roe-harten-fix.json",
+      "negation": false,
+      "now": "specs/generated/burgers/roe-harten-fix.json",
+      "store_theorem": "s0_consistency_0",
+      "theorem": "s2_consistency_0"
+     },
      "level": "spec",
      "reason": "checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
      "status": "CERTIFIED"
@@ -360,14 +419,33 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 1,
+      "file": "schemes/burgers-rusanov.json",
+      "negation": false,
+      "now": "specs/generated/burgers/rusanov.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s3_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s3_conservation_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-rusanov.json (that file's bytes are now specs/generated/burgers/rusanov.json) (the same statement is named s0_conservation_0 in that run's per-scheme file) states Conserves (the periodic sum is kept), a consequence of flux form, not flux form itself; so H2's assurance stays the exact check.",
      "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s3_consistency_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/burgers-rusanov.json (that file's bytes are now specs/generated/burgers/rusanov.json) (the same statement is named s0_consistency_0 in that run's per-scheme file)",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 1,
+      "file": "schemes/burgers-rusanov.json",
+      "negation": false,
+      "now": "specs/generated/burgers/rusanov.json",
+      "store_theorem": "s0_consistency_0",
+      "theorem": "s3_consistency_0"
+     },
      "level": "spec",
      "reason": "checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
      "status": "CERTIFIED"
@@ -386,6 +464,7 @@
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
+     "note": "the measured Lean run has kernel-accepted theorems for each cell, but the cover of the CFL region by the cells is exact Python, so no single Lean theorem states H5",
      "reason": "checks.monotonicity: monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1/3 (c = claims.monotone_cfl = 1/3); every partial of H is >= 0 on each of 32 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
      "status": "CERTIFIED"
     },
@@ -681,7 +760,17 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 1,
+      "file": "schemes/broken-burgers-nonconservative.json",
+      "negation": true,
+      "now": "specs/generated/burgers/broken-nonconservative.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s6_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s6_conservation_0 (states the negation of Conserves: the update does not keep the periodic sum) (with 1 companion theorem, not a negation) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-nonconservative.json (that file's bytes are now specs/generated/burgers/broken-nonconservative.json) (the same statement is named s0_conservation_0 in that run's per-scheme file); flux form implies Conserves (conserves_of_telescoping, lean/PhysVerify/Scheme.lean), so flux form fails too, but no single Lean theorem states the failure of H2, so H2's assurance stays the exact check.",
      "reason": "checks.conservation REFUTED: update is not in flux form (telescoping residual 1/2*sqrt(u0^2)*lam*um1 + 1/2*sqrt(um1^2)*lam*u0 - sqrt(um1^2)*lam*um1); total changes by 1249/36 on the periodic state below",
      "short": "H2 fails: the update is not in flux form (checks.conservation REFUTED)",
      "status": "REFUTED"
@@ -709,6 +798,7 @@
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
+     "note": "the measured Lean run has kernel-accepted theorems for each cell, but the cover of the CFL region by the cells is exact Python, so no single Lean theorem states H5",
      "reason": "checks.monotonicity: monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1/3 (c = claims.monotone_cfl = 1/3); every partial of H is >= 0 on each of 2 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
      "status": "CERTIFIED"
     },
@@ -789,14 +879,33 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 1,
+      "file": "schemes/broken-burgers-roe-no-entropy-fix.json",
+      "negation": false,
+      "now": "specs/generated/burgers/broken-roe-no-entropy-fix.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s7_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s7_conservation_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-roe-no-entropy-fix.json (that file's bytes are now specs/generated/burgers/broken-roe-no-entropy-fix.json) (the same statement is named s0_conservation_0 in that run's per-scheme file) states Conserves (the periodic sum is kept), a consequence of flux form, not flux form itself; so H2's assurance stays the exact check.",
      "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s7_consistency_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-roe-no-entropy-fix.json (that file's bytes are now specs/generated/burgers/broken-roe-no-entropy-fix.json) (the same statement is named s0_consistency_0 in that run's per-scheme file)",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 1,
+      "file": "schemes/broken-burgers-roe-no-entropy-fix.json",
+      "negation": false,
+      "now": "specs/generated/burgers/broken-roe-no-entropy-fix.json",
+      "store_theorem": "s0_consistency_0",
+      "theorem": "s7_consistency_0"
+     },
      "level": "spec",
      "reason": "checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
      "status": "CERTIFIED"
@@ -811,9 +920,18 @@
      "status": "NOT CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s7_monotonicity_ref (states the negation of H5 under the claimed CFL c = 1) (with 1 companion theorem, not a negation) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-roe-no-entropy-fix.json (that file's bytes are now specs/generated/burgers/broken-roe-no-entropy-fix.json) (the same statement is named s0_monotonicity_ref in that run's per-scheme file)",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 1,
+      "file": "schemes/broken-burgers-roe-no-entropy-fix.json",
+      "negation": true,
+      "now": "specs/generated/burgers/broken-roe-no-entropy-fix.json",
+      "store_theorem": "s0_monotonicity_ref",
+      "theorem": "s7_monotonicity_ref"
+     },
      "level": "spec",
      "reason": "checks.monotonicity REFUTED under the claimed c = 1: H decreases from 554/625 to 17553/20000 when um1 increases by 1/100 at lam = 1, state ['-22/25', '24/25', '-22/25'] (a smaller c is not decided by this row)",
      "short": "H5 fails under the claimed CFL c = 1 (checks.monotonicity REFUTED; counterexample in the H5 row)",
@@ -896,14 +1014,33 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 1,
+      "file": "schemes/broken-burgers-rusanov-wide-cfl.json",
+      "negation": false,
+      "now": "specs/generated/burgers/broken-rusanov-wide-cfl.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s8_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s8_conservation_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-rusanov-wide-cfl.json (that file's bytes are now specs/generated/burgers/broken-rusanov-wide-cfl.json) (the same statement is named s0_conservation_0 in that run's per-scheme file) states Conserves (the periodic sum is kept), a consequence of flux form, not flux form itself; so H2's assurance stays the exact check.",
      "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s8_consistency_0 (with 1 companion theorem) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-rusanov-wide-cfl.json (that file's bytes are now specs/generated/burgers/broken-rusanov-wide-cfl.json) (the same statement is named s0_consistency_0 in that run's per-scheme file)",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 1,
+      "file": "schemes/broken-burgers-rusanov-wide-cfl.json",
+      "negation": false,
+      "now": "specs/generated/burgers/broken-rusanov-wide-cfl.json",
+      "store_theorem": "s0_consistency_0",
+      "theorem": "s8_consistency_0"
+     },
      "level": "spec",
      "reason": "checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
      "status": "CERTIFIED"
@@ -918,9 +1055,18 @@
      "status": "NOT CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s8_monotonicity_ref (states the negation of H5 under the claimed CFL c = 1) (with 1 companion theorem, not a negation) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-rusanov-wide-cfl.json (that file's bytes are now specs/generated/burgers/broken-rusanov-wide-cfl.json) (the same statement is named s0_monotonicity_ref in that run's per-scheme file)",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 1,
+      "file": "schemes/broken-burgers-rusanov-wide-cfl.json",
+      "negation": true,
+      "now": "specs/generated/burgers/broken-rusanov-wide-cfl.json",
+      "store_theorem": "s0_monotonicity_ref",
+      "theorem": "s8_monotonicity_ref"
+     },
      "level": "spec",
      "reason": "checks.monotonicity REFUTED under the claimed c = 1: H decreases from 2433/3200 to 60481/80000 when u0 increases by 1/100 at lam = 1, state ['39/40', '19/20', '1/40'] (a smaller c is not decided by this row)",
      "short": "H5 fails under the claimed CFL c = 1 (checks.monotonicity REFUTED; counterexample in the H5 row)",
@@ -1003,14 +1149,33 @@
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "note",
+      "companions": 0,
+      "file": "schemes/broken-burgers-scaled-flux.json",
+      "negation": false,
+      "now": "specs/generated/burgers/broken-scaled-flux.json",
+      "store_theorem": "s0_conservation_0",
+      "theorem": "s9_conservation_0"
+     },
      "level": "spec",
+     "note": "Lean theorem s9_conservation_0 of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-scaled-flux.json (that file's bytes are now specs/generated/burgers/broken-scaled-flux.json) (the same statement is named s0_conservation_0 in that run's per-scheme file) states Conserves (the periodic sum is kept), a consequence of flux form, not flux form itself; so H2's assurance stays the exact check.",
      "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0; every denominator the spec writes is non-zero: 2 * lam)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem s9_consistency_0 (states the negation of H3) of lean_statements.md, kernel-accepted in the measured Lean run of schemes/broken-burgers-scaled-flux.json (that file's bytes are now specs/generated/burgers/broken-scaled-flux.json) (the same statement is named s0_consistency_0 in that run's per-scheme file)",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "companions": 0,
+      "file": "schemes/broken-burgers-scaled-flux.json",
+      "negation": true,
+      "now": "specs/generated/burgers/broken-scaled-flux.json",
+      "store_theorem": "s0_consistency_0",
+      "theorem": "s9_consistency_0"
+     },
      "level": "spec",
      "reason": "checks.consistency REFUTED: F(u,u) - f(u) = 1/200 at {'u': '1'}",
      "short": "H3 fails: F(u, u) differs from f(u) (checks.consistency REFUTED)",
