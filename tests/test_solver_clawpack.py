@@ -1159,3 +1159,20 @@ def test_h10_mutant_without_bc_certificate_fails(tmp_path, monkeypatch):
     got = _h10_table(tmp_path)
     flipped = {c for c in got if got[c] != H10_TABLE[c]}
     assert "bc not certified" in flipped and got["bc not certified"] == ("PASS", "face", 1, None), got
+
+
+def test_h10_citations_point_at_the_text():
+    """The H10 note quotes CONVERGENCE_SCOPE.md by line; those lines hold the quotes, the reduction file the check
+    cites exists and states both cones, and the label is in the scope row, the docstrings and the CLI text."""
+    scope = (ROOT / "research" / "milestone-burgers" / "CONVERGENCE_SCOPE.md").read_text().splitlines()
+    flat = lambda s: " ".join(s.split())
+    assert flat(C.H10_CITED.split('lines 40-43: "')[1].split('";')[0]) in flat(" ".join(scope[39:43]))
+    assert "the initial data projected to cell averages" in " ".join(scope[52:54])
+    label = "hypothesis wording as cited in [S], not checked against [CM] or [K]"
+    row = next(line for line in scope if line.startswith("| H10 |"))
+    assert ("H" + label[1:]) in row and "H10_REDUCTION.md" in row and "argued step not valid at this order" in row
+    assert "COVERED (argued: H10" in " ".join(scope[:30])
+    from physverify.solvers import hypotheses as H
+    assert label in flat(C.__doc__) and label in flat(C._data_class.__doc__) and label in flat(H.__doc__)
+    red = (ROOT / C.H10_REDUCTION).read_text()
+    assert "max|f'(u)| over [min u0, max u0], times T" in red and "N·Δx = T/λ" in red and ("H" + label[1:]) in red
