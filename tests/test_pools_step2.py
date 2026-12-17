@@ -56,3 +56,39 @@ def test_advection_rows_by_glob():
     broken = S2._rows(ROOT, S2.BROKEN_GLOB)
     assert broken and all(s.startswith("broken-advection-") for s in broken)
     assert not set(rows) & set(broken)
+
+
+# --- the committed advection pool (benchmark/pools/refuted-advection.json) ---
+
+def adv_doc():
+    return json.loads((ROOT / S2.OUT).read_bytes())
+
+
+def test_committed_advection_pool_regenerates_byte_for_byte():
+    # the full run takes ~6 s, so the test runs the whole --check, not a subset
+    assert S2.main(["--root", str(ROOT), "--check"]) == 0
+
+
+def test_advection_bases_are_exact_refutations_with_both_keys():
+    d = adv_doc()
+    bases = d["bases"] + d["existing_pool"]["bases"]
+    assert bases
+    for b in bases:
+        assert b["verdict"] == "REFUTED" and b["guarantee"] != "empirical"
+        assert b["negation"].startswith("It is not the case that")
+        assert b["coarse_key"] == S2.coarse_key(b)
+    assert [b["id"] for b in d["existing_pool"]["bases"]] == sorted(b["id"] for b in d["existing_pool"]["bases"])
+    assert all(i["id"].startswith("scheme/broken-advection-") for i in d["existing_pool"]["inputs"])
+
+
+def test_advection_union_and_gate_line_follow_from_the_keys():
+    d = adv_doc()
+    burgers = S2.readings(S2.burgers_bases(json.loads((ROOT / R.OUT).read_bytes())))
+    adv = S2.readings(d["bases"] + d["existing_pool"]["bases"])
+    for reading, field in (("frozen", "union_dedup_keys"), ("coarse", "union_coarse_keys")):
+        union = sorted(set(burgers[reading]) | set(adv[reading]))
+        assert d[field] == union
+        assert d["collapsed_into_burgers"][reading] == sorted(set(burgers[reading]) & set(adv[reading]))
+    met = len(d["union_dedup_keys"]) >= R.GATE and len(d["union_coarse_keys"]) >= R.GATE
+    gate = "MET" if met else "NOT MET"
+    assert d["summary_lines"][-1] == f"gate (>= {R.GATE} distinct exact bases, both readings): {gate}"
