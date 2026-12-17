@@ -53,7 +53,7 @@ HYPOTHESES = (
     ("H3", "spec", "Consistency: F(u, u) = f(u) for all u."),
     ("H4", "spec", "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed)."),
     ("H5", "spec", "Monotone: H non-decreasing in each argument on the states the run reaches."),
-    ("H6", "run", "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps."),
+    ("H6", "run", "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps."),
     ("H7", "run", "Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 "
                   "at fixed λ."),
     ("H8", "run", "The run is that first-order update: order 1, no limiter, no second-order correction."),
@@ -244,9 +244,12 @@ def _missing(rows: list, needed: tuple) -> str:
     return " and ".join(bad)
 
 
-# What H6's extension to every step goes through: the maximum principle of a monotone scheme in conservation form
-# with a consistent flux (H2 gives the numerical flux H3 is about; H5 the monotonicity).
-MAX_PRINCIPLE = ("H2", "H3", "H5")
+# What H6's extension to every step goes through: the maximum principle of a monotone scheme in conservation form.
+# H2 alone keeps a flat state (H(k, k, k) = k for every numerical flux F, consistent or not) and H5 gives the bounds,
+# so H3 is not among them (MAX_LEAN states it in Lean). The convergence theorem itself ([K], [CM]) still needs H3 and
+# H4: CONVERGENCE, the group the verdict reads (tests/test_convergence_report.py checks that H3 stays in it).
+MAX_PRINCIPLE, CONVERGENCE = ("H2", "H5"), ("H2", "H3", "H4", "H5")
+MAX_LEAN = "research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)"
 
 
 def _scope_detail(sc: dict, row: dict, c, rows: list) -> str:
@@ -268,8 +271,9 @@ def _scope_detail(sc: dict, row: dict, c, rows: list) -> str:
 
 def gaps(rows: list, c) -> list:
     """The scheme's gaps: the argued steps, each said to have no support when a hypothesis it goes through is not
-    CERTIFIED for this scheme (H4's step needs H5 and H6; H6's extension needs H5's maximum principle, which needs H2,
-    H3 and H5: MAX_PRINCIPLE), the H10 reductions, and the run-level hypotheses."""
+    CERTIFIED for this scheme (H4's step needs H5 and H6; H6's extension needs H5's maximum principle, which needs H2
+    and H5: MAX_PRINCIPLE, not H3; on H5's range, read from the H5 row; a supported H6 gap still names H3 when H3 is
+    not certified, since the convergence theorem needs it), the H10 reductions, and the run-level hypotheses."""
     st = {r["id"]: r["status"] for r in rows}
     h4 = f"{SCOPE}, section 3, H4 row"
     if st["H4"] == ARGUED:
@@ -285,11 +289,13 @@ def gaps(rows: list, c) -> list:
               f"goes through H5, which {why}, so that step has no support ({h4}).")
     else:
         g4 = "H4: the Lipschitz check itself is not certified (H4 row); there is no step to argue."
-    miss = _missing(rows, MAX_PRINCIPLE)
-    g6 = (f"H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum "
-          f"principle ({SCOPE}, section 3, H6 row)." if not miss else
+    miss, h3, h5 = _missing(rows, MAX_PRINCIPLE), _missing(rows, ("H3",)), {r["id"]: r for r in rows}["H5"]
+    g6 = (f"H6: the extension of the CFL condition from the data to every step is argued for {h5.get('cfl_range')} "
+          f"(the H5 row's range), through the maximum principle of a monotone scheme in conservation form, which needs "
+          f"H2 and H5, not H3 ({SCOPE}, section 3, H6 row)" + (f"; the convergence theorem still needs H3, and {h3}"
+                                                               if h3 else "") + "." if not miss else
           f"H6: the extension of the CFL condition from the data to every step would go through H5's maximum "
-          f"principle (the range a monotone consistent scheme keeps), and {miss}, so the extension has no support; a "
+          f"principle (the range a monotone conservative scheme keeps), and {miss}, so the extension has no support; a "
           "run's cfl_bound line covers the run's data only.")
     return [g4, g6, f"H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in "
             f"{H10_REDUCTION}.", "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run "
@@ -367,7 +373,7 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
     per_cell = ev.get("monotonicity", {}).get("guarantee", "").startswith("proven (Lean, per cell")
     if mono["status"] == "VERIFIED":
         rows.append(_row("H5", *words["H5"], CERTIFIED, EXACT, f"checks.monotonicity: {mono['claim']} "
-                         f"(c = claims.monotone_cfl = {c}); {mono['detail']}",
+                         f"(c = claims.monotone_cfl = {c}); {mono['detail']}", cfl_range=mono["claim"].partition(" for ")[2],
                          note="the measured Lean run has kernel-accepted theorems for each cell, but the cover of "
                               "the CFL region by the cells is exact Python, so no single Lean theorem states H5"
                          if per_cell and ev["monotonicity"]["accepted"] else None))
@@ -383,13 +389,15 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                          f"checks.monotonicity {mono['status']}: {mono.get('detail', '')}",
                          short="H5 not certified: no CFL bound claimed (claims.monotone_cfl)" if c is None
                          else f"H5 not certified (checks.monotonicity {mono['status']})"))
-    sc = res["shock_scope_monotone"]
+    sc, h5, h3 = res["shock_scope_monotone"], {r["id"]: r for r in rows}["H5"], _missing(rows, ("H3",))
     unsupported = _missing(rows, MAX_PRINCIPLE)
     rows.append(_row("H6", *words["H6"], PER_RUN, NONE, "a run's data and λ decide it (the solver link's cfl_bound "
-                     "line, for a fixed step); the extension to every step is argued" if not unsupported else
+                     f"line, for a fixed step); the extension to every step is argued for {h5.get('cfl_range')} (the H5 "
+                     "row's range), through the maximum principle, which needs H2 and H5, not H3"
+                     + (f" (the convergence theorem does, and {h3})" if h3 else "") if not unsupported else
                      "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); "
                      f"the extension to every step goes through H5's maximum principle, and {unsupported}, so it has "
-                     "no support for this scheme", argued_in=f"{SCOPE}, section 3, H6 row" if not unsupported else None,
+                     "no support for this scheme", argued_in=f"{SCOPE}, section 3, H6 row; {MAX_LEAN}" if not unsupported else None,
                      note=f"the spec's own shock-study cases (shockspeed.shock_scope_monotone): "
                      f"{sc['status']}: {_scope_detail(sc, row, c, rows)}. A note on the spec's study, not a hypothesis "
                      "of a run."))
@@ -407,9 +415,9 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
 
 
 def verdict(rows: list, c) -> str:
-    """The flux-level verdict line: H2-H5 hold under c, or the hypotheses that fail or are not certified."""
-    flux = [r for r in rows if r["id"] in ("H2", "H3", "H4", "H5")]
-    bad = [r for r in flux if r["status"] in (REFUTED, NOT_CERTIFIED)]
+    """The flux-level verdict line: H2-H5 (CONVERGENCE, H3 included even where H6's maximum principle does not need
+    it) hold under c, or the hypotheses that fail or are not certified."""
+    bad = [r for r in rows if r["id"] in CONVERGENCE and r["status"] in (REFUTED, NOT_CERTIFIED)]
     if not bad:
         return (f"flux-level hypotheses H2-H5 hold under CFL c = {c}, H4 through an argued step (the run-level "
                 "hypotheses are decided per run)")

@@ -22,7 +22,7 @@
   {
    "gaps": [
     "H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is argued, through H5 and H6 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum principle (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
+    "H6: the extension of the CFL condition from the data to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle of a monotone scheme in conservation form, which needs H2 and H5, not H3 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -81,6 +81,7 @@
     },
     {
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "cfl_range": "lam > 0 and states with lam*|f'(u)| <= 1",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
@@ -89,13 +90,13 @@
      "status": "CERTIFIED"
     },
     {
-     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row",
+     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row; research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)",
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued",
+     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle, which needs H2 and H5, not H3",
      "status": "decided per run"
     },
     {
@@ -149,7 +150,7 @@
   {
    "gaps": [
     "H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is argued, through H5 and H6 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum principle (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
+    "H6: the extension of the CFL condition from the data to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle of a monotone scheme in conservation form, which needs H2 and H5, not H3 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -208,6 +209,7 @@
     },
     {
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "cfl_range": "lam > 0 and states with lam*|f'(u)| <= 1",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
@@ -216,13 +218,13 @@
      "status": "CERTIFIED"
     },
     {
-     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row",
+     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row; research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)",
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued",
+     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle, which needs H2 and H5, not H3",
      "status": "decided per run"
     },
     {
@@ -276,7 +278,7 @@
   {
    "gaps": [
     "H4: the argued step to Lipschitz on [min u0, max u0] (from locally Lipschitz, the H4 row's check) goes through H5, which is not certified here (no CFL bound claimed), so that step has no support (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone consistent scheme keeps), and H5 is not certified, so the extension has no support; a run's cfl_bound line covers the run's data only.",
+    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone conservative scheme keeps), and H5 is not certified, so the extension has no support; a run's cfl_bound line covers the run's data only.",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -344,7 +346,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: no monotone CFL bound is claimed (claims.monotone_cfl). A note on the spec's study, not a hypothesis of a run.",
@@ -402,7 +404,7 @@
   {
    "gaps": [
     "H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is argued, through H5 and H6 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum principle (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
+    "H6: the extension of the CFL condition from the data to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1/3 (the H5 row's range), through the maximum principle of a monotone scheme in conservation form, which needs H2 and H5, not H3 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -461,6 +463,7 @@
     },
     {
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "cfl_range": "lam > 0 and states with lam*|f'(u)| <= 1/3",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
@@ -469,13 +472,13 @@
      "status": "CERTIFIED"
     },
     {
-     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row",
+     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row; research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)",
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: outside the certified monotone range: (uL, uR) = (1, 0), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (2, 1/2), dt/dx = 2/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (1, -1), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (1, -1/2), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued",
+     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1/3 (the H5 row's range), through the maximum principle, which needs H2 and H5, not H3",
      "status": "decided per run"
     },
     {
@@ -529,7 +532,7 @@
   {
    "gaps": [
     "H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is argued, through H5 and H6 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum principle (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
+    "H6: the extension of the CFL condition from the data to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle of a monotone scheme in conservation form, which needs H2 and H5, not H3 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -569,6 +572,7 @@
     },
     {
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "cfl_range": "lam > 0 and states with lam*|f'(u)| <= 1",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
@@ -576,13 +580,13 @@
      "status": "CERTIFIED"
     },
     {
-     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row",
+     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row; research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)",
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued",
+     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle, which needs H2 and H5, not H3",
      "status": "decided per run"
     },
     {
@@ -636,7 +640,7 @@
   {
    "gaps": [
     "H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is argued, through H5 and H6 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step is argued, through H5's maximum principle (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
+    "H6: the extension of the CFL condition from the data to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle of a monotone scheme in conservation form, which needs H2 and H5, not H3 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -676,6 +680,7 @@
     },
     {
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "cfl_range": "lam > 0 and states with lam*|f'(u)| <= 1",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
@@ -683,13 +688,13 @@
      "status": "CERTIFIED"
     },
     {
-     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row",
+     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row; research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)",
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued",
+     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle, which needs H2 and H5, not H3",
      "status": "decided per run"
     },
     {
@@ -743,7 +748,7 @@
   {
    "gaps": [
     "H4: H2 fails, so no numerical flux is established, the Lipschitz check does not apply and the argued step to Lipschitz on [min u0, max u0] has no support.",
-    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone consistent scheme keeps), and H2 fails (REFUTED) and H3 is not certified, so the extension has no support; a run's cfl_bound line covers the run's data only.",
+    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone conservative scheme keeps), and H2 fails (REFUTED), so the extension has no support; a run's cfl_bound line covers the run's data only.",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -795,6 +800,7 @@
     },
     {
      "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "cfl_range": "lam > 0 and states with lam*|f'(u)| <= 1/3",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
      "level": "spec",
@@ -804,11 +810,11 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: outside the certified monotone range: (uL, uR) = (1, 0), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (2, 1/2), dt/dx = 2/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (1, -1), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3); (uL, uR) = (1, -1/2), dt/dx = 4/5: dt/dx * max|f'| = 4/5 (bound 1/3). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H2 fails (REFUTED) and H3 is not certified, so it has no support for this scheme",
+     "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H2 fails (REFUTED), so it has no support for this scheme",
      "status": "decided per run"
     },
     {
@@ -862,7 +868,7 @@
   {
    "gaps": [
     "H4: the argued step to Lipschitz on [min u0, max u0] (from locally Lipschitz, the H4 row's check) goes through H5, which fails here (REFUTED under the claimed CFL c = 1), so that step has no support (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone consistent scheme keeps), and H5 fails (REFUTED), so the extension has no support; a run's cfl_bound line covers the run's data only.",
+    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone conservative scheme keeps), and H5 fails (REFUTED), so the extension has no support; a run's cfl_bound line covers the run's data only.",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -939,7 +945,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact); the claimed bound is c = 1, which the H5 row refutes, so no monotone range is certified. A note on the spec's study, not a hypothesis of a run.",
@@ -997,7 +1003,7 @@
   {
    "gaps": [
     "H4: the argued step to Lipschitz on [min u0, max u0] (from locally Lipschitz, the H4 row's check) goes through H5, which fails here (REFUTED under the claimed CFL c = 1), so that step has no support (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone consistent scheme keeps), and H5 fails (REFUTED), so the extension has no support; a run's cfl_bound line covers the run's data only.",
+    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone conservative scheme keeps), and H5 fails (REFUTED), so the extension has no support; a run's cfl_bound line covers the run's data only.",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -1074,7 +1080,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: the scheme lists no shock-study cases (claims.shock_speed.cases); the claimed bound is c = 1, which the H5 row refutes, so no monotone range is certified. A note on the spec's study, not a hypothesis of a run.",
@@ -1132,7 +1138,7 @@
   {
    "gaps": [
     "H4: the argued step to Lipschitz on [min u0, max u0] (from locally Lipschitz, the H4 row's check) goes through H5, which is not certified here (no CFL bound claimed), so that step has no support (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone consistent scheme keeps), and H3 fails (REFUTED) and H5 is not certified, so the extension has no support; a run's cfl_bound line covers the run's data only.",
+    "H6: the extension of the CFL condition from the data to every step would go through H5's maximum principle (the range a monotone conservative scheme keeps), and H5 is not certified, so the extension has no support; a run's cfl_bound line covers the run's data only.",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -1201,11 +1207,11 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps.",
+     "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): NOT_APPLICABLE: no monotone CFL bound is claimed (claims.monotone_cfl) and the scheme lists no shock-study cases (claims.shock_speed.cases). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H3 fails (REFUTED) and H5 is not certified, so it has no support for this scheme",
+     "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step goes through H5's maximum principle, and H5 is not certified, so it has no support for this scheme",
      "status": "decided per run"
     },
     {

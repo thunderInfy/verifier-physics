@@ -8,7 +8,7 @@ the values, decides whether they are resolved, and says what of the code each st
 
 Fixed ratio (H7, H6). With a fixed step dt on a uniform grid, lam = dt/dx is fixed. If lam * max|f'(u0)| <= c <= 1
 and the scheme is monotone for lam * max|f'(u)| <= c (H5, certified on the spec), one step keeps every value in
-[min u0, max u0] (the discrete maximum principle of a monotone consistent conservative scheme), so by induction the
+[min u0, max u0] (the discrete maximum principle of a monotone scheme in conservation form), so by induction the
 same bound holds at every step. That induction is our argument, not a check; `fixed_ratio` decides the inequality
 at the data.
 

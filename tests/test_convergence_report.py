@@ -181,11 +181,12 @@ NO_H5 = {"roe-harten-fix", "broken-nonconservative", "broken-scaled-flux", "brok
 
 
 def test_the_gaps_say_when_the_argued_steps_have_no_support(committed):
-    """Where H5 is not certified or fails (or, for broken-nonconservative, H2 fails and H3 does not apply), the H4 and
-    H6 gaps say the argued step has no support, and why; where H2, H3 and H5 hold, they do not."""
+    """Where H5 is not certified or fails (or, for broken-nonconservative, H2 fails), the H4 and H6 gaps say the
+    argued step has no support, and why; where the maximum principle's hypotheses (MAX_PRINCIPLE: H2 and H5) hold,
+    the H6 gap does not."""
     for s in committed["schemes"]:
         gap = {g.split(":", 1)[0]: g for g in s["gaps"]}
-        st = {h: by_id(s)[h]["status"] for h in ("H2", "H3", "H5")}
+        st = {h: by_id(s)[h]["status"] for h in V.MAX_PRINCIPLE}
         if s["slug"] in NO_H5:
             assert st["H5"] != V.CERTIFIED or s["slug"] == "broken-nonconservative", s["slug"]
             assert set(st.values()) != {V.CERTIFIED}, s["slug"]
@@ -202,13 +203,64 @@ def test_the_gaps_say_when_the_argued_steps_have_no_support(committed):
             assert by_id(s)["H6"].get("argued_in"), s["slug"]
 
 
-def test_the_nonconservative_h6_reason_names_h2_and_h3(committed):
-    """H6's extension needs H2 as well as H3 and H5: for broken-nonconservative (H2 REFUTED, H3 not certified, H5
-    certified) the H6 row and gap name both, from the statuses the report computes."""
+def test_the_nonconservative_h6_reason_names_h2_only(committed):
+    """H6's extension needs H2 and H5, not H3: for broken-nonconservative (H2 REFUTED, H3 not certified, H5
+    certified) the H6 row and gap say it has no support because H2 fails, and do not blame H3."""
     s = [s for s in committed["schemes"] if s["slug"] == "broken-nonconservative"][0]
-    want = "H2 fails (REFUTED) and H3 is not certified"
-    assert want in by_id(s)["H6"]["reason"], by_id(s)["H6"]["reason"]
-    assert want in [g for g in s["gaps"] if g.startswith("H6:")][0]
+    assert by_id(s)["H2"]["status"] == V.REFUTED and by_id(s)["H3"]["status"] != V.CERTIFIED
+    for text in (by_id(s)["H6"]["reason"], [g for g in s["gaps"] if g.startswith("H6:")][0]):
+        assert "H2 fails (REFUTED), so" in text and "has no support" in text, text
+        assert "H3" not in text, text
+
+
+def test_max_principle_drops_h3_and_convergence_keeps_it(committed):
+    """The maximum principle of H6 needs H2 (conservation form keeps a flat state for any flux) and H5 (the bounds);
+    the convergence theorem the verdict assembles still needs H3, with H2, H4 and H5. A spec-level H3 that is not
+    certified leaves the verdict at "theorem not shown to apply", naming H3, whatever H6 says."""
+    assert V.MAX_PRINCIPLE == ("H2", "H5")
+    assert "H3" in V.CONVERGENCE and set(FLUX) == set(V.CONVERGENCE)
+    for s in committed["schemes"]:
+        if by_id(s)["H3"]["status"] in (V.REFUTED, V.NOT_CERTIFIED):
+            assert s["verdict"].startswith("theorem not shown to apply") and "H3" in s["verdict"], s["slug"]
+
+
+def scaled_rusanov() -> dict:
+    """The generated rusanov row with the physical-flux part scaled by 99/100: still conservative and monotone at
+    its claimed c = 1/3 (more dissipation relative to the flux), but F(u, u) = 99/100 f(u), not f(u). Scaling by
+    101/100 instead makes it not monotone at u < 0 (dF/duL = 101/100 uL/2 + |uL|/2 < 0), so H5 would fail too."""
+    row = json.loads((OUT / "rusanov.json").read_text())
+    flux = row["scheme"]["numerical_flux"]
+    phys, sep, diss = flux.partition(" - ")
+    assert phys == "(uL^2 + uR^2)/4" and sep, flux
+    row["scheme"]["numerical_flux"] = f"99/100*{phys} - {diss}"
+    return row
+
+
+def test_an_inconsistent_monotone_scheme_keeps_h6_argued_and_the_verdict_names_h3():
+    """A conservative, monotone, inconsistent row (built here, not in the spec): H6's extension stays argued on
+    H5's range, while H3 fails and the verdict and gaps still name H3 for the convergence theorem."""
+    row = scaled_rusanov()
+    rep = V.scheme_report("scaled-rusanov", row, schemes.check(row), {})
+    rows, gaps = by_id(rep), {g.split(":", 1)[0]: g for g in rep["gaps"]}
+    assert rows["H2"]["status"] == V.CERTIFIED and rows["H5"]["status"] == V.CERTIFIED
+    assert rows["H3"]["status"] in (V.REFUTED, V.NOT_CERTIFIED)
+    assert rows["H6"].get("argued_in") and V.MAX_LEAN in rows["H6"]["argued_in"]
+    for text in (rows["H6"]["reason"], gaps["H6"]):
+        assert "no support" not in text and rows["H5"]["cfl_range"] in text, text
+    assert "the convergence theorem still needs H3, and H3 fails" in gaps["H6"], gaps["H6"]
+    assert rep["verdict"].startswith("theorem not shown to apply: H3 fails"), rep["verdict"]
+
+
+def test_the_h6_range_is_the_h5_rows_range(committed):
+    """Wherever H6's extension is argued, its reason and gap carry the H5 row's range, which is the H5 check's own
+    claim after " for " (not restated by hand)."""
+    argued = [s for s in committed["schemes"] if by_id(s)["H6"].get("argued_in")]
+    assert argued
+    for s in argued:
+        rng = by_id(s)["H5"]["cfl_range"]
+        assert rng.startswith("lam > 0 and states with lam*|f'(u)| <= "), (s["slug"], rng)
+        assert rng.endswith(f"<= {by_id(s)['H5']['reason'].split('claims.monotone_cfl = ')[1].split(')')[0]}"), rng
+        assert rng in by_id(s)["H6"]["reason"] and rng in [g for g in s["gaps"] if g.startswith("H6:")][0], s["slug"]
 
 
 def test_the_shock_scope_note_says_which_condition_is_missing(committed):
