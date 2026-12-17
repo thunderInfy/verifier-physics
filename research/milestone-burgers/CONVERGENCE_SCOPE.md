@@ -1,8 +1,8 @@
 # Burgers milestone: what "convergence argument" means
 
 Scope note, 2026-12-16. Scalar inviscid Burgers, u_t + (u^2/2)_x = 0, in one space dimension, and the first-order
-Clawpack/PyClaw classic run (order 1, no limiter, `riemann.burgers_1D_py`, with and without `efix`). No claim is
-checked here.
+Clawpack/PyClaw classic run (order 1, no limiter, `riemann.burgers_1D_py`, with and without `efix`). This note
+checks nothing itself; it says which check decides each hypothesis and where. The spec-level hypotheses (H2-H5) are checked on each scheme row generated from specs/burgers.json by physverify/schemes; the run-level ones (H6-H11, and run lines for H1 and H2) by the solver link, physverify/solvers/clawpack.py, on one setup; physverify/spec/convergence.py collects both into the generated report (section 4), which is the source of truth for the statuses.
 
 ## 1. What it means, and what it doesn't
 
@@ -12,7 +12,7 @@ The milestone's convergence argument has three separate parts, each with its own
   elsewhere.
 - **CERTIFIED**: each hypothesis of that theorem, one at a time, by the check named for it in section 3. A
   hypothesis with no check is reported as **not certified**. If any hypothesis is not certified, the report says the
-  theorem is cited but not shown to apply to this run. A hypothesis that holds for the run only through an argued step (our argument, written out in a file the check cites, not a check) is not certified either: the solver link then reads **COVERED (argued: H10 <reason>)**, never plain COVERED, and lists each argued note.
+  theorem is cited but not shown to apply to this run. A hypothesis that holds only through an argued step (our argument, written out in a file the report names, not a check) is **ARGUED**, never CERTIFIED (in the report: H4 for every scheme whose H5 holds; H6 and H10 in a run's report, when the link's lines hold and the step to the theorem is the extension of the CFL condition from the data to every step, or a reduction of H10); for one run the solver link then reads **COVERED (argued: H10 <reason>)**, never plain COVERED, and lists each argued note.
 - **TESTED**: the observed refinement rate of the actual run against an exact solution (section 4). A float
   study, never a proof.
 
@@ -56,21 +56,24 @@ the initial data projected to cell averages.
 ## 3. Hypotheses and what certifies each
 
 Numbered for the case used here: 1D, two-point flux F, update H(u_{j-1}, u_j, u_{j+1}) = u_j − λ(F(u_j, u_{j+1}) −
-F(u_{j-1}, u_j)). "Spec" means a `schemes/*.json` file run through `physverify/schemes`.
+F(u_{j-1}, u_j)). "Spec" means a scheme row generated from specs/burgers.json (`specs/generated/burgers/<scheme>.json`;
+the hand-written `schemes/burgers-*.json` files they replaced are gone, see physverify/spec/replaced.py) run through
+`physverify/schemes`. The last column says where a hypothesis is decided, as in the report's "level": **spec** (from
+the scheme row alone), **run** (by the solver link on one setup), or both.
 
-| # | Hypothesis | Certified today by | Run? |
+| # | Hypothesis | Certified today by | Decided |
 |---|---|---|---|
-| H1 | Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex). | The spec's `pde.flux`; an input, not a check. Not certified that the solver's Riemann solver uses this f. | link |
-| H2 | Conservation form: the update is H above for one numerical flux F. | `checks.conservation` (physverify/schemes/checks.py), kind `conservative`, on the spec's flux. | link |
-| H3 | Consistency: F(u, u) = f(u) for all u. | `checks.consistency`, kind `consistent`. | flux |
-| H4 | F Lipschitz ([S]: "Lipschitz continuous"; [CM]: unconfirmed). | `shockspeed.flux_lipschitz` (physverify/schemes/shockspeed.py) certifies *locally* Lipschitz by form; with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz. That last step is our argument, not a check. | flux |
-| H5 | Monotone: H non-decreasing in each argument on the states the run reaches. | `checks.monotonicity`, kind `monotone_under_cfl`: certifies it for λ > 0 and states with λ·\|f'(u)\| ≤ c, c = `claims.monotone_cfl`. | flux |
-| H6 | CFL: λ·max \|f'(u)\| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps. | `shockspeed.shock_scope_monotone` checks this for the shock-study cases a spec lists only. For the run: `cfl_bound` in `check_config` (physverify/solvers/clawpack.py, `_cfl_bound_verdict`, with `hypotheses.fixed_ratio`) decides λ·max\|u0\| ≤ c ≤ 1 exactly at the data, for a fixed step. Not covered: data other than literal Riemann data (UNRESOLVED), the induction to every step (our argument through H5's maximum principle, not a check), float rounding of dt/dx. | link |
-| H7 | Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 at fixed λ. | `checks.update` builds exactly this update from the spec (by construction, not a check). For the run: the required `dt_variable: false` (`_dt_variable_verdict` in physverify/solvers/clawpack.py; PyClaw's default is true, which varies Δt from step to step) with Δt = `dt_initial`, and the time-stepping line `time_integrator` (forward Euler for the order-1 Python step). Not covered: the refinement itself (one run is one Δx), and that the run goes through Controller.run, which sets Δt = `dt_initial` (upstream controller.py, not vendored). | link |
-| H8 | The run is that first-order update: order 1, no limiter, no second-order correction. | `order` and `limiters` in `check_config` (physverify/solvers/clawpack.py). `order` holds only when the setup sets order 1; unset resolves to PyClaw's default, order 2, and the run is NOT COVERED (UNRESOLVED when the solver class is not resolved). `limiters` holds for an explicit none, and for any known limiter (minmod when unset) at order 1 with the Python kernel of ClawSolver1D, where it is inert: `limiter_gate` reads from the vendored classic step, with `ast`, that the only `tvd.limit` call sits under `order == 2` (UNRESOLVED if the file no longer shows that). A nonzero limiter at order 2 (set or the default) is NOT COVERED. `time_integrator` reads the classic step (no correction when order ≠ 2). Not decided: order 1 with a Fortran or unresolved kernel, SharpClaw (UNRESOLVED). | link |
-| H9 | The run computes the update the spec writes (PyClaw's fluctuations equal the flux differences of the spec's F, with and without `efix`). | `conservation` and `implied flux` (`implied_flux_matches` in physverify/solvers/clawpack.py) run the vendored `burgers_1D_py` step on exact symbolic inputs with the efix the setup sets, and prove amdq + apdq = f(uR) − f(uL) and f(uL) + amdq = the spec's F as polynomial identities on each face of a partition of the (uL, uR) plane: exact, for all states. Assumed: what the run executes is that pinned file. Not decided (UNRESOLVED): the compiled Fortran solvers, any other Riemann solver, an efix the AST cannot read. This is what lets H2-H5, proved on the spec, speak about the run. | link |
-| H10 | Data: convergence for u0 in L1 ∩ L∞, rate for u0 also in BV ([S]); initial values as cell averages. Hypothesis wording as cited in [S], not checked against [CM] or [K]. | `data_class` in `check_config` (`_data_class` in physverify/solvers/clawpack.py, with `hypotheses.cell_place` and `hypotheses.dependence_cones`), on literal Riemann data u0 = a for x ≤ x0, b for x > x0, in Fraction arithmetic; never REFUTED. **Certified** (exact): L∞ (max(\|a\|, \|b\|)), BV (TV(u0) = \|a − b\|), L1 when a = b = 0, and the cell averages when x0 is on a face xlower + k·Δx or outside the window (assumed: float rounding of the centres, each at least Δx/2 from x0, does not carry a cell across x0). **Argued** (PASS, the note in the line's `argued`, the summary COVERED (argued: ...)): u0 not in L1(R), reduced to compactly supported data by H11's `bc_certificate` and the finite dependence cones at fixed λ, research/milestone-burgers/H10_REDUCTION.md; the check computes both cones exactly, the PDE's max\|f'(u)\|·T and the scheme's N·Δx = T/λ on each side of x0, and both must lie in the window. Also x0 strictly inside cell k, off its centre: an O(Δx) L1 change of the discrete data that L1 contraction keeps O(Δx), enough for convergence and the √Δx rate, tagged `argued step not valid at this order (x0 inside cell k)` for a first-order rate. Also x0 within 1e-12·max(1, \|x0\|) of the centre of cell k: the run may give cell k either state (float rounding is not modelled), and either way the data differ from the cell averages in cell k alone, by at most \|a − b\|·(1/2 + gap/Δx)·Δx in L1 (gap = \|x0 − centre\|, computed exactly), the same O(Δx) change, tagged `argued step not valid at this order (x0 at the centre of cell k)`. **Unresolved**: the L1 part when `bc_certificate` is not CERTIFIED, N is not resolved or a cone leaves the window; x0 within 1e-12·max(1, \|x0\|) of a centre when that threshold reaches Δx/2; periodic boundaries (a torus, outside R), or a boundary not read as a named PyClaw BC; data other than literal Riemann data, or a grid not read. The same reduction is behind physverify/schemes/claims.py, `_CM_SHOCK` (convergence only, no rate). | link |
-| H11 | Whole line, no boundaries. | `bc_certificate` (`_bc_certificate` in physverify/solvers/clawpack.py, `hypotheses.dependence_certificate`): a discrete certificate. With extrapolation at both ends, the order-1 three-point step, a fixed Δt and N = T/Δt steps (a positive integer), if N ≤ the number of constant cells between each boundary and the Riemann jump, the run's cells equal the whole-line run's bit for bit (proof in physverify/solvers/hypotheses.py; tested against the vendored solver on two domain sizes). Not covered: periodic or other boundaries, data other than literal Riemann data, the Controller's output-time partition (assumed to take at most N steps). Sufficient, not necessary: outflow ends often agree for longer. | link |
+| H1 | Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex). | The spec's `pde.flux`; an input, not a check. Not certified that the solver's Riemann solver uses this f. For a run, the link's `state` line checks num_eqn 1 and num_aux 0 (one equation, no aux, as `burgers_1D_py` solves). | spec (INPUT); run: `state` |
+| H2 | Conservation form: the update is H above for one numerical flux F. | `checks.conservation` (physverify/schemes/checks.py), kind `conservative`, on the spec's flux. For a run, the link's `conservation` line checks that the vendored `burgers_1D_py` step gives amdq + apdq = f(uR) − f(uL) as a polynomial identity on each face of a partition of the (uL, uR) plane (see H9). | spec (`checks.conservation`); run: `conservation` |
+| H3 | Consistency: F(u, u) = f(u) for all u. | `checks.consistency`, kind `consistent`. | spec |
+| H4 | F Lipschitz ([S]: "Lipschitz continuous"; [CM]: unconfirmed). | `shockspeed.flux_lipschitz` (physverify/schemes/shockspeed.py) certifies *locally* Lipschitz by form; with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz. That last step is our argument, not a check (ARGUED in the report). | spec |
+| H5 | Monotone: H non-decreasing in each argument on the states the run reaches. | `checks.monotonicity`, kind `monotone_under_cfl`: certifies it for λ > 0 and states with λ·\|f'(u)\| ≤ c, c = `claims.monotone_cfl`. | spec |
+| H6 | CFL: λ·max \|f'(u)\| ≤ c over [min u0, max u0], the range a monotone consistent scheme keeps. | `shockspeed.shock_scope_monotone` checks this for the shock-study cases a spec lists only. For the run: `cfl_bound` in `check_config` (physverify/solvers/clawpack.py, `_cfl_bound_verdict`, with `hypotheses.fixed_ratio`) decides λ·max\|u0\| ≤ c ≤ 1 exactly at the data, for a fixed step; the `cfl_max_le` line checks cfl_max ≤ the wanted value (REFUTED when cfl_desired > cfl_max with a variable dt, which `evolve_to_time` refuses). Not covered: data other than literal Riemann data (UNRESOLVED), the induction to every step (our argument through H5's maximum principle, not a check), float rounding of dt/dx. | run |
+| H7 | Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 at fixed λ. | `checks.update` builds exactly this update from the spec (by construction, not a check). For the run: the required `dt_variable: false` (`_dt_variable_verdict` in physverify/solvers/clawpack.py; PyClaw's default is true, which varies Δt from step to step) with Δt = `dt_initial`, and the time-stepping line `time_integrator` (forward Euler for the order-1 Python step). Three more lines: `source_split` (the wanted value, or inert when `step_source` is None), `before_step` (must be None: a function run before every step can change q) and `index_capa` (must be -1: with a capacity index the step divides dt/dx by aux). Not covered: the refinement itself (one run is one Δx), and that the run goes through Controller.run, which sets Δt = `dt_initial` (upstream controller.py, not vendored). | run |
+| H8 | The run is that first-order update: order 1, no limiter, no second-order correction. | `code`, `solver`, `kernel_language`, `order` and `limiters` in `check_config` (physverify/solvers/clawpack.py). `code` and `solver` name the solver class; `kernel_language` is a decisive line: it requires the Python kernel (another kernel is REFUTED, one not read UNRESOLVED), since the link reads only the vendored Python step (H9). `order` holds only when the setup sets order 1; unset resolves to PyClaw's default, order 2, and the run is NOT COVERED (UNRESOLVED when the solver class is not resolved). `limiters` holds for an explicit none, and for any known limiter (minmod when unset) at order 1 with the Python kernel of ClawSolver1D, where it is inert: `limiter_gate` reads from the vendored classic step, with `ast`, that the only `tvd.limit` call sits under `order == 2` (UNRESOLVED if the file no longer shows that). A nonzero limiter at order 2 (set or the default) is NOT COVERED. `time_integrator` reads the classic step (no correction when order ≠ 2). The `limiters` line leaves undecided order 1 with a Fortran or unresolved kernel, and SharpClaw (UNRESOLVED). | run |
+| H9 | The run computes the update the spec writes (PyClaw's fluctuations equal the flux differences of the spec's F, with and without `efix`). | `conservation` and `implied flux` (`implied_flux_matches` in physverify/solvers/clawpack.py) run the vendored `burgers_1D_py` step on exact symbolic inputs with the efix the setup sets, and check exactly that amdq + apdq = f(uR) − f(uL) and f(uL) + amdq = the spec's F as polynomial identities on each face of a partition of the (uL, uR) plane: exact, for all states. Assumed: what the run executes is that pinned file. Not decided (UNRESOLVED): the compiled Fortran solvers, any other Riemann solver, an efix the AST cannot read. This is what lets H2-H5, proved on the spec, speak about the run. | run |
+| H10 | Data: convergence for u0 in L1 ∩ L∞, rate for u0 also in BV ([S]); initial values as cell averages. Hypothesis wording as cited in [S], not checked against [CM] or [K]. | `data_class` in `check_config` (`_data_class` in physverify/solvers/clawpack.py, with `hypotheses.cell_place` and `hypotheses.dependence_cones`), on literal Riemann data u0 = a for x ≤ x0, b for x > x0, in Fraction arithmetic; never REFUTED. **Certified** (exact): L∞ (max(\|a\|, \|b\|)), BV (TV(u0) = \|a − b\|), L1 when a = b = 0, and the cell averages when x0 is on a face xlower + k·Δx or outside the window (assumed: float rounding of the centres, each at least Δx/2 from x0, does not carry a cell across x0). **Argued** (PASS, the note in the line's `argued`, the summary COVERED (argued: ...)): u0 not in L1(R), reduced to compactly supported data by H11's `bc_certificate` and the finite dependence cones at fixed λ, research/milestone-burgers/H10_REDUCTION.md; the check computes both cones exactly, the PDE's max\|f'(u)\|·T and the scheme's N·Δx = T/λ on each side of x0, and both must lie in the window. Also x0 strictly inside cell k, off its centre: an O(Δx) L1 change of the discrete data that L1 contraction keeps O(Δx), enough for convergence and the √Δx rate, tagged `argued step not valid at this order (x0 inside cell k)` for a first-order rate. Also x0 within 1e-12·max(1, \|x0\|) of the centre of cell k: the run may give cell k either state (float rounding is not modelled), and either way the data differ from the cell averages in cell k alone, by at most \|a − b\|·(1/2 + gap/Δx)·Δx in L1 (gap = \|x0 − centre\|, computed exactly), the same O(Δx) change, tagged `argued step not valid at this order (x0 at the centre of cell k)`. **Unresolved**: the L1 part when `bc_certificate` is not CERTIFIED, N is not resolved or a cone leaves the window; x0 within 1e-12·max(1, \|x0\|) of a centre when that threshold reaches Δx/2; periodic boundaries (a torus, outside R), or a boundary not read as a named PyClaw BC; data other than literal Riemann data, or a grid not read. The same reduction is behind physverify/schemes/claims.py, `_CM_SHOCK` (convergence only, no rate). | run |
+| H11 | Whole line, no boundaries. | `bc_certificate` (`_bc_certificate` in physverify/solvers/clawpack.py, `hypotheses.dependence_certificate`): a discrete certificate. With extrapolation at both ends, the order-1 three-point step, a fixed Δt and N = T/Δt steps (a positive integer), if N ≤ the number of constant cells between each boundary and the Riemann jump, the run's cells equal the whole-line run's bit for bit (proof in physverify/solvers/hypotheses.py; tested against the vendored solver on two domain sizes). Not covered: periodic or other boundaries, data other than literal Riemann data, the Controller's output-time partition (assumed to take at most N steps). Sufficient, not necessary: outflow ends often agree for longer. | run |
 
 - H8: unset `order` means PyClaw's order 2, so the required configuration lists order 1, and a setup that leaves it
   unset is not certified. An unset `limiters` means minmod, which the order-1 Python step never applies, so it does
@@ -80,17 +83,35 @@ F(u_{j-1}, u_j)). "Spec" means a `schemes/*.json` file run through `physverify/s
   VERIFIED convergence. The reason: research/milestone/clawpack-link/evidence.txt, run 2 (dt_initial = 0.3,
   λ·max\|u\| = 6, PyClaw measures Courant number 0, and with efix=True the values reach 1.6e+301 in three steps).
 
-The run-configuration hypotheses are H1 (as used by the solver), H2 for the code, H6, H7, H8, H9, H10 and H11:
-the solver link has to certify these from the run (Riemann solver, `order`, limiter, time-step control, CFL
-numbers, boundary conditions, initial data), not from the flux alone. H3, H4 and H5 are properties of the flux and
-λ, and the spec checks certify them, with the caveat that they certify the spec's formula; H9 connects that formula
-to the code.
+The run-level hypotheses are H6-H11: the solver link has to decide these from the run (Riemann solver, `order`,
+limiter, time-step control, CFL numbers, boundary conditions, initial data), not from the flux alone. H1 and H2 are
+spec-level and also have run lines: H1 is an INPUT of the spec, and the link's `state` line checks the run solves one
+equation with no aux; H2 is decided on the spec's flux by `checks.conservation`, and for the run by the link's
+`conservation` line on the vendored step. H3, H4 and H5 are properties of the flux and λ, and the spec checks
+certify them, with the caveat that they certify the spec's formula; H9 connects that formula to the code.
 
 ## 4. Labels in the report, and the two refinement studies
 
 - The theorem: **CITED** ([CM] for convergence to the entropy solution; [K] as stated in [S] for the L1 rate).
-- Each of H1-H11: **CERTIFIED** by the check named above, or **not certified**.
-- The observed rate: **TESTED**.
+- Each of H1-H11 gets one status (as in physverify/spec/convergence.py):
+  - **CERTIFIED**: the check named holds (its assurance says whether that is a Lean theorem, an exact check in
+    Python or the solver link's per-field check).
+  - **REFUTED**: the check named refutes the hypothesis for this scheme (or, in a run's report, for this run).
+  - **NOT CERTIFIED**: no support either way; the reason says what is missing.
+  - **ARGUED**: the hypothesis holds only through an argued step, written out in the file the report names.
+  - **INPUT**: taken from the spec, not checked (H1's flux).
+  - **decided per run**: a run-level hypothesis (H6-H11) in the spec-only report; `--run SETUP.py` replaces it
+    with the run's status.
+- A spec-level CERTIFIED with a run-level failure, or the other way round, is possible, since each status speaks
+  about its own hypothesis. In the report broken-nonconservative has H5 CERTIFIED while H2 is REFUTED: an update
+  need not be conservative to be monotone (non-decreasing in each argument under its CFL bound), but the
+  Lax-Wendroff step of the theorem needs the conservation form, so the chain still breaks at H2.
+- The observed rate: **TESTED**. Only the godunov and godunov-max-form rows carry a TESTED pointer to a study that
+  ran their flux: the scalar Riemann L1 study (research/milestone/scalar-riemann-l1/RESULTS.md) and the PyClaw step
+  study (research/milestone/pyclaw-step/README.md: PyClaw's classic order-1 step equals the godunov row's update on
+  8 exact cases, TESTED, not a proof, then a float64 L1 study on four Riemann problems with a boundary certificate
+  on every row). broken-roe-no-entropy-fix's pointer gives the L1 study's REFUTED_EMPIRICALLY result on the
+  transonic rarefaction; every other row's says none.
 - One run of the solver link (`python -m physverify.solvers.clawpack`): a summary line, **COVERED** (every
   hypothesis the link decides holds: H1, H2, H6, H7, H8, H9, H10, H11; **COVERED (argued: H10 ...)** when H10
   holds only through an argued step of section 1, with "no first-order rate rests on this run" added when x0 lies
@@ -121,15 +142,16 @@ Two studies, both at fixed λ, so each observed order is a combined space-time o
    L1 and L∞ errors; kinds `converges_order_p_l1` / `converges_order_p` (empirical, NECESSARY rows: a pass is
    NOT_REFUTED, never VERIFIED). Periodic data are outside H10/H11 as stated; this study tests the scheme, it is not
    an instance of [K].
-2. **Through the shock, against the exact entropy solution.** Not available today for scalar Burgers.
-   `convergence.exact` refuses t ≥ 1/(2π|a|) (it raises after shock formation), so the existing code has the smooth
-   exact solution only, not an entropy solution through a shock. `physverify/schemes/shock.py` measures a shock's
-   position, `physverify/schemes/entropy.py` compares with the rarefaction fan, and the L1 study `riemann_l1`
-   behind `converges_to_riemann_solution` exists only for systems (physverify/schemes/systems.py). Missing: a scalar
-   L1-error study against a closed-form entropy solution. Riemann data are the simplest choice (shock, one-sided
-   rarefaction, transonic rarefaction; e.g. the notebook's (2, 1), (1, 2), (-1, 2)), with the boundary condition
-   of H11. The exact entropy solution of the sine data after the shock forms would also do, but needs the shock path
-   computed.
+2. **Through the shock, against the exact entropy solution.** `convergence.exact` refuses t ≥ 1/(2π|a|) (it raises
+   after shock formation), so the smooth study stops there. The scalar study through the shock is
+   physverify/schemes/scalar_riemann.py: exact cell averages of the Burgers entropy solution of Riemann data, an
+   exact certificate that the run with transmissive boundaries equals the whole-line run (H11), and the scalar
+   `riemann_l1` row behind `converges_to_riemann_solution` (empirical: NOT_REFUTED at best, never VERIFIED). Its
+   preregistered run is research/milestone/scalar-riemann-l1/RESULTS.md: the shock (2, 1), the one-sided
+   rarefaction (1, 2) and the transonic rarefaction (-1, 2); Godunov NOT_REFUTED, Roe without an entropy fix
+   REFUTED_EMPIRICALLY on (-1, 2), as preregistered. research/milestone/pyclaw-step/README.md runs PyClaw's own
+   order-1 step on four Riemann problems in float64. The exact entropy solution of the sine data after the shock
+   forms would also do, but needs the shock path computed; no study uses it.
 
 ## 5. What a Lean proof would take
 
