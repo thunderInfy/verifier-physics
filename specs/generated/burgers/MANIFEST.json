@@ -36,7 +36,7 @@
   "godunov-max-form.json": "b60642b7cc5f26ecc73db526168c26a818886d5eee8cb083a495427668f41e80",
   "godunov.json": "cd4a05c969be69f240a716e1e1760b9577515e7b26c09c063be036999cdb47e7",
   "lax-friedrichs.json": "ae72a68e2e69dbb4f45e5bd03ad03cd8b3df404e20f2daaee7f4ecf569a89eb0",
-  "lean_statements.md": "6558c67d77e4e4c17dec87802f4321d9f26ef4da88db4e37e58f33be3d42894a",
+  "lean_statements.md": "1dd42adf01c8212de31f1b0df15ed32c837c68aeefad6f34784df80062598f00",
   "numerics_config.json": "6c5a825d381eeb8354ec9e5ea899f6238f96d7896b65e6e4e3ffbf04b83e66ed",
   "roe-harten-fix.json": "3ae532a83146b33900b6ed5ffede3b44ab06823e18c891cd391957478973a015",
   "rusanov.json": "a8193ff7e5506b89a6e8e0c91fbb9d3bc29cbcb9bf785fa720e568b00d4cb89b"
@@ -49,9 +49,9 @@
     "flux-equality-godunov-max-form-square-form": "VERIFIED",
     "flux-equality-godunov-square-form": "VERIFIED"
    },
-   "note": "the max form max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) = (a + b + |a - b|)/2, left consistent and entropy_stable_tadmor UNKNOWN (the normal form keeps sqrt(u^4/4)); this form is the same function: equal to the exact Riemann flux and to the max form, both stated identities VERIFIED (flux_equality). The max form stays as the row godunov-max-form"
+   "note": "the max form max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) = (a + b + |a - b|)/2, leaves entropy_stable_tadmor and selects_entropy_solution_semidiscrete UNKNOWN (Tadmor's sign cells 2 to 5 get no certificate; until the normal form took sqrt(u^4/4) to u^2/2 on 2026-12-16, consistent was UNKNOWN too); this form is the same function: equal to the exact Riemann flux and to the max form, both stated identities VERIFIED (flux_equality). The max form stays as the row godunov-max-form"
   }
  },
- "spec_sha256": "b13ec2608081a647eda2ff6e6e43da4e6345d20089b7e29386a88276edd4f8ce",
+ "spec_sha256": "7f7f1a646379ce84125fb529eba84f9249d73edce7c773c4645f2cd633e7b9ca",
  "system": "burgers"
 }

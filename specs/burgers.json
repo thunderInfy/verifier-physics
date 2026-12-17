@@ -230,7 +230,7 @@
      "flux-equality-godunov-square-form",
      "flux-equality-godunov-max-form-square-form"
     ],
-    "note": "the max form max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) = (a + b + |a - b|)/2, left consistent and entropy_stable_tadmor UNKNOWN (the normal form keeps sqrt(u^4/4)); this form is the same function: equal to the exact Riemann flux and to the max form, both stated identities VERIFIED (flux_equality). The max form stays as the row godunov-max-form"
+    "note": "the max form max(f(max(uL, 0)), f(min(uR, 0))), max(a, b) = (a + b + |a - b|)/2, leaves entropy_stable_tadmor and selects_entropy_solution_semidiscrete UNKNOWN (Tadmor's sign cells 2 to 5 get no certificate; until the normal form took sqrt(u^4/4) to u^2/2 on 2026-12-16, consistent was UNKNOWN too); this form is the same function: equal to the exact Riemann flux and to the max form, both stated identities VERIFIED (flux_equality). The max form stays as the row godunov-max-form"
    }
   },
   {
