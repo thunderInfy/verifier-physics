@@ -1055,6 +1055,22 @@ with their proofs, the referee key, the pilot and main referee runs.
   called implied only when its obligation is proved, and then "implied under the match rule's no-unfolding
   constraint". A pointwise certificate (a mismatch at some parameter or state) is not a closed refutation and is not
   used to say a target is not implied. The count of targets shown closed-implied is printed beside the headline.
+- **Known limits, fixed before the run.** Every miss of this route only moves a target into a `not shown` class,
+  so the count of `match-rule-ambiguous: proved` targets is a lower bound on the targets implied under the match
+  rule's no-unfolding constraint, not an estimate of it; the SENSITIVITY rows drop at most the targets it proves.
+  The battery supplies no per-item witnesses: the synthetic pair `rescale-with-range` (implied) ends `not shown:
+  rejected` (SYNTHETIC.md), so rescalings are under-counted. The matcher is syntactic: a plant whose scheme
+  expression differs from the reference's only in operand order or parenthesisation (after the harness normaliser)
+  lands in `not shown: edit inside the scheme`. A unit whose reference has no library-predicate site always ends
+  `not shown: abstraction failed`; among the 133 targets of `key/key.json` that is 14 (claim kinds `consistent`, 6,
+  and `entropy_stable_tadmor`, 8), by run x atom main / C 6, main / N 7, pilot / C 1, and 0 in every other cell.
+  Counted from the `claim` / `run` / `atom` fields, and checked against `abstract.sites` on each target's normalised
+  reference (`abstract.prepare`), which is how `abstract_reference` decides: the two counts agree target by target.
+  No plant was abstracted and no obligation was built or run for this count. The permutation cases were exercised
+  in synthetic tests only under `MonotoneOn3`.
+- **Reads disclosure.** While designing the rule, the worker that wrote it printed the raw plant texts of seven
+  targets (C01-C05, C10, C19), one raw reference per `lean_check`, and C01's metadata fields. No abstracted form,
+  obligation or Lean result of any target was produced, and no rater, B1 or scored output was read.
 - **Commit order.** This record, the rule file, the code and its synthetic tests are committed first; the results
   (`implication/implication.json`, `IMPLICATION.md`, `SHA256SUMS`) follow in a later commit, produced by the code
   as committed here.
