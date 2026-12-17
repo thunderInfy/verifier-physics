@@ -257,7 +257,7 @@ def render(res: dict) -> str:
     w(f"| 3 | the convergence theorem | {cited['label']} | {cell(cited['source'])} |")
     fx = S[f"{FIX}/setup_fixed_step.py"]["conv"]["schemes"][0]
     for h in fx["hypotheses"]:
-        if h["id"] in ("H6", "H7", "H8", "H9", "H10", "H11"):
+        if h["id"] in ("H6", "H7", "H7v", "H8", "H9", "H10", "H11"):
             w(f"| 4 | {h['id']} for `setup_fixed_step.py` | {cell(grade(h))} | {h['status']} |")
     w("| 4 | H6-H11 for the other three setups | per setup, step 4 | |")
     w("| 5 | observed convergence | TESTED | step 5 |")
@@ -352,7 +352,7 @@ def render(res: dict) -> str:
         w("| # | status | grade | run |")
         w("|---|---|---|---|")
         for h in s["hypotheses"]:
-            if h["id"] in ("H6", "H7", "H8", "H9", "H10", "H11") or "run" in h:
+            if h["id"] in ("H6", "H7", "H7v", "H8", "H9", "H10", "H11") or "run" in h:
                 w(f"| {h['id']} | {h['status']} | {cell(grade(h))} | {cell(h.get('run', h['reason']))} |")
         info = [f"{x['line']} {x['verdict']}" for x in s["run"]["information"] + s["run"]["other"]]
         w("")

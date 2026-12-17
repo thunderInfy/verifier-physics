@@ -202,6 +202,111 @@ def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0, 
     return {"steps": steps, "ends": ends, "t": solution.t, "status": dict(solver.status)}
 
 
+def step_log_params(config: dict) -> tuple:
+    """(params, reasons): what `logged_run` needs, read from a read_setup configuration (clawpack.py's own readers
+    and PyClaw's defaults), with a reason for each thing not resolved or outside what logged_run runs: PyClaw's
+    ClawSolver1D at order 1 with the Python kernel and burgers_1D_py, BC.extrap at both ends, no before_step,
+    step_source or capacity index, Riemann data on a resolved grid, efix resolved, tfinal with output style 1."""
+    from . import clawpack as K
+    reasons = []
+    st, cls, how = K._effective(config, "solver")
+    if not (st == "ok" and isinstance(cls, dict) and cls["name"].startswith("clawpack.")
+            and cls["name"].endswith(".ClawSolver1D")):
+        reasons.append(f"solver: {how}; only PyClaw's ClawSolver1D is run")
+    for field, want in (("order", 1), ("kernel_language", "Python"), ("before_step", None), ("step_source", None),
+                        ("index_capa", -1)):
+        st, v, how = K._effective(config, field)
+        if not (st == "ok" and v == want and not isinstance(v, bool)):
+            reasons.append(f"{field}: {v!r} ({how}); the logged run needs {want!r}")
+    st, rs, how = K._effective(config, "riemann_solver")
+    if not (st == "ok" and K._riemann_name(rs) == "burgers_1D_py"):
+        reasons.append(f"riemann_solver: {how}; only burgers_1D_py is run")
+    reasons += [f"{side}: {K._bc_name(config, side)}; the logged run needs extrap (ghost cells copy the end cells)"
+                for side in ("bc_lower", "bc_upper") if K._bc_name(config, side) != "extrap"]
+    est, efix, ehow = K.efix_value(config)
+    if est != "ok":
+        reasons.append(f"efix: {ehow}")
+    vst, variable, vhow = K._variable(config)
+    if vst != "ok":
+        reasons.append(f"dt_variable: {vhow}")
+    nums = {}
+    for field in ("dt_initial", "dt_max", "cfl_max", "cfl_desired"):
+        st, v, how = K._effective(config, field)
+        if st == "ok" and K._exact(v) is not None and K._exact(v) > 0:
+            nums[field] = float(v)
+        else:
+            reasons.append(f"{field}: {v!r} ({how})")
+    t_end, why = K._end_time(config)
+    k, kwhy = K._outputs(config)
+    reasons += [w for w in (why, kwhy) if w]
+    g, q = config.get("grid", {"status": "unset"}), config.get("q0", {"status": "unset"})
+    reasons += [f"{name}: {e.get('why', 'not read')}" for name, e in (("grid", g), ("initial data", q))
+                if e["status"] != "set"]
+    if reasons:
+        return None, reasons
+    return {"lower": g["value"]["lower"], "upper": g["value"]["upper"], "num_cells": g["value"]["num_cells"],
+            "x0": q["value"]["x0"], "left": q["value"]["left"], "right": q["value"]["right"], "efix": efix,
+            "t_end": t_end, "outputs": k, "dt_variable": variable, **nums}, []
+
+
+def logged_run(p: dict, flux: str = "u^2/2") -> dict:
+    """PyClaw's run of a Riemann problem in float64 (the vendored ClawSolver1D, Python kernel, order 1, BC.extrap,
+    burgers_1D with problem_data efix), with the step log of hypotheses.per_step_cfl. `p` is step_log_params'
+    dict. What is ours and assumed, beyond the stand-ins of the module docstring:
+    - The Controller (upstream controller.py, not vendored): output style 1 evolves to each of
+      numpy.linspace(0, t_end, outputs + 1)[1:] in turn, starting from dt = dt_initial.
+    - The cells: dx = (upper - lower)/num_cells in float, as PyClaw's Dimension; cell k holds `left` when its centre
+      lower + (k + 1/2) dx is below x0 and `right` when above. A float centre is within dx/4 of that exact value,
+      so a run whose x0 lies within dx/4 of a centre is refused (whether that cell is left or right depends on <=
+      or <, which the reader does not keep).
+    The log. PyClaw's evolve_to_time calls before_step before each attempt and write_gauge_values only after it
+    accepted the step (pyclaw/solver.py:614-636); a rejected attempt restores q and t and is retried with a new dt. We
+    record the cells at each before_step call (u^n, the values the attempt reads; the ghost cells copy the end
+    cells under extrap, so the hull is the same) and, at each write_gauge_values call, append (dt_n, s_n): dt_n =
+    Fraction(solver.dt), the dt of the step just accepted (get_dt sets it at the start of the step,
+    classic/solver.py:123, and nothing changes it before the accept), and s_n = sup|f'| over the hull of u^n,
+    in Fraction arithmetic on the float cell values (hypotheses.flux_speed). Attempts minus accepted steps =
+    rejected. Nothing of the dt proposal is logged."""
+    from . import hypotheses as H
+    speed, why = H.flux_speed(flux)
+    if speed is None:
+        raise ValueError(why)
+    lower, upper, cells = Fraction(p["lower"]), Fraction(p["upper"]), p["num_cells"]
+    dx_exact = (upper - lower) / cells
+    place = H.cell_place(lower, upper, cells, Fraction(p["x0"]), dx_exact / 4)
+    if place["where"] == "centre":
+        raise ValueError(f"x0 = {p['x0']} lies within dx/4 of the centre of cell {place['cell']}")
+    P = pyclaw(False)
+    dx = (float(upper) - float(lower)) / cells
+    grid = types.SimpleNamespace(num_cells=[cells], delta=[dx], dimensions=["x"], on_lower_boundary=[True],
+                                 on_upper_boundary=[True], gauges=[])
+    solver = P["ClawSolver1D"](riemann_solver=P["rp"], claw_package="clawpack.pyclaw")
+    solver.kernel_language, solver.order, solver.dt_variable = "Python", 1, p["dt_variable"]
+    solver.cfl_max, solver.cfl_desired, solver.dt_max = p["cfl_max"], p["cfl_desired"], p["dt_max"]
+    solver.dt_initial = solver.dt = p["dt_initial"]
+    solver.bc_lower[0] = solver.bc_upper[0] = P["BC"].extrap
+    state = P["State"](types.SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
+    state.problem_data["efix"] = p["efix"]
+    x0 = Fraction(p["x0"])
+    state.q[0, :] = [float(p["left"]) if lower + (k + Fraction(1, 2)) * dx_exact < x0 else float(p["right"])
+                     for k in range(cells)]
+    solution = types.SimpleNamespace(state=state, states=[state], t=state.t, num_aux=state.num_aux)
+    seen, log, attempts = [None], [], [0]
+
+    def before(s, st):
+        attempts[0] += 1
+        seen[0] = [Fraction(float(v)) for v in st.q[0]]
+
+    def accepted(sol, _write=solver.write_gauge_values):
+        log.append((Fraction(float(solver.dt)), speed(seen[0])))
+        return _write(sol)
+    solver.before_step, solver.write_gauge_values = before, accepted
+    for t in numpy.linspace(0.0, float(p["t_end"]), p["outputs"] + 1)[1:]:
+        solver.evolve_to_time(solution, float(t))
+    return {"log": log, "dx": Fraction(dx), "accepted": len(log), "rejected": attempts[0] - len(log),
+            "t": solution.t, "status": dict(solver.status)}
+
+
 def spec_steps(spec: dict, u0: list, lam, steps: int) -> list:
     """`steps` applications of the spec's update H = checks.update(spec), exactly, with transmissive ends."""
     H, out, u = checks.update(spec), [], list(u0)

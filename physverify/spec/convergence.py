@@ -499,6 +499,76 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
     return out
 
 
+# H7v: the per-step CFL check on the run's logged accepted steps. A row of its own next to H7, run mode only; it
+# changes no other row, no verdict and no exit code.
+H7V = ("H7v", "run", "Per-step CFL on the run's accepted steps: c_n = Δt_n/Δx · sup|f'| over [min u^n, max u^n] ≤ "
+                     "cfl_max and < the H5 bound at every accepted step n, Δt_n as the run took it (variable Δt "
+                     "included).")
+LOGGED = ("exact check (exact on the logged accepted steps: Fraction arithmetic on the run's recorded floats, "
+          "physverify/solvers/hypotheses.py per_step_cfl; not Lean)")
+NOT_COVERED = ("H7 itself is unchanged: coverage of a variable-Δt run needs a variable-Δt convergence theorem we "
+               "have not cited")
+
+
+def _approx(x: Fraction) -> str:
+    return f"{x.numerator}/{x.denominator} (≈ {float(x):.17g})" if x.denominator != 1 else str(x)
+
+
+def c_mono(scheme: dict) -> tuple:
+    """(bound, reason): the bound below which the scheme is monotone, the number after '<=' in the H5 row's
+    cfl_range (which checks.monotonicity certified), or None with the reason when H5 is not certified."""
+    h5 = {r["id"]: r for r in scheme["hypotheses"]}.get("H5", {})
+    m = re.search(r"<=\s*(\d+(?:\.\d+)?(?:/\d+)?)\s*$", h5.get("cfl_range") or "")
+    if h5.get("status") != CERTIFIED or not m:
+        return None, f"H5 is {h5.get('status', 'absent')} with no certified CFL range, so there is no monotone bound"
+    return Fraction(m.group(1)), None
+
+
+def per_step_row(scheme: dict, config: dict, flux: str) -> dict:
+    """The H7v row for one run: the setup's own run (physverify/solvers/pyclaw_step.py logged_run, PyClaw's
+    vendored step in float64) with its step log, decided by hypotheses.per_step_cfl against the effective cfl_max
+    and the H5 bound. CERTIFIED / REFUTED with assurance LOGGED, NOT CERTIFIED when not decided."""
+    from ..solvers import hypotheses as Hy
+    from ..solvers import pyclaw_step as S
+    row = lambda status, assurance, reason, **kw: _row(*H7V, status, assurance, reason, **kw)
+    mono, why = c_mono(scheme)
+    speed, fwhy = Hy.flux_speed(flux)
+    p, reasons = S.step_log_params(config)
+    reasons = [w for w in (why, fwhy if speed is None else None) if w] + reasons
+    if reasons:
+        return row(NOT_CERTIFIED, NONE, "per-step CFL check not decided: " + "; ".join(reasons) + f". {NOT_COVERED}")
+    try:
+        r = S.logged_run(p, flux)
+    except Exception as e:       # PyClaw's own refusals (a fixed dt that does not divide, CFL too large) and ours
+        return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: the logged run raised {type(e).__name__}: "
+                   f"{e}. {NOT_COVERED}")
+    c = Hy.per_step_cfl(r["log"], r["dx"], Fraction(repr(p["cfl_max"])), mono)
+    log = {"dx": str(r["dx"]), "accepted": r["accepted"], "rejected": r["rejected"],
+           "steps": [[str(dt), str(s)] for dt, s in r["log"]]}
+    if c["holds"] is None:
+        return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: {c['why']}. {NOT_COVERED}", step_log=log)
+    plural = lambda n, word: f"{n} {word}" + ("" if n == 1 else "s")
+    nums = (f"{plural(r['accepted'], 'accepted step')}, {plural(r['rejected'], 'rejected attempt')} (not logged); Δx = {_approx(r['dx'])}; "
+            f"k_- = min Δt_n = {_approx(c['k_minus'])}, k_+ = max Δt_n = {_approx(c['k_plus'])}, max c_n = "
+            f"{_approx(c['max_c'])}, ε = c_mono - max c_n = {_approx(c['eps'])} (c_max = cfl_max = "
+            f"{_approx(Fraction(repr(p['cfl_max'])))}, c_mono = {mono}, the H5 row's bound)")
+    per = {k: str(c[k]) for k in ("k_minus", "k_plus", "max_c", "eps")}
+    if c["holds"]:
+        return row(CERTIFIED, LOGGED, f"per-step CFL check passed, exact on the logged accepted steps: {nums}. "
+                   f"{NOT_COVERED}", per_step=per, step_log=log)
+    w = c["witness"]
+    return row(REFUTED, LOGGED, f"per-step CFL check failed at accepted step n = {w['n']}: Δt_n = {_approx(w['dt'])}, "
+               f"s_n = {_approx(w['s'])}, c_n = {_approx(w['c'])}, {w['fails']}; {nums}. {NOT_COVERED}",
+               per_step=per, step_log=log, witness={k: str(v) for k, v in w.items()})
+
+
+def with_per_step(scheme: dict, config: dict, flux: str) -> dict:
+    """The run-mode scheme report with the H7v row inserted right after H7 (nothing else changes)."""
+    rows = list(scheme["hypotheses"])
+    at = next(i for i, r in enumerate(rows) if r["id"] == "H7") + 1
+    return dict(scheme, hypotheses=rows[:at] + [per_step_row(scheme, config, flux)] + rows[at:])
+
+
 # ------------------------------------------------------------------ markdown
 
 def _cell(x) -> str:
@@ -595,7 +665,8 @@ def main(argv=None) -> int:
         required = required_for(spec, a.scheme, numerics_config(spec))
         res = K.link(a.run, required, a.function)
         rep = dict(rep, run={"setup": a.run, "required": required},
-                   schemes=[run_rows(rep["schemes"][0], res, K.HYPOTHESIS)])
+                   schemes=[with_per_step(run_rows(rep["schemes"][0], res, K.HYPOTHESIS), res["config"],
+                                          spec["system"]["pde"]["flux"])])
         code = res["exit"]
     if a.json:
         print(json.dumps(rep, indent=1, ensure_ascii=False, sort_keys=True))

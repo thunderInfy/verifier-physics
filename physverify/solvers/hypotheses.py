@@ -22,9 +22,15 @@ still hold B^0_0 at step n (their three inputs at step n - 1 lie at indices <= l
 W^n on 0..M-1 with n < left. B's left ghost is B^n_0 = W^n_0 = B^0_0 (as 0 <= left - 1 - n), and W^n_{-1} = B^0_0
 too, so cell 0 is updated from the same three values in both runs; cells 1..M-2 have the same inputs anyway; the
 right end is the mirror image (n < right). So B^{n+1} = W^{n+1} on 0..M-1. Nothing is claimed past min(left, right)
-steps: one step later the ghost value may already differ from W's cell."""
+steps: one step later the ghost value may already differ from W's cell.
+
+Per-step CFL (H7v), exact on the logged accepted steps. A run's step log holds, for each step the code accepted, its
+time step dt_n and s_n = sup|f'| over the hull [min u^n, max u^n] of the values the step read, both exact rationals
+of the recorded floats. `per_step_cfl` decides c_n = dt_n/dx * s_n <= c_max and c_n < c_mono at every logged step.
+Nothing is said about rejected attempts (their result was thrown away) or about rounding inside a step."""
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from math import ceil, floor
 
@@ -77,6 +83,50 @@ def dependence_cones(x0: Fraction, t_end: Fraction, steps: int, dx: Fraction, ma
     pde, scheme = Fraction(max_speed) * Fraction(t_end), steps * Fraction(dx)
     inside = lambda w: Fraction(lower) <= Fraction(x0) - w and Fraction(x0) + w <= Fraction(upper)
     return {"pde": pde, "scheme": scheme, "pde_inside": inside(pde), "scheme_inside": inside(scheme)}
+
+
+_LINEAR = re.compile(r"(?:([-+]?\d+(?:/\d+)?)\*)?u")
+
+
+def flux_speed(flux: str):
+    """(speed, reason) for the PDE flux written as in a spec's system.pde.flux: speed(values) = sup|f'| over the
+    hull [min u, max u] of `values` (Fractions), exactly, for Burgers ('u^2/2') and linear advection ('a*u' with a
+    rational a, or 'u'); (None, reason) for any other flux, whose sup is not decided here."""
+    text = flux.replace(" ", "")
+    if text == "u^2/2":
+        # f'(u) = u, and |u| is convex, so its sup over the hull [min u, max u] is taken at an end:
+        # max(|min u|, |max u|), which is max_i |u_i| exactly.
+        return (lambda values: max(abs(v) for v in values)), None
+    m = _LINEAR.fullmatch(text)
+    if m:
+        a = abs(Fraction(m.group(1) or 1))
+        return (lambda values: a), None          # f' = a everywhere
+    return None, f"not decided: no exact sup|f'| for the flux {flux!r} (only Burgers u^2/2 and linear advection)"
+
+
+def per_step_cfl(steps: list, dx: Fraction, c_max: Fraction, c_mono: Fraction) -> dict:
+    """The per-step CFL check on a step log: `steps` = [(dt_n, s_n)] for the accepted steps in order, dx the cell
+    width, c_max the code's own acceptance bound, c_mono the bound below which the scheme is monotone (H5's range).
+    Holds iff every c_n = dt_n/dx * s_n satisfies c_n <= c_max and c_n < c_mono (strictly). Returns k_minus = min
+    dt_n, k_plus = max dt_n, max_c = max c_n, eps = c_mono - max_c and, when it fails, the first failing step as
+    `witness` (n counted from 0). Every input must be a Fraction (TypeError otherwise): no float enters."""
+    for x in (dx, c_max, c_mono, *(v for st in steps for v in st)):
+        if type(x) is not Fraction:
+            raise TypeError(f"per_step_cfl takes Fractions only, got {type(x).__name__} {x!r}")
+    if not steps:
+        return {"holds": None, "why": "no accepted step logged", "accepted": 0}
+    witness, cs = None, []
+    for n, (dt, s) in enumerate(steps):
+        c = dt / dx * s
+        cs.append(c)
+        if witness is None and not (c <= c_max and c < c_mono):
+            witness = {"n": n, "dt": dt, "s": s, "c": c, "c_max": c_max, "c_mono": c_mono,
+                       "fails": f"c_n > c_max = {c_max}" if c > c_max else f"c_n >= c_mono = {c_mono}"}
+    dts = [dt for dt, _ in steps]
+    out = {"holds": witness is None, "k_minus": min(dts), "k_plus": max(dts), "max_c": max(cs),
+           "eps": c_mono - max(cs), "accepted": len(steps), "witness": witness}
+    assert all(type(out[k]) is Fraction for k in ("k_minus", "k_plus", "max_c", "eps"))
+    return out
 
 
 def dependence_certificate(steps: int, left: int, right: int, constant: bool) -> dict:
