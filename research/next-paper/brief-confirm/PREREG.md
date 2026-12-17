@@ -2,6 +2,8 @@
 
 The v2 brief adds one paragraph that tells the referee a false statement does not match, so v2 asks the referee to judge truth and is a different instrument from the one SR measured; this study measures v2 against the current brief on fresh bases and says nothing about SR's results.
 
+Status: not run (decided 2026-12-17, section 12).
+
 Status: commit 1 of 2. Nothing here has been run on a referee and no Lean has run. Commit 2 runs the Lean certification
 (section 2e), commits the real key and the briefs, and the team signs this file. Only then does section 5's spawn block
 run. Items not yet decided are marked **UNDECIDED**. Section 6 shows that, as planned, the study fails its own power
@@ -163,7 +165,8 @@ the pilot: N caught 0.2812 (current), 0.9688 (v2); faithful negated flagged 0.02
   to 20 bundles, joint power with `cp-runs` is 0.11 to 0.21. Even if v2 adds no mismatches at all, P2 with `cp-runs`
   holds with probability 0.629 at the realised design and 0.398 after Lean.
 - **Rule: joint power below 0.80 at the realised size means no study.** As planned, it is below 0.80, so **this
-  study, as designed, does not run.** What to do about that is UNDECIDED (section 12).
+  study, as designed, does not run.** What to do about that is decided in section 12, item 1: DECIDED 2026-12-17
+  (team), not run.
 
 ## 7. Endpoints and verdicts
 
@@ -235,26 +238,39 @@ about this instrument only. The bases are generated mutants of the spec pipeline
 1. **The study fails its power rule.** Joint power is 0.046 at the realised design (0.030 after Lean), far below
    0.80. P1 is not the problem (0.99); P2 is. The size rule rejects `t` (0.054 > 0.03), and `cp-runs`, which it
    picks, ignores the current arm and the clustering and bounds v2's whole rate, so a v2 rate of 0.08 already puts
-   the bound near 0.15 with 66 trials. Even with no extra mismatches P2 holds only 63% of the time. **UNDECIDED**:
-   whether to stop here; to change the P2 margin or method (for example a bound on the paired difference with a
+   the bound near 0.15 with 66 trials. Even with no extra mismatches P2 holds only 63% of the time. The open question
+   was whether to stop here; to change the P2 margin or method (for example a bound on the paired difference with a
    size check that a different method can pass); to drop the paired design for P2 and use more faithful negated
-   items per base; or to widen the population (section 12.4). Any of these is a change to this file before signing,
-   with POWER.md rerun.
+   items per base; or to widen the population (section 12.4).
+   DECIDED 2026-12-17 (team): not run. Joint power 0.046/0.030 < 0.80; the grid (B<=20) shows growing the
+   population alone does not reach 0.80. Reopening requires a new preregistration.
+   For anyone reopening this: with this instrument's base rate of false flags (the pilot's v2 rate 0.08 on faithful
+   negated statements against the 0.10 margin, where the dry run ends "P1 ONLY"), a 0.10 non-inferiority margin
+   cannot be shown at any population we can build, so a reopen needs both more staged claim kinds and a P2 that
+   passes a size check on the paired difference, fixed in a new preregistration before any referee run; the margin
+   is not to be tuned until the power clears 0.80, since 0.10 encodes the false-flag cost we accept.
 2. **Bundles are below the target size.** 6 bundles of 18 or 19 items (target 20 to 24), forced by godunov/drop_half
-   having 3 bases. **UNDECIDED**: whether to keep the one-item-per-scheme rule or relax it.
+   having 3 bases. **UNDECIDED**: whether to keep the one-item-per-scheme rule or relax it. It stays UNDECIDED and is
+   moot, because the study is not run (item 1).
 3. **Unbalanced bundles.** N plants per bundle range from 2 to 6 and faithful negated items from 2 to 6, so the
-   per-bundle rates have unequal precision; the sign test weights each bundle the same.
+   per-bundle rates have unequal precision; the sign test weights each bundle the same. It stays UNDECIDED and is
+   moot, because the study is not run (item 1).
 4. **A small population.** 22 representatives (about 16 after Lean) from 42 coarse keys. Most exclusions are by
    kind (60) and freshness (21). Exact-only excludes nothing (every base is REFUTED). tvd_under_cfl and
-   local_max_principle_under_cfl have no representative, and monotone_under_cfl has 12 of 22.
+   local_max_principle_under_cfl have no representative, and monotone_under_cfl has 12 of 22. It stays UNDECIDED
+   and is moot, because the study is not run (item 1).
 5. **PDE is confounded with polarity.** Fillers are 61 advection and 5 Burgers; the negated items are 3 advection
-   and 19 Burgers. Fillers are reused 1 to 3 times (28 eligible pairs for 66 slots).
+   and 19 Burgers. Fillers are reused 1 to 3 times (28 eligible pairs for 66 slots). It stays UNDECIDED and is
+   moot, because the study is not run (item 1).
 6. **Lean may shrink the design.** After Lean the bundle count is recomputed; if it falls below 6, P1 cannot reject
-   (power 0). **UNDECIDED**: the floor on surviving bases below which commit 2 stops.
+   (power 0). **UNDECIDED**: the floor on surviving bases below which commit 2 stops. It stays UNDECIDED and is
+   moot, because the study is not run (item 1).
 7. **At the pilot's own rates, the dry run ends in P1 ONLY** (DRYRUN.md): v2's 2-in-25 pilot rate of new flags on
-   true negated statements is already near the margin.
+   true negated statements is already near the margin. It stays UNDECIDED and is moot, because the study is not run
+   (item 1).
 8. **Companions carry no `¬`**: 18 of 22 representatives have a `_sqrt` companion theorem, shown in the same item,
-   and none of these is a refutation, so an N item and its faithful form differ only in the main theorem.
+   and none of these is a refutation, so an N item and its faithful form differ only in the main theorem. It stays
+   UNDECIDED and is moot, because the study is not run (item 1).
 
 ## 13. Choices made in writing this
 
