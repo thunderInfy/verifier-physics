@@ -28,6 +28,7 @@ import json
 from pathlib import Path
 
 import pytest
+from conftest import scheme_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -173,15 +174,15 @@ CASES = {
     "limiter flux, not monotone": (scheme, "schemes/limiters/broken-advection-minmod-monotone.json", FLUX, "uL", ()),
     "limiter flux, smooth-data order": (scheme, "schemes/limiters/broken-advection-minmod-second-order.json", FLUX, "uL", ()),
     "limiter flux, Burgers": (scheme, "schemes/limiters/burgers-muscl-minmod-rusanov.json", FLUX, "uL", ()),
-    "Rusanov flux": (scheme, "schemes/burgers-rusanov.json", FLUX, "uL", ()),
-    "Rusanov, PDE flux": (scheme, "schemes/burgers-rusanov.json", ("pde", "flux"), "u", NOT_PDE),
-    "Roe flux without entropy fix": (scheme, "schemes/broken-burgers-roe-no-entropy-fix.json", FLUX, "uL", ()),
-    "Engquist-Osher flux": (scheme, "schemes/burgers-engquist-osher.json", FLUX, "uL", ()),
+    "Rusanov flux": (scheme, "specs/generated/burgers/rusanov.json", FLUX, "uL", ()),
+    "Rusanov, PDE flux": (scheme, "specs/generated/burgers/rusanov.json", ("pde", "flux"), "u", NOT_PDE),
+    "Roe flux without entropy fix": (scheme, "specs/generated/burgers/broken-roe-no-entropy-fix.json", FLUX, "uL", ()),
+    "Engquist-Osher flux": (scheme, "specs/generated/burgers/engquist-osher.json", FLUX, "uL", ()),
     "upwind flux": (scheme, "schemes/advection-upwind.json", FLUX, "uL", ()),
     "upwind, PDE flux": (scheme, "schemes/advection-upwind.json", ("pde", "flux"), "u", NOT_PDE),
     "Lax-Wendroff flux": (scheme, "schemes/advection-lax-wendroff.json", FLUX, "uL", ()),
     "FTCS flux": (scheme, "schemes/broken-advection-ftcs.json", FLUX, "uL", ()),
-    "update form, not conservative": (scheme, "schemes/broken-burgers-nonconservative.json", UPDATE, "u0", ()),
+    "update form, not conservative": (scheme, "specs/generated/burgers/broken-nonconservative.json", UPDATE, "u0", ()),
     "update form, upwind": (scheme, "benchmark/scheme-claims/specs/advection-upwind-update-form.json", UPDATE, "u0", ()),
     "SSP, flux": (scheme, "schemes/ssp/advection-muscl-minmod-ssprk33.json", FLUX, "uL", ()),
     "SSP fails, flux": (scheme, "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json", FLUX, "uL", ()),
@@ -358,7 +359,7 @@ def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_
     sides; the command prints it and exits 3 (as for a MALFORMED theory; nothing refuted)."""
     from physverify import schemes
     from physverify.schemes.__main__ import main
-    spec = _json("schemes/burgers-rusanov.json")
+    spec = _json("specs/generated/burgers/rusanov.json")
     flux = spec["scheme"]["numerical_flux"]
     for bad in ("1/0", "1/(1/(uL - uL))", "0^(-1)"):
         rep = schemes.check(_set(spec, FLUX, f"{flux} + {bad}"))
@@ -382,7 +383,7 @@ def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_
     cls = _json("benchmark/classes/monotone-flux-class.json")
     why = schemes.undefined(_set(cls, ("claims", "tvd_monotone_class", "conditions", 0), "a_lo >= 0/(L1 - L1)"))
     assert len(why) == 1 and why[0].startswith("claims.tvd_monotone_class.conditions[0]: division by 0: (0 / (L1 - L1))")
-    assert all(schemes.undefined(json.loads(p.read_text())) == [] for p in sorted((ROOT / "schemes").rglob("*.json")))
+    assert all(schemes.undefined(json.loads(p.read_text())) == [] for _, p in scheme_rows())
     path = tmp_path / "undefined-flux.json"
     path.write_text(json.dumps({k: v for k, v in _set(spec, FLUX, f"{flux} + 1/(uL - uL)").items() if k != "test"}))
     assert main([str(path)]) == 3
@@ -394,14 +395,14 @@ def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_
 def test_flux_lipschitz_does_not_pass_a_state_free_division_by_zero():
     """The Lipschitz rules pass any factor free of the states; 1/0 and 0^(-1) are free of the states."""
     from physverify.schemes import shockspeed
-    spec = _json("schemes/burgers-rusanov.json")
+    spec = _json("specs/generated/burgers/rusanov.json")
     assert shockspeed.flux_lipschitz(spec)["status"] == "VERIFIED"
     for bad in ("1/0", "1/(1 - 1)", "0^(-1)", "1/(lam - lam)"):
         r = shockspeed.flux_lipschitz(_set(spec, FLUX, spec["scheme"]["numerical_flux"] + " + " + bad))
         assert r["status"] == "UNKNOWN" and "defined at no state" in r["detail"], bad
 
 
-@pytest.mark.parametrize("rel,path,term", [("schemes/burgers-rusanov.json", ("pde", "flux"), " + 1/(1 + u^2)"),
+@pytest.mark.parametrize("rel,path,term", [("specs/generated/burgers/rusanov.json", ("pde", "flux"), " + 1/(1 + u^2)"),
                                            ("schemes/systems/shallow-water-rusanov.json", ("pde", "flux", 1), " + 1/(h + 1)"),
                                            ("schemes/systems/broken-shallow-water-elliptic.json", ("pde", "flux", 1), " + 1/(h + 1)")])
 def test_a_pde_flux_that_divides_by_a_sum_is_unknown_not_a_crash(rel, path, term):

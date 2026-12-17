@@ -1,7 +1,7 @@
 """One data file per physical system (specs/<system>.json) and the pure generators that turn it into what the rest
 of the repository reads. Generated, untrusted: what is trusted stays the Lean kernel, the exact checks and the
 relation table (physverify/schemes/claims.py). A wrong generator gives a wrong row; tests/test_spec_burgers.py
-compares every row with the hand-written schemes/*.json file it replaces, and `--check` (the CLI) regenerates the
+pins every row's verdicts (the rows replaced the hand-written schemes/*.json), and `--check` (the CLI) regenerates the
 committed artifacts byte for byte.
 
 The spec: `system` (slug, name, variables, `pde`), `shared` (blocks of row data that several schemes carry, in the
@@ -288,9 +288,25 @@ def numerics_config(spec: dict) -> dict:
             "spec_scheme": {k: row[k] for k in ("name", "pde", "scheme", "params") if k in row}}
 
 
-def dump(obj) -> bytes:
-    """The one JSON form of every generated file: sorted keys, indent 1, UTF-8, a final newline."""
-    return (json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode()
+ROW_ORDER = ("name", "pde", "scheme", "named_claims", "claims", "test", "params", "order", "shock_speed",
+             "entropy_stability", "entropy_rarefaction", "monotone_cfl", "combined", "space", "time", "x0", "lams",
+             "cases", "uL", "uR", "problem", "T", "lam", "kind", "mean", "amplitude")
+
+
+def _row_order(x):
+    """x with every object's keys in ROW_ORDER, any other key after them, sorted."""
+    if isinstance(x, dict):
+        rank = {k: i for i, k in enumerate(ROW_ORDER)}
+        return {k: _row_order(x[k]) for k in sorted(x, key=lambda k: (rank.get(k, len(rank)), k))}
+    return [_row_order(v) for v in x] if isinstance(x, list) else x
+
+
+def dump(obj, row: bool = False) -> bytes:
+    """The one JSON form of every generated file: sorted keys, indent 1, UTF-8, a final newline. A scheme row
+    (`row`) keeps the key order of the hand-written schemes/*.json files instead (ROW_ORDER), so the eight Burgers
+    rows are those files byte for byte and what was built from their bytes builds the same."""
+    obj = _row_order(obj) if row else obj
+    return (json.dumps(obj, indent=1, sort_keys=not row, ensure_ascii=False) + "\n").encode()
 
 
 def sha256(data: bytes) -> str:
@@ -304,7 +320,7 @@ def artifacts(spec_bytes: bytes) -> list[tuple[str, object]]:
     spec, sha = loads(spec_bytes), sha256(spec_bytes)
     head = (f"<!-- {LABEL}: written by {GENERATOR} from the spec with sha256 {sha}; do not edit -->\n\n")
     out = [("numerics_config.json", lambda: dump(numerics_config(spec)))]
-    out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(slugs(spec), scheme_rows(spec))]
+    out += [(f"{s}.json", lambda row=row: dump(row, row=True)) for s, row in zip(slugs(spec), scheme_rows(spec))]
     out += [(f"{s}.json", lambda row=row: dump(row)) for s, row in zip(identity_slugs(spec), identity_rows(spec))]
     names, rows = slugs(spec), scheme_rows(spec)
     reports = functools.cache(lambda: [check(r) for r in rows])

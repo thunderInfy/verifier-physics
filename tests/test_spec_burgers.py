@@ -86,6 +86,7 @@ def test_every_scheme_row_is_the_committed_file_and_gets_its_pinned_verdicts(spe
         assert schemes.exact_numbers(row) == schemes.load(OUT / f"{slug}.json"), slug
     for slug, want in VERDICTS.items():
         assert {v["claim"]: v["verdict"] for v in reports[slug]["claims"]} == want, slug
+    assert not list((ROOT / "schemes").glob("*burgers-*.json"))       # one source: no hand-written copy is back
 
 
 def test_every_identity_row_is_generated_and_judged_as_expected(spec, checked):

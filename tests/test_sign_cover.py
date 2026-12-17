@@ -15,6 +15,7 @@ import pytest
 from physverify import schemes
 from physverify.schemes import checks
 from physverify.schemes import poly as P
+from conftest import scheme_file, scheme_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -27,7 +28,7 @@ def _load():
 
 
 S = _load()
-SPECS = sorted((ROOT / "schemes").glob("*.json"))
+SPECS = [(u, p) for u, p in scheme_rows() if u.count("/") == 1]       # (id, file)
 
 
 def _three_point(spec):
@@ -40,13 +41,13 @@ def _three_point(spec):
 
 def _monotone_specs():
     out = []
-    for p in SPECS:
+    for uid, p in SPECS:
         spec = schemes.exact_numbers(schemes.load(p))
         if "monotone_cfl" not in spec.get("claims", {}):
             continue
         e = _three_point(spec)
         if e is not None:
-            out.append((p.name, spec, e))
+            out.append((Path(uid).name, spec, e))
     return out
 
 
@@ -73,7 +74,7 @@ def test_tree_leaves_are_the_cells(name, spec, e):
 
 
 def test_a_dropped_or_doubled_cell_is_not_a_split_tree():
-    e = checks.update(schemes.exact_numbers(schemes.load(ROOT / "schemes" / "burgers-rusanov.json")))
+    e = checks.update(schemes.exact_numbers(schemes.load(scheme_file("burgers-rusanov"))))
     cells = checks.sign_cells(e)
     assert len(cells) == 32
     for k in range(len(cells)):
@@ -106,7 +107,7 @@ def test_every_per_cell_monotonicity_unit_is_stated(obligations):
 def test_the_statement_without_a_cell_is_false(uid, k):
     """At a point strictly inside the left-out cell (and the CFL region) no listed cell's atoms hold, so the statement
     with cell k left out is false there: Lean cannot accept it, whatever the proof (the run on record rejects it)."""
-    spec, r = S._checked(schemes.load(ROOT / uid))
+    spec, r = S._checked(schemes.load(dict(scheme_rows())[uid]))
     M = S.monotone_parts(spec, r, drop=k)
     rng = random.Random(0)
     for _ in range(2000):
@@ -650,7 +651,10 @@ def test_assurance_table_of_the_pinned_run_is_generated():
 
 def test_pinned_runs_per_cell_units_have_the_specs_of_the_pin():
     """The whole-domain theorems are stated from each unit's spec as it is now; for the pinned run's verdicts they are
-    about the same update formula only because the spec files are byte for byte those of the pin commit."""
+    about the same update formula only because the spec files are byte for byte those of the pin commit. A Burgers
+    row replaced by a file generated from specs/burgers.json is the same JSON (keys sorted); claims.json names the
+    generated files, so it is compared with them written back as the paths they replaced."""
+    ml = S._measure_lean()
     pn = S._paper_numbers()
     store = json.loads(pn.PAPER_STORE.read_text())
     assert S.cell_units(store) == S.cell_units(_store())
@@ -661,7 +665,11 @@ def test_pinned_runs_per_cell_units_have_the_specs_of_the_pin():
         for f in sorted(files):
             old = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True)
             assert old.returncode == 0, old.stderr
-            assert old.stdout == (ROOT / f).read_bytes(), (rev, f)
+            now = (ROOT / ml.REPLACED.get(f, f)).read_text()
+            if f in ml.REPLACED:
+                assert json.loads(old.stdout) == json.loads(now), (rev, f)
+            else:
+                assert old.stdout.decode() == ml.old_name(now), (rev, f)
 
 
 def test_levels_of_the_store():

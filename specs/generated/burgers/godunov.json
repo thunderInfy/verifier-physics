@@ -1,62 +1,11 @@
 {
- "claims": {
-  "entropy_rarefaction": {
-   "cases": [
-    {
-     "T": "1/4",
-     "uL": "-1",
-     "uR": "1"
-    },
-    {
-     "T": "1/4",
-     "uL": "-1/2",
-     "uR": "1"
-    }
-   ],
-   "lams": [
-    "2/5",
-    "37/100"
-   ],
-   "x0": "1/2"
-  },
-  "entropy_stability": {},
-  "monotone_cfl": "1",
-  "order": {
-   "combined": 1,
-   "space": 1,
-   "time": 1
-  },
-  "shock_speed": {
-   "cases": [
-    {
-     "T": "1",
-     "lam": "4/5",
-     "uL": "1",
-     "uR": "0"
-    },
-    {
-     "T": "2/5",
-     "lam": "2/5",
-     "uL": "2",
-     "uR": "1/2"
-    },
-    {
-     "T": "1/2",
-     "lam": "4/5",
-     "uL": "1",
-     "uR": "-1"
-    },
-    {
-     "T": "1/2",
-     "lam": "4/5",
-     "uL": "1",
-     "uR": "-1/2"
-    }
-   ],
-   "x0": "1/4"
-  }
- },
  "name": "Godunov (exact Riemann solver), Burgers: F = ((p - q + |p + q|)/2)^2/2 with p = max(uL, 0), q = min(uR, 0), the square of max(|p|, |q|) halved; written so on the identities flux-equality-godunov-square-form and flux-equality-godunov-max-form-square-form",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
+ },
  "named_claims": [
   "consistent",
   "conservative",
@@ -67,19 +16,70 @@
   "selects_entropy_solution_semidiscrete",
   "monotone_under_cfl"
  ],
- "pde": {
-  "flux": "u^2/2"
- },
- "scheme": {
-  "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2"
+ "claims": {
+  "order": {
+   "combined": 1,
+   "space": 1,
+   "time": 1
+  },
+  "shock_speed": {
+   "x0": "1/4",
+   "cases": [
+    {
+     "uL": "1",
+     "uR": "0",
+     "T": "1",
+     "lam": "4/5"
+    },
+    {
+     "uL": "2",
+     "uR": "1/2",
+     "T": "2/5",
+     "lam": "2/5"
+    },
+    {
+     "uL": "1",
+     "uR": "-1",
+     "T": "1/2",
+     "lam": "4/5"
+    },
+    {
+     "uL": "1",
+     "uR": "-1/2",
+     "T": "1/2",
+     "lam": "4/5"
+    }
+   ]
+  },
+  "entropy_stability": {},
+  "entropy_rarefaction": {
+   "x0": "1/2",
+   "lams": [
+    "2/5",
+    "37/100"
+   ],
+   "cases": [
+    {
+     "uL": "-1",
+     "uR": "1",
+     "T": "1/4"
+    },
+    {
+     "uL": "-1/2",
+     "uR": "1",
+     "T": "1/4"
+    }
+   ]
+  },
+  "monotone_cfl": "1"
  },
  "test": {
-  "T": 0.3,
-  "lam": 1,
   "problem": {
-   "amplitude": 0.25,
    "kind": "burgers-sine",
-   "mean": 0.5
-  }
+   "mean": 0.5,
+   "amplitude": 0.25
+  },
+  "T": 0.3,
+  "lam": 1
  }
 }

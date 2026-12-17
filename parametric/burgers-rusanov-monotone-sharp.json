@@ -1,6 +1,6 @@
 {
  "name": "Rusanov for Burgers: no CFL bound above 1/3 keeps the update monotone",
- "spec": "schemes/burgers-rusanov.json",
+ "spec": "specs/generated/burgers/rusanov.json",
  "claim": "monotone_cfl_sharp",
  "above": "1/3",
  "witness": {

@@ -6,16 +6,16 @@ from pathlib import Path
 import pytest
 
 from physverify.schemes import check, checks, claims as C, linear, load, poly as P
+from conftest import scheme_file
 
 ROOT = Path(__file__).resolve().parent.parent
-S = ROOT / "schemes"
 LW = ROOT / "benchmark" / "scheme-claims" / "specs" / "burgers-lax-wendroff.json"
 MONOTONE = ["burgers-engquist-osher", "burgers-lax-friedrichs", "burgers-rusanov"]
 LAMS = [Fraction(2, 5), Fraction(37, 100), Fraction(1), Fraction(3)]
 
 
 def _spec(name):
-    return load(S / f"{name}.json")
+    return load(scheme_file(name))
 
 
 def _march(H, uL, uR, lam, n=8, steps=5):

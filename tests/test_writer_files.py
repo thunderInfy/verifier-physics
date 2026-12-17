@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from conftest import scheme_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmark"
@@ -77,7 +78,8 @@ def ids_of_the_outside_sets() -> set:
 
 def scheme_file_names() -> set:
     """The name and the stem of every file under schemes/: the names of textbook schemes."""
-    return {n for p in (ROOT / "schemes").rglob("*") if p.is_file() for n in (p.name, p.stem)}
+    return ({n for p in (ROOT / "schemes").rglob("*") if p.is_file() for n in (p.name, p.stem)}
+            | {n for u, _ in scheme_rows() for n in (Path(u).name, Path(u).stem)})
 
 
 def matched_names() -> tuple[set, int]:
@@ -131,7 +133,7 @@ def test_the_names_are_read_and_the_list_is_what_the_writer_gets():
     assert len(_source_ids(BENCH / "outside_v4" / "FROZEN.md")) == 10            # the ten sources of set 4
     assert 0 <= dropped < 40
     paths = files_of(WRITER_FILES)
-    assert all(p.is_file() for p in paths) and len(paths) >= 50                  # four pages and the example specs
+    assert all(p.is_file() for p in paths) and len(paths) >= 45   # four pages and the example specs (47 since the Burgers rows are generated)
     assert all((ROOT / path).is_file() for path, _ in EXCLUDED)
     assert not {path for path, _ in EXCLUDED} & set(WRITER_FILES)
     assert "docs/schemes.md" not in WRITER_FILES                                 # it names an item with its verdict

@@ -11,6 +11,7 @@ import pytest
 
 from physverify.expr import parse
 from physverify.schemes import check, checks, claims as C, convergence, limiters as L, linear, load, poly as P
+from conftest import scheme_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 S = ROOT / "schemes" / "limiters"
@@ -186,7 +187,7 @@ def test_tv_search_candidates_are_pairwise_distinct(reports):
 # ---------------------------------------------------------------- five-point stencils elsewhere
 
 def test_three_point_specs_are_untouched_by_the_wide_stencil():
-    for p in sorted((ROOT / "schemes").glob("*.json")):
+    for p in [p for u, p in scheme_rows() if u.count("/") == 1]:
         H = P.from_expr(checks.update(load(p)))
         assert checks.stencil_of(P.variables(H)) == checks.STENCIL
         phi, res = checks.telescoping(H)

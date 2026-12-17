@@ -212,9 +212,31 @@ def _scheme_checks(pairs) -> list:
              **({"lean": r["lean"]} if "lean" in r else {})} for _, rep in pairs for r in rep["checks"] if "lean" in r]
 
 
-def scheme_paths() -> list[Path]:
+# The hand-written scheme rows that rows generated from specs/burgers.json replaced (deleted 2026-12-17; the same JSON,
+# keys sorted). Measured stores and records name these units by the old path, so the old path stays the unit's id and
+# the spec is read from the generated file.
+REPLACED = {f"schemes/{old}.json": f"specs/generated/burgers/{new}.json" for old, new in (
+    ("burgers-engquist-osher", "engquist-osher"), ("burgers-lax-friedrichs", "lax-friedrichs"),
+    ("burgers-roe-harten-fix", "roe-harten-fix"), ("burgers-rusanov", "rusanov"),
+    ("broken-burgers-nonconservative", "broken-nonconservative"),
+    ("broken-burgers-roe-no-entropy-fix", "broken-roe-no-entropy-fix"),
+    ("broken-burgers-rusanov-wide-cfl", "broken-rusanov-wide-cfl"), ("broken-burgers-scaled-flux", "broken-scaled-flux"))}
+
+
+def old_name(text: str) -> str:
+    """`text` with each generated path of REPLACED written as the path it replaced (the unit ids)."""
+    for old, new in REPLACED.items():
+        text = text.replace(new, old)
+    return text
+
+
+def scheme_units() -> list[tuple[str, Path]]:
+    """(id, file) of the example scheme rows: schemes/*.json, then schemes/*/*.json, the REPLACED rows under their
+    old ids, in the order of the ids."""
     S = ROOT / "schemes"
-    return sorted(S.glob("*.json")) + sorted(S.glob("*/*.json"))
+    ids = [str(p.relative_to(ROOT)) for p in S.glob("*.json")] + [str(p.relative_to(ROOT)) for p in S.glob("*/*.json")]
+    ids = sorted(ids + list(REPLACED), key=lambda u: (u.count("/"), Path(u).parts))
+    return [(u, ROOT / REPLACED.get(u, u)) for u in ids]
 
 
 def class_paths() -> list[Path]:
@@ -230,7 +252,8 @@ def _groups(data: dict, components) -> dict:
     groups: dict = {}
     for c in components(data):
         if "unformalized" not in c:
-            groups.setdefault(json.dumps([c["spec"], c.get("override", {})], sort_keys=True), (c, []))[1].append(c["claim"])
+            key = old_name(json.dumps([c["spec"], c.get("override", {})], sort_keys=True))
+            groups.setdefault(key, (c, []))[1].append(c["claim"])
     return groups
 
 
@@ -268,8 +291,8 @@ def units() -> list[tuple[str, str, object]]:
             return {"claims": _scheme_claims(pairs), "checks": _scheme_checks(pairs)}
         return go
 
-    for p in scheme_paths():
-        out.append((str(p.relative_to(ROOT)), "schemes", scheme(schemes.load(p))))
+    for uid, p in scheme_units():
+        out.append((uid, "schemes", scheme(schemes.load(p))))
     B = ROOT / "benchmark" / "scheme-claims"
     for key, spec in bench_specs(B, json.loads((B / "claims.json").read_text()), bench.components):
         out.append((f"benchmark/scheme-claims {key}", "bench", scheme(spec)))

@@ -14,7 +14,7 @@ two theorems (statement and proof text) and Lean's answer for each.
 
 Lean accepted this theorem (lean-build, Lean v4.30.0-rc1, Mathlib f369f66e, 2026-12-11; axioms `propext`,
 `Classical.choice`, `Quot.sound`; about 90 s). `H` is the spec's update, serialized node for node from
-`schemes/burgers-rusanov.json`, with `√(x^2)` as the spec writes `|x|`:
+`specs/generated/burgers/rusanov.json`, with `√(x^2)` as the spec writes `|x|`:
 
 ```
 theorem s0_monotonicity_sharp : ∀ c : ℝ, ((1 : ℝ) / 3) < c →
@@ -52,7 +52,7 @@ following:
 - Claimed from 1/4, the same family is UNKNOWN.
 
 The other half of "1/3 is the sharp bound" is that c = 1/3 itself keeps H monotone. That is the `monotonicity`
-row of `schemes/burgers-rusanov.json` (VERIFIED with a Farkas certificate on each sign cell; in Lean per cell,
+row of `specs/generated/burgers/rusanov.json` (VERIFIED with a Farkas certificate on each sign cell; in Lean per cell,
 with the cover in exact Python). This file does not restate it.
 
 ## What remains ours

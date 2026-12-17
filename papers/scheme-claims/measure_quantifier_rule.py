@@ -74,7 +74,7 @@ def scheme_units() -> list[tuple[str, dict]]:
     import measure_lean as M
     from physverify import schemes
     from physverify.schemes import bench
-    out = [(str(p.relative_to(ROOT)), schemes.load(p)) for p in M.scheme_paths()]
+    out = [(uid, schemes.load(p)) for uid, p in M.scheme_units()]
     B = ROOT / "benchmark" / "scheme-claims"
     out += [(f"benchmark/scheme-claims {k}", s)
             for k, s in M.bench_specs(B, json.loads((B / "claims.json").read_text()), bench.components)]

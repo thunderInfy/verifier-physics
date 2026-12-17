@@ -20,6 +20,7 @@ import sys
 import sysconfig
 from fractions import Fraction
 from pathlib import Path
+from conftest import scheme_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/spec-format.md"
@@ -353,7 +354,7 @@ def test_every_field_of_every_example_spec_is_documented():
     prose = re.sub(r"^```.*?^```\n", "", TEXT, flags=re.S | re.M)       # fences would pair the backticks wrongly
     keys, words = claims_keys(TEXT), set(ticked(prose))
     last = {w.rsplit(".", 1)[-1] for w in words}
-    specs = sorted((ROOT / "schemes").rglob("*.json"))
+    specs = [p for _, p in scheme_rows()]
     assert len(specs) >= 50
     missing = []
     for path in specs:
@@ -375,7 +376,7 @@ def test_the_example_files_exist_and_none_is_a_benchmark_file():
     section = TEXT.split("## 6. Example specs")[1].split("\n## ")[0]
     paths = [p for p in ticked(section) if p.endswith(".json")]
     assert len(paths) >= 20
-    assert [p for p in paths if not (ROOT / "schemes" / p).is_file()] == []
+    assert [p for p in paths if not (ROOT / "schemes" / p).is_file() and not (ROOT / p).is_file()] == []
     assert "benchmark/" not in TEXT
 
 

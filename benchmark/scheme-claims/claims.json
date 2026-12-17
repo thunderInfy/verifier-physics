@@ -339,7 +339,7 @@
      "cite": "Rusanov (1961); LeVeque (2002) ch. 12 (local Lax–Friedrichs); direct computation in Fraction arithmetic",
      "formalization": [
       {
-       "spec": "../../schemes/broken-burgers-rusanov-wide-cfl.json",
+       "spec": "../../specs/generated/burgers/broken-rusanov-wide-cfl.json",
        "claim": "monotone_under_cfl",
        "relation": "same",
        "expected": false,
@@ -361,7 +361,7 @@
      "cite": "Osher (1984) SINUM 21 (E-schemes); Tadmor (2003) Acta Numerica 12",
      "formalization": [
       {
-       "spec": "../../schemes/burgers-rusanov.json",
+       "spec": "../../specs/generated/burgers/rusanov.json",
        "claim": "monotone_under_cfl",
        "relation": "sufficient",
        "expected": true,
@@ -412,13 +412,13 @@
      "cite": "Engquist and Osher (1981) Math. Comp. 36; Crandall and Majda (1980) Math. Comp. 34; Harten, Hyman and Lax (1976) CPAM 29",
      "formalization": [
       {
-       "spec": "../../schemes/burgers-engquist-osher.json",
+       "spec": "../../specs/generated/burgers/engquist-osher.json",
        "claim": "monotone_under_cfl",
        "relation": "same",
        "expected": true
       },
       {
-       "spec": "../../schemes/burgers-engquist-osher.json",
+       "spec": "../../specs/generated/burgers/engquist-osher.json",
        "claim": "selects_entropy_solution",
        "relation": "same",
        "expected": true
@@ -497,7 +497,7 @@
      "cite": "LeVeque (2002) ch. 12 (entropy fix); Harten (1983) JCP 49; Toro (2009) ch. 11",
      "formalization": [
       {
-       "spec": "../../schemes/broken-burgers-roe-no-entropy-fix.json",
+       "spec": "../../specs/generated/burgers/broken-roe-no-entropy-fix.json",
        "claim": "selects_entropy_solution",
        "relation": "same",
        "expected": false
@@ -518,7 +518,7 @@
      "cite": "as above",
      "formalization": [
       {
-       "spec": "../../schemes/broken-burgers-roe-no-entropy-fix.json",
+       "spec": "../../specs/generated/burgers/broken-roe-no-entropy-fix.json",
        "claim": "selects_entropy_solution_semidiscrete",
        "relation": "same",
        "expected": false
@@ -546,7 +546,7 @@
      "cite": "Harten (1983) JCP 49; Harten and Hyman (1983) JCP 50; LeVeque (2002) ch. 12",
      "formalization": [
       {
-       "spec": "../../schemes/burgers-roe-harten-fix.json",
+       "spec": "../../specs/generated/burgers/roe-harten-fix.json",
        "claim": "selects_entropy_solution",
        "relation": "same",
        "expected": true
@@ -578,19 +578,19 @@
      "cite": "Crandall and Majda (1980) Math. Comp. 34; Lax and Wendroff (1960) CPAM 13; LeVeque (2002) ch. 12",
      "formalization": [
       {
-       "spec": "../../schemes/burgers-lax-friedrichs.json",
+       "spec": "../../specs/generated/burgers/lax-friedrichs.json",
        "claim": "converges_order_p",
        "relation": "same",
        "expected": true
       },
       {
-       "spec": "../../schemes/burgers-lax-friedrichs.json",
+       "spec": "../../specs/generated/burgers/lax-friedrichs.json",
        "claim": "conservative",
        "relation": "same",
        "expected": true
       },
       {
-       "spec": "../../schemes/burgers-lax-friedrichs.json",
+       "spec": "../../specs/generated/burgers/lax-friedrichs.json",
        "claim": "correct_shock_speed",
        "relation": "same",
        "expected": true
@@ -617,13 +617,13 @@
      "cite": "Lax and Wendroff (1960) CPAM 13; LeVeque (2002) ch. 12",
      "formalization": [
       {
-       "spec": "../../schemes/burgers-lax-friedrichs.json",
+       "spec": "../../specs/generated/burgers/lax-friedrichs.json",
        "claim": "conservative",
        "relation": "same",
        "expected": true
       },
       {
-       "spec": "../../schemes/burgers-lax-friedrichs.json",
+       "spec": "../../specs/generated/burgers/lax-friedrichs.json",
        "claim": "limit_is_weak_solution",
        "relation": "same",
        "expected": true
@@ -645,7 +645,7 @@
      "cite": "Crandall and Majda (1980) Math. Comp. 34; LeVeque (2002) ch. 12",
      "formalization": [
       {
-       "spec": "../../schemes/burgers-lax-friedrichs.json",
+       "spec": "../../specs/generated/burgers/lax-friedrichs.json",
        "claim": "correct_shock_speed",
        "relation": "same",
        "expected": true
@@ -673,7 +673,7 @@
      "cite": "Hou and LeFloch (1994) Math. Comp. 62; LeVeque (2002) ch. 12",
      "formalization": [
       {
-       "spec": "../../schemes/broken-burgers-nonconservative.json",
+       "spec": "../../specs/generated/burgers/broken-nonconservative.json",
        "claim": "correct_shock_speed",
        "relation": "same",
        "expected": false
@@ -694,7 +694,7 @@
      "cite": "Hou and LeFloch (1994) Math. Comp. 62; LeVeque (2002) ch. 12",
      "formalization": [
       {
-       "spec": "../../schemes/broken-burgers-nonconservative.json",
+       "spec": "../../specs/generated/burgers/broken-nonconservative.json",
        "claim": "limit_is_weak_solution",
        "relation": "same",
        "expected": false
@@ -793,7 +793,7 @@
      "cite": "Tadmor (1987) Math. Comp. 49; the README's Lax–Friedrichs entry",
      "formalization": [
       {
-       "spec": "../../schemes/burgers-lax-friedrichs.json",
+       "spec": "../../specs/generated/burgers/lax-friedrichs.json",
        "override": {
         "claims": {
          "entropy_stability": {}

@@ -113,11 +113,11 @@ def _spec_objects():
 
 
 # the committed specs that name the claim, and what it reads on each (2026-11-30)
-NAMED = {"schemes/broken-burgers-roe-no-entropy-fix.json": "REFUTED",
-         "schemes/burgers-engquist-osher.json": "VERIFIED",
-         "schemes/burgers-lax-friedrichs.json": "VERIFIED",
-         "schemes/burgers-roe-harten-fix.json": "UNKNOWN",
-         "schemes/burgers-rusanov.json": "VERIFIED",
+NAMED = {"specs/generated/burgers/broken-roe-no-entropy-fix.json": "REFUTED",
+         "specs/generated/burgers/engquist-osher.json": "VERIFIED",
+         "specs/generated/burgers/lax-friedrichs.json": "VERIFIED",
+         "specs/generated/burgers/roe-harten-fix.json": "UNKNOWN",
+         "specs/generated/burgers/rusanov.json": "VERIFIED",
          "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json": "REFUTED",
          "schemes/limiters/burgers-muscl-minmod-rusanov.json": "UNKNOWN"}
 

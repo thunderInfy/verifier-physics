@@ -816,13 +816,13 @@ verdict is about the spec:
 
 Every file is a numerical-flux spec except the two marked "update".
 
-| Variant | Files under `schemes/` |
+| Variant | Files under `schemes/`, or generated from `specs/burgers.json` (full path) |
 |---|---|
 | scalar, linear, three-point flux | `advection-upwind.json`, `advection-lax-friedrichs.json`, `advection-lax-wendroff.json` (Lax-Wendroff as a flux that contains `lam`; the block of 1.1 writes the same scheme as an update) |
-| scalar, nonlinear, flux with `abs`-type terms, with studies | `burgers-rusanov.json`, `burgers-engquist-osher.json`, `burgers-lax-friedrichs.json` |
-| a param other than the speed | `burgers-roe-harten-fix.json` |
-| scalar, update (non-conservative) | `broken-burgers-nonconservative.json` |
-| refuted claims | `broken-advection-ftcs.json`, `broken-advection-lax-friedrichs-wide-cfl.json`, `broken-burgers-roe-no-entropy-fix.json` |
+| scalar, nonlinear, flux with `abs`-type terms, with studies | `specs/generated/burgers/rusanov.json`, `specs/generated/burgers/engquist-osher.json`, `specs/generated/burgers/lax-friedrichs.json` |
+| a param other than the speed | `specs/generated/burgers/roe-harten-fix.json` |
+| scalar, update (non-conservative) | `specs/generated/burgers/broken-nonconservative.json` |
+| refuted claims | `broken-advection-ftcs.json`, `broken-advection-lax-friedrichs-wide-cfl.json`, `specs/generated/burgers/broken-roe-no-entropy-fix.json` |
 | limiter, four-point flux, f = a*u | `limiters/advection-minmod.json`, `limiters/advection-superbee.json` |
 | limiter, four-point flux, f = u^2/2 (consistency and conservation verified, the two entropy claims `UNKNOWN`) | `limiters/burgers-muscl-minmod-rusanov.json` |
 | pointwise truncation order | `limiters/broken-advection-minmod-second-order.json` |

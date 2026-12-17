@@ -47,8 +47,9 @@ import pytest
 
 import test_division_by_zero as Z
 from test_division_by_zero import CASES, FLUX, STUDIES, _get, _json, _set
+from conftest import scheme_rows
 
-BURGERS, SHALLOW = "schemes/burgers-rusanov.json", "schemes/systems/shallow-water-rusanov.json"
+BURGERS, SHALLOW = "specs/generated/burgers/rusanov.json", "schemes/systems/shallow-water-rusanov.json"
 SMOOTH = "schemes/limiters/broken-advection-minmod-second-order.json"
 UPDATE_MAP = "benchmark/variational/oscillator-symplectic-euler-map.json"
 LINE = "every denominator the spec writes is non-zero: "
@@ -151,7 +152,7 @@ def test_no_crash_monotonicity():
     """A non-conservative Burgers update plus u0^(-2), monotone CFL bound claimed: the witness search evaluates
     H at a state with u0 = 0."""
     from physverify import schemes
-    spec = probed("schemes/broken-burgers-nonconservative.json", ("scheme", "update"), plus("u0^(-2)"))
+    spec = probed("specs/generated/burgers/broken-nonconservative.json", ("scheme", "update"), plus("u0^(-2)"))
     spec["claims"]["monotone_cfl"] = "1"
     spec["named_claims"] = ["monotone_under_cfl"]
     with pytest.raises(ZeroDivisionError):
@@ -685,7 +686,7 @@ def test_a_row_made_after_a_late_exception_has_the_name_of_a_check(monkeypatch):
     def boom(*a, **k):
         raise ZeroDivisionError
 
-    spec = _json("schemes/burgers-lax-friedrichs.json")
+    spec = _json("specs/generated/burgers/lax-friedrichs.json")
     spec["test"]["grids"] = [25, 50]
     spec["claims"]["order"], spec["claims"]["order_l1"] = {"combined": 1, "space": 1, "time": 1}, {"combined": 1}
     spec["named_claims"] = ["converges_order_p", "converges_order_p_l1", "correct_shock_speed", "selects_entropy_solution"]
@@ -723,7 +724,7 @@ def test_every_checker_the_report_runs_has_rows_named_in_the_claims_table(monkey
 
     monkeypatch.setattr(schemes, "_run", record)
     root = Path(__file__).resolve().parent.parent
-    paths = sorted((root / "schemes").rglob("*.json")) + sorted((root / "benchmark" / "classes").glob("*.json"))
+    paths = [p for _, p in scheme_rows()] + sorted((root / "benchmark" / "classes").glob("*.json"))
     for p in paths:
         spec = schemes.load(p)
         schemes._rows(spec, spec.get("named_claims", []), SMALL, SMALL, SMALL)

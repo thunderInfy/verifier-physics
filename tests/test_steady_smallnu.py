@@ -9,17 +9,17 @@ from pathlib import Path
 import pytest
 
 from physverify.schemes import check, checks, claims as C, linear, load, poly as P
+from conftest import scheme_file, scheme_rows
 
 ROOT = Path(__file__).resolve().parent.parent
-S = ROOT / "schemes"
 B = ROOT / "benchmark" / "scheme-claims" / "specs"
-SPECS = sorted(S.glob("*.json")) + sorted(B.glob("*.json"))
+SPECS = [p for u, p in scheme_rows() if u.count("/") == 1] + sorted(B.glob("*.json"))
 TADMOR_OK = ["burgers-engquist-osher", "burgers-lax-friedrichs", "burgers-rusanov"]
 LAMS = [Fraction(2, 5), Fraction(1), Fraction(3)]
 
 
 def _spec(name):
-    return load(S / f"{name}.json")
+    return load(scheme_file(name))
 
 
 def _claims(checked, spec, names):
@@ -159,7 +159,7 @@ def _g2(spec, nu, theta):
     return abs(g) ** 2
 
 
-@pytest.mark.parametrize("path", [S / "broken-advection-ftcs.json", B / "advection-ftcs.json"], ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", [scheme_file("broken-advection-ftcs"), B / "advection-ftcs.json"], ids=lambda p: p.stem)
 def test_ftcs_refuted_with_checkable_witness(path):
     spec = load(path)
     r = linear.von_neumann_small_cfl(spec)

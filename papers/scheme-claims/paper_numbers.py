@@ -23,6 +23,7 @@ from physverify.schemes import poly as P
 
 ROOT = Path(__file__).resolve().parents[2]
 S = ROOT / "schemes"
+G = ROOT / "specs" / "generated" / "burgers"     # the scheme rows generated from specs/burgers.json
 B = ROOT / "benchmark" / "scheme-claims"
 HERE = Path(__file__).resolve().parent
 # the measured Lean runs the paper reads, each named: a newer store next to them must not move the paper
@@ -38,7 +39,7 @@ MAIN_MEASURED_STORE = HERE / "lean_measured_61e36eb.json"   # the run whose reco
 
 
 def _with(name: str, **claims) -> dict:
-    spec = load(S / f"{name}.json")
+    spec = load(G / f"{name}.json")
     spec["claims"] = {**spec.get("claims", {}), **claims}
     return spec
 
@@ -51,7 +52,7 @@ def _counterexample(r: dict) -> dict:
 
 def rusanov_hand_pair() -> dict:
     """The pair we found by hand: lam = 9/10, raise u0 from 1 to 101/100 (the spec's own normal form)."""
-    H = P.from_expr(checks.update(load(S / "burgers-rusanov.json")))
+    H = P.from_expr(checks.update(load(G / "rusanov.json")))
     at = lambda *s: P.evaluate(H, dict(zip(("um1", "u0", "up1", "lam"), map(Fraction, s))))
     a, b = at(1, 1, "-9/10", "9/10"), at(1, "101/100", "-9/10", "9/10")
     out = {"H(1, 1, -9/10)": str(a), "H(1, 101/100, -9/10)": str(b), "decreases": str(b < a),
@@ -71,7 +72,7 @@ def rusanov_bounds() -> dict:
     """The monotonicity check on Rusanov's update at the claimed bounds 1, 1/2, 334/1000 and 1/3."""
     out = {}
     for c in ("1", "1/2", "334/1000", "1/3"):
-        r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl=c))
+        r = checks.monotonicity(_with("rusanov", monotone_cfl=c))
         out[f"c={c} status"] = r["status"]
         if r["status"] == checks.REFUTED:
             out.update({f"c={c} {k}": v for k, v in _counterexample(r).items()})
@@ -91,7 +92,7 @@ def _rusanov_du0(um1, u0, up1, lam="1") -> Fraction:
     """dH/du_i of the spec's own update at a state where raising u_i keeps the sign cell (u_i >= 0,
     u_{i+-1} <= 0, |u_{i+-1}| <= u_i). There H is quadratic in u_i, so the one-sided three-point
     difference is the exact derivative; the third difference is checked to be zero."""
-    H = P.from_expr(checks.update(load(S / "burgers-rusanov.json")))
+    H = P.from_expr(checks.update(load(G / "rusanov.json")))
     h = Fraction(1, 1000)
     f = [P.evaluate(H, {"um1": Fraction(um1), "u0": Fraction(u0) + k * h, "up1": Fraction(up1), "lam": Fraction(lam)})
          for k in range(4)]
@@ -166,7 +167,7 @@ def _rusanov_c1_cell(um1: Fraction, u0: Fraction, up1: Fraction, lam: Fraction):
     """(H, atoms) of the sign cell of the spec's update that holds the state with every atom strictly positive:
     on {atom >= 0} the update equals the polynomial H (checks.sign_cells, the split the monotonicity check uses)."""
     at = {"um1": um1, "u0": u0, "up1": up1, "lam": lam}
-    cells = [(H, atoms) for H, atoms in checks.sign_cells(checks.update(load(S / "burgers-rusanov.json")))
+    cells = [(H, atoms) for H, atoms in checks.sign_cells(checks.update(load(G / "rusanov.json")))
              if all(P.evaluate(x, at) > 0 for x in atoms)]
     assert len(cells) == 1, "the state is not strictly inside exactly one sign cell"
     return cells[0]
@@ -176,9 +177,9 @@ def _rusanov_c1_samples(lo: Fraction, hi: Fraction, n: int = 96) -> list:
     """n evenly spaced exact rationals u in [lo, hi] (both ends included) with the spec's own update H at
     (u_{i-1}, u, u_{i+1}, lam) of the checker's witness at c = 1: the normal form of the update is evaluated, not
     a closed form and not the cell's polynomial. The figure's curves are drawn through these points."""
-    w = _counterexample(checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1")))
+    w = _counterexample(checks.monotonicity(_with("rusanov", monotone_cfl="1")))
     um1, _, up1 = map(Fraction, w["state"].split(", "))
-    H = P.from_expr(checks.update(load(S / "burgers-rusanov.json")))
+    H = P.from_expr(checks.update(load(G / "rusanov.json")))
     us = [lo + (hi - lo) * Fraction(k, n - 1) for k in range(n)]
     return [(u, P.evaluate(H, {"um1": um1, "u0": u, "up1": up1, "lam": Fraction(w["lam"])})) for u in us]
 
@@ -198,7 +199,7 @@ def rusanov_c1_mechanism() -> dict:
     DERIVED here, not a verdict of the checker (which certified the pair only): on the cell the update is one
     polynomial (checks.sign_cells), its second derivative in u_i is the polynomial -lam, its first derivative
     vanishes at u*, so dH/du_i = -lam (u_i - u*) < 0 for every u_i in (u*, u_{i-1}]. Other neighbours move the top."""
-    r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1"))
+    r = checks.monotonicity(_with("rusanov", monotone_cfl="1"))
     w = _counterexample(r)
     um1, u0, up1 = map(Fraction, w["state"].split(", "))
     lam, by = Fraction(w["lam"]), Fraction(w["by"])
@@ -301,7 +302,7 @@ def _rusanov_c1_tex(t: dict | None = None) -> str:
 
 def rusanov_cell_example() -> dict:
     """One of the 32 certified cells at c = 1/3: the first whose u0-partial is not affine-trivial."""
-    r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1/3"))
+    r = checks.monotonicity(_with("rusanov", monotone_cfl="1/3"))
     cell = r["witness"]["cells"][1]
     out = {"cell": " and ".join(cell["cell"]), "H": cell["H"], "region": ", ".join(r["witness"]["region"])}
     for k, p in cell["partials"].items():
@@ -331,7 +332,7 @@ def farkas_identity() -> dict:
     the CFL box (times lam > 0, with w_j = lam*u_j)."""
     from physverify.expr import parse
     from physverify.schemes import poly
-    r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1/3"))
+    r = checks.monotonicity(_with("rusanov", monotone_cfl="1/3"))
     cell = r["witness"]["cells"][1]
     part = cell["partials"]["u0"]
     cert = part["certificate"]
@@ -377,9 +378,10 @@ def _farkas_identity_tex(t: dict | None = None) -> str:
 def rusanov_claims() -> dict:
     """Claim verdicts on the two Rusanov specs (monotone_under_cfl, plus the entropy claim via Crandall-Majda)."""
     out = {}
-    for name, names in (("broken-burgers-rusanov-wide-cfl", ["consistent", "conservative", "monotone_under_cfl"]),
-                        ("burgers-rusanov", ["consistent", "conservative", "monotone_under_cfl"])):
-        spec = load(S / f"{name}.json")
+    for name, row, names in (("broken-burgers-rusanov-wide-cfl", "broken-rusanov-wide-cfl",
+                              ["consistent", "conservative", "monotone_under_cfl"]),
+                             ("burgers-rusanov", "rusanov", ["consistent", "conservative", "monotone_under_cfl"])):
+        spec = load(G / f"{row}.json")
         spec["named_claims"] = names
         spec.pop("test", None)
         for v in check(spec)["claims"]:
@@ -430,7 +432,7 @@ def certificate_examples() -> dict:
     out["LW TV increase"] = (f"{r['status']}: u = ({', '.join(w['periodic state u^n'])}) at nu = {w['nu']}, "
                              f"TV {w['TV(u^n)']} -> {w['TV(u^{n+1})']}")
     out["LW TV before"], out["LW TV after"] = w["TV(u^n)"], w["TV(u^{n+1})"]
-    r = fixedjump.stationary_shock_rh_violation(load(S / "broken-burgers-nonconservative.json"))
+    r = fixedjump.stationary_shock_rh_violation(load(G / "broken-nonconservative.json"))
     w = r["witness"]
     out["frozen jump"] = (f"{r['status']}: {w['uL']} | {w['uR']}, f(uL) = {w['f(uL)']}, f(uR) = {w['f(uR)']}, "
                           f"RH speed {w['Rankine-Hugoniot speed']}; identities {sorted(w['identities'].items())}")
@@ -439,7 +441,7 @@ def certificate_examples() -> dict:
     out["minmod monotone"] = f"{r['status']}: {r['detail']}"
     w = r["witness"]["counterexample"]
     out["minmod monotone H(u)"], out["minmod monotone H(v)"] = w["H(u)"], w["H(v)"]
-    r = checks.entropy_stability(load(S / "broken-burgers-roe-no-entropy-fix.json"))
+    r = checks.entropy_stability(load(G / "broken-roe-no-entropy-fix.json"))
     out["Roe Tadmor"] = f"{r['status']}: {r['detail']}"
     out["Roe Tadmor Q"] = r["witness"]["counterexample"]["Q"]
     r = linear.von_neumann(load(S / "broken-advection-ftcs.json"))
@@ -515,21 +517,22 @@ def lean_replay() -> dict:
     certificates for the exact scheme checks"): every theorem the judge states, with its status in
     lean_measured_b2cafbe.json (one file per theorem on the machine named there). The example specs are
     those that run measured (specs added since, e.g. schemes/ssp/, are in the later runs only). About a minute."""
-    measured = {uid for uid, s in _measure_lean().load_store(PAPER_STORE)["specs"].items() if s["kind"] == "schemes"}
-    paths = [p for p in sorted(S.glob("*.json")) + sorted(S.glob("*/*.json")) if str(p.relative_to(ROOT)) in measured]
-    pairs = [(spec, check(spec)) for spec in map(load, paths)]
+    ml = _measure_lean()
+    measured = {uid for uid, s in ml.load_store(PAPER_STORE)["specs"].items() if s["kind"] == "schemes"}
+    units = [(uid, p) for uid, p in ml.scheme_units() if uid in measured]       # uid: the path the run measured
+    pairs = [(spec, check(spec)) for spec in (load(p) for _, p in units)]
     used, store, _ = _measured_lean(pairs)
-    th =[(p, n, t) for p, u in zip(paths, used) for n, t in u]
-    rus = [n for p, n, _ in th if p.name == "broken-burgers-rusanov-wide-cfl.json" and "_monotonicity" in n]
-    out = {"specs": str(len(paths)), "theorems stated": str(len(th)),
-           "specs in schemes/identity": str(sum(p.parent.name == "identity" for p in paths)),
-           "theorems stated for schemes/identity": str(sum(p.parent.name == "identity" for p, _, _ in th)),
+    th = [(uid, n, t) for (uid, _), u in zip(units, used) for n, t in u]
+    rus = [n for uid, n, _ in th if uid == "schemes/broken-burgers-rusanov-wide-cfl.json" and "_monotonicity" in n]
+    out = {"specs": str(len(units)), "theorems stated": str(len(th)),
+           "specs in schemes/identity": str(sum(uid.startswith("schemes/identity/") for uid, _ in units)),
+           "theorems stated for schemes/identity": str(sum(uid.startswith("schemes/identity/") for uid, _, _ in th)),
            "sqrt side theorems": str(sum(n.endswith("_sqrt") for _, n, _ in th)),
            "Rusanov refutation theorems": ", ".join(rus)}
     for s in ("accepted", "rejected", "error", "timeout"):
         out[s] = str(sum(t["status"] == s for _, _, t in th))
-    out["not accepted"] = "; ".join(f"{p.relative_to(S)} {n}: {t['status']}"
-                                    for p, n, t in th if t["status"] != "accepted") or "none"
+    out["not accepted"] = "; ".join(f"{uid.removeprefix('schemes/')} {n}: {t['status']}"
+                                    for uid, n, t in th if t["status"] != "accepted") or "none"
     th = [(n, t) for _, n, t in th]
     secs = [t["seconds"] for _, t in th]
     out["Lean seconds, sum over theorems"] = f"{sum(secs):.0f}"
@@ -613,7 +616,9 @@ def entropy_semidiscrete() -> dict:
     (claims.py prints it as an assumption, `_TADMOR`), and no check tests the flux for convexity: the count of
     VERIFIED verdicts and the set of their fluxes show what that omission touches among the committed specs."""
     name, out, fluxes = "selects_entropy_solution_semidiscrete", {}, {}
-    for path in sorted(S.rglob("*.json")):
+    rows = [(p.relative_to(S), p) for p in S.rglob("*.json")]
+    rows += [(Path(old).relative_to("schemes"), ROOT / new) for old, new in _measure_lean().REPLACED.items()]  # old ids
+    for rel, path in sorted(rows):
         spec = load(path)
         if name not in spec.get("named_claims", []):
             continue
@@ -621,7 +626,7 @@ def entropy_semidiscrete() -> dict:
         spec.pop("test", None)
         spec["claims"] = {k: v for k, v in spec["claims"].items() if k == "entropy_stability"}
         (v,) = check(spec)["claims"]
-        out[f"{path.relative_to(S)}: flux, verdict, decided by"] = \
+        out[f"{rel}: flux, verdict, decided by"] = \
             f"{spec['pde']['flux']}, {v['verdict']}, {', '.join(v['decided_by']) or 'nothing'}"
         fluxes.setdefault(v["verdict"], set()).add(spec["pde"]["flux"])
         if v["verdict"] == "VERIFIED":
@@ -1380,6 +1385,7 @@ def fault_exposure() -> dict:
     physverify/ that name mpmath's interval context, and how many of them are under physverify/schemes/."""
     from physverify import schemes
     files = [f for d in SPEC_DIRS for f in sorted((ROOT / d).rglob("*.json"))]
+    files += [ROOT / p for p in _measure_lean().REPLACED.values()]       # the Burgers rows generated from specs/burgers.json
     specs = [(f, s) for f, s in ((f, json.loads(f.read_text())) for f in files) if isinstance(s, dict)]
     bad = [str(f.relative_to(ROOT)) for f, s in specs for sp in s.get("specs", [s]) if schemes.undefined(sp)]
     iv = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "physverify").rglob("*.py")
@@ -1721,7 +1727,7 @@ def _timeline_tex(t: dict | None = None) -> str:
 
 
 EXCERPT_FILE = HERE / "rusanov_excerpt.tex"
-EXCERPT_SPEC = "broken-burgers-rusanov-wide-cfl.json"
+EXCERPT_SPEC = "broken-rusanov-wide-cfl.json"
 EXCERPT_ITEM = "C07"
 EXCERPT_BREAK = " + sqrt((sqrt("          # the one line of the spec that is broken in two for the page, before this
 
@@ -1731,7 +1737,7 @@ def rusanov_excerpt() -> dict:
     of the equation, the numerical flux, the claimed bound) and the named claim of the first reading of our
     benchmark's item for the sentence (which spec, which claim kind, which relation, the expected value). Read from
     the two files; nothing is run."""
-    spec = json.loads((S / EXCERPT_SPEC).read_text())
+    spec = json.loads((G / EXCERPT_SPEC).read_text())
     (item,) = [c for c in json.loads((B / "claims.json").read_text())["claims"] if c["id"] == EXCERPT_ITEM]
     reading = item["readings"][0]
     (comp,) = reading["formalization"]
@@ -1739,7 +1745,7 @@ def rusanov_excerpt() -> dict:
             "claimed bound": spec["claims"]["monotone_cfl"], "item": item["id"], "readings of the item": str(len(item["readings"])),
             "reading: spec": comp["spec"], "reading: claim": comp["claim"], "reading: relation": comp["relation"],
             "reading: expected": json.dumps(comp["expected"]),
-            "reading: spec is the spec above": str((B / comp["spec"]).resolve() == (S / EXCERPT_SPEC).resolve())}
+            "reading: spec is the spec above": str((B / comp["spec"]).resolve() == (G / EXCERPT_SPEC).resolve())}
 
 
 def _rusanov_excerpt_lines(t: dict | None = None) -> list:
@@ -2971,6 +2977,8 @@ def blind_totals() -> dict:
 # ---------------------------------------------------------------- what the trust section reports of our own tests
 
 def _test_module(name: str):
+    if str(ROOT / "tests") not in sys.path:             # as under pytest: a test module may import tests/conftest.py
+        sys.path.insert(0, str(ROOT / "tests"))
     return _load_module(ROOT / "tests" / f"{name}.py", f"_paper_{name}")
 
 

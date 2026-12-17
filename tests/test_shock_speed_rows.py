@@ -8,6 +8,7 @@ import copy
 from pathlib import Path
 
 from physverify.schemes import checks, claims as C, limiters, load, shockspeed
+from conftest import scheme_file
 
 S = Path(__file__).resolve().parents[1] / "schemes"
 
@@ -34,26 +35,26 @@ def _with_cases(spec: dict, *lams: str) -> dict:
 
 
 def test_row_a_lax_friedrichs_burgers_is_verified():
-    spec = load(S / "burgers-lax-friedrichs.json")
+    spec = load(scheme_file("burgers-lax-friedrichs"))
     v = _verdict("correct_shock_speed", _exact(spec))
     assert v["verdict"] == C.VERIFIED and v["decided_by"] == ["monotonicity"]
     assert any("Crandall-Majda" in a and "Rankine-Hugoniot" in a for a in v["assumes"])
 
 
 def test_row_a_needs_the_study_inside_the_certified_monotone_range():
-    spec = load(S / "burgers-lax-friedrichs.json")
+    spec = load(scheme_file("burgers-lax-friedrichs"))
     spec["claims"]["shock_speed"]["cases"][0]["lam"] = "3/2"        # 3/2 * |f'(1)| > 1
     assert shockspeed.shock_scope_monotone(spec)["status"] == checks.NOT_APPLICABLE
     v = _verdict("correct_shock_speed", _exact(spec))
     assert v["verdict"] == C.UNKNOWN
     assert v["evidence"][0]["unmet"] == ["shock_scope_monotone: NOT_APPLICABLE"]
     # Rusanov is certified monotone only up to 1/3, and its study runs at 4/5
-    rus = load(S / "burgers-rusanov.json")
+    rus = load(scheme_file("burgers-rusanov"))
     assert _verdict("correct_shock_speed", _exact(rus))["verdict"] == C.UNKNOWN
 
 
 def test_row_a_needs_conservation():
-    spec = load(S / "broken-burgers-nonconservative.json")
+    spec = load(scheme_file("broken-burgers-nonconservative"))
     v = _verdict("correct_shock_speed", _exact(spec))
     assert v["verdict"] == C.UNKNOWN and any(u.startswith("conservation") for u in v["evidence"][0]["unmet"])
 
@@ -91,12 +92,12 @@ def test_empirical_shock_study_alone_never_verifies():
 
 
 def test_limit_is_weak_solution_row():
-    lf = load(S / "burgers-lax-friedrichs.json")
+    lf = load(scheme_file("burgers-lax-friedrichs"))
     v = _verdict("limit_is_weak_solution", _exact(lf))
     assert v["verdict"] == C.VERIFIED and v["decided_by"] == ["conservation"]
     assert any("Lax-Wendroff theorem (1960)" in a for a in v["assumes"])
     for bad in ("broken-burgers-nonconservative", "broken-burgers-scaled-flux"):   # not conservative; inconsistent
-        assert _verdict("limit_is_weak_solution", _exact(load(S / f"{bad}.json")))["verdict"] == C.UNKNOWN
+        assert _verdict("limit_is_weak_solution", _exact(load(scheme_file(bad))))["verdict"] == C.UNKNOWN
 
 
 def _lip(flux: str, update: bool = False) -> str:

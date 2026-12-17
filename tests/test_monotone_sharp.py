@@ -42,7 +42,7 @@ def test_the_family_violates_monotonicity_at_exact_values_of_c(c):
     """At each c (just above 1/3 too) the pair is in the CFL box of c, ordered, and H decreases, in the spec's H
     and in the independent one, by exactly (c - 1/3)^2."""
     lam, s, t = _at(c)
-    H = P.from_expr(checks.update(load(ROOT / "schemes/burgers-rusanov.json")))
+    H = P.from_expr(checks.update(load(ROOT / "specs/generated/burgers/rusanov.json")))
     spec_h = lambda st: P.evaluate(H, {**dict(zip(checks.STENCIL, st)), "lam": lam})
     assert lam > 0 and all(a <= b for a, b in zip(s, t))
     assert all(lam * abs(u) <= c for u in s + t)
@@ -55,7 +55,7 @@ def test_the_family_is_no_violation_at_one_third_and_the_claim_excludes_it():
     or does not decrease)."""
     lam, s, t = _at(THIRD)
     assert s == t
-    spec = load(ROOT / "schemes/burgers-rusanov.json")
+    spec = load(ROOT / "specs/generated/burgers/rusanov.json")
     assert checks.monotonicity(spec)["status"] == checks.VERIFIED                        # monotone_cfl = 1/3
     r = parametric.monotonicity_sharp(spec, "1/4", FAMILY)
     assert r["status"] == checks.UNKNOWN and r["guarantee"] == ""
@@ -77,7 +77,7 @@ def test_the_check_is_exact_and_refuses_what_it_cannot_sign():
     flat = {**FAMILY, "after": FAMILY["before"]}                                          # no decrease
     assert parametric.monotonicity_sharp(spec, "1/3", flat)["status"] == checks.UNKNOWN
     with pytest.raises(ValueError, match="unknown parametric claim"):
-        parametric.check({"spec": "schemes/burgers-rusanov.json", "claim": "nope"})
+        parametric.check({"spec": "specs/generated/burgers/rusanov.json", "claim": "nope"})
 
 
 def test_the_record_is_what_the_checker_gives_now_and_lean_accepted_it():

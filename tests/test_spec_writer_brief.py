@@ -23,6 +23,10 @@ PREREG = BENCH / "READING_POLICY_PREREG.md"
 BRIEF = "benchmark/later_readings/spec_writer_brief.md"
 SCORER = "benchmark/run_later.py"
 KEY_FILE = "benchmark/later_readings/spec_keys.json"
+GONE = [f"schemes/{n}.json" for n in (                                          # off the list since 2026-12-17
+    "burgers-engquist-osher", "burgers-lax-friedrichs", "burgers-roe-harten-fix", "burgers-rusanov",
+    "broken-burgers-nonconservative", "broken-burgers-roe-no-entropy-fix", "broken-burgers-rusanov-wide-cfl",
+    "broken-burgers-scaled-flux")]
 
 
 def _load(name: str, path: Path):
@@ -59,7 +63,7 @@ def json_blocks() -> list:
 
 def test_the_brief_and_every_file_a_spec_writer_is_given_have_the_hash_of_section_11():
     rec, files = recorded(), writer_files()
-    assert len(files) == 55 and len([f for f in files if f.startswith("schemes/")]) == 51
+    assert len(files) == 47 and len([f for f in files if f.startswith("schemes/")]) == 43   # 55/51 before 2026-12-17
     for rel in (BRIEF, *files):
         assert rel in rec, f"section 11 records no sha256 for {rel}"
         assert rec[rel] == sha(rel), f"{rel} changed: a change needs a new dated follow-up line in section 11"
@@ -78,9 +82,12 @@ def test_the_line_of_section_11_lists_the_writers_files_and_no_other():
     line = line.split(" - 2026-11-30", 1)[0]                                     # that line, not the later ones
     listed = [path for path, _ in L.FOLLOW_UP.findall(line)]
     assert len(listed) == len(set(listed))
-    # the two format documents have their hash in the line on the documents, above this one
-    assert set(listed) == {BRIEF, *writer_files()} - set(W.FORMAT_DOCS)
+    # the two format documents have their hash in the line on the documents, above this one; the line of
+    # 2026-12-17 takes the eight Burgers examples off the list (they are generated from specs/burgers.json now)
+    assert set(listed) == ({BRIEF, *writer_files()} - set(W.FORMAT_DOCS)) | set(GONE)
     assert all(doc in recorded() for doc in W.FORMAT_DOCS)
+    later = block.split("2026-12-17, a change of bookkeeping only", 1)[1]
+    assert all(f"`{Path(p).name}`" in later and not (ROOT / p).exists() for p in GONE)
 
 
 def test_the_writers_list_holds_no_path_under_an_outside_set_and_no_code_of_the_checker():

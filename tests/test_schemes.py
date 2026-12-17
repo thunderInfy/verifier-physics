@@ -12,8 +12,8 @@ import pytest
 from physverify.expr import parse
 from physverify.schemes import (FAILURES, check, checks, claims as C, convergence, entropy, linear, load, poly as P,
                                 render, shock)
+from conftest import scheme_file, scheme_rows
 
-S = Path(__file__).resolve().parent.parent / "schemes"
 BURGERS = ["burgers-lax-friedrichs", "burgers-engquist-osher", "burgers-rusanov"]
 SHOCK_GRIDS = (100, 200, 400, 800)  # the CLI refines to N = 3200
 RAREFACTION_GRIDS = (200, 400)      # the CLI refines to N = 1600
@@ -41,7 +41,7 @@ def _p(s):
 
 @pytest.fixture(scope="module")
 def reports():
-    return {name: check(load(S / f"{name}.json"), SHOCK_GRIDS, RAREFACTION_GRIDS) for name in CORRECT + list(BROKEN)}
+    return {name: check(load(scheme_file(name)), SHOCK_GRIDS, RAREFACTION_GRIDS) for name in CORRECT + list(BROKEN)}
 
 
 @pytest.fixture(scope="module")
@@ -55,7 +55,7 @@ def verdicts(reports):
 
 
 def test_every_spec_on_disk_is_covered():
-    assert {p.stem for p in S.glob("*.json")} == set(CORRECT) | set(BROKEN)
+    assert {Path(u).stem for u, _ in scheme_rows() if u.count("/") == 1} == set(CORRECT) | set(BROKEN)
 
 
 @pytest.mark.parametrize("name", CORRECT)
@@ -87,11 +87,11 @@ def test_expected_orders_and_study_labels(results):
     assert up["order/space"]["witness"]["study"].startswith("space: method of lines")
     assert up["order/time"]["witness"]["study"].startswith("time: forward Euler")
     # a dt/dx-dependent flux cannot be split into space and time studies
-    assert convergence._mol_ok(checks.update(load(S / "advection-lax-friedrichs.json")))[0] is False
+    assert convergence._mol_ok(checks.update(load(scheme_file("advection-lax-friedrichs"))))[0] is False
 
 
 def test_superconvergence_is_suspicious_not_a_pass():
-    spec = load(S / "advection-lax-wendroff.json")
+    spec = load(scheme_file("advection-lax-wendroff"))
     spec["claims"]["order"] = {"combined": 1}
     (r,) = convergence.studies(spec)
     assert r["status"] == convergence.SUSPICIOUS
@@ -103,7 +103,7 @@ def test_refuted_claims_carry_exact_witnesses(results):
     p = results["broken-advection-lax-friedrichs-wide-cfl"]["positivity"]["witness"]
     assert p["offending"] == "up1" and p["violating_nu"] == "11/10" and Fraction(p["value"]) < 0
     w = results["broken-burgers-nonconservative"]["conservation"]["witness"]
-    H = P.from_expr(checks.update(load(S / "broken-burgers-nonconservative.json")))
+    H = P.from_expr(checks.update(load(scheme_file("broken-burgers-nonconservative"))))
     d = checks.periodic_change(H, [Fraction(s) for s in w["state"]], Fraction(w["lam"]))
     assert d == Fraction(w["sum_change"]) != 0
 
@@ -111,7 +111,7 @@ def test_refuted_claims_carry_exact_witnesses(results):
 def test_positivity_coefficients_are_exact(results):
     w = results["advection-lax-friedrichs"]["positivity"]["witness"]
     assert w["coefficients"] == {"um1": "1/2*nu + 1/2", "u0": "0", "up1": "-1/2*nu + 1/2"}
-    burgers = load(S / "burgers-lax-friedrichs.json")
+    burgers = load(scheme_file("burgers-lax-friedrichs"))
     burgers["claims"]["positive_cfl"] = ["0", "1"]
     r = checks.positivity(burgers)
     assert r["status"] == checks.NOT_APPLICABLE and "out of scope" in r["detail"]
@@ -128,7 +128,7 @@ def test_bernstein_certifies_nonlinear_coefficients():
 @pytest.mark.parametrize("name", CORRECT)
 def test_conservation_on_random_rational_data(name):
     """Tests the checker: a VERIFIED telescoping proof must agree with exact random data."""
-    H = P.from_expr(checks.update(load(S / f"{name}.json")))
+    H = P.from_expr(checks.update(load(scheme_file(name))))
     rng = random.Random(name)
     for n in (3, 5, 8):
         state = [Fraction(rng.randint(-50, 50), rng.randint(1, 9)) for _ in range(n)]
@@ -206,7 +206,7 @@ def test_three_checkers_one_claim(results):
 
 
 def test_shock_speed_numbers():
-    spec = load(S / "broken-burgers-nonconservative.json")
+    spec = load(scheme_file("broken-burgers-nonconservative"))
     assert shock.rh_speed(spec, Fraction(2), Fraction(1, 2)) == Fraction(5, 4)
     assert shock.rh_speed(spec, Fraction(1), Fraction(-1, 2)) == Fraction(1, 4)
     H = checks.update(spec)
@@ -224,7 +224,7 @@ def test_shock_speed_numbers():
 def test_late_window_removes_the_start_up_offset():
     """Over [0, T] a conservative scheme shows an O(dx) error (the step relaxing into a profile shifts
     the crossing); over [T/2, T] the profile translates at the Rankine-Hugoniot speed, at every level."""
-    lf = checks.update(load(S / "burgers-lax-friedrichs.json"))
+    lf = checks.update(load(scheme_file("burgers-lax-friedrichs")))
     rows = [shock.run(lf, 2.0, 0.5, 0.25, 0.4, 0.4, n) for n in (200, 400)]
     full = [abs(r["full"] - 1.25) for r in rows]
     assert 0.45 < full[1] / full[0] < 0.55 and full[1] > 1e-4                    # offset / T ~ dx
@@ -238,7 +238,7 @@ def test_late_window_speed_agrees_across_levels(name):
     """A conservative scheme's profile translates rigidly: the late-window speed is the same at
     levels 0.2, 0.5 and 0.8 (here on the asymmetric transonic case, where the window does not move
     the profile a whole number of cells at N = 200)."""
-    H = checks.update(load(S / f"{name}.json"))
+    H = checks.update(load(scheme_file(name)))
     r = shock.run(H, 1.0, -0.5, 0.25, 0.5, 0.8, 200)
     e = np.array(r["late"]) - 0.25
     assert np.ptp(e) < shock.tol(r) / 10 and np.all(np.abs(e) < shock.tol(r) / 10)
@@ -275,7 +275,7 @@ def test_divide_difference_and_nonneg_by_form():
 
 def test_sign_cells_cover_and_agree():
     """On each closed sign cell the polynomial equals the flux (checked at exact rational points)."""
-    F = checks.numerical_flux(load(S / "burgers-rusanov.json"))
+    F = checks.numerical_flux(load(scheme_file("burgers-rusanov")))
     cells = checks.sign_cells(F)
     assert len(cells) == 8
     full = P.from_expr(F)
@@ -297,7 +297,7 @@ def test_roe_entropy_counterexample(results):
     w = e["witness"]["counterexample"]
     assert w["point"] == {"uL": "-1", "uR": "1"} and Fraction(w["Q"]) == Fraction(-2, 3)
     pt = {k: Fraction(v) for k, v in w["point"].items()}
-    assert P.evaluate(_flux_q(load(S / "broken-burgers-roe-no-entropy-fix.json")), pt) == Fraction(-2, 3)
+    assert P.evaluate(_flux_q(load(scheme_file("broken-burgers-roe-no-entropy-fix"))), pt) == Fraction(-2, 3)
     assert e["witness"]["F_star = [psi]/[v]"] == "1/6*uL*uR + 1/6*uL^2 + 1/6*uR^2"
 
 
@@ -305,7 +305,7 @@ def test_roe_entropy_counterexample(results):
 def test_entropy_certificates_hold_at_rational_points(results, name):
     """Tests the checker: a VERIFIED entropy certificate must agree with exact random data, and every
     recorded cell identity Q = (uR - uL)^2 D must hold."""
-    spec = load(S / f"{name}.json")
+    spec = load(scheme_file(name))
     Q = _flux_q(spec)
     cfl = Fraction(spec["claims"]["entropy_stability"].get("cfl", 10 ** 9))
     rng = random.Random(name)
@@ -325,7 +325,7 @@ def test_entropy_certificates_hold_at_rational_points(results, name):
 def test_lax_friedrichs_entropy_needs_the_cfl_bound():
     """D = 1/(2 lam) - (uR - uL)/12, so LxF is entropy stable iff lam*(uR - uL) <= 6: VERIFIED with
     lam*|u| <= 3, REFUTED with lam*|u| <= 4 and with no bound."""
-    spec = load(S / "burgers-lax-friedrichs.json")
+    spec = load(scheme_file("burgers-lax-friedrichs"))
     assert checks.entropy_stability(spec)["witness"]["D = Q/(uR - uL)^2"] == "1/2*lam^-1 + 1/12*uL - 1/12*uR"
     for cfl, status in (("3", checks.VERIFIED), ("4", checks.REFUTED), (None, checks.REFUTED)):
         spec["claims"]["entropy_stability"] = {"cfl": cfl} if cfl else {}
@@ -341,7 +341,7 @@ def test_entropy_stability_is_sufficient_not_necessary(results):
     """Harten's fix (delta = 1/2) gives the rarefaction, yet fails Tadmor's inequality at (-1, 1):
     its sonic viscosity delta/2 is below (uR - uL)/6 there. So REFUTED here does not mean a wrong limit."""
     assert results["burgers-roe-harten-fix"]["entropy_rarefaction"]["status"] == convergence.NOT_REFUTED
-    spec = load(S / "burgers-roe-harten-fix.json")
+    spec = load(scheme_file("burgers-roe-harten-fix"))
     spec["claims"]["entropy_stability"] = {}
     r = checks.entropy_stability(spec)
     assert r["status"] == checks.REFUTED and r["witness"]["counterexample"]["point"] == {"uL": "-1", "uR": "1"}
@@ -349,7 +349,7 @@ def test_entropy_stability_is_sufficient_not_necessary(results):
 
 
 def test_entropy_outside_the_fragment_is_unknown():
-    spec = load(S / "burgers-engquist-osher.json")
+    spec = load(scheme_file("burgers-engquist-osher"))
     # [v]/(uR - uL) not constant: UNKNOWN up to the key-path batch (F* was formed by dividing by it); the check now
     # works on Q = [psi] - [v] F and Engquist-Osher, an E-flux, is VERIFIED for this convex pair too
     spec["claims"]["entropy_stability"] = {"eta": "u^4/4", "q": "u^5/5"}
@@ -358,7 +358,7 @@ def test_entropy_outside_the_fragment_is_unknown():
     r = checks.entropy_stability(spec)
     assert r["status"] == checks.MALFORMED and "not an entropy pair" in r["detail"]
     assert r["detail"].startswith("ill-posed: entropy pair") and r["witness"]["ill_posed"]["point"]
-    adv = load(S / "advection-upwind.json")
+    adv = load(scheme_file("advection-upwind"))
     adv["claims"]["entropy_stability"] = {}
     assert checks.entropy_stability(adv)["status"] == checks.UNKNOWN            # no default pair for a*u
 
@@ -367,12 +367,12 @@ def test_roe_keeps_the_expansion_shock():
     """(-1, 1) is a fixed point of Roe's update: the L1 error is the area between step and fan, T,
     at both dt/dx (2/5 and the incommensurate 37/100). On (-1/2, 1) Roe keeps a stationary jump
     -1/2 | 1/2 and fans out above it; that limit's L1 error is T/4 = 1/16, which the error approaches."""
-    H = checks.update(load(S / "broken-burgers-roe-no-entropy-fix.json"))
+    H = checks.update(load(scheme_file("broken-burgers-roe-no-entropy-fix")))
     for lam in (0.4, 0.37):
         assert entropy.run(H, -1.0, 1.0, 0.5, 0.25, lam, 200)["L1"] == 0.25
         e = [entropy.run(H, -0.5, 1.0, 0.5, 0.25, lam, n) for n in (200, 400)]
         assert 1 / 16 < e[1]["L1"] < e[0]["L1"] < 1 / 16 + 0.008 and abs(e[1]["max_jump"] - 1) < 0.01
-    eo = checks.update(load(S / "burgers-engquist-osher.json"))
+    eo = checks.update(load(scheme_file("burgers-engquist-osher")))
     e = [entropy.run(eo, -1.0, 1.0, 0.5, 0.25, 0.37, n)["L1"] for n in (200, 400)]
     assert 0.6 < np.log2(e[0] / e[1]) < 0.9
 
@@ -476,7 +476,7 @@ def test_claims_table_is_well_formed():
             assert chk in C.GUARANTEE and rel in (C.SUFFICIENT, C.NECESSARY, C.EQUIVALENT)
             assert len(requires) <= 1 and all(C.GUARANTEE[r] == C.EXACT for r in (requires or [()])[0])
     with pytest.raises(ValueError):
-        check({**load(S / "advection-upwind.json"), "named_claims": ["stable"]})
+        check({**load(scheme_file("advection-upwind")), "named_claims": ["stable"]})
 
 
 @pytest.mark.parametrize("name", CORRECT + sorted(BROKEN))
@@ -484,7 +484,7 @@ def test_claim_verdicts(verdicts, name):
     v = verdicts[name]
     assert v and not [c for c, x in v.items() if x["verdict"] == C.INCONSISTENT]
     assert {c: x["verdict"] for c, x in v.items() if x["verdict"] in C.FAILURES} == FAILING_CLAIMS.get(name, {})
-    assert set(v) == set(load(S / f"{name}.json")["named_claims"])
+    assert set(v) == set(load(scheme_file(name))["named_claims"])
 
 
 def test_harten_is_not_refuted_by_tadmor(results, verdicts):
@@ -533,7 +533,7 @@ MONOTONE = {"advection-upwind": "1", "advection-lax-friedrichs": "1", "burgers-l
 
 
 def _with_cfl(name, c):
-    spec = load(S / f"{name}.json")
+    spec = load(scheme_file(name))
     spec["claims"]["monotone_cfl"] = c
     return spec
 
@@ -561,7 +561,7 @@ def test_monotone_specs_verified(results):
 def test_monotone_certificates_hold(results, name):
     """Tests the checker: on exact random states in the CFL region, raising one argument never lowers H;
     and every Farkas identity recorded in the witness holds in the normal form."""
-    spec, c = load(S / f"{name}.json"), Fraction(MONOTONE[name])
+    spec, c = load(scheme_file(name)), Fraction(MONOTONE[name])
     H = P.from_expr(checks.update(spec))
     rng = random.Random(name)
     burgers = spec["pde"]["flux"] != "a*u"
@@ -626,7 +626,7 @@ def test_rusanov_monotone_bound_is_one_third(results):
     spec's normal form and in an independent max() implementation. alpha = |u0| on the cell up1 < 0 < u0,
     |u0| >= |up1|, so dF/duL gains -(up1 - u0)/2. The bound is 1/3, sharper than 1/2: 1/2 is refuted too.
     The checker must never verify above 1/3, and every refutation must replay in the independent H."""
-    H = P.from_expr(checks.update(load(S / "burgers-rusanov.json")))
+    H = P.from_expr(checks.update(load(scheme_file("burgers-rusanov"))))
     at = lambda *s: P.evaluate(H, dict(zip(("um1", "u0", "up1", "lam"), s)))
     one = Fraction(1)
     lam, a, b = Fraction(9, 10), (one, one, Fraction(-9, 10)), (one, Fraction(101, 100), Fraction(-9, 10))
@@ -657,7 +657,7 @@ def test_lax_wendroff_is_not_monotone(results):
     """Godunov: a linear monotone scheme is at most first order. Lax-Wendroff is REFUTED for every
     lam in (0, 1): the coefficient of up1 is -lam*(1 - lam)/2 < 0. At lam = 1 it is the exact shift."""
     r = results["broken-advection-lax-wendroff-monotone"]["monotonicity"]
-    lam, _, x = _replay_decrease(load(S / "broken-advection-lax-wendroff-monotone.json"), r)
+    lam, _, x = _replay_decrease(load(scheme_file("broken-advection-lax-wendroff-monotone")), r)
     assert 0 < lam < 1 and x == "up1"
     assert r["witness"]["cells"][0]["partials"]["up1"]["dH/dup1"] == "-1/2*lam + 1/2*lam^2"
 
@@ -667,7 +667,7 @@ def test_roe_is_not_monotone_at_a_transonic_expansion(results):
     uL^2/2, so dH/dum1 = lam*um1 < 0. Monotonicity is only sufficient, so this alone decides nothing
     about the entropy claim; the rarefaction study refutes it, with no INCONSISTENT."""
     r = results["broken-burgers-roe-no-entropy-fix"]["monotonicity"]
-    lam, s, x = _replay_decrease(load(S / "broken-burgers-roe-no-entropy-fix.json"), r)
+    lam, s, x = _replay_decrease(load(scheme_file("broken-burgers-roe-no-entropy-fix")), r)
     assert x == "um1" and s[0] < 0 < s[1]
 
 
@@ -726,7 +726,7 @@ def _g2(spec, nu, z):
 def test_truncation_terms_replay_on_monomials(name):
     """e_q is the truncation error on u = (x - a t)^q at x = 0, dx = 1, divided by q!: recompute it from the
     spec's update evaluated at the stencil values of x^q."""
-    spec = load(S / f"{name}.json")
+    spec = load(scheme_file(name))
     a, c = linear.coefficients(spec, "t", "t")[0]
     e = linear.truncation_terms(a, c, 5)
     H = P.from_expr(checks.update(spec))
@@ -754,7 +754,7 @@ def test_truncation_orders_and_leading_terms(results):
     fake = results["broken-advection-fake-second-order"]["truncation_order"]["witness"]
     assert fake["offending_j"] == 2 and Fraction(fake["e_j_value"]) == Fraction(fake["nu_value"]) / 4 != 0
     # Lax-Wendroff claimed only first order: VERIFIED, and the extra order is reported, not a failure
-    spec = load(S / "advection-lax-wendroff.json")
+    spec = load(scheme_file("advection-lax-wendroff"))
     spec["claims"]["consistent_order"] = 1
     r = linear.truncation_order(spec)
     assert r["status"] == checks.VERIFIED and "higher than claimed" in r["detail"]
@@ -771,7 +771,7 @@ def test_tensor_bernstein():
 
 
 def _von_neumann(name, lo, hi):
-    spec = load(S / f"{name}.json")
+    spec = load(scheme_file(name))
     spec["claims"]["von_neumann_cfl"] = [lo, hi]
     return spec, linear.von_neumann(spec)
 
@@ -850,7 +850,7 @@ def test_lax_richtmyer_row(verdicts, results):
 def test_lax_richtmyer_never_fires_for_nonlinear_schemes():
     """Burgers Lax-Friedrichs with every precondition claimed: the update is not linear, so all three new
     checks are NOT_APPLICABLE and converges_order_p stays with the study."""
-    spec = load(S / "burgers-lax-friedrichs.json")
+    spec = load(scheme_file("burgers-lax-friedrichs"))
     spec["named_claims"] = ["consistent_order_p", "von_neumann_stable_under_cfl", "converges_order_p"]
     spec["claims"] = {"order": {"combined": 1}, "consistent_order": 1, "von_neumann_cfl": ["0", "1"]}
     rep = check(spec)
@@ -864,7 +864,7 @@ def test_lax_richtmyer_never_fires_for_nonlinear_schemes():
 def test_ftcs_study_can_miss_the_instability():
     """At dt/dx = 1/2 to T = 1/4 the round-off has not grown enough by N = 400 and the study sees order 1.
     The exact von Neumann check refutes stability; the judge says NOT_REFUTED, never VERIFIED or INCONSISTENT."""
-    spec = load(S / "broken-advection-ftcs.json")
+    spec = load(scheme_file("broken-advection-ftcs"))
     spec["test"] = {**spec["test"], "lam": 0.5, "T": 0.25}
     rep = check(spec)
     st = {r["check"]: r["status"] for r in rep["checks"]}

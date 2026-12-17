@@ -575,7 +575,7 @@ def test_rusanov_family_partial_is_one_minus_three_c():
         assert pn._rusanov_du0(-c, c, -c) == 1 - 3 * c
     assert pn._rusanov_du0(Fraction(-1, 3), Fraction(1, 3), Fraction(-1, 3)) == 0
     assert pn._rusanov_du0(Fraction(-334, 1000), Fraction(334, 1000), Fraction(-334, 1000)) < 0
-    r = checks.monotonicity(pn._with("burgers-rusanov", monotone_cfl="334/1000"))
+    r = checks.monotonicity(pn._with("rusanov", monotone_cfl="334/1000"))
     w = r["witness"]["counterexample"]
     assert r["status"] == checks.REFUTED and w["lam"] == "1" and w["increased"] == "u0"
     assert tuple(w["state (um1, u0, up1)"]) == pn.PAIR_334
@@ -4264,7 +4264,7 @@ def test_pass8_the_fifth_outside_read():
     e = _out("rusanov_excerpt")
     lines = pn._rusanov_excerpt_lines(e)
     assert len(lines) <= 8 and (PAPER / "rusanov_excerpt.tex").read_text() == pn._rusanov_excerpt_tex(e), HINT
-    spec = json.loads((ROOT / "schemes" / pn.EXCERPT_SPEC).read_text())
+    spec = json.loads((pn.G / pn.EXCERPT_SPEC).read_text())
     joined = " ".join(" ".join(lines).split())
     assert f'"numerical_flux": "{spec["scheme"]["numerical_flux"]}"' in joined and f'"flux": "{spec["pde"]["flux"]}"' in joined
     assert '"monotone_cfl": "1"' in joined and '"claim": "monotone_under_cfl", "relation": "same", "expected": false' in joined
@@ -4392,7 +4392,7 @@ def test_pass9_corrections_of_fact():
     assert tex.count("$\\max(a, -b)^2/2$") == 1 and "$\\max(a, -b)^2/2$ with $a = \\max(u_L, 0)$, $b = \\min(u_R, 0)$" in appendix
     assert "$\\max(a, -b)^2/2$, $a = \\max(u_L, 0)$, $b = \\min(u_R, 0)$" in (PAPER / "bench_table.tex").read_text()
     # 5. Roe with Harten's fix
-    roe = json.loads((ROOT / "schemes/burgers-roe-harten-fix.json").read_text())
+    roe = json.loads((ROOT / "specs/generated/burgers/roe-harten-fix.json").read_text())
     assert roe["params"] == {"delta": "1/2"}
     from physverify.schemes import checks
     roe["claims"]["entropy_stability"] = {}

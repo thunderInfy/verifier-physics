@@ -1,6 +1,7 @@
 """Shared, session-scoped results of the expensive checks, so a report several tests read is computed
 once per session. Each fixture returns what the uncached call would; callers get their own copy."""
 import copy
+import functools
 import io
 import json
 import subprocess
@@ -86,6 +87,27 @@ def prereg_index():
         spec.loader.exec_module(mod)
         sys.modules["prereg_index"] = mod
     return sys.modules["prereg_index"]
+
+
+@functools.cache
+def _scheme_rows() -> tuple:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_scheme_rows_measure_lean",
+                                                  ROOT / "papers" / "scheme-claims" / "measure_lean.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return tuple(mod.scheme_units())
+
+
+def scheme_rows() -> list[tuple[str, Path]]:
+    """(id, file) of every example scheme row: papers/scheme-claims/measure_lean.py's scheme_units(). The eight
+    Burgers rows are files generated from specs/burgers.json (measure_lean.REPLACED) and keep their schemes/ id."""
+    return list(_scheme_rows())
+
+
+def scheme_file(name: str) -> Path:
+    """The file of the example scheme row schemes/<name>.json (for a replaced Burgers row: its generated file)."""
+    return dict(_scheme_rows())[f"schemes/{name}.json"]
 
 
 @pytest.fixture(scope="session")

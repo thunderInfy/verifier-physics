@@ -166,7 +166,7 @@ def test_positivity_theorem_files_are_byte_identical_to_the_measured_run():
     (measure_lean.py carry), and each statement reads back as its spec's claim."""
     ml = _measure_lean()
     store = json.loads(MEASURED.read_text())
-    specs = [(str(p.relative_to(ROOT)), schemes.load(p)) for p in ml.scheme_paths()]
+    specs = [(uid, schemes.load(p)) for uid, p in ml.scheme_units()]
     B = ROOT / "benchmark" / "scheme-claims"
     specs += [(f"benchmark/scheme-claims {k}", s)
               for k, s in ml.bench_specs(B, json.loads((B / "claims.json").read_text()), bench.components)]

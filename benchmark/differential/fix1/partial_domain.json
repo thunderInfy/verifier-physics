@@ -1,6 +1,6 @@
 {
  "a": {
-  "specs": 288,
+  "specs": 280,
   "rows": [
    {
     "file": "benchmark/differential/cases.json",

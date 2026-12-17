@@ -1,7 +1,6 @@
 """Scheme certificates without Lean: statement generation, batch attribution and the fallback rules.
 (The kernel checks themselves are in tests/test_scheme_lean.py.)"""
 import copy
-import glob
 from pathlib import Path
 
 import pytest
@@ -9,9 +8,10 @@ import pytest
 from physverify import lean_backend, schemes
 from physverify.expr import parse
 from physverify.schemes import checks, lean_cert, systems
+from conftest import scheme_rows
 
 ROOT = Path(__file__).resolve().parent.parent
-SPECS = sorted(glob.glob(str(ROOT / "schemes/**/*.json"), recursive=True))
+SPECS = [str(p) for _, p in scheme_rows()]
 
 
 def _exact(spec):
@@ -53,7 +53,7 @@ def test_statements_have_no_junk_division_or_sqrt():
         lean_cert.real(parse("1/u"), {"u": "a"}, {"lam"}, [])
     roots = []
     assert "/" in lean_cert.real(parse("u/(2*lam)"), {"u": "a", "lam": "lam"}, {"lam"}, roots) and not roots
-    spec = schemes.load(ROOT / "schemes/burgers-rusanov.json")
+    spec = schemes.load(ROOT / "specs/generated/burgers/rusanov.json")
     names = [n for r in _exact(spec) for n, _, _ in lean_cert.obligations(spec, r, "t")]
     assert any(n.endswith("_sqrt") for n in names)
     stmt = next(s for r in _exact(spec) for n, s, _ in lean_cert.obligations(spec, r, "t") if n.endswith("_sqrt"))

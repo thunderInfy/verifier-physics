@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 
 from conftest import assert_on_history
+from conftest import scheme_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
@@ -1402,7 +1403,7 @@ def test_a_second_run_gives_the_same_verdict_file_and_the_command_line_reports_r
 
 # ---------------------------------------------------------------- the key file and the validation of a spec
 
-SCHEME_EXAMPLES = sorted((ROOT / "schemes").rglob("*.json"))
+SCHEME_EXAMPLES = [p for _, p in scheme_rows()]
 RECONSTRUCTION_EXAMPLES = sorted((BENCH / "reconstruction").rglob("*.json"))
 RANGE_KEYS = ("claims.positive_cfl", "claims.von_neumann_cfl", "claims.tvd_cfl", "claims[].lam",
               "claims.godunov_order_barrier.nu_range")

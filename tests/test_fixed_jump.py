@@ -11,9 +11,9 @@ from pathlib import Path
 import pytest
 
 from physverify.schemes import checks, claims as C, fixedjump, limiters, load, poly as P, shockspeed, systems
+from conftest import scheme_file, scheme_rows
 
 ROOT = Path(__file__).resolve().parents[1]
-S = ROOT / "schemes"
 CLAIMS = ("limit_is_weak_solution", "correct_shock_speed", "selects_entropy_solution")
 # freezes exactly the pairs with uL < uR (expansions): at (a, a, b) and (a, b, b) both min(., 0) terms are
 # min(b - a, 0), which is 0 iff a <= b; so 0 | 1 is a fixed point at every window, and 1 | 0 is not
@@ -38,7 +38,7 @@ def _exact(spec: dict) -> list[dict]:
 
 
 def test_quasilinear_upwind_burgers_is_refuted_with_the_pair():
-    spec = load(S / "broken-burgers-nonconservative.json")
+    spec = load(scheme_file("broken-burgers-nonconservative"))
     r = fixedjump.stationary_rh_violation(spec)
     assert r["status"] == checks.REFUTED
     w = r["witness"]
@@ -107,7 +107,7 @@ def test_identity_update_freezes_shocks_too():
 
 def test_the_jump_cell_by_hand():
     """At the jump cell u0 = 0: 0 - lam*0*(0 - 1) = 0; upstream u0 = um1 = 1, so u0 - um1 = 0."""
-    H = P.from_expr(checks.update(load(S / "broken-burgers-nonconservative.json")))
+    H = P.from_expr(checks.update(load(scheme_file("broken-burgers-nonconservative"))))
     for lam in (Fraction(1, 3), Fraction(4, 5), Fraction(7)):
         at = lambda a, b, c: P.evaluate(H, {"um1": Fraction(a), "u0": Fraction(b), "up1": Fraction(c), "lam": lam})
         assert (at(1, 1, 1), at(1, 1, 0), at(1, 0, 0), at(0, 0, 0)) == (1, 1, 0, 0)
@@ -123,8 +123,8 @@ def test_five_point_quasilinear_upwind_is_refuted():
 @pytest.mark.parametrize("spec", [
     _burgers(numerical_flux="uL^2/2"),                              # conservative upwind (for u >= 0)
     _burgers(update="u0 - lam*(u0^2/2 - um1^2/2)"),                 # the same, as an update
-    load(S / "burgers-lax-friedrichs.json"), load(S / "burgers-rusanov.json"),
-    load(S / "burgers-engquist-osher.json"), load(ROOT / "benchmark/scheme-claims/specs/burgers-godunov.json"),
+    load(scheme_file("burgers-lax-friedrichs")), load(scheme_file("burgers-rusanov")),
+    load(scheme_file("burgers-engquist-osher")), load(ROOT / "benchmark/scheme-claims/specs/burgers-godunov.json"),
 ], ids=["upwind-flux", "upwind-update", "lxf", "rusanov", "engquist-osher", "godunov"])
 def test_conservative_burgers_schemes_are_never_refuted(spec):
     assert fixedjump.stationary_rh_violation(spec)["status"] == checks.NOT_APPLICABLE
@@ -134,7 +134,7 @@ def test_conservative_burgers_schemes_are_never_refuted(spec):
 def test_roe_transonic_expansion_is_a_fixed_jump_but_a_weak_solution():
     """Roe without an entropy fix freezes -1 | 1 (a = 0 at the jump), but f(-1) = f(1): the frozen step is a
     weak solution (not the entropy one), so this check must not refute."""
-    spec = load(S / "broken-burgers-roe-no-entropy-fix.json")
+    spec = load(scheme_file("broken-burgers-roe-no-entropy-fix"))
     H = P.from_expr(checks.update(spec))
     ids = fixedjump._identities(H, checks.STENCIL, Fraction(-1), Fraction(1))
     assert not any(ids.values())                                  # it is a fixed point ...
@@ -148,7 +148,7 @@ def test_windows():
 
 
 def _scalar_specs():
-    paths = sorted(S.rglob("*.json")) + sorted((ROOT / "benchmark/scheme-claims/specs").glob("*.json"))
+    paths = [p for _, p in scheme_rows()] + sorted((ROOT / "benchmark/scheme-claims/specs").glob("*.json"))
     return [p for p in paths if not systems.is_system(load(p))]
 
 

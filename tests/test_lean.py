@@ -9,6 +9,7 @@ from physverify.core import EXCLUDED, NOT_REFUTED, REFUTED, Candidate
 from physverify.judge import judge
 from physverify.planner import plan
 from physverify.theory import load_theory
+from conftest import scheme_file, scheme_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = registry.load(sorted((ROOT / "data").glob("**/*.json")))
@@ -505,14 +506,13 @@ def test_conserved_judge_rejects_planner_tricks():
 # Every exact verdict in scope must come back "proven (Lean)" (or the per-cell label), with the same
 # status as without Lean; a wrong multiplier, flux potential or counterexample must fall back.
 
-import glob  # noqa: E402
 import time  # noqa: E402
 import types  # noqa: E402
 
 from physverify import schemes  # noqa: E402
 from physverify.schemes import checks, lean_cert, lean_planner  # noqa: E402
 
-SPECS = sorted(glob.glob(str(ROOT / "schemes/**/*.json"), recursive=True))
+SPECS = [str(p) for _, p in scheme_rows()]
 LABELS = (lean_cert.LEAN, lean_cert.LEAN_CELLS)
 
 
@@ -1260,7 +1260,7 @@ def test_whole_domain_monotonicity_accepted_and_a_dropped_cell_rejected():
     split-tree lemmas in front; with cell 1 left out of the statement (the tree keeps its leaf) it is rejected."""
     from physverify import schemes
     S = _sign_cover()
-    spec, r = S._checked(schemes.load(ROOT / "schemes" / "broken-burgers-nonconservative.json"))
+    spec, r = S._checked(schemes.load(scheme_file("broken-burgers-nonconservative")))
     good = S.whole_obligation(spec, r, "live")
     bad = S.whole_obligation(spec, r, "dropped", drop=1)
     out = lean_backend.check_batch(good + bad, preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS, timeout=1200)

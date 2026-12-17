@@ -235,7 +235,7 @@ def test_lower_dimensional_refuses_a_negative_multiplier(monkeypatch):
 # ---------------------------------------------------------------- checks.py
 
 def test_scalar_conservation(monkeypatch):
-    spec = load("schemes/broken-burgers-nonconservative.json")
+    spec = load("specs/generated/burgers/broken-nonconservative.json")
     each(monkeypatch, checks, "_changing_state", lambda: checks.conservation(spec), {
         "lam is non-zero": lambda r: (r[0], Fr(0), r[2]),
         "the total changes": lambda r: ([Fr(1)] * 4, r[1], Fr(0)),
@@ -247,7 +247,7 @@ def _recovered(update: str) -> dict:
             "named_claims": ["consistent"], "claims": {}}
 
 
-@pytest.mark.parametrize("spec,residual", [(load("schemes/broken-burgers-scaled-flux.json"), "1/200"),
+@pytest.mark.parametrize("spec,residual", [(load("specs/generated/burgers/broken-scaled-flux.json"), "1/200"),
                                            (_recovered("u0 - lam*(2*a*u0 - 2*a*um1)"), "1"),
                                            (_recovered("u0 - lam*(2*a*up1 - 2*a*um2)"), "5")],
                          ids=["declared", "recovered", "recovered-wide"])
@@ -263,7 +263,7 @@ def test_scalar_consistency(monkeypatch, spec, residual):
 
 
 def test_entropy_stability(monkeypatch):
-    spec = load("schemes/broken-burgers-roe-no-entropy-fix.json")
+    spec = load("specs/generated/burgers/broken-roe-no-entropy-fix.json")
     each(monkeypatch, checks, "_entropy_producing_point", lambda: checks.entropy_stability(spec), {
         "lam > 0": lambda r: ({**r[0], "lam": Fr(-1)}, r[1]),
         "violated relation": lambda r: ({**r[0], "uL": Fr(1), "uR": Fr(1)}, Fr(-1)),
@@ -320,7 +320,7 @@ def test_monotonicity(monkeypatch):
             assert checks.monotonicity(spec)["status"] in (checks.REFUTED, checks.UNKNOWN)
 
 
-ROE = "schemes/broken-burgers-roe-no-entropy-fix.json"
+ROE = "specs/generated/burgers/broken-roe-no-entropy-fix.json"
 MUSCL_ROE = "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json"
 
 
@@ -619,7 +619,7 @@ def test_fixed_jump_replay_is_on_the_update_as_written(monkeypatch):
     """`_identities` (normal forms in lam) says which pairs are frozen. With identities that say "frozen" for
     the pair 2 | 1 only (a Lax shock of Burgers with f(2) != f(1), which this scheme does move: H(2, 1, 1) =
     1 + lam), that pair goes to `_replay`, which evaluates the update as the spec writes it at every window."""
-    spec = load("schemes/broken-burgers-nonconservative.json")
+    spec = load("specs/generated/burgers/broken-nonconservative.json")
     for check in (fixedjump.stationary_rh_violation, fixedjump.stationary_shock_rh_violation):
         row = check(spec)
         assert row["status"] == checks.REFUTED and all(Fr(v) in (Fr(row["witness"]["uL"]), Fr(row["witness"]["uR"]))

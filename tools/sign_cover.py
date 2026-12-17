@@ -1772,8 +1772,7 @@ def unit_specs(ids: set) -> dict:
     from physverify.schemes import bench
     ml = _measure_lean()
     out = {}
-    for p in ml.scheme_paths():
-        uid = str(p.relative_to(ROOT))
+    for uid, p in ml.scheme_units():
         if uid in ids:
             out[uid] = schemes.load(p)
     B = ROOT / "benchmark" / "scheme-claims"

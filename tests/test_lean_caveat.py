@@ -4,6 +4,7 @@ when the Lean replay upgrades it. Fast: the accepted Lean labels are written by 
 from pathlib import Path
 
 from physverify.schemes import check, checks, claims as C, lean_cert as L, load
+from conftest import scheme_file
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -168,7 +169,7 @@ def test_roe_entropy_verdicts_keep_the_caveat(checked):
     """On the shipped Roe specs every exact verdict resting on entropy_stability says semi-discrete."""
     seen = 0
     for name in ("broken-burgers-roe-no-entropy-fix", "burgers-roe-harten-fix"):
-        rep = checked(load(ROOT / "schemes" / f"{name}.json"))
+        rep = checked(load(scheme_file(name)))
         for v in rep["claims"]:
             if v["guarantee"].startswith(C.EXACT) and "entropy_stability" in v["decided_by"]:
                 assert v["guarantee"] == C.EXACT + "; " + SEMI, (name, v["claim"])
