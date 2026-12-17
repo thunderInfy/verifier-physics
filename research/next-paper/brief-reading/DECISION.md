@@ -39,3 +39,27 @@ relabel it because G looks large.
   worker reports while the runs came in, before the analysis.
 - The team's CEO read only call 7 of row 11's audit (for the adjudication) before the analysis, and then the
   counts as reported from pilot.md.
+
+## Step 2: linear advection (pre-registered)
+Written 2026-12-17, after the Burgers pool (benchmark/pools/refuted-burgers.json: 37 distinct exact bases, 34 under
+the coarse reading below, gate NOT MET) and BEFORE any advection mutant was generated or any advection file was
+checked: no advection verdict had been seen. This is the "second PDE" of item 1.
+
+(a) No new operators and no edits to `physverify/pools/refuted.py` (not one line). Operators whose precondition
+    fails on a linear flux skip with their own recorded reason. If the operators cannot run on the `schemes/`
+    format without changing that module, that is reported and they are NOT adapted.
+(b) The dedup key stays as frozen (`refuted.dedup_key`), with NO PDE field. An advection base equal to a Burgers
+    base on claim, checker path and class collapses into it (undercounting is the safe direction).
+(c) The gate is MET only if BOTH readings reach >= 40 distinct exact bases over the union (Burgers mutants +
+    Burgers existing + advection mutants + advection existing): the frozen reading (`refuted.dedup_key`) and the
+    coarse reading (`physverify/pools/step2.py`, `coarse_key`: the frozen key, except that every base on claim
+    `conservative` whose class is a conservation residual the rule could not parse into a normal form, recorded by
+    refuted.py as "residual unparsed <text>", has the single class "non-conservative update"; on the committed
+    Burgers union it gives 34 against the frozen 37, tested).
+(d) This is the last extension. If either reading is under 40, the pilot closes as exploratory, the next paper
+    says so, and there is no third PDE.
+(e) The correct advection schemes are the non-broken `schemes/advection-*.json` files (read by glob, not a hand
+    list); the existing pool is the `schemes/broken-advection-*.json` files (6 today, also read by glob), checked
+    the same way as the Burgers broken rows (`refuted.judge`, operator "none (hand-written)"). The Burgers side of
+    the union is the committed refuted-burgers.json as it stands (its sha256 is recorded in the output), not a
+    rerun.
