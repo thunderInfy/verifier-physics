@@ -27,7 +27,11 @@ steps: one step later the ghost value may already differ from W's cell.
 Per-step CFL (H7v), exact on the logged accepted steps. A run's step log holds, for each step the code accepted, its
 time step dt_n and s_n = sup|f'| over the hull [min u^n, max u^n] of the values the step read, both exact rationals
 of the recorded floats. `per_step_cfl` decides c_n = dt_n/dx * s_n <= c_max and c_n < c_mono at every logged step.
-Nothing is said about rejected attempts (their result was thrown away) or about rounding inside a step."""
+The log also holds s_0* = sup|f'| over the hull [min u^0, max u^0] of the initial cells; `per_step_cfl(..., s0=)`
+decides the same bounds for c_n* = dt_n/dx * s_0*. A theorem whose CFL condition takes its speed over the initial
+data for all n is checked by the starred form: c_n passing does not imply c_n* passing (s_n < s_0* is possible,
+and s_n > s_0* when the max principle fails). Nothing is said about rejected attempts (their result was thrown
+away) or about rounding inside a step."""
 from __future__ import annotations
 
 import re
@@ -104,13 +108,17 @@ def flux_speed(flux: str):
     return None, f"not decided: no exact sup|f'| for the flux {flux!r} (only Burgers u^2/2 and linear advection)"
 
 
-def per_step_cfl(steps: list, dx: Fraction, c_max: Fraction, c_mono: Fraction) -> dict:
+def per_step_cfl(steps: list, dx: Fraction, c_max: Fraction, c_mono: Fraction, s0: Fraction | None = None) -> dict:
     """The per-step CFL check on a step log: `steps` = [(dt_n, s_n)] for the accepted steps in order, dx the cell
     width, c_max the code's own acceptance bound, c_mono the bound below which the scheme is monotone (H5's range).
     Holds iff every c_n = dt_n/dx * s_n satisfies c_n <= c_max and c_n < c_mono (strictly). Returns k_minus = min
     dt_n, k_plus = max dt_n, max_c = max c_n, eps = c_mono - max_c and, when it fails, the first failing step as
-    `witness` (n counted from 0). Every input must be a Fraction (TypeError otherwise): no float enters."""
-    for x in (dx, c_max, c_mono, *(v for st in steps for v in st)):
+    `witness` (n counted from 0). Every input must be a Fraction (TypeError otherwise): no float enters.
+    With `s0` (the initial-hull speed s_0* = sup|f'| over [min u^0, max u^0]), every s_n is replaced by s0: the
+    check is then on c_n* = dt_n/dx * s_0*, the form whose speed is fixed by the initial data for all n."""
+    if s0 is not None:
+        steps = [(dt, s0) for dt, _ in steps]
+    for x in (dx, c_max, c_mono, *([] if s0 is None else [s0]), *(v for st in steps for v in st)):
         if type(x) is not Fraction:
             raise TypeError(f"per_step_cfl takes Fractions only, got {type(x).__name__} {x!r}")
     if not steps:

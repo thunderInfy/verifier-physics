@@ -542,24 +542,32 @@ def per_step_row(scheme: dict, config: dict, flux: str) -> dict:
     except Exception as e:       # PyClaw's own refusals (a fixed dt that does not divide, CFL too large) and ours
         return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: the logged run raised {type(e).__name__}: "
                    f"{e}. {NOT_COVERED}")
-    c = Hy.per_step_cfl(r["log"], r["dx"], Fraction(repr(p["cfl_max"])), mono)
-    log = {"dx": str(r["dx"]), "accepted": r["accepted"], "rejected": r["rejected"],
+    c_max = Fraction(repr(p["cfl_max"]))
+    c = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono)
+    c0 = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono, s0=r["s0"])
+    log = {"dx": str(r["dx"]), "s0": str(r["s0"]), "accepted": r["accepted"], "rejected": r["rejected"],
            "steps": [[str(dt), str(s)] for dt, s in r["log"]]}
     if c["holds"] is None:
         return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: {c['why']}. {NOT_COVERED}", step_log=log)
     plural = lambda n, word: f"{n} {word}" + ("" if n == 1 else "s")
     nums = (f"{plural(r['accepted'], 'accepted step')}, {plural(r['rejected'], 'rejected attempt')} (not logged); Δx = {_approx(r['dx'])}; "
             f"k_- = min Δt_n = {_approx(c['k_minus'])}, k_+ = max Δt_n = {_approx(c['k_plus'])}, max c_n = "
-            f"{_approx(c['max_c'])}, ε = c_mono - max c_n = {_approx(c['eps'])} (c_max = cfl_max = "
-            f"{_approx(Fraction(repr(p['cfl_max'])))}, c_mono = {mono}, the H5 row's bound)")
+            f"{_approx(c['max_c'])}, ε = c_mono - max c_n = {_approx(c['eps'])}; initial hull: s_0* = sup|f'| over "
+            f"[min u^0, max u^0] = {_approx(r['s0'])}, max c_n* = max Δt_n/Δx · s_0* = {_approx(c0['max_c'])}, "
+            f"ε* = c_mono - max c_n* = {_approx(c0['eps'])} (c_max = cfl_max = {_approx(c_max)}, c_mono = {mono}, "
+            f"the H5 row's bound)")
     per = {k: str(c[k]) for k in ("k_minus", "k_plus", "max_c", "eps")}
-    if c["holds"]:
-        return row(CERTIFIED, LOGGED, f"per-step CFL check passed, exact on the logged accepted steps: {nums}. "
-                   f"{NOT_COVERED}", per_step=per, step_log=log)
-    w = c["witness"]
-    return row(REFUTED, LOGGED, f"per-step CFL check failed at accepted step n = {w['n']}: Δt_n = {_approx(w['dt'])}, "
-               f"s_n = {_approx(w['s'])}, c_n = {_approx(w['c'])}, {w['fails']}; {nums}. {NOT_COVERED}",
-               per_step=per, step_log=log, witness={k: str(v) for k, v in w.items()})
+    per.update(s0=str(r["s0"]), max_c_star=str(c0["max_c"]), eps_star=str(c0["eps"]))
+    if c["holds"] and c0["holds"]:
+        return row(CERTIFIED, LOGGED, f"per-step CFL check passed, exact on the logged accepted steps, with the "
+                   f"step's own speed s_n and with the initial-hull speed s_0*: {nums}. {NOT_COVERED}",
+                   per_step=per, step_log=log)
+    w, which = (c["witness"], "s_n") if not c["holds"] else (c0["witness"], "s_0*")
+    star = "" if which == "s_n" else "*"
+    return row(REFUTED, LOGGED, f"per-step CFL check failed at accepted step n = {w['n']} with speed {which}: Δt_n = "
+               f"{_approx(w['dt'])}, {which} = {_approx(w['s'])}, c_n{star} = {_approx(w['c'])}, {w['fails']}; "
+               f"{nums}. {NOT_COVERED}", per_step=per, step_log=log,
+               witness=dict({k: str(v) for k, v in w.items()}, speed=which))
 
 
 def with_per_step(scheme: dict, config: dict, flux: str) -> dict:

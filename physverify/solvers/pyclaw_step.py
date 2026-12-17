@@ -266,7 +266,9 @@ def logged_run(p: dict, flux: str = "u^2/2") -> dict:
     Fraction(solver.dt), the dt of the step just accepted (get_dt sets it at the start of the step,
     classic/solver.py:123, and nothing changes it before the accept), and s_n = sup|f'| over the hull of u^n,
     in Fraction arithmetic on the float cell values (hypotheses.flux_speed). Attempts minus accepted steps =
-    rejected. Nothing of the dt proposal is logged."""
+    rejected. Nothing of the dt proposal is logged. `s0` is the initial-hull speed s_0* = sup|f'| over [min u^0,
+    max u^0], u^0 the cells as set before the first step (for Burgers and linear advection it equals sup|f'| over
+    |u| <= max|u^0|, the set a CFL condition stated over ||u^0||_inf ranges over)."""
     from . import hypotheses as H
     speed, why = H.flux_speed(flux)
     if speed is None:
@@ -301,9 +303,10 @@ def logged_run(p: dict, flux: str = "u^2/2") -> dict:
         log.append((Fraction(float(solver.dt)), speed(seen[0])))
         return _write(sol)
     solver.before_step, solver.write_gauge_values = before, accepted
+    s0 = speed([Fraction(float(v)) for v in state.q[0]])
     for t in numpy.linspace(0.0, float(p["t_end"]), p["outputs"] + 1)[1:]:
         solver.evolve_to_time(solution, float(t))
-    return {"log": log, "dx": Fraction(dx), "accepted": len(log), "rejected": attempts[0] - len(log),
+    return {"log": log, "dx": Fraction(dx), "s0": s0, "accepted": len(log), "rejected": attempts[0] - len(log),
             "t": solution.t, "status": dict(solver.status)}
 
 

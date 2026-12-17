@@ -58,8 +58,8 @@ def test_with_per_step_only_inserts_the_row():
 def test_fixed_step_passes_trivially(reports):
     r = _rows(reports["setup_fixed_step.py"][1])["H7v"]
     assert r["status"] == V.CERTIFIED and r["assurance"] == V.LOGGED
-    assert r["reason"].startswith("per-step CFL check passed, exact on the logged accepted steps: 100 accepted steps, "
-                                  "0 rejected attempts")
+    assert r["reason"].startswith("per-step CFL check passed, exact on the logged accepted steps, with the step's own "
+                                  "speed s_n and with the initial-hull speed s_0*: 100 accepted steps, 0 rejected attempts")
     assert "variable-Δt convergence theorem we have not cited" in r["reason"]
     log, per = r["step_log"], {k: Fraction(v) for k, v in r["per_step"].items()}
     assert log["accepted"] == len(log["steps"]) == 100 and log["rejected"] == 0
@@ -67,6 +67,39 @@ def test_fixed_step_passes_trivially(reports):
     assert abs(per["max_c"] - Fraction(1, 2)) < Fraction(1, 10**12)
     assert per["eps"] == 1 - per["max_c"] > 0
     assert abs(per["k_plus"] - per["k_minus"]) < Fraction(1, 10**15)
+    # initial hull: the data take the values 1 and 0 (or within [-1, 1]), so s_0* = 1 and c_n* = c_n here
+    assert per["s0"] == Fraction(log["s0"]) == 1
+    assert per["max_c_star"] == per["max_c"] and per["eps_star"] == per["eps"]
+    assert "s_0* = sup|f'| over [min u^0, max u^0] = 1" in r["reason"]
+
+
+def test_variable_step_initial_hull(reports):
+    r = _rows(reports["setup_variable_step.py"][1])["H7v"]
+    per = {k: Fraction(v) for k, v in r["per_step"].items()}
+    assert per["s0"] == 1
+    assert per["max_c_star"] >= per["max_c"]                      # s_n <= s_0* on this run (max principle holds)
+    assert per["eps_star"] == 1 - per["max_c_star"] > 0
+    assert all(Fraction(s) <= per["s0"] for _, s in r["step_log"]["steps"])
+
+
+def test_initial_hull_form_can_fail_where_the_local_form_passes():
+    dx = Fraction(1, 100)
+    # the local speed drops to 1/2 and the code doubles dt: c_n stays 1/2, but with s_0* = 1 the second step is 1
+    steps = [(Fraction(1, 200), Fraction(1)), (Fraction(1, 100), Fraction(1, 2))]
+    local = H.per_step_cfl(steps, dx, Fraction(1), Fraction(1))
+    star = H.per_step_cfl(steps, dx, Fraction(1), Fraction(1), s0=Fraction(1))
+    assert local["holds"] is True and local["max_c"] == Fraction(1, 2)
+    assert star["holds"] is False and star["max_c"] == 1 and star["eps"] == 0
+    assert star["witness"]["n"] == 1 and star["witness"]["fails"] == "c_n >= c_mono = 1"
+    tight = H.per_step_cfl(steps, dx, Fraction(9, 10), Fraction(2), s0=Fraction(1))
+    assert tight["holds"] is False and tight["witness"]["n"] == 1 and tight["witness"]["s"] == 1
+    assert tight["witness"]["c"] == 1 and tight["witness"]["fails"] == "c_n > c_max = 9/10"
+    # and the other way: a speed above s_0* (no max principle) fails the local form only
+    up = [(Fraction(1, 200), Fraction(3))]
+    assert H.per_step_cfl(up, dx, Fraction(1), Fraction(1))["holds"] is False
+    assert H.per_step_cfl(up, dx, Fraction(1), Fraction(1), s0=Fraction(1))["holds"] is True
+    with pytest.raises(TypeError):
+        H.per_step_cfl(steps, dx, Fraction(1), Fraction(2), s0=1)
 
 
 def test_variable_step_passes(reports):
