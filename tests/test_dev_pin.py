@@ -161,8 +161,8 @@ def test_the_hashes_of_the_pin_are_those_of_the_files():
         "section 11 records the same hashes"
     # the files that did not move since the pin are still the tree's (docs/claim-kinds.md moved with the line of
     # 2026-12-11 on the meaning theorem of orbit_excluded, docs/spec-format.md with the line of 2026-12-13 on half
-    # an entropy pair and the second line of that day on three places made true of main; each is read at the
-    # checker commit above)
+    # an entropy pair and the second line of that day on three places made true of main, and with the line of
+    # 2026-12-16 on the scalar Riemann scope and the form flux_equality; each is read at the checker commit above)
     for rel in (f"{LATER}/spec_writer_brief.md", f"{LATER}/spec_keys.json"):
         assert sha(rel) == recorded[rel], rel
 

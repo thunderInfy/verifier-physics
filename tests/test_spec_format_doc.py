@@ -6,7 +6,8 @@ top-level fields, the functions, the reserved variables, the keys under `claims`
 
 `examine` runs all of it against whatever `physverify` is importable. The tests call it in this process (the
 working tree) and, as a script under `python -S` with PYTHONPATH on `physverify/` of the pinned commit, in a
-subprocess (`test_true_of_the_pin`); files are never compared.
+subprocess (`test_true_of_the_pin`); files are never compared. A block whose comment starts with "main only: "
+(the amendment of 2026-12-16: code the pin does not have) is run in this process only.
 """
 
 from __future__ import annotations
@@ -99,7 +100,17 @@ def parse_spec(spec: dict) -> None:
             parse(ident[key])
     for s in ident.get("let", {}).values():
         parse(s)
-    for cond in ident.get("domain", []):
+    # main only (the form flux_equality): the left side, the target unless it names the generated Godunov flux, and
+    # each branch's target and conditions
+    if "lhs" in ident:
+        parse(ident["lhs"])
+    if ident.get("target", "godunov") != "godunov":
+        parse(ident["target"])
+    conditions = list(ident.get("domain", []))
+    for b in ident.get("branches", []):
+        parse(b["target"])
+        conditions += b["when"]
+    for cond in conditions:
         for side in re.split(r">=|>", cond):
             parse(side)
     for d in c.get("smooth_truncation", {}).get("data", []):
@@ -131,17 +142,40 @@ def answer(comment: str, at_pin: bool) -> str:
     return then if at_pin and then else now
 
 
-def examine(text: str, at_pin: bool = False) -> dict:
+MAIN_ONLY = "main only: "
+
+
+def main_only_keys(text: str) -> set[str]:
+    """The keys of the table `main-only-keys` (the amendment of 2026-12-16, the form flux_equality): read on main,
+    by neither the pin nor the checker of the v4 pin. They are kept out of `claims-keys`, from which
+    benchmark/later_readings/spec_keys.json (the keys the pinned checker reads) is generated."""
+    return set(re.findall(r"`(claims\.[A-Za-z_0-9.]+)`", region(text, "main-only-keys")))
+
+
+def examine(text: str, at_pin: bool = False, main: bool = True) -> dict:
     """Every tagged example of the document against the importable physverify: {"file": where it was imported
     from, "failures": [what the document says and the code does not do], "counts": how many of each were run}.
-    `at_pin`: the importable physverify is that of the pin (the answers after "at dbcf669" apply)."""
+    `at_pin`: the importable physverify is that of the pin (the answers after "at dbcf669" apply). `main`: the
+    importable physverify is the working tree, so the blocks whose comment starts with "main only: " (the amendment
+    of 2026-12-16) are run too; otherwise they are left out. counts["main only"]: how many such blocks were run."""
     import physverify
     from physverify import schemes as S
     from physverify.expr import parse
 
-    bad, counts = [], {}
+    bad, counts = [], {"main only": 0}
 
-    valid = [(b, answer(c, at_pin)) for b, c in blocks(text, "json spec")]
+    def tagged(tag: str) -> list[tuple[str, str]]:
+        out = []
+        for body, comment in blocks(text, tag):
+            if comment.startswith(MAIN_ONLY):
+                if not main:
+                    continue
+                counts["main only"] += 1
+                comment = comment.removeprefix(MAIN_ONLY)
+            out.append((body, comment))
+        return out
+
+    valid = [(b, answer(c, at_pin)) for b, c in tagged("json spec")]
     # a block whose answer at the pin is an exception (the amendment of 2026-12-01) is asked there as an invalid one
     raised_at_pin = [(b, c) for b, c in valid if c.startswith("raises:")]
     valid = [(b, c) for b, c in valid if not c.startswith("raises:")]
@@ -162,7 +196,7 @@ def examine(text: str, at_pin: bool = False) -> dict:
         if got != want:
             bad.append(f"{name}: verdicts {got}, documented {want}")
 
-    invalid = [(b, answer(c, at_pin)) for b, c in blocks(text, "json invalid-spec")]
+    invalid = [(b, answer(c, at_pin)) for b, c in tagged("json invalid-spec")]
     counts["json invalid-spec"] = len(invalid)
     for body, comment in invalid + raised_at_pin:
         name = body.strip().splitlines()[0][:70]
@@ -233,20 +267,23 @@ def examine(text: str, at_pin: bool = False) -> dict:
     return {"file": physverify.__file__, "failures": bad, "counts": counts}
 
 
-def unread_keys(text: str, source_dir: Path, absent: frozenset[str] = frozenset()) -> list[str]:
+def unread_keys(text: str, source_dir: Path, absent: frozenset[str] = frozenset(), main: bool = False) -> list[str]:
     """The documented keys under `claims`, and the documented top-level fields, that the scheme code under
     `source_dir` never reads: a component that occurs nowhere as a string literal (the test of
-    tests/test_claimkinds.py for the registry's keys). The keys of a kind in `absent` are not asked."""
+    tests/test_claimkinds.py for the registry's keys). The keys of a kind in `absent` are not asked; the keys of
+    the main-only table only when `main` (the code is the working tree)."""
     code = "\n".join(p.read_text() for p in sorted(source_dir.glob("*.py")))
     fields = [name for r in rows(region(text, "top-level")) for name in ticked(r[0])]
-    return [key for key in sorted(claims_keys(text, absent)) + fields
+    keys = claims_keys(text, absent) | (main_only_keys(text) if main else set())
+    return [key for key in sorted(keys) + fields
             for part in key.removeprefix("claims.").split(".") if f'"{part}"' not in code]
 
 
 if __name__ == "__main__":                               # the subprocess of test_true_of_the_pin
     doc, source, old = Path(sys.argv[1]).read_text(), Path(sys.argv[2]), sys.argv[3] == "old"
     absent = absent_kinds(doc)
-    print(json.dumps({**examine(doc, at_pin=old), "unread": unread_keys(doc, source, absent), "absent": sorted(absent)}))
+    print(json.dumps({**examine(doc, at_pin=old, main=False), "unread": unread_keys(doc, source, absent),
+                      "absent": sorted(absent)}))
     sys.exit(0)
 
 
@@ -274,10 +311,15 @@ def test_every_tagged_example_does_what_the_document_says():
     assert Path(got["file"]).resolve().is_relative_to(ROOT)
     assert got["failures"] == []
     assert all(got["counts"][k] >= n for k, n in MINIMUM.items()), got["counts"]
+    assert got["counts"]["main only"] >= 4, got["counts"]          # the blocks of the amendment of 2026-12-16 ran
 
 
 def test_documented_keys_and_fields_are_read_by_the_code():
-    assert unread_keys(TEXT, ROOT / "physverify/schemes") == []
+    assert unread_keys(TEXT, ROOT / "physverify/schemes", main=True) == []
+    # the main-only keys are there, and none of them is in the table the key file of the pinned checker comes from
+    assert main_only_keys(TEXT) == {"claims.stated_identity.lhs", "claims.stated_identity.target",
+                                    "claims.stated_identity.branches"}
+    assert not main_only_keys(TEXT) & claims_keys(TEXT)
 
 
 def test_every_param_key_of_the_claim_kinds_table_is_documented():
@@ -366,7 +408,8 @@ def test_true_of_the_pin(tmp_path, which):
     """The document against `physverify/` of a pinned commit, extracted and imported in a subprocess: every
     tagged example behaves as documented there, and every documented key and field is read by that code.
     `old`: dbcf669, with the answers after "at dbcf669" and without the keys of the seven class kinds it does not
-    have. `v4`: the checker of the pin of outside set 4, with the first answers and every key."""
+    have. `v4`: the checker of the pin of outside set 4, with the first answers and every key. Neither has the
+    code of the amendment of 2026-12-16: both leave out the "main only: " blocks and the keys of the main-only table."""
     commit = PIN if which == "old" else _v4_checker()
     _require_pin(commit)
     archive = subprocess.run(["git", "archive", commit, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
@@ -381,6 +424,7 @@ def test_true_of_the_pin(tmp_path, which):
     assert got["failures"] == []
     assert got["unread"] == []
     assert all(got["counts"][k] >= n for k, n in MINIMUM.items()), got["counts"]
+    assert got["counts"]["main only"] == 0, got["counts"]
     # at dbcf669 the seven class kinds and the two added after the v4 pin are skipped; at the checker of the v4 pin
     # those two (2026-12-02: Harten's lemma from the incremental form) and no other
     assert set(AFTER_V4) <= set(got["absent"]), got["absent"]

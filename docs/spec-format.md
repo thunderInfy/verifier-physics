@@ -8,17 +8,17 @@ separate validation step: a field is read when a check needs it, so a mistake is
 [claim-kinds.md](claim-kinds.md), layer `schemes`. Reconstruction specs (`python -m physverify.reconstruction`)
 have another format: [reconstruction-spec-format.md](reconstruction-spec-format.md).
 
-Everything here is true of commit dbcf669 of main, called the pin below ([section 7](#7-true-of-commit-dbcf669)).
-Where the pin answers wrongly, the answer is described as it is and marked "a fault of the pin". Except: the
-amendment of 2026-12-01 (section 4) describes the answers to ill-posed input as the checker gives them after
-it, with the pin's answer beside them; and the seven class kinds added after dbcf669 (1.4) are not in the pin's
-code: their keys and rows are true of the checker the pin file of outside set 4 names
-(its `checker_commit`), as is everything else here ([section 7](#7-true-of-commit-dbcf669)).
+Everything here is true of commit dbcf669 of main, called the pin below (section 7). Where the pin answers wrongly,
+the answer is described as it is and marked "a fault of the pin". Except: the amendment of 2026-12-01 (section 4)
+describes the answers to ill-posed input as the checker gives them after it, with the pin's answer beside them; and
+the seven class kinds added after dbcf669 (1.4) are not in the pin's code: their keys and rows are true of the
+checker the pin file of outside set 4 names (its `checker_commit`), as is everything else here (section 7).
+Sentences marked "main only" (the amendment of 2026-12-16, section 4) are true of main after dbcf669 only.
 
 Tagged blocks are tested (`tests/test_spec_format_doc.py`): `json spec` parses and gives the verdicts in the
 comment under it (and, where the comment goes on with "at dbcf669", the pin's answer at the pin), `json
 invalid-spec` raises what its comment says, `expr valid` / `expr invalid` go through the
-expression parser.
+expression parser. A block whose comment starts with "main only:" is run on the working tree only.
 
 ## 1. Top-level fields
 
@@ -384,17 +384,17 @@ conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu
 | `claims.shock_speed.x0` | number | position of the jump on [0, 1]; default `"1/4"` |
 | `claims.entropy_rarefaction.cases` | list, required in the block | Riemann problems with uL < uR: each `{"uL", "uR", "T"}`. Burgers' flux only |
 | `claims.entropy_rarefaction.x0`, `claims.entropy_rarefaction.lams` | number; list | jump position, default `"1/2"`; the dt/dx values, default `["2/5", "37/100"]` |
-| `claims.riemann.g`, `claims.riemann.cfl`, `claims.riemann.cases` | number; number; list | all three required in the block. g: gravity in the runs. cfl: the claimed CFL number c, lam*(abs(u) + sqrt(g h)) <= c. cases: each `{"hL", "uL", "hR", "uR", "T"}` (depth and velocity), with optional `"name"` and `"lams"` |
+| `claims.riemann.g`, `claims.riemann.cfl`, `claims.riemann.cases` | number; number; list | shallow water: all three required in the block. g: gravity in the runs. cfl: the claimed CFL number c, lam*(abs(u) + sqrt(g h)) <= c. cases: each `{"hL", "uL", "hR", "uR", "T"}` (depth and velocity), with optional `"name"` and `"lams"`. Main only, a scalar spec (Burgers' flux u^2/2 only): g is not read; cases is required, each `{"uL", "uR", "T"}` with optional `"name"` and `"lams"`; cfl absent makes the row `UNKNOWN`; T > 0 and 0 < lam*max(abs(uL), abs(uR)) <= c are checked exactly for each case and lam |
 | `claims.riemann.x0`, `claims.riemann.lams` | number; list | defaults `"1/2"`, `["2/5", "37/100"]` |
-| `claims.stated_identity.form` | string | `"entropy_balance"`, `"entropy_pair"`, `"viscosity_form"` or `"amplification"` |
+| `claims.stated_identity.form` | string | `"entropy_balance"`, `"entropy_pair"`, `"viscosity_form"` or `"amplification"`; main only, also `"flux_equality"` |
 | `claims.stated_identity.eta` | expression in `u` | required by `entropy_balance` and `entropy_pair` |
 | `claims.stated_identity.q` | expression in `u` | required by `entropy_pair`: q' = eta' f' |
 | `claims.stated_identity.entropy_flux` | expression in `uL`, `uR` | required by `entropy_balance`: the printed numerical entropy flux |
 | `claims.stated_identity.dissipation` | expression in `um1`, `u0`, `up1` | `entropy_balance`: the printed right side times dx; default 0 |
 | `claims.stated_identity.Q` | expression in `uL`, `uR`, `lam`, `nu` | required by `viscosity_form`: F = (f(uL) + f(uR))/2 - Q (uR - uL)/2 |
 | `claims.stated_identity.g` | expression in `nu`, `z` only | required by `amplification`: the printed symbol of a linear update |
-| `claims.stated_identity.let` | object, name to expression | names substituted, in order, into later entries and into the stated expressions |
-| `claims.stated_identity.domain` | list of strings | conditions `"p > q"` or `"p >= q"`; a refuting point satisfies them |
+| `claims.stated_identity.let` | object, name to expression | names substituted, in order, into later entries and into the stated expressions. Main only, in `flux_equality`: also into `lhs`, the targets and the conditions of `branches`; a let named like `u`, `uL`, `uR`, `lam`, `nu` or a param makes the row `UNKNOWN` |
+| `claims.stated_identity.domain` | list of strings | conditions `"p > q"` or `"p >= q"`; a refuting point satisfies them. Main only, in `flux_equality`: each condition (and each condition of `branches`) affine in the variables, or the row is `UNKNOWN`; the claim is about the states of the domain where every denominator the block writes (in LHS, the targets and the conditions) is non-zero |
 | `claims.ssp.method`, `claims.ssp.property`, `claims.ssp.cfl` | method (1.3); string; number | all required. property: `"positivity"`, `"tvd"` or `"max_principle"` (the global one: between the smallest and the largest value of the data). The claim is for nu in [0, cfl] |
 | `claims.ssp_class.stages`, `claims.ssp_class.c` | integer >= 1; number > 0 | the stage count s; the step ratio, dt <= c dt_FE |
 | `claims.ssp_class.families` | list of strings | named sets of conditions: `"alpha_nonneg"`, `"beta_nonneg"`, `"alpha_row_sums_1"`, `"ratio_c"` (c beta_ik <= alpha_ik), `"abs_ratio_c"` (c abs(beta_ik) <= alpha_ik) |
@@ -427,6 +427,17 @@ conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu
 "Absent: `NOT_APPLICABLE`" means: `positivity` runs for every scalar spec and gives that row without its key.
 The other checks run when their key is present or their claim is named, so a named claim without its key gets a
 `NOT_APPLICABLE` row and is `UNKNOWN`; with neither there is no row.
+
+Main only, the form `flux_equality` reads three more keys of `stated_identity`. They are kept out of the table
+above, which lists the keys the pinned checker reads:
+
+<!-- main-only-keys:begin -->
+| Key | Type | Meaning, default |
+|---|---|---|
+| `claims.stated_identity.lhs` | expression in `uL`, `uR`, `lam` and the params | the left side; default `scheme.numerical_flux` (with neither, the row is `UNKNOWN`) |
+| `claims.stated_identity.target` | expression as `lhs`, or `"godunov"` | the right side. `"godunov"`: the exact Godunov flux of `pde.flux`, generated as five branches, for a quadratic flux a*u^2 + b*u + c with rational a != 0 written without a denominator or sqrt only (any other flux: `UNKNOWN`). Exactly one of `target` and `branches` (both or neither: `UNKNOWN`) |
+| `claims.stated_identity.branches` | non-empty list of objects | instead of `target`: each `{"when": [conditions], "target": expression}`, conditions as in `domain`. LHS equals the target of each branch on the states of the domain where its conditions hold; a state of the domain that no branch covers (and where LHS has a value) makes the row `MALFORMED`, a gap, not a counterexample |
+<!-- main-only-keys:end -->
 
 ### 3.3 The keys of each claim kind
 
@@ -474,6 +485,54 @@ sufficient rows that can verify the claim.
 
 A study block (`shock_speed`, `entropy_rarefaction`, `riemann`) runs whenever it is present, named claim or
 not; it is a float run on several grids and is slow next to the exact checks.
+
+Main only: the form `flux_equality` states that an expression equals a target, for a scalar spec: `lhs` (an
+expression in `uL`, `uR`, `lam` and the params; default `scheme.numerical_flux`) minus the target vanishes at
+every state of `domain` at which every denominator the block writes is non-zero (3.2). The target is an
+expression, the string `"godunov"` (the exact Godunov flux of `pde.flux`, generated as five branches, for a
+quadratic flux only), or `branches` instead of `target`, each a target under its own conditions. The decision is
+exact, in rational arithmetic; a `REFUTED` row names the state, the branch, the two values and their difference.
+The Godunov flux of Burgers' equation written with `max` and `min`:
+
+```json spec
+{"name": "the Godunov flux of Burgers written with max and min", "pde": {"flux": "u^2/2"},
+ "scheme": {"numerical_flux": "max(max(uL, 0)^2/2, min(uR, 0)^2/2)"}, "named_claims": ["stated_identity"],
+ "claims": {"stated_identity": {"form": "flux_equality", "target": "godunov"}}}
+```
+<!-- main only: verdicts: stated_identity=VERIFIED -->
+
+Murman-Roe's flux is not Godunov's at a transonic rarefaction; the row's witness is uL = -2, uR = 1, where the
+flux is 1/2 and Godunov's is f(0) = 0:
+
+```json spec
+{"name": "Murman-Roe against Godunov on transonic rarefactions", "pde": {"flux": "u^2/2"},
+ "scheme": {"numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"}, "named_claims": ["stated_identity"],
+ "claims": {"stated_identity": {"form": "flux_equality", "target": "godunov", "domain": ["0 > uL", "uR > 0"]}}}
+```
+<!-- main only: verdicts: stated_identity=REFUTED -->
+
+A denominator that vanishes somewhere leaves those states out of the claim: (uR - uL)/(uR - uL) = 1 is
+`VERIFIED`, with the assumption line "every denominator of the stated expressions is non-zero: uR - uL != 0",
+and the same left side against the target `uL` is `REFUTED` at uL = 0, uR = 1/4, a state where uR - uL is not 0.
+
+```json spec
+{"name": "a denominator 0 at uL = uR: the states where it is 0 are not in the claim", "pde": {"flux": "u^2/2"},
+ "scheme": {"numerical_flux": "(uL^2 + uR^2)/4"}, "named_claims": ["stated_identity"],
+ "claims": {"stated_identity": {"form": "flux_equality", "lhs": "(uR - uL)/(uR - uL)", "target": "1"}}}
+```
+<!-- main only: verdicts: stated_identity=VERIFIED -->
+
+Main only: a scalar spec with a `claims.riemann` block runs the float study `riemann_l1` for Burgers' flux u^2/2
+(3.2, 3.5). It bears on `converges_to_riemann_solution` as a necessary row, so the claim is at best
+`NOT_REFUTED`, never `VERIFIED`. On the transonic rarefaction from uL = -1/2 to uR = 1 the L1 error of
+Murman-Roe's flux settles at a non-zero value, so the row reads its limit as not the entropy solution:
+
+```json spec
+{"name": "Murman-Roe, Burgers: a transonic rarefaction", "pde": {"flux": "u^2/2"},
+ "scheme": {"numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"}, "named_claims": ["converges_to_riemann_solution"],
+ "claims": {"riemann": {"cfl": "1", "cases": [{"name": "transonic", "uL": "-1/2", "uR": "1", "T": "1/7"}]}}}
+```
+<!-- main only: verdicts: converges_to_riemann_solution=REFUTED_EMPIRICALLY -->
 
 ### 3.4 Verdicts
 
@@ -534,7 +593,7 @@ points (`um2`..`up2`, a flux in `uLL`..`uRR`) unless a row says otherwise. Form:
 | `tv_increase`, `max_principle_violation` | `tvd_under_cfl` N; `local_max_principle_under_cfl` N | a*u | any; a search over a fixed list of periodic states at eight nu of the range |
 | `truncation_branches`, `truncation_smooth_data` | `truncation_order_smooth_data` S; N | a*u | any, limiter schemes included |
 | `ssp`, `ssp_linear`, `ssp_violation` | `ssp_preserves` S; E; N | a*u (`ssp_linear`: linear) | a forward-Euler step (1.1) |
-| `stated_identity` | `stated_identity` E | `entropy_pair`: any, the scheme is not read; `amplification`: linear | `viscosity_form`, `entropy_balance`: F, two-point |
+| `stated_identity` | `stated_identity` E | `entropy_pair`: any, the scheme is not read; `amplification`: linear; main only, `flux_equality`: any scalar flux (a system gets no row), and a quadratic one for the target `"godunov"` | `viscosity_form`, `entropy_balance`: F, two-point; main only, `flux_equality`: `lhs`, or F; any name in them that is no param or let is a variable of the identity (`lam` > 0) |
 | `flux_lipschitz` | needed by the rows above that name it | any | F, or a three-point update |
 | `shock_scope_monotone`, `shock_scope_tvd` | needed by the S rows of `correct_shock_speed`: every dt/dx of `shock_speed.cases` inside the verified `monotone_cfl` bound, or `tvd_cfl` range | as `monotonicity`; a*u | any |
 | `order/combined`, `order/space`, `order/time` | `converges_order_p` N | any (the test problems are for a*u and u^2/2) | any; float. `space` and `time` need an update that is linear in `lam` (else `UNKNOWN`) |
@@ -543,7 +602,7 @@ points (`um2`..`up2`, a flux in `uLL`..`uRR`) unless a row says otherwise. Form:
 | `entropy_rarefaction` | `selects_entropy_solution` N | u^2/2 only | any; float |
 | `hyperbolicity` | `hyperbolic` E | a system of two components | reads the PDE only |
 | `depth_positivity_exact`, `depth_positivity` | `positive_depth_under_cfl` E; N (float) | shallow water | three points |
-| `riemann_l1` | `converges_to_riemann_solution` N | shallow water | three points; float |
+| `riemann_l1` | `converges_to_riemann_solution` N | shallow water; main only, also a scalar spec with Burgers' flux u^2/2 (any other flux: `UNKNOWN`) | shallow water: three points; main only, scalar: any form, up to five points; float |
 | `ssp_class`, `ssp_coefficient`, `monotone_class`, `limiter_class` | `ssp_class_preserves`, `ssp_coefficient`, `tvd_monotone_class`, `tvd_limiter_class`, each E | none | no scheme is read (1.4) |
 
 So `tvd_under_cfl` of a limiter flux is judged by `tvd_harten` and `tv_increase`. `tvd_harten` certifies
@@ -635,21 +694,29 @@ pin answered `VERIFIED`, `UNKNOWN` or raised. The rows and blocks below give the
 whose answer changed gives the pin's answer after "at dbcf669", and `tests/test_spec_format_doc.py` checks
 both.
 
+**Amendment of 2026-12-16.** Two things this document did not describe exist on main after dbcf669, and at
+neither the pin nor the checker of the pin of outside set 4: the Riemann study of a scalar spec, `riemann_l1` for
+Burgers' flux u^2/2 (`physverify/schemes/scalar_riemann.py`; 3.2, 3.3, 3.5), and the form `flux_equality` of
+`stated_identity` (`physverify/schemes/flux_equality.py`; 3.2, 3.3, 3.5). Every sentence about them says "main
+only", and so does the comment under each of their blocks, which `tests/test_spec_format_doc.py` runs on the
+working tree only; the message of a main-only row below is the exception's text on main.
+
 Raises (the message is the exception's text at the pin):
 
 | Mistake | Exception |
 |---|---|
 | the file is not JSON | `json.JSONDecodeError` |
 | a name in `named_claims` that is no claim kind of the layer | `ValueError: unknown named claims ['...']; known: [...]` |
-| an expression of `pde` or `scheme` that does not parse | `ValueError` with a message of 2.1 |
+| an expression of `pde` or `scheme` that does not parse; main only, an expression of a `flux_equality` block (`lhs`, a target, a `let`) that does not parse | `ValueError` with a message of 2.1 |
 | no `pde`, or no `scheme`, in a spec with a scheme claim; a `scheme` with neither field | `KeyError: 'pde'`, `KeyError: 'scheme'`, `KeyError: 'update'` |
 | a symbol in a scalar update that is no stencil name, `lam` or param | `KeyError: '<the symbol>'` |
 | a range that is not a list of two | `ValueError: not enough values to unpack (expected 2, got 1)` |
 | a number that is none (in a range, a case) | `ValueError: Invalid literal for Fraction: '...'` |
 | `consistent_order` that is no integer | `ValueError: invalid literal for int() with base 10: '...'` |
-| a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann`: `g`, `cfl`, `cases`; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
+| a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann` of a system: `g`, `cfl`, `cases`; main only, `riemann` of a scalar spec: `cases`, and `uL`, `uR`, `T` in each case; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
 | `smooth_truncation` given as a number | `TypeError: 'int' object is not subscriptable` |
-| an entry of `stated_identity.domain` without `>` or `>=` | `ValueError: not enough values to unpack (expected 2, got 1)`; at the pin only when the identity does not hold: there the domain was not read when it holds, and the claim was `VERIFIED` |
+| an entry of `stated_identity.domain` without `>` or `>=` | `ValueError: not enough values to unpack (expected 2, got 1)`; at the pin only when the identity does not hold: there the domain was not read when it holds, and the claim was `VERIFIED`. Main only, the same in `flux_equality`, whether the identity holds or not |
+| main only, an entry of a `flux_equality` domain that is no string | `TypeError: argument of type 'int' is not iterable` (for a number) |
 | a system: a constraint other than `"positive"`; lists of different lengths; a list flux without `pde.state` | `ValueError: unsupported domain constraints {...}; only "positive" (> 0) is supported`; `ValueError: state, flux and numerical flux must have the same number of components`; `KeyError: 'state'` |
 
 ```json invalid-spec
@@ -674,9 +741,12 @@ Does not raise:
 |---|---|
 | a value in `params` that is no number; an expression that divides by something identically zero | the spec is not judged: one row `defined`, `MALFORMED` ("ill-posed: ...", naming the field), and every named claim `MALFORMED` (at the pin: `UNKNOWN` and `UNKNOWN`) |
 | an expression outside the exact fragment (2.2) | the exact rows that meet it are `UNKNOWN`, with the reason |
-| a denominator that involves a state variable | every claim about all states is `MALFORMED` when the denominator is exactly 0 at a rational state (the witness: that state); `UNKNOWN` when no such state is found (`uR^2 + 1`): a check that reads the denominator says "division by a sum is outside the polynomial fragment" ("division by a square root" for one), and a check that would be `VERIFIED` without reading it (hyperbolicity, with the sum in the numerical flux; consistency and conservation, with it in a stated identity) says that the claim as stated is not decided and what holds where the denominator is non-zero (at the pin: `UNKNOWN` in both cases) |
+| a denominator that involves a state variable | every claim about all states is `MALFORMED` when the denominator is exactly 0 at a rational state (the witness: that state); `UNKNOWN` when no such state is found (`uR^2 + 1`): a check that reads the denominator says "division by a sum is outside the polynomial fragment" ("division by a square root" for one), and a check that would be `VERIFIED` without reading it (hyperbolicity, with the sum in the numerical flux; consistency and conservation, with it in a stated identity) says that the claim as stated is not decided and what holds where the denominator is non-zero (at the pin: `UNKNOWN` in both cases). Main only, in a `flux_equality` block: the claim is about the states of its domain where every denominator it writes is non-zero, so a denominator that is 0 somewhere is decided there (the third block of `flux_equality` in 3.3); a domain with no such state makes the `stated_identity` row `MALFORMED`, "ill-posed: empty domain", naming the denominator |
 | a named claim without its key under `claims`; a misspelt key | the check is `NOT_APPLICABLE`, the claim `UNKNOWN` |
 | an unknown `form`, `method`, `property`, family or `relation`; a class condition or piece that does not parse; `stages` or `c` missing | an `UNKNOWN` row with the reason |
+| main only, in a `flux_equality` block: both or neither of `target` and `branches`; `branches` empty, or a branch that is not `{"when": [...], "target": ...}`; a condition of a branch that is no string or has no `>`; an expression that is no string; a `let` named like a variable or a param; no `lhs` and no `scheme.numerical_flux`; the target `"godunov"` for a flux that is not quadratic; a condition that is not affine | the `stated_identity` row `UNKNOWN` with the reason, the claim `UNKNOWN` |
+| main only, `branches` of `flux_equality` that leave a state of the domain uncovered | the `stated_identity` row `MALFORMED`, "ill-posed: the branches do not cover the stated domain", with the state and the value of LHS there as the witness (`gap`); the claim `MALFORMED`, never `REFUTED` |
+| main only, a scalar `riemann` block for a flux other than u^2/2, without `cfl`, or with a case and lam where lam*max(abs(uL), abs(uR)) is above `cfl` | the `riemann_l1` row `UNKNOWN` with the reason, the claim `UNKNOWN` |
 | a check outside its scope (3.5): positivity for a nonlinear flux, Tadmor's check for an update or a four-point flux | `NOT_APPLICABLE` or `UNKNOWN`, the claim `UNKNOWN` |
 | lo > hi in `positive_cfl`, `tvd_cfl` or `von_neumann_cfl` | `MALFORMED`, "ill-posed: empty CFL range", with the range as the witness, for a flux and for an `update`. At the pin: `positive_cfl` was not tested (`VERIFIED` when the coefficients are >= 0 at both ends, else `UNKNOWN`), `von_neumann_cfl` gave `UNKNOWN`, and `tvd_cfl` raised `ValueError: empty interval` for a numerical flux that the second certificate of `tvd_harten` reads (f = a*u, a > 0: upwind, Lax-Friedrichs, the minmod flux of 1.1) and could read `VERIFIED` for an `update` |
 | c < 0 in `monotone_cfl` or `entropy_stability.cfl`; `ssp.cfl` < 0; `nu_max` <= 0 | `MALFORMED` for the first two, "ill-posed: empty set of states", with the bound as the witness (at the pin: no message, and upwind with `monotone_cfl` `"-1"` read `VERIFIED`). c = 0 leaves one point and is not refused. `UNKNOWN` for the others ("negative CFL bound", "nu_max must be > 0") |
@@ -719,7 +789,8 @@ A spec is one scheme with one set of numbers. Where the sentence is more general
 verdict is about the spec:
 
 - the flux f: "a scalar conservation law" becomes `a*u` or `u^2/2`; the limiter checks, positivity, von Neumann,
-  truncation order and the linear TVD checks exist for f = a*u only, the rarefaction study for u^2/2 only;
+  truncation order and the linear TVD checks exist for f = a*u only, the rarefaction study for u^2/2 only
+  (main only: so does the Riemann study of a scalar spec);
 - the value and the sign of every constant: a speed `a`, an entropy-fix `delta`; "for a > 0" becomes `a = 1`;
 - the numerical flux itself: "a monotone flux", "any limiter in Sweby's region" become one flux, unless the
   claim is a class claim (1.4);
@@ -785,3 +856,6 @@ differ on ill-posed input: a block whose comment goes on with "at dbcf669" is ch
 the pin and against the first answer on the working tree. At the pin the keys of the seven class kinds it does
 not have are not asked (a kind of the table that the pin's `claims` does not list). The same test runs the
 document against the checker the pin file of outside set 4 names (its `checker_commit`), with the first answers and every key.
+A block whose comment starts with "main only:" (the amendment of 2026-12-16) is run on the working tree only,
+and the keys of the main-only table of 3.2 (`claims.stated_identity.lhs`, `.target`, `.branches`) are asked of
+the working tree only, not of the pin or that checker.

@@ -118,6 +118,10 @@ SHOCK_CASE = {"uL": "1", "uR": "0", "T": "1", "lam": "4/5"}
 SSP_CLASS = {"stages": 1, "c": "1", "conditions": ["alpha_10 = 1", "beta_10 >= 0", "beta_10 <= alpha_10"]}
 LIMITER_CLASS = {"nu_max": "1", "zero_for_nonpositive_r": True, "pieces": [{"on": "(0, inf)", "lo": "0", "hi": "2*r/(1 + r)"}]}
 MONOTONE_CONDITIONS = ["lam >= 0", "a_lo >= 0", "b_hi <= 0", "lam*(a_hi - b_lo) <= 1"]
+# main only (the amendment of 2026-12-16): Murman-Roe and the Godunov flux of Burgers, the fluxes of 1.1
+MURMAN = "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
+GODMAX = "max(max(uL, 0)^2/2, min(uR, 0)^2/2)"
+TRANSONIC = {"name": "transonic", "uL": "-1/2", "uR": "1", "T": "1/7"}
 
 
 def spec(base: dict, named: list[str], claims: dict | None = None, drop: tuple[str, ...] = (), **top) -> dict:
@@ -134,6 +138,18 @@ def spec(base: dict, named: list[str], claims: dict | None = None, drop: tuple[s
 
 def without(d: dict, key: str) -> dict:
     return {k: v for k, v in d.items() if k != key}
+
+
+def flux_equality(block: dict, flux: str = MURMAN, pde_flux: str = "u^2/2") -> dict:
+    """Main only: a scalar spec with this `flux_equality` block of `stated_identity`."""
+    return spec({"pde": {"flux": pde_flux}, "scheme": {"numerical_flux": flux}}, ["stated_identity"],
+                {"stated_identity": {"form": "flux_equality", **block}})
+
+
+def scalar_riemann(riemann: dict, flux: str = MURMAN, pde_flux: str = "u^2/2") -> dict:
+    """Main only: a scalar spec with this `riemann` block (the study `riemann_l1`)."""
+    return spec({"pde": {"flux": pde_flux}, "scheme": {"numerical_flux": flux}}, ["converges_to_riemann_solution"],
+                {"riemann": riemann})
 
 
 def run(tmp_path: Path, s) -> dict:
@@ -234,6 +250,26 @@ RAISES_CASES = [
            spec(SW, ["consistent"], pde={**SW["pde"], "flux": ["m"]}), item=1),
     Raises("system list flux without state", "a system:",
            spec(SW, ["consistent"], pde=without(SW["pde"], "state")), item=2, fill="state"),
+    # main only: the amendment of 2026-12-16
+    Raises("flux_equality target does not parse", "an expression of `pde` or `scheme`",
+           flux_equality({"target": "uL +"})),
+    Raises("flux_equality lhs does not parse", "an expression of `pde` or `scheme`",
+           flux_equality({"lhs": "uL +", "target": "uL"})),
+    Raises("flux_equality let does not parse", "an expression of `pde` or `scheme`",
+           flux_equality({"let": {"w": "uL +"}, "target": "godunov"})),
+    Raises("scalar riemann without cases", "a required key missing", scalar_riemann({"cfl": "1"}), fill="cases"),
+    Raises("scalar riemann case without uL", "a required key missing",
+           scalar_riemann({"cfl": "1", "cases": [without(TRANSONIC, "uL")]}), fill="uL"),
+    Raises("scalar riemann case without uR", "a required key missing",
+           scalar_riemann({"cfl": "1", "cases": [without(TRANSONIC, "uR")]}), fill="uR"),
+    Raises("scalar riemann case without T", "a required key missing",
+           scalar_riemann({"cfl": "1", "cases": [without(TRANSONIC, "T")]}), fill="T"),
+    Raises("flux_equality domain without >, identity true", "an entry of `stated_identity.domain`",
+           flux_equality({"target": "godunov", "domain": ["uL"]}, flux=GODMAX)),
+    Raises("flux_equality domain without >, identity false", "an entry of `stated_identity.domain`",
+           flux_equality({"target": "godunov", "domain": ["uL"]})),
+    Raises("flux_equality domain entry a number", "main only, an entry of a `flux_equality` domain",
+           flux_equality({"target": "godunov", "domain": [3]})),
 ]
 
 
@@ -412,6 +448,72 @@ REPORT_CASES += [
     Report("monotone_cfl that is no number", "`monotone_cfl` that is no number",
            spec(LIN, ["monotone_under_cfl"], {"monotone_cfl": "x"}), {"monotone_under_cfl": "UNKNOWN"},
            {"monotonicity": ("UNKNOWN", "claims.monotone_cfl = 'x' is no number")}),
+]
+
+# main only: the amendment of 2026-12-16
+FE_REFUSED = [
+    ("both target and branches",
+     {"target": "godunov", "branches": [{"when": ["uL > 0"], "target": "uL^2/2"}]},
+     "flux_equality needs exactly one of target and branches"),
+    ("neither target nor branches", {}, "flux_equality needs exactly one of target and branches"),
+    ("branches empty", {"branches": []}, "branches is empty"),
+    ("a branch without when", {"branches": [{"target": "uL"}]}, "expected {'when': [conditions], 'target': expression}"),
+    ("a branch that is a string", {"branches": ["uL"]}, "expected {'when': [conditions], 'target': expression}"),
+    ("a branch condition that is no string", {"branches": [{"when": [3], "target": "uL^2/2"}]},
+     "condition 3 is not a string"),
+    ("a branch condition without >", {"branches": [{"when": ["uL"], "target": "uL^2/2"}]},
+     "condition 'uL' is not 'p > q' or 'p >= q'"),
+    ("a target that is no string", {"target": 3}, "3 is not an expression"),
+    ("a let named lam", {"let": {"lam": "1"}, "target": "godunov"}, "a let may not be named like a variable or a param"),
+    ("a let named uL", {"let": {"uL": "1"}, "target": "godunov"}, "a let may not be named like a variable or a param"),
+    ("a domain condition not affine", {"target": "godunov", "domain": ["uL^2 > uR"]}, "not affine"),
+    ("a branch condition not affine",
+     {"branches": [{"when": ["uL*uR >= 0"], "target": "uL^2/2"}, {"when": ["0 >= uL*uR"], "target": "uR^2/2"}]},
+     "not affine"),
+]
+REPORT_CASES += [
+    Report(f"flux_equality: {name}", "main only, in a `flux_equality` block", flux_equality(block),
+           {"stated_identity": "UNKNOWN"}, {"stated_identity": ("UNKNOWN", reason)})
+    for name, block, reason in FE_REFUSED]
+REPORT_CASES += [
+    Report("flux_equality: no lhs and no numerical flux", "main only, in a `flux_equality` block",
+           spec(BURG_UPDATE, ["stated_identity"], {"stated_identity": {"form": "flux_equality", "target": "godunov"}}),
+           {"stated_identity": "UNKNOWN"},
+           {"stated_identity": ("UNKNOWN", "no lhs stated and no numerical flux declared (scheme.numerical_flux)")}),
+    Report("flux_equality: godunov for a cubic flux", "main only, in a `flux_equality` block",
+           flux_equality({"target": "godunov"}, flux="uL^3/3", pde_flux="u^3/3"),
+           {"stated_identity": "UNKNOWN"},
+           {"stated_identity": ("UNKNOWN", 'target "godunov" is generated only for a quadratic flux')}),
+    Report("flux_equality: branches with a gap at uL + uR = 0", "main only, `branches` of `flux_equality`",
+           flux_equality({"branches": [{"when": ["uL + uR > 0"], "target": "uL^2/2"},
+                                       {"when": ["0 > uL + uR"], "target": "uR^2/2"}]}),
+           {"stated_identity": "MALFORMED"},
+           {"stated_identity": ("MALFORMED", "ill-posed: the branches do not cover the stated domain")},
+           witness={"gap": {"point": {"uR": "0", "uL": "0"}, "LHS": "0"}}),
+    Report("flux_equality: a denominator 0 at uL = uR, true off it", "a denominator that involves a state variable",
+           flux_equality({"lhs": "(uR - uL)/(uR - uL)", "target": "1"}, flux="(uL^2 + uR^2)/4"),
+           {"stated_identity": "VERIFIED"}, {"stated_identity": ("VERIFIED",)}),
+    Report("flux_equality: a denominator 0 at uL = uR, false off it", "a denominator that involves a state variable",
+           flux_equality({"lhs": "(uR - uL)/(uR - uL)", "target": "uL"}, flux="(uL^2 + uR^2)/4"),
+           {"stated_identity": "REFUTED"}, {"stated_identity": ("REFUTED",)}),
+    Report("flux_equality: a domain where the denominator is always 0", "a denominator that involves a state variable",
+           flux_equality({"lhs": "(uR - uL)/(uR - uL)", "target": "1", "domain": ["uR >= uL", "uL >= uR"]}),
+           {"stated_identity": "MALFORMED"},
+           {"stated_identity": ("MALFORMED", "ill-posed: empty domain", "uR - uL != 0")}),
+    Report("flux_equality: lhs divides by an identically zero expression", "a value in `params` that is no number",
+           flux_equality({"lhs": "uL/(uR - uR)", "target": "uL"}),
+           {"stated_identity": "MALFORMED"}, _ill("defined", "claims.stated_identity.lhs"), only_rows=("defined",)),
+    Report("scalar riemann: a cubic flux", "main only, a scalar `riemann` block",
+           scalar_riemann({"cfl": "1", "cases": [{"uL": "1", "uR": "0", "T": "1/7"}]}, flux="uL^3/3", pde_flux="u^3/3"),
+           {"converges_to_riemann_solution": "UNKNOWN"},
+           {"riemann_l1": ("UNKNOWN", "the exact entropy solution is implemented for Burgers' flux u^2/2 only")}),
+    Report("scalar riemann: no cfl", "main only, a scalar `riemann` block", scalar_riemann({"cases": [TRANSONIC]}),
+           {"converges_to_riemann_solution": "UNKNOWN"},
+           {"riemann_l1": ("UNKNOWN", "no CFL number claimed (claims.riemann.cfl)")}),
+    Report("scalar riemann: lam*max|u| above cfl", "main only, a scalar `riemann` block",
+           scalar_riemann({"cfl": "1/4", "cases": [TRANSONIC]}),
+           {"converges_to_riemann_solution": "UNKNOWN"},
+           {"riemann_l1": ("UNKNOWN", "dt/dx = 2/5: needs T > 0", "<= 1/4, the claimed CFL number")}),
 ]
 
 
