@@ -1098,6 +1098,39 @@ with their proofs, the referee key, the pilot and main referee runs.
 - **When.** Written on 2026-12-17 during the main run, before any scored number of the collector is read. No rule,
   bar or decision changes.
 
+### Amendment 5 (2026-12-17): implication rule v2, printing only, revised after v1's class counts
+
+- **Reason.** v1 (Record 2026-12-17, `implication/implication.json`) gave, on the 133 targets of `key/key.json`:
+  0 `match-rule-ambiguous: proved`; 33 `not shown: abstraction failed` (14 reference-side, 19 plant-side); 100 `not
+  shown: edit inside the scheme`. Many of the edits inside the scheme are differences in how a term is printed,
+  not in what it says: 39 targets differ by `((1 : ℝ) * (w 2))` against `(w 2)`, 7 by `(2 : ℝ)` against `2`, 5 by
+  `((3 : ℝ) / 2)` against `((3 / 2) : ℝ)`, 3 by `(2 : ℕ)` against `2`, and 4 plants begin `∃ nu`, a binder the
+  harness's N2 step rescales only under `∀`. This rule was revised after v1's class counts were seen. Those counts
+  are an output of the matcher, not of any rater, B1 or scored file, none of which was read.
+- **What changes, and nothing else.** A printing pass runs on both normalised statements before v1's abstraction:
+  P1, numeral ascriptions go to one printed form (the bare one); P2, `((1 : ℝ) * x)` and `(x * (1 : ℝ))` become `x`;
+  P3, the harness's `∀ nu` step is applied the same way to `∃ nu` (with the unit's `a`); P4, an untyped plant
+  site binder gets the reference's binder type at the same site. The battery, the budgets, the classes, the
+  abstraction, the matcher and the vacuity guard are v1's, imported unchanged; v1's files are not edited.
+- **The rule** (`implication/v2/RULES.md`, sha256 f2e91736ba967d299cf072113339fc0fc8659f8e13d500023818dcc81fb77292; code `implication/v2/printing.py` and
+  `implication/v2/run_v2.py`, which import v1's `abstract.py` and `run.py`).
+- **Soundness.** The pass is not trusted. For each statement it changes, Lean proves `original ↔ printed`,
+  separately for the plant and for the reference, with one fixed tactic chosen on synthetic pairs only and named
+  in RULES-v2 (`first | exact Iff.rfl | (simp only [one_mul, mul_one]; done)`), under v1's budgets. A plant P4
+  typed must elaborate (`S → S`, `intro h; exact h`). With both equivalences proved, an implication between the
+  printed terms is one between the originals. If a P4 binder does not elaborate, or an equivalence is not proved,
+  the target keeps v1's class, obligations and reason, and the printing reason (`binder does not elaborate` /
+  `printing step unproved`) is recorded.
+- **Reporting.** v2 is a second SENSITIVITY set, labelled "v2 (revised after v1's class counts)", printed beside
+  v1's, never instead of them. No confirmatory row, bar or decision of sections 14 or 16 reads it. The count of
+  `match-rule-ambiguous: proved` targets is still a lower bound on the targets implied under the match rule's
+  no-unfolding constraint.
+- **Reads disclosure.** The printing differences above were counted from v1's matcher output
+  (`implication/implication.json`: v1's abstracted, matched terms). No rater, B1, review or scored output was read.
+- **Commit order.** This amendment, RULES-v2 (its sha256 above), the code and its synthetic tests
+  (`implication/v2/test_v2.py`) are committed first; the results (`implication/v2/implication.json`,
+  `IMPLICATION.md`, `SHA256SUMS`) follow in a later commit, produced by the code as committed here.
+
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a

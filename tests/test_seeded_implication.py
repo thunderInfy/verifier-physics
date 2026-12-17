@@ -3,8 +3,9 @@
 harness's.
 
 A separate process because implication/ imports the harness's modules (normalize, leanterm, equiv, ...) through
-sys.path, under generic names that would clash with other modules in this process. The one Lean test (the synthetic
-pairs through the committed battery) is deselected here, not skipped: this suite never runs Lean."""
+sys.path, under generic names that would clash with other modules in this process. The two Lean tests (v1's synthetic
+pairs through the committed battery; v2's (PREREG.md, Amendment 5) through the printing checks and the battery) are
+deselected here, not skipped: this suite never runs Lean."""
 
 from __future__ import annotations
 
@@ -16,7 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IMPLICATION = "research/next-paper/seeded-referee/implication"
-LEAN_TESTS = (f"{IMPLICATION}/test_implication.py::test_synthetic_pairs_in_lean_match_the_committed_table",)
+LEAN_TESTS = (f"{IMPLICATION}/test_implication.py::test_synthetic_pairs_in_lean_match_the_committed_table",
+              f"{IMPLICATION}/v2/test_v2.py::test_synthetic_pairs_in_lean_match_the_committed_table")
 
 
 def test_seeded_implication_suite():
@@ -28,5 +30,5 @@ def test_seeded_implication_suite():
     out = run.stdout[-4000:] + run.stderr[-2000:]
     assert run.returncode == 0, out
     summary = run.stdout.strip().splitlines()[-1]
-    m = re.fullmatch(r"=*\s*(\d+) passed, 1 deselected in [\d.]+s.*", summary)
-    assert m and int(m.group(1)) >= 30, out              # every test ran: none skipped, the Lean test deselected
+    m = re.fullmatch(r"=*\s*(\d+) passed, 2 deselected in [\d.]+s.*", summary)
+    assert m and int(m.group(1)) >= 55, out              # every test ran: none skipped, the Lean tests deselected
