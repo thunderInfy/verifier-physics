@@ -23,12 +23,13 @@ HINT = "run: uv run python papers/seeded-referee/numbers.py"
 
 DEFINE = re.compile(r"\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}%")
 
-# Digits main.tex may carry in its body, as whole tokens: stratum, cap and baseline names, model ids, file names,
-# preregistration section and amendment numbers, and the interval level. Anything else must come from a macro.
+# Digits main.tex may carry in its body, as whole tokens: stratum, cap, baseline and rewrite-kind names, model ids,
+# file names, preregistration section and amendment numbers, and the interval level. Anything else must come from a
+# macro.
 ALLOWED = [
-    r"\bS[123]\b", r"\bK2\b", r"\bB[01]\b", r"\bb[01]\.py\b", r"\bv[12]\b",
+    r"\bS[123]\b", r"\bK2\b", r"\bB[01]\b", r"\bb[01]\.py\b", r"\bv[12]\b", r"\bF[1-6]\b",
     r"gpt-6\.3-astra", r"claude-opus-5-5", r"\bsha256s?\b", r"SHA256SUMS",
-    r"\bsection 1[56]\b", r"\bsection 3\b", r"\bAmendment [456]\b", r"\b95\\%",
+    r"\bsection 1[256]\b", r"\bsection 3\b", r"\bAmendment [456]\b", r"\b95\\%",
     r"\\texttt\{b1/briefs/(?:plain|reference)\.md\}", r"\\texttt\{tests/test\\_seeded\\_b1\\_briefs\.py\}",
     r"\\briefq\{\d+--\d+\}",  # a referee-brief line range, checked by test_brief_quotes_verbatim
 ]

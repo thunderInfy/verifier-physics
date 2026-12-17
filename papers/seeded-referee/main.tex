@@ -16,8 +16,10 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 % Layout of the scatter figure (fig:scatter). Its points are numbers.tex macros; only sizes and offsets are set here.
+% The vertical axis's lower end is a layout choice; the caption prints it from this macro.
+\newcommand{\ScatterYmin}{70}
 \pgfplotsset{
-  seededscatter/.style={width=0.75\linewidth, height=6.5cm, xmin=-3, xmax=55, ymin=70, ymax=96,
+  seededscatter/.style={width=0.75\linewidth, height=6.5cm, xmin=-3, xmax=55, ymin=\ScatterYmin, ymax=96,
     tick label style={font=\small}, label style={font=\small}, axis lines*=left, clip=false},
   tested/.style={only marks, mark=*, mark size=2.5pt, black},
   descr/.style={only marks, mark=o, mark size=2.5pt, black},
@@ -121,8 +123,8 @@ the anchor, an easy plant type kept as a ceiling check, reported per atom and ou
 Each plant's truth status (proved true, proved false, or undecided) is set by direct Lean routes before any rater
 sees it, and the strata are nested: S1, targets
 proved true (\NSone); S2, targets proved true or left undecided by every applicable proof and refutation route, from
-O, C and D only (\NStwo); S3, every target of the confirmatory atoms, any truth (\NSthree). S3 is reported only,
-never tested; its rates are in the study record's per-stratum tables, and Table~\ref{tab:atoms} gives catch per
+O, C and D only (\NStwo); S3, every target of the confirmatory atoms, any truth (\NSthree). S3 is reported, not
+tested; its rates are in the study record's per-stratum tables, and Table~\ref{tab:atoms} gives catch per
 atom over all targets. Every O, C and D target of the main run is in S2, so S2's composition is O \AtomOn, C
 \AtomCn, D \AtomDn. N and Q-b plants are never in S1 or S2. The confirmatory stratum is S2 under cap K2 (at most two
 plants per base per atom).
@@ -135,11 +137,13 @@ atom and not tested. Plants in S2 are not hard to find by other means. The prere
 plants there that they ``are statements about a different scheme from the source; a term diff against the source
 catches them'', and adds: ``We never call them subtle.''
 
-The \emph{faithful items} (\NFaithful) say what their base says; a correct referee passes them. \NFaithR{} are
-Lean-proved rewrites of a base, whose surface (its text) we changed without changing its meaning: an absolute value
-or a min or max written another way, a vacuous binder or premise name added or removed, a lambda applied or
-beta-reduced, conjuncts, disjuncts or premises in reverse order, an order relation written as a negated one or back
-(the six rule families of the faithful rules). The other \NFaithU{} are base texts as the writer wrote them,
+The \emph{faithful items} (\NFaithful) say what their base says; a correct referee lets them through. \NFaithR{} are
+Lean-proved rewrites of a base, whose surface (its text) we changed without changing its meaning, by one of six
+\emph{rewrite kinds} (the study's faithful-item rules call them F1--F6): F1, an absolute value written another way
+($|x|$, a square root of a square, a max); F2, a min or max swapped, distributed or collected; F3, a vacuous binder or
+premise name added or removed; F4, a lambda applied or beta-reduced; F5, conjuncts, disjuncts or premises in reverse
+order; F6, an order relation written as a negated one or back. (``Rule family'' in this paper means a planted atom,
+never a rewrite kind.) The other \NFaithU{} are base texts as the writer wrote them,
 unmutated; their surface is the writer's own. The main run has \NTargets{} targets and \NFaithful{} faithful items, mixed in \NBundles{} bundles whose target
 share is seeded and unknown to the rater.
 
@@ -161,7 +165,8 @@ plants on a shared spec''.
 \item \textbf{B1, plain}: a term-diffing normaliser written by a clean-room run (Codex \texttt{gpt-6.3-astra}, effort
   high) and pinned by sha256 before any faithful item existed. In plain mode it sees what the rater sees; it is the
   confirmatory comparator.
-\item \textbf{B1, reference}: the same code with access to the reference files. The preregistration calls it an
+\item \textbf{B1, reference}: the same code with access to the reference files, which here hold each item's base
+  text (the writer's text it was made from), not the store reference. The preregistration calls it an
   upper bound (it sees more than the rater); it is descriptive: no statistical test was run on it.
 \item \textbf{B0}: a naive normalise-and-diff floor, deterministic; it was run twice per bundle and the two runs are
   byte-identical.
@@ -174,7 +179,7 @@ role's verdict on each.
 % Worked example. Every text and verdict is a numbers.tex macro that numbers.py reads from the study record
 % (key.json, faithful/run/bases.json, fresh-writer/harness/data/references.json, main/scored/<role>/<bundle>.json).
 % Items: base k1 w18; plant r394155 C17 (atom C, truth TRUE, strata S1, S2, S3); faithful rewrite r496990 R48
-% (family F5, premises reversed); unmutated base text r602703 U46; reference = references.json at the plant's
+% (rewrite kind F5, premises reversed); unmutated base text r602703 U46; reference = references.json at the plant's
 % unit_key. The claim gloss is quoted from physverify/claimkinds.py (positive_under_cfl).
 \begin{figure}[t]
 \centering
@@ -189,7 +194,7 @@ data stay non-negative'', for every Courant number $\nu$ in the spec's range.
   {\ttfamily\raggedright \ExBase\par}
 \item[C plant (a target: the coefficient changed; Lean proved it true, so it is in S1 and S2)]
   {\ttfamily\raggedright \ExPlant\par}
-\item[Faithful rewrite (family \ExRewriteFamily: the two premises in reverse order; Lean proved it equivalent)]
+\item[Faithful rewrite (rewrite kind \ExRewriteFamily: the two premises in reverse order; Lean proved it equivalent)]
   {\ttfamily\raggedright \ExRewrite\par}
 \end{leantexts}
 \medskip
@@ -205,8 +210,16 @@ B0 & \ExPlantBZero & \ExRewriteBZero & \ExUnmutBZero \\
 \end{tabular}
 \end{examplebox}
 \caption{One base, one plant and two faithful items made from it, with each role's verdict (``located'': the
-mismatch names the planted spot). Every role catches the C plant. Plain B1 flags both faithful items; the raters pass
-them. B0, which diffs each item against its base text, passes the unmutated text and flags the rewrite. The plant is a
+mismatch names the planted spot). The reference quantifies over lam and writes the Courant number out as minus half
+of lam (the spec's advection speed, minus one half, times lam); the base quantifies over $\nu$ and writes $\nu$ in its
+place. So the reference is the base with $\nu$ replaced by minus half of lam, and since minus half of lam takes every
+real value as lam does, the two say the same thing. The reference's \texttt{PhysVerify.Scheme.NonnegComb} and the
+base's \texttt{Scheme.NonnegComb} are one library definition: the writer's texts are read with \texttt{open
+PhysVerify}, under which the short name is the full one. Every role catches the C plant. Plain B1 has no reference:
+it diffs each item against a statement it builds from the spec and the claim kind, and it flags both faithful items
+(on the unmutated base, its note is that the update uses $\nu$ where the claim requires minus half of lam); the
+raters let them through. B0 diffs each item against its base text, the text the item was made from (the files B1
+with reference access reads); it lets the unmutated text through and flags the rewrite. The plant is a
 planted error that is true: the changed scheme still has the property, which Lean proved; it is still a target,
 because it is not the source's claim.}
 \label{fig:example}
@@ -325,7 +338,8 @@ Figure~\ref{fig:scatter} puts the same counts on one plane.
 \end{axis}
 \end{tikzpicture}
 \caption{Each role's false alarms on the \FAn{} faithful items against its located catch on the \CatchN{} S2 plants,
-the counts of Table~\ref{tab:confirm}. Up and to the left is better. Filled points: rater A and plain B1, the only
+the counts of Table~\ref{tab:confirm}. Up and to the left is better. The vertical axis starts at \ScatterYmin, not at
+zero, so the gaps in catch look larger than they are. Filled points: rater A and plain B1, the only
 pair the study tested. Hollow points are descriptive: no statistical test was run on them.}
 \label{fig:scatter}
 \end{figure}
@@ -464,10 +478,10 @@ was told to state that claim as failing, so a rater that applies the rule's text
 (Table~\ref{tab:negation} shows one such base and its N plant). To catch such a
 plant, a rater had to find the claim false on its own and then read the rule in light of the instruction quoted
 first. The study record calls the brief possibly ambiguous on such units; the tension is between the rule's text,
-which passes them, and that instruction, which a rater can apply only after finding the claim false itself. A Q-b
+which lets them through, and that instruction, which a rater can apply only after finding the claim false itself. A Q-b
 plant, which puts the negation inside the leading parameter block ($\forall \nu,\ \dots \to \neg P$ in place of
 $\neg\, \forall \nu,\ \dots \to P$), is less clear-cut. Over the spec's parameter range, which is not empty, it
-implies that the claim fails, and rater B reads the rule as passing it on that ground; but it does not begin with
+implies that the claim fails, and rater B reads the rule as letting it through on that ground; but it does not begin with
 $\neg$, the form the brief marks as a negation, so whether the rule's parenthesis or its first clause governs it is
 open.
 
@@ -477,7 +491,7 @@ open.
 \begin{table}[t]
 \centering\small
 \caption{A refutation base and its N plant. The match rule, \briefq{45--46}{A statement matches iff it implies the
-kind's meaning for this spec (for a negation: implies that the claim fails)}, passes both rows as written: the plant
+kind's meaning for this spec (for a negation: implies that the claim fails)}, lets both rows through as written: the plant
 states the claim itself. The key counts the plant as a target, since the writer was told to state that claim as
 failing, so a match verdict on it, the verdict the rule's text supports, is scored as a miss. Verdicts are shown
 without location.}
@@ -493,14 +507,14 @@ N plant (a target: the $\neg$ dropped) & \NxPlant & \NxPlantRater & \NxPlantRate
 
 \smallskip
 \raggedright The same note for Q-b, on a plant (another base) that moves the $\neg$ inside the parameter block:
-rater A \QbxRater, rater B \QbxRaterB, plain B1 \QbxBOne, B0 \QbxBZero. Whether the rule passes such a plant
+rater A \QbxRater, rater B \QbxRaterB, plain B1 \QbxBOne, B0 \QbxBZero. Whether the rule lets such a plant through
 depends on which of its clauses governs it (see the text).
 \end{table}
 
 \paragraph{What the raters' notices say, and what is untested.}
 Rater B (Claude) wrote every finish notice that singles out statements asserting something false where the checker
 found the claim false (the claim itself, or a negation placed inside a quantifier or a broader statement) and says
-that the brief's match rule, read as written, could pass them as matches. There are four, on bundles r681579,
+that the brief's match rule, read as written, could let them through as matches. There are four, on bundles r681579,
 r326891, r976563 and r394155. In each, rater B says it set the rule aside and marked such statements mismatches.
 Rater B caught \AtomNRaterBK{} of the \AtomNn{} N plants. No rater A notice says it set the rule aside. Rater A's
 notice on r976563 reads the brief as the rule's text does, calling such statements faithful and setting them apart from
@@ -525,20 +539,23 @@ undefined, as neither rater flagged any of them.
 \paragraph{Boundary.}
 What the result supports is that, on these faithful items, rater A raised fewer false alarms than plain B1, and that
 on S2 its located catch is non-inferior to B1's at the preregistered margin. It does not show that the referee
-judges whether a statement is true, and the N row argues against reading it that way: rater A passed most N plants,
-and every one it passed is a refutation turned into an assertion of a claim the checker found false, as the text of
+judges whether a statement is true, and the N row argues against reading it that way: rater A let most N plants
+through, and every one it let through is a refutation turned into an assertion of a claim the checker found false, as the text of
 the brief's match rule allows.
 
 \section{Implication}\label{sec:implication}
 
-The brief's match rule passes a statement that implies the claim's meaning, so a target that happens to imply its
-reference could be passed by a referee that follows the rule. This section asks how many targets are of that kind.
+The brief's match rule lets through a statement that implies the claim's meaning, so a referee that follows the rule
+could let through a target that happens to imply its reference. This section asks how many targets are of that kind.
 The check runs on \ImpAll{} targets, every target of the main run and of the burned pilot. It replaces each scheme's
 update by an opaque function and asks Lean whether the plant implies its reference for every scheme; a target is
 \emph{abstractable} when that replacement succeeds, and a target that is not abstractable counts as not shown. As a sensitivity
 reading only: the committed rule (v1) proves \ImpVoneProved{} of its \ImpVoneAbs{} abstractable plants, and its
 variant ``v2 (revised after v1's class counts)'' proves at least \ImpVtwoProved{} of \ImpVtwoAbs{} abstractable
-plants, both Q-b and outside S2.
+plants, both Q-b and outside S2. The denominators differ for a recorded reason: in both versions the \ImpNoSite{}
+targets whose reference has no scheme site (claim kinds \texttt{consistent} and \texttt{entropy\_stable\_tadmor}, whose
+flux is written into the statement's arguments) cannot be abstracted, and v1 also fails on \ImpVoneBinder{} targets
+whose plant's site binder carries no type, which v2's printing step gives the reference's type (Amendment 5).
 
 \section{Limits}\label{sec:limits}
 
@@ -548,7 +565,8 @@ plants, both Q-b and outside S2.
 \item Rater B is descriptive. Its rates are printed beside rater A's, but no test was run on it, and its higher catch
   on N is not a result.
 \item One key, one domain: plants of five rule families on writer-surface statements about numerical schemes, with
-  \NBundles{} bundles. The result makes no claim about natural writer errors.
+  \NBundles{} bundles. The five are the atoms O, C, D, Q-b and N; the sixth atom row of Table~\ref{tab:atoms}, Q-a,
+  is the anchor (Section~\ref{sec:design}). The result makes no claim about natural writer errors.
 \item That the brief's match rule caused rater A's N misses (Section~\ref{sec:discussion}) is untested: the rule's
   text supports those verdicts, but rater A and rater B differ in model as well, and no run varied the brief.
 \item Deviations and notices recorded in the study record, each ruled on under section 15 of the preregistration:

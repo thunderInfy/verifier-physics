@@ -287,6 +287,23 @@ def numbers() -> list[tuple[str, str, str]]:
     add("ImpVoneProved", len(counts["v1"][2]), "implication.json v1: 'match-rule-ambiguous: proved'")
     add("ImpVtwoAbs", counts["v2"][1], "implication/v2/implication.json: targets minus 'abstraction failed'")
     add("ImpVtwoProved", len(counts["v2"][2]), "implication/v2/implication.json: 'match-rule-ambiguous: proved'")
+    # Why the denominators differ (Section 6): the abstraction failures by side. A reference with no scheme site fails
+    # in both versions; v1's plant-side failures (an untyped site binder) are the ones v2's P4 step (Amendment 5)
+    # removes. The text says exactly this, so check it.
+    def failed(v):
+        t = json.loads(IMPLICATION[v].read_text())["targets"]
+        return [x for x in t if x["class"] == ABSTRACTION_FAILED]
+    no_site = "the reference has no scheme site"
+    side = {v: (sum(x["reason"].startswith(no_site) for x in failed(v)),
+                sum(x["reason"].startswith("plant: the vec5 site binds") for x in failed(v))) for v in IMPLICATION}
+    if (side["v1"][0] + side["v1"][1] != len(failed("v1")) or side["v2"] != (side["v1"][0], 0)
+            or len(failed("v2")) != side["v1"][0]):
+        raise SystemExit("numbers.py: the abstraction failures are not 'reference: no scheme site' (v1 and v2) plus "
+                         "'plant: site binder' (v1 only), as the text says")
+    add("ImpNoSite", side["v1"][0], "implication.json v1 and v2: 'abstraction failed', reason 'the reference has no "
+        "scheme site'")
+    add("ImpVoneBinder", side["v1"][1], "implication.json v1: 'abstraction failed', reason 'plant: the vec5 site "
+        "binds ..., not 1 binder(s) of type ...'")
     v2p = counts["v2"][2]
     if not v2p or any(x["atom"] != "Q-b" or x["stratum"] == "S2" for x in v2p):
         raise SystemExit("numbers.py: the text says every v2 proved target is Q-b and outside S2; it is not so")
