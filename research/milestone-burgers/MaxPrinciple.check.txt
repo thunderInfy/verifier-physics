@@ -1,0 +1,10 @@
+MaxPrinciple.lean, checked 2026-12-17 from lean/ with: lake env lean ../research/milestone-burgers/MaxPrinciple.lean
+file sha256: c8912cbdcdf76d747f5d66902db1c97ad3024dd176d69f22f5c4aeb40b5cc50e
+toolchain: leanprover/lean4:v4.30.0-rc1 (lean/lean-toolchain); Mathlib as pinned in lean/lake-manifest.json
+exit status 0; no errors, no warnings; full output:
+
+'MaxPrincipleH6.flat' depends on axioms: [propext, Quot.sound]
+'MaxPrincipleH6.H_mem_Icc' depends on axioms: [propext, Quot.sound]
+'MaxPrincipleH6.iterate_mem_Icc' depends on axioms: [propext, Quot.sound]
+
+Not part of the PhysVerify library and not in the measured Lean store: no lakefile entry, so the Lean key is unchanged.
