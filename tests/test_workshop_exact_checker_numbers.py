@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 
 import pytest
+from conftest import scheme_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "papers" / "workshop-exact-checker"
@@ -302,8 +303,9 @@ def test_the_rejudge_sentence_is_the_join_record():
     semi = [r for r in j["rows"] if r["claim_kind"] == "selects_entropy_solution_semidiscrete"
             and r["pinned"]["verdict"] == "VERIFIED"]
     assert semi and all(r["head"]["verdict"] == "VERIFIED" for r in semi)
+    rows = dict(scheme_rows())          # a replaced Burgers row id names its generated file
     for r in semi:
-        spec = json.loads((ROOT / r["spec_path"]).read_text(encoding="utf-8"))
+        spec = json.loads(rows.get(r["spec_path"], ROOT / r["spec_path"]).read_text(encoding="utf-8"))
         assert spec["pde"]["flux"].replace(" ", "") == "u^2/2", r["spec_path"]
     paper = _flat(PAPER / "main.tex")
     said = (f"all {v} \\V{{}} of the pinned run are \\V{{}} again on byte-identical inputs, and none of the "
