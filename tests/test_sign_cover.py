@@ -140,19 +140,20 @@ def test_lean_results_are_for_the_current_text_and_judged_by_check_batch(obligat
 
 def test_whole_by_kind_maps_each_lifted_verdict_to_its_units_theorem(obligations, monkeypatch):
     """whole_by_kind: per claim kind, the verdicts it lists are exactly the ones ASSURANCE.md counts as `Lean, whole
-    domain (new)` (8 monotone_under_cfl, 4 selects_entropy_solution, and 2 local_max_principle_under_cfl and 3
-    positive_depth_under_cfl lifted by their claim theorems), each with its unit's theorem record; a theorem whose record is
-    missing is "not run" with no seconds, a rejected one "rejected", and neither is lifted in the table. With
-    claims=False (the join p1_tables' Lean column uses) only the monotonicity theorems of lean_results.json."""
+    domain (new)` (8 monotone_under_cfl, and 2 local_max_principle_under_cfl and 3 positive_depth_under_cfl lifted by
+    their claim theorems), each with its unit's theorem record; a theorem whose record is missing is "not run" with no
+    seconds, a rejected one "rejected", and neither is lifted in the table. With claims=False (the join p1_tables' Lean
+    column uses) only the monotonicity theorems of lean_results.json. Since 2026-12-17 the main store has no
+    selects_entropy_solution here: its Crandall-Majda row also rests on flux_lipschitz, an exact Python check, so its 4
+    verdicts are exact (the pinned run keeps them, test_the_entropy_verdicts_are_conditional)."""
     monkeypatch.setattr(S, "obligations", lambda store, negative=False: obligations)
     store, rec = _store(), json.loads(S.RESULTS.read_text())
     by = S.whole_by_kind(store, rec)
     counts = {k: sum(len(e["verdicts"]) for e in us.values()) for k, us in by.items()}
     table = dict(re.findall(r"^\| (\w+) \| VERIFIED \| Lean, whole domain \(new\) \| (\d+) \|$", S.TABLE.read_text(), re.M))
     assert counts == {k: int(n) for k, n in table.items()} == {
-        "monotone_under_cfl": 8, "selects_entropy_solution": 4, "local_max_principle_under_cfl": 2,
-        "positive_depth_under_cfl": 3}
-    assert set(S.whole_by_kind(store, rec, claims=False)) == {"monotone_under_cfl", "selects_entropy_solution"}
+        "monotone_under_cfl": 8, "local_max_principle_under_cfl": 2, "positive_depth_under_cfl": 3}
+    assert set(S.whole_by_kind(store, rec, claims=False)) == {"monotone_under_cfl"}
     for kind, us in by.items():
         lift = S.CLAIM_LIFTS.get(kind)
         by_name = {t["name"]: t for t in (json.loads(lift[1].read_text()) if lift else rec)["theorems"].values()}
@@ -723,12 +724,15 @@ def test_pinned_split_counts(split):
 
 
 def test_the_entropy_verdicts_are_conditional(split):
-    """Every selects_entropy_solution verdict at the whole-domain level is CONDITIONAL (monotonicity is SUFFICIENT
-    for it through Crandall-Majda, an implication not in Lean), and nothing else is."""
+    """In the pinned run every selects_entropy_solution verdict at the whole-domain level is CONDITIONAL (monotonicity
+    is SUFFICIENT for it through Crandall-Majda, an implication not in Lean), and nothing else is. On main (since
+    2026-12-17) the row also needs flux_lipschitz, an exact Python check, so none is at the whole-domain level and
+    nothing is CONDITIONAL; the same 4 VERIFIED verdicts are exact Python."""
     for name in ("pin", "main"):
         rows = [r for r in split[name][1] if r[4] == S.WHOLE_DOMAIN]
-        assert {r[5] for r in rows if r[2] == "selects_entropy_solution"} == {"conditional"}
-        assert {r[2] for r in rows if r[5] == "conditional"} == {"selects_entropy_solution"}
+        want = {"selects_entropy_solution"} if name == "pin" else set()
+        assert {r[2] for r in rows if r[5] == "conditional"} == {r[2] for r in rows if r[2] == "selects_entropy_solution"} == want
+        assert all(r[5] == "conditional" for r in rows if r[2] == "selects_entropy_solution")
         assert all("Crandall-Majda" in r[6] for r in rows if r[5] == "conditional")
         assert {r[2] for r in rows if r[5] == "monotone"} == {"monotone_under_cfl"}
         assert {r[2] for r in rows if r[5] == "claim"} <= set(S.CLAIM_LIFTS)
