@@ -5057,7 +5057,8 @@ def test_julia_reader_and_cross_family_text_rest_on_their_entries():
     assert f"the robust number is the pre-reconciliation one, {cp} of {cpn} on (c'), and the final (c') tally" in result
     # the entry's own words name a role; the paper quotes the first half and says the second in plain words
     assert "settled by one exchange from the policy text; all four by the lead (technical)'s concession" in result
-    assert "``settled by one exchange from the policy text'', all four by the same checker conceding." in body
+    assert ("each settled ``by one exchange from the policy text'': in all four splits the same one of the two blind "
+            "checkers conceded to the other.") in body
     assert "are sentences that neither reader states at all." in body
     for role in ("lead (technical)", "two leads", "both readers stating none"):
         assert role not in body, role
