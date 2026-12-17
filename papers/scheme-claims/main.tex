@@ -282,7 +282,7 @@ returns \R, each with its own pair.\repro{paper_numbers.py::rusanov_bounds} That
 fails is one statement about all bounds at once. A parametric check, \code{monotonicity\_sharp}, decides it exactly
 for every real $c > 1/3$ from a family of decreasing pairs written in closed form, and Lean accepts it
 (\rn{sharp.theorems} theorems, standard axioms only), so its label is ``proven (Lean)''
-(Appendix~\ref{app:example}).\repro{paper_numbers.py::rusanov_monotone_sharp} Because the scheme is also certified conservative and consistent, the
+(Appendix~\ref{app:example}).\repro{paper_numbers.py::rusanov_monotone_sharp} Because the scheme is also certified conservative and consistent, with a Lipschitz flux, the
 Crandall--Majda row of the relation table turns the certificate at $1/3$ into the verdict \V{} for the claim that the fully
 discrete scheme selects the entropy solution. That verdict rests on the Crandall--Majda theorem, which we have not
 formalised and which is printed with it as a premise, and on a cover of the state space by cells that nothing
@@ -1566,7 +1566,7 @@ and \rn{table.rows} rows. Some of the rows used in this paper:
 claim & check (premise) & relation & guarantee \\ \midrule
 \code{conservative} & telescoping & \EQV & exact \\
 \code{monotone\_under\_cfl} & monotonicity on sign cells & \EQV & exact \\
-\code{selects\_entropy\_solution} & monotonicity (Crandall--Majda), needs conservation, consistency & \SUF & exact \\
+\code{selects\_entropy\_solution} & monotonicity (Crandall--Majda), needs conservation, consistency, Lipschitz flux & \SUF & exact \\
  & steady non-entropy step & \NEC & exact \\
  & frozen jump with $f(u_L) \ne f(u_R)$ & \NEC & exact \\
  & rarefaction study & \NEC & empirical \\
@@ -3801,7 +3801,7 @@ together with the exact checks that check's row requires, has all its theorems a
 decides the verdict on its own, so the other deciding checks may stay exact Python. The other
 \rn{benchlean.unlabelled} have no deciding check that is replayed with all its premises
 (truncation order, von Neumann stability, the frozen jump, the Lipschitz and scope checks of the shock
-rows, consistency of a recovered flux, the entropy check's \V{} cells) or are empirical (one \RE), and keep
+rows, the Lipschitz check that the Crandall--Majda row of \code{selects\_entropy\_solution} also requires, consistency of a recovered flux, the entropy check's \V{} cells) or are empirical (one \RE), and keep
 their exact-Python or empirical label. We count a \V{} reading if all its components carry a Lean label, and a \R{}
 reading if one of its refuting components does. Counted once for every spec that states it, the pinned run
 measured \rn{benchlean.stated} theorems for our benchmark's specs, and Lean accepts
