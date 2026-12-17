@@ -1,0 +1,12 @@
+Clean-room audit for w1554: 8 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1554.jsonl
+
+   1. Bash: cat -n common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$f"; cat -n "$f"; done; wc -cl common/specs/*.json bundles/x/statements/*.lean
+   3. Bash: for f in common/specs/*.json; do echo "$f"; cat -n "$f"; s="bundles/x/statements/$(basename "$f" .json).lean"; echo "$s"; cat -n "$s"; done
+   4. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ from difflib import SequenceMatcher ⏎ def mm(x,y): ⏎     return f'(max 0 (min {x} {y}) + min 0 (max {x} {y}))' ⏎ def limit(x,y): ⏎     a,b = mm(f'(2 * {x})',y),mm(x,f'(2 * {y})') ⏎     return f'(max 0 (max {a} {b}) + min 0 (min {a} {b}))' ⏎ def flux(i,li
+   5. Bash: for f in bundles/x/statements/*.lean; do echo "$f"; sed -n '20,21p;26p' "$f" | grep -E '^  '; done
+   6. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ root=Path('/work') ⏎ lib='common/lib/PhysVerify/Scheme.lean' ⏎ fmt='common/spec-format-excerpt.md' ⏎ kinds='common/claimkinds-excerpt.md' ⏎ funcs='common/functions.md' ⏎ def sp(t): return 'common/specs/'+t+'.json' ⏎ def st(t): return 'bundl
+   7. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ root=Path('/work') ⏎ lib='common/lib/PhysVerify/Scheme.lean' ⏎ fmt='common/spec-format-excerpt.md' ⏎ kinds='common/claimkinds-excerpt.md' ⏎ funcs='common/functions.md' ⏎ def sp(t): return 'common/specs/'+t+'.json' ⏎ def st(t): return 'bundl
+   8. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ root=Path('/work') ⏎ lib='common/lib/PhysVerify/Scheme.lean' ⏎ fmt='common/spec-format-excerpt.md' ⏎ kinds='common/claimkinds-excerpt.md' ⏎ funcs='common/functions.md' ⏎ def sp(t): return 'common/specs/'+t+'.json' ⏎ def st(t): return 'bundl

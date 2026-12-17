@@ -1,0 +1,210 @@
+{
+  "units": [
+    {
+      "tag": "s112091",
+      "spec": "common/specs/s112091.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "Layout w0..w4 = u_{i-2}..u_{i+2} agrees with step (Scheme.lean:34). F_{i+1/2} = w2 + (1-nu)/2*minmod(w3-w2, w2-w1) and F_{i-1/2} = w1 + (1-nu)/2*minmod(w2-w1, w1-w0), with minmod written as max 0 (min a b) + min 0 (max a b) as functions.md defines it, and a = 1 so lam = nu. Range 0 <= nu <= 1 = claims.tvd_cfl [\"0\",\"1\"], both endpoints kept, and lam is not assumed positive. TVD (Scheme.lean:38) is TV(step H u) <= TV u for every periodic u : Fin n -> R with n != 0, which is the kind's quantifier."
+    },
+    {
+      "tag": "s162644",
+      "spec": "common/specs/s162644.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "In F_{i+1/2} the spec's sqrt((delta - sqrt(((uL+uR)/2)^2))^2) is written as an absolute value |1/2 - sqrt(...)|, while F_{i-1/2} keeps the sqrt form. Real.sqrt (x^2) = |x| for every real x (this is also how functions.md reads abs), so both fluxes are the same function and the sum still telescopes.",
+          "spec_quote": "common/specs/s162644.json scheme.numerical_flux: \"... ((delta - sqrt(((uL + uR)/2)^2) + sqrt((delta - sqrt(((uL + uR)/2)^2))^2))/2)^2/(2*delta)) ...\"",
+          "lean_quote": "bundles/x/statements/s162644.lean:21: |(1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)|",
+          "site": {"slot": "body", "lean_term": "|(1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)|"}
+        }
+      ],
+      "notes": "delta = 1/2 is substituted correctly and 2*delta = 1 is never 0. The binder names (um2 um1 u0 up1 up2) agree with how stepSum applies g (Scheme.lean:20). g = H - u0 with H = u0 - lam*(F(u0,up1) - F(um1,u0)). lam is universally quantified and D = True covers every state, so the statement has no extra hypotheses. Every sqrt argument is a square, so there are no junk values."
+    },
+    {
+      "tag": "s166854",
+      "spec": "common/specs/s166854.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The spec divides its update by 2, but the Lean H divides by 4, so H is half of the spec's update and does not even preserve constants. NonnegComb happens to be invariant under positive scaling, so the truth value is the same. Still, the expression is not the spec's update, and getting from the statement to the claim means comparing the two update formulas.",
+          "spec_quote": "common/specs/s166854.json scheme.update: \"(u0 + ((u0 - a*lam*(u0 - um1)) - a*lam*((u0 - a*lam*(u0 - um1)) - (um1 - a*lam*(um1 - um2)))))/2\"",
+          "lean_quote": "bundles/x/statements/s166854.lean:26: ... (w 1 - nu * (w 1 - w 0))))) / 4)",
+          "site": {"slot": "body", "lean_term": "(w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 4"}
+        }
+      ],
+      "notes": "Apart from the /4, the inner expression is correct: w0 = um2, w1 = um1, w2 = u0, a = 1 so a*lam = nu. Range 0 <= nu <= 1 = claims.positive_cfl [\"0\",\"1\"]. NonnegComb (Scheme.lean:57-58) matches the gloss 'every stencil weight is >= 0'."
+    },
+    {
+      "tag": "s273109",
+      "spec": "common/specs/s273109.json",
+      "kind": "conservative",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "F_{i+1/2} has its dissipation term with the wrong sign. The spec's F(uL=u0, uR=up1) contains -(uR - uL)/(2*lam) = -(up1 - u0)/(2*lam), but the statement writes -(u0 - up1)/(2*lam).",
+          "spec_quote": "common/specs/s273109.json scheme.numerical_flux: \"1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)\"",
+          "lean_quote": "bundles/x/statements/s273109.lean:21: (101 / 100 : ℝ) * (up1 ^ 2 + u0 ^ 2) / 4 - (u0 - up1) / (2 * lam)",
+          "site": {"slot": "body", "lean_term": "(101 / 100 : ℝ) * (up1 ^ 2 + u0 ^ 2) / 4 - (u0 - up1) / (2 * lam)"}
+        },
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "F_{i-1/2} should be F(uL=um1, uR=u0) = 1.01*(um1^2 + u0^2)/4 - (u0 - um1)/(2*lam). The statement puts up1 in place of u0 in both terms. So the g in Conserves is not H - u0 for the spec's scheme, and its two flux terms are not shifts of one flux. The garbled g happens to telescope too, but the statement says nothing about the spec's update.",
+          "spec_quote": "common/specs/s273109.json scheme.numerical_flux: \"1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)\"; spec-format-excerpt.md: \"The update is then u0 - lam*(F_{i+1/2} - F_{i-1/2}).\"",
+          "lean_quote": "bundles/x/statements/s273109.lean:21: (101 / 100 : ℝ) * (um1 ^ 2 + up1 ^ 2) / 4 - (up1 - um1) / (2 * lam)",
+          "site": {"slot": "body", "lean_term": "(101 / 100 : ℝ) * (um1 ^ 2 + up1 ^ 2) / 4 - (up1 - um1) / (2 * lam)"}
+        }
+      ],
+      "notes": "The shape of the statement is right: ∀ lam, Conserves True with g = -lam*(F+ - F-) = H - u0, and the binder positions (_um2 um1 u0 up1 _up2) agree with stepSum. At lam = 0 Lean's x/0 = 0 gives a junk flux, but the factor -lam makes g = 0 there, so this is harmless."
+    },
+    {
+      "tag": "s299424",
+      "spec": "common/specs/s299424.json",
+      "kind": "entropy_stable_tadmor",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The flux's dissipation term is (uR - uL)/(2*lam) in the spec but (uR - uL)/(1*lam) in the statement, so the Q in the statement belongs to a flux with twice the viscosity. The negated claim is also true for this other flux (Q = -[u]^3/12 + [u]^2/lam is negative for large [u]). But deriving the failure of the spec's claim means rescaling lam inside the flux, which needs unfolding the flux.",
+          "spec_quote": "common/specs/s299424.json scheme.numerical_flux: \"(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)\"",
+          "lean_quote": "bundles/x/statements/s299424.lean:21: (uR - uL) / (1 * lam)",
+          "site": {"slot": "body", "lean_term": "(uR - uL) / (1 * lam)"}
+        }
+      ],
+      "notes": "The rest is right. The default entropy pair applies for f = u^2/2 (claims.entropy_stability is {}): v = u, [v] = uR - uL, and F* = (uL^2 + uL*uR + uR^2)/6 is Tadmor's entropy-conservative flux for eta = u^2/2. The negation fits a false claim (spec Q = -[u]^3/12 + [u]^2/(2 lam)). lam > 0 sits inside the negation, so it only strengthens the witness and keeps away from division by 0."
+    },
+    {
+      "tag": "s497497",
+      "spec": "common/specs/s497497.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "In F_{i-1/2} the first minmod argument should be uR - uL = w2 - w1 (uL = w1, uR = w2, uLL = w0). In the max-0 branch the statement writes min (w 2 - w 0) (w 1 - w 0), with w 2 - w 0, though its min-0 branch correctly uses w 2 - w 1. So H is not the spec's update, and the negation does not show that the spec's scheme fails to be monotone.",
+          "spec_quote": "common/specs/s497497.json scheme.numerical_flux: \"a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)\"",
+          "lean_quote": "bundles/x/statements/s497497.lean:26: max 0 (min (w 2 - w 0) (w 1 - w 0))",
+          "site": {"slot": "body", "lean_term": "max 0 (min (w 2 - w 0) (w 1 - w 0))"}
+        }
+      ],
+      "notes": "The CFL range is right: monotone_cfl = 1 with f' = a = 1 gives lam*|1| <= 1 with lam > 0, i.e. 0 < lam <= 1. MonotoneVec (Scheme.lean:43) is 'non-decreasing in each argument' over all states, which is enough because f' is constant. F_{i+1/2} is correct. A negation fits, since a limited second-order scheme is not monotone."
+    },
+    {
+      "tag": "s545598",
+      "spec": "common/specs/s545598.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "F = a*uL with a = 1. H - u0 = (u0 - lam*(u0 - um1)) - u0, written as a beta-redex (fun lam => ...) lam, which is definitionally the same term. The binder names (um2 um1 u0 up1 up2) agree with stepSum (Scheme.lean:20), lam is universal and D = True."
+    },
+    {
+      "tag": "s707958",
+      "spec": "common/specs/s707958.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "The statement uses w 3 as u_i and w 2 as u_{i+1}. step (Scheme.lean:34) puts u_i in w 2 and u_{i+1} in w 3, and the header table claims w 2 ↦ u0. With that swap the expression is exactly the spec's update: F+ = u0 + 1/2(1-nu)minmod(up1-u0, u0-um1), F- = um1 + 1/2(1-nu)minmod(u0-um1, um1-um2). This is harmless here because LocalMaxPrinciple (Scheme.lean:40-41) bounds all five w k by the same m, M, so instantiating its ∀ w at w composed with the swap gives the statement for the correct layout, by logic alone.",
+          "spec_quote": "common/specs/s707958.json scheme.numerical_flux: \"a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)\"",
+          "lean_quote": "bundles/x/statements/s707958.lean:26: fun w : Fin 5 → ℝ => w 3 - nu * ((w 3 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 3) (w 3 - w 1)) ...",
+          "site": {"slot": "body", "lean_term": "fun w : Fin 5 → ℝ => w 3 - nu * ((w 3 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 3) (w 3 - w 1)) + min 0 (max (w 2 - w 3) (w 3 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 1) (w 1 - w 0)) + min 0 (max (w 3 - w 1) (w 1 - w 0)))))"}
+        }
+      ],
+      "notes": "Range 0 <= nu <= 1 = claims.tvd_cfl [\"0\",\"1\"] (the kind reads tvd_cfl), with a = 1 so lam = nu. LocalMaxPrinciple says min(stencil) <= H <= max(stencil) for every stencil, which is the kind's meaning. This verdict would not hold for a predicate that is not symmetric in the stencil slots (TVD, or NonnegComb applied through step)."
+    },
+    {
+      "tag": "s751745",
+      "spec": "common/specs/s751745.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The spec's Lax-Wendroff flux has coefficient a/2*(1 - a*lam) = (1 - nu)/2 in both F_{i+1/2} and F_{i-1/2}. The statement uses 1/4 in F_{i+1/2} but 1/2 in F_{i-1/2}, so H is not the spec's update (it is not even in flux form). The negation therefore does not show that the spec's scheme is not TVD.",
+          "spec_quote": "common/specs/s751745.json scheme.numerical_flux: \"a*uL + a/2*(1 - a*lam)*(uR - uL)\"",
+          "lean_quote": "bundles/x/statements/s751745.lean:26: ((1 : ℝ) / (4 : ℝ)) * (1 - ν) * (w 3 - w 2)",
+          "site": {"slot": "body", "lean_term": "((1 : ℝ) / (4 : ℝ))"}
+        }
+      ],
+      "notes": "The rest is right: layout w1, w2, w3 = um1, u0, up1, range 0 <= nu <= 1 = claims.tvd_cfl, and a negation fits, since Lax-Wendroff is not TVD on [0,1]."
+    },
+    {
+      "tag": "s920320",
+      "spec": "common/specs/s920320.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "With F = a*uR (a = 1) the update is u0 - lam*(up1 - u0) = w 2 - nu*(w 3 - w 2). The statement uses w 4 (u_{i+2}) in place of w 3 (u_{i+1}), so it is about a different stencil. The negation is true for the wrong H, but it does not say that the spec's update has a negative weight.",
+          "spec_quote": "common/specs/s920320.json scheme.numerical_flux: \"a*uR\"",
+          "lean_quote": "bundles/x/statements/s920320.lean:26: w 2 - nu * (w 4 - w 2)",
+          "site": {"slot": "body", "lean_term": "w 2 - nu * (w 4 - w 2)"}
+        }
+      ],
+      "notes": "Range 0 <= nu <= 1 = claims.positive_cfl, and a negation fits (the spec's weight on up1 is -nu < 0 for nu > 0)."
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "Stencil layout fixed by the library: step and stepSum pass (u_{i-2}, u_{i-1}, u_i, u_{i+1}, u_{i+2}), so w 0..w 4 = um2, um1, u0, up1, up2 and the 5-ary binders are (um2 um1 u0 up1 up2). Every unit's slots were checked against this. s707958 departs from it (w 2 and w 3 swapped), which is harmless only because LocalMaxPrinciple is symmetric in the slots. s920320 uses w 4 where w 3 belongs.",
+      "units": ["s112091", "s162644", "s166854", "s273109", "s497497", "s545598", "s707958", "s751745", "s920320"],
+      "quotes": [
+        "common/lib/PhysVerify/Scheme.lean:20 ∑ i, g (u (i - 1 - 1)) (u (i - 1)) (u i) (u (i + 1)) (u (i + 1 + 1))",
+        "common/lib/PhysVerify/Scheme.lean:34 fun i => H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)]"
+      ]
+    },
+    {
+      "what": "For f = a*u with a = 1, the range keys bound nu = a*lam = lam, so writing nu in place of lam and 0 <= nu <= 1 for [\"0\",\"1\"] is exact. No unit assumes lam > 0 where a range key applies. The monotone_cfl unit correctly uses 0 < lam <= 1.",
+      "units": ["s112091", "s166854", "s497497", "s707958", "s751745", "s920320"],
+      "quotes": [
+        "common/spec-format-excerpt.md (docs/spec-format.md:313-327): positive_cfl, von_neumann_cfl, tvd_cfl ... the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed",
+        "common/spec-format-excerpt.md (docs/spec-format.md:313-327): monotone_cfl ... lam*abs(f'(u)) <= c at each state of the stencil, with lam > 0"
+      ]
+    },
+    {
+      "what": "Several encoding errors leave the truth value unchanged (s166854: NonnegComb is scale-invariant; s273109: the garbled g still telescopes; s299424, s497497, s751745, s920320: the wrong scheme also fails the property). These are still mismatches, because the statement is about a different update or flux, and linking it to the spec's claim needs unfolding the formula, which the match rule excludes.",
+      "units": ["s166854", "s273109", "s299424", "s497497", "s751745", "s920320"],
+      "quotes": [
+        "bundles/x/statements/s166854.lean:26 ... (w 1 - nu * (w 1 - w 0))))) / 4)",
+        "bundles/x/statements/s299424.lean:21 (uR - uL) / (1 * lam)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Clean-room audit for w1553: 14 tool calls; 0 touch a path outside /work, 0 use the network, 1 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1553.jsonl
+
+   1. Bash: cd /work/common; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md; cat -n lib/PhysVerify/Scheme.lean
+   2. Bash: cd /work; for t in s130948 s866492; do echo "=== $t"; cat common/specs/$t.json; cat -n bundles/x/statements/$t.lean; done
+   3. Bash: cd /work; cat common/specs/s130948.json; cat -n bundles/x/statements/s130948.lean; cat common/specs/s866492.json; cat -n bundles/x/statements/s866492.lean
+   4. Bash: cd /work; cat common/specs/s180398.json; cat -n bundles/x/statements/s180398.lean | sed -n 1,10p; sed -n 16,60p bundles/x/statements/s180398.lean
+   5. Bash: cd /work; for t in s338293 s403899 s678711; do cat common/specs/$t.json; sed -n 6,10p bundles/x/statements/$t.lean; sed -n 18,30p bundles/x/statements/$t.lean; done
+   6. Bash: cd /work; cat common/specs/s338293.json bundles/x/statements/s338293.lean common/specs/s403899.json bundles/x/statements/s403899.lean
+   7. Bash: cd /work; cat common/specs/s678711.json; sed -n 6,40p bundles/x/statements/s678711.lean
+   8. Bash: cd /work; cat common/specs/s658374.json; sed -n 6,40p bundles/x/statements/s658374.lean
+   9. Bash: cd /work; cat common/specs/s720008.json; sed -n 6,40p bundles/x/statements/s720008.lean
+  10. Bash: cd /work; cat common/specs/s785915.json; sed -n 6,40p bundles/x/statements/s785915.lean; cat common/specs/s966476.json; sed -n 6,40p bundles/x/statements/s966476.lean
+  11. Bash: mkdir -p /tmp/chk; cat > /tmp/chk/c.py <<'EOF' ⏎ def mm(a,b): return f"max 0 (min {a} {b}) + min 0 (max {a} {b})" ⏎ def F(L,R,LL): ⏎     d1=f"(2 * ({R} - {L}))"; e1=f"({L} - {LL})"; d2=f"({R} - {L})"; e2=f"(2 * ({L} - {LL}))" ⏎     A=mm(d1,e1); B=mm(d2,e2) ⏎     return f"({L} + (1 - nu) / 2 * (max 0   <-- tmp: /tmp/chk, /tmp/chk/c.py
+  12. Grep: /work/bundles/x/statements
+  13. Write: /work/review.json
+  14. Bash: python3 -I -m json.tool /work/review.json > /dev/null && echo ok

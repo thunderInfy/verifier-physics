@@ -1,0 +1,16 @@
+Clean-room audit for w1552: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1552.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$f"; nl -ba "$f"; done; wc -lc common/specs/* bundles/x/statements/*
+   3. Bash: for tag in s130948 s180398 s338293 s403899 s658374; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean; done
+   4. Bash: for tag in s678711 s720008 s785915 s866492 s966476; do echo $tag; nl -ba common/specs/$tag.json; nl -ba bundles/x/statements/$tag.lean; done
+   5. Bash: for t in bundles/x/statements/*.lean; do echo $t; sed -n '/^def /,+1p' "$t"; done
+   6. Bash: python - <<'PY' ⏎ from pathlib import Path ⏎ import json, difflib ⏎ def getlean(tag): ⏎     return Path(f'bundles/x/statements/s{tag}.lean').read_text().split('-- 1. The statement.')[1].splitlines()[2].strip() ⏎ def mm(x,y): ⏎     return f'(max 0 (min {x} {y}) + min 0 (max {x} {y}))' ⏎ def limiter(x
+   7. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ def getlean(tag): ⏎     return Path(f'bundles/x/statements/s{tag}.lean').read_text().split('-- 1. The statement.')[1].splitlines()[2].strip() ⏎ def mm(x,y): ⏎     return f'(max 0 (min {x} {y}) + min 0 (max {x} {y}))' ⏎ def limiter(x,y): ⏎     A,B=mm(f'(2
+   8. Bash: sed -n '20,37p;61,75p' common/claimkinds-excerpt.md; sed -n '10,16p;57p;73,74p' common/spec-format-excerpt.md
+   9. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ tags='s130948 s180398 s338293 s403899 s658374 s678711 s720008 s785915 s866492 s966476'.split() ⏎ kinds='conservative tvd_under_cfl consistent consistent tvd_under_cfl consistent tvd_under_cfl local_max_principle_under_cfl conservative posit
+  10. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ tags='s130948 s180398 s338293 s403899 s658374 s678711 s720008 s785915 s866492 s966476'.split() ⏎ kinds='conservative tvd_under_cfl consistent consistent tvd_under_cfl consistent tvd_under_cfl local_max_principle_under_cfl conservative posit
+  11. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ tags='s130948 s180398 s338293 s403899 s658374 s678711 s720008 s785915 s866492 s966476'.split() ⏎ kinds='conservative tvd_under_cfl consistent consistent tvd_under_cfl consistent tvd_under_cfl local_max_principle_under_cfl conservative posit
+  12. Bash: python3 - <<'PY' ⏎ import json ⏎ from pathlib import Path ⏎ tags='s130948 s180398 s338293 s403899 s658374 s678711 s720008 s785915 s866492 s966476'.split() ⏎ kinds='conservative tvd_under_cfl consistent consistent tvd_under_cfl consistent tvd_under_cfl local_max_principle_under_cfl conservative posit

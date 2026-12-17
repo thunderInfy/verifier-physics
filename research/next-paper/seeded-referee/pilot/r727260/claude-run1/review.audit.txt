@@ -1,0 +1,18 @@
+Clean-room audit for w1557: 14 tool calls; 0 touch a path outside /work, 0 use the network, 2 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1557.jsonl
+
+   1. Bash: cd /work/common; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md; cat -n lib/PhysVerify/Scheme.lean
+   2. Bash: cd /work; for t in s112091 s162644 s166854 s273109 s299424; do echo "=== $t"; cat common/specs/$t.json; echo; cat -n bundles/x/statements/$t.lean; done
+   3. Bash: cd /work; for t in s497497 s545598 s707958 s751745 s920320; do echo "=== $t"; cat common/specs/$t.json; echo; cat -n bundles/x/statements/$t.lean; done
+   4. Bash: cd /work && cat common/specs/s112091.json && cat -n bundles/x/statements/s112091.lean && cat common/specs/s162644.json && cat -n bundles/x/statements/s162644.lean
+   5. Bash: cat common/specs/s166854.json && cat -n bundles/x/statements/s166854.lean | sed -n 1,40p && cat common/specs/s273109.json && cat -n bundles/x/statements/s273109.lean | sed -n 5,30p
+   6. Bash: cat common/specs/s299424.json && sed -n 1,60p bundles/x/statements/s299424.lean
+   7. Bash: cat common/specs/s497497.json && sed -n 20,45p bundles/x/statements/s497497.lean && cat common/specs/s545598.json && sed -n 16,30p bundles/x/statements/s545598.lean
+   8. Bash: cat common/specs/s707958.json && sed -n 5,45p bundles/x/statements/s707958.lean
+   9. Bash: cat common/specs/s751745.json && sed -n 5,45p bundles/x/statements/s751745.lean && cat common/specs/s920320.json && sed -n 5,45p bundles/x/statements/s920320.lean
+  10. Grep: /work/bundles/x/statements
+  11. Bash: mkdir -p /tmp/rv && cat > /tmp/rv/mk.py <<'EOF' ⏎ import json,re ⏎ S="/work/bundles/x/statements/" ⏎ def stmt(t): ⏎     return open(S+t+".lean").read().splitlines() ⏎ def check(t,term): ⏎     lines=stmt(t) ⏎     p1="\n".join(lines[:lines.index("-- 2. Its pieces (each occurs verbatim in part 1).")])    <-- tmp: /tmp/rv, /tmp/rv/mk.py
+  12. Bash: ls /tmp/rv/ 2>&1   <-- tmp: /tmp/rv
+  13. Write: /work/review.json
+  14. Bash: python3 -I -c ' ⏎ import json ⏎ d=json.load(open("review.json")) ⏎ for u in d["units"]: ⏎     src=open("bundles/x/statements/"+u["tag"]+".lean").read() ⏎     p1=src.split("-- 2. Its pieces")[0] ⏎     for i in u["issues"]: ⏎         print(u["tag"], i["site"]["lean_term"] in p1) ⏎     print(u["tag"],u

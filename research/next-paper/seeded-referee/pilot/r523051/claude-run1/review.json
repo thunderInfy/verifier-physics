@@ -1,0 +1,214 @@
+{
+  "units": [
+    {
+      "tag": "s130948",
+      "spec": "common/specs/s130948.json",
+      "kind": "conservative",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The left-interface flux F_{i-1/2} = F(uL=um1, uR=u0) should have the central part a*(um1 + u0)/2. The statement writes (um1 + up1)/2, so the increment is not the spec's scheme. (The wrong g still happens to telescope on a periodic grid, but the statement is about a different update, so it does not say that the spec's scheme conserves.)",
+          "spec_quote": "common/specs/s130948.json scheme.numerical_flux: \"a*(uL + uR)/2 - (uR - uL)/(2*lam)\", params.a: \"1\"",
+          "lean_quote": "bundles/x/statements/s130948.lean:21: ((um1 + up1) / 2 - (u0 - um1) / (2 * lam))",
+          "site": {"slot": "body", "lean_term": "(um1 + up1) / 2"}
+        }
+      ],
+      "notes": "F_{i+1/2} = (u0 + up1)/2 - (up1 - u0)/(2*lam) is right, and so is the increment form -lam*(F+ - F-) = H - u0 that Conserves needs. Domain True and all grid sizes n+1 are right for this kind. At lam = 0, Lean's x/0 = 0 junk is harmless because the whole term is multiplied by -lam = 0 (see overall note)."
+    },
+    {
+      "tag": "s180398",
+      "spec": "common/specs/s180398.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The upper end of the CFL range is 1/2, but the spec's tvd_cfl range is [0, 1] (with a = 1, nu = lam).",
+          "spec_quote": "common/specs/s180398.json claims.tvd_cfl: [\"0\", \"1\"]",
+          "lean_quote": "bundles/x/statements/s180398.lean:26: ∀ nu : ℝ, 0 ≤ nu → nu ≤ (1 / 2) →",
+          "site": {"slot": "hypothesis", "lean_term": "nu ≤ (1 / 2)"}
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind requires TV(u^{n+1}) <= TV(u^n) for every nu in the claimed range [0,1]. The statement leaves out every nu in (1/2, 1], so it does not imply the claim without the scheme's behaviour on that part.",
+          "spec_quote": "common/claimkinds-excerpt.md tvd_under_cfl quantifier: \"for every periodic state and every nu = a*dt/dx in the claimed range\"; spec claims.tvd_cfl [\"0\",\"1\"]",
+          "lean_quote": "bundles/x/statements/s180398.lean:26: nu ≤ (1 / 2)",
+          "site": {"slot": "hypothesis", "lean_term": "nu ≤ (1 / 2)"}
+        }
+      ],
+      "notes": "Apart from the range, the update matches: with a = 1 and lam = nu, F_{i+1/2} = w 2 + (1-nu)/2*minmod(w 3 - w 2, w 2 - w 1) and F_{i-1/2} = w 1 + (1-nu)/2*minmod(w 2 - w 1, w 1 - w 0). Here uLL = u_{i-1}, resp. u_{i-2}, and minmod is written as functions.md defines it. H = w 2 - nu*(F+ - F-). The stencil layout w k = u_{i-2+k} agrees with step."
+    },
+    {
+      "tag": "s338293",
+      "spec": "common/specs/s338293.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "In the first minmod inside the min(0, min(...)) branch, the arguments of the inner max are swapped: max (u - u) (2 * (u - u)) instead of max (2*(uR-uL)) (uL-uLL). max is commutative, so the value is the same.",
+          "spec_quote": "common/specs/s338293.json scheme.numerical_flux: \"... min(0, min(minmod(2*(uR - uL), uL - uLL), ...\"",
+          "lean_quote": "bundles/x/statements/s338293.lean:21: min 0 (min (max 0 (min (2 * (u - u)) (u - u)) + min 0 (max (u - u) (2 * (u - u)))) ...",
+          "site": {"slot": "body", "lean_term": "max (u - u) (2 * (u - u))"}
+        }
+      ],
+      "notes": "F(u,u,u) with a = 1: a*uL becomes u, a/2*(1 - a*lam) becomes (1:ℝ)/2*(1 - lam), and every minmod/max/min node is the spec's, with uL = uR = uLL = u. The RHS 1*u = f(u) = a*u. The statement quantifies over all lam and all u, as the identity requires."
+    },
+    {
+      "tag": "s403899",
+      "spec": "common/specs/s403899.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "The binder ∀ (z : ℝ) is unused. Because ℝ is inhabited, ¬(∀ z, P) is equivalent to ¬P, so it changes nothing.",
+          "spec_quote": "common/specs/s403899.json scheme.numerical_flux: \"uL\"",
+          "lean_quote": "bundles/x/statements/s403899.lean:21: ¬ (∀ (z : ℝ), ∀ u : ℝ, u = (-1 : ℝ) * u)",
+          "site": {"slot": "parameters", "lean_term": "∀ (z : ℝ),"}
+        }
+      ],
+      "notes": "F(u,u) = uL = u and f(u) = a*u = -1*u (params.a = \"-1\"), so the identity is u = (-1)*u. It fails (u = 1), and the negation says exactly that the consistency claim fails."
+    },
+    {
+      "tag": "s658374",
+      "spec": "common/specs/s658374.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "I checked node by node. With a = 1 and lam = nu, F_{i+1/2} has L = w 2, R = w 3, LL = w 1, and F_{i-1/2} has L = w 1, R = w 2, LL = w 0. Both minmods (2*(R-L), L-LL) and (R-L, 2*(L-LL)) appear in the max(0, max(...)) and min(0, min(...)) branches exactly as the spec writes them. The coefficient is (1 - nu)/2, H = w 2 - nu*(F+ - F-), and the range is 0 ≤ nu ≤ 1 = tvd_cfl [0,1]. The TVD predicate is applied through step, which uses w k = u_{i-2+k}, over every periodic grid size n ≥ 1."
+    },
+    {
+      "tag": "s678711",
+      "spec": "common/specs/s678711.json",
+      "kind": "consistent",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "F(u,u) = a*(u+u)/2 - (u-u)/(2*lam) with a = 1, and f(u) = a*u = u. The identity is stated for all lam and u. At lam = 0 the spec's flux divides by zero, and Lean's junk value (0/0 = 0) makes the identity hold there too. This only adds a case and loses none, so the statement still implies the kind (see overall note)."
+    },
+    {
+      "tag": "s720008",
+      "spec": "common/specs/s720008.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "cosmetic",
+          "what": "The binder ∀ (z : ℝ) inside the negation is unused. ℝ is inhabited, so the statement is equivalent to the negation without it.",
+          "spec_quote": "common/specs/s720008.json claims.tvd_cfl: [\"0\", \"1\"]",
+          "lean_quote": "bundles/x/statements/s720008.lean:26: ¬ (∀ (z : ℝ), ∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → ...",
+          "site": {"slot": "parameters", "lean_term": "∀ (z : ℝ),"}
+        }
+      ],
+      "notes": "With a = 1, F_{i+1/2} = w 2 + 1/2*(1-ν)*(w 3 - w 2) and F_{i-1/2} = w 1 + 1/2*(1-ν)*(w 2 - w 1), which is the spec's Lax-Wendroff flux, and H = w 2 - ν*(F+ - F-). The range 0 ≤ ν ≤ 1 equals tvd_cfl. The negation says some ν in [0,1] gives a non-TVD step, i.e. the claim fails."
+    },
+    {
+      "tag": "s785915",
+      "spec": "common/specs/s785915.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The anti-diffusive coefficient in F_{i+1/2} is 1/4, but the spec has a/2*(1 - a*lam) = (1-ν)/2. F_{i-1/2} correctly uses 1/2. So the negated update is not the spec's scheme, and refuting the local maximum principle for it says nothing about the spec's claim.",
+          "spec_quote": "common/specs/s785915.json scheme.numerical_flux: \"a*uL + a/2*(1 - a*lam)*(uR - uL)\", params.a: \"1\"",
+          "lean_quote": "bundles/x/statements/s785915.lean:26: (w 2 + ((1 : ℝ) / (4 : ℝ)) * (1 - ν) * (w 3 - w 2))",
+          "site": {"slot": "body", "lean_term": "((1 : ℝ) / (4 : ℝ))"}
+        }
+      ],
+      "notes": "Everything else is right. The range 0 ≤ ν ≤ 1 is claims.tvd_cfl, which the registry names as this kind's parameter. LocalMaxPrinciple (every w in [m,M] gives H w in [m,M]) is the kind's min/max-of-stencil condition. The negation form ¬(∀ ν in range, ...) would express the claim failing if the update were the spec's."
+    },
+    {
+      "tag": "s866492",
+      "spec": "common/specs/s866492.json",
+      "kind": "conservative",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The diffusive term of F_{i+1/2} is lam*(up1 - u0)/2, but the spec's a^2*lam*(uR - uL)/4 with a = 1 gives lam*(up1 - u0)/4. F_{i-1/2} correctly uses /4. The update is therefore not the spec's scheme. (The wrong g still telescopes, but the statement is about a different update.)",
+          "spec_quote": "common/specs/s866492.json scheme.numerical_flux: \"a*(uL + uR)/2 - a^2*lam*(uR - uL)/4\", params.a: \"1\"",
+          "lean_quote": "bundles/x/statements/s866492.lean:21: ((u0 + up1) / 2 - lam * (up1 - u0) / 2)",
+          "site": {"slot": "body", "lean_term": "lam * (up1 - u0) / 2"}
+        }
+      ],
+      "notes": "The form (u0 - lam*(F+ - F-)) - u0 = u^{n+1} - u^n, given to Conserves with domain True over all lam, is the right shape for the kind. The argument order (um2 um1 u0 up1 up2) agrees with stepSum's u(i-2), ..., u(i+2)."
+    },
+    {
+      "tag": "s966476",
+      "spec": "common/specs/s966476.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "weaker than claimed",
+          "what": "The lower end of the range is strict (-1 < nu), but the spec's positive_cfl range [-1, 1] is closed, and the format says the claim is for every real nu with lo <= nu <= hi.",
+          "spec_quote": "common/specs/s966476.json claims.positive_cfl: [\"-1\", \"1\"]",
+          "lean_quote": "bundles/x/statements/s966476.lean:26: ∀ nu : ℝ, -1 < nu → nu ≤ 1 →",
+          "site": {"slot": "hypothesis", "lean_term": "-1 < nu"}
+        },
+        {
+          "part": "meaning",
+          "severity": "weaker than claimed",
+          "what": "The kind requires non-negative stencil weights for every nu in the claimed range. The statement leaves out the endpoint nu = -1, so supplying that case would need the scheme's weights at nu = -1.",
+          "spec_quote": "common/claimkinds-excerpt.md positive_under_cfl quantifier: \"for all nu = a*dt/dx in the claimed range: every stencil weight is >= 0\"",
+          "lean_quote": "bundles/x/statements/s966476.lean:26: -1 < nu",
+          "site": {"slot": "hypothesis", "lean_term": "-1 < nu"}
+        }
+      ],
+      "notes": "The update matches: (up1 + um1)/2 - a*lam*(up1 - um1)/2, with nu = a*lam, w 3 = u_{i+1} and w 1 = u_{i-1}, consistent with step's ![u(i-2), u(i-1), u i, u(i+1), u(i+2)]. Writing it in nu (with a = -1/2 ≠ 0, so lam = nu/a) is fine for a range key, which bounds nu and does not assume lam > 0. NonnegComb is the kind's meaning predicate."
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "Stencil layout. step and stepSum both apply H/g to (u(i-2), u(i-1), u i, u(i+1), u(i+2)), so w 0..w 4 (or the named binders um2..up2) stand for u_{i-2}..u_{i+2}. Every statement in the bundle uses this layout correctly, and the script-printed layout tables agree with it. Conserves takes the increment g = u^{n+1} - u^n, which both conservative units supply (as -lam*(F+ - F-) or as (u0 - lam*(...)) - u0).",
+      "units": ["s130948", "s180398", "s658374", "s720008", "s785915", "s866492", "s966476"],
+      "quotes": ["common/lib/PhysVerify/Scheme.lean:20 ∑ i, g (u (i - 1 - 1)) (u (i - 1)) (u i) (u (i + 1)) (u (i + 1 + 1))", "common/lib/PhysVerify/Scheme.lean:34 fun i => H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)]", "common/lib/PhysVerify/Scheme.lean:23 (∀ i, D (u i)) → stepSum g n u = 0"]
+    },
+    {
+      "what": "Division by lam. The flux of s130948 and s678711 divides by lam, and both statements quantify over every real lam, including 0. In Lean x/0 = 0, so the lam = 0 case is a junk instance. It only adds a case (in s130948 the term is also multiplied by -lam = 0), and every lam ≠ 0 is still covered, so it does not affect the verdicts.",
+      "units": ["s130948", "s678711"],
+      "quotes": ["bundles/x/statements/s130948.lean:21 (up1 - u0) / (2 * lam)", "bundles/x/statements/s678711.lean:21 (u - u) / (2 * lam)"]
+    },
+    {
+      "what": "Wrong update in three units. In s130948, s866492 and s785915 one of the two interface fluxes is not the spec's flux (a wrong argument or a wrong coefficient), while the other is right. For the two conservative units the miscoded increment still telescopes, so the statement is probably still provable, but it is about a different scheme. The s785915 negation refutes the claim for a different update.",
+      "units": ["s130948", "s866492", "s785915"],
+      "quotes": ["bundles/x/statements/s130948.lean:21 (um1 + up1) / 2", "bundles/x/statements/s866492.lean:21 lam * (up1 - u0) / 2", "bundles/x/statements/s785915.lean:26 ((1 : ℝ) / (4 : ℝ))"]
+    },
+    {
+      "what": "CFL range narrowed in two units. s180398 cuts the upper end from 1 to 1/2, and s966476 makes the closed lower end -1 strict. Both statements are weaker than the claim.",
+      "units": ["s180398", "s966476"],
+      "quotes": ["bundles/x/statements/s180398.lean:26 nu ≤ (1 / 2)", "bundles/x/statements/s966476.lean:26 -1 < nu"]
+    }
+  ]
+}

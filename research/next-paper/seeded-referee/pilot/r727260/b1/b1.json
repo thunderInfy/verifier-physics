@@ -1,0 +1,200 @@
+{
+ "units": [
+  {
+   "tag": "s112091",
+   "spec": "common/specs/s112091.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s162644",
+   "spec": "common/specs/s162644.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s166854",
+   "spec": "common/specs/s166854.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s273109",
+   "spec": "common/specs/s273109.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The conserved increment uses -lam * (((101 / 100 : ℝ) * (up1 ^ 2 + u0 ^ 2) / 4 - (u0 - up1) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + u… where the claim requires ((q0.0 - (lam * ((((1.01 * ((q0.0 ^ 2) + (qp1.0 ^ 2))) / 4) - ((qp1.0 - q0.0) / 2*lam)) - (((1.01 * ((qm1.0 ^….",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "-lam * (((101 / 100 : ℝ) * (up1 ^ 2 + u0 ^ 2) / 4 - (u0 - up1) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + up1 ^ 2) / 4 - (up1 - um1) / (2 * lam)))"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s299424",
+   "spec": "common/specs/s299424.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The entropy inequality uses 1 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "1"
+     }
+    }
+   ],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "s497497",
+   "spec": "common/specs/s497497.json",
+   "kind": "monotone_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement negates the claim, which is asserted to hold.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "negation",
+      "lean_term": "¬ (∀ lam : ℝ, 0 < lam → lam ≤ 1 → Scheme.MonotoneVec (fun w => w 2 - lam * ((w 2 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 : ℝ) / 2 * (1 - lam) * (max 0 (min (w 2 - w 0) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0)))))))"
+     }
+    },
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 0 where the claim requires um1.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 0"
+     }
+    }
+   ],
+   "notes": "No refutation was identified from the spec. The named claim was taken as affirmative."
+  },
+  {
+   "tag": "s545598",
+   "spec": "common/specs/s545598.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s707958",
+   "spec": "common/specs/s707958.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 3 - nu * ((w 3 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 3) (w 3 - w 1)) + min 0 (max (w 2 - w 3) (w … where the claim requires (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * minmod((up1 - u0), (u0 - um1)))) - ((1 * um1) + (((1….",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 3 - nu * ((w 3 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 3) (w 3 - w 1)) + min 0 (max (w 2 - w 3) (w 3 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 1) (w 1 - w 0)) + min 0 (max (w 3 - w 1) (w 1 - w 0)))))"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s751745",
+   "spec": "common/specs/s751745.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses 4 where the claim requires 2.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  },
+  {
+   "tag": "s920320",
+   "spec": "common/specs/s920320.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "match",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "encoding",
+     "severity": "wrong claim",
+     "what": "The update uses w 4 where the claim requires (1 * up1).",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "w 4"
+     }
+    }
+   ],
+   "notes": "A rational counterexample to the spec condition indicates a refutation."
+  }
+ ],
+ "overall_notes": []
+}

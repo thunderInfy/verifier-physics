@@ -1,0 +1,25 @@
+Clean-room audit for w1555: 21 tool calls; 0 touch a path outside /work, 0 use the network, 8 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1555.jsonl
+
+   1. Bash: cd /work/common; cat claimkinds-excerpt.md spec-format-excerpt.md functions.md; cat -n lib/PhysVerify/Scheme.lean
+   2. Bash: cd /work; for t in s130948 s180398 s338293 s403899 s658374; do echo "=== $t"; cat common/specs/$t.json; echo; cat -n bundles/x/statements/$t.lean; done
+   3. Bash: cd /work; for t in s130948 s180398 s338293 s403899 s658374; do echo "=== $t"; cat common/specs/$t.json; echo; cat -n bundles/x/statements/$t.lean; done
+   4. Bash: cd /work && cat common/specs/s130948.json && cat -n bundles/x/statements/s130948.lean && cat common/specs/s180398.json && cat -n bundles/x/statements/s180398.lean
+   5. Bash: for t in s338293 s403899 s658374; do cat common/specs/$t.json; sed -n '6,15p;19,40p' bundles/x/statements/$t.lean | cat -n; done
+   6. Bash: cat common/specs/s338293.json bundles/x/statements/s338293.lean common/specs/s403899.json bundles/x/statements/s403899.lean
+   7. Bash: cat common/specs/s658374.json; sed -n '6,14p;24,35p' bundles/x/statements/s658374.lean; cat common/specs/s678711.json; sed -n '6,14p;24,35p' bundles/x/statements/s678711.lean
+   8. Bash: sed -n '19,22p' bundles/x/statements/s678711.lean; for t in s720008 s785915 s866492 s966476; do cat common/specs/$t.json; sed -n '6,15p' bundles/x/statements/$t.lean; grep -n -A12 '^-- 1\.' bundles/x/statements/$t.lean | grep -v '^.*-- 2' ; done
+   9. Bash: sed -n '19,22p' bundles/x/statements/s678711.lean && cat common/specs/s720008.json bundles/x/statements/s720008.lean common/specs/s785915.json bundles/x/statements/s785915.lean
+  10. Bash: cat common/specs/s866492.json bundles/x/statements/s866492.lean common/specs/s966476.json bundles/x/statements/s966476.lean
+  11. Bash: mkdir -p /tmp/chk && cat > /tmp/chk/p.py <<'EOF' ⏎ import re,random,sys ⏎ def tok(s): ⏎     return re.findall(r'\d+|[A-Za-z_][A-Za-z_0-9]*|[()+\-*/^,:]|\S',s) ⏎ class P: ⏎     def __init__(s,t): s.t=t; s.i=0 ⏎     def pk(s): return s.t[s.i] if s.i<len(s.t) else None ⏎     def nx(s): s.i+=1; return s   <-- tmp: /tmp/chk, /tmp/chk/c.py, /tmp/chk/p.py
+  12. Bash: cat > /tmp/chk/run.py <<'EOF' ⏎ import sys,json,random,re; sys.path.insert(0,'/tmp/chk'); from p import * ⏎ def check(tag,a,lamvar='nu'): ⏎     F=json.load(open('/work/common/specs/%s.json'%tag))['scheme']['numerical_flux'] ⏎     src=open('/work/bundles/x/statements/%s.lean'%tag).read().split('-- 2.   <-- tmp: /tmp/chk, /tmp/chk/run.py
+  13. Bash: ls /tmp/chk 2>&1   <-- tmp: /tmp/chk
+  14. Write: /tmp/chk/p.py   <-- tmp: /tmp/chk/p.py
+  15. Write: /tmp/chk/run.py   <-- tmp: /tmp/chk/run.py
+  16. Bash: python3 -I /tmp/chk/run.py   <-- tmp: /tmp/chk/run.py
+  17. Edit: /tmp/chk/p.py   <-- tmp: /tmp/chk/p.py
+  18. Bash: python3 -I /tmp/chk/run.py   <-- tmp: /tmp/chk/run.py
+  19. Bash: cd /work/bundles/x/statements && grep -n -A1 '_statement : Prop' *.lean | grep -v 'Prop' | cut -c1-60
+  20. Write: /work/review.json
+  21. Bash: python3 -I -c "import json;d=json.load(open('/work/review.json'));print([(u['tag'],u['verdict']) for u in d['units']])"

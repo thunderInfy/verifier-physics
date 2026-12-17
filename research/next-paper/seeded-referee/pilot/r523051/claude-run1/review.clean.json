@@ -1,0 +1,248 @@
+{
+  "team": "founders",
+  "worker": "w1553",
+  "engine": "claude",
+  "staged_at": "2026-12-17T04:50:07Z",
+  "repo_main": "43aa3a958d8560537f96b03ed70749b5a871516c",
+  "files": [
+    {
+      "from": "local:common",
+      "path": "/work/common/claimkinds-excerpt.md",
+      "sha256": "b3c8bfe698b36aa6551087101f3df1d0b1f46c9ceb0b51b2f2e22e9b09f9feab"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/spec-format-excerpt.md",
+      "sha256": "6512cc81260cc59197be3dba4dfbf2ef91d59d7ff2f059560e884721e4cb3fe0"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/functions.md",
+      "sha256": "e5af8885cb810a2d4b21f36f74a7a730b67540988bb3a03aa5104efacd7e6a58"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/lib/PhysVerify/Scheme.lean",
+      "sha256": "22b6e467411c139419175148f5d3f1b8a1bd404def2004bb4a693e953a13c120"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s966476.json",
+      "sha256": "d5117267ee0bd7c6bd388d29b5fef6836bb5848871b940133b5c01b85792314d"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s338293.json",
+      "sha256": "cca1fb5f0e606bfdcf8bdf24a9c3a1cd81189a3af4924f6458e93e6fc3058bbb"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s866492.json",
+      "sha256": "bff07f55e956908de9708e14ca8758182391ab2e89d406b2f64ca072ae2361bb"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s720008.json",
+      "sha256": "7ab72825ba4a0386de276afe7e1b8deb56ef83c34f21de973e44a41206b73f53"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s180398.json",
+      "sha256": "830a3aa583a6f699aaa6959585b63cbc755382f8e1f06f3a54920dceeb93f81f"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s130948.json",
+      "sha256": "cd8ef23d8bc34574f1204bf1f64b0289fbca5f4debe9e1f5d5290aca4b04b58f"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s785915.json",
+      "sha256": "76f764b1ad4a5e8ef08acc7bf2c3ebdf825ebc2b8ca5dc332ac4e5556b593cb5"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s678711.json",
+      "sha256": "2d95529dc49630ac9c2cd0c0d6938668cb16dfb398193379bf1aa55c0d7aa4ef"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s658374.json",
+      "sha256": "cca1fb5f0e606bfdcf8bdf24a9c3a1cd81189a3af4924f6458e93e6fc3058bbb"
+    },
+    {
+      "from": "local:common",
+      "path": "/work/common/specs/s403899.json",
+      "sha256": "d5a3bcb88c1cacb748c26fa0ff44054a3f1cc9178e1dc7fe18f581d49f539de7"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s720008.lean",
+      "sha256": "c1490b86b31eb5e23d1453452128135e8776b1d64d41eb17b81981479538fdf0"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s866492.lean",
+      "sha256": "9c1ef319db51c9119183ede9bd2058b6b4e37b3ffbfa430fff46e3e960274b6a"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s678711.lean",
+      "sha256": "2c6ac1eb0031c633c1661e06f11385708d0677b9951b1fcda5e606fde09c4690"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s180398.lean",
+      "sha256": "3151f7b34d72b78ddb457269f36746e4e9e8fa2bd40abc1d388742cb5f525d4b"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s338293.lean",
+      "sha256": "c0cdb63ae104c8e591905c28bb31cf6d0cd871847d8f22941d93a49657254f72"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s658374.lean",
+      "sha256": "3fa8f2f9924b9060d0885684651dd555f9ccfd013e8644bcce877ea14186721d"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s130948.lean",
+      "sha256": "b6d1d522be3f789d93e6dd97c628727d8bb4ec9e4d1b52d7a5a7b51b91a2fb92"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s966476.lean",
+      "sha256": "db5ef509ac2c77be52324d4060b6c601c6d4f6f9990e360ab6f9591e2a2dfa74"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s403899.lean",
+      "sha256": "127941f7a03da8a4d8b9db910d2ab48f2e0ad2be9ebbaaa4ab78df6e2bd1a93a"
+    },
+    {
+      "from": "local:bundles",
+      "path": "/work/bundles/x/statements/s785915.lean",
+      "sha256": "60eec0c13ccedb4575b4790215f5002f01686a72b8d7670fdbef812713865676"
+    }
+  ],
+  "output": "review.json",
+  "save_as": null,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "session_id": "b60ecc75-5b69-4d6d-ba6c-de4bec570840",
+  "started": "2026-12-17T04:50:19Z",
+  "autocompact": 150000,
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--ro-bind-try",
+    "/etc/alternatives",
+    "/etc/alternatives",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w1553/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w1553/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "--setenv",
+    "OFFICE_RUN",
+    "b60ecc75-5b69-4d6d-ba6c-de4bec570840",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "a7d09bb2482efe81142abf0f53946dd44304e3136a69b4be93e6dcea3ed6bff5",
+  "prompt_sha256": "440dbb9e04c620f3927beb0dbfb8148dc2c0a8c111427a92d18dab93d6b98697",
+  "ended": "2026-12-17T04:52:22Z",
+  "session_ok": true,
+  "tool_calls": 14,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w1553.jsonl",
+  "output_sha256": "7e58acf919e69e6f857a833a4fb17de3bd3d939c98db18462ceb978d3371e48f"
+}

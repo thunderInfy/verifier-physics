@@ -1,0 +1,289 @@
+{
+  "units": [
+    {
+      "tag": "s112091",
+      "spec": "common/specs/s112091.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "See Stencil order, Signed ranges, Limiter expansion and Periodic variation. With a = 1 the correction factor is (1 − nu)/2 at both interfaces. Both shifted minmod pairs and the periodic TVD quantifier agree. bundles/x/statements/s112091.lean:26 ∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.TVD (fun w : Fin 5 → ℝ => w 2 - nu * ((w 2 + (1 - nu) / 2 * (max 0 (min (w 3 - w 2) (w 2 - w 1)) + min 0 (max (w 3 - w 2) (w 2 - w 1)))) - (w 1 + (1 - nu) / 2 * (max 0 (min (w 2 - w 1) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))))))"
+    },
+    {
+      "tag": "s162644",
+      "spec": "common/specs/s162644.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "See Stencil order and Periodic conservation. common/specs/s162644.json:81 \"delta\": \"1/2\" and scheme.numerical_flux in common/specs/s162644.json:6 \"numerical_flux\": \"(uL^2 + uR^2)/4 - (sqrt(((uL + uR)/2)^2) + ((delta - sqrt(((uL + uR)/2)^2) + sqrt((delta - sqrt(((uL + uR)/2)^2))^2))/2)^2/(2*delta))*(uR - uL)/2\". bundles/x/statements/s162644.lean:21 ∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True) sums H − u0 with F(u0,up1) and F(um1,u0). The right flux writes √((δ−s)²) as bundles/x/statements/s162644.lean:21 |(1 / 2 : ℝ) - Real.sqrt (((u0 + up1) / 2) ^ 2)| for s = √(((L+R)/2)²), using common/functions.md:10 “sqrt(x^2)”. The left retains the root. All radicands are squares and 2δ = 1."
+    },
+    {
+      "tag": "s166854",
+      "spec": "common/specs/s166854.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The outer average divides by 4 where scheme.update divides by 2. At nu = 0 this returns u0/2 instead of u0.",
+          "spec_quote": "scheme.update in common/specs/s166854.json:9 \"update\": \"(u0 + ((u0 - a*lam*(u0 - um1)) - a*lam*((u0 - a*lam*(u0 - um1)) - (um1 - a*lam*(um1 - um2)))))/2\"",
+          "lean_quote": "bundles/x/statements/s166854.lean:26 (w 2 + ((w 2 - nu * (w 2 - w 1)) - nu * ((w 2 - nu * (w 2 - w 1)) - (w 1 - nu * (w 1 - w 0))))) / 4",
+          "site": {
+            "slot": "body",
+            "lean_term": "4"
+          }
+        }
+      ],
+      "notes": "See Stencil order, Signed ranges and Weights. bundles/x/statements/s166854.lean:26 ∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb. The numerator agrees throughout. The weight claim follows directly at each nu by taking twice each Lean coefficient, since the specified H is twice the displayed H. The two updates still differ at fixed inputs."
+    },
+    {
+      "tag": "s273109",
+      "spec": "common/specs/s273109.json",
+      "kind": "conservative",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The flux difference exchanges u0 and up1 throughout. It uses F(up1,u0) − F(um1,up1) where the required difference is F(u0,up1) − F(um1,u0).",
+          "spec_quote": "scheme.numerical_flux in common/specs/s273109.json:6 \"numerical_flux\": \"1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)\"",
+          "lean_quote": "bundles/x/statements/s273109.lean:21 ((101 / 100 : ℝ) * (up1 ^ 2 + u0 ^ 2) / 4 - (u0 - up1) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + up1 ^ 2) / 4 - (up1 - um1) / (2 * lam))",
+          "site": {
+            "slot": "body",
+            "lean_term": "((101 / 100 : ℝ) * (up1 ^ 2 + u0 ^ 2) / 4 - (u0 - up1) / (2 * lam)) - ((101 / 100 : ℝ) * (um1 ^ 2 + up1 ^ 2) / 4 - (up1 - um1) / (2 * lam))"
+          }
+        }
+      ],
+      "notes": "See Stencil order and Periodic conservation. bundles/x/statements/s273109.lean:21 ∀ (lam : ℝ), Scheme.Conserves (fun (_ : ℝ) => True) uses the exact 101/100 factor and −lam prefactor. Adjacent tuples cannot independently exchange their center and right entries. The sum concerns different increments, and transferring conservation would require a separate flux cancellation argument. For lam = 1 and (um1,u0,up1) = (0,0,1) the increment is −1 versus 99/400. At lam = 0 the spec divides by zero. The universal Lean assertion can be restricted to lam ≠ 0, so its extra totalized case leaves no defined case uncovered."
+    },
+    {
+      "tag": "s299424",
+      "spec": "common/specs/s299424.json",
+      "kind": "entropy_stable_tadmor",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The jump denominator is 1·lam instead of 2·lam. At lam = 1, uL = 0, uR = 9 this changes Q from −81/4 to +81/4.",
+          "spec_quote": "scheme.numerical_flux in common/specs/s299424.json:6 \"numerical_flux\": \"(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)\"",
+          "lean_quote": "bundles/x/statements/s299424.lean:21 (uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (1 * lam)",
+          "site": {
+            "slot": "body",
+            "lean_term": "1"
+          }
+        }
+      ],
+      "notes": "common/specs/s299424.json:3 \"flux\": \"u^2/2\" and common/specs/s299424.json:15 \"entropy_stability\": {} select the default “u^2/2, u^3/3” (common/claimkinds-excerpt.md:44–45, “Q = -[v](F - F*) >= 0”). Hence v = u, vf − q = u³/6 and F* = (uL² + uL·uR + uR²)/6. bundles/x/statements/s299424.lean:21 ¬ (∀ (lam : ℝ), 0 < lam → ∀ (uL uR : ℝ), 0 ≤ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (1 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6)) uses the correct sign and scope. Only “entropy_stability.cfl” (common/spec-format-excerpt.md:59) would bound the states. A violation at Lean lam = t gives identical Q at spec lam = t/2 > 0 because 2(t/2) = t. This transfers the negation despite the fixed-lam error."
+    },
+    {
+      "tag": "s497497",
+      "spec": "common/specs/s497497.json",
+      "kind": "monotone_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "In the positive branch of the left limiter, the first difference must be w 2 − w 1. Using w 2 − w 0 only there gives different inputs to the two branches of minmod.",
+          "spec_quote": "scheme.numerical_flux in common/specs/s497497.json:9 \"numerical_flux\": \"a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)\"",
+          "lean_quote": "bundles/x/statements/s497497.lean:26 max 0 (min (w 2 - w 0) (w 1 - w 0)) + min 0 (max (w 2 - w 1) (w 1 - w 0))",
+          "site": {
+            "slot": "body",
+            "lean_term": "w 0"
+          }
+        }
+      ],
+      "notes": "See Stencil order and Limiter expansion. common/specs/s497497.json:3 \"flux\": \"a*u\", common/specs/s497497.json:6 \"a\": \"1\" and common/specs/s497497.json:15 \"monotone_cfl\": \"1\" give f′ = 1. Thus “lam*abs(f'(u)) <= c” with “lam > 0” (common/spec-format-excerpt.md:58) gives exactly bundles/x/statements/s497497.lean:26 ¬ (∀ lam : ℝ, 0 < lam → lam ≤ 1 → Scheme.MonotoneVec for a refutation. Compare common/claimkinds-excerpt.md:56 “non-decreasing in each argument” with common/lib/PhysVerify/Scheme.lean:43 def MonotoneVec (H : (Fin 5 → ℝ) → ℝ) : Prop := ∀ w w' : Fin 5 → ℝ, (∀ k, w k ≤ w' k) → H w ≤ H w'. At lam = 1/2, increasing (0,1,1,1,1) to (1,1,1,1,1) lowers the displayed H from 9/8 to 1 while the specified H stays at 1. This Lean witness does not refute the specified claim."
+    },
+    {
+      "tag": "s545598",
+      "spec": "common/specs/s545598.json",
+      "kind": "conservative",
+      "encoding": "match",
+      "meaning": "match",
+      "verdict": "match",
+      "issues": [],
+      "notes": "See Stencil order and Periodic conservation. common/specs/s545598.json:6 \"a\": \"1\" and scheme.numerical_flux in common/specs/s545598.json:9 \"numerical_flux\": \"a*uL\" give F right = u0 and F left = um1. In bundles/x/statements/s545598.lean:21 (fun (lam : ℝ) => (u0 - lam * (u0 - um1)) - u0) lam the application supplies the outer lam to the shadowing binder. This is exactly H − u0 under bundles/x/statements/s545598.lean:21 ∀ lam : ℝ, Scheme.Conserves (fun _ : ℝ => True)."
+    },
+    {
+      "tag": "s707958",
+      "spec": "common/specs/s707958.json",
+      "kind": "local_max_principle_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "The update interchanges w 2 and w 3 in the base value and both interface fluxes. With the library layout, at nu = 0 it returns up1 instead of u0.",
+          "spec_quote": "scheme.numerical_flux in common/specs/s707958.json:9 \"numerical_flux\": \"a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)\"",
+          "lean_quote": "bundles/x/statements/s707958.lean:26 w 3 - nu * ((w 3 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 3) (w 3 - w 1)) + min 0 (max (w 2 - w 3) (w 3 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 1) (w 1 - w 0)) + min 0 (max (w 3 - w 1) (w 1 - w 0)))))",
+          "site": {
+            "slot": "body",
+            "lean_term": "w 3 - nu * ((w 3 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 2 - w 3) (w 3 - w 1)) + min 0 (max (w 2 - w 3) (w 3 - w 1)))) - (w 1 + (1 / 2 : ℝ) * (1 - nu) * (max 0 (min (w 3 - w 1) (w 1 - w 0)) + min 0 (max (w 3 - w 1) (w 1 - w 0)))))"
+          }
+        }
+      ],
+      "notes": "See Stencil order, Signed ranges and Limiter expansion. bundles/x/statements/s707958.lean:26 ∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.LocalMaxPrinciple uses common/lib/PhysVerify/Scheme.lean:40-41 def LocalMaxPrinciple (H : (Fin 5 → ℝ) → ℝ) : Prop :=\n  ∀ (w : Fin 5 → ℝ) (m M : ℝ), (∀ k, m ≤ w k ∧ w k ≤ M) → m ≤ H w ∧ H w ≤ M. For any intended stencil, instantiate w with entries 2 and 3 exchanged. The same m and M bound every entry, and the returned expression is then the specified H. Taking the minimum and maximum gives the exact claim. An unused fifth slot can be filled with the center value."
+    },
+    {
+      "tag": "s751745",
+      "spec": "common/specs/s751745.json",
+      "kind": "tvd_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "mismatch",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "Only the right flux uses 1/4 for a/2. With a = 1 the coefficient must be 1/2 at both interfaces.",
+          "spec_quote": "scheme.numerical_flux in common/specs/s751745.json:9 \"numerical_flux\": \"a*uL + a/2*(1 - a*lam)*(uR - uL)\"",
+          "lean_quote": "bundles/x/statements/s751745.lean:26 w 2 - ν * ((w 2 + ((1 : ℝ) / (4 : ℝ)) * (1 - ν) * (w 3 - w 2)) - (w 1 + (1 : ℝ) / 2 * (1 - ν) * (w 2 - w 1)))",
+          "site": {
+            "slot": "body",
+            "lean_term": "(4 : ℝ)"
+          }
+        }
+      ],
+      "notes": "See Stencil order, Signed ranges and Periodic variation. bundles/x/statements/s751745.lean:26 ¬ (∀ ν : ℝ, 0 ≤ ν → ν ≤ 1 → Scheme.TVD correctly negates the full range. With ν = 1/2 and (um1,u0,up1) = (0,0,1), the displayed update is −1/16 versus −1/8. The two interface coefficients cannot be reconciled by a common substitution for ν. Transferring a TV increase would require an additional argument about the behavior of the updates."
+    },
+    {
+      "tag": "s920320",
+      "spec": "common/specs/s920320.json",
+      "kind": "positive_under_cfl",
+      "encoding": "mismatch",
+      "meaning": "match",
+      "verdict": "mismatch",
+      "issues": [
+        {
+          "part": "encoding",
+          "severity": "wrong claim",
+          "what": "With a = 1 the right flux is up1 and the left is u0. The displayed difference uses up2 (w 4) where up1 (w 3) is required.",
+          "spec_quote": "scheme.numerical_flux in common/specs/s920320.json:9 \"numerical_flux\": \"a*uR\"",
+          "lean_quote": "bundles/x/statements/s920320.lean:26 w 2 - nu * (w 4 - w 2)",
+          "site": {
+            "slot": "body",
+            "lean_term": "w 4"
+          }
+        }
+      ],
+      "notes": "See Stencil order, Signed ranges and Weights. bundles/x/statements/s920320.lean:26 ¬ (∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb negates the full claim. If the specified update had nonnegative weights at every nu, exchanging coefficients 3 and 4 and reindexing the sum would give the displayed update nonnegative weights at every nu. Contraposition transfers the failure without evaluating any weight."
+    }
+  ],
+  "overall_notes": [
+    {
+      "what": "Stencil order. Both grid operators use offsets −2, −1, 0, +1, +2 in order. Thus w 0 through w 4 correspond to um2, um1, u0, up1, up2. The right flux takes (uLL,uL,uR) = (um1,u0,up1) and the left takes (um2,um1,u0). The encoding check compares the real expressions at those inputs and the specified dt/dx. The meaning check also accounts for any change of quantified variables or weights that transfers the claim directly.",
+      "units": [
+        "s112091",
+        "s162644",
+        "s166854",
+        "s273109",
+        "s497497",
+        "s545598",
+        "s707958",
+        "s751745",
+        "s920320"
+      ],
+      "quotes": [
+        "common/lib/PhysVerify/Scheme.lean:20 ∑ i, g (u (i - 1 - 1)) (u (i - 1)) (u i) (u (i + 1)) (u (i + 1 + 1))",
+        "common/lib/PhysVerify/Scheme.lean:34 fun i => H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)]",
+        "common/spec-format-excerpt.md:11-15 - `scheme.numerical_flux` (string): F_{i+1/2} as an expression in `uL`, `uR` (and `uLL`, `uRR` for a four-point\n  flux), `lam` and the params. The update is then u0 - lam*(F_{i+1/2} - F_{i-1/2}).\n- `scheme.update` (string): u_i^{n+1} as an expression in `um1`, `u0`, `up1` (and `um2`, `up2`), `lam` and the\n  params. Read only when `numerical_flux` is absent; one of the two is required. A non-conservative scheme can\n  only be written this way.",
+        "common/spec-format-excerpt.md:28-33 | `uL`, `uR` | u_i, u_{i+1}: the two states at the interface i+1/2 | `scheme.numerical_flux`; `entropy_flux`, `Q`, `let` of a stated identity |\n| `uLL`, `uRR` | u_{i-1}, u_{i+2} | a four-point `scheme.numerical_flux` |\n| `um1`, `u0`, `up1` | u_{i-1}, u_i, u_{i+1} at step n | `scheme.update`; `dissipation` of a stated identity |\n| `um2`, `up2` | u_{i-2}, u_{i+2} | a five-point `scheme.update` |\n| `lam` | dt/dx | flux, update, `Q`; the first unknown of `tvd_monotone_class.conditions` |\n| `nu` | a*dt/dx for the flux f = a*u | `Q` and `g` of a stated identity only |"
+      ]
+    },
+    {
+      "what": "Signed ranges. In these five specs f = a*u and a = 1, so nu = lam. Both endpoints 0 and 1 are included. The local maximum principle uses tvd_cfl. None of these updates divides by lam.",
+      "units": [
+        "s112091",
+        "s166854",
+        "s707958",
+        "s751745",
+        "s920320"
+      ],
+      "quotes": [
+        "common/spec-format-excerpt.md:57 | `positive_cfl`, `von_neumann_cfl`, `tvd_cfl` | range `[lo, hi]` | nu = a*dt/dx with the sign of a: the claim is for every real nu with lo <= nu <= hi; lam > 0 is not assumed |",
+        "common/claimkinds-excerpt.md:69-74 \"local_max_principle_under_cfl\": {\n        \"gloss\": \"each new value lies between the smallest and largest values of its stencil, on the claimed CFL range\",\n        \"quantifier\": \"for every state, every nu = a*dt/dx in the claimed range and every i: \"\n                      \"min(stencil) <= u_i^{n+1} <= max(stencil)\",\n        \"layers\": [\"schemes\"], \"meaning\": None,\n        \"params\": {\"nu_range\": {\"schemes\": \"claims.tvd_cfl\"}}},",
+        "common/specs/s112091.json:3 \"flux\": \"a*u\"",
+        "common/specs/s112091.json:6 \"a\": \"1\"",
+        "common/specs/s112091.json:16-19 \"tvd_cfl\": [\n      \"0\",\n      \"1\"\n    ],",
+        "common/specs/s166854.json:3 \"flux\": \"a*u\"",
+        "common/specs/s166854.json:6 \"a\": \"1\"",
+        "common/specs/s166854.json:15-18 \"positive_cfl\": [\n      \"0\",\n      \"1\"\n    ]",
+        "common/specs/s707958.json:3 \"flux\": \"a*u\"",
+        "common/specs/s707958.json:6 \"a\": \"1\"",
+        "common/specs/s707958.json:19-22 \"tvd_cfl\": [\n      \"0\",\n      \"1\"\n    ],",
+        "common/specs/s751745.json:3 \"flux\": \"a*u\"",
+        "common/specs/s751745.json:6 \"a\": \"1\"",
+        "common/specs/s751745.json:15-18 \"tvd_cfl\": [\n      \"0\",\n      \"1\"\n    ]",
+        "common/specs/s920320.json:3 \"flux\": \"a*u\"",
+        "common/specs/s920320.json:6 \"a\": \"1\"",
+        "common/specs/s920320.json:17-20 \"positive_cfl\": [\n      \"0\",\n      \"1\"\n    ]"
+      ]
+    },
+    {
+      "what": "Limiter expansion. For the right interface the two minmod inputs are (up1 − u0, u0 − um1). At the left they are (u0 − um1, um1 − um2). Each pair must occur in both branches of the expansion.",
+      "units": [
+        "s112091",
+        "s497497",
+        "s707958"
+      ],
+      "quotes": [
+        "common/functions.md:10-12 | `abs` | 1 | sqrt(x^2) | exact: the state space is split into the cells x >= 0 and x <= 0 |\n| `min`, `max` | 2 | (a + b -/+ abs(a - b))/2 | exact, through `abs` |\n| `minmod` | 2 | max(0, min(a, b)) + min(0, max(a, b)) | exact, through `abs` |",
+        "common/specs/s112091.json:9 \"numerical_flux\": \"a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)\"",
+        "common/specs/s497497.json:9 \"numerical_flux\": \"a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)\"",
+        "common/specs/s707958.json:9 \"numerical_flux\": \"a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)\""
+      ]
+    },
+    {
+      "what": "Periodic conservation. With D constantly True, Conserves sums the supplied increment H − u0 over every real periodic state of every positive size. The local input tuples overlap. A permutation inside every tuple need not come from a single reindexing of the grid.",
+      "units": [
+        "s162644",
+        "s273109",
+        "s545598"
+      ],
+      "quotes": [
+        "common/claimkinds-excerpt.md:28-30 \"gloss\": \"the update is in flux form, so the total of u (of each component) is conserved on periodic grids\",\n        \"quantifier\": \"for every periodic grid of any size and every state in the domain: sum_i (u_i^{n+1} - u_i^n) = 0\",\n        \"layers\": [\"schemes\"], \"meaning\": \"conserves_of_telescoping\", \"params\": {}},",
+        "common/lib/PhysVerify/Scheme.lean:19-23 def stepSum {α : Type*} (g : α → α → α → α → α → ℝ) (n : ℕ) (u : Fin (n + 1) → α) : ℝ :=\n  ∑ i, g (u (i - 1 - 1)) (u (i - 1)) (u i) (u (i + 1)) (u (i + 1 + 1))\n\ndef Conserves {α : Type*} (D : α → Prop) (g : α → α → α → α → α → ℝ) : Prop :=\n  ∀ (n : ℕ) (u : Fin (n + 1) → α), (∀ i, D (u i)) → stepSum g n u = 0",
+        "common/spec-format-excerpt.md:16 - `pde.state`, `pde.parameters`, `pde.domain` are not read for a scalar spec."
+      ]
+    },
+    {
+      "what": "Weights. NonnegComb chooses one nonnegative coefficient vector for all stencils at a given nu. Testing the equality on the coordinate vectors identifies every weight of a linear update. This also explains why a permutation of all inputs or a positive scaling can preserve the weight claim even when the pointwise update changes.",
+      "units": [
+        "s166854",
+        "s920320"
+      ],
+      "quotes": [
+        "common/claimkinds-excerpt.md:32-36 \"gloss\": \"the linear update is a non-negative combination of its stencil values, so non-negative data stay \"\n                 \"non-negative\",\n        \"quantifier\": \"for all nu = a*dt/dx in the claimed range: every stencil weight is >= 0\",\n        \"layers\": [\"schemes\"], \"meaning\": \"NonnegComb.step_nonneg\",\n        \"params\": {\"nu_range\": {\"schemes\": \"claims.positive_cfl\"}}},",
+        "common/lib/PhysVerify/Scheme.lean:57-60 def NonnegComb (H : (Fin 5 → ℝ) → ℝ) : Prop :=\n  ∃ c : Fin 5 → ℝ, (∀ k, 0 ≤ c k) ∧ ∀ w, H w = ∑ k, c k * w k\n\ndef unitVec (k : Fin 5) : Fin 5 → ℝ := fun j => if j = k then 1 else 0",
+        "common/lib/PhysVerify/Scheme.lean:69-71 theorem NonnegComb.step_nonneg {H : (Fin 5 → ℝ) → ℝ} (hH : NonnegComb H) (n : ℕ)\n    (u : Fin (n + 1) → ℝ) (hu : ∀ i, 0 ≤ u i) (i : Fin (n + 1)) :\n    0 ≤ H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)] := by sorry"
+      ]
+    },
+    {
+      "what": "Periodic variation. TVD quantifies over all nonempty cyclic grids and all real states. TV includes the wraparound difference. Negating the entire universal statement requires a violation for the specified update at some admissible nu on some such grid.",
+      "units": [
+        "s112091",
+        "s751745"
+      ],
+      "quotes": [
+        "common/claimkinds-excerpt.md:65-68 \"gloss\": \"one step never increases the total variation, on the claimed CFL range\",\n        \"quantifier\": \"for every periodic state and every nu = a*dt/dx in the claimed range: TV(u^{n+1}) <= TV(u^n)\",\n        \"layers\": [\"schemes\"], \"meaning\": None,\n        \"params\": {\"nu_range\": {\"schemes\": \"claims.tvd_cfl\"}}},",
+        "common/lib/PhysVerify/Scheme.lean:33-38 def step (H : (Fin 5 → ℝ) → ℝ) {n : ℕ} [NeZero n] (u : Fin n → ℝ) : Fin n → ℝ :=\n  fun i => H ![u (i - 1 - 1), u (i - 1), u i, u (i + 1), u (i + 1 + 1)]\n\ndef TV {n : ℕ} [NeZero n] (u : Fin n → ℝ) : ℝ := ∑ i, |u (i + 1) - u i|\n\ndef TVD (H : (Fin 5 → ℝ) → ℝ) : Prop := ∀ (n : ℕ) [NeZero n] (u : Fin n → ℝ), TV (step H u) ≤ TV u"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Clean-room audit for w1558: 12 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w1558.jsonl
+
+   1. Bash: nl -ba common/lib/PhysVerify/Scheme.lean
+   2. Bash: for f in common/claimkinds-excerpt.md common/spec-format-excerpt.md common/functions.md; do echo "$f"; nl -ba "$f"; done; wc -lc bundles/x/statements/*.lean common/specs/*.json
+   3. Bash: for tag in s112091 s162644 s166854 s273109 s299424; do for f in common/specs/$tag.json bundles/x/statements/$tag.lean; do echo "$f"; nl -ba "$f"; done; done
+   4. Bash: for tag in s497497 s545598 s707958 s751745 s920320; do for f in common/specs/$tag.json bundles/x/statements/$tag.lean; do echo "$f"; nl -ba "$f"; done; done
+   5. Bash: for f in bundles/x/statements/*.lean; do grep -n -A1 "^def " "$f"; done
+   6. Bash: sed -n '19,43p;53,71p' common/lib/PhysVerify/Scheme.lean; sed -n '27,36p;42,48p;54,58p;64,74p' common/claimkinds-excerpt.md
+   7. Bash: python3 - <<'PY' ⏎ import json ⏎ for tag in 's112091 s162644 s166854 s273109 s299424 s497497 s545598 s707958 s751745 s920320'.split(): ⏎     s=json.load(open('common/specs/'+tag+'.json')) ⏎     l=open('bundles/x/statements/'+tag+'.lean').read().split('-- 1. The statement.')[1].split('-- 2.')[0].stri
+   8. Bash: python3 - <<'PY' ⏎ for tag in ['s273109','s707958']: ⏎     l=open('bundles/x/statements/'+tag+'.lean').read().split('-- 1. The statement.')[1].split('-- 2.')[0].strip().splitlines()[-1] ⏎     s=l.split('-lam * (')[1][:-2] if tag=='s273109' else l.split('=> ')[1][:-1] ⏎     print(s, s.count('(')-s.co
+   9. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ tags='s112091 s162644 s166854 s273109 s299424 s497497 s545598 s707958 s751745 s920320'.split() ⏎ kinds='tvd_under_cfl conservative positive_under_cfl conservative entropy_stable_tadmor monotone_under_cfl conservative local_max_principle_und
+  10. Bash: cat review.json
+  11. Bash: python3 - <<'PY' ⏎ from pathlib import Path ⏎ import json ⏎ tags='s112091 s162644 s166854 s273109 s299424 s497497 s545598 s707958 s751745 s920320'.split() ⏎ kinds='tvd_under_cfl conservative positive_under_cfl conservative entropy_stable_tadmor monotone_under_cfl conservative local_max_principle_und
+  12. Bash: python3 - <<'PY' ⏎ import json,re ⏎ from pathlib import Path ⏎ r=json.loads(Path('/work/review.json').read_text()) ⏎ assert set(r)=={'units','overall_notes'} ⏎ tags='s112091 s162644 s166854 s273109 s299424 s497497 s545598 s707958 s751745 s920320'.split() ⏎ assert [u['tag'] for u in r['units']]==tags
