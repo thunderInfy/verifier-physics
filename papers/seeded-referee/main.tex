@@ -13,6 +13,17 @@
 % \expandafter so a sha given as a numbers.tex macro is split too (seqsplit breaks between tokens).
 \newcommand{\sha}[1]{\texttt{\expandafter\seqsplit\expandafter{#1}}}
 \setlist{nosep,leftmargin=*}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% Layout of the scatter figure (fig:scatter). Its points are numbers.tex macros; only sizes and offsets are set here.
+\pgfplotsset{
+  seededscatter/.style={width=0.75\linewidth, height=6.5cm, xmin=-3, xmax=55, ymin=70, ymax=96,
+    tick label style={font=\small}, label style={font=\small}, axis lines*=left, clip=false},
+  tested/.style={only marks, mark=*, mark size=2.5pt, black},
+  descr/.style={only marks, mark=o, mark size=2.5pt, black},
+}
+\tikzset{ptlabel/.style={font=\small, inner sep=4pt},
+  keybox/.style={at={(rel axis cs:0.97,0.45)}, anchor=east, draw, font=\small, align=left, inner sep=4pt}}
 
 % Every quantitative value below is a macro from numbers.tex, which numbers.py generates from the study's
 % analysis.json. Do not type a number in this file: tests/test_seeded_paper.py refuses digits outside a short list.
@@ -222,6 +233,29 @@ upper bound is \CatchUB. Both tests pass, so the section 16 claim holds as prere
 catches'' is the co-primary test's sense: located catch on S2 non-inferior at the margin, not every B1 catch kept (by
 the per-plant count, B1 alone caught \TangoBOneOnly{} plants and rater A alone \TangoRaterOnly). B1 with reference
 access, not tested, raised \FABOneRefK{} false alarms and caught \CatchBOneRefK.
+Figure~\ref{fig:scatter} puts the same counts on one plane.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[seededscatter,
+  xlabel={False alarms on the \FAn{} faithful items},
+  ylabel={Located catch on S2 (of \CatchN)}]
+\addplot[tested] coordinates {(\FARaterK,\CatchRaterK) (\FABOneK,\CatchBOneK)};
+\addplot[descr] coordinates {(\FARaterBK,\CatchRaterBK) (\FABOneRefK,\CatchBOneRefK) (\FABZeroK,\CatchBZeroK)};
+\node[ptlabel, anchor=west] at (\FARaterK,\CatchRaterK) {\textbf{Rater A}};
+\node[ptlabel, anchor=west] at (\FABOneK,\CatchBOneK) {\textbf{B1, plain}};
+\node[keybox] {$\bullet$\ the only tested pair\\$\circ$\ descriptive};
+\node[ptlabel, anchor=west] at (\FARaterBK,\CatchRaterBK) {Rater B (descriptive)};
+\node[ptlabel, anchor=west] at (\FABOneRefK,\CatchBOneRefK) {B1, reference (descriptive)};
+\node[ptlabel, anchor=east] at (\FABZeroK,\CatchBZeroK) {B0 (descriptive)};
+\end{axis}
+\end{tikzpicture}
+\caption{Each role's false alarms on the \FAn{} faithful items against its located catch on the \CatchN{} S2 plants,
+the counts of Table~\ref{tab:confirm}. Up and to the left is better. Filled points: rater A and plain B1, the only
+pair the study tested. Hollow points are descriptive: no statistical test was run on them.}
+\label{fig:scatter}
+\end{figure}
 
 \begin{table}[t]
 \centering\small
