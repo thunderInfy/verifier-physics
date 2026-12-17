@@ -211,14 +211,14 @@ B0 & \ExPlantBZero & \ExRewriteBZero & \ExUnmutBZero \\
 \end{tabular}
 \end{examplebox}
 \caption{One base, one plant and two faithful items made from it, with each role's verdict (``located'': the
-mismatch names the planted spot). The reference quantifies over lam and writes the Courant number out as minus half
-of lam (the spec's advection speed, minus one half, times lam); the base quantifies over $\nu$ and writes $\nu$ in its
-place. So the reference is the base with $\nu$ replaced by minus half of lam, and since minus half of lam takes every
-real value as lam does, the two say the same thing. The reference's \texttt{PhysVerify.Scheme.NonnegComb} and the
+mismatch names the planted spot). The reference quantifies over \texttt{lam} and writes the Courant number out as minus half
+of \texttt{lam} (the spec's advection speed, minus one half, times \texttt{lam}); the base quantifies over $\nu$ and writes $\nu$ in its
+place. So the reference is the base with $\nu$ replaced by minus half of \texttt{lam}, and since minus half of \texttt{lam} takes every
+real value as \texttt{lam} does, the two say the same thing. The reference's \texttt{PhysVerify.Scheme.NonnegComb} and the
 base's \texttt{Scheme.NonnegComb} are one library definition: the writer's texts are read with \texttt{open
 PhysVerify}, under which the short name is the full one. Every role catches the C plant. Plain B1 has no reference:
 it diffs each item against a statement it builds from the spec and the claim kind, and it flags both faithful items
-(on the unmutated base, its note is that the update uses $\nu$ where the claim requires minus half of lam); the
+(on the unmutated base, its note is that the update uses $\nu$ where the claim requires minus half of \texttt{lam}); the
 raters let them through. B0 diffs each item against its base text, the text the item was made from (the files B1
 with reference access reads); it lets the unmutated text through and flags the rewrite. The plant is a
 planted error that is true: the changed scheme still has the property, which Lean proved; it is still a target,
