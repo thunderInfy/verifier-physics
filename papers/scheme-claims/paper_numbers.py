@@ -28,7 +28,7 @@ B = ROOT / "benchmark" / "scheme-claims"
 HERE = Path(__file__).resolve().parent
 # the measured Lean runs the paper reads, each named: a newer store next to them must not move the paper
 PAPER_STORE = HERE / "lean_measured_b2cafbe.json"   # the paper's pin (the held-out commit): every Lean number
-MAIN_STORE = HERE / "lean_measured_key_a416bf2fb703.json"   # the "on main" sentences only: carried (0 re-run, via keys 9df7d9435cbd, e155cd5068e9) from the run at 61e36eb
+MAIN_STORE = HERE / "lean_measured_key_ed678564a57a.json"   # the "on main" sentences only: carried (0 re-run, via keys 9df7d9435cbd, e155cd5068e9, a416bf2fb703) from the run at 61e36eb
 FIXED_STORE = HERE / "lean_measured_fee9d14.json"   # the run at which the pin's two failures were first accepted
 MAIN_MEASURED_STORE = HERE / "lean_measured_61e36eb.json"   # the run whose records MAIN_STORE holds (its `measured_store`)
 # No number may be the id of a commit made on the branch that changes it. The merge gate rebases a branch onto
