@@ -1005,6 +1005,22 @@ with their proofs, the referee key, the pilot and main referee runs.
   (timeout)", and section 6 "A rewrite whose proof fails is not used and is listed with its Lean result." The run
   had 0 timeouts (`faithful/run/FAITHFUL.md`, column "timeout").
 
+### Record (2026-12-17): the bundle shares the committed key holds
+
+- **Record, not an amendment and not a rule change.** Section 11 ("Bundling") says each bundle's target share is
+  drawn from 30-70% by `sha256(SEED_R + "\n" + <bundle number>)`. In the committed key (`key/KEY.md`, "Bundles";
+  the sha256 of `key/SHA256SUMS` is e946ba9f16f68b50c07846f0e3326bee0162b863f9e2bf24cc12b4caf3a16cb9) that held for
+  6 of the 11 bundles. The other 5 hold the drawn count clamped to their allowed range, which the run's own target
+  share (pilot 12 of 20, main 121 of 221, both above the draws' mean of 0.5) and the fill order (bundles in number
+  order, each range narrowed so the targets left fit the later bundles) decide: r523051 (pilot, 4 drawn, 5 held),
+  r727260 (pilot, 4 drawn, 7 held), r326891 (main, 12 drawn, 15 held), r976563 (main, 8 drawn, 16 held) and r394155
+  (main, 7 drawn, 16 held). The last three main bundles, r337196, r976563 and r394155, all hold 16 targets of 24
+  (0.667); they drew 0.671, 0.316 and 0.302. A bundle's realised share is therefore neither its draw nor independent
+  of its place in the fill order. Every realised share lies in 30-70%, and the share of a bundle is the realised
+  share the key records (`realised_share`). Any analysis of target share against flag rate uses the realised share
+  and is exploratory, not confirmatory. This records what the key holds; no rule, bar or analysis above changes, and
+  the key is not rebuilt.
+
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a
