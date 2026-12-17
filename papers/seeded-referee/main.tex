@@ -166,7 +166,8 @@ plants on a shared spec''.
   high) and pinned by sha256 before any faithful item existed. In plain mode it sees what the rater sees; it is the
   confirmatory comparator.
 \item \textbf{B1, reference}: the same code with access to the reference files, which here hold each item's base
-  text (the writer's text it was made from), not the store reference. The preregistration calls it an
+  text (the writer's text it was made from), not the store reference; the name is the preregistration's, and we keep
+  it. The preregistration calls it an
   upper bound (it sees more than the rater); it is descriptive: no statistical test was run on it.
 \item \textbf{B0}: a naive normalise-and-diff floor, deterministic; it was run twice per bundle and the two runs are
   byte-identical.
