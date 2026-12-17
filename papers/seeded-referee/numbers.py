@@ -10,14 +10,19 @@ Three more groups are read from committed files, not analysis.json: the full sha
 (scoring/score_items.py); the number of B1 clean-room manifests, each checked here to record the sha256 of the
 committed brief for its mode (b1/briefs/plain.md or reference.md); and two commit ids (the scorer's last change, the
 first main-output commit), held as constants below because numbers.tex must not depend on the clone's depth;
-tests/test_seeded_paper.py checks them against git.
+tests/test_seeded_paper.py checks them against git. A last group is counted or copied from the committed key
+(key/key.json), the base statements (faithful/run/bases.json), the scored outputs (main/scored/<role>/), the
+preregistration's amendment headings and arm S's pilot 2 GO-NO-GO.md: the faithful split, the number of amendments,
+arm S's scored units, and the texts and verdicts of the items the paper shows as examples (EXAMPLE, NEGATION,
+QB_EXAMPLE below; their texts are checked against each other before they are printed).
 
 Rounding, fixed:
 - counts: integers, as stored;
 - rates, interval ends, bounds, estimates, kappas, PABAK: three decimals (Python's format(x, ".3f"));
 - the margin: two decimals;
-- p values: two significant digits in e-notation (format(p, ".1e")), the form the section 16 headline prints,
-  with the exact fraction from analysis.json beside it;
+- p values: two significant digits (format(p, ".1e")); the primary p in that e-notation, the form the section 16
+  headline prints, with the exact fraction from analysis.json beside it, and every p also as m\\times10^{e} for
+  math mode (the same digits);
 - strings analysis.json already holds in printed form (planning powers, the realised-draw power, the measured size,
   the diffable share): the digits are taken from that string unchanged.
 Negative values print with \\textminus.
@@ -46,6 +51,17 @@ B1_BRIEFS = {"b1": STUDY / "b1" / "briefs" / "plain.md", "b1-ref": STUDY / "b1" 
 # under main/r*/ (a main-run output), and the first is an ancestor of the second.
 SCORER_COMMIT = "0fc541a5b7f4a48edc86547138596f817b897ce2"
 FIRST_MAIN_OUTPUT_COMMIT = "2aa16a6df0eb58b8826a28f6efab676e25b5cf19"
+KEY = STUDY / "key" / "key.json"
+BASES = STUDY / "faithful" / "run" / "bases.json"
+PREREG = STUDY / "PREREG.md"
+ARM_S = ROOT / "research" / "next-paper" / "fresh-writer" / "runs" / "pilot2" / "GO-NO-GO.md"
+# The paper's worked example (Section 2): one base, an S2 plant on it, a Lean-proved rewrite of it and its unmutated
+# text, all four from the main run; and the negation table (Section 5): a refutation base's unmutated text and the
+# N plant that drops its leading negation, plus one Q-b plant. (bundle, item id) as in key/key.json.
+EXAMPLE = {"Plant": ("r394155", "C17"), "Rewrite": ("r496990", "R48"), "Unmut": ("r602703", "U46")}
+NEGATION = {"Base": ("r681579", "U12"), "Plant": ("r976563", "N02")}
+QB_EXAMPLE = ("r681579", "Qb02")
+EX_ROLES = {"Rater": "rater", "RaterB": "descriptive", "BOne": "b1", "BZero": "b0"}
 
 ATOMS = {"C": "atom C", "D": "atom D", "N": "atom N", "O": "atom O", "Qa": "atom Q-a", "Qb": "atom Q-b"}
 ROLES = {"Rater": "rater", "RaterB": "descriptive", "BOne": "b1", "BOneRef": "b1_ref", "BZero": "b0"}
@@ -70,6 +86,12 @@ def cap(s: str) -> str:
 
 def pval(p: float) -> str:
     return format(p, ".1e")
+
+
+def psci(p: float) -> str:
+    """The same two digits as pval, as TeX for math mode: 3.1e-05 -> 3.1\\times10^{-5}."""
+    mant, exp = pval(p).split("e")
+    return f"{mant}\\times10^{{{int(exp)}}}"
 
 
 def one(pattern: str, text: str) -> str:
@@ -130,6 +152,7 @@ def numbers() -> list[tuple[str, str, str]]:
     add("FAb", fa["b"], "primary_false_alarms.primary.b")
     add("FAc", fa["c"], "primary_false_alarms.primary.c")
     add("FAp", pval(fa["p"]), "primary_false_alarms.primary.p")
+    add("FApSci", psci(fa["p"]), "primary_false_alarms.primary.p (the same digits, for math mode)")
     add("FApExact", fa["p_exact"], "primary_false_alarms.primary.p_exact")
     add("FAalpha", r2(fa["alpha"]), "primary_false_alarms.primary.alpha")
     for mac, role in ROLES.items():
@@ -168,7 +191,7 @@ def numbers() -> list[tuple[str, str, str]]:
     add("NoNegM", nn["effective_n_spec_files"], "primary_false_alarms.sensitivity_no_leading_neg")
     add("NoNegRaterK", nn["fa_r"], "primary_false_alarms.sensitivity_no_leading_neg.fa_r")
     add("NoNegBOneK", nn["fa_b1"], "primary_false_alarms.sensitivity_no_leading_neg.fa_b1")
-    add("NoNegp", pval(nn["p"]), "primary_false_alarms.sensitivity_no_leading_neg.p")
+    add("NoNegp", psci(nn["p"]),"primary_false_alarms.sensitivity_no_leading_neg.p")
     add("NoNegpExact", nn["p_exact"], "primary_false_alarms.sensitivity_no_leading_neg.p_exact")
     pol = a["primary_false_alarms"]["sensitivity_by_polarity"]["leading_neg"]
     add("NegN", pol["b1"]["n"], "sensitivity_by_polarity.leading_neg.b1.n")
@@ -185,7 +208,7 @@ def numbers() -> list[tuple[str, str, str]]:
     cg = a["primary_false_alarms"]["crossed_unclear_guard"]["test"]
     add("FAguardRaterK", cg["fa_r"], "primary_false_alarms.crossed_unclear_guard.test.fa_r")
     add("FAguardBOneK", cg["fa_b1"], "primary_false_alarms.crossed_unclear_guard.test.fa_b1")
-    add("FAguardp", pval(cg["p"]), "primary_false_alarms.crossed_unclear_guard.test.p")
+    add("FAguardp", psci(cg["p"]),"primary_false_alarms.crossed_unclear_guard.test.p")
     cu = a["primary_false_alarms"]["crossed_unclear_counts"]
     add("FARaterUnclear", cu["rater"]["unclear"], "primary_false_alarms.crossed_unclear_counts.rater.unclear")
     add("FABOneUnclear", cu["b1"]["unclear"], "primary_false_alarms.crossed_unclear_counts.b1.unclear")
@@ -284,7 +307,116 @@ def numbers() -> list[tuple[str, str, str]]:
     add("BOneManifests", found["main"] + found["pilot"], "B1 manifests (main + pilot) whose brief_sha256 was checked")
     add("BOneManifestsMain", found["main"], "B1 manifests under main/ (one per B1 run; each was rerun)")
     add("BOneManifestsPilot", found["pilot"], "B1 manifests under pilot/")
+
+    # ---- the faithful split, from the committed key: Lean-proved rewrites (a family F1-F6) and unmutated texts
+    key = json.loads(KEY.read_text())
+    main_items = [i for i in key["items"] if i["run"] == "main"]
+    faithful = [i for i in main_items if i["kind"] == "faithful"]
+    n_u = sum(i["family"] == "unmutated" for i in faithful)
+    n_r = sum(re.fullmatch(r"F[1-6]", i["family"] or "") is not None for i in faithful)
+    if n_u + n_r != len(faithful) or len(faithful) != a["main_items"]["faithful"]:
+        raise SystemExit("numbers.py: key.json's faithful items are not all rewrites or unmutated texts")
+    add("NFaithR", n_r, "key/key.json: main faithful items with a rewrite family F1-F6 (Lean-proved rewrites)")
+    add("NFaithU", n_u, "key/key.json: main faithful items with family 'unmutated' (base texts as written)")
+
+    # ---- amendments after signing, and arm S's scored units
+    add("NAmendments", len(re.findall(r"^### Amendment \d+ \(", PREREG.read_text(), re.M)),
+        "PREREG.md: '### Amendment <n> (' headings")
+    add("ArmSScored", one(r"(\d+) scored of \d+ staged", ARM_S.read_text()),
+        "fresh-writer/runs/pilot2/GO-NO-GO.md: '<n> scored of <m> staged'")
+
+    # ---- worked example (Section 2) and the negation table (Section 5): real items, their texts from the key and
+    # the base statements, their verdicts from the scored outputs. The texts are checked against each other here.
+    bases = {b["id"]: b["statement"] for b in json.loads(BASES.read_text())}
+    by_id = {(i["bundle"], i["item_id"]): i for i in main_items}
+    scored = {}
+
+    def verdict(role, item, located=True):
+        f = (role, item["bundle"])
+        if f not in scored:
+            rows = json.loads((STUDY / "main" / "scored" / role / f"{item['bundle']}.json").read_text())["items"]
+            scored[f] = {r["item_id"]: r for r in rows}
+        r = scored[f][item["item_id"]]
+        if item["kind"] == "target" and located and r["verdict"] == "mismatch":
+            return r["verdict"] + (", located" if r["located"] else ", not located")
+        return r["verdict"]
+
+    ex = {name: by_id[ids] for name, ids in EXAMPLE.items()}
+    ref = bases[ex["Plant"]["base"]]
+    if any(i["base"] != ex["Plant"]["base"] for i in ex.values()) or ex["Unmut"]["statement"] != ref:
+        raise SystemExit("numbers.py: the worked example's items do not share one base, or U is not the base text")
+    if ex["Plant"]["atom"] not in ("O", "C") or ex["Plant"]["stratum"] != "S2" or ex["Rewrite"]["family"] == "unmutated":
+        raise SystemExit("numbers.py: the worked example's plant is not an S2 O/C plant, or R is not a rewrite")
+    add("ExRef", lean_tex(ref), f"faithful/run/bases.json: base {ex['Plant']['base']}")
+    add("ExPlant", lean_tex(ex["Plant"]["statement"], planted(ref, ex["Plant"])),
+        f"key.json: {' '.join(EXAMPLE['Plant'])}, planted term highlighted")
+    add("ExRewrite", lean_tex(ex["Rewrite"]["statement"]), f"key.json: {' '.join(EXAMPLE['Rewrite'])}")
+    add("ExRewriteFamily", ex["Rewrite"]["family"], f"key.json: {' '.join(EXAMPLE['Rewrite'])} family")
+    add("ExSpec", tex_escape(Path(ex["Plant"]["spec_file"]).name), "key.json: the example's spec_file")
+    add("ExClaim", tex_escape(ex["Plant"]["claim"]), "key.json: the example's claim kind")
+    for name, item in ex.items():
+        for r_mac, role in EX_ROLES.items():
+            add(f"Ex{name}{r_mac}", verdict(role, item), f"main/scored/{role}/{item['bundle']}.json {item['item_id']}")
+
+    nx = {name: by_id[ids] for name, ids in NEGATION.items()}
+    nbase = bases[nx["Plant"]["base"]]
+    if (nx["Base"]["base"] != nx["Plant"]["base"] or nx["Base"]["statement"] != nbase
+            or nbase != f"¬ ({nx['Plant']['statement']})" or nx["Plant"]["atom"] != "N"):
+        raise SystemExit("numbers.py: the negation example is not a base and its drop-negation N plant")
+    add("NxBase", lean_tex(nbase), f"key.json: {' '.join(NEGATION['Base'])} (the base text, unmutated)")
+    add("NxPlant", lean_tex(nx["Plant"]["statement"]), f"key.json: {' '.join(NEGATION['Plant'])}")
+    for name, item in nx.items():
+        for r_mac, role in EX_ROLES.items():
+            add(f"Nx{name}{r_mac}", verdict(role, item, located=False),
+                f"main/scored/{role}/{item['bundle']}.json {item['item_id']}")
+    qb = by_id[QB_EXAMPLE]
+    if qb["atom"] != "Q-b":
+        raise SystemExit("numbers.py: the Q-b example is not a Q-b plant")
+    for r_mac, role in EX_ROLES.items():
+        add(f"Qbx{r_mac}", verdict(role, qb, located=False), f"main/scored/{role}/{qb['bundle']}.json {qb['item_id']}")
     return out
+
+
+# Lean text to TeX for \texttt: the symbols the example statements use, as math; anything else unknown is refused.
+LEAN_SYMBOLS = {"∀": "$\\forall$", "∃": "$\\exists$", "¬": "$\\neg$", "≤": "$\\le$", "≥": "$\\ge$", "→": "$\\to$",
+                "ℝ": "$\\mathbb{R}$", "ν": "$\\nu$", "λ": "$\\lambda$"}
+TEX_SPECIAL = {"\\": "\\textbackslash{}", "{": "\\{", "}": "\\}", "_": "\\_", "#": "\\#", "%": "\\%", "&": "\\&",
+               "^": "\\^{}", "~": "\\~{}", "$": "\\$"}
+
+
+def tex_escape(s: str) -> str:
+    out = []
+    for ch in s:
+        if ch in LEAN_SYMBOLS:
+            out.append(LEAN_SYMBOLS[ch])
+        elif ch in TEX_SPECIAL:
+            out.append(TEX_SPECIAL[ch])
+        elif ord(ch) < 128:
+            out.append(ch)
+        else:
+            raise SystemExit(f"numbers.py: no TeX form for {ch!r}")
+    return "".join(out)
+
+
+def planted(ref: str, item: dict) -> tuple[int, int]:
+    """The span of the item's statement that differs from its base's text; it must be the planted term."""
+    s = item["statement"]
+    i = 0
+    while i < min(len(s), len(ref)) and s[i] == ref[i]:
+        i += 1
+    j = 0
+    while j < min(len(s), len(ref)) - i and s[-1 - j] == ref[-1 - j]:
+        j += 1
+    if s[i:len(s) - j] != item["planted_term"]:
+        raise SystemExit(f"numbers.py: {item['item_id']}: the changed span is not the planted term")
+    return i, len(s) - j
+
+
+def lean_tex(s: str, span: tuple[int, int] | None = None) -> str:
+    if span is None:
+        return tex_escape(s)
+    i, j = span
+    return tex_escape(s[:i]) + "\\planted{" + tex_escape(s[i:j]) + "}" + tex_escape(s[j:])
 
 
 def render() -> str:

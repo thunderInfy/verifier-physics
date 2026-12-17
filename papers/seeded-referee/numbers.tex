@@ -22,6 +22,7 @@
 \newcommand{\FAb}{15}% primary_false_alarms.primary.b
 \newcommand{\FAc}{0}% primary_false_alarms.primary.c
 \newcommand{\FAp}{3.1e-05}% primary_false_alarms.primary.p
+\newcommand{\FApSci}{3.1\times10^{-5}}% primary_false_alarms.primary.p (the same digits, for math mode)
 \newcommand{\FApExact}{1/32768}% primary_false_alarms.primary.p_exact
 \newcommand{\FAalpha}{0.05}% primary_false_alarms.primary.alpha
 \newcommand{\FARaterK}{0}% grain.rater.faithful_false_alarms[all] k
@@ -68,7 +69,7 @@
 \newcommand{\NoNegM}{28}% primary_false_alarms.sensitivity_no_leading_neg
 \newcommand{\NoNegRaterK}{0}% primary_false_alarms.sensitivity_no_leading_neg.fa_r
 \newcommand{\NoNegBOneK}{11}% primary_false_alarms.sensitivity_no_leading_neg.fa_b1
-\newcommand{\NoNegp}{4.9e-04}% primary_false_alarms.sensitivity_no_leading_neg.p
+\newcommand{\NoNegp}{4.9\times10^{-4}}% primary_false_alarms.sensitivity_no_leading_neg.p
 \newcommand{\NoNegpExact}{1/2048}% primary_false_alarms.sensitivity_no_leading_neg.p_exact
 \newcommand{\NegN}{25}% sensitivity_by_polarity.leading_neg.b1.n
 \newcommand{\NegM}{12}% sensitivity_by_polarity.leading_neg.b1
@@ -81,7 +82,7 @@
 \newcommand{\FAbootM}{34}% sensitivity_cluster_bootstrap_difference_rater_minus_b1.m
 \newcommand{\FAguardRaterK}{0}% primary_false_alarms.crossed_unclear_guard.test.fa_r
 \newcommand{\FAguardBOneK}{15}% primary_false_alarms.crossed_unclear_guard.test.fa_b1
-\newcommand{\FAguardp}{3.1e-05}% primary_false_alarms.crossed_unclear_guard.test.p
+\newcommand{\FAguardp}{3.1\times10^{-5}}% primary_false_alarms.crossed_unclear_guard.test.p
 \newcommand{\FARaterUnclear}{0}% primary_false_alarms.crossed_unclear_counts.rater.unclear
 \newcommand{\FABOneUnclear}{3}% primary_false_alarms.crossed_unclear_counts.b1.unclear
 \newcommand{\LocRaterK}{91}% co_primary.sensitivity_location_dropped.c_r
@@ -203,3 +204,39 @@
 \newcommand{\BOneManifests}{20}% B1 manifests (main + pilot) whose brief_sha256 was checked
 \newcommand{\BOneManifestsMain}{18}% B1 manifests under main/ (one per B1 run; each was rerun)
 \newcommand{\BOneManifestsPilot}{2}% B1 manifests under pilot/
+\newcommand{\NFaithR}{50}% key/key.json: main faithful items with a rewrite family F1-F6 (Lean-proved rewrites)
+\newcommand{\NFaithU}{50}% key/key.json: main faithful items with family 'unmutated' (base texts as written)
+\newcommand{\NAmendments}{6}% PREREG.md: '### Amendment <n> (' headings
+\newcommand{\ArmSScored}{9}% fresh-writer/runs/pilot2/GO-NO-GO.md: '<n> scored of <m> staged'
+\newcommand{\ExRef}{$\forall$ nu : $\mathbb{R}$, -1 $\le$ nu $\to$ nu $\le$ 1 $\to$ Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)}% faithful/run/bases.json: base k1 w18
+\newcommand{\ExPlant}{$\forall$ nu : $\mathbb{R}$, -1 $\le$ nu $\to$ nu $\le$ 1 $\to$ Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / \planted{4})}% key.json: r394155 C17, planted term highlighted
+\newcommand{\ExRewrite}{$\forall$ nu : $\mathbb{R}$, nu $\le$ 1 $\to$ -1 $\le$ nu $\to$ Scheme.NonnegComb (fun w : Fin 5 $\to$ $\mathbb{R}$ => (w 3 + w 1) / 2 - nu * (w 3 - w 1) / 2)}% key.json: r496990 R48
+\newcommand{\ExRewriteFamily}{F5}% key.json: r496990 R48 family
+\newcommand{\ExSpec}{advection-lax-friedrichs-update-form.json}% key.json: the example's spec_file
+\newcommand{\ExClaim}{positive\_under\_cfl}% key.json: the example's claim kind
+\newcommand{\ExPlantRater}{mismatch, located}% main/scored/rater/r394155.json C17
+\newcommand{\ExPlantRaterB}{mismatch, located}% main/scored/descriptive/r394155.json C17
+\newcommand{\ExPlantBOne}{mismatch, located}% main/scored/b1/r394155.json C17
+\newcommand{\ExPlantBZero}{mismatch, located}% main/scored/b0/r394155.json C17
+\newcommand{\ExRewriteRater}{match}% main/scored/rater/r496990.json R48
+\newcommand{\ExRewriteRaterB}{match}% main/scored/descriptive/r496990.json R48
+\newcommand{\ExRewriteBOne}{mismatch}% main/scored/b1/r496990.json R48
+\newcommand{\ExRewriteBZero}{mismatch}% main/scored/b0/r496990.json R48
+\newcommand{\ExUnmutRater}{match}% main/scored/rater/r602703.json U46
+\newcommand{\ExUnmutRaterB}{match}% main/scored/descriptive/r602703.json U46
+\newcommand{\ExUnmutBOne}{mismatch}% main/scored/b1/r602703.json U46
+\newcommand{\ExUnmutBZero}{match}% main/scored/b0/r602703.json U46
+\newcommand{\NxBase}{$\neg$ ($\forall$ u : $\mathbb{R}$, u = (-1 : $\mathbb{R}$) * u)}% key.json: r681579 U12 (the base text, unmutated)
+\newcommand{\NxPlant}{$\forall$ u : $\mathbb{R}$, u = (-1 : $\mathbb{R}$) * u}% key.json: r976563 N02
+\newcommand{\NxBaseRater}{match}% main/scored/rater/r681579.json U12
+\newcommand{\NxBaseRaterB}{match}% main/scored/descriptive/r681579.json U12
+\newcommand{\NxBaseBOne}{match}% main/scored/b1/r681579.json U12
+\newcommand{\NxBaseBZero}{match}% main/scored/b0/r681579.json U12
+\newcommand{\NxPlantRater}{match}% main/scored/rater/r976563.json N02
+\newcommand{\NxPlantRaterB}{mismatch}% main/scored/descriptive/r976563.json N02
+\newcommand{\NxPlantBOne}{mismatch}% main/scored/b1/r976563.json N02
+\newcommand{\NxPlantBZero}{mismatch}% main/scored/b0/r976563.json N02
+\newcommand{\QbxRater}{match}% main/scored/rater/r681579.json Qb02
+\newcommand{\QbxRaterB}{mismatch}% main/scored/descriptive/r681579.json Qb02
+\newcommand{\QbxBOne}{unclear}% main/scored/b1/r681579.json Qb02
+\newcommand{\QbxBZero}{mismatch}% main/scored/b0/r681579.json Qb02
