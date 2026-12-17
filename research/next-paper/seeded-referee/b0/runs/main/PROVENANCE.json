@@ -1,0 +1,110 @@
+{
+ "what": "B0 (b0.py) on the 9 main bundles, run twice per bundle as separate processes (README.md, B0-6); the files beside this one are run 1's outputs",
+ "commit": "dd4defccf7002b8986157eab7896f4514dd88310",
+ "python": "3.12.15 (main, Oct 14 2026, 01:05:27) [Clang 23.1.3 ]",
+ "b0_sha256": "52ea1450c8d4a85447e93f0d7fbaf58fe4c11ffd3b8979567058d4b3faab143b",
+ "refs_sha256sums_sha256": "d84e6660373227955af2f66f0c752d1e35928d42dc21005e10e6f9fb85f938ee",
+ "digest_rule": "sha256 of the sha256sum-style listing: one line '<sha256>  <path>' per file, paths relative to the folder named, sorted by path (bytes), each line ending in a newline",
+ "bundles": {
+  "r496990": {
+   "staged_files": 54,
+   "staged_digest": "7117c2a22191877514bf69d3710b513b98bb4ccae982cd3e197b0f185b2b74af",
+   "ref_files": 25,
+   "ref_digest": "0e88a4d4c8f331df986a689ef39c822eb1959b6e9542c24f23650e5a2c046032",
+   "output": "r496990.json",
+   "output_sha256": "298bfed700830892db4a39d730d4d1dc387c1c93e04c422620e36208e115250a",
+   "run1_sha256": "298bfed700830892db4a39d730d4d1dc387c1c93e04c422620e36208e115250a",
+   "run2_sha256": "298bfed700830892db4a39d730d4d1dc387c1c93e04c422620e36208e115250a"
+  },
+  "r681579": {
+   "staged_files": 54,
+   "staged_digest": "55da4e98cd9af234bf367f3270149ef71e72a58bcc9b4f9baf55966d5bcecd10",
+   "ref_files": 25,
+   "ref_digest": "0c6eb10084dae6dddcfc696d11e4361e887c82dead4952b738697bdc1ae1213f",
+   "output": "r681579.json",
+   "output_sha256": "d7a7681a02feee0b484af2ff1476e91a8380f6149778acdd7b3d4e5e96eb5928",
+   "run1_sha256": "d7a7681a02feee0b484af2ff1476e91a8380f6149778acdd7b3d4e5e96eb5928",
+   "run2_sha256": "d7a7681a02feee0b484af2ff1476e91a8380f6149778acdd7b3d4e5e96eb5928"
+  },
+  "r305801": {
+   "staged_files": 54,
+   "staged_digest": "5044f793ec21e7bdbe2b175daac331f78ef20cb41be15c747c12c742745f4169",
+   "ref_files": 25,
+   "ref_digest": "b7ca91d1b324e19cae7ddb2f8c2d4c7c2335a8b303208f6f342937c27a393c34",
+   "output": "r305801.json",
+   "output_sha256": "628ea81729d8b568c993a5d6ac51f2095a7bdcfa8c14025fba1d3600c2815054",
+   "run1_sha256": "628ea81729d8b568c993a5d6ac51f2095a7bdcfa8c14025fba1d3600c2815054",
+   "run2_sha256": "628ea81729d8b568c993a5d6ac51f2095a7bdcfa8c14025fba1d3600c2815054"
+  },
+  "r602703": {
+   "staged_files": 54,
+   "staged_digest": "a324cf243341e3d124fbed55720972a897e8e164a155c7b732447f8552fa79d6",
+   "ref_files": 25,
+   "ref_digest": "211746fb2b6ff9b3c5f77ad62fcd1abbaabc70f45b1483b075854ff0382de468",
+   "output": "r602703.json",
+   "output_sha256": "a254946da424b0fb7cc70b0bc8e51df6296577ce86ab908a5b7275a4d2ca0f84",
+   "run1_sha256": "a254946da424b0fb7cc70b0bc8e51df6296577ce86ab908a5b7275a4d2ca0f84",
+   "run2_sha256": "a254946da424b0fb7cc70b0bc8e51df6296577ce86ab908a5b7275a4d2ca0f84"
+  },
+  "r827362": {
+   "staged_files": 54,
+   "staged_digest": "d532d51305126147e5fb9514178da971144f926ef77503d4be62a1c18cb3c8a1",
+   "ref_files": 25,
+   "ref_digest": "f492d7343e475fcbdf56ee45128845a3d8d12400e46221a5b0a598cd0edd6d89",
+   "output": "r827362.json",
+   "output_sha256": "f5e2edc7e9331c53e7ffe26dac546d9374368d3cb5dffe9e3b923257198e24b9",
+   "run1_sha256": "f5e2edc7e9331c53e7ffe26dac546d9374368d3cb5dffe9e3b923257198e24b9",
+   "run2_sha256": "f5e2edc7e9331c53e7ffe26dac546d9374368d3cb5dffe9e3b923257198e24b9"
+  },
+  "r326891": {
+   "staged_files": 52,
+   "staged_digest": "4d5ac680192237515ca27aca4628d8dce7c4191901c6d0dd4096cb43e071f69d",
+   "ref_files": 24,
+   "ref_digest": "4da6d9df73bde7a5abc0a34abbc0d2ba58aff273c70c5ba298cb041c0a875bb6",
+   "output": "r326891.json",
+   "output_sha256": "35bcadb27ae1ea8843646d78cdd8ea2f6ef1e41dadc0e2ba6cf89038555b628d",
+   "run1_sha256": "35bcadb27ae1ea8843646d78cdd8ea2f6ef1e41dadc0e2ba6cf89038555b628d",
+   "run2_sha256": "35bcadb27ae1ea8843646d78cdd8ea2f6ef1e41dadc0e2ba6cf89038555b628d"
+  },
+  "r337196": {
+   "staged_files": 52,
+   "staged_digest": "b1429306d53dbb3fbbda0767014f7b71b6172663286b455886a570da9b7a7c9d",
+   "ref_files": 24,
+   "ref_digest": "58f271d691ccfa327b52120bbe592d0cf308ab93dce7126954d4d9227b85281a",
+   "output": "r337196.json",
+   "output_sha256": "312f8704e7f60884fe9279de26257fce72324a1e5c9c4251a19e95e7e3a24fa8",
+   "run1_sha256": "312f8704e7f60884fe9279de26257fce72324a1e5c9c4251a19e95e7e3a24fa8",
+   "run2_sha256": "312f8704e7f60884fe9279de26257fce72324a1e5c9c4251a19e95e7e3a24fa8"
+  },
+  "r976563": {
+   "staged_files": 52,
+   "staged_digest": "c0be6971f0f730232d910bc735c07aa9f2ece89c5b403f60ea5e8648ad8e2ea1",
+   "ref_files": 24,
+   "ref_digest": "504296a762bf30a1604f1ab393bd1fd31c4f6d2f1d05eab11229d4c98a2b03f1",
+   "output": "r976563.json",
+   "output_sha256": "c1c45dda38767473842204215873a13f0ab60f7c6d59e5919f37bc74b8f92cbf",
+   "run1_sha256": "c1c45dda38767473842204215873a13f0ab60f7c6d59e5919f37bc74b8f92cbf",
+   "run2_sha256": "c1c45dda38767473842204215873a13f0ab60f7c6d59e5919f37bc74b8f92cbf"
+  },
+  "r394155": {
+   "staged_files": 52,
+   "staged_digest": "77ba93a0cf5f83ad5c40d7f1260ec4ccc0536ba10ebe50b264e6f4871b7a87d1",
+   "ref_files": 24,
+   "ref_digest": "646ab261193dd46fbf32f36652ded6d09e03741c8d051371f5640d8f7132bf5a",
+   "output": "r394155.json",
+   "output_sha256": "7ae8a4ca743ddcecbdc2812d7995b71e4c429d57c1268c8b8fc63180f78c971f",
+   "run1_sha256": "7ae8a4ca743ddcecbdc2812d7995b71e4c429d57c1268c8b8fc63180f78c971f",
+   "run2_sha256": "7ae8a4ca743ddcecbdc2812d7995b71e4c429d57c1268c8b8fc63180f78c971f"
+  }
+ },
+ "determinism": "two runs byte-identical",
+ "one_sided_side_definition_note": [
+  "The statement has a second definition the reference lacks.",
+  "The reference has a second definition the statement lacks."
+ ],
+ "one_sided_side_definition_units": 0,
+ "side_definition_files": {
+  "reference": 0,
+  "statement": 0
+ }
+}

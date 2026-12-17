@@ -9,6 +9,8 @@ construction, and B0's false-alarm row is a property of this definition, not a f
 In the same way, a unit whose statement and reference differ in whether they carry the second (side) definition,
 `_statement_2`, is flagged by construction, and it is located or not by the definitions both sides share. B0's flag on
 such a unit can reflect the writer's side theorem rather than the plant. That is the definition, not a finding.
+The clause exists for generality; in the main bundles no unit carries a side definition on either side (221
+reference files, all staged statements: 0).
 
 B0 is a floor. It is never tested against anything, and no claim of the study rests on it.
 

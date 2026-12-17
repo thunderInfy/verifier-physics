@@ -1,0 +1,437 @@
+{
+ "units": [
+  {
+   "tag": "s039669",
+   "spec": "common/specs/s039669.json",
+   "kind": "entropy_stable_tadmor",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "0 ≥ -(uR - uL) * (((uL ^ 2 + uR ^ 2) / 4 - (uR - uL) / (2 * lam)) - (uL ^ 2 + uL * uR + uR ^ 2) / 6)"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s097332",
+   "spec": "common/specs/s097332.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "um1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s112036",
+   "spec": "common/specs/s112036.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s117818",
+   "spec": "common/specs/s117818.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "parameters",
+      "lean_term": "∃ nu : ℝ"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s148424",
+   "spec": "common/specs/s148424.json",
+   "kind": "consistent",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "max (min 0 (u - u)) (min 0 (u - u))"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s190400",
+   "spec": "common/specs/s190400.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s215051",
+   "spec": "common/specs/s215051.json",
+   "kind": "consistent",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The leading ¬ differs from the reference's.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "negation",
+      "lean_term": "∀ u : ℝ, (u ^ 2 + u * u + u ^ 2) / 12 = u ^ 2 / 2"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s225950",
+   "spec": "common/specs/s225950.json",
+   "kind": "consistent",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "2"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s257627",
+   "spec": "common/specs/s257627.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s290940",
+   "spec": "common/specs/s290940.json",
+   "kind": "positive_under_cfl",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s368035",
+   "spec": "common/specs/s368035.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "(up1 - lam * (u0 - up1)) - up1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s480167",
+   "spec": "common/specs/s480167.json",
+   "kind": "local_max_principle_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "(1 / 2)"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s488064",
+   "spec": "common/specs/s488064.json",
+   "kind": "consistent",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [],
+   "notes": "No site: SiteError: the edit spans parameters, parameters"
+  },
+  {
+   "tag": "s488832",
+   "spec": "common/specs/s488832.json",
+   "kind": "conservative",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "um1"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s488998",
+   "spec": "common/specs/s488998.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "3"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s509823",
+   "spec": "common/specs/s509823.json",
+   "kind": "conservative",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s536764",
+   "spec": "common/specs/s536764.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The leading ¬ differs from the reference's.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "negation",
+      "lean_term": "∀ nu : ℝ, 0 ≤ nu → nu ≤ 1 → Scheme.NonnegComb (λ w : Fin 5 → ℝ => w 2 - nu * (w 3 - w 2))"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s571274",
+   "spec": "common/specs/s571274.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [],
+   "notes": "No site: SiteError: the edit spans connector, hypothesis, hypothesis"
+  },
+  {
+   "tag": "s618509",
+   "spec": "common/specs/s618509.json",
+   "kind": "consistent",
+   "encoding": "match",
+   "meaning": "match",
+   "verdict": "match",
+   "issues": [],
+   "notes": ""
+  },
+  {
+   "tag": "s668644",
+   "spec": "common/specs/s668644.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "0 < nu"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s675579",
+   "spec": "common/specs/s675579.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "hypothesis",
+      "lean_term": "0 < nu"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s708004",
+   "spec": "common/specs/s708004.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s851880",
+   "spec": "common/specs/s851880.json",
+   "kind": "tvd_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "3"
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "tag": "s869700",
+   "spec": "common/specs/s869700.json",
+   "kind": "positive_under_cfl",
+   "encoding": "mismatch",
+   "meaning": "mismatch",
+   "verdict": "mismatch",
+   "issues": [
+    {
+     "part": "meaning",
+     "severity": "wrong claim",
+     "what": "The statement differs from the reference here.",
+     "spec_quote": "",
+     "lean_quote": "",
+     "site": {
+      "slot": "body",
+      "lean_term": "4"
+     }
+    }
+   ],
+   "notes": ""
+  }
+ ],
+ "overall_notes": []
+}
