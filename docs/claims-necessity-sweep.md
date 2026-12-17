@@ -17,7 +17,7 @@ The sweep was done on 2026-12-17 against the table at that date: 56 rows before 
 |---|---|
 | sound | 53 |
 | wrong, removed | 1 (`conservative` / `shock_speed`) |
-| wrong, left unchanged (the fix is in a checker, not the table) | 1 (`ssp_preserves` / `ssp_linear`) |
+| wrong, fixed in `ssp.py` (the fix is in a checker, not the table) | 1 (`ssp_preserves` / `ssp_linear`) |
 | unclear, then fixed (`flux_lipschitz` required, 2026-12-17) | 1 (`selects_entropy_solution` / `monotonicity`) |
 
 Two sentences that named the wrong premise were reworded (text only, no verdict depends on them); they are
@@ -70,7 +70,7 @@ N = NECESSARY, S = SUFFICIENT, E = EQUIVALENT; "needs" = the row's `requires` li
 | 38 | `converges_to_riemann_solution` | `riemann_l1` | N | sound | An L1 error that does not fall refutes convergence to the stated Riemann solution (systems and scalar cases alike). |
 | 39 | `stated_identity` | `stated_identity` | E | sound | The identity is checked as written. |
 | 40 | `ssp_preserves` | `ssp` | S | sound | Shu–Osher: the forward-Euler property at the stated CFL, scaled by the SSP coefficient. |
-| 41 | `ssp_preserves` | `ssp_linear` | E | **wrong, left unchanged** | The check reads the forward-Euler step's coefficients as a convex combination without checking that they sum to 1, which the claim does not assert. See below. |
+| 41 | `ssp_preserves` | `ssp_linear` | E | **wrong, fixed in `ssp.py`** | Before the guard, the check read the forward-Euler step's coefficients as a convex combination without checking that they sum to 1, which the claim does not assert. See below. |
 | 42 | `ssp_preserves` | `ssp_violation` | N | sound | An explicit violation of the property after one RK step refutes it. |
 | 43 | `ssp_class_preserves` | `ssp_class` | E | sound | Class theorem stated for the class the claim names. |
 | 44 | `ssp_coefficient` | `ssp_coefficient` | E | sound | The coefficient is computed exactly from the Butcher/Shu–Osher form. |
@@ -86,13 +86,13 @@ N = NECESSARY, S = SUFFICIENT, E = EQUIVALENT; "needs" = the row's `requires` li
 | 54 | `godunov_order_barrier` | `godunov_barrier` | E | sound | The claim states consistency of the linear monotone schemes it ranges over. |
 | 55 | `conservation_class` | `conservation_class` | E | sound | Telescoping over the class. |
 
-## Row 41, `ssp_preserves` / `ssp_linear`: wrong, but the fix is in `ssp.py`
+## Row 41, `ssp_preserves` / `ssp_linear`: wrong, fixed in `ssp.py`
 
 `ssp_linear` treats the forward-Euler step u_i - lam*(...) as a combination sum_k R_k u_{i+k} and reads non-negative
 R_k as "the step keeps the property". That is true only if sum_k R_k = 1 (the step keeps constants), which
-`ssp_preserves` does not assert and the check never tests, though its VERIFIED message says it does. The sibling
-checks `tvd_linear` and `max_principle_linear` return UNKNOWN in that case (`_tvd_setup`). A probe, SSPRK(3,3),
-cfl 1/2, linear advection a = 1:
+`ssp_preserves` does not assert and the check did not test before the guard, though its VERIFIED message said it
+did. The sibling checks `tvd_linear` and `max_principle_linear` return UNKNOWN in that case (`_tvd_setup`). A probe
+before the guard, SSPRK(3,3), cfl 1/2, linear advection a = 1:
 
 | update | property | `ssp_linear` | `ssp_violation` | claim |
 |---|---|---|---|---|
@@ -102,9 +102,9 @@ cfl 1/2, linear advection a = 1:
 | u0 - lam*a*(u0 - um1) - lam*u0/10 | tvd | VERIFIED | not refuted | VERIFIED (correct: a damped TVD step is TVD) |
 
 Every repo spec with an `ssp` block is in flux form, where sum R_k = 1 holds, so no committed verdict is affected.
-Removing the row would drop the only exact route for linear updates, so we left it. The fix is a guard in
-`physverify/schemes/ssp.py` (`ssp_linear`/`_fe_linear`): UNKNOWN unless sum_k R_k = 1 for max_principle and tvd,
-as `_tvd_setup` does. Positivity needs no such guard. That file is outside this change.
+Removing the row would drop the only exact route for linear updates, so we left it. The guard is now in `ssp.py`:
+`ssp_linear` needs S = sum_k R_k = 1 for max_principle and S <= 1 on [0, cfl] for tvd, and answers UNKNOWN
+otherwise.
 
 ## Row 10, `selects_entropy_solution` / `monotonicity`: unclear, then fixed
 
@@ -141,3 +141,9 @@ Findings (verdicts that went UNKNOWN): none.
 |---|---|---|---|
 | `physverify/schemes/claims.py`, `_CRANDALL_MAJDA` | "a monotone consistent scheme keeps them there by the maximum principle" | "a monotone conservative scheme keeps them there ..." | Monotone + conservative suffices: conservation form gives H(c,c,c) = c, which the maximum principle needs (Lean: `MaxPrincipleH6.iterate_mem_Icc`). Consistency is not the premise. |
 | `physverify/schemes/shockspeed.py`, `shock_scope_monotone` docstring | "A monotone consistent scheme keeps its values in [min, max] of the data" | "A monotone conservative scheme keeps ..." | Same reason. |
+
+## Follow-ups
+
+- max_principle with S != 1 could be REFUTED rather than UNKNOWN: constant data u = 1 maps to S, outside [1, 1],
+  an exact one-state counterexample the recheck can verify trivially. Only valid with periodic or constant boundary
+  conditions; with other boundary conditions keep UNKNOWN. UNKNOWN is sound meanwhile. Not done.
