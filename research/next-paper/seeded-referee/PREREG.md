@@ -1021,6 +1021,44 @@ with their proofs, the referee key, the pilot and main referee runs.
   and is exploratory, not confirmatory. This records what the key holds; no rule, bar or analysis above changes, and
   the key is not rebuilt.
 
+### Record (2026-12-17): a closed-implication sensitivity check on the targets
+
+- **Record, not an amendment and not a rule change.** Sections 11, 12 and 16 are unchanged: the match rule, what
+  counts as a catch, every confirmatory row, every bar and every decision stay as written. This adds descriptive
+  SENSITIVITY rows beside them, from a check whose rule is fixed here, before the main referee run and before any
+  scored number of the collector is read.
+- **What prompted it.** The ceiling pilot's finish notices: raters of one pilot bundle reported that some targets
+  were rescalings or relabellings that looked meaning-preserving, yet the key marks them mismatch on part (a). No
+  rater verdict, review file or scored number was read in writing the rule; the rule and its tests use synthetic
+  pairs only (`implication/synthetic.py`), none copied from the key.
+- **The rule** (`implication/RULES.md`, sha256 b69137e7f2a5075cdb8944f88551180e3ef94dd7634107e3391f088ea7118c50; code `implication/abstract.py` and
+  `implication/run.py`). The abstraction: after the harness normaliser has run on both statements, the scheme's
+  update inside each library predicate of the reference (and with it the numerical flux) is replaced by a fresh
+  universally quantified opaque function of the stencil values and of the outer real parameters it reads, while
+  everything outside the scheme (the PDE flux outside it, the ranges of `lam` / `nu`, `c`, the CFL parameter,
+  literals, the predicates) stays concrete; the plant is expressed over the same functions by one first-order
+  syntactic matcher, with no algebra and no item-by-item choice. The obligation is "for every such function, the
+  abstracted plant implies the abstracted reference"; the vacuity guard is "for every such function, the abstracted
+  plant is false"; the converse is run and only sets the descriptive flag `closed-equivalent`. Every obligation gets
+  the same fixed tactic battery (RULES.md section 5), chosen on the synthetic pairs alone, under faithful/prover.py's
+  budgets by import (4000000 heartbeats, one retry at 8000000 for heartbeat errors, a failed batch run solo, a solo
+  wall-clock failure a timeout). The classes, one per target: `match-rule-ambiguous: proved` (with the flag
+  `closed-equivalent` when the converse is proved too), `vacuous: plant fails for every scheme`, `not shown: edit
+  inside the scheme`, `not shown: rejected`, `not shown: heartbeat`, `not shown: timeout` and `not shown: abstraction
+  failed` (with the reason). A target in any class but the first is only not shown to be implied; no output calls it
+  anything stronger.
+- **The new rows.** For every per-atom rate and for S2 (catch, for both raters and B1, pilot and main separately), a
+  SENSITIVITY row with the `match-rule-ambiguous: proved` targets dropped (`abstract.drop_ambiguous`, which the
+  collector applies; the scorer is not changed), shown beside the counts of every class. These rows are sensitivity
+  and descriptive only, never confirmatory; no decision of section 14 or 16 reads them.
+- **The paper's wording.** "A proof about 2H is not a proof about H until the invariance is proved": a target is
+  called implied only when its obligation is proved, and then "implied under the match rule's no-unfolding
+  constraint". A pointwise certificate (a mismatch at some parameter or state) is not a closed refutation and is not
+  used to say a target is not implied. The count of targets shown closed-implied is printed beside the headline.
+- **Commit order.** This record, the rule file, the code and its synthetic tests are committed first; the results
+  (`implication/implication.json`, `IMPLICATION.md`, `SHA256SUMS`) follow in a later commit, produced by the code
+  as committed here.
+
 ## Revisions of the draft
 
 - Skeleton, unsigned, 2026-12-16: first text, written from the team's decisions; every value not yet known is a
