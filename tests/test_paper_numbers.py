@@ -1918,16 +1918,21 @@ def test_trust_section_says_which_searches_are_replayed_today():
             "point on the formula as written)") in tex
 
 
+# Commits named that are not on HEAD's history, each with why. A listed commit is not required to be off the
+# history: the measured run's own commit (lean.main.measured.commit) is made on a work branch, and the merge gate's
+# rebase gives it a new id only if main moved past the branch's base (a branch already on main's tip keeps its ids,
+# and then the commit is on main). Which case holds is asked of git (paper_numbers.on_history) where it matters.
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
-               # the measured run's own commit (lean.main.measured.commit), made on a work branch that the merge gate
-               # rebases; its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
+               # its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
                "61e36eb": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
-                          "off main after the merge's rebase; its twin on main is paper_numbers.measured_twin()"}
+                          "off main if the merge's rebase gave it a new id; its twin on main is "
+                          "paper_numbers.measured_twin()"}
 
 
 def test_every_commit_the_paper_names_is_an_ancestor_of_head():
     """Every commit id that numbers.tex gives as a value, or that main.tex prints in a code span, is an ancestor
-    of HEAD, except the one of OFF_HISTORY, which was never on main and is named as what it is. A value that git
+    of HEAD, or is listed in OFF_HISTORY, named as what it is (a listed commit may turn out to be on the history:
+    see the note at OFF_HISTORY; it is then no stale exception, as long as some value still names it). A value that git
     reads as a tree object (`git cat-file -t` says "tree": a physverify/ tree id such as p1.rerun.tree) is not a
     commit: it must exist as a tree, and no ancestry is asked of it (tests/test_p1_rerun.py ties those ids to the
     main commits they come from).
@@ -1952,8 +1957,8 @@ def test_every_commit_the_paper_names_is_an_ancestor_of_head():
     for commit, where in sorted(named.items()):
         if commit in trees:     # a git tree id (e.g. p1.rerun.tree): it exists and is a tree; no ancestry to ask
             assert _git("rev-parse", "--verify", "--quiet", f"{commit}^{{tree}}").returncode == 0, (where, commit)
-        elif commit not in OFF_HISTORY:
-            assert _git("merge-base", "--is-ancestor", commit, "HEAD").returncode == 0, (where, commit)
+        else:       # on HEAD's history or a listed record; a made-up id is neither
+            assert _paper_numbers().on_history(commit) or commit in OFF_HISTORY, (where, commit)
     assert set(OFF_HISTORY) <= set(named), "an exception that is no longer needed"
     assert "lean.main.commit" not in numbers and "partial.rule.commit" not in numbers
 
@@ -2694,7 +2699,9 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     # (2026-12-02: the run at d8689dd was made on a work branch rebased before its merge, so the measured commit is
     # off the history again and the twin is another commit, as for 991f974 and 0830584)
     # (2026-12-11: the twin is a check only, paper_numbers.measured_twin; test_the_measured_lean_run_has_a_twin_on_main)
-    assert lc["main: measured commit"] in OFF_HISTORY and "main: twin on main" not in lc
+    # (2026-12-17: on the history if the gate's rebase kept its id, else listed; test_the_measured_lean_run_has_a_twin_on_main)
+    assert lc["main: measured commit"] in OFF_HISTORY or _paper_numbers().on_history(lc["main: measured commit"])
+    assert "main: twin on main" not in lc
     # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main.
     # Since 2026-12-02 the row names the measured commit, off main; until 2026-12-11 also the twin it is carried to,
     # an id each rebase moved: now it names no carrying commit and says what the build checks; since 2026-12-13 that
@@ -2994,6 +3001,8 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     its id): the row says what is checked instead, and names no carrying commit. Since 2026-12-13 that is that the
     store on main has the key of the commit read (HEAD) and holds the run's theorems under the same text hashes
     and statuses (paper_numbers.main_store_is_this_run); before, that the run's own key was HEAD's.
+    Since 2026-12-17 the test holds whether or not the gate's rebase rewrote the branch's ids (a no-op rebase keeps
+    them): git decides at test time (paper_numbers.on_history) which of the two cases it checks.
     Without the history (a shallow clone, no git) or with no commit carrying the key, this FAILS, saying which; it
     does not skip (CI checks out the full history, fetch-depth 0 in .github/workflows/tests.yml)."""
     import subprocess
@@ -3015,9 +3024,21 @@ def test_the_measured_lean_run_has_a_twin_on_main():
         except subprocess.CalledProcessError:
             pass                                    # a key path not there yet at the parent: another key
     out = _out("lean_current")
-    # the run is made at the head of a work branch that the merge gate rebases, so its commit is in no public ref
-    # (OFF_HISTORY); the twin is the commit where the run's key begins on the rebased history
-    assert "main: twin on main" not in out and twin[:7] not in OFF_HISTORY
+    assert "main: twin on main" not in out
+    # the run is made at the head of a work branch that the merge gate rebases. Whether the rebase gave its commit a
+    # new id is git's to say (2026-12-17: a branch already on main's tip kept its ids, and this test, which assumed
+    # the ids always change, failed in the gate's CI run), so both cases are checked here, decided by git:
+    measured = store["file_commit"]
+    if pn.on_history(measured):
+        # ids kept: the measured commit is on HEAD's history with the run's key, and the twin is it or the commit
+        # where that key began before it (for the run of the exact square root, the measured commit itself)
+        assert ml.lean_key(measured, tuple(store["key"]["trees"])) == store["key"]
+        assert pn.on_history(twin, measured), (twin, measured)
+    else:
+        # ids rewritten: the measured commit is off the history and listed as such (OFF_HISTORY, with why); the twin
+        # is a commit of the rebased history, so not that listed record
+        assert measured[:7] in OFF_HISTORY, measured
+        assert twin[:7] not in OFF_HISTORY and twin != measured
     # the property the row states (since 2026-12-13; until then: the run's key is HEAD's, which a checker change
     # breaks while no theorem text changes): the store on main has HEAD's key and holds this run's theorems
     main = json.loads(pn.MAIN_STORE.read_text())
@@ -3025,23 +3046,25 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     assert main["carried"]["measured_store"] == pn.MAIN_MEASURED_STORE.name and main["carried"]["theorems_rerun"] == 0
     assert all(main["theorems"][h] == store["theorems"][h] for s in main["specs"].values() for _, h in s["theorems"])
     pn.main_store_is_this_run(ml)
-    assert out["main: measured commit"] == store["file_commit"][:7] and out["main: measured commit"] in OFF_HISTORY
+    # what lean_current gives is the same in both cases: the run's own commit, as the store file records it
+    assert out["main: measured commit"] == measured[:7]
     tex = " ".join(_tex_sources()["main.tex"].split())
     # (2026-12-02) the row follows the rule of the carried stores: measured at the run's commit, carried (to its twin
     # until 2026-12-11; now to main with no commit named, the key check stated), theorem texts identical, not re-run;
     # it says what the run added (the incremental-form kinds, the all-n layer)
     assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit of main"
             not in tex) and "which is on main and has the key" not in tex
+    # (2026-12-17: "not on main" became "on main only if the merge's rebase kept its id": a no-op rebase keeps it)
     assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit, of a work "
-            "branch, not on main; carried to main without re-running: the build checks that the store on main has "
+            "branch (on main only if the merge's rebase kept its id); carried to main without re-running: the build checks that the store on main has "
             "the Lean key of the commit the PDF was built from and holds this run's theorems, each with the same "
             "text hash and status. Theorem texts are identical.") in tex
     assert "this run's Lean key equals the key of the main commit" not in tex
     assert "lean.main.twin" not in tex
     assert ("After the row above, the two incremental-form kinds and the all-$n$ layer were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
     assert ("The run of the fourth row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
-            "names, the head of a work branch that was rebased onto main before its merge, so that commit is not on "
-            "main. It is carried to main without re-running: the build checks that the store on main has the key "
+            "names, the head of a work branch that was rebased onto main before its merge, so that commit is on main "
+            "only if the rebase kept its id (it does when main has not moved past the branch's base). It is carried to main without re-running: the build checks that the store on main has the key "
             "(the git tree ids of the paths the theorem files depend on, the Lean toolchain and the Mathlib "
             "revision) of the commit the PDF was built from and holds the run's theorems, each with the same text "
             "hash and status. Theorem texts are identical.") in tex
@@ -3055,7 +3078,8 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     # the last collect, which may be a later commit with the same key (2026-12-10: the run at 91f73b8 recorded its
     # specs at the next commit, after ingest; the key check is below)
     assert "\\pnset{lean.main.measured.commit}{%s}" % st["file_commit"][:7] in nums
-    assert "lean.main.twin" not in nums and twin[:7] not in nums      # the twin is checked, not printed
+    # the twin is checked, not printed: its id appears only where it is the measured commit itself (ids kept)
+    assert "lean.main.twin" not in nums and (twin[:7] not in nums or twin == measured)
     assert (acc, len(used)) == (688, 688) and "\\pnset{lean.main.accepted}{688}" in nums
     assert {"tvd_incremental_form", "max_principle_incremental_form", "tvd_under_cfl_all_n"} <= set(
         st["registry"]["theorems"])

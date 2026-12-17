@@ -2702,15 +2702,28 @@ def _lw_tv_tex(t: dict | None = None) -> str:
 # (MAIN_MEASURED_STORE["key"]: the git tree id of every key path, the toolchain, the Mathlib rev), the twin is the
 # commit T on HEAD's first-parent history where K begins: lean_key(T) == K and T's first parent, if it has one, has
 # another key. It is measure_lean.commit_with_key(K, "HEAD"). The measured run is made on a work branch, and the
-# merge gate rebases the branch, which gives T a new id but keeps its trees. Since 2026-12-11 the paper prints no
+# merge gate rebases the branch, which may give T a new id but keeps its trees. Since 2026-12-11 the paper prints no
 # twin (numbers.tex had it as lean.main.twin, an id that moved with every rebase): lean_current runs this as a
 # check only, beside the check the paper states (main_store_is_this_run). The measured commit itself
-# (lean.main.measured.commit) stays the run's own commit, off the history once rebased (tests/test_paper_numbers.py,
-# OFF_HISTORY).
+# (lean.main.measured.commit) stays the run's own commit. Whether it is on the history is git's to say, not ours:
+# the gate's rebase gives the branch's commits new ids only if main moved past the branch's base; if the branch was
+# already on main's tip the rebase is a no-op and the measured commit is on main (2026-12-17: the CI run of the gate for the exact square root).
+# So no number depends on it (numbers.tex reads the same either way). Ids rewritten: the measured commit is off
+# HEAD's history (tests/test_paper_numbers.py, OFF_HISTORY) and the twin is the rebased commit where the key begins.
+# Ids kept: the measured commit is an ancestor of HEAD with the store's key, so the twin is it or an ancestor of it
+# (the key began earlier); this checks that too.
+def on_history(commit: str, head: str = "HEAD") -> bool:
+    """`commit` is an ancestor of (or is) `head` (git merge-base --is-ancestor). False for an id git does not have,
+    so a caller that requires `on_history(c) or c in <its listed exceptions>` fails closed on a made-up id."""
+    return _git_ok("merge-base", "--is-ancestor", commit, head)
+
+
 def measured_twin(ml=None) -> str:
     """The twin (definition above), checked: it exists, is an ancestor of HEAD, has the store's key, and its first
-    parent (if any) has another. Raises, naming what is missing, where the history is shallow or absent, or where no
-    commit of HEAD's first-parent history has the key; it never returns an unchecked id."""
+    parent (if any) has another; where the measured commit is itself on HEAD's history (a rebase that kept its id),
+    the measured commit has the store's key and the twin is it or an ancestor of it. Raises, naming what is missing,
+    where the history is shallow or absent, or where no commit of HEAD's first-parent history has the key; it never
+    returns an unchecked id."""
     ml = ml or _measure_lean()
     key = ml.load_store(MAIN_MEASURED_STORE)["key"]
     if not _git_ok("rev-parse", "--git-dir"):
@@ -2722,7 +2735,7 @@ def measured_twin(ml=None) -> str:
     if twin is None:
         raise RuntimeError(f"no commit on HEAD's first-parent history has the Lean key of {MAIN_MEASURED_STORE.name} "
                            f"(key digest {ml.key_digest(key)}): the key paths changed since that run without a new store")
-    assert _git_ok("merge-base", "--is-ancestor", twin, "HEAD"), twin
+    assert on_history(twin), twin
     assert ml.lean_key(twin) == key, twin
     parent = _git_out("rev-list", "--max-count=1", "--skip=1", "--first-parent", twin)
     if parent:
@@ -2731,6 +2744,13 @@ def measured_twin(ml=None) -> str:
         except subprocess.CalledProcessError:       # a key path not there yet: another key
             before = None
         assert before != key, f"the key does not begin at {twin[:7]}: its parent {parent[:7]} has it too"
+    measured = ml.load_store(MAIN_MEASURED_STORE)["file_commit"]
+    if on_history(measured):
+        if ml.lean_key(measured, tuple(key["trees"])) != key:
+            raise RuntimeError(f"the measured commit {measured[:7]} is on HEAD's history but has not the Lean key "
+                               f"{MAIN_MEASURED_STORE.name} records")
+        if not on_history(twin, measured):
+            raise RuntimeError(f"the twin {twin[:7]} is not the measured commit {measured[:7]} or an ancestor of it")
     return twin
 
 
@@ -2802,9 +2822,11 @@ def lean_current() -> dict:
         carried = store.get("carried", {})
         out[f"{name}: measured commit"] = carried.get("measured_commit", store["file_commit"])[:7]
         if name == "main":
-            # the run's own commit was on a work branch and is in no public ref: what the paper says instead is
+            # the run's own commit was made on a work branch and is on main only if the gate's rebase kept its id
+            # (see measured_twin); "main: measured commit" is the same either way. What the paper says instead is
             # checked here (the store on main has HEAD's key and holds the run's theorems unchanged; a commit of
-            # HEAD's history where the run's key begins exists), no id given
+            # HEAD's history where the run's key begins exists, and is at or before the measured commit if that
+            # commit is on the history), no id given
             main_store_is_this_run(ml)
             measured_twin(ml)
         # "carried from": the store of that measured run (the paper prints it as the run's file). For a store carried
