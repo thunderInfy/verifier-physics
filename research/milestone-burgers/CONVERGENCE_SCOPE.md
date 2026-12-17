@@ -53,6 +53,85 @@ Anal.* 34 (1997), 959-978 (not read).
 In [S], scheme (2.3) is explicit, one step, in conservation form, on a uniform grid with λ = Δt/Δx constant, with
 the initial data projected to cell averages.
 
+**[V]** J.-P. Vila, "Convergence and error estimates in finite volume schemes for general multidimensional scalar
+conservation laws. I. Explicite monotone schemes", *M2AN Modélisation Mathématique et Analyse Numérique* 28 (1994),
+no. 3, 267-295 (read: the Numdam scan, numdam.org/article/M2AN_1994__28_3_267_0.pdf, page images; journal page, then
+PDF page). Found by research report R0006 as a convergence theorem whose time steps vary. Not cited by the report
+today; section 3, "Variable Δt", says what of it one run decides. Quoted verbatim up to typesetting; displayed
+formulas are retyped from the scan and marked [formula transcribed].
+
+- p. 268 (PDF 3), the mesh: "We denote by m(K) the measure in ℝ^d of the cell K, by e_i(K) (i = 1, 2, ..., n_K) the
+  faces of K, by n_{e_i,K} the outward unit normal to the face e_i(K), by m(e) the measure in ℝ^{d−1} of the face e.
+  Let S_h denote the set of the faces of the triangulation. The family of triangulation T_h is regular in the
+  following sense: There exists two positive real a_ and a_+ such that: (i) a_ h^d ≤ m(K) ≤ a_+ h^d ∀K ∈ T_h,
+  (ii) a_ h^{d−1} ≤ m(e) ≤ a_+ h^{d−1} ∀e ∈ S_h (1.2) [formula transcribed]. [...] We also suppose that n_K is
+  uniformly bounded by n_0."
+- p. 268 (PDF 3), the scheme and the steps: "Let {t^n, n ∈ N} be an increasing sequence of time values, we consider a
+  Finite Volume method of monotone type. It yields a piecewise constant approximation u_h: u_h(x, t) = u_K^n
+  ∀(x, t) ∈ K × [t^n, t^{n+1}[; u_K^{n+1} = u_K^n − (k^n/m(K)) Σ_{e∈∂K} g(n_{e,K}, u_K^n, u_{K_e}^n) m(e);
+  u_h(x, 0) = (1/m(K)) ∫_K u(x, 0) dx ≡ u_K^0 ∀x ∈ K (1.3) [formula transcribed] where k^n = t^{n+1} − t^n is the
+  time step. We study the convergence of u_h as h → 0, we shall suppose that the sequence {k^n} is such that there
+  exists two positive functions of h, k^+(h) and k^−(h) satisfying: 0 < k^−(h) ≤ k^n ≤ k^+(h) (1.4) [formula
+  transcribed]. g(n_{e,K}, u_K^n, u_{K_e}^n) (K_e is the neighbourgh of K along the face e) is the numerical flux of a
+  3 point monotone scheme in conservation form for the 1D scalar conservation law: u_t(x, t) + ∂_x((F(u(x, t))·n_{e,K}))
+  = 0 (1.5) [formula transcribed] such that: (i) g(n, u, v) = −g(−n, v, u), (ii) g(n, u, u) = F(u)·n (1.6) [formula
+  transcribed]. We shall suppose that g(n, u, v) is a Lipschitz continuous function of u and v:"
+- pp. 268-269 (PDF 3-4): "For any M > 0, there exists a positive constant Q_0, which is an increasing function of M
+  such that: ∀u, v, u', v' such that |u|, |u'|, |v|, |v'| ≤ M, ∀n ∈ ℝ^d |g(n, u, v) − g(n, u', v')| ≤ Q_0(M)(|u − u'|
+  + |v − v'|) (1.7) [formula transcribed]."
+- p. 269 (PDF 4), Theorem 1.1: "Let u_h(x, t) be an approximate solution of (1.1) with initial data in L^∞(ℝ^d) ∩
+  L^1(ℝ^d), computed by the monotone Finite Volume scheme (1.3). We suppose that the following CFL condition is
+  satisfied (for some constant ε, 0 < ε < 1): sup_{|u|, |v| ≤ ‖u^0‖_∞, e ∈ S_h} (k^+(h)/h_e^−) |Q_e(u, v)| ≤ 1 − ε
+  (1.8) [formula transcribed; the scan's sign under the sup reads as ≤]. If the initial data lies in BV(ℝ^d) and if
+  the triangulation is regular, then for any bounded Ω there exists two positive constants K(u^0, T) and ν(Ω, u^0, T)
+  such that: For any t ≤ T ‖u(., t) − u_h(., t)‖_{L^1(Ω)} ≤ (1 + √m(Ω)) K(u^0, T) × √(h + k^+)/(k^−)^{1/4} + ν(Ω,
+  u^0, T) (1.9) [formula transcribed] where u(., t) is the entropy satisfying solution of (1.1) and ν is such that:
+  (i) lim_{diam(Ω)→∞} ν(Ω, u^0, T) diam(Ω)^{d−1} = 0, (ii) ν(Ω, u^0, T) = 0 if u^0 has a compact support and diam(Ω)
+  is sufficiently large [formula transcribed]. In particular for (h/k^±) = O(1) we get a L^1 rate of convergence in
+  h^{1/4}."
+- p. 270 (PDF 5), Theorem 1.1 continued: "If the initial data only lies in L^∞(ℝ^d) ∩ L^1(ℝ^d) and if the
+  triangulation is regular, then u_h converges uniformly (for bounded t) in L^1(ℝ^d) towards u: lim_{h→0}
+  sup_{0≤t≤T} ‖u(., t) − u_h(., t)‖_{L^1(ℝ^d)} = 0 (1.10) as soon as: lim_{h→0} (h + k^+)/√k^− = 0 (1.11) [formulas
+  transcribed]. We refer to the Section 2.3 for the exact defininitions of Q_e the numerical viscosity by edge, and
+  of h_e^−."
+- p. 271 (PDF 6): "For any edge of the cell K we define a value u_K^{n+1,e} in the following way: u_K^{n+1,e} = u_K^n
+  − λ_K^n(g(n_{e,K}, u_K^n, u_{K_e}^n) − F(u_K^n)·n_{e,K}) ≡ G(λ_K^n, K, e, u_K^n, u_{K_e}^n) (2.1) where λ_K^n =
+  k^n m(∂K)/m(K) (2.2) [formulas transcribed]. [...] A straightforward calculation show that: u_K^{n+1} = Σ_{e∈∂K}
+  (m(e)/m(∂K)) u_K^{n+1,e} (2.3) [formula transcribed]."
+- p. 273 (PDF 8): "Q(u, v) = (f(v) − 2g(u, v) + f(u))/(v − u) (2.13)(ii) [formula transcribed]. C is the incremental
+  coefficient, Q is the numerical viscosity, they are positive since the scheme is monotone. In the following we
+  assume that the monotonicity of the scheme is achieved as soon as: λ sup_{z∈I(u,v)} Q(u, v) ≤ 1 (2.14) where I(u, v)
+  = {w; w = θu + (1 − θ)v, θ ∈ [0, 1]} [formulas transcribed]. In particular this assumption is true for Godunov
+  scheme and for Lax-Friedrichs scheme (Q^{LF} = 1/λ). Remark 2.1: In practice we also consider a slightly different
+  CFL condition: λ max_{z∈I(u,v)} |f'(z)| ≤ 1 (2.15) [formula transcribed] which generally implies (2.14), we can also
+  consider the following: λ max_{z,z'∈I(u,v)} |Q(z, z')| ≤ 1 (2.16) [formula transcribed] which always implies (2.14)."
+- p. 274 (PDF 9): "Q(n, u, v) = (F(v)·n − 2g(n, u, v) + F(u)·n)/(v − u) (2.19)(ii) [formula transcribed]. [...]
+  Q_e^n = Q(n_{e,K}, u_K^n, u_{K_e}^n) = Q_e(u_K^n, u_{K_e}^n) (2.20)(ii); h_e^− = min{m(K)/m(∂K), m(K_e)/m(∂K_e)}
+  (2.21)(i) [formulas transcribed]. [...] Proposition 2.4: Let u_0 ∈ L^∞(ℝ^d) ∩ L^1(ℝ^d) and u_h(x, t) be the
+  function defined by the scheme (1.3) with monotone fluxes. We suppose that the following CFL condition is
+  satisfied: sup_{|u|, |v| ≤ ‖u^0‖_∞, e ∈ S_h} (k^+(h)/h_e^−) |Q_e(u, v)| ≤ 1 (2.22) [formula transcribed]"
+- p. 275 (PDF 10), Proposition 2.4 continued: "then: min_{K'∈N(K)} {u_{K'}^n} ≤ u_K^{n+1} ≤ max_{K'∈N(K)} {u_{K'}^n}
+  (2.23) where N(K) = {K} ∪ {K_e, e ∈ ∂K} [formulas transcribed]."
+- p. 281 (PDF 16), Theorem 3.1: "Let u_h a family of approximate solution of (1.1) over ℝ^d × [0, T] such that there
+  exists some positive constants C_1, C_2, C_3, and two functions φ_1(τ, h) and φ_2(h) which satisfy: ‖u_h‖_{L^1(ℝ^d)}
+  ≤ C_1 (3.1) [formula transcribed; the norm's subscript is hard to read in the scan, L^1 or L^∞]
+  ‖u_h(., t + τ) − u_h(., t)‖_{L^1(ℝ^d)} ≤ φ_1(τ, h) C_2 (3.2) [formula transcribed]. For any bounded set Ω, for any
+  function g(y, s) in L^∞(t_0, t_1; L^1(ℝ^d) ∩ L^∞(ℝ^d)), for any ω(x, t) symmetric (i.e. ω(x, t) = ω(−x, t) = ω(x, −t))
+  function in C_0^∞(ℝ^d × ℝ), there exists two positive constants C_3(t_0, t_1) and ν(Ω, u^0) such that: [the
+  approximate entropy inequality (3.3), an integral over Ω × ℝ^d × [t_0, t_1]^2, bounded by C_3(t_0, t_1) √m(Ω) φ_2(h)
+  ‖ω‖_{1,1} + ν(Ω, u^0) ‖ω‖_1; formula transcribed in outline only] where ξ = x − y and χ = t − s. Then if u^0 ∈
+  BV(ℝ^d) we have the following error bound: For any t_0 ≤ t_1 ≤ T, there exists a positive constant K(u^0, T) such
+  that: For any ε > 0 ‖u(., t_1) − u_h(., t_1)‖_{L^1(Ω)} ≤ ‖u(., t_0) − u_h(., t_0)‖_{L^1(Ω)} + K(u^0, T)(1 +
+  √m(Ω))(ε + φ_1(ε, h) + φ_2(h)/ε) + ν(Ω, u^0) (3.4) [formula transcribed] where u is the entropy solution of (1.1)."
+
+The interval of the CFL condition is fixed by (1.8) itself, the deciding text: "sup_{|u|, |v| ≤ ‖u^0‖_∞, e ∈ S_h}
+(k^+(h)/h_e^−) |Q_e(u, v)| ≤ 1 − ε". The sup runs over the ball |u|, |v| ≤ ‖u^0‖_∞ of the initial data, and k^+(h)
+bounds every step, so one condition covers all n; nothing in it is local to step n. The report's per-step row (H7v)
+therefore states the initial-hull form c_n* = Δt_n/Δx · s_0*, s_0* = sup|f'| over [min u^0, max u^0], beside the local
+form. For the two fluxes the row decides (u^2/2 and a·u), s_0* = sup|f'| over the ball [−‖u^0‖_∞, ‖u^0‖_∞] as well
+(our arithmetic: |u| is convex, its sup over the hull is max(|min u^0|, |max u^0|) = ‖u^0‖_∞). No separate maximum
+principle is needed for this form: [V] proves one, (2.23) of Proposition 2.4, under (2.22), which (1.8) implies.
+
 ## 3. Hypotheses and what certifies each
 
 Numbered for the case used here: 1D, two-point flux F, update H(u_{j-1}, u_j, u_{j+1}) = u_j − λ(F(u_j, u_{j+1}) −
@@ -69,7 +148,7 @@ the scheme row alone), **run** (by the solver link on one setup), or both.
 | H4 | F Lipschitz ([S]: "Lipschitz continuous"; [CM]: unconfirmed). | `shockspeed.flux_lipschitz` (physverify/schemes/shockspeed.py) certifies *locally* Lipschitz by form; with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz. That last step is our argument, not a check (ARGUED in the report). | spec |
 | H5 | Monotone: H non-decreasing in each argument on the states the run reaches. | `checks.monotonicity`, kind `monotone_under_cfl`: certifies it for λ > 0 and states with λ·\|f'(u)\| ≤ c, c = `claims.monotone_cfl`. | spec |
 | H6 | CFL: λ·max \|f'(u)\| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps. | `shockspeed.shock_scope_monotone` checks this for the shock-study cases a spec lists only. For the run: `cfl_bound` in `check_config` (physverify/solvers/clawpack.py, `_cfl_bound_verdict`, with `hypotheses.fixed_ratio`) decides λ·max\|u0\| ≤ c ≤ 1 exactly at the data, for a fixed step; the `cfl_max_le` line checks cfl_max ≤ the wanted value (REFUTED when cfl_desired > cfl_max with a variable dt, which `evolve_to_time` refuses). Not covered: data other than literal Riemann data (UNRESOLVED), the induction to every step (our argument, not a check, through the maximum principle of a monotone scheme in conservation form on H5's range, which the report's H6 row reads from the H5 row; it needs H2 and H5 only, not H3: conservation form keeps a flat state, H(k, k, k) = k, for any F, consistent or not, and monotonicity on [m, M]^3 then keeps every value in [m, M]. One step and the induction are Lean-checked, with no consistency, Lipschitz or sign-of-λ hypothesis, as `MaxPrincipleH6.H_mem_Icc` and `MaxPrincipleH6.iterate_mem_Icc` in research/milestone-burgers/MaxPrinciple.lean, by `lake env lean`, outside the measured store; output in MaxPrinciple.check.txt. The convergence theorem itself still needs H3, so a scheme that fails H3 keeps this step argued and is still not covered), float rounding of dt/dx. | run |
-| H7 | Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 at fixed λ. | `checks.update` builds exactly this update from the spec (by construction, not a check). For the run: the required `dt_variable: false` (`_dt_variable_verdict` in physverify/solvers/clawpack.py; PyClaw's default is true, which varies Δt from step to step) with Δt = `dt_initial`, and the time-stepping line `time_integrator` (forward Euler for the order-1 Python step). Three more lines: `source_split` (the wanted value, or inert when `step_source` is None), `before_step` (must be None: a function run before every step can change q) and `index_capa` (must be -1: with a capacity index the step divides dt/dx by aux). Not covered: the refinement itself (one run is one Δx), and that the run goes through Controller.run, which sets Δt = `dt_initial` (upstream controller.py, not vendored). | run |
+| H7 | Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 at fixed λ. | `checks.update` builds exactly this update from the spec (by construction, not a check). For the run: the required `dt_variable: false` (`_dt_variable_verdict` in physverify/solvers/clawpack.py; PyClaw's default is true, which varies Δt from step to step) with Δt = `dt_initial`, and the time-stepping line `time_integrator` (forward Euler for the order-1 Python step). Three more lines: `source_split` (the wanted value, or inert when `step_source` is None), `before_step` (must be None: a function run before every step can change q) and `index_capa` (must be -1: with a capacity index the step divides dt/dx by aux). Not covered: the refinement itself (one run is one Δx), and that the run goes through Controller.run, which sets Δt = `dt_initial` (upstream controller.py, not vendored). A variable-Δt run stays REFUTED here, and the H7v row beside it decides the CFL number of every logged accepted step exactly (local speed and initial-hull speed, `per_step_cfl` in physverify/solvers/hypotheses.py), the numbers [V]'s variable-step CFL condition (1.8) is read from, though not (1.8) itself, which in 1D asks for less than half that bound (below, "Variable Δt"). | run |
 | H8 | The run is that first-order update: order 1, no limiter, no second-order correction. | `code`, `solver`, `kernel_language`, `order` and `limiters` in `check_config` (physverify/solvers/clawpack.py). `code` and `solver` name the solver class; `kernel_language` is a decisive line: it requires the Python kernel (another kernel is REFUTED, one not read UNRESOLVED), since the link reads only the vendored Python step (H9). `order` holds only when the setup sets order 1; unset resolves to PyClaw's default, order 2, and the run is NOT COVERED (UNRESOLVED when the solver class is not resolved). `limiters` holds for an explicit none, and for any known limiter (minmod when unset) at order 1 with the Python kernel of ClawSolver1D, where it is inert: `limiter_gate` reads from the vendored classic step, with `ast`, that the only `tvd.limit` call sits under `order == 2` (UNRESOLVED if the file no longer shows that). A nonzero limiter at order 2 (set or the default) is NOT COVERED. `time_integrator` reads the classic step (no correction when order ≠ 2). The `limiters` line leaves undecided order 1 with a Fortran or unresolved kernel, and SharpClaw (UNRESOLVED). | run |
 | H9 | The run computes the update the spec writes (PyClaw's fluctuations equal the flux differences of the spec's F, with and without `efix`). | `conservation` and `implied flux` (`implied_flux_matches` in physverify/solvers/clawpack.py) run the vendored `burgers_1D_py` step on exact symbolic inputs with the efix the setup sets, and check exactly that amdq + apdq = f(uR) − f(uL) and f(uL) + amdq = the spec's F as polynomial identities on each face of a partition of the (uL, uR) plane: exact, for all states. Assumed: what the run executes is that pinned file. Not decided (UNRESOLVED): the compiled Fortran solvers, any other Riemann solver, an efix the AST cannot read. This is what lets H2-H5, proved on the spec, speak about the run. | run |
 | H10 | Data: convergence for u0 in L1 ∩ L∞, rate for u0 also in BV ([S]); initial values as cell averages. Hypothesis wording as cited in [S], not checked against [CM] or [K]. | `data_class` in `check_config` (`_data_class` in physverify/solvers/clawpack.py, with `hypotheses.cell_place` and `hypotheses.dependence_cones`), on literal Riemann data u0 = a for x ≤ x0, b for x > x0, in Fraction arithmetic; never REFUTED. **Certified** (exact): L∞ (max(\|a\|, \|b\|)), BV (TV(u0) = \|a − b\|), L1 when a = b = 0, and the cell averages when x0 is on a face xlower + k·Δx or outside the window (assumed: float rounding of the centres, each at least Δx/2 from x0, does not carry a cell across x0). **Argued** (PASS, the note in the line's `argued`, the summary COVERED (argued: ...)): u0 not in L1(R), reduced to compactly supported data by H11's `bc_certificate` and the finite dependence cones at fixed λ, research/milestone-burgers/H10_REDUCTION.md; the check computes both cones exactly, the PDE's max\|f'(u)\|·T and the scheme's N·Δx = T/λ on each side of x0, and both must lie in the window. Also x0 strictly inside cell k, off its centre: an O(Δx) L1 change of the discrete data that L1 contraction keeps O(Δx), enough for convergence and the √Δx rate, tagged `argued step not valid at this order (x0 inside cell k)` for a first-order rate. Also x0 within 1e-12·max(1, \|x0\|) of the centre of cell k: the run may give cell k either state (float rounding is not modelled), and either way the data differ from the cell averages in cell k alone, by at most \|a − b\|·(1/2 + gap/Δx)·Δx in L1 (gap = \|x0 − centre\|, computed exactly), the same O(Δx) change, tagged `argued step not valid at this order (x0 at the centre of cell k)`. **Unresolved**: the L1 part when `bc_certificate` is not CERTIFIED, N is not resolved or a cone leaves the window; x0 within 1e-12·max(1, \|x0\|) of a centre when that threshold reaches Δx/2; periodic boundaries (a torus, outside R), or a boundary not read as a named PyClaw BC; data other than literal Riemann data, or a grid not read. The same reduction is behind physverify/schemes/claims.py, `_CM_SHOCK` (convergence only, no rate). | run |
@@ -78,9 +157,9 @@ the scheme row alone), **run** (by the solver link on one setup), or both.
 - H8: unset `order` means PyClaw's order 2, so the required configuration lists order 1, and a setup that leaves it
   unset is not certified. An unset `limiters` means minmod, which the order-1 Python step never applies, so it does
   not stop a run from being covered.
-- H6/H7: with `dt_variable = True` the report gives only the per-step line (OPEN, and today it cannot even show
-  each step monotone at its own ratio, since PyClaw's Courant check bounds λ·\|s\|, not λ·max\|u\|), never a
-  VERIFIED convergence. The reason: research/milestone/clawpack-link/evidence.txt, run 2 (dt_initial = 0.3,
+- H6/H7: with `dt_variable = True` the link gives only the per-step line (OPEN: PyClaw's Courant check bounds
+  λ·\|s\|, not λ·max\|u\|), never a VERIFIED convergence. The report's H7v row (section "Variable Δt" below) now
+  shows each logged accepted step monotone at its own ratio, exactly, but no cited theorem turns that into coverage. The reason: research/milestone/clawpack-link/evidence.txt, run 2 (dt_initial = 0.3,
   λ·max\|u\| = 6, PyClaw measures Courant number 0, and with efix=True the values reach 1.6e+301 in three steps).
 
 The run-level hypotheses are H6-H11: the solver link has to decide these from the run (Riemann solver, `order`,
@@ -89,6 +168,36 @@ spec-level and also have run lines: H1 is an INPUT of the spec, and the link's `
 equation with no aux; H2 is decided on the spec's flux by `checks.conservation`, and for the run by the link's
 `conservation` line on the vendored step. H3, H4 and H5 are properties of the flux and λ, and the spec checks
 certify them, with the caveat that they certify the spec's formula; H9 connects that formula to the code.
+
+### Variable Δt: [V]'s hypotheses on one run
+
+Each hypothesis of [V] Theorem 1.1 (and of Theorem 3.1, which its proof applies), against one Clawpack run of the
+Godunov scheme for Burgers: **(a)** decided per run, **(b)** a scheme fact checked on the spec, **(c)** not decidable
+from one run. "Fixed" and "variable" are the two test setups, tests/fixtures/clawpack/setup_fixed_step.py (Δt =
+0.005, Δx = 0.01, 100 steps) and setup_variable_step.py (cfl_desired 0.9, 60 accepted steps, 1 rejected). The 1D
+reading is ours: in d = 1 a face is a point, m(e) = 1 (the counting measure on ℝ^0, and the value that makes (1.3) the
+usual update u_j − (k^n/Δx)(g(u_j, u_{j+1}) − g(u_{j−1}, u_j)) with (1.6)(i)), so m(∂K) = 2, λ_K^n = 2k^n/Δx by
+(2.2), and h_e^− = Δx/2 by (2.21).
+
+| [V] hypothesis | Class | What decides it, and the two runs |
+|---|---|---|
+| u^0 ∈ L^∞(ℝ^d) | (a) | H10 `data_class` (‖u^0‖_∞ = max(\|a\|, \|b\|) on literal Riemann data). Fixed: holds. Variable: the link leaves `data_class` undecided (NOT CERTIFIED), though the bound itself is the same arithmetic. |
+| u^0 ∈ L^1(ℝ^d), and the problem posed on all of ℝ^d | (a) for a fixed step; not decided for a variable step | H10 (L^1 by the argued reduction of H10_REDUCTION.md) with H11 `bc_certificate`. Both are built for a fixed Δt (N = T/Δt steps, cones at fixed λ). Fixed: ARGUED / CERTIFIED. Variable: NOT CERTIFIED. The certificate's proof counts steps only, so the logged number of accepted steps could stand in for N, but that is not checked today. |
+| u^0 ∈ BV(ℝ^d) (for the rate (1.9)) | (a) | H10 `data_class` (TV = \|a − b\|). Fixed: holds; variable: not decided by the link (as above). |
+| Regular triangulation (1.2), n_K ≤ n_0 | (a) | A uniform 1D grid: m(K) = Δx = h, m(e) = 1, n_K = 2, so a_− = a_+ = 1. Read from the setup's grid by the link (H10, H11 read the same grid); our reading, not a separate line. |
+| Scheme (1.3): explicit, conservative, cell averages at t = 0 | (b) and (a) | H2 (`checks.conservation`) on the spec; H8, H9 that the run computes it (order 1, the vendored step's fluxes equal the spec's F); cell averages: H10. |
+| Time levels t^n increasing, (1.4) 0 < k^−(h) ≤ k^n ≤ k^+(h) | (a) for one run; (c) as functions of h | H7v: k_− = min Δt_n > 0 and k_+ = max Δt_n, exact on the logged accepted steps. Fixed: k_− ≈ 0.0049999999999999212, k_+ ≈ 0.0050000000000000044. Variable: k_− ≈ 0.0049999999999999489, k_+ ≈ 0.0090000000000000011. |
+| (1.5)-(1.6): g a 3-point flux, g(n, u, v) = −g(−n, v, u), g(n, u, u) = F(u)·n | (b) | (1.6)(i) holds by construction for a 1D two-point F (g(1, u, v) = F(u, v), g(−1, u, v) = −F(v, u)); (1.6)(ii) is H3 (`checks.consistency`). |
+| g monotone, and monotonicity "achieved as soon as" (2.14) | (b) | H5 (`checks.monotonicity`, kind `monotone_under_cfl`, λ·\|f'(u)\| ≤ 1). [V] asserts (2.14) for the Godunov scheme. |
+| (1.7) g locally Lipschitz, constant Q_0(M) | (b) | H4 (`shockspeed.flux_lipschitz`, locally Lipschitz by form). [V] asks only for the local form, so H4's argued step (values staying in [min u^0, max u^0]) is not needed here. |
+| CFL (1.8): sup over \|u\|, \|v\| ≤ ‖u^0‖_∞ of (k^+/h_e^−)·\|Q_e(u, v)\| ≤ 1 − ε, some 0 < ε < 1 | (a), from the H7v row's numbers; fails on both runs | In 1D, k^+/h_e^− = 2k^+/Δx. For the Godunov flux of Burgers, sup Q over the ball is ‖u^0‖_∞ = s_0* (our derivation: g = f(w) for a w in I(u, v), so \|Q\| ≤ sup\|f'\| on I(u, v); and Q(M, M − δ) = M − δ/2 → M). So (1.8) reads 2·max c_n* ≤ 1 − ε, i.e. max c_n* < 1/2. Fixed: max c_n* = 576460752303424/1152921504606847 ≈ 0.50000000000000044, so 2·max c_n* > 1: fails (it would fail at exactly 1/2 too, ε > 0). Variable: max c_n* ≈ 0.90000000000000013: fails. H7v's own bound is H5's c_mono = 1, the 1D scheme's; (1.8) asks for half of it, the price of writing the multi-D update as the convex combination (2.3). The H7v row does not decide (1.8) itself. |
+| Convergence (1.10) "as soon as" (1.11): lim_{h→0} (h + k^+)/√k^− = 0 | (c) | A property of a family of runs, like H7's refinement. At fixed λ (k^+ = k^− = λh) it holds; under a CFL rule it needs k^− not to fall faster than h^2 (Remark 1.2 allows k^+ = k^− = h^{2−ε}), so a final step clipped to hit t_end, which can be arbitrarily short, matters. |
+| Theorem 3.1: (3.1) a uniform bound, (3.2) L^1-Lipschitz in time, (3.3) an approximate entropy inequality | (c), supplied by [V] | Properties of the family u_h; [V] proves them for scheme (1.3) from Theorem 1.1's hypotheses ((2.24), (2.27) of Propositions 2.4-2.5, Proposition 4.1), so they add nothing to check once those hold. u^0 ∈ BV is H10, as above. |
+| Maximum principle | not a hypothesis | (2.23), a conclusion of Proposition 2.4 under (2.22), which (1.8) implies. |
+
+So with [V], what one run cannot reach today is (1.8), which both runs fail, the L^1 and whole-line parts for a
+variable step (not checked), and (1.11) (a refinement condition, of the same kind as H7's not-covered refinement
+but a different one). No coverage of a variable-Δt run by [V] is proposed.
 
 ## 4. Labels in the report, and the two refinement studies
 
