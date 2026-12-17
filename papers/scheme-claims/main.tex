@@ -1539,7 +1539,11 @@ entropy solution, and the fix was designed to do
 that.\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}
 
 \paragraph{Preconditions.} The Crandall--Majda row for \code{selects\_entropy\_solution} requires
-conservation and consistency to be exactly verified. The quasilinear upwind scheme for Burgers,
+conservation, consistency and \code{flux\_lipschitz} (the theorem assumes a Lipschitz numerical flux) to be exactly
+verified. \code{flux\_lipschitz} is decided in exact Python and has no Lean theorem, so a verdict this row decides
+keeps the label ``exact''. That requirement is why \rn{lean.main.entropy.lipschitz} \V{} verdicts of this claim in
+the Lean store on main, whose monotonicity, conservation and consistency theorems Lean all accepts, carry no Lean
+label.\repro{paper_numbers.py::lean_current} The quasilinear upwind scheme for Burgers,
 $u_i - \lambda u_i (u_i - u_{i-1})$ for $u_i > 0$ and its mirror image, shows why. It is monotone for
 $\lambda\max|u| \le 1/3$ (\V), but it is not conservative, and it moves shocks at the wrong speed. The
 row gives \U{} with the unmet requirement ``conservation: \R'', and the claim is instead refuted

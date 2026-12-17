@@ -3068,8 +3068,28 @@ def lean_current() -> dict:
             out[f"{name}: reconstruction order claims decided"] = str(len(decided))
             out[f"{name}: reconstruction order claims labelled"] = str(
                 sum(c.get("guarantee") == "coefficient identities Lean-checked" for c in decided))
+    out["main: entropy verdicts kept exact by flux_lipschitz"] = _entropy_kept_exact(ml.load_store(MAIN_STORE))
     out.update(_lean_v4pin(ml))
     return out
+
+
+def _entropy_kept_exact(store: dict) -> str:
+    """The VERIFIED `selects_entropy_solution` verdicts of a Lean store whose Crandall-Majda row (monotonicity,
+    requiring conservation, consistency and, since 2026-12-17, flux_lipschitz) has a Lean label on every check
+    but flux_lipschitz, which has no Lean theorem. Only that requirement keeps these verdicts at "exact"."""
+    from physverify.schemes import claims as C, lean_cert as L
+    claim = "selects_entropy_solution"
+    need = C.rests_on(claim, ["monotonicity"])
+    assert "flux_lipschitz" in need, need
+    n = 0
+    for unit in store["specs"].values():
+        by = {r["check"]: r for r in unit.get("checks", [])}
+        lean = lambda c: L.check_guarantee(by.get(c, {}), claim).startswith("proven (Lean")
+        if lean("flux_lipschitz") or not all(lean(c) for c in need if c != "flux_lipschitz"):
+            continue
+        n += sum(v["claim"] == claim and v["verdict"] == "VERIFIED" and not v["guarantee"].startswith("proven (Lean")
+                 for v in unit["claims"])
+    return str(n)
 
 
 V4_PIN = ROOT / "benchmark" / "later_readings" / "V4_PIN.md"
@@ -4974,6 +4994,7 @@ NUMBERS = {
     "lean.main.recon.accepted": ("lean_current", "main: reconstruction accepted"),
     "lean.main.recon.decided": ("lean_current", "main: reconstruction order claims decided"),
     "lean.main.recon.labelled": ("lean_current", "main: reconstruction order claims labelled"),
+    "lean.main.entropy.lipschitz": ("lean_current", "main: entropy verdicts kept exact by flux_lipschitz"),
     # the run the fourth set's pin rests on (V4_PIN.md: a carried copy of the store measured at 41167ab)
     "lean.v4pin.commit": ("lean_current", "v4pin: measured commit"),
     "lean.v4pin.date": ("lean_current", "v4pin: measured"),
