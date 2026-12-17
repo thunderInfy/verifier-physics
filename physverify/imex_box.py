@@ -408,8 +408,8 @@ def imex_order_box(AE, bE, AI, bI, p: int, *, free_sets: list | None = None, ste
     "steps", "seconds"}; n and m are integers whenever the input got as far as counting them (None before);
     "steps" is the number of search steps used (the unit IMEX_MAX_STEPS counts; one more than the budget on a
     step-limit hit; None if the input never reached the search), a deterministic work count outside the
-    certificate; "seconds" is the measured time, informational. free_sets and witness are rk_box.order's (free-set names such as
-    "A_I[2][2]", "b_E[1]"); steps replaces IMEX_MAX_STEPS for this call."""
+    certificate; "seconds" is the measured time, informational. free_sets and witness are rk_box.order's
+    (free-set names such as "A_I[2][2]", "b_E[1]"); steps replaces IMEX_MAX_STEPS for this call."""
     return _run("imex_order_box", lambda: ImexProblem(AE, bE, AI, bI, p),
                 {"A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}, p, free_sets, steps, witness)
 
@@ -460,7 +460,7 @@ def _run(kind, build, inp, p, free_sets, steps, witness, extra=None) -> dict:
     from . import imex_box_recheck
     t0 = time.monotonic()
     limit, search = (IMEX_MAX_STEPS if steps is None else steps), None
-    out ={"claim": kind, "p": p, "route": None, "n": None, "m": None, "jacobian_rank": None, "refused": False,
+    out = {"claim": kind, "p": p, "route": None, "n": None, "m": None, "jacobian_rank": None, "refused": False,
            "certificate": None, "witness_search": None}
     cert: dict = {}
 

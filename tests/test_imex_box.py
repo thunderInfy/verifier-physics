@@ -60,10 +60,12 @@ def search_work(v):
     IMEX_MAX_STEPS counts) minus the exact-witness candidates tried. What is left is one step per refutation
     enclosure, Newton step, alternative free set and Krawczyk Jacobian row, the steps that carry the search's exact
     arithmetic. A witness candidate is one exact evaluation of the conditions at a point and costs little; there
-    are at most MAX_WITNESS_POINTS = 512 of them, and every searched case below tries all 512, so counting them would
-    make the ceiling mostly a constant. The count depends on the input alone, so these guards are deterministic.
-    It bounds how many such steps the search takes, not what each costs: a slowdown inside a step (larger
-    fractions, a slower solve, the n = 48 vs n = 80 difference) does not move it."""
+    are at most MAX_WITNESS_POINTS = 512 of them, and every searched case below tries all 512, so they would swamp
+    the count (the guards pin the raw v["steps"] as well). Both counts depend on the input alone, so the guards pin
+    their exact values: a deliberate change to the search moves them, and the test is updated in the same commit,
+    with the old and new counts in the commit message. They count how many steps the search takes, not what each
+    costs: a slowdown inside a step (larger fractions, a slower solve, the n = 48 vs n = 80 difference) does not
+    move them."""
     return v["steps"] - (v["witness_search"] or {}).get("points_tried", 0)
 
 
@@ -200,8 +202,9 @@ def test_ars443_krawczyk_when_witness_skipped():
     system, so the verdict is UNKNOWN (only the witness (a1) decides ARS443 at order 3), inside the step limit.
 
     Work: the reason check (search exhausted, not "limit:") is what shows the search ended inside its own step
-    budget. The work-count ceiling (search_work) is a performance-regression guard: measured 125 steps at p = 3
-    (20 refutation, 5 Newton, 20 free sets, 80 Krawczyk rows; no witness search), ceiling 190."""
+    budget. The exact work count (search_work) is a performance-regression guard: 125 steps at p = 3 (20
+    refutation, 5 Newton, 20 free sets, 80 Krawczyk rows; no witness search, so v["steps"] is 125 too), pinned
+    exactly since the count is deterministic (search_work)."""
     v = run(ars443(6), 2, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", 28, 6)
     assert len(v["certificate"]["search"]["free"]) == 6
@@ -211,7 +214,7 @@ def test_ars443_krawczyk_when_witness_skipped():
     v = run(ars443(6), 3, witness=False)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("UNKNOWN", None, 28, 20)
     assert v["reason"].startswith("no condition excluded over the box; ")
-    assert search_work(v) <= 190, search_work(v)
+    assert (search_work(v), v["steps"]) == (125, 125)
 
 
 def test_wrong_digit_refuted_box_wide():
@@ -452,16 +455,16 @@ def test_timing_large_pairs_krawczyk(s, n):
     (n = 80), m = 6: VERIFIED by Krawczyk well inside the step limit; order 3 is refuted box-wide (the pairs are
     not third order).
 
-    Work: the VERIFIED verdict already shows the module's own step budget was not hit. The work-count ceiling
-    (search_work) is a performance-regression guard: measured 21 steps at both sizes (6 refutation, 3 Newton, 6 free
-    sets, 6 Krawczyk rows; besides those, 512 witness candidates, 533 steps in all), ceiling 30. The count does not
-    grow with n here, so this guard does not see the extra cost of n = 80 over n = 48 (search_work). A second run
-    gives the same count (cheap here, about 0.3 s a run)."""
+    Work: the VERIFIED verdict already shows the module's own step budget was not hit. The exact work count
+    (search_work) is a performance-regression guard: 21 steps at both sizes (6 refutation, 3 Newton, 6 free sets,
+    6 Krawczyk rows; besides those, 512 witness candidates, v["steps"] = 533 in all), both pinned exactly since the
+    count is deterministic (search_work). The count does not grow with n here, so this guard does not see the extra
+    cost of n = 80 over n = 48. A second run gives the same count (cheap here, about 0.3 s a run)."""
     AE, bE, AI, bI = imex_order2(s, seed=s)
     pair = printed(AE, bE) + printed(AI, bI)
     v = run(pair, 2)
     assert (v["verdict"], v["route"], v["n"], v["m"]) == ("VERIFIED", "krawczyk", n, 6), v["reason"]
-    assert search_work(v) <= 30, search_work(v)
+    assert (search_work(v), v["steps"]) == (21, 533)
     assert run(pair, 2)["steps"] == v["steps"]
     v = run(pair, 3)
     assert (v["verdict"], v["route"]) == ("REFUTED", "box_wide")
@@ -473,15 +476,16 @@ def test_timing_degenerate_order3_six_stages():
     fails, UNKNOWN; the whole search still ends inside the step limit.
 
     Work: the "not limit" reason check is what shows the search ended inside the module's own step budget. The
-    work-count ceiling (search_work) is a performance-regression guard on this slow path: measured 148 steps (20
-    refutation, 29 Newton, 19 free sets, 80 Krawczyk rows; besides those, 512 witness candidates, 660 steps in all),
-    ceiling 220. One run costs about 12 s of CPU on an idle machine, so the count is not re-run for reproducibility
-    (test_the_step_limit_is_deterministic covers that on a cheap case)."""
+    exact work count (search_work) is a performance-regression guard on this slow path: 148 steps (20 refutation,
+    29 Newton, 19 free sets, 80 Krawczyk rows; besides those, 512 witness candidates, v["steps"] = 660 in all), both
+    pinned exactly since the count is deterministic (search_work). One run costs about 12 s of CPU on an idle
+    machine, so the count is not re-run for reproducibility (test_the_step_limit_is_deterministic covers that on a
+    cheap case)."""
     A, b = printed(*explicit_order3(6, seed=6))
     v = run((A, b, A, b), 3)
     assert (v["verdict"], v["n"], v["m"]) == ("UNKNOWN", 42, 20)
     assert not v["reason"].startswith("limit")
-    assert search_work(v) <= 220, search_work(v)
+    assert (search_work(v), v["steps"]) == (148, 660)
 
 
 # ---------------------------------------------------------------- the re-check: forgeries
