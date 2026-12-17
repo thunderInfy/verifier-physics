@@ -53,16 +53,18 @@ def test_relabel_claims_keeps_the_entropy_caveat():
 
 
 def test_relabel_claims_takes_caveats_from_required_checks():
-    """Monotonicity decides the entropy claim only for a conservative, consistent scheme, so the
-    verdict also carries the caveats of those two checks."""
-    g = {"monotonicity": L.LEAN_CELLS, "conservation": L.LEAN + "; b", "consistency": L.LEAN + "; a; b"}
+    """Monotonicity decides the entropy claim only for a conservative, consistent scheme with a (locally)
+    Lipschitz flux, so the verdict also carries the caveats of those three checks. flux_lipschitz has no Lean
+    theorem today, so the real verdicts stay exact (the last case); a Lean label for it is written by hand here."""
+    g = {"monotonicity": L.LEAN_CELLS, "conservation": L.LEAN + "; b", "consistency": L.LEAN + "; a; b",
+         "flux_lipschitz": L.LEAN}
     rep = _report("selects_entropy_solution", ["monotonicity"], g)
     L.relabel_claims(rep)
     assert rep["claims"][0]["guarantee"] == L.LEAN_CELLS + "; b; a"     # sorted by check: conservation first
-    g["consistency"] = checks.EXACT                                       # one check not replayed: no upgrade
-    rep = _report("selects_entropy_solution", ["monotonicity"], g)
-    L.relabel_claims(rep)
-    assert rep["claims"][0]["guarantee"] == C.EXACT
+    for c in ("consistency", "flux_lipschitz"):                           # one check not replayed: no upgrade
+        rep = _report("selects_entropy_solution", ["monotonicity"], {**g, c: checks.EXACT})
+        L.relabel_claims(rep)
+        assert rep["claims"][0]["guarantee"] == C.EXACT, c
 
 
 def test_one_replayed_refutation_carries_the_label():

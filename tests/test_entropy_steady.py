@@ -122,8 +122,12 @@ def test_polarity_exact_necessary_failure_refutes():
         assert judge({"steady_nonentropy_step": st})["verdict"] == C.UNKNOWN
     assert judge({"steady_nonentropy_step": "VERIFIED"})["verdict"] == C.NOT_REFUTED    # a pass never verifies
     # a monotone scheme with a steady non-entropy step would be a checker bug, and the judge says so loudly
-    ok = {"monotonicity": "VERIFIED", "conservation": "VERIFIED", "consistency": "VERIFIED"}
+    ok = {"monotonicity": "VERIFIED", "conservation": "VERIFIED", "consistency": "VERIFIED",
+          "flux_lipschitz": "VERIFIED"}
     assert judge({**ok, "steady_nonentropy_step": "REFUTED"})["verdict"] == C.INCONSISTENT
+    # without the Crandall-Majda row's flux_lipschitz premise the row does not fire, so the step alone refutes
+    no_lip = {k: v for k, v in ok.items() if k != "flux_lipschitz"}
+    assert judge({**no_lip, "steady_nonentropy_step": "REFUTED"})["verdict"] == C.REFUTED
 
 
 def test_lax_richtmyer_scope_needs_a_periodic_grid():
