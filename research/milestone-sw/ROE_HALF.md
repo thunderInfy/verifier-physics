@@ -376,5 +376,7 @@ A zero time step is the identity, and the loss estimates include
 both half-CFL endpoints. No wetness of the second input was used.
 
 The proof concerns two real-arithmetic updates only. It gives no
-floating-point or implementation guarantee, wave-CFL analogue,
-or induction to further steps.
+floating-point or implementation guarantee or wave-CFL analogue.
+The two-step guarantee is sharp under these hypotheses, as the
+[interval certificate in ROE_LATER](ROE_LATER.md) gives strictly negative
+depth in cell 1 after step three at state CFL < 1/2 on every input.

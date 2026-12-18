@@ -177,5 +177,7 @@ floating-point search over unequal depths and velocities found no
 counterexample at 1/2 then 1/2 and gives no guarantee there.
 
 The [two-step proof](ROE_HALF.md) settles the **1/2 then 1/2** question
-even when the first step destroys exact wetness. It gives no induction
-to further steps and no guarantee for floating-point updates.
+even when the first step destroys exact wetness. It gives no guarantee
+for floating-point updates. The [interval certificate in ROE_LATER](ROE_LATER.md)
+shows that a third step can give cell 1 negative depth even with state
+CFL < 1/2 on each of the three inputs.
