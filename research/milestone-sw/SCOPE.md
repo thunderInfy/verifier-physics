@@ -64,13 +64,13 @@ See [docs/systems.md](../../docs/systems.md) for the Lean citation. Sections f a
 ### The update (classic/solver.py)
 
 `step1` (Python kernel, order 1) takes `q_l = q[:, :-1]`, `q_r = q[:, 1:]` over the cells and ghost cells
-(l.320-321). It calls the Riemann solver once on every interface. In real arithmetic the update is (l.338-344)
+(l.320-321). One Riemann call solves all N+3 adjacent padded pairs. In real arithmetic the update is (l.338-344)
 
     q_i^{n+1} = q_i^n - λ (apdq_{i-1/2} + amdq_{i+1/2}),        λ = dt/dx (dtdx, l.311-317).
 
-The periodic boundary (pyclaw/solver.py l.461-463, l.502-504) fills the ghost cells with copies from the other
-end, so cell 0's left interface is the one between cells N-1 and 0. Both Riemann solvers form the fluctuations the
-same way (Roe l.90-95, HLL l.158-163):
+With both periodic boundaries, setup and step together fill the ghosts (pyclaw/solver.py l.461-463, l.502-504).
+Cell 0's left interface joins cells N-1 and 0. At N = 1 both fills matter for the outer ghosts.
+Both Riemann solvers form the fluctuations the same way (Roe l.90-95, HLL l.158-163):
 
     amdq = Σ_p min(s_p, 0) W_p,     apdq = Σ_p max(s_p, 0) W_p.
 
@@ -108,22 +108,24 @@ cflmax, on 30 random periodic Roe cases and 30 random HLL cases.
 
 ### PyClaw's CFL
 
-Here the acceptance tests use the reported wave CFL. We write it as ν when evaluating the step exactly.
+Take the [first periodic step](PERIODIC_STEP.md) in real arithmetic, serial, without hooks, source or gauges.
+The defaults are cfl_max = 1.0 and cfl_desired = 0.9 (classic/solver.py l.86-87).
 
-- classic/solver.py l.347-351: `cfl = max(0.0, np.max(dtdx*s), np.max(-dtdx*s))`, i.e. ν = λ max|s| over
-  every interface the step computed. The step is limited by the largest speed, so it is not a per-cell condition.
-- pyclaw/solver.py l.523-528 (`accept_reject_step`): a step is rejected only when cfl > cfl_max. The defaults
-  are cfl_max = 1.0 and cfl_desired = 0.9 (classic/solver.py l.86-87). So **ν = 1 exactly is accepted**.
-- With a fixed dt (`dt_variable = False`), a rejected step raises 'CFL too large, giving up!' (pyclaw/solver.py
-  l.651). With a variable dt, the step is retried with dt scaled by cfl_desired/cfl (l.530-543). Every step PyClaw
-  accepts at the default limit has reported wave CFL ≤ 1.
-- `ClawSolver1D.step` returns False when cfl ≥ cfl_max (classic/solver.py l.134-135, so at ν = 1 too). That only
-  skips the source step, and `evolve_to_time` ignores the return value (pyclaw/solver.py l.618). Acceptance is
-  decided by `accept_reject_step` alone, so ν = 1 is accepted (CHECKED: R1 and the 60 HLL runs at ν = 1). With a
-  source term, a step at exactly ν = 1 would be accepted without its source half-step. That is outside this scope
-  (no source here), NOT COVERED.
-- `ClawSolver1D._check_cfl_settings` is a no-op (`pass`, classic/solver.py l.148-149). In 1D, PyClaw checks
-  nothing about cfl_max. ClawSolver2D (l.454-463) does warn at 0.5 for unsplit runs without transverse waves.
+- Classic l.347-351 reduces both signs of λs over columns 0 through N+1. These cover every physical face
+  with repeats. The last computed pair (N+2) is unused. The local argument at l.384 is thus ν = λ max|s|
+  over physical faces. The serial cache is reset to zero at l.124 and then updated to ν (pyclaw/cfl.py l.19-29).
+- `ClawSolver1D.step` returns False at ν ≥ 1 (classic l.134-135), skipping any remaining source work
+  (source terms are NOT COVERED). `evolve_to_time` ignores that return and uses `accept_reject_step`
+  (pyclaw/solver.py l.618-625, l.524-529). It rejects exactly when ν > 1, so **ν = 1 is accepted**
+  (CHECKED for R1 and the 60 HLL runs at ν = 1).
+- Fixed rejection records ν in `status['cflmax']` and raises with the trial still in `state.q`. Adaptive
+  rejection restores the saved cells and time, leaving the trial CFL cached but out of that status maximum.
+  A retry in this call needs a finite target still ahead and another attempt available. Even normal return
+  can leave time unchanged or short of target. See [ATTEMPTS.md](ATTEMPTS.md) for the loop, dt selection
+  and exact examples.
+- `ClawSolver1D._check_cfl_settings` is a no-op (classic l.148-149). The base loop checks adaptive
+  cfl_desired ≤ cfl_max (pyclaw/solver.py l.595-597). ClawSolver2D (classic l.454-463) does warn above
+  0.5 for unsplit runs without transverse waves.
 
 ## b. HLL positivity
 
@@ -230,7 +232,8 @@ As a check, the vendored HLL step was run at ν = 1 exactly:
 - 60 random periodic cases: every step accepted, every h' > 0 (CHECKED);
 - the Roe witness data R1, R2, R3 and D below: every h' > 0 (CHECKED; see c).
 
-Exact ν > 1 is **NOT COVERED**. PyClaw rejects a reported wave CFL above the default limit of 1.
+Positivity at exact ν > 1 is **NOT COVERED**. PyClaw rejects a reported wave CFL above the default limit of 1.
+A [rejected HLL trial](ATTEMPTS.md#exact-hll-replay) can have negative depth.
 
 ### The verifier's state CFL (PROVEN; CHECKED)
 
@@ -270,7 +273,7 @@ h = (1, 1, 1, 1), u = (-9/5, -9/5, 9/5, 9/5).
 - **It is not a cell witness for PyClaw** (CHECKED). The equal-state interfaces have |s| = |u| + c = 14/5, so
   ν = 14/5 · λ and the cell threshold is ν* = 14/9 > 1.
 - At ν = 1 (λ = 5/14) the step is accepted with h' = (23/14, 5/14, 5/14, 23/14), all > 0.
-- At λ = 9/10, h'_1 would be -31/50, but there ν = 63/25 and PyClaw refuses with 'CFL too large, giving up!'.
+- At fixed λ = 9/10 the trial has h'_1 = -31/50 and ν = 63/25. PyClaw raises 'CFL too large, giving up!'.
 - The negative middle state in L02's figure is real; it does not reach a cell average at an accepted step.
 - The same holds under the state CFL: here it equals PyClaw's ν.
 
@@ -341,8 +344,8 @@ computes `q[1]/q[0]` (l.129, l.131). Data: h = (1, 0, 1, 1), hu = 0, g = 1, peri
   The reason is classic/solver.py l.347-351: `cfl = 0.0; smax1 = np.max(dtdx*s)` gives NaN, and Python's
   `max(0.0, nan, nan)` returns 0.0 because every comparison with NaN is false. The NaN speeds are invisible to the
   CFL check, so even dt = 100 passes.
-- With `dt_variable = True`, cfl = 0.0 would make the next dt equal to dt_max = 1e99 (pyclaw/solver.py l.168,
-  l.534-543). This is read from the code, not run.
+- With `dt_variable = True` and `dt_old` set, cached cfl = 0.0 would propose dt_max = 1e99 at the next
+  selection, if reached, before target adjustment (pyclaw/solver.py l.168, l.535-552). By inspection only.
 - **After a negative depth** (CHECKED): a second float64 step from R2's h' (with h'_0 < 0) runs without exception.
   numpy warns 'invalid value encountered in sqrt', h'' = [nan, nan, nan], and cflmax = 0.0, so the step is again
   accepted.
@@ -565,7 +568,7 @@ Gaps, without inventing spec keys:
 
 NOT COVERED overall:
 
-- ν > 1;
+- a positivity guarantee at ν > 1;
 - order 2 (limiters) for shallow water;
 - the f-wave solver;
 - entropy fixes;

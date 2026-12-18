@@ -112,7 +112,7 @@ def check(label, trials, *, dt=TWO, start=ZERO, tend=None, variable=True, budget
     assert type(solution.t) is Exact and solution.t == start + advance
     # Only the last trial can be accepted here. Fixed rejection never writes the clock.
     writes = [start] * (len(trials) - 1) + [start + advance]
-    assert solution.writes == (writes if variable else [])
+    assert solution.writes == (writes if variable or decisions[-1] else [])
     assert np.array_equal(original, cells(ZERO))
     assert solver.dt == trials[-1][0] and solver.cfl.get_cached_max() == trials[-1][1]
     # Retained trial views follow scratch reuse, including across a retry.
@@ -131,6 +131,8 @@ if __name__ == "__main__":
         raise RuntimeError("run with assertions enabled")
     check("clip to equality", [EQUAL], tend=THIRD, advance=THIRD, cflmax=1)
     check("fixed", [REJECT], variable=False, cflmax=6, error="CFL too large, giving up!")
+    check("fixed within divisibility tolerance", [EQUAL], variable=False, dt=THIRD,
+          tend=THIRD + Exact(1, 10**6), advance=THIRD, cflmax=1)
     check("single attempt", [REJECT])
     check("no slot for retry", [REJECT], tend=TWO, budget=1)
     check("retry", [REJECT, RETRY], tend=TWO, proposal=SIXTH, advance=SIXTH, cflmax=Exact(1, 2))
