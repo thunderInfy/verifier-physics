@@ -10,14 +10,14 @@ LEAN = BASE.parents[1] / "lean"
 FILES = (
     "rays/Evaluate.lean", "rays/Certificate.lean",
     "sectors/Common.lean", "sectors/Check.lean", "sectors/Glue.lean", "sectors/Sharp.lean",
-    "center/Check.lean",
+    "center/Check.lean", "center/Glue.lean", "center/Sharp.lean",
 )
 REPORTS = (
     "sound", "Paper.accepted", "Paper.refuted", "Rays.sound",
     "Sectors.sound", "Sectors.Local.accepted", "Sectors.Local.acceptedRev",
     "Sectors.Local.bounds", "Sectors.glue", "Sectors.lower_sound",
     "Sectors.monotone_zero", "Sectors.sharp", "Sectors.step_iff",
-    "Center.sound",
+    "Center.sound", "Center.glue", "Center.lower_sound", "Center.step_iff", "Center.sharp",
 )
 
 
