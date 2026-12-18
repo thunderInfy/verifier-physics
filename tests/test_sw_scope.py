@@ -2,16 +2,18 @@
 two of derive.py's results replay exactly through the vendored PyClaw step. The witness R3 is replayed through Roe and
 the same data through HLL at its own Courant number 1. Tests must not import research/, so the bridge (a copy of
 derive.py's: pyclaw_step.pyclaw's import table with the shallow-water Riemann module) and the data are in
-tests/sw_corpus.py."""
+tests/sw_corpus.py. The three-step wet-start replay uses ordinary NumPy binary64."""
 from __future__ import annotations
 
 import hashlib
 import json
 import math
 from fractions import Fraction as F
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
-from sw_corpus import R3, R3_ROE_H, SW, setup_solver
+from sw_corpus import R3, R3_ROE_H, SOLVERS, SW, _Solution, setup_solver
 from sw_corpus import step as _step
 
 from physverify.solvers import pyclaw_step as P
@@ -99,3 +101,60 @@ def test_periodic_hll_rejection_and_retry(rotation, adaptive):
         assert solver.status["numsteps"] == 0 and solver.accept_step is False
         assert state.t == solution.t == 0
         assert state.q.tolist() == rejected
+
+
+# Lower endpoints of open depth intervals of width 0.001, in cell order.
+# Roe uses the published real-arithmetic bounds. HLL records the binary64 control.
+@pytest.mark.parametrize("method,depth_lower", [
+    ("roe", ((1.736, 0.581, 2.682), (2.214, 0.222, 2.562), (2.406, -0.029, 2.622))),
+    ("hll", ((1.736, 0.894, 2.368), (2.071, 0.849, 2.078), (2.172, 0.850, 1.976))),
+])
+def test_wet_start_three_prescribed_steps_binary64(method, depth_lower):
+    """Finite binary64 observation for these prescribed steps only."""
+    api = P.pyclaw(exact=False)
+    sw = P._exec(SW, {"numpy": np}, "clawpack.riemann.shallow_1D_py")
+    solver = api["ClawSolver1D"](claw_package="clawpack.pyclaw")
+    # The bridge's static Riemann metadata covers only Burgers.
+    solver.rp = getattr(sw, SOLVERS[method])
+    solver.num_eqn, solver.num_waves, solver.fwave = sw.num_eqn, sw.num_waves, False
+    solver.kernel_language, solver.order, solver.dt_variable = "Python", 1, False
+    solver.bc_lower[0] = solver.bc_upper[0] = api["BC"].periodic
+    grid = SimpleNamespace(num_cells=[3], delta=[1.0], dimensions=["x"], on_lower_boundary=[True],
+                           on_upper_boundary=[True], gauges=[])
+    state = api["State"](SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
+    state.problem_data.update(grav=1.0, efix=False)
+    state.q[:] = ((1, 1, 3), (0, -4, 4))
+    assert state.q.dtype == np.float64
+    assert state.index_capa == -1 and solver.step_source is None
+    solution = _Solution(state=state, states=[state], num_aux=state.num_aux)
+
+    time = 0.0
+    assert state.t == pytest.approx(time, abs=1e-15)
+    max_wave_cfl = 0.0
+    for step, dt in enumerate((1 / 11, 1 / 13, 1 / 24), start=1):
+        h, m = state.q
+        assert (h > 0).all()
+        state_cfl = dt * np.max(np.abs(m / h) + np.sqrt(h))
+        assert 0 < state_cfl < 0.5
+
+        solver.dt = dt
+        status = solver.evolve_to_time(solution)
+        time += dt
+        assert solver.accept_step and status["numsteps"] == step
+        assert solver.dt == pytest.approx(dt, abs=1e-15)
+        assert state.t == pytest.approx(time, abs=1e-15)
+
+        # The classic step resets the cache each call. Status accumulates across calls.
+        wave_cfl = solver.cfl.get_cached_max()
+        assert 0 < wave_cfl < solver.cfl_max
+        if method == "roe":
+            assert wave_cfl == pytest.approx((0.272727, 0.252690, 0.172094)[step - 1], abs=5e-7)
+        else:
+            assert wave_cfl == pytest.approx(state_cfl, rel=1e-13)
+        max_wave_cfl = max(max_wave_cfl, wave_cfl)
+        assert status["cflmax"] == pytest.approx(max_wave_cfl, rel=1e-13)
+
+        assert state.q.dtype == np.float64 and np.isfinite(state.q).all()
+        np.testing.assert_allclose(state.q.sum(axis=1), (5, 0), rtol=0, atol=1e-13)
+        lower = np.array(depth_lower[step - 1])
+        assert (lower < state.q[0]).all() and (state.q[0] < lower + 0.001).all()
