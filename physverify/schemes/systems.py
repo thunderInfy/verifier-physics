@@ -80,6 +80,45 @@ def read(spec: dict) -> dict:
             "positive": params | copies}
 
 
+def _algebraic_system(spec: dict, *, pde_only=False) -> dict:
+    """Check bindings on the reader's trees before cancellation or a flux fallback can hide an input."""
+    if not is_system(spec):
+        return read(spec)
+
+    # A PDE has neither a scheme to parse nor positivity assumptions on copies of its state.
+    sys = read({**spec, "scheme": {"update": []}} if pde_only else spec)
+    state, params, fixed = set(sys["state"]), sys["params"], set(spec.get("params", {}))
+    if len(state) != len(sys["state"]):
+        raise P.Undecided(f"state names must be distinct: {sys['state']}")
+    if stray := sys["domain"] - state:
+        raise P.Undecided(f"domain constraints on non-state names {sorted(stray)}")
+    if shared := params & fixed:
+        raise P.Undecided(f"both symbolic and fixed parameters: {sorted(shared)}")
+    if shared := state & (params | fixed):
+        raise P.Undecided(f"parameters shadow state names {sorted(shared)}")
+
+    def inputs(field, trees, allowed):
+        for i, tree in enumerate(trees):
+            if stray := expr_variables(tree) - allowed:
+                raise P.Undecided(f"{field}[{i}] uses unbound inputs {sorted(stray)}")
+
+    # Fixed parameters have already been substituted by checks._expr.
+    inputs("pde.flux", sys["flux"], state | params)
+    if pde_only:
+        sys["positive"] = sys["domain"] | params
+        return sys
+
+    interface = {f"{c}{s}" for c in state for s in "LR"}
+    stencil = {f"{c}{s}" for c in state for s in SLOTS}
+    if shared := (state | params | fixed) & (interface | stencil | {"lam"}):
+        raise P.Undecided(f"state or parameter names shadow scheme inputs {sorted(shared)}")
+    common = params | {"lam"}
+    if sys["nf"] is not None:
+        inputs("scheme.numerical_flux", sys["nf"], interface | common)
+    inputs("scheme.update", sys["update"], stencil | common)
+    return sys
+
+
 def _assumptions(sys: dict) -> list[str]:
     pos = sorted(sys["params"] | sys["domain"])
     return [f"on the stated domain {', '.join(x + ' > 0' for x in pos)}, in every cell (denominators are "
@@ -128,7 +167,7 @@ def hyperbolicity(spec: dict) -> dict:
     Neither is implemented."""
     claim = "strictly hyperbolic on the stated domain: df/dq has real, distinct eigenvalues"
     try:
-        sys = read(spec)
+        sys = _algebraic_system(spec, pde_only=True)
         A = jacobian(sys)
     except P.Undecided as ex:
         return result("hyperbolicity", UNKNOWN, claim, str(ex))
@@ -220,7 +259,7 @@ def conservation(spec: dict) -> dict:
     claim = "discrete conservation of every component on a periodic grid: sum_i (q_i^{n+1} - q_i^n) = 0"
     sys = None
     try:
-        sys = read(spec)
+        sys = _algebraic_system(spec)
         if why := _update_width_error(sys):
             return result("conservation", UNKNOWN, claim, why)
         Hs = [_norm(sys, h) for h in sys["update"]]
@@ -291,7 +330,7 @@ def consistency(spec: dict) -> dict:
     claim = "consistency: F_k(q, q) = f_k(q) for every component"
     sys = None
     try:
-        sys = read(spec)
+        sys = _algebraic_system(spec)
         if why := _update_width_error(sys):
             return result("consistency", UNKNOWN, claim, why)
         st = sys["state"]
