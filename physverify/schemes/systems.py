@@ -514,6 +514,8 @@ def riemann_studies(spec: dict, grids=None) -> list[dict]:
     if not _shallow_water(spec):
         why = "the exact Riemann solver is for shallow water f = (m, m^2/h + g h^2/2) only"
         return [_emp("depth_positivity", UNKNOWN, pos_claim, why), _emp("riemann_l1", UNKNOWN, l1_claim, why)]
+    if why := _sw_binding_error(spec):
+        return [result("depth_positivity", UNKNOWN, pos_claim, why), result("riemann_l1", UNKNOWN, l1_claim, why)]
     sys = read(spec)
     # A cancelled free input still reaches the grid evaluator. Do not lose the exact row to a KeyError.
     if why := _stencil_error(sys):
@@ -588,6 +590,18 @@ _STEP_INPUTS = {*STEP_N, "mm1", "m0", "mp1", "lam"}
 DEPTH_EPS = Fraction(1, 1024)
 
 
+def _sw_binding_error(spec: dict) -> str | None:
+    """Check names before read() substitutes constants into the step while the CFL still uses live inputs."""
+    parameters = spec["pde"].get("parameters", {})
+    if parameters != {"g": "positive"}:
+        return f"shallow water requires pde.parameters exactly {{'g': 'positive'}}, got {parameters}"
+    reserved = _STEP_INPUTS | {"h", "m", "hL", "hR", "mL", "mR"}
+    conflicts = reserved.intersection(spec.get("params", {}))
+    if conflicts:
+        return f"fixed params conflict with shallow-water inputs {sorted(conflicts)}"
+    return None
+
+
 def _stencil_error(sys: dict) -> str | None:
     if len(sys["update"]) != 2:
         return "the step needs both a depth and a momentum update"
@@ -600,6 +614,8 @@ def _stencil_error(sys: dict) -> str | None:
 
 def _depth_system(spec: dict) -> dict:
     """Check the bindings before normalizing either component. An interface cannot read a stencil slot."""
+    if why := _sw_binding_error(spec):
+        raise P.Undecided(why)
     sys = read(spec)
     if why := _stencil_error(sys):
         raise P.Undecided(why)
