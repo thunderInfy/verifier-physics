@@ -20,6 +20,8 @@ By [SCOPE §§a–c](SCOPE.md), q = (h,m) loses λ times the sum of left apdq an
 amdq. These sum the waves weighted by positive and negative speed parts respectively.
 The **exact** shallow-water fan is wet precisely when u_R − u_L < 2(c_L + c_R).
 This condition concerns neither the linearized Roe middle nor a cell average.
+We count oriented faces without assuming independence. With one periodic cell all
+jumps vanish. With two, the same neighbour appears on both sides in opposite orders.
 
 ## Loss of wetness at arbitrarily small CFL
 
@@ -49,25 +51,48 @@ and exterior depths b²+λ₂p, since M′ ≥ p/a².
 ## A sufficient bound for arbitrary initially wet grids
 
 For every finite periodic grid with positive depths and all exact faces wet, both
-updates have strictly positive depths if λ₁M ≤ 1/50 and λ₂M′ ≤ 1/2. The corresponding
-wave CFLs are bounded by the same numbers. The constants need not be sharp.
+updates have strictly positive depths if λ₁M ≤ 1/50 and λ₂M′ ≤ 1/2. These state
+bounds imply the same wave CFL bounds by S ≤ M at each step. We claim no converse
+or sharpness.
 
 **Second-step criterion.** For any grid of positive depths at state CFL ≤ 1/2 it suffices that
 
     u_R − u_L ≤ 4(c_L + c_R)   whenever u_L < 0 < u_R.                 (*)
 
-Use the [sharp-limit calculation](ROE_WET.md#sharp-limits) in its units of target
-sound speed, with outward target velocity ±y, neighbour sound speed r, b = √((1+r²)/2),
-jump d, x = rd/(1+r) and outward Roe velocity w. Let D be the face's depth
-fluctuation divided by target depth times target sound speed. The quadratic
-estimate needs no wetness. For y ≤ √2 the total normalized depth loss rate is ≤ 1+y. Otherwise
+Use the [sharp-limit calculation](ROE_WET.md#sharp-limits) in units of target
+sound speed, with outward target velocity u = ±y (y ≥ 0), neighbour sound speed r,
+jump d, x = rd/(1+r) and outward Roe velocity w = u+x. Set
+
+    D = face depth fluctuation / (target depth × target sound speed),
+    b = √((1+r²)/2),    k = (1+r)/(2b),    F = b(2−r) ≤ √2.
+
+Hold u and r fixed. For w ≤ −b the loss D = (1+r)(rw−u) increases up to
+w = −b, where it agrees with the split formula on −b ≤ w ≤ b,
+
+    D = (b−w)(1−b²+kx) = k(b−w)[F−u−(b−w)].
+
+Since D = 0 for w ≥ b, the quadratic bound D ≤ k max(F−u,0)²/4 holds without
+wetness. For y ≤ √2, summing gives at most 1+y²/2 ≤ 1+y since k ≤ 1. Otherwise
 the +y face contributes ≤ 0. On the −y face (w = x−y) we need D < 2(1+y).
-The same calculation gives D ≤ 1+y for x ≤ 0. For x > 0 and D > 0 it gives
+Below the split interval D = (1−r²)y + r(1+r)x. Thus for x ≤ 0 we have
+D ≤ y there and D ≤ 2b max(1−b²,0) ≤ 1 on the split interval.
 
-    D/(1+y) ≤ max(1−r², 2b(1−b²+kx)/(1+x+b)),    k = (1+r)/(2b).
+For x > 0 and D > 0, now fix x and r and vary y. At w = −b the ratio is
 
-Here we use the comparison at w = −b before imposing the wet upper bound on x.
-The second entry is below 2 iff (r−1)x < 2+2b³. Only r > 1 needs checking.
+    R(x) = D/(1+y) = 2b(1−b²+kx)/(1+x+b).
+
+Below this boundary, t = −b−w ≥ 0 adds (1−r²)t to the numerator and t to the
+denominator since y = x+b+t. The ratio is a weighted average of R(x) and 1−r².
+On the split interval D > 0 gives x > b(r−1). Thus 1+x ≥ b, immediately for
+r ≤ 1 and for r ≥ 1 because F = b(2−r) ≤ F(1) = 1. Cross-multiplying gives
+
+    (b−w)/(1+x−w) ≤ 2b/(1+x+b)    since (b+w)(1+x−b) ≥ 0.
+
+Multiplying by 1−b²+kx > 0 gives D/(1+y) ≤ R(x) in the split case. Hence
+in both cases D/(1+y) ≤ max(1−r², R(x)). Without wetness we cannot replace
+x by 2r in R(x).
+
+Now R(x) < 2 iff (r−1)x < 2+2b³. Only r > 1 needs checking.
 If the outward neighbour velocity d−y ≤ 0 and w ≤ −b then D = r²(d−y)+y ≤ y
 directly. If d−y ≤ 0 and w ≥ −b then x ≤ ry/(1+r), hence x ≤ rb, which suffices
 since r(r−1) < 2b². For d−y > 0, (*) gives x ≤ 4r, including under reflection.
@@ -90,12 +115,18 @@ Aℓ² + λ E_m and Br² − λ G_m. We have
 
     λ E_m ≤ (|A|+2ℓ)ℓ²/20.
 
-Indeed if both speeds are nonpositive E vanishes. If both are nonnegative,
-E_m is a physical flux difference ≤ ℓ²(A²+ℓ²/2). For split speeds E_m = s₂ E_h.
-When E_h > 0 the quadratic formula in [ROE_WET](ROE_WET.md#sharp-limits)
-gives s₂ ≤ √2 ℓ−A (the factor F−u−s₂/ℓ is positive with u = A/ℓ, F ≤ √2).
-Apply λ E_h ≤ ℓ²/20. Reflection swaps the cells and negates velocities, so
-the reflected apdq momentum component is −G_m, giving λ(−G_m) ≤ (|B|+2r)r²/20.
+If both speeds are nonpositive E vanishes. If both are nonnegative, E_m is a
+physical flux difference, so by λ(|A|+ℓ) ≤ 1/50,
+
+    λ E_m ≤ λℓ²(A²+ℓ²/2) ≤ ℓ²(|A|+ℓ)/50.
+
+For split speeds s₁ < 0 < s₂, E_m = s₂ E_h ≤ 0 if E_h ≤ 0. If E_h > 0,
+reflect the left face to point outwards. The speeds become (−s₂,−s₁), so
+u = A/ℓ and b−w = s₂/ℓ in the split formula. Thus F−u−s₂/ℓ > 0, giving
+s₂ ≤ √2 ℓ−A. Apply λ E_h ≤ ℓ²/20. Reflection negates both speed and depth
+coefficient of each wave, preserving their product but negating the momentum
+fluctuation (one more speed factor).
+Thus G reflects to apdq with momentum −G_m, giving λ(−G_m) ≤ (|B|+2r)r²/20.
 Consequently, before adding the shared face contribution, the left numerator
 is at most ℓ²(21 A⁺/20 + ℓ/10), where A⁺ = max(A,0), and similarly for m′_R.
 
@@ -113,9 +144,12 @@ is at most ℓ²(21 A⁺/20 + ℓ/10), where A⁺ = max(A,0), and similarly for 
 * **w < −β.** R receives nothing at this face. Thus B′ > 0 forces
   B+(|B|+2r)/20 > 0, so B > −r/8. Also B = ℓ(A+B)/P+w < 2ℓ−P/2
   since β ≥ P/2. Hence r < 4ℓ, |B| ≤ 2P, and A⁺+B⁺ ≤ 17P/8
-  by A+B < 2P and B < 2ℓ. The shared face adds at most
-  λr²(B²+r²/2) ≤ 32Pℓ²/50 to −m′_L by the physical flux difference
-  and |B|+r ≤ M. Dividing by the depth lower bounds gives
+  by A+B < 2P and B < 2ℓ. The shared face adds at most the right momentum
+  flux times λ to −m′_L. Using λ(|B|+r) ≤ 1/50 and r² < 16ℓ² gives
+
+      λr²(B²+r²/2) ≤ r² max(|B|,r/2)/50 ≤ 32Pℓ²/50.
+
+  Dividing by the depth lower bounds gives
 
       A′+B′ ≤ (7/6 · 17/8 + 1/9 + 32/45)P.
 

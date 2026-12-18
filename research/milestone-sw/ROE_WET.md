@@ -31,8 +31,9 @@ The two-cell construction below shows that expansions can approach the wet bound
 arbitrarily closely.
 The [unrestricted construction](ROE_CFL.md) has positive input depths but violates
 (wet) at an interface with a dry exact middle.
-We impose no sign condition on the **Roe** middle depth. We make no claim that (wet)
-persists after the step.
+We impose no sign condition on the **Roe** middle depth. After one step, (wet)
+[can fail at arbitrarily small positive CFL](ROE_STEPS.md) even when all cell
+depths stay positive.
 
 ## Audit of the 1/5 bound
 
