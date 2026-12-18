@@ -14,6 +14,8 @@ from physverify.spec import convergence as V
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests/fixtures/clawpack"
 SETUPS = ("setup_fixed_step.py", "setup_variable_step.py", "setup_corrected.py", "riemann_book_burgers_setup.py")
+H7V_SCOPE = ("H7v checks only the CFL inequalities on logged accepted steps. It leaves H7 unchanged and establishes "
+             "neither variable-step convergence nor the H10 and H11 conditions for variable steps.")
 
 
 @pytest.fixture(scope="module")
@@ -60,7 +62,7 @@ def test_fixed_step_passes_trivially(reports):
     assert r["status"] == V.CERTIFIED and r["assurance"] == V.LOGGED
     assert r["reason"].startswith("per-step CFL check passed, exact on the logged accepted steps, with the step's own "
                                   "speed s_n and with the initial-hull speed s_0*: 100 accepted steps, 0 rejected attempts")
-    assert "variable-Δt convergence theorem we have not cited" in r["reason"]
+    assert r["reason"].endswith(H7V_SCOPE)
     log, per = r["step_log"], {k: Fraction(v) for k, v in r["per_step"].items()}
     assert log["accepted"] == len(log["steps"]) == 100 and log["rejected"] == 0
     assert not log["complete"] and len(log["missed_outputs"]) == 10
@@ -144,6 +146,7 @@ def test_variable_step_passes(reports):
     r = _rows(reports["setup_variable_step.py"][1])["H7v"]
     assert r["status"] == V.CERTIFIED and r["assurance"] == V.LOGGED
     log, per = r["step_log"], {k: Fraction(v) for k, v in r["per_step"].items()}
+    assert r["reason"].endswith(H7V_SCOPE)
     assert log["accepted"] == len(log["steps"]) and log["rejected"] == 1
     assert per["k_minus"] < per["k_plus"]                          # the step really varies
     assert per["max_c"] < 1 and per["eps"] == 1 - per["max_c"]
@@ -226,6 +229,7 @@ def test_adaptive_attempt_exhaustion_qualifies_h7v(monkeypatch, budget, bound, s
     assert log["missed_outputs"] == [{"output": 1, "target": 0.5, "returned": run["t"]}]
     assert f"incomplete evolution at output 1 (target 0.5, returned {run['t']})" in r["reason"]
     assert "only logged accepted steps" in r["reason"]
+    assert r["reason"].endswith(H7V_SCOPE)
     if budget == 1:
         assert "no accepted step logged" in r["reason"] and "per_step" not in r
     else:

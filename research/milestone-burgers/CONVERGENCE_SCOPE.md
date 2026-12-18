@@ -205,8 +205,9 @@ withholds H6's induction and H11's certificate even for constant data.
   unset is not certified. An unset `limiters` means minmod, which the order-1 Python step never applies, so it does
   not stop a run from being covered.
 - H6/H7: with `dt_variable = True` the link gives only the per-step line (OPEN: PyClaw's Courant check bounds
-  λ·\|s\|, not λ·max\|u\|), never a VERIFIED convergence. The report's H7v row (section "Variable Δt" below) now
-  shows each logged accepted step monotone at its own ratio, exactly, but no cited theorem turns that into coverage. The reason: research/milestone/clawpack-link/evidence.txt, run 2 (dt_initial = 0.3,
+  λ·\|s\|, not λ·max\|u\|), never a VERIFIED convergence. The report's H7v row (section "Variable Δt" below)
+  checks the CFL inequalities exactly on the recorded values of each accepted step. It does not establish
+  monotonicity of the floating-point update. See research/milestone/clawpack-link/evidence.txt, run 2 (dt_initial = 0.3,
   λ·max\|u\| = 6, PyClaw measures Courant number 0, and with efix=True the values reach 1.6e+301 in three steps).
 
 H6–H11 depend on the setup's Riemann solver, order, limiter, time-step control, CFL numbers,
@@ -253,13 +254,14 @@ Outcome (2026-12-17):
    [S]/[CM] at CFL ≤ 1, unchanged.
 3. Extending the L^1 and whole-line parts (H10 reduction, H11 certificate) to a variable-Δt run is open; we do not
    assert it.
-4. If adaptive Δt is taken up again, the first step is a cited convergence theorem for variable Δt at CFL ≤ 1 in
-   1D, not a proof of our own.
-5. Primary sources for variable Δt (Osher-Sanders 1983, Sanders 1983, Cockburn-Coquel-LeFloch 1994, Crandall-Majda
-   1980) are quoted in research/milestone-burgers/VARIABLE_DT_SOURCES.md (2026-12-18; the displayed formulas of
-   Sanders 1983 and Osher-Sanders 1983 read from OCR only, page images not reachable). Sanders 1983 Theorem III and
-   Osher-Sanders 1983 Theorem 3 allow a variable Δt at CFL 1 in 1D, but need L^1 data on the whole line, which the
-   link does not decide for a variable step (item 3). NOT COVERED stays.
+4. Primary sources for variable Δt (Osher-Sanders 1983, Sanders 1983, Cockburn-Coquel-LeFloch 1994, Crandall-Majda
+   1980) are quoted in research/milestone-burgers/VARIABLE_DT_SOURCES.md (2026-12-18). Sanders 1983 Theorem III
+   (in our 1D reading) and Osher-Sanders 1983 Theorem 3 (with Remark 2) are candidates for the adaptive run.
+   We read their displayed formulas from OCR only. The original page images were unavailable.
+5. If we revisit adaptive Δt, we should verify the displayed formulas against the original pages, especially
+   whether the CFL bound is < 1 or ≤ 1. We should then check applicability to our Riemann data outside L^1(ℝ) and
+   our finite domain with extrapolation boundaries. H10 and H11 remain undecided for variable steps (item 3).
+   The adaptive run stays NOT COVERED.
 
 ## 4. Labels in the report, and the two refinement studies
 

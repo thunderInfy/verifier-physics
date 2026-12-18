@@ -540,8 +540,8 @@ H7V = ("H7v", "run", "Per-step CFL on the run's accepted steps: c_n = Δt_n/Δx 
                      "included).")
 LOGGED = ("exact check (exact on the logged accepted steps: Fraction arithmetic on the run's recorded floats, "
           "physverify/solvers/hypotheses.py per_step_cfl; not Lean)")
-NOT_COVERED = ("H7 itself is unchanged: coverage of a variable-Δt run needs a variable-Δt convergence theorem we "
-               "have not cited")
+NOT_COVERED = ("H7v checks only the CFL inequalities on logged accepted steps. It leaves H7 unchanged and establishes "
+               "neither variable-step convergence nor the H10 and H11 conditions for variable steps.")
 
 
 def _approx(x: Fraction) -> str:
