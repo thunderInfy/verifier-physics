@@ -11,6 +11,7 @@ FILES = (
     "rays/Evaluate.lean", "rays/Certificate.lean",
     "sectors/Common.lean", "sectors/Check.lean", "sectors/Glue.lean", "sectors/Sharp.lean",
     "center/Check.lean", "center/Glue.lean", "center/Sharp.lean",
+    "center/Challenge.lean", "center/Controls.lean",
 )
 REPORTS = (
     "sound", "Paper.accepted", "Paper.refuted", "Rays.sound",
@@ -18,6 +19,11 @@ REPORTS = (
     "Sectors.Local.bounds", "Sectors.glue", "Sectors.lower_sound",
     "Sectors.monotone_zero", "Sectors.sharp", "Sectors.step_iff",
     "Center.sound", "Center.glue", "Center.lower_sound", "Center.step_iff", "Center.sharp",
+    "Center.Challenge.formula", "Center.Challenge.consistent", "Center.Challenge.mixed",
+    "Center.Challenge.computed", "Center.Challenge.separate", "Center.Challenge.accepted",
+    "Center.Challenge.sharp_half", "Center.Challenge.step_half",
+    "Center.Controls.localAccepted", "Center.Controls.zeroAccepted", "Center.Controls.wrongSign",
+    "Center.Controls.overshoot", "Center.Controls.zeroEndpoint", "Center.Controls.unresolved",
 )
 
 
@@ -45,8 +51,13 @@ def main():
         f"'NumSpec.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
         for name in REPORTS
     ]
+    first = REPORTS.index("Center.Challenge.formula")
+    expected[first:first] = [
+        "Positive center | forward (0, 2), reverse (1, 0)",
+        "Negative center | forward (0, 0), reverse (0, 1)",
+    ]
     if run.stdout.splitlines() != expected:
-        sys.exit("Unexpected Lean axiom report.")
+        sys.exit("Unexpected Lean endpoints or axiom reports.")
 
 
 if __name__ == "__main__":
