@@ -1,0 +1,88 @@
+\section{Related work}
+
+Phocus bounds quantities such as the Courant number and total
+variation in nonlinear solvers~\cite{laurel2025phocus}.
+The authors of \emph{Shock with Confidence}~\cite{shockconfidence2025} generate solvers
+and correctness arguments from a domain-specific language.
+Hückelheim et al.~\cite{hueckelheim2017} check generated
+finite-difference code against its specification. NumSpec lets
+users vary the property and its assumptions while keeping the
+update formula fixed.
+
+Symbolic stability analysis~\cite{wirth1980,ganzha1999} uses
+techniques such as quantifier elimination to derive stability
+regions~\cite{hongliskasteinberg1997,martin2012}. NodePy
+analyzes Runge--Kutta and multistep methods~\cite{nodepy2020}.
+NumSpec records whether each test can verify a claim, refute
+it or do both.
+
+Coq formalizations include a wave-equation scheme
+\cite{boldo2010} and one direction of the Lax equivalence
+theorem~\cite{tekriwal2021}. Proof assistants can also check
+nonlinear inequality certificates~\cite{harrison2007,solovyev2013}.
+For Rusanov, we additionally prove that the cells cover the
+domain and that monotonicity extends across their boundaries.
+
+\section{Discussion and limitations}
+
+Most checks concern single updates on three-point stencils
+for one-dimensional scalar conservation laws. NumSpec also
+supports five-point limited advection schemes and a few
+properties of \(2\times2\) systems.
+
+The parser accepts more expressions than the symbolic
+procedures can handle. For example, divisors are generally
+limited to monomials. Nonlinear domains pose a separate
+difficulty. A failed search for an admissible input can leave
+feasibility undecided.
+
+Floating-point rounding can change the behavior of an update
+verified in exact arithmetic. For nonlinear schemes, our study
+of global convergence order is empirical.
+
+The checker can establish conservation, consistency and
+monotonicity. The implications for limiting solutions that we
+draw from Lax--Wendroff~\cite{laxwendroff1960},
+Crandall--Majda~\cite{crandallmajda1980},
+Lax--Richtmyer~\cite{laxrichtmyer1956} and
+Tadmor~\cite{tadmor1987} lie outside the Lean proofs.
+For three verdicts, the checker reports strict convexity as
+an untested assumption.
+All three use \(f(u)=u^2/2\), for which \(f''(u)=1\).
+
+The checker and solver encoder share a parser, so both can
+misread the same input. We also trust the table of logical
+relations and the judge. Where Python determines cell coverage,
+checking a witness separately cannot validate the partition.
+
+A faulty statement generator can lead Lean to prove a theorem
+about the wrong update. A previous defect in the batch runner
+allowed proof text to affect a later declaration. Filters now
+reject the forms we tested, but we have no proof of isolation.
+
+A source may intend a different bound or representation from
+the one we formalized. Our choice of sections and the cap on
+textbook examples also preclude estimating an error rate for
+the literature.
+
+\section{Conclusion}
+
+NumSpec lets a reader state which inputs a numerical scheme
+admits, which quantities vary and which property the update
+must satisfy. Each check has a specified logical relation to
+that property. This lets the checker distinguish, for example,
+a failed sufficient test from a counterexample to the claim.
+
+The Rusanov example illustrates what remains for a reader to
+decide. For Burgers' equation with local wave speeds, the sharp
+CFL bound for monotonicity is \(1/3\). This result rules out
+carrying over the earlier bound of \(1/2\), but the source
+does not specify a constant. As with the two discrepancies
+involving SSP methods, the formal calculation identifies where
+the readings diverge. Deciding which reading the author intended
+still requires mathematical judgment.
+
+\paragraph{Acknowledgments}
+Language models, including Opus 5.5 and OpenAI Codex, assisted
+with experimental design and execution, formalization of
+published claims, and manuscript preparation.

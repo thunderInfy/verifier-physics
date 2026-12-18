@@ -1,0 +1,38 @@
+% Coordinates in both diagrams use PostScript points from the top left.
+\usetikzlibrary{arrows.meta}
+\definecolor{nsInk}{HTML}{16293D}
+\definecolor{nsGray}{HTML}{435768}
+\definecolor{nsLine}{HTML}{A1AFBB}
+\definecolor{nsLight}{HTML}{D3DCE3}
+\definecolor{nsGreen}{HTML}{006C66}
+\definecolor{nsMint}{HTML}{DDF3EE}
+\definecolor{nsBlue}{HTML}{1E5291}
+\definecolor{nsPale}{HTML}{E7F0FA}
+\definecolor{nsRed}{HTML}{AC401C}
+\definecolor{nsTint}{HTML}{FCEADE}
+\definecolor{nsPanel}{HTML}{F2F5F8}
+\tikzset{
+  numspec/.style={x=1bp,y=-1bp,line cap=round,line join=round,
+    line width=.65bp,draw=nsInk,
+    every node/.style={inner sep=0pt,outer sep=0pt,draw=none,
+      text=nsInk,font=\sffamily\fontsize{8bp}{10bp}\selectfont}},
+  nsArrow/.style={-{Triangle[length=4bp,width=4bp]},line width=.8bp},
+  nsStrong/.style={font=\sffamily\bfseries\fontsize{#1bp}{11bp}\selectfont},
+  nsLabel/.style={font=\sffamily\fontsize{#1bp}{10bp}\selectfont}
+}
+% Arguments are the left edge, centre height, cell width, and three entries.
+\newcommand{\nsTriple}[6]{%
+  \begin{scope}[shift={(#1,#2)},x=#3bp]
+    \fill[white] (0,-7.5) rectangle (3,7.5);
+    \fill[nsPale] (1,-7.5) rectangle (2,7.5);
+    \draw[nsLine] (0,-7.5) rectangle (3,7.5)
+      (1,-7.5) -- (1,7.5) (2,-7.5) -- (2,7.5);
+    \node at (.5,0) {#4};
+    \node[nsStrong=8.3,text=nsBlue] at (1.5,0) {#5};
+    \node at (2.5,0) {#6};
+  \end{scope}}
+\newcommand{\nsRefuted}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[nsRed] (0,0) circle[radius=5.25bp];
+    \draw[white,line width=1.2bp] (-2,-2) -- (2,2) (2,-2) -- (-2,2);
+  \end{scope}}

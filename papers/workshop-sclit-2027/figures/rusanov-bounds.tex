@@ -1,0 +1,56 @@
+\begin{tikzpicture}[numspec]
+  \path[use as bounding box,draw=none] (0,0) rectangle (506,107);
+  \begin{scope}[overlay]
+    \draw[draw=nsLight,fill=nsPanel,rounded corners=3bp] (1,17) rectangle (115,90);
+    \node[nsStrong=9.2] at (58,27) {Rusanov update};
+    \node[nsLabel=8.4] at (58,39) {Burgers' equation};
+    \nsTriple{18.5}{56.5}{26.3}{a}{b}{d}
+    \node[nsLabel=8.7,text=nsBlue] at (58,78) {\mono};
+    \draw (115,53.5) -- (129,53.5) (129,25) -- (129,82);
+    \fill[nsInk] (129,53.5) circle[radius=1.75bp];
+    \foreach \y/\bound/\stroke/\bg in {25/{1/3}/nsGreen/nsMint,82/{1/2}/nsRed/nsTint}{
+      \draw[nsArrow] (129,\y) -- (141,\y);
+      \draw[\stroke,fill=\bg,rounded corners=2.4bp] (142,\y-9.5) rectangle (184,\y+9.5);
+      \node[nsStrong=9,text=\stroke] at (163,\y) {c = \bound};
+      \draw[nsArrow] (184,\y) -- (198,\y);
+      \draw[nsArrow] (393,\y) -- (409,\y);
+    }
+    \draw[nsLight] (200,53.5) -- (504,53.5);
+    % Upper branch. Check the derivative bounds on each cell and join the intervals.
+    \draw[nsGreen,fill=nsMint] (211,4) rectangle (233,26);
+    \draw[nsGreen] (211,4) -- (233,26) (211,26) -- (233,4)
+      (222,4) -- (222,26) (211,15) -- (233,15);
+    \fill[nsGreen] (222,15) -- (233,4) -- (233,15) -- cycle;
+    \node[nsStrong=8] at (222,42) {32 cells};
+    \draw[nsGray,nsArrow] (245,15) -- (269,15);
+    \foreach \y in {8,15.6,23.2}{
+      \draw[nsGreen,line width=1.15bp] (280,\y) -- (282,\y+2) -- (285,\y-2);
+      \draw[line width=.95bp] (289,\y) -- (305,\y);
+    }
+    \node[nsStrong=8] at (293,42) {96 inequalities};
+    \draw[nsGray,nsArrow] (316,15) -- (340,15);
+    \draw[nsLine] (348,25) -- (382,25);
+    \draw[nsGreen,line width=1.35bp] (348,22) -- (359,19) -- (370,9) -- (382,6);
+    \draw[nsGreen,fill=white,line width=1bp] (359,19) circle[radius=2bp] (370,9) circle[radius=2bp];
+    \node[nsStrong=8] at (365,42) {Join intervals};
+    \fill[nsGreen] (422,19) circle[radius=5.25bp];
+    \draw[white,line width=1.15bp] (419.3,19) -- (421.35,21) -- (424.9,16.7);
+    \node[anchor=west,nsStrong=9.3,text=nsGreen] at (432,19) {VERIFIED};
+    \node[anchor=west] at (417,33) {All admissible triples};
+    % Lower branch. One witness suffices.
+    \node[nsStrong=7.4,text=nsGray] at (238,62) {Cell values at step n};
+    \node[nsStrong=7.4,text=nsGray] at (319,62) {Next value};
+    \node[nsStrong=7.4,text=nsGray] at (366,62) {\(\lambda=1\)};
+    \foreach \y/\bval/\result in {75/0.4/0.08,94/0.5/0.05}{
+      \nsTriple{202}{\y}{24}{\(-0.4\)}{\bval}{\(-0.4\)}
+      \draw[nsGray,nsArrow] (279,\y) -- (299,\y);
+      \node[nsStrong=9,text=nsRed] at (319,\y) {\result};
+    }
+    \draw[nsArrow,nsRed,line width=1.1bp] (339,74) -- (339,95);
+    \node[nsLabel=7.5,text=nsGray] at (366,78) {Change};
+    \node[nsStrong=8.7,text=nsRed] at (366,91) {\(-\)0.03};
+    \nsRefuted{422}{76}
+    \node[anchor=west,nsStrong=9.3,text=nsRed] at (432,76) {REFUTED};
+    \node[anchor=west] at (417,90) {One violating pair};
+  \end{scope}
+\end{tikzpicture}%

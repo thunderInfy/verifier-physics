@@ -1,0 +1,42 @@
+\begin{tikzpicture}[numspec]
+  \path[use as bounding box,draw=none] (0,0) rectangle (506,112);
+  \begin{scope}[overlay]
+    \foreach \x/\stepno/\heading/\shadecolor in {
+      7/1/Informal statement/nsInk,
+      151/2/Author specifies the claim/nsBlue,
+      343/3/NumSpec checks the claim/nsGreen}{
+      \fill[\shadecolor] (\x,9) circle[radius=6.6bp];
+      \node[nsStrong=8.5,text=white] at (\x,9) {\stepno};
+      \node[anchor=west,nsStrong=9.2,text=\shadecolor] at (\x+11,9) {\heading};
+    }
+    \draw[nsArrow,nsGray] (112,9) -- (136,9);
+    \draw[nsArrow,nsGray] (284,9) -- (328,9);
+    \draw[nsLight] (131,25) -- (131,109) (322,25) -- (322,109);
+    % The two choices left open in the informal statement.
+    \draw[line width=1.6bp] (2,30) -- (2,58);
+    \node[anchor=west,font=\rmfamily\fontsize{11bp}{14bp}\selectfont,align=left]
+      at (10,44) {The Rusanov scheme\\is monotone.};
+    \node[anchor=west,nsLabel=8.8,text=nsGray] at (1,76) {\itshape Which wave speed?};
+    \node[anchor=west,nsLabel=8.8,text=nsGray] at (1,91) {\itshape Which CFL bound?};
+    % The user's interpretation.
+    \node[anchor=west,nsStrong=8.6] at (144,31) {Burgers' equation};
+    \node[anchor=west,nsLabel=8.4] at (144,44) {Rusanov flux with local wave speeds};
+    \fill[nsPale,rounded corners=2bp] (144,54) rectangle (308,72);
+    \node[anchor=west,nsLabel=8.7,text=nsBlue] at (149,63) {\mono};
+    \node[anchor=east,nsStrong=8.4,text=nsBlue] at (303,63) {c = 1/2};
+    \node[anchor=west,nsLabel=8.3] at (144,85) {For every \(\lambda>0\), the update must};
+    \node[anchor=west,nsLabel=8.3] at (144,98) {preserve the order of admissible triples.};
+    % A pair that reverses order.
+    \node[anchor=west,nsStrong=8.1,text=nsGray] at (336,31) {Admissible inputs at \(\lambda=1\)};
+    \node[anchor=east,nsStrong=8.1,text=nsGray] at (504,31) {Update};
+    \foreach \y/\bval/\result in {48/0.4/0.08,68/0.5/0.05}{
+      \nsTriple{336}{\y}{29}{\(-0.4\)}{\bval}{\(-0.4\)}
+      \draw[nsGray,nsArrow] (430,\y) -- (462,\y);
+      \node[nsStrong=9.4,text=nsRed] at (489,\y) {\result};
+    }
+    \fill[nsTint,rounded corners=2bp] (336,85) rectangle (505,107);
+    \nsRefuted{347}{96}
+    \node[anchor=west,nsStrong=8.9,text=nsRed] at (357,96) {Refuted};
+    \node[anchor=west,nsLabel=8.25] at (394,96) {\(0.4 < 0.5\) but \(0.08 > 0.05\)};
+  \end{scope}
+\end{tikzpicture}%

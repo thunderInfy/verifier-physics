@@ -1,0 +1,194 @@
+\section{Evaluation}\label{sec:eval}
+
+\subsection{Comparison with two SMT solvers}\label{sec:diff}
+
+Before the experiment we fixed the generator and comparison
+rules. With seed 20261201 we generated 486 cases covering eight
+of the 27 scheme templates then available, plus 30 controls
+(Section~\ref{sec:controls}). We excluded claims about classes
+of methods.
+
+We varied formulas and parameters, sometimes reversing a sign
+or omitting a time-step factor. Most cases involved viscosity-based
+schemes (204), Lax--Wendroff (136) or upwind schemes (95).
+
+A separate encoder shares the checker's parser and translates
+each test into a universal formula over the reals.
+Z3~\cite{z3} and cvc5~\cite{cvc5} each had 60 seconds per
+initial query to find a counterexample. We checked rational
+assignments by exact substitution.
+
+We counted an agreement when at least one solver decided the
+formula and all solvers that decided it supported the checker's
+verdict under the rules in Table~\ref{tab:rule}.
+
+\begin{table}[t]
+\caption{Solver comparison by logical relation, excluding 30
+controls. The weaker result concerns a single periodic grid.}\label{tab:solver}
+\centering\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Formula & Cases & Agree & Weaker only & Inconclusive\\
+\midrule
+Equivalent &430&410&0&20\\
+Sufficient for TVD &40&8&0&32\\
+Necessary for TVD &16&10&1&5\\
+\midrule
+Total &486&428&1&57\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Solver results supported 428 verdicts and contradicted none
+(Table~\ref{tab:solver}). Both solvers decided 414 of those
+cases. In seven cases a solver reported satisfiability
+without a rational assignment we could check. The checker
+supplied its own exact counterexamples.
+
+Of the 57 inconclusive comparisons, 32 involved a failed
+sufficient condition for TVD. Failure alone leaves TVD open. The checker verified TVD in five of these cases
+and refuted it in 27. In five further cases both solvers
+timed out on fixed grids.
+
+The checker returned \U{} in the remaining 20 cases.
+Nine entropy inequalities required division by a sum, which
+the symbolic procedure could not handle. Two positivity
+searches started where the flux was undefined.
+
+The other nine cases exposed an encoding error. We placed a
+prerequisite for entropy pairs in the conclusion of the
+implication, so invalid pairs appeared to refute the claim.
+Table~\ref{tab:solver} retains the original results.
+
+\subsection{Controls for vacuous success}\label{sec:controls}
+
+We designed 30 controls to test for vacuous
+success~\cite{beer2001} and undefined expressions. They give no
+estimate of how often these faults occur in practice.
+
+For example, with \(f(u)=2u\) and \(c=-1/2\), the CFL condition
+requires \(2\lambda\le-1/2\). No positive step ratio satisfies it.
+The solvers found no counterexample because there was no
+admissible step to test.
+
+Both solvers found the universal formula valid on all 24 empty
+domains. The original checker reported \V{} in 12 cases,
+returned \U{} in eight and raised an exception in four.
+
+The other six controls included \(u_R/u_R\) at \(u_R=0\).
+Both solvers detected the zero denominator in a separate
+query, so we skipped the property query. The checker returned
+\U{} in all six.
+
+Rerunning all 516 cases after the fixes changed 50 responses.
+The revised checker classified all 30 controls and nine invalid
+entropy pairs as \M{} and decided the other eleven cases without
+a solver disagreement. Section~C of the supplement records both runs.
+
+\subsection{Evidence Supporting Verification Results}\label{sec:audit}
+
+We audited 278 verdicts from 107 inputs, counting repeated
+specifications separately across suites. We included later
+proofs only for identical input files. The audit covered
+161 positive verdicts, 78 exact refutations, 27 empirical
+results and 12 undecided claims. Section~D of the supplement
+gives the breakdown by template.
+
+Of the positive verdicts, 51 relied on Python alone. For two
+more, Lean checked individual cells and Python checked coverage.
+Lean proved monotonicity on the full domain in eight cases.
+Four others used monotonicity in a convergence argument whose
+conclusion Lean did not check. Two proofs established a local
+maximum principle and three established positive water depth
+at every step.
+
+For the remaining 91 verdicts, we compared the domains in Lean
+and Python. They matched directly in 37 cases and under the
+convention \(\lambda>0\) in another 43.
+
+Eleven theorems covered narrower domains.
+Eight excluded only \(\nu=0\). In the other three, the checker
+tested Lax--Friedrichs positivity over \([-1,1]\). The Lean
+statement assumed \(\lambda>0\), so \(\nu=a\lambda\) had the
+sign of \(a\). Lean covered only half the interval, excluding
+zero. Exact polynomial checks covered the rest.
+
+Of the 78 exact refutations, Lean proved that a witness violated
+the claim in 47 cases. In seven more, Lean checked only the step
+identities used in a necessary test. The remaining 24 had no
+Lean proof.
+
+\subsection{Reading published claims}\label{sec:published}
+
+We screened sections of 14 sources and identified 64 claims
+in nine of them. We deliberately included the Rusanov example
+and excluded 102 eligible textbook entries under a preset cap.
+The 64 claims yielded 125 \emph{readings}, each formalizing
+one interpretation, part or instance of a claim. A successful
+check of one instance establishes the property only for that member.
+
+We recorded our intended interpretations before running the
+checker and matched them to reading identifiers afterwards.
+Agreement required all selected readings to agree with the
+source. A single disagreement took precedence over any open
+reading. Otherwise an undecided reading left the claim open.
+One SSP claim specified no tolerance for an approximate
+comparison, so we could not select a reading.
+
+\begin{table}[t]
+\caption{Agreement with published sources. The readings cover
+all 64 claims. The claim counts include only the 63 for which
+we selected an interpretation.}\label{tab:readings}
+\centering\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Source group & Readings & Claims & Agree & Differ & Open\\
+\midrule
+Notes and papers &48&22&19&1&2\\
+Finite-volume texts &27&20&20&0&0\\
+SSP sources &50&21&17&2&2\\
+\midrule
+Total &125&63&56&3&4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Across all 125 readings, 111 verdicts agreed with the source,
+eight differed and six remained open. Restricting the comparison
+to the selected interpretations gave 56 agreements, three
+discrepancies and four open claims out of 63
+(Table~\ref{tab:readings}). The three discrepancies had different
+causes.
+
+\emph{An unstated CFL bound.}
+For the Rusanov claim in Section~1, our selected reading
+carried over the bound \(1/2\). Elsewhere the notes refer to a
+condition \emph{like} the earlier bound
+\cite[p.~51]{mishranotes2023}. This wording allows a smaller
+constant. The counterexample rules out \(1/2\), while
+Section~\ref{sec:rus} establishes monotonicity at \(1/3\).
+
+\emph{Conflicting SSP coefficients.}
+For SSPRK(5,4), Gottlieb et al.~\cite{gks2011} give an effective
+SSP coefficient of \(0.377\) in Table~6.1 and \(0.302\) on
+p.~23. To restore the unit row sum, we reduced the final
+coefficient of the last row by \(10^{-15}\). On this adjusted
+tableau the checker bounded the SSP coefficient near \(C=1.5082\).
+Dividing by the five function evaluations gives \(0.302\).
+Dividing by four reproduces \(0.377\), though we do not know
+how the table entry was calculated.
+
+\emph{Different representations of a method.}
+In Example~3.2 of the same book, a reducible method is
+equivalent to forward Euler. The unreduced tableau contains
+a backward step and has radius of absolute monotonicity zero.
+The equivalent forward Euler method has radius one. The two
+readings therefore ask about different representations.
+
+\emph{Open claims.}
+For Godunov consistency, the checker did not simplify the
+identically zero residual \(\frac12\sqrt{u^4/4}-u^2/4\).
+The available TVD tests could not decide a claim for a nonlinear
+flux. For two SSP existence claims, the search found no
+qualifying method and could not rule out every member of the
+class.
