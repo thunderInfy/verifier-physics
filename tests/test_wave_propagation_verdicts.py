@@ -59,9 +59,7 @@ TABLE = {
                                                  "positivity": "NOT_APPLICABLE"}),
     "burgers-wave-propagation-mc": (_EXACT, {"conservation": "VERIFIED", "consistency": "VERIFIED",
                                              "positivity": "NOT_APPLICABLE"}),
-    "broken-burgers-wave-propagation-unlimited-tvd": (
-        _EXACT | {"tvd_under_cfl": ("UNKNOWN", "")},
-        _ROE_CHECKS | {"tv_increase": "UNKNOWN", "tvd_harten": "UNKNOWN"}),
+    "broken-burgers-wave-propagation-unlimited-tvd": _REFUTED,
     "burgers-wave-propagation-minmod-roe": _PROVED,
     "burgers-wave-propagation-mc-roe": _PROVED,
     "broken-burgers-wave-propagation-minmod-roe-cfl-1": _REFUTED,
