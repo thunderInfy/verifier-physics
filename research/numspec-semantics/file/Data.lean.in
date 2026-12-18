@@ -6,6 +6,8 @@ def cert : Rays.Certificate where
   l := (%d / %d, %d / %d, %d / %d)
   r := (%d / %d, %d / %d, %d / %d)
 
+-- Allow Lean to render a failed reduction of the complete byte lists.
+set_option maxRecDepth 4096 in
 theorem accepted : check bytes word cert = true := by decide +kernel
 
 #print axioms accepted

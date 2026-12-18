@@ -29,4 +29,8 @@ private def malformed := word ++ ['+'.toNat]
 #guard !check Synthetic.bytes Synthetic.word cert
 #guard !check bytes word Synthetic.cert
 
+-- Check the negative result itself for the damaged synthetic radius.
+example : check Synthetic.bytes Synthetic.word { Synthetic.cert with radius := 1/4 } = false := by
+  decide +kernel
+
 end NumSpec.File.Submitted
