@@ -50,21 +50,21 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-114 files, 2,127 top-level functions and classes, 30,451 lines.
+115 files, 2,142 top-level functions and classes, 30,669 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1274 | 18,229 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1288 | 18,435 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 985 | 11 |
 | io | 102 | 1,434 | 73 |
 | utils | 137 | 1,070 | 283 |
 | services | 515 | 0 | 7,288 |
-| cli | 57 | 25 (bench plumbing, bench tables only) | 1,041 |
-| total | 2,127 | 21,743 | 8,708 |
+| cli | 58 | 25 (bench plumbing, bench tables only) | 1,053 |
+| total | 2,142 | 21,949 | 8,720 |
 
-So 71% of the package is trusted today, and kernel/ would hold 18,241 lines (60%). Most of the kernel is the exact
+So 72% of the package is trusted today, and kernel/ would hold 18,447 lines (60%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
-replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 29% is
+replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 28% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 780), the witness searches of the scheme
 checks (about 370, since `schemes/replay.py`), the certificate search of `rk_box.py` (about 580, with its exact-witness candidates, and about 180 more in `imex_box.py` for IMEX pairs; its literal-input parser is now `literal_expr.py`, trusted), the searches of the two artifact doors `phi_box.py` and `stencil_box.py` (about 640), the spec generator `physverify/spec/` with its plain rendering of the Lean statements (about 500, 2026-12-16) and its convergence report (about 380, 2026-12-17) and the entry points.
 
@@ -86,8 +86,11 @@ The constructed Roe witness (2026-12-18) adds 45 trusted lines for the pin, limi
 `schemes/sw_lean.py` and 13 untrusted lines for the candidate search. The count reached 21,742 of 30,448 (71%).
 
 Bounding the Roe search by 52 pairs (2026-12-18) adds two untrusted lines for the search and its
-exhaustion signal and one trusted line for handling the result in `_constructed_roe`. The count is
-now 21,743 of 30,451 (71%).
+exhaustion signal and one trusted line for handling the result in `_constructed_roe`. The count reached
+21,743 of 30,451 (71%).
+
+The two shallow-water interface checks (2026-12-18) add 206 trusted lines including the shared source
+executor and 12 untrusted CLI lines. The count is now 21,949 of 30,669 (71.6%, rounded to 72%).
 
 What the replay changed in this count, and what it did not. The untrusted lines rose by 337: the searches that
 are U now, as functions that moved from T or as loops split out of their checks. The trusted total did not
@@ -113,12 +116,13 @@ and the two glue functions are 26. The identities of the steady step (normal for
 | `lean/PhysVerify/` (15 files, about 3,000 lines) | the definitions the statements are written in; the meaning theorems | the theorems are kernel-checked; the definitions are read by people, nothing else |
 | Python `int` and `fractions.Fraction` (CPython) | all exact arithmetic of the kernel and utils | nothing |
 | Clawpack 5.15.0 files vendored under `solvers/vendor/clawpack/` (BSD 3-Clause): `riemann/burgers_1D_py.py`, executed by `solvers/clawpack.py`; PyClaw's `classic/solver.py`, `solver.py`, `state.py` and `limiters/tvd.py`, read with ast by `solvers/clawpack.py` and run unedited by `solvers/pyclaw_step.py`; PyClaw's `cfl.py`, run unedited by `solvers/pyclaw_step.py` (bytes from GitHub's tag v5.15.0, git blob id pinned too); with stand-ins for the PyClaw files not vendored (listed in its docstring; one test of `tests/test_solver_clawpack.py` also runs them, to check the H11 certificate). Not in the Size count | the flux link of `solvers/clawpack.py` (the Riemann solver it evaluates is upstream's, so a verdict is about that code) and PyClaw's defaults in its configuration check; the step bridge of `solvers/pyclaw_step.py` (its result is about this code) | sha256 pins in `PINS.json`, checked at every read; `tests/test_solver_clawpack.py` compares an installed clawpack with the pins when there is one, and pins the lines of the classic step the verdicts cite; `tests/test_pyclaw_step.py` pins the sha256 of every file the bridge executes. numpy's object-array arithmetic and comparisons carry the exact run |
+| Clawpack 5.15.0 `riemann/shallow_1D_py.py` under the same vendor directory, excluded from Size | `sw_interface.check` runs `shallow_roe_1D` or `shallow_hll_1D` with grav=g and efix=False for positive real depths and gravity and arbitrary real momenta | `PINS.json` and an independent SHA-256 pin. The same text is hashed, inspected and executed with restricted imports. The guard covers these inspected functions only. One column establishes no step indexing, boundaries, run coverage, CFL, binary64 behavior, depth positivity verdict or Lean correspondence |
 | mpmath interval arithmetic (`mpmath.iv`, 1.4.1 in `uv.lock`; `pyproject.toml` allows `>=1.3`) | only the trajectory enclosure (`validated-numeric` verdicts), through `tools/enclosure.py:ieval` | `tests/test_iv_rounding.py`, against references in `int` and `Fraction` at 53, 64 and 113 bits: `+ - * /`, integer powers, sqrt and rational powers by exact containment; pi, sin, cos, exp, log against rational enclosures from series with remainder bounds, on the argument ranges stated in the file. exp and log are known to return a short upper endpoint; `ieval` pads both by a relative 2^(4 - prec) and the test checks the padded calls (3,907 evaluations) with no allowance. Tested, not proven, and for 1.4.1 only |
 | `statistics.NormalDist.inv_cdf` (floating point) | the z of every EXCLUDED verdict (`registry.py:z_value`) | nothing; the result is rounded up by at most 2e-4 |
 | `json`, `re` | reading every spec, claim and theory file | nothing |
 | the C compiler | nothing a verdict reads. `kernel_c.py:emit` prints a kernel as C; the claim "the compiled step is the program Lean verified" rests on the printer and the compiler | `tests/test_kernel.py` compiles the C (when `cc` exists) and compares it with `kernel.py:run` exactly and with `run_float` bit for bit |
 | the stored Lean measurement (`papers/scheme-claims/lean_measured_*.json`, `claims/conserved/receipts/`) | not the checker: the paper's and the README's Lean-label counts. `measure_lean.py:Replay` answers `lean_backend._run` from the store, one file per theorem, keyed by the sha of the file's text | the key (git tree ids of `KEY_PATHS`, toolchain, Mathlib rev); `carry` refuses when a theorem file's text, the `lean/` tree, the toolchain or the Mathlib rev differs, or a verdict moved; `tests/test_measure_lean_carry.py`, `tests/test_conserved_receipt.py`. That the recorded answers are what Lean said on the build machine is taken on trust |
-| numpy | the floating-point studies only | capped, see above |
+| NumPy | trusted object arrays in the Burgers links and shallow-water interface checks, including allocation, slicing, assignment and Python operator dispatch. The interface shim builds symbolic roots and pairwise real extrema instead of comparing symbolic values | solver tests exercise these operations and check output types and shapes. There is no independent verification of NumPy dispatch. The floating-point studies remain capped as above |
 | mpmath floating point (`mpmath.mp`) | the Lean planners' numeric screening only | re-checked by Lean with the tactic text it leads to |
 
 ## Directories at the repository root
@@ -274,7 +278,10 @@ domain, io, utils, kernel, services, cli.
 | `solvers/hypotheses.py` | `fixed_ratio`, `step_count`, `riemann_constant_cells`, `cell_place`, `dependence_cones`, `dependence_certificate`, (module level) | kernel | T | exact decisions for two convergence hypotheses of a first-order three-point run (2026-12-16): dt/dx * max speed <= bound, N = T/dt, the cells of a Riemann jump that lie wholly on each side, and the domain-of-dependence certificate (N <= the constant cells at each end) whose proof is in the module docstring; for H10 (2026-12-17) where x0 sits on the grid (centre within a tolerance, outside, face, or inside cell k with its share) and the PDE and scheme dependence cones max|f'| * T and N * dx with whether each lies in the window. A wrong count gives a wrong CERTIFIED, a wrong place or cone a wrong H10 PASS |
 | `solvers/hypotheses.py` | `flux_speed`, `per_step_cfl` | kernel | T | the exact per-step CFL check of H7v (2026-12-17): sup|f'| over the hull of a set of values for Burgers and linear advection (None for any other flux), and on a step log [(dt_n, s_n)] in Fractions (no float accepted) c_n = dt_n/dx * s_n against the code's cfl_max and strictly below the monotone bound, with k_-, k_+, max c_n, eps and the first failing step; with s0 the initial-hull form c_n* = dt_n/dx * s_0*. Only the untrusted convergence report reads it (no verdict or exit code); a wrong sup or comparison gives a wrong H7v CERTIFIED there |
 | `solvers/clawpack.py` | `spec_binding`, `main` | cli | U | prints link's result; the exit code is link's; spec_binding reads the generated binding of a spec (refused unless its MANIFEST records the spec bytes) |
-| `solvers/pyclaw_step.py` | `Exact`, `_exec`, `_ordered`, `pyclaw`, `run`, `spec_steps`, `exact_cases`, `first_mismatch`, `waves_inside`, (module level) | kernel | T | the step bridge (2026-12-17, milestone M1, not wired into any claim kind): PyClaw's pinned classic solver, base solver, State, tvd and cfl files executed unedited (imports answered from a table, stand-ins listed in the module docstring) with the vendored burgers_1D, order 1 (order 2 with a tvd limiter on request, 2026-12-18: tests/test_pyclaw_order2_exact.py), Python kernel, fixed dt, BC.extrap, on `Exact` cell values (a Fraction that lifts float constants to their exact binary value; float() refused outside PyClaw's debug message), and the spec's `godunov` update applied exactly by replay.value with transmissive ends; `first_mismatch` compares the two cell for cell; `waves_inside` is the exact extent of the shock or fan at T. A wrong stand-in, lift or comparison gives a wrong "PyClaw's step is the spec's Godunov update" |
+| `solvers/sw_interface.py` | (module level), `check`, `_report`, `_validate`, `_require` | kernel | T | the spec hashes select the function. The independent source pin, reported identities, scope, assumptions and decision all affect what PASS means. Both component rows must contain exactly the seven required checks and all must succeed |
+| `solvers/sw_interface.py` | `_guard`, `_trace`, `_Scalar`, `_sqrt`, `_extremum`, `_add`, `_sub`, `_mul`, `_compare` | kernel | T | executes the guarded text via `pyclaw_step._exec_source` on one symbolic column. Trusts the shim, positive roots and HLL gap before cancellation, parsed domain and PDE, structural fluctuation splits and exact rational identities with shared extrema. Each side uses its own returned fluctuation. A missed divisor or a wrong substitution could yield a false PASS |
+| `solvers/sw_interface.py` | `main` | cli | U | reads the specified file and prints the report with the exit code for its status |
+| `solvers/pyclaw_step.py` | `Exact`, `_exec`, `_exec_source`, `_ordered`, `pyclaw`, `run`, `spec_steps`, `exact_cases`, `first_mismatch`, `waves_inside`, (module level) | kernel | T | the step bridge (2026-12-17, milestone M1, not wired into any claim kind): PyClaw's pinned classic solver, base solver, State, tvd and cfl files executed unedited (imports answered from a table, stand-ins listed in the module docstring) with the vendored burgers_1D, order 1 (order 2 with a tvd limiter on request, 2026-12-18: tests/test_pyclaw_order2_exact.py), Python kernel, fixed dt, BC.extrap, on `Exact` cell values (a Fraction that lifts float constants to their exact binary value; float() refused outside PyClaw's debug message), and the spec's `godunov` update applied exactly by replay.value with transmissive ends; `first_mismatch` compares the two cell for cell; `waves_inside` is the exact extent of the shock or fan at T. A wrong stand-in, lift or comparison gives a wrong "PyClaw's step is the spec's Godunov update" |
 | `solvers/pyclaw_step.py` | `case_name`, `cases_json` | io | T | the fixed cases as `research/milestone/pyclaw-step/cases.json` (p/q strings, sorted keys). A wrong rendering misstates the cells the test regenerates |
 | `solvers/pyclaw_step.py` | `boundary_certificate`, `float_study`, `table` | services | U | EMPIRICAL: the same harness in float64 at T = 1/4 on [-1/2, 3/2] with dx = 1/N (N divisible by 8, so the fixed dt divides T) and the L1 error against the exact cell averages, with the observed order; `boundary_certificate` is scalar_riemann.certificate on the problem scaled to [0, 1], reported per row (the test asserts it holds on every grid of the study). Reported, decides nothing |
 | `solvers/pyclaw_step.py` | `step_log_params`, `logged_run` | services | U | the logged run of H7v (2026-12-17): what a setup's run needs, read with clawpack.py's readers and PyClaw's defaults (a reason for each thing not resolved or outside the caller's order, 1 by default or 2 with a resolved limiter, Python kernel, BC.extrap, Riemann data, output style 1), and PyClaw's vendored step run in float64 with the Controller's accept/reject loop (ours, listed in the docstring), logging each accepted dt and the exact speed of its cells, plus the initial-hull speed s0; with `keep_cells` (2026-12-18) also the cells each accepted step started from and the final cells. The untrusted convergence report reads the log (a wrong log gives a wrong H7v row there, no verdict or exit code), and order2.rows reads the cells: its Harten certificate is exact about the logged cells, and that they are the run's rests on this function |
@@ -521,7 +528,9 @@ the move does about it. None of these shows a wrong classification; where we cho
    from `convergence.py`; `schemes/systems.py:check_all` -> `riemann_studies`, and `systems.py` imports
    `convergence.py` at module level for it. Phase 2: the status strings and the EMPIRICAL label go to domain/; the
    study runners are passed into `check` (as `check_all` already takes `run`); the Riemann studies leave
-   `systems.py` for services/, and numpy leaves the kernel with them.
+   `systems.py` for services/. NumPy remains a trusted kernel dependency for the solver links. In particular,
+   `sw_interface.py` uses the trusted object allocator and source executor in `pyclaw_step.py` without
+   calling the step or its floating-point studies.
 3. Helpers of the Lean judges whose output Lean re-checks inside the judge's own statement (14).
    `derivation.py:judge` -> `find_witness`, `witness_proof`, `dims_ok`; `conserved.py:judge` -> `find_witness`,
    `dims_ok`; `variational.py:judge`, `replay_order`, `judge_file` -> `derivation.py:find_witness`, `judge_prefix`,
