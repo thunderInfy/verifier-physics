@@ -3082,8 +3082,9 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "deny-list refuses the forms we tried (Appendix~\\ref{app:trust}).",
                  "exp and log could round the wrong way; fixed: they are padded outward, which is tested, not proven",
                  "a false positive verdict for a formula that divides by zero (fixed), a true identity that was "
-                 "refuted (now undecided) and a claim verified over an empty set (fixed: the "
-                 "\\rn{emptyset.wrong.main} such verdicts are now answered as ill-posed input).",        # the abstract
+                 "refuted (now undecided) and a claim verified over an empty set. The "
+                 "\\rn{emptyset.wrong.main} wrong verdicts our sweep of empty-set inputs found are now answered as "
+                 "ill-posed. The solver comparison in the abstract used a separate set of inputs.",
                  "Known: the trial of the sabotage experiment told below, and fault 4.", "Known: faults 1 to 3 below"):
         assert said in body, said
     # pass 8b: what the body said of the committed specs with the amplification form, and that the Lean counts
@@ -3870,7 +3871,7 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                                                 "points. All are fixed, and a table test now holds them") in body
     for said in ("faults we know of in the checking itself (Section~\\ref{sec:trust})",
                  "one padded and not proven.",
-                 "and a claim verified over an empty set (fixed: the \\rn{emptyset.wrong.main} such verdicts",
+                 "and a claim verified over an empty set. The \\rn{emptyset.wrong.main} wrong verdicts our sweep",
                  "(tested, not proven), fault 6, fixed in the key-path batch (answered as ill-posed), and fault 7, latent and fixed.",
                  # rev2: the abstract's clause, compressed; the count flagged is in sec:differential's generated sentence
                  # outsider pass 3: the abstract says why the solvers agree (vacuous truth)
