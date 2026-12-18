@@ -28,7 +28,7 @@ A=\Delta\psi-\Delta v\,\frac{L^2+R^2}{4},
 \qquad B=\frac{M}{2}(R-L)\Delta v.
 $$
 
-Both vanish on the diagonal, including the origin. Else $M>0$ and $B>0$
+Both vanish on the diagonal, including the origin. Otherwise $M>0$ and $B>0$
 by strict increase of the odd power, even across zero. This requires no
 division by the entropy Hessian, which vanishes at zero for $p>2$.
 
@@ -45,12 +45,13 @@ $$
 h_p(t)=\frac{c(1-t^{p+1})/(1-t^{p-1})-(1+t^2)/2}{1-t},
 \qquad B_t=\frac{(1-t)(1-t^{p-1})}{2},
 $$
+
 $$
 J_p(1,t;r)=B_t(r-h_p(t)),\qquad
 J_p(t,1;r)=B_t(r+h_p(t)).
 $$
 
-The discovery program's $h$ is the threshold on $(t,1)$, hence **$-h_p$**.
+The discovery program's $h$ is the threshold on $(t,1)$, hence $-h_p$.
 Reversing the jump changes the sign of the threshold while keeping $t$
 fixed. Both orders occur, so the exact requirement is $r\ge |h_p(t)|$
 for all such $t$. The formulas below extend $h_p$ continuously by zero
@@ -68,7 +69,7 @@ $$
 2S-C=1+t^2(4+t)>0.
 $$
 
-The first equality occurs only at $-1$ since $3+t-t^2\ge1$.
+The first expression vanishes only at $-1$ since $3+t-t^2\ge1$.
 Thus the maximum modulus in each case occurs only at $-1$, with negative
 sign. The adverse order is $(-1,1)$, where $J_p=2(r-1/(p+1))$.
 This also gives a strict violation for every smaller real parameter.
@@ -111,8 +112,7 @@ $0\le i\le p-1$, $0\le j\le p-2$.
 * For $1\le s\le p-2$, extend the linear formula to $i=0$ then correct
   $n_0$ by $-(p+1)$. The constant part of the linear formula cancels,
   leaving
-  $s(p+1)-4\sum_{i=0}^s(2i-s)i
-  =s[p+1-2(s+1)(s+2)/3]$.
+  $s(p+1)-4\sum_{i=0}^s(2i-s)i=s[p+1-2(s+1)(s+2)/3]$.
   The bracket starts at $p-3>0$ and strictly decreases.
 * For $p-1\le s\le2p-3$, terms with both indices at most $p-2$ have
   both indices at least 1. Pairing exchanged indices contributes
@@ -142,9 +142,9 @@ neighborhood by continuity. This termination argument needs the strict promise.
 
 ## Exact example at six
 
-Here $h_6=a/(14b)$ with $a=3-7t^2+7t^5-3t^7$, $b=(1-t)(1-t^5)$.
+We have $h_6=a/(14b)$ with $a=3-7t^2+7t^5-3t^7$, $b=(1-t)(1-t^5)$.
 Even $h_6(1/4)=4677/19096>3/14=h_6(0)$.
-The polynomial $P$ is
+Here $a'b-ab'=(1-t)^4P$ with
 
 $$
 3-2t-19t^2-52t^3-55t^4-28t^5-13t^6-6t^7-3t^8.
@@ -160,7 +160,7 @@ $$
 \frac{3-7l^2+7u^5-3l^7}{14b(u)}.
 $$
 
-The [rational tests](test_replay.py) check these strict outer enclosures
+The [rational tests](test_replay.py) verify the resulting strict bounds
 
 $$
 0.259721745275253<t_6<0.259721745275254,\qquad

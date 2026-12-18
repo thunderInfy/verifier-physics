@@ -20,6 +20,7 @@ $$
 H(w)=h_p(1-w)=1-F(w)+C(w),\quad
 F(w)=w/2+2/(nw),\quad C(w)=c(2-w)z/(1-z),
 $$
+
 $$
 C'(w)=-c\left[\frac z{1-z}+
 \frac{(2-w)kz}{(1-w)(1-z)^2}\right]<0.
