@@ -38,6 +38,7 @@ from math import lcm
 
 from ..expr import intern, parse, substitute, to_str, variables as expr_variables
 from . import checks, linear, poly as P, replay
+from . import courant                                            # claims.courant_speed: the state-dependent Courant number
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 
 MAX_CELLS = 4000          # cells explored (internal nodes of the split tree included) before giving up
@@ -501,6 +502,7 @@ def tvd_harten(spec: dict) -> dict:
         return result("tvd_harten", NOT_APPLICABLE, "TVD", "no CFL range claimed (claims.tvd_cfl)")
     if r[0] > r[1]:          # the empty-set family (docs/FAULTS.md): ill-posed, never VERIFIED and never raised
         return checks.empty_range("tvd_harten", tvd_claim(r), "tvd_cfl", *r)
+    if courant.declared(spec): return courant.tvd_harten(spec, r)      # noqa: E701 (one line: mutation sites are unique)
     from . import harten
     out = _tvd_cells(spec, *r)
     try:
@@ -656,6 +658,7 @@ def tv_increase(spec: dict) -> dict:
     r = _tvd_range(spec)
     if r is None:
         return result("tv_increase", NOT_APPLICABLE, "TVD", "no CFL range claimed (claims.tvd_cfl)")
+    if courant.declared(spec) and r[0] <= r[1]: return courant.tv_increase(spec, r)  # noqa: E701
     lo, hi = r
     claim = tvd_claim(r)
     try:

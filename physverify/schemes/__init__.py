@@ -452,6 +452,11 @@ def _lam_restrictions(spec: dict, r: dict) -> tuple[list, list, list]:
             bounds.append(("lam in [0, 0] (claims.ssp.cfl = 0: dt = 0)", Fraction(0), False, Fraction(0), False))
         elif key == "ssp" and isinstance(cl.get("ssp"), dict):
             nu_in(f"nu = a*lam in [0, {cl['ssp']['cfl']}] (claims.ssp.cfl)", Fraction(0), Fraction(cl["ssp"]["cfl"]))
+        elif key == "tvd_cfl" and "courant_speed" in cl and isinstance(cl[key], (list, tuple)) and len(cl[key]) == 2:
+            hi = Fraction(cl[key][1])                  # nu = lam*max_j |s_j| >= 0, and a state's speeds scale it freely
+            bounds.append((f"nu = lam*max_j |s_j| in [{cl[key][0]}, {hi}] (claims.tvd_cfl, claims.courant_speed): "
+                           f"{'every lam > 0 has states in it' if hi >= 0 else 'nu >= 0, so no lam'}",
+                           Fraction(0), True, None if hi >= 0 else Fraction(0), False))
         elif key and isinstance(cl.get(key), (list, tuple)) and len(cl[key]) == 2:
             lo, hi = (Fraction(x) for x in cl[key])
             nu_in(f"nu = a*lam in [{lo}, {hi}] (claims.{key})", lo, hi)
