@@ -161,8 +161,8 @@ NOT COVERED: H7 not met (dt_variable=True); not decided: H6 (cfl_bound); H10 (da
 required configuration: the generated numerics_config.json of specs/burgers.json, sha256 4461ad50b0c3806be8a9df6f546beddda2791a5747a019d0143c1d95fe00d868
 [PASS] conservation: amdq + apdq = f(uR) - f(uL) with f(u) = u^2/2, efix=True
     how: polynomial identity on each of the 13 faces (they partition the plane)
-[PASS] implied flux: f(uL) + amdq(uL, uR) = (((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2 for all uL, uR (burgers_1D_py, efix=True)
-    how: polynomial identity on each of the 17 faces (they partition the plane)
+[PASS] implied flux: f(uL) + amdq(uL, uR) = (((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 for all uL, uR (burgers_1D_py, efix=True)
+    how: polynomial identity on each of the 13 faces (they partition the plane)
 [PASS] code: value 'clawpack.pyclaw.ClawSolver1D', required 'clawpack.pyclaw' (set at line 16)
 [PASS] solver: value 'ClawSolver1D', required 'ClawSolver1D' (set at line 16)
 [PASS] riemann_solver: value 'burgers_1D_py', required 'burgers_1D_py' (set at line 16)
@@ -213,8 +213,8 @@ COVERED (argued: H10 u0 not in L1(R), reduced to compact support by H11 and fini
 required configuration: the generated numerics_config.json of specs/burgers.json, sha256 4461ad50b0c3806be8a9df6f546beddda2791a5747a019d0143c1d95fe00d868
 [PASS] conservation: amdq + apdq = f(uR) - f(uL) with f(u) = u^2/2, efix=True
     how: polynomial identity on each of the 13 faces (they partition the plane)
-[PASS] implied flux: f(uL) + amdq(uL, uR) = (((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2 for all uL, uR (burgers_1D_py, efix=True)
-    how: polynomial identity on each of the 17 faces (they partition the plane)
+[PASS] implied flux: f(uL) + amdq(uL, uR) = (((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 for all uL, uR (burgers_1D_py, efix=True)
+    how: polynomial identity on each of the 13 faces (they partition the plane)
 [PASS] code: value 'clawpack.pyclaw.ClawSolver1D', required 'clawpack.pyclaw' (set at line 16)
 [PASS] solver: value 'ClawSolver1D', required 'ClawSolver1D' (set at line 16)
 [PASS] riemann_solver: value 'burgers_1D_py', required 'burgers_1D_py' (set at line 16)
@@ -265,8 +265,8 @@ NOT COVERED: H9 not met (implied flux fails at (uL, uR) = (-1, 2), efix=False). 
 required configuration: the generated numerics_config.json of specs/burgers.json, sha256 4461ad50b0c3806be8a9df6f546beddda2791a5747a019d0143c1d95fe00d868
 [PASS] conservation: amdq + apdq = f(uR) - f(uL) with f(u) = u^2/2, efix=False
     how: polynomial identity on each of the 13 faces (they partition the plane)
-[REFUTED] implied flux: f(uL) + amdq(uL, uR) = (((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2 for all uL, uR (burgers_1D_py, efix=False)
-    differs on: ['uL < 0, uR > 0, uL - uR < 0, uL + uR > 0', 'uL < 0, uR > 0, uL - uR < 0, uL + uR = 0', 'uL < 0, uR > 0, uL - uR < 0, uL + uR < 0']
+[REFUTED] implied flux: f(uL) + amdq(uL, uR) = (((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 for all uL, uR (burgers_1D_py, efix=False)
+    differs on: ['uL < 0, uR > 0, uL + uR > 0', 'uL < 0, uR > 0, uL + uR = 0', 'uL < 0, uR > 0, uL + uR < 0']
     counterexample: {'point': '(uL, uR) = (-1, 2)', 'implied flux': '1/2', 'spec flux': '0', 'amdq': '0'}
 [PASS] implied flux (information): f(uL) + amdq(uL, uR) = (uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2 for all uL, uR (burgers_1D_py, efix=False)
     how: polynomial identity on each of the 13 faces (they partition the plane)
