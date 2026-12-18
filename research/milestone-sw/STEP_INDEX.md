@@ -91,9 +91,8 @@ assume wave shape (2,2,J), speed and both fluctuations (2,J), and row
 and wave counts matching the loop bounds. The Riemann solve must act
 columnwise, leave its inputs unchanged and return results independent
 of later writes to Q. Other calls must have no interfering side effects.
-The row reductions in the
-[shallow-water functions](../../physverify/solvers/vendor/clawpack/riemann/shallow_1D_py.py#L59)
-support this by inspection.
+[COLUMNS.md](COLUMNS.md) checks these Riemann shape, column and storage
+assumptions for both pinned shallow-water solves for every J ≥ 1 (here J = N+3).
 
 Assume positive depth in every input column, including all prepared ghosts.
 With common positive gravity and `efix=False`, the separate Roe or HLL
