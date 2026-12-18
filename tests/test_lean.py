@@ -1082,6 +1082,40 @@ def test_harten_builds_and_instances_use_standard_axioms():
         assert res.ok, (name, res.axioms, res.log[-2000:])
 
 
+BURGERS_O2_MOD = "PhysVerify.BurgersOrder2"
+
+
+@needs_lean
+def test_burgers_o2_builds_and_instances_use_standard_axioms():
+    """PhysVerify.BurgersOrder2 (order-2 PyClaw step for Burgers, minmod at ν max|s| ≤ 7/8, MC at ≤ 3/4) builds,
+    and instances over ℚ and ℝ rest only on the standard axioms. tests/test_burgers_o2_form.py checks that its
+    coefficients reproduce the vendored step."""
+    import subprocess
+    from lean_local import has_local_mathlib
+    if not has_local_mathlib(lean_backend.LEAN_DIR):
+        pytest.skip("runs `lake build` on this machine, which has no local Mathlib build "
+                    f"(PHYSVERIFY_LEAN={lean_backend.MODE}): build {BURGERS_O2_MOD} where Mathlib is built")
+    r = subprocess.run(["lake", "build", BURGERS_O2_MOD], cwd=lean_backend.LEAN_DIR,
+                       env=lean_backend._env(), capture_output=True, text=True, timeout=1800)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-3000:]
+    assert "sorry" not in r.stdout + r.stderr
+    items = [
+        ("burgers_minmod_q4", "∀ (ν : ℚ) (u : ZMod 4 → ℚ), 0 ≤ ν → (∀ j, ν * |bSpeed u j| ≤ 7/8) → "
+                              "TV (burgersStep minmod ν u) ≤ TV u",
+         "intro ν u h0 h\nexact tvd_burgers_minmod h0 u h"),
+        ("burgers_mc_r7", "∀ (ν : ℝ) (u : ZMod 7 → ℝ), 0 ≤ ν → (∀ j, ν * |bSpeed u j| ≤ 3/4) → "
+                          "TV (burgersStep mc ν u) ≤ TV u",
+         "intro ν u h0 h\nexact tvd_burgers_mc h0 u h"),
+        ("burgers_form_q1", "∀ (ν : ℚ) (u : ZMod 1 → ℚ) (i : ZMod 1), "
+                            "burgersStep minmod ν u i = hartenStep u (burgersC minmod ν u) (burgersD minmod ν u) i",
+         "intro ν u i\nexact burgersStep_form minmod (minmod_class.1 0 le_rfl) ν u i"),
+    ]
+    out = lean_backend.check_batch(items, preamble="open PhysVerify.Harten PhysVerify.BurgersOrder2",
+                                   module=BURGERS_O2_MOD, opens="PhysVerify")
+    for name, res in out.items():
+        assert res.ok, (name, res.axioms, res.log[-2000:])
+
+
 # ---------------------------------------------------------------- update_conserves_order_p
 # Lean replay of the exact-Python order verdicts (PhysVerify.UpdateOrder), both forms.
 
