@@ -2,7 +2,7 @@
 
 Scope note, 2026-12-16. Scalar inviscid Burgers, u_t + (u^2/2)_x = 0, in one space dimension, and the first-order
 Clawpack/PyClaw classic run (order 1, no limiter, `riemann.burgers_1D_py`, with and without `efix`). This note
-checks nothing itself; it says which check decides each hypothesis and where. The spec-level hypotheses (H2-H5) are checked on each scheme row generated from specs/burgers.json by physverify/schemes; the run-level ones (H6-H11, and run lines for H1 and H2) by the solver link, physverify/solvers/clawpack.py, on one setup; physverify/spec/convergence.py collects both into the generated report (section 4), which is the source of truth for the statuses.
+checks nothing itself; it says which check decides each hypothesis and where. The spec-level hypotheses (H2-H5) are checked on each scheme row generated from specs/burgers.json by physverify/schemes; the run-level ones (H6-H11, and run lines for H1 and H2) by the solver link, physverify/solvers/clawpack.py, on one setup; physverify/spec/convergence.py collects both into the generated report (section 4), which records the statuses. Run mode checks H7v separately.
 
 ## 1. What it means, and what it doesn't
 
@@ -157,8 +157,10 @@ the scheme row alone), **run** (by the solver link on one setup), or both.
 **Fixed schedule for H6, H7 and H11.** The static link models each parsed float by the exact decimal in its
 `repr`. Extra source digits lost in parsing are unavailable. We assume `Controller.run` starts at zero with
 d = `dt_initial` and style 1 targets equally spaced up to T = `tfinal`. Only unset fields receive the assumed
-defaults of style 1 and K = 10 output intervals. The check requires a resolved uniform grid with Δx > 0,
-positive T and d, a positive integer K, and positive integers N = T/d and m = N/K.
+defaults of style 1 and K = 10 output intervals. The static link and both replay orders share these readers.
+Style must be numeric 1 (including 1.0) and K a positive integer. Explicit `None`, booleans and unresolved
+settings block the schedule and the step log. The check requires a resolved uniform grid with Δx > 0,
+positive T and d, and positive integers N = T/d and m = N/K.
 
 In the pinned `pyclaw/solver.py` (lines 547–552, 586–594), d > 10⁻¹⁰ suffices for the fixed count
 `int((m*d + 1e-10)/d)` to equal m. Before any nonfinal step of an interval, assuming previous steps had size d,
@@ -263,6 +265,14 @@ Outcome (2026-12-17):
 
 The report itself is generated from specs/burgers.json: `specs/generated/burgers/convergence_report.md` (and
 `.json`), by `physverify/spec/convergence.py`; `--run SETUP.py` fills the run rows from one solver-link run.
+
+For H7v the CLI rechecks monotonicity on the selected scalar spec row with the checker's domain guards,
+even when the spec hash matches the cache. It requires a verified positive bound and agreement with the
+reported H5 status, CFL condition and bound. A mismatch leaves H7v NOT CERTIFIED without a step log.
+Other cached rows remain unvalidated. Direct `per_step_row` calls assume the supplied H5 is correct.
+H7v checks the local and initial-hull Courant numbers exactly on logged accepted steps
+(≤ binary64 `cfl_max`, strictly below the H5 bound).
+It neither establishes that the solver implements that scheme (H9) nor changes the solver-link exit.
 
 [K] bounds the L1 error by C_T·Δx^(1/2) for BV data. That is an upper bound for all BV data; [S] shows it is
 attained for some data. For a first-order scheme on data whose solution has a few shocks, observed L1 rates are
