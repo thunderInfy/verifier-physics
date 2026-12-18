@@ -1,6 +1,6 @@
 # A negative depth on the rational search grid
 
-**Only the synthetic variant loses depth here.** Its center depth is
+**Only the synthetic variant gives a negative depth here.** Its center depth is
 9 − 7√2 at state CFL 7/8. The shipped Rusanov update gives 2.
 A second loss occurs on the checker's own grid, where rational evaluation
 cannot compute the depth. The shipped scheme retains its verification.
@@ -32,14 +32,18 @@ for the shipped verdict. For the variant the certificate fails and the
 search finds no exact witness. Only the sampled Riemann runs support its
 named verdict. They give no guarantee over all positive stencils.
 
+On 2026-12-18 at `e5dd55c1`, `sw_lean.depth_positivity_exact` prefixed the
+variant’s UNKNOWN detail with `awaits pyclaw_hll_depth_pos (Lean)`. That
+wording is version-specific. The HLL theorem cannot settle this different flux.
+
 ## One step by hand
 
 Take g = 1, h = (b, a, b) with a > b > 0 and all momenta zero. Repeat
 these three cells periodically. With λ = dt/dx, the physical state CFL
-λ maxⱼ(|mⱼ/hⱼ| + √(ghⱼ)) is λ√a. Both faces use the same maximum speed
-S, equal to √a originally and √(2a) in the variant. The left and right
-depth fluxes are −S(a − b)/2 and +S(a − b)/2. Subtracting λ times
-right minus left gives **a − λS(a − b)**.
+λ maxⱼ(|mⱼ/hⱼ| + √(ghⱼ)) is λ√a. Both faces of the center cell use
+the same maximum speed S, equal to √a originally and √(2a) in the variant.
+The left and right depth fluxes are −S(a − b)/2 and +S(a − b)/2.
+Subtracting λ times right minus left gives **a − λS(a − b)**.
 
 * For h = (1, 9, 1) and λ = 7/24 the cell CFLs are (7/24, 7/8, 7/24),
   all below C = 9/10. The original decrement is (7/24)·3·8 = 7.
@@ -60,6 +64,25 @@ The shipped center depth for (1, 9, 1) is exactly 2. The two synthetic depths li
 [−0.899494936612, −0.899494936611] and [−0.210652070101, −0.210652070100],
 respectively. The script checks strict negativity and brackets each hand
 formula by squaring rational endpoint differences before display rounding.
+
+## Sharp physical state CFL for the synthetic variant
+
+Work by hand over the reals with g, λ and all depths positive. Set u = m/h
+and M = maxⱼ(|uⱼ| + √(ghⱼ)) over the three cells. Let a₋ and a₊ be the left
+and right face maxima of |u| + √(2gh), and u₋ and u₊ the corresponding
+neighbor velocities. Expanding the flux difference cancels the center
+momentum and gives the depth coefficients in left-to-right order
+
+    λ(a₋ + u₋)/2,    1 − λ(a₋ + a₊)/2,    λ(a₊ − u₊)/2.
+
+Each face speed strictly exceeds both adjacent velocity magnitudes and is
+at most √2 M. Thus **λM ≤ 1/√2** makes the center coefficient nonnegative
+and both neighbor coefficients strictly positive, so the new depth is positive
+even at equality.
+
+For any C > 1/√2, take g = 1, h = (ε, 1, ε), zero momenta, λ = C and
+0 < ε < 1 − 1/(C√2). Then λM = C and the zero-momentum formula gives
+1 − C√2(1 − ε) < 0. This proves sharpness and explains the failure at 9/10.
 
 ## Search and replay stop separately
 
