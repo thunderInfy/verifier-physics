@@ -3,17 +3,19 @@
 **At time 41/200, cell 1 ends negative in three steps and positive in four.**
 The only change is an intermediate `evolve_to_time` target. All attempts
 are accepted, with strictly positive input depths and both CFLs below 1/2.
-Requesting the output clips a step. Passive observation alone would leave
-the trajectory unchanged.
+Prescribing the intermediate output time clips step two. Simply observing
+the trajectory would leave it unchanged.
 
 Start each case fresh at zero with the [ROE_LATER](ROE_LATER.md) wet start.
 Use three periodic cells numbered from zero, h = (1,1,3), m = (0,−4,4),
 g = dx = 1, serial classic Python order 1 Roe, `efix=False`, two ghosts
 per end, no aux, capacity, sources, gauges or hooks. Set `dt_variable=True`,
 `dt_initial=dt=1/11`, `dt_max=1`, `cfl_desired=3/13`, `cfl_max=1/2`,
-`max_steps=10`. A calls once for 41/200. B calls for 41/400 then 41/200
-on the same solver and solution without resetting anything. Both runs
-stop at 41/200. There is **no fourth update in A**.
+`max_steps=10`. Each call is `evolve_to_time(solution, T)` with an
+absolute target T. A calls once with T = 41/200. B calls twice, first
+with T = 41/400 and then with T = 41/200, reusing the same solver and
+solution without a reset. Both runs stop at 41/200.
+There is **no fourth update in A**.
 
 ## Real arithmetic
 
@@ -83,6 +85,30 @@ at t > 0 the first adjustment sets dt = target − t. The residual is then
 identically zero, so the second test against 10⁻¹⁴ t repeats the assignment
 and t + dt equals the target exactly. We use these identities to avoid
 subtracting independent bounds for the same quantity.
+
+### One-call depth threshold
+
+For a single call with the [ROE_CONTROLLER](ROE_CONTROLLER.md) data and
+settings, change only the target to T = 24/143 + r, with 1/28 ≤ r ≤ 1/23.
+The first two steps remain 1/11 and 1/13, ending at 24/143. Their gaps
+1/13 + r and r both exceed the tolerance 10⁻¹⁴ t. The rounded bound
+S₂ ≤ 3.285 gives (3/13)/S₂ > 1/23, so the loop clips step three to r.
+Scaling the state CFL bound at 1/24 gives state CFL ≤ (24 · 0.472)/23 < 1/2.
+The wave CFL is at most 4.131/23 < 1/2, so the loop accepts.
+
+The third input, wave signs and fluctuations are unchanged from
+[ROE_LATER](ROE_LATER.md#certified-bounds). On that input h₁ ∈ [0.222, 0.223]
+and m₂ − m₁ ∈ [6.040, 6.042]. Thus the final depth h₁(r) = h₁ − r(m₂ − m₁)
+is affine and strictly decreasing, with unique zero r∗ = h₁/(m₂ − m₁).
+
+    1/28 < 37/1007 = 0.222/6.042 ≤ r∗ ≤ 0.223/6.040 = 223/6040 < 1/27.
+
+Cell 1 ends positive at r = 1/28 and negative throughout [1/27, 1/23].
+This includes r = 1063/28600 for T = 0.205 and r = 603/14300 for T = 0.21.
+Cells 0 and 2 stay positive. Each depth is affine in r and at 1/24 lies
+strictly above its positive input interval, so both increase with r.
+The call ends at T without taking another step from zero or negative depth.
+These real bounds do not cover the split schedule or binary64.
 
 ## Binary64 observation
 

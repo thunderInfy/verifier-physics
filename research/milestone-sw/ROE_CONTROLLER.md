@@ -72,6 +72,10 @@ There is no fourth Roe solve. The cache holds ν₃ while
 `status['cflmax']` retains 3/11. The recorded dt extrema cover
 proposals two and three before clipping.
 
+[ROE_OUTPUTS.md](ROE_OUTPUTS.md) bounds the one-call depth threshold and
+shows how prescribing an intermediate output reverses the final sign at
+T = 41/200.
+
 ## Binary64 observations
 
     UV_OFFLINE=1 OPENBLAS_NUM_THREADS=1 uv run --frozen python -B research/milestone-sw/roe_controller.py

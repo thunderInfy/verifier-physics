@@ -602,7 +602,10 @@ Each solver has state CFL strictly below 1/2 on each of its own three inputs.
 shows by hand with the interval certificate that the pinned loop selects and accepts those
 three Roe steps in real arithmetic. It tests wave CFL. The state CFL bound is separate.
 In the binary64 replay Roe returned negative depth at the target. With the same settings HLL
-reached it in four steps and kept all depths positive. We make no claim that three cells are
+reached it in four steps and kept all depths positive.
+[ROE_OUTPUTS.md](ROE_OUTPUTS.md) bounds the one-call depth threshold in real arithmetic
+and shows that prescribing an extra target at 41/400 changes the final Roe depth in cell 1
+at 41/200 from negative to positive. We make no claim that three cells are
 minimal or that failure occurs at every smaller CFL bound. These results give no floating-point
 guarantee or Lean proof.
 
