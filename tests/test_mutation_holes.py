@@ -12,8 +12,14 @@ added in between.)
 The checkers are not changed by these tests and no mutant is written into the repository's files: the mutated
 source exists only in pytest's temporary directory, and an import hook in the child process compiles it in
 place of the module's own source (the module keeps its real path, so files it finds relative to itself are
-found). A module that a test loads by file path instead of by import is not replaced."""
+found). A module that a test loads by file path instead of by import is not replaced.
 
+Mutated lines are found by their text, never by the line number in a mutant's id: lines added or removed above
+one (line drift) change nothing here. A hole re-derived on rewritten code (`resited`) is resolved by
+`resolve_resited`, which fails with the record named if its line's text is not in the file exactly once."""
+
+import functools
+import importlib.util
 import json
 import os
 import subprocess
@@ -28,6 +34,7 @@ ROWS = {r["id"]: r for r in map(json.loads, (OUT / "results.jsonl").read_text().
 HOLES = {i: h for i, h in json.loads((OUT / "survivors_posthoc.json").read_text()).items() if h["class"] == "hole"}
 OPEN = {i: h for i, h in HOLES.items() if "closed_since" not in h}      # the run was made on an older commit:
 CLOSED = {i: h for i, h in HOLES.items() if "closed_since" in h}        # a test added since may catch a mutant
+RESITED = {i: h["resited"] for i, h in HOLES.items() if "resited" in h}
 RUNNER = """
 import importlib.abc, importlib.machinery, importlib.util, sys, pytest
 name, path, mutated = sys.argv[1:4]
@@ -52,23 +59,60 @@ class StillOpen(Exception):
     """No test of the named file fails with the mutant applied."""
 
 
+@functools.cache
+def _mutate_tool():
+    """tools/mutate.py, loaded by path: `import mutate` would shadow another tool's module."""
+    spec = importlib.util.spec_from_file_location("_holes_mutate", ROOT / "tools" / "mutate.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def resolve_resited(ident: str) -> tuple[str, str, dict]:
+    """The site of the `resited` record of hole `ident` in the current file: (path, source, site), the site being
+    one of `tools/mutate.py`'s `sites` (1-based `line`). The record's `id` (`path:line:col:op`) is the historical
+    record of where the mutant was re-derived; the line is found by its text instead (`.strip()` equal to `orig`),
+    so lines added or removed above it do not matter. That text must be in the file exactly once, and on that line
+    the site must be the one `sites` draws at the recorded column with the recorded operator; anything else fails
+    here with the record named (a rewritten line needs its record re-derived by hand)."""
+    rec = RESITED[ident]
+    path, line, col, op = rec["id"].rsplit(":", 3)
+    src = (ROOT / path).read_text()
+    at = [n for n, text in enumerate(src.split("\n"), 1) if text.strip() == rec["orig"]]
+    assert len(at) == 1, (
+        f"resited record {rec['id']} of hole {ident}: its line ({rec['orig']!r}) is in {path} {len(at)} times, not once"
+        + (": the line was rewritten, so the record in benchmark/mutation/survivors_posthoc.json needs re-deriving by "
+           "hand on the current code" if not at else ": the text no longer names one line"))
+    site = next((s for s in _mutate_tool().sites(src) if (s["line"], s["col"], s["op"]) == (at[0], int(col), op)), None)
+    assert site is not None, (f"resited record {rec['id']} of hole {ident}: tools/mutate.py draws no {op} site at column "
+                              f"{col} of {path}:{at[0]} (the line found by its text; recorded at line {line})")
+    return path, src, site
+
+
 def suite_fails_with(ident: str, target: str, tmp_path: Path, mutate: bool = True) -> bool:
     """Whether `target` (a file of tests/, or one test of it as `tests/<file>::<test>`) fails when the module of the
     mutant `ident` is imported with the mutant's line (with `mutate=False`: with its own source, through the same
     hook). The line is found by its text (the file may have changed since the sample was drawn); the test is
     skipped if that text is no longer there exactly once. A hole whose line was rewritten since the run carries a
     `resited` record: the same operator applied to the line that now carries the same logic, re-derived by hand
-    (see `test_resited_mutants_are_the_run_s_operator_on_the_current_line`); that mutant is applied instead."""
-    rec = HOLES.get(ident, {}).get("resited") or ROWS[ident]
-    path = rec["id"].rsplit(":", 3)[0]
-    lines = (ROOT / path).read_text().split("\n")
-    at = [n for n, line in enumerate(lines) if line.strip() == rec["orig"]]
-    if len(at) != 1:
-        pytest.skip(f"the mutated line of {ident} is not in {path} exactly once any more")
-    if mutate:
-        line = lines[at[0]]
-        lines[at[0]] = line[:len(line) - len(line.lstrip())] + rec["mut"]
-    (tmp_path / "mutant.py").write_text("\n".join(lines))
+    (see `test_resited_mutants_are_the_run_s_operator_on_the_current_line`); that mutant is applied instead, at the
+    site `resolve_resited` finds by the line's text (a resited line that is not there exactly once fails, it is
+    not skipped)."""
+    if ident in RESITED:
+        path, src, site = resolve_resited(ident)
+        mutated = _mutate_tool().apply(src, site) if mutate else src
+    else:
+        rec = ROWS[ident]
+        path = rec["id"].rsplit(":", 3)[0]
+        lines = (ROOT / path).read_text().split("\n")
+        at = [n for n, line in enumerate(lines) if line.strip() == rec["orig"]]
+        if len(at) != 1:
+            pytest.skip(f"the mutated line of {ident} is not in {path} exactly once any more")
+        if mutate:
+            line = lines[at[0]]
+            lines[at[0]] = line[:len(line) - len(line.lstrip())] + rec["mut"]
+        mutated = "\n".join(lines)
+    (tmp_path / "mutant.py").write_text(mutated)
     run = subprocess.run([sys.executable, "-c", RUNNER, path[:-3].replace("/", "."), str(ROOT / path), str(tmp_path / "mutant.py"),
                           "-x", "-q", "-p", "no:cacheprovider", target if "::" in target else f"tests/{target}"],
                          cwd=ROOT, capture_output=True, text=True, timeout=1800,
@@ -115,26 +159,19 @@ def _changed(a: str, b: str) -> tuple[str, str]:
     return a[p:len(a) - s], b[p:len(b) - s]
 
 
-RESITED = {i: h["resited"] for i, h in HOLES.items() if "resited" in h}
-
-
 def test_resited_mutants_are_the_run_s_operator_on_the_current_line():
-    """A `resited` mutant is a site that tools/mutate.py itself draws in the current file, at the recorded line and
-    column, with the run's operator, and it makes the same token change as the run's mutant (e.g. `>=` -> `>`).
-    That the line carries the same logic as the run's line is a reading (its `how` and `rewritten_in`), not
-    something this test can decide."""
-    import importlib.util                     # loaded by path: `import mutate` would shadow another tool's module
-    spec = importlib.util.spec_from_file_location("_holes_mutate", ROOT / "tools" / "mutate.py")
-    mutate = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mutate)
+    """A `resited` mutant is a site that tools/mutate.py itself draws in the current file, on the line whose text is
+    the record's `orig` (found by `resolve_resited`; the recorded line number may have drifted, which is not a
+    failure) at the recorded column, with the run's operator, and it makes the same token change as the run's
+    mutant (e.g. `>=` -> `>`). That the line carries the same logic as the run's line is a reading (its `how` and
+    `rewritten_in`), not something this test can decide."""
     assert len(RESITED) == 3
     for ident, r in RESITED.items():
-        path, line, col, op = r["id"].rsplit(":", 3)
+        op = r["id"].rsplit(":", 1)[1]
         assert op == ident.rsplit(":", 1)[1]
-        src = (ROOT / path).read_text()
-        site = next(s for s in mutate.sites(src) if mutate.mid(path, s) == r["id"])
-        assert src.split("\n")[int(line) - 1].strip() == r["orig"]
-        assert mutate.apply(src, site).split("\n")[int(line) - 1].strip() == r["mut"]
+        path, src, site = resolve_resited(ident)
+        assert src.split("\n")[site["line"] - 1].strip() == r["orig"]
+        assert _mutate_tool().apply(src, site).split("\n")[site["line"] - 1].strip() == r["mut"]
         assert _changed(r["orig"], r["mut"]) == _changed(ROWS[ident]["orig"], ROWS[ident]["mut"])
 
 
