@@ -110,9 +110,11 @@ The selected Burgers flux and run CFL requirement (2026-12-18) add 45 net code l
 count 100 previously untrusted lines for binding, serialization, hashing, CLI dispatch and the
 presentation of run claims and verdicts. The total reaches 22,660 of 30,858 (73%).
 
-The solver CLI takes `--required` as an assertion. With `--spec` it checks both manifest hashes and
+The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
+`riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
+With `--spec` it checks both manifest hashes and
 the complete normalized binding for `solver_binding.scheme`. Convergence `--scheme SLUG --run SETUP.py`
-selects the expanded input row independently of the cached report. It forces fixed steps and drops
+selects the expanded input row independently of the cached report. It requires `dt_variable=false` and drops
 the inherited `cfl_bound`, using only that row's `claims.monotone_cfl` if present. This requirement is
 distinct from the guarded H5 recheck for H7v. A valid fixed schedule alone cannot guarantee completion.
 
