@@ -104,7 +104,9 @@ before the guard, SSPRK(3,3), cfl 1/2, linear advection a = 1:
 Every repo spec with an `ssp` block is in flux form, where sum R_k = 1 holds, so no committed verdict is affected.
 Removing the row would drop the only exact route for linear updates, so we left it. The guard is now in `ssp.py`:
 `ssp_linear` needs S = sum_k R_k = 1 for max_principle and S <= 1 on [0, cfl] for tvd, and answers UNKNOWN
-otherwise.
+otherwise. Since 2026-12-18 a max_principle claim with cfl > 0 and S not identically 1 is REFUTED instead (see
+Follow-ups): in the table above, the two max_principle rows are now REFUTED by both checks; the tvd row with the
+growing update is UNKNOWN by `ssp_linear` and REFUTED by `ssp_violation`, as before.
 
 ## Row 10, `selects_entropy_solution` / `monotonicity`: unclear, then fixed
 
@@ -144,6 +146,21 @@ Findings (verdicts that went UNKNOWN): none.
 
 ## Follow-ups
 
-- max_principle with S != 1 could be REFUTED rather than UNKNOWN: constant data u = 1 maps to S, outside [1, 1],
-  an exact one-state counterexample the recheck can verify trivially. Only valid with periodic or constant boundary
-  conditions; with other boundary conditions keep UNKNOWN. UNKNOWN is sound meanwhile. Not done.
+- max_principle with S != 1 is REFUTED rather than UNKNOWN. Done 2026-12-18, in commit 22db8fd7 ("ssp_linear:
+  max_principle with S = sum_k R_k(nu) not identically 1 is REFUTED by constant data (exact witness)"). A constant
+  periodic state c goes to S(nu) c in one step. `ssp._off_one` picks nu = cfl when S(cfl) != 1, else the simplest
+  rational of (0, cfl) with S(nu) != 1 (smallest denominator, then smallest numerator). `ssp._constant_refutation`
+  takes c = 1 if S(nu) > 1 and c = -1 otherwise, on a periodic grid as wide as the stencil, replays the step with
+  `schemes/replay.py:rk_step` from the update as written, and refutes only if the step equals S(nu) c in every cell
+  and `_violates` says the maximum principle fails; everything is exact rationals. TVD with S above 1 stays UNKNOWN
+  (constant data have TV 0). Boundary conditions: specs state none for claims (docs/spec-format.md: the grid of the
+  linear checks is periodic and no boundary condition can be stated; `test.boundary` belongs to the order studies
+  only), so every witness is periodic and the row says "periodic grid".
+
+  What moved (verdicts before and after over `schemes/**/*.json` and `specs/generated/**`, and both refuted pools):
+  no verdict, `decided_by` or check status changed (43 scheme files, 38 generated specs): no repo spec has a
+  max_principle `ssp_linear` row with S != 1. The `assumptions` text of the three `ssp_linear` rows moved with the
+  reworded `_LINEAR_EQ` (`schemes/ssp/advection-upwind-rk4.json` and `advection-upwind-ssprk33.json`, VERIFIED;
+  `broken-advection-upwind-ssprk33-wide-cfl.json`, REFUTED). Both refuted pools re-score byte-identical (`--check`).
+  The Lean store on main is carried to `lean_measured_key_ff04a7b022e9.json` (688 theorems, 0 re-run, no claim or
+  check differs).
