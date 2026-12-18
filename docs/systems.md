@@ -135,14 +135,23 @@ Here u₂ − u₁ = (r + 1)b(r − 1) > 2(1 + r), so the exact Riemann fan has 
 These inputs lie outside the subclass in which every exact interface solution stays wet.
 We attribute no positivity guarantee to the solver.
 
-For reduced C = p/q, let L be the bit length of q. Since 2(U + 1)/D < 4/(r − 1) and r more than
-triples, after L advances r > 1 + 4q. At most L + 1 integer comparisons suffice, with a constant
-number of operations per pair on O(L)-bit numbers and one fixed stencil replay. The checker caps L at 128
-before construction. Each new r is less than 7r, so r < 2^387 and even r⁴ (bounding D and the
-largest momentum) fits in 467 decimal digits. The CFL fractions and pinned divisor values fit too.
-A larger denominator leaves this route `UNKNOWN` even if an early pair might work. The cap says
-nothing about safety. At `8df972ed` the checker supplied R3 for C ≥ 1. It now also replays the
-family in `research/milestone-sw/ROE_CFL.md` for smaller bounds within the stated budget.
+**Search budget.** For rational 0 < C = p/q < 1 the checker tries at most 52 pairs, counting
+(7,5) as pair 1. It compares 2(U + 1)q ≤ pD exactly and stops at the first match. Each comparison
+costs more as the input bit lengths grow. The witness integers stay bounded (r < 10^40 even at
+pair 52, so D and rU are below 10^160). There is at most one replay. If no pair qualifies,
+`depth_positivity_exact` reports `UNKNOWN` due to the candidate budget. This gives no assurance
+of positive depth. The general input and printing limits still apply.
+
+The former 128-bit limit on the reduced denominator admitted bounds down to 1/(2^128 − 1).
+All of the first 51 values of 2(U + 1)/D exceed that bound and the 52nd falls below it.
+The new budget therefore preserves the largest stencil of the earlier search while allowing
+larger denominators. See [the family and its derivation](../research/milestone-sw/ROE_CFL.md).
+At `8df972ed` the checker supplied only R3 for C ≥ 1.
+
+For example, change only `claims.riemann.cfl` in the Roe spec to the rational string for
+C = (2^128 − 1)/2^128. With the default dt/dx values and `riemann_grids=(10, 20)`, the empirical
+`depth_positivity` row is `NOT_REFUTED`. The exact row replays (7,5) at lam = 1/360 and gives
+`REFUTED`, so the named claim `positive_depth_under_cfl` is now `REFUTED` (exact).
 
 **Denominator evidence.** For `depth_positivity_exact`, `schemes._settled` requires evidence covering
 every written nonconstant denominator. Both Roe witnesses supply exact values at both interfaces and all three cells.
@@ -153,7 +162,8 @@ The flux audit also compares the divisor expressions themselves. A replayed zero
 
 `tests/test_sw_verdicts.py` checks the depth verdicts and exercises the citation with a temporary file and
 a fake store. Separately, `tests/test_sw_spec_fidelity.py` compares both components of the spec update
-with the vendored step in exact arithmetic on 296 Roe and 295 HLL corpus cases and five constructed stencils.
+with the vendored step in exact arithmetic on 296 Roe and 295 HLL corpus cases and six constructed stencils,
+including the largest pair in the search.
 This finite comparison leaves agreement on other inputs open.
 
 **Depth positivity and the Riemann solution, empirical (necessary).** Two Riemann problems on [0, 1], g = 1,

@@ -2343,4 +2343,10 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `590133de99125804a95173f2630f630fb7b5307f1e2fc71a31732a2c6452fefc`). The writer brief,
   spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
   checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
+- 2026-12-18, after the line above. **Roe search budget.** `docs/systems.md` records the 52-pair
+  limit, the unchanged largest stencil and the exact refutation near CFL one alongside the empirical
+  depth row. The file changes from sha256 `590133de99125804a95173f2630f630fb7b5307f1e2fc71a31732a2c6452fefc` to
+  `docs/systems.md` (sha256 `c0083349c3e66dd6b2061b4c28562d9757ebf38ad8ac64eaa3d6a1a5482c6efa`). The writer brief,
+  spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
+  checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->

@@ -25,11 +25,16 @@ At this bound the exact Roe check constructs and replays a positive three-cell i
 depth −1 in cell 1. The expanding interface has a dry middle in the exact solution. The claim
 requires positive input depths and g > 0.
 
-For rational 0 < C < 1, the 128-bit cap on the reduced denominator applies only to the exact
-construction. Beyond it, `depth_positivity_exact` is `UNKNOWN`, but `positive_depth_under_cfl`
-can still return an empirical result. At `C = (2^128 − 1)/2^128` with the default dt/dx values
-and grids 10 and 20, the exact row is `UNKNOWN` and the claim is `NOT_REFUTED` (empirical).
-This gives no positivity guarantee.
+For rational 0 < C < 1 the exact Roe search tries up to 52 pairs starting with (7,5).
+It stops at the first pair within the bound and replays the spec update once. If all 52
+miss, `depth_positivity_exact` reports `UNKNOWN` due to the candidate budget. This gives
+no positivity guarantee. The checker's general input and printing limits still apply.
+
+For example, set only `claims.riemann.cfl` to the rational string for `C = (2^128 − 1)/2^128`.
+With the default dt/dx values and grids 10 and 20, the empirical `depth_positivity` row
+remains `NOT_REFUTED`. The exact row now replays (7,5) at dt/dx = 1/360 and finds depth −1.
+The named claim `positive_depth_under_cfl` is therefore `REFUTED` (exact). At `C = 1/2^128`
+the 52nd pair gives an exact refutation. At `C = 1/10^600` the search exhausts its budget.
 See [the construction and scope](../../docs/systems.md).
 
 For the pinned HLL flux at state CFL <= 1, the depth row is VERIFIED (exact)
