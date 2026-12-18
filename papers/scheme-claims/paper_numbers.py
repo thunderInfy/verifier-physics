@@ -343,8 +343,8 @@ def _rusanov_c1_tex(t: dict | None = None) -> str:
             f"\\fill ({xa(u0):.3f},{ya(h0):.3f}) circle (1.6pt);",
             f"\\draw ({xa(lo):.3f},{ya(B[-1][1]):.3f}) rectangle ({xa(hi):.3f},{ya(B[0][1]):.3f});",
             # the label sits below the curve, left of the state, with a leader line: beside the box it read as the
-            # label of the end value hr printed at the right end
-            f"\\draw[black!60] ({xa(lo):.3f},{ya(B[-1][1]):.3f}) -- ({xa(u0) - 0.75:.3f},{ya(h0) - 0.4:.3f}) "
+            # label of the end value hr printed at the right end; the line starts just short of the dot
+            f"\\draw[black!60] ({xa(u0) - 0.05:.3f},{ya(h0) - 0.04:.3f}) -- ({xa(u0) - 0.75:.3f},{ya(h0) - 0.4:.3f}) "
             f"node[anchor=east,inner sep=1.5pt] {{found state}};"]
     # ---- panel B: the checker's pair, drawn as H minus T, the tangent at the found state (at the scale of H the
     # curve and T cannot be told apart). T is exact; so is every plotted difference and the split of the change.

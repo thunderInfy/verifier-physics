@@ -706,13 +706,15 @@ def test_rusanov_c1_figure_is_the_parabola_of_the_specs_update():
               "\\approx 0.756"):
         assert q in tex, q
     # outsider pass 3: "found state" sat beside the end value 1199/1600 (H at u_i = 39/40), not beside 2433/3200
-    # (H at u_i = 19/20). It is now the end of a leader line from the box at the state, left of and below the state
+    # (H at u_i = 19/20). It is now the end of a leader line that starts at the dot of the state (within 0.1 cm),
+    # left of and below it
     (line,) = [x for x in tex.splitlines() if "found state}" in x]
     m = re.fullmatch(r"\\draw\[black!60\] \(([\d.]+),([\d.]+)\) -- \(([\d.]+),([\d.]+)\) node\[anchor=east,"
                      r"inner sep=1\.5pt\] \{found state\};", line)
     assert m, line
     dot = re.search(r"\\fill \(([\d.]+),([\d.]+)\) circle", tex)
     xs, ys = float(dot[1]), float(dot[2])
+    assert abs(float(m[1]) - xs) < 0.1 and abs(float(m[2]) - ys) < 0.1
     end = re.search(r"\\node\[right,inner sep=2pt\] at \(([\d.]+),([\d.]+)\) \{\$\\tfrac\{1199\}\{1600\}", tex)
     assert end and float(m[3]) < xs - 0.5 and float(m[4]) < ys and float(m[3]) < float(end[1]) - 0.8
     main = " ".join(_tex_sources()["main.tex"].split())
