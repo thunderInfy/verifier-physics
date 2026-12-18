@@ -705,6 +705,16 @@ def test_rusanov_c1_figure_is_the_parabola_of_the_specs_update():
     for q in ("$H - T$", "-\\tfrac{17}{4000}$ along $T$", "-\\tfrac{1}{20000}$ from the bend", "\\approx 0.760",
               "\\approx 0.756"):
         assert q in tex, q
+    # outsider pass 3: "found state" sat beside the end value 1199/1600 (H at u_i = 39/40), not beside 2433/3200
+    # (H at u_i = 19/20). It is now the end of a leader line from the box at the state, left of and below the state
+    (line,) = [x for x in tex.splitlines() if "found state}" in x]
+    m = re.fullmatch(r"\\draw\[black!60\] \(([\d.]+),([\d.]+)\) -- \(([\d.]+),([\d.]+)\) node\[anchor=east,"
+                     r"inner sep=1\.5pt\] \{found state\};", line)
+    assert m, line
+    dot = re.search(r"\\fill \(([\d.]+),([\d.]+)\) circle", tex)
+    xs, ys = float(dot[1]), float(dot[2])
+    end = re.search(r"\\node\[right,inner sep=2pt\] at \(([\d.]+),([\d.]+)\) \{\$\\tfrac\{1199\}\{1600\}", tex)
+    assert end and float(m[3]) < xs - 0.5 and float(m[4]) < ys and float(m[3]) < float(end[1]) - 0.8
     main = " ".join(_tex_sources()["main.tex"].split())
     assert "a derivation in the paper's generator, not a checker verdict" in main
     assert "the checker certified the pair only, and other neighbours move the top" in main
@@ -3479,6 +3489,13 @@ def test_the_farkas_identity_of_the_worked_example_holds_exactly():
                  "\\text{multipliers:}\\quad & \\tfrac{1}{2},\\ \\tfrac{1}{2},\\ 2\\quad\\text{and the remainder } \\tfrac{1}{3}",
                  "\\;=\\; \\tfrac{1}{3} + \\tfrac{1}{2}\\,(w_{i+1}) + \\tfrac{1}{2}\\,(w_{i-1}) + 2\\,(-w_i + \\tfrac{1}{3})."):
         assert said in file, said
+    # outsider pass 3: the first figure says "Farkas identities" before the text explains them; its caption points
+    # forward to the identity written out here, which is numbered for that
+    assert file.count("\\label{eq:farkas}") == 1 and file.count("\\notag") == 2 and "align*" not in file
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    cap = tex[tex.index("\\input{rusanov_line_figure.tex}"):tex.index("\\label{fig:rusanovline}")]
+    assert "one is written out in Equation~\\eqref{eq:farkas})" in cap
+    assert tex.index("\\label{fig:rusanovline}") < tex.index("\\input{farkas_identity.tex}")
     sec = " ".join(_section("sec:example").split())
     assert ("For the middle partial on the cell $u_i \\ge u_{i\\pm1} \\ge 0$, in the variables $w_j = \\lambda u_j$, the "
             "stored certificate is") in sec and "\\input{farkas_identity.tex} The last constraint is the CFL box." in sec

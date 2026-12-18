@@ -342,7 +342,10 @@ def _rusanov_c1_tex(t: dict | None = None) -> str:
             f"\\node[align=center] at ({(xa(top) + WA) / 2 - 0.4:.3f},{0.11 * HA:.3f}) {{raising $u_i$\\\\lowers $H$}};",
             f"\\fill ({xa(u0):.3f},{ya(h0):.3f}) circle (1.6pt);",
             f"\\draw ({xa(lo):.3f},{ya(B[-1][1]):.3f}) rectangle ({xa(hi):.3f},{ya(B[0][1]):.3f});",
-            f"\\node[anchor=north east,inner sep=1pt] at ({xa(lo) - 0.02:.3f},{ya(B[-1][1]):.3f}) {{found state}};"]
+            # the label sits below the curve, left of the state, with a leader line: beside the box it read as the
+            # label of the end value hr printed at the right end
+            f"\\draw[black!60] ({xa(lo):.3f},{ya(B[-1][1]):.3f}) -- ({xa(u0) - 0.75:.3f},{ya(h0) - 0.4:.3f}) "
+            f"node[anchor=east,inner sep=1.5pt] {{found state}};"]
     # ---- panel B: the checker's pair, drawn as H minus T, the tangent at the found state (at the scale of H the
     # curve and T cannot be told apart). T is exact; so is every plotted difference and the split of the change.
     WB, HB, X0 = 4.6, 3.5, 8.6
@@ -439,13 +442,14 @@ def _farkas_identity_tex(t: dict | None = None) -> str:
     cons, mult = t["constraints"].split("; "), t["multipliers"].split("; ")
     lhs, rhs = t["identity"].split(" = ")
     lines = ["% generated from the check's stored certificate by `paper_numbers.py --write-table`; do not edit",
-             "\\begin{align*}",
+             "\\begin{align}",
              "\\text{to show:}\\quad & " + _w_tex(lhs) + " \\;\\ge\\; 0 \\quad\\text{where}\\quad "
-             + ",\\ \\ ".join(_w_tex(a) + " \\ge 0" for a in cons) + ";\\\\",
+             + ",\\ \\ ".join(_w_tex(a) + " \\ge 0" for a in cons) + ";\\notag\\\\",
              "\\text{multipliers:}\\quad & " + ",\\ ".join(_w_tex(m) for m in mult)
-             + "\\quad\\text{and the remainder } " + _w_tex(t["remainder"]) + "\\text{, none negative;}\\\\",
-             "\\text{identity:}\\quad & " + _w_tex(lhs) + " \\;=\\; " + _w_tex(rhs) + ".",
-             "\\end{align*}"]
+             + "\\quad\\text{and the remainder } " + _w_tex(t["remainder"]) + "\\text{, none negative;}\\notag\\\\",
+             # numbered, so that the caption of the first figure can point forward to it (outsider pass 3)
+             "\\text{identity:}\\quad & " + _w_tex(lhs) + " \\;=\\; " + _w_tex(rhs) + ".\\label{eq:farkas}",
+             "\\end{align}"]
     return "\n".join(lines) + "\n"
 
 
