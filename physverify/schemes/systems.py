@@ -213,16 +213,16 @@ def hyperbolicity(spec: dict) -> dict:
 
 def telescoping(H: P.Poly, c: str, sys: dict) -> tuple[P.Poly, P.Poly]:
     """checks.telescoping for component c of a system: Phi(X, Y) with H - c0 = Phi(q0, qp1) - Phi(qm1, q0),
-    X, Y vectors of fresh variables _x_k, _y_k. With D = H - c0 and a base state q* in the domain,
+    where X, Y use the interface slots kL, kR. For vector specs, _algebraic_system ensures these
+    are disjoint from parameters and stencil inputs. With D = H - c0 and a base state q* in the domain,
     D(q*, X, Y) + D(q*, q*, X) = Phi(X, Y) - Phi(q*, q*) whenever such a Phi exists, so this candidate is
     the only one up to a constant; the update is in flux form iff the residual normal form is 0."""
     D = P.add(H, P.var(f"{c}0"), -1)
     base, st = _base(sys), sys["state"]
-    X, Y = ({k: P.var(f"_{s}_{k}") for k in st} for s in "xy")
+    X, Y = ({k: P.var(f"{k}{s}") for k in st} for s in "LR")
     sub = lambda a, b, d: {f"{k}{s}": v[k] for k in st for s, v in zip(SLOTS, (a, b, d))}
     phi = P.add(P.subst(D, sub(base, X, Y)), P.subst(D, sub(base, base, X)))
-    at = lambda l, r: P.subst(phi, {**{f"_x_{k}": P.var(f"{k}{l}") for k in st},
-                                   **{f"_y_{k}": P.var(f"{k}{r}") for k in st}})
+    at = lambda l, r: P.subst(phi, {f"{k}{s}": P.var(f"{k}{t}") for k in st for s, t in (("L", l), ("R", r))})
     return phi, P.add(D, P.add(at("0", "p1"), at("m1", "0"), -1), -1)
 
 
@@ -244,8 +244,7 @@ def _periodic_change(Hs: list, sys: dict, state: list[dict], env: dict) -> list 
 def _flux_from_phi(phi: P.Poly, sys: dict, f: P.Poly) -> P.Poly:
     """-Phi(qL, qR)/lam, the numerical flux, with its free constant fixed by F(q*, q*) = f(q*) at the
     base state q* (any constant gives the same update)."""
-    F = P.subst(phi, {f"_{s}_{k}": P.var(f"{k}{t}") for k in sys["state"] for s, t in (("x", "L"), ("y", "R"))})
-    F = P.scale(P.mul(F, P.inverse(P.var("lam"))), -1)
+    F = P.scale(P.mul(phi, P.inverse(P.var("lam"))), -1)
     base = _base(sys)
     return P.add(F, P.add(P.subst(f, base), P.subst(F, {f"{k}{s}": base[k] for k in sys["state"] for s in "LR"}), -1))
 
