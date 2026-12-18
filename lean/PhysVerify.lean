@@ -16,3 +16,4 @@ import PhysVerify.Recon
 import PhysVerify.ClassKinds
 import PhysVerify.AllN
 import PhysVerify.BurgersOrder2
+import PhysVerify.ShallowWaterHLL
