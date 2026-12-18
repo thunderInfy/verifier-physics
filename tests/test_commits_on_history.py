@@ -76,6 +76,10 @@ OFF_HISTORY = {
                 "lean_measured_key_9df7d9435cbd.json: the Lean run of the exact square root in the normal form and the "
                 "planner's exact-root step (2026-12-16), on a work branch that the merge gate rebases; its twin on main "
                 "is computed (paper_numbers.measured_twin)"),
+    "1fdf6d7": ("papers/scheme-claims/lean_measured_1fdf6d7.json commit and file_commit and the measured commit of "
+                "lean_measured_key_e2316d916ce1.json: the Lean run with the order-2 Burgers TVD theorems "
+                "(lean/PhysVerify/BurgersOrder2.lean, 2026-12-18), on a work branch that the merge gate rebases; its "
+                "twin on main is computed (paper_numbers.measured_twin)"),
     "c23080f": ("benchmark/prereg/20261212T101500Z (J0 depot correction): J0 run 1's commit on its work branch, "
                 "rebased when J0 was carried onto main (now the commit 'J0 run 1 (entry 20261212T083100Z) ...'); the "
                 "J0 RECORD names run 1 by its j0_results.json sha256 instead and says why"),
