@@ -397,9 +397,12 @@ def test_lean_stores_are_named_explicitly():
     BurgersOrder2.lean, the order-2 Burgers TVD theorems that schemes/courant.py cites by name):
     lean_measured_key_e2316d916ce1.json, in one link at the same code, no theorem re-run and no verdict changed; the
     run at 61e36eb and its six carried stores stay as the record of that run (the same 688 theorem files, and the
-    same registry). The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
+    same registry). Then lean_measured_key_fb373a1865b8.json, a second link from that run, to the code with PyClaw's
+    order-1 shallow-water Roe and HLL (schemes/sw_lean.py, the settled-denominator rows of schemes/__init__.py,
+    2026-12-18): the theorem files are the same, and no verdict and no label differs. The development pin keeps
+    lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_e2316d916ce1.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_fb373a1865b8.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_1fdf6d7.json"
     run3, cur8 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1fdf6d7", "key_e2316d916ce1"))
     c13 = cur8["carried"]
@@ -407,6 +410,11 @@ def test_lean_stores_are_named_explicitly():
         "lean_measured_1fdf6d7.json", "lean_measured_1fdf6d7.json", 0, 1)
     assert c13["from_key"] == run3["key"] == cur8["key"] and "carried" not in run3
     assert (c13["claims_changed"], c13["checks_changed"]) == ([], [])
+    cur9 = json.loads(pn.MAIN_STORE.read_text())
+    c14 = cur9["carried"]
+    assert (c14["from"], c14["measured_store"], c14["theorems_rerun"], len(c14["chain"])) == (
+        "lean_measured_key_e2316d916ce1.json", "lean_measured_1fdf6d7.json", 0, 2)
+    assert c14["from_key"] == cur8["key"] != cur9["key"] and (c14["claims_changed"], c14["checks_changed"]) == ([], [])
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
     assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
@@ -1397,7 +1405,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_e2316d916ce1.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_fb373a1865b8.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("1fdf6d7", "1fdf6d7")
     assert out["main: theorems re-run since the measured commit"] == "0"
@@ -1946,7 +1954,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "21\\,303", "29\\,996"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "21\\,445", "30\\,138"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
