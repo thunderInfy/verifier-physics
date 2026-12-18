@@ -28,9 +28,9 @@ the two faces of the cell (s < 0, s = 0, s > 0, and transonic rarefactions and s
 and zero upwind waves, the limiter kinks (r = 0, 1/3, 1, 3), and random small rationals in [-2, 2]; the equality
 must be exact for every case and every lam in {1/4, 1/2, 9/10, 1}.
 
-A float check runs the transcription against the vendored step itself (pyclaw_step.pyclaw(False), the float64
-PyClaw with numpy, order 2) on dyadic data, so the transcription is not only read but run against the code it
-copies; that comparison is to 1e-12, since the float step rounds."""
+The vendored step itself, run on exact rationals (pyclaw_step.pyclaw(True), order 2, from arbitrary cells), is
+also compared with both, cell for cell and exactly, so the transcription is not only read but run against the code
+it copies."""
 from __future__ import annotations
 
 import itertools
@@ -40,7 +40,6 @@ import types
 from fractions import Fraction as Fr
 from pathlib import Path
 
-import numpy
 import pytest
 
 from physverify.schemes import checks, replay
@@ -212,40 +211,43 @@ def test_efix_branch_is_exercised():
 
 # --- the transcription against the vendored float step ----------------------------------------------------------
 
-def vendored_float_step(cells: list, lam: float, limiter: int) -> list:
-    """One step of the vendored ClawSolver1D (Python kernel, order 2, limiters = `limiter`, efix True, BC.extrap
-    at both ends, dx = 1/len(cells)), in float64."""
+def vendored_exact_step(cells: list, lam: Fr, limiter: int) -> list:
+    """One step of the vendored ClawSolver1D on exact rationals, set up as pyclaw_step.run sets it up (Python
+    kernel, order 2, solver.limiters = `limiter`, fixed dt = lam dx, efix True, BC.extrap at both ends,
+    dx = 1/len(cells)), but from arbitrary cells instead of Riemann data."""
     from physverify.solvers import pyclaw_step
-    # ndarray.any (classic/solver.py line 359) imports numpy._core._methods on first use through the calling frame's
-    # __import__, which inside the bridge answers only from its table; one call out here caches it in numpy.
-    numpy.zeros(1).any()
-    P = pyclaw_step.pyclaw(False)
-    n = len(cells)
-    dx = 1.0 / n
+    E, P, n = pyclaw_step.Exact, pyclaw_step.pyclaw(True), len(cells)
+    dx = E(1, n)
     grid = types.SimpleNamespace(num_cells=[n], delta=[dx], dimensions=["x"], on_lower_boundary=[True],
                                  on_upper_boundary=[True], gauges=[])
     solver = P["ClawSolver1D"](riemann_solver=P["rp"], claw_package="clawpack.pyclaw")
-    solver.kernel_language, solver.order, solver.limiters, solver.dt_variable = "Python", 2, limiter, False
-    solver.dt_initial = solver.dt = lam * dx
-    solver.cfl_max = solver.cfl_desired = 10.0
+    solver.kernel_language, solver.order, solver.dt_variable = "Python", 2, False
+    solver.limiters = limiter
+    solver.dt_initial = solver.dt = E(lam) * dx
     solver.bc_lower[0] = solver.bc_upper[0] = P["BC"].extrap
     state = P["State"](types.SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
     state.problem_data["efix"] = True
-    state.q[0, :] = cells
+    state.q[0, :] = [E(c) for c in cells]
     solution = types.SimpleNamespace(state=state, states=[state], t=state.t, num_aux=state.num_aux)
-    solver.evolve_to_time(solution, lam * dx)
-    return [float(v) for v in state.q[0]]
+    solver.evolve_to_time(solution, E(lam) * dx)
+    out = list(state.q[0])
+    assert all(type(v) is E for v in out), "a cell left exact arithmetic"
+    return [Fr(v) for v in out]
 
 
 @pytest.mark.parametrize("limiter,number", [("minmod", 1), ("mc", 4), ("none", 0)])
 @pytest.mark.parametrize("lam", [Fr(1, 4), Fr(1, 2)])
-def test_transcription_matches_vendored_float_step(limiter, number, lam):
+def test_spec_and_transcription_equal_the_vendored_step_exactly(limiter, number, lam, updates):
+    """PyClaw's own order-2 step, run on exact rationals, against the spec's update and the transcription: equal
+    in every cell (ghost cells by BC.extrap: two copies of the end cell). |u| <= 2 and lam <= 1/2 keep the CFL
+    number at most 1, PyClaw's default cfl_max."""
     rng = random.Random(7)
-    for _ in range(20):
+    for _ in range(6):
         cells = [Fr(rng.randint(-8, 8), 4) for _ in range(12)]
         cells[3] = cells[4]                                           # a zero wave
         cells[7], cells[8] = Fr(-1), Fr(1)                            # a transonic rarefaction
-        got = vendored_float_step([float(c) for c in cells], float(lam), number)
-        pad = [cells[0]] * 2 + cells + [cells[-1]] * 2                # BC.extrap with two ghost cells
-        want = [pyclaw_order2(pad[i:i + 5], lam, limiter) for i in range(len(cells))]
-        assert numpy.allclose(got, [float(w) for w in want], rtol=0, atol=1e-12), (cells, got, want)
+        got = vendored_exact_step(cells, lam, number)
+        pad = [cells[0]] * 2 + cells + [cells[-1]] * 2
+        windows = [pad[i:i + 5] for i in range(len(cells))]
+        assert got == [pyclaw_order2(w, lam, limiter) for w in windows], cells
+        assert got == [spec_value(updates[limiter], w, lam) for w in windows], cells
