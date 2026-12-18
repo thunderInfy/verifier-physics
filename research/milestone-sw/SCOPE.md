@@ -274,12 +274,15 @@ h = (1, 1, 1, 1), u = (-9/5, -9/5, 9/5, 9/5).
 - The negative middle state in L02's figure is real; it does not reach a cell average at an accepted step.
 - The same holds under the state CFL: here it equals PyClaw's ν.
 
-**R2 (wet, ν = 1/2).** N = 3, h = (961, 2401, 2401), u = (138, -21, -21). Wet: the largest u_r - u_l is 159 < 160.
+**R2 (wet, wave CFL ν = 1/2).** N = 3, h = (961, 2401, 2401), u = (138, -21, -21). Wet: the largest u_r - u_l is 159 < 160.
 
-- ν* = 257249129/591050529 ≈ 0.4352 < 1/2 (CHECKED).
-- At ν = 1/2 the vendored step is accepted (cflmax = 1/2), and **h'_0 = -76552271/535378 ≈ -142.987** (CHECKED).
-- The vendored h'_0 = 0 exactly at ν = ν* (CHECKED).
-- Under the state CFL this data needs 532701520/591050529 ≈ 0.9013 (INFO).
+The maximum absolute Roe wave speed is S = 6529/80 and M = max_j (|u_j| + c_j) = 169.
+The state CFL is λM = ν M/S. We compare two time steps (CHECKED by [roe_wet.py](roe_wet.py)).
+
+- At the **zero-depth threshold** ν* = 257249129/591050529 ≈ 0.4352, the state CFL is
+  ν* M/S = 532701520/591050529 ≈ 0.9013 and h'_0 = 0 exactly.
+- At **wave CFL ν = 1/2** the state CFL is M/(2S) = 6760/6529 > 1. PyClaw accepts the step
+  (cflmax = 1/2) and **h'_0 = -76552271/535378 ≈ -142.987**.
 
 So Roe breaks positivity in the region where the classic weight argument would hold for HLL.
 
@@ -417,6 +420,9 @@ CHECKED). These docstrings give no positivity or CFL guarantee.
 
 ## f. Lean statements (statements only, not compiled; no proofs written)
 
+**Historical design note.** “No proofs written” describes the original sketches below. The current
+[ShallowWaterHLL.lean](../../lean/PhysVerify/ShallowWaterHLL.lean) contains the HLL proofs and the Roe R3 example.
+
 The statements work over an ordered field, with periodic cells `ZMod N` as in `lean/PhysVerify/Harten.lean`
 (`hartenStep`, l.61-62). Square roots are abstracted as hypotheses: `c j` with `0 ≤ c j` and
 `c j ^ 2 = g * h j`; `r j` (= sqrt h_j) with `0 ≤ r j` and `r j ^ 2 = h j`; `cb j` (cbar at j+1/2) with `0 ≤ cb j`
@@ -507,6 +513,9 @@ example :
 
 ## g. What the verifier would print
 
+**Historical design note.** The verdicts, gaps and search status below describe the original proposal.
+See [docs/systems.md](../../docs/systems.md) for the current HLL Lean citation and Roe counterexamples.
+
 The verifier's systems (docs/spec-format.md §1.2, l.108-120) are given by a three-point `scheme.numerical_flux` or
 `scheme.update` in `hL, mL, hR, mR` (or `hm1, h0, hp1, …`). The domain is at most `{"h": "positive"}`, the only
 constraint accepted (l.116-117). Depth positivity is the claim kind `positive_depth_under_cfl`:
@@ -530,7 +539,7 @@ The CFL there is the state CFL, not PyClaw's ν.
 | "In real arithmetic PyClaw's HLL step keeps h > 0 under exact CFL ≤ 1" (state CFL, which equals PyClaw's ν for HLL by section b) | **UNKNOWN**: no Lean citation of section f's theorem exists, and the LP check cannot express the speeds (gaps 1-3) | VERIFIED would need either a compiled `pyclaw_hll_depth_pos` / `hll_speed_le_state` cited, or the exact check to accept the HLL flux |
 | the same at CFL ≤ 1/2 | UNKNOWN, same reasons | the weight form is easier but not simpler for the LP: same square roots |
 | "PyClaw's Roe step keeps h > 0 under CFL ≤ 1" | **REFUTED** once a Roe spec can be stated: R3 is an exact positive 3-cell stencil state, (49, 289, 961), u = (-155/2, -155/2, 31/2), λ = 2/189, at state CFL exactly 1, with h'_1 = -121/400. The run replays through the vendored solver (the test does this) | the cells i-1, i, i+1 of R3 give the same h'_1 as the periodic run, because h'_1 reads only interfaces 1/2 and 3/2. D is a second stencil, (1, 49, 289), u = (-102, -102, 51/2), λ = 1/109 |
-| "… under CFL ≤ 1/2" (Roe) | REFUTED the same way by R2, if the claim's CFL is PyClaw's ν. Under the state CFL, R2 needs 0.9013, and a witness at state CFL ≤ 1/2 is NOT COVERED (not searched) | the verifier's CFL is the state CFL, so the claim must say which one |
+| "… under CFL ≤ 1/2" (Roe) | REFUTED by R2 at wave CFL ν = 1/2, where the state CFL is 6760/6529 > 1 and h'_0 < 0. R2 reaches h'_0 = 0 at state CFL ≈ 0.9013. State CFL ≤ 1/2 was NOT COVERED (not searched at the time) | the verifier's CFL is the state CFL, so the claim must say which one |
 | HLL positivity with a dry cell, h ≥ 0 | NOT_APPLICABLE (domain must be h > 0) | section d: PyClaw returns NaN there, so no depth claim survives a dry cell |
 | "HLL is positively conservative" ([L02] p.329, from [122]) | UNKNOWN: the source is not read, so the hypotheses and CFL are not known | L02 states it for the Euler equations; section b is the shallow-water proof |
 
@@ -566,7 +575,17 @@ NOT COVERED overall:
 
 ## Open questions
 
-- Is there a Roe witness at state CFL ≤ 1/2? It was not searched. R2 sits at state CFL 0.9013, PyClaw ν 1/2.
+**Resolved for one Roe step.** With positive input depths alone, [ROE_CFL.md](ROE_CFL.md) gives negative
+depth at arbitrarily small positive state CFL. If every exact interface solution is wet,
+[ROE_WET.md](ROE_WET.md) proves strict positivity at state CFL ≤ 1/2. In R2, cell 0 reaches zero depth at
+state CFL ≈ 0.9013. At wave CFL 1/2 its depth is negative and the state CFL is 6760/6529 > 1.
+
+**Open for two Roe steps.** Starting with wet exact interfaces, can the second step produce negative
+depth if the state CFL is at most 1/2 at the start of each step? See [ROE_STEPS.md](ROE_STEPS.md).
+
+**Other questions from the original proposal.** The HLL spec now exists. The LP check returns
+`UNKNOWN` on division by a square root ([docs/systems.md](../../docs/systems.md)).
+
 - Does the gap-1 relation make the LP check fail on HLL, or would z_j alone already suffice for a weaker bound
-  (e.g. ν ≤ 1/2 with the max over the stencil)? This is NOT COVERED until someone writes the spec.
+  (e.g. ν ≤ 1/2 with the max over the stencil)?
 - What does [122] prove, under what CFL? UNVERIFIED.
