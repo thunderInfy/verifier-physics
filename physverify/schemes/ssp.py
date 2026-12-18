@@ -548,19 +548,20 @@ _LINEAR_EQ = ("the update is linear: u^{n+1}_i = sum_k R_k(nu) u_{i+k}^n, with R
               "polynomial applied to the forward-Euler operator; with every R_k >= 0 it keeps positivity (any sum S = "
               "sum_k R_k), the total variation if S <= 1 (TV(u^{n+1}) <= S TV(u^n)) and the global maximum principle if "
               "S = 1 (a convex combination of shifts); a negative R_k(nu) breaks positivity and, with S = 1, the "
-              "maximum principle on the unit data e_k, and TVD on the box data of width w on N >= 2w periodic cells")
+              "maximum principle on the unit data e_k, and TVD on the box data of width w on N >= 2w periodic cells; "
+              "with S(nu) != 1 a constant state c goes to S(nu) c, which breaks the maximum principle whatever the "
+              "signs of the R_k")
 
 
 def _sum_condition(prop: str, S: list, cfl: Fraction) -> str:
-    """'' if S(nu) = sum_k R_k(nu) meets what `prop` needs on [0, cfl], else the reason it does not.
+    """'' if S(nu) = sum_k R_k(nu) meets what `prop` needs on [0, cfl], else the reason it does not (UNKNOWN).
     positivity: nothing (a non-negative combination of non-negative values is non-negative).
-    max_principle: S = 1, since with S != 1 a constant state c is not kept (it goes to S c).
-    tvd: S <= 1, since TV(sum_k R_k shift_k u) <= sum_k R_k TV(shift_k u) = S TV(u) for R_k >= 0."""
-    if prop == "positivity" or S == [Fraction(1)] or cfl == 0:
+    tvd: S <= 1, since TV(sum_k R_k shift_k u) <= sum_k R_k TV(shift_k u) = S TV(u) for R_k >= 0; a sum
+    above 1 decides nothing (constant data have TV 0).
+    max_principle needs S = 1 but is not decided here: with S not identically 1 a constant state c goes to
+    S(nu) c, an exact counterexample, and ssp_linear refutes it by `_constant_refutation` before this."""
+    if prop != "tvd" or S == [Fraction(1)] or cfl == 0:
         return ""
-    if prop == "max_principle":
-        return (f"sum_k R_k(nu) = {U.show(S)}, not 1: the convex-combination reading needs constants preserved "
-                "(a consistent forward-Euler step)")
     d = U.nonneg_on(U.add([Fraction(1)], [-x for x in S]), Fraction(0), cfl)
     if d["nonneg"]:
         return ""
@@ -590,9 +591,13 @@ def ssp_linear(spec: dict) -> dict:
     """Exact for linear constant-coefficient schemes: expand R(nu D) in the shift, decide every coefficient
     R_k(nu) >= 0 on [0, cfl] (Bernstein, else square-free + Sturm); a negative one gives exact data on
     which one Runge-Kutta step (computed stage by stage) breaks the property. R_k >= 0 alone is not enough:
-    the sum S(nu) = sum_k R_k(nu) must be 1 for max_principle and <= 1 for tvd (`_sum_condition`; UNKNOWN
-    otherwise, as linear._tvd_setup does). The verdict is about the new step u^{n+1}; intermediate stages
-    are not constrained."""
+    the sum S(nu) = sum_k R_k(nu) must be 1 for max_principle and <= 1 for tvd. For max_principle with S not
+    identically 1 (and cfl > 0) the check refutes first, whatever the signs of the R_k: the constant state
+    goes to S(nu) times itself (`_constant_refutation`, exact). For tvd a sum above 1 somewhere on [0, cfl]
+    gives UNKNOWN (`_sum_condition`, as linear._tvd_setup does; constant data have TV 0 and prove nothing).
+    Every witness is on a periodic grid: specs state no boundary condition, and the linear checks run on
+    periodic grids by convention (docs/spec-format.md). The verdict is about the new step u^{n+1};
+    intermediate stages are not constrained."""
     got, bad = _config(spec, "ssp_linear")
     if bad:
         return bad
@@ -619,6 +624,8 @@ def ssp_linear(spec: dict) -> dict:
     S = U.trim(S)
     wit = {"stability polynomial": U.show(gam, "z"), "R_k(nu)": {str(k): U.show(p) for k, p in sorted(R.items())},
            "sum_k R_k(nu)": U.show(S)}
+    if prop == "max_principle" and cfl > 0 and S != [Fraction(1)]:
+        return _constant_refutation(spec, K, a, R, S, cfl, claim, wit)
     why = _sum_condition(prop, S, cfl)
     if why:
         return result("ssp_linear", UNKNOWN, claim, why, wit)
@@ -718,6 +725,61 @@ def _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit, sum_one: bool = T
     return result("ssp_linear", REFUTED, claim,
                   f"R_{k}(nu) = {U.ev(R[k], nu)} < 0 at nu = {nu}; on the periodic state {[str(x) for x in u]} one step "
                   f"gives {[str(x) for x in v]}: {why}", wit, [_LINEAR_EQ])
+
+
+def _off_one(S: list, cfl: Fraction) -> Fraction:
+    """A rational nu in (0, cfl] with S(nu) != 1, for S not identically 1 and cfl > 0: nu = cfl when
+    S(cfl) != 1, else the simplest rational of (0, cfl) with S(nu) != 1, simplest meaning the smallest
+    denominator q, then the smallest numerator p (Stern-Brocot order; the first candidate is
+    `_simplest_between(0, cfl)`). S - 1 is a non-zero polynomial with S(0) = 1, so it has at most deg S roots
+    and the walk stops after at most deg S + 1 candidates."""
+    if U.ev(S, cfl) != 1:
+        return cfl
+    q = cfl.denominator // cfl.numerator + 1                   # the smallest q with 1/q < cfl
+    while True:
+        p = 1
+        while Fraction(p, q) < cfl:
+            if Fraction(p, q).denominator == q and U.ev(S, Fraction(p, q)) != 1:
+                return Fraction(p, q)
+            p += 1
+        q += 1
+
+
+def _constant_refutation(spec, K, a, R, S, cfl, claim, wit) -> dict:
+    """max_principle with S = sum_k R_k not identically 1: at nu = `_off_one`(S, cfl) the constant periodic
+    state c (1 if S(nu) > 1, -1 if S(nu) < 1) goes to S(nu) c, whose maximum exceeds c. Exact: S(nu) and the
+    step are rationals, the step is computed by replay.py from the update as the spec writes it and must
+    equal S(nu) c in every cell. Periodic grid of N = the stencil width of R (at least 1); constant data are
+    admissible under any boundary that copies grid states, and specs state no boundary condition."""
+    nu = _off_one(S, cfl)
+    try:
+        replay.in_range("nu", nu, 0, cfl)
+        replay.require("nu is positive", 0, "<", nu)
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("ssp_linear", ex, claim, wit)
+    s = U.ev(S, nu)
+    c = Fraction(1) if s > 1 else Fraction(-1)
+    ks = sorted(R)
+    n = max(ks[-1] - ks[0] + 1, 1)
+    u = [c] * n
+    try:          # the step by replay.py, from the update as the spec writes it
+        v = replay.rk_step(intern(checks.update(spec)), K, u, nu / replay.speed(checks.pde_flux(spec)))
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("ssp_linear", ex, claim, wit)
+    wit.update(constant={"S(nu)": U.show(S), "nu": str(nu), "S at nu": str(s), "c": str(c)},
+               counterexample={"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(nu / a),
+                               "u^{n+1}": [str(x) for x in v]})
+    if v != [s * c] * n:
+        return result("ssp_linear", UNKNOWN, claim, "the stage-by-stage step of a constant state is not S(nu) times it "
+                      "(a bug in this check)", wit)
+    why = _violates("max_principle", u, v)
+    if not why:
+        return result("ssp_linear", UNKNOWN, claim, f"S({nu}) = {s} != 1 but the constant state did not break "
+                      "max_principle (a bug in this check)", wit)
+    return result("ssp_linear", REFUTED, claim,
+                  f"sum_k R_k(nu) = S(nu) = {U.show(S)} is {s} != 1 at nu = {nu}: the constant periodic state "
+                  f"{[str(x) for x in u]} goes to {[str(x) for x in v]}, whose maximum {max(v)} exceeds {c} ({why})",
+                  wit, ["periodic grid", _LINEAR_EQ])
 
 
 def ssp_violation(spec: dict) -> dict:

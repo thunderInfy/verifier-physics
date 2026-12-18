@@ -300,11 +300,12 @@ GROW, DAMP, FLUX = "u0 - lam*a*(u0 - um1) + lam*u0/10", "u0 - lam*a*(u0 - um1) -
 
 
 @pytest.mark.parametrize("update, prop, linear, violation, verdict", [
-    # sum_k R_k(nu) = R(nu/10) > 1: neither property is decided by ssp_linear; ssp_violation refutes both
-    (GROW, "max_principle", "UNKNOWN", "REFUTED", "REFUTED"),
+    # sum_k R_k(nu) = R(nu/10) > 1: the constant state 1 grows, so ssp_linear refutes max_principle; it does not
+    # decide tvd (constant data have TV 0); ssp_violation refutes both
+    (GROW, "max_principle", "REFUTED", "REFUTED", "REFUTED"),
     (GROW, "tvd", "UNKNOWN", "REFUTED", "REFUTED"),
-    # sum_k R_k(nu) = R(-nu/10) < 1: a constant state is not kept, so no maximum principle ...
-    (DAMP, "max_principle", "UNKNOWN", "REFUTED", "REFUTED"),
+    # sum_k R_k(nu) = R(-nu/10) < 1: a constant state is not kept (-1 goes up), so no maximum principle ...
+    (DAMP, "max_principle", "REFUTED", "REFUTED", "REFUTED"),
     # ... but TV(u^{n+1}) <= S TV(u^n) <= TV(u^n): a damped TVD step is TVD
     (DAMP, "tvd", "VERIFIED", "UNKNOWN", "VERIFIED"),
     (DAMP, "positivity", "VERIFIED", "UNKNOWN", "VERIFIED"),
@@ -316,15 +317,18 @@ GROW, DAMP, FLUX = "u0 - lam*a*(u0 - um1) + lam*u0/10", "u0 - lam*a*(u0 - um1) -
 def test_ssp_linear_guards_the_coefficient_sum(update, prop, linear, violation, verdict):
     """Non-negative R_k keep max_principle only if sum_k R_k = 1 and tvd only if sum_k R_k <= 1 (positivity
     needs nothing). Before the guard the first three rows were VERIFIED by ssp_linear and REFUTED by
-    ssp_violation, an INCONSISTENT claim."""
+    ssp_violation, an INCONSISTENT claim; the guard made ssp_linear UNKNOWN on them, and since 2026-12-18
+    max_principle with a sum other than 1 is REFUTED by constant data."""
     got = _probe(update, prop)
     st = got["checks"]
     assert (st["ssp_linear"]["status"], st["ssp_violation"]["status"], got["verdict"]) == (linear, violation, verdict)
     detail = st["ssp_linear"]["detail"]
     if update == FLUX:
         assert "sum_k R_k = 1" in detail and st["ssp_linear"]["witness"]["sum_k R_k(nu)"] == "1"
+    elif linear == "REFUTED":
+        assert "the constant periodic state" in detail
     elif linear == "UNKNOWN":
-        assert ("not 1" if prop == "max_principle" else "needs the sum <= 1") in detail
+        assert "needs the sum <= 1" in detail
     elif prop == "tvd":
         assert "<= 1 on [0, 1/2]" in detail
     else:
@@ -339,6 +343,64 @@ def test_ssp_linear_tvd_below_one_with_a_negative_coefficient_is_not_a_bug():
     assert "bug" not in st["ssp_linear"]["detail"] and st["ssp_violation"]["status"] == "REFUTED"
     st = _probe(DAMP, "tvd", "2")["checks"]          # here the box data do raise it
     assert st["ssp_linear"]["status"] == st["ssp_violation"]["status"] == "REFUTED"
+
+
+@pytest.mark.parametrize("update, s, c", [(GROW, "50461/48000", "1"), (DAMP, "45659/48000", "-1")])
+def test_ssp_linear_refutes_max_principle_with_constant_data(update, s, c):
+    """S(nu) = sum_k R_k(nu) != 1 at nu = cfl = 1/2: the constant periodic state c (1 if S > 1, -1 if S < 1)
+    goes to S(nu) c, above c. The witness is exact: every number a Fraction string."""
+    sl = _probe(update, "max_principle")["checks"]["ssp_linear"]
+    assert sl["status"] == "REFUTED" and "periodic grid" in sl["assumptions"]
+    wit = sl["witness"]
+    S = Fraction(s)
+    assert wit["constant"] == {"S(nu)": wit["sum_k R_k(nu)"], "nu": "1/2", "S at nu": s, "c": c}
+    ce = wit["counterexample"]
+    n = len(ce["periodic state u^n"])
+    assert n >= 1 and ce["periodic state u^n"] == [c] * n and ce["nu"] == "1/2" and ce["lam"] == "1/2"
+    assert ce["u^{n+1}"] == [str(S * Fraction(c))] * n and max(Fraction(x) for x in ce["u^{n+1}"]) > Fraction(c)
+    for x in [*ce["periodic state u^n"], *ce["u^{n+1}"], ce["nu"], ce["lam"], s]:
+        assert re.fullmatch(r"-?\d+(/\d+)?", x), x                 # exact rationals, no decimal point
+    assert f"S(nu) = {wit['sum_k R_k(nu)']} is {s} != 1 at nu = 1/2" in sl["detail"]
+
+
+def test_ssp_linear_max_principle_off_one_fallback():
+    """S(cfl) = 1 but S is not identically 1: SSPRK(2,2) on a forward-Euler step with sum_k d_k = -1 has
+    S(nu) = R(-nu) = 1 - nu + nu^2/2, S(2) = 1; the check takes the simplest rational of (0, 2) off the roots,
+    nu = 1 (S(1) = 1/2), and refutes with c = -1."""
+    spec = {"name": "probe", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"update": "u0 - lam*a*(u0 - um1) - lam*u0"}, "named_claims": ["ssp_preserves"],
+            "claims": {"ssp": {"method": "ssprk22", "property": "max_principle", "cfl": "2"}}}
+    sl = {r["check"]: r for r in schemes.check(spec)["checks"]}["ssp_linear"]
+    assert sl["status"] == "REFUTED", sl["detail"]
+    assert sl["witness"]["constant"] == {"S(nu)": "1 + -nu + (1/2)*nu^2", "nu": "1", "S at nu": "1/2", "c": "-1"}
+    assert set(sl["witness"]["counterexample"]["u^{n+1}"]) == {"-1/2"}
+    # the walk itself: S - 1 = nu (nu - 1)(nu - 2) vanishes at cfl = 2 and at the simplest candidate 1
+    S = U.add([Fraction(1)], U.mul(U.mul([Fraction(0), Fraction(1)], [Fraction(-1), Fraction(1)]),
+                                   [Fraction(-2), Fraction(1)]))
+    assert U.ev(S, Fraction(2)) == U.ev(S, Fraction(1)) == 1
+    assert ssp._off_one(S, Fraction(2)) == Fraction(1, 2)
+    for cfl in (Fraction(1), Fraction(1, 2), Fraction(2, 3), Fraction(7, 3), Fraction(1, 1000)):
+        # S - 1 = nu^2 (nu - cfl): S(cfl) = 1, and the first candidate, the simplest rational of (0, cfl), is no root
+        T = U.add([Fraction(1)], U.mul([Fraction(0), Fraction(0), Fraction(1)], [-cfl, Fraction(1)]))
+        assert ssp._off_one(T, cfl) == ssp._simplest_between(Fraction(0), cfl)
+    assert ssp._off_one([Fraction(1), Fraction(1)], Fraction(3, 7)) == Fraction(3, 7)      # S(cfl) != 1: cfl itself
+
+
+@pytest.mark.parametrize("update", [GROW, DAMP])
+def test_ssp_linear_max_principle_refutation_edges(update):
+    """cfl = 0 keeps VERIFIED (dt = 0); tvd on the same schemes is not refuted by constant data."""
+    assert _probe(update, "max_principle", "0")["checks"]["ssp_linear"]["status"] == "VERIFIED"
+    tvd = _probe(update, "tvd")["checks"]["ssp_linear"]
+    assert "constant" not in tvd["witness"]
+    assert tvd["status"] == ("UNKNOWN" if update == GROW else "VERIFIED")
+
+
+def test_constant_refutation_has_no_float():
+    """The refute path is exact: no float, no tolerance in the helper or the nu rule."""
+    import inspect
+    for f in (ssp._constant_refutation, ssp._off_one):
+        src = inspect.getsource(f)
+        assert "float(" not in src and "1e-" not in src and "math." not in src and "isclose" not in src
 
 
 def test_forward_euler_form():
