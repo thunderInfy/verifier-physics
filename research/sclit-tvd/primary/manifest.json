@@ -1,0 +1,57 @@
+{
+  "protocol": 1,
+  "pins": {
+    "results_full.json": "b479b6d0bde0ad4cae40934d86c523a3c89ecab901e523e9e1ea2fb201fcf0e3",
+    "gen.py": "80607081556b7f3bffee6d3bf380e2dd129d0fb3aa6245d2fcf55278ebddb0da",
+    "tvd_encoder.py": "7e4e855bd2ea2b45c68a0caa076cb43b5dea4e86febab2756ecd9a8e465a3c4d",
+    "tvd_check.py": "e113b7284d3128b4bd1a10c9a4d3be95677205835b55ff41a3439301d6e45106",
+    "input.json": "d8d7bece4e64fc81bb951074b3c06641c14e022a69bfec434e3e3a15b35ceee2",
+    "queries.json": "494d56782dba6f1a139f53e963ae81b752ca31dc28e48e5c0e174ac4114268c1"
+  },
+  "wheels": {
+    "z3-solver": "5.4.1.0",
+    "cvc5": "1.4.2"
+  },
+  "count": 72,
+  "input_sha256": "d8d7bece4e64fc81bb951074b3c06641c14e022a69bfec434e3e3a15b35ceee2",
+  "queries_sha256": "494d56782dba6f1a139f53e963ae81b752ca31dc28e48e5c0e174ac4114268c1",
+  "attempts_sha256": "da48df25d9617bc95bcb4c09f095839aa976446791f5519738caa6670bd8dd65",
+  "report_sha256": "9f336c3f067ce98670354567ffe4c32bab49247aacf107b6f588a1d17715bcad",
+  "cpu": {
+    "model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cpu": 0,
+    "cache": "uncontrolled, no flush",
+    "contention": "uncontrolled",
+    "load1_start": 3.2841796875,
+    "load1_end": 3.220703125
+  },
+  "python": "3.12.3",
+  "phases": {
+    "extract": {
+      "wall_ns": 1260654881,
+      "cpu_ns": 1257597593
+    },
+    "encode": {
+      "wall_ns": 21119439,
+      "cpu_ns": 21122578
+    },
+    "validate": {
+      "wall_ns": 44898458,
+      "cpu_ns": 44758900
+    },
+    "collect": {
+      "wall_ns": 13978971608,
+      "cpu_ns": 307395965
+    },
+    "check": {
+      "wall_ns": 71971661,
+      "cpu_ns": 71968911
+    },
+    "compare": {
+      "wall_ns": 23246258,
+      "cpu_ns": 23248824
+    }
+  },
+  "total_wall_ns": 15443282166,
+  "total_cpu_ns": 14967698994
+}
