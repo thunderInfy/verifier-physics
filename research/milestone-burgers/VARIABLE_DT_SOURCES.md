@@ -248,6 +248,54 @@ BV on the whole line with cell-average initial values. The run's Riemann data (�
 finite domain with extrapolation boundaries. For the fixed run the link closes that gap with H10's argued reduction
 (H10_REDUCTION.md, cones at fixed λ) and H11's `bc_certificate` (N = T/Δt). Both are built for a fixed Δt, and for the
 variable run the link leaves them undecided (NOT CERTIFIED). So the hypotheses our link decides do not yet include
-everything [Sa] or [OS] needs, and **NOT COVERED stays**. A proposal to close the gap follows in the next section, if
-one is added. The reading also has limits: the displayed formulas of [OS] and [Sa] were read from OCR only (page
+everything [Sa] or [OS] needs, and **NOT COVERED stays**. A proposal to close the gap follows in the next section.
+The reading also has limits: the displayed formulas of [OS] and [Sa] were read from OCR only (page
 images not viewed), and the 1D reading of [Sa] rests on its "We lose no generality by doing this".
+
+## Coverage proposal (not implemented)
+
+A proposal only: no code, test, verdict or coverage changes. Its aim is to let the variable run be COVERED (argued)
+the way the fixed run is, with [Sa] Theorem III in place of [CM]/[S] for the time steps. Every step below is to be
+built and checked first. Until then the run stays NOT COVERED.
+
+1. **H11 for a variable step.** The `bc_certificate` proof (physverify/solvers/hypotheses.py, module docstring) counts
+   steps. It asks that each step update cell i from cells i − 1, i, i + 1 by the same floating-point operations at
+   every cell, and nowhere that Δt be the same from step to step. Within one step of the variable run every cell
+   uses that step's Δt_n, so the proof carries over with N = the number of logged accepted steps, read from the H7v
+   step log, in place of T/Δt. The run: N = 60 ≤ 100 constant cells on each side of x0 = 0, so CERTIFIED. To check
+   when it is built: that a rejected attempt leaves q unchanged (the step is redone from the saved state), so that
+   only accepted steps count. H7v already assumes this ("their result was thrown away").
+2. **H10's reduction for one run.** H10_REDUCTION.md step 1 (the certificate) and steps 3, 5 and 6 do not use Δt.
+   Step 6's L1 contraction holds step by step for each Δt_n at which the step is monotone (c_n ≤ 1, from H7v). Both
+   cones are computed as now, with N from the log. Scheme cone: N·Δx = 60 · 1/100 = 0.6. PDE cone: max|f'|·T = 1 · 1/2
+   = 0.5. Both lie inside [−1, 1] on each side of x0 = 0. Then `data_class` can be decided for the variable run, as
+   it is for the fixed run: L∞ and BV exactly, L1 argued.
+3. **Step 2 of the reduction needs a family hypothesis.** It fixes R > (U − L) + T/λ, "one R [for] every Δx of a
+   refinement at that λ". For a variable step the bound becomes R > (U − L) + sup_h N_h·Δx_h over the refinement
+   family. [Sa] puts no lower bound on Δt^n, so a family whose steps shrink faster than Δx has N_h·Δx_h → ∞, and no one
+   R works. The reduction therefore needs its own hypothesis: N_h·Δx_h bounded over the family (for instance, Δt_n/Δx
+   bounded below except for a final step clipped to hit T). That is class (c), like H7's "refinement at fixed λ".
+   For one run it is the number 0.6 above.
+4. **Cite [Sa] Theorem III for v0** in H10_REDUCTION.md step 4: the run from compactly supported v0 converges in
+   L∞(L1(ℝ); [0, T]) when (2.4) holds uniformly as δ → 0. For the Godunov flux of Burgers, (2.4) ⇔ max c_n* ≤ 1, the
+   H7v starred form with s_0* = ‖v0‖∞ = ‖u0‖∞. That is exact on the run's logged steps (max c_n* ≈
+   0.90000000000000013), and "uniformly as δ → 0" is class (c). [OS] Theorem 3 is the local alternative (H7v's c_n ≤ 1
+   per step), but its reduction to |f'| is a remark (Remark 2), and its (4.5) was not read exactly. Convergence
+   only: no rate is claimed from [Sa] Theorem IV until its estimate is read from a page image.
+5. **A route in the report, not a new verdict for H7.** H7 (fixed λ) stays REFUTED for the variable run. The run
+   would be covered through an alternative H7 route, "[Sa] Theorem III: variable Δt^n with (2.4)", holding when H7v's
+   starred form passes with c_max ≤ 1, H11 is CERTIFIED with N from the log, and H10 passes as in item 2. The H6 line
+   (`cfl_bound`, fixed ratio) would be replaced by H7v's starred form on that route. The hypotheses shared with the
+   fixed run (H1-H5, H8, H9) are unchanged.
+
+Doubts to settle before any of this is built:
+
+- The OCR-only formulas: [Sa] (2.4) (≤ or <), its u0 class "L∞ ∩ L1 ∩ BV" and Theorem IV, and [OS] (4.5)-(4.7).
+  These need page images, from a library copy or another mirror; ams.org returns 403 and archive.org is not reachable
+  from this machine.
+- The 1D reading of [Sa], from "We lose no generality by doing this" (the paper works in ℝ^2). [OS] is 1D.
+- [Sa]'s condition takes its speed over ‖u0‖∞ for all n (c_n*). PyClaw's cfl_desired controls a wave-speed Courant
+  number per step, closer to c_n. For this run the two maxima are both ≈ 9/10 (tests/test_per_step_cfl.py checks
+  s_n ≤ s_0* = 1 at every step and max c_n* ≥ max c_n), but under the same setting a decaying solution can take steps with c_n* > 1.
+  Then [Sa] fails and only [OS]'s local form could serve.
+- Float rounding inside a step is not modelled, as for the fixed run.
