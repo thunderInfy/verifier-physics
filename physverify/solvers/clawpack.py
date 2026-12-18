@@ -1827,9 +1827,9 @@ def _bound_flux(required: dict, efix: bool | None) -> tuple[str | None, str]:
     expr = scheme["numerical_flux"]
     # With the entropy fix on, both known substitutions admit exact counterexamples.
     # In particular, never certify the Roe substitution as Godunov when the fix is off.
-    if expr == GODUNOV_SQUARE or (efix is True and expr in (ENGQUIST_OSHER, ROE_NO_FIX)):
+    if expr in (GODUNOV_SQUARE, GODUNOV_BURGERS) or (efix is True and expr in (ENGQUIST_OSHER, ROE_NO_FIX)):
         return expr, ""
-    return None, "unsupported spec_scheme.scheme.numerical_flux for godunov; expected the Burgers square form"
+    return None, "unsupported spec_scheme.scheme.numerical_flux for godunov; expected the Burgers square or max form"
 
 
 def link(setup, required: dict, function: str | None = None) -> dict:

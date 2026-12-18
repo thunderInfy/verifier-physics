@@ -48,7 +48,9 @@ def test_same_slug_name_and_bound_different_flux(tmp_path, capsys, slug, pt, sol
     result = K.link(SETUP, binding)
     assert result["exit"] == 1 and list(result["summary"]["not met"]) == ["H9"]
     line = implied(result)
-    assert line["verdict"] == "REFUTED" and scheme(spec)["scheme"]["numerical_flux"] in line["claim"]
+    expr = scheme(spec)["scheme"]["numerical_flux"]
+    assert line == K.implied_flux_matches(expr, True)
+    assert line["verdict"] == "REFUTED" and expr in line["claim"]
     cx = line["counterexample"]
     assert (cx["point"], cx["implied flux"], cx["spec flux"]) == (f"(uL, uR) = {pt}", solver, expected)
 
@@ -60,17 +62,35 @@ def test_same_slug_name_and_bound_different_flux(tmp_path, capsys, slug, pt, sol
         assert ("spec" in cli) == (option == "--spec")
 
 
-def test_link_checks_the_generated_square_form_with_both_efix_settings():
-    binding = S.numerics_config(S.loads(SPEC.read_bytes()))
+@pytest.mark.parametrize("source,formula,faces", [
+    ("godunov", K.GODUNOV_SQUARE, 13),
+    ("godunov-max-form", K.GODUNOV_BURGERS, 17),
+])
+@pytest.mark.parametrize("efix,fixture", [
+    (True, "setup_fixed_step.py"), (False, "setup_fixed_step_no_efix.py"),
+])
+def test_godunov_compares_the_supplied_form(tmp_path, capsys, source, formula, faces, efix, fixture):
+    spec = S.loads(SPEC.read_bytes())
+    scheme(spec)["scheme"] = scheme(spec, source)["scheme"]
+    binding = S.numerics_config(spec)
     expr = binding["spec_scheme"]["scheme"]["numerical_flux"]
-    assert expr == K.GODUNOV_SQUARE and expr != K.GODUNOV_BURGERS
-    for efix, setup in [(True, SETUP), (False, FIX / "setup_fixed_step_no_efix.py")]:
-        result = K.link(setup, binding)
-        assert implied(result) == K.implied_flux_matches(expr, efix)
-        assert result["exit"] == (0 if efix else 1)
-        if not efix:
-            cx = implied(result)["counterexample"]
-            assert (cx["point"], cx["implied flux"], cx["spec flux"]) == ("(uL, uR) = (-1, 2)", "1/2", "0")
+    assert binding["scheme"] == "godunov" and expr == formula
+    setup = FIX / fixture
+    result = K.link(setup, binding)
+    line = implied(result)
+    assert line == K.implied_flux_matches(expr, efix)
+    assert line["verdict"] == ("PASS" if efix else "REFUTED")
+    assert result["exit"] == (0 if efix else 1)
+    path, _ = write_binding(tmp_path, spec, binding)
+    assert K.main([str(setup), "--spec", str(path)]) == result["exit"]
+    output = capsys.readouterr().out
+    assert expr in line["claim"] and line["claim"] in output
+    if efix:
+        assert len(line["faces"]) == faces
+    else:
+        cx = line["counterexample"]
+        assert (cx["point"], cx["implied flux"], cx["spec flux"]) == ("(uL, uR) = (-1, 2)", "1/2", "0")
+        assert str(cx) in output
 
 
 @pytest.mark.parametrize("change", [
@@ -118,7 +138,7 @@ def test_matching_manifest_cannot_substitute_a_binding(tmp_path, capsys):
 
 @pytest.mark.parametrize("case,exit_code,status", [
     ("honest", 0, V.CERTIFIED), ("swap", 1, V.REFUTED), ("pde", 3, V.NOT_CERTIFIED),
-    ("params", 3, V.NOT_CERTIFIED), ("other slug", 3, V.NOT_CERTIFIED),
+    ("params", 3, V.NOT_CERTIFIED), ("other slug", 3, V.NOT_CERTIFIED), ("max", 0, V.CERTIFIED),
 ])
 def test_convergence_uses_selected_row_even_when_binding_names_another(tmp_path, capsys, case, exit_code, status):
     spec = S.loads(SPEC.read_bytes())
@@ -126,6 +146,8 @@ def test_convergence_uses_selected_row_even_when_binding_names_another(tmp_path,
     spec["solver_binding"]["scheme"] = other["slug"]
     if case == "swap":
         selected["scheme"], other["scheme"] = other["scheme"], selected["scheme"]
+    elif case == "max":
+        selected["scheme"] = scheme(spec, "godunov-max-form")["scheme"]
     elif case == "pde":
         spec["system"]["pde"]["flux"] = "u"
     elif case == "params":
@@ -175,9 +197,10 @@ def test_other_pde_with_matching_generated_config(tmp_path, capsys):
         assert line["verdict"] == "UNRESOLVED" and "pde" in line["why"]
 
 
-def test_no_efix_does_not_license_roe_under_the_godunov_slug():
+@pytest.mark.parametrize("slug", ["engquist-osher", "broken-roe-no-entropy-fix"])
+def test_no_efix_does_not_license_substitutions_under_the_godunov_slug(slug):
     spec = S.loads(SPEC.read_bytes())
-    scheme(spec)["scheme"] = scheme(spec, "broken-roe-no-entropy-fix")["scheme"]
+    scheme(spec)["scheme"] = scheme(spec, slug)["scheme"]
     spec["solver_binding"]["required"]["efix"] = False
     res = K.link(FIX / "setup_fixed_step_no_efix.py", S.numerics_config(spec))
     assert res["exit"] == 3 and implied(res)["verdict"] == "UNRESOLVED"
