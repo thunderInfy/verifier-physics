@@ -234,6 +234,8 @@ As a check, the vendored HLL step was run at ν = 1 exactly:
 
 Positivity at exact ν > 1 is **NOT COVERED**. PyClaw rejects a reported wave CFL above the default limit of 1.
 A [rejected HLL trial](ATTEMPTS.md#exact-hll-replay) can have negative depth.
+[HISTORY.md](HISTORY.md) extends strict positivity and conservation of mass and momentum to every
+finite accepted prefix of the pinned periodic HLL loop in real arithmetic.
 
 ### The verifier's state CFL (PROVEN; CHECKED)
 
