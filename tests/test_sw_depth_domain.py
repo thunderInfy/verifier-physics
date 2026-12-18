@@ -127,3 +127,26 @@ def test_zero_denominator_keeps_precedence():
     report = schemes.check(spec, riemann_grids=(10, 20))
     row = next(r for r in report["checks"] if r["check"] == "depth_positivity_exact")
     assert row["status"] == checks.MALFORMED and row["witness"]["denominator"] == "mL"
+
+
+@pytest.mark.parametrize("radicand,want", [
+    ("1+3*m0/(131769/1000000000)", checks.UNKNOWN),  # negative on aab
+    ("1-3*m0/(131769/1000000000)", checks.UNKNOWN),  # negative on bcc
+    ("3*(mp1-mm1)/(131769/1000000000)-2", checks.REFUTED),
+])
+def test_searched_witness_on_three_cells_with_copied_boundary(radicand, want):
+    spec = schemes.load(ROOT / "schemes/systems/broken-shallow-water-nonconservative.json")
+    spec["claims"]["riemann"]["cfl"] = "11/10"
+    hit = systems.depth_positivity_exact(spec)["witness"]["counterexample"]
+    assert hit["state"] == {
+        "lam": "1", "g": "1", "hm1": "121/1000000", "h0": "121/100", "hp1": "121/1000000",
+        "mm1": "-131769/1000000000", "m0": "0", "mp1": "131769/1000000000",
+    }
+    assert hit["cfl_numbers"] == ["11/10"] * 3
+    assert hit["h_i^{n+1}"] == "-10769/1000000000"
+
+    # The control has radicands 1, 4, 1 on aab, abc, bcc. It fails on aaa, ccc and periodic edges.
+    spec["scheme"]["update"][1] += f" + sqrt({radicand})"
+    row = _check(spec, want)
+    if want == checks.REFUTED:
+        assert row["witness"]["counterexample"] == hit
