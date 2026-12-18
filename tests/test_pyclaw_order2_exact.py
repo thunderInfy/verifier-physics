@@ -10,13 +10,14 @@ array layout). Order 1 is untouched: tests/test_pyclaw_step.py still regenerates
 from __future__ import annotations
 
 import struct
-import types
 from fractions import Fraction
+from pathlib import Path
 
 import numpy
 import pytest
 
 from physverify.solvers import pyclaw_step as P
+from physverify.solvers.clawpack import read_setup
 from physverify.solvers.pyclaw_step import Exact
 
 PROBLEMS = ((1, 0), (0, 1), (-1, 1), (1, -1))      # shock, rarefaction, transonic rarefaction, stationary shock
@@ -27,26 +28,10 @@ ABS_ULPS, VALUE_ULPS = 2, 8          # bounds; measured 1 and 4 (test_exact_roun
 
 
 def _solve(uL, uR, n, lam, steps, limiter, efix, exact):
-    """The vendored ClawSolver1D at order 2, Python kernel, fixed dt = lam/n, BC.extrap, burgers_1D_py; the cells
-    after every step."""
-    S = P.pyclaw(exact)
-    num = Exact if exact else float
-    dx = Exact(1, n) if exact else float(Fraction(1, n))
+    """pyclaw_step.run at order 2 (the vendored ClawSolver1D, Python kernel, fixed dt = lam/n, BC.extrap,
+    burgers_1D_py, uL left of x = 1/2): the cells after every step."""
     dt = Exact(lam) * Exact(1, n) if exact else float(Fraction(lam) / n)
-    grid = types.SimpleNamespace(num_cells=[n], delta=[dx], dimensions=["x"], on_lower_boundary=[True],
-                                 on_upper_boundary=[True], gauges=[])
-    solver = S["ClawSolver1D"](riemann_solver=S["rp"], claw_package="clawpack.pyclaw")
-    solver.kernel_language, solver.order, solver.dt_variable, solver.limiters = "Python", 2, False, limiter
-    solver.dt_initial = solver.dt = dt
-    solver.bc_lower[0] = solver.bc_upper[0] = S["BC"].extrap
-    state = S["State"](types.SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
-    state.problem_data["efix"] = efix
-    state.q[0, :] = [num(uL) if i < n // 2 else num(uR) for i in range(n)]
-    solution = types.SimpleNamespace(state=state, states=[state], t=state.t, num_aux=state.num_aux)
-    seen = []
-    solver.before_step = lambda s, st: seen.append(list(st.q[0]))
-    solver.evolve_to_time(solution, steps * dt)
-    return seen[1:] + [list(state.q[0])]
+    return P.run(uL, uR, n, dt, steps * dt, efix, exact, order=2, limiters=limiter)["steps"]
 
 
 PHI = {1: lambda th: max(Fraction(0), min(Fraction(1), th)),
@@ -184,3 +169,75 @@ def test_limiter_none_is_refused_by_the_python_kernel():
     for exact in (False, True):
         with pytest.raises(TypeError):
             _solve(1, 0, 8, LAMS[0], 1, None, True, exact)
+
+
+# ---------------------------------------------------------------- the plumbing: order and limiters through run,
+# step_log_params and logged_run
+
+FIXED = Path(__file__).resolve().parent / "fixtures/clawpack/setup_fixed_step.py"     # order 1, limiters 0, fixed dt
+
+
+def _config(**fields):
+    """read_setup of FIXED with fields replaced (a value: set at line 17; None: unset)."""
+    c = read_setup(FIXED)
+    for k, v in fields.items():
+        if v is None:
+            c.pop(k)
+        else:
+            c[k] = {"status": "set", "value": v, "line": 17}
+    return c
+
+
+def test_run_refuses_orders_the_python_kernel_does_not_have():
+    """The Python kernel runs anything but order 2 as order 1, so run refuses every order but 1 and 2."""
+    for order in (0, 3, True, 2.0):
+        with pytest.raises(ValueError):
+            P.run(1, 0, 8, Exact(1, 16), Exact(1, 16), order=order)
+
+
+def test_run_defaults_are_order_1_and_limiters_are_inert_there():
+    dt = Exact(1, 16)
+    base = P.run(1, 0, 8, dt, 3 * dt)["steps"]
+    assert P.run(1, 0, 8, dt, 3 * dt, order=1, limiters=4)["steps"] == base
+    assert P.run(1, 0, 8, dt, 3 * dt, order=2, limiters=0)["steps"] != base
+
+
+def test_step_log_params_order_defaults_to_1():
+    """Unchanged by default: a setup at order 2 is refused unless the caller asks for order 2, and a setup at
+    order 1 is refused when the caller asks for order 2."""
+    p, why = P.step_log_params(_config())
+    assert why == [] and p["order"] == 1 and p["limiters"] == 1
+    p, why = P.step_log_params(_config(order=2))
+    assert p is None and why == ["order: 2 (set at line 17); the logged run needs 1"]
+    p, why = P.step_log_params(_config(), order=2)
+    assert p is None and why == ["order: 1 (set at line 17); the logged run needs 2"]
+
+
+@pytest.mark.parametrize("lim, want", [(0, 0), (4, 4), ([2], 2), ({"name": "clawpack.pyclaw.limiters.tvd.MC"}, 4),
+                                       (None, 1)])
+def test_step_log_params_reads_the_limiter_at_order_2(lim, want):
+    """A number, a one-item list, tvd.<name>, or unset (PyClaw's minmod)."""
+    p, why = P.step_log_params(_config(order=2, limiters=lim), order=2)
+    assert why == [] and p["order"] == 2 and p["limiters"] == want
+
+
+@pytest.mark.parametrize("lim", [[1, 2], 7, True, {"name": "mylimiter"}])
+def test_step_log_params_refuses_other_limiters_at_order_2(lim):
+    p, why = P.step_log_params(_config(order=2, limiters=lim), order=2)
+    assert p is None and len(why) == 1 and why[0].startswith("limiters: ")
+    p, why = P.step_log_params(_config(limiters=lim))          # order 1: not read
+    assert why == [] and p["limiters"] == 1
+
+
+def test_logged_run_passes_order_and_limiters_to_the_solver():
+    """The Python kernel reads solver.limiters only at order 2, where np.array([None]) > 0 raises: limiters None
+    runs at order 1 and raises at order 2, so both values reach the solver. Order 2 with MC runs the setup's 100
+    fixed steps; order 3 is refused."""
+    p, _ = P.step_log_params(_config(order=2, limiters=4), order=2)
+    r = P.logged_run(p)
+    assert r["accepted"] == 100 and r["rejected"] == 0
+    assert P.logged_run(p | {"order": 1, "limiters": None})["accepted"] == 100
+    with pytest.raises(TypeError):
+        P.logged_run(p | {"limiters": None})
+    with pytest.raises(ValueError):
+        P.logged_run(p | {"order": 3})

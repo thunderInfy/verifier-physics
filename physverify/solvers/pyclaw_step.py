@@ -6,9 +6,12 @@ pyclaw/classic/solver.py (ClawSolver1D: step, setup, the `kernel_language == "Py
 step_hyperbolic), pyclaw/state.py (State), pyclaw/cfl.py (CFL, the Courant-number holder), pyclaw/limiters/tvd.py
 (imported by the classic solver) and riemann/burgers_1D_py.py are executed from their text, checked against
 PINS.json, without any edit. We call
-`ClawSolver1D.evolve_to_time` as a PyClaw script would, with order 1, the Python kernel, a fixed dt and zero-order
+`ClawSolver1D.evolve_to_time` as a PyClaw script would, with the Python kernel, a fixed dt and zero-order
 extrapolation (BC.extrap) at both ends, so the step is PyClaw's: the Riemann solve over every interface of qbc, the
-two fluctuation updates, the CFL number and its check, and PyClaw's own time bookkeeping.
+two fluctuation updates, the CFL number and its check, and PyClaw's own time bookkeeping. Order 1 by default (all of
+`exact_cases`); `run(order=2, limiters=...)` also runs the `order == 2` branch, the second-order correction fluxes
+with tvd.limit's wave limiter (tests/test_pyclaw_order2_exact.py checks it exactly against our own transcription
+for limiters none, minmod and MC).
 
 Exact values. In `exact_cases` every cell value, dt, dx and the time are `Exact`, a Fraction whose arithmetic with
 a float lifts the float to its exact binary value (Fraction alone would turn the result into a float). The float
@@ -179,13 +182,19 @@ def pyclaw(exact: bool) -> dict:
 
 
 def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0, lo=Fraction(0), length=1,
-        keep_steps: bool = True) -> dict:
-    """evolve_to_time(tend) of the vendored ClawSolver1D (order 1, Python kernel, fixed dt, BC.extrap at both ends,
-    burgers_1D with problem_data efix) on [lo, lo + length] with dx = 1/n (length*n cells), from u = uL in the
-    cells i with lo + i/n < x0, uR elsewhere. Returns the cells after every step (`steps`, recorded by a
-    before_step hook and once at the end; with keep_steps=False only the final cells, plus `ends`, the two boundary
-    cells after every step), PyClaw's status and final time. Anything evolve_to_time raises propagates (e.g.
-    PyClaw's refusal of a fixed dt that does not divide tend)."""
+        keep_steps: bool = True, order: int = 1, limiters=1) -> dict:
+    """evolve_to_time(tend) of the vendored ClawSolver1D (`order` 1 or 2, Python kernel, fixed dt, BC.extrap at both
+    ends, burgers_1D with problem_data efix) on [lo, lo + length] with dx = 1/n (length*n cells), from u = uL in the
+    cells i with lo + i/n < x0, uR elsewhere. `limiters` is solver.limiters, read only at order 2 (tvd.limit's
+    numbering; the default 1 is minmod, PyClaw's default; 0 is no limiting). In the exact run, limiters 0 (none),
+    1 (minmod) and 4 (MC) are checked (tests/test_pyclaw_order2_exact.py); a limiter that needs a numpy function the
+    stand-in lacks raises AttributeError, and one whose result leaves exact arithmetic raises TypeError below.
+    Returns the cells after every step (`steps`, recorded by a before_step hook and once at the end; with
+    keep_steps=False only the final cells, plus `ends`, the two boundary cells after every step), PyClaw's status
+    and final time. Anything evolve_to_time raises propagates (e.g. PyClaw's refusal of a fixed dt that does not
+    divide tend). Any order other than 1 or 2 is refused: the Python kernel would run it as order 1."""
+    if type(order) is not int or order not in (1, 2):
+        raise ValueError(f"order {order!r}: PyClaw's Python kernel runs order 1 or 2")
     P = pyclaw(exact)
     num = Exact if exact else float
     dx = Exact(1, n) if exact else float(Fraction(1, n))
@@ -196,7 +205,8 @@ def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0, 
     grid = types.SimpleNamespace(num_cells=[cells], delta=[dx], dimensions=["x"], on_lower_boundary=[True],
                                  on_upper_boundary=[True], gauges=[])
     solver = P["ClawSolver1D"](riemann_solver=P["rp"], claw_package="clawpack.pyclaw")
-    solver.kernel_language, solver.order, solver.dt_variable = "Python", 1, False
+    solver.kernel_language, solver.order, solver.dt_variable = "Python", order, False
+    solver.limiters = limiters
     solver.dt_initial = solver.dt = dt
     solver.bc_lower[0] = solver.bc_upper[0] = P["BC"].extrap
     state = P["State"](types.SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
@@ -207,28 +217,28 @@ def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0, 
     solver.before_step = lambda s, st: seen.append(list(st.q[0]) if keep_steps else (st.q[0, 0], st.q[0, -1]))
     solver.evolve_to_time(solution, tend)
     final = list(state.q[0])
-    if keep_steps:
-        steps, ends = seen[1:] + [final], None
-    else:
-        steps, ends = [final], seen[1:] + [(final[0], final[-1])]
+    steps, ends = (seen[1:] + [final], None) if keep_steps else ([final], seen[1:] + [(final[0], final[-1])])
     if exact and any(type(v) is not Exact for row in steps for v in row):
         raise TypeError("a cell left exact arithmetic")
     return {"steps": steps, "ends": ends, "t": solution.t, "status": dict(solver.status)}
 
 
-def step_log_params(config: dict) -> tuple:
+def step_log_params(config: dict, order: int = 1) -> tuple:
     """(params, reasons): what `logged_run` needs, read from a read_setup configuration (clawpack.py's own readers
     and PyClaw's defaults), with a reason for each thing not resolved or outside what logged_run runs: PyClaw's
-    ClawSolver1D at order 1 with the Python kernel and burgers_1D_py, BC.extrap at both ends, no before_step,
-    step_source or capacity index, Riemann data on a resolved grid, efix resolved, tfinal with output style 1."""
+    ClawSolver1D at `order` (1 by default: a setup at any other order is refused) with the Python kernel and
+    burgers_1D_py, BC.extrap at both ends, no before_step, step_source or capacity index, Riemann data on a resolved
+    grid, efix resolved, tfinal with output style 1. At order 2 also the limiter, resolved to one number: 0 (none)
+    or one of tvd.py's named limiters (unset: PyClaw's minmod; a one-item list is that item); at order 1 it is not
+    read (the step reads it only under order == 2) and params carry minmod, PyClaw's default."""
     from . import clawpack as K
     reasons = []
     st, cls, how = K._effective(config, "solver")
     if not (st == "ok" and isinstance(cls, dict) and cls["name"].startswith("clawpack.")
             and cls["name"].endswith(".ClawSolver1D")):
         reasons.append(f"solver: {how}; only PyClaw's ClawSolver1D is run")
-    for field, want in (("order", 1), ("kernel_language", "Python"), ("before_step", None), ("step_source", None),
-                        ("index_capa", -1)):
+    for field, want in (("order", order), ("kernel_language", "Python"), ("before_step", None),
+                        ("step_source", None), ("index_capa", -1)):
         st, v, how = K._effective(config, field)
         if not (st == "ok" and v == want and not isinstance(v, bool)):
             reasons.append(f"{field}: {v!r} ({how}); the logged run needs {want!r}")
@@ -237,19 +247,17 @@ def step_log_params(config: dict) -> tuple:
         reasons.append(f"riemann_solver: {how}; only burgers_1D_py is run")
     reasons += [f"{side}: {K._bc_name(config, side)}; the logged run needs extrap (ghost cells copy the end cells)"
                 for side in ("bc_lower", "bc_upper") if K._bc_name(config, side) != "extrap"]
-    est, efix, ehow = K.efix_value(config)
-    if est != "ok":
-        reasons.append(f"efix: {ehow}")
-    vst, variable, vhow = K._variable(config)
-    if vst != "ok":
-        reasons.append(f"dt_variable: {vhow}")
-    nums = {}
-    for field in ("dt_initial", "dt_max", "cfl_max", "cfl_desired"):
-        st, v, how = K._effective(config, field)
-        if st == "ok" and K._exact(v) is not None and K._exact(v) > 0:
-            nums[field] = float(v)
-        else:
-            reasons.append(f"{field}: {v!r} ({how})")
+    (est, efix, ehow), (vst, variable, vhow) = K.efix_value(config), K._variable(config)
+    lst, lim, lhow = K._effective(config, "limiters")
+    one = lim[0] if isinstance(lim, list) and len(lim) == 1 else lim
+    lim = one if type(one) is int else K.pyclaw_defaults()["tvd"].get(K._dotted_tail(one, "tvd"))
+    lok = order == 1 or (lst == "ok" and lim in (0, *K.pyclaw_defaults()["tvd"].values()))
+    reasons += [w for ok, w in ((est == "ok", f"efix: {ehow}"), (vst == "ok", f"dt_variable: {vhow}"),
+                                (lok, f"limiters: {one!r} ({lhow}); the logged run at order 2 needs 0 or one of "
+                                      "tvd.py's named limiters")) if not ok]
+    got = {f: K._effective(config, f) for f in ("dt_initial", "dt_max", "cfl_max", "cfl_desired")}
+    nums = {f: float(v) for f, (st, v, _) in got.items() if st == "ok" and K._exact(v) is not None and K._exact(v) > 0}
+    reasons += [f"{f}: {v!r} ({how})" for f, (st, v, how) in got.items() if f not in nums]
     t_end, why = K._end_time(config)
     k, kwhy = K._outputs(config)
     reasons += [w for w in (why, kwhy) if w]
@@ -260,13 +268,14 @@ def step_log_params(config: dict) -> tuple:
         return None, reasons
     return {"lower": g["value"]["lower"], "upper": g["value"]["upper"], "num_cells": g["value"]["num_cells"],
             "x0": q["value"]["x0"], "left": q["value"]["left"], "right": q["value"]["right"], "efix": efix,
-            "t_end": t_end, "outputs": k, "dt_variable": variable, **nums}, []
+            "t_end": t_end, "outputs": k, "dt_variable": variable, "order": order, "limiters": lim if order == 2 else 1,
+            **nums}, []
 
 
 def logged_run(p: dict, flux: str = "u^2/2") -> dict:
-    """PyClaw's run of a Riemann problem in float64 (the vendored ClawSolver1D, Python kernel, order 1, BC.extrap,
-    burgers_1D with problem_data efix), with the step log of hypotheses.per_step_cfl. `p` is step_log_params'
-    dict. What is ours and assumed, beyond the stand-ins of the module docstring:
+    """PyClaw's run of a Riemann problem in float64 (the vendored ClawSolver1D, Python kernel, BC.extrap, burgers_1D
+    with problem_data efix; p["order"] 1 or 2 and p["limiters"], defaults 1 and minmod), with the step log of
+    hypotheses.per_step_cfl. `p` is step_log_params' dict. What is ours and assumed, beyond the stand-ins of the module docstring:
     - The Controller (upstream controller.py, not vendored): output style 1 evolves to each of
       numpy.linspace(0, t_end, outputs + 1)[1:] in turn, starting from dt = dt_initial.
     - The cells: dx = (upper - lower)/num_cells in float, as PyClaw's Dimension; cell k holds `left` when its centre
@@ -285,8 +294,8 @@ def logged_run(p: dict, flux: str = "u^2/2") -> dict:
     |u| <= max|u^0|, the set a CFL condition stated over ||u^0||_inf ranges over)."""
     from . import hypotheses as H
     speed, why = H.flux_speed(flux)
-    if speed is None:
-        raise ValueError(why)
+    if speed is None or p.get("order", 1) not in (1, 2):
+        raise ValueError(why if speed is None else f"order {p['order']!r}: PyClaw's Python kernel runs order 1 or 2")
     lower, upper, cells = Fraction(p["lower"]), Fraction(p["upper"]), p["num_cells"]
     dx_exact = (upper - lower) / cells
     place = H.cell_place(lower, upper, cells, Fraction(p["x0"]), dx_exact / 4)
@@ -297,8 +306,9 @@ def logged_run(p: dict, flux: str = "u^2/2") -> dict:
     grid = types.SimpleNamespace(num_cells=[cells], delta=[dx], dimensions=["x"], on_lower_boundary=[True],
                                  on_upper_boundary=[True], gauges=[])
     solver = P["ClawSolver1D"](riemann_solver=P["rp"], claw_package="clawpack.pyclaw")
-    solver.kernel_language, solver.order, solver.dt_variable = "Python", 1, p["dt_variable"]
-    solver.cfl_max, solver.cfl_desired, solver.dt_max = p["cfl_max"], p["cfl_desired"], p["dt_max"]
+    solver.kernel_language, solver.order, solver.limiters = "Python", p.get("order", 1), p.get("limiters", 1)
+    solver.dt_variable, solver.cfl_max, solver.cfl_desired = p["dt_variable"], p["cfl_max"], p["cfl_desired"]
+    solver.dt_max = p["dt_max"]
     solver.dt_initial = solver.dt = p["dt_initial"]
     solver.bc_lower[0] = solver.bc_upper[0] = P["BC"].extrap
     state = P["State"](types.SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
