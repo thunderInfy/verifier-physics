@@ -187,9 +187,14 @@ periodic datasets u = [b, a, b, d] at nu = 1 give C_j + D_j = nu_max + P/8 exact
 | limiter | u | max Courant | C_j + D_j | TV |
 |---|---|---|---|---|
 | minmod | [3/4, 1, 3/4, 1/4] | 7/8 | 1 | — |
-| minmod | [7/8, 9/8, 7/8, 1/8] | 1 | 9/8 | rises 2 → 11/8 |
+| minmod | [7/8, 9/8, 7/8, 1/8] | 1 | 9/8 | falls 2 → 11/8 (bound violated, TV does not rise) |
 | MC | [11/16, 13/16, 11/16, 5/16] | 3/4 | 1 | — |
-| MC | [15/16, 17/16, 15/16, 1/16] | 1 | 5/4 | rises 2 → 5/4 |
+| MC | [15/16, 17/16, 15/16, 1/16] | 1 | 5/4 | falls 2 → 5/4 (bound violated, TV does not rise) |
+
+A violated bound C_j + D_j ≤ 1 is not by itself a TV rise: on both rows above TV falls (derive.py checks both values
+exactly). For a dataset where TV does rise above the threshold see the next table, and the Lean theorem
+`minmod_above_bound_raises_tv` (lean/PhysVerify/BurgersOrder2.lean): on ZMod 4, u = [-1/2, -1/2, -3/2, -2] at
+nu = 18/35 (max Courant 9/10), one minmod step takes TV from 3 to 7411/2450.
 
 CHECKED at the threshold, with no bound violations and no TV rise:
 

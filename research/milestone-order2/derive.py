@@ -363,8 +363,12 @@ def section2() -> None:
             ok = C1 + D1 == numax + P / 8 and cfl <= numax
             check(f"{lim}: C_i + D_i = numax + P/8 = {numax + P / 8} attained at max Courant {numax}", ok)
             if numax == 1:
+                # the bound C + D <= 1 fails here, yet TV falls: a violated bound is no TV rise (for a rise see (d)
+                # and Lean's minmod_above_bound_raises_tv: u = [-1/2, -1/2, -3/2, -2], nu = 18/35, TV 3 -> 7411/2450)
                 v = vendored_step(u, nu, lim, "periodic")
-                info(f"{lim}: on that dataset TV {tv(u, 'periodic')} -> {tv(v, 'periodic')}")
+                t0, t1 = tv(u, "periodic"), tv(v, "periodic")
+                want = {"minmod": (F(2), F(11, 8)), "mc": (F(2), F(5, 4))}[lim]
+                check(f"{lim}: on that dataset C_i + D_i > 1 but TV falls {t0} -> {t1}", C1 + D1 > 1 and (t0, t1) == want and t1 < t0)
     # (b) random exact sampling at the threshold numax = 1 - P/8: bounds hold, TV does not rise
     rng = random.Random(1)
     for lim, P in SUP_PHI.items():
