@@ -9,10 +9,10 @@ Then:
 - REFUTED by the witness R3 of research/milestone-sw/SCOPE.md (section c), if c >= 1: the stencil cells 0..2 of
   h = (49, 289, 961, 289), u = (-155/2, -155/2, 31/2, 0), g = 1, dt/dx = 2/189, whose state CFL numbers are
   169/189, 1 and 93/189. replay.py recomputes the CFL numbers and h_1^{n+1} from the spec's own depth update in
-  Fractions (every square root there is of a rational square); the row says "supplied (SCOPE.md R3)". Constant
-  extension of the stencil gives positive periodic data whose first step has h <= 0, as for the searched
-  counterexamples of depth_positivity_exact. The Roe step gives h_1^{n+1} = -121/400.
-- For 0 < c < 1, construct a three-cell candidate for the pinned Roe flux (efix off). Only replay of the
+  Fractions for the original Roe flux. The row says "supplied (SCOPE.md R3)". As for the LP search, use
+  just those three physical cells with a copy of the adjacent cell in each ghost slot. The middle Roe
+  depth is -121/400, as in the original four-cell periodic run.
+- For 0 < c < 1, use three periodic cells for the pinned Roe flux (efix off). Only replay of the
   spec update at the reported state and complete denominator evidence can give REFUTED.
 - VERIFIED only by `lean_citation`: the spec is the pinned HLL flux (pde, numerical_flux equal as parsed
   expressions, no params), c <= 1, and lean_cite.kernel_checked holds for `pyclaw_hll_depth_pos` and the lemmas

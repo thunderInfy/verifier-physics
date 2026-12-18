@@ -961,9 +961,9 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
     condition holds at every step (the claim's hypothesis). The hypothesis is on the stencil only, which
     is weaker than a CFL condition on the whole grid, so the theorem is stronger.
 
-    The no-circularity rule. h^n > 0 and g > 0 are the only uses of the domain: `positive=` (and the
-    square roots it admits) is applied to the step-n variables in STEP_N only, and h_i^{n+1} is never
-    declared positive. The conclusion comes from an explicit algebraic form of h_i^{n+1}:
+    The no-circularity rule. The depth certificate assumes positivity of the step-n depths and g.
+    The real-step guard also uses lam > 0. Neither assumes h_i^{n+1} positive. The conclusion follows
+    from an explicit algebraic form of h_i^{n+1}.
 
     1. With h_j > 0 every momentum is m_j = h_j u_j for a free real u_j; we substitute that.
     2. Every |x| = sqrt(x^2) is split into sign cells (closed, covering, as in checks.sign_cells). A
@@ -982,9 +982,9 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
        t = 1 or t = z_j > 0: then that term (or some term) of sum_j c_j h_j is > 0, as h_j > 0.
 
     REFUTED needs an exact rational stencil state with h_j > 0, g = 1 and the CFL condition holding at
-    every cell of the stencil whose exact update has h_i^{n+1} <= 0. Embedded in a grid a, ..., a, b, c,
-    ..., c (constant extension, so every cell's state is one of the three and the CFL condition holds
-    everywhere) it is positive initial data whose first step has h <= 0: the claim fails. Wet/dry data
+    every cell of the stencil whose exact update has h_i^{n+1} <= 0. Take three physical cells a, b, c
+    and one ghost copying the adjacent cell at each end. The copies preserve the CFL bound. Both
+    updates must be real on aab, abc and bcc. Only the middle depth has to fail. Wet/dry data
     (h = 0 allowed, i.e. the domain does not state h > 0) is outside the claim: NOT_APPLICABLE."""
     c = cfl if cfl is not None else spec.get("claims", {}).get("riemann", {}).get("cfl")
     claim = (f"induction step for depth positivity: h_j^n > 0 and lam*(|u_j| + sqrt(g h_j)) <= {c} for j = i-1, i, "
