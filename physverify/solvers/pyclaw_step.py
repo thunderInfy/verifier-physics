@@ -136,13 +136,18 @@ class Exact(Fraction):
 
 def _exec(rel: str, table: dict, name: str):
     """The pinned vendored file `rel` executed as module `name`, its imports answered from `table` only."""
+    return _exec_source(vendored_source(rel), rel, table, name)
+
+
+def _exec_source(source: str, rel: str, table: dict, name: str):
+    """Execute the caller's already pin-checked text with the same restricted imports."""
     def importer(mod, globals=None, locals=None, fromlist=(), level=0):
         if level == 0 and mod in table:
             return table[mod]
         raise ImportError(f"vendored {rel} imports {mod!r}, which the bridge does not supply")
     env = dict(vars(builtins), __import__=importer)
     ns = {"__name__": name, "__builtins__": env}
-    exec(compile(vendored_source(rel), str(VENDOR / rel), "exec"), ns)
+    exec(compile(source, str(VENDOR / rel), "exec"), ns)
     return types.SimpleNamespace(**ns)
 
 

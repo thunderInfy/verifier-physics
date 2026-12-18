@@ -32,7 +32,7 @@ def test_vendored_files_match_the_pins_and_any_installed_clawpack():
     the whole of what it checks there, not a skip."""
     pins = json.loads((C.VENDOR / "PINS.json").read_text())["files"]
     # pyclaw/cfl.py: run by the step bridge (physverify/solvers/pyclaw_step.py), not by clawpack.py;
-    # riemann/shallow_1D_py.py: run only by research/milestone-sw/derive.py (tests/test_sw_scope.py checks its pins)
+    # riemann/shallow_1D_py.py: run by solvers/sw_interface.py for the symbolic interface checks
     assert set(pins) == {C.BURGERS, C.CLASSIC, C.BASE, C.STATE, C.TVD, "pyclaw/cfl.py", "riemann/shallow_1D_py.py"}
     for rel, pin in pins.items():
         assert hashlib.sha256((C.VENDOR / rel).read_bytes()).hexdigest() == pin["sha256"], rel

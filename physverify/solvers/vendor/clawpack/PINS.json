@@ -39,7 +39,7 @@
    "url": "https://raw.githubusercontent.com/clawpack/riemann/v5.15.0/riemann/shallow_1D_py.py",
    "sha256": "e49b57ac99af993b6aec3ae734d8d675fdfe1437fa631e38daf2bce4b89c741c",
    "git_blob": "64285ec283332a3f5f0447318bab3819cf437a97",
-   "checked": "2026-12-18, from the GitHub contents API at ref v5.15.0 (base64 content; its git blob sha1 equals git_blob above, 7767 bytes); not compared with a PyPI install. Not run by physverify; research/milestone-sw/derive.py executes it on exact rationals"
+   "checked": "2026-12-18, from the GitHub contents API at ref v5.15.0 (base64 content; its git blob sha1 equals git_blob above, 7767 bytes); not compared with a PyPI install. physverify/solvers/sw_interface.py runs the Roe and HLL functions on one symbolic column"
   }
  }
 }
