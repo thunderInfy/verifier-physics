@@ -40,7 +40,13 @@ shallow water the discriminant is 4 g h, certified positive by form. A refutatio
 where it is <= 0. The test decides n = 2 only; for n > 2 it returns `UNKNOWN`. The eigenvalues u ± sqrt(g h)
 are reported for information; no check depends on them.
 
-**Conservation and consistency** work componentwise with the scalar telescoping argument. `poly.py` handles 1/h
+**Conservation and consistency** work componentwise with the scalar telescoping argument.
+To recover a flux from a direct update, the checker uses `qL` and `qR` for the two arguments of
+each component `q`. These names are fresh because the input checks reserve them against declarations
+and the update uses only stencil slots, parameters and `lam`. Substituting cell values for the two
+arguments therefore leaves symbolic coefficients such as `_x_q` and `_y_q` unchanged.
+
+`poly.py` handles 1/h
 as a Laurent monomial. Division by a sum is outside this normal form. A caller may declare
 variables positive on its domain; sqrt(p) is then accepted when p is non-negative by form, which is sound on
 the domain and only there. With h not declared positive, Rusanov's consistency and conservation return
@@ -75,14 +81,21 @@ the formulas with solver code. The sole named claim in each order-1 spec concern
 **Inputs to the depth step.** The shallow-water checks require exactly one symbolic parameter,
 positive `g`. Fixed constants cannot shadow `g`, `lam`, `h`, `m` or the interface and stencil copies of `h` and `m`.
 This prevents a substitution from changing the step while the CFL still uses the original inputs.
-Both exact and empirical routes check these bindings and require two updates using only the
-three pairs of step-n stencil values, `g` and `lam` after substitution and flux expansion. The
-exact route additionally checks the original physical and interface input sets above and requires
-exactly the positive-depth domain with unrestricted momenta. It applies these checks in the direct
-LP entry point used by `tools/sign_cover.py` and again before trying witnesses or a citation.
-The empirical study checks the expanded stencil. An interface formula that already mentions
-a stencil slot such as `h0` can therefore yield an empirical result despite failing the exact
-interface check.
+Both the exact depth check and the empirical Riemann study inspect the original flux expressions
+after fixed constants are substituted. The physical flux may read `h`, `m` and `g`. A written
+two-point numerical flux may read only `hL`, `mL`, `hR`, `mR`, `g` and `lam`. Both routes also
+require two updates using only the three pairs of step-n stencil values, `g` and `lam`.
+
+Expansion alone loses the distinction. A stray `h0` in a numerical flux survives expansion as a
+legal stencil input, even though the interface has no centre cell. Such a flux gives `UNKNOWN`
+for exact depth and both empirical rows, even under a zero factor. A direct three-point update
+can use `h0` freely. For example, adding `100*h0*mR` to the Lax-Friedrichs depth flux gives an
+invalid interface. Writing its expanded trees directly as the update gives an exact depth
+refutation. With `0*h0` added to the momentum flux instead, the direct update verifies exact depth.
+
+The exact route additionally requires exactly the positive-depth domain with unrestricted momenta.
+It applies these checks in the direct LP entry point used by `tools/sign_cover.py` and again before
+trying witnesses or a citation.
 
 **A real vector step.** A depth proof needs both updated components to be real for all admissible
 inputs. The guard checks each expression before cancellation, including operands of zero powers

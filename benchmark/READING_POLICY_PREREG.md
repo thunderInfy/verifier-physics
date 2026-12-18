@@ -2389,4 +2389,11 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `f8f8ae34c0909bf7433ec3ca84fb0efa7a3e260beb64a3a3de6cddedd003275f`). The writer brief,
   spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
   checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
+- 2026-12-18, after the line above. **Interface inputs and flux recovery.** `docs/systems.md` explains
+  the original flux checks shared by exact depth and the empirical Riemann study, why the expanded
+  stencil alone cannot check an interface, and why flux recovery preserves symbolic coefficients.
+  From sha256 `f8f8ae34c0909bf7433ec3ca84fb0efa7a3e260beb64a3a3de6cddedd003275f` to
+  `docs/systems.md` (sha256 `aade50d6d7a6c264161edccc98d30472da63bed16181241575115324992da2bb`). The writer brief,
+  spec keys, historical readings and scores are unchanged.
+
 <!-- later-readings-followup:end -->

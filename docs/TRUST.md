@@ -50,22 +50,22 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-115 files, 2,161 top-level functions and classes, 31,022 lines.
+115 files, 2,163 top-level functions and classes, 31,035 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1315 | 18,933 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1318 | 19,017 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,083 | 11 |
 | io | 113 | 1,574 | 73 |
 | utils | 137 | 1,070 | 283 |
-| services | 496 | 0 | 6,890 |
+| services | 495 | 0 | 6,819 |
 | cli | 58 | 160 (bench plumbing, run decisions and reporting) | 933 |
-| total | 2,161 | 22,820 | 8,202 |
+| total | 2,163 | 22,904 | 8,131 |
 
-So 74% of the package is trusted today, and kernel/ would hold 18,945 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 19,029 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
-the Lean planners (about 2,000 lines), the floating-point studies (about 780), the witness searches of the scheme
+the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
 checks (about 370, since `schemes/replay.py`), the certificate search of `rk_box.py` (about 580, with its exact-witness candidates, and about 180 more in `imex_box.py` for IMEX pairs; its literal-input parser is now `literal_expr.py`, trusted), the searches of the two artifact doors `phi_box.py` and `stencil_box.py` (about 640), the remaining spec generation and rendering code (including the spec-level convergence report) and most entry points.
 
 How the count was made, and what it was before. The script of the first count was not kept; the table was
@@ -119,6 +119,11 @@ The system binding, width and real-step guards (2026-12-18) add nine kernel help
 Together with the changes to exact dispatch, replay and diagnostics, the net increase is
 126 trusted lines. The empirical studies gain four untrusted lines. The count reaches
 22,820 of 31,022 (74%).
+
+The shallow-water flux input guards and system flux recovery (2026-12-18) add 13 net code lines.
+We also count the 79 existing lines of `riemann_studies` as trusted because it states the claims
+and dispatches the guarded runs. The numerical study helpers remain untrusted and the results
+remain empirical. The count reaches 22,904 of 31,035 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -527,19 +532,20 @@ domain, io, utils, kernel, services, cli.
 | `schemes/ssp_class.py` | `_pool` | services | U | extra points of the class for the counterexample search; every point is re-checked by schemes/ssp_class.py:ssp_class (`all(exactlp.holds(q, x) for q in conds)`) and then by ssp_class.py:counterexample |
 | `schemes/systems.py` | `is_system`, `_domain`, `read` | io | T | reads the spec into state, fluxes and positive set, and builds the update q0 - lam*(F(q0, qp1) - F(qm1, q0)) from a declared flux: a misreading gives a verdict about another scheme; no read-back (lean_cert.layout calls this same read) |
 | `schemes/systems.py` | `_simplex` | utils | U | exact two-phase simplex; its only caller schemes/systems.py:_farkas_lp replays signs and identity, and None (infeasible) only withholds |
-| `schemes/systems.py` | (module level) | kernel | T | SLOTS, DEPTH, STEP_N, _STEP_INPUTS, DEPTH_EPS, SW_FLUX are used by the exact checks; ORDER, GRIDS, LAMS, LABEL belong to the float studies (services) and move with riemann_studies |
+| `schemes/systems.py` | (module level) | kernel | T | SLOTS, DEPTH, STEP_N, _STEP_INPUTS, DEPTH_EPS, SW_FLUX are used by the exact checks; ORDER, GRIDS, LAMS, LABEL set the empirical thresholds, defaults and study description |
 | `schemes/systems.py` | `_algebraic_system`, `_update_width_error` | kernel | T | exclude empty or ambiguous state and parameter bindings and out-of-scope variables. Hyperbolicity uses only PDE assumptions. Conservation and consistency require one update per component before normalization, pairing or flux fallback |
-| `schemes/systems.py` | `_sw_binding_error`, `_stencil_error`, `_depth_system` | kernel | T | keep gravity, the CFL and cell data bound to the same inputs in both depth paths. Exact dispatch also checks the domain and original flux inputs before deciding or falling back |
+| `schemes/systems.py` | `_sw_binding_error`, `_sw_flux_error`, `_stencil_error`, `_depth_system` | kernel | T | keep gravity, the CFL and cell data bound to the same inputs in both depth paths. Both routes check the original flux inputs separately from the expanded step. Exact dispatch also checks the induction domain before deciding or falling back |
 | `schemes/systems.py` | `_real_update`, `_replay_extension`, `_guard_depth_step` | kernel | T | require real depth and momentum for every exact decision. Check divisors and roots on all inputs or, for a refutation, evaluate every subtree exactly on all three physical cells with a copy of the adjacent cell at each boundary. Preserve the partial-domain refusal for a known zero |
 | `schemes/systems.py` | `_assumptions` | kernel | T | the domain assumption line printed with every exact system verdict |
-| `schemes/systems.py` | `_norm`, `_base`, `jacobian`, `hyperbolicity`, `telescoping`, `_flux_from_phi`, `conservation`, `consistency` | kernel | T | exact system checks: VERIFIED by normal form / positivity by form. Undecided consistency and conservation can pass through `sw_flux.fallback` for explicit shallow-water fluxes. REFUTED after schemes/replay.py: hyperbolicity by compare on the discriminant built from expr.diff of the flux as written, consistency by compare through _diagonal_values, conservation by sum_change, each with the stated domain (positive variables > 0) tested at the witness |
+| `schemes/systems.py` | `_norm`, `_base`, `jacobian`, `hyperbolicity`, `telescoping`, `_flux_from_phi`, `conservation`, `consistency` | kernel | T | exact system checks. Flux recovery uses the interface slots reserved by `_algebraic_system` so substituting stencil data leaves coefficients unchanged. VERIFIED by normal form / positivity by form. Undecided consistency and conservation can pass through `sw_flux.fallback` for explicit shallow-water fluxes. REFUTED after schemes/replay.py: hyperbolicity by compare on the discriminant built from expr.diff of the flux as written, consistency by compare through _diagonal_values, conservation by sum_change, each with the stated domain (positive variables > 0) tested at the witness |
 | `schemes/systems.py` | `_positive_region`, `_diagonal_values`, `_replay_depth` | kernel | T | the glue between the system checks and schemes/replay.py: the stated domain as conditions, (F_c(q, q), f_c(q)) from the declared flux or from the update (replay.recovered_diagonal), and the stencil state of the depth refutation with h_j > 0, g > 0, lam > 0 and lam*(|m_j/h_j| + sqrt(g h_j)) <= c as expressions |
 | `schemes/systems.py` | `_points`, `_periodic_change`, `_changing_state`, `_depth_point` | services | U | searches on the normal form: trial points (hyperbolicity, consistency), the random periodic states of conservation, the stencil states of the depth refutation. re-checked by schemes/replay.py:compare (that the point lies in the domain and, for consistency, has no zero coordinate; h_i^{n+1} <= 0 and every CFL number <= c for the depth state, through systems.py:_replay_depth) and schemes/replay.py:sum_change |
-| `schemes/systems.py` | `_shallow_water` | kernel | T | gate 'the PDE is shallow water as written': depth_positivity_exact states its CFL hypothesis for that flux only (it also gates the float studies) |
+| `schemes/systems.py` | `_sw_state`, `_shallow_water` | kernel | T | gate 'the PDE is shallow water as written': depth_positivity_exact states its CFL hypothesis for that flux only (it also gates the float studies) |
 | `schemes/systems.py` | `_sqrt_root`, `_depth_cells`, `_depth_scaled`, `_depth_coefficients`, `_depth_certify`, `_depth_strict`, `depth_positivity_exact` | kernel | T | exact depth positivity (EQUIVALENT row of positive_depth_under_cfl): cells with relaxed square roots, coefficient certificates, strictness and dispatch of both exact verdicts through `_guard_depth_step` even for direct calls (REFUTED after schemes/replay.py:compare through _replay_depth); lean_cert._depth_goals re-derives the goals with this code |
 | `schemes/systems.py` | `_farkas_lp` | kernel | T | the replay of the LP's answer: r >= 0, every mu >= 0 and p - sum mu_j a_j = r in the normal form, before a certificate (or an 'empty cell' skip) is returned |
 | `schemes/systems.py` | `check_all` | kernel | T | routes the three algebraic checks, optional Riemann studies and the named depth claim from `schemes._rows`. The exact depth row must use `sw_lean.depth_positivity_exact` so the fallback and evidence guards run |
-| `schemes/systems.py` | `_f_side`, `star_state`, `riemann_exact`, `wave_speeds`, `cell_averages`, `run`, `_l1_verdict`, `riemann_studies`, `_emp` | services | U | float studies (numpy, bisection); not re-checked but capped: depth_positivity and riemann_l1 are EMPIRICAL in claims.GUARANTEE, so schemes/claims.py:strength and bear give at most NOT_REFUTED / REFUTED_EMPIRICALLY whatever status the row carries; schemes/__init__.py:_on_the_domain touches only VERIFIED/REFUTED rows |
+| `schemes/systems.py` | `riemann_studies` | kernel | T | builds the two empirical claim texts and dispatches the grid runs only after checking the physical flux, interface and stencil inputs. Count the entire function including its local refusal path and study aggregation. The empirical cap still applies |
+| `schemes/systems.py` | `_f_side`, `star_state`, `riemann_exact`, `wave_speeds`, `cell_averages`, `run`, `_l1_verdict`, `_emp` | services | U | float studies (numpy, bisection); not re-checked but capped: depth_positivity and riemann_l1 are EMPIRICAL in claims.GUARANTEE, so schemes/claims.py:strength and bear give at most NOT_REFUTED / REFUTED_EMPIRICALLY whatever status the row carries; schemes/__init__.py:_on_the_domain touches only VERIFIED/REFUTED rows |
 | `schemes/univariate.py` | `trim`, `deg`, `ev`, `add`, `mul`, `power`, `divmod_`, `monic`, `gcd`, `derivative`, `squarefree`, `sturm_sequence`, `variations`, `roots_open`, `_interior_sample`, `_sign_change`, `nonneg_on`, (module level) | utils | T | exact decision of p >= 0 on an interval; schemes/checks.py:positivity returns VERIFIED on nonneg True; REFUTED at the counterexample x only after schemes/replay.py:in_range and unit_response (x in the interval, the coefficient negative there, from the update as written), as do linear.py:max_principle_linear, tvd_linear and ssp.py:ssp_linear for the range. The VERIFIED side has no certificate a small checker could replay |
 | `schemes/univariate.py` | `show`, `jsonable` | utils | U | text of certificates and messages only (callers: schemes/checks.py:positivity witness, error messages); no status, guarantee, claim text or assumption is computed from them |
 | `spec/__init__.py` | (module level), `_no_duplicates`, `_float`, `loads`, `_keys`, `slugs`, `scheme_rows` | io | T | Run mode reads the input bytes through these helpers. Duplicate keys and decimals changed by a float round trip are refused. The format, key sets, slug and shared-path rules, unique slug order and expansion of shared blocks determine which PDE, scheme and claims supply H9, the run requirements and the H7v check. Rechecking the wrong row would miss a misread spec. The whole module level counts, including generator constants. The “generated, untrusted” label applies to the artifacts. |
@@ -601,10 +607,10 @@ the move does about it. None of these shows a wrong classification; where we cho
    `papers/scheme-claims/paper_numbers.py`, the Lean tests. No statement text takes planner output today.
 2. Study runners (6). `schemes/__init__.py:_rows` -> `convergence.py:studies`, `shock.py:study`,
    `entropy.py:study`; `check` takes `shock.GRIDS` and `entropy.GRIDS` as defaults; `FAILURES` reads status strings
-   from `convergence.py`; `schemes/systems.py:check_all` -> `riemann_studies`, and `systems.py` imports
+   from `convergence.py`; `schemes/systems.py:riemann_studies` -> `run` and the other study helpers, and `systems.py` imports
    `convergence.py` at module level for it. Phase 2: the status strings and the EMPIRICAL label go to domain/; the
-   study runners are passed into `check` (as `check_all` already takes `run`); the Riemann studies leave
-   `systems.py` for services/. NumPy remains a trusted kernel dependency for the solver links. In particular,
+   study runners are passed into `check` (as `check_all` already takes `run`); the numerical Riemann study leaves
+   `systems.py` for services/ with its input guards and dispatch remaining in kernel/. NumPy remains a trusted kernel dependency for the solver links. In particular,
    `sw_interface.py` uses the trusted object allocator and source executor in `pyclaw_step.py` without
    calling the step or its floating-point studies.
 3. Helpers of the Lean judges whose output Lean re-checks inside the judge's own statement (14).
