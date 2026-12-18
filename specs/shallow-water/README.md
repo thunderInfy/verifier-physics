@@ -10,20 +10,21 @@ F = f(qL) + sum_p min(s_p, 0) W_p, with W_p and s_p the solver's waves and speed
   witness R3 of `research/milestone-sw/SCOPE.md`: h = (49, 289, 961, 289), u = (-155/2, -155/2, 31/2, 0) on a
   periodic grid, dt/dx = 2/189 (state CFL 1), gives h_1 = -121/400 after one step.
 
-Both claim `positive_depth_under_cfl` with `claims.riemann.cfl = "1"`. The CFL number is the verifier's state CFL,
-lam * max_j (|u_j| + sqrt(g h_j)), not PyClaw's Courant number nu = lam * max |s_p| over the waves (SCOPE.md gap 4).
-For HLL the two coincide on every state; for Roe nu is at most the state CFL, so PyClaw accepts every step the
-claim covers. g is a parameter (`pde.parameters.g = "positive"`); the Riemann data, and every exact case in the
-tests, use g = 1 (`claims.riemann.g = "1"`).
+Both claim `positive_depth_under_cfl` with `claims.riemann.cfl = "1"`. For lam = dt/dx, the verifier uses
+the state CFL, `lam * max_j (|u_j| + sqrt(g h_j))`. PyClaw uses the wave CFL, `nu = lam * max |s_p|` over
+all interfaces (SCOPE.md gap 4). In real arithmetic with positive input depths, g > 0 and lam > 0, the HLL wave CFL
+equals the state CFL, and the Roe wave CFL is at most the state CFL. Thus for both schemes, state CFL ≤ 1
+implies wave CFL ≤ 1. The specs allow any positive g (`pde.parameters.g = "positive"`). The Riemann data
+and every exact case in the tests use g = 1 (`claims.riemann.g = "1"`).
 
 Roe is REFUTED (exact). The checker replays the supplied R3 witness through the spec's own update
 and recovers the negative depth above.
 
 For a smaller bound, change only `claims.riemann.cfl` in memory, for example to `"1/1000000"`.
 The default dt/dx values 2/5 and 37/100 put the empirical runs outside that claim (`UNKNOWN`).
-At this bound the exact Roe check constructs and replays a positive three-cell input giving
-depth −1 in cell 1. The expanding interface has a dry middle in the exact solution. The claim
-requires positive input depths and g > 0.
+At this bound the exact Roe check constructs and replays a three-cell input giving depth −1 in cell 1.
+Throughout this family all three input depths are positive and g > 0, as the claim requires.
+The exact Riemann solution at the expanding interface has a dry middle.
 
 For rational 0 < C < 1 the exact Roe search tries up to 52 pairs starting with (7,5).
 It stops at the first pair within the bound and replays the spec update once. If all 52
@@ -37,16 +38,21 @@ The named claim `positive_depth_under_cfl` is therefore `REFUTED` (exact). At `C
 the 52nd pair gives an exact refutation. At `C = 1/10^600` the search exhausts its budget.
 See [the construction and scope](../../docs/systems.md).
 
-For the pinned HLL flux at state CFL <= 1, the depth row is VERIFIED (exact)
-only when the source guard passes on `lean/PhysVerify/ShallowWaterHLL.lean` and the measured registry
-in `MAIN_STORE` accepts all three citations, `pyclaw_hll_depth_pos`, `hll_depth_pos` and `hll_speed_le_state`,
-on the standard axioms. See `physverify/schemes/sw_lean.py` and `docs/systems.md`.
+For the pinned HLL flux, VERIFIED (exact) covers one step in real arithmetic. With positive input depths,
+g > 0, lam > 0 and state CFL ≤ 1, every updated depth is strictly positive. This theorem does not guarantee
+strict positivity of the rounded binary64 update.
+
+The depth row is VERIFIED only when the source guard passes on `lean/PhysVerify/ShallowWaterHLL.lean`
+and the measured registry in `MAIN_STORE` accepts all three citations, `pyclaw_hll_depth_pos`,
+`hll_depth_pos` and `hll_speed_le_state`, on the standard axioms.
+See `physverify/schemes/sw_lean.py` and `docs/systems.md`.
 
 Lean's kernel checks proofs about the Lean definitions. On a finite corpus, `tests/test_sw_hll_seam.py`
 compares the transcribed depth steps with the checker and the vendored implementation cell for cell in
-exact rationals. This comparison does not prove that the implementations agree on every input.
+exact rationals. `tests/test_sw_spec_fidelity.py` compares each spec's update with the vendored step
+on exact inputs from `tests/sw_corpus.py` and constructed stencils. These tests support correspondence
+with the solver only on the cases checked. `tests/test_sw_verdicts.py` pins the checker's verdicts and
+the Lean route.
 
 These are solver-link specs, written by hand (no generator, no MANIFEST), and are not part of the pinned
-`schemes/` corpus. `tests/test_sw_spec_fidelity.py` shows each spec's update equals the vendored step exactly on
-rationals (the data are in `tests/sw_corpus.py`); `tests/test_sw_verdicts.py` pins the checker's verdicts and the
-Lean route.
+`schemes/` corpus.

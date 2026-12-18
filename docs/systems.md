@@ -88,9 +88,11 @@ by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries the
 - A constructed witness for rational 0 < C < 1 on the pinned order-1 Roe flux with efix off. The checker
   matches both components of the PDE and numerical flux by parsed expression trees. It requires exactly
   the positive h and g domain, state (h,m), no parameter substitutions and no alternative update.
-- A Lean citation, for HLL only. The row is `VERIFIED` when the spec is the pinned HLL flux (`sw_lean.PINNED`,
-  equal as parsed expressions, no params), the claimed CFL is at most 1, and lean/PhysVerify/ShallowWaterHLL.lean
-  declares `pyclaw_hll_depth_pos` together with `hll_depth_pos` and `hll_speed_le_state`, with no sorry, admit or
+- A Lean citation, for HLL only. `VERIFIED` covers one step in real arithmetic. With positive input depths,
+  g > 0, lam > 0 and state CFL ≤ 1, every updated depth is strictly positive. This theorem does not guarantee
+  strict positivity of the rounded binary64 update. The row requires the pinned HLL flux (`sw_lean.PINNED`,
+  equal as parsed expressions, no params) and a claimed CFL of at most 1. `lean/PhysVerify/ShallowWaterHLL.lean`
+  must declare `pyclaw_hll_depth_pos` together with `hll_depth_pos` and `hll_speed_le_state`, with no sorry, admit or
   axiom. As with `courant.lean_citation`, the Lean build checks the proof, and we trust that the theorem states this
   claim. The measured registry now accepts all three names. The Roe spec never takes this route.
 
@@ -105,10 +107,11 @@ nothing about whether the statement is the claim; that part is still trusted as 
 with any of the names missing, not accepted or resting on sorryAx, leaves the row `UNKNOWN` with the name and the
 store in its detail.
 
-The CFL number is the state CFL above, lam·max_j(|u_j| + sqrt(g h_j)). It is not PyClaw's Courant number
-nu = lam·max |s_p| over the waves it computes (SCOPE.md gap 4). For HLL with Einfeldt's speeds the two are equal
-(`hll_speed_le_state`); for Roe, nu is at most the state CFL, so a state CFL at most one
-meets the wave CFL limit of one.
+For lam = dt/dx, the verifier uses the state CFL, `lam·max_j(|u_j| + sqrt(g h_j))`. PyClaw uses the wave CFL,
+`nu = lam·max |s_p|` over all interfaces (SCOPE.md gap 4). In real arithmetic with positive input depths,
+g > 0 and lam > 0, the HLL wave CFL with Einfeldt's speeds equals the state CFL, and the Roe wave CFL
+is at most the state CFL. Thus for both schemes, state CFL ≤ 1 implies wave CFL ≤ 1.
+`hll_speed_le_state` proves this implication for HLL.
 R3 has state CFL 1 and Roe nu = 181/189. R2 has Roe nu = 1/2 but state CFL 6760/6529, so R2 at that
 step cannot refute the state CFL 1/2 claim.
 
@@ -164,7 +167,7 @@ The flux audit also compares the divisor expressions themselves. A replayed zero
 a fake store. Separately, `tests/test_sw_spec_fidelity.py` compares both components of the spec update
 with the vendored step in exact arithmetic on 296 Roe and 295 HLL corpus cases and six constructed stencils,
 including the largest pair in the search.
-This finite comparison leaves agreement on other inputs open.
+These tests support correspondence with the solver only on the exact inputs checked.
 
 **Depth positivity and the Riemann solution, empirical (necessary).** Two Riemann problems on [0, 1], g = 1,
 transmissive boundaries: the dam break h = 2 | 1, u = 0 (Stoker solution), and a near-dry double rarefaction

@@ -2349,4 +2349,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `c0083349c3e66dd6b2061b4c28562d9757ebf38ad8ac64eaa3d6a1a5482c6efa`). The writer brief,
   spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
   checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
+- 2026-12-18, after the line above. **Arithmetic scope of the CFL and depth claims.** `docs/systems.md`
+  states the HLL and Roe CFL comparisons and the HLL one-step depth theorem in real arithmetic.
+  It distinguishes the theorem from a guarantee for the rounded binary64 update and limits the solver
+  comparison to the exact cases checked. The file changes from sha256
+  `c0083349c3e66dd6b2061b4c28562d9757ebf38ad8ac64eaa3d6a1a5482c6efa` to
+  `docs/systems.md` (sha256 `365581f96929fb37aa9a4972882f0a0b29eab1f25a2f7b303b7aaa60d1577757`). The writer brief,
+  spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
+  checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->
