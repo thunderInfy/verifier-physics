@@ -113,8 +113,8 @@ be tested numerically. Appendix~\ref{app:glossary} is a glossary.
 
 \paragraph{What goes in, and what comes out.} The checker's input is a named claim. A \emph{claim kind} is one
 named property the checker can be asked about (Table~\ref{tab:families}); a \emph{named claim} is a claim kind
-applied to one \emph{spec}, the file that holds a scheme's formulas (its numerical flux and the flux of the
-equation, as written), with the kind's parameters. Each kind fixes one formal statement. The output is a verdict
+applied to one \emph{spec}, the file that holds a scheme's formulas (its numerical flux $F$ in Figure~\ref{fig:scheme} and the
+flux of the equation, as written), with the kind's parameters. Each kind fixes one formal statement. The output is a verdict
 on that statement, \V, \R{} or \U{} (Table~\ref{tab:verdictwords} has the others), the assumptions it was reached
 under, and a \emph{label} that says what the verdict rests on: ``exact'' for exact rational arithmetic in our
 Python, ``proven (Lean)'' if Lean, a proof checker whose small kernel accepts a proof only if every step follows from the
@@ -142,8 +142,9 @@ records.
 \item \emph{The places where it stops}: the cases left at \U{} that the solvers decide, the claims over an empty
   set that no decision procedure sees, and the \rn{faults.told} faults we know of in the checking itself
   (Section~\ref{sec:trust}), among them a false positive verdict for a formula that divides by zero (fixed), a
-  true identity that was refuted (now undecided) and a claim verified over an empty set (fixed: the
-  \rn{emptyset.wrong.main} such verdicts are now answered as ill-posed input).
+  true identity that was refuted (now undecided) and a claim verified over an empty set. The
+  \rn{emptyset.wrong.main} wrong verdicts our sweep of empty-set inputs found are now answered as ill-posed.
+  The solver comparison in the abstract used a separate set of inputs.
 \item \emph{A pilot of how much of what papers print can be stated at all} (Section~\ref{sec:results}). Three
   outside sets hold \rn{blind.sentences} clean published sentences, with the expected answers
   fixed before any run. One blind reader stated \rn{blind.stated}, each only in part or as a special case,
@@ -304,34 +305,6 @@ premise and its uncertified cover.
 % ====================================================================================================
 \section{Method}\label{sec:method}
 
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[font=\scriptsize, node distance=0.32cm,
-  stage/.style={draw, rounded corners=2pt, align=left, text width=2.45cm, minimum height=3.1cm, inner sep=3pt,
-    anchor=north, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  arr/.style={-{Stealth[length=4pt]}, thick}]
-\node[stage] (sen) {\textbf{sentence}\\[1pt] printed in a paper\\[2pt] \emph{by:} its authors; we copy it
-  with its source\\[2pt] \emph{can go wrong:} it may mean more than one thing};
-\node[stage, right=of sen] (rea) {\textbf{reading}\\[1pt] one formal meaning: \emph{named claims} (a claim kind and
-  its parameters) on a \emph{spec}, the scheme's formulas\\[2pt] \emph{by:} a language-model session\\[2pt]
-  \emph{can go wrong:} a wrong meaning or formula; nothing checks it};
-\node[stage, right=of rea] (chk) {\textbf{checks}\\[1pt] exact tests on the spec; an untrusted \emph{search}
-  returns a \emph{witness}, a small checker confirms it\\[2pt] \emph{by:} the checker\\[2pt] \emph{can go wrong:}
-  the faults of Section~\ref{sec:trust}};
-\node[stage, right=of chk] (jud) {\textbf{judge}\\[1pt] turns check results into a verdict through the
-  \emph{relation table} (which check bears on which named claim)\\[2pt] \emph{by:} trusted code\\[2pt]
-  \emph{can go wrong:} a wrong row of the table};
-\node[stage, right=of jud] (ver) {\textbf{verdict, label}\\[1pt] \V, \R{} or \U; the \emph{label} says
-  what it rests on: ``exact'', ``proven (Lean)'' or ``empirical''\\[2pt] \emph{then:} \emph{Lean} replays part of
-  the certificates against statements our Python writes};
-\draw[arr] (sen.east) -- (rea.west); \draw[arr] (rea.east) -- (chk.west); \draw[arr] (chk.east) -- (jud.west);
-\draw[arr] (jud.east) -- (ver.west);
-\end{tikzpicture}
-\caption{The parts in the order a sentence meets them, with who does each step and what can go wrong there. A
-reading can also \emph{narrow} its sentence, fixing what the sentence leaves free, and then states a special case
-(Section~\ref{sec:v3}). Figure~\ref{fig:trust} in Appendix~\ref{app:trust} has the checks' trust chain in
-full.}\label{fig:parts}
-\end{figure}
-
 \paragraph{The parts.} Figure~\ref{fig:parts} shows them in order. The checker follows the idea of certifying algorithms \cite{mcconnell2011}: a search may be
 complicated and untrusted if its output carries a \emph{certificate}, a witness that a simple program can confirm. \emph{Exact checks}
 on the update formula, in rational arithmetic, return such a witness with every refutation and with part of the
@@ -359,6 +332,34 @@ claims.\\
 \textbf{row}: a line of a table.\\
 The Julia gate J0 counts in cases and rows of its own, defined where J0 is (Appendix~\ref{app:trust},
 paragraph ``A Julia gate on every yes'').}}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=0.32cm,
+  stage/.style={draw, rounded corners=2pt, align=left, text width=2.45cm, minimum height=3.1cm, inner sep=3pt,
+    anchor=north, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  arr/.style={-{Stealth[length=4pt]}, thick}]
+\node[stage] (sen) {\textbf{sentence}\\[1pt] printed in a paper\\[2pt] \emph{by:} its authors; we copy it
+  with its source\\[2pt] \emph{can go wrong:} it may mean more than one thing};
+\node[stage, right=of sen] (rea) {\textbf{reading}\\[1pt] one formal meaning: \emph{named claims} (a claim kind and
+  its parameters) on a \emph{spec}, the scheme's formulas\\[2pt] \emph{by:} a language-model session\\[2pt]
+  \emph{can go wrong:} a wrong meaning or formula; nothing checks it};
+\node[stage, right=of rea] (chk) {\textbf{checks}\\[1pt] exact tests on the spec; an untrusted \emph{search}
+  returns a \emph{witness}, a small checker confirms it\\[2pt] \emph{by:} the checker\\[2pt] \emph{can go wrong:}
+  the faults of Section~\ref{sec:trust}};
+\node[stage, right=of chk] (jud) {\textbf{judge}\\[1pt] turns check results into a verdict through the
+  \emph{relation table} (which check bears on which named claim)\\[2pt] \emph{by:} trusted code\\[2pt]
+  \emph{can go wrong:} a wrong row of the table};
+\node[stage, right=of jud] (ver) {\textbf{verdict, label}\\[1pt] \V, \R{} or \U; the \emph{label} says
+  what it rests on: ``exact'', ``proven (Lean)'' or ``empirical''\\[2pt] \emph{then:} \emph{Lean} replays part of
+  the certificates against statements our Python writes};
+\draw[arr] (sen.east) -- (rea.west); \draw[arr] (rea.east) -- (chk.west); \draw[arr] (chk.east) -- (jud.west);
+\draw[arr] (jud.east) -- (ver.west);
+\end{tikzpicture}
+\caption{The parts in the order a sentence meets them, with who does each step and what can go wrong there. A
+reading can also \emph{narrow} its sentence, fixing what the sentence leaves free, and then states a special case
+(Section~\ref{sec:v3}). Figure~\ref{fig:trust} in Appendix~\ref{app:trust} has the checks' trust chain in
+full.}\label{fig:parts}
+\end{figure}
 
 \subsection{Claims and readings}\label{sec:readings}
 
@@ -437,8 +438,10 @@ checks bear on which named claim, and the \emph{judge} is the trusted code that 
 verdict through it (\rn{judge.lines} lines in \rn{judge.functions} functions by our count; tested, not proven:
 Table~\ref{tab:trust}).\repro{paper_numbers.py::judge_size}
 
-\paragraph{The relation table.} A \emph{check} is a function of the spec that returns a status, a witness and a
-list of assumptions. Its \emph{guarantee} is fixed in the table: \emph{exact} (rational arithmetic) or
+\paragraph{The relation table.} A \emph{check} takes a spec and returns a status, a witness and a
+list of assumptions. For example, the monotonicity check uses the spec's numerical flux $F$ to form the
+middle cell's update in Figure~\ref{fig:scheme}. The table fixes each check's \emph{guarantee} as
+\emph{exact} (rational arithmetic) or
 \emph{empirical} (a float64 study on chosen data, which can at best report \NR{} and whose failure is \RE). For
 each named claim the table (\rn{table.claims} claims, \rn{table.rows} rows) lists the checks that bear on it, each
 with a relation (here $A$ is the check and $B$ the claim), the theorem the row rests on (printed with the verdict as an assumption) and, optionally, other
@@ -2236,8 +2239,9 @@ shortened.\repro{paper_numbers.py::outside_naive_readings}
   Lemma~3.1; item \code{tecno:04}, FALSE in both fields). The point, before the details: the sentence says that a
   scheme is entropy stable \emph{and} prints a formula. The scheme is entropy stable. The formula as printed has
   a sign that fails its own identity. A reader who checks only the property gets \V{} for a sentence that is
-  false. Now the details. The sentence says the scheme with flux (3.2) is
-  entropy stable, \emph{with} a cell entropy identity (3.3) whose numerical entropy flux $\hat Q$ is
+  false. Now the details. The sentence says the scheme with flux (3.2) of the cited paper
+  ($F$ in the notation of Figure~\ref{fig:scheme}) is entropy stable, \emph{with} a cell entropy identity
+  (3.3) whose numerical entropy flux $\hat Q$ is
   defined in the same sentence. The entropy flux as printed (two independent readings of Lemma~3.1 agree
   that its sign is $+\tfrac12$) fails the identity. The sign in the paper's own Lemma~3.2,
   $-\tfrac12$, satisfies it.\footnote{Two readings of p.~551 agree with the collector's transcription on the
