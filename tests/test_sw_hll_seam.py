@@ -20,7 +20,8 @@ asserts it never is on these cases (h > 0, r > 0, cb > 0 and s1 < s2 hold on eve
 The PyClaw side is tests/sw_corpus.py's `step` (the pinned source, executed unedited, in exact arithmetic). The
 cases: the rest state, R3 (SCOPE.md section c), every periodic all-square dataset of length 3 and 4 over
 {1, 49, 289, 961, 2401} (h_j and every (h_j + h_{j+1}) / 2 rational squares) with velocities 0, 1/3 and +-3/2, and
-exactly the states of sw_corpus.corpus(). There is no checker side yet: the shallow-water specs are not on main."""
+exactly the states of sw_corpus.corpus(). The checker side replays the depth updates of specs/shallow-water/ in
+Fractions, and evaluates the written denominators on each periodic interface and cell."""
 from __future__ import annotations
 
 import itertools
@@ -30,6 +31,9 @@ from pathlib import Path
 import pytest
 
 import sw_corpus as C
+from physverify import schemes
+from physverify.expr import intern
+from physverify.schemes import replay, sw_lean, systems
 
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "lean" / "PhysVerify" / "ShallowWaterHLL.lean"
@@ -208,6 +212,31 @@ def test_sw_hll_seam_lean_step_is_pyclaw_step(solver):
     assert not bad, (len(bad), bad[:3])
     assert not ZERO_DIVS
     assert n > 700
+
+
+@pytest.mark.parametrize("solver", ["hll", "roe"])
+def test_sw_hll_seam_checker_depth_and_denominators(solver):
+    """Compare the formulas even on R2 above HLL's CFL, without claiming the solver accepts that step."""
+    filename = {"hll": "shallow-water-hll-order1.json", "roe": "broken-shallow-water-roe-order1.json"}[solver]
+    spec = schemes.load(ROOT / "specs/shallow-water" / filename)
+    depth = intern(systems.read(spec)["update"][0])
+    dens = {text: intern(d) for text, d in schemes._denominators(spec).items()}
+    if solver == "hll":
+        assert sw_lean.settled_hll(spec).keys() == dens.keys()
+    for case in CASES:
+        h, hu, lam = lean_args(case)
+        want, s1, s2 = lean_step(solver, h, hu, lam)
+        state = [{"h": x, "m": m} for x, m in zip(h, hu)]
+        env = {"g": Fr(1), "lam": lam}
+        got = replay.step({"h": depth}, state, env)
+        assert [cell["h"] for cell in got] == want, case["label"]
+        _, _, cb = roots(h)
+        for j in range(len(h)):
+            k = (j + 1) % len(h)
+            assert s2[j] - s1[j] >= 2 * cb[j] > 0, (case["label"], j)
+            pt = {**env, **state[j], "hL": h[j], "mL": hu[j], "hR": h[k], "mR": hu[k]}
+            for text, d in dens.items():
+                assert replay.value(d, pt) != 0, (case["label"], j, text)
 
 
 def test_sw_hll_seam_hll_hypotheses_and_conclusion():
