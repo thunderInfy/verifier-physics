@@ -175,9 +175,12 @@ _SSP_LINEAR = ("linear constant-coefficient schemes only: the Runge-Kutta step i
                "data, N at least the stencil width; box data, N >= 2w, for TVD, as for tvd_linear) on which one "
                "step, computed stage by stage, breaks the property. The check decides S first, exactly: the maximum "
                "principle needs S identically 1 in nu, TVD needs S <= 1 on all of [0, cfl] (Sturm), positivity and "
-               "cfl = 0 need nothing; a sum that fails gives UNKNOWN, not REFUTED. It then decides the signs of the "
-               "R_k on [0, cfl]; a negative R_k whose data does not break the property (possible for TVD when S is "
-               "not identically 1) also gives UNKNOWN")
+               "cfl = 0 need nothing. For the maximum principle (cfl > 0) a sum that is not identically 1 gives "
+               "REFUTED: at a rational nu in (0, cfl] with S(nu) != 1 the constant periodic state c (1 if S(nu) > 1, "
+               "-1 if S(nu) < 1) goes to S(nu) c, above c, computed stage by stage in exact rationals; for TVD a sum "
+               "above 1 gives UNKNOWN, not REFUTED (constant data have TV 0). It then decides the signs of the R_k "
+               "on [0, cfl]; a negative R_k whose data does not break the property (possible for TVD when S is not "
+               "identically 1) also gives UNKNOWN. Specs state no boundary condition: every witness is periodic")
 _SSP_VIOLATION = ("one explicit periodic rational state and a nu in (0, cfl] whose Runge-Kutta step, computed stage "
                   "by stage in Fraction arithmetic, breaks the property")
 
