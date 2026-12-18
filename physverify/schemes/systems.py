@@ -88,6 +88,8 @@ def _algebraic_system(spec: dict, *, pde_only=False) -> dict:
     # A PDE has neither a scheme to parse nor positivity assumptions on copies of its state.
     sys = read({**spec, "scheme": {"update": []}} if pde_only else spec)
     state, params, fixed = set(sys["state"]), sys["params"], set(spec.get("params", {}))
+    if not state:
+        raise P.Undecided("system state must be nonempty")
     if len(state) != len(sys["state"]):
         raise P.Undecided(f"state names must be distinct: {sys['state']}")
     if stray := sys["domain"] - state:

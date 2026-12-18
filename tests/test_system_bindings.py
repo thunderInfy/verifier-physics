@@ -30,6 +30,10 @@ def _check(spec, hyper, scheme, reason=""):
             assert not direct["witness"] and not public["guarantee"] and not claims[name]["decided_by"]
 
 
+def test_empty_state():
+    _check({"pde": {"state": [], "flux": []}, "scheme": {"update": []}}, UNKNOWN, UNKNOWN, "nonempty")
+
+
 @pytest.mark.parametrize("pde,fixed,reason", [
     ({}, {"m": "0"}, "state"),
     ({"parameters": {"m": "positive", "g": "positive"}}, {}, "state"),
