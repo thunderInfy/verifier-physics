@@ -14,7 +14,8 @@ own per-field verdicts (physverify/solvers/clawpack.py, `link`, called as is):
 Without --fresh the spec-level part comes from the committed convergence_report.json when its spec_sha256 is the
 spec's (otherwise, or with --fresh, it is recomputed: about a minute, the checker on every row). In run mode
 H6 and H7v recheck the selected scheme's H5 status and bound. H6 also rechecks H2 for the extension to every
-step. Other cached rows remain unvalidated.
+step. Run mode uses only H1-H5 from the cached hypotheses and rebuilds every run row. The H6 shock-study
+note belongs to the spec-only report.
 
 `lean_evidence` is the one function here that reads files (the measured Lean store, the schemes/*.json files it ran
 and, for the hand files the spec replaced, the generated rows with the same bytes: replaced.py); `report` and
@@ -460,15 +461,14 @@ def required_for(spec: dict, slug: str, numerics: dict) -> dict:
         "scheme": slug, "spec_scheme": selected, "required": req}
 
 
+_SPEC_IDS = {h for h, level, _ in HYPOTHESES if level == "spec"}
+
+
 def _run_hypotheses(scheme: dict) -> list:
-    """Use the current H6 claim exactly once. Only its separate shock-study note comes from the cache."""
-    rows = [r for r in scheme["hypotheses"] if isinstance(r, dict) and isinstance(r.get("id"), str)]
-    cached = [r for r in rows if r["id"] == "H6"]
-    rows = [r for r in rows if r["id"] not in ("H6", "H7v")]
-    note = cached[0].get("note") if len(cached) == 1 else None
-    claim = next(h for h in HYPOTHESES if h[0] == "H6")
-    at = next((i for i, r in enumerate(rows) if r["id"] == "H7"), len(rows))
-    rows.insert(at, _row(*claim, PER_RUN, NONE, "", note=note if isinstance(note, str) else None))
+    """Keep supplied spec rows by id and start each run decision from the current claim alone."""
+    rows = [r for r in scheme["hypotheses"]
+            if isinstance(r, dict) and isinstance(r.get("id"), str) and r["id"] in _SPEC_IDS]
+    rows.extend(_row(h, level, text, PER_RUN, NONE, "") for h, level, text in HYPOTHESES if level == "run")
     return rows
 
 
@@ -497,9 +497,9 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None) -> 
         open_ = s["not decided"].get(h)
         if h in MAX_PRINCIPLE:
             # Keep incomplete cached premises displayable.
-            r = {"level": "spec", "hypothesis": "Monotonicity" if h == "H5" else "Conservation form",
+            r = {"hypothesis": "Monotonicity" if h == "H5" else "Conservation form",
                  "status": NOT_CERTIFIED, "assurance": NONE, "reason": f"Incomplete {h} row", **r}
-        if r["level"] == "run":
+        if h not in _SPEC_IDS:
             if bad:
                 r.update(status=REFUTED, assurance=LINK, reason=f"fails for this run: {', '.join(bad)}"
                          + (f"; not decided by the link: {', '.join(open_)}" if open_ else ""))
@@ -523,6 +523,7 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None) -> 
                 if h == "H6" and "cfl_bound" in notes:
                     r["reason"] += ". " + notes["cfl_bound"]
         else:
+            r["level"] = "spec"
             r["run"] = (f"fails for this run: {', '.join(bad)}" if bad else
                         f"not decided by the link: {', '.join(open_)}" if open_ else
                         "the link's lines hold" if mine else "no link line")
