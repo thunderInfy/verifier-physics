@@ -17,7 +17,7 @@ UV_OFFLINE=1 uv run --frozen python -B research/milestone-sw/step_index.py
 ```
 
 The run exited 0 with Python 3.12.15 and Z3 5.4.1. All index obligations
-passed and the five in-memory controls were rejected for the expected reasons.
+passed and the six in-memory controls were rejected for the expected reasons.
 
 ## What binds the check to the source
 
@@ -77,6 +77,8 @@ length and, where relevant, column. Only unsatisfiability passes, separately
 for N = 1, N = 2 and the unbounded range N ≥ 3. At N = 1 the targets are
 [1,4) and [0,3), so the sole physical column 2 uses interfaces (1,2).
 At N = 2 they are [1,5) and [0,4), so columns 2 and 3 use (1,2) and (2,3).
+The N = 1 result assumes an already filled array with two ghost cells per
+side. Setup alone does not establish that the ghosts have been filled.
 
 ## Assumptions and composition
 
@@ -93,9 +95,10 @@ The row reductions in the
 [shallow-water functions](../../physverify/solvers/vendor/clawpack/riemann/shallow_1D_py.py#L59)
 support this by inspection.
 
-For the same wet inputs including ghosts, common positive gravity and
-`efix=False`, use the separate Roe or HLL identities
-`f(L) + amdq = F(L,R) = f(R) − apdq`. The two f(Qᵢ) terms cancel, leaving
+Assume positive depth in every input column, including all prepared ghosts.
+With common positive gravity and `efix=False`, the separate Roe or HLL
+identities require no assumption on exact middle states. Substituting
+`f(L) + amdq = F(L,R) = f(R) − apdq` cancels the two f(Qᵢ) terms, leaving
 `Qᵢ − λ (F(Qᵢ,Qᵢ₊₁) − F(Qᵢ₋₁,Qᵢ))` componentwise. This script checks
 neither those identities nor an actual execution. It trusts the AST and
 slice interpretation and Z3. Run setup, boundary fills, CFL acceptance,
@@ -110,3 +113,11 @@ in the second write by one misses that same physical column. Copying `1:-3` keep
 N columns but starts in a ghost. These are index counterexamples. Inserting
 a write to `q[0,2]` between view creation and the solve is instead refused
 as unsupported syntax by the exact statement sequence check.
+
+Changing only the first write target to `q[m,LL:9-5*grid.num_cells[0]]`
+passes both small cases. Python’s `slice.indices` independently confirms
+that the stop is 4 at N = 1 and that −1 on six columns gives 5 at N = 2.
+At N = 3 the adjusted stop is 1, so the slice is empty. At N = 4 it is
+−3, which Python clips to 0. The checker tests clipping before nonemptiness,
+so the N ≥ 3 branch fails the no-clipping check regardless of which
+counterexample Z3 returns.

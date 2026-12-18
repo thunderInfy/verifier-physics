@@ -258,6 +258,12 @@ def controls(classic, state):
     second = "q[m,LL-1:UL-1] -= dtdx[LL-1:UL-1]*amdq[m,LL-1:UL-1]"
     reject("omit last cell", Incorrect, "write 2 coverage",
            step=edit(classic, second, second.replace("UL-1", "UL-2")))
+    # Python agrees with the original target in both finite cases.
+    for n in (1, 2):
+        if slice(1, 9 - 5 * n).indices(n + 4) != (1, n + 3, 1):
+            raise ValueError(f"control changed the first target at N={n}")
+    reject("first write (N >= 3 branch)", Incorrect, "no clipping of ",
+           step=edit(classic, "q[m,LL:UL] -=", "q[m,LL:9-5*grid.num_cells[0]] -="))
     reject("early write", Unsupported, "step_hyperbolic",
            step=edit(classic, "q_r=q[:,1:]", "q_r=q[:,1:]\n            q[0,2] = 0"))
     reject("shift copyback", Incorrect, "copyback",

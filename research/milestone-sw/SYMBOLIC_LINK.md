@@ -125,7 +125,10 @@ at ties within either extremum. No individual speed must be nonzero.
 
 ## From interfaces to a cell, by inspection
 
-The script hash-checks [classic/solver.py](../../physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py)
+[STEP_INDEX.md](STEP_INDEX.md) describes a separate conditional check of
+the pinned source and slice indices for every N ≥ 1.
+
+`symbolic_link.py` hash-checks [classic/solver.py](../../physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py)
 and [state.py](../../physverify/solvers/vendor/clawpack/pyclaw/state.py).
 In the Python kernel without capacity, lines 304–328 of the former set
 λ = dt/dx and solve on adjacent columns before updating any cell.
