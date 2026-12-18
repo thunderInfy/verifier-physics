@@ -185,6 +185,18 @@ PROVES_ITS_DENOMINATORS = ("limiter_class",)
 # is 0 there is a failed replay); consistency is refuted at a point with every variable non-zero (replay.compare
 # tests it, `nonzero`), where a monomial, the only denominator its normal form accepts, is non-zero.
 WITNESS_WHERE_DEFINED = ("stated_identity", "consistency")
+# Rows of these checks whose witness carries SETTLED (a list of denominators, as written, and why each is non-zero
+# there) keep their status when the list names every denominator the spec writes: sw_lean's supplied witness R3
+# (each denominator evaluated exactly at both interfaces and the three cells of the stencil) and its Lean-cited
+# VERIFIED (the pinned HLL flux, whose denominators are positive on h > 0, g > 0). Any other row: the rules below.
+SETTLES_ITS_DENOMINATORS = ("depth_positivity_exact",)
+SETTLED = "denominators non-zero"
+
+
+def _settled(r: dict, dens: list) -> bool:
+    w = r["witness"] if isinstance(r["witness"], dict) else {}
+    s = w.get(SETTLED) or (w.get("counterexample") or {}).get(SETTLED) or {}
+    return r["check"] in SETTLES_ITS_DENOMINATORS and isinstance(s, dict) and set(dens) <= set(s)
 
 # What each exact check quantifies over, from its definition: check -> (kind, in words). A VERIFIED row of a
 # FOR_ALL check says something about every state (or all data, or every member of a class); with a written
@@ -378,6 +390,9 @@ def _on_the_domain(spec: dict, rows: list[dict], narrow: bool = False) -> list[d
             continue
         if zero and QUANTIFIES.get(r["check"], (FOR_ALL,))[0] == FOR_ALL:
             out.append(partial_domain_row(r, *zero))
+            continue
+        if _settled(r, dens):
+            out.append({**r, "assumptions": r["assumptions"] + [DENOMINATORS + ", ".join(dens)]})
             continue
         if r["status"] == checks.VERIFIED and states and QUANTIFIES.get(r["check"], (FOR_ALL,))[0] == FOR_ALL:
             out.append(checks.result(r["check"], checks.UNKNOWN, r["claim"], not_decided(states, r["detail"]),

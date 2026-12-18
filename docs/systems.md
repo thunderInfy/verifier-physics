@@ -52,6 +52,35 @@ on every call); h^{n+1} is never declared positive. A domain that does not state
 With this CFL number, lam·max(|u| + sqrt(g h)), the sharp bound for both schemes is 1. The non-conservative
 spec has the LxF depth update, so its depth positivity is also `VERIFIED`.
 
+**PyClaw's order-1 Roe and HLL (specs/shallow-water/, `schemes/sw_lean.py`).** Both fluxes divide by square
+roots (sqrt(hL) + sqrt(hR), the Roe sound speed sqrt(g (hL + hR)/2)), so the LP above returns `UNKNOWN` ("division
+by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries two routes:
+
+- A supplied witness. R3 of research/milestone-sw/SCOPE.md: stencil h = (49, 289, 961), u = (-155/2, -155/2, 31/2),
+  g = 1, dt/dx = 2/189, with state CFL numbers 169/189, 1, 93/189. It is replayed in Fractions from the spec's own
+  depth update (every square root is of a rational square) and needs a claimed CFL of at least 1. The Roe step gives
+  h_1 = -121/400, so the Roe spec is `REFUTED`, and the row says "supplied (SCOPE.md R3)": the witness was found by
+  hand, not by a search here. On the HLL spec R3 gives h > 0 and nothing is refuted.
+- A Lean citation, for HLL only. The row is `VERIFIED` when the spec is the pinned HLL flux (`sw_lean.PINNED`,
+  equal as parsed expressions, no params), the claimed CFL is at most 1, and lean/PhysVerify/ShallowWaterHLL.lean
+  declares `pyclaw_hll_depth_pos` together with `hll_depth_pos` and `hll_speed_le_state`, with no sorry, admit or
+  axiom. As with `courant.lean_citation`, the Lean build checks the proof, and we trust that the theorem states this
+  claim. Until that file exists, HLL is `UNKNOWN`, "awaits pyclaw_hll_depth_pos (Lean)", and the claim stays
+  `NOT_REFUTED` on the empirical study. The Roe spec never takes this route.
+
+The CFL number is the state CFL above, lam·max_j(|u_j| + sqrt(g h_j)). It is not PyClaw's Courant number
+nu = lam·max |s_p| over the waves it computes (SCOPE.md gap 4). For HLL with Einfeldt's speeds the two are equal
+(`hll_speed_le_state`); for Roe, nu is at most the state CFL, so every step the claim covers is one PyClaw accepts.
+R3 has nu = 1 for Roe, and PyClaw takes the step.
+
+These denominators are 0 at no state with h > 0 and g > 0, but they are not monomials, so the partial-domain rule
+(schemes/__init__.py) would turn both rows `UNKNOWN`. Instead, each row lists every written denominator together
+with the reason it is non-zero. For R3 the reason is its exact values at both interfaces and all three cells. For
+the HLL citation it is the argument for the pinned flux: a depth or its square root; s1 - s2 <= -2 cbar < 0.
+`schemes._settled` keeps the row only if the list is complete and the check is `depth_positivity_exact`.
+tests/test_sw_verdicts.py pins the verdicts and runs the Lean route against a temporary file;
+tests/test_sw_spec_fidelity.py shows that each spec's update is the vendored step, exactly.
+
 **Depth positivity and the Riemann solution, empirical (necessary).** Two Riemann problems on [0, 1], g = 1,
 transmissive boundaries: the dam break h = 2 | 1, u = 0 (Stoker solution), and a near-dry double rarefaction
 h = 1, u = -3/2 | 3/2 with exact middle depth 1/16. Each runs at two dt/dx values, one incommensurate, on

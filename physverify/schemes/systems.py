@@ -913,5 +913,6 @@ def check_all(spec: dict, riemann_grids=None, run=None) -> list[dict]:
     if "riemann" in spec.get("claims", {}):
         out += run(riemann_studies, spec, riemann_grids)
     if "positive_depth_under_cfl" in spec.get("named_claims", []):
-        out += run(depth_positivity_exact, spec)
+        from . import sw_lean                          # depth_positivity_exact, then R3 and the Lean route on UNKNOWN
+        out += run(sw_lean.depth_positivity_exact, spec)
     return out
