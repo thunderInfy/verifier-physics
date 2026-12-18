@@ -155,16 +155,22 @@ def test_rusanov_is_decided_only_on_the_domain():
 # ---------------------------------------------------------------- conservation
 
 @pytest.mark.parametrize("width", [0, 1, 2, 3])
-def test_direct_update_width(width):
+@pytest.mark.parametrize("empirical", [False, True])
+def test_direct_update_width(width, empirical):
     spec = _spec("shallow-water-lax-friedrichs")
     rows = [to_str(e) for e in systems.read(spec)["update"]]
     spec["scheme"] = {"update": (rows + ["0"])[:width]}
+    if not empirical:
+        del spec["claims"]
+        spec["named_claims"] = ["hyperbolic", "consistent", "conservative"]
     report = check(spec, riemann_grids=(10, 20))
     raw = {r["check"]: r for r in report["checks"]}
     claims = {v["claim"]: v["verdict"] for v in report["claims"]}
     expected = C.VERIFIED if width == len(rows) else C.UNKNOWN
     assert claims["hyperbolic"] == C.VERIFIED
-    assert claims["positive_depth_under_cfl"] == expected
+    assert ("depth_positivity" in raw) == empirical
+    if empirical:
+        assert claims["positive_depth_under_cfl"] == expected
     for name, claim in (("consistency", "consistent"), ("conservation", "conservative")):
         assert claims[claim] == expected
         for row in (getattr(systems, name)(spec), raw[name]):
