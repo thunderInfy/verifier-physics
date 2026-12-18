@@ -2,7 +2,7 @@
 two of derive.py's results replay exactly through the vendored PyClaw step. The witness R3 is replayed through Roe and
 the same data through HLL at its own Courant number 1. Tests must not import research/, so the bridge (a copy of
 derive.py's: pyclaw_step.pyclaw's import table with the shallow-water Riemann module) and the data are in
-tests/sw_corpus.py. The three-step wet-start replay uses ordinary NumPy binary64."""
+tests/sw_corpus.py. The wet-start replays use ordinary NumPy binary64."""
 from __future__ import annotations
 
 import hashlib
@@ -103,21 +103,14 @@ def test_periodic_hll_rejection_and_retry(rotation, adaptive):
         assert state.q.tolist() == rejected
 
 
-# Lower endpoints of open depth intervals of width 0.001, in cell order.
-# Roe uses the published real-arithmetic bounds. HLL records the binary64 control.
-@pytest.mark.parametrize("method,depth_lower", [
-    ("roe", ((1.736, 0.581, 2.682), (2.214, 0.222, 2.562), (2.406, -0.029, 2.622))),
-    ("hll", ((1.736, 0.894, 2.368), (2.071, 0.849, 2.078), (2.172, 0.850, 1.976))),
-])
-def test_wet_start_three_prescribed_steps_binary64(method, depth_lower):
-    """Finite binary64 observation for these prescribed steps only."""
+def _wet_start_binary64(method, *, adaptive=False):
     api = P.pyclaw(exact=False)
     sw = P._exec(SW, {"numpy": np}, "clawpack.riemann.shallow_1D_py")
     solver = api["ClawSolver1D"](claw_package="clawpack.pyclaw")
     # The bridge's static Riemann metadata covers only Burgers.
     solver.rp = getattr(sw, SOLVERS[method])
     solver.num_eqn, solver.num_waves, solver.fwave = sw.num_eqn, sw.num_waves, False
-    solver.kernel_language, solver.order, solver.dt_variable = "Python", 1, False
+    solver.kernel_language, solver.order, solver.dt_variable = "Python", 1, adaptive
     solver.bc_lower[0] = solver.bc_upper[0] = api["BC"].periodic
     grid = SimpleNamespace(num_cells=[3], delta=[1.0], dimensions=["x"], on_lower_boundary=[True],
                            on_upper_boundary=[True], gauges=[])
@@ -126,7 +119,19 @@ def test_wet_start_three_prescribed_steps_binary64(method, depth_lower):
     state.q[:] = ((1, 1, 3), (0, -4, 4))
     assert state.q.dtype == np.float64
     assert state.index_capa == -1 and solver.step_source is None
-    solution = _Solution(state=state, states=[state], num_aux=state.num_aux)
+    return solver, _Solution(state=state, states=[state], num_aux=state.num_aux)
+
+
+# Lower endpoints of open depth intervals of width 0.001, in cell order.
+# Roe uses the published real-arithmetic bounds. HLL records the binary64 control.
+@pytest.mark.parametrize("method,depth_lower", [
+    ("roe", ((1.736, 0.581, 2.682), (2.214, 0.222, 2.562), (2.406, -0.029, 2.622))),
+    ("hll", ((1.736, 0.894, 2.368), (2.071, 0.849, 2.078), (2.172, 0.850, 1.976))),
+])
+def test_wet_start_three_prescribed_steps_binary64(method, depth_lower):
+    """Finite binary64 observation for these prescribed steps only."""
+    solver, solution = _wet_start_binary64(method)
+    state = solution.state
 
     time = 0.0
     assert state.t == pytest.approx(time, abs=1e-15)
@@ -158,3 +163,30 @@ def test_wet_start_three_prescribed_steps_binary64(method, depth_lower):
         np.testing.assert_allclose(state.q.sum(axis=1), (5, 0), rtol=0, atol=1e-13)
         lower = np.array(depth_lower[step - 1])
         assert (lower < state.q[0]).all() and (state.q[0] < lower + 0.001).all()
+
+
+# Absolute target, cumulative accepted steps, last dt, cached wave CFL, cell 1 depth interval.
+@pytest.mark.parametrize("schedule", [
+    [(41 / 200, 3, 0.03716783, 0.15351290, (-0.001772, -0.001771))],
+    [(41 / 400, 2, 0.01159091, 0.03807573, (0.527195, 0.527196)),
+     (41 / 200, 4, 0.03224986, 0.13864622, (0.001658, 0.001659))],
+], ids=["direct", "split"])
+def test_adaptive_roe_output_targets_binary64(schedule):
+    """An intermediate output target reverses the final depth sign in these binary64 runs."""
+    solver, solution = _wet_start_binary64("roe", adaptive=True)
+    solver.dt_initial = solver.dt = 1 / 11
+    solver.dt_max, solver.max_steps = 1.0, 10
+    solver.cfl_desired, solver.cfl_max = 3 / 13, 0.5
+
+    for target, steps, dt, wave_cfl, (lower, upper) in schedule:
+        status = solver.evolve_to_time(solution, target)
+        assert solution.t == pytest.approx(target, abs=1e-15)
+        assert solver.accept_step and status["numsteps"] == steps
+        assert solver.dt == pytest.approx(dt, abs=1e-8)
+        # The next call uses the last step's CFL. The first step still holds the maximum.
+        assert solver.cfl.get_cached_max() == pytest.approx(wave_cfl, abs=1e-8)
+        assert status["cflmax"] == pytest.approx(0.27272727, abs=1e-8)
+        q = solution.state.q
+        assert q.dtype == np.float64 and np.isfinite(q).all()
+        np.testing.assert_allclose(q.sum(axis=1), (5, 0), rtol=0, atol=1e-13)
+        assert lower < q[0, 1] < upper
