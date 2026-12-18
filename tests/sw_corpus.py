@@ -40,9 +40,18 @@ def sqrt_exact(a):
     return numpy.array([P.Exact(root(v)) for v in numpy.ravel(a)], dtype=object).reshape(numpy.shape(a))
 
 
-def step(name: str, h, hu, dt) -> dict:
-    """One fixed-dt step of the vendored ClawSolver1D (order 1, Python kernel, periodic, grav 1, efix off) in exact
-    arithmetic, with the Riemann solver `name` of riemann/shallow_1D_py.py. Returns {"h", "m", "cflmax"}.
+class _Solution(types.SimpleNamespace):
+    @property
+    def t(self):
+        return self.state.t
+
+    @t.setter
+    def t(self, value):
+        self.state.t = value
+
+
+def setup_solver(name: str, h, hu, dt):
+    """Build the exact periodic solver and its one-state solution, ready for evolve_to_time.
 
     The stand-ins are pyclaw_step.pyclaw's (its docstring argues each): Exact lifts every float the source writes
     (0.5 is dyadic) to its exact Fraction, `_ordered` allocates object arrays, and numpy.min / numpy.max over object
@@ -83,7 +92,16 @@ def step(name: str, h, hu, dt) -> dict:
     state.problem_data["efix"] = False
     state.q[0, :] = [P.Exact(F(x)) for x in h]
     state.q[1, :] = [P.Exact(F(x)) for x in hu]
-    solver.evolve_to_time(types.SimpleNamespace(state=state, states=[state], t=state.t, num_aux=state.num_aux))
+    state.t = P.Exact(0)
+    return solver, _Solution(state=state, states=[state], num_aux=state.num_aux)
+
+
+def step(name: str, h, hu, dt) -> dict:
+    """One fixed-dt step of the vendored ClawSolver1D (order 1, Python kernel, periodic, grav 1, efix off) in exact
+    arithmetic, with the Riemann solver `name` of riemann/shallow_1D_py.py. Returns {"h", "m", "cflmax"}."""
+    solver, solution = setup_solver(name, h, hu, dt)
+    solver.evolve_to_time(solution)
+    state = solution.state
     assert all(type(v) is P.Exact for v in state.q.ravel())
     return {"h": [F(v) for v in state.q[0]], "m": [F(v) for v in state.q[1]], "cflmax": F(solver.status["cflmax"])}
 
