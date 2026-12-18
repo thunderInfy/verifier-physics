@@ -1,6 +1,7 @@
 """Bound-free signed Burgers specs and exact quadratic pieces on the unit box."""
 
 import json
+import operator
 import sys
 from dataclasses import dataclass
 from fractions import Fraction as Q
@@ -14,6 +15,7 @@ from physverify import expr, limits  # noqa: E402
 
 AXES = range(3)
 NAMES = "xyz"
+OPS = {"add": operator.add, "sub": operator.sub, "mul": operator.mul, "div": operator.truediv}
 
 
 def require(ok, reason):
@@ -147,8 +149,7 @@ def cells(flux):
             elif k == "powi":
                 v = tuple(t * t for t in a[0])
             else:
-                op = {"add": Q.__add__, "sub": Q.__sub__, "mul": Q.__mul__, "div": Q.__truediv__}[k]
-                v = tuple(map(op, *a))
+                v = tuple(map(OPS[k], *a))
             values[id(e)] = v
         else:
             # Polarization of the final P, homogeneous quadratic by construction.
