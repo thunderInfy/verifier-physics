@@ -2336,4 +2336,11 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `dc9969f4a705c4fd31b2c395dc150386d85d34fa7b1a7b4ce98211ad9116a3a5`). The writer brief, spec keys, historical readings and
   development pin remain unchanged. `tests/test_spec_writer_brief.py` checks the current hash and
   `tests/test_dev_pin.py` checks the pinned document.
+- 2026-12-18, after the line above. **Scope of the Roe witnesses.** `docs/systems.md` clarifies that
+  the constructed inputs fall outside the subclass with wet exact solutions at every interface.
+  It dates the R3 baseline to `8df972ed` and cites the family replayed for smaller bounds.
+  The file changes from sha256 `dc9969f4a705c4fd31b2c395dc150386d85d34fa7b1a7b4ce98211ad9116a3a5` to
+  `docs/systems.md` (sha256 `590133de99125804a95173f2630f630fb7b5307f1e2fc71a31732a2c6452fefc`). The writer brief,
+  spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
+  checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->

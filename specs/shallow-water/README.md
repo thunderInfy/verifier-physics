@@ -23,8 +23,13 @@ For a smaller bound, change only `claims.riemann.cfl` in memory, for example to 
 The default dt/dx values 2/5 and 37/100 put the empirical runs outside that claim (`UNKNOWN`).
 At this bound the exact Roe check constructs and replays a positive three-cell input giving
 depth −1 in cell 1. The expanding interface has a dry middle in the exact solution. The claim
-requires positive input depths and g > 0. The construction covers reduced rational bounds
-between zero and one with at most 128 denominator bits. Beyond that budget it returns `UNKNOWN`.
+requires positive input depths and g > 0.
+
+For rational 0 < C < 1, the 128-bit cap on the reduced denominator applies only to the exact
+construction. Beyond it, `depth_positivity_exact` is `UNKNOWN`, but `positive_depth_under_cfl`
+can still return an empirical result. At `C = (2^128 − 1)/2^128` with the default dt/dx values
+and grids 10 and 20, the exact row is `UNKNOWN` and the claim is `NOT_REFUTED` (empirical).
+This gives no positivity guarantee.
 See [the construction and scope](../../docs/systems.md).
 
 For the pinned HLL flux at state CFL <= 1, the depth row is VERIFIED (exact)

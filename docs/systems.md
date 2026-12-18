@@ -132,8 +132,8 @@ the parsed depth update with `systems._replay_depth`, requiring positive lam, g 
 depths, each state CFL within C and the exact reported depth. It checks each printed CFL against the
 state and requires complete divisor evidence. The claim ranges over all positive input depths.
 Here u₂ − u₁ = (r + 1)b(r − 1) > 2(1 + r), so the exact Riemann fan has a dry middle.
-Whether a uniform small bound works when every exact fan stays wet remains open. We attribute
-no positivity guarantee to the solver.
+These inputs lie outside the subclass in which every exact interface solution stays wet.
+We attribute no positivity guarantee to the solver.
 
 For reduced C = p/q, let L be the bit length of q. Since 2(U + 1)/D < 4/(r − 1) and r more than
 triples, after L advances r > 1 + 4q. At most L + 1 integer comparisons suffice, with a constant
@@ -141,8 +141,8 @@ number of operations per pair on O(L)-bit numbers and one fixed stencil replay. 
 before construction. Each new r is less than 7r, so r < 2^387 and even r⁴ (bounding D and the
 largest momentum) fits in 467 decimal digits. The CFL fractions and pinned divisor values fit too.
 A larger denominator leaves this route `UNKNOWN` even if an early pair might work. The cap says
-nothing about safety. The statement in `research/milestone-sw/ROE_CFL.md` that the checker only
-finds R3 describes the historical baseline.
+nothing about safety. At `8df972ed` the checker supplied R3 for C ≥ 1. It now also replays the
+family in `research/milestone-sw/ROE_CFL.md` for smaller bounds within the stated budget.
 
 **Denominator evidence.** For `depth_positivity_exact`, `schemes._settled` requires evidence covering
 every written nonconstant denominator. Both Roe witnesses supply exact values at both interfaces and all three cells.
