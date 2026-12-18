@@ -16,6 +16,9 @@ import pytest
 from physverify.expr import parse
 from physverify.schemes import replay
 from physverify.solvers import clawpack as C
+from physverify.solvers import order2 as O
+from physverify.solvers import pyclaw_step as S
+from physverify.spec import convergence as V
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures" / "clawpack"
@@ -709,6 +712,65 @@ def test_fixed_schedule_missing_or_invalid_premise(tmp_path, old, new, why):
     assert v["fixed_schedule"]["verdict"] == "UNRESOLVED" and why in v["fixed_schedule"]["note"]
     assert v["cfl_bound"]["verdict"] == "UNRESOLVED"
     assert v["bc_certificate"]["verdict"] == "NOT_CERTIFIED"
+
+
+FIXED_SETUPS = [(1, "setup_fixed_step.py"), (2, "setup_order2_minmod_expansion.py")]
+
+
+@pytest.mark.parametrize("order,fixture", FIXED_SETUPS)
+@pytest.mark.parametrize("settings,outputs", [
+    ({}, 10), ({"output_style": 1}, 10), ({"num_output_times": 5}, 5),
+    ({"output_style": 1.0, "num_output_times": 4}, 4),
+])
+def test_controller_defaults_and_explicit_outputs(order, fixture, settings, outputs):
+    config = C.read_setup(FIX / fixture)
+    config.update({key: {"status": "set", "value": value, "line": 38} for key, value in settings.items()})
+    schedule = C._fixed_schedule(config)
+    params, reasons = S.step_log_params(config, order=order)
+    assert schedule["verdict"] == "PASS" and not reasons
+    assert schedule["value"]["outputs"] == params["outputs"] == outputs
+    assert Fr(schedule["value"]["T"]) == params["t_end"]
+
+
+@pytest.mark.parametrize("order,fixture", FIXED_SETUPS)
+@pytest.mark.parametrize("field,value", [
+    *((key, v) for key in ("num_output_times", "output_style") for v in ("None", "True", "False", "unknown")),
+    ("output_style", "2"), ("num_output_times", "0"), ("num_output_times", "-1"), ("num_output_times", "5.0"),
+])
+def test_invalid_controller_setting_blocks_static_and_logged_runs(tmp_path, monkeypatch, order, fixture, field, value):
+    def no_run(*args, **kwargs):
+        pytest.fail("unsupported controller setting reached the solver")
+
+    monkeypatch.setattr(S, "logged_run", no_run)
+    monkeypatch.setattr(S, "pyclaw", no_run)
+    # Skip the separate order-2 spec comparison, which runs the exact solver on its own cases.
+    monkeypatch.setattr(O, "step_matches", lambda sel, own: dict(verdict="UNRESOLVED", text="unused"))
+    setup = tmp_path / fixture
+    source = (FIX / fixture).read_text()
+    setup.write_text(source.replace("    return claw", f"    claw.{field} = {value}\n    return claw"))
+    config = C.read_setup(setup)
+    if value == "None":
+        assert config[field]["status"] == "set" and config[field]["value"] is None
+    schedule = C._fixed_schedule(config)
+    assert schedule["verdict"] == "UNRESOLVED"
+    why = schedule["note"]
+    assert field in why
+    if value == "None" or (field, value) == ("output_style", "True"):
+        assert why == f"{field} = {value} is not a schedule parameter"
+    if value == "unknown":
+        assert config[field]["why"] in why
+    assert S.step_log_params(config, order=order) == (None, [why])
+    if order == 1:
+        scheme = {"hypotheses": [{"id": "H5", "status": V.CERTIFIED, "cfl_range": "c <= 1"}]}
+        row = V.per_step_row(scheme, config, "u^2/2")
+        assert row["status"] == V.NOT_CERTIFIED and row["assurance"] == V.NONE
+        assert why in row["reason"] and "step_log" not in row and "per_step" not in row
+    else:
+        rows = {r["row"]: r for r in O.rows(config)}
+        for name in ("TVD", "weak-solution limit"):
+            assert rows[name]["verdict"] == "UNDETERMINED" and why in rows[name]["text"]
+        assert "certificate" not in rows["TVD"] and "boundary" not in rows and "float64 note" not in rows
+        assert "Thm" not in rows["weak-solution limit"]["text"]
 
 
 def test_fixed_schedule_independent_of_data_and_boundaries(tmp_path):

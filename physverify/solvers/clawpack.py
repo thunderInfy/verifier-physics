@@ -633,6 +633,7 @@ def _inside(node, fn) -> bool:
 
 SOLVER_KEYS = ("solver", "riemann_solver") + FIELDS + ("bc_lower", "bc_upper")
 CONTROLLER_KEYS = ("tfinal", "output_style", "num_output_times")   # off the controller holding the solver: when the run ends
+CONTROLLER_DEFAULTS = {"output_style": 1, "num_output_times": 10}   # assumed from upstream controller.py
 STATE_KEYS = ("efix", "index_capa", "state", "grid", "q0")
 # the state's cell centres, as a setup may read them for its initial data (no mapping can be set: see _shape)
 CENTRES = ("{s}.grid.p_centers[0]", "{s}.grid.x.centers", "{s}.grid.c_centers[0]")
@@ -1163,13 +1164,15 @@ def limiter_gate(src: str | None = None) -> dict:
 
 def _effective(config: dict, field: str):
     """(state, value, how): state 'ok' with the value set by the setup or PyClaw's default, or 'UNRESOLVED'. The
-    defaults are ClawSolver's, so a solver field left unset is UNRESOLVED when the setup's solver class is not
+    solver defaults are ClawSolver's, so a solver field left unset is UNRESOLVED when the setup's solver class is not
     resolved (another class may have another default)."""
     entry = config.get(field, {"status": "unset"})
     if entry["status"] == "set":
         return "ok", entry["value"], f"set at line {entry['line']}"
     if entry["status"] == "UNRESOLVED":
         return "UNRESOLVED", None, entry["why"]
+    if entry["status"] == "unset" and field in CONTROLLER_DEFAULTS:
+        return "ok", CONTROLLER_DEFAULTS[field], "unset: assumed Controller default"
     d = pyclaw_defaults()["fields"].get(field)
     if d is None:
         return "ok", None, "unset (no default in PyClaw's source)"
@@ -1329,10 +1332,13 @@ def _end_time(config):
     """(T, reason): tfinal from the setup, the end time when the Controller's output_style is 1, its default in
     upstream controller.py (not vendored, so assumed rather than read)."""
     st, t, how = _effective(config, "tfinal")
-    sst, style, show = _effective(config, "output_style")
     if st != "ok" or _exact(t) is None or _exact(t) <= 0:
         return None, f"tfinal: {how}"
-    if sst != "ok" or style not in (None, 1):
+    sst, style, show = _effective(config, "output_style")
+    if sst != "ok" or _exact(style) != 1:
+        # Keep the fixed schedule's diagnostic for the two literals that used to look like style 1.
+        if sst == "ok" and (style is None or style is True):
+            return None, f"output_style = {style!r} is not a schedule parameter"
         return None, f"output_style: {show}: only the default style 1 (end time tfinal) is read"
     return _exact(t), None
 
@@ -1369,7 +1375,7 @@ def _outputs(config):
     controller.py, not vendored: assumed rather than read)."""
     st, k, how = _effective(config, "num_output_times")
     if st == "ok" and k is None:
-        return 10, None
+        return None, "num_output_times = None is not a schedule parameter"
     if st != "ok" or isinstance(k, bool) or not isinstance(k, int) or k < 1:
         return None, f"num_output_times: {how}"
     return k, None
@@ -1384,13 +1390,7 @@ def _fixed_schedule(config):
     The fixed clock therefore advances by dt until termination, including across output targets."""
     dt, dx, _, reasons = _run_values(config, need_data=False)
     (t_end, why), (k, kwhy) = _end_time(config), _outputs(config)
-    # The shared replay readers accept None as unset and True as style 1. Require actual numbers here.
-    for field, problem in (("output_style", why), ("num_output_times", kwhy)):
-        entry = config.get(field, {})
-        if problem:
-            reasons.append(problem)
-        elif entry.get("status") == "set" and _exact(entry["value"]) is None:
-            reasons.append(f"{field} = {entry['value']!r} is not a schedule parameter")
+    reasons += [w for w in (why, kwhy) if w]
     if not reasons:
         steps = H.step_count(t_end, dt)
         if steps is None or steps % k:
