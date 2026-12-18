@@ -76,6 +76,41 @@ def test_fixed_step_passes_trivially(reports):
     assert "s_0* = sup|f'| over [min u^0, max u^0] = 1" in r["reason"]
 
 
+@pytest.mark.parametrize("dx,dt,cfl_max,expected_c,status", [
+    (10, 3.0, 0.3, Fraction(3, 10), V.REFUTED),
+    (1, 0.1, 0.1, Fraction(0.1), V.CERTIFIED),
+])
+def test_h7v_uses_binary64_cfl_max(dx, dt, cfl_max, expected_c, status):
+    # The fixture has states -1 and 1 separated at x0 = 0. PyClaw accepts both steps
+    # using its wave speeds. H7v checks the mathematical bound on the recorded floats.
+    config = read_setup(FIX / "setup_fixed_step.py")
+    config["grid"]["value"].update(lower=-dx, upper=dx, num_cells=2)
+    config["dt_initial"]["value"] = config["tfinal"]["value"] = dt
+    config["cfl_max"] = {"status": "set", "value": cfl_max, "line": 22}
+    config["num_output_times"] = {"status": "set", "value": 1, "line": 38}
+    scheme = {"hypotheses": [{"id": "H5", "status": V.CERTIFIED, "cfl_range": "c <= 1"}]}
+    row = V.per_step_row(scheme, config, "u^2/2")
+    log = row["step_log"]
+    assert log["accepted"] == 1 and log["rejected"] == 0
+    assert log["complete"] and log["missed_outputs"] == []
+    assert Fraction(log["dx"]) == dx and log["steps"] == [[str(Fraction(dt)), "1"]]
+    per = {k: Fraction(v) for k, v in row["per_step"].items()}
+    assert per["s0"] == Fraction(log["s0"]) == 1
+    assert per["max_c"] == per["max_c_star"] == expected_c
+    assert per["eps"] == per["eps_star"] == 1 - expected_c
+    assert row["status"] == status and row["assurance"] == V.LOGGED
+    limit = Fraction(cfl_max)
+    assert f"c_max = cfl_max = {limit} " in row["reason"]
+    if status == V.REFUTED:
+        assert expected_c - limit == Fraction(1, 90071992547409920)
+        w = row["witness"]
+        assert w["n"] == "0" and w["speed"] == "s_n"
+        assert (Fraction(w["dt"]), Fraction(w["s"]), Fraction(w["c"])) == (Fraction(dt), 1, expected_c)
+        assert w["fails"] == f"c_n > c_max = {limit}" and w["fails"] in row["reason"]
+    else:
+        assert expected_c == limit and "witness" not in row
+
+
 def test_variable_step_initial_hull(reports):
     r = _rows(reports["setup_variable_step.py"][1])["H7v"]
     per = {k: Fraction(v) for k, v in r["per_step"].items()}

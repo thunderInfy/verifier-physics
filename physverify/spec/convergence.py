@@ -543,7 +543,7 @@ def per_step_row(scheme: dict, config: dict, flux: str) -> dict:
     except Exception as e:       # PyClaw's own refusals (a fixed dt that does not divide, CFL too large) and ours
         return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: the logged run raised {type(e).__name__}: "
                    f"{e}. {NOT_COVERED}")
-    c_max = Fraction(repr(p["cfl_max"]))
+    c_max = Fraction(p["cfl_max"])  # Use the exact binary64 value, as for the logged dt, dx and speeds.
     c = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono)
     c0 = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono, s0=r["s0"])
     log = {"dx": str(r["dx"]), "s0": str(r["s0"]), "accepted": r["accepted"], "rejected": r["rejected"],
