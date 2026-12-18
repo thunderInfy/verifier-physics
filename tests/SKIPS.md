@@ -90,7 +90,8 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_lean.py:698` | `needs_lean` | expected | No Lean/lake; `test_lean.py` is outside the CI command anyway. |
 | `test_lean.py:1061` | `test_harten_builds_and_instances_use_standard_axioms` | expected | Runs `lake build`, which needs a local Mathlib build. |
 | `test_lean.py:1096` | `test_burgers_o2_builds_and_instances_use_standard_axioms` | expected | Runs `lake build`, which needs a local Mathlib build. |
-| `test_lean.py:1257` | `test_a_proof_text_cannot_change_a_later_statement` | expected | No `lean` binary. |
+| `test_lean.py:1161` | `test_sw_hll_builds_and_instances_use_standard_axioms` | expected | Runs `lake build`, which needs a local Mathlib build. |
+| `test_lean.py:1312` | `test_a_proof_text_cannot_change_a_later_statement` | expected | No `lean` binary. |
 | `test_loader_v2.py:159` | `test_real_pygimli_v2_record_refused_by_round1_guards_with_stage_times_read` | expected | The pyGIMLi upstream clone under `/tmp/harvest/clones` (not in CI). |
 | `test_loader_v2.py:162` | `test_real_pygimli_v2_record_refused_by_round1_guards_with_stage_times_read` | expected | The record commit is not in that upstream clone (an external repo, not this one's history). |
 | `test_loader_v2.py:692` | `test_round1_typed_items_same_values_on_the_clone` | expected | The RootedTrees.jl upstream clone (not in CI). |

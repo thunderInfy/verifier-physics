@@ -1088,7 +1088,7 @@ BURGERS_O2_MOD = "PhysVerify.BurgersOrder2"
 @needs_lean
 def test_burgers_o2_builds_and_instances_use_standard_axioms():
     """PhysVerify.BurgersOrder2 (order-2 PyClaw step for Burgers, minmod at ν max|s| ≤ 7/8, MC at ≤ 3/4) builds,
-    and instances over ℚ and ℝ rest only on the standard axioms. tests/test_burgers_o2_form.py checks that its
+    and instances over ℚ (ZMod 1 to ZMod 4) rest only on the standard axioms. tests/test_burgers_o2_form.py checks that its
     coefficients reproduce the vendored step."""
     import subprocess
     from lean_local import has_local_mathlib
@@ -1112,6 +1112,61 @@ def test_burgers_o2_builds_and_instances_use_standard_axioms():
     ]
     out = lean_backend.check_batch(items, preamble="open PhysVerify.Harten PhysVerify.BurgersOrder2",
                                    module=BURGERS_O2_MOD, opens="PhysVerify")
+    for name, res in out.items():
+        assert res.ok, (name, res.axioms, res.log[-2000:])
+
+
+SW_HLL_MOD = "PhysVerify.ShallowWaterHLL"
+SW_HLL_ITEMS = [
+    ("sw_hll_nonneg_q3", "∀ (lam : ℚ) (h hu s1 s2 : ZMod 3 → ℚ) (i : ZMod 3), 0 ≤ lam → (∀ j, 0 < h j) → "
+                         "(∀ j, s1 j < s2 j) → (∀ j, s1 j ≤ hu j / h j) → (∀ j, hu (j + 1) / h (j + 1) ≤ s2 j) → "
+                         "(∀ j, lam * |s1 j| ≤ 1 ∧ lam * |s2 j| ≤ 1) → "
+                         "0 ≤ stepH lam h (hllAmdqH h hu s1 s2) (hllApdqH h hu s1 s2) i",
+     "intro lam h hu s1 s2 i hl hh H1 H2 H3 hc\nexact hll_depth_nonneg lam hl h hu s1 s2 hh H1 H2 H3 i (fun j _ => hc j)"),
+    ("sw_hll_pos_q1", "∀ (lam : ℚ) (h hu s1 s2 : ZMod 1 → ℚ) (i : ZMod 1), 0 < lam → (∀ j, 0 < h j) → "
+                      "(∀ j, s1 j < s2 j) → (∀ j, s1 j < hu j / h j) → (∀ j, hu (j + 1) / h (j + 1) < s2 j) → "
+                      "(∀ j, lam * |s1 j| ≤ 1 ∧ lam * |s2 j| ≤ 1) → "
+                      "0 < stepH lam h (hllAmdqH h hu s1 s2) (hllApdqH h hu s1 s2) i",
+     "intro lam h hu s1 s2 i hl hh H1 H2 H3 hc\nexact hll_depth_pos lam hl h hu s1 s2 hh H1 H2 H3 i (fun j _ => hc j)"),
+    ("sw_pyclaw_hll_q4", "∀ (g lam : ℚ) (h hu c r cb : ZMod 4 → ℚ) (i : ZMod 4), 0 < g → 0 < lam → (∀ j, 0 < h j) → "
+                         "(∀ j, 0 ≤ c j ∧ c j ^ 2 = g * h j) → (∀ j, 0 ≤ r j ∧ r j ^ 2 = h j) → "
+                         "(∀ j, 0 ≤ cb j ∧ cb j ^ 2 = g * (h j + h (j + 1)) / 2) → "
+                         "(∀ j, lam * |hllS1 h hu c r cb j| ≤ 1 ∧ lam * |hllS2 h hu c r cb j| ≤ 1) → "
+                         "0 < stepH lam h (hllAmdqH h hu (hllS1 h hu c r cb) (hllS2 h hu c r cb)) "
+                         "(hllApdqH h hu (hllS1 h hu c r cb) (hllS2 h hu c r cb)) i",
+     "intro g lam h hu c r cb i hg hl hh hc hr hcb hcfl\n"
+     "exact pyclaw_hll_depth_pos g lam hg hl h hu c r cb hh hc hr hcb hcfl i"),
+    ("sw_speed_q2", "∀ (g lam : ℚ) (h hu c r cb : ZMod 2 → ℚ) (j : ZMod 2), 0 < g → 0 ≤ lam → (∀ j, 0 < h j) → "
+                    "(∀ j, 0 ≤ c j ∧ c j ^ 2 = g * h j) → (∀ j, 0 ≤ r j ∧ r j ^ 2 = h j) → "
+                    "(∀ j, 0 ≤ cb j ∧ cb j ^ 2 = g * (h j + h (j + 1)) / 2) → "
+                    "(∀ j, lam * (|hu j / h j| + c j) ≤ 1) → "
+                    "lam * |hllS1 h hu c r cb j| ≤ 1 ∧ lam * |hllS2 h hu c r cb j| ≤ 1",
+     "intro g lam h hu c r cb j hg hl hh hc hr hcb hs\nexact hll_speed_le_state g lam hg hl h hu c r cb hh hc hr hcb hs j"),
+    ("sw_roe_r3", "∃ (h hu r cb : ZMod 4 → ℚ) (lam : ℚ), (∀ j, r j ^ 2 = h j) ∧ "
+                  "(∀ j, lam * |roeU r hu j - cb j| ≤ 1 ∧ lam * |roeU r hu j + cb j| ≤ 1) ∧ "
+                  "stepH lam h (roeAmdqH h hu r cb) (roeApdqH h hu r cb) 1 < 0",
+     "obtain ⟨hr, _, _, hcfl, hstep⟩ := roe_r3_negative_depth\n"
+     "exact ⟨_, _, _, _, _, hr, hcfl, by rw [hstep]; norm_num⟩"),
+]
+
+
+@needs_lean
+def test_sw_hll_builds_and_instances_use_standard_axioms():
+    """PhysVerify.ShallowWaterHLL (depth positivity of PyClaw's order-1 HLL step; Roe witness R3) builds, and
+    instances over ℚ (ZMod 1 to ZMod 4) rest only on the standard axioms. tests/test_sw_hll_seam.py checks its
+    definitions against the vendored step."""
+    import subprocess
+    from lean_local import has_local_mathlib
+    if not has_local_mathlib(lean_backend.LEAN_DIR):
+        pytest.skip("runs `lake build` on this machine, which has no local Mathlib build "
+                    f"(PHYSVERIFY_LEAN={lean_backend.MODE}): build {SW_HLL_MOD} where Mathlib is built")
+    r = subprocess.run(["lake", "build", SW_HLL_MOD], cwd=lean_backend.LEAN_DIR,
+                       env=lean_backend._env(), capture_output=True, text=True, timeout=1800)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-3000:]
+    assert "sorry" not in r.stdout + r.stderr
+    out = lean_backend.check_batch(SW_HLL_ITEMS, preamble="open PhysVerify.ShallowWaterHLL",
+                                   module=SW_HLL_MOD, opens="PhysVerify")
+    assert set(out) == {name for name, _, _ in SW_HLL_ITEMS}
     for name, res in out.items():
         assert res.ok, (name, res.axioms, res.log[-2000:])
 
