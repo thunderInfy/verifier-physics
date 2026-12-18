@@ -2381,4 +2381,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `d7e678ccd503aa890417da9ea00050102935e56531c70024bea9bf83f343d888`). The writer brief,
   spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
   checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
+
+- 2026-12-18, after the line above. **System inputs and real depth steps.** `docs/systems.md` records
+  the binding and component checks, the real-domain requirement for both updates, the boundaries
+  of each finite witness and the scope of rational replay and HLL citation. The file changes from sha256
+  `d7e678ccd503aa890417da9ea00050102935e56531c70024bea9bf83f343d888` to
+  `docs/systems.md` (sha256 `f8f8ae34c0909bf7433ec3ca84fb0efa7a3e260beb64a3a3de6cddedd003275f`). The writer brief,
+  spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
+  checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->

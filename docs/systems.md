@@ -20,6 +20,21 @@ conservation verdicts as the scalar checks, and scalar specs still go through th
 
 The exact checks here assume g > 0 and h > 0 in every cell.
 
+**System inputs.** Hyperbolicity, consistency and conservation require a nonempty list of distinct
+state names. Domain constraints refer only to states. State names, positive symbolic parameters
+(`pde.parameters`) and fixed constants (`params`) must be disjoint. The physical flux reads states
+and parameters. Hyperbolicity reads the PDE alone and assumes positivity only where declared.
+
+For consistency and conservation, each component `q` supplies interface names `qL`, `qR` and stencil
+names `qm1`, `q0`, `qp1`. These names and `lam` are reserved against state and parameter declarations.
+Numerical fluxes can read interface data, direct updates can read stencil data, and both can use
+parameters and `lam`. Fixed constants are substituted before checking free variables. An unbound
+input still counts under a zero factor or cancellation. A declared numerical flux takes precedence
+over a direct update. The reader requires each flux list to match the state length. A direct update
+with missing or surplus components gives `UNKNOWN` before componentwise algebra, even without
+empirical claims. These checks are local to the system routes. The public reader and its refusal
+of identically zero denominators still apply.
+
 **Hyperbolicity.** A real 2x2 matrix has real, distinct eigenvalues exactly when tr(A)^2 - 4 det(A) > 0; for
 shallow water the discriminant is 4 g h, certified positive by form. A refutation is an exact domain point
 where it is <= 0. The test decides n = 2 only; for n > 2 it returns `UNKNOWN`. The eigenvalues u ± sqrt(g h)
@@ -57,6 +72,40 @@ b = sqrt(g (hL + hR)/2) > 0. Hence s1 − s2 ≤ (a − b) − (a + b) = −2b <
 These checks leave hyperbolicity separate. They neither establish positive depth after a step nor compare
 the formulas with solver code. The sole named claim in each order-1 spec concerns depth.
 
+**Inputs to the depth step.** The shallow-water checks require exactly one symbolic parameter,
+positive `g`. Fixed constants cannot shadow `g`, `lam`, `h`, `m` or the interface and stencil copies of `h` and `m`.
+This prevents a substitution from changing the step while the CFL still uses the original inputs.
+Both exact and empirical routes check these bindings and require two updates using only the
+three pairs of step-n stencil values, `g` and `lam` after substitution and flux expansion. The
+exact route additionally checks the original physical and interface input sets above and requires
+exactly the positive-depth domain with unrestricted momenta. It applies these checks in the direct
+LP entry point used by `tools/sign_cover.py` and again before trying witnesses or a citation.
+The empirical study checks the expanded stencil. An interface formula that already mentions
+a stencil slot such as `h0` can therefore yield an empirical result despite failing the exact
+interface check.
+
+**A real vector step.** A depth proof needs both updated components to be real for all admissible
+inputs. The guard checks each expression before cancellation, including operands of zero powers
+and products. It can use the polynomial normal form when all divisors (including bases of negative
+powers) are nonzero monomials after reduction in positive inputs. Alternatively it proves signs
+directly on the expression tree, including the HLL gap above. A real square root may be irrational.
+
+A refutation needs a real vector step on the proposed grid. For the LP search and supplied R3,
+take exactly three physical cells `a,b,c`, with one ghost copying the adjacent cell at each end.
+The copies preserve positive depth and the state CFL. For either component without a general
+domain proof, replay its written expression in fractions on **all three** stencils `aab`, `abc`
+and `bcc`. Separately, replay the middle depth, its reported value, positive inputs and all three
+CFL inequalities. The middle depth alone must be nonpositive. The constructed pinned Roe witness
+below uses three periodic cells and has a general domain proof for both components.
+
+For example, at state CFL 11/10 the search on the non-conservative update finds
+`g = lam = 1`, depths (121/1000000, 121/100, 121/1000000) and momenta (−r, 0, r) with
+r = 131769/1000000000. The middle depth becomes −10769/1000000000. Adding either
+`sqrt(1 + 3*m0/r)` or `sqrt(1 - 3*m0/r)` to momentum leaves that depth unchanged but fails
+at one end, so the exact row is `UNKNOWN`. For `sqrt(3*(mp1-mm1)/r - 2)` the radicands are
+1, 4, 1. That witness survives on the stated grid. Longer constant runs can introduce `aaa`
+or `ccc`, and periodic closure changes the edge stencils. The control fails in both settings.
+
 **Depth positivity, exact (`depth_positivity_exact`, equivalent).** The check certifies one induction step: if
 g > 0, h_j^n > 0 and lam(|u_j| + sqrt(g h_j)) <= c at the three stencil cells, then h_i^{n+1} > 0. Induction
 over n gives h > 0 at every step from positive data as long as the CFL condition holds at each step. Method:
@@ -82,7 +131,9 @@ by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries the
 
 - A supplied witness. R3 of research/milestone-sw/SCOPE.md: stencil h = (49, 289, 961), u = (-155/2, -155/2, 31/2),
   g = 1, dt/dx = 2/189, with state CFL numbers 169/189, 1, 93/189. It is replayed in Fractions from the spec's own
-  depth update (every square root is of a rational square) and needs a claimed CFL of at least 1. The Roe step gives
+  depth update on the original Roe spec (every square root is of a rational square) and needs a claimed
+  CFL of at least 1. These are cells 0–2 of the four-cell periodic research run, whose fourth cell
+  has h = 289 and u = 0. The three-cell grid with copied ends has the same two middle faces. The Roe step gives
   h_1 = -121/400, so the Roe spec is `REFUTED`, and the row says "supplied (SCOPE.md R3)": the witness was found by
   hand, not by a search here. On the HLL spec R3 gives h > 0 and nothing is refuted.
 - A constructed witness for rational 0 < C < 1 on the pinned order-1 Roe flux with efix off. The checker
@@ -109,6 +160,21 @@ not let a store older than the file stand. `#print axioms` shows the proof is co
 nothing about whether the statement is the claim; that part is still trusted as above. A store without the block, or
 with any of the names missing, not accepted or resting on sorryAx, leaves the row `UNKNOWN` with the name and the
 store in its detail.
+
+**When evidence runs out.** Only an eligible pinned HLL step missing citation evidence
+awaits the Lean theorem. A different flux or a larger bound is outside that theorem. A failed
+certificate, incomplete real-domain argument or inconclusive rational replay leaves the exact
+row `UNKNOWN` unless another route succeeds. A known denominator zero keeps its existing
+precedence. Failure to evaluate a root exactly says nothing about the sign of the updated depth.
+The empirical row can still inform a named verdict within its own scope.
+
+The [R3 interval experiment](../research/milestone-sw/R3_ROOTS.md) also treats the spelling
+`sqrt(g*(hL+hR))/sqrt(2)`, whose intermediate roots can be irrational even though the ratio
+equals the original Roe speed term. The [modified Rusanov experiment](../research/milestone-sw/RUSANOV_IRRATIONAL.md)
+encloses negative middle depths on three periodic cells with a different viscosity. These research
+calculations use outward bounds on the center updates. Production witness replay uses fractions
+and needs exact rational values for the trees it evaluates. Neither experiment changes a spec,
+a pin or the claim.
 
 **CFL on the physical grid.** For lam = dt/dx, the verifier uses the state CFL,
 `lam·max_j(|u_j| + sqrt(g h_j))`. On a periodic grid of N ≥ 1 cells, define the wave CFL
