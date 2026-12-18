@@ -1,0 +1,45 @@
+{
+ "name": "PyClaw's order-1 HLL step (shallow_hll_1D, Einfeldt speeds), shallow water",
+ "pde": {
+  "state": [
+   "h",
+   "m"
+  ],
+  "flux": [
+   "m",
+   "m^2/h + g*h^2/2"
+  ],
+  "parameters": {
+   "g": "positive"
+  },
+  "domain": {
+   "h": "positive"
+  }
+ },
+ "scheme": {
+  "numerical_flux": [
+   "mL + min(min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL))), 0)*(((mR - mL - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR)))*hR + min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL)))*hL)/(min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL))) - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR))))) - hL) + min(max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR))), 0)*(hR - ((mR - mL - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR)))*hR + min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL)))*hL)/(min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL))) - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR))))))",
+   "mL^2/hL + g*hL^2/2 + min(min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL))), 0)*(((mR^2/hR + g*hR^2/2 - (mL^2/hL + g*hL^2/2) - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR)))*mR + min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL)))*mL)/(min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL))) - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR))))) - mL) + min(max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR))), 0)*(mR - ((mR^2/hR + g*hR^2/2 - (mL^2/hL + g*hL^2/2) - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR)))*mR + min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL)))*mL)/(min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL))) - max(max((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR))))))"
+  ]
+ },
+ "named_claims": [
+  "positive_depth_under_cfl"
+ ],
+ "claims": {
+  "riemann": {
+   "g": "1",
+   "x0": "1/2",
+   "cfl": "1",
+   "cases": [
+    {
+     "name": "dam break",
+     "hL": "2",
+     "uL": "0",
+     "hR": "1",
+     "uR": "0",
+     "T": "1/5"
+    }
+   ]
+  }
+ }
+}

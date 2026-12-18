@@ -1,0 +1,45 @@
+{
+ "name": "Broken: PyClaw's order-1 Roe step (shallow_roe_1D, efix off) claimed depth-positive at state CFL 1; witness R3: h = (49, 289, 961, 289), u = (-155/2, -155/2, 31/2, 0), dt/dx = 2/189 gives h_1 = -121/400",
+ "pde": {
+  "state": [
+   "h",
+   "m"
+  ],
+  "flux": [
+   "m",
+   "m^2/h + g*h^2/2"
+  ],
+  "parameters": {
+   "g": "positive"
+  },
+  "domain": {
+   "h": "positive"
+  }
+ },
+ "scheme": {
+  "numerical_flux": [
+   "mL + min(((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), 0)*(-(mR - mL) + ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2)) + min(((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), 0)*((mR - mL) - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2))",
+   "mL^2/hL + g*hL^2/2 + min(((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), 0)*(-(mR - mL) + ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2))*((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)) + min(((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), 0)*((mR - mL) - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2))*((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2))"
+  ]
+ },
+ "named_claims": [
+  "positive_depth_under_cfl"
+ ],
+ "claims": {
+  "riemann": {
+   "g": "1",
+   "x0": "1/2",
+   "cfl": "1",
+   "cases": [
+    {
+     "name": "dam break",
+     "hL": "2",
+     "uL": "0",
+     "hR": "1",
+     "uR": "0",
+     "T": "1/5"
+    }
+   ]
+  }
+ }
+}
