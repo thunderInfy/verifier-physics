@@ -2294,4 +2294,18 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
   this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
   (the pinned hash at the checker commit).
+- 2026-12-18, after the line above, a change of bookkeeping only. **`docs/systems.md` gains one section, "PyClaw's
+  order-1 Roe and HLL".** It documents the two specs under `specs/shallow-water/` and `schemes/sw_lean.py`: the
+  supplied witness R3 that refutes Roe's `positive_depth_under_cfl`, the Lean citation through which HLL's becomes
+  `VERIFIED` (until then `UNKNOWN`), the state CFL number against PyClaw's Courant number, and the listed
+  denominators that keep those rows under the partial-domain rule. The section is inserted after the depth-positivity
+  table and no other text changes: `docs/systems.md` changes from sha256
+  `233ae4030b2f5d10c6429e990ad5304422fcd79f9634032613bdbcf756d08062` to `docs/systems.md` (sha256
+  `b66847771937918f32b2fd19abcfe59c588ce63075c7afc207f280ea300fff73`). The brief,
+  `benchmark/later_readings/spec_keys.json`, every pin, verdict file, bundle, layer-B file and results page are
+  unchanged, no recorded hash but this one changes, and no pinned run is re-scored; the writers of the pinned rounds
+  were given the file at the hashes of earlier lines. The frozen version, the document at the pin of the
+  development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
+  this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
+  (the pinned hash at the checker commit).
 <!-- later-readings-followup:end -->
