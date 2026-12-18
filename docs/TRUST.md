@@ -186,7 +186,9 @@ and the two glue functions are 26. The identities of the steady step (normal for
 | `statistics.NormalDist.inv_cdf` (floating point) | the z of every EXCLUDED verdict (`registry.py:z_value`) | nothing; the result is rounded up by at most 2e-4 |
 | `json`, `re` | reading every spec, claim and theory file | nothing |
 | the C compiler | nothing a verdict reads. `kernel_c.py:emit` prints a kernel as C; the claim "the compiled step is the program Lean verified" rests on the printer and the compiler | `tests/test_kernel.py` compiles the C (when `cc` exists) and compares it with `kernel.py:run` exactly and with `run_float` bit for bit |
-| the stored Lean measurement (`papers/scheme-claims/lean_measured_*.json`, `claims/conserved/receipts/`) | not the checker: the paper's and the README's Lean-label counts. `measure_lean.py:Replay` answers `lean_backend._run` from the store, one file per theorem, keyed by the sha of the file's text | the key (git tree ids of `KEY_PATHS`, toolchain, Mathlib rev); `carry` refuses when a theorem file's text, the `lean/` tree, the toolchain or the Mathlib rev differs, or a verdict moved; `tests/test_measure_lean_carry.py`, `tests/test_conserved_receipt.py`. That the recorded answers are what Lean said on the build machine is taken on trust |
+| Stored Lean citations | At runtime, `schemes/lean_cite.py` reads `registry.citations` from the store named by `paper_numbers.MAIN_STORE` via `spec/convergence.py:store_path`. Within the theorem's CFL bounds, `schemes/courant.py:tvd_harten` (pinned order-2 Burgers Roe fluxes) and `schemes/sw_lean.py:depth_positivity_exact` (pinned shallow-water HLL flux) can give VERIFIED by citation. Missing or rejected evidence leaves that route UNKNOWN. Ordinary exact Python checks and replayed counterexamples need no citation. | `schemes/lean_cite.py:kernel_checked` requires the theorem and each supporting lemma to be declared exactly once in the current file, with no `sorry`, `admit` or `axiom` in the text. Each registry entry must be `accepted` under the matching full name with an axiom list restricted to `lean_backend.STD_AXIOMS`. This lookup runs no Lean. We trust the match between statement and claim. See [systems.md](systems.md) and `tests/test_lean_cite.py`. |
+| Stored Lean measurements (`papers/scheme-claims/lean_measured_*.json`) | For paper and README counts, `measure_lean.py:Replay` answers `lean_backend._run` from `theorems` by file-text hash, one file per theorem. A measured run compiles the files and runs the `#print axioms` queries prepared by `measure_lean.py registry` separately. `ingest` and `ingest-registry` record the results. | We trust the recorded build results. `tests/test_paper_numbers.py` checks the active store key against HEAD outside the runtime citation check. `carry` reuses records without running Lean only with matching theorem texts for all needed files, Lean tree, toolchain, Mathlib revision, meaning theorem registry and citation name mapping. Changed verdicts or claim/check lists require `--accept-verdict-changes` and are recorded (`tests/test_measure_lean_carry.py`). |
+| Conserved-quantity receipts (`claims/conserved/receipts/`) | `tools/measure_conserved.py` uses the same replay mechanism with separate records for the conserved-quantity benchmark and its table in [derivations.md](derivations.md). These receipts supply no scheme citations. | `tests/test_conserved_receipt.py` checks the receipt against its own key, including the claim files. We trust the recorded build results. |
 | NumPy | trusted object arrays in the Burgers links and shallow-water interface checks, including allocation, slicing, assignment and Python operator dispatch. The interface shim builds symbolic roots and pairwise real extrema instead of comparing symbolic values | solver tests exercise these operations and check output types and shapes. There is no independent verification of NumPy dispatch. The floating-point studies remain capped as above |
 | mpmath floating point (`mpmath.mp`) | the Lean planners' numeric screening only | re-checked by Lean with the tactic text it leads to |
 
@@ -194,8 +196,8 @@ and the two glue functions are 26. The identities of the steady step (normal for
 
 | directory | what it is | belongs in the package? |
 |---|---|---|
-| `schemes/` (51 JSON files) | scheme specs: the worked examples and `identity/`, `limiters/`, `ssp/`, `systems/` | no: data. The name collides with `physverify/schemes/` only until the move |
-| `specs/` (`burgers.json` and `generated/burgers/`, 12 files) | one data file per physical system and what `physverify.spec` generates from it: scheme rows, solver binding, the plain rendering of the Lean statements, a MANIFEST with the spec's sha256 (generated, untrusted; `python -m physverify.spec specs/burgers.json --check` and tests/test_spec_burgers.py keep them current) | no: data and generated files |
+| `schemes/` | Worked scheme examples and counterexamples, including identities, limiters, SSP methods and systems | no. These JSON specs are data. The name collides with `physverify/schemes/` only until the move |
+| `specs/` | The Burgers system spec and its generated artifacts, including scheme rows, solver binding, Lean statement rendering, convergence report and a manifest with the spec's SHA-256 hash. Also hand-written [shallow-water](../specs/shallow-water/README.md) and [wave-propagation](../specs/wave-propagation/README.md) specs | no. These are inputs and generated files. `python -m physverify.spec specs/burgers.json --check` compares the Burgers outputs with a fresh generation in memory |
 | `claims/` (37 JSON files) | derivation and conserved-quantity claim files, and `conserved/receipts/` | no: data and a measured receipt |
 | `theories/` (21 JSON files) | theory files and `receipts/` of real judge runs | no: data |
 | `parametric/` (2 JSON files and a README) | parametric claim files (a claim about every member of a family of specs) and their Lean record, written by `tools/parametric_record.py` | no: data and a record |
@@ -589,54 +591,74 @@ domain, io, utils, kernel, services, cli.
 
 ## Imports that break the rule today
 
-Found from the code with `ast`: for every top-level function, each name it uses that another function or module
-defines, compared under the classification above. Listed per function, since most files split. "Phase 2" is what
-the move does about it. None of these shows a wrong classification; where we chose between two, it is said.
+These are **non-exhaustive examples** checked against the source and the classifications above. The original
+`ast` inventory script was not kept. We list dependencies by function because most files split. Phase 2
+describes the proposed move.
 
-### kernel uses services (51 caller-callee pairs, five groups)
+### kernel uses services
 
-1. Planner defaults (11). Every statement writer takes a planner argument and imports the planner when it is None.
-   - `schemes/lean_cert.py:obligations`, `harten_obligations`, `cell_obligations`, `class_obligations`,
-     `refutation_obligations` -> `schemes/lean_planner.py:proof`, `sqrt_proof`, `harten_proof`, `cell_proof`,
-     `class_proof`, `refutation_proof`
-   - `reconstruction_lean.py:obligations` -> `reconstruction_planner.py:proof`, `refutation_proof`
-   - `variational.py:judge_file` -> `tools/variational.py:propose`
+1. Planner defaults. These writers import a planner when the caller supplies none. The planner supplies
+   tactic text for statements written by the kernel.
+   - In `schemes/lean_cert.py`, `obligations`, `harten_obligations` and `refutation_obligations` use
+     `schemes/lean_planner.py`'s `proof`, `harten_proof` and `refutation_proof` respectively, or `sqrt_proof`
+     for square-root goals. `cell_obligations` uses `cell_proof` and `class_obligations` uses `class_proof`.
+   - `reconstruction_lean.py:obligations` uses `reconstruction_planner.py:proof` or `refutation_proof`.
+   - `variational.py:judge_file` defaults its `propose` callback to `tools/variational.py:propose`.
 
-   Phase 2: the planner becomes a required argument in kernel/; a wrapper in services/ binds itself as the
-   default. Callers to change: `schemes/__main__.py`, `variational.py:main`, `papers/scheme-claims/measure_lean.py`,
-   `papers/scheme-claims/paper_numbers.py`, the Lean tests. No statement text takes planner output today.
-2. Study runners (6). `schemes/__init__.py:_rows` -> `convergence.py:studies`, `shock.py:study`,
-   `entropy.py:study`; `check` takes `shock.GRIDS` and `entropy.GRIDS` as defaults; `FAILURES` reads status strings
-   from `convergence.py`; `schemes/systems.py:riemann_studies` -> `run` and the other study helpers, and `systems.py` imports
-   `convergence.py` at module level for it. Phase 2: the status strings and the EMPIRICAL label go to domain/; the
-   study runners are passed into `check` (as `check_all` already takes `run`); the numerical Riemann study leaves
-   `systems.py` for services/ with its input guards and dispatch remaining in kernel/. NumPy remains a trusted kernel dependency for the solver links. In particular,
-   `sw_interface.py` uses the trusted object allocator and source executor in `pyclaw_step.py` without
-   calling the step or its floating-point studies.
-3. Helpers of the Lean judges whose output Lean re-checks inside the judge's own statement (14).
-   `derivation.py:judge` -> `find_witness`, `witness_proof`, `dims_ok`; `conserved.py:judge` -> `find_witness`,
-   `dims_ok`; `variational.py:judge`, `replay_order`, `judge_file` -> `derivation.py:find_witness`, `judge_prefix`,
-   `dims_ok`; `judge_update_order` -> `dims_ok`. Phase 2, to choose: (i) the judge takes the witness point and the
-   prefix writer as arguments and the `dims` note is filled by the caller; or (ii) these stay in kernel/ as
-   Lean-checked helpers, about 115 lines, and kernel/ is then not all T. We list them as services (i).
-4. Proposers called from inside the function that decides (17). Each proposal is evaluated exactly by its caller.
+   In phase 2 the planner becomes a required argument in kernel/ and a wrapper in services/ binds the default.
+   Callers include `schemes/__main__.py`, `variational.py:main`, `papers/scheme-claims/measure_lean.py`,
+   `papers/scheme-claims/paper_numbers.py` and the Lean tests.
+
+2. Study runners. In `schemes/__init__.py`, `_rows` passes `convergence.studies`, `shock.study`,
+   `entropy.study` and `scalar_riemann.study` to its local `run` wrapper as requested. The wrapper calls
+   `_run`, which invokes the supplied function. `ROWS_OF` also stores `convergence.study_keys` as a callback.
+
+   For systems, `_rows` passes `_run` as the local `run` argument of `systems.check_all`. With `run=None`,
+   `check_all` supplies its own wrapper that returns a list. For a Riemann claim `check_all` calls
+   `run(riemann_studies, spec, riemann_grids)`. Both `check_all` and `riemann_studies` are kernel T.
+   `riemann_studies` writes the claims, guards the flux, binding and stencil inputs and dispatches the grids.
+   It calls the services U helpers `wave_speeds`, `star_state`, the module-level `systems.run`, `_l1_verdict`
+   and `_emp`. The nested `run` in `systems._simplex` is a separate local function.
+
+   Grid defaults and status strings are constants. `check` takes `shock.GRIDS` and `entropy.GRIDS` as defaults.
+   `riemann_studies` falls back to `systems.GRIDS` and `systems.LAMS`. `FAILURES` reads
+   `convergence.REFUTED_EMPIRICALLY` and `convergence.SUSPICIOUS`. The status strings and `EMPIRICAL` label
+   in `schemes/convergence.py` are domain T. Its numerical helpers such as `evaluator` and `_steps`, imported
+   by `systems.py`, are services U.
+
+   The numerical results remain empirical and receive no independent check. For named claims, `schemes/claims.py:strength`
+   and `bear` cap `depth_positivity` and `riemann_l1` at NOT_REFUTED or REFUTED_EMPIRICALLY. Neither can
+   meet an exact requirement. `depth_positivity_exact` has its own dispatch through `sw_lean.py`.
+
+   In phase 2 the status strings and the EMPIRICAL label move to domain/. Pass study runners into `check`
+   and move the numerical Riemann helpers to services/, keeping the guards and dispatch in kernel/.
+   NumPy remains a trusted kernel dependency for the solver links. In particular, `solvers/sw_interface.py`
+   uses the trusted object allocator and source executor in `solvers/pyclaw_step.py` without calling the
+   step or its floating-point studies.
+
+3. Lean judge helpers. `derivation.py:judge` uses `find_witness` and `witness_proof`. In `variational.py`,
+   `judge`, `replay_order` and `judge_file` use `derivation.py:find_witness` and `judge_prefix`. Lean checks
+   the resulting proof against the judge's statement. `conserved.py:judge` uses `find_witness` only as a
+   gate. The `dims_ok` calls in the three judges, `judge_file` and `judge_update_order` fill a diagnostic field.
+
+   The table assumes that in phase 2 the judge takes the witness point and prefix writer as arguments and
+   the caller fills the `dims` note. Alternatively the helpers could stay in kernel/ as U.
+
+4. Candidate searches. The following checks call proposers and evaluate the candidates exactly.
    - `eno.py:zigzag_check` -> `zigzag`, `zigzag_limit`
-   - `limiter.py:_search` -> `_candidates`, `_bound_values`; `limiter.py:accuracy` -> `_candidates`, `_farkas_polys`
-   - `schemes/limiters.py:tv_increase`, `max_principle_violation` and `schemes/ssp.py:ssp_violation` ->
-     `schemes/limiters.py:_candidates`
-   - `schemes/linear.py:truncation_order` -> `_sample_nus`
-   - `schemes/harten_class.py:monotone_class` -> `_points_at_lam`; `limiter_counterexample` -> `_designs`,
-     `_increments_data`; `limiter_class` -> `_interior_point`
-   - `schemes/ssp_class.py:ssp_class` -> `_pool`; `schemes/ssp_class.py:counterexample` and
-     `schemes/ssp.py:coefficient` -> `schemes/ssp.py:class_witness`
+   - `limiter.py:_search` -> `_candidates`, `_bound_values` and `limiter.py:accuracy` -> `_candidates`, `_farkas_polys`
+   - `schemes/linear.py:truncation_order` -> `_sample_nus` for a sample value. The normal forms decide the order.
+   - `schemes/harten_class.py:_monotone_family` -> `_points_at_lam` and `limiter_class` -> `_interior_point`
+   - `schemes/ssp_class.py:ssp_class` -> `_pool`. Its `counterexample` rechecks the stages of
+     `schemes/ssp.py:class_witness`. In `ssp.py:coefficient` the witness is for display only.
 
-   Phase 2: the generator becomes a parameter with its default bound in services/, or the search moves to
-   services/ and calls a kernel replay (see "Trusted today, need not be"). Where neither is worth it (5 to 15
-   lines each) the proposer stays in the kernel file and counts as kernel lines.
+   In phase 2 the generator becomes a parameter with its default bound in services/, or the search moves to
+   services/ and calls a kernel replay (see "Trusted today, need not be"). Small proposers can instead
+   stay in the kernel file and count as kernel lines.
 
-   Not in the 51: the pairs that `schemes/replay.py` made, by turning a search into U while its check stays T (the
-   script of the first count was not kept; these are read off the table). Each search's answer goes to
-   `schemes/replay.py` before a verdict.
+   Witness replay lets the search be U while its check stays T. The following checks use
+   `schemes/replay.py` to confirm the proposed evidence before refuting. The arrows point from each
+   check to the search or helper it calls.
    - `schemes/checks.py:consistency` -> `_nonzero_point`; `conservation` -> `_changing_state`; `entropy_stability`
      -> `_entropy_producing_point`; `monotonicity` -> `_probe_cell`, `_decrease`; `steady_nonentropy_step` ->
      `_steady_candidates`
@@ -646,40 +668,42 @@ the move does about it. None of these shows a wrong classification; where we cho
    - `schemes/limiters.py:tv_increase` -> `_tv_search`; `max_principle_violation` -> `_range_search`
    - `schemes/linear.py:von_neumann`, `von_neumann_small_cfl` -> `_value`; `tvd_linear` -> `_box_data`
    - `schemes/ssp.py:ssp_violation` -> `_violation_search`
-   - `schemes/harten_class.py:monotone_class` -> `monotone_counterexample`; `limiter_class` ->
-     `limiter_counterexample`
-   - `cellaverage.py:decide` -> `_outside_point`
-   - utils: `schemes/limiters.py:lower_dimensional` -> `feasible` (kernel uses a U function of utils)
-5. Labels and hints (3). `schemes/limiters.py:branch_table` -> `_slopes`, `_known` (names shown in the witness);
-   `schemes/harten.py:certify` -> `_lam1` (a hint for the Lean proof). Phase 2: `branch_table` returns rows without
-   labels and cli adds them; `lean_planner.py:harten_proof` computes `lam1` itself.
+   - `schemes/sw_lean.py:_constructed_roe` -> `_roe_candidate`
 
-### io uses kernel (5)
+   The searches `_tv_search`, `_range_search` and `_violation_search` call `limiters._candidates` internally.
+   Other checks replay locally. In `schemes/harten_class.py`, `_monotone_family` selects
+   `monotone_counterexample` or `max_principle_counterexample`, and `limiter_class` calls
+   `limiter_counterexample`. Both paths use `_reproduced` and `replay_counterexample`. In `cellaverage.py`,
+   `decide` can call `_outside_point` and `_refute_outside` checks the result through `_witness`.
+   A related dependency on utils U is `schemes/limiters.py:lower_dimensional` calling `feasible`.
 
-- `kernel.py:load_kernel` -> `Kernel`, `compose`; `kernel_c.py:_names`, `emit` -> `Kernel`. Phase 2: the `Kernel`
-  record goes to domain/ and its statement writers to kernel/; the loader returns the program and kernel/ composes.
-- `variational.py:load_update` -> `compose_steps`. Same: the loader returns the steps, kernel/ composes.
+5. Labels and hints. `schemes/limiters.py:branch_table` calls `_slopes` and `_known` for witness labels.
+   `schemes/harten.py:certify` calls `_lam1` for a Lean proof hint. In phase 2 `branch_table` returns rows
+   without labels, cli adds them and `lean_planner.py:harten_proof` computes `lam1` itself.
 
-### domain uses kernel (3)
+### io uses kernel
+
+- `kernel.py:load_kernel` calls `Kernel` and `compose`. In `kernel_c.py`, `_names` and `emit` use `Kernel` in
+  type annotations. In phase 2 the `Kernel` record goes to domain/ and its statement writers to kernel/.
+  The loader returns the program and kernel/ composes.
+- `variational.py:load_update` calls `compose_steps`. The loader would return the steps for kernel/ to compose.
+
+### domain uses kernel
 
 - `schemes/checks.py` builds the steady-step window tables at import with `_steps` and `_call`: the tables move
   with those functions to kernel/.
 - `variational.py:UpdateMap.lean_statement` -> `update_statement`: drop the method, callers use the function.
 
-### utils uses kernel (3)
+### utils uses kernel
 
-- `cellaverage.py:solve`, `rank_independent` raise `cellaverage.py:Unknown`: the exception goes to utils/.
+- In `cellaverage.py`, `solve` raises `Unknown` and `rank_independent` catches it. The exception goes to utils/.
 - `schemes/limiters.py:cone_interior` -> `_lin_vectors`: goes to utils/ with it.
 
-### anything uses cli (7)
+### anything uses cli
 
-`if __name__ == "__main__": main()` at the bottom of `cellaverage.py`, `eno.py`, `limiter.py`,
-`reconstruction.py`, `reconstruction_lean.py`, `claimkinds.py`, `variational.py`. Phase 2: the entry points move to
-cli/; `python -m physverify.<name>` needs a shim or new names.
-
-### Reported by the script and not real
-
-`schemes/systems.py:_simplex` and `check_all` use a local name `run` that shadows the module's study function `run`.
+The `__main__` blocks in `cellaverage.py`, `eno.py`, `limiter.py`, `reconstruction.py`, `reconstruction_lean.py`,
+`claimkinds.py` and `variational.py` call their CLI entry points. In phase 2 the entry points move to cli/.
+Keeping `python -m physverify.<name>` requires a shim.
 
 ### Also to untangle while moving
 
