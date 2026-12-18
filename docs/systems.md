@@ -68,6 +68,17 @@ by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries two
   claim. Until that file exists, HLL is `UNKNOWN`, "awaits pyclaw_hll_depth_pos (Lean)", and the claim stays
   `NOT_REFUTED` on the empirical study. The Roe spec never takes this route.
 
+The file's text is not enough on its own (`schemes/lean_cite.py`, 2026-12-18). The row also needs the registry of
+the measured Lean store the paper reads (`paper_numbers.MAIN_STORE`) to hold all three names under
+`registry.citations`, each accepted by the kernel, under the full name the file declares and with only the standard
+axioms (propext, Classical.choice, Quot.sound). A measured run writes that block: `measure_lean.py registry`, whose
+registry.lean ends with a `#print axioms` line for every cited name a file under lean/PhysVerify declares, then
+`ingest-registry`. `carry` refuses a changed list of cited names, and the store's key covers lean/, so the gate does
+not let a store older than the file stand. `#print axioms` shows the proof is complete and what it rests on. It says
+nothing about whether the statement is the claim; that part is still trusted as above. A store without the block, or
+with any of the names missing, not accepted or resting on sorryAx, leaves the row `UNKNOWN` with the name and the
+store in its detail.
+
 The CFL number is the state CFL above, lam·max_j(|u_j| + sqrt(g h_j)). It is not PyClaw's Courant number
 nu = lam·max |s_p| over the waves it computes (SCOPE.md gap 4). For HLL with Einfeldt's speeds the two are equal
 (`hll_speed_le_state`); for Roe, nu is at most the state CFL, so every step the claim covers is one PyClaw accepts.
@@ -78,7 +89,7 @@ These denominators are 0 at no state with h > 0 and g > 0, but they are not mono
 with the reason it is non-zero. For R3 the reason is its exact values at both interfaces and all three cells. For
 the HLL citation it is the argument for the pinned flux: a depth or its square root; s1 - s2 <= -2 cbar < 0.
 `schemes._settled` keeps the row only if the list is complete and the check is `depth_positivity_exact`.
-tests/test_sw_verdicts.py pins the verdicts and runs the Lean route against a temporary file;
+tests/test_sw_verdicts.py pins the verdicts and runs the Lean route against a temporary file and a fake store;
 tests/test_sw_spec_fidelity.py shows that each spec's update is the vendored step, exactly.
 
 **Depth positivity and the Riemann solution, empirical (necessary).** Two Riemann problems on [0, 1], g = 1,

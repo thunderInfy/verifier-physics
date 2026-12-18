@@ -2308,4 +2308,17 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
   this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
   (the pinned hash at the checker commit).
+- 2026-12-18, after the line above, a change of bookkeeping only. **`docs/systems.md`: the section "PyClaw's order-1
+  Roe and HLL" gains one paragraph after the routes, and its last sentence names the fake store.** The paragraph says
+  that the Lean citation of HLL also needs the registry of the measured Lean store (`registry.citations`, each name
+  accepted on the standard axioms only, written by `measure_lean.py registry` and `ingest-registry`) and that the
+  text of the .lean file alone no longer gives `VERIFIED` (`schemes/lean_cite.py`). No other text changes:
+  `docs/systems.md` changes from sha256 `b66847771937918f32b2fd19abcfe59c588ce63075c7afc207f280ea300fff73` to
+  `docs/systems.md` (sha256 `d6ea87519b7dff02b5626868f93948a9af28f683958f3e305a7cf870b64efaf8`). The brief,
+  `benchmark/later_readings/spec_keys.json`, every pin, verdict file, bundle, layer-B file and results page are
+  unchanged, no recorded hash but this one changes, and no pinned run is re-scored; the writers of the pinned rounds
+  were given the file at the hashes of earlier lines. The frozen version, the document at the pin of the
+  development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
+  this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
+  (the pinned hash at the checker commit).
 <!-- later-readings-followup:end -->
