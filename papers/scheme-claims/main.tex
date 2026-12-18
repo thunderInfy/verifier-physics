@@ -184,8 +184,8 @@ readers were automated sessions (Appendix~\ref{app:who}).
   \draw[dashed,black!50] (\x,0) -- (\x,1.9);}
 \node[below] at (1.5,-0.1) {$u_i^{\mathrm{new}} = u_i - \dfrac{\Delta t}{\Delta x}\,\bigl(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)\bigr)$};
 \end{tikzpicture}
-\caption{A scheme: three cells, the amount $F$ that crosses each wall in one step, and the update of the middle
-cell.}\label{fig:scheme}
+\caption{Three cells and the update of the middle cell. The numerical flux $F$ is a rate. In one step the
+signed amount crossing each wall is $\Delta t\,F$, positive to the right.}\label{fig:scheme}
 \end{figure}
 
 % ====================================================================================================
