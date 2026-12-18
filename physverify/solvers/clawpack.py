@@ -84,12 +84,16 @@ TVD = "pyclaw/limiters/tvd.py"
 STATE = "pyclaw/state.py"
 # Godunov's flux for f = u^2/2, max(f(max(uL, 0)), f(min(uR, 0))), in the expression language: max(a, 0) =
 # (a + |a|)/2, min(b, 0) = (b - |b|)/2 and max(A, B) = (A + B + |A - B|)/2, with |x| written sqrt(x^2).
-_A = "((uL + sqrt(uL^2))/2)^2/2"
-_B = "((uR - sqrt(uR^2))/2)^2/2"
+_P = "(uL + sqrt(uL^2))/2"
+_Q = "(uR - sqrt(uR^2))/2"
+_A = f"({_P})^2/2"
+_B = f"({_Q})^2/2"
 GODUNOV_BURGERS = f"({_A} + {_B} + sqrt(({_A} - {_B})^2))/2"
 # The numerical flux of specs/generated/burgers/broken-roe-no-entropy-fix.json (a test keeps the two equal).
 ROE_NO_FIX = "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2"
-SCHEME_FLUXES = {"godunov": GODUNOV_BURGERS}
+# The bound row writes max(p, -q)^2/2 with p = max(uL, 0), q = min(uR, 0).
+GODUNOV_SQUARE = f"(({_P} - {_Q} + sqrt(({_P} + {_Q})^2))/2)^2/2"
+ENGQUIST_OSHER = f"{_A} + {_B}"
 MAX_REFINEMENTS = 8
 NEIGHBOURS = ((Fraction(-2), Fraction(1)), (Fraction(3), Fraction(-1)), (Fraction(1, 2), Fraction(5, 2)))
 
@@ -1806,6 +1810,28 @@ def summary(flux: list, verdicts: list) -> dict:
             "argued": [f"{h}: {a['note']}" for h, a in argued], "first_order_rate": order_1}
 
 
+def _bound_flux(required: dict, efix: bool | None) -> tuple[str | None, str]:
+    """Read only the exact scalar Burgers expressions supported by the face comparison."""
+    if required.get("scheme") != "godunov":
+        return None, f"no flux for {required.get('scheme')!r}"
+    row = required.get("spec_scheme")
+    if not isinstance(row, dict):
+        return None, "missing or invalid spec_scheme object; supply the generated numerics_config.json"
+    if set(row) != {"name", "pde", "scheme"} or not isinstance(row["name"], str) or not row["name"].strip():
+        return None, "spec_scheme requires only a nonempty name, pde and scheme (no params)"
+    if row["pde"] != {"flux": "u^2/2"}:
+        return None, "spec_scheme.pde must be scalar Burgers with only flux u^2/2"
+    scheme = row["scheme"]
+    if not isinstance(scheme, dict) or set(scheme) != {"numerical_flux"}:
+        return None, "spec_scheme.scheme must contain only numerical_flux"
+    expr = scheme["numerical_flux"]
+    # With the entropy fix on, both known substitutions admit exact counterexamples.
+    # In particular, never certify the Roe substitution as Godunov when the fix is off.
+    if expr == GODUNOV_SQUARE or (efix is True and expr in (ENGQUIST_OSHER, ROE_NO_FIX)):
+        return expr, ""
+    return None, "unsupported spec_scheme.scheme.numerical_flux for godunov; expected the Burgers square form"
+
+
 def link(setup, required: dict, function: str | None = None) -> dict:
     """The whole link for one setup script: the configuration it sets, the flux link for its efix (conservation and
     the implied flux against the required scheme's flux; with efix=False also, as information, against the broken
@@ -1816,7 +1842,9 @@ def link(setup, required: dict, function: str | None = None) -> dict:
     the summary and the exit code as they are."""
     config = read_setup(setup, function)
     st, efix, how = efix_value(config)
-    spec = SCHEME_FLUXES.get(required.get("scheme"))
+    valid = (isinstance(required, dict) and isinstance(required.get("required"), dict)
+             and all(isinstance(required.get(k), str) for k in ("code", "solver", "riemann_solver")))
+    spec, why = _bound_flux(required, efix) if valid else (None, "missing or invalid required configuration")
     rst, rs, rhow = _effective(config, "riemann_solver")
     rname = _riemann_name(rs) if rst == "ok" else None
     flux = []
@@ -1824,7 +1852,7 @@ def link(setup, required: dict, function: str | None = None) -> dict:
         flux.append({"check": "implied flux", "verdict": "UNRESOLVED", "why": "the flux link is about the vendored "
                      f"burgers_1D_py only; this setup's Riemann solver: {rname or rhow}"})
     elif spec is None:
-        flux.append({"check": "implied flux", "verdict": "UNRESOLVED", "why": f"no flux for {required.get('scheme')!r}"})
+        flux.append({"check": "implied flux", "verdict": "UNRESOLVED", "why": why})
     elif st == "ok":
         flux += [conservation(efix), implied_flux_matches(spec, efix)]
         if not efix:
@@ -1835,7 +1863,7 @@ def link(setup, required: dict, function: str | None = None) -> dict:
         flux.append({"check": "implied flux", "verdict": "UNRESOLVED", "why": f"efix not known: {how}",
                      "if efix=True": implied_flux_matches(spec, True)["verdict"],
                      "if efix=False": implied_flux_matches(spec, False)["verdict"]})
-    cfg = check_config(config, required)
+    cfg = check_config(config, required) if valid else []
     s = summary(flux, cfg)
     res = {"config": config, "flux": flux, "verdicts": cfg, "summary": s,
            "exit": {"COVERED": 0, "NOT COVERED": 1, "UNDETERMINED": 3}[s["verdict"]]}
@@ -1847,20 +1875,26 @@ def link(setup, required: dict, function: str | None = None) -> dict:
 
 
 def spec_binding(path) -> tuple[dict | None, str]:
-    """(the generated numerics_config.json of the spec at `path`, the spec's sha256), or (None, why) when the
-    generated directory (specs/generated/<system slug>/ next to the spec) was not written from these spec bytes: its
-    MANIFEST.json names another spec_sha256, or another sha256 for numerics_config.json."""
-    from ..spec import loads, sha256
-    data = Path(path).read_bytes()
+    """Verify both manifest hashes and the generated configuration against the supplied spec."""
+    from ..spec import dump, loads, numerics_config, sha256
     try:
-        out = Path(path).parent / "generated" / loads(data)["system"]["slug"]
-        manifest, cfg = json.loads((out / "MANIFEST.json").read_text()), (out / "numerics_config.json").read_bytes()
-    except (OSError, ValueError, KeyError, TypeError) as e:
+        data = Path(path).read_bytes()
+        spec = loads(data)
+        expected = numerics_config(spec)
+        out = Path(path).parent / "generated" / spec["system"]["slug"]
+        manifest = loads((out / "MANIFEST.json").read_bytes())
+        cfg = (out / "numerics_config.json").read_bytes()
+        if manifest["spec_sha256"] != sha256(data) or manifest["files"]["numerics_config.json"] != sha256(cfg):
+            return None, (f"{out / 'MANIFEST.json'} does not record the spec {path} (sha256 {sha256(data)}) and the "
+                          f"numerics_config.json beside it; regenerate with python -m physverify.spec {path}")
+        binding = loads(cfg)
+        # Compare JSON types too (in Python True == 1), retaining the generated field order for reports.
+        if dump(binding) != dump(expected):
+            return None, (f"{out / 'numerics_config.json'} does not match the solver binding of {path}; "
+                          f"regenerate with python -m physverify.spec {path}")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ArithmeticError, RecursionError) as e:
         return None, f"{path}: no generated binding could be read for it ({e}); regenerate with python -m physverify.spec"
-    if manifest.get("spec_sha256") != sha256(data) or manifest.get("files", {}).get("numerics_config.json") != sha256(cfg):
-        return None, (f"{out / 'MANIFEST.json'} does not record the spec {path} (sha256 {sha256(data)}) and the "
-                      f"numerics_config.json beside it; regenerate with python -m physverify.spec {path}")
-    return json.loads(cfg), sha256(data)
+    return binding, sha256(data)
 
 
 def main(argv=None) -> int:
@@ -1878,10 +1912,18 @@ def main(argv=None) -> int:
     ap.add_argument("--function")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    required, sha = spec_binding(a.spec) if a.spec else (json.loads(Path(a.required).read_text()), None)
-    if required is None:
-        print(sha)
-        return 2
+    if a.spec:
+        required, sha = spec_binding(a.spec)
+        if required is None:
+            print(sha)
+            return 2
+    else:
+        from ..spec import loads
+        try:
+            required, sha = loads(Path(a.required).read_bytes()), None
+        except (OSError, ValueError, RecursionError) as exc:
+            print(f"invalid required configuration: {exc}")
+            return 2
     res = link(a.setup, required, a.function)
     if sha:
         res["spec"] = {"path": a.spec, "sha256": sha}

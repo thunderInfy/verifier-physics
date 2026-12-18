@@ -446,7 +446,7 @@ def _selected_row(spec: dict, slug: str) -> dict:
 
 
 def required_for(spec: dict, slug: str, numerics: dict) -> dict:
-    """The required configuration for the link: the spec's solver binding with `scheme` set to the scheme, plus
+    """The solver binding with `scheme` and `spec_scheme` taken from the selected row, plus
     dt_variable false and cfl_bound c (the scheme's claims.monotone_cfl), which the binding does not carry; no
     cfl_bound when the scheme claims no bound."""
     row = _selected_row(spec, slug)
@@ -454,7 +454,9 @@ def required_for(spec: dict, slug: str, numerics: dict) -> dict:
     c = row.get("claims", {}).get("monotone_cfl")
     if c is not None:
         req["cfl_bound"] = str(Fraction(str(c)))
-    return {k: numerics[k] for k in ("code", "solver", "riemann_solver")} | {"scheme": slug, "required": req}
+    selected = {k: row[k] for k in ("name", "pde", "scheme", "params") if k in row}
+    return {k: numerics[k] for k in ("code", "solver", "riemann_solver")} | {
+        "scheme": slug, "spec_scheme": selected, "required": req}
 
 
 def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
@@ -734,14 +736,21 @@ def main(argv=None) -> int:
     from . import loads, numerics_config, slugs
     path = Path(a.spec)
     data = path.read_bytes()
-    spec = loads(data)
-    if a.run:
-        try:
-            names = slugs(spec)
-        except ValueError as exc:
-            ap.error(str(exc))
-        if a.scheme not in names:
-            ap.error(f"no scheme {a.scheme!r} in {a.spec}")
+    try:
+        spec = loads(data)
+        if a.run:
+            if a.scheme not in slugs(spec):
+                ap.error(f"no scheme {a.scheme!r} in {a.spec}")
+            required = required_for(spec, a.scheme, numerics_config(spec))
+            row = required["spec_scheme"]
+            if not isinstance(row["pde"].get("flux"), str):
+                ap.error("run mode requires a scalar system.pde.flux string")
+            if not isinstance(row["scheme"], dict) or not isinstance(row.get("params", {}), dict):
+                ap.error("run mode requires scheme and any params to be objects")
+            if "numerical_flux" in row["scheme"] and not isinstance(row["scheme"]["numerical_flux"], str):
+                ap.error("run mode requires a scalar numerical_flux string")
+    except (ValueError, TypeError, KeyError, AttributeError, ArithmeticError, RecursionError) as exc:
+        ap.error(f"invalid spec, solver binding or CFL claim: {exc}")
     rep = _spec_level(path, data, a.fresh)
     if a.scheme:
         rep = dict(rep, schemes=[s for s in rep["schemes"] if s.get("slug") == a.scheme])
@@ -750,10 +759,6 @@ def main(argv=None) -> int:
     code = 0
     if a.run:
         from ..solvers import clawpack as K
-        try:
-            required = required_for(spec, a.scheme, numerics_config(spec))
-        except (ValueError, TypeError, ZeroDivisionError) as exc:
-            ap.error(f"invalid solver binding or CFL claim: {exc}")
         res = K.link(a.run, required, a.function)
         h5 = _checked_h5(spec, a.scheme, rep["schemes"])
         rep = dict(rep, run={"setup": a.run, "required": required},
