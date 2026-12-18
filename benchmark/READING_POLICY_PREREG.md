@@ -2329,4 +2329,11 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `benchmark/later_readings/spec_keys.json`, historical readings and development pin are unchanged. No pinned
   run is re-scored. `tests/test_spec_writer_brief.py` checks the current hash and `tests/test_dev_pin.py`
   checks the document at the pinned checker commit.
+- 2026-12-18, after the line above. **Constructed Roe depth witnesses.** `docs/systems.md` explains
+  replay below state CFL one, the construction limit and the dry middle of the expanding fan. It also
+  corrects the Roe wave Courant number of R3. The file changes from sha256
+  `161a5eb7228204a90bd62eb5794030e794e810c95583535afed9c186f49dae76` to
+  `docs/systems.md` (sha256 `dc9969f4a705c4fd31b2c395dc150386d85d34fa7b1a7b4ce98211ad9116a3a5`). The writer brief, spec keys, historical readings and
+  development pin remain unchanged. `tests/test_spec_writer_brief.py` checks the current hash and
+  `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->

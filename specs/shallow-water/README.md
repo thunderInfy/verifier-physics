@@ -19,6 +19,14 @@ tests, use g = 1 (`claims.riemann.g = "1"`).
 Roe is REFUTED (exact). The checker replays the supplied R3 witness through the spec's own update
 and recovers the negative depth above.
 
+For a smaller bound, change only `claims.riemann.cfl` in memory, for example to `"1/1000000"`.
+The default dt/dx values 2/5 and 37/100 put the empirical runs outside that claim (`UNKNOWN`).
+At this bound the exact Roe check constructs and replays a positive three-cell input giving
+depth −1 in cell 1. The expanding interface has a dry middle in the exact solution. The claim
+requires positive input depths and g > 0. The construction covers reduced rational bounds
+between zero and one with at most 128 denominator bits. Beyond that budget it returns `UNKNOWN`.
+See [the construction and scope](../../docs/systems.md).
+
 For the pinned HLL flux at state CFL <= 1, the depth row is VERIFIED (exact)
 only when the source guard passes on `lean/PhysVerify/ShallowWaterHLL.lean` and the measured registry
 in `MAIN_STORE` accepts all three citations, `pyclaw_hll_depth_pos`, `hll_depth_pos` and `hll_speed_le_state`,

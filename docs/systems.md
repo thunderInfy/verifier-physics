@@ -78,13 +78,16 @@ spec has the LxF depth update, so its depth positivity is also `VERIFIED`.
 
 **PyClaw's order-1 Roe and HLL (specs/shallow-water/, `schemes/sw_lean.py`).** Both fluxes divide by square
 roots (sqrt(hL) + sqrt(hR), the Roe sound speed sqrt(g (hL + hR)/2)), so the LP above returns `UNKNOWN` ("division
-by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries two routes:
+by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries the following routes.
 
 - A supplied witness. R3 of research/milestone-sw/SCOPE.md: stencil h = (49, 289, 961), u = (-155/2, -155/2, 31/2),
   g = 1, dt/dx = 2/189, with state CFL numbers 169/189, 1, 93/189. It is replayed in Fractions from the spec's own
   depth update (every square root is of a rational square) and needs a claimed CFL of at least 1. The Roe step gives
   h_1 = -121/400, so the Roe spec is `REFUTED`, and the row says "supplied (SCOPE.md R3)": the witness was found by
   hand, not by a search here. On the HLL spec R3 gives h > 0 and nothing is refuted.
+- A constructed witness for rational 0 < C < 1 on the pinned order-1 Roe flux with efix off. The checker
+  matches both components of the PDE and numerical flux by parsed expression trees. It requires exactly
+  the positive h and g domain, state (h,m), no parameter substitutions and no alternative update.
 - A Lean citation, for HLL only. The row is `VERIFIED` when the spec is the pinned HLL flux (`sw_lean.PINNED`,
   equal as parsed expressions, no params), the claimed CFL is at most 1, and lean/PhysVerify/ShallowWaterHLL.lean
   declares `pyclaw_hll_depth_pos` together with `hll_depth_pos` and `hll_speed_le_state`, with no sorry, admit or
@@ -104,11 +107,45 @@ store in its detail.
 
 The CFL number is the state CFL above, lam·max_j(|u_j| + sqrt(g h_j)). It is not PyClaw's Courant number
 nu = lam·max |s_p| over the waves it computes (SCOPE.md gap 4). For HLL with Einfeldt's speeds the two are equal
-(`hll_speed_le_state`); for Roe, nu is at most the state CFL, so every step the claim covers is one PyClaw accepts.
-R3 has nu = 1 for Roe, and PyClaw takes the step.
+(`hll_speed_le_state`); for Roe, nu is at most the state CFL, so a state CFL at most one
+meets the wave CFL limit of one.
+R3 has state CFL 1 and Roe nu = 181/189. R2 has Roe nu = 1/2 but state CFL 6760/6529, so R2 at that
+step cannot refute the state CFL 1/2 claim.
+
+**Constructing a Roe stencil.** For the claimed bound C, start at (r,b) = (7,5) and advance to
+(3r + 4b, 2r + 3b). Take the first pair satisfying 2(U + 1) ≤ C D, where
+
+    U = r b (r − 1)              D = b (r − 1)² (r + 1) / 2
+    h = (1, 1, r²)              m = (−U, −U, rU)
+    g = 1                       lam = 2/D.
+
+The recurrence preserves r² − 2b² = −1, so the unequal interfaces have mean depth b².
+Their Roe velocity is zero and their speeds are ±b. The repeated state has zero fluctuations
+and gives the maximum speed U + 1 in both CFL conventions. At the expanding interface from cell
+1 to cell 2 (indices start at 0), the left-going depth fluctuation is
+((r + 1)U − b(r² − 1))/2 = D. This predicts h′₁ = 1 − lam D = −1.
+For C = 1/2 the first pair is (41,29), lam = 1/487200 and the maximum state CFL is 47561/487200.
+The illustrative (7,5) step at lam = 1/422 uses a different choice of lam.
+
+The formula only proposes the three periodic cells. Before reporting `REFUTED`, the checker replays
+the parsed depth update with `systems._replay_depth`, requiring positive lam, g and all three input
+depths, each state CFL within C and the exact reported depth. It checks each printed CFL against the
+state and requires complete divisor evidence. The claim ranges over all positive input depths.
+Here u₂ − u₁ = (r + 1)b(r − 1) > 2(1 + r), so the exact Riemann fan has a dry middle.
+Whether a uniform small bound works when every exact fan stays wet remains open. We attribute
+no positivity guarantee to the solver.
+
+For reduced C = p/q, let L be the bit length of q. Since 2(U + 1)/D < 4/(r − 1) and r more than
+triples, after L advances r > 1 + 4q. At most L + 1 integer comparisons suffice, with a constant
+number of operations per pair on O(L)-bit numbers and one fixed stencil replay. The checker caps L at 128
+before construction. Each new r is less than 7r, so r < 2^387 and even r⁴ (bounding D and the
+largest momentum) fits in 467 decimal digits. The CFL fractions and pinned divisor values fit too.
+A larger denominator leaves this route `UNKNOWN` even if an early pair might work. The cap says
+nothing about safety. The statement in `research/milestone-sw/ROE_CFL.md` that the checker only
+finds R3 describes the historical baseline.
 
 **Denominator evidence.** For `depth_positivity_exact`, `schemes._settled` requires evidence covering
-every written nonconstant denominator. R3 supplies exact values at both interfaces and all three cells.
+every written nonconstant denominator. Both Roe witnesses supply exact values at both interfaces and all three cells.
 The HLL citation uses positivity of depths, their square roots and sums, and the bound on s1 − s2 above.
 For `consistency` and `conservation`, `_settled` requires a `VERIFIED` row with the matching explicit flux
 method and a nonempty reason for each denominator, with exactly the keys of the partial-domain check.
@@ -116,8 +153,8 @@ The flux audit also compares the divisor expressions themselves. A replayed zero
 
 `tests/test_sw_verdicts.py` checks the depth verdicts and exercises the citation with a temporary file and
 a fake store. Separately, `tests/test_sw_spec_fidelity.py` compares both components of the spec update
-with the vendored step in exact arithmetic on 296 Roe and 295 HLL cases. This finite comparison leaves
-agreement on other inputs open.
+with the vendored step in exact arithmetic on 296 Roe and 295 HLL corpus cases and five constructed stencils.
+This finite comparison leaves agreement on other inputs open.
 
 **Depth positivity and the Riemann solution, empirical (necessary).** Two Riemann problems on [0, 1], g = 1,
 transmissive boundaries: the dam break h = 2 | 1, u = 0 (Stoker solution), and a near-dry double rarefaction
