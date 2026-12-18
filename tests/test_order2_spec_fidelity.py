@@ -1,4 +1,4 @@
-"""The order-2 Burgers specs of schemes/limiters/ against PyClaw's classic order-2 step, exactly.
+"""The order-2 Burgers specs of specs/wave-propagation/ against PyClaw's classic order-2 step, exactly.
 
 `pyclaw_order2` below is a transcription, in Fraction arithmetic, of the update the vendored (unedited) PyClaw
 files compute for one cell with the Python kernel, order 2, no capacity function (dtdx = dt/dx everywhere),
@@ -45,7 +45,7 @@ import pytest
 from physverify.schemes import checks, replay
 
 ROOT = Path(__file__).resolve().parent.parent
-L = ROOT / "schemes" / "limiters"
+L = ROOT / "specs" / "wave-propagation"
 SPECS = {"minmod": "burgers-wave-propagation-minmod", "mc": "burgers-wave-propagation-mc",
          "none": "broken-burgers-wave-propagation-unlimited-tvd"}
 LAMS = (Fr(1, 4), Fr(1, 2), Fr(9, 10), Fr(1))
