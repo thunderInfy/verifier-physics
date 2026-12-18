@@ -209,11 +209,20 @@ def _flux_from_phi(phi: P.Poly, sys: dict, f: P.Poly) -> P.Poly:
     return P.add(F, P.add(P.subst(f, base), P.subst(F, {f"{k}{s}": base[k] for k in sys["state"] for s in "LR"}), -1))
 
 
+def _update_width_error(sys: dict) -> str | None:
+    n, width = len(sys["state"]), len(sys["update"])
+    if width != n:
+        return f"expected one update per state component ({n} total), got {width}"
+    return None
+
+
 def conservation(spec: dict) -> dict:
     claim = "discrete conservation of every component on a periodic grid: sum_i (q_i^{n+1} - q_i^n) = 0"
     sys = None
     try:
         sys = read(spec)
+        if why := _update_width_error(sys):
+            return result("conservation", UNKNOWN, claim, why)
         Hs = [_norm(sys, h) for h in sys["update"]]
         tel = [telescoping(H, c, sys) for H, c in zip(Hs, sys["state"])]
     except RecursionError as ex:
@@ -283,6 +292,8 @@ def consistency(spec: dict) -> dict:
     sys = None
     try:
         sys = read(spec)
+        if why := _update_width_error(sys):
+            return result("consistency", UNKNOWN, claim, why)
         st = sys["state"]
         f = [_norm(sys, e) for e in sys["flux"]]
         if sys["nf"] is not None:

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from physverify.expr import parse
+from physverify.expr import parse, to_str
 from physverify.schemes import check, checks, claims as C, failed, load, poly as P, render, systems
 
 ROOT = Path(__file__).resolve().parent.parent / "schemes"
@@ -153,6 +153,36 @@ def test_rusanov_is_decided_only_on_the_domain():
 
 
 # ---------------------------------------------------------------- conservation
+
+@pytest.mark.parametrize("width", [0, 1, 2, 3])
+def test_direct_update_width(width):
+    spec = _spec("shallow-water-lax-friedrichs")
+    rows = [to_str(e) for e in systems.read(spec)["update"]]
+    spec["scheme"] = {"update": (rows + ["0"])[:width]}
+    report = check(spec, riemann_grids=(10, 20))
+    raw = {r["check"]: r for r in report["checks"]}
+    claims = {v["claim"]: v["verdict"] for v in report["claims"]}
+    expected = C.VERIFIED if width == len(rows) else C.UNKNOWN
+    assert claims["hyperbolic"] == C.VERIFIED
+    assert claims["positive_depth_under_cfl"] == expected
+    for name, claim in (("consistency", "consistent"), ("conservation", "conservative")):
+        assert claims[claim] == expected
+        for row in (getattr(systems, name)(spec), raw[name]):
+            assert row["status"] == expected
+            if expected == C.UNKNOWN:
+                assert "update" in row["detail"] and "component" in row["detail"]
+                assert not row["witness"] and not row["guarantee"]
+            else:
+                assert row["witness"]["residual_normal_form"] == {"h": "0", "m": "0"}
+
+
+@pytest.mark.parametrize("width, expected", [(2, checks.UNKNOWN), (3, checks.VERIFIED)])
+def test_three_component_direct_update_width(width, expected):
+    spec = {"pde": {"state": ["a", "b", "c"], "flux": ["0", "0", "0"]},
+            "scheme": {"update": ["a0", "b0", "c0"][:width]}}
+    for check_fn in (systems.consistency, systems.conservation):
+        assert check_fn(spec)["status"] == expected
+
 
 def test_nonconservative_counterexample_replays():
     spec = _spec("broken-shallow-water-nonconservative")
