@@ -41,7 +41,7 @@ from ..defined import (as_written, denominator_nodes, monomial_in, not_decided, 
                        zero_state)
 from ..expr import lit, parse, substitute
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
-from . import harten_class, scalar_riemann, ssp_class
+from . import harten_class, scalar_riemann, ssp_class, sw_flux
 
 CLASS_ONLY = {"ssp_class_preserves": ssp_class.ssp_class, "ssp_coefficient": ssp_class.ssp_coefficient,
               "tvd_monotone_class": harten_class.monotone_class, "tvd_limiter_class": harten_class.limiter_class}
@@ -144,7 +144,7 @@ def undefined(spec: dict) -> list[str]:
     return out
 
 
-def expressions(spec: dict):
+def expressions(spec: dict, *, strict=False):
     """(where, expression) for every string of pde, scheme and claims that parses as an expression, the two
     sides of a condition apart, with the spec's params put in (a param that is no number is left as a name)."""
     params = {}
@@ -169,7 +169,9 @@ def expressions(spec: dict):
                     e = parse(part)
                 except limits.OutsideBounds:             # an expression past the bounds: refused, not skipped
                     raise
-                except Exception:                        # noqa: BLE001 (not an expression)
+                except Exception as ex:                  # noqa: BLE001 (not an expression)
+                    if strict and not isinstance(ex, ValueError):
+                        raise                            # the flux audit cannot silently skip a depth failure
                     continue
                 yield where, substitute(e, params)
     for key in ("pde", "scheme", "claims"):
@@ -195,6 +197,12 @@ SETTLED = "denominators non-zero"
 
 def _settled(r: dict, dens: list) -> bool:
     w = r["witness"] if isinstance(r["witness"], dict) else {}
+    # Only the explicit flux certificates prove these obligations for all states.
+    if r["check"] in sw_flux.METHODS:
+        reasons = w.get(SETTLED)
+        return (r["status"] == checks.VERIFIED and w.get("method") == sw_flux.METHODS[r["check"]]
+                and isinstance(reasons, dict) and reasons.keys() == set(dens)
+                and all(isinstance(v, str) and v.strip() for v in reasons.values()))
     s = w.get(SETTLED) or (w.get("counterexample") or {}).get(SETTLED) or {}
     return r["check"] in SETTLES_ITS_DENOMINATORS and isinstance(s, dict) and set(dens) <= set(s)
 
@@ -590,6 +598,8 @@ def check(spec: dict, shock_grids=shock.GRIDS, rarefaction_grids=entropy.GRIDS, 
     `params` or `claims` is read as the decimal it prints (`exact_numbers`)."""
     try:
         return _check(exact_numbers(spec), shock_grids, rarefaction_grids, riemann_grids)
+    except RecursionError as ex:
+        sw_flux.refuse_depth(spec, ex)
     except ValueError as ex:
         limits.refuse_unprintable(ex)
         raise

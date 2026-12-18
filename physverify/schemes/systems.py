@@ -35,7 +35,7 @@ import numpy as np
 
 from ..defined import denominators
 from ..expr import E, diff, intern, lit, parse, substitute, var, variables as expr_variables
-from . import checks, poly as P, replay
+from . import checks, poly as P, replay, sw_flux
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 from .convergence import EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNDEFINED, UndefinedState, _steps, evaluator
 
@@ -210,12 +210,15 @@ def _flux_from_phi(phi: P.Poly, sys: dict, f: P.Poly) -> P.Poly:
 
 def conservation(spec: dict) -> dict:
     claim = "discrete conservation of every component on a periodic grid: sum_i (q_i^{n+1} - q_i^n) = 0"
+    sys = None
     try:
         sys = read(spec)
         Hs = [_norm(sys, h) for h in sys["update"]]
         tel = [telescoping(H, c, sys) for H, c in zip(Hs, sys["state"])]
+    except RecursionError as ex:
+        sw_flux.refuse_depth(spec, ex)
     except P.Undecided as ex:
-        return result("conservation", UNKNOWN, claim, str(ex))
+        return sw_flux.fallback(spec, sys, result("conservation", UNKNOWN, claim, str(ex)))
     assumptions = ["lam = dt/dx != 0"] + _assumptions(sys)
     res = {c: P.show(r) for c, (_, r) in zip(sys["state"], tel)}
     if not any(r for _, r in tel):
@@ -276,6 +279,7 @@ def _changing_state(Hs: list, sys: dict):
 
 def consistency(spec: dict) -> dict:
     claim = "consistency: F_k(q, q) = f_k(q) for every component"
+    sys = None
     try:
         sys = read(spec)
         st = sys["state"]
@@ -292,8 +296,10 @@ def consistency(spec: dict) -> dict:
         same = {f"{k}{s}": P.var(k) for k in st for s in "LR"}
         Fqq = [P.subst(Fk, same) for Fk in F]
         r = [P.add(a, b, -1) for a, b in zip(Fqq, f)]
+    except RecursionError as ex:
+        sw_flux.refuse_depth(spec, ex)
     except P.Undecided as ex:
-        return result("consistency", UNKNOWN, claim, str(ex))
+        return sw_flux.fallback(spec, sys, result("consistency", UNKNOWN, claim, str(ex)))
     sq = any("sqrt" in P.show(x) for x in F)
     assumptions = _assumptions(sys) + (["square roots are real on the stated domain, so sqrt(p)^2 = p"] if sq else [])
     wit = {"F(q,q)": {c: P.show(x) for c, x in zip(st, Fqq)}, "f(q)": {c: P.show(x) for c, x in zip(st, f)},
