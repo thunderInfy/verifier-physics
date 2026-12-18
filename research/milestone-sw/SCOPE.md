@@ -19,14 +19,14 @@ Run the checks from the repository root:
 
     uv run --with sympy==1.13.3 python research/milestone-sw/derive.py
 
-sympy is not a project dependency, hence `--with`. The script prints one PASS/FAIL line per check and ends with
-`all checks PASS` (51 PASS, 0 FAIL on 2026-12-18). Exit status is 1 on any FAIL. The exact runs execute the
+sympy is not a project dependency, hence `--with`. `derive.py` prints one PASS/FAIL line per check and ends with
+`all checks PASS` (51 PASS, 0 FAIL on 2026-12-18). Exit status is 1 on any FAIL. Its exact runs execute the
 vendored PyClaw files through the bridge `physverify/solvers/pyclaw_step.py` with `Exact` (Fraction) cells. The
 Riemann module's `np.sqrt` is replaced by an exact rational root that raises on a negative or irrational argument.
-That replacement is ours, not PyClaw's. Every depth below is chosen so that each root is rational. The CTO's
-point holds: the Roe average needs sqrt(h_l) and sqrt(h_r) rational, and cbar needs sqrt(g(h_l + h_r)/2)
-rational. With g = 1 we use depth chains such as 1, 49, 289, 961, 2401 (= 1², 7², 17², 31², 49²), whose neighbour
-means are 5², 13², 25², 41².
+That replacement is ours, not PyClaw's. The original exact replay cases in `derive.py` use depths
+chosen so that each root is rational. The Roe average needs sqrt(h_l) and sqrt(h_r) rational, and cbar needs
+sqrt(g(h_l + h_r)/2) rational. With g = 1 we use depth chains such as 1, 49, 289, 961, 2401
+(= 1², 7², 17², 31², 49²), whose neighbour means are 5², 13², 25², 41².
 
 Paths below are relative to `physverify/solvers/vendor/clawpack/` unless they start with `docs/`, `tests/` or
 `physverify/`. Line numbers are those of the vendored files.
@@ -37,18 +37,23 @@ printed page + 22. Page numbers below are printed pages.
 
 Notation: cells j on a periodic grid of N cells; interface j+1/2 between cells j and j+1; λ = dt/dx; u_j =
 (hu)_j/h_j, c_j = sqrt(g h_j). The two speeds at an interface are s1 (`s[0,:]`) and s2 (`s[1,:]`).
-PyClaw's Courant number is ν = λ · max over all interfaces of |s|. The verifier's Courant number (docs/systems.md)
-is the state CFL, λ · max_j (|u_j| + c_j).
+The exact wave CFL is ν = λ · max over all interfaces of |s|. The verifier's Courant number (docs/systems.md)
+is the state CFL, λ · max_j (|u_j| + c_j). In binary64 PyClaw checks the reported wave CFL, which can differ
+from the exact wave CFL.
 
 ## Summary
 
+A `VERIFIED` verdict for the pinned HLL spec covers the real-arithmetic update. It gives no binary64 guarantee.
+See [docs/systems.md](../../docs/systems.md) for the Lean citation. Sections f and g record the earlier proposal.
+
 | Claim | Status |
 |---|---|
-| HLL keeps h > 0 in one step at every Courant number PyClaw accepts (ν ≤ 1), for all h > 0 data | PROVEN; CHECKED on random exact data and through the vendored run |
-| The same at the verifier's state CFL ≤ 1 | PROVEN (HLL's ν equals the state CFL on a periodic grid); CHECKED |
-| The classic convex-combination (weight) argument covers ν ≤ 1/2 only; the per-cell bound above is sharper | PROVEN; the weight is negative at ν = 1 (CHECKED) |
-| No HLL witness h' ≤ 0 exists at ν in (1/2, 1] | PROVEN (the theorem); none found in 3000 + 60 exact cases (CHECKED) |
-| Roe gives h' < 0 at an accepted step with wet data: R2 at ν = 1/2, R3 at state CFL 1, D with a dry exact middle state | CHECKED exact through the vendored solver; float64 agrees to 1e-12 |
+| In real arithmetic HLL keeps h > 0 in one step for all positive input depths at exact wave CFL ν ≤ 1 | PROVEN by the per-cell bound. CHECKED on random exact data and through the vendored exact run |
+| In real arithmetic HLL also keeps h > 0 at exact state CFL ≤ 1 | PROVEN and CHECKED (the exact wave and state CFLs coincide for periodic HLL) |
+| The classic convex-combination (weight) argument covers only exact wave CFL ν ≤ 1/2 in real arithmetic | PROVEN. The weight is negative at ν = 1 (CHECKED) |
+| No HLL witness h' ≤ 0 exists in real arithmetic at exact wave CFL ν in (1/2, 1] | PROVEN by the theorem. None found in 3000 + 60 exact cases (CHECKED) |
+| On the build in [HLL_FLOAT.md](HLL_FLOAT.md), PyClaw accepts a periodic two-cell binary64 HLL step with positive input depths and momenta and returns `h'[1] = 0.0`. The reported wave CFL is 0.9999999999999999 and the true state CFL is strictly below 1. | CHECKED by the separate [hll_float.py](hll_float.py) replay. The input has extreme velocity and depth ratio. Both exact interfaces are wet and the real update stays strictly positive (`h'[1] ≈ 1.85e-15`). |
+| Roe gives h' < 0 at an accepted step with positive input depths: R2 at ν = 1/2, R3 at state CFL 1, D with a dry exact middle state | CHECKED exact through the vendored solver; float64 agrees to 1e-12 |
 | L02's Fig 15.3(b) data (Roe middle state h_m = -4/5) is **not** a cell witness on a PyClaw grid: ν* = 14/9 > 1 | CHECKED |
 | Roe with `efix = True` raises NotImplementedError; no entropy-fixed run exists | CHECKED |
 | A dry cell (h = 0): exact run raises ZeroDivisionError; the float64 run returns NaN cells and PyClaw *accepts* the step, cfl = 0.0 | CHECKED |
@@ -59,7 +64,7 @@ is the state CFL, λ · max_j (|u_j| + c_j).
 ### The update (classic/solver.py)
 
 `step1` (Python kernel, order 1) takes `q_l = q[:, :-1]`, `q_r = q[:, 1:]` over the cells and ghost cells
-(l.320-321). It calls the Riemann solver once on every interface, and updates (l.338-344)
+(l.320-321). It calls the Riemann solver once on every interface. In real arithmetic the update is (l.338-344)
 
     q_i^{n+1} = q_i^n - λ (apdq_{i-1/2} + amdq_{i+1/2}),        λ = dt/dx (dtdx, l.311-317).
 
@@ -103,13 +108,15 @@ cflmax, on 30 random periodic Roe cases and 30 random HLL cases.
 
 ### PyClaw's CFL
 
+Here the acceptance tests use the reported wave CFL. We write it as ν when evaluating the step exactly.
+
 - classic/solver.py l.347-351: `cfl = max(0.0, np.max(dtdx*s), np.max(-dtdx*s))`, i.e. ν = λ max|s| over
   every interface the step computed. The step is limited by the largest speed, so it is not a per-cell condition.
 - pyclaw/solver.py l.523-528 (`accept_reject_step`): a step is rejected only when cfl > cfl_max. The defaults
   are cfl_max = 1.0 and cfl_desired = 0.9 (classic/solver.py l.86-87). So **ν = 1 exactly is accepted**.
 - With a fixed dt (`dt_variable = False`), a rejected step raises 'CFL too large, giving up!' (pyclaw/solver.py
   l.651). With a variable dt, the step is retried with dt scaled by cfl_desired/cfl (l.530-543). Every step PyClaw
-  accepts has ν ≤ 1.
+  accepts at the default limit has reported wave CFL ≤ 1.
 - `ClawSolver1D.step` returns False when cfl ≥ cfl_max (classic/solver.py l.134-135, so at ν = 1 too). That only
   skips the source step, and `evolve_to_time` ignores the return value (pyclaw/solver.py l.618). Acceptance is
   decided by `accept_reject_step` alone, so ν = 1 is accepted (CHECKED: R1 and the 60 HLL runs at ν = 1). With a
@@ -119,6 +126,8 @@ cflmax, on 30 random periodic Roe cases and 30 random HLL cases.
   nothing about cfl_max. ClawSolver2D (l.454-463) does warn at 0.5 for unsplit runs without transverse waves.
 
 ## b. HLL positivity
+
+Throughout this section the update, wave speeds and both CFLs are evaluated in real arithmetic.
 
 ### Theorem (PROVEN by hand; each identity CHECKED with sympy)
 
@@ -135,8 +144,8 @@ over L and R. Then the HLL depth update satisfies
 So h_i^{n+1} ≥ (1 - ν_i) h_i ≥ 0 when ν_i ≤ 1, and h_i^{n+1} > 0 when ν_i < 1. If (H2) and (H3) are strict, then
 h_i^{n+1} > 0 also at ν_i = 1.
 
-PyClaw's ν is at least every ν_i, so **at every Courant number PyClaw accepts (ν ≤ 1), PyClaw's HLL step maps h > 0
-to h > 0.**
+The exact wave CFL ν is at least every ν_i. Thus **in real arithmetic PyClaw's HLL step maps h > 0 to
+h > 0 at ν ≤ 1**.
 
 **Proof.** Write u = u_i. The HLL depth flux at an interface has three cases (CHECKED):
 
@@ -186,7 +195,7 @@ The bound K ≤ S is attained: on the rest state h = 1, u = 0 at ν = 1, K = S =
 
 From the min/max at l.135-143: s1 ≤ u_l - c_l < u_l and s2 ≥ u_r + c_r > u_r when h > 0 and g > 0. So (H2) and
 (H3) hold strictly. Also s1 ≤ ubar - cbar < ubar + cbar ≤ s2, since cbar > 0, which gives (H1). By the strict part
-of the theorem, **PyClaw's HLL keeps h > 0 at ν ≤ 1, including ν = 1 exactly**.
+of the theorem, **in real arithmetic PyClaw's HLL keeps h > 0 at ν ≤ 1, including ν = 1 exactly**.
 
 The often-quoted stronger hypothesis s1 ≤ min(u_l, u_r) is **not** implied (CHECKED). For h = (1, 1), u = (3, -3),
 g = 1: s1 = -1 > u_r = -3. The proof above does not need it.
@@ -211,17 +220,17 @@ Yet every h' > 0 in those runs (CHECKED). The per-cell bound 1 - λK ≥ 1 - ν_
 weight form counts the outflow through each side as up to ν, while K ≤ S shows that the two outflows together are
 at most S.
 
-### No HLL witness at ν in (1/2, 1]
+### No HLL witness in real arithmetic at exact wave CFL ν in (1/2, 1]
 
-There is none, by the theorem: (H1)-(H3) hold strictly for PyClaw's speeds, and every accepted step has ν ≤ 1.
-The CTO's exact search is therefore empty for a reason, not for lack of cases.
+The theorem rules out h' ≤ 0 throughout this interval because (H1)-(H3) hold strictly for PyClaw's exact
+speeds. The [binary64 zero](HLL_FLOAT.md) comes from rounding and cancellation.
 
 As a check, the vendored HLL step was run at ν = 1 exactly:
 
 - 60 random periodic cases: every step accepted, every h' > 0 (CHECKED);
 - the Roe witness data R1, R2, R3 and D below: every h' > 0 (CHECKED; see c).
 
-ν > 1 is **NOT COVERED**: PyClaw never accepts such a step.
+Exact ν > 1 is **NOT COVERED**. PyClaw rejects a reported wave CFL above the default limit of 1.
 
 ### The verifier's state CFL (PROVEN; CHECKED)
 
@@ -237,9 +246,9 @@ So every Roe and Einfeldt speed at an interface has |s| ≤ max(|u_l| + c_l, |u_
 Consequences (each CHECKED on 300 random periodic cases, exact):
 
 - **Roe**: PyClaw's ν ≤ state CFL.
-- **HLL**: PyClaw's ν = state CFL exactly, on a periodic grid. For each cell j, s1 at j+1/2 is ≤ u_j - c_j and s2
+- **HLL**: exact wave CFL ν = exact state CFL on a periodic grid. For each cell j, s1 at j+1/2 is ≤ u_j - c_j and s2
   at j-1/2 is ≥ u_j + c_j, so max|s| ≥ |u_j| + c_j for every j, and the lemma gives the reverse inequality.
-- So HLL is positive under the verifier's state CFL ≤ 1 as well.
+- So in real arithmetic HLL is positive under the verifier's exact state CFL ≤ 1 as well.
 
 On a single 3-cell stencil, the two interfaces' |s| are bounded by the state CFL of the three cells. An exact
 sweep of 3000 random stencils at state CFL = 1 gave a stencil ν ≤ 1 in every case and min h'_1/h_1 = 0.0777
@@ -288,7 +297,7 @@ So Roe breaks positivity in the region where the classic weight argument would h
 - The exact Riemann solution at 1/2 | 3/2 has a dry middle state. This case shows the size of the failure there;
   R2 and R3 show that a dry exact solution is not needed.
 
-**HLL on the same data** at its own ν = 1 (CHECKED): every h' > 0.
+**HLL on the same data** at its own exact ν = 1 (CHECKED): every h' > 0.
 
 | Data | HLL h' at ν = 1 |
 |---|---|
@@ -394,8 +403,8 @@ CHECKED). These docstrings give no positivity or CFL guarantee.
 - p.329: "It is also shown in [122] that this method is positively conservative …, and hence may be advantageous
   for problems where low densities are expected." CITED as L02's statement; the "previous section" is the Euler
   definition above. [122] itself is UNVERIFIED, so we cannot say under which CFL bound or which speed hypotheses
-  [122] proves it. Section b proves the shallow-water
-  depth part, for PyClaw's speeds, at ν ≤ 1.
+  [122] proves it. Section b proves shallow-water depth positivity in real arithmetic
+  for PyClaw's speeds at exact wave CFL ν ≤ 1.
 - [L02] prints no CFL number for HLL positivity on the pages we read.
 
 ### Named, not read (UNVERIFIED)
@@ -455,7 +464,7 @@ theorem hll_depth_pos (lam : α) (hlam : 0 < lam) (h hu s1 s2 : ZMod N → α) (
     (i : ZMod N) (hcfl : ∀ j, (j = i - 1 ∨ j = i) → lam * |s1 j| ≤ 1 ∧ lam * |s2 j| ≤ 1) :
     0 < stepH lam h (hllAmdqH h hu s1 s2) (hllApdqH h hu s1 s2) i
 
-/-- PyClaw's HLL at any accepted step (cfl = lam * max |s| ≤ 1 over every interface) keeps h > 0. -/
+/-- PyClaw's HLL with exact wave CFL lam * max |s| ≤ 1 over every interface keeps h > 0. -/
 theorem pyclaw_hll_depth_pos (g lam : α) (hg : 0 < g) (hlam : 0 < lam) (h hu c r cb : ZMod N → α)
     (hh : ∀ j, 0 < h j) (hc : ∀ j, 0 ≤ c j ∧ c j ^ 2 = g * h j) (hr : ∀ j, 0 ≤ r j ∧ r j ^ 2 = h j)
     (hcb : ∀ j, 0 ≤ cb j ∧ cb j ^ 2 = g * (h j + h (j + 1)) / 2)
@@ -516,9 +525,9 @@ docs/systems.md l.36-45 gives the exact check:
 
 The CFL there is the state CFL, not PyClaw's ν.
 
-| Claim | Verifier verdict, as things stand | Why |
+| Claim | Verifier verdict at the time of the proposal | Why |
 |---|---|---|
-| "PyClaw's HLL step keeps h > 0 under CFL ≤ 1" (state CFL, which equals PyClaw's ν for HLL by section b) | **UNKNOWN**: no Lean citation of section f's theorem exists, and the LP check cannot express the speeds (gaps 1-3) | VERIFIED would need either a compiled `pyclaw_hll_depth_pos` / `hll_speed_le_state` cited, or the exact check to accept the HLL flux |
+| "In real arithmetic PyClaw's HLL step keeps h > 0 under exact CFL ≤ 1" (state CFL, which equals PyClaw's ν for HLL by section b) | **UNKNOWN**: no Lean citation of section f's theorem exists, and the LP check cannot express the speeds (gaps 1-3) | VERIFIED would need either a compiled `pyclaw_hll_depth_pos` / `hll_speed_le_state` cited, or the exact check to accept the HLL flux |
 | the same at CFL ≤ 1/2 | UNKNOWN, same reasons | the weight form is easier but not simpler for the LP: same square roots |
 | "PyClaw's Roe step keeps h > 0 under CFL ≤ 1" | **REFUTED** once a Roe spec can be stated: R3 is an exact positive 3-cell stencil state, (49, 289, 961), u = (-155/2, -155/2, 31/2), λ = 2/189, at state CFL exactly 1, with h'_1 = -121/400. The run replays through the vendored solver (the test does this) | the cells i-1, i, i+1 of R3 give the same h'_1 as the periodic run, because h'_1 reads only interfaces 1/2 and 3/2. D is a second stencil, (1, 49, 289), u = (-102, -102, 51/2), λ = 1/109 |
 | "… under CFL ≤ 1/2" (Roe) | REFUTED the same way by R2, if the claim's CFL is PyClaw's ν. Under the state CFL, R2 needs 0.9013, and a witness at state CFL ≤ 1/2 is NOT COVERED (not searched) | the verifier's CFL is the state CFL, so the claim must say which one |
@@ -538,9 +547,9 @@ Gaps, without inventing spec keys:
 3. **Writing the spec.** Whether a Roe or HLL shallow-water spec can be written in today's format, as a
    `numerical_flux` in hL, mL, hR, mR, is UNVERIFIED and NOT COVERED here. Any new spec goes outside `schemes/`
    (for example `specs/`), and no new keys are proposed here.
-4. **CFL definition.** The verifier's bound is the state CFL. PyClaw's is λ max|s|. They coincide for HLL on a
-   periodic grid. For Roe the state CFL is the larger, so a Roe REFUTED under the state CFL is also a refutation at
-   an accepted PyClaw step (R3: cflmax 181/189). The converse needs PyClaw's ν, which is not a spec quantity.
+4. **CFL definition.** The verifier's bound is the state CFL. PyClaw's is λ max|s|. In real arithmetic they coincide
+   for HLL on a periodic grid. For Roe the state CFL is the larger, so a Roe REFUTED under the state CFL is also a
+   refutation at an accepted PyClaw step (R3: cflmax 181/189). The converse needs PyClaw's ν, which is not a spec quantity.
 5. **Dry states** are NOT_APPLICABLE by design, and section d's NaN behaviour is outside every claim kind.
 6. **The empirical check** (`depth_positivity`, systems.md l.55-60) runs the dam break and a near-dry double
    rarefaction for the spec's own scheme. Running it on PyClaw's Roe and HLL is NOT COVERED: no spec exists.
