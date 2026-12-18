@@ -18,8 +18,10 @@ Then:
   expressions, no params), c <= 1, and lean_cite.kernel_checked holds for `pyclaw_hll_depth_pos` and the lemmas
   it rests on (CITED): the registry citations of the measured Lean store (MAIN_STORE) hold each accepted by the
   kernel on the standard axioms only, and lean/PhysVerify/ShallowWaterHLL.lean declares them with no sorry, admit
-  or axiom (the text check alone never gives VERIFIED), as for courant.lean_citation. Otherwise UNKNOWN, "awaits
-  pyclaw_hll_depth_pos (Lean)".
+  or axiom (the text check alone never gives VERIFIED), as for courant.lean_citation. Only an eligible HLL
+  step missing that evidence awaits the citation.
+
+Every exact decision also requires the real-domain check on the spec's full update in systems._guard_depth_step.
 
 The spec's denominators (square roots, s1 - s2) are 0 at no state of h > 0, g > 0, but they are not monomials, so
 the partial-domain rule of schemes/__init__.py would make both rows UNKNOWN. Each row therefore lists every written
@@ -150,37 +152,34 @@ def settled_hll(spec: dict) -> dict | None:
     return {t: why[t] for t in written} if set(written) <= set(why) else None
 
 
-def _r3(spec: dict, sys: dict, row: dict, c: Fraction) -> dict | None:
-    """The REFUTED row from R3, an unconfirmed row if the replay disagrees, or None if R3 is no witness here."""
+def _r3(spec: dict, sys: dict, row: dict, c: Fraction) -> tuple[dict | None, str]:
+    """Return a witness row or the reason that R3 did not supply one."""
     if c < R3_CFL:
-        return None
+        return None, f"needs a state CFL of {R3_CFL}"
     try:
         e = sys["update"][0]
         pt = {k: Fraction(v) for k, v in R3.items()}
         v = replay.value(intern(e), pt)
     except Exception:                                             # noqa: BLE001 (no exact value: not a witness)
-        return None
+        return None, "could not evaluate the depth update exactly"
     if v > 0:
-        return None
+        return None, "gives no h <= 0 here"
     sqrt_h = {"m1": 7, "0": 17, "p1": 31}
     cfl = [pt["lam"] * (abs(pt[f"m{j}"] / pt[f"h{j}"]) + sqrt_h[j]) for j in systems.SLOTS]
     hit = {"state": dict(R3), "h_i^{n+1}": str(v), "cfl_numbers": [str(x) for x in cfl]}
     wit, assumptions, claim = {}, row.get("assumptions") or [], row["claim"]
     try:
         systems._replay_depth(e, hit, c)
-    except checks.NOT_CONFIRMED as ex:
-        return checks.unconfirmed("depth_positivity_exact", ex, claim, wit, assumptions)
-    wit["counterexample"] = {**hit, "source": SUPPLIED}
-    try:
         settled = settled_at(spec, pt)
-    except replay.OutsideFragment as ex:
-        return checks.unconfirmed("depth_positivity_exact", ex, claim, assumptions=assumptions)
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("depth_positivity_exact", ex, claim, wit, assumptions), ""
+    wit["counterexample"] = {**hit, "source": SUPPLIED}
     if settled is not None:
         wit["counterexample"][SETTLED] = settled
     return result("depth_positivity_exact", REFUTED, claim,
                   f"h_i^{{n+1}} = {hit['h_i^{n+1}']} <= 0 at the exact positive stencil state {hit['state']} with CFL "
                   f"numbers {hit['cfl_numbers']} <= {c} ({SUPPLIED}; replayed from the spec's depth update)",
-                  wit, assumptions)
+                  wit, assumptions), ""
 
 
 class _RoeBudgetExhausted(Exception):
@@ -259,16 +258,17 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
         sys = systems._depth_system(spec)
     except poly.Undecided:
         return row
-    witness = _r3(spec, sys, row, c) if c >= R3_CFL else _constructed_roe(spec, sys, row["claim"], c)
+    witness, r3 = _r3(spec, sys, row, c)
+    if c < R3_CFL:
+        witness = _constructed_roe(spec, sys, row["claim"], c)
     if witness is not None:
         return systems._guard_depth_step(spec, sys, witness) if witness["status"] == REFUTED else witness
     name, store, how = lean_citation(spec, c)
     assumptions = row.get("assumptions") or []
     if name is None:
-        r3 = "gives no h <= 0 here" if c >= R3_CFL else f"needs a state CFL of {R3_CFL}"
+        pending = f"{AWAITS}. " if c <= BOUND and is_pinned_hll(spec) else ""
         return result("depth_positivity_exact", UNKNOWN, row["claim"],
-                      f"{AWAITS}: {row['detail']}; the witness R3 {r3}, and no sampled or searched check gives "
-                      f"VERIFIED ({how})", row.get("witness"), assumptions)
+                      f"{pending}{row['detail']}. R3 {r3}. {how}", row.get("witness"), assumptions)
     verified = result("depth_positivity_exact", VERIFIED, row["claim"], f"by {name}: {how}",
                       {"lean theorem": name, "rests on": list(SUPPORT), "measured store": store,
                        SETTLED: settled_hll(spec)},

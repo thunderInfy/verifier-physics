@@ -209,6 +209,7 @@ def test_lean_route_refuses_cfl_above_bound(fake_lean):
     spec["claims"]["riemann"]["cfl"] = "3/2"
     r = _row(spec)
     assert r["status"] == checks.UNKNOWN and "exceeds 1" in r["detail"]
+    assert sw_lean.AWAITS not in r["detail"] and "R3 gives no h <= 0" in r["detail"]
 
 
 def test_roe_never_verified(fake_lean):
@@ -452,3 +453,25 @@ def test_pinned_routes_require_real_reader_update(fake_lean, monkeypatch, solver
     monkeypatch.setattr(systems, "read", lambda _: sys)
     row = sw_lean.depth_positivity_exact(spec, "1/2")
     assert row["status"] == checks.UNKNOWN and "momentum" in row["detail"]
+
+
+def test_irrational_r3_evaluation_is_inconclusive(fake_lean):
+    spec = _spec("roe")
+    spec["scheme"]["numerical_flux"] = [
+        x.replace("sqrt(g*(hL + hR)/2)", "(sqrt(g*(hL + hR))/sqrt(2))")
+        for x in spec["scheme"]["numerical_flux"]]
+    row = _row(spec)
+    assert row["status"] == checks.UNKNOWN
+    assert "R3 could not evaluate the depth update exactly" in row["detail"]
+    assert "gives no h <= 0" not in row["detail"] and sw_lean.AWAITS not in row["detail"]
+
+
+@pytest.mark.parametrize("bound", ["1/2", "1"])
+def test_unpinned_flux_does_not_await_lean(no_lean, bound):
+    spec = _spec("hll")
+    spec["scheme"]["numerical_flux"][1] += " + 1"
+    spec["claims"]["riemann"]["cfl"] = bound
+    row = _row(spec)
+    assert row["status"] == checks.UNKNOWN and sw_lean.AWAITS not in row["detail"]
+    assert "not the pinned HLL flux" in row["detail"]
+    assert ("R3 gives no h <= 0" if bound == "1" else "R3 needs a state CFL of 1") in row["detail"]
