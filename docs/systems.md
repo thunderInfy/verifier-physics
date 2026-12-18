@@ -90,7 +90,10 @@ by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries the
   the positive h and g domain, state (h,m), no parameter substitutions and no alternative update.
 - A Lean citation, for HLL only. `VERIFIED` covers one step in real arithmetic. With positive input depths,
   g > 0, lam > 0 and state CFL ≤ 1, every updated depth is strictly positive. This theorem does not guarantee
-  strict positivity of the rounded binary64 update. The row requires the pinned HLL flux (`sw_lean.PINNED`,
+  strict positivity of the rounded binary64 update. In [one binary64 replay](../research/milestone-sw/HLL_FLOAT.md)
+  on the documented build, PyClaw accepted an HLL step at extreme velocity and depth ratio
+  and returned `h'[1] = 0.0`. The same inputs give `h'[1] ≈ 1.85e-15` in real arithmetic.
+  The row requires the pinned HLL flux (`sw_lean.PINNED`,
   equal as parsed expressions, no params) and a claimed CFL of at most 1. `lean/PhysVerify/ShallowWaterHLL.lean`
   must declare `pyclaw_hll_depth_pos` together with `hll_depth_pos` and `hll_speed_le_state`, with no sorry, admit or
   axiom. As with `courant.lean_citation`, the Lean build checks the proof, and we trust that the theorem states this
@@ -109,9 +112,21 @@ store in its detail.
 
 For lam = dt/dx, the verifier uses the state CFL, `lam·max_j(|u_j| + sqrt(g h_j))`. PyClaw uses the wave CFL,
 `nu = lam·max |s_p|` over all interfaces (SCOPE.md gap 4). In real arithmetic with positive input depths,
-g > 0 and lam > 0, the HLL wave CFL with Einfeldt's speeds equals the state CFL, and the Roe wave CFL
-is at most the state CFL. Thus for both schemes, state CFL ≤ 1 implies wave CFL ≤ 1.
-`hll_speed_le_state` proves this implication for HLL.
+g > 0 and lam > 0, each Roe or HLL speed has magnitude at most the larger of the two adjacent
+values of `|u_j| + c_j`, where `c_j = sqrt(g h_j)`. Thus the wave CFL is at most the state CFL
+for both schemes. In particular, state CFL ≤ 1 implies wave CFL ≤ 1. `hll_speed_le_state` proves
+this implication for HLL.
+
+On a periodic grid, the HLL wave CFL over all interfaces equals the state CFL in real arithmetic.
+Periodic closure includes both faces of every cell j. Einfeldt's speeds satisfy `s1 ≤ u_j − c_j`
+at its right face and `s2 ≥ u_j + c_j` at its left face. Hence the maximum absolute wave speed
+is at least `|u_j| + c_j` for every j, giving the reverse inequality.
+
+On a three-cell stencil, the HLL wave CFL over the central cell's two faces is at most the
+three-state CFL and can be strictly smaller. For `g = h_j = 1`, `u = (4, 0, 0)` and `dt/dx = 1/5`,
+the speed pairs are (1, 3) and (−1, 1), giving a two-face wave CFL of 3/5. The closing face
+from the last cell to the first has speeds (−1, 5), so the periodic wave CFL and state CFL are both 1.
+
 R3 has state CFL 1 and Roe nu = 181/189. R2 has Roe nu = 1/2 but state CFL 6760/6529, so R2 at that
 step cannot refute the state CFL 1/2 claim.
 

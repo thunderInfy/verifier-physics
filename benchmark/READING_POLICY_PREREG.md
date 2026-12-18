@@ -2357,4 +2357,11 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `365581f96929fb37aa9a4972882f0a0b29eab1f25a2f7b303b7aaa60d1577757`). The writer brief,
   spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
   checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
+- 2026-12-18, after the line above. **Periodic HLL wave CFL.** `docs/systems.md` explains why equality
+  with the state CFL holds over all periodic interfaces in real arithmetic and can fail on two faces.
+  It links the binary64 replay that returned zero depth on the documented build. The file changes from sha256
+  `365581f96929fb37aa9a4972882f0a0b29eab1f25a2f7b303b7aaa60d1577757` to
+  `docs/systems.md` (sha256 `85e4b33561a1b930e179a8dd5e3d2c2e5cf142d999e6275cb438e75d07a53a4a`). The writer brief,
+  spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
+  checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->

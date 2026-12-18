@@ -12,9 +12,11 @@ F = f(qL) + sum_p min(s_p, 0) W_p, with W_p and s_p the solver's waves and speed
 
 Both claim `positive_depth_under_cfl` with `claims.riemann.cfl = "1"`. For lam = dt/dx, the verifier uses
 the state CFL, `lam * max_j (|u_j| + sqrt(g h_j))`. PyClaw uses the wave CFL, `nu = lam * max |s_p|` over
-all interfaces (SCOPE.md gap 4). In real arithmetic with positive input depths, g > 0 and lam > 0, the HLL wave CFL
-equals the state CFL, and the Roe wave CFL is at most the state CFL. Thus for both schemes, state CFL ≤ 1
-implies wave CFL ≤ 1. The specs allow any positive g (`pde.parameters.g = "positive"`). The Riemann data
+all interfaces (SCOPE.md gap 4). In real arithmetic with positive input depths, g > 0 and lam > 0,
+the HLL wave CFL over all interfaces of a periodic grid equals the state CFL, and the Roe wave CFL
+is at most the state CFL. On a three-cell stencil, the HLL wave CFL over the central cell's two faces is
+at most the three-state CFL and can be strictly smaller. For both schemes, state CFL ≤ 1 implies
+wave CFL ≤ 1. The specs allow any positive g (`pde.parameters.g = "positive"`). The Riemann data
 and every exact case in the tests use g = 1 (`claims.riemann.g = "1"`).
 
 Roe is REFUTED (exact). The checker replays the supplied R3 witness through the spec's own update
@@ -40,7 +42,9 @@ See [the construction and scope](../../docs/systems.md).
 
 For the pinned HLL flux, VERIFIED (exact) covers one step in real arithmetic. With positive input depths,
 g > 0, lam > 0 and state CFL ≤ 1, every updated depth is strictly positive. This theorem does not guarantee
-strict positivity of the rounded binary64 update.
+strict positivity of the rounded binary64 update. In [one binary64 replay](../../research/milestone-sw/HLL_FLOAT.md)
+on the documented build, PyClaw accepted an HLL step at extreme velocity and depth ratio
+and returned zero depth in a cell whose depth stayed positive in real arithmetic.
 
 The depth row is VERIFIED only when the source guard passes on `lean/PhysVerify/ShallowWaterHLL.lean`
 and the measured registry in `MAIN_STORE` accepts all three citations, `pyclaw_hll_depth_pos`,
