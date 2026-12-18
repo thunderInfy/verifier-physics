@@ -2321,4 +2321,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   development rerun (`DEV_PIN.md`, read at the pin's checker commit), and its hash are unchanged. **Tests that pin
   this:** `tests/test_spec_writer_brief.py` (the file in the tree at the hash of this line), `tests/test_dev_pin.py`
   (the pinned hash at the checker commit).
+- 2026-12-18, after the line above. **Explicit shallow-water flux checks.** `docs/systems.md` now explains
+  the domain checks, periodic cancellation and diagonal identities for Roe and HLL. It distinguishes the
+  denominator evidence for the two flux rows from that for depth, and describes the finite solver comparison.
+  The file changes from sha256 `d6ea87519b7dff02b5626868f93948a9af28f683958f3e305a7cf870b64efaf8` to
+  `docs/systems.md` (sha256 `161a5eb7228204a90bd62eb5794030e794e810c95583535afed9c186f49dae76`). The writer brief,
+  `benchmark/later_readings/spec_keys.json`, historical readings and development pin are unchanged. No pinned
+  run is re-scored. `tests/test_spec_writer_brief.py` checks the current hash and `tests/test_dev_pin.py`
+  checks the document at the pinned checker commit.
 <!-- later-readings-followup:end -->

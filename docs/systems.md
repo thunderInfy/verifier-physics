@@ -18,7 +18,7 @@ conservation verdicts as the scalar checks, and scalar specs still go through th
 | BROKEN: pressure sign flipped, f2 = m^2/h - g h^2/2 | REFUTED (discriminant -4 at g = h = 1) | VERIFIED | VERIFIED | not claimed | not claimed |
 | BROKEN: m_t + u m_x + h (u u_x + g h_x) = 0, LxF averaging | VERIFIED | REFUTED (exact periodic state) | UNKNOWN (no flux form) | VERIFIED (LxF depth update) | UNKNOWN |
 
-Every system verdict lists "g > 0, h > 0 in every cell" as an assumption.
+The exact checks here assume g > 0 and h > 0 in every cell.
 
 **Hyperbolicity.** A real 2x2 matrix has real, distinct eigenvalues exactly when tr(A)^2 - 4 det(A) > 0; for
 shallow water the discriminant is 4 g h, certified positive by form. A refutation is an exact domain point
@@ -26,12 +26,36 @@ where it is <= 0. The test decides n = 2 only; for n > 2 it returns `UNKNOWN`. T
 are reported for information; no check depends on them.
 
 **Conservation and consistency** work componentwise with the scalar telescoping argument. `poly.py` handles 1/h
-as a Laurent monomial; division by a sum is outside the fragment and gives `UNKNOWN`. A caller may declare
+as a Laurent monomial. Division by a sum is outside this normal form. A caller may declare
 variables positive on its domain; sqrt(p) is then accepted when p is non-negative by form, which is sound on
 the domain and only there. With h not declared positive, Rusanov's consistency and conservation return
 `UNKNOWN` (tested). The centred quasi-linear terms u_i (m_{i+1} - m_{i-1}) + m_i (u_{i+1} - u_{i-1}) telescope
 (a discrete product rule), so that update is in flux form and is `VERIFIED` conservative; the broken spec uses
 h_i ((u^2)_{i+1} - (u^2)_{i-1}), which does not telescope.
+
+**Explicit shallow-water fluxes.** When the polynomial check cannot decide consistency or conservation,
+`schemes/sw_flux.py` can verify that row for a two-component numerical flux on real states (h, m) with
+h > 0 in every cell and common g > 0. Both order-1 specs in `specs/shallow-water/` (Roe and HLL) pass
+both checks. These are exact Python results for the written formulas. Neither requires a CFL bound.
+
+First the checker establishes that the expressions have a real value throughout this domain. It walks the
+physical and numerical fluxes and the expressions in `claims` before any cancellation, even under a zero
+factor. It checks every radicand is nonnegative and every divisor is nonzero. In HLL the minimum s1
+includes a − b and the maximum s2 includes a + b, where a is the Roe velocity and
+b = sqrt(g (hL + hR)/2) > 0. Hence s1 − s2 ≤ (a − b) − (a + b) = −2b < 0. Both rows record this bound.
+
+- For conservation the checker matches each component of the actual update to
+  q_i − lam (G_i − G_{i−1}), with G_i = F(q_i, q_{i+1}) and spatially constant real lam = dt/dx.
+  On a finite periodic grid of N ≥ 1 cells, shifting i by one permutes the indices modulo N.
+  The two sums of interface fluxes are equal, so the total change in each component is zero.
+- For consistency it sets the left and right states equal to q, then replaces structurally identical
+  roots and extrema by shared symbols. Both components of F(q,q) − f(q) must have zero numerator in
+  exact rational arithmetic. A nonzero numerator in those symbols leaves the row `UNKNOWN` because
+  distinct symbols can still represent equal values. Adding 1 to the momentum flux alone leaves
+  conservation `VERIFIED` and makes consistency `UNKNOWN` on both specs.
+
+These checks leave hyperbolicity separate. They neither establish positive depth after a step nor compare
+the formulas with solver code. The sole named claim in each order-1 spec concerns depth.
 
 **Depth positivity, exact (`depth_positivity_exact`, equivalent).** The check certifies one induction step: if
 g > 0, h_j^n > 0 and lam(|u_j| + sqrt(g h_j)) <= c at the three stencil cells, then h_i^{n+1} > 0. Induction
@@ -65,8 +89,7 @@ by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries two
   equal as parsed expressions, no params), the claimed CFL is at most 1, and lean/PhysVerify/ShallowWaterHLL.lean
   declares `pyclaw_hll_depth_pos` together with `hll_depth_pos` and `hll_speed_le_state`, with no sorry, admit or
   axiom. As with `courant.lean_citation`, the Lean build checks the proof, and we trust that the theorem states this
-  claim. Until that file exists, HLL is `UNKNOWN`, "awaits pyclaw_hll_depth_pos (Lean)", and the claim stays
-  `NOT_REFUTED` on the empirical study. The Roe spec never takes this route.
+  claim. The measured registry now accepts all three names. The Roe spec never takes this route.
 
 The file's text is not enough on its own (`schemes/lean_cite.py`, 2026-12-18). The row also needs the registry of
 the measured Lean store the paper reads (`paper_numbers.MAIN_STORE`) to hold all three names under
@@ -84,13 +107,17 @@ nu = lam·max |s_p| over the waves it computes (SCOPE.md gap 4). For HLL with Ei
 (`hll_speed_le_state`); for Roe, nu is at most the state CFL, so every step the claim covers is one PyClaw accepts.
 R3 has nu = 1 for Roe, and PyClaw takes the step.
 
-These denominators are 0 at no state with h > 0 and g > 0, but they are not monomials, so the partial-domain rule
-(schemes/__init__.py) would turn both rows `UNKNOWN`. Instead, each row lists every written denominator together
-with the reason it is non-zero. For R3 the reason is its exact values at both interfaces and all three cells. For
-the HLL citation it is the argument for the pinned flux: a depth or its square root; s1 - s2 <= -2 cbar < 0.
-`schemes._settled` keeps the row only if the list is complete and the check is `depth_positivity_exact`.
-tests/test_sw_verdicts.py pins the verdicts and runs the Lean route against a temporary file and a fake store;
-tests/test_sw_spec_fidelity.py shows that each spec's update is the vendored step, exactly.
+**Denominator evidence.** For `depth_positivity_exact`, `schemes._settled` requires evidence covering
+every written nonconstant denominator. R3 supplies exact values at both interfaces and all three cells.
+The HLL citation uses positivity of depths, their square roots and sums, and the bound on s1 − s2 above.
+For `consistency` and `conservation`, `_settled` requires a `VERIFIED` row with the matching explicit flux
+method and a nonempty reason for each denominator, with exactly the keys of the partial-domain check.
+The flux audit also compares the divisor expressions themselves. A replayed zero still takes precedence.
+
+`tests/test_sw_verdicts.py` checks the depth verdicts and exercises the citation with a temporary file and
+a fake store. Separately, `tests/test_sw_spec_fidelity.py` compares both components of the spec update
+with the vendored step in exact arithmetic on 296 Roe and 295 HLL cases. This finite comparison leaves
+agreement on other inputs open.
 
 **Depth positivity and the Riemann solution, empirical (necessary).** Two Riemann problems on [0, 1], g = 1,
 transmissive boundaries: the dam break h = 2 | 1, u = 0 (Stoker solution), and a near-dry double rarefaction
