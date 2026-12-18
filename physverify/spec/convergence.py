@@ -447,10 +447,10 @@ def _selected_row(spec: dict, slug: str) -> dict:
 
 def required_for(spec: dict, slug: str, numerics: dict) -> dict:
     """The solver binding with `scheme` and `spec_scheme` taken from the selected row, plus
-    dt_variable false and cfl_bound c (the scheme's claims.monotone_cfl), which the binding does not carry; no
-    cfl_bound when the scheme claims no bound."""
+    dt_variable false. Only the selected row's claims.monotone_cfl can supply cfl_bound."""
     row = _selected_row(spec, slug)
     req = {**numerics["required"], "dt_variable": False}
+    req.pop("cfl_bound", None)
     c = row.get("claims", {}).get("monotone_cfl")
     if c is not None:
         req["cfl_bound"] = str(Fraction(str(c)))
@@ -769,8 +769,10 @@ def main(argv=None) -> int:
         print(json.dumps(rep, indent=1, ensure_ascii=False, sort_keys=True))
     else:
         if a.run:
-            print(f"Run mode: {a.run}; required configuration (the spec's solver binding for {a.scheme}, plus "
-                  f"dt_variable and cfl_bound): {json.dumps(rep['run']['required']['required'], sort_keys=True)}\n")
+            req = required["required"]
+            bound = f"cfl_bound = {req['cfl_bound']}" if "cfl_bound" in req else "no cfl_bound claimed"
+            print(f"Run mode: {a.run}; solver binding with {a.scheme} selected, dt_variable = false, "
+                  f"{bound} for {a.scheme}: {json.dumps(req, sort_keys=True)}\n")
         print(render(rep))
     return code
 

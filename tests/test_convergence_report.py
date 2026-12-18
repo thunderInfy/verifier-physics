@@ -359,6 +359,58 @@ def test_run_mode_on_the_fixed_step_fixture_is_covered_and_says_what_is_argued(c
     assert res["exit"] == 0 and res["summary"]["verdict"] == "COVERED"
 
 
+def test_run_bound_comes_only_from_selected_row(spec_bytes):
+    spec = S.loads(spec_bytes)
+    numerics = S.numerics_config(spec)
+    for slug in ("roe-harten-fix", "broken-scaled-flux"):
+        assert "cfl_bound" not in V.required_for(spec, slug, numerics)["required"]
+    assert V.required_for(spec, "rusanov", numerics)["required"]["cfl_bound"] == "1/3"
+    assert numerics["required"]["cfl_bound"] == "1"
+
+
+@pytest.mark.parametrize("claim,code,description", [
+    (None, 3, "no cfl_bound claimed for godunov"), ("0.4", 1, "cfl_bound = 2/5 for godunov"),
+])
+def test_selected_cfl_controls_link_and_run_output(tmp_path, capsys, spec_bytes, committed, claim, code, description):
+    spec = S.loads(spec_bytes)
+    spec["solver_binding"]["scheme"] = "engquist-osher"
+    selected = next(r for r in spec["schemes"] if r["slug"] == "godunov")
+    if claim is None:
+        selected["named_claims"].remove("monotone_under_cfl")
+        del selected["claims"]["monotone_cfl"]
+    else:
+        selected["claims"]["monotone_cfl"] = claim
+    numerics = S.numerics_config(spec)
+    required = V.required_for(spec, "godunov", numerics)
+    assert numerics["required"]["cfl_bound"] == "1"
+    setup = FIX / "setup_fixed_step.py"
+    result = K.link(setup, required)
+    assert result["exit"] == code
+    if claim is None:
+        assert "cfl_bound" not in required["required"]
+        assert result["summary"]["not decided"] == {"H6": ["cfl_bound not checked"]}
+    else:
+        assert required["required"]["cfl_bound"] == "2/5"
+        assert result["summary"]["not met"] == {"H6": ["cfl_bound='1/2'"]}
+
+    # Even a cached report listing the old bound cannot supply the run requirement.
+    path = tmp_path / SPEC.name
+    path.write_bytes(S.dump(spec))
+    cache = tmp_path / "generated/burgers/convergence_report.json"
+    cache.parent.mkdir(parents=True)
+    cache.write_bytes(S.dump(dict(committed, spec_sha256=S.sha256(path.read_bytes()))))
+    args = [str(path), "--scheme", "godunov", "--run", str(setup)]
+    assert V.main(args + ["--json"]) == code
+    report = json.loads(capsys.readouterr().out)
+    assert report["run"]["required"] == required
+    rows = by_id(report["schemes"][0])
+    assert rows["H9"]["status"] == V.CERTIFIED
+    assert rows["H6"]["status"] == (V.NOT_CERTIFIED if claim is None else V.REFUTED)
+    assert rows["H7v"]["status"] == V.NOT_CERTIFIED
+    assert V.main(args) == code
+    assert description in capsys.readouterr().out.splitlines()[0]
+
+
 def test_the_flux_rows_say_which_check_decided_them():
     """A row the checker's report leaves out (monotonicity with no claimed CFL bound) is called directly, and says
     so; the others come from schemes.check's own report."""
