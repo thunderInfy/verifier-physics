@@ -1,0 +1,32 @@
+-- Fixed suffix after Bridge.lean. Each pair of integer slots is a rational.
+namespace NumSpec.Inferred
+
+def bound : ℚ := %d / %d
+def ratio : ℚ := %d / %d
+def u : Triple ℚ := (%d / %d, %d / %d, %d / %d)
+def v : Triple ℚ := (%d / %d, %d / %d, %d / %d)
+
+theorem accepted : check ⟨Paper.localFlux, bound⟩ ⟨ratio, u, v⟩ = true := by
+  decide +kernel
+
+theorem violation :
+    0 < (ratio : ℝ) ∧
+    toReal u ∈ IndependentTargetFull.cflBox ratio bound ∧
+    toReal v ∈ IndependentTargetFull.cflBox ratio bound ∧
+    IndependentTargetFull.componentwiseLE (toReal u) (toReal v) ∧
+    IndependentTargetFull.H ratio (toReal v) < IndependentTargetFull.H ratio (toReal u) := by
+  obtain ⟨hpos, hu, hv, huv, hdrop⟩ :=
+    (check_iff ⟨Paper.localFlux, bound⟩ ⟨ratio, u, v⟩).mp accepted
+  rw [← Paper.update_eq, ← Paper.update_eq]
+  exact ⟨hpos, hu, hv, huv, hdrop⟩
+
+theorem refutation : ¬ NumSpec.Paper.independent (bound : ℝ) := by
+  obtain ⟨hpos, hu, hv, huv, hdrop⟩ := violation
+  intro mono
+  exact (not_lt_of_ge (mono ratio hpos _ _ hu hv huv)) hdrop
+
+#print axioms accepted
+#print axioms violation
+#print axioms refutation
+
+end NumSpec.Inferred
