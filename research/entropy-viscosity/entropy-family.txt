@@ -1,0 +1,5 @@
+For independent real left and right states L,R, the scalar Burgers flux is f(u)=u^2/2. The two-point numerical flux is
+F_r(L,R)=(L^2+R^2)/4 - (r/2)*max(abs(L),abs(R))*(R-L).
+Take a fixed even integer p>=2. Entropy eta(u)=u^p/p has associated flux q(u)=u^(p+1)/(p+1). Let v=eta' and psi=v*f-q. The interface condition is
+psi(R)-psi(L) - (v(R)-v(L))*F_r(L,R) >= 0
+for every real L,R, including equality and both signs. The parameter r is a single real constant. There are no bounds, time steps, stencil data or other restrictions. This is only the interface condition, with no implication asserted about a fully discrete scheme.
