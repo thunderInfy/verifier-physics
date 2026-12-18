@@ -10,6 +10,8 @@ from fractions import Fraction
 
 import pytest
 
+from anuga_r7_replay import RECORDED_GCC, assert_replay, live_gcc
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CT = os.path.join(ROOT, "benchmark", "claims_r7", "anuga_ct")
 sys.path.insert(0, CT)
@@ -137,6 +139,7 @@ def test_phase_a_generator_check_render_and_consistency():
 
 def test_phase_a_record_contents():
     doc = load(P.OUT_JSON)
+    assert doc["helper_level_coverage"]["coverage_build"]["compiler"] == RECORDED_GCC
     assert P.consistency(doc) == []
     assert doc["environment"]["so_equals_wheel_check"] is True
     assert all(r["verdict"] == "PASS" for rows in doc["bitwise"].values() for r in rows)
@@ -170,7 +173,22 @@ def test_mutant_lists_regenerate():
 
 @pytest.mark.skipif(not (HAVE_SCRATCH and HAVE_GCOV), reason="needs the anuga scratch venv/src and gcc/gcov")
 def test_phase_a_fresh_run_against_shipped_wheel(tmp_path):
-    r = subprocess.run([sys.executable, "-I", os.path.join(CT, "phase_a_r7.py"), "--check", "--venv-python", VENV_PY,
-                        "--src", SRC, "--scratch", str(tmp_path)], capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout + r.stderr
-    assert "fresh run equals the committed JSON" in r.stdout
+    out = tmp_path / "fresh_phase_a.json"
+    subprocess.run([VENV_PY, "-I", os.path.join(CT, "phase_a_r7.py"), "run", "--src", SRC,
+                    "--scratch", str(tmp_path), "--out-json", str(out), "--no-md"], check=True)
+    assert_replay(load(P.OUT_JSON), load(out), live_gcc(), P.dumps, phase_a=True)
+
+
+def test_phase_a_replay_checks_results_despite_revision_and_timing_changes():
+    live = "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.17) 13.3.0"
+
+    def doc(compiler, seconds):
+        return {"helper_level_coverage": {"coverage_build": {"compiler": compiler, "commands": ["gcc"]}},
+                "wall_seconds": {"total": seconds}}
+
+    recorded, fresh = doc(RECORDED_GCC, 1), doc(live, 2)
+    with pytest.warns(UserWarning):
+        assert_replay(recorded, fresh, live, P.dumps, phase_a=True)
+    fresh["helper_level_coverage"]["coverage_build"]["commands"].append("extra")
+    with pytest.raises(AssertionError):
+        assert_replay(recorded, fresh, live, P.dumps, phase_a=True)

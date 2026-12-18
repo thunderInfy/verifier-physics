@@ -10,6 +10,8 @@ import zipfile
 
 import pytest
 
+from anuga_r7_replay import RECORDED_GCC, assert_replay, live_gcc
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CT = os.path.join(ROOT, "benchmark", "claims_r7", "anuga_ct")
 sys.path.insert(0, CT)
@@ -141,6 +143,7 @@ def test_wheel_check_fresh_build_matches():
 def test_helpers_json_schema():
     with open(H.OUT_JSON) as fh:
         doc = json.load(fh)
+    assert doc["coverage_build"]["compiler"] == RECORDED_GCC
     assert doc["schema"] == H.SCHEMA and doc["record_commit"] == H.RECORD_COMMIT
     keys = {"python_function", "module", "pyx", "pyx_call", "c_helper", "c_source", "called_from", "traces",
             "writes", "writes_state", "float_args_seen", "branch_arcs", "branch_lines", "lines_instrumented"}
@@ -185,7 +188,31 @@ def test_c_function_ranges_and_pyx_wrappers():
 
 @pytest.mark.skipif(not (HAVE_SCRATCH and HAVE_GCC and shutil.which("gcov")), reason="needs the scratch clone + gcc")
 def test_helpers_fresh_build_matches(tmp_path):
-    assert H.main(["--check", "--src", SRC, "--objdir", str(tmp_path / "cov")]) == 0
+    with open(H.OUT_JSON) as fh:
+        recorded = json.load(fh)
+    fresh = H.build(SRC, str(tmp_path / "cov"), H.TRACES, H.DEMO_INPUTS)
+    assert_replay(recorded, fresh, live_gcc(), H.dumps)
+
+
+def test_helpers_replay_only_allows_package_revision():
+    live = "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.17) 13.3.0"
+
+    def doc(compiler):
+        return {"coverage_build": {"compiler": compiler, "commands": ["gcc"]}, "wall_seconds": 1}
+
+    recorded = doc(RECORDED_GCC)
+    with pytest.warns(UserWarning) as drift:
+        assert_replay(recorded, doc(live), live, H.dumps)
+    assert RECORDED_GCC in str(drift[0].message) and live in str(drift[0].message)
+    with pytest.raises(AssertionError):  # wrong historical record
+        assert_replay(doc(live), doc(live), live, H.dumps)
+    with pytest.raises(AssertionError):  # stale fresh banner
+        assert_replay(recorded, doc(RECORDED_GCC), live, H.dumps)
+    for invalid in ("", live.replace("13.3.0", "13.4.0"), live.replace("24.04", "24.10"), live + " extra"):
+        with pytest.raises(AssertionError):
+            assert_replay(recorded, doc(invalid), invalid, H.dumps)
+    with pytest.raises(AssertionError):
+        assert_replay(recorded, {**doc(live), "wall_seconds": 2}, live, H.dumps)
 
 
 # ---------------------------------------------------------------- mutation harness

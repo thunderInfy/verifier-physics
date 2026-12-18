@@ -28,7 +28,11 @@ mutation-control harness. Basis for the route: `../SCOPE_COMPILED_R7.md` section
 | step 4 tests | `tests/test_anuga_ct_r7_step4.py` | all |
 
 Each generator has `--check` (the MD is the render of the committed JSON; with the scratch inputs given, a fresh
-build equals the JSON). CI has no scratch area, so there only the render/trace-consistency checks run.
+build equals the JSON). With scratch inputs, `helpers_r7.py --check` and `phase_a_r7.py --check` require the
+recorded coverage compiler banner exactly. Phase A ignores only `wall_seconds`. The local pytest replays pin
+the recorded banners and check fresh banners against `gcc --version`. They allow and report a change only in
+the final Ubuntu package revision, comparing all results exactly apart from Phase A wall times.
+CI has no scratch area, so it checks the recorded banners, renders and trace consistency without a fresh run.
 
 ## Results
 
