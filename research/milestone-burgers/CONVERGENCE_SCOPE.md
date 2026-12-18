@@ -208,6 +208,10 @@ Outcome (2026-12-17):
    assert it.
 4. If adaptive Δt is taken up again, the first step is a cited convergence theorem for variable Δt at CFL ≤ 1 in
    1D, not a proof of our own.
+5. Primary sources for variable Δt (Osher-Sanders 1983, Sanders 1983, Cockburn-Coquel-LeFloch 1994, Crandall-Majda
+   1980) are quoted in research/milestone-burgers/VARIABLE_DT_SOURCES.md (2026-12-18). Sanders 1983 Theorem III and
+   Osher-Sanders 1983 Theorem 3 allow a variable Δt at CFL 1 in 1D, but need L^1 data on the whole line, which the
+   link does not decide for a variable step (item 3). NOT COVERED stays.
 
 ## 4. Labels in the report, and the two refinement studies
 
