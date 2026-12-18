@@ -13,9 +13,10 @@ Then:
   extension of the stencil gives positive periodic data whose first step has h <= 0, as for the searched
   counterexamples of depth_positivity_exact. The Roe step gives h_1^{n+1} = -121/400.
 - VERIFIED only by `lean_citation`: the spec is the pinned HLL flux (pde, numerical_flux equal as parsed
-  expressions, no params), c <= 1, and lean/PhysVerify/ShallowWaterHLL.lean declares `pyclaw_hll_depth_pos` and
-  the lemmas it rests on, with no sorry, admit or axiom in the file. The row cites the theorem; the proof is
-  checked by the Lean build (tests/test_lean.py), as for courant.lean_citation. Otherwise UNKNOWN, "awaits
+  expressions, no params), c <= 1, and lean_cite.kernel_checked holds for `pyclaw_hll_depth_pos` and the lemmas
+  it rests on (CITED): the registry citations of the measured Lean store (MAIN_STORE) hold each accepted by the
+  kernel on the standard axioms only, and lean/PhysVerify/ShallowWaterHLL.lean declares them with no sorry, admit
+  or axiom (the text check alone never gives VERIFIED), as for courant.lean_citation. Otherwise UNKNOWN, "awaits
   pyclaw_hll_depth_pos (Lean)".
 
 The spec's denominators (square roots, s1 - s2) are 0 at no state of h > 0, g > 0, but they are not monomials, so
@@ -31,18 +32,18 @@ Courant number is at most the state CFL.
 
 from __future__ import annotations
 
-import re
 from fractions import Fraction
 from pathlib import Path
 
 from ..defined import as_written
 from ..expr import intern, parse, to_str, variables
-from . import SETTLED, _denominators, checks, replay, systems
+from . import SETTLED, _denominators, checks, lean_cite, replay, systems
 from .checks import REFUTED, UNKNOWN, VERIFIED, result
 
 AWAITS = "awaits pyclaw_hll_depth_pos (Lean)"
 THEOREM = "pyclaw_hll_depth_pos"
 SUPPORT = ("hll_depth_pos", "hll_speed_le_state")
+CITED = (THEOREM, *SUPPORT)                          # what the measured run's registry must hold (lean_cite.CITING)
 LEAN_FILE = Path(__file__).resolve().parents[2] / "lean" / "PhysVerify" / "ShallowWaterHLL.lean"
 BOUND = Fraction(1)                                  # the theorem's state CFL bound
 
@@ -88,24 +89,18 @@ def is_pinned_hll(spec: dict) -> bool:
         return False
 
 
-def lean_citation(spec: dict, c: Fraction) -> tuple[str | None, str]:
-    """(the cited theorem, what was checked) if the Lean route applies, else (None, why not)."""
+def lean_citation(spec: dict, c: Fraction) -> tuple[str | None, str | None, str]:
+    """(the cited theorem, the measured store that holds it accepted, what was checked) if the Lean route applies,
+    else (None, None, why not)."""
     if not is_pinned_hll(spec):
-        return None, "the spec is not the pinned HLL flux (PyClaw's shallow_hll_1D) the Lean theorem is about"
+        return None, None, "the spec is not the pinned HLL flux (PyClaw's shallow_hll_1D) the Lean theorem is about"
     if c > BOUND:
-        return None, f"the claimed state CFL {c} exceeds {BOUND}, the bound of {THEOREM}"
-    if not LEAN_FILE.is_file():
-        return None, f"lean/PhysVerify/{LEAN_FILE.name} does not exist"
-    src = LEAN_FILE.read_text()
-    missing = [x for x in (THEOREM, *SUPPORT) if not re.search(rf"^\s*(theorem|lemma)\s+{x}(?![\w'.!?])", src, re.M)]
-    if missing:
-        return None, f"lean/PhysVerify/{LEAN_FILE.name} declares no {', '.join(missing)}"
-    if re.search(r"\b(sorry|admit|axiom)\b", src):
-        return None, f"lean/PhysVerify/{LEAN_FILE.name} contains sorry, admit or axiom"
-    return THEOREM, (f"the spec is the pinned HLL flux (pde and numerical_flux equal as parsed expressions), the state "
-                     f"CFL {c} is at most {BOUND}, and lean/PhysVerify/{LEAN_FILE.name} declares {THEOREM} with "
-                     f"{', '.join(SUPPORT)} and no sorry, admit or axiom; the proof is checked by the Lean build "
-                     "(tests/test_lean.py), not by this row")
+        return None, None, f"the claimed state CFL {c} exceeds {BOUND}, the bound of {THEOREM}"
+    store, how = lean_cite.kernel_checked(CITED, LEAN_FILE)
+    if store is None:
+        return None, None, how
+    return THEOREM, store, (f"the spec is the pinned HLL flux (pde and numerical_flux equal as parsed expressions), "
+                            f"the state CFL {c} is at most {BOUND}, and {how}")
 
 
 _PAIR, _CELL = ("hL", "mL", "hR", "mR"), ("h", "m")
@@ -185,7 +180,7 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
     refuted = _r3(spec, row, c)
     if refuted is not None:
         return refuted
-    name, how = lean_citation(spec, c)
+    name, store, how = lean_citation(spec, c)
     assumptions = row.get("assumptions") or []
     if name is None:
         r3 = "gives no h <= 0 here" if c >= R3_CFL else f"needs a state CFL of {R3_CFL}"
@@ -193,6 +188,7 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
                       f"{AWAITS}: {row['detail']}; the witness R3 {r3}, and no sampled or searched check gives "
                       f"VERIFIED ({how})", row.get("witness"), assumptions)
     return result("depth_positivity_exact", VERIFIED, row["claim"], f"by {name}: {how}",
-                  {"lean theorem": name, "rests on": list(SUPPORT), SETTLED: settled_hll(spec)},
+                  {"lean theorem": name, "rests on": list(SUPPORT), "measured store": store,
+                   SETTLED: settled_hll(spec)},
                   assumptions + ["the CFL number is the state CFL lam*max_j (|u_j| + sqrt(g h_j)), not PyClaw's "
                                  "Courant number"])

@@ -1,14 +1,15 @@
 """Citing a Lean theorem in a check row: VERIFIED only on the kernel's word, read from the measured Lean store.
 
-A hook that gives VERIFIED because a theorem of lean/PhysVerify/ covers the spec (courant.py's tvd_harten) asks
-`kernel_checked(names, lean_file)`. Both guards must hold:
+A hook that gives VERIFIED because a theorem of lean/PhysVerify/ covers the spec (courant.py's tvd_harten,
+sw_lean.py's depth_positivity_exact) asks `kernel_checked(names, lean_file)`. Both guards must hold:
 
 - the store: every name is in the registry citations of the measured Lean store the paper reads (the MAIN_STORE
   line of papers/scheme-claims/paper_numbers.py), `store["registry"]["citations"][name]`, with status "accepted",
   the standard axioms only (lean_backend.STD_AXIOMS), and the full name the file declares now. The measured run
   writes that block (papers/scheme-claims/measure_lean.py `registry`, then `ingest-registry`): Lean built the
   theorem and `#print axioms` listed what it rests on. That says the proof is complete, not that the statement
-  means what the spec claims; the seam tests (tests/test_burgers_o2_seam.py) tie the statement to the checker.
+  means what the spec claims; the seam tests (e.g. tests/test_burgers_o2_seam.py) tie the statement to the
+  checker.
 - the text: the file declares every name and contains no sorry, admit or axiom. A cheap second guard; on its own
   it never gives VERIFIED.
 
@@ -29,7 +30,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CITING = ("physverify.schemes.courant",)
+CITING = ("physverify.schemes.courant", "physverify.schemes.sw_lean")
 
 _DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+"
                    r"([^\s:({\[]+)")

@@ -16,7 +16,7 @@ import pytest
 from conftest import STD_AXIOMS, accepted, fake_lean_store
 
 from physverify import schemes
-from physverify.schemes import courant, lean_cite
+from physverify.schemes import courant, lean_cite, sw_lean
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "specs" / "wave-propagation"
@@ -213,14 +213,19 @@ def test_the_meaning_part_of_the_registry_is_byte_identical(ml):
 
 def test_every_citing_module_is_listed_and_cites_only_its_cited_names():
     """A module of physverify/ that calls lean_cite is in lean_cite.CITING and exports CITED (so the registry
-    prints its names); courant.py's hook passes its theorem and SUPPORT, all in CITED."""
+    prints its names); courant.py's hook passes its theorem and SUPPORT, sw_lean.py's its CITED, and neither
+    keeps a text search of its own."""
     users = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts) for p in (ROOT / "physverify").rglob("*.py")
                    if p.name != "lean_cite.py" and "lean_cite" in p.read_text())
     assert users == sorted(lean_cite.CITING)
     assert set(courant.CITED) == {t for t, _ in courant.THEOREMS.values()} | set(courant.SUPPORT)
-    calls = [n for n in ast.walk(ast.parse(Path(courant.__file__).read_text()))
-             if isinstance(n, ast.Attribute) and n.attr == "kernel_checked"]
-    assert len(calls) == 1
+    assert sw_lean.CITED == (sw_lean.THEOREM, *sw_lean.SUPPORT)
+    assert set(lean_cite.cited_names()) == set(courant.CITED) | set(sw_lean.CITED)
+    for mod, arg in ((courant, "(name, *SUPPORT)"), (sw_lean, "CITED")):
+        calls = [n for n in ast.walk(ast.parse(Path(mod.__file__).read_text()))
+                 if isinstance(n, ast.Call) and getattr(n.func, "attr", None) == "kernel_checked"]
+        assert [ast.unparse(c.args[0]) for c in calls] == [arg], mod.__name__
+    assert not re.search(r"\(theorem\|lemma\)|sorry\|admit", Path(sw_lean.__file__).read_text())
 
 
 # ---------------------------------------------------------------- freshness
@@ -240,7 +245,7 @@ def test_a_lean_edit_cannot_leave_cited_rows_verified_on_a_stale_store(ml):
     name = re.search(r'^MAIN_STORE\s*=.*?"(lean_measured_\w+\.json)"', pn_src, re.M)[1]
     assert lean_cite._store_path().name == name
     assert "lean" in ml.KEY_PATHS
-    assert courant.LEAN_FILE.is_relative_to(ROOT / "lean")
+    assert courant.LEAN_FILE.is_relative_to(ROOT / "lean") and sw_lean.LEAN_FILE.is_relative_to(ROOT / "lean")
     tests = ast.parse((ROOT / "tests" / "test_paper_numbers.py").read_text())
     fn = next(n for n in tests.body if isinstance(n, ast.FunctionDef)
               and n.name == "test_the_store_on_main_is_carried_to_the_code_at_hand")
