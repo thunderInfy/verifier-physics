@@ -117,7 +117,8 @@ applied to one \emph{spec}, the file that holds a scheme's formulas (its numeric
 equation, as written), with the kind's parameters. Each kind fixes one formal statement. The output is a verdict
 on that statement, \V, \R{} or \U{} (Table~\ref{tab:verdictwords} has the others), the assumptions it was reached
 under, and a \emph{label} that says what the verdict rests on: ``exact'' for exact rational arithmetic in our
-Python, ``proven (Lean)'' if Lean also proved a statement our Python wrote. When we say that the checker \emph{verifies} a
+Python, ``proven (Lean)'' if Lean, a proof checker whose small kernel accepts a proof only if every step follows from the
+rules of logic, also proved a statement our Python wrote. When we say that the checker \emph{verifies} a
 claim we mean exactly this: it returned \V{} for the formal statement of the named claim, on the spec as written,
 under the premises printed with the verdict (theorems such as Crandall--Majda's, which we have not formalised). A
 sentence of a paper reaches the checker only through a \emph{reading}, a formal statement that a reader writes for
@@ -337,18 +338,10 @@ on the update formula, in rational arithmetic, return such a witness with every 
 verifications; the others (a sign decided over a range; the \emph{cover}, that the pieces into which a check cuts the set of
 states leave no state out) rest on the exact
 computation itself, and there the checker is not yet certifying.
-\emph{Empirical studies} (grid refinement, shock speed) never verify a claim. A \emph{relation table} says which
-checks bear on which named claim, and the \emph{judge} is the trusted code that turns check results into a
-verdict through it (\rn{judge.lines} lines in \rn{judge.functions} functions by our count; tested, not proven:
-Table~\ref{tab:trust}).\repro{paper_numbers.py::judge_size} \emph{Lean}, a proof checker whose small kernel accepts a proof only if every step follows
-from the rules of logic, replays part of the certificates; our Python writes each statement it is given, and some
-kinds of check are never replayed. A \emph{scheme check} is a check of this checker, one part of a
-larger \emph{verifier} whose other tools are not our subject. The \emph{benchmarks} of sentences are one that
-we wrote and three \emph{outside sets} copied from published sources (Table~\ref{tab:names} in
-Appendix~\ref{app:pilot}; its last three rows are the blind sets). A \emph{pin} is a commit whose stored outputs the numbers
-are read from. Appendix~\ref{app:pilot} gives the words of the outside sets in full. The claim kinds (Table~\ref{tab:families})
-cover several topics. SSP (strong-stability-preserving) time stepping, by Runge--Kutta methods built from forward-Euler
-steps so that they keep what forward Euler keeps, is the topic of one.
+\emph{Empirical studies} (grid refinement, shock speed) never verify a claim. The \emph{benchmarks} of sentences
+are one that we wrote and three \emph{outside sets} copied from published sources (Table~\ref{tab:names} in
+Appendix~\ref{app:pilot}, which gives their words in full; its last three rows are the blind sets). The judge
+and its relation table are defined in Section~\ref{sec:judge}, the Lean replay in Section~\ref{sec:certs}.
 
 \paragraph{The units we count.} The results count in these units, and use these words for them only.
 
@@ -387,7 +380,8 @@ Our benchmark scores each reading by itself: C12 has three scored readings and n
 The reading step includes the choice of formula: one flux written in two ways gets \U{} in one and \V{} in the
 other (C17, Appendix~\ref{app:bench}; Appendix~\ref{app:judge} has two more sentences).
 
-\paragraph{What can be asked, and what cannot.} The scheme checker has two layers: one checks update formulas,
+\paragraph{What can be asked, and what cannot.} A \emph{scheme check} is a check of this checker, one part of a
+larger \emph{verifier} whose other tools are not our subject. The scheme checker has two layers: one checks update formulas,
 and the \emph{reconstruction layer} the formulas that rebuild values inside a
 cell (ENO and WENO, which pick or weight polynomial pieces to avoid oscillation at a jump, and scaling
 limiters).
@@ -398,7 +392,9 @@ quantifier)\repro{tests/test_paper_numbers.py::test_claim_families_and_unstatabl
 three of the \rn{blind.unstated} outside sentences, of \rn{blind.sentences}, that the blind reader could not state.
 
 \begin{table}[htbp]\small
-\caption{Top: the claim kinds of the scheme checker, by family. Bottom: three sentences of the blind sets, as
+\caption{Top: the claim kinds of the scheme checker, by family; the kinds named \code{ssp\_\ldots} are about SSP
+(strong-stability-preserving) time stepping, by Runge--Kutta methods built from forward-Euler steps so that they
+keep what forward Euler keeps. Bottom: three sentences of the blind sets, as
 in the item files, for which the blind reader wrote no reading, with the first reason recorded.}\label{tab:families}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -436,7 +432,10 @@ special case.
 only a sufficient condition for it, so a failed check must not be reported as a refuted claim. Only the table
 turns check results into a verdict (Appendix~\ref{app:judge} has a scheme that fails a sufficient test and still
 converges to the right
-solution).\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}
+solution).\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor} The \emph{relation table} says which
+checks bear on which named claim, and the \emph{judge} is the trusted code that turns check results into a
+verdict through it (\rn{judge.lines} lines in \rn{judge.functions} functions by our count; tested, not proven:
+Table~\ref{tab:trust}).\repro{paper_numbers.py::judge_size}
 
 \paragraph{The relation table.} A \emph{check} is a function of the spec that returns a status, a witness and a
 list of assumptions. Its \emph{guarantee} is fixed in the table: \emph{exact} (rational arithmetic) or
@@ -525,7 +524,7 @@ stationary jump that is not a weak solution, an interface at which entropy is pr
 inequality of one sign cell, a counterexample. A verdict carries a Lean label only if Lean accepts every theorem that a check deciding it needs (one for
 each cell). A
 theorem counts as \emph{accepted} if Lean reports no error in it and its proof uses only the three axioms of
-Lean's own library. In the pinned run behind this paper's Lean numbers Lean accepts
+Lean's own library. A \emph{pin} is a commit whose stored outputs the numbers are read from. In the pinned run behind this paper's Lean numbers Lean accepts
 \rn{lean.pin.accepted} of \rn{lean.pin.theorems} distinct theorems, and no
 verdict that counts in a blind set carries a Lean label from this
 run (Appendix~\ref{app:certs}; the companion lists every Lean run).\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary} Several kinds of exact check are never

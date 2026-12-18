@@ -2198,6 +2198,32 @@ def test_relation_words_are_one_rule_at_three_places():
         assert back in body, back
 
 
+def test_the_parts_paragraph_defers_each_term_to_its_use():
+    """Outsider pass 3: "The parts" introduced about twelve terms at once. It keeps those its figure and the units box
+    after it need (certificate, exact checks, cover, empirical studies, benchmarks, outside sets); the others are
+    defined where they are first used: Lean in the introduction, the scheme check where the scheme checker is
+    described, the judge and its relation table in the section on the judge, the pin where the pinned Lean run is
+    told, SSP in the caption of the table of claim kinds."""
+    body = _body()
+    a = body.index("\\paragraph{The parts.}")
+    parts = body[a:body.index("\\paragraph{", a + 1)]
+    for gone in ("\\emph{pin}", "\\emph{judge}", "\\emph{relation table}", "\\emph{Lean}", "\\emph{scheme check}",
+                 "SSP", "claim kinds"):
+        assert gone not in parts, gone
+    for kept in ("\\emph{certificate}", "\\emph{Exact checks}", "\\emph{cover}", "\\emph{Empirical studies}",
+                 "\\emph{benchmarks}", "\\emph{outside sets}"):
+        assert kept in parts, kept
+    pin = "A \\emph{pin} is a commit whose stored outputs the numbers are read from. In the pinned run behind"
+    assert body.count("\\emph{pin}") == 1 and pin in _section("sec:certs")
+    assert "if Lean, a proof checker whose small kernel accepts a proof only if every step follows from the rules of logic," in body
+    assert ("\\paragraph{What can be asked, and what cannot.} A \\emph{scheme check} is a check of this checker"
+            in _section("sec:readings"))
+    assert "the \\emph{judge} is the trusted code that turns check results into a verdict" in _section("sec:judge")
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    cap = tex[tex.index("\\caption{Top: the claim kinds"):tex.index("\\label{tab:families}")]
+    assert "SSP (strong-stability-preserving) time stepping" in cap
+
+
 def test_vocabulary_and_the_five_overclaims():
     """Pass 4, from notes of an outside reader. One meaning per word: the body defines "decided on a special case"
     and "decided as printed", a field as the unit that is scored, a slot and (in the appendix) an entry, a pin, a
@@ -4360,8 +4386,9 @@ def test_pass8_the_fifth_outside_read():
             "(Section~\\ref{sec:certs}).") in _section("sec:example")
     # terms with a clause at first use
     for said in ("the \\emph{cover}, that the pieces into which a check cuts the set of states leave no state out",
-                 "SSP (strong-stability-preserving) time stepping, by Runge--Kutta methods built from forward-Euler steps "
-                 "so that they keep what forward Euler keeps, is the topic of one.",
+                 # outsider pass 3: in the caption of the table of claim kinds, not in "The parts"
+                 "the kinds named \\code{ssp\\_\\ldots} are about SSP (strong-stability-preserving) time stepping, by "
+                 "Runge--Kutta methods built from forward-Euler steps so that they keep what forward Euler keeps.",
                  "(ENO and WENO, which pick or weight polynomial pieces to avoid oscillation at a jump, and scaling limiters)",
                  "like every theorem behind its relation table", "Crandall--Majda row of the relation table",
                  "a named claim from the relation table applied to a spec",
