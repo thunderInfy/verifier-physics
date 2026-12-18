@@ -13,16 +13,30 @@ two fluctuation updates, the CFL number and its check, and PyClaw's own time boo
 Exact values. In `exact_cases` every cell value, dt, dx and the time are `Exact`, a Fraction whose arithmetic with
 a float lifts the float to its exact binary value (Fraction alone would turn the result into a float). The float
 constants the run combines with exact values are 0.5, 0.0, 1e-10, 1e-5 and 1e-14 (compared with: 1.0, the CFL
-limit, and the status's +-inf), so the run is the real-number value of the operations the float64 code rounds. After every step each cell must still be an
+limit, and the status's +-inf), at order 2 also 1.0, 2.0, the limiter's 0.0/1.0 masks and float64's smallest
+normal (numpy.ma's domain test), so the run is the real-number value of the operations the float64 code rounds. After every step each cell must still be an
 `Exact`, so no value went through a float. float() of an `Exact` raises except at one line: PyClaw's debug message
 in evolve_to_time ("Step %i  CFL = %f ...", formatted before the logger sees it), whose string goes to an
 unconfigured logger and is never read back.
 
 Stand-ins: what replaces the PyClaw files that are not vendored, each with what it supplies and why it changes no
 computed value. The vendored code imports them by name through an import table (nothing goes into sys.modules).
-- numpy (exact run only): `empty` and `zeros` are clawpack._exact_alloc (object arrays instead of float64, as in
-  clawpack.py's flux link), here also taking `order="C"|"F"`, the memory layout, which no value depends on; `array`,
-  `min`, `max`, `rollaxis` and `inf` are numpy's own. The float run gets numpy itself.
+- numpy (exact run only): `empty`, `zeros` and `ones` are clawpack._exact_alloc (object arrays instead of float64,
+  as in clawpack.py's flux link), here also taking `order="C"|"F"`, the memory layout, which no value depends on;
+  `zeros` and `ones` hold the ints 0 and 1, the values the float arrays hold. `array`, `min`, `max`, `rollaxis`,
+  `inf`, `abs`, `sum`, `square`, `minimum`, `maximum` and `ma` (numpy.ma) are numpy's own; on object arrays they
+  apply Python's operators and comparisons to the Exact values. The float run gets numpy itself. The import table
+  also answers `numpy._core._methods` with numpy's own module: numpy's C code imports it lazily the first time
+  ndarray.any() runs (order 2: `(limiter > 0).any()`), and that import goes through the calling frame's
+  __import__, which in a vendored file is the table's.
+  Order 2 (tvd.limit), checked in tests/test_pyclaw_order2_exact.py with numpy 2.5.5: r = (upwind wave . wave) /
+  |wave|^2 is numpy.ma's in-place division, which masks the entries where |numerator| * tiny >= |denominator|
+  (tiny = float64's smallest normal, lifted exactly), divides by 1 there and fills them with the int 0. Exactly,
+  that is the float test without its rounding; on our data the masked entries are those with a zero wave (the
+  Fraction transcription in that test sets theta = 0 exactly there and agrees cell for cell). A masked r meets
+  float constants inside the limiter (MC: (1.0 + 0)/2.0 and 2.0*0), which are exact in binary, and the limited
+  wave keeps a zero wave zero (wave * wave_zero_mask, the 0.0/1.0 float masks lifted exactly), so no value
+  depends on them.
 - clawpack.riemann.static: the tables num_eqn, num_waves, fwave for "burgers_1D". num_eqn and num_waves are the
   values the vendored Riemann file defines (1, 1); fwave=False is the static table's entry for this solver, and it
   is read only at order 2.
@@ -139,9 +153,9 @@ def _ordered(make):
 
 def pyclaw(exact: bool) -> dict:
     """The vendored classic solver, base solver, State and BC, executed against the stand-ins listed above."""
-    np_ = numpy if not exact else types.SimpleNamespace(
-        empty=_ordered(numpy.empty), zeros=_ordered(numpy.zeros), array=numpy.array, min=numpy.min, max=numpy.max,
-        rollaxis=numpy.rollaxis, inf=numpy.inf)
+    np_ = numpy if not exact else types.SimpleNamespace(empty=_ordered(numpy.empty), zeros=_ordered(numpy.zeros),
+        ones=_ordered(numpy.ones), **{k: getattr(numpy, k) for k in ("array", "min", "max", "rollaxis", "inf", "abs",
+                                                                   "sum", "square", "minimum", "maximum", "ma")})
     rp = vendored_burgers(True) if exact else load_function(vendored_source(BURGERS), False)
     g = rp.__globals__
     static = types.SimpleNamespace(num_eqn={"burgers_1D": g["num_eqn"]}, num_waves={"burgers_1D": g["num_waves"]},
@@ -155,7 +169,7 @@ def pyclaw(exact: bool) -> dict:
              "inspect": types.SimpleNamespace(), "clawpack": types.SimpleNamespace(
                  riemann=types.SimpleNamespace(static=static), pyclaw=pkg), "clawpack.pyclaw": pkg,
              "clawpack.pyclaw.util": types.SimpleNamespace(add_parent_doc=lambda cls: ""),
-             "importlib": types.SimpleNamespace(reload=no_reload)}
+             "importlib": types.SimpleNamespace(reload=no_reload), "numpy._core._methods": numpy._core._methods}
     pkg.CFL = _exec(CFL_FILE, {}, "clawpack.pyclaw.cfl").CFL
     table["clawpack.pyclaw.limiters"] = types.SimpleNamespace(tvd=_exec(TVD, table, "clawpack.pyclaw.limiters.tvd"))
     base = table["clawpack.pyclaw.solver"] = _exec(BASE, table, "clawpack.pyclaw.solver")
