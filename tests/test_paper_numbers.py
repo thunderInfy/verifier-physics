@@ -400,11 +400,12 @@ def test_lean_stores_are_named_explicitly():
     same registry). Then lean_measured_key_fb373a1865b8.json, a second link from that run, to the code with PyClaw's
     order-1 shallow-water Roe and HLL (schemes/sw_lean.py, the settled-denominator rows of schemes/__init__.py,
     2026-12-18): the theorem files are the same, and no verdict and no label differs. The run at 8bca904 adds
-    ShallowWaterHLL.lean and measures eight citations alongside the same meaning theorems. The store on main
-    carries that run in one link at the same key. The development pin keeps
-    lean_measured_key_ef0b8276dd4a.json."""
+    ShallowWaterHLL.lean and measures eight citations alongside the same meaning theorems. The first link
+    (lean_measured_key_71bdd4a2c55a.json) carries that run at the same key. The second (lean_measured_key_eb37d19ec9c9.json)
+    adds the explicit shallow-water flux checks with all theorem records and the full registry unchanged.
+    The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_71bdd4a2c55a.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_eb37d19ec9c9.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_8bca904.json"
     run3, cur8 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1fdf6d7", "key_e2316d916ce1"))
     c13 = cur8["carried"]
@@ -417,7 +418,8 @@ def test_lean_stores_are_named_explicitly():
     assert (c14["from"], c14["measured_store"], c14["theorems_rerun"], len(c14["chain"])) == (
         "lean_measured_key_e2316d916ce1.json", "lean_measured_1fdf6d7.json", 0, 2)
     assert c14["from_key"] == cur8["key"] != cur9["key"] and (c14["claims_changed"], c14["checks_changed"]) == ([], [])
-    run4, cur10 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    run4 = json.loads(pn.MAIN_MEASURED_STORE.read_text())
+    cur10 = json.loads((PAPER / "lean_measured_key_71bdd4a2c55a.json").read_text())
     c15 = cur10["carried"]
     assert (c15["from"], c15["measured_store"], c15["theorems_rerun"], len(c15["chain"])) == (
         "lean_measured_8bca904.json", "lean_measured_8bca904.json", 0, 1)
@@ -426,6 +428,13 @@ def test_lean_stores_are_named_explicitly():
     assert set(run4["theorems"]) == set(run3["theorems"])
     assert run4["registry"]["theorems"] == run3["registry"]["theorems"]
     assert cur10["registry"] == run4["registry"] and cur10["theorems"] == run4["theorems"]
+    cur11 = json.loads(pn.MAIN_STORE.read_text())
+    c16 = cur11["carried"]
+    assert (c16["from"], c16["measured_store"], c16["theorems_rerun"], len(c16["chain"])) == (
+        "lean_measured_key_71bdd4a2c55a.json", "lean_measured_8bca904.json", 0, 2)
+    assert c16["chain"][:-1] == c15["chain"] and c16["from_key"] == cur10["key"] != cur11["key"]
+    assert (c16["claims_changed"], c16["checks_changed"], c16["theorems_dropped"]) == ([], [], 0)
+    assert cur11["registry"] == cur10["registry"] and cur11["theorems"] == cur10["theorems"]
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
     assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
@@ -1419,7 +1428,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_71bdd4a2c55a.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_eb37d19ec9c9.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("8bca904", "8bca904")
     assert out["main: theorems re-run since the measured commit"] == "0"
