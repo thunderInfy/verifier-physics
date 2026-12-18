@@ -3782,7 +3782,10 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                  "and a claim verified over an empty set (fixed: the \\rn{emptyset.wrong.main} such verdicts",
                  "(tested, not proven), fault 6, fixed in the key-path batch (answered as ill-posed), and fault 7, latent and fixed.",
                  # rev2: the abstract's clause, compressed; the count flagged is in sec:differential's generated sentence
-                 "the solvers share the checker's wrong \\V{}; the checker now answers such input as ill-posed.",
+                 # outsider pass 3: the abstract says why the solvers agree (vacuous truth)
+                 "the solvers share the checker's wrong \\V{}: a claim about every state of a set that has no states "
+                 "holds vacuously, so all three say \\V{} while the \\V{} says nothing about the scheme. The checker "
+                 "now answers such input as ill-posed.",
                  # 2026-12-11: the blind spot counts only the spellings with an empty domain; uR/uR stand apart
                  "the well-formedness rule flags all \\rn{diff.empty.domain.flagged}."):
         assert said in body, said
