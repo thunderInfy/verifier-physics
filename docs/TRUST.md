@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-115 files, 2,147 top-level functions and classes, 30,858 lines.
+115 files, 2,152 top-level functions and classes, 30,892 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1301 | 18,774 | 12 (one replay function that no verdict path calls yet) |
-| domain | 42 | 1,082 | 11 |
+| kernel | 1306 | 18,807 | 12 (one replay function that no verdict path calls yet) |
+| domain | 42 | 1,083 | 11 |
 | io | 113 | 1,574 | 73 |
 | utils | 137 | 1,070 | 283 |
 | services | 496 | 0 | 6,886 |
 | cli | 58 | 160 (bench plumbing, run decisions and reporting) | 933 |
-| total | 2,147 | 22,660 | 8,198 |
+| total | 2,152 | 22,694 | 8,198 |
 
-So 73% of the package is trusted today, and kernel/ would hold 18,786 lines (61%). Most of the kernel is the exact
+So 73% of the package is trusted today, and kernel/ would hold 18,819 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 27% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 780), the witness searches of the scheme
@@ -110,13 +110,34 @@ The selected Burgers flux and run CFL requirement (2026-12-18) add 45 net code l
 count 100 previously untrusted lines for binding, serialization, hashing, CLI dispatch and the
 presentation of run claims and verdicts. The total reaches 22,660 of 30,858 (73%).
 
+The guarded H6 extension and rebuilt Burgers run rows (2026-12-18) add 34 net trusted lines.
+The five new kernel helpers contribute 39 lines. Other kernel functions shrink by six lines in
+total and the domain gains one module-level line for `_SPEC_IDS`. The count reaches 22,694 of
+30,892 (73%). Untrusted lines stay at 8,198.
+
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
 With `--spec` it checks both manifest hashes and
 the complete normalized binding for `solver_binding.scheme`. Convergence `--scheme SLUG --run SETUP.py`
 selects the expanded input row independently of the cached report. It requires `dt_variable=false` and drops
 the inherited `cfl_bound`, using only that row's `claims.monotone_cfl` if present. This requirement is
-distinct from the guarded H5 recheck for H7v. A valid fixed schedule alone cannot guarantee completion.
+distinct from the guarded H5 recheck shared by H6 and H7v. Without a claim the link omits the
+bound, leaving H6 undecided unless another H6 line fails. If all else passes, the link exits 3.
+A valid fixed schedule alone cannot guarantee completion.
+
+With either a cache hit or a fresh report the CLI rebuilds H6–H11 from the current link and checked
+premises, then adds H7v from the current log check. Run rows omit the spec-only H6 shock-study note
+and cite arguments only for current ARGUED decisions. Spec-only output is unchanged. Matching the
+spec hash permits reuse. Other cached spec content, including evidence text, gaps and flux verdicts,
+remains unvalidated. These checks establish neither cache integrity nor a proof of a run or convergence.
+
+A refutation at the data takes precedence for H6. With passing link lines the extension to every step
+is ARGUED only on verified H2 conservation form and H5 monotonicity with matching report premises.
+The induction is independent of H3 consistency, which convergence still requires. Missing
+support leaves H6 NOT CERTIFIED. H7v needs only H5 of these premises. Without a checked positive bound it stays NOT
+CERTIFIED with no log. Neither decision overrides the link summary or exit. Direct `run_rows` calls
+assume a correct link and hypothesis mapping and, without `checked_cfl`, correct supplied H2 and H5.
+Callers providing checked results must establish them for the same selected row.
 
 For H9, `scheme` must be `godunov` and `spec_scheme` must contain exactly a nonblank string `name`,
 `pde: {"flux":"u^2/2"}` and `scheme: {"numerical_flux": F}`. The trusted dispatch compares F as supplied.
@@ -521,12 +542,13 @@ domain, io, utils, kernel, services, cli.
 | `spec/plain.py` | (module level), `tokens`, `_Reader`, `parse`, `lean_tokens`, `_subst`, `_ids`, `_bound`, `context`, `clean`, `_name`, `show`, `_binders`, `_scalar_names`, `outline`, `statement`, `render` | cli | U | the plain rendering of each Lean statement (specs/generated/<system>/lean_statements.md), evidence for a human reader, not a proof; no verdict, label or claim text is computed from it. A wrong rendering misleads a reader who reads it instead of the Lean text printed next to it; the token round trip (lean_tokens(parse(s)) is s's tokens) is tested on every Burgers statement, the notation changes are listed in LEGEND |
 | `spec/__main__.py` | `main`, (module level) | cli | U | entry point: writes or `--check`s the artifacts; all file I/O of the generator |
 | `spec/convergence.py` | `store_path`, `_suffixes`, `_store_rows`, `lean_evidence`, `negation`, `_flux_results`, `_lean`, `_lean_text`, `_missing`, `_scope_detail`, `gaps`, `scheme_report`, `verdict`, `report`, `artifacts` | services | U | Spec report generation. These artifacts supply evidence, never the selected H9 flux or solver-link verdict. |
-| `spec/convergence.py` | `_spec_level` | io | T | Dispatches report retrieval. A wrong selection can mislabel a run or cause a missing-scheme exit. Matching `spec_sha256` permits reuse of an untrusted report. `--fresh` regenerates it. Either report can prevent an H7v decision, but only the selected spec row can establish the bound. Other cached rows and H5 evidence text remain unvalidated. The CLI assumes readable input with the expected report structure, including an H7 row for insertion. A missing scheme can cause a CLI error. |
-| `spec/convergence.py` | (module level) | domain | T | Status and assurance strings, `H7V` claim, `LOGGED` scope and `NOT_COVERED` caveat. The counting rule includes all other module statements too. |
-| `spec/convergence.py` | `_selected_row`, `_checked_h5`, `c_mono` | kernel | T | Select the row by spec slug, normalize with `schemes.exact_numbers`, validate named claims, exclude systems and class-only rows, check `undefined` and run `checks.monotonicity` through `schemes._run`, `_on_the_domain` and `_nonempty`. Require VERIFIED and a positive `limits.fraction` of the spec's `monotone_cfl`. One matching report (slug and name) must have one spec H5 with CERTIFIED status, the verified CFL left side and an exactly equal bound. On disagreement H7v is NOT CERTIFIED without a step log. |
-| `spec/convergence.py` | `required_for`, `run_rows`, `with_per_step`, `_row` | kernel | T | Build the link requirements with the selected PDE, scheme, optional params and only its claimed CFL bound, discard cached H7v rows and insert the current result with its claim, status and assurance. A wrong binding can change coverage. A stale or mislabeled row can misstate H7v. |
+| `spec/convergence.py` | `_spec_level` | io | T | Selects the report by spec hash or regenerates it with `--fresh`. Wrong retrieval can mislabel a run or block selection. The CLI assumes a readable report with the expected structure and a matching scheme. It needs no cached run rows. |
+| `spec/convergence.py` | (module level) | domain | T | The hypothesis definitions, `_SPEC_IDS`, status and assurance strings and argument references determine which claims get run decisions and what those decisions say. The count includes all module statements. |
+| `spec/convergence.py` | `_selected_row`, `_checked_h5`, `c_mono` | kernel | T | Select by spec slug, normalize with `schemes.exact_numbers`, validate named claims, exclude systems and class-only rows, check `undefined` and require guarded VERIFIED monotonicity. Read a positive `limits.fraction` of the spec's `monotone_cfl`. Require a single report matching slug and name and agreement on the verified CFL left side and exact bound. A wrong bound can change H6 and H7v. |
+| `spec/convergence.py` | `_guarded`, `_premise`, `_h2_issue`, `_checked_cfl` | kernel | T | Apply `schemes._run`, `_on_the_domain` and `_nonempty`. Require one spec row per checked premise with matching status. Share the H5 result and, only if it succeeds, check conservation for H6. A missed guard or mismatched premise can wrongly support the induction. |
+| `spec/convergence.py` | `required_for`, `_run_hypotheses`, `run_rows`, `with_per_step`, `_row` | kernel | T | Bind the selected PDE, scheme, optional params and claimed bound. Keep only H1–H5 by ID, build H6–H11 from the current claims and link, apply the H6 guard and insert H7v after H7. A wrong choice can misstate the claim, verdict or support, including an argument citation. |
 | `spec/convergence.py` | `per_step_row`, `_per_step_row` | kernel | T | Direct `per_step_row` calls (also `with_per_step` without `checked_h5`) assume a configuration from `read_setup`, the corresponding PDE flux and a correct H5 for the scheme. Here `c_mono` reads the supplied status and bound without a spec recheck. Callers supplying a checked pair must establish it themselves. For each logged accepted step both local and initial-hull Courant numbers must be at most binary64 `cfl_max` and strictly below H5's bound. Missed outputs are flagged separately. H7v does not establish solver equivalence (H9). |
-| `spec/convergence.py` | `main` | cli | T | Binds the selected spec and setup to the link configuration, PDE flux and H5 recheck even on cache hits. Prints the selected bound or its absence and returns the link exit. Bypassing that recheck could turn a refutation into a pass (`tests/test_h7v_binding.py`). H7v leaves the solver-link exit unchanged. |
+| `spec/convergence.py` | `main` | cli | T | Validates the selected binding before report retrieval. Passes the current link and checked premises to the run decisions and uses the same H5 for H7v. Prints the selected bound or its absence and returns the link exit. Bypassing these checks can misstate H6, H7v or H9. |
 | `spec/convergence.py` | `_cell`, `render` | cli | T | The text CLI pairs each run hypothesis with its status and prints the link verdicts. A formatting error can attach PASS or REFUTED to the wrong claim. This classification does not validate cached content. |
 | `spec/convergence.py` | `_approx` | cli | U | Display of numbers only. The exact comparisons are recorded independently. |
 | `spec/replaced.py` | (module level), `same_bytes` | services | U | the map from the eight deleted hand-written Burgers rows (the measured Lean store's ids, never rewritten) to the generated rows, with each hand file's sha256 at main 7f063d97 (2026-12-17). Readers: papers/scheme-claims/measure_lean.py (unit ids) and spec/convergence.py:_store_rows, which reads a generated row for a store path only when `same_bytes` holds and still requires the row to be equal. A wrong entry can only drop a Lean citation from the untrusted report or name a unit; no verdict reads it. tests/test_replaced_rows.py checks targets, store coverage, all eight shas and a changed row |
@@ -649,6 +671,8 @@ cli/; `python -m physverify.<name>` needs a shim or new names.
 
 - In `spec/convergence.py`, `_per_step_row` calls `_approx` for display only. Move that formatting to the CLI
   and keep the `DIRECT` checker table with the spec report when separating the claim constants.
+  Move `HYPOTHESES` and `_SPEC_IDS` together to domain. Keep `_run_hypotheses` with the kernel
+  decisions so the CLI never has to infer run claims from cached rows.
 - Kernel code lives under `tools/`: `binding.py:bind`, `dimension.py:well_typed_errors`, `orbit.py:obligation`,
   `enclosure.py:replay` and `check_certificate`. `obligations.py` and `judge.py` import them, two of them lazily to
   break a cycle (`obligations.py` <-> `tools/orbit.py`, `tools/enclosure.py`). Moving the functions ends both.
@@ -981,7 +1005,7 @@ proposals.
 | `schemes/lean_readback.py` | `kernel/schemes/lean_readback.py` |
 | `schemes/lean_planner.py` | `services/lean_planner.py` |
 | `spec/__init__.py` SPLIT | Spec readers and binding to `io/`, generator to `services/spec.py` |
-| `spec/convergence.py` SPLIT | Spec report to `services/spec_convergence.py`, claim and status constants to `domain/`, selection, recheck and run decisions to `kernel/`, report retrieval to `io/`, trusted dispatch and rendering and untrusted approximations to `cli/spec_convergence.py` |
+| `spec/convergence.py` SPLIT | Spec report to `services/spec_convergence.py`, claim and status constants to `domain/`, selection, guarded H2/H5 checks, run row construction and decisions to `kernel/`, report retrieval to `io/`, trusted dispatch and rendering and untrusted approximations to `cli/spec_convergence.py` |
 | `spec/replaced.py` | `services/spec_replaced.py` |
 | `spec/plain.py`, `spec/__main__.py` | `cli/spec_plain.py`, `cli/spec.py` |
 | `pools/refuted.py` | `services/pools_refuted.py`; `main` to `cli/pools_refuted.py` |

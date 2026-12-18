@@ -2,7 +2,7 @@
 
 Scope note, 2026-12-16. Scalar inviscid Burgers, u_t + (u^2/2)_x = 0, in one space dimension, and the first-order
 Clawpack/PyClaw classic run (order 1, no limiter, `riemann.burgers_1D_py`, with and without `efix`). This note
-checks nothing itself; it says which check decides each hypothesis and where. The spec-level hypotheses (H2-H5) are checked on each scheme row generated from specs/burgers.json by physverify/schemes; the run-level ones (H6-H11, and run lines for H1 and H2) by the solver link, physverify/solvers/clawpack.py, on one setup; physverify/spec/convergence.py collects both into the generated report (section 4), which records the statuses. Run mode checks H7v separately.
+maps hypotheses to checks. The spec report records H1 as input and H2–H5 from the scheme checks. Run mode uses the current solver link for the run lines of H1 and H2 and the decisions on H6–H11. H6 also depends on checked spec premises. H7v separately compares logged steps with the checked H5 bound (section 4).
 
 ## 1. What it means, and what it doesn't
 
@@ -11,8 +11,8 @@ The milestone's convergence argument has three separate parts, each with its own
 - **CITED**: a published convergence theorem for monotone schemes (section 2). We do not prove it, in Lean or
   elsewhere.
 - **CERTIFIED**: each hypothesis of that theorem, one at a time, by the check named for it in section 3. A
-  hypothesis with no check is reported as **not certified**. If any hypothesis is not certified, the report says the
-  theorem is cited but not shown to apply to this run. A hypothesis that holds only through an argued step (our argument, written out in a file the report names, not a check) is **ARGUED**, never CERTIFIED (in the report: H4 for every scheme whose H5 holds; H6 and H10 in a run's report, when the link's lines hold and the step to the theorem is the extension of the CFL condition from the data to every step, or a reduction of H10); for one run the solver link then reads **COVERED (argued: H10 <reason>)**, never plain COVERED, and lists each argued note.
+  missing check leaves a gap in the argument for applying the theorem. The report labels a supported argument
+  **ARGUED**, including the restriction to a bounded interval in H4, the extension to every step in H6 and the reductions in H10. The link summary **COVERED (argued: H10 <reason>)** names its own H10 reductions. Its coverage decision does not include the report's H6 induction.
 - **TESTED**: the observed refinement rate of the actual run against an exact solution (section 4). A float
   study, never a proof.
 
@@ -147,7 +147,7 @@ the scheme row alone), **run** (by the solver link on one setup), or both.
 | H3 | Consistency: F(u, u) = f(u) for all u. | `checks.consistency`, kind `consistent`. | spec |
 | H4 | F Lipschitz ([S]: "Lipschitz continuous"; [CM]: unconfirmed). | `shockspeed.flux_lipschitz` (physverify/schemes/shockspeed.py) certifies *locally* Lipschitz by form; with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz. That last step is our argument, not a check (ARGUED in the report). | spec |
 | H5 | Monotone: H non-decreasing in each argument on the states the run reaches. | `checks.monotonicity`, kind `monotone_under_cfl`: certifies it for λ > 0 and states with λ·\|f'(u)\| ≤ c, c = `claims.monotone_cfl`. | spec |
-| H6 | CFL: λ·max \|f'(u)\| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps. | `shockspeed.shock_scope_monotone` checks this for the shock-study cases a spec lists only. For the run: `cfl_bound` in `check_config` (physverify/solvers/clawpack.py, `_cfl_bound_verdict`, with `hypotheses.fixed_ratio`) decides λ·max\|u0\| ≤ c ≤ 1 exactly at the data, when `fixed_schedule` passes. Otherwise a nominal comparison at `dt_initial` can only give UNRESOLVED. The `cfl_max_le` line checks cfl_max ≤ the wanted value (REFUTED when cfl_desired > cfl_max with a variable dt, which `evolve_to_time` refuses). Not covered: data other than literal Riemann data (UNRESOLVED), the induction to every step (our argument, not a check, through the maximum principle of a monotone scheme in conservation form on H5's range, which the report's H6 row reads from the H5 row; it needs H2 and H5 only, not H3: conservation form keeps a flat state, H(k, k, k) = k, for any F, consistent or not, and monotonicity on [m, M]^3 then keeps every value in [m, M]. One step and the induction are Lean-checked, with no consistency, Lipschitz or sign-of-λ hypothesis, as `MaxPrincipleH6.H_mem_Icc` and `MaxPrincipleH6.iterate_mem_Icc` in research/milestone-burgers/MaxPrinciple.lean, by `lake env lean`, outside the measured store; output in MaxPrinciple.check.txt. The convergence theorem itself still needs H3, so a scheme that fails H3 keeps this step argued and is still not covered), float rounding of dt/dx. | run |
+| H6 | CFL: λ·max \|f'(u)\| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps. | `shockspeed.shock_scope_monotone` checks this for the shock-study cases a spec lists only. For the run: `cfl_bound` in `check_config` (physverify/solvers/clawpack.py, `_cfl_bound_verdict`, with `hypotheses.fixed_ratio`) decides λ·max\|u0\| ≤ c ≤ 1 exactly at the data, when `fixed_schedule` passes. Otherwise a nominal comparison at `dt_initial` can only give UNRESOLVED. The `cfl_max_le` line checks cfl_max ≤ the wanted value (REFUTED when cfl_desired > cfl_max with a variable dt, which `evolve_to_time` refuses). Not covered: data other than literal Riemann data (UNRESOLVED), the induction to every step (our argument, not a check, through the maximum principle of a monotone scheme in conservation form on H5's range, which run mode checks against the selected spec; it needs H2 and H5 only, not H3: conservation form keeps a flat state, H(k, k, k) = k, for any F, consistent or not, and monotonicity on [m, M]^3 then keeps every value in [m, M]. One step and the induction are Lean-checked, with no consistency, Lipschitz or sign-of-λ hypothesis, as `MaxPrincipleH6.H_mem_Icc` and `MaxPrincipleH6.iterate_mem_Icc` in research/milestone-burgers/MaxPrinciple.lean, by `lake env lean`, outside the measured store; output in MaxPrinciple.check.txt. The convergence theorem itself still needs H3, so a scheme that fails H3 keeps this step argued and is still not covered), float rounding of dt/dx. | run |
 | H7 | Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 at fixed λ. | `checks.update` builds exactly this update from the spec (by construction, not a check). For the run, `dt_variable: false` selects fixed mode (PyClaw defaults to true). The derived `fixed_schedule` line checks the uniform grid and the exact steps to each output time, as described below. The `time_integrator` line checks forward Euler for the order-1 Python step. Three more lines: `source_split` (the wanted value, or inert when `step_source` is None), `before_step` (must be None: a function run before every step can change q) and `index_capa` (must be -1: with a capacity index the step divides dt/dx by aux). Not covered: the refinement itself (one run is one Δx), and that the run goes through Controller.run, which sets Δt = `dt_initial` (upstream controller.py, not vendored). A variable-Δt run stays REFUTED here, and the H7v row beside it decides the CFL number of every logged accepted step exactly (local speed and initial-hull speed, `per_step_cfl` in physverify/solvers/hypotheses.py), the numbers [V]'s variable-step CFL condition (1.8) is read from, though not (1.8) itself, which in 1D asks for less than half that bound (below, "Variable Δt"). | run |
 | H8 | The run is that first-order update: order 1, no limiter, no second-order correction. | `code`, `solver`, `kernel_language`, `order` and `limiters` in `check_config` (physverify/solvers/clawpack.py). `code` and `solver` name the solver class; `kernel_language` is a decisive line: it requires the Python kernel (another kernel is REFUTED, one not read UNRESOLVED), since the link reads only the vendored Python step (H9). `order` holds only when the setup sets order 1; unset resolves to PyClaw's default, order 2, and the run is NOT COVERED (UNRESOLVED when the solver class is not resolved). `limiters` holds for an explicit none, and for any known limiter (minmod when unset) at order 1 with the Python kernel of ClawSolver1D, where it is inert: `limiter_gate` reads from the vendored classic step, with `ast`, that the only `tvd.limit` call sits under `order == 2` (UNRESOLVED if the file no longer shows that). A nonzero limiter at order 2 (set or the default) is NOT COVERED. `time_integrator` reads the classic step (no correction when order ≠ 2). The `limiters` line leaves undecided order 1 with a Fortran or unresolved kernel, and SharpClaw (UNRESOLVED). | run |
 | H9 | The run computes the update the spec writes (PyClaw's fluctuations equal the flux differences of the selected F at the setup's `efix`). | `conservation` and `implied flux` (`implied_flux_matches` in physverify/solvers/clawpack.py) run the vendored `burgers_1D_py` step on exact symbolic inputs with the efix the setup sets, and check exactly that amdq + apdq = f(uR) − f(uL) and f(uL) + amdq = the spec's F as polynomial identities on each face of a partition of the (uL, uR) plane: exact, for all states. Assumed: what the run executes is that pinned file. Not decided (UNRESOLVED): the compiled Fortran solvers, any other Riemann solver, an efix the AST cannot read. This is what lets H2-H5, proved on the spec, speak about the run. | run |
@@ -166,7 +166,8 @@ dispatch and exact face comparison in Python. The generated files alone establis
   even on a report cache hit. The link takes that row's name, PDE, scheme and any params, keeps the other
   solver requirements, sets `dt_variable` false and replaces the binding's CFL bound with the selected
   `claims.monotone_cfl` as an exact rational. Without that claim it omits `cfl_bound`. If this is the only
-  missing premise, H6 is NOT CERTIFIED and the link exits 3. H7v checks H5 separately.
+  missing premise and nothing fails, H6 is NOT CERTIFIED and the link exits 3. Without a bound
+  H7v is NOT CERTIFIED and records no step log.
 
 The supported slug is `godunov`. Its `spec_scheme` has exactly three keys, a nonblank string `name`,
 `pde` equal to `{"flux":"u^2/2"}` and `scheme` equal to `{"numerical_flux": F}`. No params, extra fields
@@ -208,8 +209,8 @@ withholds H6's induction and H11's certificate even for constant data.
   shows each logged accepted step monotone at its own ratio, exactly, but no cited theorem turns that into coverage. The reason: research/milestone/clawpack-link/evidence.txt, run 2 (dt_initial = 0.3,
   λ·max\|u\| = 6, PyClaw measures Courant number 0, and with efix=True the values reach 1.6e+301 in three steps).
 
-The run-level hypotheses are H6-H11: the solver link has to decide these from the run (Riemann solver, `order`,
-limiter, time-step control, CFL numbers, boundary conditions, initial data), not from the flux alone. H1 and H2 are
+H6–H11 depend on the setup's Riemann solver, order, limiter, time-step control, CFL numbers,
+boundary conditions and initial data. The link checks H6 at the data only. H1 and H2 are
 spec-level and also have run lines: H1 is an INPUT of the spec, and the link's `state` line checks the run solves one
 equation with no aux; H2 is decided on the spec's flux by `checks.conservation`, and for the run by the link's
 `conservation` line on the vendored step. H3, H4 and H5 are properties of the flux and λ, and the spec checks
@@ -292,16 +293,40 @@ Outcome (2026-12-17):
   run, which keeps PyClaw's variable dt) is a run the cited theorem does not cover, not a wrong run: the report
   never says that its code or its results are wrong.
 
-The report itself is generated from specs/burgers.json: `specs/generated/burgers/convergence_report.md` (and
-`.json`), by `physverify/spec/convergence.py`; `--run SETUP.py` fills the run rows from one solver-link run.
+**How the CLI builds a run report**
 
-For H7v the CLI rechecks monotonicity on the selected scalar spec row with the checker's domain guards,
-even when the spec hash matches the cache. It requires a verified positive bound and agreement with the
-reported H5 status, CFL condition and bound. A mismatch leaves H7v NOT CERTIFIED without a step log.
-Other cached rows remain unvalidated. Direct `per_step_row` calls assume the supplied H5 is correct.
-H7v checks the local and initial-hull Courant numbers exactly on logged accepted steps
-(≤ binary64 `cfl_max`, strictly below the H5 bound).
-It neither establishes that the solver implements that scheme (H9) nor changes the solver-link exit.
+The spec-only report generated from `specs/burgers.json`
+(`specs/generated/burgers/convergence_report.md` and `.json`) keeps
+the H6 shock-study note and the per-run placeholders. A matching spec hash allows the CLI to reuse
+the JSON. `--fresh` regenerates the spec report. Neither path takes run decisions from that report.
+The CLI retains only hypotheses with IDs H1–H5, adds current link lines and builds one row for each
+of H6–H11 in order from the current claims and link. H7v follows H7. Run mode drops the shock-study
+note. Schedule explanations come from the link. Only current ARGUED rows cite the H6 argument or
+H10 reduction. The rest of a cached spec report, including its evidence, gaps and flux verdicts,
+remains unvalidated. A matching hash gives no assurance of cache integrity.
+
+**H6.** A refutation at the data takes precedence even if the induction has no support. Undecided
+link lines leave H6 NOT CERTIFIED in the absence of a refutation. With passing lines, H6 is ARGUED
+only if both of the following checks succeed. Otherwise it is NOT CERTIFIED.
+
+1. The CLI rechecks H5 monotonicity on the selected scalar row with the checker's domain and
+   nonempty-domain guards. It requires VERIFIED, a positive bound from the spec and a single report
+   matching slug and name with one spec-level H5 agreeing on status, CFL condition and exact bound.
+2. On that same row it rechecks H2 conservation form with the same guards and requires VERIFIED
+   and one matching spec-level H2 status. Conservation form preserves constants. Monotonicity then
+   bounds the next step between the initial extremes, so induction keeps the same CFL range.
+   This argument is independent of H3 consistency. The convergence theorem still requires H3.
+
+**H7v.** The CLI uses the same H5 result even if H2 fails. Without a checked H5 bound, H7v is
+NOT CERTIFIED with no log. On logged accepted steps both local and
+initial-hull Courant numbers must be at most binary64 `cfl_max` and strictly below the checked
+bound. H7v can pass while H9 fails. Neither the H6 induction nor H7v changes the link summary or
+exit. These decisions prove neither the execution of a run nor convergence.
+
+**Direct calls.** `run_rows` assumes a matching link and hypothesis mapping. Without `checked_cfl`
+it relies on the supplied H2 and H5. `per_step_row` and `with_per_step` without `checked_h5`
+assume a correct supplied H5, a matching setup configuration and its PDE flux. Callers passing
+checked results must establish them for that scheme.
 
 [K] bounds the L1 error by C_T·Δx^(1/2) for BV data. That is an upper bound for all BV data; [S] shows it is
 attained for some data. For a first-order scheme on data whose solution has a few shocks, observed L1 rates are
