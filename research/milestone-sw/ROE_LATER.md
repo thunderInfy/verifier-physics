@@ -3,7 +3,11 @@
 **Cell 1 has depth between −0.029 and −0.028 after three steps in real
 arithmetic.** Every input depth is positive and each state CFL is strictly
 below 1/2. This answers the iteration question left by [ROE_HALF](ROE_HALF.md),
-which proves positivity through two steps.
+which proves positivity through two steps on every finite periodic grid.
+The [one- and two-cell proof](ROE_TWO_CELLS.md) rules out smaller grids
+at any finite step. Thus this example attains both minima under the
+assumptions below.
+
 The steps below are prescribed. [ROE_CONTROLLER.md](ROE_CONTROLLER.md)
 shows how one adaptive call selects all three for Roe and reports a
 separate binary64 replay with an HLL control.

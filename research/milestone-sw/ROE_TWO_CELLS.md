@@ -1,22 +1,28 @@
 # Two periodic Roe cells stay positive from a wet start
 
-**Neither depth can reach zero or become negative on step three.**
-Together with the [three-cell example](ROE_LATER.md) and the vanishing
-jumps for one cell, this makes three cells the smallest periodic grid
-that can fail on step three. In fact the two-cell proof works for any
-finite number of steps.
+**On one or two periodic cells, every depth stays strictly positive
+for any finite number of steps.** We prove this by hand.
 
 Use real arithmetic, the classic Python order-1 Roe update with
 `efix = False`, g = dx = 1, no sources and no capacity scaling.
-Initially hᵢ > 0, uᵢ = mᵢ/hᵢ and the [wet condition](ROE_WET.md)
-on the two oriented faces is
+Start with hᵢ > 0, uᵢ = mᵢ/hᵢ and all exact fans wet. For two
+cells the [wet condition](ROE_WET.md) on both oriented faces is
 
     |u₀ − u₁| < 2(√h₀ + √h₁).
 
 At each step choose any dt ≥ 0 with dt M ≤ 1/2, where
 M = maxᵢ (|uᵢ| + √hᵢ) on that step's input. We impose no later
-fan condition. See [ROE_HALF](ROE_HALF.md) for the two-step result
-on grids of arbitrary size.
+fan condition.
+
+Under these assumptions **three cells and three steps are separately
+minimal** for a nonpositive depth. The result here rules out smaller
+grids at any finite step. [ROE_HALF](ROE_HALF.md) rules out earlier
+loss on any finite periodic grid. The [interval certificate in
+ROE_LATER](ROE_LATER.md) attains both minima with a negative depth.
+
+For one cell the [physical periodic update](PERIODIC_STEP.md#first-physical-update)
+uses the self-face 0 → 0 on both sides. The jump is zero, so both
+Roe waves vanish and the cell is unchanged at every step.
 
 ## A one-sided velocity bound
 
@@ -39,10 +45,10 @@ Relabel by a cyclic shift at each input so h₀ ≤ h₁. We will maintain
 
     u₀ − u₁ ≤ 4.                                                   (1)
 
-This holds initially since √h₀ + √h₁ ≤ 2 in these units. The direction
-matters. We need no lower bound on the velocity of the shallower cell
-relative to the deeper one. At equal depths it suffices to
-have one ordering satisfying (1).
+This holds initially since √h₀ + √h₁ ≤ 2 in these units. Either
+ordering works at an initial tie. In the fixed orientation, the
+shallower cell's velocity can exceed the deeper cell's by at most 4.
+We need no lower bound on u₀ − u₁.
 
 ## The two contrasts
 
@@ -73,6 +79,7 @@ The new depths are 1 − X and 1 + X. If |X| < 1 they are positive,
 and R = (1 − X²)(u₀′ − u₁′)/2 in the old ordering.
 To propagate (1) we need R ≤ 2(1 − X²) for
 X ≥ 0, or −R ≤ 2(1 − X²) if X < 0 and we swap the cells.
+At X = 0 we keep the old ordering, so only the first bound is needed.
 
 ## Proof of the bounds
 
@@ -123,4 +130,4 @@ Then
 This proves (1) after reordering as well. Induction gives strict
 positivity, including zero steps and equality at the state CFL bound.
 The argument makes no claim about a time-step controller, wave CFL
-alone or floating-point arithmetic.
+alone or floating-point arithmetic. It has no Lean formalization here.

@@ -585,18 +585,25 @@ depth at arbitrarily small positive state CFL. If every exact interface solution
 [ROE_WET.md](ROE_WET.md) proves strict positivity at state CFL ≤ 1/2. In R2, cell 0 reaches zero depth at
 state CFL ≈ 0.9013. At wave CFL 1/2 its depth is negative and the state CFL is 6760/6529 > 1.
 
-**Resolved for two Roe steps.** Start on a finite periodic grid with positive depths and every
-exact fan wet, including the closure. The [examples in ROE_STEPS.md](ROE_STEPS.md#loss-of-wetness-at-arbitrarily-small-cfl)
+**Resolved for two Roe steps.** Use the first-order Roe update in real arithmetic with
+`efix = False`, g = dx = 1, no sources and no capacity scaling. Start on a finite periodic
+grid with positive depths and every exact fan wet, including the closure.
+Choose each dt ≥ 0 with state CFL ≤ 1/2 on that step's own input. Only the initial fans
+must be wet. The [examples in ROE_STEPS.md](ROE_STEPS.md#loss-of-wetness-at-arbitrarily-small-cfl)
 show that an exact fan can become dry after one step at arbitrarily small positive state CFL.
-Yet the [hand proof in ROE_HALF.md](ROE_HALF.md) shows that in real arithmetic every cell depth
-stays strictly positive after each of two nonnegative steps chosen independently at state CFL
-≤ 1/2 on each step's input. Only the initial fans must be wet.
+Yet the [hand proof in ROE_HALF.md](ROE_HALF.md) shows that every cell depth stays strictly
+positive through two steps on every such grid.
 
-**The uniform two-step guarantee is sharp.** A floating-point search suggested
+**Three cells and three steps are separately minimal for loss of positivity.** Under the same
+assumptions, the [hand proof in ROE_TWO_CELLS.md](ROE_TWO_CELLS.md) gives strict positivity
+on one or two cells for every finite number of steps. Thus smaller grids cannot fail, and
+the two-step result excludes earlier loss on any grid. A floating-point search suggested
 the three-cell data in [ROE_LATER.md](ROE_LATER.md). The [interval certificate](roe_later.py) puts
 the depth at cell index 1 in [−0.029, −0.028] after the third Roe step. For the same initial data
 and prescribed dt = (1/11, 1/13, 1/24), [HLL keeps all depths positive](ROE_LATER.md#hll-on-the-same-schedule).
 Each solver has state CFL strictly below 1/2 on each of its own three inputs.
+We make no claim that failure occurs at every smaller CFL bound. The minimality result
+concerns the updates alone and gives no time-step controller guarantee.
 
 **One adaptive call reaches the same Roe failure.** [ROE_CONTROLLER.md](ROE_CONTROLLER.md)
 shows by hand with the interval certificate that the pinned loop selects and accepts those
@@ -605,9 +612,8 @@ In the binary64 replay Roe returned negative depth at the target. With the same 
 reached it in four steps and kept all depths positive.
 [ROE_OUTPUTS.md](ROE_OUTPUTS.md) bounds the one-call depth threshold in real arithmetic
 and shows that prescribing an extra target at 41/400 changes the final Roe depth in cell 1
-at 41/200 from negative to positive. We make no claim that three cells are
-minimal or that failure occurs at every smaller CFL bound. These results give no floating-point
-guarantee or Lean proof.
+at 41/200 from negative to positive. These results give no floating-point guarantee or
+Lean proof.
 
 **Other questions from the original proposal.** The HLL spec now exists. The LP check returns
 `UNKNOWN` on division by a square root ([docs/systems.md](../../docs/systems.md)).
