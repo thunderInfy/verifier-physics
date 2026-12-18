@@ -1,4 +1,5 @@
 """Offline, untimed translation checks and separate original reproduction."""
+import json
 import sys
 
 sys.path.insert(0, "/src")
@@ -63,6 +64,7 @@ def smoke(ex):
     for side in "phocus", "numspec":
         result = adapter.batch(side, "dirichlet", lambda phase: None,
                                {"J": [1, [["-1/16", "7/8"]]]})
+        json.dumps(result, default=str, allow_nan=False)
         if side == "phocus" and result["rows"] != prefix:
             raise ValueError("Dirichlet prefix mismatch")
         expected = "numeric" if side == "phocus" else "inclusion"

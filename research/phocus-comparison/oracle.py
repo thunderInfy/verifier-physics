@@ -97,6 +97,15 @@ def validate(data, mode, side, queries, box=None):
     for n, (got, ref) in enumerate(zip(data["rows"], rows, strict=True)):
         for i, (cell, (l, h)) in enumerate(zip(got, ref, strict=True)):
             a, b = map(Q, cell)
+            if n == 0:
+                if list(map(Q, data["profile_errors"][i])) != [a-l, b-h]:
+                    discrepancies.append(["profile", i])
+            if n == 5:
+                margin = data["envelope_slack"][i]
+                if (Q(margin["lower"]) != l-a or Q(margin["upper"]) != b-h or
+                        margin["under"] != (a > l or b < h) or
+                        margin["outside"] != (a < l-PAD or b > h+PAD)):
+                    discrepancies.append(["slack", i])
             if a > b:
                 raise ValueError("inverted interval")
             if a > l or b < h:
@@ -108,9 +117,10 @@ def validate(data, mode, side, queries, box=None):
         if numeric:
             k, limits = queries[name]
             row = data["rows"][k]
+            if len(limits) == 1:
+                limits = limits * len(row)
             inside = all(Q(x) <= Q(a) <= Q(b) <= Q(y)
-                         for (a, b), (x, y) in zip(row, limits*len(row)
-                                                   if len(limits) == 1 else limits, strict=True))
+                         for (a, b), (x, y) in zip(row, limits, strict=True))
             if ans != {"status": "numeric" if inside else "unknown"}:
                 discrepancies.append(["evaluation", name])
             if inside and expected["status"] == "violation":
