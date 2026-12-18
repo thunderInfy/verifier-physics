@@ -299,8 +299,11 @@ def logged_run(p: dict, flux: str = "u^2/2", keep_cells: bool = False) -> dict:
       so a run whose x0 lies within dx/4 of a centre is refused (whether that cell is left or right depends on <=
       or <, which the reader does not keep).
     The log. PyClaw's evolve_to_time calls before_step before each attempt and write_gauge_values only after it
-    accepted the step (pyclaw/solver.py:614-636); a rejected attempt restores q and t and is retried with a new dt. We
-    record the cells at each before_step call (u^n, the values the attempt reads; the ghost cells copy the end
+    accepted the step (pyclaw/solver.py:614-636). Fixed-step rejection raises. Adaptive rejection restores q and t
+    and consumes an attempt. PyClaw can return short after exhausting attempts because its final check counts
+    accepts. Even a fixed dt can be clipped at an output, changing the time PyClaw reports. `complete` requires
+    solution.t to equal every binary64 target on return. `missed_outputs` records each mismatch in output order.
+    We record the cells at each before_step call (u^n, the values the attempt reads; the ghost cells copy the end
     cells under extrap, so the hull is the same) and, at each write_gauge_values call, append (dt_n, s_n): dt_n =
     Fraction(solver.dt), the dt of the step just accepted (get_dt sets it at the start of the step,
     classic/solver.py:123, and nothing changes it before the accept), and s_n = sup|f'| over the hull of u^n,
@@ -348,10 +351,18 @@ def logged_run(p: dict, flux: str = "u^2/2", keep_cells: bool = False) -> dict:
         return _write(sol)
     solver.before_step, solver.write_gauge_values, kept = before, accepted, []
     s0 = speed([Fraction(float(v)) for v in state.q[0]])
-    for t in numpy.linspace(0.0, float(p["t_end"]), p["outputs"] + 1)[1:]:
-        solver.evolve_to_time(solution, float(t))
+    missed = []
+    targets = numpy.linspace(0.0, float(p["t_end"]), p["outputs"] + 1)[1:]
+    for i, target in enumerate(map(float, targets), 1):
+        solver.evolve_to_time(solution, target)
+        if solution.t != target:
+            missed.append({"output": i, "target": target, "returned": float(solution.t)})
     out = {"log": log, "dx": Fraction(dx), "s0": s0, "accepted": len(log), "rejected": attempts[0] - len(log),
-           "t": solution.t, "status": dict(solver.status)}
+           "t": solution.t, "status": dict(solver.status), "complete": not missed, "missed_outputs": missed}
+    if missed:
+        first = missed[0]
+        out["incomplete_reason"] = (f"incomplete evolution at output {first['output']} (target {first['target']!r}, "
+                                    f"returned {first['returned']!r}). Evidence covers only logged accepted steps")
     if keep_cells:
         out.update(cells=kept, final=[Fraction(float(v)) for v in state.q[0]])
     return out

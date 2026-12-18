@@ -3,6 +3,7 @@ check that PyClaw's step is that spec's update, the Harten certificate, and the 
 and of setup_default_order.py (order unset: PyClaw's 2, efix on)."""
 from __future__ import annotations
 
+import math
 import random
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -110,6 +111,8 @@ def test_logged_run_keeps_the_cells():
     assert not why
     r, k = S.logged_run(p), S.logged_run(p, keep_cells=True)
     assert r["log"] == k["log"] and "cells" not in r
+    assert k["complete"] and not k["missed_outputs"] and k["t"] == 0.15625
+    assert {dt / k["dx"] for dt, _ in k["log"]} == {Fr(1, 2)}
     assert len(k["cells"]) == k["accepted"] == 40 and len(k["final"]) == 256
     assert k["cells"][0] == [Fr(-1)] * 128 + [Fr(1)] * 128
 
@@ -169,7 +172,81 @@ def test_order1_link_has_no_order2_rows():
     assert "order2" not in K.link(FIX / "setup_fixed_step.py", REQUIRED)
 
 
-def test_variable_dt_is_not_covered():
-    r = by_row(O.rows(config(dt_variable=True)))
+@pytest.mark.parametrize("fields", [{}, {"tfinal": 0.0078125, "num_output_times": 1}])
+def test_variable_dt_is_not_covered(fields):
+    c = config(dt_variable=True, **fields)
+    _, run, _ = O._logged(c)
+    ratios = [dt / run["dx"] for dt, _ in run["log"]]
+    assert run["complete"]
+    if fields:
+        assert ratios == [Fr(1, 2)] * 2
+    else:
+        assert len(set(ratios)) > 1
+    r = by_row(O.rows(c))
     assert r["weak-solution limit"]["verdict"] == "NOT COVERED"
     assert "dt_variable at order 2" in r["weak-solution limit"]["text"]
+
+
+def test_clipped_fixed_step_certifies_only_the_logged_steps():
+    c = config(tfinal=0.00781249999, num_output_times=1)
+    p, run, _ = O._logged(c)
+    assert not p["dt_variable"] and not run["complete"] and run["t"] == 0.00781249998
+    ratios = [dt / run["dx"] for dt, _ in run["log"]]
+    assert ratios == [Fr(1, 2), Fr(4503599615841281, 9007199254740992)]
+    rows = O.rows(c)
+    r = by_row(rows)
+    assert r["TVD"]["verdict"] == "COVERED" and r["TVD"]["certificate"]["steps"] == 2
+    assert "incomplete evolution" in O.summary(rows)
+    assert "logged accepted steps only" in r["boundary"]["text"] and "float64 note" not in r
+    weak = r["weak-solution limit"]
+    assert weak["verdict"] == "NOT COVERED" and "nonconstant logged dt/dx" in weak["text"]
+    assert str(ratios[1]) in weak["text"]
+    for row in (r["TVD"], weak):
+        assert "target 0.00781249999, returned 0.00781249998" in row["text"]
+
+
+def test_fixed_configuration_hits_every_target_with_unequal_ratios():
+    c = config(tfinal=0.01, dt_initial=0.01 / 3, num_output_times=3)
+    p, run, _ = O._logged(c)
+    assert not p["dt_variable"] and run["complete"] and run["t"] == 0.01
+    a, b, last = [dt / run["dx"] for dt, _ in run["log"]]
+    assert a == b and a - last == Fr(1, 2**54)
+    r = by_row(O.rows(c))
+    assert r["TVD"]["verdict"] == "COVERED"
+    weak = r["weak-solution limit"]
+    assert weak["verdict"] == "NOT COVERED" and "nonconstant logged dt/dx" in weak["text"]
+    assert "incomplete" not in weak["text"]
+
+
+@pytest.mark.parametrize("outputs", [1, 2])
+def test_one_ulp_miss_counts_even_if_the_next_output_is_reached(outputs):
+    target = math.nextafter(0.00390625, math.inf)
+    c = config(tfinal=outputs * target, num_output_times=outputs)
+    _, run, _ = O._logged(c)
+    assert not run["complete"]
+    assert run["missed_outputs"] == [{"output": 1, "target": target, "returned": 0.00390625}]
+    if outputs == 1:
+        assert [dt / run["dx"] for dt, _ in run["log"]] == [Fr(1, 2)]
+    else:
+        assert run["t"] == 2 * target
+    weak = by_row(O.rows(c))["weak-solution limit"]
+    assert weak["verdict"] == "NOT COVERED" and "incomplete evolution at output 1" in weak["text"]
+
+
+def test_no_accepted_steps_give_no_certificate_or_final_note(monkeypatch):
+    with pytest.raises(ValueError, match="no accepted steps"):
+        O.certificate([], [], O.PHI["minmod"])
+    empty = dict(log=[], cells=[], accepted=0, complete=True)
+    monkeypatch.setattr(S, "logged_run", lambda p, keep_cells: empty)
+    r = by_row(O.rows(config()))
+    for name in ("TVD", "weak-solution limit"):
+        assert r[name]["verdict"] == "UNDETERMINED" and "no accepted steps" in r[name]["text"]
+    assert "certificate" not in r["TVD"] and "boundary" not in r and "float64 note" not in r
+
+
+@pytest.mark.parametrize("ratio", [Fr(0), Fr(-1, 2)])
+def test_fixed_ratio_must_be_positive(ratio):
+    c = config()
+    p, run, _ = O._logged(c)
+    weak = O._weak(O.select(c), p, run, None, [ratio] * run["accepted"], {"certificate": {"holds": True}})
+    assert weak["verdict"] == "NOT COVERED" and "strictly positive" in weak["text"]

@@ -221,11 +221,14 @@ def tv(u: list) -> Fraction:
 
 
 def certificate(cells: list, lams: list, phi) -> dict:
-    """The check on every accepted step n (cells[n] = u^n, lams[n] = dt_n/dx): 'holds' True when every step has
+    """Requires one cell array per ratio and at least one accepted step. For each step n (cells[n] = u^n,
+    lams[n] = dt_n/dx), 'holds' True when every step has
     C_j, D_j >= 0 and C_j + D_j <= 1 at every interface; else the failing steps, the first with its interface and
     coefficients, and 'tv_rises', the first failing step whose exact v has TV(v) > TV(u^n) (None if none)."""
+    if not lams:
+        raise ValueError("no accepted steps to certify")
     fails, rises = [], None
-    for n, (u, lam) in enumerate(zip(cells, lams)):
+    for n, (u, lam) in enumerate(zip(cells, lams, strict=True)):
         C, D, v = harten(u, lam, phi)
         bad = next((j for j in range(len(C)) if C[j] < 0 or D[j] < 0 or C[j] + D[j] > 1), None)
         if bad is None:
@@ -279,7 +282,8 @@ def rows(config: dict) -> list:
                             f"{sel['spec']}: {b['detail']}", witness=b["witness"]))
     p, run, rwhy = _logged(config)
     lams = [dt / run["dx"] for dt, _s in run["log"]] if run else []
-    own = lams[0] if run and not p["dt_variable"] and lams and len(set(lams)) == 1 else None
+    completed = bool(lams) and run["complete"]
+    own = lams[0] if completed and not p["dt_variable"] and lams[0] > 0 and len(set(lams)) == 1 else None
     if sel["verdict"] == "PASS":
         out.append(_row("PyClaw's step is the spec's update", **step_matches(sel, own)))
     else:
@@ -292,6 +296,8 @@ def rows(config: dict) -> list:
                    "transonic fix changes the fluctuations)")
     elif run is None:
         tvd = _row("TVD", "UNDETERMINED", f"the run's steps are not known: {rwhy}")
+    elif not lams:
+        tvd = _row("TVD", "UNDETERMINED", "no accepted steps to certify")
     else:
         c = certificate(run["cells"], lams, PHI[sel["limiter"]])
         if c["holds"]:
@@ -308,12 +314,17 @@ def rows(config: dict) -> list:
                        f"{f['interface']}, cells numbered from 0: C = {f['C']}, D = {f['D']}, dt/dx = {f['lam']}); "
                        f"{len(c['fails'])} of {c['steps']} steps fail; TV does not rise on any of them")
         tvd["certificate"] = {"holds": c["holds"], "steps": c["steps"], "failing steps": len(c["fails"])}
+    if run and not run["complete"]:
+        tvd["text"] += ". " + run["incomplete_reason"]
+        tvd["complete"] = False
     out.append(tvd)
     if tvd["verdict"] == "COVERED":
-        out.append(_row("boundary", "COVERED (argued)", EXTRAP))
+        scope = "" if run["complete"] else "for the logged accepted steps only, "
+        out.append(_row("boundary", "COVERED (argued)", scope + EXTRAP))
     out.append(_weak(sel, p, run, rwhy, lams, tvd))
     out.append(_row("entropy", "NOT COVERED", ENTROPY))
-    if sel["verdict"] == "PASS" and not sel["efix"] and run and Fraction(p["left"]) < Fraction(p["right"]):
+    if (completed and sel["verdict"] == "PASS" and not sel["efix"] and len(run["final"]) > 1
+            and Fraction(p["left"]) < Fraction(p["right"])):
         u = run["final"]
         j = max(range(len(u) - 1), key=lambda i: u[i + 1] - u[i])
         out.append(_row("float64 note", "EMPIRICAL", f"decides nothing: the largest increasing jump in the final "
@@ -338,7 +349,20 @@ def _weak(sel, p, run, rwhy, lams, tvd) -> dict:
                     f"dt/dx ({SCOPE} section 4)")
     if run is None:
         return _row(name, "UNDETERMINED", f"the run's steps are not known: {rwhy}")
-    nu, th = max(lams), THRESHOLD[sel["limiter"]]
+    if not lams:
+        return _row(name, "UNDETERMINED", "no accepted steps to establish a fixed dt/dx")
+    nu, th = lams[0], THRESHOLD[sel["limiter"]]
+    missing = []
+    if any(lam <= 0 for lam in lams):
+        missing.append("the fixed dt/dx must be strictly positive")
+    different = next((lam for lam in lams if lam != nu), None)
+    if different is not None:
+        missing.append(f"nonconstant logged dt/dx ({nu} and {different}) despite dt_variable=False. "
+                       f"{SCOPE} section 4 requires a fixed dt/dx")
+    if not run["complete"]:
+        missing.append(run["incomplete_reason"])
+    if missing:
+        return _row(name, "NOT COVERED", "; ".join(missing))
     a_priori = nu * max(abs(Fraction(p["left"])), abs(Fraction(p["right"])))
     ends = _ends(p, run["accepted"])
     why = [w for ok, w in ((tvd["certificate"]["holds"], "the Harten certificate does not hold on every step"),
@@ -360,7 +384,7 @@ def _weak(sel, p, run, rwhy, lams, tvd) -> dict:
 
 
 def summary(rws: list) -> str:
-    by = {r["row"]: r["verdict"] for r in rws}
+    by = {r["row"]: r["verdict"] + ("" if r.get("complete", True) else " (incomplete evolution)") for r in rws}
     return "order 2: " + "; ".join(f"{k} {by[k]}" for k in ("spec selection", "PyClaw's step is the spec's update",
                                                              "TVD", "boundary", "weak-solution limit", "entropy")
                                 if k in by)

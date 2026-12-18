@@ -63,6 +63,9 @@ def test_fixed_step_passes_trivially(reports):
     assert "variable-Δt convergence theorem we have not cited" in r["reason"]
     log, per = r["step_log"], {k: Fraction(v) for k, v in r["per_step"].items()}
     assert log["accepted"] == len(log["steps"]) == 100 and log["rejected"] == 0
+    assert not log["complete"] and len(log["missed_outputs"]) == 10
+    assert "incomplete evolution at output 1 (target 0.05, returned 0.050000000000000044)" in r["reason"]
+    assert log["missed_outputs"][-1] == {"output": 10, "target": 0.5, "returned": 0.49999999999999295}
     # dt = 0.005 on dx = 0.01 with max|u| = 1: every c_n is 1/2 up to the float rounding of dt, dx and the clip at t_end
     assert abs(per["max_c"] - Fraction(1, 2)) < Fraction(1, 10**12)
     assert per["eps"] == 1 - per["max_c"] > 0
@@ -157,7 +160,43 @@ def test_rejected_attempt_is_not_logged():
     assert all(dt < Fraction(1, 10) for dt, _ in r["log"])
     # the logged steps alone reach t_end (with the rejected 0.1 counted they would sum to 0.6)
     assert abs(sum(dt for dt, _ in r["log"]) - Fraction(1, 2)) < Fraction(1, 10**12)
-    assert r["t"] == pytest.approx(0.5)
+    assert r["t"] == 0.5 and r["complete"] and r["missed_outputs"] == []
+
+
+@pytest.mark.parametrize("budget,bound,status", [(3, "1", V.CERTIFIED), (3, "1/8", V.REFUTED),
+                                                  (1, "1", V.NOT_CERTIFIED)])
+def test_adaptive_attempt_exhaustion_qualifies_h7v(monkeypatch, budget, bound, status):
+    # The real rejection consumes one attempt. Limit only the test solver's loop budget.
+    bridge = S.pyclaw(False)
+
+    class Limited(bridge["ClawSolver1D"]):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            self.max_steps = budget
+
+    monkeypatch.setattr(S, "pyclaw", lambda exact: dict(bridge, ClawSolver1D=Limited))
+    c = read_setup(FIX / "setup_variable_step.py")
+    c["dt_max"] = {"status": "set", "value": 2.**-9, "line": 18}
+    c["num_output_times"] = {"status": "set", "value": 1, "line": 19}
+    p, why = S.step_log_params(c)
+    assert not why
+    run = S.logged_run(p)
+    assert run["rejected"] == 1 and run["accepted"] == budget - 1
+    assert run["log"] == [(Fraction(1, 512), Fraction(1))] * (budget - 1)
+    assert not run["complete"] and run["t"] == (budget - 1) / 512
+    scheme = {"hypotheses": [{"id": "H5", "status": V.CERTIFIED, "cfl_range": f"c <= {bound}"}]}
+    r = V.per_step_row(scheme, c, "u^2/2")
+    log = r["step_log"]
+    assert r["status"] == status and not log["complete"]
+    assert log["missed_outputs"] == [{"output": 1, "target": 0.5, "returned": run["t"]}]
+    assert f"incomplete evolution at output 1 (target 0.5, returned {run['t']})" in r["reason"]
+    assert "only logged accepted steps" in r["reason"]
+    if budget == 1:
+        assert "no accepted step logged" in r["reason"] and "per_step" not in r
+    else:
+        assert r["assurance"] == V.LOGGED and r["per_step"]["k_plus"] == "1/512"
+    if status == V.REFUTED:
+        assert r["witness"]["n"] == "0"
 
 
 def test_arithmetic_is_fraction_only():

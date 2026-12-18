@@ -527,7 +527,8 @@ def c_mono(scheme: dict) -> tuple:
 def per_step_row(scheme: dict, config: dict, flux: str) -> dict:
     """The H7v row for one run: the setup's own run (physverify/solvers/pyclaw_step.py logged_run, PyClaw's
     vendored step in float64) with its step log, decided by hypotheses.per_step_cfl against the effective cfl_max
-    and the H5 bound. CERTIFIED / REFUTED with assurance LOGGED, NOT CERTIFIED when not decided."""
+    and the H5 bound. CERTIFIED / REFUTED with assurance LOGGED for the accepted steps alone, even when PyClaw
+    misses an output time. NOT CERTIFIED when not decided."""
     from ..solvers import hypotheses as Hy
     from ..solvers import pyclaw_step as S
     row = lambda status, assurance, reason, **kw: _row(*H7V, status, assurance, reason, **kw)
@@ -546,9 +547,11 @@ def per_step_row(scheme: dict, config: dict, flux: str) -> dict:
     c = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono)
     c0 = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono, s0=r["s0"])
     log = {"dx": str(r["dx"]), "s0": str(r["s0"]), "accepted": r["accepted"], "rejected": r["rejected"],
-           "steps": [[str(dt), str(s)] for dt, s in r["log"]]}
+           "steps": [[str(dt), str(s)] for dt, s in r["log"]], "complete": r["complete"],
+           "missed_outputs": r["missed_outputs"]}
+    scope = "" if r["complete"] else f"{r['incomplete_reason']}. "
     if c["holds"] is None:
-        return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: {c['why']}. {NOT_COVERED}", step_log=log)
+        return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: {c['why']}. {scope}{NOT_COVERED}", step_log=log)
     plural = lambda n, word: f"{n} {word}" + ("" if n == 1 else "s")
     nums = (f"{plural(r['accepted'], 'accepted step')}, {plural(r['rejected'], 'rejected attempt')} (not logged); Δx = {_approx(r['dx'])}; "
             f"k_- = min Δt_n = {_approx(c['k_minus'])}, k_+ = max Δt_n = {_approx(c['k_plus'])}, max c_n = "
@@ -560,13 +563,13 @@ def per_step_row(scheme: dict, config: dict, flux: str) -> dict:
     per.update(s0=str(r["s0"]), max_c_star=str(c0["max_c"]), eps_star=str(c0["eps"]))
     if c["holds"] and c0["holds"]:
         return row(CERTIFIED, LOGGED, f"per-step CFL check passed, exact on the logged accepted steps, with the "
-                   f"step's own speed s_n and with the initial-hull speed s_0*: {nums}. {NOT_COVERED}",
+                   f"step's own speed s_n and with the initial-hull speed s_0*: {nums}. {scope}{NOT_COVERED}",
                    per_step=per, step_log=log)
     w, which = (c["witness"], "s_n") if not c["holds"] else (c0["witness"], "s_0*")
     star = "" if which == "s_n" else "*"
     return row(REFUTED, LOGGED, f"per-step CFL check failed at accepted step n = {w['n']} with speed {which}: Δt_n = "
                f"{_approx(w['dt'])}, {which} = {_approx(w['s'])}, c_n{star} = {_approx(w['c'])}, {w['fails']}; "
-               f"{nums}. {NOT_COVERED}", per_step=per, step_log=log,
+               f"{nums}. {scope}{NOT_COVERED}", per_step=per, step_log=log,
                witness=dict({k: str(v) for k, v in w.items()}, speed=which))
 
 
