@@ -1068,6 +1068,9 @@ def test_lean_measurement_covers_every_meaning_theorem_of_the_registry():
     for kind, t in reg["theorems"].items():
         assert t["theorem"] == ml.meaning_theorems()[kind]
         assert t["status"] == "accepted" and set(t["axioms"]) <= STD_AXIOMS, (kind, t)
+    # and on every Lean theorem a check row cites (physverify/schemes/lean_cite.py), under the full name it has now;
+    # whether each is accepted is the hook's business (a rejected one leaves its row UNKNOWN, in the verdict pins)
+    assert {k: t["theorem"] for k, t in reg.get("citations", {}).items()} == ml.citation_theorems()
 
 
 def test_generated_tables_match_their_sources():

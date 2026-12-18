@@ -22,8 +22,11 @@ is written to lean/build_certs/measure/jobs/<sha>.lean, the exact file the check
     ingest    read a results directory of lean_run_jobs.sh (run on the Lean machine) into the store; the
               host is read from RESULTS/host.json (written on the Lean machine) when it is there
     registry  write lean/build_certs/measure/registry.lean: `#print axioms` of the Lean meaning theorem
-              of every claim kind that has one (physverify/claimkinds.py)
-    ingest-registry  read RESULTS/registry.{log,exit,time} of that file into the store
+              of every claim kind that has one (physverify/claimkinds.py), then of every theorem a check row
+              cites (citation_theorems: the CITED names of physverify/schemes/lean_cite.CITING that lean/ declares)
+    ingest-registry  read RESULTS/registry.{log,exit,time} of that file into the store: registry.theorems by claim
+              kind, registry.citations by cited name ({theorem, axioms, status}); a cited row is VERIFIED only
+              when its names are accepted there (physverify/schemes/lean_cite.py)
     carry --from OLD   write the store for HEAD from OLD without running Lean, when Lean would be given the very
               same files: see "Carrying a store forward" below
     summary   print the counts
@@ -42,7 +45,8 @@ answered from OLD, and
   - refuses, writing nothing and naming what differs, if a theorem file HEAD writes is not in OLD (a changed
     statement or proof, or a new theorem), if a theorem HEAD needs has no consistent measurement record in OLD (a
     status other than that of its last recorded attempt, or "accepted" beside a non-zero exit or a non-standard
-    axiom), or if the lean/ tree, the toolchain, the Mathlib rev or the registry's `#print axioms` file differ.
+    axiom), or if the lean/ tree, the toolchain, the Mathlib rev, the registry's `#print axioms` file or its list
+    of cited theorems differ (a newly cited name is never carried).
     That case needs a real run (collect, the Lean machine, ingest);
   - refuses too, writing nothing, exit 1, when the theorem files agree but a claim's verdict (a check row's status)
     at HEAD differs from OLD's, or a spec's list of claims does (`verdict_changes`): each is listed. No Lean run is
@@ -473,32 +477,59 @@ def meaning_theorems() -> dict[str, str]:
     return out
 
 
+def citation_theorems() -> dict[str, str]:
+    """Cited name -> its full Lean name, for every name a check row may cite (lean_cite.cited_names(), the CITED
+    tuples of the citing modules) that lean/PhysVerify declares; a name no file declares yet is left out (its row
+    stays UNKNOWN). Read with lean_cite.declarations, which, unlike _full_names, also reads `lemma` and indented or
+    prefixed declarations. A name declared under more than one full name is an error, never a pick."""
+    from physverify.schemes import lean_cite
+    names: dict = {}
+    for p in sorted((ROOT / "lean" / "PhysVerify").rglob("*.lean")):
+        for short, fulls in lean_cite.declarations(p.read_text()).items():
+            names.setdefault(short, []).extend(fulls)
+    out = {}
+    for short in lean_cite.cited_names():
+        fulls = sorted(set(names.get(short, [])))
+        if len(fulls) > 1:
+            raise ValueError(f"cited Lean name {short} is declared as {', '.join(fulls)}: cite one full name")
+        if fulls:
+            out[short] = fulls[0]
+    return out
+
+
 def _registry_text(names) -> str:
     return "import PhysVerify\n" + "".join(f"#print axioms {n}\n" for n in names)
 
 
 def registry_source() -> str:
-    return _registry_text(meaning_theorems().values())
+    """registry.lean: the meaning theorems (in claim-kind order), then the cited theorems not already among them."""
+    meaning = list(meaning_theorems().values())
+    return _registry_text(meaning + [n for n in citation_theorems().values() if n not in meaning])
+
+
+def _axiom_status(name: str, log: str) -> dict:
+    from physverify import lean_backend as lb
+    ax = lb._axioms(name, log)
+    return {"theorem": name, "axioms": sorted(ax or []),
+            "status": "error" if ax is None else "accepted" if ax <= lb.STD_AXIOMS else "rejected"}
 
 
 def ingest_registry(results: Path, path: Path) -> None:
-    """The axioms of each meaning theorem, from Lean's output on registry.lean: accepted if only the
-    standard three, rejected if any other (sorryAx included), error if Lean printed nothing for it."""
-    from physverify import lean_backend as lb
+    """The axioms of each meaning theorem and each cited theorem, from Lean's output on registry.lean: accepted if
+    only the standard three, rejected if any other (sorryAx included), error if Lean printed nothing for it.
+    Meaning theorems go to registry.theorems (by claim kind), cited ones to registry.citations (by the short name
+    the hooks cite, physverify/schemes/lean_cite.py)."""
     store, log = load_store(path), (results / "registry.log").read_text(errors="replace")
     if (results / "registry.lean").read_text() != registry_source():
         raise ValueError("registry.lean on the Lean machine is not what `registry` writes now")
-    reg = {}
-    for kind, name in meaning_theorems().items():
-        ax = lb._axioms(name, log)
-        reg[kind] = {"theorem": name, "axioms": sorted(ax or []),
-                     "status": "error" if ax is None else "accepted" if ax <= lb.STD_AXIOMS else "rejected"}
+    reg = {kind: _axiom_status(name, log) for kind, name in meaning_theorems().items()}
+    cit = {short: _axiom_status(name, log) for short, name in citation_theorems().items()}
     wall, rss = (results / "registry.time").read_text().split()[-2:]
     store["registry"] = {"exit": int((results / "registry.exit").read_text().strip()), "seconds": float(wall),
                          "peak_rss_mb": round(int(rss) / 1024), "host": _host(results, store)["name"],
-                         "theorems": reg}
+                         "theorems": reg, "citations": cit}
     _write(store, path)
-    print(json.dumps({k: v["status"] for k, v in reg.items()}, indent=1))
+    print(json.dumps({k: v["status"] for k, v in {**reg, **cit}.items()}, indent=1))
 
 
 def structure_problems(store: dict, name: str) -> list[str]:
@@ -527,6 +558,11 @@ def structure_problems(store: dict, name: str) -> list[str]:
             out.append(f"{t['name']} ({h}): status {t['status']!r} on host {t['host']!r}")
         elif t["status"] == "accepted" and (t["exit"] != 0 or not set(t["axioms"]) <= STD_AXIOMS):
             out.append(f"{t['name']} ({h}): accepted beside a non-zero exit or a non-standard axiom")
+    for short, t in store.get("registry", {}).get("citations", {}).items():
+        if t.get("status") not in ("accepted", "rejected", "error") or not isinstance(t.get("axioms"), list):
+            out.append(f"registry citation {short}: status {t.get('status')!r}, axioms {t.get('axioms')!r}")
+        elif t["status"] == "accepted" and not set(t["axioms"]) <= STD_AXIOMS:
+            out.append(f"registry citation {short}: accepted beside a non-standard axiom")
     if "carried" in store:
         c = store["carried"]
         if c["theorems_rerun"] != 0 or not c["chain"] or c["chain"][-1]["from"] != c["from"] \
@@ -599,9 +635,11 @@ def only_exact_label_reworded(a, b) -> bool:
 
 
 def carry_store(old: dict, old_name: str, key: dict, commit: str, unit_list: list, registry_now: dict,
-                today: str) -> tuple[dict | None, list[str]]:
+                today: str, citations_now: dict) -> tuple[dict | None, list[str]]:
     """(the store for `commit` carried from `old`, []) or (None, what differs). `unit_list` is `units()` at
-    that commit, `key` its Lean key, `registry_now` its `meaning_theorems()`. Nothing is written here."""
+    that commit, `key` its Lean key, `registry_now` its `meaning_theorems()`, `citations_now` its
+    `citation_theorems()`: a cited name the old registry did not print (or prints under another full name) needs
+    a real run, never a carry. Nothing is written here."""
     problems = []
     for what, a, b in (("Lean toolchain", old["key"]["lean_toolchain"], key["lean_toolchain"]),
                        ("Mathlib rev", old["key"]["mathlib_rev"], key["mathlib_rev"]),
@@ -613,6 +651,11 @@ def carry_store(old: dict, old_name: str, key: dict, commit: str, unit_list: lis
         names = ", ".join(f"{k}: {reg_old.get(k, 'absent')} in {old_name}, {registry_now.get(k, 'absent')} now"
                           for k in sorted(set(reg_old) | set(registry_now)) if reg_old.get(k) != registry_now.get(k))
         problems.append("registry (#print axioms of the meaning theorems): " + (names or "the order of the kinds differs"))
+    cit_old = {k: t["theorem"] for k, t in old.get("registry", {}).get("citations", {}).items()}
+    if cit_old != dict(citations_now):
+        names = ", ".join(f"{k}: {cit_old.get(k, 'absent')} in {old_name}, {citations_now.get(k, 'absent')} now"
+                          for k in sorted(set(cit_old) | set(citations_now)) if cit_old.get(k) != citations_now.get(k))
+        problems.append("registry citations (#print axioms of the cited theorems): " + names)
     specs, used = {}, {}
     for uid, kind, go in unit_list:
         with Replay(old) as rp:
@@ -669,7 +712,7 @@ def carry(old_path: Path, path: Path, accept_verdict_changes: bool = False) -> b
     if "key" not in old:
         raise SystemExit(f"{old_path}: not a measured store")
     new, problems = carry_store(old, old_path.name, lean_key(), _git("rev-parse", "HEAD"), units(),
-                                meaning_theorems(), datetime.date.today().isoformat())
+                                meaning_theorems(), datetime.date.today().isoformat(), citation_theorems())
     if new is None:
         print(f"NOT carried: {len(problems)} differences from {old_path.name}; nothing written. These need a real "
               "run (collect, the Lean machine, ingest):")
@@ -754,7 +797,8 @@ if __name__ == "__main__":
     elif cmd == "registry":
         WORK.mkdir(parents=True, exist_ok=True)
         (WORK / "registry.lean").write_text(registry_source())
-        print(f"wrote {WORK / 'registry.lean'}: {len(meaning_theorems())} theorems")
+        print(f"wrote {WORK / 'registry.lean'}: {len(meaning_theorems())} meaning theorems, "
+              f"{len(citation_theorems())} cited theorems")
     elif cmd == "ingest-registry":
         ingest_registry(Path(args[1]), path)
     elif cmd == "carry":

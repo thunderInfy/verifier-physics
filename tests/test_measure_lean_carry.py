@@ -79,9 +79,10 @@ def _measured(ml, extra_theorem: bool = False) -> dict:
     return store
 
 
-def _carry(ml, old, units=None, key=None, commit=NEW_COMMIT, registry=None, name=None):
+def _carry(ml, old, units=None, key=None, commit=NEW_COMMIT, registry=None, name=None, citations=None):
     name = name or f"lean_measured_{old['file_commit'][:7]}.json"
-    return ml.carry_store(old, name, key or _key("3" * 40), commit, units or _units(), registry or REGISTRY, "2026-11-29")
+    return ml.carry_store(old, name, key or _key("3" * 40), commit, units or _units(), registry or REGISTRY, "2026-11-29",
+                          {} if citations is None else citations)
 
 
 def test_identical_theorem_texts_carry_with_their_original_records(ml):
@@ -133,6 +134,51 @@ def test_a_changed_lean_tree_toolchain_mathlib_or_registry_refuses(ml):
     assert new is None and len(problems) == 1 and "del_equations: PhysVerify.del_verified_meaning in" in problems[0]
     new, problems = _carry(ml, old, registry=dict(reversed(REGISTRY.items())))      # the file's lines in another order
     assert new is None and "order" in problems[0]
+
+
+CITED = {"tvd_x": "PhysVerify.X.tvd_x", "x_bounds": "PhysVerify.X.x_bounds"}
+
+
+def _with_citations(store: dict, cited: dict = CITED, status: str = "accepted", axioms=STD) -> dict:
+    store = copy.deepcopy(store)
+    store["registry"]["citations"] = {k: {"theorem": v, "axioms": list(axioms), "status": status}
+                                      for k, v in cited.items()}
+    return store
+
+
+def test_registry_citations_are_carried_only_when_the_cited_names_are_the_same(ml):
+    """A store whose registry printed the cited theorems carries them with the registry when HEAD cites the same
+    full names. A name HEAD cites that the old registry did not print (a store from before citations, or a newly
+    cited theorem), one it no longer cites, or another full name: refused, a real run (registry + ingest-registry)
+    is needed, so a citation is never carried into a store that did not measure it."""
+    old = _with_citations(_measured(ml))
+    new, problems = _carry(ml, old, citations=CITED)
+    assert problems == [] and new["registry"]["citations"] == old["registry"]["citations"]
+    assert ml.structure_problems(new, "lean_measured_bbbbbbb.json") == []
+    for store, now, named in ((_measured(ml), CITED, "tvd_x: absent in"),
+                              (old, {**CITED, "y": "PhysVerify.Y.y"}, "y: absent in"),
+                              (old, {"tvd_x": CITED["tvd_x"]}, "x_bounds: PhysVerify.X.x_bounds in"),
+                              (old, {**CITED, "tvd_x": "PhysVerify.Z.tvd_x"}, "tvd_x: PhysVerify.X.tvd_x in")):
+        new, problems = _carry(ml, store, citations=now)
+        assert new is None and len(problems) == 1, problems
+        assert problems[0].startswith("registry citations (#print axioms of the cited theorems): ") and named in problems[0]
+    new, problems = _carry(ml, _measured(ml), citations={})      # nothing cited and nothing printed: carried
+    assert problems == [] and "citations" not in new["registry"]
+
+
+def test_structure_problems_reads_the_registry_citations(ml):
+    """Each citation's status is one `ingest-registry` writes (accepted, rejected, error) with a list of axioms, and
+    an accepted one rests on the standard axioms only."""
+    old = _measured(ml)
+    for status, axioms in (("accepted", STD), ("rejected", STD + ["sorryAx"]), ("error", [])):
+        assert ml.structure_problems(_with_citations(old, status=status, axioms=axioms), "lean_measured_aaaaaaa.json") == []
+    for status, axioms in (("accepted", STD + ["sorryAx"]), ("timeout", STD), ("fine", STD)):
+        got = ml.structure_problems(_with_citations(old, status=status, axioms=axioms), "lean_measured_aaaaaaa.json")
+        assert len(got) == 2 and all(x.startswith("registry citation ") for x in got), got
+    bad = _with_citations(old)
+    del bad["registry"]["citations"]["tvd_x"]["axioms"]
+    assert ml.structure_problems(bad, "lean_measured_aaaaaaa.json") == [
+        "registry citation tvd_x: status 'accepted', axioms None"]
 
 
 def test_a_record_that_is_not_its_measurement_refuses(ml):
@@ -234,6 +280,7 @@ def test_the_command_writes_nothing_when_it_refuses(ml, tmp_path, monkeypatch, c
     monkeypatch.setattr(ml, "lean_key", lambda *a: _key("3" * 40))
     monkeypatch.setattr(ml, "_git", lambda *a: NEW_COMMIT)
     monkeypatch.setattr(ml, "meaning_theorems", lambda: REGISTRY)
+    monkeypatch.setattr(ml, "citation_theorems", lambda: {})
     monkeypatch.setattr(ml, "units", lambda: _units({"t_a": "decide"}))
     assert ml.carry(old_path, out) is False and not out.exists()
     printed = capsys.readouterr().out
@@ -298,6 +345,7 @@ def _command(ml, tmp_path, monkeypatch, units):
     monkeypatch.setattr(ml, "lean_key", lambda *a: _key("3" * 40))
     monkeypatch.setattr(ml, "_git", lambda *a: NEW_COMMIT)
     monkeypatch.setattr(ml, "meaning_theorems", lambda: REGISTRY)
+    monkeypatch.setattr(ml, "citation_theorems", lambda: {})
     monkeypatch.setattr(ml, "units", lambda: units)
     return old_path, out
 

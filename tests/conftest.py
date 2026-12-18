@@ -145,3 +145,26 @@ def checked():
             cache[key] = check(spec, *args)
         return copy.deepcopy(cache[key])
     return run
+
+
+STD_AXIOMS = ["Classical.choice", "Quot.sound", "propext"]
+
+
+def fake_lean_store(monkeypatch, tmp_path, citations: dict | None, name: str = "lean_measured_fake001.json") -> Path:
+    """A measured Lean store for physverify/schemes/lean_cite.py to read, in a temporary root: a paper_numbers.py
+    with only its MAIN_STORE line and the store, whose registry citations are `citations` (short name -> entry;
+    None: a registry without a citations block, as the stores before it had). lean_cite.ROOT points there."""
+    from physverify.schemes import lean_cite
+    root = tmp_path / "fake-root"
+    (root / "papers" / "scheme-claims").mkdir(parents=True, exist_ok=True)
+    (root / "papers" / "scheme-claims" / "paper_numbers.py").write_text(f'MAIN_STORE = HERE / "{name}"\n')
+    reg = {"theorems": {}} if citations is None else {"theorems": {}, "citations": citations}
+    (root / "papers" / "scheme-claims" / name).write_text(json.dumps({"registry": reg}))
+    monkeypatch.setattr(lean_cite, "ROOT", root)
+    monkeypatch.setattr(lean_cite, "_cache", {})
+    return root / "papers" / "scheme-claims" / name
+
+
+def accepted(*names, full=lambda n: n, axioms=STD_AXIOMS) -> dict:
+    """Registry citations holding each name accepted under full(name) (the bare name: a file with no namespace)."""
+    return {n: {"theorem": full(n), "axioms": list(axioms), "status": "accepted"} for n in names}
