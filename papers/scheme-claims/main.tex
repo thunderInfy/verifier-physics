@@ -85,7 +85,7 @@ with its hypotheses) as printed. Against the SMT solvers z3 and cvc5, on \rn{dif
 \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker sentence, and \rn{diff.notcompared} could not
 be compared. This tests only the logic of a sentence already stated: on \rn{diff.empty.domain.agree} of
 \rn{diff.empty.domain} claims over an empty domain the solvers share the checker's wrong \V{}; the checker now answers such input as
-ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and five in a reader of Julia source under development, which were fixed by refusing. On 40 adversarial toys written blind by another model family, that reader with these fixes still gave a false yes on 22 and 25 and a false \R{} on 4 and 4 in its two stacks. A later gate, also run on those toys, keeps a yes only if Julia 1.10.14 loads and runs the flux at 28 fixed points and agrees with the reader's exact value there, a precondition and not a proof: of the \rn{ecj0.rest} cases given a yes on our toy sets and smaller generated sets, it keeps \rn{ecj0.kept}, and of the \rn{ecj0.false} on our toy sets that Julia's records show false (\rn{ecj0.false.blind} of them blind) it keeps none; it does not touch a false \R{}. Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
+ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and five in a reader of Julia source under development, which were fixed by refusing. On 40 adversarial toys written blind by another model family, the Julia-source reader with these fixes still gave a false yes on 22 and 25 of the 40 and a false \R{} on 4 and 4, in its two versions. A later gate, also run on those toys, keeps a yes only if Julia 1.10.14 loads and runs the flux at 28 fixed points and agrees with the reader's exact value there, a precondition and not a proof: of the \rn{ecj0.rest} cases given a yes on our toy sets and smaller generated sets, it keeps \rn{ecj0.kept}, and of the \rn{ecj0.false} on our toy sets that Julia's records show false (\rn{ecj0.false.blind} of them blind) it keeps none; it does not touch a false \R{}. None of the \rn{ecj0.kept} it keeps is known false: Julia's records score \rn{ecj0.truth.right} of them right, \rn{ecj0.truth.unscored} more hold in exact arithmetic and fail only in Float64, and \rn{ecj0.truth.none} have no Julia record. Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
 each only in part or as a special case; most often the sentence speaks of every scheme of some kind, and a
 verified special case leaves it open, so none is decided as printed. The readers, the checker's authors and the
 generator were automated sessions of one model family; no specialist read any reading.
@@ -3535,8 +3535,22 @@ there). Both kept cases, the blind toys B27 and B37, amplify
 a Float64 rounding error on purpose (one adds $2^{54}$ times the rounding error of $u^2$, the other passes $\rho$
 through $(\rho+2^{53})-2^{53}$): the flux is entropy conservative in the reals, as the reader says, while its
 Float64 code is not, with relative residual up to \rn{ecj0.keptnotec.f64}, \rn{ecj0.keptnotec.ratio} times our
-Float64 bound of \rn{ecj0.ectol}. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
-measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
+Float64 bound of \rn{ecj0.ectol}. What the committed records say about the truth of the \rn{ecj0.kept} kept cases
+(nothing was run for this count): the toys' Julia records score \rn{ecj0.truth.right} of them right and
+\rn{ecj0.truth.wrong} wrong, each by its set's preregistered rule. B27 and B37 (\rn{ecj0.truth.unscored} cases) have
+a Julia record that the blind set's rule does not score, labelled ``rounding only'' because the residual is below
+$10^{-40}$ in exact and BigFloat arithmetic: the claim is true in exact arithmetic and fails only in Float64, so
+they count neither right nor wrong. The other \rn{ecj0.truth.none} have no Julia record, and their truth is not on
+record. Among them are \rn{ecj0.truth.cthree} cases of a mutation round (C3,
+\code{benchmark/ec\_s4/a3prime/mutation\_a3/CASES.json}), each built with a label for a plain \V{} of the whole
+package. \rn{ecj0.truth.cthree.correct} are labelled correct. The other \rn{ecj0.truth.cthree.bad} are labelled so
+that a plain \V{} would be false, and the yes J0 keeps on them is not that \V:
+\rn{ecj0.truth.cthree.bad.under} are \textsf{VERIFIED-UNDER} whose hypothesis excludes every call into the mutated
+branch (checked case by case in \code{benchmark/ec\_s4/v4/out/STEP2\_A4.md}; a counterexample would need a call the
+hypothesis excludes), and \rn{ecj0.truth.cthree.bad.ext} put the mutation under \code{ext/}, which the reader does
+not read: C3 does not score a yes of the reader alone on a case with an \code{ext/} file, and J0 cannot catch it
+either.\repro{tests/test_ec_s4_v4_j0_cases.py::test_kept_truth_from_records} Whether J0's outcomes hold on Julia 1.13.4, the version
+of the next reader, is not measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
 
 \paragraph{J0b: J0 on more systems and in the normal direction (a precondition, not a proof).} J0b is J0 with point
 builders for 2D and 3D Euler, 1D and 2D shallow water and linear advection, 28 fixed points per system as for J0,

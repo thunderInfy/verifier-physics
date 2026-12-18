@@ -116,6 +116,21 @@ def test_kept_not_ec_is_float64_only():
     assert moved["blind1", "B32", "a4"] == moved["c3", "lm_bad_21", "a4"] == ("VERIFIED-UNDER", "VERIFIED-UNDER", "EC")
 
 
+def test_kept_truth_from_records():
+    """Of the 259 cases J0 keeps outside round 2, the toys' Julia records score 46 right and none wrong; blind1 B27
+    and B37 have a record their set's rule does not score (ROUNDING-ONLY: exact, Float64-only failure); 211 have no
+    Julia record, 66 of them C3 mutation cases with construction labels (18 not 'correct': 13 a4 VERIFIED-UNDER whose
+    H_L / H_S excludes the mutated branch, 5 ext_bad cases read without ext/)."""
+    t = J.kept_truth()
+    assert (t["kept"], t["julia right"], t["julia wrong"], t["julia unscored"], t["no julia record"]) == (
+        259, 46, 0, 2, 211)
+    assert t["unscored names"] == ["blind1 B27", "blind1 B37"]
+    assert t["unscored names"] == J.kept_not_ec()["names"]["rounding"]
+    assert (t["c3"], t["c3 correct"], t["c3 wrong"], t["c3 refuse"]) == (66, 48, 15, 3)
+    assert (t["c3 not correct"], t["c3 not correct under"], t["c3 not correct ext"]) == (18, 13, 5)
+    assert t["kept"] == J.retro()["rest kept"][0]
+
+
 def test_paper_numbers_print_these_counts():
     import sys
     sys.path.insert(0, str(ROOT / "papers" / "scheme-claims"))

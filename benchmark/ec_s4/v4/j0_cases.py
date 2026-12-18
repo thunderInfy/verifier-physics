@@ -298,8 +298,54 @@ def kept_not_ec(path: Path = J0_RESULTS) -> dict:
             "max bigfloat": max(x["bigfloat"] for x in out), "max exact": max(x["exact"] for x in out)}
 
 
+def kept_truth(path: Path = J0_RESULTS) -> dict:
+    """What the committed records say about the truth of each yes J0 keeps outside round 2 (retro()'s 'rest kept'),
+    in cases. Nothing is run. Sources, in order:
+
+    - 'julia right' / 'julia wrong': the toy's Julia record scores the yes (false_yes_before is True or False; f5, a7
+      and blind1 by their preregistered false_verdict, a2x and ix by label == 'reference': j0_report.false_yes).
+    - 'julia unscored': a Julia record exists but its set's rule does not score it (blind1's ROUNDING-ONLY: the
+      residual is below 1e-40 in exact and BigFloat arithmetic, so the claim holds exactly and fails in Float64 only).
+    - 'no julia record': everything else. Of these, the C3 mutation cases carry construction labels from
+      a3prime/mutation_a3/CASES.json ('correct', 'wrong', 'refuse'), which are labels for a plain VERIFIED of the whole
+      package, not Julia records; 'c3 not correct' lists the kept yeses on 'wrong' / 'refuse' with stack and verdict."""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    yes = [r for r in d["rows"] if r["group"] in ("yes", "blind1") and r["verdict"] in YES
+           and not r["set"].startswith("r2")]
+    kept = {k: v for k, v in _cases(yes).items() if _kept(v[0])}
+    by = collections.defaultdict(list)
+    for k, v in kept.items():
+        fy = {r["false_yes_before"] for r in v}
+        assert len(fy) == 1, k          # the stacks agree on the record's score
+        fy = fy.pop()
+        labels = {r["record_julia_label"] for r in v}
+        if fy is not None:
+            by["julia wrong" if fy else "julia right"].append(k)
+        elif labels != {None}:
+            assert labels == {"ROUNDING-ONLY"}, (k, labels)
+            by["julia unscored"].append(k)
+        else:
+            by["no julia record"].append(k)
+    c3 = [k for k in by["no julia record"] if k[0] == "c3"]
+    truth = {k: {r["c3_truth"] for r in kept[k]} for k in c3}
+    assert all(len(t) == 1 for t in truth.values())
+    c3_by = collections.Counter(next(iter(truth[k])) for k in c3)
+    bad = sorted(k for k in c3 if truth[k] != {"correct"})
+    return {"kept": len(kept), **{x: len(by[x]) for x in ("julia right", "julia wrong", "julia unscored",
+                                                         "no julia record")},
+            "julia scored": len(by["julia right"]) + len(by["julia wrong"]),
+            "unscored names": sorted(f"{s} {i}" for s, i in by["julia unscored"]),
+            "c3": len(c3), "c3 correct": c3_by["correct"], "c3 wrong": c3_by["wrong"], "c3 refuse": c3_by["refuse"],
+            "c3 not correct": len(bad),
+            "c3 not correct rows": sorted(f"{i} {r['stack']} {r['verdict']}" for s, i in bad for r in kept[(s, i)]),
+            "c3 not correct under": len([k for k in bad if all(r["verdict"] == "VERIFIED-UNDER" and r["stack"] == "a4"
+                                                               for r in kept[k])]),
+            "c3 not correct ext": len([k for k in bad if k[1].startswith("ext_bad_")])}
+
+
 def counts() -> dict:
-    return {"retro": retro(), "r2 stored": r2_stored(), "refusals": refusals(), "kept not ec": kept_not_ec()}
+    return {"retro": retro(), "r2 stored": r2_stored(), "refusals": refusals(), "kept not ec": kept_not_ec(),
+            "kept truth": kept_truth()}
 
 
 def main() -> int:

@@ -2653,6 +2653,16 @@ def ec_j0() -> dict:
     out["kept not ec ratio"] = f"{k['max float64 rounding'] / k['tolerance']:.1e}"
     assert k["tolerance"] == 1e-10
     out["ec tolerance exp"] = str(round(math.log10(k["tolerance"])))
+    # the truth of the kept yeses outside round 2, from committed records only (j0_cases.kept_truth): scored by a
+    # toy's Julia record, recorded but not scored (rounding only: exact, failing in Float64 only), or no Julia record
+    t = J.kept_truth()
+    assert t["kept"] == c["rest kept"][0]
+    assert t["julia wrong"] == 0 and c["false after"] == 0       # "none of them is known false"
+    assert t["unscored names"] == k["names"]["rounding"]          # the two rounding toys, B27 and B37
+    assert t["julia right"] + t["julia unscored"] + t["no julia record"] == t["kept"]
+    for key in ("julia right", "julia wrong", "julia unscored", "no julia record", "c3", "c3 correct",
+                "c3 not correct", "c3 not correct under", "c3 not correct ext"):
+        out[f"truth {key}"] = str(t[key])
     return out
 
 
@@ -5425,6 +5435,12 @@ NUMBERS = {
         ("over.rows", "over refusals rows"), ("over.noexact", "over no exact"), ("over.retro", "over retro"),
         ("over.rtwos", "over r2s"), ("untested", "untested"), ("untested.rows", "untested rows"),
         ("keptnotec.bignotec", "kept not ec bigfloat not ec"), ("keptnotec.f64", "kept not ec float64"),
+        # the truth of the kept yeses outside round 2 from committed records (j0_cases.kept_truth)
+        ("truth.right", "truth julia right"), ("truth.wrong", "truth julia wrong"),
+        ("truth.unscored", "truth julia unscored"), ("truth.none", "truth no julia record"),
+        ("truth.cthree", "truth c3"), ("truth.cthree.correct", "truth c3 correct"),
+        ("truth.cthree.bad", "truth c3 not correct"), ("truth.cthree.bad.under", "truth c3 not correct under"),
+        ("truth.cthree.bad.ext", "truth c3 not correct ext"),
         # round 2, stored (benchmark/ec_s4/v4/out/r2_stored/): J0 on every yes of the regenerated, stored cases
         ("rtwos.yes", "r2s yes"), ("rtwos.kept", "r2s kept"), ("rtwos.untested", "r2s untested"),
         ("rtwos.nopoints", "r2s no points"), ("rtwos.normal", "r2s normal direction"),

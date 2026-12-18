@@ -5488,7 +5488,20 @@ def test_j0_counts_cases_and_round_two_is_stored():
     assert "Julia 1.10.14" in abstract and "a precondition and not a proof" in abstract
     assert ("of the \\rn{ecj0.rest} cases given a yes on our toy sets and smaller generated sets, it keeps "
             "\\rn{ecj0.kept}, and of the \\rn{ecj0.false} on our toy sets") in abstract
-    work = (ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text()
+    # outsider pass 3: what the records say about the truth of the kept cases (j0_cases.kept_truth), in the abstract
+    # and, with the rounding toys and C3's construction labels, in the J0 paragraph
+    assert (o["truth julia right"], o["truth julia wrong"], o["truth julia unscored"], o["truth no julia record"]) == (
+        "46", "0", "2", "211")
+    assert (o["truth c3"], o["truth c3 correct"], o["truth c3 not correct"], o["truth c3 not correct under"],
+            o["truth c3 not correct ext"]) == ("66", "48", "18", "13", "5")
+    assert ("None of the \\rn{ecj0.kept} it keeps is known false: Julia's records score \\rn{ecj0.truth.right} of "
+            "them right, \\rn{ecj0.truth.unscored} more hold in exact arithmetic and fail only in Float64, and "
+            "\\rn{ecj0.truth.none} have no Julia record.") in abstract
+    for key in ("truth.wrong", "truth.cthree", "truth.cthree.correct", "truth.cthree.bad", "truth.cthree.bad.under",
+                "truth.cthree.bad.ext"):
+        assert f"\\rn{{ecj0.{key}}}" in para, key
+    assert "the claim is true in exact arithmetic and fails only in Float64" in para
+    work =(ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text()
     wab = work[work.index("\\begin{abstract}"):work.index("\\end{abstract}")]
     assert "round" not in wab.lower() and "Julia" not in wab
     # since review round 2 the workshop paper cites no J0b count (the reader is outside it); its supplement cites
