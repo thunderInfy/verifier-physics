@@ -14,10 +14,10 @@ from fractions import Fraction as F
 from pathlib import Path
 
 import pytest
-from sw_corpus import SOLVERS, corpus, root, state_speed, step
+from sw_corpus import SOLVERS, corpus, root, state_speed, step, wet
 
 from physverify.expr import intern
-from physverify.schemes import replay, systems
+from physverify.schemes import replay, sw_lean, systems
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {"roe": ROOT / "specs/shallow-water/broken-shallow-water-roe-order1.json",
@@ -105,3 +105,30 @@ def test_negative_control_perturbed_flux_is_caught(k):
             continue
         differ += mine != {"h": got["h"], "m": got["m"]}
     assert differ >= 10
+
+
+@pytest.mark.parametrize("bound", ["211/360", "1/2", "1/1000", "1/1000000", F(1, 2**127)])
+def test_constructed_periodic_step(bound):
+    spec = _spec("roe")
+    w = sw_lean.depth_positivity_exact(spec, bound)["witness"]["counterexample"]
+    r, b = w["r"], w["b"]
+    U = r*b*(r - 1)
+    D = F((r + 1)*U - b*(r*r - 1), 2)
+    pt = {k: F(x) for k, x in w["state"].items()}
+    lam = pt["lam"]
+    assert pt["g"] == 1 and lam == 2/D > 0 and r*r + 1 == 2*b*b
+    h, m = ([pt[k + slot] for slot in systems.SLOTS] for k in ("h", "m"))
+    assert h == [1, 1, r*r] and m == [-U, -U, r*U] and not wet(h, m)
+    cfl = [lam*(abs(y/x) + root(x)) for x, y in zip(h, m)]
+    assert list(map(F, w["cfl_numbers"])) == cfl and max(cfl) <= F(bound)
+    for solver in SPECS:
+        got = step(SOLVERS[solver], h, m, lam)
+        assert got["cflmax"] == max(cfl)
+        assert spec_step(_spec(solver), h, m, lam) == {"h": got["h"], "m": got["m"]}
+        if solver == "roe":
+            E = (r + 1)*U - D
+            assert got["h"] == [1 + lam*E, F(w["h_i^{n+1}"]), r*r - lam*(E - D)]
+            assert got["h"][1] == -1
+            assert got["m"] == [-U + lam*b*E, -U + lam*b*D, r*U - lam*b*(E + D)]
+        else:
+            assert min(got["h"]) > 0

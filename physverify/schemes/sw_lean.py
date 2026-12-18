@@ -1,4 +1,4 @@
-"""Depth positivity for PyClaw's order-1 shallow-water steps (specs/shallow-water/): a supplied witness, a Lean route.
+"""Depth positivity for PyClaw's order-1 shallow-water steps (specs/shallow-water/): two witnesses and a Lean route.
 
 `systems.depth_positivity_exact` decides the claim for fluxes it can write as polynomials in the depths and
 velocities. The Roe and HLL fluxes of riemann/shallow_1D_py.py divide by square roots (sqrt(hL) + sqrt(hR),
@@ -12,6 +12,8 @@ Then:
   Fractions (every square root there is of a rational square); the row says "supplied (SCOPE.md R3)". Constant
   extension of the stencil gives positive periodic data whose first step has h <= 0, as for the searched
   counterexamples of depth_positivity_exact. The Roe step gives h_1^{n+1} = -121/400.
+- For 0 < c < 1, construct a three-cell candidate for the pinned Roe flux (efix off). Only replay of the
+  spec update at the reported state and complete denominator evidence can give REFUTED.
 - VERIFIED only by `lean_citation`: the spec is the pinned HLL flux (pde, numerical_flux equal as parsed
   expressions, no params), c <= 1, and lean_cite.kernel_checked holds for `pyclaw_hll_depth_pos` and the lemmas
   it rests on (CITED): the registry citations of the measured Lean store (MAIN_STORE) hold each accepted by the
@@ -22,7 +24,7 @@ Then:
 The spec's denominators (square roots, s1 - s2) are 0 at no state of h > 0, g > 0, but they are not monomials, so
 the partial-domain rule of schemes/__init__.py would make both rows UNKNOWN. Each row therefore lists every written
 denominator under SETTLED with why it is non-zero (`_settled` there keeps the row only if the list is complete):
-the R3 row with its exact values at both interfaces and the three cells (`settled_at`), the Lean row with the
+each refutation with its exact values at both interfaces and the three cells (`settled_at`), the Lean row with the
 argument for the pinned HLL flux (`settled_hll`: a depth or its square root; s1 - s2 <= -2 cbar < 0).
 
 The CFL number here is the verifier's state CFL, lam * max_j (|u_j| + sqrt(g h_j)), not PyClaw's Courant number
@@ -35,9 +37,10 @@ from __future__ import annotations
 from fractions import Fraction
 from pathlib import Path
 
+from .. import limits
 from ..defined import as_written
 from ..expr import intern, parse, to_str, variables
-from . import SETTLED, _denominators, checks, lean_cite, replay, systems
+from . import SETTLED, _denominators, checks, lean_cite, replay, sw_flux, systems
 from .checks import REFUTED, UNKNOWN, VERIFIED, result
 
 AWAITS = "awaits pyclaw_hll_depth_pos (Lean)"
@@ -58,6 +61,13 @@ _QM = f"((mR^2/hR + g*hR^2/2 - (mL^2/hL + g*hL^2/2) - {_S2}*mR + {_S1}*mL)/({_S1
 PINNED = {"state": ["h", "m"], "flux": ["m", "m^2/h + g*h^2/2"],
           "numerical_flux": [f"mL + min({_S1}, 0)*({_QH} - hL) + min({_S2}, 0)*(hR - {_QH})",
                              f"mL^2/hL + g*hL^2/2 + min({_S1}, 0)*({_QM} - mL) + min({_S2}, 0)*(mR - {_QM})"]}
+
+# Roe with efix off. Each left-going depth fluctuation contributes its speed times as much momentum.
+_SLOW, _FAST = f"({_UBAR} - {_CBAR})", f"({_UBAR} + {_CBAR})"
+_LEFT1 = f"min({_SLOW}, 0)*(-(mR - mL) + {_FAST}*(hR - hL))/(2*{_CBAR})"
+_LEFT2 = f"min({_FAST}, 0)*((mR - mL) - {_SLOW}*(hR - hL))/(2*{_CBAR})"
+ROE_FLUX = [f"mL + {_LEFT1} + {_LEFT2}", f"mL^2/hL + g*hL^2/2 + {_LEFT1}*{_SLOW} + {_LEFT2}*{_FAST}"]
+ROE_MAX_BITS = 128
 
 SUPPLIED = "supplied (SCOPE.md R3)"
 # R3's stencil cells 0, 1, 2 (i = 1) in the slots of depth_positivity_exact, and the state CFL bound it needs.
@@ -170,16 +180,77 @@ def _r3(spec: dict, row: dict, c: Fraction) -> dict | None:
                   wit, assumptions)
 
 
+def _roe_candidate(c: Fraction) -> dict | None:
+    """First admissible pair. The caller caps L so r < 7**(L+1) and even r**4 fits in 467 decimal digits."""
+    r, b = 7, 5
+    for _ in range(c.denominator.bit_length() + 1):
+        U = r * b * (r - 1)
+        D = b * (r - 1)**2 * (r + 1) // 2
+        if 2 * (U + 1) * c.denominator <= c.numerator * D:
+            lam = Fraction(2, D)
+            pt = dict(g=1, lam=lam, hm1=1, mm1=-U, h0=1, m0=-U, hp1=r * r, mp1=r * U)
+            speeds = (U + 1, U + 1, b * (r - 1) + r)
+            return {"r": r, "b": b, "state": checks._fmt(pt), "h_i^{n+1}": "-1",
+                    "cfl_numbers": [str(lam * s) for s in speeds]}
+        r, b = 3 * r + 4 * b, 2 * r + 3 * b
+    return None
+
+
+def _constructed_roe(spec: dict, claim: str, c: Fraction) -> dict | None:
+    """Only for 0 < c < 1. Return None for any other PDE, domain or update."""
+    if not sw_flux._in_scope(spec):
+        return None
+    sys = systems.read(spec)
+    if sys["flux"] != list(map(parse, PINNED["flux"])) or sys["nf"] != list(map(parse, ROE_FLUX)):
+        return None
+    check = "depth_positivity_exact"
+    # r more than triples and 2(U+1)/D < 4/(r-1), so L iterations suffice for c >= 1/q.
+    if c.denominator.bit_length() > ROE_MAX_BITS:
+        return result(check, UNKNOWN, claim, f"Roe construction limited to {ROE_MAX_BITS}-bit CFL denominators")
+    try:
+        hit = _roe_candidate(c)
+        if hit is None:
+            raise replay.Failed("Roe construction exhausted its pair bound")
+        systems._replay_depth(sys["update"][0], hit, c)
+        pt = {k: Fraction(v) for k, v in hit["state"].items()}
+        r, b = hit["r"], hit["b"]
+        if not (r > b > 0 and pt["hp1"] == r * r == 2 * b * b - 1 and pt["g"] == 1 and hit["h_i^{n+1}"] == "-1"):
+            raise replay.Failed("inconsistent constructed Roe witness")
+        for j, reported in zip(systems.SLOTS, hit["cfl_numbers"], strict=True):
+            measured = replay.value(parse(f"lam*(abs(m{j}/h{j}) + sqrt(g*h{j}))"), pt)
+            replay.agree(f"state CFL at {j}", reported, measured)
+        # Only evaluate the pinned divisors at these potentially large states.
+        written = _denominators(spec)
+        if written != _denominators({"pde": spec["pde"], "scheme": spec["scheme"]}):
+            raise replay.Failed("additional written denominators outside the Roe fluxes")
+        evidence = settled_at(spec, pt)
+        if (not isinstance(evidence, dict) or not evidence or evidence.keys() != written.keys()
+                or not all(isinstance(v, str) and v.strip() for v in evidence.values())):
+            raise replay.Failed("incomplete denominator evidence for the constructed Roe stencil")
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed(check, ex, claim)
+    return result(check, REFUTED, claim,
+                  f"Constructed periodic Roe stencil with g = 1 and positive depths. State CFL numbers "
+                  f"{hit['cfl_numbers']} <= {c}. Replaying the spec update gives h_i^{{n+1}} = {hit['h_i^{n+1}']} "
+                  "in the middle cell (index 1). The expanding interface has a dry exact middle.",
+                  {"counterexample": {**hit, "source": "constructed", SETTLED: evidence}})
+
+
 def depth_positivity_exact(spec: dict, cfl=None) -> dict:
-    """systems.depth_positivity_exact, then (on its UNKNOWN rows only) the witness R3 and the Lean route above."""
-    row = systems.depth_positivity_exact(spec, cfl)
+    """systems.depth_positivity_exact, then (on its UNKNOWN rows only) the witnesses and the Lean route above."""
     c = cfl if cfl is not None else spec.get("claims", {}).get("riemann", {}).get("cfl")
+    # Direct calls can bypass the public reader's exponent and printing limits.
+    if isinstance(c, str):
+        limits.decimal_exponent_ok(c)
+    elif isinstance(c, Fraction):
+        limits.printable(c)
+    row = systems.depth_positivity_exact(spec, cfl)
     if row["status"] != UNKNOWN or not _applies(spec, c):
         return row
     c = Fraction(c)
-    refuted = _r3(spec, row, c)
-    if refuted is not None:
-        return refuted
+    witness = _r3(spec, row, c) if c >= R3_CFL else _constructed_roe(spec, row["claim"], c)
+    if witness is not None:
+        return witness
     name, store, how = lean_citation(spec, c)
     assumptions = row.get("assumptions") or []
     if name is None:

@@ -21,8 +21,8 @@ from pathlib import Path
 import pytest
 
 from conftest import STD_AXIOMS, accepted, fake_lean_store
-from physverify import schemes
-from physverify.schemes import checks, sw_lean
+from physverify import limits, schemes
+from physverify.schemes import checks, replay, sw_lean, systems
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {"roe": ROOT / "specs/shallow-water/broken-shallow-water-roe-order1.json",
@@ -107,8 +107,10 @@ def test_claim_verdicts(checked):
     assert rows["hll"]["depth_positivity_exact"] == ("VERIFIED" if hll_proved() else "UNKNOWN")
 
 
-def test_roe_refuted_by_supplied_r3(no_lean):
+@pytest.mark.parametrize("bound", ["1", "3/2"])
+def test_roe_refuted_by_supplied_r3(no_lean, bound):
     spec = _spec("roe")
+    spec["claims"]["riemann"]["cfl"] = bound
     r = _row(spec)
     assert r["status"] == checks.REFUTED
     w = r["witness"]["counterexample"]
@@ -214,8 +216,136 @@ def test_roe_never_verified(fake_lean):
     assert _row(spec)["status"] == checks.REFUTED
     spec["claims"]["riemann"]["cfl"] = "1/2"                             # R3 needs state CFL 1: not tried
     r = _row(spec)
-    assert r["status"] == checks.UNKNOWN and "needs a state CFL of 1" in r["detail"]
-    assert "not the pinned HLL flux" in r["detail"]
+    assert r["status"] == checks.REFUTED
+    assert r["witness"]["counterexample"]["source"] == "constructed"
+
+
+@pytest.mark.parametrize("bound,r", [("1/2", 41), ("1/1000", 8119), ("1/1000000", 9369319)])
+@pytest.mark.parametrize("solver,want", [("roe", "REFUTED"), ("hll", "VERIFIED")])
+def test_smaller_cfl_public_claim(solver, want, bound, r):
+    spec = _spec(solver)
+    spec["claims"]["riemann"]["cfl"] = bound
+    direct = sw_lean.depth_positivity_exact(spec)
+    report = schemes.check(spec, riemann_grids=(10, 20))
+    rows = {row["check"]: row for row in report["checks"]}
+    empirical, exact = rows["depth_positivity"], rows["depth_positivity_exact"]
+    assert empirical["status"] == checks.UNKNOWN
+    assert empirical["detail"].count("outside the claim") == 2
+    for lam in ("2/5", "37/100"):
+        assert f"dt/dx = {lam}: observed CFL number above {bound} at N = [10, 20]" in empirical["detail"]
+    assert exact["status"] == direct["status"] == want
+    assert exact["guarantee"] == checks.EXACT and exact["witness"] == direct["witness"]
+    [claim] = report["claims"]
+    assert claim["claim"] == "positive_depth_under_cfl"
+    assert (claim["verdict"], claim["guarantee"], claim["decided_by"]) == (want, "exact", ["depth_positivity_exact"])
+    if solver == "roe":
+        w = exact["witness"]["counterexample"]
+        assert (w["source"], w["r"], w["h_i^{n+1}"]) == ("constructed", r, "-1")
+        assert set(w[schemes.SETTLED]) == set(schemes._denominators(spec))
+        assert "index 1" in exact["detail"]
+        assert all("z_j" not in a for a in exact["assumptions"] + claim["assumes"])
+        assert "the certificate keeps" not in schemes.render(spec, report)
+    else:
+        assert exact["witness"]["lean theorem"] == sw_lean.THEOREM
+
+
+def test_roe_limit_and_switch(monkeypatch):
+    spec = _spec("roe")
+    run = lambda c: sw_lean.depth_positivity_exact(spec, c)
+    threshold = F(211, 360)
+    for c, r in ((threshold, 7), (threshold - F(1, 10**30), 41)):
+        hit = run(c)["witness"]["counterexample"]
+        assert hit["r"] == r and max(map(F, hit["cfl_numbers"])) <= c
+    assert sw_lean.ROE_MAX_BITS == 128
+    assert run(F(1, 2**127))["status"] == checks.REFUTED
+    monkeypatch.setattr(sw_lean, "_roe_candidate", lambda c: pytest.fail("past the construction limit"))
+    for c in (F(1, 2**128), F(2**128 - 1, 2**128), "1/" + "9"*600):
+        row = run(c)
+        assert row["status"] == checks.UNKNOWN and "Roe construction limited" in row["detail"]
+        assert sw_lean.AWAITS not in row["detail"]
+    with pytest.raises(limits.OutsideBounds):
+        run("1e-301")
+
+
+def test_roe_pin_uses_trees():
+    spec = _spec("roe")
+    spec["name"] = "other name"
+    spec["scheme"]["numerical_flux"][1] = "(" + spec["scheme"]["numerical_flux"][1].replace("^", "**") + ")"
+    assert sw_lean.depth_positivity_exact(spec, "1/2")["status"] == checks.REFUTED
+
+
+@pytest.mark.parametrize("edit", ["momentum", "depth", "pde", "params", "update", "domain", "divisor"])
+def test_constructed_route_refuses_edits(edit):
+    spec = _spec("roe")
+    if edit == "momentum":
+        spec["scheme"]["numerical_flux"][1] = "mL"
+    elif edit == "depth":
+        spec["scheme"]["numerical_flux"][0] += " + 0"
+    elif edit == "pde":
+        spec["pde"]["flux"][1] += " + 0"
+    elif edit == "params":
+        spec["params"] = {"g": "1"}
+    elif edit == "update":
+        spec["scheme"]["update"] = ["h0", "m0"]
+    elif edit == "domain":
+        spec["pde"]["domain"]["m"] = "positive"
+    else:
+        spec["claims"]["other"] = "1/missing"
+    assert sw_lean.depth_positivity_exact(spec, "1/2")["status"] == checks.UNKNOWN
+
+
+def test_no_positive_bound_or_depth():
+    spec = _spec("roe")
+    for c in ("0", "-1/2"):
+        assert sw_lean.depth_positivity_exact(spec, c)["status"] == checks.UNKNOWN
+    del spec["pde"]["domain"]
+    assert sw_lean.depth_positivity_exact(spec, "1/2")["status"] == checks.NOT_APPLICABLE
+
+
+@pytest.mark.parametrize("fault", ["cfl", "depth", "r", "lam", "g", "hp1", "over", "missing"])
+def test_corrupt_roe_candidate(monkeypatch, fault):
+    c = F(1, 2)
+    hit = sw_lean._roe_candidate(c)
+    if fault == "cfl":
+        hit["cfl_numbers"][2] = "0"
+    elif fault == "depth":
+        hit["h_i^{n+1}"] = "-2"
+    elif fault == "r":
+        hit["r"] += 1
+    elif fault == "over":
+        hit = sw_lean._roe_candidate(F(3, 4))  # real negative depth, CFL above the claimed half
+    elif fault == "missing":
+        hit = None
+    else:
+        hit["state"][fault] = "0"
+    monkeypatch.setattr(sw_lean, "_roe_candidate", lambda _: hit)
+    row = sw_lean.depth_positivity_exact(_spec("roe"), c)
+    assert row["status"] == checks.UNKNOWN and "not confirmed" in row["detail"]
+
+
+@pytest.mark.parametrize("fault", ["replay", "none", "partial", "empty"])
+def test_constructed_route_needs_replay_and_evidence(monkeypatch, fault):
+    settle = sw_lean.settled_at
+
+    def broken(spec, pt):
+        evidence = settle(spec, pt)
+        if fault == "partial":
+            evidence.popitem()
+        elif fault == "empty":
+            evidence["h"] = ""
+        else:
+            return None
+        return evidence
+
+    def failed(*args):
+        raise replay.Failed("forced failure")
+
+    if fault == "replay":
+        monkeypatch.setattr(systems, "_replay_depth", failed)
+    else:
+        monkeypatch.setattr(sw_lean, "settled_at", broken)
+    row = sw_lean.depth_positivity_exact(_spec("roe"), "1/2")
+    assert row["status"] == checks.UNKNOWN and "not confirmed" in row["detail"]
 
 
 def test_perturbed_hll_is_not_pinned(fake_lean):
