@@ -33,7 +33,8 @@ from itertools import product
 
 import numpy as np
 
-from ..defined import denominators
+from .. import limits
+from ..defined import denominators, monomial_in
 from ..expr import E, diff, intern, lit, parse, substitute, var, variables as expr_variables
 from . import checks, poly as P, replay, sw_flux
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
@@ -514,6 +515,9 @@ def riemann_studies(spec: dict, grids=None) -> list[dict]:
         why = "the exact Riemann solver is for shallow water f = (m, m^2/h + g h^2/2) only"
         return [_emp("depth_positivity", UNKNOWN, pos_claim, why), _emp("riemann_l1", UNKNOWN, l1_claim, why)]
     sys = read(spec)
+    # A cancelled free input still reaches the grid evaluator. Do not lose the exact row to a KeyError.
+    if why := _stencil_error(sys):
+        return [_emp("depth_positivity", UNKNOWN, pos_claim, why), _emp("riemann_l1", UNKNOWN, l1_claim, why)]
     Hs = [substitute(H, {"g": lit(g)}) for H in sys["update"]]
     table, pos, l1 = [], [], []
     for k in cases:
@@ -579,8 +583,91 @@ def _emp(check, status, claim, detail, witness=None, assumptions=()):
 # ---------------------------------------------------------------- exact depth positivity (one induction step)
 
 DEPTH = ("hm1", "h0", "hp1")
-STEP_N = ("g",) + DEPTH                 # the only variables ever declared positive here: step-n depths and g
+STEP_N = ("g",) + DEPTH                 # only step-n depths and g, never an updated depth
+_STEP_INPUTS = {*STEP_N, "mm1", "m0", "mp1", "lam"}
 DEPTH_EPS = Fraction(1, 1024)
+
+
+def _stencil_error(sys: dict) -> str | None:
+    if len(sys["update"]) != 2:
+        return "the step needs both a depth and a momentum update"
+    for component, e in zip(("depth", "momentum"), sys["update"]):
+        stray = expr_variables(e) - _STEP_INPUTS
+        if stray:
+            return f"the {component} update uses {sorted(stray)}, which are not step-n stencil data"
+    return None
+
+
+def _depth_system(spec: dict) -> dict:
+    """Check the bindings before normalizing either component. An interface cannot read a stencil slot."""
+    sys = read(spec)
+    if why := _stencil_error(sys):
+        raise P.Undecided(why)
+    if sys["domain"] != {"h"}:
+        raise P.Undecided("the depth induction assumes positive depths and unrestricted momenta")
+    for i, component in enumerate(("depth", "momentum")):
+        stray = expr_variables(sys["flux"][i]) - {"h", "m", "g"}
+        if stray:
+            raise P.Undecided(f"the physical {component} flux uses unbound inputs {sorted(stray)}")
+        if sys["nf"] is not None:
+            stray = expr_variables(sys["nf"][i]) - {"hL", "mL", "hR", "mR", "g", "lam"}
+            if stray:
+                raise P.Undecided(f"the {component} flux uses {sorted(stray)} outside its interface inputs")
+    return sys
+
+
+def _real_update(e: E) -> bool:
+    """Sufficient for every step-n input. Polynomial identities alone assume nonzero divisors."""
+    positive = (*STEP_N, "lam")
+    try:
+        divisors = (x.args[-1] for x in sw_flux._nodes(e)
+                    if x.kind == "div" or (x.kind == "powi" and x.q < 0))
+        if all(monomial_in(d, positive) for d in divisors):
+            # Recurses into every factor, including under zero. Covers sqrt(m^2/h^2).
+            P.from_expr(e, positive=positive)
+            return True
+        # Divisions by roots and the HLL speed gap need the explicit real-domain argument.
+        sw_flux._audit_trees([(e, _STEP_INPUTS)], positive)
+        return True
+    except (P.Undecided, sw_flux._Undecided):
+        return False
+
+
+def _replay_extension(e: E, state: dict) -> None:
+    """Check the written component on each physical cell of a|b|c with constant ghost cells."""
+    pt = {k: Fraction(v) for k, v in state.items()}
+    e = intern(e)
+    for slots in (("m1", "m1", "0"), SLOTS, ("0", "p1", "p1")):
+        env = {**pt, **{k + j: pt[k + s] for k in ("h", "m") for j, s in zip(SLOTS, slots)}}
+        memo = {}
+        for x in sw_flux._nodes(e):
+            if x.kind == "powi":
+                limits.power_ok(x.q, "depth witness")
+            v = replay.evaluate(x, env, memo)
+            if v is None:
+                raise replay.Failed("no exact value on the constant extension of the stencil")
+            limits.coefficient_ok(v, "depth witness")
+
+
+def _guard_depth_step(spec: dict, sys: dict, row: dict) -> dict:
+    """A projected depth decision requires a real vector step, at least at the refuting data."""
+    for component, e in zip(("depth", "momentum"), sys["update"], strict=True):
+        if _real_update(e):
+            continue
+        if row["status"] == REFUTED:
+            try:
+                _replay_extension(e, row["witness"]["counterexample"]["state"])
+                continue
+            except (replay.Failed, replay.OutsideFragment, sw_flux._Undecided):
+                pass
+        # Keep the partial-domain rule's precedence for a denominator with a known zero.
+        from . import partial_domain_row, undefined_state
+        if zero := undefined_state(spec):
+            return partial_domain_row(row, *zero)
+        where = "at the witness and its constant extension" if row["status"] == REFUTED else "on all step-n inputs"
+        return result(row["check"], UNKNOWN, row["claim"], f"cannot establish a real {component} update {where}",
+                      assumptions=row["assumptions"])
+    return row
 
 
 def _sqrt_root(p: P.Poly) -> P.Poly | None:
@@ -849,11 +936,8 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
                    "the certificate keeps only z_j = lam*sqrt(g h_j) > 0 (it forgets z_j^2 = lam^2 g h_j): a weaker "
                    "hypothesis, so a stronger theorem"]
     try:
-        e = read(spec)["update"][0]
-        stray = expr_variables(e) - set(STEP_N) - {"mm1", "m0", "mp1", "lam"}
-        if stray:
-            return result("depth_positivity_exact", UNKNOWN, claim, f"the depth update uses {sorted(stray)}, which "
-                          "are not step-n stencil data", assumptions=assumptions)
+        sys = _depth_system(spec)
+        e = sys["update"][0]
         H = P.from_expr(e, positive=STEP_N)
         cells, roots = _depth_cells(substitute(e, {f"m{j}": E("mul", (var(f"h{j}"), var(f"u{j}"))) for j in SLOTS}))
     except P.Undecided as ex:
@@ -894,9 +978,10 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
     except P.Undecided as ex:
         return result("depth_positivity_exact", UNKNOWN, claim, str(ex), wit, assumptions)
     if not failed:
-        return result("depth_positivity_exact", VERIFIED, claim,
-                      f"on each of {len(cells)} closed sign cells h_i^{{n+1}} = sum_j c_j h_j^n with every c_j >= 0 and "
-                      "sum_j c_j > 0 on the CFL region (certificates below), so h_i^{n+1} > 0", wit, assumptions)
+        row = result("depth_positivity_exact", VERIFIED, claim,
+                     f"on each of {len(cells)} closed sign cells h_i^{{n+1}} = sum_j c_j h_j^n with every c_j >= 0 and "
+                     "sum_j c_j > 0 on the CFL region (certificates below), so h_i^{n+1} > 0", wit, assumptions)
+        return _guard_depth_step(spec, sys, row)
     hit = _depth_point(H, c)
     if hit:
         try:
@@ -904,9 +989,10 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
         except checks.NOT_CONFIRMED as ex:
             return checks.unconfirmed("depth_positivity_exact", ex, claim, wit, assumptions)
         wit["counterexample"] = hit
-        return result("depth_positivity_exact", REFUTED, claim,
-                      f"h_i^{{n+1}} = {hit['h_i^{n+1}']} <= 0 at the exact positive stencil state {hit['state']} "
-                      f"with CFL numbers {hit['cfl_numbers']} <= {c}", wit, assumptions)
+        row = result("depth_positivity_exact", REFUTED, claim,
+                     f"h_i^{{n+1}} = {hit['h_i^{n+1}']} <= 0 at the exact positive stencil state {hit['state']} "
+                     f"with CFL numbers {hit['cfl_numbers']} <= {c}", wit, assumptions)
+        return _guard_depth_step(spec, sys, row)
     return result("depth_positivity_exact", UNKNOWN, claim, f"no certificate (cell {len(wit['cells'])}: {failed[0]}) "
                   "and no exact counterexample found", wit, assumptions)
 

@@ -40,7 +40,7 @@ from pathlib import Path
 from .. import limits
 from ..defined import as_written
 from ..expr import intern, parse, to_str, variables
-from . import SETTLED, _denominators, checks, lean_cite, replay, sw_flux, systems
+from . import SETTLED, _denominators, checks, lean_cite, poly, replay, sw_flux, systems
 from .checks import REFUTED, UNKNOWN, VERIFIED, result
 
 AWAITS = "awaits pyclaw_hll_depth_pos (Lean)"
@@ -150,12 +150,12 @@ def settled_hll(spec: dict) -> dict | None:
     return {t: why[t] for t in written} if set(written) <= set(why) else None
 
 
-def _r3(spec: dict, row: dict, c: Fraction) -> dict | None:
+def _r3(spec: dict, sys: dict, row: dict, c: Fraction) -> dict | None:
     """The REFUTED row from R3, an unconfirmed row if the replay disagrees, or None if R3 is no witness here."""
     if c < R3_CFL:
         return None
     try:
-        e = systems.read(spec)["update"][0]
+        e = sys["update"][0]
         pt = {k: Fraction(v) for k, v in R3.items()}
         v = replay.value(intern(e), pt)
     except Exception:                                             # noqa: BLE001 (no exact value: not a witness)
@@ -171,7 +171,10 @@ def _r3(spec: dict, row: dict, c: Fraction) -> dict | None:
     except checks.NOT_CONFIRMED as ex:
         return checks.unconfirmed("depth_positivity_exact", ex, claim, wit, assumptions)
     wit["counterexample"] = {**hit, "source": SUPPLIED}
-    settled = settled_at(spec, pt)
+    try:
+        settled = settled_at(spec, pt)
+    except replay.OutsideFragment as ex:
+        return checks.unconfirmed("depth_positivity_exact", ex, claim, assumptions=assumptions)
     if settled is not None:
         wit["counterexample"][SETTLED] = settled
     return result("depth_positivity_exact", REFUTED, claim,
@@ -201,11 +204,10 @@ def _roe_candidate(c: Fraction) -> dict:
     raise _RoeBudgetExhausted
 
 
-def _constructed_roe(spec: dict, claim: str, c: Fraction) -> dict | None:
+def _constructed_roe(spec: dict, sys: dict, claim: str, c: Fraction) -> dict | None:
     """Only for 0 < c < 1. Return None for any other PDE, domain or update."""
     if not sw_flux._in_scope(spec):
         return None
-    sys = systems.read(spec)
     if sys["flux"] != list(map(parse, PINNED["flux"])) or sys["nf"] != list(map(parse, ROE_FLUX)):
         return None
     check = "depth_positivity_exact"
@@ -253,9 +255,13 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
     if row["status"] != UNKNOWN or not _applies(spec, c):
         return row
     c = Fraction(c)
-    witness = _r3(spec, row, c) if c >= R3_CFL else _constructed_roe(spec, row["claim"], c)
+    try:
+        sys = systems._depth_system(spec)
+    except poly.Undecided:
+        return row
+    witness = _r3(spec, sys, row, c) if c >= R3_CFL else _constructed_roe(spec, sys, row["claim"], c)
     if witness is not None:
-        return witness
+        return systems._guard_depth_step(spec, sys, witness) if witness["status"] == REFUTED else witness
     name, store, how = lean_citation(spec, c)
     assumptions = row.get("assumptions") or []
     if name is None:
@@ -263,8 +269,9 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
         return result("depth_positivity_exact", UNKNOWN, row["claim"],
                       f"{AWAITS}: {row['detail']}; the witness R3 {r3}, and no sampled or searched check gives "
                       f"VERIFIED ({how})", row.get("witness"), assumptions)
-    return result("depth_positivity_exact", VERIFIED, row["claim"], f"by {name}: {how}",
-                  {"lean theorem": name, "rests on": list(SUPPORT), "measured store": store,
-                   SETTLED: settled_hll(spec)},
-                  assumptions + ["the CFL number is the state CFL lam*max_j (|u_j| + sqrt(g h_j)), not PyClaw's "
-                                 "Courant number"])
+    verified = result("depth_positivity_exact", VERIFIED, row["claim"], f"by {name}: {how}",
+                      {"lean theorem": name, "rests on": list(SUPPORT), "measured store": store,
+                       SETTLED: settled_hll(spec)},
+                      assumptions + ["the CFL number is the state CFL lam*max_j (|u_j| + sqrt(g h_j)), "
+                                     "not PyClaw's Courant number"])
+    return systems._guard_depth_step(spec, sys, verified)

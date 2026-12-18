@@ -77,13 +77,8 @@ def _gap(d, positive):
     raise _Undecided
 
 
-def _audit(spec, sys):
-    """Every occurrence, including zero multiples, before identifying atoms or cancelling."""
-    if any(len(t) > 8192 for t in spec["pde"]["flux"] + spec["scheme"]["numerical_flux"]):
-        raise _Undecided
-    inputs = [(e, {"h", "m", "g"}) for e in sys["flux"]]
-    inputs += [(e, {"hL", "mL", "hR", "mR", "g"}) for e in sys["nf"]]
-    inputs += [(e, set()) for _, e in schemes.expressions({"claims": spec.get("claims", {})}, strict=True)]
+def _audit_trees(inputs, positive_names):
+    """Prove the supplied expressions real, with only the given variables strictly positive."""
     positive, den, rad = {}, {}, {}
     for tree, allowed in inputs:
         for e in _nodes(tree):
@@ -91,7 +86,7 @@ def _audit(spec, sys):
             if k == "var":
                 if e.name not in allowed:
                     raise _Undecided
-                if e.name in {"h", "hL", "hR", "g"}:
+                if e.name in positive_names:
                     positive[e] = "domain"
             elif k == "lit":
                 limits.coefficient_ok(e.q, "shallow-water flux literal")
@@ -114,6 +109,17 @@ def _audit(spec, sys):
                     positive[e] = {"add": "sum", "mul": "product", "div": "quotient"}[k] + " of positives"
             elif k not in ("neg", "sub") and not (k == "powi" and e.q == 2):
                 raise _Undecided
+    return den, rad
+
+
+def _audit(spec, sys):
+    """Every occurrence, including zero multiples, before identifying atoms or cancelling."""
+    if any(len(t) > 8192 for t in spec["pde"]["flux"] + spec["scheme"]["numerical_flux"]):
+        raise _Undecided
+    inputs = [(e, {"h", "m", "g"}) for e in sys["flux"]]
+    inputs += [(e, {"hL", "mL", "hR", "mR", "g"}) for e in sys["nf"]]
+    inputs += [(e, set()) for _, e in schemes.expressions({"claims": spec.get("claims", {})}, strict=True)]
+    den, rad = _audit_trees(inputs, {"h", "hL", "hR", "g"})
 
     # Text is only the guard's index. Refuse collisions and require the same actual divisor trees.
     written = {defined.as_written(d): d for d in den}

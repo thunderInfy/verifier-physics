@@ -22,6 +22,7 @@ import pytest
 
 from conftest import STD_AXIOMS, accepted, fake_lean_store
 from physverify import limits, schemes
+from physverify.expr import E, parse
 from physverify.schemes import checks, replay, sw_lean, systems
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -441,3 +442,13 @@ def test_pinned_flux_is_the_spec_file():
     spec = json.loads(SPECS["hll"].read_text())
     assert spec["scheme"]["numerical_flux"] == sw_lean.PINNED["numerical_flux"]
     assert spec["pde"]["flux"] == sw_lean.PINNED["flux"]
+
+
+@pytest.mark.parametrize("solver", ["roe", "hll"])
+def test_pinned_routes_require_real_reader_update(fake_lean, monkeypatch, solver):
+    spec = _spec(solver)
+    sys = systems.read(spec)
+    sys["update"][1] = E("add", (sys["update"][1], parse("0*sqrt(-h0)")))
+    monkeypatch.setattr(systems, "read", lambda _: sys)
+    row = sw_lean.depth_positivity_exact(spec, "1/2")
+    assert row["status"] == checks.UNKNOWN and "momentum" in row["detail"]
