@@ -90,16 +90,26 @@ hand such a spec to `physverify/schemes/courant.py`; a spec without the key neve
   or MC wave-propagation correction); the claimed range lies inside the theorem's, [0, 7/8] for
   `tvd_burgers_minmod` and [0, 3/4] for `tvd_burgers_mc`; and `lean/PhysVerify/BurgersOrder2.lean` declares
   that theorem and `burgersStep_form`, `burgers_coeff_bounds`, `tvd_burgers_limiter_meaning`, with no `sorry`,
-  `admit` or `axiom` in the file. The row checks these declarations by text; the proofs are checked by the Lean
-  build, and that the theorem states this claim is trusted (docs/TRUST.md). Today the file does not exist, so
-  the row is UNKNOWN.
+  `admit` or `axiom` in the file; and the registry of the measured Lean store (`paper_numbers.MAIN_STORE`)
+  holds each of those names accepted by the kernel on the standard axioms only, under the full name the file
+  declares (`physverify/schemes/lean_cite.py`). The text check is a second guard and never gives VERIFIED on
+  its own.
+
+  The citation route needs the measured registry. A measured run writes it: `measure_lean.py registry` prints
+  `#print axioms` for every cited name (each citing module's `CITED`) after the meaning theorems, and
+  `ingest-registry` stores `registry.citations[name] = {theorem, axioms, status}`; `carry` refuses a store
+  whose cited names differ, and the store's key covers `lean/`, so an edit there needs a new run before the
+  gate passes. What this establishes is narrow: Lean built each theorem and it depends on no axiom beyond
+  the standard three. It does not say the statement means the spec's claim; that the theorem's step is the
+  checker's step cell for cell is `tests/test_burgers_o2_seam.py`, and the rest is trusted (docs/TRUST.md).
+  The store on main has no citations yet, so both rows below read UNKNOWN until the next measured run.
 - The non-empty-domain rule (`schemes.empty_domain`) reads such a range as a bound on nu, not on lam: every
   lam > 0 has states in it when hi >= 0, so a VERIFIED row stays VERIFIED; hi < lo is MALFORMED as before.
 
 | Spec (`specs/wave-propagation/`) | consistent, conservative | `tvd_under_cfl` | Witness |
 |---|---|---|---|
-| `burgers-wave-propagation-minmod-roe`, nu in [0, 7/8] | VERIFIED | UNKNOWN (awaits Lean) | no rise among 587 (state, nu) pairs |
-| `burgers-wave-propagation-mc-roe`, nu in [0, 3/4] | VERIFIED | UNKNOWN (awaits Lean) | no rise among 586 pairs |
+| `burgers-wave-propagation-minmod-roe`, nu in [0, 7/8] | VERIFIED | UNKNOWN (awaits the measured registry) | no rise among 587 (state, nu) pairs |
+| `burgers-wave-propagation-mc-roe`, nu in [0, 3/4] | VERIFIED | UNKNOWN (awaits the measured registry) | no rise among 586 pairs |
 | `broken-...-minmod-roe-cfl-1`, [0, 1] | VERIFIED | REFUTED | u = (0, 0, -1, -2), nu = 1, lam = 2/3: TV 4 -> 38/9 |
 | `broken-...-minmod-roe-cfl-9-10`, [0, 9/10] | VERIFIED | REFUTED | u = (-1/2, -1/2, -3/2, -2), nu = 9/10, lam = 18/35: TV 3 -> 7411/2450 |
 | `broken-...-mc-roe-cfl-1`, [0, 1] | VERIFIED | REFUTED | u = (0, 0, -1, -2), nu = 1, lam = 2/3: TV 4 -> 38/9 |

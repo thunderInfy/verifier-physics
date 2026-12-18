@@ -4,7 +4,9 @@
   total variations pinned here);
 - the minmod [0, 7/8] and MC [0, 3/4] claims are never VERIFIED by a sample or a search: without
   lean/PhysVerify/BurgersOrder2.lean they read UNKNOWN "awaits burgers_coeff_bounds (Lean)", and the Lean route
-  needs the pinned flux, a range inside the theorem's and a file declaring the theorems with no sorry;
+  needs the pinned flux, a range inside the theorem's, a file declaring the theorems with no sorry AND the measured
+  Lean store's registry holding every cited name accepted (physverify/schemes/lean_cite.py; the stores here are
+  fake ones, conftest.fake_lean_store; tests/test_lean_cite.py has the rest);
 - the efix-on phi = 1 twin declares the key too and is REFUTED the same way (its name, fixed by the team, does not
   name the witness, so it is pinned by its own test);
 - specs without the key are untouched (the hand-over in limiters.py needs the key)."""
@@ -18,6 +20,8 @@ import pytest
 
 from physverify import schemes
 from physverify.schemes import courant, limiters
+
+from conftest import accepted, fake_lean_store
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "specs" / "wave-propagation"
@@ -89,6 +93,7 @@ def fake_lean(tmp_path, names, extra=""):
 
 
 ALL = (*courant.SUPPORT, "tvd_burgers_minmod", "tvd_burgers_mc")
+assert set(ALL) == set(courant.CITED)
 
 
 @pytest.mark.parametrize("name,theorem", [("burgers-wave-propagation-minmod-roe", "tvd_burgers_minmod"),
@@ -96,8 +101,10 @@ ALL = (*courant.SUPPORT, "tvd_burgers_minmod", "tvd_burgers_mc")
 def test_lean_route(name, theorem, monkeypatch, tmp_path):
     spec = load(name)
     monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    store = fake_lean_store(monkeypatch, tmp_path, accepted(*ALL))
     r = rows(spec)["tvd_harten"]
     assert r["status"] == "VERIFIED" and r["witness"]["lean theorem"] == theorem
+    assert r["witness"]["measured store"] == store.name
     assert verdicts(spec)["tvd_under_cfl"] == "VERIFIED"           # empty_domain does not demote it
     # a missing theorem, a missing lemma, or a sorry anywhere: UNKNOWN
     for names, extra in (([x for x in ALL if x != theorem], ""), ([x for x in ALL if x != "burgers_coeff_bounds"], ""),
@@ -114,8 +121,28 @@ def test_lean_route(name, theorem, monkeypatch, tmp_path):
     assert rows(other)["tvd_harten"]["status"] == "UNKNOWN"
 
 
+@pytest.mark.parametrize("name,theorem", [("burgers-wave-propagation-minmod-roe", "tvd_burgers_minmod"),
+                                          ("burgers-wave-propagation-mc-roe", "tvd_burgers_mc")])
+def test_file_alone_never_verifies(name, theorem, monkeypatch, tmp_path):
+    """The file declares every name with no sorry, but the store's registry citations miss the theorem, hold a
+    lemma rejected or an error, rest on sorryAx, or are not there at all: UNKNOWN, naming the store."""
+    spec = load(name)
+    monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    full = accepted(*ALL)
+    for citations in (None, {k: v for k, v in full.items() if k != theorem},
+                      {**full, "burgers_coeff_bounds": {**full["burgers_coeff_bounds"], "status": "rejected"}},
+                      {**full, theorem: {**full[theorem], "status": "error"}},
+                      {**full, theorem: {**full[theorem], "axioms": [*full[theorem]["axioms"], "sorryAx"]}}):
+        store = fake_lean_store(monkeypatch, tmp_path, citations)
+        r = rows(spec)["tvd_harten"]
+        assert r["status"] == "UNKNOWN" and r["detail"].startswith(courant.AWAITS), citations
+        assert store.name in r["detail"], r["detail"]
+        assert verdicts(spec)["tvd_under_cfl"] == "UNKNOWN"
+
+
 def test_broken_specs_never_verified_with_lean(monkeypatch, tmp_path):
     monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    fake_lean_store(monkeypatch, tmp_path, accepted(*ALL))
     for name in WITNESS:
         spec = load(name)
         assert rows(spec)["tvd_harten"]["status"] == "UNKNOWN", name
@@ -124,6 +151,7 @@ def test_broken_specs_never_verified_with_lean(monkeypatch, tmp_path):
 
 def test_empty_range_is_malformed_not_verified(monkeypatch, tmp_path):
     monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    fake_lean_store(monkeypatch, tmp_path, accepted(*ALL))
     spec = load("burgers-wave-propagation-minmod-roe")
     spec["claims"]["tvd_cfl"] = ["0", "-1"]
     assert verdicts(spec)["tvd_under_cfl"] == "MALFORMED"

@@ -12,7 +12,10 @@ Without it (efix off: Roe's flux plus the same correction), the `-roe` specs. Th
 `claims.courant_speed = "(uL + uR)/2"`, so `tvd_cfl` bounds the Courant number lam * max_j |s_j|
 (docs/limiters.md, `physverify/schemes/courant.py`):
 - `burgers-wave-propagation-minmod-roe.json` (TVD for nu in [0, 7/8]) and `burgers-wave-propagation-mc-roe.json`
-  ([0, 3/4]): UNKNOWN until the Lean theorems of `lean/PhysVerify/BurgersOrder2.lean` exist;
+  ([0, 3/4]): they cite `tvd_burgers_minmod` and `tvd_burgers_mc` of `lean/PhysVerify/BurgersOrder2.lean`, and are
+  VERIFIED only when the registry of the measured Lean store (`paper_numbers.MAIN_STORE`) holds those theorems and
+  the lemmas they rest on accepted by the kernel (`physverify/schemes/lean_cite.py`); UNKNOWN until a measured run
+  writes them;
 - five broken specs, each naming its witness in `name`: `broken-burgers-wave-propagation-minmod-roe-cfl-1`,
   `-minmod-roe-cfl-9-10`, `-mc-roe-cfl-1`, `-mc-roe-cfl-4-5` and `-unlimited-roe-tvd` (no limiter, any Courant
   number).

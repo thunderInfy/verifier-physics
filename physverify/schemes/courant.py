@@ -15,19 +15,21 @@ key is there), so their rows are unchanged.
 - `tvd_harten` (SUFFICIENT): UNKNOWN until a Lean proof exists ("awaits burgers_coeff_bounds (Lean)"). No
   sampled or searched check here gives VERIFIED. The one route to VERIFIED is `lean_citation`: the spec is one
   of the pinned order-2 Burgers fluxes (PINNED, compared as parsed expressions), the claimed range lies in the
-  theorem's [0, bound], and lean/PhysVerify/BurgersOrder2.lean declares the theorem for that limiter and the
-  lemmas it rests on, with no sorry, admit or axiom in the file. The row cites the theorem; the proof itself is
-  checked by the Lean build (tests/test_lean.py), as for incremental_form.LEAN_TVD.
+  theorem's [0, bound], and lean_cite.kernel_checked holds for the theorem for that limiter and the lemmas it
+  rests on: the registry citations of the measured Lean store (MAIN_STORE) hold each accepted by the kernel on the
+  standard axioms only, and lean/PhysVerify/BurgersOrder2.lean declares them with no sorry, admit or axiom (the
+  text check alone never gives VERIFIED). Until a measured run has written those citations the row is UNKNOWN.
+  `#print axioms` says the proof is complete, not what its statement means; tests/test_burgers_o2_seam.py ties
+  the Lean step to the checker's.
 """
 
 from __future__ import annotations
 
-import re
 from fractions import Fraction
 from pathlib import Path
 
 from ..expr import intern, parse, to_str, variables as expr_variables
-from . import checks, replay
+from . import checks, lean_cite, replay
 from .checks import REFUTED, UNKNOWN, VERIFIED, result
 
 KEY = "courant_speed"
@@ -47,6 +49,8 @@ CORRECTION = {
 PINNED = {k: {"pde": "u^2/2", "numerical_flux": f"{ROE} + {c}", "courant_speed": "(uL + uR)/2"}
           for k, c in CORRECTION.items()}
 THEOREMS = {"minmod": ("tvd_burgers_minmod", Fraction(7, 8)), "mc": ("tvd_burgers_mc", Fraction(3, 4))}
+# every Lean name this module may cite: what the measured run's registry must hold (lean_cite.CITING)
+CITED = (*(t for t, _ in THEOREMS.values()), *SUPPORT)
 
 SUPPLIED = "supplied (SCOPE/derive.py)"
 # (state, Courant number, where it is from); lam is not stored: it is nu / max_j |s_j|, computed from the spec. The
@@ -163,26 +167,20 @@ def _pinned_limiter(spec: dict) -> str | None:
     return None
 
 
-def lean_citation(spec: dict, r) -> tuple[str | None, str]:
-    """(the cited theorem, what was checked) if the Lean route applies, else (None, why not)."""
+def lean_citation(spec: dict, r) -> tuple[str | None, str | None, str]:
+    """(the cited theorem, the measured store that holds it accepted, what was checked) if the Lean route applies,
+    else (None, None, why not)."""
     k = _pinned_limiter(spec)
     if k is None:
-        return None, "the spec is not one of the pinned order-2 Burgers fluxes the Lean theorems are about"
+        return None, None, "the spec is not one of the pinned order-2 Burgers fluxes the Lean theorems are about"
     name, bound = THEOREMS[k]
     if not (0 <= r[0] and r[1] <= bound):
-        return None, f"[{r[0]}, {r[1]}] is not inside [0, {bound}], the range of {name}"
-    if not LEAN_FILE.is_file():
-        return None, f"lean/PhysVerify/{LEAN_FILE.name} does not exist"
-    src = LEAN_FILE.read_text()
-    missing = [x for x in (name, *SUPPORT) if not re.search(rf"^\s*(theorem|lemma)\s+{x}\b", src, re.M)]
-    if missing:
-        return None, f"lean/PhysVerify/{LEAN_FILE.name} declares no {', '.join(missing)}"
-    if re.search(r"\b(sorry|admit|axiom)\b", src):
-        return None, f"lean/PhysVerify/{LEAN_FILE.name} contains sorry, admit or axiom"
-    return name, (f"the spec is the pinned {k} flux (pde, numerical_flux and claims.{KEY} equal as parsed expressions), "
-                  f"[{r[0]}, {r[1]}] lies in [0, {bound}], and lean/PhysVerify/{LEAN_FILE.name} declares {name} with "
-                  f"{', '.join(SUPPORT)} and no sorry, admit or axiom; the proof is checked by the Lean build "
-                  "(tests/test_lean.py), not by this row")
+        return None, None, f"[{r[0]}, {r[1]}] is not inside [0, {bound}], the range of {name}"
+    store, how = lean_cite.kernel_checked((name, *SUPPORT), LEAN_FILE)
+    if store is None:
+        return None, None, how
+    return name, store, (f"the spec is the pinned {k} flux (pde, numerical_flux and claims.{KEY} equal as parsed "
+                         f"expressions), [{r[0]}, {r[1]}] lies in [0, {bound}]; {how}")
 
 
 def tvd_harten(spec: dict, r) -> dict:
@@ -193,10 +191,11 @@ def tvd_harten(spec: dict, r) -> dict:
         speed_expr(spec)
     except Exception as ex:                                       # noqa: BLE001
         return result("tvd_harten", UNKNOWN, c, f"{AWAITS}; claims.{KEY} not read: {ex}")
-    name, how = lean_citation(spec, r)
+    name, store, how = lean_citation(spec, r)
     if name is None:
         return result("tvd_harten", UNKNOWN, c,
                       f"{AWAITS}: Harten's coefficients of the nonlinear step are bounded only by a proof, and no "
                       f"sampled or searched check gives VERIFIED here ({how})")
-    return result("tvd_harten", VERIFIED, c, f"by {name}: {how}", {"lean theorem": name, "rests on": list(SUPPORT)},
+    return result("tvd_harten", VERIFIED, c, f"by {name}: {how}",
+                  {"lean theorem": name, "rests on": list(SUPPORT), "measured store": store},
                   [f"the Courant number is lam * max_j |s_j| with s = {text} (claims.{KEY})"])
