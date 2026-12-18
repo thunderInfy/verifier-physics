@@ -3,14 +3,13 @@
 These are solver-link specs (PyClaw's classic order-2 step; tests/test_order2_spec_fidelity.py shows the spec
 update equals that step exactly), not part of the pinned schemes/ corpus.
 
-The efix-on twin (no claims.courant_speed) has tvd_under_cfl UNKNOWN: its tvd_cfl bounds lam, and the checker has
-no TVD route for a nonlinear flux under a bound on lam. The efix-off ("-roe") specs declare claims.courant_speed,
-so tvd_cfl bounds the Courant number lam max_j |s_j| (physverify/schemes/courant.py): the five broken ones are
-REFUTED by their frozen witnesses, and the minmod [0, 7/8] and MC [0, 3/4] claims are VERIFIED (exact) by the
-theorems tvd_burgers_minmod and tvd_burgers_mc of lean/PhysVerify/BurgersOrder2.lean (resting on burgersStep_form,
+Every spec with a TVD claim declares claims.courant_speed, so tvd_cfl bounds the Courant number lam max_j |s_j|
+(physverify/schemes/courant.py): the efix-on twin (phi = 1) and the five broken efix-off ("-roe") ones are REFUTED
+by their frozen witnesses, and the minmod [0, 7/8] and MC [0, 3/4] claims are VERIFIED (exact) by the theorems
+tvd_burgers_minmod and tvd_burgers_mc of lean/PhysVerify/BurgersOrder2.lean (resting on burgersStep_form,
 burgers_coeff_bounds and tvd_burgers_limiter_meaning). They were UNKNOWN before that file existed; the step it is
-about is the checker's step cell for cell (tests/test_burgers_o2_seam.py). A change to any of that must change this
-pin."""
+about is the checker's step cell for cell (tests/test_burgers_o2_seam.py). The twin was UNKNOWN before it declared
+claims.courant_speed. A change to any of that must change this pin."""
 from __future__ import annotations
 
 import json
@@ -25,7 +24,7 @@ CC = {"consistent": "VERIFIED", "conservative": "VERIFIED"}
 PINNED = {
     "burgers-wave-propagation-minmod.json": CC,
     "burgers-wave-propagation-mc.json": CC,
-    "broken-burgers-wave-propagation-unlimited-tvd.json": CC | {"tvd_under_cfl": "UNKNOWN"},
+    "broken-burgers-wave-propagation-unlimited-tvd.json": CC | {"tvd_under_cfl": "REFUTED"},
     "burgers-wave-propagation-minmod-roe.json": CC | {"tvd_under_cfl": "VERIFIED"},
     "burgers-wave-propagation-mc-roe.json": CC | {"tvd_under_cfl": "VERIFIED"},
     "broken-burgers-wave-propagation-minmod-roe-cfl-1.json": CC | {"tvd_under_cfl": "REFUTED"},

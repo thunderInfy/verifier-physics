@@ -5,6 +5,8 @@
 - the minmod [0, 7/8] and MC [0, 3/4] claims are never VERIFIED by a sample or a search: without
   lean/PhysVerify/BurgersOrder2.lean they read UNKNOWN "awaits burgers_coeff_bounds (Lean)", and the Lean route
   needs the pinned flux, a range inside the theorem's and a file declaring the theorems with no sorry;
+- the efix-on phi = 1 twin declares the key too and is REFUTED the same way (its name, fixed by the team, does not
+  name the witness, so it is pinned by its own test);
 - specs without the key are untouched (the hand-over in limiters.py needs the key)."""
 from __future__ import annotations
 
@@ -134,14 +136,28 @@ def test_bad_speed_expression_is_unknown():
     assert r["tvd_harten"]["status"] == "UNKNOWN" and r["tv_increase"]["status"] == "UNKNOWN"
 
 
+def test_efix_on_twin_refuted_by_its_frozen_witness():
+    """The efix-on phi = 1 twin (transonic fix, Godunov's flux) bounds the Courant number too; derive.py's phi = 1
+    state (1, 0, 0) at Courant 1/20 raises its TV (the state has no transonic rarefaction, uL < 0 < uR)."""
+    spec = load("broken-burgers-wave-propagation-unlimited-tvd")
+    assert spec["claims"]["courant_speed"] == "(uL + uR)/2" and spec["claims"]["tvd_cfl"] == ["0", "1"]
+    r = rows(spec)["tv_increase"]
+    assert r["status"] == "REFUTED", r["detail"]
+    w = r["witness"]
+    assert (w["periodic state u^n"], w["nu"], w["lam"], w["max_j |s_j|"], w["TV(u^n)"], w["TV(u^{n+1})"]) == \
+        (["1", "0", "0"], "1/20", "1/10", "1/2", "2", "817/400")
+    assert w["source"].startswith(courant.SUPPLIED)
+    assert verdicts(spec)["tvd_under_cfl"] == "REFUTED"
+
+
 def test_without_the_key_nothing_hands_over(monkeypatch):
-    """The efix-on twin has no courant_speed: courant.py is never called, and its row stays UNKNOWN."""
+    """The efix-on twin with its courant_speed removed: courant.py is never called, and its row stays UNKNOWN."""
     def boom(*a, **k):
         raise AssertionError("courant.py called for a spec without claims.courant_speed")
     monkeypatch.setattr(courant, "tv_increase", boom)
     monkeypatch.setattr(courant, "tvd_harten", boom)
     spec = load("broken-burgers-wave-propagation-unlimited-tvd")
-    assert "courant_speed" not in spec["claims"]
+    del spec["claims"]["courant_speed"]
     assert verdicts(spec)["tvd_under_cfl"] == "UNKNOWN"
     assert limiters.tvd_harten(spec)["status"] != "VERIFIED"
     assert limiters.tv_increase(spec)["status"] != "REFUTED"

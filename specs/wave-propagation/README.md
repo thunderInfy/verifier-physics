@@ -4,7 +4,9 @@ Burgers specs of PyClaw's classic order-2 step, in two groups.
 
 With the entropy fix (efix on: Godunov's flux with the transonic fix plus the limited second-order correction):
 `burgers-wave-propagation-minmod.json`, `burgers-wave-propagation-mc.json` and the twin
-`broken-burgers-wave-propagation-unlimited-tvd.json` (no limiter, claimed TVD). Their `tvd_cfl` bounds lam.
+`broken-burgers-wave-propagation-unlimited-tvd.json` (no limiter, claimed TVD for Courant number in [0, 1]; it
+declares `claims.courant_speed` like the `-roe` specs below and is REFUTED: u = (1, 0, 0) at Courant 1/20,
+TV 2 -> 817/400).
 
 Without it (efix off: Roe's flux plus the same correction), the `-roe` specs. They declare
 `claims.courant_speed = "(uL + uR)/2"`, so `tvd_cfl` bounds the Courant number lam * max_j |s_j|

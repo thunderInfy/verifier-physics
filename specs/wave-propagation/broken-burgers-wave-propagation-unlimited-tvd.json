@@ -1,5 +1,5 @@
 {
- "name": "BROKEN: unlimited wave propagation (Lax-Wendroff-LeVeque, phi = 1) with the transonic entropy fix, Burgers, claimed TVD for dt/dx in [0, 1]: F = Godunov's flux + |s|/2 (1 - |s| lam) (uR - uL), s = (uL + uR)/2",
+ "name": "BROKEN: unlimited wave propagation (Lax-Wendroff-LeVeque, phi = 1) with the transonic entropy fix, Burgers, claimed TVD for Courant number lam*max|s| in [0, 1]: F = Godunov's flux + |s|/2 (1 - |s| lam) (uR - uL), s = (uL + uR)/2",
  "pde": {
   "flux": "u^2/2"
  },
@@ -15,6 +15,7 @@
   "tvd_cfl": [
    "0",
    "1"
-  ]
+  ],
+  "courant_speed": "(uL + uR)/2"
  }
 }
