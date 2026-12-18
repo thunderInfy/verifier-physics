@@ -1,0 +1,21 @@
+{
+ "name": "Wave propagation (Lax-Wendroff-LeVeque) with the MC wave limiter, Burgers (PyClaw classic, order 2), claimed TVD for Courant number in [0, 3/4]. efix off (Roe's flux: PyClaw's first-order fluctuations without the entropy fix), F = (uL^2 + uR^2)/4 - |s|/2 (uR - uL) + |s|/2 (1 - |s| lam) phi W, s = (uL + uR)/2, W = uR - uL; the upwind wave W_up is uL - uLL when s > 0 and uRR - uR otherwise; tvd_cfl bounds the Courant number nu = lam max_j |s_j| (claims.courant_speed); phi(W_up/W) W = minmod((W + W_up)/2, 2 minmod(W, W_up))",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - abs(uL + uR)/4*(uR - uL) + (1 - abs(uL + uR)/2*lam)/2*(max(uL + uR, 0)/2*minmod((uR - uLL)/2, 2*minmod(uR - uL, uL - uLL)) + max(-uL - uR, 0)/2*minmod((uRR - uL)/2, 2*minmod(uR - uL, uRR - uR)))"
+ },
+ "named_claims": [
+  "consistent",
+  "conservative",
+  "tvd_under_cfl"
+ ],
+ "claims": {
+  "tvd_cfl": [
+   "0",
+   "3/4"
+  ],
+  "courant_speed": "(uL + uR)/2"
+ }
+}

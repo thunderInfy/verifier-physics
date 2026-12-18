@@ -1,0 +1,21 @@
+{
+ "name": "BROKEN: wave propagation with no limiter (phi = 1), Burgers (PyClaw classic, order 2), claimed TVD for Courant number in [0, 1]: TV rises at any Courant number: u = (2, 0, -2) periodic, nu = 1/2 (lam = 1/2), TV 8 -> 9; also u = (1, 0, 0), lam = 1/10 (nu = 1/20), TV 2 -> 817/400. efix off (Roe's flux: PyClaw's first-order fluctuations without the entropy fix), F = (uL^2 + uR^2)/4 - |s|/2 (uR - uL) + |s|/2 (1 - |s| lam) phi W, s = (uL + uR)/2, W = uR - uL; the upwind wave W_up is uL - uLL when s > 0 and uRR - uR otherwise; tvd_cfl bounds the Courant number nu = lam max_j |s_j| (claims.courant_speed); phi = 1",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/4 - abs(uL + uR)/4*(uR - uL) + abs(uL + uR)/2*(1 - abs(uL + uR)/2*lam)*(uR - uL)/2"
+ },
+ "named_claims": [
+  "consistent",
+  "conservative",
+  "tvd_under_cfl"
+ ],
+ "claims": {
+  "tvd_cfl": [
+   "0",
+   "1"
+  ],
+  "courant_speed": "(uL + uR)/2"
+ }
+}

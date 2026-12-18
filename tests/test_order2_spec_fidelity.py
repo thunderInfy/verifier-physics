@@ -2,7 +2,8 @@
 
 `pyclaw_order2` below is a transcription, in Fraction arithmetic, of the update the vendored (unedited) PyClaw
 files compute for one cell with the Python kernel, order 2, no capacity function (dtdx = dt/dx everywhere),
-burgers_1D_py with efix = True and fwave = False:
+burgers_1D_py with fwave = False and efix = True (the minmod, mc and unlimited specs) or efix = False (their
+"-roe" counterparts: Roe's flux, no entropy fix):
 
 - riemann/burgers_1D_py.py lines 46-58: wave W = q_r - q_l, speed s = (q_r + q_l)/2, amdq = min(s, 0) W,
   apdq = max(s, 0) W, and with efix the transonic interfaces (q_l < 0 and q_r > 0, both strict) get
@@ -28,7 +29,8 @@ the two faces of the cell (s < 0, s = 0, s > 0, and transonic rarefactions and s
 and zero upwind waves, the limiter kinks (r = 0, 1/3, 1, 3), and random small rationals in [-2, 2]; the equality
 must be exact for every case and every lam in {1/4, 1/2, 9/10, 1}.
 
-The vendored step itself, run on exact rationals (pyclaw_step.pyclaw(True), order 2, from arbitrary cells), is
+The vendored step itself, run on exact rationals (pyclaw_step.pyclaw(True), order 2, from arbitrary cells, with
+problem_data["efix"] set as the spec says), is
 also compared with both, cell for cell and exactly, so the transcription is not only read but run against the code
 it copies."""
 from __future__ import annotations
@@ -47,7 +49,15 @@ from physverify.schemes import checks, replay
 ROOT = Path(__file__).resolve().parent.parent
 L = ROOT / "specs" / "wave-propagation"
 SPECS = {"minmod": "burgers-wave-propagation-minmod", "mc": "burgers-wave-propagation-mc",
-         "none": "broken-burgers-wave-propagation-unlimited-tvd"}
+         "none": "broken-burgers-wave-propagation-unlimited-tvd",
+         "minmod-roe": "burgers-wave-propagation-minmod-roe", "mc-roe": "burgers-wave-propagation-mc-roe",
+         "none-roe": "broken-burgers-wave-propagation-unlimited-roe-tvd"}
+KIND = {k: (k.removesuffix("-roe"), not k.endswith("-roe")) for k in SPECS}   # spec key -> (limiter, efix)
+# the broken efix-off specs differ from the two Roe specs only in claims.tvd_cfl: the same update, checked here
+ROE_BROKEN = {"minmod-roe": ("broken-burgers-wave-propagation-minmod-roe-cfl-1",
+                             "broken-burgers-wave-propagation-minmod-roe-cfl-9-10"),
+              "mc-roe": ("broken-burgers-wave-propagation-mc-roe-cfl-1",
+                         "broken-burgers-wave-propagation-mc-roe-cfl-4-5")}
 LAMS = (Fr(1, 4), Fr(1, 2), Fr(9, 10), Fr(1))
 HALF = Fr(1, 2)                                   # PyClaw's 0.5, exact in binary
 
@@ -183,12 +193,13 @@ def test_cases_cover_the_branches():
     assert len(CASES) == 3125 + 400 + 72
 
 
-@pytest.mark.parametrize("limiter", list(SPECS))
-def test_spec_equals_pyclaw_order2_exactly(limiter, updates):
-    H, bad, n = updates[limiter], [], 0
+@pytest.mark.parametrize("key", list(SPECS))
+def test_spec_equals_pyclaw_order2_exactly(key, updates):
+    H, bad, n = updates[key], [], 0
+    limiter, efix = KIND[key]
     for lam in LAMS:
         for u in CASES:
-            want, got = pyclaw_order2(u, lam, limiter), spec_value(H, u, lam)
+            want, got = pyclaw_order2(u, lam, limiter, efix), spec_value(H, u, lam)
             n += 1
             if want != got:
                 bad.append((u, lam, want, got))
@@ -197,10 +208,21 @@ def test_spec_equals_pyclaw_order2_exactly(limiter, updates):
 
 
 def test_the_limiter_matters():
-    """The three updates are distinct on the cases, so equality above is not one formula compared three times."""
+    """The six updates are distinct on the cases, so equality above is not one formula compared six times."""
     lam = Fr(1, 2)
-    vals = {k: [pyclaw_order2(u, lam, k) for u in CASES] for k in SPECS}
-    assert vals["minmod"] != vals["mc"] != vals["none"] != vals["minmod"]
+    vals = {k: tuple(pyclaw_order2(u, lam, *KIND[k]) for u in CASES) for k in SPECS}
+    assert len(set(vals.values())) == len(SPECS)
+
+
+@pytest.mark.parametrize("key", list(ROE_BROKEN))
+def test_broken_roe_specs_share_the_update(key):
+    """The four broken limited efix-off specs carry the same numerical flux as their Roe spec; only the claimed
+    Courant range differs, so the fidelity above covers them too."""
+    base = json.loads((L / f"{SPECS[key]}.json").read_text())
+    for name in ROE_BROKEN[key]:
+        spec = json.loads((L / f"{name}.json").read_text())
+        assert spec["pde"] == base["pde"] and spec["scheme"] == base["scheme"], name
+        assert spec["claims"]["courant_speed"] == base["claims"]["courant_speed"] == "(uL + uR)/2"
 
 
 def test_efix_branch_is_exercised():
@@ -211,10 +233,10 @@ def test_efix_branch_is_exercised():
 
 # --- the transcription against the vendored float step ----------------------------------------------------------
 
-def vendored_exact_step(cells: list, lam: Fr, limiter: int) -> list:
+def vendored_exact_step(cells: list, lam: Fr, limiter: int, efix: bool = True) -> list:
     """One step of the vendored ClawSolver1D on exact rationals, set up as pyclaw_step.run sets it up (Python
-    kernel, order 2, solver.limiters = `limiter`, fixed dt = lam dx, efix True, BC.extrap at both ends,
-    dx = 1/len(cells)), but from arbitrary cells instead of Riemann data."""
+    kernel, order 2, solver.limiters = `limiter`, fixed dt = lam dx, problem_data["efix"] = `efix`, BC.extrap at
+    both ends, dx = 1/len(cells)), but from arbitrary cells instead of Riemann data."""
     from physverify.solvers import pyclaw_step
     E, P, n = pyclaw_step.Exact, pyclaw_step.pyclaw(True), len(cells)
     dx = E(1, n)
@@ -226,7 +248,7 @@ def vendored_exact_step(cells: list, lam: Fr, limiter: int) -> list:
     solver.dt_initial = solver.dt = E(lam) * dx
     solver.bc_lower[0] = solver.bc_upper[0] = P["BC"].extrap
     state = P["State"](types.SimpleNamespace(num_dim=1, grid=grid), solver.num_eqn)
-    state.problem_data["efix"] = True
+    state.problem_data["efix"] = efix
     state.q[0, :] = [E(c) for c in cells]
     solution = types.SimpleNamespace(state=state, states=[state], t=state.t, num_aux=state.num_aux)
     solver.evolve_to_time(solution, E(lam) * dx)
@@ -235,19 +257,30 @@ def vendored_exact_step(cells: list, lam: Fr, limiter: int) -> list:
     return [Fr(v) for v in out]
 
 
-@pytest.mark.parametrize("limiter,number", [("minmod", 1), ("mc", 4), ("none", 0)])
+NUMBER = {"minmod": 1, "mc": 4, "none": 0}                           # tvd.py lines 74 and 77; 0 = no limiter
+
+
+def test_vendored_limiter_numbers():
+    """The solver.limiters numbers used below are the vendored tvd.py's: minmod = 1, MC = 4."""
+    text = (ROOT / "physverify/solvers/vendor/clawpack/pyclaw/limiters/tvd.py").read_text().splitlines()
+    assert "minmod = 1" in text and "MC = 4" in text
+    assert NUMBER["minmod"] == 1 and NUMBER["mc"] == 4
+
+
+@pytest.mark.parametrize("key", list(SPECS))
 @pytest.mark.parametrize("lam", [Fr(1, 4), Fr(1, 2)])
-def test_spec_and_transcription_equal_the_vendored_step_exactly(limiter, number, lam, updates):
-    """PyClaw's own order-2 step, run on exact rationals, against the spec's update and the transcription: equal
-    in every cell (ghost cells by BC.extrap: two copies of the end cell). |u| <= 2 and lam <= 1/2 keep the CFL
-    number at most 1, PyClaw's default cfl_max."""
+def test_spec_and_transcription_equal_the_vendored_step_exactly(key, lam, updates):
+    """PyClaw's own order-2 step, run on exact rationals with efix on (the efix specs) or off (the -roe specs),
+    against the spec's update and the transcription: equal in every cell (ghost cells by BC.extrap: two copies of
+    the end cell). |u| <= 2 and lam <= 1/2 keep the CFL number at most 1, PyClaw's default cfl_max."""
+    limiter, efix = KIND[key]
     rng = random.Random(7)
     for _ in range(6):
         cells = [Fr(rng.randint(-8, 8), 4) for _ in range(12)]
         cells[3] = cells[4]                                           # a zero wave
         cells[7], cells[8] = Fr(-1), Fr(1)                            # a transonic rarefaction
-        got = vendored_exact_step(cells, lam, number)
+        got = vendored_exact_step(cells, lam, NUMBER[limiter], efix)
         pad = [cells[0]] * 2 + cells + [cells[-1]] * 2
         windows = [pad[i:i + 5] for i in range(len(cells))]
-        assert got == [pyclaw_order2(w, lam, limiter) for w in windows], cells
-        assert got == [spec_value(updates[limiter], w, lam) for w in windows], cells
+        assert got == [pyclaw_order2(w, lam, limiter, efix) for w in windows], cells
+        assert got == [spec_value(updates[key], w, lam) for w in windows], cells

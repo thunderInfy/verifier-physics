@@ -1,0 +1,155 @@
+"""claims.courant_speed (physverify/schemes/courant.py): TVD under a bound on the state-dependent Courant number.
+
+- every broken efix-off spec is REFUTED by an exactly replayed frozen witness (its state, nu, lam, speeds and both
+  total variations pinned here);
+- the minmod [0, 7/8] and MC [0, 3/4] claims are never VERIFIED by a sample or a search: without
+  lean/PhysVerify/BurgersOrder2.lean they read UNKNOWN "awaits burgers_coeff_bounds (Lean)", and the Lean route
+  needs the pinned flux, a range inside the theorem's and a file declaring the theorems with no sorry;
+- specs without the key are untouched (the hand-over in limiters.py needs the key)."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from physverify import schemes
+from physverify.schemes import courant, limiters
+
+ROOT = Path(__file__).resolve().parent.parent
+D = ROOT / "specs" / "wave-propagation"
+
+
+def load(name: str) -> dict:
+    return json.loads((D / f"{name}.json").read_text())
+
+
+def rows(spec: dict) -> dict:
+    return {r["check"]: r for r in schemes.check(spec)["checks"]}
+
+
+def verdicts(spec: dict) -> dict:
+    return {c["claim"]: c["verdict"] for c in schemes.check(spec)["claims"]}
+
+
+# name -> (state, nu, lam, max |s|, TV before, TV after)
+WITNESS = {
+    "broken-burgers-wave-propagation-minmod-roe-cfl-1": (["0", "0", "-1", "-2"], "1", "2/3", "3/2", "4", "38/9"),
+    "broken-burgers-wave-propagation-minmod-roe-cfl-9-10":
+        (["-1/2", "-1/2", "-3/2", "-2"], "9/10", "18/35", "7/4", "3", "7411/2450"),
+    "broken-burgers-wave-propagation-mc-roe-cfl-1": (["0", "0", "-1", "-2"], "1", "2/3", "3/2", "4", "38/9"),
+    "broken-burgers-wave-propagation-mc-roe-cfl-4-5": (["0", "0", "-3/2", "-2"], "4/5", "16/35", "7/4", "4", "4931/1225"),
+    "broken-burgers-wave-propagation-unlimited-roe-tvd": (["2", "0", "-2"], "1/2", "1/2", "1", "8", "9"),
+}
+
+
+@pytest.mark.parametrize("name", list(WITNESS))
+def test_broken_spec_refuted_by_its_frozen_witness(name):
+    spec = load(name)
+    r = rows(spec)["tv_increase"]
+    assert r["status"] == "REFUTED", r["detail"]
+    w = r["witness"]
+    u, nu, lam, m, tv0, tv1 = WITNESS[name]
+    assert (w["periodic state u^n"], w["nu"], w["lam"], w["max_j |s_j|"], w["TV(u^n)"], w["TV(u^{n+1})"]) == \
+        (u, nu, lam, m, tv0, tv1)
+    assert w["source"].startswith(courant.SUPPLIED)
+    assert len(w["interface speeds s_j = s(u_j, u_{j+1})"]) == len(u)
+    # the spec names its witness
+    assert f"u = ({', '.join(u)})" in spec["name"] and tv1 in spec["name"]
+    assert verdicts(spec)["tvd_under_cfl"] == "REFUTED"
+
+
+@pytest.mark.parametrize("name,limiter", [("burgers-wave-propagation-minmod-roe", "minmod"),
+                                          ("burgers-wave-propagation-mc-roe", "mc")])
+def test_roe_specs_are_the_pinned_fluxes(name, limiter):
+    spec = load(name)
+    assert courant._pinned_limiter(spec) == limiter
+    assert spec["claims"]["tvd_cfl"] == ["0", str(courant.THEOREMS[limiter][1])]
+
+
+@pytest.mark.parametrize("name", ["burgers-wave-propagation-minmod-roe", "burgers-wave-propagation-mc-roe"])
+def test_no_verified_without_lean(name, monkeypatch, tmp_path):
+    monkeypatch.setattr(courant, "LEAN_FILE", tmp_path / "BurgersOrder2.lean")
+    spec = load(name)
+    r = rows(spec)
+    assert r["tvd_harten"]["status"] == "UNKNOWN"
+    assert r["tvd_harten"]["detail"].startswith(courant.AWAITS)
+    assert "does not exist" in r["tvd_harten"]["detail"]
+    assert r["tv_increase"]["status"] == "UNKNOWN"
+    assert verdicts(spec)["tvd_under_cfl"] == "UNKNOWN"
+
+
+def fake_lean(tmp_path, names, extra=""):
+    p = tmp_path / "BurgersOrder2.lean"
+    p.write_text("".join(f"theorem {x} : True := trivial\n" for x in names) + extra)
+    return p
+
+
+ALL = (*courant.SUPPORT, "tvd_burgers_minmod", "tvd_burgers_mc")
+
+
+@pytest.mark.parametrize("name,theorem", [("burgers-wave-propagation-minmod-roe", "tvd_burgers_minmod"),
+                                          ("burgers-wave-propagation-mc-roe", "tvd_burgers_mc")])
+def test_lean_route(name, theorem, monkeypatch, tmp_path):
+    spec = load(name)
+    monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    r = rows(spec)["tvd_harten"]
+    assert r["status"] == "VERIFIED" and r["witness"]["lean theorem"] == theorem
+    assert verdicts(spec)["tvd_under_cfl"] == "VERIFIED"           # empty_domain does not demote it
+    # a missing theorem, a missing lemma, or a sorry anywhere: UNKNOWN
+    for names, extra in (([x for x in ALL if x != theorem], ""), ([x for x in ALL if x != "burgers_coeff_bounds"], ""),
+                         (ALL, "-- sorry\n")):
+        monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, names, extra))
+        assert rows(spec)["tvd_harten"]["status"] == "UNKNOWN"
+    # a range beyond the theorem's, or another flux: UNKNOWN even with the file in place
+    monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    wide = copy.deepcopy(spec)
+    wide["claims"]["tvd_cfl"] = ["0", "1"]
+    assert rows(wide)["tvd_harten"]["status"] == "UNKNOWN"
+    other = copy.deepcopy(spec)
+    other["scheme"]["numerical_flux"] += " + 0*uLL + (uR - uL)/1000"
+    assert rows(other)["tvd_harten"]["status"] == "UNKNOWN"
+
+
+def test_broken_specs_never_verified_with_lean(monkeypatch, tmp_path):
+    monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    for name in WITNESS:
+        spec = load(name)
+        assert rows(spec)["tvd_harten"]["status"] == "UNKNOWN", name
+        assert verdicts(spec)["tvd_under_cfl"] == "REFUTED", name
+
+
+def test_empty_range_is_malformed_not_verified(monkeypatch, tmp_path):
+    monkeypatch.setattr(courant, "LEAN_FILE", fake_lean(tmp_path, ALL))
+    spec = load("burgers-wave-propagation-minmod-roe")
+    spec["claims"]["tvd_cfl"] = ["0", "-1"]
+    assert verdicts(spec)["tvd_under_cfl"] == "MALFORMED"
+
+
+def test_bad_speed_expression_is_unknown():
+    spec = load("burgers-wave-propagation-minmod-roe")
+    spec["claims"]["courant_speed"] = "(uLL + uR)/2"
+    r = rows(spec)
+    assert r["tvd_harten"]["status"] == "UNKNOWN" and r["tv_increase"]["status"] == "UNKNOWN"
+
+
+def test_without_the_key_nothing_hands_over(monkeypatch):
+    """The efix-on twin has no courant_speed: courant.py is never called, and its row stays UNKNOWN."""
+    def boom(*a, **k):
+        raise AssertionError("courant.py called for a spec without claims.courant_speed")
+    monkeypatch.setattr(courant, "tv_increase", boom)
+    monkeypatch.setattr(courant, "tvd_harten", boom)
+    spec = load("broken-burgers-wave-propagation-unlimited-tvd")
+    assert "courant_speed" not in spec["claims"]
+    assert verdicts(spec)["tvd_under_cfl"] == "UNKNOWN"
+    assert limiters.tvd_harten(spec)["status"] != "VERIFIED"
+    assert limiters.tv_increase(spec)["status"] != "REFUTED"
+
+
+def test_seeds_are_the_frozen_states():
+    """The supplied states: derive.py's phi = 1 states and SCOPE.md's TV-table rows (Courant 1, 9/10, 4/5)."""
+    got = {(tuple(u), nu) for u, nu, _ in courant.SEEDS}
+    assert got == {(("2", "0", "-2"), "1/2"), (("1", "0", "0"), "1/20"), (("0", "0", "-1", "-2"), "1"),
+                   (("0", "0", "-3/2", "-2"), "1"), (("-1/2", "-1/2", "-3/2", "-2"), "9/10"),
+                   (("0", "0", "-3/2", "-2"), "4/5")}
