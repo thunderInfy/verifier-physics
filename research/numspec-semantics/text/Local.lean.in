@@ -1,0 +1,45 @@
+/- Only the list of decimal character codes comes from the driver. -/
+namespace NumSpec.Text.Local
+
+def codes : List ℕ := [%s]
+def raw := codes.map Char.ofNat
+def original := "(uL^2+uR^2)/4-max(abs(uL),abs(uR))*(uR-uL)/2".toList
+
+-- Bind the codes themselves too, before any conversion to Char.
+theorem exact_codes :
+    codes = original.map Char.toNat := by
+  decide +kernel
+
+theorem accepted : (parse raw).isSome = true := by decide +kernel
+
+def derivation : Tree .expr := (parse raw).get accepted
+def flux : Flux := derivation.compile
+
+theorem parsed : parse raw = some derivation := (Option.some_get accepted).symm
+
+theorem spelling :
+    derivation.spell = original := by
+  rw [parse_spell parsed, raw, exact_codes]
+  decide +kernel
+
+theorem translated : translate raw = some flux := by
+  rw [translate, parsed]
+  rfl
+
+theorem tree_eq : flux = Paper.localFlux := by rfl
+
+theorem independent (p q : ℝ) :
+    Tree.meaning p q derivation = IndependentTargetFull.F p q := by
+  calc
+    _ = eval p q flux := (derivation.correct p q).symm
+    _ = eval p q Paper.localFlux := by rw [tree_eq]
+    _ = _ := Paper.flux_eq p q
+
+#print axioms exact_codes
+#print axioms accepted
+#print axioms spelling
+#print axioms translated
+#print axioms tree_eq
+#print axioms independent
+
+end NumSpec.Text.Local
