@@ -2222,7 +2222,11 @@ def test_the_parts_paragraph_defers_each_term_to_its_use():
     tex = " ".join(_tex_sources()["main.tex"].split())
     cap = tex[tex.index("\\caption{Top: the claim kinds"):tex.index("\\label{tab:families}")]
     assert "SSP (strong-stability-preserving) time stepping" in cap
-
+    # SSP is spelled out at its first use, in the introduction, in the same words as the caption
+    intro = _section("sec:intro")
+    first = intro.index("SSP")
+    assert intro[first:].startswith("SSP (strong-stability-preserving) coefficients of Runge--Kutta methods")
+    assert tex.index("SSP") == tex.index("SSP (strong-stability-preserving) coefficients")
 
 def test_vocabulary_and_the_five_overclaims():
     """Pass 4, from notes of an outside reader. One meaning per word: the body defines "decided on a special case"
@@ -5543,9 +5547,13 @@ def test_j0_counts_cases_and_round_two_is_stored():
         "46", "0", "2", "211")
     assert (o["truth c3"], o["truth c3 correct"], o["truth c3 not correct"], o["truth c3 not correct under"],
             o["truth c3 not correct ext"]) == ("66", "48", "18", "13", "5")
-    assert ("None of the \\rn{ecj0.kept} it keeps is known false: Julia's records score \\rn{ecj0.truth.right} of "
-            "them right, \\rn{ecj0.truth.unscored} more hold in exact arithmetic and fail only in Float64, and "
-            "\\rn{ecj0.truth.none} have no Julia record.") in abstract
+    # the abstract states the record counts and names the ext/ cases among those without a record (labelled so that
+    # a plain yes would be false, merely unscored), so it does not say that none of the kept cases is known false
+    assert ("Of the \\rn{ecj0.kept} it keeps, Julia's records score \\rn{ecj0.truth.right} right and "
+            "\\rn{ecj0.truth.wrong} wrong; \\rn{ecj0.truth.unscored} more hold in exact arithmetic and fail only in "
+            "Float64; \\rn{ecj0.truth.none} have no Julia record, among them \\rn{ecj0.truth.cthree.bad.ext} whose "
+            "mutation sits in code the reader does not read (Appendix~\\ref{app:trust}).") in abstract
+    assert "known false" not in abstract
     for key in ("truth.wrong", "truth.cthree", "truth.cthree.correct", "truth.cthree.bad", "truth.cthree.bad.under",
                 "truth.cthree.bad.ext"):
         assert f"\\rn{{ecj0.{key}}}" in para, key
