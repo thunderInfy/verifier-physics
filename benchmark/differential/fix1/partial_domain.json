@@ -1,6 +1,6 @@
 {
  "a": {
-  "specs": 290,
+  "specs": 292,
   "rows": [
    {
     "file": "benchmark/differential/cases.json",
@@ -281,6 +281,46 @@
     },
     "after": {
      "stated_identity": "VERIFIED"
+    }
+   },
+   {
+    "file": "specs/shallow-water/broken-shallow-water-roe-order1.json",
+    "where": "/",
+    "claims": [
+     "positive_depth_under_cfl"
+    ],
+    "denominators": [
+     "sqrt(hL)",
+     "sqrt(hR)",
+     "sqrt(hL) + sqrt(hR)",
+     "2 * sqrt(((g * (hL + hR)) / 2))"
+    ],
+    "vanishes": null,
+    "before": {
+     "positive_depth_under_cfl": "REFUTED"
+    },
+    "after": {
+     "positive_depth_under_cfl": "REFUTED"
+    }
+   },
+   {
+    "file": "specs/shallow-water/shallow-water-hll-order1.json",
+    "where": "/",
+    "claims": [
+     "positive_depth_under_cfl"
+    ],
+    "denominators": [
+     "sqrt(hL)",
+     "sqrt(hR)",
+     "sqrt(hL) + sqrt(hR)",
+     "((((((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) + ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))) - sqrt(((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) - ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))))^(2))) / 2) + (((((mL / hL) + sqrt((g * hL))) + ((mL / hL) - sqrt((g * hL)))) - sqrt(((((mL / hL) + sqrt((g * hL))) - ((mL / hL) - sqrt((g * hL)))))^(2))) / 2)) - sqrt((((((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) + ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))) - sqrt(((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) - ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))))^(2))) / 2) - (((((mL / hL) + sqrt((g * hL))) + ((mL / hL) - sqrt((g * hL)))) - sqrt(((((mL / hL) + sqrt((g * hL))) - ((mL / hL) - sqrt((g * hL)))))^(2))) / 2)))^(2))) / 2) - ((((((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) + ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))) + sqrt(((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) - ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))))^(2))) / 2) + (((((mR / hR) + sqrt((g * hR))) + ((mR / hR) - sqrt((g * hR)))) + sqrt(((((mR / hR) + sqrt((g * hR))) - ((mR / hR) - sqrt((g * hR)))))^(2))) / 2)) + sqrt((((((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) + ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))) + sqrt(((((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) + sqrt(((g * (hL + hR)) / 2))) - ((((mL / sqrt(hL)) + (mR / sqrt(hR))) / (sqrt(hL) + sqrt(hR))) - sqrt(((g * (hL + hR)) / 2)))))^(2))) / 2) - (((((mR / hR) + sqrt((g * hR))) + ((mR / hR) - sqrt((g * hR)))) + sqrt(((((mR / hR) + sqrt((g * hR))) - ((mR / hR) - sqrt((g * hR)))))^(2))) / 2)))^(2))) / 2)"
+    ],
+    "vanishes": null,
+    "before": {
+     "positive_depth_under_cfl": "NOT_REFUTED"
+    },
+    "after": {
+     "positive_depth_under_cfl": "NOT_REFUTED"
     }
    }
   ]
