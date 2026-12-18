@@ -346,19 +346,25 @@ not one of the two solvers in scope. NOT COVERED.
 
 ### The vendored source (read in full, l.1-246)
 
-- Module docstring, l.3-10: lists "Exact - Use a newton iteration to calculate the exact solution". The function
-  `shallow_exact_1D` (l.238-246) only raises `NotImplementedError("The exact swe solver has not been
-  implemented.")` (read). The docstring claims a solver that does not exist.
-- Roe docstring, l.39: `ubar = (sqrt(u_l) + sqrt(u_r)) / (sqrt(h_l) + sqrt(h_r))`. The code (l.69-70) uses
-  hu/sqrt(h), which is the correct Roe average. The docstring formula is wrong as printed.
-- Roe docstring, l.42-45: labels both speeds `s_1`; the second is s_2 = ubar + cbar in the code (l.85).
-- Roe docstring, l.52, and HLL docstring, l.110: name the key `*g*`. The code reads `problem_data['grav']`
-  (l.71, l.128).
-- Roe docstring, l.53-54: "efix … if not present, false is assumed". The code raises KeyError when it is missing,
-  and NotImplementedError when it is true (l.87-88, CHECKED).
-- HLL docstring, l.104-107: s_1, s_2 and Q_hat as the code computes them (read; matches l.135-151).
+The module lists Exact as an available Newton solver (l.6-10). The warning on `shallow_exact_1D` (l.242-243)
+correctly says it is unimplemented. The function unconditionally raises `NotImplementedError` (l.246).
 
-None of these is a positivity claim. The source makes no statement about positivity or CFL.
+In case A of [PRINTED.md](PRINTED.md), replayed by [check_printed.py](check_printed.py), `q = (h,m)` with
+`m = hu`, `q_l = (1,9)`, `q_r = (49,49)` and `g = 1`. Both velocities are positive (9 and 1). Roe's printed
+`ubar` (l.39) gives `(√9 + √1)/(√1 + √49) = 1/2`. The code weights velocities by √h because `m/√h = √h u`
+(l.69-70). The midpoint of the returned speeds recovers this average, `(−3 + 7)/2 = 2`.
+
+The speed, direction and strength formulas (l.42-49) require the corrected `ubar`. Both speeds are labelled
+`s_1`, though the second is `s_2 = ubar + cbar`. Read the columns as directions normalized to first component 1.
+The code scales them by `a1` and `a2`, respectively, to return the waves (l.74-85).
+
+HLL's speeds, `Q_hat` and waves (l.104-107) match l.126-155 if we read the undefined `lambda_roe_1` and
+`lambda_roe_2` as the implemented Roe speeds `ubar − cbar` and `ubar + cbar`, and `c_l,c_r` as the sound
+speeds `√(g h_l),√(g h_r)`.
+
+Roe and HLL document `g` (l.52, l.110) but read `grav` (l.71, l.128). Roe promises a default of `efix=False`
+(l.53-54), yet omitting `efix` raises `KeyError`. Setting `efix=True` raises `NotImplementedError` (l.87-88,
+CHECKED). These docstrings give no positivity or CFL guarantee.
 
 ### [L02], read
 

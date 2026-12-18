@@ -45,18 +45,18 @@ basis for general statements by inspection or algebra.
 
 | Row and lines | Printed claim or reading | Result and evidence |
 |---|---|---|
-| M1 · 6–7 | “Roe - Use Roe averages” | Available with the working settings above. A and B return two families using velocities weighted by √h (68–85, 97). See R1 for the conflicting formula. |
-| M2 · 8 | “HLL - Use a HLL solver” | Available. One middle state and two jumps in A and B (125–155, 165). |
-| M3 · 9–10 | “Exact - Use a newton iteration” | Contradicted. The callable immediately raises without an iteration or solution (246). See E1. |
-| R1 · 37–39 | Roe's `ubar = (sqrt(u_l) + sqrt(u_r)) / (sqrt(h_l) + sqrt(h_r))` | False as printed. A gives 1/2 versus 2 recovered from speeds. B has negative velocities and still returns real speeds (69–70). |
-| R2 · 40 | `cbar = sqrt( 0.5 * g * (h_l + h_r))` | Matches (71) with the gravity value supplied under `grav`. Half the returned speed gap is 5 in A and 10 in B. |
-| R3 · 42–46 | `W_1 = (1, ubar − cbar)`, `W_2 = (1, ubar + cbar)` with `s_1` assigned both second components | The two labels conflict. As ordered speeds and **directions**, the expressions match with corrected `ubar` and second label `s_2` (79–85). Interpreting the displayed columns as returned waves omits both strength factors. A also rejects both literal speeds even after relabelling. |
-| R4 · 48–49 | `a1 = ((ubar+cbar) Δh − Δm)/(2 cbar)`, `a2 = (Δm − (ubar−cbar) Δh)/(2 cbar)` | Both expressions match with corrected `ubar` (74–76). Both fail in A with line 39 substituted. The first row of the returned wave matrix exposes both strengths. |
-| R5 · 51–52 | `problem_data` should contain `*g* - (float) Gravitational constant` | Wrong key. With `efix=False`, `g` alone gives `KeyError('grav')`. A float under `grav` works (71). |
-| R6 · 53–54 | `*efix* - (bool)` selects an entropy fix, “not present, false is assumed” | False returns the ordinary result. True selects an unimplemented branch and raises `NotImplementedError`. Omission raises `KeyError('efix')` (87–97). No working fix or default. |
-| H1 · 101–107 | HLL's linked speed, wave and `Q_hat` equations, reproduced below | Match under the stated interpretation of `c_l,c_r,lambda_roe_1,lambda_roe_2` (125–155). Both wave columns recover both middle-state components in A and B. |
-| H2 · 109–110 | `problem_data` should contain `*g* - (float) Gravitational constant` | Same key mismatch as R5. `g` alone gives `KeyError('grav')`. `grav` alone works (128, 130, 132, 149–150). |
-| E1 · 240–243 | “Exact shallow water Riemann solver” with “This solver has not been implemented.” | The explicit warning matches the unconditional `NotImplementedError` (246) and qualifies the heading. It contradicts M3. |
+| Module-1 · 6–7 | “Roe - Use Roe averages” | Available with the working settings above. A and B return two families using velocities weighted by √h (68–85, 97). See Roe-1 for the conflicting formula. |
+| Module-2 · 8 | “HLL - Use a HLL solver” | Available. One middle state and two jumps in A and B (125–155, 165). |
+| Module-3 · 9–10 | “Exact - Use a newton iteration” | Contradicted. The callable immediately raises without an iteration or solution (246). See Exact-1. |
+| Roe-1 · 37–39 | Roe's `ubar = (sqrt(u_l) + sqrt(u_r)) / (sqrt(h_l) + sqrt(h_r))` | False as printed. A gives 1/2 versus 2 recovered from speeds. B has negative velocities and still returns real speeds (69–70). |
+| Roe-2 · 40 | `cbar = sqrt( 0.5 * g * (h_l + h_r))` | Matches (71) with the gravity value supplied under `grav`. Half the returned speed gap is 5 in A and 10 in B. |
+| Roe-3 · 42–46 | `W_1 = (1, ubar − cbar)`, `W_2 = (1, ubar + cbar)` with `s_1` assigned both second components | The two labels conflict. As ordered speeds and **directions**, the expressions match with corrected `ubar` and second label `s_2` (79–85). Interpreting the displayed columns as returned waves omits both strength factors. A also rejects both literal speeds even after relabelling. |
+| Roe-4 · 48–49 | `a1 = ((ubar+cbar) Δh − Δm)/(2 cbar)`, `a2 = (Δm − (ubar−cbar) Δh)/(2 cbar)` | Both expressions match with corrected `ubar` (74–76). Both fail in A with line 39 substituted. The first row of the returned wave matrix exposes both strengths. |
+| Roe-5 · 51–52 | `problem_data` should contain `*g* - (float) Gravitational constant` | Wrong key. With `efix=False`, `g` alone gives `KeyError('grav')`. A float under `grav` works (71). |
+| Roe-6 · 53–54 | `*efix* - (bool)` selects an entropy fix, “not present, false is assumed” | With `efix=False`, Roe returns the ordinary result. `efix=True` selects an unimplemented branch and raises `NotImplementedError`. Omission raises `KeyError('efix')` (87–97). No working fix or default. |
+| HLL-1 · 101–107 | HLL's linked speed, wave and `Q_hat` equations, reproduced below | Match under the stated interpretation of `c_l,c_r,lambda_roe_1,lambda_roe_2` (125–155). Both wave columns recover both middle-state components in A and B. |
+| HLL-2 · 109–110 | `problem_data` should contain `*g* - (float) Gravitational constant` | Same key mismatch as Roe-5. `g` alone gives `KeyError('grav')`. `grav` alone works (128, 130, 132, 149–150). |
+| Exact-1 · 240–243 | “Exact shallow water Riemann solver” with “This solver has not been implemented.” | The explicit warning matches the unconditional `NotImplementedError` (246) and qualifies the heading. It contradicts Module-3. |
 
 ## Roe evidence and the two repairs
 
@@ -75,12 +75,12 @@ while the speed midpoint is −2.
 
 For general positive depths, lines 69–70 divide each momentum by its depth root.
 Since `m/√h = √h u`, the implemented velocity is
-`U = (√h_l u_l + √h_r u_r)/(√h_l + √h_r)`. Write `C` for R2. Lines 81 and 85
+`U = (√h_l u_l + √h_r u_r)/(√h_l + √h_r)`. Write `C` for `cbar` in Roe-2. Lines 81 and 85
 give `U−C,U+C`, so their midpoint and half-gap recover `U,C` independently of
 the printed average. Since `2C > 0`, no single `s_1` can equal both, even with
 the correct average. The second speed occupies index 1 (second family).
 
-Substituting `delta = q_r − q_l` in 74–76 gives R4 directly with `U,C`.
+Substituting `delta = q_r − q_l` in 74–76 gives Roe-4 directly with `U,C`.
 Lines 79–84 multiply each direction by its own strength, returning
 `a1 (1,U−C)` and `a2 (1,U+C)`. This interpretation also covers zero strengths
 without dividing by a wave component. The docstring does not explicitly identify
@@ -119,15 +119,13 @@ substitution.
 ## Native calls and scope
 
 The API checks use A in single-column arrays, with both auxiliary arguments
-`None`. In R5 and H2, adding `g=4.0` alongside `grav=1.0` leaves all four
-outputs unchanged. Changing `grav` itself to 4.0 changes speeds. R6 holds
+`None`. In Roe-5 and HLL-2, adding `g=4.0` alongside `grav=1.0` leaves all four
+outputs unchanged. Changing `grav` itself to 4.0 changes speeds. Roe-6 holds
 `grav=1.0` fixed, as does the Exact call. These are dictionary lookups and
 branch outcomes. A missing key says nothing about the physics. The float and
 Boolean examples do not establish strict type validation.
 
-[SCOPE.md §e](SCOPE.md#e-printed-claims) should juxtapose the Exact warning
-with the listing, qualify HLL agreement with the definitions above, and
-distinguish Roe directions from scaled waves and the literal average from
-its downstream use. Its conclusion about the absence of a positivity or CFL
-claim stands. This is a function-level replay plus algebra by inspection.
-It supplies no grid-step result, Lean proof or production verdict.
+[SCOPE.md §e](SCOPE.md#e-printed-claims) summarizes these findings for the
+pinned file. Its docstrings give no positivity or CFL guarantee. This
+function-level replay and the algebra by inspection supply no grid-step
+result, Lean proof or production verdict.
