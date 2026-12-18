@@ -353,8 +353,11 @@ steps so that they keep what forward Euler keeps, is the topic of one.
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
 \textbf{sentence}: one claim as its source prints it (or as we wrote it, in our benchmark).\\
-\textbf{field}: a sentence of an outside set scored alone, or scored with the hypotheses its source states; each
-sentence gives two fields, and a field is the unit that is scored (Table~\ref{tab:units}).\\
+\textbf{field}: a sentence of an outside set taken alone, or taken with the hypotheses its source states, so each
+sentence gives two fields, each with an expected value. A field is the unit that is scored, and only if its
+expected value is TRUE or FALSE; a field expected UNSURE is not scored (Table~\ref{tab:units}). A sentence thus
+gives at most two scored fields: outside set 4's \rn{v4.items} sentences give \rn{v4.fields} scored fields and
+\rn{v4.unscored} unscored.\\
 \textbf{reading}: one formal meaning of a sentence, written for one field; a field may have several.\\
 \textbf{named claim}: a claim kind with its parameters, applied to a spec; a reading is a conjunction of named
 claims.\\
