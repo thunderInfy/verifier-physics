@@ -70,6 +70,45 @@ row states.
 
 The ranges agree with the literature (Sweby 1984; LeVeque 2002, ch. 6); no range is hard-coded.
 
+### A state-dependent Courant number (`claims.courant_speed`, `courant.py`)
+
+Without the key, `claims.tvd_cfl` bounds nu = a*lam, which needs a linear flux f = a*u; for any other flux the
+rows above are UNKNOWN. A spec may add `claims.courant_speed`, an expression s(uL, uR) in uL and uR only (for
+PyClaw's Burgers solver `"(uL + uR)/2"`, the Roe speed). Then `tvd_cfl = [lo, hi]` bounds the Courant number of
+the step, nu = lam * max_j |s(u_j, u_{j+1})| over the periodic interfaces, and `tvd_under_cfl` claims TVD for
+every periodic state u and every lam > 0 with nu in [lo, hi]. `limiters.tvd_harten` and `limiters.tv_increase`
+hand such a spec to `physverify/schemes/courant.py`; a spec without the key never reaches it.
+
+- `tv_increase` (necessary): lam = nu / max_j |s_j| for each tried state (states whose speeds all vanish are
+  skipped). The frozen witnesses of research/milestone-order2 (SCOPE.md's TV table and derive.py) are tried
+  first, labelled `supplied (SCOPE/derive.py)`, then the candidate states at eight nu in the range. REFUTED only
+  after an exact replay that records u, nu, lam, the interface speeds, max |s_j|, u^{n+1} and both total
+  variations.
+- `tvd_harten` (sufficient): UNKNOWN, "awaits burgers_coeff_bounds (Lean)", unless a Lean theorem is cited. No
+  sampled or searched check gives VERIFIED. The citation needs all of: the spec is one of the two pinned
+  efix-off order-2 Burgers fluxes (`courant.PINNED`, compared as parsed expressions: Roe's flux plus the minmod
+  or MC wave-propagation correction); the claimed range lies inside the theorem's, [0, 7/8] for
+  `tvd_burgers_minmod` and [0, 3/4] for `tvd_burgers_mc`; and `lean/PhysVerify/BurgersOrder2.lean` declares
+  that theorem and `burgersStep_form`, `burgers_coeff_bounds`, `tvd_burgers_limiter_meaning`, with no `sorry`,
+  `admit` or `axiom` in the file. The row checks these declarations by text; the proofs are checked by the Lean
+  build, and that the theorem states this claim is trusted (docs/TRUST.md). Today the file does not exist, so
+  the row is UNKNOWN.
+- The non-empty-domain rule (`schemes.empty_domain`) reads such a range as a bound on nu, not on lam: every
+  lam > 0 has states in it when hi >= 0, so a VERIFIED row stays VERIFIED; hi < lo is MALFORMED as before.
+
+| Spec (`specs/wave-propagation/`) | consistent, conservative | `tvd_under_cfl` | Witness |
+|---|---|---|---|
+| `burgers-wave-propagation-minmod-roe`, nu in [0, 7/8] | VERIFIED | UNKNOWN (awaits Lean) | no rise among 587 (state, nu) pairs |
+| `burgers-wave-propagation-mc-roe`, nu in [0, 3/4] | VERIFIED | UNKNOWN (awaits Lean) | no rise among 586 pairs |
+| `broken-...-minmod-roe-cfl-1`, [0, 1] | VERIFIED | REFUTED | u = (0, 0, -1, -2), nu = 1, lam = 2/3: TV 4 -> 38/9 |
+| `broken-...-minmod-roe-cfl-9-10`, [0, 9/10] | VERIFIED | REFUTED | u = (-1/2, -1/2, -3/2, -2), nu = 9/10, lam = 18/35: TV 3 -> 7411/2450 |
+| `broken-...-mc-roe-cfl-1`, [0, 1] | VERIFIED | REFUTED | u = (0, 0, -1, -2), nu = 1, lam = 2/3: TV 4 -> 38/9 |
+| `broken-...-mc-roe-cfl-4-5`, [0, 4/5] | VERIFIED | REFUTED | u = (0, 0, -3/2, -2), nu = 4/5, lam = 16/35: TV 4 -> 4931/1225 |
+| `broken-...-unlimited-roe-tvd`, [0, 1] | VERIFIED | REFUTED | u = (2, 0, -2), nu = 1/2, lam = 1/2: TV 8 -> 9 |
+
+The key is documented here, not in docs/spec-format.md: that file is hash-pinned (tests/test_dev_pin.py) and may
+change only through a dated line in READING_POLICY_PREREG.md §11.
+
 ## Truncation order
 
 On each cell the update is a linear scheme, so the exact expansion of `linear.py` applies per branch. Minmod
