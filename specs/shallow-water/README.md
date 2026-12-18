@@ -17,7 +17,7 @@ the HLL wave CFL over all interfaces of a periodic grid equals the state CFL, an
 is at most the state CFL. On a three-cell stencil, the HLL wave CFL over the central cell's two faces is
 at most the three-state CFL and can be strictly smaller. For both schemes, state CFL ≤ 1 implies
 wave CFL ≤ 1. The specs allow any positive g (`pde.parameters.g = "positive"`). The Riemann data
-and every exact case in the tests use g = 1 (`claims.riemann.g = "1"`).
+and the exact grid cases use g = 1 (`claims.riemann.g = "1"`).
 
 Roe is REFUTED (exact). The checker replays the supplied R3 witness through the spec's own update
 and recovers the negative depth above.
@@ -60,3 +60,25 @@ the Lean route.
 
 These are solver-link specs, written by hand (no generator, no MANIFEST), and are not part of the pinned
 `schemes/` corpus.
+
+## Check one Riemann interface
+
+From the repository root, run either command.
+
+```sh
+uv run python -m physverify.solvers.sw_interface specs/shallow-water/broken-shallow-water-roe-order1.json
+uv run python -m physverify.solvers.sw_interface specs/shallow-water/shallow-water-hll-order1.json
+```
+
+The Python API is `physverify.solvers.sw_interface.check(spec_bytes)`. Supply the original file bytes.
+The wheel includes the vendored Clawpack 5.15.0 source and manifest. You supply the spec. Its SHA-256
+selects the solver, so even whitespace edits give `UNRESOLVED`. The CLI prints JSON and exits 0 for
+`PASS`, 3 for `UNRESOLVED` or 2 for a usage error. An unmatched identity leaves the question open.
+
+For one symbolic column with real hL, hR, g > 0, arbitrary real momenta, grav=g and efix=False,
+`PASS` requires seven matches for **each** of h and m. The waves sum to R−L, speed-weighted waves
+sum to f(R)−f(L), and returned amdq and apdq match their respective negative and positive speed
+splits. Their sum must equal f(R)−f(L). The checker independently compares f(L)+amdq and f(R)−apdq
+with the parsed numerical flux F. It trusts Python execution, NumPy object operations, the symbolic
+shim and exact algebra. It checks no whole step, indexing, boundaries, run coverage, CFL, binary64
+behavior, depth positivity or Lean correspondence. The separate Roe depth refutation still applies.
