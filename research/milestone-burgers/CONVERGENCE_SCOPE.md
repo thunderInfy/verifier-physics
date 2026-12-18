@@ -27,10 +27,10 @@ check decides each separately); nothing about higher-order or limited runs, syst
 MR 551288. *Confirmed* (JSTOR record and abstract, AMS reference lists): authors, title, journal, volume, issue,
 pages, year, and the abstract, which says that "general monotone difference schemes always converge and that they
 converge to the physical weak solution satisfying the entropy condition", for "conservation-form, monotone
-difference approximations to scalar conservation laws in several space variables". *Not read*: the full text (the
-AMS PDF refused our fetch, JSTOR needs a login). So the exact theorem number and the paper's own wording of the
-hypotheses (Lipschitz or locally Lipschitz flux; L1 ∩ L∞ or L∞ data; mode of convergence) are **unconfirmed**; the
-list in section 3 follows the abstract and the secondary statement below.
+difference approximations to scalar conservation laws in several space variables". *Full text*: read from OCR only
+(Wayback copy, page images not viewed), quoted in VARIABLE_DT_SOURCES.md, section [CM] (2026-12-18): Theorem 1,
+Lipschitz numerical fluxes, u_0 ∈ L1 ∩ L∞, L1 convergence as Δt → 0 with λ fixed. The list in section 3 still
+follows the abstract and the secondary statement below; it was not re-checked against that reading.
 
 **[K]** N. N. Kuznetsov, "Accuracy of some approximate methods for computing the weak solutions of a first-order
 quasi-linear equation", *USSR Computational Mathematics and Mathematical Physics* 16 (1976), no. 6, 105-119,
@@ -209,7 +209,8 @@ Outcome (2026-12-17):
 4. If adaptive Δt is taken up again, the first step is a cited convergence theorem for variable Δt at CFL ≤ 1 in
    1D, not a proof of our own.
 5. Primary sources for variable Δt (Osher-Sanders 1983, Sanders 1983, Cockburn-Coquel-LeFloch 1994, Crandall-Majda
-   1980) are quoted in research/milestone-burgers/VARIABLE_DT_SOURCES.md (2026-12-18). Sanders 1983 Theorem III and
+   1980) are quoted in research/milestone-burgers/VARIABLE_DT_SOURCES.md (2026-12-18; the displayed formulas of
+   Sanders 1983 and Osher-Sanders 1983 read from OCR only, page images not reachable). Sanders 1983 Theorem III and
    Osher-Sanders 1983 Theorem 3 allow a variable Δt at CFL 1 in 1D, but need L^1 data on the whole line, which the
    link does not decide for a variable step (item 3). NOT COVERED stays.
 

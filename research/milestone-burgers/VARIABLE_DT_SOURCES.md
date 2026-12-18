@@ -293,6 +293,12 @@ Doubts to settle before any of this is built:
 - The OCR-only formulas: [Sa] (2.4) (≤ or <), its u0 class "L∞ ∩ L1 ∩ BV" and Theorem IV, and [OS] (4.5)-(4.7).
   These need page images, from a library copy or another mirror; ams.org returns 403 and archive.org is not reachable
   from this machine.
+- 2026-12-18, second attempt at page images or a second copy of [Sa] and [OS], none reached, so the level stays
+  **OCR only**: the AMS PDFs of both return HTTP 403 to WebFetch as well; WebFetch cannot reach web.archive.org;
+  the scispace (formerly typeset.io) PDF links of both return an empty HTTP 202 page to WebFetch, and `office
+  extract` of the [OS] scispace link gives the same AMS OCR text with the same garbling (e.g. (3.20)), not a
+  second copy; a DTIC report found by search (ADA130162, contents not seen) returned 403, and a maintenance page to
+  `office extract`. No preprint or report version of either paper turned up in searches. JSTOR needs a login.
 - The 1D reading of [Sa], from "We lose no generality by doing this" (the paper works in ℝ^2). [OS] is 1D.
 - [Sa]'s condition takes its speed over ‖u0‖∞ for all n (c_n*). PyClaw's cfl_desired controls a wave-speed Courant
   number per step, closer to c_n. For this run the two maxima are both ≈ 9/10 (tests/test_per_step_cfl.py checks
