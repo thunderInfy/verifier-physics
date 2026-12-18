@@ -5,8 +5,10 @@ replay.step in Fractions on the periodic data of tests/sw_corpus.py; the vendore
 with the classic ClawSolver1D, efix off, grav 1) runs on the same data through the exact bridge there. Both must
 agree in every cell, depth and momentum, with no tolerance. The corpus: SCOPE.md's witnesses R1, R2, R3 and D, and
 generated wet states whose depths and interface means are rational squares, under seven velocity patterns (at rest,
-sign changes, transonic, supersonic) at three state CFL numbers. A perturbed flux (HLL with Davis's speeds, Roe with
-the left sound speed in place of the Roe average) must disagree somewhere: the comparison can fail."""
+sign changes, transonic, supersonic) at three state CFL numbers. On a periodic grid the wave CFL equals the state
+CFL for HLL and is at most the state CFL for Roe. Both perturbed fluxes must produce different numerical updates.
+The HLL perturbation drops the Roe estimates, leaving the one-sided local speed pair (uL - cL, uR + cR).
+These speeds can coincide. The Roe perturbation replaces the Roe average sound speed with the left sound speed."""
 from __future__ import annotations
 
 import json
@@ -63,6 +65,11 @@ def test_spec_is_the_vendored_step(k):
             continue
         got = step(SOLVERS[k], c["h"], c["m"], c["lam"])
         assert got["cflmax"] <= 1, c["label"]                     # PyClaw accepts the step
+        state_cfl = c["lam"] * state_speed(c["h"], c["m"])
+        if k == "hll":
+            assert got["cflmax"] == state_cfl, c["label"]
+        else:
+            assert got["cflmax"] <= state_cfl, c["label"]
         assert spec_step(spec, c["h"], c["m"], c["lam"]) == {"h": got["h"], "m": got["m"]}, c["label"]
         n += 1
     assert n == {"roe": 296, "hll": 295}[k]
@@ -77,7 +84,8 @@ def _perturbed(k: str) -> dict:
     spec = _spec(k)
     nf = spec["scheme"]["numerical_flux"]
     if k == "hll":
-        # Davis's speeds: drop the Roe speeds from s1 and s2
+        # Drop the Roe estimates to get the one-sided local speed pair (uL - cL, uR + cR).
+        # Both speeds are zero when g = hL = hR = 1, uL = 1 and uR = -1.
         a = f"min(min({UBAR} + {CBAR}, {UBAR} - {CBAR}), min(mL/hL + sqrt(g*hL), mL/hL - sqrt(g*hL)))"
         b = f"max(max({UBAR} + {CBAR}, {UBAR} - {CBAR}), max(mR/hR + sqrt(g*hR), mR/hR - sqrt(g*hR)))"
         assert all(x.count(a) == 5 and x.count(b) == 5 for x in nf)
@@ -98,11 +106,7 @@ def test_negative_control_perturbed_flux_is_caught(k):
         if k not in c["solvers"]:
             continue
         got = step(SOLVERS[k], c["h"], c["m"], c["lam"])
-        try:
-            mine = spec_step(spec, c["h"], c["m"], c["lam"])
-        except replay.Failed:
-            differ += 1
-            continue
+        mine = spec_step(spec, c["h"], c["m"], c["lam"])
         differ += mine != {"h": got["h"], "m": got["m"]}
     assert differ >= 10
 
