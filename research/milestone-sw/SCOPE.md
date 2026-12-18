@@ -580,8 +580,12 @@ depth at arbitrarily small positive state CFL. If every exact interface solution
 [ROE_WET.md](ROE_WET.md) proves strict positivity at state CFL ≤ 1/2. In R2, cell 0 reaches zero depth at
 state CFL ≈ 0.9013. At wave CFL 1/2 its depth is negative and the state CFL is 6760/6529 > 1.
 
-**Open for two Roe steps.** Starting with wet exact interfaces, can the second step produce negative
-depth if the state CFL is at most 1/2 at the start of each step? See [ROE_STEPS.md](ROE_STEPS.md).
+**Resolved for two Roe steps.** Start on a finite periodic grid with positive depths and every
+exact fan wet, including the closure. The [examples in ROE_STEPS.md](ROE_STEPS.md#loss-of-wetness-at-arbitrarily-small-cfl)
+show that an exact fan can become dry after one step at arbitrarily small positive state CFL.
+Yet [ROE_HALF.md](ROE_HALF.md) proves that in real arithmetic every cell depth stays strictly
+positive after each of two nonnegative steps chosen independently at state CFL ≤ 1/2 on each
+step's input. This gives no conclusion for further steps or rounded code.
 
 **Other questions from the original proposal.** The HLL spec now exists. The LP check returns
 `UNKNOWN` on division by a square root ([docs/systems.md](../../docs/systems.md)).

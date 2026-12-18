@@ -1,9 +1,12 @@
 # Can the wet-interface Roe theorem be iterated?
 
 **No positive uniform CFL preserves the wet-interface hypothesis.** The cells can
-stay positive even as an exact interface solution develops a dry interval. We also
-prove two-step depth positivity from initially wet interfaces at state CFLs up to
-**1/50 then 1/2**. Whether **1/2 then 1/2** can give negative depth remains open here.
+stay positive even as an exact interface solution develops a dry interval.
+[ROE_HALF](ROE_HALF.md) proves that on any finite periodic grid with positive
+initial depths and every initial exact fan wet, including the closure, both Roe
+steps keep all depths strictly positive in real arithmetic. The steps may be
+chosen independently with λ ≥ 0 and **state CFL ≤ 1/2** on each input.
+Below we give the earlier proof for state CFLs up to **1/50 then 1/2**.
 
 Use the [pinned Roe waves](../../physverify/solvers/vendor/clawpack/riemann/shallow_1D_py.py)
 and [order-1 update](../../physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py)
@@ -172,3 +175,7 @@ both implementations again at state CFL 1/2. At 14/85 the second wave CFL is
 These finite checks are separate from the proofs about the formulas. A short
 floating-point search over unequal depths and velocities found no
 counterexample at 1/2 then 1/2 and gives no guarantee there.
+
+The [two-step proof](ROE_HALF.md) settles the **1/2 then 1/2** question
+even when the first step destroys exact wetness. It gives no induction
+to further steps and no guarantee for floating-point updates.

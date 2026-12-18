@@ -1,25 +1,32 @@
 # Two Roe steps from wet interfaces at state CFL up to 1/2
 
-**Both steps keep every depth strictly positive.** This rules out equality
-as well as negative depth in the open case of [ROE_STEPS](ROE_STEPS.md).
-The key is a necessary speed at a single face. To empty a cell, its own
-velocity away from that face must exceed 3.5 times the sum of the two
-sound speeds, and its neighbour must move away too. The first step
-cannot produce such a pair, even though it can destroy exact wetness.
+**Both steps keep every cell depth strictly positive.** This answers the
+question originally posed in [ROE_STEPS](ROE_STEPS.md) about two steps
+at state CFL 1/2, ruling out both zero and negative depth.
 
-This is a hand proof about the real formulas for the
+We work in real arithmetic with the
 [pinned Roe waves](../../physverify/solvers/vendor/clawpack/riemann/shallow_1D_py.py)
 (lines 69–95) and [order-1 update](../../physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py)
 (lines 338–351), with `efix = False`, g = dx = 1, no sources or capacity
-scaling. On a finite periodic grid write h for depth, m for momentum,
-u = m/h and c = √h. Initially h > 0 and every oriented face L → R,
-including the closure, satisfies the [exact wet condition](SCOPE.md#c-roe-witnesses-h--0-at-a-courant-number-pyclaw-accepts)
+scaling. On any finite periodic grid write h for depth, m for momentum,
+u = m/h and c = √h. Assume initially that every cell has h > 0 and that
+the exact fan at every oriented face L → R, including the last-to-first
+face, satisfies the [wet condition](SCOPE.md#c-roe-witnesses-h--0-at-a-courant-number-pyclaw-accepts)
 
     u_R − u_L < 2(c_L + c_R).
 
-At each step independently take λ = dt/dx ≥ 0 with λM ≤ 1/2, where
-M = max (|u| + c) over that step's input cells. All finite decimals
-below denote rationals.
+The result holds for every pair of nonnegative steps λ₁, λ₂ (λ = dt/dx)
+chosen independently subject to λ₁M ≤ 1/2 and λ₂M′ ≤ 1/2. Here M and M′
+are the maxima of |u| + c over the input cells of steps one and two
+respectively. Both bounds may hold with equality at once.
+
+The hand proof has two parts. First we bound the initial depth loss and
+derive a necessary condition for a nonpositive depth on step two, without
+assuming wetness then. At one face the target cell must move away faster
+than 3.5 times the sum of the two sound speeds, and its neighbour must
+also move away. We then bound the velocities and depths produced by step
+one to rule out such a pair, even if an exact fan becomes dry.
+All finite decimals below denote rationals.
 
 ## Face formulas and two loss estimates
 
@@ -72,7 +79,7 @@ to the numerator and denominator at −b. On the split interval
 x > b(r−1) by D > 0, so 1+x ≥ b (for r ≥ 1 use F ≤ 1).
 Now (b−w)/(1+x−w) ≤ 2b/(1+x+b) since (b+w)(1+x−b) ≥ 0.
 
-**Initially wet faces.** Here x < 2r. The ratio R increases since
+**Initially wet faces.** Here x < 2r. R is increasing on x > 0 since
 k(1+b)−(1−b²) = k(1+br) > 0. We recall the
 [rational bound](ROE_WET.md#rational-certificates-and-examples)
 R(2r) < 200/177. In fact clearing denominators requires
@@ -119,9 +126,14 @@ the last coefficient by 137.
 ## What the first step would have to produce
 
 Reflect if needed to put the suspected target on the left of the face.
-From now on measure **all** speeds, including updated sound speeds,
-in units of the initial c_L, so initial c_L = 1, c_R = r and
-τ = λ₁ times the original c_L. Use primes for the first output and set
+Use primes for the first output. Applied to step two, (2) uses C = c′_L
+and the ratio c′_R/c′_L. Multiplying through by c′_L gives
+−u′_L > 3.5(c′_L+c′_R) in the original units.
+
+To analyse step one, now measure **all** speeds, including updated ones,
+in units of the initial c_L. This preserves the last inequality and gives
+c_L = 1, c_R = r, where r now denotes the **initial** ratio c_R/c_L.
+Write τ = λ₁ times the original c_L and set
 
     A = −u_L,   B = u_R,   T = (A+B)/P < 2,   w = −A+rT = B−T,
     A′ = −u′_L,   B′ = u′_R,   K₀ = 2.3P,   K = 2.3+3.2r.
@@ -185,10 +197,12 @@ The depth and leftward momentum of the left cell after the update are
 
     H = 1−l−L,     N = A+n−pL,
 
-with exterior terms as above. In the following estimates it suffices
-that H > .435, 1−l > .435, τ(1+|A|) ≤ 1/2 and the exterior bounds hold.
+with exterior terms as above. For the split estimates assume H > .435,
+1−l > .435, 0 ≤ τ(1+|A|) ≤ 1/2 and the exterior bounds. In the case
+A > √2 and e > 0 the comparison with e⋆ also requires T ≤ 2.
+Actual initial faces have T < 2 by wetness.
 
-If A ≤ √2 then N/H ≤ K₀. To see this, a shared gain mixes velocity
+If A ≤ √2 then N/H ≤ K₀ for any T. To see this, a shared gain mixes velocity
 p ≤ 2b ≤ 2P with (A+n)/(1−l), so we may omit the gain. For A < 0
 the numerator after any loss is ≤ 1/2. For 0 ≤ A ≤ √2 a shared loss
 contributes at most τ A²(√2+A)/4 to N−AH, using p(A−p) ≤ A²/4
@@ -202,14 +216,18 @@ Applying this with L = 0 before any shared gain proves the stated
 bound K₀ in that case too.
 
 For A > √2 we have n,l ≤ 0. If e ≤ 0 then N−pH = e+n+pl ≤ 0.
-For e > 0 use N−AH = eL+n+Al ≤ eL and H ≥ 1−L to get
+For e > 0 assume also T ≤ 2, so e⋆−e = r(2−T) ≥ 0. First bound
+
+    L₊ ≤ pk(e+F)₊/[2(1+p+e)] ≤ (L⋆)₊ < .565.
+
+Indeed p/(1+p+e) increases with p up to 2b. At p = 2b we can
+then increase e to e⋆ since (e+F)₊/(1+2b+e) is nondecreasing
+by 1+2b > F. This gives (L⋆)₊ by the full flux formula at w = −b,
+where L⋆ = R(2r)/2 < .565. Thus H ≥ 1−L₊ > .435. Using
+N−AH = eL+n+Al ≤ eL₊ and A = A⋆−d gives
 
     N/H ≤ A + e L₊/(1−L₊) ≤ V−d,
     V = A⋆ + e⋆ (L⋆)₊/[1−(L⋆)₊].
-
-Indeed L₊ ≤ pk(e+F)₊/[2(1+p+e)]. Increase p to 2b first and then
-e to e⋆, using 1+2b > F. This gives (L⋆)₊, since at w = −b the
-full flux formula applies. Also L⋆ = R(2r)/2 < .565.
 
 We record the bounds for e⋆ > 0
 
@@ -277,9 +295,9 @@ By B′ > 0 the exterior bounds give B > −.45r. In particular
 
 Compare the left update with one at the same A,r,τ but B raised to
 B₀ = (A−Pb)/r, giving w = −b and T = (A−b)/r.
-Keep the exterior terms fixed. For any proposed upper bound Y ≥ K₀,
-the left outward momentum minus Y times depth is nondecreasing in B
-up to B₀. Its only B-dependent term is
+Keep the exterior terms fixed and write N(B), H(B) for the resulting
+leftward momentum and depth. For fixed Y ≥ K₀ the only term in
+N(B)−YH(B) that depends on B is
 
     τr²(B²+YB),
 
@@ -287,19 +305,31 @@ since the shared contributions to depth and leftward momentum are
 
     −τ(A+r²B),     τ[r²(B²+r²/2)−(A²+1/2)].
 
-We have 2B+Y > 0. Thus a bound at B₀ transfers to the actual update.
+Since B > −.45r, we have 2B+Y > 0 throughout the interval from the
+actual B to B₀. Thus N(B)−YH(B) is nondecreasing up to B₀, and an
+upper bound Y on the velocity at B₀ transfers to the actual update
+whenever both depths are positive.
 
 If A ≤ √2, the compared depth is at least 1−τ(1+A²/2) ≥ 1/2
 by the two quadratic bounds, even if the compared T exceeds 2.
 The split estimate for A ≤ √2 also uses no bound on T, so it gives Y = K₀,
 contradicting (3). Hence A > √2.
 
-Now take A ≤ A⋆. The compared T is then ≤ 2. The exterior has l ≤ 0
-and the compared shared loss is at most (L⋆)₊. Indeed at p = 2b
-we may increase e to e⋆ in (e+F)₊/(1+2b+e) even when e ≤ 0,
-since 1+2b > F and 2b+e = A > 0. Thus the compared depth exceeds
-.435. By (3) the compared velocity must exceed K₀, so the split
-estimate forces e > 0, r > 1 and gives the transferable bound
+Now take A ≤ A⋆. At B₀ we have T = (A−b)/r ≤ 2, with equality
+allowed at A = A⋆. The exterior has l ≤ 0 and the compared shared
+loss is at most (L⋆)₊. Indeed at p = 2b we may increase e to e⋆
+in (e+F)₊/(1+2b+e) even when e ≤ 0, since 1+2b > F and
+2b+e = A > 0. Thus H(B₀) > .435.
+
+By (3) and monotonicity at Y = K₀,
+
+    N(B₀)−K₀H(B₀) ≥ N(B)−K₀H(B) > 0.
+
+Hence N(B₀)/H(B₀) > K₀. At B₀ the case e ≤ 0 would give a velocity
+at most 2b ≤ K₀. Thus e > 0, and the split estimate gives
+N(B₀)/H(B₀) ≤ V−d. Since d ≥ 0, (5) forces r > 1 and gives V ≤ K.
+In particular Y = V−d exceeds K₀, so monotonicity applies again.
+Now N(B)−YH(B) ≤ N(B₀)−YH(B₀) ≤ 0, giving the actual bound
 
     A′ ≤ V−d ≤ K−d,     d = A⋆−A < .9r.
 
@@ -314,7 +344,7 @@ U = τr(√2+.25)²/4 gives
     2.12r U ≤ 1.06(√2+.25)² r²/[4(1+A⋆−d)] ≤ .3r+d.
 
 For the last inequality use (.3r+d)(2.7r−d) ≥ .81r² on
-0 ≤ d ≤ .9r. Hence (4) excludes A′ ≤ K−d.
+0 ≤ d ≤ .9r. Hence (3) and (4) together give A′ > K−d.
 
 It remains to prove A′ ≤ K when A > A⋆. We already proved A > √2,
 so the exterior at L has n,l ≤ 0. We have
