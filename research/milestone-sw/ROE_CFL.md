@@ -71,7 +71,12 @@ them whenever these speeds are strictly ordered. Here the dry interval has posit
 
     u₂ − u₁ = (r+1)b(r−1) > 2(1+r).
 
-This leaves open whether a uniform small CFL works when **every** exact interface solution stays wet.
+Positive input depths alone allow a dry exact middle, as this construction shows.
+Requiring a wet exact Riemann solution at **every** interface, including the periodic closure,
+restricts the data for this step. [Under the wet exact-interface assumption](ROE_WET.md),
+**state CFL ≤ 1/2 guarantees strict depth positivity for one step, while wave CFL ≤ 1/2
+does not.** This makes no claim about subsequent steps.
+
 [SCOPE §c](SCOPE.md#c-roe-witnesses-h--0-at-a-courant-number-pyclaw-accepts) gives wet failures at specific steps.
 
 - R2 has state speed 169 and Roe maximum wave speed 6529/80. At `λ = 40/6529`, Roe ν is 1/2 but the
@@ -90,9 +95,12 @@ Roe `−149/211` and HLL `37/31` in cell 1.
 
 ## Replay and cost
 
-The current [checker](../../physverify/schemes/sw_lean.py) supplies R3 for bounds at least 1. It does
-not discover this family. For rational `C = p/q > 0`, a future checker could iterate until `2S/D ≤ B`,
-then replay the three cells at `λ = 2/D`. With `L = bit_length(q)`, after L iterations
+At main commit `8df972ed`, the [checker](../../physverify/schemes/sw_lean.py) supplied only R3
+as a Roe witness, for state CFL bounds of at least 1.
+
+To construct a witness for any rational `C = p/q > 0`, start at `(r,b) = (7,5)` and iterate
+the recurrence above until `2S/D ≤ B`. Replay the three cells at `λ = 2/D`.
+With `L = bit_length(q)`, after L iterations
 `r ≥ 7·3^L > 1+4q ≥ 1+4/B`. Since each new r is below 7 times its predecessor, the constructed integers
 and fractions have O(L) bits. This takes at most L+1 comparisons with B and a constant number of exact
 operations per pair, plus one fixed-size replay. Check the domain, roots, written denominators, all CFL

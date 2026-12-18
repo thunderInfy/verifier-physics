@@ -1,16 +1,19 @@
 # One-step depth positivity for Roe with wet exact interface solutions
 
-**Proved by hand in real arithmetic.** Both CFL conventions give strict positivity at 1/5.
-**State CFL ≤ 1/2 suffices. Wave CFL ≤ 1/2 fails.** The following tighter bounds include their
-endpoints. The two failures use the same input data at different time steps.
+**Under the wet exact-interface assumption, state CFL ≤ 1/2 guarantees strict depth
+positivity for one Roe step, while wave CFL ≤ 1/2 does not.** Both conventions suffice
+at 1/5. We prove these results by hand in real arithmetic. The two failures in the table
+use the same input data at different time steps.
 
 | CFL convention | Strict positivity guaranteed through | Wet example with negative depth at |
 |---|---:|---:|
 | Wave, λS | 0.426 | 0.427 |
 | State, λM | 0.885 | 0.886 |
 
-Below we also characterize the sharp uniform limits as reciprocals of one-variable maxima.
-The decimals in the table are exact rational bounds.
+The [sharp uniform limits](#sharp-limits) are the reciprocals of the maxima in the proof,
+1/A for wave CFL and 1/B for state CFL. The strict wet inequality ensures strict depth
+positivity at both sharp endpoints. The guaranteed decimals 0.426 and 0.885 are
+rational lower bounds strictly below the respective sharp limits.
 
 Use the pinned Python order-1 step with [Roe](../../physverify/solvers/vendor/clawpack/riemann/shallow_1D_py.py)
 (lines 69–95), `efix = False`, periodic cells, no sources or capacity scaling, and λ = dt/dx ≥ 0.
@@ -20,12 +23,16 @@ oriented interface L → R, including the periodic closure,
 
     u_R − u_L < 2(c_L + c_R).                                         (wet)
 
-This is the wet exact-solution criterion of [SCOPE §c](SCOPE.md). The two rarefaction curves reach
-zero depth at speeds u_L + 2c_L and u_R − 2c_R, respectively. Equality would allow them
-to meet at zero. Large compressions are allowed. The hypothesis is feasible even for arbitrarily
-near-boundary expansions, as the two-cell construction below shows. The dry-middle family
-of commit `c6a456ea` violates (wet). We impose no sign condition on the **Roe** middle depth.
-We make no claim that (wet) persists after the step.
+This is the wet exact-solution criterion of
+[SCOPE §c](SCOPE.md#c-roe-witnesses-h--0-at-a-courant-number-pyclaw-accepts).
+The two rarefaction curves reach zero depth at speeds u_L + 2c_L and u_R − 2c_R, respectively.
+Equality would allow them to meet at zero. Large compressions are allowed.
+The two-cell construction below shows that expansions can approach the wet boundary
+arbitrarily closely.
+The [unrestricted construction](ROE_CFL.md) has positive input depths but violates
+(wet) at an interface with a dry exact middle.
+We impose no sign condition on the **Roe** middle depth. We make no claim that (wet)
+persists after the step.
 
 ## Audit of the 1/5 bound
 
@@ -62,8 +69,8 @@ strictly below 5/2. If P = 0 then L = 0 < (5/2)S since Cb > 0 forces S > 0.
 This includes two same-sign speeds and either speed zero. Hence the sum is strictly
 below 5S, giving H′ > 0 at λS ≤ 1/5. At λ = 0 the update is the identity.
 
-For the state convention, [SCOPE §b](SCOPE.md) uses the same weights as ū. The weighted
-average of c_L,c_R is (c_L²+c_R²)/(c_L+c_R) ≥ Cb by (c_L−c_R)² ≥ 0. Thus
+For the state convention, [SCOPE §b](SCOPE.md#b-hll-positivity) uses the same weights as ū.
+The weighted average of c_L,c_R is (c_L²+c_R²)/(c_L+c_R) ≥ Cb by (c_L−c_R)² ≥ 0. Thus
 |ū| + Cb ≤ max(|u_L|+c_L, |u_R|+c_R), so S ≤ M and λM ≤ 1/5 suffices too.
 
 The argument counts faces, without assuming distinct neighbours. For N = 1 all jumps
@@ -86,8 +93,10 @@ and **1/B for state CFL**, with strict depth positivity even at those limits.
 
 For this part only, divide all velocities and speeds at a face by C and point the
 axis from the target to its neighbour. At the left face this reflects the velocities,
-swaps the states and maps (s₁,s₂) to (−s₂,−s₁) before scaling. The oriented d stays
-the same. Let u be the outward target velocity in these units, so the neighbour has
+swaps the states and leaves the oriented d unchanged. Before scaling, the speeds
+(s₁,s₂) become (−s₂,−s₁) and the signed depth wave coefficients (a₁,a₂) become
+(−a₂,−a₁). Since (−s)⁻(−a) = s⁺a, the original `apdq_h` equals the reflected `amdq_h`.
+Let u be the outward target velocity in these units, so the neighbour has
 velocity u+d. The two faces use u = y and u = −y with y = |u|. Put
 
     x = rd/(1+r) < 2r,     w = u+x,      k = (1+r)/(2b) ≤ 1,
@@ -101,8 +110,10 @@ The two formulas for L give the same function in these coordinates.
     w ≤ −b          D = r²(u+d) − u = (1+r)(rw−u).
 
 Indeed 1−b² = kb(1−r). The pieces agree at the endpoints. The last line is increasing
-in w at fixed u, so replacing w below −b by −b gives an upper bound while reducing
-b+|w|. This comparison only uses the formulas and need not preserve (wet).
+in w at fixed u and r. For w < −b, clipping w to −b increases D and reduces the
+local maximum absolute Roe speed from b+|w| to 2b, with 2b < b+|w| ≤ S/C.
+Thus for positive D the clipped ratio D(−b)/(2b) bounds D(w)/(b+|w|) from above.
+This comparison uses the original grid's S and need not preserve (wet).
 By the quadratic on the middle interval,
 
     D ≤ k max(F−u,0)²/4,             F ≤ √2,
@@ -175,11 +186,17 @@ The right one is 2b(1−b²+2rak). As a tends to 1 from below, the total loss
 per unit S = 2b therefore tends to W(r). Also M tends to 1+b+2r, since
 |2−b|+r < 1+b+2r (use 2b+r > 1). The loss per unit M tends to T(r).
 
-Choose a maximizing r for the desired convention. For any proposed larger bound,
-take a CFL strictly between the limit and min(1, proposed bound). For `a` sufficiently
-close to 1 the loss times λ exceeds one, giving negative depth in cell 0.
-The wave CFL then stays below one in either convention. The limiting dry interface
-itself is never needed.
+For a proposed bound above the sharp limit, choose a dimensionless CFL c strictly
+between that limit and min(1, proposed bound). Write M(a) for the state speed maximum
+of the two cells at parameter a.
+
+- For wave CFL, maximize W over r and take λ = c/S. As a → 1 from below, λ times
+  the loss tends to cA > 1.
+- For state CFL, maximize T over r and take λ = c/M(a). As a → 1 from below, λ times
+  the loss tends to cB > 1.
+
+In each case cell 0 has negative updated depth for a sufficiently close to 1 from below.
+The wave CFL is at most c < 1 since S ≤ M(a). Both interfaces still satisfy (wet).
 
 ## Rational certificates and examples
 
@@ -212,8 +229,9 @@ each < 252. Here S = 130 and M = 112+158a. The exact cell-0 depths are
 | λ = 0.427/S | −1038846587/325000000 |
 | λ = 0.886/M | −410071633/337480250 |
 
-For comparison, [SCOPE §c](SCOPE.md) R2 has S = 6529/80, M = 169. Its step at wave
-CFL 1/2 has state CFL 6760/6529 > 1 and gives h′₀ = −76552271/535378.
+For comparison, R2 in [SCOPE §c](SCOPE.md#c-roe-witnesses-h--0-at-a-courant-number-pyclaw-accepts)
+has S = 6529/80, M = 169. Its step at wave CFL 1/2 has state CFL 6760/6529 > 1
+and gives h′₀ = −76552271/535378.
 At state CFL 1/2 it gives h′₀ = 474352511/1108640. The state CFL
 532701520/591050529 is its **zero-depth threshold**. R3 fails at state CFL 1.
 
@@ -228,8 +246,9 @@ by degree), the discriminants, and finite rational cases with g = dx = 1. It use
 [the corpus bridge](../../tests/sw_corpus.py) and its exact square-root adapter.
 It compares both depth fluctuations, both depth wave components and speeds with the
 pinned Riemann routine, then all updated depths and the reported wave CFL with the
-vendored step. Cases include N = 1,2, both same-sign regimes, zero speeds, transonic
-waves, zero and negative Roe middles, and a jump within 10⁻⁹ of the wet boundary.
+vendored step. The coverage checks include Roe speed pairs with opposite signs,
+two positive speeds, two negative speeds and either speed zero. Cases include N = 1,2,
+zero and negative Roe middles, and a jump within 10⁻⁹ of the wet boundary.
 The checks include both 1/5 endpoints, the rational sufficient endpoints, state
 CFL 1/2, R2, R3 and the two-cell failures above.
 

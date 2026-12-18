@@ -62,15 +62,15 @@ def loss(r, b, d, u, s1, s2, left, coverage):
     k = (1 + r)/(2*b)
     assert c > 0 and x < 2*r and k <= 1 and z == b*b - k*x
     assert (w - b, w + b) == ((-s2/c, -s1/c) if left else (s1/c, s2/c))
-    B = b*(2 - r)
+    face_factor = b*(2 - r)
     D = value/c
     if w <= -b:
         assert D == (1 + r)*(r*w - u)
     elif w >= b:
         assert D == 0
     else:
-        assert D == k*(b - w)*(B - u - (b - w))
-    assert D <= k*max(B - u, 0)**2/4
+        assert D == k*(b - w)*(face_factor - u - (b - w))
+    assert D <= k*max(face_factor - u, 0)**2/4
     W = (1 - r*r)/2 + r*(1 + r)/b
     T = 2*b*W/(1 + b + 2*r)
     assert 1 - z < W < 1/WAVE and T < 1/STATE
