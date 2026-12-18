@@ -361,10 +361,10 @@ gives at most two scored fields: outside set 4's \rn{v4.items} sentences give \r
 \textbf{reading}: one formal meaning of a sentence, written for one field; a field may have several.\\
 \textbf{named claim}: a claim kind with its parameters, applied to a spec; a reading is a conjunction of named
 claims.\\
-\textbf{case}: in the differential test, a spec and a claim kind with its parameters; in the Julia gate J0
-(Section~\ref{sec:trust}), a pair (set, key id).\\
-\textbf{row}: in J0, a case under one stack (one version) of the reader, so one case can give several rows;
-elsewhere a row is a line of a table.}}
+\textbf{case}: in the differential test, a spec and a claim kind with its parameters.\\
+\textbf{row}: a line of a table.\\
+The Julia gate J0 counts in cases and rows of its own, defined where J0 is (Appendix~\ref{app:trust},
+paragraph ``A Julia gate on every yes'').}}
 
 \subsection{Claims and readings}\label{sec:readings}
 
@@ -1246,7 +1246,7 @@ yes of the reader goes through a gate, J0: a \V{} or \textsf{VERIFIED-UNDER} is 
 evaluates the flux at 28 fixed points, names with \code{which()} the method the reader read, and agrees with the
 reader's exact value at the points it counts; otherwise the verdict is \U. J0b adds point builders for more systems
 and a call path for the normal-direction signature. Before the gate, the toy sets with Julia records had
-\rn{ecj0.false} cases with a false yes; after it, \rn{ecj0.false.after}. On round 2's stored cases J0b keeps all
+\rn{ecj0.false} cases (here a case is a set and a key id; Appendix~\ref{app:trust}) with a false yes; after it, \rn{ecj0.false.after}. On round 2's stored cases J0b keeps all
 \rn{ecj0b.rtwos.kept} of the \rn{ecj0b.rtwos.yes} yes cases, but every one of them is labelled EC, so that run
 measures the gate's coverage, not its power to refuse a false yes. The gate compares values at its points only: it
 does not check other points, nor the series branch that a \textsf{VERIFIED-UNDER} leaves out.
@@ -3481,8 +3481,10 @@ evaluates the flux at 28 fixed published points, Julia's \code{which()} names th
 Julia's value agrees with the reader's exact value at every point counted (for \textsf{VERIFIED-UNDER}, the points
 where its hypothesis holds, at least 12 of them). Otherwise the verdict is \U. J0 is a precondition, not a proof:
 it checks the flux at those points only. We count cases, a case being a set and a key id: \rn{ecj0.ids.multi} key
-ids occur in more than one set, so ids alone would give \rn{ecj0.ids} with a yes and \rn{ecj0.ids.kept} kept. Applied
-retroactively to every recorded yes, on \rn{ecj0.yes} cases (\rn{ecj0.yes.rows} rows of a case and a stack;
+ids occur in more than one set, so ids alone would give \rn{ecj0.ids} with a yes and \rn{ecj0.ids.kept} kept. A
+\emph{row} of J0 is a case under one stack (one version) of the reader, so one case can give several rows; the
+abstract and Section~\ref{sec:trust} count J0 in these cases too. Applied
+retroactively to every recorded yes, on \rn{ecj0.yes} cases (\rn{ecj0.yes.rows} rows;
 \code{benchmark/ec\_s4/v4/out/j0/J0\_RESULTS.md}, counted by \code{benchmark/ec\_s4/v4/j0\_cases.py}), J0 refused
 all \rn{ecj0.rtwo} of round 2's first run (\rn{ecj0.rtwo.rows} rows) as not materialisable: those cases were
 generated in memory and not stored. Round 2 was then rerun on regenerated, stored cases
