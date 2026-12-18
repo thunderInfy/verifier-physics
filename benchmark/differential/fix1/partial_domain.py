@@ -10,7 +10,8 @@ with that state as the witness; before, it was UNKNOWN ("the claim as stated is 
 (a) Every committed scheme spec whose verdict COULD move under a different reading of the domain: those that
     write a denominator involving a state variable (`schemes.reached`), whether or not it vanishes and whether
     or not a verdict moves now. Scanned: every JSON and JSON-lines file git tracks, except the paths of the
-    later sets and their readings (FORBIDDEN, which this script does not open), each object with a `scheme`
+    later sets and their readings (FORBIDDEN, which this script does not open) and the test fixtures under
+    tests/ (they include specs broken on purpose for the checker's own tests), each object with a `scheme`
     block and a `pde` block (or a class-only spec's `named_claims`) at any depth. Per spec: file, where in
     the file, its named claims, the denominators, whether one is 0 at a rational state (and that state), and
     every named claim's verdict before the rule (`undefined_state` returning None, which is the code before it)
@@ -40,7 +41,7 @@ OUT_MD, OUT_JSON = HERE / "PARTIAL_DOMAIN.md", HERE / "partial_domain.json"
 def tracked() -> list[str]:
     files = subprocess.run(["git", "ls-files", "*.json", "*.jsonl"], cwd=ROOT, capture_output=True, text=True,
                            check=True).stdout.split()
-    return sorted(f for f in files if not any(w in f for w in FORBIDDEN))
+    return sorted(f for f in files if not f.startswith("tests/") and not any(w in f for w in FORBIDDEN))
 
 
 def specs_in(obj, where=""):
@@ -144,7 +145,8 @@ def render(a: dict, b: list[dict]) -> str:
         "## (a) Committed specs that write a denominator in a state variable",
         "",
         "The JSON and JSON-lines files tracked by git, outside the paths of the later sets and their readings "
-        f"(not opened), hold {a['specs']} scheme spec objects (an object with a `scheme` and a `pde` "
+        "(not opened) and the test fixtures under `tests/` (not scanned: they include specs broken on purpose "
+        f"for the checker's own tests), hold {a['specs']} scheme spec objects (an object with a `scheme` and a `pde` "
         f"block; the other checkers' files, such as the update maps of `physverify.variational`, are not under "
         f"the rule). Of these, {len(rows)} write a denominator involving a state variable; in {len(vanish)} it is "
         f"exactly 0 at a rational state; the answers move in {len(moved)} (a named claim's verdict, or, for a "
