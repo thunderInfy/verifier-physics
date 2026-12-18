@@ -160,6 +160,32 @@ zero fluctuations, so it remains (1, 0).
 This first-step argument is separate from the single-interface `sw_interface` check. It makes
 no claim about arbitrary runs, later steps, global CFL history, step acceptance, binary64 or Lean.
 
+**What follows at later steps?** `depth_positivity_exact` checks one spec update in real
+arithmetic. To reuse a `VERIFIED` result, show that each accepted step uses that update
+and meets its input hypotheses. The empirical `depth_positivity` row covers only tested runs.
+
+For HLL, a [separate hand proof](../research/milestone-sw/HISTORY.md) covers one pinned serial
+Python first-order periodic `evolve_to_time` call in real arithmetic. Under the linked assumptions,
+with positive initial depths and wave CFL limit 1, depths remain strictly positive
+after every finite prefix of attempts ending in acceptance or adaptive rollback.
+A [fixed-step rejection](../research/milestone-sw/ATTEMPTS.md) raises an exception and leaves
+the possibly negative trial visible. Reaching the target time is not guaranteed.
+
+The checker accepts one-step Roe witnesses with positive depths even if an exact fan is dry.
+Now require positive initial depths and initially wet exact fans at every face, including closure
+(`u_R − u_L < 2(√h_L + √h_R)`). Use the pinned first-order Python Roe update in real arithmetic on a
+finite periodic grid with `efix=False`, g = dx = 1, no sources or capacity scaling, and
+dt ≥ 0 with state CFL ≤ 1/2 on each input. Hand proofs give strict positivity for
+[any finite horizon on one or two cells](../research/milestone-sw/ROE_TWO_CELLS.md)
+and [two steps on every grid](../research/milestone-sw/ROE_HALF.md). A
+[three-cell interval certificate](../research/milestone-sw/ROE_LATER.md) shows negative depth
+at step three.
+
+In the [adaptive Roe example](../research/milestone-sw/ROE_OUTPUTS.md), targeting .205 alone
+gives negative depth in cell 1. Prescribing .1025 first with the same solver clips step two
+and gives positive depth at .205. The finite binary64 replay reproduces both certified signs
+but gives no rounding guarantee.
+
 **Constructing a Roe stencil.** For the claimed bound C, start at (r,b) = (7,5) and advance to
 (3r + 4b, 2r + 3b). Take the first pair satisfying 2(U + 1) ≤ C D, where
 
