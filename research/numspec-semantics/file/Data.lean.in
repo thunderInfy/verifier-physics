@@ -1,0 +1,11 @@
+def bytes : List ℕ := [%s]
+def word : List ℕ := [%s]
+def cert : Rays.Certificate where
+  radius := %d / %d
+  z := (%d / %d, %d / %d, %d / %d)
+  l := (%d / %d, %d / %d, %d / %d)
+  r := (%d / %d, %d / %d, %d / %d)
+
+theorem accepted : check bytes word cert = true := by decide +kernel
+
+#print axioms accepted
