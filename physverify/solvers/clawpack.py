@@ -34,7 +34,16 @@ averages on the faces; hypothesis wording as cited in [S], not checked against [
 L1(R) and reach [S]'s statement only through the argued reduction of research/milestone-burgers/H10_REDUCTION.md).
 Order 1 must be set explicitly (H8): unset means PyClaw's order 2. A limiter (minmod when unset) is inert at order 1
 in the Python step: `limiter_gate` reads from the vendored step, with ast, that it applies limiters only under
-`order == 2`.
+`order == 2`. Order 2 is no longer refused outright. H8 still fails it, because the order-1 theorems cover order 1 only,
+and the summary line and exit code stay those of order 1. A setup whose order reads as 2 (set, or PyClaw's default)
+also gets the order-2 rows of solvers/order2.py (research/milestone-order2/SCOPE.md sections 1, 2 and 4):
+- the wave-propagation spec its limiter and efix select (minmod, MC or none; any other limiter, or an unresolved
+  limiter or efix: UNRESOLVED), and an exact check that PyClaw's step is that spec's update;
+- for efix off with minmod or MC, TVD by an exact Harten certificate on every accepted step of the run, and the
+  extrapolation ends as an argued step;
+- the weak-solution limit, CITED at a fixed dt/dx only ([L02] Thms 12.1, 12.3);
+- entropy, NOT COVERED.
+Efix on, a variable dt and other limiters are NOT COVERED.
 
 What a verdict says. `link` sums the lines up per run: COVERED (every hypothesis the report decides holds; COVERED
 (argued: ...) when some of them hold only through an argued step, which the line names), NOT COVERED (the
@@ -1758,7 +1767,9 @@ def link(setup, required: dict, function: str | None = None) -> dict:
     the implied flux against the required scheme's flux; with efix=False also, as information, against the broken
     Roe spec), the configuration verdicts, the summary line and the exit code: 0 when the summary is COVERED, 1
     when NOT COVERED, 3 when UNDETERMINED (the OPEN lines and the information line do not count; a NOT_CERTIFIED
-    H11 certificate leaves the run UNDETERMINED)."""
+    H11 certificate leaves the run UNDETERMINED). When the setup's order reads as 2, also "order2": order2.rows (the
+    spec its limiter and efix select, the step against that spec, TVD, the weak-solution limit, entropy); they leave
+    the summary and the exit code as they are."""
     config = read_setup(setup, function)
     st, efix, how = efix_value(config)
     spec = SCHEME_FLUXES.get(required.get("scheme"))
@@ -1782,8 +1793,13 @@ def link(setup, required: dict, function: str | None = None) -> dict:
                      "if efix=False": implied_flux_matches(spec, False)["verdict"]})
     cfg = check_config(config, required)
     s = summary(flux, cfg)
-    return {"config": config, "flux": flux, "verdicts": cfg, "summary": s,
-            "exit": {"COVERED": 0, "NOT COVERED": 1, "UNDETERMINED": 3}[s["verdict"]]}
+    res = {"config": config, "flux": flux, "verdicts": cfg, "summary": s,
+           "exit": {"COVERED": 0, "NOT COVERED": 1, "UNDETERMINED": 3}[s["verdict"]]}
+    ost, order, _ = _effective(config, "order")
+    if ost == "ok" and order == 2 and not isinstance(order, bool):
+        from . import order2
+        res["order2"] = order2.rows(config)
+    return res
 
 
 def spec_binding(path) -> tuple[dict | None, str]:
@@ -1806,7 +1822,8 @@ def spec_binding(path) -> tuple[dict | None, str]:
 def main(argv=None) -> int:
     """python -m physverify.solvers.clawpack SETUP.py (--spec SPEC.json | --required REQUIRED.json) [--function NAME]
     [--json]
-    Prints `link`'s summary line, flux link and configuration verdicts and returns its exit code. --spec reads the
+    Prints `link`'s summary line, flux link and configuration verdicts (then, at order 2, the order-2 line and rows)
+    and returns its exit code. --spec reads the
     required configuration from the spec's generated numerics_config.json (`spec_binding`; exit 2 if it was not
     generated from these spec bytes) and names the spec's sha256 in the report."""
     ap = argparse.ArgumentParser(prog="python -m physverify.solvers.clawpack")
@@ -1838,6 +1855,11 @@ def main(argv=None) -> int:
     for v in res["verdicts"]:
         print(f"[{v['verdict']}] {v['field']}: value {v['value']!r}, required {v['required']!r}"
               + (f" ({v['note']})" if v["note"] else ""))
+    if "order2" in res:
+        from . import order2
+        print(order2.summary(res["order2"]))
+        for r in res["order2"]:
+            print(f"[{r['verdict']}] {r['row']}: {r['text']}")
     return res["exit"]
 
 

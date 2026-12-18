@@ -283,7 +283,7 @@ def step_log_params(config: dict, order: int = 1) -> tuple:
             **nums}, []
 
 
-def logged_run(p: dict, flux: str = "u^2/2") -> dict:
+def logged_run(p: dict, flux: str = "u^2/2", keep_cells: bool = False) -> dict:
     """PyClaw's run of a Riemann problem in float64 (the vendored ClawSolver1D, Python kernel, BC.extrap, burgers_1D
     with problem_data efix; p["order"] 1 or 2 and p["limiters"], defaults 1 and minmod), with the step log of
     hypotheses.per_step_cfl. `p` is step_log_params' dict. What is ours and assumed, beyond the stand-ins of the module docstring:
@@ -302,7 +302,9 @@ def logged_run(p: dict, flux: str = "u^2/2") -> dict:
     in Fraction arithmetic on the float cell values (hypotheses.flux_speed). Attempts minus accepted steps =
     rejected. Nothing of the dt proposal is logged. `s0` is the initial-hull speed s_0* = sup|f'| over [min u^0,
     max u^0], u^0 the cells as set before the first step (for Burgers and linear advection it equals sup|f'| over
-    |u| <= max|u^0|, the set a CFL condition stated over ||u^0||_inf ranges over)."""
+    |u| <= max|u^0|, the set a CFL condition stated over ||u^0||_inf ranges over). With keep_cells=True also
+    `cells`, u^n of each accepted step (the before_step record of the attempt that was accepted, as Fractions of the
+    floats), and `final`, the cells after the last step; the log is the same either way."""
     from . import hypotheses as H
     speed, why = H.flux_speed(flux)
     if speed is None or p.get("order", 1) not in (1, 2):
@@ -336,13 +338,18 @@ def logged_run(p: dict, flux: str = "u^2/2") -> dict:
 
     def accepted(sol, _write=solver.write_gauge_values):
         log.append((Fraction(float(solver.dt)), speed(seen[0])))
+        if keep_cells:
+            kept.append(seen[0])
         return _write(sol)
-    solver.before_step, solver.write_gauge_values = before, accepted
+    solver.before_step, solver.write_gauge_values, kept = before, accepted, []
     s0 = speed([Fraction(float(v)) for v in state.q[0]])
     for t in numpy.linspace(0.0, float(p["t_end"]), p["outputs"] + 1)[1:]:
         solver.evolve_to_time(solution, float(t))
-    return {"log": log, "dx": Fraction(dx), "s0": s0, "accepted": len(log), "rejected": attempts[0] - len(log),
-            "t": solution.t, "status": dict(solver.status)}
+    out = {"log": log, "dx": Fraction(dx), "s0": s0, "accepted": len(log), "rejected": attempts[0] - len(log),
+           "t": solution.t, "status": dict(solver.status)}
+    if keep_cells:
+        out.update(cells=kept, final=[Fraction(float(v)) for v in state.q[0]])
+    return out
 
 
 def spec_steps(spec: dict, u0: list, lam, steps: int) -> list:
