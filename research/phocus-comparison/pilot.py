@@ -20,6 +20,19 @@ def step(u, periodic=False):
     return v
 
 
+def interval_step(left, right):
+    """Exact direct interval rule on a product of two rational intervals."""
+    def term(box, sign):
+        a, b = box
+        stationary = -sign / RATIO
+        points = [a, b] + ([stationary] if a <= stationary <= b else [])
+        values = [x/2 + sign*RATIO*x*x/4 for x in points]
+        return min(values), max(values)
+
+    l, r = term(left, 1), term(right, -1)
+    return l[0] + r[0], l[1] + r[1]
+
+
 def initial(sign):
     return [Q(3 * x * max(15 - x, 0), 200) + sign * Q(1, 20)
             for x in range(0, 40, 2)]
@@ -49,6 +62,17 @@ class Translation(unittest.TestCase):
         u = list(map(Q, (0, 1, 0, 0, 0)))
         self.assertEqual(step(u), [0, 0, Q(5, 8), 0, 0])
         self.assertEqual(step(u, True), [Q(3, 8), 0, Q(5, 8), 0, 0])
+
+    def test_direct_intervals(self):
+        boxes = list(zip(initial(-1), initial(1)))
+        interior = [interval_step(a, b) for a, b in zip(boxes, boxes[2:])]
+        first = [boxes[0], *interior, boxes[-1]]
+        self.assertEqual([a for a, _ in first], step(initial(-1)))
+        self.assertEqual([b for _, b in first], step(initial(1)))
+        self.assertEqual(interval_step(TARGET, TARGET), TARGET)
+        # Beyond the CFL box, endpoint-only maxima or minima would miss ±2.
+        wide = (Q(-3), Q(3))
+        self.assertEqual(interval_step(wide, wide), (Q(-25, 8), Q(25, 8)))
 
     def test_range(self):
         # Given order preservation, the two corner runs enclose the first row.
