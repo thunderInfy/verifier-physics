@@ -483,11 +483,16 @@ LABEL = ("shallow-water Riemann problem on [0, 1], jump at the cell interface x0
          "exact Riemann solution (rarefaction or shock on each side)")
 
 
+def _sw_state(spec: dict) -> bool:
+    pde = spec["pde"]
+    return pde.get("state") == ["h", "m"] and "g" in pde.get("parameters", {})
+
+
 def _shallow_water(spec: dict) -> bool:
     """Is the PDE flux the shallow-water one, defined wherever h != 0? A flux that normalises to it and writes
     another denominator ((m^2/h + g h^2/2)*(m/m)) is not: the exact solution of a dam break has m = 0."""
     pde = spec["pde"]
-    if pde.get("state") != ["h", "m"] or "g" not in pde.get("parameters", {}):
+    if not _sw_state(spec):
         return False
     try:
         if any(d != "h" for a in pde["flux"] for d in denominators(parse(a))):
@@ -563,12 +568,23 @@ def riemann_studies(spec: dict, grids=None) -> list[dict]:
                      for k in cases)
     pos_claim = f"depth stays positive, min h > 0, at observed CFL number lam*max(|u| + sqrt(g h)) <= {cfl} on {desc}"
     l1_claim = f"converges in L1 to the exact Riemann solution on {desc}"
+
+    def invalid_inputs(why):
+        return [result("depth_positivity", UNKNOWN, pos_claim, why), result("riemann_l1", UNKNOWN, l1_claim, why)]
+
     if not _shallow_water(spec):
+        # A free PDE input can itself prevent recognition. Leave the scheme unread in this case.
+        if _sw_state(spec):
+            flux = [checks._expr(spec, s) for s in spec["pde"]["flux"]]
+            if why := _sw_flux_error(flux, None):
+                return invalid_inputs(why)
         why = "the exact Riemann solver is for shallow water f = (m, m^2/h + g h^2/2) only"
         return [_emp("depth_positivity", UNKNOWN, pos_claim, why), _emp("riemann_l1", UNKNOWN, l1_claim, why)]
     if why := _sw_binding_error(spec):
-        return [result("depth_positivity", UNKNOWN, pos_claim, why), result("riemann_l1", UNKNOWN, l1_claim, why)]
+        return invalid_inputs(why)
     sys = read(spec)
+    if why := _sw_flux_error(sys["flux"], sys["nf"]):
+        return invalid_inputs(why)
     # A cancelled free input still reaches the grid evaluator. Do not lose the exact row to a KeyError.
     if why := _stencil_error(sys):
         return [_emp("depth_positivity", UNKNOWN, pos_claim, why), _emp("riemann_l1", UNKNOWN, l1_claim, why)]
@@ -664,6 +680,19 @@ def _stencil_error(sys: dict) -> str | None:
     return None
 
 
+def _sw_flux_error(flux: list[E], nf: list[E] | None) -> str | None:
+    """Check the original trees. A stencil slot can survive interface expansion as a valid step input."""
+    for i, (component, physical) in enumerate(zip(("depth", "momentum"), flux)):
+        stray = expr_variables(physical) - {"h", "m", "g"}
+        if stray:
+            return f"the physical {component} flux uses unbound inputs {sorted(stray)}"
+        if nf is not None:
+            stray = expr_variables(nf[i]) - {"hL", "mL", "hR", "mR", "g", "lam"}
+            if stray:
+                return f"the {component} flux uses {sorted(stray)} outside its interface inputs"
+    return None
+
+
 def _depth_system(spec: dict) -> dict:
     """Check the bindings before normalizing either component. An interface cannot read a stencil slot."""
     if why := _sw_binding_error(spec):
@@ -673,14 +702,8 @@ def _depth_system(spec: dict) -> dict:
         raise P.Undecided(why)
     if sys["domain"] != {"h"}:
         raise P.Undecided("the depth induction assumes positive depths and unrestricted momenta")
-    for i, component in enumerate(("depth", "momentum")):
-        stray = expr_variables(sys["flux"][i]) - {"h", "m", "g"}
-        if stray:
-            raise P.Undecided(f"the physical {component} flux uses unbound inputs {sorted(stray)}")
-        if sys["nf"] is not None:
-            stray = expr_variables(sys["nf"][i]) - {"hL", "mL", "hR", "mR", "g", "lam"}
-            if stray:
-                raise P.Undecided(f"the {component} flux uses {sorted(stray)} outside its interface inputs")
+    if why := _sw_flux_error(sys["flux"], sys["nf"]):
+        raise P.Undecided(why)
     return sys
 
 
