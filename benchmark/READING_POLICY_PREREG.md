@@ -2372,4 +2372,13 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `28d20f0b352b6ea82f6d5180d8759d75b2e03b1423193147cc435a446e4fa55b`). The writer brief,
   spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
   checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
+- 2026-12-18, after the line above. **Depth positivity at later steps.** `docs/systems.md` explains when
+  a one-step `VERIFIED` result for `depth_positivity_exact` applies again and limits the empirical
+  `depth_positivity` row to tested runs. It links the HLL hand proof for acceptance and adaptive rollback,
+  the Roe positivity bounds and a certified three-cell failure at step three. It also explains how an
+  intermediate output time reverses the depth sign in the adaptive Roe example. The file changes from sha256
+  `28d20f0b352b6ea82f6d5180d8759d75b2e03b1423193147cc435a446e4fa55b` to
+  `docs/systems.md` (sha256 `d7e678ccd503aa890417da9ea00050102935e56531c70024bea9bf83f343d888`). The writer brief,
+  spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
+  checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->
