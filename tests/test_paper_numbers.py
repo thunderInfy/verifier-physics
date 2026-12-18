@@ -406,9 +406,10 @@ def test_lean_stores_are_named_explicitly():
     The third link (lean_measured_key_e17d60cad5c3.json) adds the constructed Roe witnesses below state CFL one.
     The fourth link (lean_measured_key_bfe291f91300.json) bounds that search at 52 pairs.
     The fifth link (lean_measured_key_563358f948b0.json) checks system bindings and both components of the depth step.
+    The sixth link (lean_measured_key_b39ebecda385.json) checks interface inputs and preserves parameters in flux recovery.
     The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_563358f948b0.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_b39ebecda385.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_8bca904.json"
     run3, cur8 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1fdf6d7", "key_e2316d916ce1"))
     c13 = cur8["carried"]
@@ -454,7 +455,7 @@ def test_lean_stores_are_named_explicitly():
     assert (c18["claims_changed"], c18["checks_changed"], c18["theorems_dropped"]) == ([], [], 0)
     assert cur13["registry"] == cur12["registry"] and cur13["theorems"] == cur12["theorems"]
     assert len(cur13["theorems"]) == 688
-    cur14 = json.loads(pn.MAIN_STORE.read_text())
+    cur14 = json.loads((PAPER / "lean_measured_key_563358f948b0.json").read_text())
     c19 = cur14["carried"]
     assert (c19["from"], c19["measured_store"], c19["theorems_rerun"], len(c19["chain"])) == (
         "lean_measured_key_bfe291f91300.json", "lean_measured_8bca904.json", 0, 5)
@@ -462,6 +463,14 @@ def test_lean_stores_are_named_explicitly():
     assert (c19["claims_changed"], c19["checks_changed"], c19["theorems_dropped"]) == ([], [], 0)
     assert cur14["registry"] == cur13["registry"] and cur14["theorems"] == cur13["theorems"]
     assert len(cur14["theorems"]) == 688
+    cur15 = json.loads(pn.MAIN_STORE.read_text())
+    c20 = cur15["carried"]
+    assert (c20["from"], c20["measured_store"], c20["theorems_rerun"], len(c20["chain"])) == (
+        "lean_measured_key_563358f948b0.json", "lean_measured_8bca904.json", 0, 6)
+    assert c20["chain"][:-1] == c19["chain"] and c20["from_key"] == cur14["key"] != cur15["key"]
+    assert (c20["claims_changed"], c20["checks_changed"], c20["theorems_dropped"]) == ([], [], 0)
+    assert cur15["registry"] == cur14["registry"] and cur15["theorems"] == cur14["theorems"]
+    assert len(cur15["theorems"]) == c20["theorems_carried"] == 688
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
     assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
@@ -1455,7 +1464,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_563358f948b0.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_b39ebecda385.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("8bca904", "8bca904")
     assert out["main: theorems re-run since the measured commit"] == "0"
