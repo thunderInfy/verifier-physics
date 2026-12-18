@@ -369,3 +369,86 @@ def test_the_flux_rows_say_which_check_decided_them():
     assert res["conservation"]["detail"] == "from the report"
     assert res["monotonicity"]["from"].startswith("called directly")
     assert "from" not in res["conservation"]
+
+
+_EXPANSION = "(xc<=0)*(-1.0) + (xc>0)*1.0"
+
+
+def _static_schedule(tmp_path, committed, t, k, dt="0.005", data=None):
+    """Only the static order-1 link and run_rows. Never replay or construct a list of output targets."""
+    source = (FIX / "setup_fixed_step.py").read_text().split(
+        "# ---- derived text below this line (changed as said above) ----\n")[1]
+    setup = tmp_path / "setup.py"
+    setup.write_text(source.replace("claw.tfinal = 0.5", f"claw.tfinal = {t}\n    claw.num_output_times = {k}")
+                     .replace("dt_initial = 0.005", f"dt_initial = {dt}")
+                     .replace(_EXPANSION, data or _EXPANSION))
+    spec = S.loads(SPEC.read_bytes())
+    result = K.link(setup, V.required_for(spec, "godunov", S.numerics_config(spec)))
+    scheme = next(s for s in committed["schemes"] if s["slug"] == "godunov")
+    report = V.run_rows(scheme, result, K.HYPOTHESIS)
+    rows = by_id(report)
+    lines = {line["field"]: line for line in result["verdicts"]}
+    assert lines["dt_variable"]["verdict"] == "PASS"
+    assert report["run"]["summary"] == result["summary"]["text"]
+    assert report["run"]["exit"] == result["exit"]
+    assert any(x["line"] == "fixed_schedule" for x in rows["H7"]["link_lines"])
+    if lines["fixed_schedule"]["verdict"] == "UNRESOLVED":
+        assert "argued_in" not in rows["H6"] and "Nominal" in rows["H6"]["reason"]
+        assert lines["fixed_schedule"]["note"] in rows["H7"]["reason"]
+    return result, lines, tuple(rows[h]["status"] for h in ("H6", "H7", "H11"))
+
+
+def _undecided(result, lines, statuses, nominal, why):
+    assert statuses == (V.NOT_CERTIFIED,) * 3
+    assert result["summary"]["verdict"] == "UNDETERMINED" and result["exit"] == 3
+    assert result["summary"]["not decided"]["H7"] == ["fixed_schedule"]
+    assert lines["fixed_schedule"]["verdict"] == "UNRESOLVED" and why in lines["fixed_schedule"]["note"]
+    assert lines["bc_certificate"]["verdict"] == "NOT_CERTIFIED" and why in lines["bc_certificate"]["note"]
+    cfl = lines["cfl_bound"]
+    assert cfl["verdict"] == "UNRESOLVED" and cfl["value"] == nominal
+    assert "Nominal" in cfl["note"] and "every step" not in cfl["note"]
+
+
+@pytest.mark.parametrize("t,k,dt,data,nominal,why", [
+    ("T", 1, "0.005", None, "1/2", "tfinal"),
+    ("0.5", None, "0.005", None, "1/2", "num_output_times"),
+    ("0.00999999999", 1, "0.005", None, "1/2", "T/dt"),
+    ("0.01", 3, "0.005", None, "1/2", "3 output intervals"),
+    ("0.02000000000000001", 1, "0.01", "(xc<=-0.99)*(-1.0) + (xc>-0.99)*0.0", "1", "T/dt"),
+    ("0.02", 2, "0.010000000000000002", None, "5000000000000001/5000000000000000", "T/dt"),
+    ("1000000000000.03", 1, "0.01", "(xc<=0)*1.0 + (xc>0)*1.0", "1", "1e-14"),
+    ("2e-10", 1, "1e-10", None, "1/100000000", "dt > 1e-10"),
+    ("1e-10", 1, "5e-11", None, "1/200000000", "dt > 1e-10"),
+])
+def test_unestablished_schedule_withholds_all_three_rows(tmp_path, committed, t, k, dt, data, nominal, why):
+    case = _static_schedule(tmp_path, committed, t, k, dt, data)
+    _undecided(*case, nominal, why)
+
+
+@pytest.mark.parametrize("t,k,n,safe", [
+    ("500000000000.01", 1, 10**14 + 2, True),
+    ("500000000000.015", 1, 10**14 + 3, False),
+    ("500000000000.02", 2, 10**14 + 4, False),
+    ("500000000000.015", 10**14 + 3, 10**14 + 3, True),
+])
+def test_exact_proximity_guard_on_zero_data(tmp_path, committed, t, k, n, safe):
+    result, lines, statuses = _static_schedule(tmp_path, committed, t, k, data="(xc<=0)*0.0 + (xc>0)*0.0")
+    if safe:
+        assert statuses == (V.ARGUED, V.CERTIFIED, V.CERTIFIED)
+        assert result["summary"]["text"].startswith("COVERED:") and result["exit"] == 0
+        assert lines["fixed_schedule"]["value"]["steps"] == lines["bc_certificate"]["value"]["steps"] == n
+    else:
+        _undecided(result, lines, statuses, "0", "1e-14")
+
+
+def test_schedule_and_spatial_distance_are_separate(tmp_path, committed):
+    result, lines, statuses = _static_schedule(tmp_path, committed, "0.55", 10)
+    assert statuses == (V.ARGUED, V.CERTIFIED, V.NOT_CERTIFIED)
+    assert result["summary"]["verdict"] == "UNDETERMINED" and result["exit"] == 3
+    assert lines["fixed_schedule"]["verdict"] == "PASS"
+    assert lines["bc_certificate"]["value"] == {"steps": 110, "left": 100, "right": 100}
+
+
+def test_step_just_above_absolute_count_tolerance(tmp_path, committed):
+    result, _, statuses = _static_schedule(tmp_path, committed, "2.2e-10", 1, "1.1e-10")
+    assert statuses == (V.ARGUED, V.CERTIFIED, V.CERTIFIED) and result["exit"] == 0

@@ -27,9 +27,9 @@ compares what it found, with PyClaw's own defaults for every field left unset (r
 source), against a required configuration; a field set through a value the AST cannot resolve to a literal is
 UNRESOLVED, never guessed. It also reads the grid, Riemann initial data and the end time when they are literal, so
 that four hypotheses of the cited convergence theorems (research/milestone-burgers/CONVERGENCE_SCOPE.md) are
-decided for the run, in exact arithmetic (solvers/hypotheses.py): a fixed step (H7: `dt_variable` false), the CFL
-bound at the data (dt/dx * max|u0| <= `cfl_bound` <= 1), and the boundary certificate (H11: extrapolation ends far
-enough from the data for the run's steps), and the class of the data (H10: `data_class`, L∞, BV, L1 and the cell
+decided for the run, in exact arithmetic (solvers/hypotheses.py): a fixed step (H7: `dt_variable` false
+and `fixed_schedule` established), the CFL bound at the data (dt/dx * max|u0| <= `cfl_bound` <= 1), the boundary
+certificate (H11: extrapolation ends far enough for the run's steps), and the class of the data (H10: `data_class`, L∞, BV, L1 and the cell
 averages on the faces; hypothesis wording as cited in [S], not checked against [CM] or [K]; Riemann data are not in
 L1(R) and reach [S]'s statement only through the argued reduction of research/milestone-burgers/H10_REDUCTION.md).
 Order 1 must be set explicitly (H8): unset means PyClaw's order 2. A limiter (minmod when unset) is inert at order 1
@@ -949,8 +949,8 @@ def _run_state_why(found, made, states, resolve) -> str | None:
 
 
 def _exact(v) -> Fraction | None:
-    """A literal number as the decimal it prints, Fraction(repr(x)) for a float: the real number the setup writes,
-    which the float64 run approximates (rounding is not modelled). None for a bool, a name or anything else."""
+    """Integers as written and floats as the exact decimal repr of the parsed float. Extra source digits lost
+    during parsing are unavailable. The static model omits runtime rounding. Reject bools and nonfinite values."""
     if isinstance(v, bool) or not isinstance(v, (int, float)) or (isinstance(v, float) and not math.isfinite(v)):
         return None
     return Fraction(repr(v)) if isinstance(v, float) else Fraction(v)
@@ -1230,15 +1230,17 @@ def _variable(config):
     return "ok", bool(v), how
 
 
-def _run_values(config) -> tuple:
-    """(dt, dx, data, reasons): the fixed step (dt_initial, which Controller.run makes the step,
-    pyclaw/controller.py:304, upstream and not vendored), the cell width and the Riemann data, exact, with the
-    reason for each one not resolved."""
+def _run_values(config, *, need_data=True) -> tuple:
+    """Nominal dt_initial, uniform cell width, Riemann data and reasons. H7 needs only dt and the grid.
+    A set grid has positive width and a positive integer cell count by _grid."""
     st, dt0, how = _effective(config, "dt_initial")
     dt = _exact(dt0) if st == "ok" else None
     g, q = config.get("grid", {"status": "unset"}), config.get("q0", {"status": "unset"})
-    reasons = ([] if dt is not None and dt > 0 else [f"dt_initial: {how}"]) + \
-        [f"{k}: {e.get('why', 'not read')}" for k, e in (("grid", g), ("initial data", q)) if e["status"] != "set"]
+    reasons = [] if dt is not None and dt > 0 else [f"dt_initial: need a positive number ({how})"]
+    if g["status"] != "set":
+        reasons.append(f"grid: {g.get('why', 'not read')}")
+    if need_data and q["status"] != "set":
+        reasons.append(f"initial data: {q.get('why', 'not read')}")
     dx = (g["value"]["upper"] - g["value"]["lower"]) / g["value"]["num_cells"] if g["status"] == "set" else None
     return dt, dx, q.get("value"), reasons
 
@@ -1277,8 +1279,8 @@ def _dt_variable_verdict(config, want):
     if st != "ok":
         return _verdict("dt_variable", "UNRESOLVED", v, want, how)
     if not v:
-        return _verdict("dt_variable", "PASS", v, want, f"{how}; dt stays dt_initial in exact arithmetic ({BASE}:586-594): get_dt only resets it to "
-                        f"tend - t at an output time ({BASE}:547-552), the same value when dt divides the interval")
+        return _verdict("dt_variable", "PASS", v, want, f"{how}. Fixed mode still calls get_dt ({BASE}:547-552). "
+                        "See fixed_schedule for the exact step sizes.")
     return _verdict("dt_variable", "REFUTED", v, want, (
         f"{how}; PyClaw then takes each dt from the last step's Courant number ({BASE}:531-543), so dt/dx changes "
         f"between steps: the fixed-ratio hypothesis (H7) is not met as stated, and no VERIFIED convergence claim "
@@ -1287,7 +1289,7 @@ def _dt_variable_verdict(config, want):
         f"1.6e+301 in three steps)"))
 
 
-def _cfl_bound_verdict(config, want):
+def _cfl_bound_verdict(config, want, schedule):
     """H7 with H6 at the data: dt/dx * max|u0| <= cfl_bound <= 1 for a fixed step, exactly."""
     try:
         bound = Fraction(want) if isinstance(want, str) else None
@@ -1303,11 +1305,16 @@ def _cfl_bound_verdict(config, want):
     if reasons:
         return _verdict("cfl_bound", "UNRESOLVED", None, want, "; ".join(reasons))
     r = H.fixed_ratio(dt, dx, data["max_abs"], bound)
-    return _verdict("cfl_bound", "PASS" if r["holds"] else "REFUTED", str(r["courant"]), want, (
-        f"dt/dx * max|u0| = ({dt})/({dx}) * {data['max_abs']} = {r['courant']} {'<=' if r['holds'] else '>'} {bound} "
-        f"(f'(u) = u for burgers_1D_py; dt = dt_initial, fixed; max|u0| of the Riemann data). With H5 the scheme "
-        f"is monotone at this ratio, so max|u| <= max|u0| at every step and the bound holds at every step "
-        f"(physverify/solvers/hypotheses.py; that induction is our argument, not a check)"))
+    arithmetic = (f"dt_initial/dx * max|u0| = ({dt})/({dx}) * {data['max_abs']} = {r['courant']} "
+                  f"{'<=' if r['holds'] else '>'} {bound}")
+    if schedule["verdict"] != "PASS":
+        return _verdict("cfl_bound", "UNRESOLVED", str(r["courant"]), want,
+                        f"Nominal only. {arithmetic}. The run may use a different ratio. See fixed_schedule.")
+    note = arithmetic + " (fixed dt = dt_initial, Riemann data, f'(u) = u)."
+    if r["holds"]:
+        note += (" Given H2 and H5 at this ratio, the maximum principle keeps max|u| <= max|u0| at every step "
+                 "(induction argued in physverify/solvers/hypotheses.py).")
+    return _verdict("cfl_bound", "PASS" if r["holds"] else "REFUTED", str(r["courant"]), want, note)
 
 
 def _per_step_line():
@@ -1368,21 +1375,51 @@ def _outputs(config):
     return k, None
 
 
-def _bc_certificate(config):
-    """H11: CERTIFIED when the premises of _h11_premises hold, N = T/dt is a positive integer that the K output
-    intervals split evenly, dt > 1e-10 (so each interval takes exactly N/K steps, {BASE}:590-594, in exact
-    arithmetic), and N <= the constant cells at each end of the Riemann data (hypotheses.py); otherwise
-    NOT_CERTIFIED, with the numbers or the reason. Never counted in link's exit code."""
-    reasons = _h11_premises(config)
-    dt, dx, data, more = _run_values(config)
+def _fixed_schedule(config):
+    """H7 in fixed mode, assuming Controller.run starts at zero with dt_initial and K equal intervals.
+    In exact arithmetic int((m*dt + 1e-10)/dt) = m for dt > 1e-10 (pyclaw/solver.py:590-594).
+    Induct on accepted steps. Before any nonfinal step of an interval, tend - t - dt >= dt and
+    t <= (N-2)*dt. Thus eps*(N-2) <= 1 rules out the strict get_dt test, even at equality.
+    On each final step (the only case if m = 1), resetting dt to tend - t leaves dt unchanged.
+    The fixed clock therefore advances by dt until termination, including across output targets."""
+    dt, dx, _, reasons = _run_values(config, need_data=False)
     (t_end, why), (k, kwhy) = _end_time(config), _outputs(config)
-    reasons += more + [w for w in (why, kwhy) if w]
-    steps = H.step_count(t_end, dt) if not reasons else None
-    if not reasons and (steps is None or steps % k or dt <= Fraction(1, 10 ** 10)):
-        reasons.append(f"T/dt = ({t_end})/({dt}) = {t_end / dt} is not a positive integer that the {k} output "
-                       f"intervals split evenly with dt > 1e-10: PyClaw would refuse the run or take other steps")
+    # The shared replay readers accept None as unset and True as style 1. Require actual numbers here.
+    for field, problem in (("output_style", why), ("num_output_times", kwhy)):
+        entry = config.get(field, {})
+        if problem:
+            reasons.append(problem)
+        elif entry.get("status") == "set" and _exact(entry["value"]) is None:
+            reasons.append(f"{field} = {entry['value']!r} is not a schedule parameter")
+    if not reasons:
+        steps = H.step_count(t_end, dt)
+        if steps is None or steps % k:
+            reasons.append(f"T/dt = ({t_end})/({dt}) = {t_end / dt} is not a positive integer that the {k} "
+                           "output intervals split evenly")
+        elif dt <= Fraction(1, 10**10):
+            reasons.append(f"dt = {dt}. The step count requires dt > 1e-10 ({BASE}:590-594)")
+        elif steps // k >= 2 and Fraction(1, 10**14) * (steps - 2) > 1:
+            reasons.append(f"N = {steps}, N/K = {steps // k}. 1e-14*(N-2) > 1 allows get_dt to stretch a step "
+                           f"before the target ({BASE}:547-552)")
+    if reasons:
+        return _verdict("fixed_schedule", "UNRESOLVED", None, None, "; ".join(reasons))
+    return _verdict("fixed_schedule", "PASS", {"steps": steps, "outputs": k, "T": str(t_end)}, None,
+                    f"Assuming Controller.run from t0 = 0, style 1, {k} intervals of {steps // k} steps at "
+                    f"dt_initial = {dt}, dx = {dx}. Exact schedule only, without binary64 rounding or a "
+                    "guarantee of completion.")
+
+
+def _bc_certificate(config, schedule):
+    """H11 needs the fixed schedule and, independently, the three-point update and enough constant cells."""
+    reasons = _h11_premises(config)
+    dt, _, data, more = _run_values(config)
+    reasons += more
+    if schedule is not None and schedule["verdict"] != "PASS" and not more:
+        reasons.append(schedule["note"])
     if reasons:
         return _verdict("bc_certificate", "NOT_CERTIFIED", None, None, "H11 not certified: " + "; ".join(reasons))
+    info = schedule["value"]
+    steps, k, t_end = info["steps"], info["outputs"], info["T"]
     g = config["grid"]["value"]
     left, right = H.riemann_constant_cells(g["lower"], g["upper"], g["num_cells"], data["x0"])
     c = H.dependence_certificate(steps, left, right, data["left"] == data["right"])
@@ -1394,8 +1431,7 @@ def _bc_certificate(config):
         f"({BASE}:458-460, 499-501), zero fluctuations at equal states and no entropy fix there ({BURGERS}:46-52, "
         f"55-58); so the interior values equal the whole-line run's bit for bit (physverify/solvers/hypotheses.py). "
         f"Assumed, not read: the run goes through Controller.run (output_style 1, t0 = 0; controller.py is not "
-        f"vendored), and cell centres lie inside their cells. Float rounding of dt (get_dt resets it to tend - t "
-        f"at each output time, {BASE}:547-552) is not modelled; both runs see the same dt at every step"))
+        "vendored), and cell centres lie inside their cells. Both runs use the same exact schedule."))
 
 
 H10_REDUCTION = "research/milestone-burgers/H10_REDUCTION.md"
@@ -1526,12 +1562,14 @@ def check_config(config: dict, required: dict) -> list:
     """One verdict per required field: PASS, REFUTED (the field and the value with which the cited theorem does not
     cover the run; see `summary`) or UNRESOLVED, with
     PyClaw's default (from the vendored source) for every field the setup leaves unset. Required fields beyond
-    the scheme itself (CONVERGENCE_SCOPE.md): `dt_variable: false` (H7, a fixed step) and `cfl_bound: c` (H7 with
+    the scheme itself (CONVERGENCE_SCOPE.md): `dt_variable: false` (H7, fixed mode, with the derived
+    `fixed_schedule` line checking the exact output schedule) and `cfl_bound: c` (H7 with
     H6 at the data: dt/dx * max|u0| <= c <= 1, exactly, for a fixed step). Lines that never count as PASS or
     REFUTED: OPEN `per_step_monotone` (only with dt_variable=True) and `cfl_monitor` (what PyClaw's Courant number
     measures), and the H11 certificate `bc_certificate`, CERTIFIED or NOT_CERTIFIED. Last, H10 `data_class`
     (`_data_class`): PASS, PASS with argued steps (listed in its `argued`), or UNRESOLVED, never REFUTED."""
     req, d = required["required"], pyclaw_defaults()
+    schedule = _fixed_schedule(config) if _variable(config)[:2] == ("ok", False) else None
     out = []
     st, cls_v, how = _effective(config, "solver")
     cls = cls_v["name"] if isinstance(cls_v, dict) else None
@@ -1602,7 +1640,7 @@ def check_config(config: dict, required: dict) -> list:
         elif field == "dt_variable":
             out.append(_dt_variable_verdict(config, want))
         elif field == "cfl_bound":
-            out.append(_cfl_bound_verdict(config, want))
+            out.append(_cfl_bound_verdict(config, want, schedule))
         elif field == "kernel_language":
             out.append(_verdict(field, "UNRESOLVED" if kst != "ok" else "PASS" if kernel == want else "REFUTED",
                                 kernel, want, khow))
@@ -1675,7 +1713,9 @@ def check_config(config: dict, required: dict) -> list:
     out.append(_verdict("index_capa", "UNRESOLVED" if not num else "PASS" if v == -1 else "REFUTED", v, -1,
                         f"{how}; not in the required shape: with a capacity index >= 0 the Python step divides "
                         f"dt/dx by aux[index_capa] ({CLASSIC}:314-317), another scheme"))
-    if _variable(config)[:2] == ("ok", True):
+    if schedule is not None:
+        out.append(schedule)
+    elif _variable(config)[:2] == ("ok", True):
         out.append(_per_step_line())
     out.append(_verdict("cfl_monitor", "OPEN", None, None, f"theorem hypothesis, see CONVERGENCE_SCOPE.md. The "
                         f"Courant number PyClaw checks is the max over interfaces of dt/dx*|s|, s = (uL + uR)/2 "
@@ -1683,7 +1723,7 @@ def check_config(config: dict, required: dict) -> list:
                         f"interface s can be 0 while |uL|, |uR| are large (data alternating a, -a read Courant "
                         f"number 0), so cfl_max <= 1 does not by itself give dt/dx*max|u| <= 1, the CFL condition "
                         f"under which the scheme is monotone."))
-    out.append(_bc_certificate(config))
+    out.append(_bc_certificate(config, schedule))
     out.append(_data_class(config, out[-1]))
     return out
 
@@ -1694,7 +1734,8 @@ def check_config(config: dict, required: dict) -> list:
 # that decides none (the OPEN lines and the information line). A line not listed counts under "other".
 HYPOTHESIS = {"conservation": "H2", "implied flux": "H9", "riemann_solver": "H9", "efix": "H9", "state": "H1",
               "code": "H8", "solver": "H8", "kernel_language": "H8", "order": "H8", "limiters": "H8",
-              "dt_variable": "H7", "time_integrator": "H7", "source_split": "H7", "before_step": "H7",
+              "dt_variable": "H7", "fixed_schedule": "H7",
+              "time_integrator": "H7", "source_split": "H7", "before_step": "H7",
               "index_capa": "H7", "cfl_bound": "H6", "cfl_max_le": "H6", "bc": "H11", "bc_certificate": "H11",
               "data_class": "H10", "per_step_monotone": None, "cfl_monitor": None,
               "implied flux (information)": None}
@@ -1721,7 +1762,7 @@ def _item(line: dict) -> str:
 
 def summary(flux: list, verdicts: list) -> dict:
     """The run in one line. COVERED: every line that decides a hypothesis is PASS or CERTIFIED, and each line of
-    DECISIVE is there (one left out of the required configuration is 'not checked'). NOT COVERED: some
+    DECISIVE is there, plus fixed_schedule when dt_variable passes (an omitted line is 'not checked'). NOT COVERED: some
     line is REFUTED; those hypotheses are named with the field and value that break them (the cited theorem does
     not cover the run; nothing says the run is wrong), with the undecided ones after. UNDETERMINED: none REFUTED,
     some UNRESOLVED or NOT_CERTIFIED. The per-line verdict names are unchanged. A COVERED run some of whose PASS
@@ -1744,6 +1785,9 @@ def summary(flux: list, verdicts: list) -> dict:
     for h, name in DECISIVE:
         if name not in names:
             open_.setdefault(h, []).append(f"{name} not checked")
+    if "fixed_schedule" not in names and any(line.get("field") == "dt_variable" and line["verdict"] == "PASS"
+                                             for line in verdicts):
+        open_.setdefault("H7", []).append("fixed_schedule not checked")
     show = lambda d, what: "; ".join(f"{h}{what} ({', '.join(d[h])})" for h in sorted(d, key=_hkey))
     decided = sorted({h for h in HYPOTHESIS.values() if h}, key=_hkey)
     if bad:

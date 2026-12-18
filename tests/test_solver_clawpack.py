@@ -291,7 +291,8 @@ def _check(tmp_path, body, imports="from clawpack import pyclaw, riemann"):
 GOOD = ["solver.order = 1", "solver.kernel_language = 'Python'", "solver.all_bcs = pyclaw.BC.periodic",
         "state.problem_data['efix'] = True", "solver.limiters = 0", "solver.dt_variable = False",
         "solver.dt_initial = 0.01", "xc = state.grid.p_centers[0]", "state.q[0, :] = (xc <= 0)*(-1.0) + (xc > 0)*1.0",
-        "ctrl = pyclaw.Controller()", "ctrl.solution = pyclaw.Solution(state, domain)", "ctrl.solver = solver"]
+        "ctrl = pyclaw.Controller()", "ctrl.solution = pyclaw.Solution(state, domain)", "ctrl.solver = solver",
+        "ctrl.tfinal = 0.5"]  # give the single-field checks an aligned schedule even on the periodic grid
 
 
 def test_check_config_default_order_setup_is_refuted():
@@ -332,6 +333,7 @@ def test_check_config_fixed_step_setup_passes_and_certifies_the_boundary():
     v = {x["field"]: x for x in C.check_config(c, REQUIRED)}
     assert all(x["verdict"] in ("PASS", "OPEN", "CERTIFIED") for x in v.values()), v
     assert "per_step_monotone" not in v and v["dt_variable"]["value"] is False
+    assert v["fixed_schedule"]["value"] == {"steps": 100, "outputs": 10, "T": "1/2"}
     assert v["cfl_bound"]["value"] == "1/2" and "= 1/2 <= 1" in v["cfl_bound"]["note"]
     assert v["bc_certificate"]["verdict"] == "CERTIFIED"
     assert v["bc_certificate"]["value"] == {"steps": 100, "left": 100, "right": 100}
@@ -602,7 +604,9 @@ def test_fixed_step_bound_exact_and_refuted_with_the_numbers(tmp_path):
     v = _fixed(tmp_path, ("dt_initial = 0.005", "dt_initial = 0.01"))           # dt/dx * max|u0| = 1: still <= 1
     assert v["cfl_bound"]["verdict"] == "PASS" and v["cfl_bound"]["value"] == "1"
     v = _fixed(tmp_path, ("dt_initial = 0.005", "dt_initial = 0.010000000000000002"))   # one ulp above 0.01
-    assert v["cfl_bound"]["verdict"] == "REFUTED" and v["cfl_bound"]["value"] == "5000000000000001/5000000000000000"
+    # One ulp above the bound also breaks alignment. Keep the exact nominal number without refuting the run.
+    assert v["cfl_bound"]["verdict"] == "UNRESOLVED" and v["cfl_bound"]["value"] == "5000000000000001/5000000000000000"
+    assert v["fixed_schedule"]["verdict"] == "UNRESOLVED"
     v = _fixed(tmp_path, ("(xc<=0)*(-1.0) + (xc>0)*1.0", "(xc<=0)*3 + (xc>0)*(-1.0)"))
     assert v["cfl_bound"]["verdict"] == "REFUTED" and v["cfl_bound"]["value"] == "3/2"
     assert "= 3/2 > 1" in v["cfl_bound"]["note"]
@@ -617,7 +621,6 @@ def test_fixed_step_bound_exact_and_refuted_with_the_numbers(tmp_path):
 
 @pytest.mark.parametrize("swap,why", [
     (("dt_initial = 0.005", "dt_initial = dt"), "dt_initial"),
-    (("solver.dt_initial = 0.005\n", ""), None),                                 # PyClaw's default 0.1: refuted
     (("Dimension(-1.0,1.0,200,", "Dimension(-1.0,1.0,n,"), "grid"),
     (("domain = pyclaw.Domain([x])", "domain = pyclaw.Domain([x])\n    x.num_cells = 400"), "grid"),
     (("domain = pyclaw.Domain([x])", "domain = make_domain(x)"), "grid"),
@@ -641,9 +644,6 @@ def test_fixed_step_bound_exact_and_refuted_with_the_numbers(tmp_path):
 ])
 def test_fixed_step_bound_unresolved_when_a_value_is_not_read(tmp_path, swap, why):
     v = _fixed(tmp_path, swap, ("def setup():", "def setup(dt=0.005, n=200):"))
-    if why is None:                                    # dt = 0.1 on dx = 0.01: dt/dx * max|u0| = 10
-        assert v["cfl_bound"]["verdict"] == "REFUTED" and v["cfl_bound"]["value"] == "10"
-        return
     assert v["cfl_bound"]["verdict"] == "UNRESOLVED" and why in v["cfl_bound"]["note"], v["cfl_bound"]
     assert v["bc_certificate"]["verdict"] == "NOT_CERTIFIED"
 
@@ -681,8 +681,47 @@ def test_malformed_cfl_bound_is_unresolved(tmp_path):
         assert v["cfl_bound"]["verdict"] == "UNRESOLVED"
 
 
+def test_default_initial_step_needs_aligned_outputs_to_refute_cfl(tmp_path):
+    # PyClaw defaults to dt = 0.1, twice the default output interval here.
+    unset = ("    solver.dt_initial = 0.005\n", "")
+    v = _fixed(tmp_path, unset)
+    assert v["cfl_bound"]["verdict"] == "UNRESOLVED" and v["cfl_bound"]["value"] == "10"
+    v = _fixed(tmp_path, unset, ("claw.tfinal = 0.5", "claw.tfinal = 1.0"))
+    assert v["fixed_schedule"]["verdict"] == "PASS"
+    assert v["cfl_bound"]["verdict"] == "REFUTED" and v["cfl_bound"]["value"] == "10"
+    assert "induction" not in v["cfl_bound"]["note"]
+
+
+@pytest.mark.parametrize("old,new,why", [
+    ("claw.tfinal = 0.5", "", "tfinal"),
+    ("tfinal = 0.5", "tfinal = 0", "tfinal"),
+    ("tfinal = 0.5", "tfinal = T", "tfinal"),
+    ("dt_initial = 0.005", "dt_initial = None", "dt_initial"),
+    ("dt_initial = 0.005", "dt_initial = -0.005", "dt_initial"),
+    ("Dimension(-1.0,1.0,200,", "Dimension(-1.0,1.0,n,", "grid"),
+    ("Dimension(-1.0,1.0,200,", "Dimension(1.0,1.0,200,", "grid"),
+    *[("tfinal = 0.5", f"tfinal = 0.5\n    claw.{key} = {value}", key)
+      for key in ("output_style", "num_output_times") for value in ("None", "True", "False", "0", "unknown")],
+])
+def test_fixed_schedule_missing_or_invalid_premise(tmp_path, old, new, why):
+    v = _fixed(tmp_path, (old, new))
+    assert v["dt_variable"]["verdict"] == "PASS"
+    assert v["fixed_schedule"]["verdict"] == "UNRESOLVED" and why in v["fixed_schedule"]["note"]
+    assert v["cfl_bound"]["verdict"] == "UNRESOLVED"
+    assert v["bc_certificate"]["verdict"] == "NOT_CERTIFIED"
+
+
+def test_fixed_schedule_independent_of_data_and_boundaries(tmp_path):
+    for swap in (("(xc<=0)*(-1.0) + (xc>0)*1.0", "numpy.sin(xc)"),
+                 ("solver.bc_upper[0]=pyclaw.BC.extrap", "solver.bc_upper[0]=pyclaw.BC.periodic")):
+        v = _fixed(tmp_path, swap)
+        assert v["fixed_schedule"]["verdict"] == "PASS"
+        assert v["bc_certificate"]["verdict"] == "NOT_CERTIFIED"
+
+
 def test_dt_variable_true_is_refuted_with_the_per_step_line(tmp_path):
     v = _fixed(tmp_path, ("solver.dt_variable = False", "solver.dt_variable = True"))
+    assert "fixed_schedule" not in v
     assert v["dt_variable"]["verdict"] == "REFUTED" and v["dt_variable"]["value"] is True
     assert v["cfl_bound"]["verdict"] == "UNRESOLVED" and v["per_step_monotone"]["verdict"] == "OPEN"
     assert v["bc_certificate"]["verdict"] == "NOT_CERTIFIED"
@@ -885,6 +924,8 @@ def test_summary_rules():
     # a decisive line the required configuration leaves out: not decided, never COVERED
     s = C.summary(flux, [x for x in ok if x["field"] != "cfl_bound"])
     assert s["verdict"] == "UNDETERMINED" and s["not decided"] == {"H6": ["cfl_bound not checked"]}
+    s = C.summary(flux, [x for x in ok if x["field"] != "fixed_schedule"])
+    assert s["verdict"] == "UNDETERMINED" and s["not decided"] == {"H7": ["fixed_schedule not checked"]}
     loose = dict(REQUIRED, required={k: v for k, v in REQUIRED["required"].items() if k != "dt_variable"})
     s = C.link(FIX / "setup_fixed_step.py", loose)["summary"]
     assert s["verdict"] == "UNDETERMINED" and s["not decided"] == {"H7": ["dt_variable not checked"]}
@@ -1239,3 +1280,27 @@ def test_h10_citations_point_at_the_text():
     assert label in flat(C.__doc__) and label in flat(C._data_class.__doc__) and label in flat(H.__doc__)
     red = (ROOT / C.H10_REDUCTION).read_text()
     assert "max|f'(u)| over [min u0, max u0], times T" in red and "N·Δx = T/λ" in red and ("H" + label[1:]) in red
+
+
+@pytest.mark.parametrize("dt,start,t,target,expected", [
+    ("0.005", "0", "0.005", "0.00999999999", "0.00499999999"),
+    ("0.005", "0", "500000000000", "500000000000.01", "0.005"),
+    ("0.005", "0", "500000000000.005", "500000000000.015", "0.01"),
+    ("0.005", "250000000000.01", "500000000000.01", "500000000000.02", "0.01"),
+    ("0.005", "500000000000.01", "500000000000.01", "500000000000.015", "0.005"),
+    ("0.01", "0", "1000000000000.01", "1000000000000.03", "0.02"),
+    ("0.01", "0", "0.01", "0.02000000000000001", "0.01000000000000001"),
+    ("0.010000000000000002", "0", "0", "0.01", "0.01"),
+    ("0.01", "0.01", "0.01", "0.02", "0.01"),
+])
+def test_pinned_fixed_get_dt_at_one_target(dt, start, t, target, expected):
+    """One isolated call per case. Exact lifts the pinned epsilon from its binary float. The adjacent
+    decimal controls straddle its threshold too. No evolution, controller, output arrays or step logs."""
+    from physverify.solvers.pyclaw_step import Exact, pyclaw
+    pinned = pyclaw(True)
+    solver = pinned["ClawSolver1D"](pinned["rp"])
+    solver.dt_variable, solver.dt = False, Exact(dt)
+    solver.get_dt(Exact(t), Exact(start), Exact(target), False)
+    assert type(solver.dt) is Exact and solver.dt == Exact(expected)
+    if target == "1000000000000.03":
+        assert solver.dt / Exact("0.01") == 2 > solver.cfl_max  # both states 1, fixed mode would abort

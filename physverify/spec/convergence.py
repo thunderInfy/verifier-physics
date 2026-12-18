@@ -465,6 +465,7 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
             {"line": name, "verdict": line["verdict"], **({"value": line["value"]} if "value" in line else {}),
              **({"why": line["why"]} if "why" in line else {})})
     s = res["summary"]
+    notes = {line["field"]: line.get("note", "") for line in res["verdicts"] if line["verdict"] == "UNRESOLVED"}
     out = dict(scheme, hypotheses=[])
     for r in scheme["hypotheses"]:
         h, mine = r["id"], lines.get(r["id"], [])
@@ -489,6 +490,13 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
             else:
                 r.update(status=CERTIFIED, assurance=LINK, reason="every link line holds"
                          + ("; one run is one Δx: the refinement itself is not decided" if h == "H7" else ""))
+            if "fixed_schedule" in notes:
+                if h == "H7":
+                    r["reason"] += ". " + notes["fixed_schedule"]
+                if h == "H6":
+                    r.pop("argued_in", None)  # The spec's induction needs an established ratio for this run.
+                    if "cfl_bound" in notes:
+                        r["reason"] += ". " + notes["cfl_bound"]
         else:
             r["run"] = (f"fails for this run: {', '.join(bad)}" if bad else
                         f"not decided by the link: {', '.join(open_)}" if open_ else
