@@ -223,6 +223,21 @@ def run(uL, uR, n: int, dt, tend, efix: bool = True, exact: bool = True, x0=X0, 
     return {"steps": steps, "ends": ends, "t": solution.t, "status": dict(solver.status)}
 
 
+def _limiter_number(config: dict) -> tuple:
+    """(number, how) for the setup's solver.limiters, read with clawpack.py's readers: an int as written, or a name
+    resolved to its number in the vendored tvd.py (pyclaw_defaults()["tvd"]); unset is PyClaw's default (minmod); a
+    one-item list is that item. The number must be 0 (no limiting) or one of tvd.py's named limiters. (None, why)
+    for anything else: unresolved, a longer list, an unknown name or number."""
+    from . import clawpack as K
+    st, lim, how = K._effective(config, "limiters")
+    one = lim[0] if isinstance(lim, list) and len(lim) == 1 else lim
+    tvd = K.pyclaw_defaults()["tvd"]
+    num = one if type(one) is int else tvd.get(K._dotted_tail(one, "tvd")) if st == "ok" else None
+    if st == "ok" and num in (0, *tvd.values()):
+        return num, f"{one!r} = {num} ({how})"
+    return None, f"{one!r} ({how}); needs 0 or one of tvd.py's named limiters"
+
+
 def step_log_params(config: dict, order: int = 1) -> tuple:
     """(params, reasons): what `logged_run` needs, read from a read_setup configuration (clawpack.py's own readers
     and PyClaw's defaults), with a reason for each thing not resolved or outside what logged_run runs: PyClaw's
@@ -248,13 +263,9 @@ def step_log_params(config: dict, order: int = 1) -> tuple:
     reasons += [f"{side}: {K._bc_name(config, side)}; the logged run needs extrap (ghost cells copy the end cells)"
                 for side in ("bc_lower", "bc_upper") if K._bc_name(config, side) != "extrap"]
     (est, efix, ehow), (vst, variable, vhow) = K.efix_value(config), K._variable(config)
-    lst, lim, lhow = K._effective(config, "limiters")
-    one = lim[0] if isinstance(lim, list) and len(lim) == 1 else lim
-    lim = one if type(one) is int else K.pyclaw_defaults()["tvd"].get(K._dotted_tail(one, "tvd"))
-    lok = order == 1 or (lst == "ok" and lim in (0, *K.pyclaw_defaults()["tvd"].values()))
+    lim, lwhy = _limiter_number(config)
     reasons += [w for ok, w in ((est == "ok", f"efix: {ehow}"), (vst == "ok", f"dt_variable: {vhow}"),
-                                (lok, f"limiters: {one!r} ({lhow}); the logged run at order 2 needs 0 or one of "
-                                      "tvd.py's named limiters")) if not ok]
+                                (order == 1 or lim is not None, f"limiters: {lwhy}")) if not ok]
     got = {f: K._effective(config, f) for f in ("dt_initial", "dt_max", "cfl_max", "cfl_desired")}
     nums = {f: float(v) for f, (st, v, _) in got.items() if st == "ok" and K._exact(v) is not None and K._exact(v) > 0}
     reasons += [f"{f}: {v!r} ({how})" for f, (st, v, how) in got.items() if f not in nums]

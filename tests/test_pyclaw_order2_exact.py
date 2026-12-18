@@ -229,6 +229,18 @@ def test_step_log_params_refuses_other_limiters_at_order_2(lim):
     assert why == [] and p["limiters"] == 1
 
 
+@pytest.mark.parametrize("lim, want", [(0, 0), (1, 1), (4, 4), ([4], 4), (None, 1),
+                                       ({"name": "clawpack.pyclaw.limiters.tvd.minmod"}, 1),
+                                       ([1, 2], None), (7, None), (True, None), ({"name": "mylimiter"}, None)])
+def test_limiter_number_is_the_shared_reader(lim, want):
+    """_limiter_number (shared by step_log_params and the order-2 spec selection) reads the setup's limiter whatever
+    the order; None comes with the reason step_log_params reports."""
+    num, how = P._limiter_number(_config(limiters=lim))
+    assert num == want
+    if want is None:
+        assert how.endswith("needs 0 or one of tvd.py's named limiters")
+
+
 def test_logged_run_passes_order_and_limiters_to_the_solver():
     """The Python kernel reads solver.limiters only at order 2, where np.array([None]) > 0 raises: limiters None
     runs at order 1 and raises at order 2, so both values reach the solver. Order 2 with MC runs the setup's 100
