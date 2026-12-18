@@ -5,7 +5,7 @@ import pytest
 
 from physverify import defined, limits, schemes
 from physverify.expr import E, lit, parse, substitute, var
-from physverify.schemes import checks, systems
+from physverify.schemes import checks, sw_lean, systems
 
 ROOT = Path(__file__).resolve().parents[1] / "specs/shallow-water"
 ROE = ROOT / "broken-shallow-water-roe-order1.json"
@@ -36,7 +36,12 @@ def test_exact_identities(path):
         assert all(w[schemes.SETTLED].values())
         assert {"2", "5"} <= w["constant divisors"].keys()
         assert w["radicands"]["hL"].startswith("> 0")
+        assert "monomial" not in str(out).lower()
         if path == HLL:
+            gap = defined.as_written(parse(f"{sw_lean._S1} - {sw_lean._S2}"))
+            reason = out["witness"][schemes.SETTLED][gap]
+            assert "min - max <= (a-b)-(a+b) = -2b < 0" in reason
+            assert f"b={parse(sw_lean._CBAR)} > 0" in reason
             assert any("-2b < 0" in why for why in w[schemes.SETTLED].values())
         domain = " ".join(row["assumptions"])
         assert "h > 0" in domain and "g > 0" in domain and "monomial" not in domain
@@ -45,6 +50,15 @@ def test_exact_identities(path):
     assert diagonal["witness"]["atoms"]
     assert set(periodic["witness"]["matched updates"]) == {"h", "m"}
     assert "modulo N" in periodic["detail"]
+
+
+@pytest.mark.parametrize("path", [ROE, HLL])
+def test_public_momentum_offset(path):
+    spec = schemes.load(path)
+    spec["scheme"]["numerical_flux"][1] += " + 1"
+    rows = {r["check"]: r["status"] for r in schemes.check(spec)["checks"]}
+    assert rows["consistency"] == checks.UNKNOWN
+    assert rows["conservation"] == checks.VERIFIED
 
 
 @pytest.mark.parametrize("path", [ROE, HLL])
