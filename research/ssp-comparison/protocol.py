@@ -66,6 +66,6 @@ def estimate(raw, cap):
         status = "invalid"
     else:
         status = "estimate"
-    return dict(status=status, raw=repr(value), bits=struct.pack(">d", value).hex(),
+    return dict(status=status, raw=repr(raw) if type(raw) is int else repr(value), bits=struct.pack(">d", value).hex(),
                 binary=Q.from_float(value) if math.isfinite(value) else None,
                 integer=type(raw) is int)

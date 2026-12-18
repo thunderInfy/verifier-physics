@@ -1,6 +1,7 @@
 """Independent rational checks. Only the standard library and frozen point solve."""
 
 from fractions import Fraction as Q
+import re
 
 from probes import canonical, nonnegative
 
@@ -16,10 +17,10 @@ def rational(x):
 
 
 def expansion(K, L):
-    """Solve (I+rK)[v|P] = [e|rK] for r=L-x, low coefficients first."""
+    """Solve (I+rK)[v|B] = [e|K] for r=L-x, low coefficients first."""
     rows = []
     for i, row in enumerate(K):
-        current = [[Q(1), Q(0)]] + [[L*a, -a] for a in row]
+        current = [[Q(1), Q(0)]] + [[a, Q(0)] for a in row]
         for j, a in enumerate(row[:i]):
             if a:
                 for dest, src in zip(current, rows[j], strict=True):
@@ -34,10 +35,13 @@ def expansion(K, L):
 
 def bounds(data, K, lo, hi, exact, binding):
     entries = list(expansion(K, lo))
-    require(all(p[0] >= 0 for _, p in entries), "infeasible lower endpoint")
+    # Keep P=(lo-x)B factored on 0 <= x <= lo. Even P=r has a
+    # negative linear coefficient in x, while B=1 is manifestly positive.
+    if lo:
+        require(all(p[0] >= 0 for _, p in entries), "infeasible lower endpoint")
     lower = lo == 0 or all(min(p) >= 0 for _, p in entries)
-    require(type(binding) is list and binding and
-            set(binding) <= {label for label, p in entries if any(p)}, "binding")
+    require(type(binding) is list and binding and len(set(binding)) == len(binding) and
+            set(binding) <= {label for label, p in entries if label != "v_0" and any(p)}, "binding")
     v, _, P = canonical(data, hi)
     failed_hi = not nonnegative(v, P)
     if hi > lo:
@@ -49,7 +53,13 @@ def bounds(data, K, lo, hi, exact, binding):
     for label, p in entries:
         for degree, a in enumerate(p):
             if a:
+                # At lo+h multiply B's leading term by lo, or by h at zero.
                 if (-1)**degree * a < 0:
+                    if label.startswith("P"):
+                        if lo:
+                            a *= lo
+                        else:
+                            degree += 1
                     negative.append(dict(entry=label, degree=degree, leading=-abs(a)))
                 break
     if negative:
@@ -94,25 +104,28 @@ def witness(data, K, hi, w):
             list(map(rational, w["stages"])) == Y, "stages")
     i = w["negative stage"]
     s = len(Y)-1
-    require(type(i) is int and 0 < i <= s and Y[i] < 0 and
+    require(type(i) is int and 0 < i <= s and (pushed or Y[i] < 0) and
             w["is the new step"] is (pushed or i == s), "negative stage")
     v, _, P = canonical(data, dt)
     entries = {f"v_{i}": v[i], **{f"P_{i}{j}": P[i][j] for j in range(i)}}
     require(entries[w["entry"]] < 0, "entry sign")
     if pushed:
-        # Before the push the generator sets w_j = Y_j + F(Y_j) to zero
-        # except possibly at one j < i with w_j > 0. Recover that value
-        # from the unchanged prefix, even if a stage point repeats.
-        require(i < s and Y[-1] < 0, "pushed output")
-        x = Y[i]
-        original = -x
+        # Reconstruct the pre-push function. All forward Euler images
+        # are zero except possibly one, determined by the cited P entry.
+        match = re.fullmatch(r"F\(([^)]+)\) lowered by (10{0,39}) \(x = \1 < 0 is outside S\)",
+                             w["pushed"])
+        require(i < s and Y[-1] < 0 and match, "pushed output")
+        x, change = map(rational, match.groups())
+        images = {}
         for j in range(i):
-            if w["entry"] == f"P_{i}{j}" and Y[j] == x:
-                original += (Y[i] - v[i]*u)/P[i][j]
-        change = original - table[x]
-        require(change in (10**k for k in range(40)) and
-                w["pushed"] == f"F({x}) lowered by {change} (x = {x} < 0 is outside S)",
-                "push")
+            if w["entry"] == f"P_{i}{j}":
+                images[v[j]*u] = (x-v[i]*u)/P[i][j]
+        original = []
+        for row in K:
+            original.append(u + dt*sum(row[j]*(images.get(y, 0)-y) for j, y in enumerate(original)))
+        require(original[i] == x < 0 and all(a >= 0 for a in images.values()) and x in table
+                and all(f == images.get(y, 0)-y-(change if y == x else 0)
+                        for y, f in table.items()), "push")
     return dict(dt=dt, stage=i, internal=[j for j in range(1, s) if Y[j] < 0],
                 negative_output=Y[-1] < 0, pushed=pushed)
 
