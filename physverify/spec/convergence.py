@@ -13,7 +13,8 @@ own per-field verdicts (physverify/solvers/clawpack.py, `link`, called as is):
 
 Without --fresh the spec-level part comes from the committed convergence_report.json when its spec_sha256 is the
 spec's (otherwise, or with --fresh, it is recomputed: about a minute, the checker on every row). In run mode
-H7v independently checks the selected scheme's H5 status and bound. Other cached rows remain unvalidated.
+H6 and H7v recheck the selected scheme's H5 status and bound. H6 also rechecks H2 for the extension to every
+step. Other cached rows remain unvalidated.
 
 `lean_evidence` is the one function here that reads files (the measured Lean store, the schemes/*.json files it ran
 and, for the hand files the spec replaced, the generated rows with the same bytes: replaced.py); `report` and
@@ -459,12 +460,27 @@ def required_for(spec: dict, slug: str, numerics: dict) -> dict:
         "scheme": slug, "spec_scheme": selected, "required": req}
 
 
-def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
-    """The scheme's report with H6-H11 decided from the link's per-field verdicts (status: REFUTED when a line is
-    REFUTED (the link's "not met"); NOT CERTIFIED when the hypothesis is not decided, or for H6 when the spec-level
-    row says its argued extension has no support for the scheme; ARGUED when every line holds and the step to the
-    theorem is argued, CERTIFIED otherwise) and the link's lines for H1 and H2 added; `lines` keeps each verdict as
-    the link gives it."""
+def _run_hypotheses(scheme: dict) -> list:
+    """Use the current H6 claim exactly once. Only its separate shock-study note comes from the cache."""
+    rows = [r for r in scheme["hypotheses"] if isinstance(r, dict) and isinstance(r.get("id"), str)]
+    cached = [r for r in rows if r["id"] == "H6"]
+    rows = [r for r in rows if r["id"] not in ("H6", "H7v")]
+    note = cached[0].get("note") if len(cached) == 1 else None
+    claim = next(h for h in HYPOTHESES if h[0] == "H6")
+    at = next((i for i, r in enumerate(rows) if r["id"] == "H7"), len(rows))
+    rows.insert(at, _row(*claim, PER_RUN, NONE, "", note=note if isinstance(note, str) else None))
+    return rows
+
+
+def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None) -> dict:
+    """Apply the link's verdicts to H6-H11 and add its lines for H1 and H2. A refutation at the data takes
+    precedence over any missing support for induction. The CLI supplies the selected spec's checked CFL
+    premises. Without them, H6 is conditional on the supplied report's H2 and H5."""
+    if checked_cfl is None:
+        _, h6_issue = c_mono(scheme)
+        h6_issue = h6_issue or _h2_issue(scheme)
+    else:
+        _, h6_issue = checked_cfl
     lines: dict = {}
     for line in res["flux"] + res["verdicts"]:
         name = line.get("check", line.get("field"))
@@ -474,17 +490,15 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
     s = res["summary"]
     notes = {line["field"]: line.get("note", "") for line in res["verdicts"] if line["verdict"] == "UNRESOLVED"}
     out = dict(scheme, hypotheses=[])
-    for r in scheme["hypotheses"]:
-        if not isinstance(r, dict) or not isinstance(r.get("id"), str) or r["id"] == "H7v":
-            continue  # Only the current run supplies H7v.
+    for r in _run_hypotheses(scheme):
         h, mine = r["id"], lines.get(r["id"], [])
         r = dict(r, link_lines=mine)
         bad = s["not met"].get(h)
         open_ = s["not decided"].get(h)
-        if h == "H5":
-            # Keep a damaged H5 displayable even when its status or other fields are missing.
-            r = {"level": "spec", "hypothesis": "Monotonicity", "status": NOT_CERTIFIED, "assurance": NONE,
-                 "reason": "Incomplete H5 row", **r}
+        if h in MAX_PRINCIPLE:
+            # Keep incomplete cached premises displayable.
+            r = {"level": "spec", "hypothesis": "Monotonicity" if h == "H5" else "Conservation form",
+                 "status": NOT_CERTIFIED, "assurance": NONE, "reason": f"Incomplete {h} row", **r}
         if r["level"] == "run":
             if bad:
                 r.update(status=REFUTED, assurance=LINK, reason=f"fails for this run: {', '.join(bad)}"
@@ -492,9 +506,9 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
             elif open_ or not mine:
                 r.update(status=NOT_CERTIFIED, assurance=NONE, reason="not decided by the link: "
                          + (", ".join(open_) if open_ else "no line"))
-            elif h == "H6" and not r.get("argued_in"):
+            elif h == "H6" and h6_issue:
                 r.update(status=NOT_CERTIFIED, assurance=NONE, reason="every link line holds at the data; the "
-                         "extension to every step has no support for this scheme (the spec-level H6 row says why)")
+                         f"extension to every step has no support: {h6_issue}")
             elif h in RUN_ARGUED and (h != "H10" or any(a.startswith("H10") for a in s["argued"])):
                 r.update(status=ARGUED, assurance=BY_ARGUMENT, argued_in=RUN_ARGUED[h],
                          reason="every link line holds" + ("; " + "; ".join(a for a in s["argued"] if a.startswith(h))
@@ -506,10 +520,8 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict) -> dict:
             if "fixed_schedule" in notes:
                 if h == "H7":
                     r["reason"] += ". " + notes["fixed_schedule"]
-                if h == "H6":
-                    r.pop("argued_in", None)  # The spec's induction needs an established ratio for this run.
-                    if "cfl_bound" in notes:
-                        r["reason"] += ". " + notes["cfl_bound"]
+                if h == "H6" and "cfl_bound" in notes:
+                    r["reason"] += ". " + notes["cfl_bound"]
         else:
             r["run"] = (f"fails for this run: {', '.join(bad)}" if bad else
                         f"not decided by the link: {', '.join(open_)}" if open_ else
@@ -535,23 +547,41 @@ def _approx(x: Fraction) -> str:
     return f"{x.numerator}/{x.denominator} (≈ {float(x):.17g})" if x.denominator != 1 else str(x)
 
 
-def c_mono(scheme: dict, *, recheck: dict | None = None) -> tuple:
-    """Read a supplied H5 bound. With a recheck, require the same status and inequality before reading its end."""
-    rows = [r for r in scheme["hypotheses"] if isinstance(r, dict) and r.get("id") == "H5"]
+def _premise(scheme: dict, hid: str, recheck: dict | None) -> tuple:
+    rows = [r for r in scheme["hypotheses"] if isinstance(r, dict) and r.get("id") == hid]
     if len(rows) != 1:
-        return None, f"expected one H5 row, found {len(rows)}"
-    h5 = rows[0]
-    text = h5.get("cfl_range")
-    lhs, _, rhs = text.partition("<=") if isinstance(text, str) else ("", "", "")
+        return None, f"expected one {hid} row, found {len(rows)}"
+    row = rows[0]
     if recheck is not None:
         status = recheck["status"]
         expected = {C.VERIFIED: CERTIFIED, C.REFUTED: REFUTED}.get(status, NOT_CERTIFIED)
-        if h5.get("status") != expected:
-            return None, f"reported H5 status disagrees with the monotonicity recheck ({status})"
-        if expected == CERTIFIED:
-            condition = recheck["claim"].partition(" for ")[2].partition("<=")[0]
-            if h5.get("level") != "spec" or lhs.strip() != condition.strip():
-                return None, "H5 cfl_range does not state the verified CFL condition"
+        if row.get("status") != expected:
+            return None, f"reported {hid} status disagrees with the {FLUX_CHECKS[hid]} recheck ({status})"
+        if row.get("level") != "spec":
+            return None, f"expected a spec-level {hid} row"
+    return row, None
+
+
+def _h2_issue(scheme: dict, recheck: dict | None = None) -> str | None:
+    h2, why = _premise(scheme, "H2", recheck)
+    if why:
+        return why
+    if h2.get("status") != CERTIFIED:
+        return f"H2 is {h2.get('status', 'absent')}, so conservation form is not established"
+    return None
+
+
+def c_mono(scheme: dict, *, recheck: dict | None = None) -> tuple:
+    """Read a supplied H5 bound. With a recheck, require the same status and inequality before reading its end."""
+    h5, why = _premise(scheme, "H5", recheck)
+    if why:
+        return None, why
+    text = h5.get("cfl_range")
+    lhs, _, rhs = text.partition("<=") if isinstance(text, str) else ("", "", "")
+    if recheck is not None and recheck["status"] == C.VERIFIED:
+        condition = recheck["claim"].partition(" for ")[2].partition("<=")[0]
+        if lhs.strip() != condition.strip():
+            return None, "H5 cfl_range does not state the verified CFL condition"
     if h5.get("status") != CERTIFIED:
         return None, f"H5 is {h5.get('status', 'absent')} with no certified CFL range, so there is no monotone bound"
     if re.fullmatch(r"\d+(?:\.\d+|/\d+)?", rhs.strip()):
@@ -564,11 +594,16 @@ def c_mono(scheme: dict, *, recheck: dict | None = None) -> tuple:
     return None, "H5 cfl_range has no valid positive CFL bound"
 
 
-def _checked_h5(spec: dict, slug: str, reports: list) -> tuple:
-    """Recheck only the selected scalar row's monotonicity, with schemes._check's input and domain guards.
-    The report can veto using this bound, but cannot supply it."""
+def _guarded(check, row: dict) -> dict:
+    from .. import schemes
+    raw = schemes._run(check, row)
+    result, = schemes._nonempty(row, schemes._on_the_domain(row, raw))
+    return result
+
+
+def _checked_h5(row: dict, slug: str, reports: list) -> tuple:
+    """Validate the selected scalar row and recheck H5. The report can veto the bound but cannot supply it."""
     from .. import limits, schemes
-    row = exact_numbers(_selected_row(spec, slug))
     if len(reports) != 1 or reports[0].get("slug") != slug or reports[0].get("name") != row["name"]:
         return None, f"expected one matching H5 report for {slug}"
     try:
@@ -579,8 +614,7 @@ def _checked_h5(spec: dict, slug: str, reports: list) -> tuple:
         why = schemes.undefined(row)
         if why:
             return None, f"H5 for {slug} is undefined: {'; '.join(why)}"
-        raw = schemes._run(C.monotonicity, row)
-        mono, = schemes._nonempty(row, schemes._on_the_domain(row, raw))
+        mono = _guarded(C.monotonicity, row)
         cached, why = c_mono(reports[0], recheck=mono)
         if mono["status"] != C.VERIFIED or why:
             return None, why
@@ -591,6 +625,18 @@ def _checked_h5(spec: dict, slug: str, reports: list) -> tuple:
     if bound <= 0 or cached != bound:
         return None, f"reported H5 does not match {slug}'s verified CFL bound {bound}"
     return bound, None
+
+
+def _checked_cfl(spec: dict, slug: str, reports: list) -> tuple:
+    """Return the H5 result for H7v and any obstacle to H6's induction on the same validated row."""
+    row = exact_numbers(_selected_row(spec, slug))
+    h5 = _checked_h5(row, slug, reports)
+    if h5[1]:
+        return h5, h5[1]
+    try:
+        return h5, _h2_issue(reports[0], _guarded(C.conservation, row))
+    except (ValueError, TypeError, KeyError, ArithmeticError, RecursionError) as exc:
+        return h5, f"H2 check for {slug} refused: {exc}"
 
 
 def per_step_row(scheme: dict, config: dict, flux: str) -> dict:
@@ -760,10 +806,10 @@ def main(argv=None) -> int:
     if a.run:
         from ..solvers import clawpack as K
         res = K.link(a.run, required, a.function)
-        h5 = _checked_h5(spec, a.scheme, rep["schemes"])
+        cfl = _checked_cfl(spec, a.scheme, rep["schemes"])
+        current = run_rows(rep["schemes"][0], res, K.HYPOTHESIS, checked_cfl=cfl)
         rep = dict(rep, run={"setup": a.run, "required": required},
-                   schemes=[with_per_step(run_rows(rep["schemes"][0], res, K.HYPOTHESIS), res["config"],
-                                          spec["system"]["pde"]["flux"], checked_h5=h5)])
+                   schemes=[with_per_step(current, res["config"], spec["system"]["pde"]["flux"], checked_h5=cfl[0])])
         code = res["exit"]
     if a.json:
         print(json.dumps(rep, indent=1, ensure_ascii=False, sort_keys=True))
