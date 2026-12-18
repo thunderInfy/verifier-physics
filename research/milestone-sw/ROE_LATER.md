@@ -4,6 +4,9 @@
 arithmetic.** Every input depth is positive and each state CFL is strictly
 below 1/2. This answers the iteration question left by [ROE_HALF](ROE_HALF.md),
 which proves positivity through two steps.
+The steps below are prescribed. [ROE_CONTROLLER.md](ROE_CONTROLLER.md)
+shows how one adaptive call selects all three for Roe and reports a
+separate binary64 replay with an HLL control.
 
 Use three periodic cells numbered from zero, g = dx = 1, the classic Python
 order-1 update with `efix = False`, no sources and no capacity scaling. Take
