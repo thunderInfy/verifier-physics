@@ -67,7 +67,7 @@ _SLOW, _FAST = f"({_UBAR} - {_CBAR})", f"({_UBAR} + {_CBAR})"
 _LEFT1 = f"min({_SLOW}, 0)*(-(mR - mL) + {_FAST}*(hR - hL))/(2*{_CBAR})"
 _LEFT2 = f"min({_FAST}, 0)*((mR - mL) - {_SLOW}*(hR - hL))/(2*{_CBAR})"
 ROE_FLUX = [f"mL + {_LEFT1} + {_LEFT2}", f"mL^2/hL + g*hL^2/2 + {_LEFT1}*{_SLOW} + {_LEFT2}*{_FAST}"]
-ROE_MAX_BITS = 128
+ROE_MAX_PAIRS = 52  # Including (7, 5). Pair 52 first meets the old minimum bound 1/(2**128 - 1).
 
 SUPPLIED = "supplied (SCOPE.md R3)"
 # R3's stencil cells 0, 1, 2 (i = 1) in the slots of depth_positivity_exact, and the state CFL bound it needs.
@@ -180,10 +180,16 @@ def _r3(spec: dict, row: dict, c: Fraction) -> dict | None:
                   wit, assumptions)
 
 
-def _roe_candidate(c: Fraction) -> dict | None:
-    """First admissible pair. The caller caps L so r < 7**(L+1) and even r**4 fits in 467 decimal digits."""
+class _RoeBudgetExhausted(Exception):
+    """No pair in the search budget met the bound."""
+
+
+def _roe_candidate(c: Fraction) -> dict:
+    """Propose the first admissible stencil. Only the comparison depends on the input bit lengths."""
     r, b = 7, 5
-    for _ in range(c.denominator.bit_length() + 1):
+    for i in range(ROE_MAX_PAIRS):
+        if i:
+            r, b = 3 * r + 4 * b, 2 * r + 3 * b
         U = r * b * (r - 1)
         D = b * (r - 1)**2 * (r + 1) // 2
         if 2 * (U + 1) * c.denominator <= c.numerator * D:
@@ -192,8 +198,7 @@ def _roe_candidate(c: Fraction) -> dict | None:
             speeds = (U + 1, U + 1, b * (r - 1) + r)
             return {"r": r, "b": b, "state": checks._fmt(pt), "h_i^{n+1}": "-1",
                     "cfl_numbers": [str(lam * s) for s in speeds]}
-        r, b = 3 * r + 4 * b, 2 * r + 3 * b
-    return None
+    raise _RoeBudgetExhausted
 
 
 def _constructed_roe(spec: dict, claim: str, c: Fraction) -> dict | None:
@@ -204,13 +209,10 @@ def _constructed_roe(spec: dict, claim: str, c: Fraction) -> dict | None:
     if sys["flux"] != list(map(parse, PINNED["flux"])) or sys["nf"] != list(map(parse, ROE_FLUX)):
         return None
     check = "depth_positivity_exact"
-    # r more than triples and 2(U+1)/D < 4/(r-1), so L iterations suffice for c >= 1/q.
-    if c.denominator.bit_length() > ROE_MAX_BITS:
-        return result(check, UNKNOWN, claim, f"Roe construction limited to {ROE_MAX_BITS}-bit CFL denominators")
     try:
         hit = _roe_candidate(c)
         if hit is None:
-            raise replay.Failed("Roe construction exhausted its pair bound")
+            raise replay.Failed("missing constructed Roe witness")
         systems._replay_depth(sys["update"][0], hit, c)
         pt = {k: Fraction(v) for k, v in hit["state"].items()}
         r, b = hit["r"], hit["b"]
@@ -227,6 +229,9 @@ def _constructed_roe(spec: dict, claim: str, c: Fraction) -> dict | None:
         if (not isinstance(evidence, dict) or not evidence or evidence.keys() != written.keys()
                 or not all(isinstance(v, str) and v.strip() for v in evidence.values())):
             raise replay.Failed("incomplete denominator evidence for the constructed Roe stencil")
+    except _RoeBudgetExhausted:
+        return result(check, UNKNOWN, claim, f"Roe search exhausted its budget of {ROE_MAX_PAIRS} candidate pairs "
+                      "without meeting the claimed state CFL bound")
     except checks.NOT_CONFIRMED as ex:
         return checks.unconfirmed(check, ex, claim)
     return result(check, REFUTED, claim,

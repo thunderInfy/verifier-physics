@@ -107,7 +107,7 @@ def test_negative_control_perturbed_flux_is_caught(k):
     assert differ >= 10
 
 
-@pytest.mark.parametrize("bound", ["211/360", "1/2", "1/1000", "1/1000000", F(1, 2**127)])
+@pytest.mark.parametrize("bound", ["211/360", "1/2", "1/1000", "1/1000000", F(1, 2**127), F(1, 2**128 - 1)])
 def test_constructed_periodic_step(bound):
     spec = _spec("roe")
     w = sw_lean.depth_positivity_exact(spec, bound)["witness"]["counterexample"]

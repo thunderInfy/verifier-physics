@@ -249,22 +249,96 @@ def test_smaller_cfl_public_claim(solver, want, bound, r):
         assert exact["witness"]["lean theorem"] == sw_lean.THEOREM
 
 
-def test_roe_limit_and_switch(monkeypatch):
+def test_roe_first_switch():
     spec = _spec("roe")
     run = lambda c: sw_lean.depth_positivity_exact(spec, c)
     threshold = F(211, 360)
     for c, r in ((threshold, 7), (threshold - F(1, 10**30), 41)):
         hit = run(c)["witness"]["counterexample"]
         assert hit["r"] == r and max(map(F, hit["cfl_numbers"])) <= c
-    assert sw_lean.ROE_MAX_BITS == 128
     assert run(F(1, 2**127))["status"] == checks.REFUTED
-    monkeypatch.setattr(sw_lean, "_roe_candidate", lambda c: pytest.fail("past the construction limit"))
-    for c in (F(1, 2**128), F(2**128 - 1, 2**128), "1/" + "9"*600):
-        row = run(c)
-        assert row["status"] == checks.UNKNOWN and "Roe construction limited" in row["detail"]
-        assert sw_lean.AWAITS not in row["detail"]
-    with pytest.raises(limits.OutsideBounds):
-        run("1e-301")
+
+
+LAST_R = 7769927470067109254612252866121474934193
+EXHAUSTED = "Roe search exhausted its budget of 52 candidate pairs without meeting the claimed state CFL bound"
+
+
+def test_roe_last_pair(monkeypatch):
+    # Compute D directly from the Roe wave at the jump, independently of the search's factorization.
+    r, b = 7, 5
+    thresholds = []
+    for i in range(52):
+        if i:
+            r, b = 3*r + 4*b, 2*r + 3*b
+        U = r*b*(r - 1)
+        D = F((r + 1)*U - b*(r*r - 1), 2)
+        thresholds.append((r, 2*(U + 1)/D))
+    (r51, t51), (r52, t52) = thresholds[-2:]
+    assert (r51, r52) == (1333108796552974910559500626578123263279, LAST_R)
+    old_min = F(1, 2**128 - 1)
+    assert t51 > old_min > t52 and all(t > old_min for _, t in thresholds[:-1])
+    assert sw_lean.ROE_MAX_PAIRS == 52
+
+    calls = []
+    replay_depth = systems._replay_depth
+
+    def counted(e, hit, c):
+        calls.append(hit["r"])
+        replay_depth(e, hit, c)
+
+    monkeypatch.setattr(systems, "_replay_depth", counted)
+    spec = _spec("roe")
+    for bound, expected in ((t51, r51), (old_min, r52), (t52, r52)):
+        calls.clear()
+        row = sw_lean.depth_positivity_exact(spec, bound)
+        assert row["status"] == checks.REFUTED and calls == [expected]
+        hit = row["witness"]["counterexample"]
+        assert hit["r"] == expected and hit["h_i^{n+1}"] == "-1"
+        assert max(map(F, hit["cfl_numbers"])) == (t51 if expected == r51 else t52)
+
+    calls.clear()
+    below = F(t52.numerator - 1, t52.denominator)
+    row = sw_lean.depth_positivity_exact(spec, below)
+    assert row["status"] == checks.UNKNOWN and row["detail"] == EXHAUSTED
+    assert not calls and not row["witness"]
+
+
+@pytest.mark.parametrize("bound,r", [
+    (F(2**128 - 1, 2**128), 7), (F(10**600 - 1, 10**600), 7),
+    (F(1, 2**128), LAST_R), (F(1, 10**600), None),
+])
+def test_roe_large_denominators(bound, r):
+    spec = _spec("roe")
+    spec["claims"]["riemann"]["cfl"] = str(bound)
+    report = schemes.check(spec, riemann_grids=(10, 20))
+    rows = {row["check"]: row for row in report["checks"]}
+    empirical, exact = rows["depth_positivity"], rows["depth_positivity_exact"]
+    [claim] = report["claims"]
+    assert claim["claim"] == "positive_depth_under_cfl"
+    assert empirical["status"] == ("NOT_REFUTED" if r == 7 else checks.UNKNOWN)
+    if r is None:
+        assert exact["status"] == checks.UNKNOWN and exact["detail"] == EXHAUSTED
+        assert (claim["verdict"], claim["guarantee"]) == (checks.UNKNOWN, "")
+    else:
+        assert (exact["status"], exact["guarantee"]) == (checks.REFUTED, checks.EXACT)
+        assert (claim["verdict"], claim["guarantee"], claim["decided_by"]) == (
+            "REFUTED", "exact", ["depth_positivity_exact"])
+        hit = exact["witness"]["counterexample"]
+        assert (hit["source"], hit["r"], hit["h_i^{n+1}"]) == ("constructed", r, "-1")
+        assert set(hit[schemes.SETTLED]) == set(schemes._denominators(spec))
+
+
+def test_roe_general_limits(monkeypatch):
+    spec = _spec("roe")
+    monkeypatch.setattr(sw_lean, "_roe_candidate", lambda c: pytest.fail("past a general limit"))
+    with pytest.raises(limits.OutsideBounds, match="MAX_DECIMAL_EXPONENT"):
+        sw_lean.depth_positivity_exact(spec, "1e-301")
+    with pytest.raises(limits.OutsideBounds, match="PRINT_LIMIT_MESSAGE"):
+        sw_lean.depth_positivity_exact(spec, F(1, 10**5000))
+    for bound in ("1e-301", "1/" + "9"*5000):
+        spec["claims"]["riemann"]["cfl"] = bound
+        with pytest.raises(limits.OutsideBounds):
+            schemes.check(spec, riemann_grids=(10, 20))
 
 
 def test_roe_pin_uses_trees():
