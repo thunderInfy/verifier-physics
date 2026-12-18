@@ -317,10 +317,10 @@
     ],
     "vanishes": null,
     "before": {
-     "positive_depth_under_cfl": "NOT_REFUTED"
+     "positive_depth_under_cfl": "VERIFIED"
     },
     "after": {
-     "positive_depth_under_cfl": "NOT_REFUTED"
+     "positive_depth_under_cfl": "VERIFIED"
     }
    }
   ]

@@ -200,6 +200,33 @@ def test_a_cited_name_absent_is_left_out_and_one_declared_twice_is_an_error(ml, 
         ml.citation_theorems()
 
 
+def test_released_citations_and_exact_verdicts(ml):
+    """Pin the release independently of the hooks' lists and of the store-dependent verdict tables."""
+    expected = {n: BURGERS(n) for n in ("tvd_burgers_minmod", "tvd_burgers_mc", "burgersStep_form",
+                                       "burgers_coeff_bounds", "tvd_burgers_limiter_meaning")}
+    expected.update({n: f"PhysVerify.ShallowWaterHLL.{n}" for n in
+                     ("pyclaw_hll_depth_pos", "hll_depth_pos", "hll_speed_le_state")})
+    assert set(lean_cite.cited_names()) == set(expected)
+    assert ml.citation_theorems() == expected
+    store = lean_cite._store_path()
+    registry = json.loads(store.read_text())["registry"]
+    assert registry["exit"] == 0 and registry["citations"].keys() == expected.keys()
+    for name, full in expected.items():
+        entry = registry["citations"][name]
+        assert (entry["theorem"], entry["status"]) == (full, "accepted")
+        assert set(entry["axioms"]) <= set(STD_AXIOMS), name
+
+    hll = ROOT / "specs/shallow-water/shallow-water-hll-order1.json"
+    for path, claim, check in ((hll, "positive_depth_under_cfl", "depth_positivity_exact"),
+                               (D / "burgers-wave-propagation-minmod-roe.json", "tvd_under_cfl", "tvd_harten"),
+                               (D / "burgers-wave-propagation-mc-roe.json", "tvd_under_cfl", "tvd_harten")):
+        result = schemes.check(schemes.load(path))
+        [c] = [c for c in result["claims"] if c["claim"] == claim]
+        [row] = [r for r in result["checks"] if r["check"] == check]
+        assert (c["verdict"], c["guarantee"]) == ("VERIFIED", "exact"), path
+        assert row["status"] == "VERIFIED" and row["witness"]["measured store"] == store.name, path
+
+
 def test_the_meaning_part_of_the_registry_is_byte_identical(ml):
     """Citations are appended to registry.lean; the meaning theorems' lines are the ones the measured store's
     registry printed, in the same order (meaning_theorems still reads _full_names, unchanged)."""
