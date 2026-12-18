@@ -77,6 +77,16 @@ class Synthetic(unittest.TestCase):
             self.assertTrue(all(x.is_Rational for x in (*d.flat, *alpha.flat)))
             self.assertEqual((v, P), (d.tolist(), alpha.tolist()))
 
+    def test_point_tolerance(self):
+        data = {"A": [["0", "0"], ["2", "0"]], "b": ["3/4", "1/4"]}
+        _, node = prepare(data)
+        r = Q(1, 2) + Q(1, 2**35)
+        v, B, P = canonical(data, r)
+        self.assertEqual(v[1], -Q(1, 2**34))
+        self.assertFalse(nonnegative(v, P))
+        self.assertEqual(node._is_absolutely_monotonic(float(r), 3e-16), 0)
+        self.assertEqual(node._is_absolutely_monotonic(float(r), 1e-9), 1)
+
     def test_output_and_origin(self):
         data = {"A": [["0", "0"], ["1/4", "0"]], "b": ["1/8", "7/8"]}
         v, B, P = canonical(data, Q(1))
