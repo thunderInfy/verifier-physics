@@ -110,14 +110,18 @@ nothing about whether the statement is the claim; that part is still trusted as 
 with any of the names missing, not accepted or resting on sorryAx, leaves the row `UNKNOWN` with the name and the
 store in its detail.
 
-For lam = dt/dx, the verifier uses the state CFL, `lam·max_j(|u_j| + sqrt(g h_j))`. PyClaw uses the wave CFL,
-`nu = lam·max |s_p|` over all interfaces (SCOPE.md gap 4). In real arithmetic with positive input depths,
-g > 0 and lam > 0, each Roe or HLL speed has magnitude at most the larger of the two adjacent
-values of `|u_j| + c_j`, where `c_j = sqrt(g h_j)`. Thus the wave CFL is at most the state CFL
-for both schemes. In particular, state CFL ≤ 1 implies wave CFL ≤ 1. `hll_speed_le_state` proves
-this implication for HLL.
+**CFL on the physical grid.** For lam = dt/dx, the verifier uses the state CFL,
+`lam·max_j(|u_j| + sqrt(g h_j))`. On a periodic grid of N ≥ 1 cells, define the wave CFL
+(SCOPE.md gap 4) over the N physical faces, with cell indices modulo N and p ranging over both waves.
 
-On a periodic grid, the HLL wave CFL over all interfaces equals the state CFL in real arithmetic.
+    nu = lam·max_{0 ≤ k < N, p} |s_p(q[k], q[k+1])|.
+
+In real arithmetic with positive input depths, g > 0 and lam > 0, each Roe or HLL speed has
+magnitude at most the larger of the two adjacent values of `|u_j| + c_j`, where `c_j = sqrt(g h_j)`.
+Thus the wave CFL is at most the state CFL for both schemes. In particular, state CFL ≤ 1 implies
+wave CFL ≤ 1. `hll_speed_le_state` proves this implication for HLL.
+
+On the physical periodic grid, the HLL wave CFL equals the state CFL in real arithmetic.
 Periodic closure includes both faces of every cell j. Einfeldt's speeds satisfy `s1 ≤ u_j − c_j`
 at its right face and `s2 ≥ u_j + c_j` at its left face. Hence the maximum absolute wave speed
 is at least `|u_j| + c_j` for every j, giving the reverse inequality.
@@ -129,6 +133,32 @@ from the last cell to the first has speeds (−1, 5), so the periodic wave CFL a
 
 R3 has state CFL 1 and Roe nu = 181/189. R2 has Roe nu = 1/2 but state CFL 6760/6529, so R2 at that
 step cannot refute the state CFL 1/2 claim.
+
+**PyClaw's local CFL.** On the order-1 Python path with two ghost cells per side, PyClaw
+solves N+3 Riemann pairs. Number them from j = 0, with pair j on padded columns (j, j+1).
+Without a capacity term, the loop takes both signs of each speed scaled by lam ≥ 0. Thus
+the local CFL passed to `update_global_max` is lam times the largest absolute wave speed
+over j = 0,…,N+1. Pair j = 0 counts even though it updates only ghosts. PyClaw solves
+j = N+2 but omits it from both this reduction and the order-1 update.
+
+[PERIODIC_STEP.md](../research/milestone-sw/PERIODIC_STEP.md) gives the composition argument
+by hand for the first serial order-1 periodic Python step. Under the other assumptions there,
+keeping the data and padded buffer undisturbed after fresh setup suffices for the local CFL
+to equal nu. The two periodic fills, at setup and at step entry, make pair j represent the
+face with left cell (j−2) mod N. For N = 1 the first fill copies the cell into the inner
+ghosts and the second reaches the outer ghosts. Pairs j = 2,…,N+1 cover every physical face
+once, so the extra pairs j = 0,1 duplicate faces and leave the maximum unchanged.
+The mathematical HLL equality on the physical grid requires no setup assumption.
+
+For example, take one cell at rest with g = 1 and dt/dx = 1/10. Set up with h = 49, then
+change the physical depth to 1 before the first step. The padded depths at solve entry are
+`[49, 1, 1, 1, 49]`. Pair j = 0 has Roe speeds (−5, 5) and HLL speeds (−7, 5), giving local
+CFLs of 1/2 and 7/10 respectively. The physical face pairs (1, 0) with itself, giving speeds
+(−1, 1) and CFL 1/10 for both solvers. Only j = 1,2 update the physical cell, and both have
+zero fluctuations, so it remains (1, 0).
+
+This first-step argument is separate from the single-interface `sw_interface` check. It makes
+no claim about arbitrary runs, later steps, global CFL history, step acceptance, binary64 or Lean.
 
 **Constructing a Roe stencil.** For the claimed bound C, start at (r,b) = (7,5) and advance to
 (3r + 4b, 2r + 3b). Take the first pair satisfying 2(U + 1) ≤ C D, where

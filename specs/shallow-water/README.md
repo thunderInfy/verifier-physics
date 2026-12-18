@@ -11,13 +11,22 @@ F = f(qL) + sum_p min(s_p, 0) W_p, with W_p and s_p the solver's waves and speed
   periodic grid, dt/dx = 2/189 (state CFL 1), gives h_1 = -121/400 after one step.
 
 Both claim `positive_depth_under_cfl` with `claims.riemann.cfl = "1"`. For lam = dt/dx, the verifier uses
-the state CFL, `lam * max_j (|u_j| + sqrt(g h_j))`. PyClaw uses the wave CFL, `nu = lam * max |s_p|` over
-all interfaces (SCOPE.md gap 4). In real arithmetic with positive input depths, g > 0 and lam > 0,
-the HLL wave CFL over all interfaces of a periodic grid equals the state CFL, and the Roe wave CFL
-is at most the state CFL. On a three-cell stencil, the HLL wave CFL over the central cell's two faces is
+the state CFL, `lam * max_j (|u_j| + sqrt(g h_j))`. On N ≥ 1 physical periodic faces the wave CFL is
+`nu = lam * max_{0 ≤ k < N, p} |s_p(q[k], q[k+1])|` over both waves p, with indices modulo N
+(SCOPE.md gap 4). In real arithmetic with positive input depths, g > 0 and lam > 0, the HLL
+wave CFL equals the state CFL and the Roe wave CFL is at most the state CFL.
+On a three-cell stencil, the HLL wave CFL over the central cell's two faces is
 at most the three-state CFL and can be strictly smaller. For both schemes, state CFL ≤ 1 implies
 wave CFL ≤ 1. The specs allow any positive g (`pde.parameters.g = "positive"`). The Riemann data
 and the exact grid cases use g = 1 (`claims.riemann.g = "1"`).
+
+On the first serial order-1 periodic Python step with two ghosts per side, PyClaw solves N+3
+Riemann pairs numbered from j = 0. The local CFL passed to `update_global_max` uses j = 0,…,N+1.
+Pair j = 0 updates only ghosts. Both the reduction and the order-1 update omit j = N+2.
+[PERIODIC_STEP.md](../../research/milestone-sw/PERIODIC_STEP.md) shows by hand that under
+its other assumptions, keeping the data and buffer undisturbed after fresh setup suffices
+for the local CFL to equal nu. The two fills make j = 0,1 duplicates of physical faces.
+The mathematical HLL equality needs no setup assumption.
 
 Roe is REFUTED (exact). The checker replays the supplied R3 witness through the spec's own update
 and recovers the negative depth above.

@@ -2364,4 +2364,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/systems.md` (sha256 `85e4b33561a1b930e179a8dd5e3d2c2e5cf142d999e6275cb438e75d07a53a4a`). The writer brief,
   spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
   checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
+- 2026-12-18, after the line above. **Periodic faces and ghost pairs.** `docs/systems.md` distinguishes
+  the wave CFL on physical periodic faces from PyClaw's local reduction. It gives sufficient conditions
+  for agreement on the first step and a one-cell example where changing depth after setup breaks it.
+  The file changes from sha256
+  `85e4b33561a1b930e179a8dd5e3d2c2e5cf142d999e6275cb438e75d07a53a4a` to
+  `docs/systems.md` (sha256 `28d20f0b352b6ea82f6d5180d8759d75b2e03b1423193147cc435a446e4fa55b`). The writer brief,
+  spec keys, historical readings and development pin remain unchanged. `tests/test_spec_writer_brief.py`
+  checks the current hash and `tests/test_dev_pin.py` checks the pinned document.
 <!-- later-readings-followup:end -->
