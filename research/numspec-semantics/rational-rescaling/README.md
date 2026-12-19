@@ -8,6 +8,13 @@ componentwise order and the strict drop test. Thus `check_rescale` preserves
 the Boolean result for every rational bound and witness, including
 nonpositive bounds or step ratios.
 
+For any rational bound `c`, if the physical check passes and the witness
+has depth `N`, `checkFirstCenter_of_valid` gives the full result. The checker
+accepts exactly when `searchCenter c (levels (N - 1))` finds no witness.
+It charges one call for the supplied witness plus the predecessor search
+count. Thus `checkFirstCenter_eq_of_valid` proves that any two such witnesses
+give the same decision and call count, including on rejection.
+
 At proposal `1/2`, both files pass the physical check. Doubling the states
 of the first witness gives the second witness. Its updates are `-1/6` and
 `-2/9`, with drop `1/18`.
@@ -21,9 +28,15 @@ The kernel checks that the 53 late bytes including LF equal
 `certificateBytes 24 lateWitness`. The [first-prefix check](../rational-certificate/Certificate.lean)
 requires the least failing prefix. The [half-file proof](../rational-roundtrip/Roundtrip.lean)
 already gives 12, so uniqueness rules out 24. `rescaling_file_comparison`
-proves both physical checks and both file decisions. It proves 31 calls
-for the first file and leaves the second count existential. These examples
-give no general law for depth or file policy under rescaling.
+proves both physical checks, both file decisions and the first file's 31 calls.
+
+For the second file, `latePredecessor_cost` proves in the kernel that the
+search on `levels 23` takes 13 calls. The proof checks one list sorted
+by value and a second sorted by nonincreasing magnitude with repeated
+runs collapsed. It then computes the search count on those lists.
+With the supplied witness check, `lateFile_replayPair_exact` proves the literal result
+`some (1/2, 24, false, 14)`. The common-depth theorem does not assert
+that rescaling preserves depth or file acceptance.
 
 ## Offline replay
 
@@ -37,8 +50,9 @@ uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/r
 ```
 
 [Replay](replay.py) extends the [round trip](../rational-roundtrip/replay.py)
-once and checks 62 kernel examples, 359 ordered axiom reports and 181
+once and checks 62 kernel examples, 363 ordered axiom reports and 182
 evaluations with `lean -j1 -DwarningAsError=true --stdin`. External file I/O
 and Python's transfer of literal bytes to Lean lists are trusted.
-`#eval` gives 14 calls on the late file, `none` without its LF and a passing
-physical check with drop `1/12` for factor 3.
+The evaluations repeat the predecessor count and the full late-file result.
+The controls for the file without its LF (`none`) and scaling by 3
+(a passing physical check with drop `1/12`) are evaluation only.

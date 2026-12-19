@@ -33,6 +33,19 @@ theorem check_rescale {t : ℚ} (ht : 0 < t) (c : ℚ) (w : Witness) :
     div_pos_iff_of_pos_right ht]
   simp only [inBox, ordered, rescaleTriple, cfl, mul_le_mul_iff_right₀ ht]
 
+/-- A passing physical check at the claimed depth leaves only the predecessor search. -/
+theorem checkFirstCenter_of_valid {c : ℚ} {N : ℕ} {w : Witness}
+    (ok : check ⟨Paper.localFlux, c⟩ w = true) (depth : witnessDepth w = N) :
+    checkFirstCenter c N w =
+      ((searchCenter c (levels (N - 1))).1.isNone, 1 + (searchCenter c (levels (N - 1))).2) := by
+  simp [checkFirstCenter, ok, depth]
+
+theorem checkFirstCenter_eq_of_valid {c : ℚ} {N : ℕ} {w v : Witness}
+    (hw : check ⟨Paper.localFlux, c⟩ w = true) (dw : witnessDepth w = N)
+    (hv : check ⟨Paper.localFlux, c⟩ v = true) (dv : witnessDepth v = N) :
+    checkFirstCenter c N w = checkFirstCenter c N v := by
+  rw [checkFirstCenter_of_valid hw dw, checkFirstCenter_of_valid hv dv]
+
 def lateWitness : Witness := rescaleWitness 2 halfWitness
 
 theorem halfWitness_check : check Paper.spec halfWitness = true := by
@@ -67,6 +80,31 @@ theorem lateFile_replayPair :
   rw [replayPair_eq_some, replayCompact_iff]
   exact ⟨halfProposal_unpacked, ⟨by decide +kernel, lateWitness, lateFile_bytes,
     by decide +kernel, Prod.ext rejected rfl⟩⟩
+
+theorem latePredecessor_cost : (searchCenter (1/2) (levels 23)).2 = 13 := by
+  have ys : (levels 23).mergeSort =
+      [-2, -1, -2/3, -1/2, -1/3, -1/4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1/4, 1/3, 1/2, 1, 2] := by
+    rw [List.mergeSort_eq_insertionSort (· ≤ ·)]
+    decide +kernel
+  have zs : collapseRuns ((levels 23).mergeSort (fun a b => |b| ≤ |a|)) =
+      [-2, 2, -1, 1, -2/3, -1/2, 1/2, -1/3, 1/3, -1/4, 1/4, 0] := by
+    rw [show levels 23 =
+      [0, 0, 0, -1, 0, -1/2, 0, 1, 1/2, 0, -1/3, 1/3, 0, -2, 0, -2/3, 0, -1/4, 1/4, 0, 0, 2, 0]
+      by decide +kernel]
+    norm_num [List.mergeSort, List.MergeSort.Internal.splitInTwo, List.merge, collapseRuns]
+  simp only [searchCenter, ys, zs]
+  decide +kernel
+
+theorem lateFile_replayPair_exact :
+    replayPair [49, 47, 50] lateFileBytes = some (1/2, 24, false, 14) := by
+  obtain ⟨calls, replay⟩ := lateFile_replayPair
+  obtain ⟨_, w, bytes, _, result⟩ :=
+    (replayCompact_iff _ _ _ _ _).mp ((replayPair_eq_some _ _ _ _ _ _).mp replay).2
+  have eq := (certificateBytes_injective (bytes.symm.trans lateFile_bytes)).2
+  rw [eq, checkFirstCenter_of_valid (c := 1/2) lateWitness_check lateWitness_depth] at result
+  have cost : 1 + (searchCenter (1/2) (levels 23)).2 = calls := congrArg Prod.snd result
+  rw [latePredecessor_cost] at cost
+  rw [replay, ← cost]
 
 theorem rescaling_file_comparison :
     check Paper.spec halfWitness = true ∧ check Paper.spec lateWitness = true ∧

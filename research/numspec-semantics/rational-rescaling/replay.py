@@ -21,6 +21,8 @@ REPORTS = ROUNDTRIP["COMPACT"]["CENTER"]["PRODUCER"]["reports"](
         "H_rescale",
         "drop_rescale",
         "check_rescale",
+        "checkFirstCenter_of_valid",
+        "checkFirstCenter_eq_of_valid",
         "lateWitness",
         "halfWitness_check",
         "lateWitness_check",
@@ -29,10 +31,13 @@ REPORTS = ROUNDTRIP["COMPACT"]["CENTER"]["PRODUCER"]["reports"](
         "lateWitness_drop",
         "lateFile_bytes",
         "lateFile_replayPair",
+        "latePredecessor_cost",
+        "lateFile_replayPair_exact",
         "rescaling_file_comparison",
     )
 )
 CASES = (
+    ("(searchCenter (1/2) (levels 23)).2", "13"),
     ("replayPair [49, 47, 50] lateFileBytes", "some (1 / 2, 24, false, 14)"),
     ("replayPair [49, 47, 50] lateFileBytes.dropLast", "none"),
     ("let w := rescaleWitness 3 halfWitness\n"
@@ -51,7 +56,7 @@ def replay() -> tuple[bytes, bytes]:
     source += (HERE / "Rescaling.lean").read_text(encoding="utf-8")
     suffix, results = ROUNDTRIP["stage"](source, REPORTS, CASES)
     module += suffix
-    for prefix, count in ((b"#print axioms ", 359), (b"#eval ", 181)):
+    for prefix, count in ((b"#print axioms ", 363), (b"#eval ", 182)):
         commands = re.findall(rb"^" + prefix + rb".*(?:\n[ \t]+.*)*", module, re.MULTILINE)
         if len(commands) != count or len({b" ".join(cmd.split()) for cmd in commands}) != count:
             sys.exit("Unexpected or duplicate replay check.")
