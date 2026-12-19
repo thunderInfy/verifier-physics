@@ -28,8 +28,8 @@ attainable radius for feasible data in either literal layout.
 [Run the worked example](four-guide/README.md#why-a-refuted-proposal-still-gets-a-certificate)
 to see why the checker can refute 1/2 and still certify a sharp 2/5.
 
-See [finite order comparisons](finite-order/README.md) for how one flux
-can pass a fixed suite across step ratios yet fail at every positive ratio.
+For any [fixed finite suite of order comparisons](finite-order/README.md),
+one checked file passes every comparison even though its proposed 1/2 is false.
 
 ## Check the file and compare the output
 

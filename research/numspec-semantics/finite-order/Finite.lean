@@ -3,6 +3,7 @@
 namespace NumSpec.Pipeline
 
 open Rigidity
+open Text.Optimal (meaning)
 
 variable {W lam : ℝ} {S : Set ℝ}
 
@@ -121,5 +122,70 @@ theorem order_suite_gap (tests : Finset (ℝ × Triple ℝ × Triple ℝ))
   obtain ⟨hl, hbox, hbox', ho⟩ := valid lam u v hp
   obtain ⟨hx, hy⟩ := centers lam u v hp
   exact pass W hw hlt lam hl u v hbox hbox' ho hx hy
+
+/-- Both layouts carry the same expression and certificate. The proposed half
+fails on that expression at every positive ratio. -/
+structure OrderFile (W : ℝ) (t : Text.Tree .expr) (d : Rays.Certificate) : Prop where
+  weight : ∃ n : ℕ, W = 2 + 1 / (210 : ℝ)^n
+  lower : 2 < W
+  upper : W < 5/2
+  flux : meaning t = Grid.flux W
+  files : ∀ flag : Bool, ∃ bytes : List ℕ,
+    bytes = Decode.layout flag (t.spell.map Char.toNat) ∧
+    Decode.decode bytes = some (flag, t) ∧
+    run bytes = .certified d (if flag then some false else none)
+  center : Center.certify t.compile d = true
+  radius : (d.radius : ℝ) = 1 / W
+  positive : 0 < (d.radius : ℝ)
+  below : (d.radius : ℝ) < 1/2
+  consistent : Consistent (meaning t)
+  sharp : ∀ c : ℝ, 0 < c → (UnderCFL (meaning t) c ↔ c ≤ 1 / W)
+  refuted : ¬ UnderCFL (meaning t) (1/2)
+  drop : ∀ lam : ℝ, 0 < lam → ∃ u v : Triple ℝ,
+    inBox lam (1/2) u ∧ inBox lam (1/2) v ∧ ordered u v ∧
+    update (meaning t) lam v - update (meaning t) lam u = -((W-2)^2 / (4*(2*lam))) ∧
+    update (meaning t) lam v < update (meaning t) lam u
+
+/-- Choose the file once from the normalized center levels. The ratio and
+both pairs of neighbors can then vary throughout the proposed box. -/
+theorem finite_order (hs : S.Finite) (hu : ∀ x ∈ S, |x| ≤ 1) :
+    ∃ (W : ℝ) (t : Text.Tree .expr) (d : Rays.Certificate), OrderFile W t d ∧
+      ∀ lam : ℝ, 0 < lam → ∀ u v : Triple ℝ,
+        inBox lam (1/2) u → inBox lam (1/2) v → ordered u v →
+        2*lam*u.2.1 ∈ S → 2*lam*v.2.1 ∈ S →
+        update (meaning t) lam u ≤ update (meaning t) lam v := by
+  obtain ⟨h, hh, hh1, pass⟩ := order_gap hs hu
+  obtain ⟨n, hlt⟩ := order_weight_close (ε := h/2) (by positivity)
+  let W := 2 + 1 / (210 : ℝ)^n
+  obtain ⟨ha, hw⟩ := order_weight n
+  have hb : W < 5/2 := hlt.trans_le (by linarith only [hh1])
+  obtain ⟨t, d, heq, files, center, hr, hpos, hcons, hsharp⟩ := order_file ha hw
+  have hf : meaning t = Grid.flux W := heq
+  have half : 1 / W < 1/2 := one_div_lt_one_div_of_lt (by norm_num) hw
+  refine ⟨W, t, d, ⟨⟨n, rfl⟩, hw, hb, hf, files, center, hr, hpos, ?_, hcons, hsharp,
+    ?_, ?_⟩, ?_⟩
+  · rw [hr]
+    exact half
+  · exact fun hp => half.not_ge ((hsharp (1/2) (by norm_num)).mp hp)
+  · rw [hf]
+    exact fun _ hl => order_drop hw hb hl
+  · rw [hf]
+    exact pass W hw hlt
+
+/-- The tests may each use a different positive ratio. One checked file
+passes all of them while its half proposal is false. -/
+theorem finite_suite (tests : Finset (ℝ × Triple ℝ × Triple ℝ))
+    (valid : ∀ lam u v, (lam, u, v) ∈ tests → 0 < lam ∧ inBox lam (1/2) u ∧
+      inBox lam (1/2) v ∧ ordered u v) :
+    ∃ (W : ℝ) (t : Text.Tree .expr) (d : Rays.Certificate), OrderFile W t d ∧
+      ∀ lam u v, (lam, u, v) ∈ tests →
+        update (meaning t) lam u ≤ update (meaning t) lam v := by
+  obtain ⟨S, hs, hu, centers⟩ := suite_centers tests valid
+  obtain ⟨W, t, d, file, pass⟩ := finite_order hs hu
+  refine ⟨W, t, d, file, ?_⟩
+  intro lam u v hp
+  obtain ⟨hl, hbox, hbox', ho⟩ := valid lam u v hp
+  obtain ⟨hx, hy⟩ := centers lam u v hp
+  exact pass lam hl u v hbox hbox' ho hx hy
 
 end NumSpec.Pipeline
