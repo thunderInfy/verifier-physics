@@ -3,8 +3,14 @@
 All **12/12 known tableaux** had a comparable pair in each of four repetitions.
 For the supplied full tableau, exact replay proved 11 radii and one enclosure
 per repetition. The largest default discrepancy was on **SSP(12,2)**.
-NodePy returned `10.99996566763366` and accepted the higher predeclared
-point 11 at the same tolerance. The proved radius is 11.
+NodePy returned `10.99996566763366` against a proved radius of 11.
+
+**Post hoc, across processes.** At `tol=3e-16`, eight sealed search returns
+imply rejection at `11 − 9/262144` under the pinned bisection code. In a
+separate process, NodePy accepted the higher `float(11 − 10⁻¹²)` at the
+same tolerance. Both points pass exact checks even on binary64 inputs.
+The archive contains no bisection trace or single execution showing both
+outcomes. The rounded tableau fails separately at the endpoint 11.
 
 **Freeze and deviations.** No changes to the scheduled inputs, settings,
 order, counts or comparison rules were found. No exclusions or replacement
@@ -157,6 +163,74 @@ minima. The following counts denote accepted points.
   The symbolic calculation is auxiliary. The native radius algorithm uses
   binary64. Offline replay preserves those comparison reports and decisions
   without executing either package. Point samples cannot certify a supremum.
+
+## Post hoc SSP(12,2) bisection check
+
+This inference is outside the planned counts. [The check](posthoc.py) reads
+the validated `summary.json` bytes from `offline.reconstruct(offline.load())`.
+Run from the repository root under the same conditions as offline replay.
+
+```sh
+python3 -B -S research/ssp-comparison/posthoc.py
+python3 -B -S research/ssp-comparison/test_posthoc.py
+```
+
+**Assumed control flow.** In NodePy 1.1.1, `absolute_monotonicity_radius`
+in `runge_kutta_method.py` calls `bisect` in `utils.py` on [0, 200].
+While `hi − lo > acc`, the search tests `0.5*(hi + lo)` with
+`_is_absolutely_monotonic` at the supplied tolerance. Acceptance replaces
+lo and rejection replaces hi. The predicate forms K from binary64 A and
+b with a zero last column. It rejects if `|det(I+rK)| < tol`, otherwise
+solves `(I+rK)B = K` and rejects if any entry of B or `(I−rB)e` is
+strictly below `−tol`. All remaining cases pass. Bisection
+returns lo. The wrapper returns infinity if `lo >= 200 − acc`, else lo.
+
+**What the returns force.** In each of repetitions 0–3 at `tol=3e-16`,
+the finite, uncensored lower returns were exactly
+`3023647539175/274877906944` for `acc=1e-10` and
+`3096215080138125/281474976710656` for `acc=1e-13`. Put
+`h = 200/2²¹ = 25/2¹⁸`. Both accuracies are smaller than h, so at least
+21 halvings occur. Through step 21, scaling by 2¹⁸ makes every endpoint
+and width an integer below 2²⁶ and every endpoint sum below 2²⁷.
+Halving these sums is exact too. This needs at most 27 significant bits
+of binary64's 53.
+
+All eight returns satisfy `115342h < lo < 115343h`. The final lo belongs
+to every nested bracket. Only one level-21 bracket contains that interior
+point. Its upper endpoint has odd grid index 115343, so it was the new
+midpoint on step 21 (level-20 indices are even). It became hi, hence was
+rejected. This needs neither a monotone predicate nor any reconstruction
+of later decisions.
+
+**Separate point evidence.** At the same tolerance a separate native call
+accepted the predeclared near point, strictly above the rejected midpoint.
+
+```text
+11 − 9/262144 = 2883575/262144 < 6192449487633869/562949953421312 = float(11 − 10⁻¹²) < 11
+```
+
+A common monotone cutoff accepting the higher radius would also accept
+the lower one. These outcomes across processes therefore cannot share
+such a cutoff. They establish neither a reversal within one run nor a
+specific numerical cause or a general reliability claim.
+
+**Rational checks.** At both radii and separately at 11, we use
+`probes.canonical` to check (v,B) and (v,P) over rationals with original A, b and r,
+then with their exact binary64 casts. For an independent entrywise check,
+let a be the constant below the internal diagonal, b the common output
+weight and `d = 1 − ra`. Summing the geometric series in each row gives
+the following zero-based formulas, with B zero elsewhere and P = rB.
+
+```text
+i = 0,…,11     v[i]  = d^i                    B[i,j]  = a d^(i−1−j)  for j < i
+output         v[12] = 1 − (b/a)(1 − d^12)    B[12,j] = b d^(11−j)   for j < 12
+```
+
+At the midpoint and near point, both inputs have `0 < b < a` and `0 < d < 1`,
+so both predicates pass. At 11 the original has d = 0 and passes. The
+rounded tableau has `v[1] = d = −2⁻⁵⁵` and fails both exact predicates,
+despite recorded native acceptance. This endpoint is unnecessary for
+the cutoff argument.
 
 ## Recorded costs
 
