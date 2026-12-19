@@ -1,0 +1,194 @@
+\section{Which fluxes fit three observations?}\label{sec:inverse}
+
+The local Rusanov flux has sharp CFL number \(1/3\). Suppose we
+retain only three of its values,
+\[
+ F(1,0)=F(0,-1)=3/4,\qquad F(-1,1)=-1/2.
+\]
+How large a CFL number can we obtain by changing the flux elsewhere?
+The answer is \(1/2\). We can attain this bound with a flux that also
+agrees with Rusanov on the two axes and both diagonals.
+
+Fix a scale \(t>0\). For a consistent Burgers flux, define three numbers by
+\[
+ \begin{aligned}
+ F(t,0)&=(1+a)t^2/2,\\
+ F(0,-t)&=(1+b)t^2/2,\\
+ F(-t,t)&=-zt^2/2.
+ \end{aligned}
+\]
+We require the same flux to give a componentwise monotone update on
+\([-c/\lambda,c/\lambda]^3\) for every \(\lambda>0\).
+For \(c>0\), write \(d=1/c-1\). Such a flux exists if and only if
+\begin{equation}
+  0\le a\le d,\quad 0\le b\le d,\quad 0\le z,\quad a+b+z\le 2d.
+  \label{eq:joint}
+\end{equation}
+Consequently, for nonnegative \(a,b,z\) the largest attainable CFL number is
+\[
+ c_* = \frac{1}{1+\max\{a,b,(a+b+z)/2\}}.
+\]
+The optimization ranges over all real two-point fluxes. A single
+piecewise quadratic flux attains the bound at all scales simultaneously.
+
+
+\subsection{Necessary conditions}
+
+Suppose such a flux exists. Any finite set of states fits in some
+interval \([-s,s]\) with \(s>0\). Take \(\lambda=c/s\). Varying the
+left neighbor alone shows that \(F\) is nondecreasing in its first
+argument. Varying the right neighbor shows that it is nonincreasing
+in its second. Thus
+\[
+ F(t,0)\ge F(t,t),\quad F(0,-t)\ge F(-t,-t),\quad
+ F(-t,t)\le F(0,0).
+\]
+Consistency gives \(a,b,z\ge0\).
+
+For a center change \(x\le y\) with all four states in \([-s,s]\),
+monotonicity gives
+\begin{equation}
+ c\,D_F(l,x,y,r)\le s(y-x),\qquad
+ D_F(l,x,y,r)=F(y,r)-F(x,r)+F(l,x)-F(l,y).
+ \label{eq:loss}
+\end{equation}
+For \(0\le x<y\), set \(s=y\). Move the center from \(x\) to \(y\)
+with \((l,r)=(-y,0)\), then compare \(-y\) with \(-x\) using
+\((l,r)=(0,x)\). Write \(A(x)=F(x,0)\) and \(B(x)=F(0,-x)\).
+Dividing \eqref{eq:loss} by \(c\) gives
+\begin{align*}
+ A(y)-A(x)+F(-y,x)-F(-y,y)&\le y(y-x)/c,\\
+ B(y)-B(x)+F(-x,x)-F(-y,x)&\le y(y-x)/c.
+\end{align*}
+The last difference on each left side is nonnegative. Dropping it
+bounds each axis increment separately. Adding the original inequalities
+cancels \(F(-y,x)\). Thus for each of
+\[
+ K=A,\qquad K=B,\qquad K=J/2,\qquad
+ J(x)=A(x)+B(x)-F(-x,x),
+\]
+we have \(c[K(y)-K(x)]\le y(y-x)\).
+
+Subtract \((y^2-x^2)/2\) and sum over \(n\) equal parts of
+\([0,t]\). Each increase of \(cK(x)-x^2/2\) is at most
+\((y-x)^2/2\), and \(K(0)=0\). Hence \(cK(t)-t^2/2\le t^2/(2n)\)
+for every positive integer \(n\). This gives
+\[
+ cA(t),\,cB(t)\le t^2/2,\qquad cJ(t)\le t^2.
+\]
+Substitution gives \(c(1+a),c(1+b)\le1\) and
+\(c(2+a+b+z)\le2\), as required. The argument uses the freedom to
+choose the step ratio on each subinterval. It assumes no regularity
+or homogeneity of a competing flux.
+
+\subsection{Constructing a flux}
+
+Write \(P(x)=\max(x,0)\) and put
+\[
+ E(p,q)=\frac{P(p)^2+P(-q)^2}{2},\qquad
+ G(p,q)=\frac{P(p-P(q))^2}{2}.
+\]
+The flux \(E\) is consistent and gives \(a=b=z=0\). To fit the
+observations we need to raise two values and lower a third.
+Split \(z\) into \(u=\min(z,d-a)\) and \(v=z-u\).
+By \eqref{eq:joint}, \(0\le u\le z\), \(a+u\le d\) and
+\(v=\max(0,z-d+a)\le d-b\). Take
+\begin{equation}
+ F(p,q)=E(p,q)+aG(p,q)-uG(q,p)+bG(-q,-p)-vG(-p,-q).
+ \label{eq:construct}
+\end{equation}
+Since \(p\le P(p)\), all four corrections vanish at \(p=q\).
+At \((t,0)\) and \((0,-t)\) only the terms with coefficients
+\(a\) and \(b\), respectively, contribute corrections, each multiplying
+\(t^2/2\). At \((-t,t)\) we get \(-(u+v)t^2/2\). These identities
+hold for every \(t>0\). The formula is quadratic on each mixed-sign
+quadrant and on each half of either same-sign quadrant cut by \(p=q\).
+
+Both \(E\) and \(G\) are nondecreasing in the first argument and
+nonincreasing in the second. Swapping the arguments and negating
+the value preserves these directions, as does replacing \((p,q)\)
+by \((-q,-p)\). Thus increasing either neighbor cannot lower the update.
+
+To check the center, put \(X=P(x)\), \(Y=P(y)\),
+\(\Delta_+=Y-X\) and \(\Delta_-=P(-x)-P(-y)\).
+Both increments are nonnegative and \(\Delta_++\Delta_-=y-x\).
+For \(E\) we obtain
+\[
+ 2D_E=Y^2-X^2+P(-x)^2-P(-y)^2\le 2s(\Delta_++\Delta_-),
+\]
+by factoring the differences of squares.
+
+For \(0\le A\le B\) and \(h\ge0\),
+\[
+ P(B-h)^2-P(A-h)^2\le B^2-A^2.
+\]
+Indeed, the difference of the clipped values is at most \(B-A\)
+and their sum is at most \(B+A\). Use \(A=X,B=Y,h=P(r)\),
+noting that \(P(w-h)=P(P(w)-h)\). Then use
+\(A=s-Y,B=s-X,h=s-l\). This gives
+\begin{align*}
+ 2[G(y,r)-G(x,r)]&\le Y^2-X^2,\\
+ 2[G(l,x)-G(l,y)]&\le (s-X)^2-(s-Y)^2.
+\end{align*}
+Adding gives \(D_G\le s\Delta_+\). Interchanging \(l,r\) gives
+the same bound for the flux \(-G(q,p)\). Reflecting the comparison
+to \((-r,-y,-x,-l)\) gives \(s\Delta_-\) for each reflected term.
+Consequently
+\[
+ D_F\le s(y-x)+(a+u)s\Delta_+ +(b+v)s\Delta_-
+ \le (1+d)s(y-x).
+\]
+Since \(c(1+d)=1\), this proves \eqref{eq:loss}. Taking \(s=c/\lambda\)
+and increasing the three coordinates in turn proves monotonicity.
+
+For nonnegative \(a,b,z\), the least admissible \(d\) is
+\(d_*=\max\{a,b,(a+b+z)/2\}\). Since \(1/(1+d)\) decreases for
+\(d\ge0\), choosing \(d=d_*\) attains \(c_*\). Neither the coefficients
+nor the choice of pieces depends on \(t\) or \(\lambda\).
+
+\subsection{From rational observations to a formula}
+
+The preceding argument gives the construction by hand. For three
+rational values \(X_0,Y_0,W_0\) in the stated order at \(t=1\), the
+synthesis procedure computes
+\[
+ a=2X_0-1,\qquad b=2Y_0-1,\qquad z=-2W_0.
+\]
+If a number is negative, no matching consistent real flux supports
+any positive bound. For example, \((1/2,1/2,1/4)\) gives \(z=-1/2\).
+At zero the box is a singleton.
+
+Otherwise the procedure compiles \eqref{eq:construct} at \(d_*\)
+into an expression with rational coefficients and applies the
+forward solver to it. The expression always resolves and is
+consistent, so the procedure returns a flux and a certificate.
+The construction gives monotonicity at \(c_*\), so the sharp bound
+found for this flux is at least \(c_*\). The necessary conditions
+apply to the returned flux as well, so its bound is at most \(c_*\).
+The same upper bound holds for every real consistent competitor
+matching the observations at this one scale.
+
+\subsection{Where the two fluxes agree}
+
+For the Rusanov observations, \(a=b=u=v=1/2\) and \(d_*=z=1\).
+Thus \(c_*=1/2\). Call the resulting flux \(S\). For \(p,q\ge0\),
+\[
+ S(p,q)=p^2/2+(p-q)|p-q|/4=L(p,q),
+\]
+where the last equality follows by taking \(p\ge q\) and \(p\le q\)
+in turn. Both formulas are unchanged under \((p,q)\mapsto(-q,-p)\),
+so they also agree for \(p,q\le0\).
+
+For \(p,q\ge0\), substitution gives
+\(S(p,-q)=3(p^2+q^2)/4\) and \(S(-p,q)=-(p^2+q^2)/4\).
+Writing \(m=\min(p,q)\), \(M=\max(p,q)\), subtraction gives
+\[
+ S(p,-q)-L(p,-q)=-m(M-m)/2,\qquad
+ S(-p,q)-L(-p,q)=m(M-m)/2.
+\]
+On an axis \(m=0\), and on the opposite-sign diagonal \(m=M\).
+This proves agreement on all eight rays, at every scale.
+It follows from the two formulas. The three observations alone
+do not impose these identities or determine the sharp bound of
+the flux we sampled. For instance, \(L(1,-1/2)=17/16\), whereas
+\(S(1,-1/2)=15/16\).
