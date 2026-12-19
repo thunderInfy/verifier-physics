@@ -97,8 +97,8 @@ in one module. The [verifier](../rational-diagnosis/replay.py) invokes
 `lean -j1 -DwarningAsError=true --stdin` and requires success, byte-exact
 stdout and empty stderr. Each new declaration, including the six private
 helpers, must report exactly `propext`, `Classical.choice` and `Quot.sound`.
-The inherited verifier allows 600 seconds for Lean. On a busy host the
-combined replay can take longer. A timeout gives no verdict.
+The compact driver allows 1,800 seconds for Lean on busy hosts. Other
+callers retain the 600-second default. A timeout gives no verdict.
 
 Independent Python `Fraction` controls check field sizes, exact inputs,
 guards, both gaps and the rounded trace at every precision from 3 through
