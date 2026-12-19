@@ -1,4 +1,4 @@
-# Randomized order comparisons cannot separate half proposals
+# Randomized order comparisons have no uniform acceptance gap
 
 Fix a seed law μ and a family of [policies](../adaptive/Protocol.lean), one
 per seed. Each policy sees only its [query and comparison history](../adaptive-order/README.md).
@@ -26,6 +26,12 @@ from below bounds their union by α.
 
 Seeds may return false or diverge. The threshold depends on the transcript,
 so the proof gives neither a uniform rate nor a single file matching all seeds.
+
+[Pointwise detection](../pointwise-order/README.md) uses a fixed geometric
+law with parameter 1/2. Seed `n` asks the [rational comparison](../rational-query/README.md)
+at index `n` and λ = 1/2. Every seed accepts every checked true proposal.
+Each checked false proposal has a rejecting seed of positive mass, yet
+false acceptance probabilities have supremum one.
 
 ## Offline replay
 

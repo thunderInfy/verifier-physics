@@ -55,6 +55,13 @@ only on finite runs returning true. No such policy achieves a strict uniform
 acceptance gap, including ≥2/3 for every checked true proposal and ≤1/3
 for every checked false one.
 
+[Rational checker completeness](rational-complete/README.md) gives every false
+`Claim` a rational counterexample. For checked false 1/2 proposals, the ratio
+can be fixed at λ = 1/2. [Pointwise detection](pointwise-order/README.md)
+uses a geometric seed to select one [rational comparison](rational-query/README.md).
+Every seed accepts every checked true proposal. Each checked false proposal
+has positive rejection probability, which can be arbitrarily small.
+
 The symbolic checker reads the flux expression to certify the radius.
 
 ## Check the file and compare the output
