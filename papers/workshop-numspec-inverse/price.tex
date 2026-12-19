@@ -1,0 +1,73 @@
+\section{What does prescribing the fourth value cost?}\label{app:price}
+
+Keep the three local Rusanov observations at \(t=1\),
+\(A=B=3/4\) and \(C=F(-1,1)=-1/2\). What if we require
+\(w=F(1,-1)=2\), outside the interval \([3/4,3/2]\) of
+Appendix~\ref{app:fourth}? The best CFL number drops from \(1/2\)
+to \(2/5\). The excess \(2-3/2=1/2\) is exactly the increase
+in the least possible \(1/c\), from \(2\) to \(5/2\).
+
+Fix \(t>0\), put \(T=t^2\) and prescribe
+\[
+ A=F(t,0),\qquad B=F(0,-t),\qquad C=F(-t,t),\qquad w=F(t,-t).
+\]
+Thus \(W(t)=w-C\) is the difference of the last two values.
+One consistent real two-point flux must match the data at \(t\) and
+satisfy \eqref{eq:order} for every \(\lambda>0\). We assume no
+regularity or homogeneity of competitors.
+
+\paragraph{The exact cost.}
+Outer monotonicity and consistency exclude every positive \(c\)
+unless \(A,B\ge T/2\), \(C\le0\) and \(w\ge L=\max\{A,B\}\).
+Under these conditions write
+\[
+ D_0=\max\{2A,2B,A+B-C\}=T/c_*,
+ \qquad U=D_0-\max\{-C,|A-B|-T/2\}.
+\]
+Indeed, substituting \(C=-zT/2\) and the axis values of
+Appendix~\ref{app:fourth} gives \(D_0=(1+d_*)T\).
+The slack is
+\(\delta T/2=D_0-A-B+C=\max\{0,|A-B|+C\}\).
+Thus \(U\) is precisely the upper endpoint in Appendix~\ref{app:fourth},
+\[
+ U=A+B+\delta T/2-P(\delta T/2-T/2)=A+B+\min\{1,\delta\}\,T/2.
+\] Throughout \([L,U]\) we retain
+\(c_*\). Each unit of \(w\) above \(U\) adds one to the least
+possible \(T/c\), which is \(D_0+P(w-U)\).
+Equivalently, the attainable positive CFL numbers form the interval
+\[
+ \boxed{\displaystyle
+ \left(0,\frac{T}{\max\{2A,2B,A+B-C,w-C,w+|A-B|-T/2\}}\right]}.
+\]
+
+\paragraph{Necessary bounds.}
+Section~\ref{sec:inverse} gives \(T/c\ge D_0\), and subdivision
+for \(W\) gives \(c(w-C)\le T\). Keep \(c\) in both single moves
+of Appendix~\ref{app:fourth} with \(l=t\), \(r=-t\) and \(\lambda=c/t\).
+Whether or not an axis determines \(c_*\), the moves \(0\to t\)
+and \(-t\to0\) in \eqref{eq:loss} give, respectively,
+\[
+ c(w-B+A-T/2)\le T,\qquad c(B-T/2+w-A)\le T.
+\]
+Taking the larger left side gives the last term in the maximum.
+
+\paragraph{Attaining the bound.}
+For \(w>U\) start with the optimizer \(F_U\) at the upper endpoint \(U\) and set
+\[
+ F(p,q)=F_U(p,q)+eP(p)P(-q),\qquad e=(w-U)/T.
+\]
+The correction vanishes unless \(p>0>q\), preserving consistency
+and the first three values. It adds \(eT=w-U\) at \((t,-t)\)
+and is nondecreasing in \(p\) and nonincreasing in \(q\).
+For \(x\le y\) and all states in \([-s,s]\), the nonnegative increments
+\(\Delta_+=P(y)-P(x)\) and \(\Delta_-=P(-x)-P(-y)\) sum to \(y-x\).
+Thus
+\[
+ D_F-D_{F_U}=e\big[\Delta_+P(-r)+P(l)\Delta_-\big]\le es(y-x).
+\]
+Adding the bound for \(F_U\) gives \(D_F\le(1/c_*+e)s(y-x)\).
+Taking \(c=1/(1/c_*+e)=T/(D_0+w-U)\) and \(s=c/\lambda\) proves \eqref{eq:order}.
+For \(L\le w\le U\) use Appendix~\ref{app:fourth} directly.
+In either case smaller positive \(c\) work by box inclusion.
+The constructed flux is homogeneous of degree two under positive
+scaling, so the same flux gives \((s/t)^2(A,B,C,w)\) at every scale \(s>0\).

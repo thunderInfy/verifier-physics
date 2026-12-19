@@ -4,8 +4,11 @@ Working draft. [main.tex](main.tex) compares the two updates,
 [forward.tex](forward.tex) derives the sharp bound for the given flux and
 [inverse.tex](inverse.tex) constructs an optimal flux and finds the range
 of fourth values among all optimizers for the worked example.
-The [appendix](fourth.tex) gives the exact range for arbitrary
+[Appendix A](fourth.tex) gives the exact range for arbitrary
 nonnegative observation parameters at the optimal CFL number.
+[Appendix B](price.tex) gives the exact CFL cost of prescribing all four
+values. For the three local Rusanov observations at unit scale, requiring
+`F(1,−1) = 2` lowers the optimum from `1/2` to `2/5`.
 We used AI assistance for drafting and formalization.
 
 ## Build the paper
@@ -27,15 +30,18 @@ sharp bound. Here we ask how to compute it without a proposed value.
 
 ## Offline proof replay
 
-The original draft used proof sources at
-`ca08010f20ca58ef9e8df201cf6765ef171a3fd6`. Commit
-`e5ade7619632832a8e6a256d2b5b11643da1944e` gives the earlier exact
-interval when the sum constraint binds, including the Rusanov case.
-The appendix uses the [fourth-value proofs](../../research/numspec-semantics/fourth-value/README.md)
-in Git tree `952858418548a7e85288ae593a3f33545d65c839` for
-`research/numspec-semantics/fourth-value`. Checks of the earlier snapshots
-do not cover the six results in `fourth-value/Slack.lean`. We claim no separate
-clean-room reproduction of this extension.
+The [cached reproduction record](../../research/numspec-semantics/reproduction/README.md)
+covers the original forward and inverse results at
+`ca08010f20ca58ef9e8df201cf6765ef171a3fd6` and a separate 68-report
+check at `4502bcaf2b26320de8f045743222f36099d2a564` of the fourth-value
+interval when the sum constraint binds.
+
+Appendix A uses the [fourth-value proofs](../../research/numspec-semantics/fourth-value/README.md)
+in Git tree `952858418548a7e85288ae593a3f33545d65c839`.
+Neither earlier replay covers the six additional results in
+`fourth-value/Slack.lean` or the four-observation theorem in Appendix B.
+The appendix commands below are separate checks. We claim no independent
+clean replay of these extensions.
 
 Paths below are relative to [research/numspec-semantics](../../research/numspec-semantics)
 unless stated otherwise. Run the commands from the repository root with
@@ -130,7 +136,7 @@ The declarations below are under `NumSpec.Rigidity`.
 | Measurements, bounds, fourth value and rejected observation | In that file see `Inverse.Examples.local_observations`, `local_third`, `synthesized_half` and `rejected_sample`. |
 | Opening comparison and all eight rays | `rigidity/inverse/blend/Blend.lean` has `Blend.G_eq_joint`, `same_sign`, `mixed`, `agreement`, `paper_inputs`, `paper_box`, `paper_values`, `optimizer_values` and `step_iff`. Use blend parameters 0 and 1. |
 
-### The fourth value at the optimum
+### Appendix A. The fourth value at the optimum
 
 For `a,b,z ≥ 0` and `t > 0`, prescribe `F(t,0) = A = (1+a)t²/2`,
 `F(0,−t) = B = (1+b)t²/2` and `F(−t,t) = −zt²/2`. Put
@@ -176,6 +182,27 @@ The declarations below are in `NumSpec.Rigidity.Fourth`.
 | One flux across scales from a prescribed value or coefficient | `fourth-value/Slack.lean` has `simultaneous_full_interval` and `simultaneous_coefficient`. |
 | Unit examples with slack 1 and 4 | `fourth-value/Slack.lean` has `slack_one_interval` and `slack_four_interval`. |
 
+### Appendix B. Prescribing all four values
+
+The [normalized proof](../../research/numspec-semantics/four-data/Four.lean)
+uses `a = 2A/T − 1`, `b = 2B/T − 1`, `z = −2C/T` and `k = w/T` with
+`T = t²`. See the [proof map](../../research/numspec-semantics/four-data/README.md)
+for `NumSpec.Rigidity.Four.exists_iff`, `radius_isGreatest` and `simultaneous`.
+The [raw proof](../../research/numspec-semantics/four-target/Bridge.lean)
+translates the observations and the five terms of the maximum back to
+the supplied statement. Its `IndependentFour.fourObservationClaim` gives
+the feasibility conditions, exact positive interval and one maximizing
+flux across scales.
+
+Run the [standalone replay](../../research/numspec-semantics/four-target/replay.py)
+from the repository root. It checks the claim and target hashes and
+requires 100 ordered axiom reports, 83 inherited (including nine from
+the normalized proof) and 17 new.
+
+```sh
+uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/four-target/replay.py
+```
+
 ### What the independent statements test
 
 * The [Rusanov target](../../research/next-paper/independent-target/full/target.lean)
@@ -191,19 +218,23 @@ The declarations below are in `NumSpec.Rigidity.Fourth`.
   `supportsCFL_iff` retains positivity. `flux_piecewiseQuadratic` gives six
   pieces where the target permits any finite selector of polynomials of
   total degree at most two. The replay checks the hashes of both supplied
-  inputs. The manuscript retains the general statement beginning
-  “Fix a scale” verbatim.
+  inputs.
+* The [four-observation target](../../research/numspec-semantics/four-target/Target.lean)
+  is a third translation, from a [separate reading](../../research/numspec-semantics/four-target/README.md)
+  of the [draft claim](../../research/numspec-semantics/four-target/claim.tex).
+  The claim writes `W` for the fourth value. Appendix B uses `w` because
+  `W(t) = w − C` already denotes a difference.
 
 Rational synthesis, the opening comparison, agreement on the eight rays
-and both fourth-value results have separate proofs outside the independent
-inverse target. The example for `λ = 1` alone, changing three values
+and the appendix results have separate proofs outside the three-observation
+target. The example for `λ = 1` alone, changing three values
 of `E`, is a hand calculation outside the Lean checks.
 
 The [forward record](../../research/next-paper/independent-target/full/README.md)
 and [inverse record](../../research/numspec-semantics/inverse-target/README.md)
-describe separate Codex readings of manuscript excerpts. Provenance relies
-on those records. Proving one translation of our own draft leaves readers
-to judge the prose and establishes no independent discovery or priority.
+document the first two readings. Lean checks the translated statements.
+Readers must judge their fidelity to the prose. These checks establish
+neither independent discovery nor priority.
 
 Trust file selection, binary input, source assembly and transport, the
 pinned Lean kernel and libraries, the replay drivers and output rendering.
