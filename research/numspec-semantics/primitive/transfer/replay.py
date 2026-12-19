@@ -17,6 +17,8 @@ PRIMITIVE = (
 TRANSFER = (
     "consistent", "monoAt", "cost", "flux_zero", "shock_nonneg",
     "lower_iterate", "upper_iterate", "minimum_fixed",
+    "eq_lower_iff", "eq_lower_succ_iff", "strict_step", "strict_iterate", "eq_lower_iterate_iff",
+    "minimizers_of_strict", "minimizers_of_flux_lt", "endpoint_peak",
 )
 # Include the remaining public Checker lemmas beyond its three embedded queries.
 EXTRA = ("eval_cast", "H_cast", "check_iff", "Paper.values")
