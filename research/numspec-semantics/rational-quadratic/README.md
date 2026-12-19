@@ -26,6 +26,11 @@ Both triples lie in the box and u ≤ v, yet H(v) = 1/20 < 2/25 = H(u).
 Thus `check` accepts and `searchQuadratic Paper.spec [-2/5, 2/5, 1/2]`
 returns `some Paper.witness`.
 
+For this pair, H(v) − H(u) = 1/10 − 13λ/100 vanishes at λ = 10/13.
+The admissible ratio λ = 2c gives a strict drop for every rational
+c > 5/13. Recompute λ = c/m for any [optimizer](../rational-optimum/README.md)
+witness. Its stored ratio uses bound 1.
+
 ## Why sort twice?
 
 - **Numeric order** puts consecutive levels next to each other. The
@@ -54,7 +59,13 @@ The two searches may return different first witnesses.
 
 `searchQuadratic_eventually` guarantees a hit on `levels B` for every
 sufficiently large B when the claim is false. A checked witness refutes
-the claim. A finite miss leaves it open and gives no proof of acceptance.
+the claim.
+
+For any `Claim` s, `searchQuadratic s xs = none` is equivalent to
+[`HoldsOn s xs`](../rational-levels/README.md). At every positive real
+step ratio λ, H(u) ≤ H(v) for all componentwise ordered triples u ≤ v
+from `xs³` with λ|x| ≤ `s.bound` for all six coordinates. This alone
+does not prove the claim on all real states.
 
 `searchQuadratic_bound` sums the lengths of the shortlists over all strict
 steps, including those skipped after a hit. There are at most n − 1 steps,

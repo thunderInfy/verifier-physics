@@ -192,8 +192,22 @@ The [symbolic file checker](pipeline/README.md) reads two fixed layouts and
 can certify a sharp radius. The
 [finite rational search](rational-quadratic/README.md#recovering-the-local-rusanov-witness)
 takes any Lean `Claim` and a list of rational levels. For `Paper.spec`,
-`[-2/5, 2/5]` gives no witness and leaves the claim open. Adding `1/2`
+`[-2/5, 2/5]` gives no witness. Adding `1/2`
 recovers `Paper.witness` and refutes the proposed bound.
+
+The miss proves H(u) ≤ H(v) for every componentwise ordered pair u ≤ v
+of triples on those two physical levels at every positive real step
+ratio λ satisfying λ|x| ≤ 1/2 for all six coordinates.
+
+For local Rusanov, the [finite optimizer](rational-optimum/README.md)
+gives the largest safe rational bounds **1** on `[-2/5, 2/5]` and **5/13**
+on `[-2/5, 2/5, 1/2]`. The sharp bound on all real states is **1/3**.
+Equality is safe throughout.
+
+The [gap proof](rational-gap/README.md) shows that every finite cutoff
+for an ordered pair exceeds 1/3. Thus every fixed finite list of rational
+levels permits some rational bound above 1/3. Yet every rational proposal
+c > 1/3 fails on three levels chosen for c.
 
 [Bridge.lean](Bridge.lean) identifies the independent flux, update and
 monotonicity formula at every real bound and refutes 1/2. The standalone
