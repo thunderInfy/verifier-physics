@@ -24,6 +24,11 @@ gives three attained greatest radii in increasing order.
 | All matches with one homogeneous quadratic on the closed shock quadrant | 1/S | S = W + max(d,−C) |
 | All real matches | 1/M | M = max(2 max(A,B), W − C, W + d − 1/2) |
 
+For all admissible data, the [unrestricted reciprocal](../four-data/README.md) is
+M = max(2A, 2B, A + B − C, W − C, W + |A − B| − 1/2).
+When h ≥ 0, W ≥ A + B, so W − C ≥ A + B − C. The table drops
+A + B − C and combines 2A and 2B as 2 max(A,B).
+
 The middle class requires F(p,−r) = αp² + βr² + γpr for all p,r ≥ 0,
 including both axes. There is no shape restriction elsewhere, no global
 homogeneity requirement and no additional matching condition at other scales.
@@ -40,8 +45,10 @@ consistency, the CFL condition and `Sector.Quadratic`.
 
 For **h < 0**, neither I nor any match in the middle class has a positive
 radius. The unrestricted class still attains its positive greatest radius
-1/M (`negative_h`). The first two reciprocals have no radius interpretation
-in this case.
+1/M with the full M (`negative_h`). For (3/4, 3/4, −1/2, 3/4), h = −3/4
+and A + B − C = 2, so M = 2. The table’s reduced formula would give 3/2.
+The unrestricted radius is therefore 1/2, while neither restricted class
+admits a positive radius ([`Sector.separation`](../four-sector/Sector.lean#L251)).
 
 ## Exact losses in reciprocal radius
 
