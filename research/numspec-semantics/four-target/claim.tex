@@ -1,0 +1,28 @@
+Fix a scale \(t>0\) and four real numbers \(A,B,C,W\). We seek a
+consistent numerical flux \(F\colon\mathbb R^2\to\mathbb R\) for
+Burgers' equation, so \(F(x,x)=x^2/2\) for every real \(x\), with
+\[
+ F(t,0)=A,\quad F(0,-t)=B,\quad F(-t,t)=C,\quad F(t,-t)=W.
+\]
+A positive Courant number \(c\) is attainable if a single such flux
+makes the update
+\[
+ H_\lambda(l,x,r)=x+\lambda(F(l,x)-F(x,r))
+\]
+nondecreasing in the coordinatewise order on \([-c/\lambda,c/\lambda]^3\)
+for every step ratio \(\lambda>0\). We impose no regularity, homogeneity
+or syntactic restriction on competitors.
+
+Some positive Courant number is attainable exactly when
+\[
+ A\ge t^2/2,\qquad B\ge t^2/2,\qquad C\le0,\qquad W\ge\max\{A,B\}.
+\]
+When these conditions hold, put
+\[
+ M=\max\{2A,2B,A+B-C,W-C,W+|A-B|-t^2/2\}.
+\]
+The attainable positive Courant numbers form precisely the interval
+\((0,t^2/M]\). Moreover one fixed consistent flux attains the upper
+endpoint and, for every \(s>0\), its four values at
+\((s,0),(0,-s),(-s,s),(s,-s)\), in that order, are
+\((s/t)^2(A,B,C,W)\).
