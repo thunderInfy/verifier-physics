@@ -1,4 +1,4 @@
-"""Replay the sharp monotonicity region and its dependencies in one Lean process."""
+"""Replay the sharp monotonicity and primitive bounds with their dependencies in one Lean process."""
 
 import os
 from pathlib import Path
@@ -13,10 +13,14 @@ THRESHOLD = (
     "shift", "gap", "root", "root_spec", "box_iff", "monoAt_iff", "underCFL_iff",
 )
 RADIUS = ("radius_bounds", "small_radius")
+FIXED_BOX = (
+    "Good", "peak_at_cutoff", "peak_above", "good_iff", "fixed_thresholds", "iterate_iff",
+)
 
 
 def module():
     return "\n".join([
+        "import Mathlib.Data.Real.Sqrt",
         "import Mathlib.Topology.Order.IntermediateValue",
         "import Mathlib.Topology.Instances.Real.Lemmas",
         LOCALITY["module"](),
@@ -24,6 +28,8 @@ def module():
         *(f"#print axioms NumSpec.Primitive.Threshold.{name}" for name in THRESHOLD),
         (HERE / "Radius.lean").read_text(encoding="utf-8"),
         *(f"#print axioms NumSpec.Primitive.Threshold.{name}" for name in RADIUS),
+        (HERE / "FixedBox.lean").read_text(encoding="utf-8"),
+        *(f"#print axioms NumSpec.Primitive.Threshold.{name}" for name in FIXED_BOX),
     ])
 
 
@@ -46,6 +52,7 @@ def main():
         *LOCALITY["INHERITED"], *LOCALITY["QUERIES"],
         *(f"Primitive.Threshold.{name}" for name in THRESHOLD),
         *(f"Primitive.Threshold.{name}" for name in RADIUS),
+        *(f"Primitive.Threshold.{name}" for name in FIXED_BOX),
     )
     expected = [
         f"'NumSpec.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"

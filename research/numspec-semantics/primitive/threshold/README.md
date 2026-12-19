@@ -80,6 +80,41 @@ At a **fixed** μ, `MonoAt` asks for comparison on the unit-CFL box of state
 radius 1/μ. That comparison still holds at λ and returns at λ/r, including
 both endpoints. The peak loss occurs at λ itself.
 
+## Lower bounds at the fixed ratio
+
+[FixedBox.lean](FixedBox.lean) keeps H and λ fixed. For every P : ℤ → ℝ
+with λ|D P j| ≤ c at every j, `Good H λ c` requires that for every real b,
+
+    (∀ j, b ≤ T H λ P j) ↔ (∀ j, b ≤ P j).
+
+For every c ≥ 0, `good_iff` proves this holds exactly when c² ≤ 2a.
+With a = δ/R and r = s★/R, `fixed_thresholds` proves
+**0 < r < 2a < √(2a) < 1** and collects the three sharp bounds for this H.
+
+| Property | Exact range for c ≥ 0 |
+| --- | --- |
+| Order preservation on `inBox μ c` for every μ > 0 | c ≤ r |
+| Preservation of all primitive lower bounds at λ | c ≤ √(2a) |
+| Order preservation on `inBox λ c` | c ≤ 1 |
+
+Let w = R√(2a), so w²/2 = Rδ and w < t < R. For consecutive slopes p,q
+let M and m be the maximum and minimum of max(p,0) and max(−q,0).
+When c² ≤ 2a, we have M ≤ cR ≤ w, so `Shock.bounds` gives
+0 ≤ F(p,q) ≤ M² ≤ RM. The added term before clipping is at most Rm since
+M²/2 ≤ Rδ. Thus 0 ≤ λH(p,q) ≤ M, giving
+
+    min(P(j−1), P(j), P(j+1)) ≤ T H λ P j ≤ P(j).
+
+Both implications follow, even at c = 0. Comparing slope triples with the
+constant triples at ±cR propagates the slope bound. Hence `iterate_iff`
+gives the same cutoff for preservation at every natural iterate.
+
+At height w, `peak_at_cutoff` gives zero at the updated center. For c > √(2a),
+`peak_above` takes u = min(cR,t). Then w < u ≤ t, λu < 1 and the nonnegative
+isolated peak of height u satisfies the slope constraint. At (u,−u) the added
+term u²/2 + Ru − Rδ exceeds Ru ≥ F(u,−u) and is at most 2Rt = K.
+The updated center is therefore negative, including for c = 1 and all larger c.
+
 ## Offline replay
 
 From the repository root run
@@ -87,5 +122,6 @@ From the repository root run
 Use absolute prebuilt library directories in `LEAN_PATH` or the default
 `lean/.lake/packages`. The driver extends the [Locality replay](../locality/replay.py)
 and runs the pinned `lean -j1 -DwarningAsError=true --stdin` once. It checks
-the entire ordered output for the inherited reports and all public declarations
-above. Each must list exactly `propext`, `Classical.choice` and `Quot.sound`.
+the entire ordered output for the 100 earlier reports and all six public
+declarations in FixedBox. Each must list exactly `propext`, `Classical.choice`
+and `Quot.sound`.
