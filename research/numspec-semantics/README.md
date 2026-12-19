@@ -1,31 +1,137 @@
-# Rational refutations of real monotonicity
+# What is the sharp CFL bound for the Burgers update?
 
-[Checker.lean](Checker.lean) models `monotone_under_cfl` for scalar Burgers
-(`f(u) = u²/2`). A claim supplies a two-state flux tree and a rational bound
-`c`. The only nodes are rational literals, left and right slots, addition,
-subtraction, multiplication, square, rational scaling, absolute value and
-maximum. The divisions by 4 and 2 in [local.json](../../papers/sclit-2027/local.json)
-become scales. There is no general division or variable beyond the two slots.
+[local.json](../../papers/sclit-2027/local.json) proposes **1/2** for
+`monotone_under_cfl` with the local Rusanov flux. The sharp bound is **1/3**.
+For λ = Δt/Δx the update is `H(a,b,d) = b − λ(F(b,d) − F(a,b))`.
+Here `F(p,q) = (p² + q²)/4 − max(|p|, |q|)(q − p)/2`. Each call recomputes
+both interface fluxes and their local speeds for the new triple.
 
-For every real λ > 0 and componentwise ordered real triples u ≤ v, each
-coordinate x of **both** triples must satisfy λ |x| ≤ c. The claim requires
-H(u) ≤ H(v), where H(a,b,d) = b − λ (F(b,d) − F(a,b)). Each call recomputes
-both fluxes, including their speeds.
+## Check the file and compare the output
 
-`check` takes just the claim and rational data (λ,u,v). The types enforce
-triple arity and exclude missing fields. `eval_cast` proves
-preservation by induction on the tree. `H_cast` lifts it to the update.
-`check_iff` identifies acceptance with a strict real violation at those
-points, including all domain and order checks. Thus `NumSpec.sound` proves
-`check s w = true → ¬ s.holds`. Acceptance itself exhibits a nonempty domain.
-Rejection says nothing about other witnesses or the truth of the claim.
+From the repository root, use `uv`, Python 3, the [pinned Lean](../../lean/lean-toolchain)
+and matching prebuilt Mathlib and other dependencies under `lean/.lake/packages`.
+An existing `LEAN_PATH` of absolute library directories overrides that default.
 
-## Replay
+```sh
+uv run --offline --no-project --no-cache python -B research/numspec-semantics/pipeline/check.py papers/sclit-2027/local.json
+```
 
-Run in Bash from `lean/` with the pinned Lean and a populated Mathlib cache.
-The second invocation includes the unchanged independent definitions in a
-noncomputable section for their real arithmetic. `Bridge.lean` is a suffix
-for this combined input.
+```text
+certified radius=1/3 z=(1, (-1, 1)) l=(0, (-1, 0)) r=(0, (0, 0)) proposal=1/2 refuted
+```
+
+For **each fixed real λ > 0** and real c ≥ 0, take any two real triples
+u ≤ v componentwise with λ|x| ≤ c for every coordinate of **both** triples.
+The guarantee H(u) ≤ H(v) for all such pairs holds exactly when c ≤ R,
+the certified radius. Above R there is a strict drop at that same λ.
+
+## Why the bound is sharp
+
+* **Lower bound.** The [center proof](center/README.md) checks that raising
+  either neighbor cannot lower H. When the center rises, both interfaces
+  see the same center value. On the unit box their combined slope bound
+  [peaks at 3 for either center sign](pick/Examples.lean). For 3c ≤ 1
+  the flux correction cannot outweigh the increase in the center.
+* **Upper bound.** Read each printed triple in left, center, right order.
+  All nine entries are −1, 0 or 1. They define [two segments](rays/README.md)
+  from z toward l and r. Move the same small fraction t along each and
+  scale both points by s = c/λ. The resulting u ≤ v stay in the box.
+  Here only the center rises and H(v) − H(u) = st(1 − 3c + 2ct).
+  For any c > 1/3 this is negative for sufficiently small positive t.
+
+The [archived proof replay](../replay-rusanov/README.md) proves the 1/3 bound for
+every λ > 0 and uses λ = 1 to disprove a uniform guarantee above it. Its
+independent bridge covers only the lower bound. The [file solver](pipeline/README.md)
+proves failure above R at **every** positive λ. Its [no-argument replay](pipeline/Regression.lean)
+connects both directions to the [independent statements](../next-paper/independent-target/full/target.lean).
+
+## What the restricted solver checks
+
+Python passes one binary snapshot to Lean as a list of byte values.
+[Decoding](decode/README.md) checks two exact layouts. Only `scheme.numerical_flux`
+varies within each. Keep the paper's whitespace, named claim and final LF.
+In the second layout replace the claims block with `"claims": {}` indented two spaces.
+Lean parses the printable ASCII expression (no quotes or backslashes)
+and checks that the tree reproduces its spelling byte for byte.
+
+The [grammar](text/README.md) allows `uL`, `uR`, parentheses, `abs(E)`,
+`max(E,E)`, binary `+`, `-`, `*`, division by one digit 1–9 and a single
+`^2` suffix per atom. No spaces, unary signs or numeric atoms are allowed.
+Lean proves compilation preserves the expression's real value.
+
+[Discovery](discover/README.md) uses only that tree. It splits each quadrant
+along |p| = |q| and tries to reduce the flux to a homogeneous quadratic
+on each of the eight closed cones in both interface orientations.
+
+* `malformed` if the layout, parsing or spelling check fails.
+* `unsupported` if the syntax cannot be resolved on every cone. This gives
+  no monotonicity verdict, even if rewriting the expression would help.
+* `inconsistent` if resolution succeeds but F(x,x) = x²/2 fails for some real x.
+* `certified` otherwise. [Pipeline.sound](pipeline/Pipeline.lean) gives a
+  rational R in [0,1] and three ternary triples passing `Center.certify`.
+  Lean then checks 1/2 ≤ R if the proposal is present. For either
+  verdict, deleting the proposal preserves the tree and **entire certificate**
+  and leaves `proposal=absent`.
+
+[Input.checked](pipeline/Display.lean) proves by kernel reduction that
+`Pipeline.run` on the supplied list equals the displayed data. The driver
+checks axiom reports against `propext`, `Classical.choice` and `Quot.sound`.
+I/O, Lean or report errors fail the command. Trust file selection, binary I/O,
+module assembly and transport, the pinned toolchain, kernel, libraries and
+output rendering. The layouts and claim semantics are manual choices.
+The production `physverify.schemes` CLI checks a supplied bound in Python.
+This solver covers neither general JSON nor floating-point execution.
+Parser completeness, CLI equivalence and convergence remain outside the proof.
+
+## Can point values replace the file?
+
+Assume F(x,x) = x²/2 for all real x and a homogeneous quadratic with rational
+coefficients on each of the eight closed cones, including the boundaries.
+Certified files establish this promise. Using only exact values, how many
+calls does a deterministic algorithm need to decide if R > 0?
+
+* [14 rational queries](optimal/README.md) are necessary and sufficient in
+  the worst case, even adaptively. Each rational position gives one rational
+  value. Four axis points, two opposite-sign diagonals and eight interior
+  points recover all the coefficients.
+* [Eight exact field queries](paired/README.md) suffice, one per cone at an
+  axis vector plus √2 times a diagonal vector. Each answer u + v√2 supplies
+  two exact rationals, **16 coordinates** in all. The executable rejects
+  incompatible data and requires exact pairs. Even with adaptive queries at
+  arbitrary real points, a correct algorithm needs at least eight calls on
+  local Rusanov. These bounds count calls, irrespective of bits or runtime.
+
+For every certified file, [both reconstructions](observations/README.md)
+agree with the flux everywhere. Equal coefficients preserve the solver's
+selection among ties (here the negative center wins). Both recover the
+same R and all nine entries, even at R = 0. The same proposal flag
+gives the same verdict, including absence.
+
+Finite samples cannot establish the promise. For any certified file, finite
+list of extra real probes and ε > 0, **one** consistent flux g outside the
+class matches both sets of answers and every extra probe simultaneously.
+It satisfies g(tp,tq) = t²g(p,q) for t ≥ 0 and differs from the file flux
+by less than ε on [−1,1]². Both reconstructions still return the file
+certificate, yet direct discovery on this `Flux` term is `unsupported` and
+its sharp radius is zero. Even if the radii coincide, the functions differ.
+The proof makes no claim that the file grammar can express this term.
+
+## Earlier standalone rational counterexample
+
+[Checker.lean](Checker.lean) takes a manually transcribed flux tree, rational
+bound and rational (λ,u,v). At c = 1/2 and λ = 1, raising the center from
+2/5 to 1/2 with both neighbors at −2/5 lowers H from 2/25 to 1/20.
+`check` accepts this witness and rejects it at 1/3, with reversed slots
+or with speed frozen at 2/5. Controls include λ = 2 with and without
+rescaling, nonpositive λ, either triple outside the box, wrong order and
+equal outputs. `eval_cast` and `H_cast` transfer the arithmetic to the reals.
+By `check_iff` and `NumSpec.sound`, acceptance refutes the claim. Rejection
+says nothing about other witnesses or the truth of the claim.
+
+[Bridge.lean](Bridge.lean) identifies the independent flux, update and
+monotonicity formula at every real bound and refutes 1/2. These files alone
+neither parse JSON nor prove sharpness. Run in Bash from `lean/` with the
+pinned toolchain and populated cache. The bridge needs the combined input.
 
 ```bash
 set -o pipefail
@@ -37,24 +143,3 @@ cat "$dir/Checker.lean" <(echo 'noncomputable section') \
     ../research/next-paper/independent-target/full/target.lean \
     "$dir/Bridge.lean" | lean -j1 --stdin
 ```
-
-## Checked results and limits
-
-* At c = 1/2 and λ = 1, raising the center from 2/5 to 1/2 with both
-  neighbors at −2/5 lowers H from 2/25 to 1/20. Kernel reduction accepts
-  this pair and rejects it at 1/3, with reversed slots, or with speed fixed
-  at 2/5. Further checks cover λ = 2 with and without rescaling, nonpositive
-  λ, either triple outside the box, wrong order and equality of outputs.
-* [Bridge.lean](Bridge.lean) proves equality of fluxes and updates and
-  equivalence to the independent monotonicity formula at every real bound.
-  It relates the quantified statement to `target_i` and refutes the independent
-  formula at 1/2. This proves neither monotonicity at 1/3 nor failure for
-  every λ > 0 at every c > 1/3.
-* Lean 4.30.0-rc1 checked both runs. All six `#print axioms` reports list
-  only `propext`, `Classical.choice` and `Quot.sound`.
-
-Trust the Lean kernel, the pinned library artifacts and the stated axioms.
-The choice of template, Burgers CFL interpretation and transcription from
-text to the typed tree are manual. There is no verified JSON parser, link
-to the production checker, full-language correctness or completeness result.
-A next step is to check the translation from a restricted input format.
