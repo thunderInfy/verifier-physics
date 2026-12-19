@@ -127,7 +127,9 @@ theorem compactDyadic_inputs {r : ℚ} {u : Triple ℚ}
   exact ⟨(dyadic_step_bound hr).round fixed (by omega), a.round fixed (by omega),
     b.round fixed (by omega), c.round fixed (by omega)⟩
 
-private theorem dyadic_localFlux {x y : ℚ} (hx : DyadicBound 106 107 x)
+omit hp in
+private theorem dyadic_localFlux (bits : 429 ≤ p) {x y : ℚ}
+    (hx : DyadicBound 106 107 x)
     (hy : DyadicBound 106 107 y) :
     evalRounded p x y Paper.localFlux = eval x y Paper.localFlux ∧
     DyadicBound 214 215 (eval x y Paper.localFlux) := by
@@ -161,8 +163,8 @@ theorem compactDyadic_HRounded {r : ℚ} {u : Triple ℚ}
     (hr : CompactDyadicStep r) (hu : CompactDyadicStates u) :
     HRounded p Paper.localFlux r u = H Paper.localFlux r u := by
   obtain ⟨a, b, c⟩ := dyadic_state_bounds hu
-  obtain ⟨right, fr⟩ := dyadic_localFlux p hp fixed b c
-  obtain ⟨left, fl⟩ := dyadic_localFlux p hp fixed a b
+  obtain ⟨right, fr⟩ := dyadic_localFlux p fixed (by omega) b c
+  obtain ⟨left, fl⟩ := dyadic_localFlux p fixed (by omega) a b
   have diff := fr.sub fl
   have change := (dyadic_step_bound hr).mul diff
   have result := (b.widen (by decide : 106 ≤ 323) (by decide : 107 ≤ 326)).sub change
