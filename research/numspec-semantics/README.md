@@ -273,6 +273,12 @@ At c = 1/2, [replay takes 91 checks](rational-certified-cost/README.md).
 Discovery on the same five probes takes 260 checks with run compression
 and 487 without it. Counts exclude sorting, construction, encoding and time.
 
+At c = 1/2, [center-only discovery](rational-center-producer/README.md)
+returns the same first witness at N = 12 in the same probe order
+`[20, 12, 8, 10, 11]`. Skipping outer placements cuts discovery from 260
+checks to 82 and independent replay from 91 to 31. On every successful
+direct trace, center replay uses strictly fewer checks than center discovery.
+
 A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
 of radius 1 eventually gives only ones. For each finite horizon, some
