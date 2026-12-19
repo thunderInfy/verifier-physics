@@ -265,6 +265,14 @@ from above, [A times the number of candidate checks](rational-separation/README.
 for either bisection trace is strictly less than the total for fresh
 searches at just the linear misses before N.
 
+The [direct certificate producer](rational-producer/README.md) caches the
+witness at each hit and returns the one at N without searching again.
+An [independent checker](rational-validation/README.md) verifies the witness
+and its exact depth N, then rules out a hit at N − 1. It needs no trace.
+At c = 1/2, [replay takes 91 checks](rational-certified-cost/README.md).
+Discovery on the same five probes takes 260 checks with run compression
+and 487 without it. Counts exclude sorting, construction, encoding and time.
+
 A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
 of radius 1 eventually gives only ones. For each finite horizon, some
