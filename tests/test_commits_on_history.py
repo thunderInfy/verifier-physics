@@ -21,11 +21,14 @@ commits in .jl adapter templates had gone unnoticed: .py .md .jl .tex .bib .toml
 .log .lean .f90 .F90 .c .h .cpp .hpp .sha256 .lock, LICENSE and lean/lean-toolchain (SCANNED; files git treats as
 binary are skipped). In the types other than .py/.md, which hold upstream ids as data, only a word written as a commit
 in prose ("commit <hex>", not a JSON field "commit": "<hex>") is judged, and the upstream ids in files we may not edit
-are listed in FROZEN_UPSTREAM with the files they are allowed in."""
+are listed in FROZEN_UPSTREAM with the files they are allowed in. For the measured Phocus .py/.md files we also
+require the full upstream id and the exact file hashes recorded in primary.json."""
 
 from __future__ import annotations
 
 import fnmatch
+import hashlib
+import json
 import re
 import secrets
 import subprocess
@@ -151,6 +154,15 @@ FROZEN_UPSTREAM = {
         "(not draw records; CONTROL.md prints it as \"toolchain build\")"),
 }
 
+# The measured files pin another project's source. Only README calls it a commit, but all three name it.
+# Split before seven digits so this test never names even a prefix of the external commit in its own scan.
+PHOCUS_PIN = "0f3d74" "85fb59e7f5866fa4b425f88213e8e1614d"
+PHOCUS_SHA256 = {
+    "research/phocus-comparison/README.md": "02c7f7493d678b2449a11dbe627e5ae8aa16b38d217db60381c41aed499bfc79",
+    "research/phocus-comparison/PROTOCOL.md": "c067c96386387104214b02140f0b1d1f5ade1f273971b6c27f9646ed1d61b7b5",
+    "research/phocus-comparison/runner.py": "04b5e9dbef34d704d3f5f99d824c790d73cf4d40592e7b00c4c98dced1625e75",
+}
+
 # every text source type we commit (from `git ls-files` extensions on 2026-12-06, plus the source types we may add)
 SCANNED = tuple(f"*.{ext}" for ext in (
     "py", "md", "jl", "tex", "bib", "toml", "yml", "yaml", "sh", "txt", "json", "jsonl", "log", "lean",
@@ -177,12 +189,16 @@ def off_history(texts: dict[str, str], check_missing: bool = True) -> list[str]:
     as_commit: set[str] = set()
     for rel, text in texts.items():
         if rel.endswith((".py", ".md")):
-            named = NAMED_AS_COMMIT.findall(text)
-            words = re.findall(r"\b[0-9a-f]{7,40}\b", text)
+            named = set(NAMED_AS_COMMIT.findall(text))
+            words = set(re.findall(r"\b[0-9a-f]{7,40}\b", text))
+            # Filter before pooling paths so another file cannot inherit the exception.
+            if rel in PHOCUS_SHA256 and hashlib.sha256(text.encode()).hexdigest() == PHOCUS_SHA256[rel]:
+                words.discard(PHOCUS_PIN)
+                named.discard(PHOCUS_PIN)
         else:  # other types hold upstream ids as data (pins, archives): only words named as commits in prose
             frozen = {c for glob, (ids, _) in FROZEN_UPSTREAM.items() if fnmatch.fnmatchcase(rel, glob) for c in ids}
-            named = words = [t for t in NAMED_AS_COMMIT_PROSE.findall(text) if t[:7] not in frozen]
-        for tok in set(words):
+            named = words = {t for t in NAMED_AS_COMMIT_PROSE.findall(text) if t[:7] not in frozen}
+        for tok in words:
             where.setdefault(tok, set()).add(rel)
         as_commit.update(named)
     toks = sorted(where)
@@ -216,7 +232,9 @@ def _tracked_paths() -> list[str]:
 
 
 def _tracked_texts() -> dict[str, str]:
-    return {rel: (ROOT / rel).read_text(errors="replace") for rel in _tracked_paths() if (ROOT / rel).is_file()}
+    # Preserve line endings for the frozen file hashes.
+    return {rel: (ROOT / rel).read_bytes().decode(errors="replace")
+            for rel in _tracked_paths() if (ROOT / rel).is_file()}
 
 
 def test_every_named_commit_is_on_the_history_or_a_listed_record():
@@ -250,6 +268,31 @@ def test_the_frozen_upstream_ids_are_still_named_where_listed():
              if not any(fnmatch.fnmatchcase(rel, glob) and c in {t[:7] for t in NAMED_AS_COMMIT_PROSE.findall(text)}
                         for rel, text in texts.items())]
     assert stale == []
+
+
+def test_frozen_phocus_pin_is_still_present():
+    primary = json.loads((ROOT / "research/phocus-comparison/primary.json").read_bytes())
+    assert primary["setup"]["phocus"] == PHOCUS_PIN
+    assert PHOCUS_PIN not in Path(__file__).read_text()
+    assert PHOCUS_SHA256.keys() <= set(_tracked_paths())
+    for rel, digest in PHOCUS_SHA256.items():
+        data = (ROOT / rel).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == digest == primary["provenance"]["files"][Path(rel).name]
+        assert PHOCUS_PIN.encode() in re.findall(rb"\b[0-9a-f]{40}\b", data)
+
+
+def test_phocus_exception_is_local_to_the_frozen_files():
+    frozen = {rel: (ROOT / rel).read_text() for rel in PHOCUS_SHA256}
+    assert off_history(frozen) == []
+    readme = "research/phocus-comparison/README.md"
+    for other in ("other/README.md", "other/runner.py", "research/phocus-comparison/notes.md", "notes.txt"):
+        copy = {other: frozen[readme]}
+        assert off_history(copy) == [f"{PHOCUS_PIN} in {other}"]
+        assert off_history({**frozen, **copy}) == [f"{PHOCUS_PIN} in {other}"]
+    for rel, text in frozen.items():
+        assert off_history({rel: text + "\ncommit " + PHOCUS_PIN}) == [f"{PHOCUS_PIN} in {rel}"]
+    changed = PHOCUS_PIN[:-1] + "0"
+    assert off_history({readme: frozen[readme].replace(PHOCUS_PIN, changed)}) == [f"{changed} in {readme}"]
 
 
 def test_newly_scanned_types_are_judged_on_prose_only():
