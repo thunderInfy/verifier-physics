@@ -72,7 +72,9 @@ each state and halves the step ratio. This preserves the order and the CFL
 bound. The updates are `H(u) = -1/6` and `H(v) = -2/9`, a drop of `1/18`.
 The witness has depth 24, but the first failure was at 12. The checker
 spends one call on the supplied witness and 13 more finding an earlier
-failure.
+failure. The [two-file proof](../rational-files/README.md) connects this
+rejection to the earlier export. Every accepted file for `1/2` returns
+`some (1/2, 12, true, 31)`, even when the witness bytes differ.
 
 A rejection after one call can indicate an incorrect depth or a failed
 witness check. Declaring depth 23 in `late.json` gives the first case.
