@@ -226,8 +226,26 @@ A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
 of radius 1 eventually gives only ones. For each finite horizon, some
 flux of radius zero matches every observation through that horizon,
-including early `none` entries. This example concerns neither the
-Burgers update above nor methods that read flux syntax.
+including early `none` entries. This example concerns neither local
+Rusanov nor syntax-based methods.
+
+A [Burgers-consistent flux `F`](rational-attainment/README.md) distinct from
+local Rusanov attains its global CFL radius 1 on `[0, 1/2, 1, −1]`.
+The [fixed family](rational-burgers-history/README.md)
+`Gₙ(p,q) = F(p,q) + P(q)P(p−(n+1)q)`, with `P(x) = max(x,0)`, preserves
+consistency and degree-two homogeneity under nonnegative scaling.
+For fixed `q > 0` and `p`, eventually `n+1 ≥ p/q`, so the product vanishes.
+Yet for every `c > 0`, moving from `(0,n+2,0)` to `(0,n+2,1)` lowers
+the update under `Gₙ` by `λ = c/(n+2)`, forcing radius zero.
+
+A [randomized adaptive policy](rational-mixed/README.md) can query only
+exact flux values at arbitrary real pairs or any prefix’s rational optimum
+value (`none` if unbounded). Each prefix uses finitely many pairs, so each
+finite accepting run on `F` repeats on all `Gₙ` beyond a seed-dependent
+cutoff. Under one seed law with measurable events, finite acceptance
+probability on `F` cannot exceed that on every `Gₙ` by a uniform positive
+margin. Sampling prefixes with full support detects each fixed `Gₙ` with
+positive probability since its optimum eventually stays zero.
 
 [Bridge.lean](Bridge.lean) identifies the independent flux, update and
 monotonicity formula at every real bound and refutes 1/2. The standalone
