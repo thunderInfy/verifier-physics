@@ -245,6 +245,26 @@ The least failing height h satisfies [δh² → 2/9](rational-height-limit/READM
 independently of enumeration. For this decoder, counting repeated slots in N,
 the two limits give [N/h² → 2](rational-comparison/README.md).
 
+A **probe** starts a fresh search at one prefix length. A **candidate check**
+tests one proposed witness. For local Rusanov and rational c > 1/3, all
+three methods find the same least successful decoded prefix length N.
+
+At c = 1/2, [Lean evaluations](rational-trace-cost/README.md) give N = 12.
+
+* Linear search probes 13 lengths including zero and makes 619 checks.
+* [Doubling then bisection](rational-bisect/README.md) probes 8 lengths
+  and makes 483 checks.
+* [Direct bisection](rational-direct/README.md) in the certified bracket
+  probes 5 lengths and makes 487 checks.
+
+The bisections share four probes. Direct bisection’s probe at length 20
+requires four more checks than doubling’s probes at 1, 2, 4 and 16 combined.
+
+Fix any positive integer A. For all rational c sufficiently close to 1/3
+from above, [A times the number of candidate checks](rational-separation/README.md)
+for either bisection trace is strictly less than the total for fresh
+searches at just the linear misses before N.
+
 A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
 of radius 1 eventually gives only ones. For each finite horizon, some
