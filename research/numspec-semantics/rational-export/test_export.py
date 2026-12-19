@@ -1,4 +1,4 @@
-"""Focused offline checks including two real Lean replays."""
+"""Focused offline checks including real export and independent replay."""
 
 from contextlib import redirect_stderr, redirect_stdout
 import io
@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -13,7 +14,12 @@ import export
 
 
 SCRIPT = Path(__file__).resolve().with_name("export.py")
+CHECK = SCRIPT.parent.parent / "rational-check/check.py"
 HALF = b"[12,[1,1],[[1,3],[-1,2],[1,3]],[[1,3],[-1,3],[1,3]]]\n"
+C_HI = "34782608695652173913043478260863/99999999999999999999999999999981"
+C_LO = "34782608695652173913043478260865/99999999999999999999999999999987"
+HI = (b"[62,[173913043478260869565217391304315,399999999999999999999999999999924],"
+      b"[[3,4],[-4,5],[3,4]],[[3,4],[-3,4],[3,4]]]\n")
 REPORTS = b"first report\nsecond report\n"
 
 
@@ -51,23 +57,32 @@ class ProposalTests(unittest.TestCase):
             launch.assert_not_called()
 
     def test_cutoff(self):
-        with patch.object(export.math, "isqrt") as sqrt, patch.object(export, "run_lean") as launch:
+        with patch.object(export.math, "isqrt") as sqrt, patch.object(export, "replay") as replay, \
+                patch.object(export, "run_lean") as launch:
             for arg in ("1/3", "1/4"):
-                code, data, error = invoke(arg)
-                self.assertEqual((code, data), (1, b""))
-                self.assertIn("No first-prefix", error)
+                self.assertEqual(invoke(arg), (1, b"", "No first-prefix certificate for c <= 1/3.\n"))
             sqrt.assert_not_called()
+            replay.assert_not_called()
             launch.assert_not_called()
+
+    def test_same_binary64_across_cutoff(self):
+        p, q = export.parse_proposal(C_HI)
+        a, b = export.parse_proposal(C_LO)
+        self.assertEqual(23 * p - 8 * q, 1)
+        self.assertEqual(23 * a - 8 * b, -1)
+        self.assertEqual(p / q, a / b)
 
     def test_work_guard(self):
         # The near-cutoff fraction has 3p - q = 1.
         p = 10**31
-        with patch.object(export, "replay") as replay, patch.object(subprocess, "run") as launch:
-            for arg in ("14/41", f"{p}/{3 * p - 1}"):
+        with patch.object(export.math, "isqrt") as sqrt, patch.object(export, "replay") as replay, \
+                patch.object(subprocess, "run") as launch:
+            for arg in ("14/41", "14000001/41000000", f"{p}/{3 * p - 1}", "12/35", "8/23", C_LO):
                 with self.subTest(arg=arg):
-                    code, data, error = invoke(arg)
-                    self.assertEqual((code, data), (2, b""))
-                    self.assertIn("Unsupported bracket", error)
+                    self.assertEqual(invoke(arg), (
+                        2, b"", "Unsupported prefix length beyond 64 for 1/3 < c <= 8/23.\n"
+                    ))
+            sqrt.assert_not_called()
             replay.assert_not_called()
             launch.assert_not_called()
 
@@ -75,7 +90,7 @@ class ProposalTests(unittest.TestCase):
         self.assertEqual(export.bracket(2, 1), (0, 16))
         self.assertEqual(export.bracket(1, 2), (4, 36))
         self.assertEqual(export.bracket(3, 8), (16, 64))
-        self.assertEqual(export.bracket(14000001, 41000000), (36, 100))
+        self.assertEqual(export.bracket(15, 43), (36, 100))
 
 
 class TranscriptTests(unittest.TestCase):
@@ -118,7 +133,7 @@ class TranscriptTests(unittest.TestCase):
                 self.check_failure(REPORTS + HALF.replace(old, new, 1))
 
     def test_export_limits(self):
-        arg = "14000001/41000000"
+        arg = "15/43"
         for n in (65, 99, 100):
             self.check_failure(REPORTS + HALF.replace(b"12", str(n).encode()), "Unsupported", arg)
         edge = HALF.replace(b"12", b"64").replace(b"-1,2", b"-" + b"9" * 32 + b",1")
@@ -127,6 +142,15 @@ class TranscriptTests(unittest.TestCase):
                 patch.object(export, "run_lean", return_value=REPORTS + edge) as launch:
             self.assertEqual(invoke(arg), (0, edge, ""))
             launch.assert_called_once()
+
+    def test_component_widths(self):
+        for original, digits in ((b"[1,1]", 33), (b"[-1,2]", 32), (b"[-1,3]", 32)):
+            for template in (b"[%s,1]", b"[-%s,1]", b"[1,%s]"):
+                with self.subTest(original=original, template=template):
+                    edge = HALF.replace(original, template % (b"9" * digits))
+                    self.assertEqual(export.certificate(REPORTS + edge, REPORTS, (4, 36)), edge)
+                    over = HALF.replace(original, template % (b"1" + b"0" * digits))
+                    self.check_failure(REPORTS + over, f"beyond {digits} digits")
 
     def test_tool_failures(self):
         for result in [
@@ -155,18 +179,35 @@ class ReplayTests(unittest.TestCase):
             self.assertEqual(env["LEAN_PATH"], str(export.LEAN))
             self.assertEqual(env["ELAN_TOOLCHAIN"], (export.LEAN / "lean-toolchain").read_text().strip())
 
-    def test_half_cli_and_cutoff(self):
-        def cli(arg):
-            return subprocess.run(
-                [sys.executable, "-B", "-O", str(SCRIPT), arg],
-                cwd=export.LEAN.parent, capture_output=True, timeout=export.TIMEOUT + 30,
-            )
+    def cli(self, script, *args):
+        result = subprocess.run(
+            [sys.executable, "-B", "-O", script, *args],
+            cwd=export.LEAN.parent, capture_output=True, timeout=export.TIMEOUT + 30,
+        )
+        return result.returncode, result.stdout, result.stderr
 
-        half = cli("1/2")
-        self.assertEqual((half.returncode, half.stdout, half.stderr), (0, HALF, b""))
-        cutoff = cli("1/3")
-        self.assertEqual((cutoff.returncode, cutoff.stdout), (1, b""))
-        self.assertIn(b"c <= 1/3", cutoff.stderr)
+    def test_half_cli_and_cutoff(self):
+        self.assertEqual(self.cli(SCRIPT, "1/3"),
+                         (1, b"", b"No first-prefix certificate for c <= 1/3.\n"))
+        half = self.cli(SCRIPT, "1/2")
+        self.assertEqual(half, (0, HALF, b""))
+        self.assertEqual(half[1], CHECK.with_name("half.json").read_bytes())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "half.json"
+            path.write_bytes(half[1])
+            self.assertEqual(self.cli(CHECK, "1/2", path),
+                             (0, b"accepted c=1/2 N=12 checker_calls=31\n", b""))
+
+    def test_roundtrip_across_cutoff(self):
+        high = self.cli(SCRIPT, C_HI)
+        self.assertEqual(high, (0, HI, b""))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "high.json"
+            path.write_bytes(high[1])
+            self.assertEqual(self.cli(CHECK, C_HI, path),
+                             (0, f"accepted c={C_HI} N=62 checker_calls=1191\n".encode(), b""))
+            self.assertEqual(self.cli(CHECK, C_LO, path),
+                             (1, f"rejected c={C_LO} N=62 checker_calls=1\n".encode(), b""))
 
     def test_controls(self):
         module, reports = export.replay()

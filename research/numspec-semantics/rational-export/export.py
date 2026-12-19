@@ -52,6 +52,8 @@ def parse_proposal(arg):
 def bracket(p, q):
     if 3 * p <= q:
         return None
+    if 23 * p <= 8 * q:
+        raise ExportError("Unsupported prefix length beyond 64 for 1/3 < c <= 8/23.")
     r = (1 + math.isqrt(1 + 16 * p // (3 * p - q))) // 4
     if r >= 4:
         raise ExportError("Unsupported bracket guarantees a first prefix beyond 64.")
@@ -121,12 +123,12 @@ def run_lean(module):
     return run.stdout
 
 
-def validate_rat(pair):
+def validate_rat(pair, max_digits):
     if not isinstance(pair, list) or len(pair) != 2 or any(type(i) is not int for i in pair):
         raise ExportError("Malformed rational from Lean.")
     num, den = pair
-    if abs(num) >= 10**32 or abs(den) >= 10**32:
-        raise ExportError("Unsupported rational magnitude beyond 32 digits.")
+    if abs(num) >= 10**max_digits or abs(den) >= 10**max_digits:
+        raise ExportError(f"Unsupported rational magnitude beyond {max_digits} digits.")
     if den <= 0 or math.gcd(num, den) != 1:
         raise ExportError("Expected a reduced rational with positive denominator from Lean.")
 
@@ -154,12 +156,12 @@ def certificate(output, expected, bounds):
     lo, hi = bounds
     if not lo < n - 1 < n < hi:
         raise ExportError("Lean prefix contradicts the strict bracket.")
-    validate_rat(lam)
+    validate_rat(lam, 33)
     for triple in (u, v):
         if not isinstance(triple, list) or len(triple) != 3:
             raise ExportError("Malformed triple from Lean.")
         for pair in triple:
-            validate_rat(pair)
+            validate_rat(pair, 32)
     canonical = json.dumps(value, separators=(",", ":")).encode("ascii") + b"\n"
     if canonical != line:
         raise ExportError("Noncanonical certificate from Lean.")

@@ -114,7 +114,8 @@ class Environment(unittest.TestCase):
             root = Path(tmp).resolve()
             (root / "lean-toolchain").write_text("pinned\n")
             cache = root / ".lake/packages/example/.lake/build/lib/lean"
-            with patch.object(check, "LEAN", root):
+            with patch.object(check, "LEAN", root), \
+                    patch.object(check.shutil, "which", return_value=str(root / "lean")):
                 with self.assertRaises(ValueError):
                     check.lean_env()
                 cache.mkdir(parents=True)
@@ -127,6 +128,23 @@ class Environment(unittest.TestCase):
                     check.os.environ["LEAN_PATH"] = bad
                     with self.assertRaises(ValueError):
                         check.lean_env()
+
+    def test_missing_proxy_toolchain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            lean = root / "lean"
+            lean.touch()
+            (root / "elan").hardlink_to(lean)
+            out, err = StringIO(), StringIO()
+            with patch.dict(check.os.environ, ELAN_HOME=str(root), LEAN_PATH=str(root)), \
+                    patch.object(check.shutil, "which", return_value=str(lean)), \
+                    patch.object(check, "proof_context", return_value=("", b"")), \
+                    patch.object(subprocess, "run") as launch, \
+                    redirect_stdout(out), redirect_stderr(err):
+                status = check.main(["1/2", str(HALF)])
+            launch.assert_not_called()
+            self.assertEqual((status, out.getvalue(), err.getvalue()),
+                             (2, "", "replay error  missing pinned Lean toolchain for offline replay\n"))
 
 
 class Transcript(unittest.TestCase):

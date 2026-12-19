@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import runpy
+import shutil
 import subprocess
 import sys
 
@@ -136,7 +137,19 @@ def proof_context():
 
 def lean_env():
     env = os.environ.copy()
-    env["ELAN_TOOLCHAIN"] = (LEAN / "lean-toolchain").read_text().strip()
+    pin = (LEAN / "lean-toolchain").read_text().strip()
+    env["ELAN_TOOLCHAIN"] = pin
+    # An Elan proxy can otherwise try to install a missing toolchain.
+    lean = shutil.which("lean")
+    if not lean:
+        raise ValueError("missing Lean executable")
+    proxy = Path(lean).with_name("elan")
+    if proxy.is_file() and proxy.samefile(lean):
+        home = Path(env.get("ELAN_HOME", Path.home() / ".elan"))
+        name = pin.replace("/", "--").replace(":", "---")
+        if not (home / "toolchains" / name / "bin/lean").is_file():
+            raise ValueError("missing pinned Lean toolchain for offline replay")
+
     if env.get("LEAN_PATH"):
         paths = [Path(p) for p in env["LEAN_PATH"].split(os.pathsep)]
     else:
