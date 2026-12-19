@@ -143,4 +143,85 @@ theorem height_three : HeightBound [-xₙ, xₙ, yₙ] (n + 1) := by
 
 end Height
 
+theorem HeightBound.mono {xs : List ℚ} {H K : ℕ} (height : HeightBound xs H)
+    (h : H ≤ K) : HeightBound xs K := by
+  intro a ha
+  obtain ⟨p, q, hp, hq₀, hq, e⟩ := height a ha
+  exact ⟨p, q, hp.trans h, hq₀, hq.trans h, e⟩
+
+section SmallHeights
+
+variable {xs : List ℚ}
+
+private theorem height_one_grid (height : HeightBound xs 1) :
+    ∀ a ∈ xs, ∃ k : ℕ, k ≤ 1 ∧ |a| = k * (1 : ℚ) := by
+  intro a ha
+  obtain ⟨p, q, hp, hq₀, hq, e⟩ := height a ha
+  exact ⟨p, hp, by simpa [show q = 1 by omega] using e⟩
+
+theorem local_height_one_safe (height : HeightBound xs 1) {c : ℚ} (hc : c ≤ 1) :
+    HoldsOn ⟨localFlux, c⟩ xs := by
+  have gap := uniform_magnitudeGap le_rfl zero_lt_one (height_one_grid height)
+  norm_num at gap
+  exact local_spacing_safe le_rfl gap (by simpa using hc)
+
+theorem local_height_one_iff (height : HeightBound xs 1) (hz : 0 ∈ xs) (ho : 1 ∈ xs)
+    (c : ℚ) : HoldsOn ⟨localFlux, c⟩ xs ↔ c ≤ 1 := by
+  rw [local_uniform_iff le_rfl zero_lt_one (height_one_grid height)
+    (by simpa using hz) (by simpa using hz) (by simpa using ho)]
+  norm_num
+
+theorem height_two_magnitude (height : HeightBound xs 2) {a : ℚ} (ha : a ∈ xs) :
+    |a| = 0 ∨ |a| = 1/2 ∨ |a| = 1 ∨ |a| = 2 := by
+  obtain ⟨p, q, hp, hq₀, hq, e⟩ := height a ha
+  rw [e]
+  rcases (show p = 0 ∨ p = 1 ∨ p = 2 by omega) with rfl | rfl | rfl <;>
+    rcases (show q = 1 ∨ q = 2 by omega) with rfl | rfl <;> norm_num
+
+theorem height_two_magnitudeGap (height : HeightBound xs 2) : MagnitudeGap xs (1/2) := by
+  intro a ha b hb
+  rcases height_two_magnitude height ha with ea | ea | ea | ea <;>
+    rcases height_two_magnitude height hb with eb | eb | eb | eb <;>
+    norm_num [ea, eb]
+
+theorem local_height_two_safe (height : HeightBound xs 2) {c : ℚ} (hc : c ≤ 1/2) :
+    HoldsOn ⟨localFlux, c⟩ xs := by
+  apply local_spacing_safe (by norm_num) (height_two_magnitudeGap height)
+  norm_num
+  exact hc
+
+theorem local_height_two_iff (height : HeightBound xs 2)
+    (hm : -1/2 ∈ xs) (hp : 1/2 ∈ xs) (hy : 1 ∈ xs) (c : ℚ) :
+    HoldsOn ⟨localFlux, c⟩ xs ↔ c ≤ 1/2 := by
+  have gap : MagnitudeGap xs ((1/2) / 1) := by simpa using height_two_magnitudeGap height
+  rw [local_spacing_iff (by norm_num) (by norm_num) gap (by rwa [← neg_div]) hp hy]
+  norm_num
+
+theorem local_levelOptimum_height_one :
+    ∃ w, levelOptimum localFlux [-1, 0, 1] = some (1, w) := by
+  refine optimum_of_cutoff (local_height_one_iff ?_ (by simp) (by simp))
+  simp only [HeightBound, List.forall_mem_cons]
+  refine ⟨⟨1, 1, ?_⟩, ⟨0, 1, ?_⟩, ⟨1, 1, ?_⟩, by simp⟩ <;> norm_num
+
+theorem local_levelOptimum_height_two :
+    ∃ w, levelOptimum localFlux [-2, -1, -1/2, 0, 1/2, 1, 2] = some (1/2, w) := by
+  refine optimum_of_cutoff (local_height_two_iff ?_ (by simp) (by simp) (by simp))
+  simp only [HeightBound, List.forall_mem_cons]
+  refine ⟨⟨2, 1, ?_⟩, ⟨1, 1, ?_⟩, ⟨1, 2, ?_⟩, ⟨0, 1, ?_⟩,
+    ⟨1, 2, ?_⟩, ⟨1, 1, ?_⟩, ⟨2, 1, ?_⟩, by simp⟩ <;> norm_num
+
+end SmallHeights
+
+theorem paper_min_height_iff (H : ℕ) :
+    (∃ xs : List ℚ, HeightBound xs H ∧ ¬ HoldsOn Paper.spec xs) ↔ 3 ≤ H := by
+  constructor
+  · rintro ⟨xs, height, fail⟩
+    by_contra h
+    exact fail (local_height_two_safe (height.mono (by omega)) le_rfl)
+  · intro h
+    have height := height_three (n := 2) le_rfl
+    refine ⟨_, height.mono h, ?_⟩
+    rw [Paper.spec, local_height_iff le_rfl height (by simp) (by simp) (by simp)]
+    norm_num
+
 end NumSpec.Edge

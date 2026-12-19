@@ -15,9 +15,20 @@ HEIGHT = (
     "height_magnitudeGap", "height_ratio", "local_height_safe", "local_height_iff",
     "local_levelOptimum_height", "height_three",
 )
+SMALL_HEIGHT = (
+    "HeightBound.mono", "local_height_one_safe", "local_height_one_iff",
+    "height_two_magnitude", "height_two_magnitudeGap", "local_height_two_safe",
+    "local_height_two_iff", "local_levelOptimum_height_one", "local_levelOptimum_height_two",
+    "paper_min_height_iff",
+)
 FULL_HEIGHT_THREE = (
     "Paper.localFlux [-3, -2, -3/2, -1, -2/3, -1/2, -1/3, 0, 1/3, 1/2, 2/3, 1, 3/2, 2, 3]",
     "some (2 / 5)",
+)
+FULL_HEIGHT_TWO = "[-2, -1, -1/2, 0, 1/2, 1, 2]"
+SEARCH = (
+    ("[-1/2, 1/2, 2/3]", "some true"),
+    (FULL_HEIGHT_TWO, "none"),
 )
 
 
@@ -30,10 +41,16 @@ def main():
 
     inherited = GAP["OPTIMUM"] + GAP["STRICT"] + GAP["THREE"] + GAP["GAP"] + SPACING["SPACING"]
     requested = GAP["COMPLETE"] + tuple(f"NumSpec.Edge.{name}" for name in inherited + HEIGHT)
+    requested += tuple(f"NumSpec.Edge.{name}" for name in SMALL_HEIGHT)
     reports = GAP["CHECKER"] + requested
-    examples = GAP["EXAMPLES"] + SPACING["GRIDS"] + (FULL_HEIGHT_THREE,)
-    if (len(reports) - len(HEIGHT) != 64 or len(reports) != 70 or len(set(reports)) != 70
-            or len(examples) != 7 or len(dict(examples)) != 7):
+    examples = GAP["EXAMPLES"] + SPACING["GRIDS"] + (
+        FULL_HEIGHT_THREE, (f"Paper.localFlux {FULL_HEIGHT_TWO}", "some (1 / 2)"),
+    )
+    if (len(reports) - len(HEIGHT) - len(SMALL_HEIGHT) != 64
+            or len(reports) - len(SMALL_HEIGHT) != 70
+            or len(reports) != 80 or len(set(reports)) != 80
+            or len(examples) != 8 or len(dict(examples)) != 8
+            or len(SEARCH) != 2 or len(dict(SEARCH)) != 2):
         sys.exit("Unexpected replay inventory.")
 
     sources = [BASE / "Checker.lean"] + [
@@ -46,6 +63,7 @@ def main():
         *(f"#print axioms {name}" for name in requested),
         "open NumSpec NumSpec.Edge",
         *(f"#eval (levelOptimum {args}).map Prod.fst" for args, _ in examples),
+        *(f"#eval (searchQuadratic Paper.spec {xs}).map (check Paper.spec)" for xs, _ in SEARCH),
     ])
     run = subprocess.run(
         ["lean", "-j1", "-DwarningAsError=true", "--stdin"], cwd=LEAN, env=env,
@@ -57,7 +75,7 @@ def main():
     expected = "".join(
         f"'{name}' {GAP['EXCEPTIONS'].get(name, GAP['STANDARD'])}\n" for name in reports
     )
-    expected += "".join(f"{result}\n" for _, result in examples)
+    expected += "".join(f"{result}\n" for _, result in examples + SEARCH)
     if run.stdout != expected:
         sys.exit("Unexpected output from Lean.")
 
