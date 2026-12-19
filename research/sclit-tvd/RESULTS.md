@@ -99,10 +99,13 @@ They support no speed comparison. Replay prints the recorded costs.
 
 ## Run record
 
-The [protocol](PROTOCOL.md) and harness were frozen before execution at
-`f70d27ce994c4d70871d7f1a6ae0fd58542a3ee9`, subtree
-`0859672392d0baac5688542c6d811ceb582c3088`. The public
-[archive](../../benchmark/differential/results_full.json) and
+Before the run, we froze the [protocol](PROTOCOL.md) and harness on the
+work branch as the `research/sclit-tvd` subtree
+`0859672392d0baac5688542c6d811ceb582c3088`. After the rebase, commit
+`bbd85705cb927b28d9fcaa185f81f603c5104002` on `main` contains a
+byte-identical public copy of that subtree.
+
+The public [archive](../../benchmark/differential/results_full.json) and
 [generator](../../benchmark/differential/gen.py) were pinned at
 `d95dd93238ca7dce9dbd975f4f0ad31a95df5534`, seed 20261201.
 The [implementation notes](PROVENANCE.md) document the projected inputs.
