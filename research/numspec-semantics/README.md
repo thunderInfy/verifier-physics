@@ -278,6 +278,8 @@ returns the same first witness at N = 12 in the same probe order
 `[20, 12, 8, 10, 11]`. Skipping outer placements cuts discovery from 260
 checks to 82 and independent replay from 91 to 31. On every successful
 direct trace, center replay uses strictly fewer checks than center discovery.
+It [saves exactly one check](rational-sharp-gap/README.md) when c > 1 and
+at least three otherwise.
 
 A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
