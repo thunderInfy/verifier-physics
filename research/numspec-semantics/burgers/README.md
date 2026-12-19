@@ -9,13 +9,16 @@ uv run --offline --no-project --no-cache python -B research/numspec-semantics/bu
 
 Use [pinned Lean](../../../lean/lean-toolchain) with prebuilt packages in
 `lean/.lake/packages` or absolute library directories in `LEAN_PATH`.
-[Python](replay.py) reads the file, assembles 65 sources and checks 511
-distinct axiom reports and five decisions. One serial Lean process checks
-the proofs, including equality of the supplied bytes with `Decision.localBytes`.
+[Python](replay.py) assembles 68 sources and checks five decisions and
+554 distinct axiom reports by name (511 inherited, 10 Probe, 20 Split,
+13 Update). It allows only `propext`, `Classical.choice` and `Quot.sound`.
+One serial Lean process checks the proofs, the four rational probe examples
+and equality of the supplied bytes with `Decision.localBytes`.
 
 | Question | Start here | Follow through to |
 | --- | --- | --- |
 | Which match does best? | [Joint defects](../rigidity/joint/Joint.lean) | [Synthesis](../rigidity/inverse/Inverse.lean) |
+| How many observations determine the radius? | [Flux probes](../rigidity/inverse/split/README.md) | [One update](../rigidity/inverse/split/Update.lean) |
 | What does CFL one force? | [Eight cones](../unitradius/Segment.lean) | [Shock fluxes](../shock/Shock.lean) |
 | Which bounds persist? | [Byte decision](../primitive/decision/Decision.lean) | [Infinite rows](../primitive/invariant/Invariant.lean) |
 
@@ -57,6 +60,74 @@ is **4/9** (`paper_gap`).
 [Reconstruction](../reconstruct/Samples.lean) assumes a rational homogeneous
 quadratic on each closed cone. Of its 16 samples, eight lie inside the cones.
 Each interior sample fixes the mixed coefficient left open by the two rays.
+
+### Recover the sharp CFL from one update
+
+A **flux call** returns one exact real value F(p,q). An **update call**
+returns one exact real value H at a chosen ratio and triple. It combines
+two interface values, F(x,r) and F(l,x). Count calls of each type separately.
+
+For the [shared blend](../rigidity/inverse/blend/probe/README.md), one
+flux value S at (1,−1/2) determines α = 17/2 − 8S (`Probe.inverse`).
+For rational S, `Probe.recover_complete` certifies the constructed expression.
+Identifying it with the unknown flux requires the family promise
+(`Probe.identify`). The certificate cannot establish membership.
+
+Now assume the flux belongs to the [split family](../rigidity/inverse/split/Split.lean)
+K(a,b), with independent a,b ∈ [0,1]. These weights are separate from
+the defects above. K uses blend weight a when p ≥ 0 and b when p < 0.
+One flux call therefore sees at most one weight. Two suffice by
+`Split.probes` and `Split.two_probes`.
+
+```text
+S = K(a,b)(1,−1/2) = 17/16 − a/8
+E = K(a,b)(−1,1/2) = −7/16 + b/8
+sharp CFL = 1/(4(S−E) − 3)
+```
+
+For an [update](../rigidity/inverse/split/Update.lean), fix λ = 1/3 and
+(l,x,r) = (−1/2,1,−1/2). The right interface uses a and the left uses b.
+`Split.common_box` places this input in the c = 1/3 box and proves order
+preservation there for every promised flux. No prior radius is needed.
+The proof of `observation_eq` starts with center 1/2, where the two
+diagonal flux values give output 1/3, and applies `Split.center_change`
+to raise the center to 1. By `observation_from_probes`, the left interface
+at (−1/2,1) contributes the same value E as the probe at (−1,1/2).
+The exact output alone gives
+
+```text
+h = H(−1/2,1,−1/2) = 1 − (S−E)/3 = 1/2 + (a+b)/24
+a+b = 24h − 12
+cost = 3 − (a+b)/2 = 9 − 12h
+```
+
+For every λ > 0 and c ≥ 0, `step_iff_observation` proves that the update
+preserves order on the box λ|state| ≤ c iff **c ≤ 1/(9 − 12h)**. The
+same bound holds uniformly in λ. At c = 1/2 this reduces to h = 7/12.
+That yes/no test alone cannot recover the radius. For example, K(0,0)
+and K(0,1) both fail it, with radii 1/3 and 2/5 respectively.
+
+The second paper input at λ = 1 also yields the cost,
+17/4 − 25H(−2/5,1/2,−2/5), but lies outside the common box
+(`paper_observation`).
+
+The sum is all equal-neighbor updates can distinguish. By
+`symmetric_of_sum_eq`, equal sums give identical outputs for **every**
+(r,s,r) at every ratio. K(0,1) and K(1,0) both give h = 13/24, yet differ
+at the first flux probe (`different_fluxes`).
+
+**Why the call counts are sharp.** Lean proves the following witnesses.
+Even granting all values with pq ≥ 0 or |p| = |q| for free, K(0,0) and
+K(1,1) agree there with sharp radii 1/3 and 1/2 (`zero_queries`).
+For any single flux pair, `Split.one_query` gives K(1,0) or K(0,1)
+matching K(1,1) there and on all free pairs, yet failing at c = 1/2.
+The fixed update distinguishes them, returning 13/24 versus 7/12
+(`one_flux_ambiguous`).
+
+The query bound is an interpretation of these witnesses. A deterministic
+procedure receiving identical answers must return the same decision. Thus
+in the worst case the square requires two flux calls or one update call
+to determine the radius. The shared blend requires one flux call.
 
 ## 2. Identify the fluxes attaining one
 

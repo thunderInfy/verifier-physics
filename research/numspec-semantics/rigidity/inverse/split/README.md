@@ -58,6 +58,10 @@ strict drop. On the original ordered pair (−2/5,2/5,−2/5) ≤ (−2/5,1/2,�
 at λ = 1, `paper_control` gives 2/25 → 7/100 for both alternatives and
 2/25 → 9/100 for G.
 
+For a different query type, [Update.lean](Update.lean) recovers the sharp
+CFL from one exact update inside the shared box. The
+[combined Burgers replay](../../../burgers/README.md) checks that result.
+
 ## Offline replay
 
 From the repository root with the pinned toolchain and prebuilt libraries, run

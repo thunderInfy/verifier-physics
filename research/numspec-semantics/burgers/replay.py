@@ -21,6 +21,15 @@ CERTIFIED = driver("primitive/certified")
 THRESHOLD = driver("primitive/threshold")
 BLEND = driver("rigidity/inverse/blend")
 JOINT = BLEND["JOINT"]
+PROBE = driver("rigidity/inverse/blend/probe")["RESULTS"]
+SPLIT = driver("rigidity/inverse/split")["RESULTS"]
+UPDATE = (
+    "common_box", "observation_eq", "observation_from_probes", "sum_of_observation",
+    "cost_of_observation",
+    "step_iff_observation", "underCFL_iff_observation", "half_iff_observation",
+    "zero_queries", "symmetric_of_sum_eq", "different_fluxes",
+    "one_flux_ambiguous", "paper_observation",
+)
 
 INHERITED = DECISION["FILES"] + (
     "primitive/decision/Input", "primitive/cumulative/Cumulative",
@@ -35,6 +44,8 @@ ADDITIONS = (
     "primitive/persistence/Persistence", "primitive/peak/Peak", "primitive/locality/Locality",
     "primitive/threshold/Threshold", "primitive/threshold/Radius", "primitive/threshold/FixedBox",
     "primitive/finite/Finite", "primitive/trajectories/Trajectories",
+    "rigidity/inverse/blend/probe/Probe", "rigidity/inverse/split/Split",
+    "rigidity/inverse/split/Update",
 )
 FILES = INHERITED + ADDITIONS
 TREES = ("unitradius", "rigidity", "extracut", "envelope", "shock", "primitive")
@@ -86,7 +97,7 @@ def check_files():
     targets = {str(path.relative_to(BASE).with_suffix(""))
                for tree in TREES for path in (BASE / tree).rglob("*.lean")}
     listed = {name for name in FILES if name.split("/")[0] in TREES}
-    if targets != listed or len(set(FILES)) != len(FILES) or len(FILES) != 65:
+    if targets != listed or len(set(FILES)) != len(FILES) or len(FILES) != 68:
         sys.exit(f"Duplicate or mismatched Burgers sources: {sorted(targets ^ listed)}")
     if not set(CERTIFIED["FILES"]) <= set(FILES):
         sys.exit("Missing certified dependencies.")
@@ -104,8 +115,8 @@ def module():
         else:
             body.append(line)
     source = "\n".join([*imports, *body])
-    # Verify the inherited assembly against the actual fragments after import hoisting.
-    for name in INHERITED:
+    # Verify the combined assembly against the actual fragments after import hoisting.
+    for name in FILES:
         lines = (BASE / f"{name}.lean").read_text(encoding="utf-8").splitlines()
         fragment = "\n".join(line for line in lines if not line.startswith("import "))
         if source.count(fragment) != 1:
@@ -114,10 +125,13 @@ def module():
     if set(embedded) != EMBEDDED or len(embedded) != len(EMBEDDED):
         sys.exit(f"Duplicate or mismatched embedded queries: {sorted(set(embedded) ^ EMBEDDED)}")
     extra = list(names(EXTRA))
+    if (len(embedded) + len(extra), len(PROBE), len(SPLIT), len(UPDATE)) != (511, 10, 20, 13):
+        sys.exit("Expected 511 inherited, 10 Probe, 20 Split and 13 Update queries.")
+    extra.extend(names({"Rigidity.Blend.Probe": PROBE, "Rigidity.Split": SPLIT + UPDATE}))
     queries = embedded + extra
     source += "".join(f"\n#print axioms {name}" for name in extra)
-    if len(queries) != 511 or len(set(queries)) != 511 or source.count("#print axioms ") != 511:
-        sys.exit("Expected 511 distinct axiom queries.")
+    if len(queries) != 554 or len(set(queries)) != 554 or source.count("#print axioms ") != 554:
+        sys.exit("Expected 554 distinct axiom queries.")
     private = {"NumSpec.Primitive." + name for name in PRIVATE}
     return source, ["_private._stdin.0." + q if q in private else q for q in queries]
 
