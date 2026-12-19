@@ -17,7 +17,8 @@ FILES = replay.CORE + (
     "density/Perturbation", "density/Samples", "density/Queries", "membership/Membership",
     "optimal/Optimal", "realprobes/Upper", "realprobes/Lower", "realprobes/Minimum",
     "text/Grammar", "text/Parser", "file/File", "decode/Decode", "pipeline/Pipeline",
-    "observations/Observations",
+    "paired/Recovery", "paired/Decision", "paired/Examples",
+    "observations/Observations", "observations/Agreement",
 )
 IMPORTS = (
     "Mathlib.Topology.Algebra.Ring.Real", "Mathlib.LinearAlgebra.Dimension.Constructions",
@@ -45,9 +46,24 @@ def main():
     # Only center/Challenge contributes evaluations.
     replay.EVALUATIONS = replay.EVALUATIONS[:2]
     replay.check_reports(module, run.stdout)
-    for name in ("policy_accepts", "transfer", "Transfer.identify", "obstruction"):
-        if f"'NumSpec.Observations.{name}' " not in run.stdout:
-            sys.exit(f"Missing axiom report for {name}.")
+    required = {
+        "Observations": (
+            "policy_accepts", "transfer", "Transfer.identify", "obstruction",
+            "coefficients_eq", "solve_eq", "Transfer.certificate_eq", "Transfer.paired",
+            "agreement", "paired_obstruction",
+        ),
+        "Paired": (
+            "realizes_iff", "unique_replies", "recover", "reconstruct", "witness",
+            "compatible_iff", "accepts_iff", "certificate", "coefficients_eq", "solve_eq",
+            "spec", "answer_iff", "local_run_lower", "local_realizes", "local_third",
+            "same_table", "reject_conflict",
+        ),
+    }
+    for namespace, names in required.items():
+        for name in names:
+            full = f"NumSpec.{namespace}.{name}"
+            if f"'{full}' " not in run.stdout:
+                sys.exit(f"Missing axiom report for {full}.")
 
 
 if __name__ == "__main__":

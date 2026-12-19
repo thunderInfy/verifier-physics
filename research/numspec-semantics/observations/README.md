@@ -1,56 +1,64 @@
-# When does a sampled CFL certificate apply to the file?
+# One sharp CFL certificate from a file and two observation methods
 
-For **any** `Pipeline.run bytes = .certified d v`,
-[`NumSpec.Observations.transfer`](Observations.lean) recovers the proposal flag,
-the parsed tree `t`, its [file specification](../pipeline/Pipeline.lean) and
-a certificate `d'` returned by the fourteen-call policy. The reconstructed
-flux equals `t.meaning` on every real pair. Each certificate passes
-`Center.certify` on its own compilation. Their radii agree, and comparing
-the proposal against `d'.radius` returns exactly `v`, including absence.
+For every `Pipeline.run bytes = .certified d v`,
+[`NumSpec.Observations.agreement`](Agreement.lean) recovers the actual decoded
+flag and tree `t`. Both observation methods return **the file certificate
+`d`**, including its rational radius and all nine ternary coordinates of
+`d.z`, `d.l` and `d.r`. Comparing the proposal with that certificate gives
+`v`, including absence. A sharp radius of zero is covered.
 
-| Access | Guarantee | Scope |
-| --- | --- | --- |
-| [File bytes](../pipeline/README.md) | A certified result establishes the promise from the expression. | Two fixed layouts and the [arithmetic grammar](../text/Grammar.lean). |
-| [Exact rational values](../optimal/README.md) | Fourteen fixed calls [reconstruct](../queryupper/Query.lean) the flux and yield a sharp certificate. | Fourteen is the optimal worst-case budget for deterministic adaptive positivity decisions over the promised class. |
-| [Exact real values](../realprobes/README.md) | Eight points, one per sector with weights 1 and √2, identify the function. | Eight is the minimum set size for identification and for certifying positivity from the local Rusanov answers among promised matches. This gives no floating-point or executable real decoder. |
-| [Finite values alone](../membership/README.md) | Even both sets together with arbitrary finite extra samples cannot certify membership. | Among consistent, degree-two homogeneous `Flux` terms for nonnegative scaling. |
+| Input | What Lean proves |
+| --- | --- |
+| [File bytes](../pipeline/README.md) | `Transfer.file` gives the decode, resolution, consistency and checker result for `t.compile`. For every λ > 0 and c ≥ 0, `File.step t c λ` holds exactly when c ≤ `d.radius`. The decoder covers two fixed layouts and the [arithmetic grammar](../text/Grammar.lean). |
+| [Fourteen rational values](../queryupper/README.md) | `Transfer bytes d v flag t d` includes the ordered policy run and `QueryUpper.discover (Membership.replies t.compile) = .accepted d`. |
+| [Eight exact pairs](../paired/README.md) | `Agreement t d r` gives the unique vector satisfying `Paired.Realizes t.compile r` at the [eight probes](../realprobes/README.md). It proves `Paired.compatible r = true` and `Paired.discover r = .accepted d`. |
 
-The promise is Burgers consistency (F(x,x) = x²/2) and rational homogeneous
-quadratic pieces on all eight closed cones. Resolution gives the pieces
-and [homogeneity](../querylower/Lower.lean). The proof never assumes
-`Language.Quadratic t.compile`. For each λ > 0 and c ≥ 0, both sharp
-thresholds characterize the same `File.step t c λ`. Testing each endpoint
-at λ = 1 proves equality of radii without equating ray coordinates.
+The reconstructions compile to identical `Flux` syntax. Both evaluate to
+`t.meaning` on every real pair and pass `Center.certify` with `d`. Each
+paired reply supplies (u, v) for u + v√2, hence **16 exact rational
+coordinates** in total. There is no decoder for floats or arbitrary reals.
+[Query counts](../optimal/README.md) depend on the observation model.
 
-`Transfer.identify` also shows that any consistent member matching the eight
-real probes agrees with the file everywhere. It applies the [identification
-theorem](../realprobes/Upper.lean) to representatives of both functions.
+## Why the certificates agree
 
-## Where transfer fails
+The earlier [`transfer`](Observations.lean) compares the two sharp thresholds
+at λ = 1 to prove equality of radii. That argument alone leaves the ray
+coordinates open. `Transfer.certificate_eq` uses resolution in both
+orientations. Evaluating each quadratic at weights (1,0), (0,1) and (1,1)
+fixes its coefficients. The solver therefore makes identical choices,
+including ties. `Transfer.paired` recovers the same table from the pairs.
 
-`obstruction` fixes the same file and reconstruction before taking any finite
-list of real pairs and ε > 0. [`Membership.close_sample`](../membership/Membership.lean)
-applied with all eight real probes appended produces one admissible nonmember
-`g` matching the list, the probes and all fourteen rational replies. Its error
-is strictly below ε throughout the unit box, yet it differs from the file
-somewhere. The policy returns the **same full** `d'` on `g` because it checks
-the same reconstructed table. Direct `Discover.burgers g` returns `.unsupported`.
+The file establishes Burgers consistency F(x,x) = x²/2 and rational
+homogeneous quadratic pieces on all eight closed cones. The proof needs
+no `Language.Quadratic t.compile` hypothesis. It uses the grammar proof for
+the reconstructed table. `Transfer.identify` also gives agreement everywhere
+for any consistent member matching the eight real probes.
 
-The sharp radius of `g` is zero. The reported radius is sharp for `g` exactly
-when the file radius was already zero. Even then the observations fail to
-establish equality of functions. The witness uses the broader `Flux` syntax.
-We make no claim that it has a spelling in the file grammar.
+## What observations cannot establish
+
+Checking the reconstruction cannot establish that an unknown source belongs
+to the class. For any finite list of additional real probes and ε > 0,
+`paired_obstruction` uses the [same nonmember](Observations.lean) as
+`obstruction`. This consistent `Flux` term `g` is homogeneous of degree two
+under nonnegative scaling. It matches the list, the fourteen replies and
+the eight pairs, with error strictly below ε on the unit box. Both
+reconstructions still return `d`, yet `Discover.burgers g = .unsupported`.
+The sharp radius of `g` is zero. The file radius is sharp for `g` exactly
+when it too is zero. Even then the functions differ. There is no claim
+that the file grammar can express `g`.
 
 ## Offline replay
 
 From the repository root with the [pinned toolchain](../../../lean/lean-toolchain)
-and prebuilt packages, run
+and prebuilt packages, run the combined proof replay or check a single file.
 
 ```sh
 uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/observations/replay.py
+uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/pipeline/check.py papers/sclit-2027/local.json
 ```
 
-[The driver](replay.py) defaults to `lean/.lake/packages/*/.lake/build/lib/lean`.
-An absolute, path-separated `LEAN_PATH` overrides the default. It checks one
-module with `lean -j1 -DwarningAsError=true --stdin` and allows only
-`propext`, `Classical.choice` and `Quot.sound` in axiom reports.
+[The replay](replay.py) assembles one module and runs
+`lean -j1 -DwarningAsError=true --stdin`. It checks named axiom reports and
+allows only `propext`, `Classical.choice` and `Quot.sound`. The default
+library paths are `lean/.lake/packages/*/.lake/build/lib/lean`. Set
+`LEAN_PATH` to a path-separated list of absolute directories to override them.
