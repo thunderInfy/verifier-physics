@@ -160,8 +160,7 @@ box is unchanged. It is monotone by the neighbor inequalities for
 
 \subsection{From rational observations to a formula}
 
-The preceding argument gives the construction by hand. For three
-rational values \(X_0,Y_0,W_0\) in the stated order at \(t=1\), the
+For three rational values \(X_0,Y_0,W_0\) in the stated order at \(t=1\), the
 synthesis procedure computes
 \[
  a=2X_0-1,\qquad b=2Y_0-1,\qquad z=-2W_0.
@@ -178,9 +177,9 @@ the inner \(P(q)\) becomes either \(0\) or \(q\), so the outer
 positive part tests either \(p\) or \(p-q\) against zero. In each
 test the same branch wins at both generators, allowing ties. Swaps
 and reflections permute the sectors, covering all four corrections
-and both orientations. Squaring and taking rational linear combinations
-completes the check for this syntax. Piecewise quadraticity alone
-would not guarantee success.
+and both orientations. The remaining operations are squares and
+rational linear combinations. This argument depends on the syntax
+of the formula. Being piecewise quadratic alone is insufficient.
 
 Since the compiled flux is consistent, the procedure returns a flux
 and a certificate.
@@ -212,8 +211,60 @@ On an axis \(m=0\), and on the opposite-sign diagonal \(m=M\).
 Thus the formulas agree on all eight rays at every scale. Off these
 rays, for example, \(L(1,-1/2)=17/16\) and \(S(1,-1/2)=15/16\).
 
-The observations determine neither the original sharp bound nor
-agreement on the rays. For instance, keep \(a,b,z\) and take
-\(d=2\) in \eqref{eq:construct}. This still satisfies
-\eqref{eq:joint} and gives \(u=1,v=0\). Now \(F(-1,0)=0\),
-whereas \(L(-1,0)=-1/4\).
+Can we recover the original flux's sharp bound from these observations?
+Even knowing all eight rays leaves both \(L\) and \(S\) possible,
+with bounds \(1/3\) and \(1/2\). Since \(L\) falls short of the
+optimum, comparing it with \(S\) cannot settle uniqueness among
+optimizers.
+
+\subsection{Does optimality fix the fourth value?}
+
+Our three observations fix the optimal radius \(c=1/2\). Do they
+also fix \(F(1,-1)\)? Both \(L\) and \(S\) give \(3/2\) here,
+but among optimizers the exact range is
+\[
+ \boxed{3/4\le F(1,-1)\le 3/2}.
+\]
+By outer monotonicity, decreasing the second argument from \(0\)
+to \(-1\) or raising the first from \(0\) to \(1\) gives
+\(F(1,-1)\ge\max\{F(1,0),F(0,-1)\}=3/4\).
+
+For the upper bound put \(W(t)=F(t,-t)-F(-t,t)\). Take \(0\le x<y\)
+and \(\lambda=c/y\). Move the center from \(x\) to \(y\) with both
+neighbors at \(-y\), then from \(-y\) to \(-x\) with both neighbors
+at \(x\). By \eqref{eq:loss},
+\begin{align*}
+ c[F(y,-y)-F(x,-y)+F(-y,x)-F(-y,y)]&\le y(y-x),\\
+ c[F(-x,x)-F(-y,x)+F(x,-y)-F(x,-x)]&\le y(y-x).
+\end{align*}
+Adding cancels both \(F(x,-y)\) and \(F(-y,x)\), leaving
+\(c[W(y)-W(x)]\le 2y(y-x)\). Apply the earlier subdivision to
+\(K=W/2\) with \(W(0)=0\). Thus \(cW(1)\le1\), so
+\[
+ F(1,-1)\le 1/c+F(-1,1)=2-1/2=3/2.
+\]
+
+To reach every value in the interval, take \(0\le\theta\le1\) and set
+\[
+ C(p,q)=\min\{(3/4)P(p)^2,(3/4)P(-q)^2\},\qquad
+ T_\theta(p,q)=S(p,q)-\theta C(p,q).
+\]
+The correction vanishes unless \(p>0>q\), preserving consistency
+and all three observations. In that quadrant \(S\) is the sum of
+the two entries in the minimum. Hence \(T_1\) is their maximum,
+nondecreasing in \(p\) and nonincreasing in \(q\). Outside the quadrant
+and on both bounding axes, \(T_1=S\). If a coordinate changes sign,
+we can split the comparison at zero. The convex combination
+\(T_\theta=(1-\theta)S+\theta T_1\) preserves both directions.
+
+The minimum \(C\) has the same monotonicities, so \(C(y,r)-C(x,r)\)
+and \(C(l,x)-C(l,y)\) are nonnegative for \(x\le y\). Thus
+\(D_{T_\theta}=D_S-\theta D_C\le D_S\). The center estimate for
+\(S\) still holds, and every \(T_\theta\) attains the optimum \(1/2\).
+For any desired fourth value \(k\) in our interval, choose
+\(\theta=(3/2-k)/(3/4)\in[0,1]\). Both \(S\) and \(C\) are homogeneous
+of degree two under positive scaling. Thus at every \(t>0\) the same
+flux remains optimal for the scaled observations and gives
+\[
+ T_\theta(t,-t)=(3/2-3\theta/4)t^2=kt^2.
+\]

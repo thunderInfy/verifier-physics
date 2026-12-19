@@ -94,8 +94,10 @@ Section~\ref{sec:inverse} from our draft. It asks for the equivalence,
 the attained maximum and one piecewise quadratic optimizer for all
 scales. It allows a finite choice of polynomials of total degree at
 most two, with no restriction on the shape of the pieces. Our proof
-uses six pieces. The numerical illustration and agreement on the rays
-have separate proofs.
+uses six pieces. Rational synthesis, the opening calculation, agreement
+on the eight rays and the fourth-value interval have separate Lean
+proofs outside the inverse target. The example that changes three
+values of \(E\) at fixed step ratio is outside the formal checks.
 
 These checks test one translation of each excerpt. Readers still
 have to judge the translation. In particular, a proof of the second
@@ -109,7 +111,7 @@ the supplied byte list. We trust the file
 read, input assembly, Lean kernel, toolchain, libraries and output
 display. The accompanying README gives replay instructions. The
 proofs cover neither floating-point arithmetic nor the full NumSpec
-checker. Codex assisted with drafting and formalization.
+checker. We used AI assistance for drafting and formalization.
 
 \begin{thebibliography}{9}
 \bibitem{leveque2002}

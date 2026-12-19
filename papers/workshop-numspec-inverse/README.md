@@ -2,8 +2,9 @@
 
 Working draft. [main.tex](main.tex) compares the two updates,
 [forward.tex](forward.tex) derives the sharp bound for the given flux and
-[inverse.tex](inverse.tex) constructs a flux for given observations.
-Codex assisted with drafting and formalization.
+[inverse.tex](inverse.tex) constructs an optimal flux and finds the range
+of fourth values among all optimizers for the worked example.
+We used AI assistance for drafting and formalization.
 
 ## Build the paper
 
@@ -24,7 +25,10 @@ sharp bound. Here we ask how to compute it without a proposed value.
 
 ## Offline proof replay
 
-The source snapshot is `ca08010f20ca58ef9e8df201cf6765ef171a3fd6`.
+The original draft used proof sources at
+`ca08010f20ca58ef9e8df201cf6765ef171a3fd6`. This revision uses
+`e5ade7619632832a8e6a256d2b5b11643da1944e`, which adds the
+[fourth-value proofs](../../research/numspec-semantics/fourth-value/README.md).
 Paths below are relative to [research/numspec-semantics](../../research/numspec-semantics)
 unless stated otherwise. Run the commands from the repository root with
 `uv`, Python 3, the [pinned toolchain](../../lean/lean-toolchain) and matching
@@ -97,7 +101,8 @@ positive step ratio.
 
 ### Given three observations
 
-The commands cover the general theorem against the supplied target,
+The same consistent flux must give a monotone update for every positive
+step ratio. The commands cover the general theorem against the supplied target,
 rational synthesis at unit scale and the two fluxes in the illustration,
 respectively.
 
@@ -115,7 +120,37 @@ The declarations below are under `NumSpec.Rigidity`.
 | Real construction and optimum | `rigidity/sharp/Sharp.lean` contains `Sharp.E`, `E_center` and `shifted_sq`. In `rigidity/joint/Joint.lean` see `Joint.flux`, `G_center`, `flux_underCFL`, `necessary`, `exists_iff`, `radius_isGreatest` and `simultaneous`. |
 | Executable synthesis and failure | `rigidity/inverse/Inverse.lean` has `Inverse.synthesize`, `compile_quadratic`, `eval_compile`, `synthesize_complete`, `synthesize_sound`, `Solution.optimal` and `rejected_iff`. Failure excludes every positive bound for any consistent real competitor. The output is a rational expression tree and certificate. No file serialization is required. |
 | Measurements, bounds, fourth value and rejected observation | In that file see `Inverse.Examples.local_observations`, `local_third`, `synthesized_half` and `rejected_sample`. |
-| Opening comparison and all eight rays | `rigidity/inverse/blend/Blend.lean` has `Blend.G_eq_joint`, `same_sign`, `mixed`, `agreement`, `paper_inputs`, `paper_box`, `paper_values`, `optimizer_values` and `step_iff`. Use blend parameters 0 and 1. The paper's additional example at d = 2 is direct substitution in `Joint.flux`. |
+| Opening comparison and all eight rays | `rigidity/inverse/blend/Blend.lean` has `Blend.G_eq_joint`, `same_sign`, `mixed`, `agreement`, `paper_inputs`, `paper_box`, `paper_values`, `optimizer_values` and `step_iff`. Use blend parameters 0 and 1. |
+
+### The fourth value at the optimum
+
+For the three local Rusanov observations at one scale `t > 0`, the optimal
+radius is `1/2`. The fourth value `F(t,−t)` ranges over `[3t²/4, 3t²/2]`.
+For each `k` in `[3/4, 3/2]` one fixed optimizer realizes `k t²` at every
+positive scale. Run the separate replay with
+
+```sh
+uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/fourth-value/replay.py
+```
+
+For general nonnegative `a,b,z` let `A = (1+a)t²/2`, `B = (1+b)t²/2`
+and let `c` be the optimal radius. The bounds are
+`max(A,B) ≤ F(t,−t) ≤ t²/c − zt²/2`. When the sum constraint binds,
+`a+b+z = 2(1/c − 1)`, the upper bound equals `A+B` and the exact
+interval is `[max(A,B), A+B]`. With strict slack the construction still
+attains that entire interval. The proof leaves open which larger values
+are possible. These witnesses are real functions. The replay does not
+compile the family into solver expressions.
+
+The declarations below are in `NumSpec.Rigidity.Fourth`.
+
+| Claim | Files and declarations |
+| --- | --- |
+| Lower bound and optimal family | [Fourth.lean](../../research/numspec-semantics/fourth-value/Fourth.lean) has `lower_bound`, `T_consistent`, `T_values`, `T_fourth`, `T_one`, `T_underCFL`, `optimal` and `simultaneous_minimum`. |
+| Local Rusanov data and both endpoints | `fourth-value/Fourth.lean` has `rusanov_data`, `rusanov_optimal` and `rusanov_endpoints`. |
+| Two center moves and subdivision | [Interval.lean](../../research/numspec-semantics/fourth-value/Interval.lean) has `W_step`, `W_upper`, `upper_bound` and `upper_bound_of_binding`. |
+| Attainment across scales and exactness when the sum binds | `fourth-value/Interval.lean` has `simultaneous_interval` and `interval_iff`. |
+| Exact range in the paper and one optimizer per coefficient | `fourth-value/Interval.lean` has `rusanov_interval_iff` and `rusanov_simultaneous`. |
 
 ### What the independent statements test
 
@@ -132,7 +167,13 @@ The declarations below are under `NumSpec.Rigidity`.
   `supportsCFL_iff` retains positivity. `flux_piecewiseQuadratic` gives six
   pieces where the target permits any finite selector of polynomials of
   total degree at most two. The replay checks the hashes of both supplied
-  inputs. This target omits the opening example and agreement on rays.
+  inputs. The manuscript retains the general statement beginning
+  “Fix a scale” verbatim.
+
+Rational synthesis, the opening comparison, agreement on the eight rays
+and the fourth-value interval have separate proofs outside the independent
+inverse target. The example for `λ = 1` alone, changing three values
+of `E`, is a hand calculation outside the Lean checks.
 
 The [forward record](../../research/next-paper/independent-target/full/README.md)
 and [inverse record](../../research/numspec-semantics/inverse-target/README.md)
