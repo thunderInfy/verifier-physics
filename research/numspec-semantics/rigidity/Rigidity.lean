@@ -157,6 +157,80 @@ theorem UnderCFL.mixed_bound (h : UnderCFL F c) (hc : 0 < c) (hf : Consistent F)
   rw [abs_of_nonpos (h.mixed_nonpos hc hf hp hq)]
   linarith only [cmp, hl, hr, h.defect_sum_le hc hf ht]
 
+/-- Keeping the left state fixed at p controls the loss along the row F p. -/
+private theorem row_bound (h : UnderCFL F c) (hc : 0 < c)
+    {p q : ℝ} (hp : 0 ≤ p) (hpq : p ≤ q) :
+    c * (F q 0 - F p q) - q ^ 2 / 2 ≤ c * (F p 0 - F p p) - p ^ 2 / 2 := by
+  apply quadratic_increment (g := fun x => c * (F x 0 - F p x) - x ^ 2 / 2)
+    (K := 1 / 2) hpq
+  intro x y hpx hxy _
+  have hx := hp.trans hpx
+  rcases (hx.trans hxy).eq_or_lt with hy | hy
+  · have : x = y := le_antisymm hxy (hy.symm.le.trans hx)
+    simp [this]
+  have bp : |p| ≤ y := (abs_of_nonneg hp).le.trans (hpx.trans hxy)
+  have b0 : |(0 : ℝ)| ≤ y := by simpa using hy.le
+  have bx : |x| ≤ y := (abs_of_nonneg hx).le.trans hxy
+  linarith only [h.center hc hy bp b0 bx (abs_of_pos hy).le hxy]
+
+theorem UnderCFL.axis_upper (h : UnderCFL F c) (hc : 0 < c) (hf : Consistent F)
+    {p : ℝ} (hp : 0 ≤ p) : c * F p 0 ≤ p ^ 2 / 2 := by
+  have nonpos := h.mixed_nonpos hc hf le_rfl hp
+  linarith only [row_bound h hc le_rfl hp, mul_nonpos_of_nonneg_of_nonpos hc.le nonpos]
+
+theorem UnderCFL.nonneg_bound (h : UnderCFL F c) (hc : 0 < c) (hf : Consistent F)
+    {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) :
+    |F p q - p ^ 2 / 2| ≤ (1 / c - 1) * max |p| |q| ^ 2 / 2 := by
+  apply le_of_mul_le_mul_left _ hc
+  rw [abs_of_nonneg hp, abs_of_nonneg hq, ← mul_div_assoc, ← mul_assoc c,
+    mul_sub c, mul_comm c (1 / c), div_mul_cancel₀ _ hc.ne', mul_one]
+  have axis := h.axis_upper hc hf hp
+  rcases le_total q p with hqp | hpq
+  · have lower : p ^ 2 / 2 ≤ F p q := (hf p).symm.le.trans (h.right_anti hc p hqp)
+    rw [max_eq_left hqp, abs_of_nonneg (sub_nonneg.mpr lower)]
+    linarith only [axis, mul_le_mul_of_nonneg_left (h.right_anti hc p hq) hc.le]
+  · have upper : F p q ≤ p ^ 2 / 2 := (h.right_anti hc p hpq).trans_eq (hf p)
+    rw [max_eq_right hpq, abs_of_nonpos (sub_nonpos.mpr upper)]
+    have row := row_bound h hc hp hpq
+    rw [hf p] at row
+    have lower : q ^ 2 / 2 ≤ F q 0 := (hf q).symm.le.trans (h.right_anti hc q hq)
+    linarith only [row, axis, mul_le_mul_of_nonneg_left lower hc.le]
+
+/-- Reflection exchanges the two interfaces and reverses the order of triples. -/
+def reflect (F : ℝ → ℝ → ℝ) (p q : ℝ) : ℝ := F (-q) (-p)
+
+theorem Consistent.reflect (hf : Consistent F) : Consistent (Rigidity.reflect F) := by
+  intro x
+  simp [Rigidity.reflect, hf (-x)]
+
+theorem UnderCFL.reflect (h : UnderCFL F c) : UnderCFL (Rigidity.reflect F) c := by
+  rintro lam hlam ⟨a, b, d⟩ ⟨a', b', d'⟩ ⟨ha, hb, hd⟩ ⟨ha', hb', hd'⟩ ⟨oa, ob, od⟩
+  have box {z : ℝ} (hz : lam * |z| ≤ c) : lam * |-z| ≤ c := by rwa [abs_neg]
+  have cmp := h lam hlam (-d', -b', -a') (-d, -b, -a)
+    ⟨box hd', box hb', box ha'⟩ ⟨box hd, box hb, box ha⟩
+    ⟨neg_le_neg od, neg_le_neg ob, neg_le_neg oa⟩
+  simp only [update, Rigidity.reflect] at cmp ⊢
+  linarith only [cmp]
+
+theorem UnderCFL.nonpos_bound (h : UnderCFL F c) (hc : 0 < c) (hf : Consistent F)
+    {p q : ℝ} (hp : p ≤ 0) (hq : q ≤ 0) :
+    |F p q - q ^ 2 / 2| ≤ (1 / c - 1) * max |p| |q| ^ 2 / 2 := by
+  simpa only [Rigidity.reflect, neg_neg, neg_sq, abs_neg, max_comm |q| |p|] using
+    h.reflect.nonneg_bound hc hf.reflect (neg_nonneg.mpr hq) (neg_nonneg.mpr hp)
+
+/-- At CFL one the flux is forced on three closed quadrants. -/
+theorem UnderCFL.rigidity (h : UnderCFL F 1) (hf : Consistent F) :
+    (∀ p q, 0 ≤ p → 0 ≤ q → F p q = p ^ 2 / 2) ∧
+    (∀ p q, p ≤ 0 → q ≤ 0 → F p q = q ^ 2 / 2) ∧
+    (∀ p q, p ≤ 0 → 0 ≤ q → F p q = 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro p q hp hq
+    simpa [sub_eq_zero] using h.nonneg_bound zero_lt_one hf hp hq
+  · intro p q hp hq
+    simpa [sub_eq_zero] using h.nonpos_bound zero_lt_one hf hp hq
+  · intro p q hp hq
+    simpa using h.mixed_bound zero_lt_one hf hp hq
+
 end
 
 end NumSpec.Rigidity

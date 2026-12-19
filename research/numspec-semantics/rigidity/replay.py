@@ -23,6 +23,12 @@ RESULTS = (
     "UnderCFL.cfl_le_one",
     "UnderCFL.defect_sum_le",
     "UnderCFL.mixed_bound",
+    "UnderCFL.axis_upper",
+    "UnderCFL.nonneg_bound",
+    "Consistent.reflect",
+    "UnderCFL.reflect",
+    "UnderCFL.nonpos_bound",
+    "UnderCFL.rigidity",
 )
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(r"'([^']+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)")
