@@ -315,6 +315,95 @@ theorem compactPair_boundary :
     (compactPair 211).u.2.1.den = 2^107 ∧ 10^32 < (compactPair 211).u.2.1.den := by
   decide +kernel
 
+def compactOne : Witness :=
+  ⟨1/4, (-1, 1/4, -1/2), (-1, 1/2, -1/2)⟩
+
+def compactTwo : Witness :=
+  ⟨1/4, (-1, -3/16, -1), (-1, -1/8, -1)⟩
+
+/-- Opposite outer states give a common reversal at 211 and 212 bits. -/
+def compactHigh : Witness :=
+  let q := 1 / edgeScale
+  let S := 19 * edgeScale / 16
+  ⟨q/4, (S, 90*q, -S), (S, 91*q, -S)⟩
+
+theorem compactHigh_trace {p : ℕ} (hp : p = 211 ∨ p = 212) :
+    let w := compactHigh
+    let q := 1 / edgeScale
+    let h := H Paper.localFlux w.lam
+    let g := HRounded p Paper.localFlux w.lam
+    w.lam * w.u.1 = 19/64 ∧ h w.v - h w.u = 45*q/64 ∧
+      g w.u = 64*q ∧ g w.v = 63*q := by
+  rcases hp with rfl | rfl <;> decide +kernel
+
+private theorem compact_reversal_data (p : ℕ) (hp : 1 ≤ p) (cap : p ≤ 212) :
+    ∃ w : Witness, CompactDyadicWitness w ∧
+      (RN p w.lam = w.lam ∧ Prod.map (RN p) (Prod.map (RN p) (RN p)) w.u = w.u ∧
+        Prod.map (RN p) (Prod.map (RN p) (RN p)) w.v = w.v) ∧
+      H Paper.localFlux w.lam w.u < H Paper.localFlux w.lam w.v ∧
+      checkRounded p ⟨Paper.localFlux, 19/64⟩ w = true := by
+  have states (u : Triple ℚ) (i j k : ℕ)
+      (fields : CompactStates u ∧ u.1.den = 2^i ∧ u.2.1.den = 2^j ∧ u.2.2.den = 2^k) :
+      CompactDyadicStates u := by
+    refine ⟨fields.1, ?_⟩
+    intro a ha
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl
+    · exact ⟨i, fields.2.1⟩
+    · exact ⟨j, fields.2.2.1⟩
+    · exact ⟨k, fields.2.2.2⟩
+
+  have cases : p = 1 ∨ p = 2 ∨ (3 ≤ p ∧ p ≤ 210) ∨ p = 211 ∨ p = 212 := by omega
+  rcases cases with rfl | rfl | ⟨lo, hi⟩ | high
+  · refine ⟨compactOne, ⟨⟨?_, ?_, 2, ?_⟩, states _ 0 2 1 ?_,
+      states _ 0 1 1 ?_⟩, ?_⟩ <;> decide +kernel
+  · refine ⟨compactTwo, ⟨⟨?_, ?_, 2, ?_⟩, states _ 0 4 0 ?_,
+      states _ 0 3 0 ?_⟩, ?_⟩ <;> decide +kernel
+  · obtain ⟨_, _, _, _, gap, pos⟩ := compactPair_exact lo
+    exact ⟨compactPair p, compactPair_fields lo hi, compactPair_inputs lo,
+      sub_pos.mp (gap.symm ▸ pos), (compactPair_checkRounded_iff lo _).mpr (by decide +kernel)⟩
+  · refine ⟨compactHigh, ⟨⟨by decide +kernel, by decide +kernel, 108, by decide +kernel⟩,
+      states _ 0 105 0 (by decide +kernel), states _ 0 106 0 (by decide +kernel)⟩,
+      ?_, by decide +kernel, ?_⟩
+    · rcases high with rfl | rfl <;> decide +kernel
+    · obtain ⟨_, _, u, v⟩ := compactHigh_trace high
+      rw [checkRounded, decide_eq_true_eq]
+      refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
+      rw [v, u]
+      decide +kernel
+
+/-- One compact witness at each precision works for every bound in the interval. -/
+theorem compactDyadic_false_refutation (p : ℕ) (hp : 1 ≤ p) (cap : p ≤ 212) :
+    ∃ w : Witness, CompactDyadicWitness w ∧ RN p w.lam = w.lam ∧
+      Prod.map (RN p) (Prod.map (RN p) (RN p)) w.u = w.u ∧
+      Prod.map (RN p) (Prod.map (RN p) (RN p)) w.v = w.v ∧
+      H Paper.localFlux w.lam w.u < H Paper.localFlux w.lam w.v ∧
+      ∀ c : ℚ, 19/64 ≤ c → c ≤ 1/3 →
+        let s : Claim := ⟨Paper.localFlux, c⟩
+        check s w = false ∧ checkRounded p s w = true ∧ s.holds := by
+  obtain ⟨w, fields, ⟨step, u, v⟩, inc, hit⟩ := compact_reversal_data p hp cap
+  refine ⟨w, fields, step, u, v, inc, ?_⟩
+  intro c lo hi s
+  rw [checkRounded, decide_eq_true_eq] at hit
+  obtain ⟨pos, hu, hv, ord, drop⟩ := hit
+  have widen {t : Triple ℚ} (box : inBox w.lam (19/64) t) : inBox w.lam c t :=
+    ⟨box.1.trans lo, box.2.1.trans lo, box.2.2.trans lo⟩
+  refine ⟨?_, ?_, (local_holds_iff c).mpr hi⟩
+  · rw [check, decide_eq_false_iff_not]
+    exact fun h => inc.not_ge h.2.2.2.2.le
+  · rw [checkRounded, decide_eq_true_eq]
+    exact ⟨pos, widen hu, widen hv, ord, drop⟩
+
+/-- Necessary precision for uniform agreement at the true local threshold. -/
+theorem compactDyadic_verdict_lower {p : ℕ} (hp : 1 ≤ p)
+    (agree : ∀ w : Witness, CompactDyadicWitness w →
+      checkRounded p ⟨Paper.localFlux, 1/3⟩ w = check ⟨Paper.localFlux, 1/3⟩ w) :
+    213 ≤ p := by
+  by_contra! low
+  obtain ⟨w, fields, _, _, _, _, all⟩ := compactDyadic_false_refutation p hp (by omega)
+  obtain ⟨miss, hit, _⟩ := all (1/3) (by decide +kernel) le_rfl
+  exact Bool.noConfusion (hit.symm.trans ((agree w fields).trans miss))
+
 end CompactReversal
 
 end NumSpec.Edge
