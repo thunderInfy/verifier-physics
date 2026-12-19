@@ -222,6 +222,25 @@ For local Rusanov and rational `ε > 0`, a sufficient
 encoding of −1, 1 and 1 + ε. Every prefix at least that long
 gives an optimum strictly between 1/3 and 1/3 + ε.
 
+At c = 1/2, the minimum height for a local Rusanov counterexample is
+**3** when we choose states freely. Height is the largest absolute numerator
+or positive denominator among the states in lowest terms.
+The pinned decoder needs [**12 slots**](rational-first/README.md), counting
+repeats. After 11 safe slots, +1/3 completes `[−1/3, 1/3, 1/2]`. At λ = 1
+with both neighbors at −1/3, raising the center from 1/3 to 1/2
+**lowers H from 1/9 to 1/12**, violating monotonicity.
+
+For rational c > 1/3, [`localMinHeight`](rational-minimal/README.md) gives
+the least failing height. `localHeightWitness` gives a checked counterexample
+using at most three states within that bound.
+[`localLeast`](rational-least/README.md) gives the shortest prefix length N
+admitting a counterexample. All three return `none` for rational c ≤ 1/3.
+
+For this decoder, the largest safe bound `t_B` on the first B slots
+satisfies [`B(t_B − 1/3) → 4/9`](rational-rate/README.md) as B grows.
+For c = 1/3 + δ, safety at N − 1 and failure at N therefore give
+[δN → 4/9](rational-inverse-rate/README.md) as positive rational δ tends to zero.
+
 A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
 of radius 1 eventually gives only ones. For each finite horizon, some
