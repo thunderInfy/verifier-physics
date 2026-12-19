@@ -12,6 +12,7 @@ LEAN = LOCALITY["LEAN"]
 THRESHOLD = (
     "shift", "gap", "root", "root_spec", "box_iff", "monoAt_iff", "underCFL_iff",
 )
+RADIUS = ("radius_bounds", "small_radius")
 
 
 def module():
@@ -21,6 +22,8 @@ def module():
         LOCALITY["module"](),
         (HERE / "Threshold.lean").read_text(encoding="utf-8"),
         *(f"#print axioms NumSpec.Primitive.Threshold.{name}" for name in THRESHOLD),
+        (HERE / "Radius.lean").read_text(encoding="utf-8"),
+        *(f"#print axioms NumSpec.Primitive.Threshold.{name}" for name in RADIUS),
     ])
 
 
@@ -42,6 +45,7 @@ def main():
     names = (
         *LOCALITY["INHERITED"], *LOCALITY["QUERIES"],
         *(f"Primitive.Threshold.{name}" for name in THRESHOLD),
+        *(f"Primitive.Threshold.{name}" for name in RADIUS),
     )
     expected = [
         f"'NumSpec.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"

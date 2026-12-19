@@ -44,6 +44,42 @@ For c > 1, comparing (0,1/μ,0) to (0,c/μ,0) gives a change of
 −(c−1)²/(2μ) by the axis values. Finally, if c > s★/R, any μ strictly
 between λ and c/s★ violates the box condition.
 
+## Quantitative radius and local agreement
+
+[Radius.lean](Radius.lean) uses the same namespace and baseline hypotheses.
+For any R > 0 and 0 < K < R², `radius_bounds` identifies the sharp all-ratio
+CFL radius r = s★/R of the perturbation H above. With a = δ/R = K²/(16R⁴),
+it proves 0 < a, r < 2a and
+
+    0 ≤ r − a = (F(s★,−s★) − s★²/2) / R² ≤ r²/2 < 2a².
+
+The identity follows by dividing D(s★) = 0 by R². The diagonal bounds on F
+control the numerator, and s★ < 2δ gives the strict upper bounds.
+
+For every λ > 0, independent ε > 0 and ρ > 0, and every finite list of real
+pairs, `small_radius` gives **one flux H and one radius 0 < r < ρ** satisfying
+all of the following.
+
+- H is consistent on all real states, vanishes for p ≤ 0 ≤ q, and satisfies
+  0 ≤ H(p,q) − F(p,q) < ε for all real p,q.
+- For each listed (p₀,q₀) there is a d > 0 such that H = F throughout
+  |p−p₀| < d, |q−q₀| < d.
+- For every c ≥ 0, `Rigidity.UnderCFL H c` holds iff c ≤ r.
+- For every μ > 0, `Primitive.MonoAt H μ` holds iff μ ≤ λ or μ ≥ λ/r.
+- `Primitive.Cost H λ` fails. For some 0 < t < R/2, the isolated peak P
+  of height t at zero is nonnegative and λ|D P j| < 1 at every integer j,
+  yet `T H λ P 0` = −λt²/4 < 0.
+
+Here R = 1/λ. A single application of `Locality.sample_cap` with
+min(ε, R², ρR²) makes K small enough for all the neighborhoods and both
+tolerances. With q = K/R² we have 0 < q < min(1, ρ), so r < 2a = q²/8 < ρ.
+
+Thus even exact agreement near every listed pair and a global error below ε
+allow an arbitrarily small largest CFL bound valid at **all** positive ratios.
+At a **fixed** μ, `MonoAt` asks for comparison on the unit-CFL box of state
+radius 1/μ. That comparison still holds at λ and returns at λ/r, including
+both endpoints. The peak loss occurs at λ itself.
+
 ## Offline replay
 
 From the repository root run
