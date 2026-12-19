@@ -25,8 +25,9 @@ the bound. `half_file` uses [four_attained](../four-file/File.lean) at
 Run uniqueness then rules out a total correct decider (`no_decider`).
 
 The [exact-value result](../adaptive/README.md) concerns a different class
-of fluxes and loss of every positive bound. This comparison result leaves
-randomized policies, symbolic inspection and other finite methods open.
+of fluxes and loss of every positive bound. The
+[randomized extension](../random-order/README.md) rules out a uniform
+acceptance gap and leaves symbolic inspection and other finite methods open.
 
 ## Offline replay
 
