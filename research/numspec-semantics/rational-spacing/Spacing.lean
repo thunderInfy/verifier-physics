@@ -121,7 +121,7 @@ theorem local_levelOptimum_spacing {xs : List ℚ} {x y : ℚ} (hx : 0 < x) (hxy
 
 section Uniform
 
-variable {xs : List ℚ} {n : ℕ} {h : ℚ} (hn : 2 ≤ n) (hh : 0 < h)
+variable {xs : List ℚ} {n : ℕ} {h : ℚ} (hn : 1 ≤ n) (hh : 0 < h)
   (grid : ∀ a ∈ xs, ∃ k : ℕ, k ≤ n ∧ |a| = k * h)
 
 include hn hh grid
@@ -147,12 +147,23 @@ include hm hp hy
 
 theorem local_uniform_iff (c : ℚ) :
     HoldsOn ⟨localFlux, c⟩ xs ↔ c ≤ (n : ℚ) / (3 * n - 2) := by
-  have hn' : (2 : ℚ) ≤ n := by exact_mod_cast hn
-  have hx : 0 < ((n : ℚ) - 1) * h := mul_pos (by linarith) hh
+  have uniformGap := uniform_magnitudeGap hn hh grid
+  rcases hn.eq_or_lt with rfl | hlt
+  · norm_num at hp hy uniformGap ⊢
+    constructor
+    · intro hc
+      have hz : |(0 : ℚ)| ≤ h := by simpa using hh.le
+      rw [← div_self hh.ne']
+      apply secant_bound hc hp hy hp hh hh hz hz hh
+      simp [threeG, abs_of_pos hh, max_eq_left hh.le]
+    · intro hc
+      exact local_spacing_safe le_rfl uniformGap (by simpa using hc)
+  have hn' : (1 : ℚ) < n := by exact_mod_cast hlt
+  have hx : 0 < ((n : ℚ) - 1) * h := mul_pos (sub_pos.mpr hn') hh
   have hxy : ((n : ℚ) - 1) * h < n * h := mul_lt_mul_of_pos_right (by linarith) hh
   have gap : MagnitudeGap xs ((((n : ℚ) - 1) * h) / (n * h)) := by
     rw [mul_div_mul_right _ _ hh.ne']
-    exact uniform_magnitudeGap hn hh grid
+    exact uniformGap
   rw [local_spacing_iff hx hxy gap hm hp hy,
     show (n : ℚ) * h + 2 * ((n - 1) * h) = (3 * n - 2) * h by ring,
     mul_div_mul_right _ _ hh.ne']
@@ -163,9 +174,9 @@ theorem local_levelOptimum_uniform :
 
 end Uniform
 
-theorem uniform_cutoff_error {n : ℕ} (hn : 2 ≤ n) :
+theorem uniform_cutoff_error {n : ℕ} (hn : 1 ≤ n) :
     (n : ℚ) / (3 * n - 2) - 1 / 3 = 2 / (3 * (3 * n - 2)) := by
-  have hn' : (2 : ℚ) ≤ n := by exact_mod_cast hn
+  have hn' : (1 : ℚ) ≤ n := by exact_mod_cast hn
   have hd : 3 * (n : ℚ) - 2 ≠ 0 := by linarith
   rw [div_sub_div _ _ hd (by norm_num : (3 : ℚ) ≠ 0), mul_comm (3 * (n : ℚ) - 2) 3]
   congr 1

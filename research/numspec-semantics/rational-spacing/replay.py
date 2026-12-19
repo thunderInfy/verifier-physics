@@ -15,7 +15,10 @@ SPACING = (
     "uniform_magnitudeGap", "local_uniform_iff", "local_levelOptimum_uniform",
     "uniform_cutoff_error",
 )
-GRID = ("Paper.localFlux [-2, -1, 0, 1, 2]", "some (1 / 2)")
+GRIDS = (
+    ("Paper.localFlux [-2, -1, 0, 1, 2]", "some (1 / 2)"),
+    ("Paper.localFlux [-1, 0, 1]", "some 1"),
+)
 
 
 def main():
@@ -28,9 +31,9 @@ def main():
     inherited = GAP["OPTIMUM"] + GAP["STRICT"] + GAP["THREE"] + GAP["GAP"]
     requested = GAP["COMPLETE"] + tuple(f"NumSpec.Edge.{name}" for name in inherited + SPACING)
     reports = GAP["CHECKER"] + requested
-    examples = GAP["EXAMPLES"] + (GRID,)
+    examples = GAP["EXAMPLES"] + GRIDS
     if (len(reports) - len(SPACING) != 57 or len(reports) != 64 or len(set(reports)) != 64
-            or len(examples) != 5 or len(dict(examples)) != 5):
+            or len(examples) != 6 or len(dict(examples)) != 6):
         sys.exit("Unexpected replay inventory.")
 
     sources = [BASE / "Checker.lean"] + [

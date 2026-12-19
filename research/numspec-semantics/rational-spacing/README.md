@@ -1,6 +1,6 @@
 # Sharp local Rusanov cutoff on a uniform state grid
 
-For a natural number `n ≥ 2` and rational scale `h > 0`, the grid
+For a natural number `n ≥ 1` and rational scale `h > 0`, the grid
 `−nh, …, −h, 0, h, …, nh` preserves order for the
 [local Rusanov flux](../Checker.lean) exactly when
 
@@ -42,8 +42,20 @@ For `0 < x < y` and `ρ = x/y`, inclusion of `−x, x, y` suffices for
 sharpness by [restriction to three states](../rational-three/Three.lean).
 `local_spacing_iff` gives the equivalent cutoff `y / (y + 2x)`.
 On the grid, `j < k ≤ n` implies `nj ≤ n(k−1) ≤ (n−1)k`, giving
-`ρ = (n−1)/n`. The two `local_levelOptimum` corollaries identify the
-[optimizer](../rational-optimum/Optimum.lean) values in these sharp cases.
+`ρ = (n−1)/n`. For `n ≥ 2`, take `x = (n−1)h` and `y = nh`.
+
+At `n = 1`, the required triple of states degenerates to `0, 0, h`.
+The list must contain `0` and `h` and may also contain `−h`. The only
+magnitudes are `0` and `h`, so `ρ = 0` gives safety through `c = 1`.
+For sharpness, change the center from `0` to `h` with both neighbors
+fixed at `0`. Each neighbor contributes `g(h) − g(0) = h²`. At step
+ratio `c/h`, the update changes by `h(1 − c)`, which is negative for
+`c > 1`. The two-state list `[−h, h]` omits zero and is covered separately
+by [`local_two_iff`](../rational-three/Three.lean).
+
+The two `local_levelOptimum` corollaries identify the
+[optimizer](../rational-optimum/Optimum.lean) values for the spacing
+and uniform grid cutoffs.
 
 ## Offline replay
 
@@ -59,5 +71,5 @@ uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/r
 [gap module](../rational-gap/replay.py) and runs
 `lean -j1 -DwarningAsError=true --stdin`. It requires all 57 inherited
 axiom reports, seven new reports listing only `propext`, `Classical.choice`
-and `Quot.sound`, the four inherited evaluations and the optimizer result
-`some (1 / 2)` for `[-2, -1, 0, 1, 2]`, in order.
+and `Quot.sound`, the four inherited evaluations and the optimizer results
+`some (1 / 2)` for `[-2, -1, 0, 1, 2]` and `some 1` for `[-1, 0, 1]`, in order.
