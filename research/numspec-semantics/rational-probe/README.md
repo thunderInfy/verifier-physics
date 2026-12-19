@@ -14,6 +14,85 @@ the CFL box. Only `HoldsOn` restricts the triple coordinates to the list.
 The minimum counts physical state values. It gives no lower bound on
 decision algorithms, check counts or running time.
 
+## Check one proposal
+
+From `research/numspec-semantics`, set `LEAN_PACKAGES` to the absolute
+directory of prebuilt packages for the [pinned Lean](../../../lean/lean-toolchain).
+The [command](probe.py) uses the offline environment and input parser from
+[rational-check](../rational-check/check.py).
+
+```sh
+export LEAN_PATH="$(printf '%s\n' "$LEAN_PACKAGES"/*/.lake/build/lib/lean | paste -sd: -)"
+python3 -B rational-probe/probe.py 1/3
+python3 -B rational-probe/probe.py 1/2
+```
+
+| Argument | Standard output | Exit |
+| --- | --- | --- |
+| `1/3` | `monotonicity=holds c=1/3` | 0 |
+| `1/2` | `monotonicity=refuted c=1/2` | 1 |
+| `8/23` | `monotonicity=refuted c=8/23` | 1 |
+
+Supply exactly one reduced positive ASCII fraction `p/q` with 1 to 32
+digits per component, no leading zeros and no whitespace. Each verdict
+prints one line with the exact fraction and leaves standard error empty.
+Exit 2 gives a diagnostic on standard error and no verdict for invalid
+input, setup or process failure, a 180-second timeout or unexpected output.
+
+The verdict concerns real monotonicity of `Paper.localFlux` at the supplied
+bound. The probe constructs its own witness and takes no file or depth.
+The separate `explain.py` command [diagnoses](../rational-diagnosis/Diagnosis.lean)
+a supplied file and its witness. A file diagnosis alone need not decide
+monotonicity.
+
+### What the kernel checks
+
+Each invocation that returns a verdict builds a fresh theorem named
+`proposalVerdict`. For `1/3` its statement is
+
+```lean
+theorem proposalVerdict :
+    unpackProposal [49, 47, 51] = some (1/3) ∧
+      (⟨Paper.localFlux, (1/3)⟩ : Claim).holds
+```
+
+Python proposes a refutation flag using `3*p > q`. Lean must prove
+`probeProposal [49, 47, 51] = some ((1/3), false)` by `decide +kernel`
+and apply `probeProposal_false_iff`. For a proposed refutation the equality
+requires `true` and `probeProposal_true_iff` gives the negation of the real
+claim alongside the decoding equality. A wrong value or flag fails the
+proof.
+
+The context uses the [gap sources](../rational-gap/replay.py) and selected
+declarations from the [scanner](../rational-unpack/Unpack.lean),
+[decoder](../rational-proposal/Proposal.lean),
+[refutation proof](../rational-refutation/Refutation.lean) and
+[probe](Probe.lean). The command runs
+`lean -j1 -DwarningAsError=true --stdin` and requires success, empty standard
+error and exactly seven ordered `#print axioms` reports. The three reports
+from [Checker.lean](../Checker.lean) precede those for `probeProposal`,
+`probeProposal_true_iff`, `probeProposal_false_iff` and `proposalVerdict`.
+Each lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+The proof starts at a Lean list of natural numbers. We trust the OS and
+Python to recover the original argument with `os.fsencode`, enforce the
+65-byte limit, translate the bytes and parsed integers into decimal
+literals, assemble the intended statement from the versioned sources and
+report the checked result. We also trust the pinned Lean environment and
+process transport. The candidate comparison supplies no proof.
+
+### Focused tests
+
+Run the [tests](test_probe.py) from the same directory. The first command
+checks argument handling, generated statements, output and failures. The
+second also runs two Lean batches covering the three examples above, the
+32-digit case below and deliberate errors in the flag and matched value.
+
+```sh
+python3 -B -O rational-probe/test_probe.py
+RUN_LEAN=1 python3 -B -O rational-probe/test_probe.py
+```
+
 ## Why three suffice
 
 Write `M = 10^32 − 1` and `z = (M − 1)/M`. The list `probeLevels` is
@@ -70,8 +149,7 @@ A failed check on an arbitrary witness only rules out that witness.
 Here the denominator bound guarantees that this particular witness
 would refute any decoded bound where the real claim fails. This makes
 a negative result conclusive. A positive result establishes a physical
-refutation even when a first failing prefix cannot be certified within
-the depth cap.
+refutation.
 
 ## Offline replay
 
