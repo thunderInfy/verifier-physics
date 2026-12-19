@@ -56,8 +56,31 @@ for proposals and states, or 33 for `lam`. The
 
 Acceptance (exit 0) refutes monotonicity for the local Rusanov flux and
 confirms the least failing prefix `N` in 1 through 64. Rejection (exit 1)
-only rules out this certificate. Exit 2 gives no verdict and distinguishes
-invalid input from a replay error on stderr. Within the proposal limits,
+can occur even for a valid counterexample. For example, try
+[late.json](late.json) at the same proposal.
+
+```sh
+python3 -B rational-roundtrip/check.py 1/2 rational-roundtrip/late.json
+```
+
+```text
+rejected c=1/2 N=24 checker_calls=14
+```
+
+Compared with [half.json](../rational-check/half.json), `late.json` doubles
+each state and halves the step ratio. This preserves the order and the CFL
+bound. The updates are `H(u) = -1/6` and `H(v) = -2/9`, a drop of `1/18`.
+The witness has depth 24, but the first failure was at 12. The checker
+spends one call on the supplied witness and 13 more finding an earlier
+failure.
+
+A rejection after one call can indicate an incorrect depth or a failed
+witness check. Declaring depth 23 in `late.json` gives the first case.
+Setting the step ratio to zero gives the second. Rejection alone never
+establishes monotonicity.
+
+Exit 2 gives no verdict and distinguishes invalid input from a replay error
+on stderr. Within the proposal limits,
 some compact file succeeds exactly when `c > 8/23` under the
 [64-slot cap](../rational-cap/README.md). The [sharp bound on real states](../README.md)
 is **1/3**.

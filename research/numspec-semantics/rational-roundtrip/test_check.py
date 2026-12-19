@@ -1,7 +1,9 @@
 """Focused transport and transcript tests. Set RUN_LEAN=1 for a single real batch."""
 
 from contextlib import redirect_stderr, redirect_stdout
+from fractions import Fraction
 from io import StringIO
+import json
 import os
 from pathlib import Path
 import runpy
@@ -12,12 +14,47 @@ from unittest.mock import mock_open, patch
 
 import check
 
+HALF_FILE = check.BASE / "rational-check/half.json"
+LATE_FILE = Path(__file__).with_name("late.json")
+LATE_LINE = b"some 1/2 24 false 14 12\n"
+
 
 def invoke(*args):
     out, err = StringIO(), StringIO()
     with redirect_stdout(out), redirect_stderr(err):
         status = check.main(args)
     return status, out.getvalue(), err.getvalue()
+
+
+class Witnesses(unittest.TestCase):
+    def test_rescaled_drop(self):
+        def flux(p, q):
+            return (p**2 + q**2) / 4 - max(abs(p), abs(q)) * (q - p) / 2
+
+        def update(lam, triple):
+            left, center, right = triple
+            return center - lam * (flux(center, right) - flux(left, center))
+
+        def check_drop(data, expected_depth, drop):
+            depth, ratio, lower, upper = json.loads(data)
+            lam = Fraction(*ratio)
+            u = tuple(Fraction(*x) for x in lower)
+            v = tuple(Fraction(*x) for x in upper)
+            self.assertEqual(depth, expected_depth)
+            self.assertGreater(lam, 0)
+            for x, y in zip(u, v):
+                self.assertLessEqual(x, y)
+            for x in u + v:
+                self.assertLessEqual(lam * abs(x), Fraction(1, 2))
+            self.assertEqual(update(lam, u) - update(lam, v), drop)
+            return lam, u + v
+
+        late = LATE_FILE.read_bytes()
+        self.assertEqual(late, b"[24,[1,2],[[2,3],[-1,1],[2,3]],[[2,3],[-2,3],[2,3]]]\n")
+        lam, states = check_drop(HALF_FILE.read_bytes(), 12, Fraction(1, 36))
+        scaled_lam, scaled_states = check_drop(late, 24, Fraction(1, 18))
+        self.assertEqual(scaled_lam, lam / 2)
+        self.assertEqual(scaled_states, tuple(2 * x for x in states))
 
 
 class Transport(unittest.TestCase):
@@ -131,7 +168,7 @@ class Transcript(unittest.TestCase):
                          (0, "accepted c=1/2 N=12 checker_calls=31\n"))
         self.assertEqual(self.run_cli(self.reports + b"some 1/3 12 false 1 6\n", arg=b"1/3")[:2],
                          (1, "rejected c=1/3 N=12 checker_calls=1\n"))
-        self.assertEqual(self.run_cli(self.reports + b"some 1/2 24 false 14 12\n")[:2],
+        self.assertEqual(self.run_cli(self.reports + LATE_LINE)[:2],
                          (1, "rejected c=1/2 N=24 checker_calls=14\n"))
 
     def test_fail_closed(self):
@@ -162,7 +199,9 @@ class Transcript(unittest.TestCase):
         fixtures = check.BASE / "rational-export"
         with patch.object(sys, "path", [str(fixtures), *sys.path]):
             controls = runpy.run_path(str(fixtures / "test_export.py"))
-        half = controls["HALF"]
+        half = HALF_FILE.read_bytes()
+        self.assertEqual(half, controls["HALF"])
+        late = LATE_FILE.read_bytes()
         high, low = controls["C_HI"], controls["C_LO"]
         cases = (
             (b"2/4", half, None),
@@ -170,6 +209,9 @@ class Transcript(unittest.TestCase):
             (b"1/2", b"[" + b"9" * 4095, None),
             (b"1/2", half[:-1], None),
             (b"1/2", half, ("1/2", 12, True, 31)),
+            (b"1/2", late, ("1/2", 24, False, 14)),
+            (b"1/2", late.replace(b"[24,", b"[23,", 1), ("1/2", 23, False, 1)),
+            (b"1/2", late.replace(b"[1,2]", b"[0,1]", 1), ("1/2", 24, False, 1)),
             (high.encode(), controls["HI"], (high, 62, True, 1191)),
             (low.encode(), controls["HI"], (low, 62, False, 1)),
         )
@@ -184,7 +226,9 @@ class Transcript(unittest.TestCase):
         self.assertTrue(run.stdout.startswith(self.reports))
         lines = run.stdout[len(self.reports):].splitlines(keepends=True)
         self.assertEqual(len(lines), len(cases))
-        for (arg, _, expected), line in zip(cases, lines):
+        for (arg, data, expected), line in zip(cases, lines):
+            if (arg, data) == (b"1/2", late):
+                self.assertEqual(line, LATE_LINE)
             self.assertEqual(check.decision(line, arg), expected)
 
 
