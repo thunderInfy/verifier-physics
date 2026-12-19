@@ -23,6 +23,10 @@ These two proofs have separate replay commands outside the 68-source combined re
   `F(1,−1)` is `[3/4, 3/2]`.
 
 For four rational values, [check synthesis and exact digit-tree representability](four-guide/README.md).
+The [four-observation file theorem](four-file/README.md) gives the best
+attainable radius for feasible data in either literal layout.
+[Run the worked example](four-guide/README.md#why-a-refuted-proposal-still-gets-a-certificate)
+to see why the checker can refute 1/2 and still certify a sharp 2/5.
 
 ## Check the file and compare the output
 

@@ -41,6 +41,81 @@ Equality of meanings says nothing about literal syntax, checker acceptance
 after recompiling the tree, parser completeness, acceptance of arbitrary
 files, efficiency or physical validity.
 
+## Why a refuted proposal still gets a certificate
+
+The [pipeline](../pipeline/README.md) first finds the sharp CFL radius for
+the expression. It refutes the proposed **1/2** if that exceeds the radius.
+Fix A = B = 1/2 and C = 0. The [file theorem's cost formula](../four-file/README.md)
+then has a = b = z = 0, so D = m = 0 and **cost = max(1, W)**.
+
+Spell zero as `uL-uL` and set `X=max(uL,uL-uL)`, `Y=max(uL-uL-uR,uL-uL)`,
+`E=(X^2+Y^2)/2` and `R=X*Y`. Use F = E + (W − 1)R. At (1,−1) we get
+E = R = 1, so F = W. At the other three observations R vanishes, leaving
+A, B and C unchanged.
+
+At step ratio λ = 1/2 the proposed CFL box is [−1,1]³. Hold both neighbors
+at −1 and raise the center u from 1/2 to 1.
+
+| W | Hand spelling | Sharp radius 1/cost | Proposal 1/2 | H at center 1/2 | H at center 1 |
+| --- | --- | --- | --- | --- | --- |
+| 11/8 | `E+R/2-R/8` | 8/11 | holds | 3/32 | 5/16 |
+| 5/2 | `E+R+R/2` | 2/5 | refuted | −3/16 | −1/4 |
+
+Since F(−1,u) = 0 along this change, the update simplifies to
+
+```text
+H(−1,u,−1) = u − F(u,−1)/2 = u − (u² + 1)/4 − (W − 1)u/2.
+```
+
+One drop refutes 1/2 in the second row. One rise in the first row cannot
+prove monotonicity for every ordered pair. The [checker's sharpness
+theorem](../pipeline/Pipeline.lean) gives both the universal guarantee
+through the certified radius and failure above it at every fixed λ > 0.
+So the second file still certifies **2/5**, even though 1/2 is too large.
+[`four_false_proposal`](../four-file/File.lean) gets the same radius and
+verdict from a different tuple (3/4, 3/4, −1/2, 2).
+
+Expanding the abbreviations gives these two expressions in table order.
+
+```text
+(max(uL,uL-uL)^2+max(uL-uL-uR,uL-uL)^2)/2+max(uL,uL-uL)*max(uL-uL-uR,uL-uL)/2-max(uL,uL-uL)*max(uL-uL-uR,uL-uL)/8
+(max(uL,uL-uL)^2+max(uL-uL-uR,uL-uL)^2)/2+max(uL,uL-uL)*max(uL-uL-uR,uL-uL)+max(uL,uL-uL)*max(uL-uL-uR,uL-uL)/2
+```
+
+Run [examples.py](examples.py) from the repository root with the
+[pinned Lean](../../../lean/lean-toolchain) and prebuilt libraries under
+`lean/.lake/packages/*/.lake/build/lib/lean` or set `LEAN_PATH` to their
+absolute directories.
+
+```sh
+uv run --offline --no-project --no-python-downloads python3 -B research/numspec-semantics/four-guide/examples.py
+```
+
+The script checks the observations and updates with exact fractions.
+It reads [local.json](../../../papers/sclit-2027/local.json) once and
+checks each hand spelling in two temporary files. Using `"claims": {}`
+changes only the verdict to `proposal=absent`. The radius and all three
+printed triples stay identical. Both literal layouts require the header
+`Local Rusanov flux for Burgers` even though these formulas differ from
+local Rusanov. The checker certifies the expression. These examples
+provide no general serializer or numerical accuracy guarantee.
+
+## From tree meanings to files
+
+`tree_iff` stops at equality of real values. Getting a certified file takes
+further steps.
+
+* [Text completeness](../text-complete/README.md) proves that each tree's
+  spelling parses back to that tree and characterizes feasible translations.
+* [Checked spelling](../checked-spelling/README.md) gives a spelling for
+  representable synthesis results that passes discovery with the same radius.
+  Recompilation may change the certificate rays.
+* [Byte roundtrip](../byte-roundtrip/README.md) recovers the flag and tree
+  for either literal layout. Decoding alone gives no monotonicity verdict.
+* [The four-observation file theorem](../four-file/README.md) gives one tree
+  and one optimal certificate for both layouts and characterizes attainable
+  positive bounds. It makes no claim about arbitrary JSON.
+
 ## Combined offline replay
 
 From the repository root with the pinned Lean toolchain and prebuilt
