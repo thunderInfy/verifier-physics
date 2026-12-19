@@ -22,6 +22,8 @@ These two proofs have separate replay commands outside the 68-source combined re
   and `F(−1,1) = −1/2` at the optimal radius `1/2`, the exact range of
   `F(1,−1)` is `[3/4, 3/2]`.
 
+For four rational values, [check synthesis and exact digit-tree representability](four-guide/README.md).
+
 ## Check the file and compare the output
 
 From the repository root, use `uv`, Python 3, the [pinned Lean](../../lean/lean-toolchain)
