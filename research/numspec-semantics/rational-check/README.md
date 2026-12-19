@@ -27,9 +27,10 @@ exactly `[N,lam,u,v]` as in [half.json](half.json).
 - `lam` is the step ratio. Each of `u` and `v` is an array of three states.
   Encode every ratio and state as a reduced pair of JSON integers
   `[numerator,denominator]` with a positive denominator. Use `[0,1]` for zero.
-- Each rational component, including those of the bound, has at most 32
-  decimal digits excluding a minus sign. Negative zero, floats, nonfinite
-  values, booleans, strings and extra fields are unsupported.
+- The numerator and denominator of `c` and of each state are limited to 32
+  decimal digits each. Only `lam` allows 33 digits per component. A minus
+  sign does not count. Negative zero, floats, nonfinite values, booleans,
+  strings and extra fields are unsupported.
 
 ## Verdicts and checker calls
 
@@ -61,6 +62,23 @@ The depth-24 [control](../rational-center-validation/replay.py) uses
 ```json
 [24,[1,2],[[2,3],[-1,1],[2,3]],[[2,3],[-2,3],[2,3]]]
 ```
+
+### One step ratio at two bounds
+
+Use the same certificate file for both bounds below.
+
+```json
+[62,[173913043478260869565217391304315,399999999999999999999999999999924],[[3,4],[-4,5],[3,4]],[[3,4],[-3,4],[3,4]]]
+```
+
+| Bound | `p/q` | `23p - 8q` | Verdict | Checker calls |
+| --- | --- | ---: | --- | ---: |
+| `c_hi` | `34782608695652173913043478260863/99999999999999999999999999999981` | 1 | Accepted | 1191 |
+| `c_lo` | `34782608695652173913043478260865/99999999999999999999999999999987` | -1 | Rejected | 1 |
+
+Here `lam = 5 * c_hi / 4` has two 33-digit components. At the middle
+state of `u`, the product `lam * 4/5 = c_hi` reaches the box boundary.
+It exceeds `c_lo`, so the same witness fails the box check there.
 
 ## What Lean proves
 

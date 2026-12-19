@@ -14,6 +14,7 @@ LEAN = BASE.parents[1] / "lean"
 MAX_BYTES = 4096
 MAX_DEPTH = 64
 MAX_DIGITS = 32
+MAX_RATIO_DIGITS = 33
 
 THEOREM = """
 open NumSpec NumSpec.Edge
@@ -41,8 +42,8 @@ def parse_bound(text):
 
 
 def parse_integer(token):
-    if token == "-0" or len(token.removeprefix("-")) > MAX_DIGITS:
-        raise ValueError("expected canonical integers of at most 32 digits")
+    if token == "-0" or len(token.removeprefix("-")) > MAX_RATIO_DIGITS:
+        raise ValueError(f"expected canonical integers of at most {MAX_RATIO_DIGITS} digits")
     return int(token)
 
 
@@ -56,15 +57,17 @@ def array(value, size):
     return value
 
 
-def pair(value):
+def pair(value, max_digits):
     p, q = array(value, 2)
     if type(p) is not int or type(q) is not int or q <= 0 or gcd(p, q) != 1:
         raise ValueError("expected a reduced integer pair with positive denominator")
+    if abs(p) >= 10**max_digits or q >= 10**max_digits:
+        raise ValueError(f"expected at most {max_digits} digits per component")
     return p, q
 
 
 def triple(value):
-    return tuple(pair(x) for x in array(value, 3))
+    return tuple(pair(x, MAX_DIGITS) for x in array(value, 3))
 
 
 def read_certificate(path):
@@ -80,7 +83,7 @@ def read_certificate(path):
     depth, lam, u, v = array(value, 4)
     if type(depth) is not int or not 1 <= depth <= MAX_DEPTH:
         raise ValueError("expected integer depth between 1 and 64")
-    return depth, pair(lam), triple(u), triple(v)
+    return depth, pair(lam, MAX_RATIO_DIGITS), triple(u), triple(v)
 
 
 def evaluation(bound, depth, lam, u, v):

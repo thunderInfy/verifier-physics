@@ -19,9 +19,10 @@ class Inputs(unittest.TestCase):
         large = "9" * 32
         self.assertEqual(check.parse_bound("1/1"), (1, 1))
         self.assertEqual(check.parse_bound(f"{large}/1"), (int(large), 1))
+        self.assertEqual(check.parse_bound(f"1/{large}"), (1, int(large)))
         for bad in ("", "1", "0/1", "1/0", "-1/2", "+1/2", "1/-2", "01/2", "1/02",
                     "2/4", "1/2/3", " 1/2", "1/2\n", "１/2", "1/٢", "1/2\n#eval 0",
-                    f"{large}9/1", f"1/{large}9"):
+                    "1.0/1", "1/1e0", "-0/1", "1/-0", f"{large}9/1", f"1/{large}9"):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 check.parse_bound(bad)
 
@@ -44,14 +45,45 @@ class Inputs(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.parse(data + b" ")
 
+    def test_ratio_width(self):
+        n, _, u, v = json.loads(HALF.read_bytes())
+        for big in (10**32, 10**33 - 1):
+            for lam in ([big, 1], [-big, 1], [1, big], [-big, big - 1]):
+                with self.subTest(lam=lam):
+                    data = json.dumps([n, lam, u, v]).encode()
+                    self.assertEqual(self.parse(data)[1], tuple(lam))
+
+    def test_state_width(self):
+        big = 10**32 - 1
+        for group in (2, 3):
+            for slot in range(3):
+                record = json.loads(HALF.read_bytes())
+                for state in ([big, 1], [-big, 1], [1, big]):
+                    with self.subTest(group=group, slot=slot, state=state):
+                        record[group][slot] = state
+                        self.assertEqual(self.parse(json.dumps(record).encode())[group][slot],
+                                         tuple(state))
+                for state in ([10**32, 1], [-10**32, 1], [1, 10**32]):
+                    with self.subTest(group=group, slot=slot, state=state):
+                        record[group][slot] = state
+                        with self.assertRaises(ValueError):
+                            self.parse(json.dumps(record).encode())
+
+    def test_integer_cap_before_conversion(self):
+        with patch.object(check, "int", create=True) as convert:
+            for token in ("9" * 34, "-" + "9" * 34, "-0"):
+                with self.subTest(token=token), self.assertRaises(ValueError):
+                    check.parse_integer(token)
+            convert.assert_not_called()
+
     def test_shapes_and_types(self):
         n, lam, u, v = json.loads(HALF.read_bytes())
         bad = [None, {}, "[]", [], [n, lam, u], [n, lam, u, v, {}],
                [n, lam, u[:2], v], [n, lam, u, v + [lam]], [n, lam, u, [1, 2, 3]]]
-        bad += [[x, lam, u, v] for x in (True, False, "12", 12.0, 0, -1, 65)]
+        bad += [[x, lam, u, v] for x in (True, False, "12", 12.0, 0, -1, 65, 10**32, 10**33)]
         for x in (1, "1/1", {}, [], [1], [1, 2, 3], [0, 2], [2, 4], [-2, 4],
                   [1, 0], [1, -2], [True, 1], [1, True], [None, 1], [1, 1.0],
-                  ["1)\n#eval 0", 1], [-10**32, 1], [1, 10**32]):
+                  ["1)\n#eval 0", 1], [1.0, 1], [10**33, 1], [-10**33, 1], [1, 10**33]):
             bad.extend(([n, x, u, v], [n, lam, [x, *u[1:]], v], [n, lam, u, [*v[:2], x]]))
         for value in bad:
             with self.subTest(value=value), self.assertRaises(ValueError):
@@ -62,6 +94,7 @@ class Inputs(unittest.TestCase):
         bad = [b"", b"\xff", b"[" * 1900 + b"]" * 1900, half + b"[]", half + b"#eval 0"]
         bad.extend(half.replace(b"-1", token, 1) for token in
                    (b"NaN", b"Infinity", b"-Infinity", b"1e0", b"-0", b"01", b"+1"))
+        bad.append(half.replace(b"[1,1]", b"[-0,1]", 1))
         for data in bad:
             with self.subTest(data=data[:40]), self.assertRaises(ValueError):
                 self.parse(data)
