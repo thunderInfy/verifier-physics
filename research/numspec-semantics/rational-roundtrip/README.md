@@ -30,6 +30,54 @@ The proofs cover Lean lists of naturals. They trust external I/O, including
 argument encoding, Python's transfer of fixture bytes and writing the
 exporter's final LF.
 
+## Check a supplied file
+
+Run [check.py](check.py) from `research/numspec-semantics` with the
+[pinned Lean](../../../lean/lean-toolchain) and prebuilt packages. Set
+`LEAN_PATH` as [below](#offline-replay) if the packages are outside
+`lean/.lake/packages`.
+
+```sh
+python3 -B rational-roundtrip/check.py 1/2 rational-check/half.json
+```
+
+```text
+accepted c=1/2 N=12 checker_calls=31
+```
+
+Supply the proposal separately as a positive reduced ASCII fraction `p/q`
+without signs, leading zeros or a final LF. The compact file spells
+`[N,lam,u,v]` in ASCII with **exactly one final LF** and no other whitespace.
+Write the step ratio `lam` and each of the three states in each triple as
+a reduced `[numerator,denominator]` with positive denominator, no leading
+zeros and zero written as `[0,1]`. Each component has at most 32 digits
+for proposals and states, or 33 for `lam`. The
+[older checker](../rational-check/README.md) still accepts JSON whitespace.
+
+Acceptance (exit 0) refutes monotonicity for the local Rusanov flux and
+confirms the least failing prefix `N` in 1 through 64. Rejection (exit 1)
+only rules out this certificate. Exit 2 gives no verdict and distinguishes
+invalid input from a replay error on stderr. Within the proposal limits,
+some compact file succeeds exactly when `c > 8/23` under the
+[64-slot cap](../rational-cap/README.md). The [sharp bound on real states](../README.md)
+is **1/3**.
+
+The kernel checks the generic implication `replayPair_sound`. For a supplied
+pair, the command trusts the OS and Python to recover POSIX argument bytes
+with `os.fsencode`, read the file in binary mode, enforce the 65-byte and
+4096-byte limits and send both lists as decimal literals to the pinned Lean
+process. Lean handles both decoders. The concrete verdict relies on Lean's
+`#eval` and printing, plus Python's process handling, transcript checks
+and reporting. The command requires all 114 ordered axiom reports, one
+result line, empty stderr and successful completion within 180 seconds.
+Python compares the returned fraction to the argument byte for byte.
+For `d` distinct states in the preceding prefix, the checker makes at most
+`1 + d * (d - 1)` calls and must reach that count on acceptance.
+
+Run the [fast tests](test_check.py) with
+`python3 -B -O rational-roundtrip/test_check.py`. Set `RUN_LEAN=1` to include
+the real controls in one Lean process.
+
 ## Offline replay
 
 From the repository root, set `LEAN_PACKAGES` to the absolute directory of

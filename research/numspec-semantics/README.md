@@ -14,6 +14,14 @@ It also confirms that `N=12` is the least failing decoded prefix length.
 Replay makes **31 checker calls**, one for the witness and 30 to rule out
 failure in the first 11 slots.
 
+The [compact checker](rational-roundtrip/README.md#check-a-supplied-file)
+passes both inputs to Lean as bytes. With the pinned toolchain and prebuilt
+packages, run this from the repository root.
+
+```sh
+python3 -B research/numspec-semantics/rational-roundtrip/check.py 1/2 research/numspec-semantics/rational-check/half.json
+```
+
 **[Follow the proofs and replay them together](burgers/README.md)** for flux
 synthesis, sharp CFL one and cumulative bounds.
 
