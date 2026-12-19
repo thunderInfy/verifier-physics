@@ -1,0 +1,122 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=1.15in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Finding sharp Courant bounds and constructing optimal fluxes in NumSpec}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\bfseries\LARGE\@title\par}
+    \medskip Working draft
+  \end{center}}
+\makeatother
+\linespread{1.04}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\maketitle
+\section{Two updates for the same cell}\label{sec:rus}
+
+Keep both neighbors of a grid cell at \(-2/5\) and increase the
+central value from \(2/5\) to \(1/2\). Take \(\Delta t/\Delta x=1\).
+With one numerical flux the updated value falls from \(2/25\) to
+\(1/20\). With another it rises from \(2/25\) to \(9/100\).
+Yet the two fluxes agree at \((1,0)\), \((0,-1)\) and \((-1,1)\).
+They even agree everywhere on both axes and both diagonals.
+What changes between the two calculations?
+
+For Burgers' equation the physical flux is \(f(x)=x^2/2\).
+A real two-point numerical flux \(F\) is consistent if
+\(F(x,x)=f(x)\) for every real \(x\). The finite-volume
+update~\cite{leveque2002} with step ratio \(\lambda=\Delta t/\Delta x>0\) is
+\[
+ H_\lambda(l,x,r)=x+\lambda\big(F(l,x)-F(x,r)\big).
+\]
+The first flux is the local Rusanov flux~\cite{rusanov1961}
+\[
+ L(p,q)=\frac{p^2+q^2}{4}-\max\{|p|,|q|\}\frac{q-p}{2}.
+\]
+For the second flux \(S\) we need only its values on opposite signs
+for now. For \(p,q\ge0\), \(S(p,-q)=3(p^2+q^2)/4\) and
+\(S(-p,q)=-(p^2+q^2)/4\).
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Flux & Center \(x\) & \(F(-2/5,x)\) & \(F(x,-2/5)\) & Updated value\\
+\midrule
+Either & \(2/5\) & \(-2/25\) & \(6/25\) & \(2/25\)\\
+\(L\) & \(1/2\) & \(-49/400\) & \(131/400\) & \(1/20\)\\
+\(S\) & \(1/2\) & \(-41/400\) & \(123/400\) & \(9/100\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first row both pairs of states lie on \(p=-q\). Raising the center
+moves both pairs off that line. For \(L\) the speed at each interface
+rises from \(2/5\) to \(1/2\). In the second row the common quadratic
+term is \(41/400\) and the speed term has magnitude
+\((1/2)(9/10)/2=90/400\). Thus the update is
+\(1/2-(90+90)/400=1/20\). The amount subtracted has grown from
+\(0.32\) to \(0.45\), more than the increase of \(0.10\) in the
+center. For \(S\) it grows only to \(0.41\).
+
+For a Courant--Friedrichs--Lewy (CFL) bound \(c\ge0\), we ask whether
+\begin{equation}
+ u,v\in[-c/\lambda,c/\lambda]^3,\quad u\le v
+ \quad\Longrightarrow\quad H_\lambda(u)\le H_\lambda(v),
+ \label{eq:order}
+\end{equation}
+where \(u\le v\) means coordinate by coordinate. The example refutes
+\(1/2\) for \(L\). A single pair cannot tell us the sharp bound for
+\(L\) or prove monotonicity for \(S\).
+
+We consider two problems. Given the formula for \(L\), find its sharp
+bound. Given only the three flux values, construct a consistent flux
+with the largest possible bound. The answers are \(1/3\) and \(1/2\),
+respectively. The second problem gives the formula for \(S\).
+
+\input{forward}
+\input{inverse}
+
+\section{What the formal checks establish}
+
+Lean checks proofs of formal statements. For each problem a separate
+reading of a mathematical excerpt supplied a target statement with its
+own definitions of the update and admissible inputs. We prove each
+target by relating these definitions to those in the formal proofs.
+
+The first target specifies the local speed and asks for monotonicity
+when \(0<c\le1/3\) and a strict drop for every \(c>1/3\), in both
+cases for each \(\lambda>0\). The file calculation supplies both parts.
+The second target takes the general statement in
+Section~\ref{sec:inverse} from our draft. It asks for the equivalence,
+the attained maximum and one piecewise quadratic optimizer for all
+scales. It allows a finite choice of polynomials of total degree at
+most two, with no restriction on the shape of the pieces. Our proof
+uses six pieces. The numerical illustration and agreement on the rays
+have separate proofs.
+
+These checks test one translation of each excerpt. Readers still
+have to judge the translation. In particular, a proof of the second
+target does not verify the prose or establish independent discovery
+or priority. The example compares monotonicity alone. It gives no
+ranking by accuracy and no convergence result.
+
+The solver accepts two fixed layouts and a restricted arithmetic
+grammar. It cannot read arbitrary JSON. The file proof begins with
+the supplied byte list. We trust the file
+read, input assembly, Lean kernel, toolchain, libraries and output
+display. The accompanying README gives replay instructions. The
+proofs cover neither floating-point arithmetic nor the full NumSpec
+checker. Codex assisted with drafting and formalization.
+
+\begin{thebibliography}{9}
+\bibitem{leveque2002}
+R. J. LeVeque. \emph{Finite Volume Methods for Hyperbolic Problems}.
+2002.
+\bibitem{rusanov1961}
+V. V. Rusanov. The calculation of the interaction of non-stationary
+shock waves and obstacles. \emph{USSR Computational Mathematics and
+Mathematical Physics} 1(2), 304--320, 1962.
+\end{thebibliography}
+\end{document}

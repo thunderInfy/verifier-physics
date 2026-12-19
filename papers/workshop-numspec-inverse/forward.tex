@@ -1,0 +1,185 @@
+\section{Finding the bound from the flux}\label{sec:forward}
+
+NumSpec is a language for specifying properties of numerical schemes.
+The archived specification for \(L\) proposes \(1/2\)
+for componentwise monotonicity. Delete this proposal, leaving the
+name of the property and the formula
+\begin{center}
+\texttt{(uL\string^2+uR\string^2)/4-max(abs(uL),abs(uR))*(uR-uL)/2}
+\end{center}
+Can we compute the largest bound directly? For this file the solver
+finds \(R=1/3\). For each fixed real \(\lambda>0\) and real \(c\ge0\),
+\eqref{eq:order} holds exactly when \(c\le R\).
+
+\subsection{From the file to quadratic polynomials}
+
+A driver reads the file once and passes the bytes as integers to
+Lean. The decoder checks one of two exact layouts, with or without
+the proposal. Only the flux expression can vary within either layout.
+The decoder parses the expression and checks that the resulting tree
+spells the same bytes. Lean checks that compiling the tree preserves
+its value at every real pair of inputs.
+The proposal enters only in the final comparison \(1/2\le R\).
+Deleting it preserves the entire certificate.
+
+Write \(U(p,q)=F(p,q)\) and \(V(p,q)=-F(q,p)\).
+Increasing the center from \(x\) to \(y\) subtracts from \(y-x\)
+the quantity
+\[
+ \lambda\big[U(y,r)-U(x,r)+V(y,l)-V(x,l)\big].
+\]
+Increasing the left or right neighbor adds \(\lambda\) times the
+corresponding increase of \(U(l,x)\) or \(V(r,x)\).
+
+For each function split the plane by the signs of \(p,q\) and by
+which magnitude is larger. In each of the eight closed sectors a
+point is a nonnegative combination of a unit axis vector and a
+diagonal vector with entries \(\pm1\). The solver evaluates linear
+forms on these two generators. To resolve a maximum, one form must
+dominate at both generators, allowing ties. Treat \(|w|\) as
+\(\max(w,-w)\). Products and squares of resolved linear forms,
+their sums, differences and rational multiples give homogeneous
+quadratics. On a shared boundary both formulas give the value of
+the original expression.
+
+The solver requires success on all sixteen sectors counting both
+orientations. A branch can defeat this test even in
+\(\lvert p-2q\rvert^2\), where squaring would remove the ambiguity.
+Failure to resolve gives no verdict on monotonicity. Once resolved,
+consistency is equivalent by homogeneity to
+\(F(1,1)=F(-1,-1)=1/2\). For each decoded, resolved, consistent
+expression the solver returns a rational \(R\in[0,1]\) and three
+triples with entries in \(\{-1,0,1\}\). Together these certify
+monotonicity up to \(R\) and failure above it for every fixed
+\(\lambda>0\).
+
+\subsection{Why the two interfaces must use the same center}
+
+Take \(s=c/\lambda>0\) and \(|q|\le s\). In a sector let \(p=\sigma w\), where
+\(\sigma=\pm1\) and \(0\le w\le s\). For \(T=U,V\), take the slope
+in the first argument of the sector polynomial. It is linear.
+For \(0\le a<b\le s\) in a single piece at fixed \(q\),
+\[
+ \frac{\sigma[T(\sigma b,q)-T(\sigma a,q)]}{b-a}
+ =\partial_1 T_{\rm piece}(\sigma m,q),\qquad m=(a+b)/2.
+\]
+Factoring the quadratic difference gives this identity. The sign accounts
+for the reversed order when \(\sigma=-1\). We need no derivative
+of the flux across a boundary.
+
+For each sign \(\sigma\) record the largest generator slopes \(T_0,T_1\)
+at first-coordinate magnitudes \(0,1\), including zero in each
+maximum. If all generator slopes are nonnegative, the secant above
+lies between zero and
+\[
+ T_0(s-m)+T_1m.
+\]
+Indeed, the weights of the axis and diagonal at the midpoint
+are \((m-|q|,|q|)\) if \(m\ge |q|\) and \((|q|-m,m)\) otherwise.
+Their sum is at most \(s\), and the total weight at magnitude one
+is \(m\). The unused weight goes to the origin with slope zero.
+
+If the interval crosses \(|q|\), split there and add the bounds on
+the differences. Since \(m(b-a)=(b^2-a^2)/2\), the split point
+cancels. Thus even when the two neighbors have different magnitudes,
+both interfaces use the same \(m\) and \(\sigma\). The largest
+combined slope needed on the unit box is
+\[
+ M=\max_{\sigma=\pm1,\ e\in\{0,1\}}\big(U_e(\sigma)+V_e(\sigma)\big).
+\]
+Separate maxima could require incompatible centers. The sum
+of the two differences is at most \(sM(b-a)\). Split also at zero
+if the center changes sign. Thus \(cM\le1\) suffices for the center,
+and nonnegative slopes already give monotonicity in both neighbors.
+Changing one coordinate at a time proves \eqref{eq:order}.
+
+For consistent fluxes in this case \(M\ge1\). On the piece
+\(p\ge q\ge0\) at \((1,1)\) the slopes \(F_p\) and \(-F_q\)
+are both nonnegative and their difference is \(1\), by
+differentiating the polynomial along \(F(x,x)=x^2/2\).
+
+\subsection{The calculation for local Rusanov}
+
+For \(U\) take the upper sign below and for \(V\) the lower.
+Differentiating the sector polynomials gives
+\[
+ \partial_1 T_{\rm piece}(p,q)=
+ \begin{cases}
+ \displaystyle \pm p/2+|p|-\sigma q/2 & |p|\ge |q|,\\
+ \displaystyle \pm p/2+|q|/2 & |p|\le |q|.
+ \end{cases}
+\]
+At a tie we keep both slopes, one for each polynomial.
+Each expression is nonnegative on its own sector. At \(p=0\),
+\(|q|=1\), both slopes are \(1/2\). At \(p=\sigma\) the first
+piece has its maximum at \(q=-\sigma\), giving
+\(3/2\pm\sigma/2\). The second gives only \(1/2\pm\sigma/2\)
+there. Thus
+\[
+\begin{array}{c|cc|cc}
+ & U_0 & V_0 & U_1 & V_1\\ \hline
+ \sigma=-1 & 1/2 & 1/2 & 1 & 2\\
+ \sigma=+1 & 1/2 & 1/2 & 2 & 1
+\end{array}
+\]
+Adding separate maxima would give \(2+2=4\), using opposite signs
+for the same cell. Both signs give \(M=3\) at magnitude one. The solver takes the
+first sign in the tie, so both selected pieces have \(p=-1,q=1\)
+with the center magnitude dominant. The bound is \(1/M=1/3\).
+
+\paragraph{A strict drop above the bound.}
+The selected diagonal gives the common starting point \(Z\) below.
+In each selected triangle the edge with neighbor zero runs from
+center \(-1\) to center zero. Joining the two interfaces gives the
+certificate
+\[
+ Z=(1,-1,1),\qquad A=(0,-1,0),\qquad B=(0,0,0).
+\]
+Move a fraction \(\theta\) along each segment and multiply by \(s\).
+With \(h=1-\theta\) and \(0<\theta<1\) this gives
+\[
+ u=s(hZ+\theta A)=s(h,-1,h),\qquad
+ v=s(hZ+\theta B)=s(h,-h,h).
+\]
+Both triples are in the closed box and \(u\le v\).
+For \(l=r=h\) the incoming flux minus the outgoing flux is
+\(\max(h,|x|)(h-x)\). Before scaling this gives \(1+h\) and
+\(2h^2\). The difference is \(-3\theta+2\theta^2\). Hence
+\[
+ H_\lambda(v)-H_\lambda(u)
+ =s\theta+\lambda s^2(-3\theta+2\theta^2)
+ =s\theta(1-3c+2c\theta).
+\]
+For any \(c>1/3\), take \(0<\theta<\min\{1,(3c-1)/(2c)\}\).
+This proves strict failure at the given \(\lambda\). At \(c=0\)
+there is just one triple.
+
+\paragraph{What the general certificate checks.}
+For any returned triples \(Z,A,B\) in the unit box with \(A\le B\),
+write \(g=B_2-A_2\) for the center gap. On the two segments the
+checker expands the difference of incoming minus outgoing fluxes
+at \(\xi Z+\eta B\) and \(\xi Z+\eta A\), for \(\xi,\eta\ge0\).
+It requires the form \(k\xi\eta+j\eta^2\) with \(k<0\) and
+\(g+Rk=0\). Substituting \((\xi,\eta)=s(1-\theta,\theta)\)
+gives the update difference
+\[
+ s\theta\big[g+ck+c(j-k)\theta\big],
+\]
+strictly negative for small positive \(\theta\) whenever \(c>R\).
+For \(L\) we have \(g=1,k=-3,j=-1\).
+For a positive bound the two selected vertices share a center,
+so the two segments can vary it with \(g=1\). In each triangle take
+the edge parallel to the first coordinate, ordering its endpoints
+by that coordinate. Its range is \([-1,0]\) or \([0,1]\) according
+to the common sign. The mixed coefficients of a quadratic along the
+two segments differ by its slope at the selected vertex times
+this unit gap. Both interfaces are subtracted, so \(k=-M\).
+
+If any generator slope is negative, the solver uses the same edge
+construction to vary a neighbor instead. The two segments share
+the same center at each \(\theta\). The far neighbor stays zero and
+the unchanged interface cancels. Now \(g=0\), \(k\) is the negative slope itself
+and \(R=0\). The general proof in Lean checks the segment construction
+for both triangle choices and either orientation, including ties.
+The checker also verifies the slope inequalities at the returned
+positive bound. At zero the singleton box suffices.

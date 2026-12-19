@@ -88,8 +88,9 @@ Write \(P(x)=\max(x,0)\) and put
  E(p,q)=\frac{P(p)^2+P(-q)^2}{2},\qquad
  G(p,q)=\frac{P(p-P(q))^2}{2}.
 \]
-The flux \(E\) is consistent and gives \(a=b=z=0\). To fit the
-observations we need to raise two values and lower a third.
+The flux \(E\) is consistent since \(P(x)^2+P(-x)^2=x^2\).
+It gives \(a=b=z=0\). To fit the observations we can raise the
+axis values and lower the value at \((-t,t)\).
 Split \(z\) into \(u=\min(z,d-a)\) and \(v=z-u\).
 By \eqref{eq:joint}, \(0\le u\le z\), \(a+u\le d\) and
 \(v=\max(0,z-d+a)\le d-b\). Take
@@ -154,7 +155,7 @@ synthesis procedure computes
 \[
  a=2X_0-1,\qquad b=2Y_0-1,\qquad z=-2W_0.
 \]
-If a number is negative, no matching consistent real flux supports
+If any of \(a,b,z\) is negative, no matching consistent real flux supports
 any positive bound. For example, \((1/2,1/2,1/4)\) gives \(z=-1/2\).
 At zero the box is a singleton.
 
@@ -171,7 +172,7 @@ matching the observations at this one scale.
 \subsection{Where the two fluxes agree}
 
 For the Rusanov observations, \(a=b=u=v=1/2\) and \(d_*=z=1\).
-Thus \(c_*=1/2\). Call the resulting flux \(S\). For \(p,q\ge0\),
+Thus \(c_*=1/2\). Call the resulting flux \(S\), as in Section~\ref{sec:rus}. For \(p,q\ge0\),
 \[
  S(p,q)=p^2/2+(p-q)|p-q|/4=L(p,q),
 \]
@@ -187,8 +188,11 @@ Writing \(m=\min(p,q)\), \(M=\max(p,q)\), subtraction gives
  S(-p,q)-L(-p,q)=m(M-m)/2.
 \]
 On an axis \(m=0\), and on the opposite-sign diagonal \(m=M\).
-This proves agreement on all eight rays, at every scale.
-It follows from the two formulas. The three observations alone
-do not impose these identities or determine the sharp bound of
-the flux we sampled. For instance, \(L(1,-1/2)=17/16\), whereas
-\(S(1,-1/2)=15/16\).
+Thus the formulas agree on all eight rays at every scale. Off these
+rays, for example, \(L(1,-1/2)=17/16\) and \(S(1,-1/2)=15/16\).
+
+The observations determine neither the original sharp bound nor
+agreement on the rays. For instance, keep \(a,b,z\) and take
+\(d=2\) in \eqref{eq:construct}. This still satisfies
+\eqref{eq:joint} and gives \(u=1,v=0\). Now \(F(-1,0)=0\),
+whereas \(L(-1,0)=-1/4\).
