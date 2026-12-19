@@ -2,29 +2,29 @@ namespace NumSpec.Edge
 
 open Paper
 
-private def g (b z : ℚ) := max |b| |z| * (b - z)
+private def threeG (b z : ℚ) := max |b| |z| * (b - z)
 
-private theorem g_flip (z b : ℚ) : g z b = -g b z := by
-  unfold g
+private theorem g_flip (z b : ℚ) : threeG z b = -threeG b z := by
+  unfold threeG
   rw [max_comm]
   ring
 
 private theorem local_eval (p q : ℚ) :
-    eval p q localFlux = (p^2 + q^2) / 4 + g p q / 2 := by
-  norm_num [localFlux, rusanov, eval, g]
+    eval p q localFlux = (p^2 + q^2) / 4 + threeG p q / 2 := by
+  norm_num [localFlux, rusanov, eval, threeG]
   ring
 
 -- The two center squares cancel, leaving one increment per neighbor.
 private theorem center_change (r a d p q : ℚ) :
     H localFlux r (a, q, d) - H localFlux r (a, p, d) =
-      q - p - (r * (g q a - g p a) + r * (g q d - g p d)) / 2 := by
+      q - p - (r * (threeG q a - threeG p a) + r * (threeG q d - threeG p d)) / 2 := by
   simp only [H, local_eval, g_flip a]
   ring
 
 private def Step (r p q z : ℚ) : Prop :=
   eval p z localFlux ≤ eval q z localFlux ∧
   eval z q localFlux ≤ eval z p localFlux ∧
-  r * (g q z - g p z) ≤ q - p
+  r * (threeG q z - threeG p z) ≤ q - p
 
 private theorem Step.trans {r p q t z : ℚ} (h : Step r p q z) (k : Step r q t z) :
     Step r p t z :=
@@ -32,7 +32,7 @@ private theorem Step.trans {r p q t z : ℚ} (h : Step r p q z) (k : Step r q t 
 
 -- A secant s controls both outer flux differences and the center contribution.
 private theorem step_of_secant {r p q z s : ℚ} (hpq : p < q)
-    (hs : g q z - g p z = s * (q - p))
+    (hs : threeG q z - threeG p z = s * (q - p))
     (lo : -(2 * s) ≤ p + q) (hi : p + q ≤ 2 * s) (hr : r * s ≤ 1) :
     Step r p q z := by
   have h := (sub_pos.mpr hpq).le
@@ -47,7 +47,7 @@ private theorem symmetric_step {x r c z : ℚ} (hx : 0 < x) (hr : 0 < r)
     (hc : c ≤ 1) (bx : r * x ≤ c) (bz : r * |z| ≤ c) : Step r (-x) x z := by
   have hm := hx.trans_le (le_max_left x |z|)
   apply step_of_secant (s := max x |z|) (neg_lt_self hx)
-  · simp only [g, abs_neg, abs_of_pos hx]
+  · simp only [threeG, abs_neg, abs_of_pos hx]
     ring
   · linarith
   · linarith
@@ -55,21 +55,21 @@ private theorem symmetric_step {x r c z : ℚ} (hx : 0 < x) (hr : 0 < r)
     exact (max_le bx bz).trans hc
 
 private theorem upper_secant {x y : ℚ} (hx : 0 < x) (hxy : x < y) :
-    g y (-x) - g x (-x) = (y + 2 * x) * (y - x) := by
-  simp only [g, abs_neg, abs_of_pos hx, abs_of_pos (hx.trans hxy), max_eq_left hxy.le, max_self]
+    threeG y (-x) - threeG x (-x) = (y + 2 * x) * (y - x) := by
+  simp only [threeG, abs_neg, abs_of_pos hx, abs_of_pos (hx.trans hxy), max_eq_left hxy.le, max_self]
   ring
 
 private theorem upper_step {x y r z : ℚ} (hx : 0 < x) (hxy : x < y)
     (hr : 0 < r) (hy : r * (y + 2 * x) ≤ 1) (hz : z ∈ [-x, x, y]) :
     Step r x y z := by
-  have sec : ∃ s, y ≤ s ∧ s ≤ y + 2 * x ∧ g y z - g x z = s * (y - x) := by
+  have sec : ∃ s, y ≤ s ∧ s ≤ y + 2 * x ∧ threeG y z - threeG x z = s * (y - x) := by
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with hz | hz | hz <;> subst z
     · exact ⟨y + 2 * x, by linarith, le_rfl, upper_secant hx hxy⟩
     · refine ⟨y, le_rfl, by linarith, ?_⟩
-      simp [g, abs_of_pos hx, abs_of_pos (hx.trans hxy), max_eq_left hxy.le]
+      simp [threeG, abs_of_pos hx, abs_of_pos (hx.trans hxy), max_eq_left hxy.le]
     · refine ⟨y, le_rfl, by linarith, ?_⟩
-      simp only [g, abs_of_pos hx, abs_of_pos (hx.trans hxy), max_eq_right hxy.le]
+      simp only [threeG, abs_of_pos hx, abs_of_pos (hx.trans hxy), max_eq_right hxy.le]
       ring
   obtain ⟨s, lo, hi, hs⟩ := sec
   exact step_of_secant hxy hs (by linarith) (by linarith)
@@ -102,7 +102,7 @@ private theorem holds_of_step {xs : List ℚ} {c : ℚ}
 private theorem secant_bound {xs : List ℚ} {p q z c s : ℚ}
     (h : HoldsOn ⟨localFlux, c⟩ xs) (hp : p ∈ xs) (hq : q ∈ xs) (hz : z ∈ xs)
     (hpq : p < q) (hq₀ : 0 < q) (bp : |p| ≤ q) (bz : |z| ≤ q)
-    (hs : 0 < s) (sec : g q z - g p z = s * (q - p)) : c ≤ q / s := by
+    (hs : 0 < s) (sec : threeG q z - threeG p z = s * (q - p)) : c ≤ q / s := by
   by_contra! hc
   have hr := div_pos ((div_pos hq₀ hs).trans hc) hq₀
   have box {t : ℚ} (ht : |t| ≤ q) : c / q * |t| ≤ c :=
@@ -126,7 +126,7 @@ theorem local_two_iff {x : ℚ} (hx : 0 < x) (c : ℚ) :
     rw [← div_self hx.ne']
     apply secant_bound (p := -x) (z := -x) h (by simp) (by simp) (by simp)
       (neg_lt_self hx) hx (by simp [abs_of_pos hx]) (by simp [abs_of_pos hx]) hx
-    simp [g, abs_of_pos hx]
+    simp [threeG, abs_of_pos hx]
   · intro hc
     apply holds_of_step
     intro r p q z hr hp hq _ hpq bq bz
