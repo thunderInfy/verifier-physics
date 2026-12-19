@@ -14,6 +14,15 @@ RESULTS = (
     "UnderCFL.right_anti",
     "UnderCFL.center",
     "quadratic_increment",
+    "Consistent.zero",
+    "UnderCFL.J_step",
+    "UnderCFL.J_upper",
+    "UnderCFL.mixed_nonpos",
+    "UnderCFL.defects_nonneg",
+    "UnderCFL.J_lower",
+    "UnderCFL.cfl_le_one",
+    "UnderCFL.defect_sum_le",
+    "UnderCFL.mixed_bound",
 )
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(r"'([^']+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)")
