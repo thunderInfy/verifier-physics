@@ -6,9 +6,10 @@ from pathlib import Path
 from runpy import run_path
 
 HERE = Path(__file__).resolve().parent
-PARENT = run_path(str(HERE.parent / "rational-canonical-precision/replay.py"))
+PARENT = run_path(str(HERE.parent / "rational-output-comparison/replay.py"))
 FIXED = PARENT["FIXED"]
-stage = PARENT["SHARED"]["stage"]
+CANONICAL = PARENT["CANONICAL"]
+stage = CANONICAL["SHARED"]["stage"]
 assemble = PARENT["assemble"]
 check_inventory = PARENT["check_inventory"]
 REPORTS = FIXED["PRODUCER"]["standard"](
@@ -22,6 +23,10 @@ REPORTS = FIXED["PRODUCER"]["standard"](
         "outputFamily_midpoint",
         "outputFamily_reversal",
         "outputFamily_check_iff",
+        "outputFamily_even_reversal",
+        "outputFamily_checkOutput",
+        "proposalTie_div_three_bound",
+        "compactOutput_midpoint_iff",
     )),
     {"NumSpec.Edge.outputFamilyFacts", "NumSpec.Edge.outputFamily_facts"},
 )
@@ -79,6 +84,11 @@ def controls():
                 and j < i and index(p+1, b) == k):
             raise ValueError(f"Unexpected output rounding at {p} bits.")
 
+        for bits, expected in ((p, (i, j)), (p+1, (k, k))):
+            even = tuple(round(2**(bits+1) * z) for z in (a, b))
+            if even != expected:
+                raise ValueError(f"Unexpected ties-to-even indices for member {p} at {bits} bits.")
+
         if p in (1, 2, 3, 4, 53, 104):
             yield (
                 f"let w := outputFamily {p}\n"
@@ -91,13 +101,32 @@ def controls():
             )
 
 
-CASES = tuple(controls())
+def verdicts():
+    for p in (1, 2, 3, 4, 53, 104):
+        for c in (Fraction(1, 3), Fraction(1, 2)):
+            arg = list(str(c).encode("ascii"))
+            yield (
+                f"(unpackProposal {arg}).map fun c =>\n"
+                f"  let w := outputFamily {p}\n"
+                f"  (checkOutput {p} ⟨Paper.localFlux, c⟩ w, "
+                f"checkOutput {p+1} ⟨Paper.localFlux, c⟩ w)",
+                f"some ({c > Fraction(1, 3)}, false)".lower(),
+            )
+
+
+CASES = (
+    *controls(),
+    *verdicts(),
+    ("decide ((2 : ℕ)^106 < 10^32 ∧ 10^32 ≤ (2 : ℕ)^107)", "true"),
+)
 
 
 def replay() -> tuple[bytes, bytes]:
+    parent = PARENT["replay"]()
+    check_inventory(parent[0], 556, 353)
     source = (HERE / "OutputFamily.lean").read_text(encoding="utf-8")
-    module, expected = assemble(PARENT["replay"](), stage(source, REPORTS, CASES))
-    check_inventory(module, 541, 325)
+    module, expected = assemble(parent, stage(source, REPORTS, CASES))
+    check_inventory(module, 569, 372)
     return module, expected
 
 
