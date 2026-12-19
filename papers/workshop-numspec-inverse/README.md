@@ -4,6 +4,8 @@ Working draft. [main.tex](main.tex) compares the two updates,
 [forward.tex](forward.tex) derives the sharp bound for the given flux and
 [inverse.tex](inverse.tex) constructs an optimal flux and finds the range
 of fourth values among all optimizers for the worked example.
+The [appendix](fourth.tex) gives the exact range for arbitrary
+nonnegative observation parameters at the optimal CFL number.
 We used AI assistance for drafting and formalization.
 
 ## Build the paper
@@ -26,9 +28,15 @@ sharp bound. Here we ask how to compute it without a proposed value.
 ## Offline proof replay
 
 The original draft used proof sources at
-`ca08010f20ca58ef9e8df201cf6765ef171a3fd6`. This revision uses
-`e5ade7619632832a8e6a256d2b5b11643da1944e`, which adds the
-[fourth-value proofs](../../research/numspec-semantics/fourth-value/README.md).
+`ca08010f20ca58ef9e8df201cf6765ef171a3fd6`. Commit
+`e5ade7619632832a8e6a256d2b5b11643da1944e` gives the earlier exact
+interval when the sum constraint binds, including the Rusanov case.
+The appendix uses the [fourth-value proofs](../../research/numspec-semantics/fourth-value/README.md)
+in Git tree `952858418548a7e85288ae593a3f33545d65c839` for
+`research/numspec-semantics/fourth-value`. Checks of the earlier snapshots
+do not cover the six results in `fourth-value/Slack.lean`. We claim no separate
+clean-room reproduction of this extension.
+
 Paths below are relative to [research/numspec-semantics](../../research/numspec-semantics)
 unless stated otherwise. Run the commands from the repository root with
 `uv`, Python 3, the [pinned toolchain](../../lean/lean-toolchain) and matching
@@ -124,23 +132,36 @@ The declarations below are under `NumSpec.Rigidity`.
 
 ### The fourth value at the optimum
 
-For the three local Rusanov observations at one scale `t > 0`, the optimal
-radius is `1/2`. The fourth value `F(t,−t)` ranges over `[3t²/4, 3t²/2]`.
-For each `k` in `[3/4, 3/2]` one fixed optimizer realizes `k t²` at every
-positive scale. Run the separate replay with
+For `a,b,z ≥ 0` and `t > 0`, prescribe `F(t,0) = A = (1+a)t²/2`,
+`F(0,−t) = B = (1+b)t²/2` and `F(−t,t) = −zt²/2`. Put
+`d = max(a,b,(a+b+z)/2)` and `δ = 2d − a − b − z`. At the optimal
+CFL number `c = 1/(1+d)` the exact interval is
+
+```text
+max(A,B) ≤ F(t,−t) ≤ A + B + min(1,δ)t²/2.
+```
+
+The observations at one scale suffice for the bounds. For every
+coefficient `k` in the interval at `t = 1`, one fixed optimizer gives
+`F(t,−t) = k t²` and matches the three observations at every positive
+scale. The witnesses are real functions.
+This result concerns only the optimum and does not establish compilation
+of the family into solver expressions.
+
+For local Rusanov, `δ = 0` and `c = 1/2`, giving `[3t²/4, 3t²/2]`.
+With positive slack the bound from `W` allows an extra `δt²/2` above
+`A+B`, but a single center move limits the gain to `t²/2`. At `t = 1`
+the bounds agree for `(2,0,1)`, giving `[3/2,5/2]`. For `(5,0,1)` the
+second bound lowers the upper endpoint from the `W` estimate of `11/2`
+to `4`, giving `[3,4]`.
+
+The [focused replay](../../research/numspec-semantics/fourth-value/replay.py)
+checks 74 axiom reports, including the previous 68 and six from
+`fourth-value/Slack.lean`. Run it separately from the inverse target.
 
 ```sh
 uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/fourth-value/replay.py
 ```
-
-For general nonnegative `a,b,z` let `A = (1+a)t²/2`, `B = (1+b)t²/2`
-and let `c` be the optimal radius. The bounds are
-`max(A,B) ≤ F(t,−t) ≤ t²/c − zt²/2`. When the sum constraint binds,
-`a+b+z = 2(1/c − 1)`, the upper bound equals `A+B` and the exact
-interval is `[max(A,B), A+B]`. With strict slack the construction still
-attains that entire interval. The proof leaves open which larger values
-are possible. These witnesses are real functions. The replay does not
-compile the family into solver expressions.
 
 The declarations below are in `NumSpec.Rigidity.Fourth`.
 
@@ -150,7 +171,10 @@ The declarations below are in `NumSpec.Rigidity.Fourth`.
 | Local Rusanov data and both endpoints | `fourth-value/Fourth.lean` has `rusanov_data`, `rusanov_optimal` and `rusanov_endpoints`. |
 | Two center moves and subdivision | [Interval.lean](../../research/numspec-semantics/fourth-value/Interval.lean) has `W_step`, `W_upper`, `upper_bound` and `upper_bound_of_binding`. |
 | Attainment across scales and exactness when the sum binds | `fourth-value/Interval.lean` has `simultaneous_interval` and `interval_iff`. |
-| Exact range in the paper and one optimizer per coefficient | `fourth-value/Interval.lean` has `rusanov_interval_iff` and `rusanov_simultaneous`. |
+| Rusanov interval and one optimizer per coefficient | `fourth-value/Interval.lean` has `rusanov_interval_iff` and `rusanov_simultaneous`. |
+| Two upper bounds and exact range for all nonnegative parameters | [Slack.lean](../../research/numspec-semantics/fourth-value/Slack.lean) has `optimal_upper_bound` and `full_interval_iff`. |
+| One flux across scales from a prescribed value or coefficient | `fourth-value/Slack.lean` has `simultaneous_full_interval` and `simultaneous_coefficient`. |
+| Unit examples with slack 1 and 4 | `fourth-value/Slack.lean` has `slack_one_interval` and `slack_four_interval`. |
 
 ### What the independent statements test
 
@@ -171,7 +195,7 @@ The declarations below are in `NumSpec.Rigidity.Fourth`.
   “Fix a scale” verbatim.
 
 Rational synthesis, the opening comparison, agreement on the eight rays
-and the fourth-value interval have separate proofs outside the independent
+and both fourth-value results have separate proofs outside the independent
 inverse target. The example for `λ = 1` alone, changing three values
 of `E`, is a hand calculation outside the Lean checks.
 
