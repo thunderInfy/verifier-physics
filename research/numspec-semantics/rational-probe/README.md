@@ -5,6 +5,11 @@ necessary and sufficient** for a fixed list to capture every decoded
 proposal. In `NumSpec.Edge`, `capturesLocal_isLeast` gives the minimum
 of `xs.toFinset.card` over lists satisfying `CapturesLocal xs`.
 
+[One 297-byte file](../rational-fixed-witness/README.md) fixes the step
+ratio as well as the two triples. Its physical check refutes exactly the
+false decoded proposals, even though the depth certificate always fails.
+Its three states attain the [minimum height of 8164965809277262](../rational-probe-height/README.md).
+
 The [decoder](../rational-proposal/Proposal.lean) accepts a reduced positive
 ASCII fraction with at most 32 digits per component and no final newline.
 For each decoded bound `c`, capture means that [`HoldsOn`](../rational-levels/Levels.lean)
