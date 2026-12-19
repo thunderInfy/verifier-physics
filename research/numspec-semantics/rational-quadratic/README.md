@@ -5,6 +5,27 @@ For a list of length **n**, the search has at most **3n(n − 1)** candidates.
 The bound counts repeated entries and uses natural subtraction, so the
 empty list and a singleton both give zero.
 
+## Recovering the local Rusanov witness
+
+Start with [`Paper.spec`](../Checker.lean), the local Rusanov claim at
+c = 1/2. `searchQuadratic Paper.spec [-2/5, 2/5]` returns `none`.
+Adding `1/2` gives two adjacent steps, −2/5 → 2/5 and 2/5 → 1/2.
+Each step has three entries for each of the left, center and right slots,
+so the two shortlists contain **18 entries** before early stopping.
+
+For the center step 2/5 → 1/2, the first pair from
+[`bestPairs`](../rational-pairs/Pairs.lean) maximizes the left and right
+[scores](../rational-scores/Scores.lean) independently over all three levels.
+Both peak at −2/5. Fixing both neighbors there gives
+`u = (−2/5, 2/5, −2/5)` and `v = (−2/5, 1/2, −2/5)`.
+
+The bound c limits λ|x| for each coordinate x. The largest magnitude m
+across both triples is 1/2, so [`candidate`](../rational-search/Search.lean)
+uses the largest allowed ratio λ = c/m = (1/2)/(1/2) = 1.
+Both triples lie in the box and u ≤ v, yet H(v) = 1/20 < 2/25 = H(u).
+Thus `check` accepts and `searchQuadratic Paper.spec [-2/5, 2/5, 1/2]`
+returns `some Paper.witness`.
+
 ## Why sort twice?
 
 - **Numeric order** puts consecutive levels next to each other. The

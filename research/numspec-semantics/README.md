@@ -174,11 +174,13 @@ certificate, yet direct discovery on this `Flux` term is `unsupported` and
 its sharp radius is zero. Even if the radii coincide, the functions differ.
 The proof makes no claim that the file grammar can express this term.
 
-## Earlier standalone rational counterexample
+## From a hand-supplied counterexample to a finite search
 
 [Checker.lean](Checker.lean) takes a manually transcribed flux tree, rational
-bound and rational (λ,u,v). At c = 1/2 and λ = 1, raising the center from
-2/5 to 1/2 with both neighbors at −2/5 lowers H from 2/25 to 1/20.
+bound and rational (λ,u,v). For the local Rusanov claim `Paper.spec` at
+c = 1/2, the hand-supplied `Paper.witness` uses λ = 1. Raising the center
+from 2/5 to 1/2 with both neighbors at −2/5 lowers H from 2/25 to 1/20.
+
 `check` accepts this witness and rejects it at 1/3, with reversed slots
 or with speed frozen at 2/5. Controls include λ = 2 with and without
 rescaling, nonpositive λ, either triple outside the box, wrong order and
@@ -186,10 +188,18 @@ equal outputs. `eval_cast` and `H_cast` transfer the arithmetic to the reals.
 By `check_iff` and `NumSpec.sound`, acceptance refutes the claim. Rejection
 says nothing about other witnesses or the truth of the claim.
 
+The [symbolic file checker](pipeline/README.md) reads two fixed layouts and
+can certify a sharp radius. The
+[finite rational search](rational-quadratic/README.md#recovering-the-local-rusanov-witness)
+takes any Lean `Claim` and a list of rational levels. For `Paper.spec`,
+`[-2/5, 2/5]` gives no witness and leaves the claim open. Adding `1/2`
+recovers `Paper.witness` and refutes the proposed bound.
+
 [Bridge.lean](Bridge.lean) identifies the independent flux, update and
-monotonicity formula at every real bound and refutes 1/2. These files alone
-neither parse JSON nor prove sharpness. Run in Bash from `lean/` with the
-pinned toolchain and populated cache. The bridge needs the combined input.
+monotonicity formula at every real bound and refutes 1/2. The standalone
+checker and bridge neither parse JSON nor prove sharpness. Run in Bash
+from `lean/` with the pinned toolchain and populated cache. The bridge
+needs the combined input.
 
 ```bash
 set -o pipefail
