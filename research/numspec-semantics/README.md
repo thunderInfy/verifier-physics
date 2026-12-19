@@ -6,6 +6,14 @@ For λ = Δt/Δx the update is `H(a,b,d) = b − λ(F(b,d) − F(a,b))`.
 Here `F(p,q) = (p² + q²)/4 − max(|p|, |q|)(q − p)/2`. Each call recomputes
 both interface fluxes and their local speeds for the new triple.
 
+**[Export and independently replay the 1/2 counterexample](rational-export/README.md)**
+or [run the checker](rational-check/README.md) on the supplied 53-byte
+[half.json](rational-check/half.json). `accepted` means the supplied triples
+satisfy u ≤ v in the CFL box, yet the real update gives H(u) > H(v).
+It also confirms that `N=12` is the least failing decoded prefix length.
+Replay makes **31 checker calls**, one for the witness and 30 to rule out
+failure in the first 11 slots.
+
 **[Follow the proofs and replay them together](burgers/README.md)** for flux
 synthesis, sharp CFL one and cumulative bounds.
 
@@ -229,6 +237,8 @@ The pinned decoder needs [**12 slots**](rational-first/README.md), counting
 repeats. After 11 safe slots, +1/3 completes `[−1/3, 1/3, 1/2]`. At λ = 1
 with both neighbors at −1/3, raising the center from 1/3 to 1/2
 **lowers H from 1/9 to 1/12**, violating monotonicity.
+The [exported witness](rational-check/half.json) gives the same drop of 1/36
+at λ = 1 with both neighbors at 1/3 and the center rising from −1/2 to −1/3.
 
 For rational c > 1/3, [`localMinHeight`](rational-minimal/README.md) gives
 the least failing height. `localHeightWitness` gives a checked counterexample
@@ -280,6 +290,14 @@ checks to 82 and independent replay from 91 to 31. On every successful
 direct trace, center replay uses strictly fewer checks than center discovery.
 It [saves exactly one check](rational-sharp-gap/README.md) when c > 1 and
 at least three otherwise.
+
+The sharp bound is **1/3** on all real states and **8/23** on the
+[first 64 decoded slots](rational-cap/README.md). At c = 8/23,
+[Lean evaluation](rational-fit/README.md#offline-replay) finds the first
+failure at N = 80. The exporter reports an unsupported size even though
+the real claim fails. For c > 8/23 within the [CLI limits](rational-export/README.md#export-limits),
+Lean [proves the prefix and field widths fit](rational-fit/README.md).
+The commands also rely on `#eval` and Python's file and process handling.
 
 A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux

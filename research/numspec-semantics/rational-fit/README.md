@@ -11,8 +11,10 @@ when **`8/23 < c`**.
 | Each of the six states | Numerator magnitude ≤ 4 and denominator ≤ 7 |
 | Step ratio `w.lam` | Numerator magnitude and denominator each below `10^33` |
 
-The cap applies to `N` alone. The theorem concerns Lean input and output
-values and excludes JSON encoding, Python behavior, tool failures and runtime.
+[Export and independently replay the 1/2 example](../rational-export/README.md)
+or [check the supplied file](../rational-check/README.md). The 64-slot cap
+applies to `N` alone. The theorem covers Lean values. Running the commands
+also relies on `#eval` and Python's JSON, file and process handling.
 
 ## Proof
 
@@ -41,7 +43,8 @@ uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/r
 
 The [driver](replay.py) checks 52 sources with 62 examples in one Lean run
 and requires exact ordered output for 272 axiom reports and 115 evaluations.
-Two controls validate actual center returns.
+These `#eval` results put the first failure beyond the export limit at
+`8/23` and within it at `15/43`.
 
 | `c` | `N` | `checkFirstCenter` | `1 ≤ N ≤ 64` |
 | --- | ---: | --- | --- |
