@@ -47,3 +47,40 @@ uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/r
 once and compares the complete transcript of 393 axiom reports and 198
 evaluations. The final two evaluations print byte count, physical check and
 report. Lean proves the results on lists of bytes. External file I/O is trusted.
+
+## Recovering the diagnosis with one validity bit
+
+[Distinguish.lean](Distinguish.lean) proves `diagnosePair_tag` for every
+raw pair with a [diagnosis](../rational-diagnosis/Diagnosis.lean). It recovers
+the original witness and the exact compact report. Acceptance determines
+`accepted`. A rejection with more than one call determines `nonminimal`.
+For a one-call rejection the physical check separates the two remaining tags.
+
+| File | Physical check | Diagnosis | Refutes the claim |
+| --- | --- | --- | --- |
+| [drop.json](drop.json) | true | `wrongDepth` | yes |
+| [tie.json](tie.json) | false | `invalidWitness` | no |
+
+The drop refutes the claim at `8/23` by `diagnosePair_refutes`. The tie
+supplies no refutation even though the same claim is false.
+
+The bit is true exactly when the tag differs from `invalidWitness`.
+Thus a predictor of the tag from the report alone would contradict
+`replayPair_cannot_predict_check`, even given the argument and byte count.
+One additional Boolean suffices to recover the tag and the report alone
+is insufficient. This result concerns information in the report. It adds
+no checker call and makes no claim about optimal cost or bit complexity.
+
+With the same `LEAN_PATH` as above, run the [combined replay](distinguish.py)
+from the repository root.
+
+```sh
+uv run --no-project --offline --no-cache python3 -B research/numspec-semantics/rational-ambiguity/distinguish.py
+```
+
+The driver checks both [diagnosis](../rational-diagnosis/replay.py) and
+[ambiguity](replay.py) against the same file checks, includes that prefix
+once and compares 412 ordered axiom reports and 206 evaluations. File I/O
+and transfer of raw bytes to decimal Lean lists are trusted. The kernel
+proves each list equals its canonical certificate and proves both exact
+diagnoses on the raw argument.
