@@ -209,6 +209,26 @@ for an ordered pair exceeds 1/3. Thus every fixed finite list of rational
 levels permits some rational bound above 1/3. Yet every rational proposal
 c > 1/3 fails on three levels chosen for c.
 
+On the [uniform state grid](rational-spacing/README.md) `−nh, …, 0, …, nh`
+with rational `h > 0` and integer `n ≥ 1`, the sharp local Rusanov bound
+is `n / (3n − 2)`, which tends to 1/3.
+
+Decoding natural numbers as rational levels allows repeats and uneven
+gaps. For each nonconstant `Flux`, prefix optima eventually become finite.
+They never increase thereafter and converge to their
+[real infimum](rational-limit/README.md), the sharp bound on real states.
+For local Rusanov and rational `ε > 0`, a sufficient
+[prefix budget](rational-modulus/README.md) is one plus the largest
+encoding of −1, 1 and 1 + ε. Every prefix at least that long
+gives an optimum strictly between 1/3 and 1/3 + ε.
+
+A [finite history](rational-history/README.md) of optima alone cannot
+certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
+of radius 1 eventually gives only ones. For each finite horizon, some
+flux of radius zero matches every observation through that horizon,
+including early `none` entries. This example concerns neither the
+Burgers update above nor methods that read flux syntax.
+
 [Bridge.lean](Bridge.lean) identifies the independent flux, update and
 monotonicity formula at every real bound and refutes 1/2. The standalone
 checker and bridge neither parse JSON nor prove sharpness. Run in Bash
