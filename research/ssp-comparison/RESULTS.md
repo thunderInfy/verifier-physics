@@ -16,10 +16,16 @@ outcomes. The rounded tableau fails separately at the endpoint 11.
 order, counts or comparison rules were found. No exclusions or replacement
 cases. One scope distinction matters for verification. The recorded preflight
 tree `a879e8596b166817f3ab16aa665985833ae92961` covers the eight original
-pilot files. The measurement freeze covers all 20 files at revision
-`5f9f5e87f358234bf903e9ce9848db9d7b4a6f2e`, directory tree
-`485c5d01a99f5ce6ac169df1d3f0640fd68fdb07`. Offline replay checks all
-20 file hashes, including the driver. [README](README.md) and
+pilot files. The measurement freeze `ssp-primary.freeze` has SHA-256
+`2d32b787b51262e5e7d4f0cb936282365907ef682f3cb13dd4055e7e560e54c7`.
+It records the measured directory tree
+`485c5d01a99f5ce6ac169df1d3f0640fd68fdb07` and the SHA-256 of each of
+the 20 files, including the driver. Offline replay verifies all 20 hashes.
+`paired.json` retains the original work-branch revision as historical data
+for byte-exact reconstruction of the freeze. Replay does not require that
+revision to survive a rebase.
+
+[README](README.md) and
 [RUNNER](RUNNER.md) remain the premeasurement documents. This is one known
 pilot with repeated measurements, no held-out sample and no speed ranking.
 
