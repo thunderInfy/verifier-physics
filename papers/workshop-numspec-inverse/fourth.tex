@@ -1,0 +1,146 @@
+\section{The fourth value for arbitrary observations}\label{app:fourth}
+
+Fix \(a,b,z\ge0\) and \(t>0\). As in Section~\ref{sec:inverse}, prescribe
+\[
+ F(t,0)=A=(1+a)t^2/2,\qquad F(0,-t)=B=(1+b)t^2/2,\qquad F(-t,t)=-zt^2/2.
+\]
+At the optimal CFL number \(c=c_*\), let \(\delta\) be the slack in
+the sum constraint of \eqref{eq:joint},
+\[
+ d=d_*=\max\{a,b,(a+b+z)/2\},\qquad c=1/(1+d),\qquad
+ \delta=2d-a-b-z.
+\]
+Among consistent real fluxes matching these data and satisfying
+\eqref{eq:order} for every \(\lambda>0\), the exact range is
+\[
+ \boxed{\max\{A,B\}\le F(t,-t)\le A+B+\min\{1,\delta\}\,t^2/2}.
+\]
+The bounds need only the observations at this one scale. For each
+\(k\) in the interval at \(t=1\), one optimal flux matches the data
+and gives \(F(t,-t)=kt^2\) at every \(t>0\).
+
+\paragraph{Two upper bounds.}
+Outer monotonicity gives the lower bound by comparison with both axes.
+Apply the two center moves of Section~\ref{sec:inverse} to
+\(W(t)=F(t,-t)-F(-t,t)\). Subdivision of \([0,t]\) gives
+\(cW(t)\le t^2\), so
+\[
+ F(t,-t)\le t^2/c-zt^2/2=A+B+\delta t^2/2.
+\]
+For Rusanov, \(\delta=0\). If \(\delta>0\), the maximum defining \(d\)
+must come from an axis. Fix \(l=t\), \(r=-t\) and \(\lambda=c/t\).
+Put \(w=F(t,-t)\). For each active axis a single center move
+in \eqref{eq:loss} gives the following bound using
+\(F(t,t)=F(-t,-t)=t^2/2\).
+\[
+ \begin{array}{lll}
+ d=a,& 0\to t, & w-B+A-t^2/2\le t^2/c=2A,\\
+ d=b,& -t\to 0, & B-t^2/2+w-A\le t^2/c=2B.
+ \end{array}
+\]
+Either way \(w\le A+B+t^2/2\). Thus only the first unit of slack
+can raise the upper endpoint. At \(t=1\) the bounds agree in the
+first example below. In the second, the single move rules out
+values above \(4\) that the \(W\) estimate alone allows.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\((a,b,z)\) & \(c\) & \(\delta\) & \(W\) upper bound & Exact interval\\
+\midrule
+\((2,0,1)\) & \(1/3\) & \(1\) & \(5/2\) & \([3/2,5/2]\)\\
+\((5,0,1)\) & \(1/6\) & \(4\) & \(11/2\) & \([3,4]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reaching values through \(A+B\).}
+Let \(F_0\) be the flux in \eqref{eq:construct} at \(d=d_*\). Use the same
+downward correction as for Rusanov, now with the two axis coefficients,
+\[
+ C_-(p,q)=\min\{(1+a)P(p)^2/2,\ (1+b)P(-q)^2/2\},\qquad
+ F=F_0-\theta C_-.
+\]
+On \(p>0>q\), \(F_0\) is the sum of the two entries. At \(\theta=1\)
+we get their maximum there and \(F_0\) elsewhere. As before, interpolation
+preserves outer monotonicity and \(D_{C_-}\ge0\) keeps the center bound.
+The correction preserves consistency and the data. For any
+\(\max\{A,B\}\le w\le A+B\), take
+\[
+ \theta=\frac{A+B-w}{\min\{A,B\}}\in[0,1]
+ \quad\Longrightarrow\quad F(t,-t)=A+B-\theta\min\{A,B\}=w.
+\]
+
+\newpage
+\paragraph{Reaching values above \(A+B\).}
+Write \(w=A+B+e t^2/2\), where \(0<e\le\min\{1,\delta\}\).
+First suppose \(d=a\). Then \(\delta=a-b-z\), so \(b+z+e\le a\).
+In \eqref{eq:construct} we have \(u=0\) and \(v=z\). Set
+\[
+ C_+(p,q)=\frac{P(-q)^2-P\big(P(-q)-P(p)\big)^2}{2},\qquad
+ F=F_0+eC_+.
+\]
+Again the correction vanishes unless \(p>0>q\), preserving consistency
+and the observations. Since \(C_+(t,-t)=t^2/2\), this gives \(w\).
+Increasing \(p\) can only decrease the subtracted square. To see why
+decreasing \(q\) can only increase \(C_+\), recall the clipped-square
+inequality from Section~\ref{sec:inverse},
+\[
+ P(\beta-h)^2-P(\alpha-h)^2\le\beta^2-\alpha^2
+ \qquad(0\le\alpha\le\beta,\ h\ge0).
+\]
+Indeed, the clipped values differ by at most \(\beta-\alpha\)
+and sum to at most \(\beta+\alpha\). Multiply these bounds.
+As \(P(-q)\) increases from \(\alpha\) to \(\beta\), take \(h=P(p)\).
+The subtracted square grows by at most the increase in the first.
+Thus \(F\) has both required outer monotonicities.
+
+\paragraph{The center estimate.}
+For \(x\le y\) and \(l,r,x,y\in[-s,s]\) write
+\[
+ X=P(x),\quad Y=P(y),\quad N=P(-x),\quad M=P(-y),\qquad
+ \Delta_+=Y-X,\quad \Delta_-=N-M.
+\]
+Both increments are nonnegative and sum to \(y-x\), even across zero.
+For the outgoing term shift \(s-Y\le s-X\) down by
+\(h=s-P(-r)\ge0\). For the incoming term use \(N\ge M\) to drop
+a nonnegative difference of squares. This gives
+\begin{align*}
+ 2[C_+(y,r)-C_+(x,r)]
+ &=P(P(-r)-X)^2-P(P(-r)-Y)^2\\
+ &\le (s-X)^2-(s-Y)^2,\\
+ 2[C_+(l,x)-C_+(l,y)]
+ &=N^2-M^2-\big[P(N-P(l))^2-P(M-P(l))^2\big]\\
+ &\le N^2-M^2.
+\end{align*}
+Keep \(2D_E=Y^2-X^2+N^2-M^2\) exact. Since \(0<e\le1\),
+\begin{align*}
+ 2D_{E+eC_+}
+ &\le Y^2-X^2+(s-X)^2-(s-Y)^2+(1+e)(N^2-M^2)\\
+ &\le 2s\Delta_+ + 2(1+e)s\Delta_-.
+\end{align*}
+The first four squares give exactly \(2s\Delta_+\), while
+\(N^2-M^2=(N+M)\Delta_-\le2s\Delta_-\). Only the negative part
+needs the extra coefficient \(e\). In \eqref{eq:construct} the loss
+from \(aG(p,q)\) is at most \(as\Delta_+\). The other two terms
+\(bG(-q,-p)-zG(-p,-q)\) contribute
+\[
+ bD_G(-r,-y,-x,-l)+zD_G(-l,-y,-x,-r)\le (b+z)s\Delta_-.
+\]
+Thus \(b+z+e\le a\) gives the full estimate
+\[
+ D_F\le (1+a)s\Delta_+ +(1+b+z+e)s\Delta_-
+ \le (1+a)s(y-x)=s(y-x)/c.
+\]
+Taking \(s=c/\lambda\) and using both neighbor inequalities proves
+\eqref{eq:order} for every \(\lambda>0\).
+
+\paragraph{Reflection and scale.}
+If \(d=b\), construct the flux for \((b,a,z)\) and evaluate it at
+\((-q,-p)\). Reflection interchanges the axes and fixes both
+\((t,-t)\) and \((-t,t)\). It preserves consistency and outer monotonicity.
+The loss becomes the original loss at \((-r,-y,-x,-l)\), with the
+same center gap. Finally, for \(w=kt^2\) the parameters
+\(\theta\) and \(e=2(w-A-B)/t^2\) in their respective ranges depend
+only on \(a,b,z,k\). Each resulting flux is homogeneous of degree two
+under positive scaling, so it attains the same coefficient at every scale.
