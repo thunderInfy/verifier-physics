@@ -1,0 +1,43 @@
+For Burgers' equation the physical flux is \(f(x)=x^2/2\). A real
+two-point numerical flux \(F\) is consistent if \(F(x,x)=f(x)\).
+The update is
+\[
+ H_\lambda(l,x,r)=x+\lambda(F(l,x)-F(x,r)).
+\]
+Componentwise monotonicity means that for any two triples in the
+specified box ordered coordinate by coordinate, their scalar outputs
+are ordered in the same direction.
+
+\section{Which fluxes fit three observations?}\label{sec:inverse}
+
+The local Rusanov flux has sharp CFL number \(1/3\). Suppose we
+retain only three of its values,
+\[
+ F(1,0)=F(0,-1)=3/4,\qquad F(-1,1)=-1/2.
+\]
+How large a CFL number can we obtain by changing the flux elsewhere?
+The answer is \(1/2\). We can attain this bound with a flux that also
+agrees with Rusanov on the two axes and both diagonals.
+
+Fix a scale \(t>0\). For a consistent Burgers flux, define three numbers by
+\[
+ \begin{aligned}
+ F(t,0)&=(1+a)t^2/2,\\
+ F(0,-t)&=(1+b)t^2/2,\\
+ F(-t,t)&=-zt^2/2.
+ \end{aligned}
+\]
+We require the same flux to give a componentwise monotone update on
+\([-c/\lambda,c/\lambda]^3\) for every \(\lambda>0\).
+For \(c>0\), write \(d=1/c-1\). Such a flux exists if and only if
+\begin{equation}
+  0\le a\le d,\quad 0\le b\le d,\quad 0\le z,\quad a+b+z\le 2d.
+  \label{eq:joint}
+\end{equation}
+Consequently, for nonnegative \(a,b,z\) the largest attainable CFL number is
+\[
+ c_* = \frac{1}{1+\max\{a,b,(a+b+z)/2\}}.
+\]
+The optimization ranges over all real two-point fluxes. A single
+piecewise quadratic flux attains the bound at all scales simultaneously.
+
