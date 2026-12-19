@@ -25,8 +25,11 @@ private_results=(Primitive.{box_interval,decrement,LF_difference})
 peak=(Primitive.Peak.{consistent,vanishes,G_increment,G_symm,G_change,parts,monoAt}
   Primitive.Peak.{deficit,exceeds_cost,not_cost,peak_slopes,peak_admissible,peak_lower,peak_step,lower_lost,half_radius})
 
-finite=(Primitive.Finite.{h0_controlled,bump_controlled,consistent,vanishes,G_increment,G_symm,G_change,monoAt}
-  Primitive.Finite.{F0_consistent,F0_monoAt,F0_vanishes,F0_cost,F0_lower_iterate})
+finite=(Primitive.Finite.{h0_zero,h0_controlled,z_bounds,h0_nonneg,bump_controlled}
+  Primitive.Finite.{consistent,vanishes,G_increment,G_symm,G_change,monoAt}
+  Primitive.Finite.{F0_consistent,F0_monoAt,F0_vanishes,F0_cost,F0_lower_iterate}
+  Primitive.Finite.{cutoff,bump_zero,agrees,uniform_bound,shock,loses_peak}
+  Primitive.Finite.{LosesPeak.not_cost,finite_samples,finite_peaks})
 
 source_text() {
   echo 'import Mathlib.Logic.Function.Iterate'

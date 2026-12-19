@@ -21,6 +21,8 @@ def F0 := flux h0
 def Controlled (h : ℝ → ℝ) : Prop :=
   ∀ {a b : ℝ}, 0 ≤ a → a ≤ b → b ≤ 1 → h a ≤ h b ∧ h b - h a ≤ b - a
 
+theorem h0_zero : h0 0 = 0 := by simp [h0]
+
 theorem h0_controlled : Controlled h0 := by
   intro a b ha hab hb
   unfold h0
@@ -28,6 +30,13 @@ theorem h0_controlled : Controlled h0 := by
   constructor
   · linarith only [mul_nonneg h (show 0 ≤ 2 - (b + a) by linarith)]
   · linarith only [mul_nonneg h (add_nonneg (ha.trans hab) ha)]
+
+theorem z_bounds (p q : ℝ) : 0 ≤ z p q ∧ z p q ≤ 1 :=
+  ⟨le_min (le_min (le_max_right _ _) (le_max_right _ _)) zero_le_one, min_le_right _ _⟩
+
+theorem h0_nonneg (p q : ℝ) : 0 ≤ h0 (z p q) := by
+  obtain ⟨hz, h1⟩ := z_bounds p q
+  exact h0_zero.symm.le.trans (h0_controlled le_rfl hz h1).1
 
 theorem bump_controlled (δ : ℝ) : Controlled (bump δ) := by
   intro a b ha hab hb
@@ -98,12 +107,12 @@ theorem monoAt (hc : Controlled h) : MonoAt (flux h) 1 := by
   simp only [update, one_mul]
   linarith only [right, left, Peak.parts b, Peak.parts B]
 
-theorem F0_consistent : Consistent F0 := consistent (by simp [h0])
+theorem F0_consistent : Consistent F0 := consistent h0_zero
 
 theorem F0_monoAt : MonoAt F0 1 := monoAt h0_controlled
 
 theorem F0_vanishes {p q : ℝ} (hp : p ≤ 0) (hq : 0 ≤ q) : F0 p q = 0 :=
-  vanishes (by simp [h0]) hp hq
+  vanishes h0_zero hp hq
 
 theorem F0_cost : Cost F0 1 := by
   intro p q hp hq
@@ -111,7 +120,6 @@ theorem F0_cost : Cost F0 1 := by
   let M := max (max p 0) (max (-q) 0)
   have hM : M ≤ 1 := max_le (max_le ((le_abs_self p).trans hp) zero_le_one)
     (max_le ((neg_le_abs q).trans hq) zero_le_one)
-  have hz : 0 ≤ z p q := le_min (le_min (le_max_right _ _) (le_max_right _ _)) zero_le_one
   have hzM : z p q ≤ M := (min_le_left _ _).trans
     ((min_le_left _ _).trans (le_max_left _ _))
   have he : M = max (max p (-q)) 0 := by
@@ -120,16 +128,135 @@ theorem F0_cost : Cost F0 1 := by
   change 0 ≤ M ^ 2 / 2 + h0 (z p q) ∧ M ^ 2 / 2 + h0 (z p q) ≤ _
   rw [← he]
   constructor
-  · have hn := (h0_controlled le_rfl hz (hzM.trans hM)).1
-    rw [show h0 0 = 0 by simp [h0]] at hn
-    exact add_nonneg (div_nonneg (sq_nonneg M) (by norm_num)) hn
-  · have hu := (h0_controlled hz hzM hM).1
+  · exact add_nonneg (div_nonneg (sq_nonneg M) (by norm_num)) (h0_nonneg p q)
+  · have hu := (h0_controlled (z_bounds p q).1 hzM hM).1
     unfold h0 at hu ⊢
     linarith only [hu]
 
 theorem F0_lower_iterate {P : ℤ → ℝ} (hp : Admissible 1 P) (n : ℕ) (r : ℝ) :
     (∀ j, r ≤ (T F0 1)^[n] P j) ↔ ∀ j, r ≤ P j :=
   lower_iterate zero_lt_one F0_consistent F0_monoAt F0_cost hp n r
+
+/-! Localize the change in the clipped minimum, even for queries outside the box. -/
+
+theorem cutoff (samples : List (ℝ × ℝ)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ δ < ε ∧
+      ∀ s ∈ samples, 0 < z s.1 s.2 → δ < z s.1 s.2 := by
+  induction samples generalizing ε with
+  | nil =>
+    have hp := lt_min zero_lt_one hε
+    obtain ⟨h1, h2⟩ := lt_min_iff.mp (half_lt_self hp)
+    exact ⟨_, half_pos hp, h1, h2, by simp⟩
+  | cons s ss ih =>
+    by_cases hs : 0 < z s.1 s.2
+    · obtain ⟨δ, hδ, h1, hmin, hall⟩ := ih (lt_min hε hs)
+      obtain ⟨he, hz⟩ := lt_min_iff.mp hmin
+      refine ⟨δ, hδ, h1, he, List.forall_mem_cons.mpr ⟨?_, hall⟩⟩
+      exact fun _ => hz
+    · obtain ⟨δ, hδ, h1, he, hall⟩ := ih hε
+      refine ⟨δ, hδ, h1, he, List.forall_mem_cons.mpr ⟨?_, hall⟩⟩
+      exact fun hr => (hs hr).elim
+
+theorem bump_zero (δ : ℝ) : bump δ 0 = 0 := by
+  rw [bump, h0_zero, max_eq_left (min_le_left _ _)]
+
+variable {δ : ℝ}
+
+theorem agrees (hd : 0 < δ) (p q : ℝ) (hs : 0 < z p q → δ < z p q) :
+    flux (bump δ) p q = F0 p q := by
+  unfold F0 flux G
+  congr 1
+  change bump δ (z p q) = h0 (z p q)
+  rcases (z_bounds p q).1.eq_or_lt with hz | hz
+  · rw [← hz, bump_zero, h0_zero]
+  · have hh := (h0_controlled hd.le (hs hz).le (z_bounds p q).2).1
+    exact max_eq_left ((min_le_right _ _).trans hh)
+
+theorem uniform_bound (hd : 0 < δ) (p q : ℝ) :
+    |flux (bump δ) p q - F0 p q| ≤ δ := by
+  unfold F0 flux G
+  rw [add_sub_add_left_eq_sub]
+  change |bump δ (z p q) - h0 (z p q)| ≤ δ
+  unfold bump
+  rw [abs_of_nonneg (sub_nonneg.mpr (le_max_left _ _)), sub_le_iff_le_add]
+  refine max_le (le_add_of_nonneg_left hd.le) ((min_le_right _ _).trans ?_)
+  exact (sub_le_self δ (div_nonneg (sq_nonneg δ) (by norm_num))).trans
+    (le_add_of_nonneg_right (h0_nonneg p q))
+
+/-- The changed flux loses zero at the center of a strictly interior peak. -/
+def LosesPeak (F : ℝ → ℝ → ℝ) : Prop :=
+  ∃ t : ℝ, 0 < t ∧ t < 1 ∧ Admissible 1 (Peak.peak t) ∧
+    (∀ j, 1 * |D (Peak.peak t) j| < 1) ∧ (∀ j, 0 ≤ Peak.peak t j) ∧
+    T F 1 (Peak.peak t) 0 = -(t ^ 2) / 2 ∧ T F 1 (Peak.peak t) 0 < 0 ∧
+    ¬ ∀ j, 0 ≤ T F 1 (Peak.peak t) j
+
+theorem shock (hd : 0 < δ) (h1 : δ < 1) :
+    let t := δ / 2
+    flux (bump δ) t (-t) = t + t ^ 2 / 2 := by
+  have ht := half_pos hd
+  have hb := (half_lt_self hd).trans h1
+  have hh : δ / 2 ≤ h0 δ := by
+    unfold h0
+    linarith only [mul_nonneg hd.le (sub_nonneg.mpr h1.le)]
+  have hs : h0 (δ / 2) ≤ δ / 2 :=
+    sub_le_self _ (div_nonneg (sq_nonneg _) (by norm_num))
+  simp only [flux, G, neg_neg, max_eq_left ht.le, max_self, min_self, min_eq_left hb.le,
+    bump, min_eq_left hh, max_eq_right hs, add_comm]
+
+theorem loses_peak (hd : 0 < δ) (h1 : δ < 1) : LosesPeak (flux (bump δ)) := by
+  let t := δ / 2
+  have ht : 0 < t := half_pos hd
+  have hb : t < 1 := (half_lt_self hd).trans h1
+  have hi (j : ℤ) : 1 * |D (Peak.peak t) j| < 1 := by
+    rw [one_mul]
+    exact (Peak.peak_slopes ht j).trans_lt hb
+  have he : T (flux (bump δ)) 1 (Peak.peak t) 0 = -(t ^ 2) / 2 := by
+    have hs : flux (bump δ) t (-t) = t + t ^ 2 / 2 := shock hd h1
+    simp [T, D, Peak.peak, hs]
+    ring
+  have hn := he.trans_lt (div_neg_of_neg_of_pos (neg_neg_of_pos (pow_pos ht 2)) (by norm_num))
+  exact ⟨t, ht, hb, fun j => (hi j).le, hi, Peak.peak_lower ht, he, hn, fun h => hn.not_ge (h 0)⟩
+
+theorem LosesPeak.not_cost {F : ℝ → ℝ → ℝ} (hl : LosesPeak F) : ¬ Cost F 1 := by
+  obtain ⟨_, _, _, hp, _, h0p, _, _, hlost⟩ := hl
+  exact fun hk => hlost ((lower_step hk hp 0).mpr h0p)
+
+/-- The reference flux is fixed before the real queries and the tolerance are chosen. -/
+theorem finite_samples (samples : List (ℝ × ℝ)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ F : ℝ → ℝ → ℝ, (∀ s ∈ samples, F s.1 s.2 = F0 s.1 s.2) ∧
+      (∃ η < ε, ∀ p q, |F p q - F0 p q| ≤ η) ∧ Consistent F ∧ MonoAt F 1 ∧
+      (∀ p q, p ≤ 0 → 0 ≤ q → F p q = 0) ∧ ¬ Cost F 1 ∧ LosesPeak F := by
+  obtain ⟨δ, hd, h1, he, hall⟩ := cutoff samples hε
+  have hl := loses_peak hd h1
+  exact ⟨flux (bump δ), fun s hs => agrees hd _ _ (hall s hs),
+    ⟨δ, he, uniform_bound hd⟩, consistent (bump_zero δ),
+    monoAt (bump_controlled δ), fun _ _ => vanishes (bump_zero δ), hl.not_cost, hl⟩
+
+/-- Sampling four pairs per height fixes the entire updated primitive on each test. -/
+theorem finite_peaks (heights : List ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ F : ℝ → ℝ → ℝ, (∀ t ∈ heights, T F 1 (Peak.peak t) = T F0 1 (Peak.peak t)) ∧
+      (∃ η < ε, ∀ p q, |F p q - F0 p q| ≤ η) ∧ Consistent F ∧ MonoAt F 1 ∧
+      (∀ p q, p ≤ 0 → 0 ≤ q → F p q = 0) ∧ ¬ Cost F 1 ∧ LosesPeak F := by
+  let pairs (t : ℝ) : List (ℝ × ℝ) := [(0, 0), (0, t), (t, -t), (-t, 0)]
+  obtain ⟨F, hf, rest⟩ := finite_samples (heights.flatMap pairs) hε
+  refine ⟨F, ?_, rest⟩
+  intro t ht
+  funext j
+  have hm : (D (Peak.peak t) j, D (Peak.peak t) (j + 1)) ∈ pairs t := by
+    by_cases h : j = 0
+    · subst j
+      norm_num [pairs, D, Peak.peak]
+    by_cases hl : j = -1
+    · subst j
+      norm_num [pairs, D, Peak.peak]
+    by_cases hr : j = 1
+    · subst j
+      norm_num [pairs, D, Peak.peak]
+    have hl' : j + 1 ≠ 0 := by omega
+    have hr' : j - 1 ≠ 0 := by omega
+    simp [pairs, D, Peak.peak, h, hl', hr']
+  have he := hf _ (List.mem_flatMap.mpr ⟨t, ht, hm⟩)
+  simp only [T, he]
 
 end
 
