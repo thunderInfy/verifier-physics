@@ -24,6 +24,8 @@ python3 -B research/numspec-semantics/rational-roundtrip/check.py 1/2 research/n
 
 With rounded outputs, [how many fixed witnesses suffice](#why-one-more-denominator-digit-saves-one-fixed-witness)?
 
+With rounded operations, [why do verdicts and values need different precisions](#why-214-bits-preserve-the-verdict-but-430-recover-the-update)?
+
 **[Follow the proofs and replay them together](burgers/README.md)** for flux
 synthesis, sharp CFL one and cumulative bounds.
 
@@ -154,6 +156,41 @@ Its rounded outputs tie at 104 but separate at **both 105 and 106**.
 From 107 onward the drop exceeds one grid spacing. The
 [single offline replay](rational-denominator-minimum/README.md#offline-replay)
 checks both lists and the proof.
+
+## Why 214 bits preserve the verdict but 430 recover the update
+
+At c = 1/3, both local Rusanov guarantees use the same compact dyadic inputs.
+
+| Guarantee and replay | Least p | Sharp for each rational c |
+| --- | --- | --- |
+| [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-verdict-sharp/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ 1/3 |
+| [Exact update H on every admissible triple](rational-dyadic-guard/README.md#offline-replay-and-trust) | **430** | 1/3 ≤ c ≤ 1/2 |
+
+The fixed grid above rounds only outputs, with ties upward.
+Here [each arithmetic operation](rational-operation-rounding/README.md#inputs-and-arithmetic)
+rounds to nearest with p ≥ 1 binary significand bits, ties to even and
+unbounded exponents. Inputs and guards stay exact. This model covers
+neither hardware nor the CLI.
+
+Reduced denominators are powers of two, including one. Each denominator
+and absolute numerator must be below `10^32` for states and `10^33` for
+steps. Admissibility requires λ > 0 and `λ|x| ≤ c` per coordinate.
+
+For c ≤ 1/3 and p ≥ 214, both checks always return `false`, even with
+arbitrary rational steps on compact dyadic states. Failed guards exclude
+refutation. Otherwise both updates preserve order for u ≤ v componentwise.
+Yet for [one admissible triple](rational-dyadic-guard/README.md#one-example-for-every-smaller-precision)
+at 1/3, H has an odd 430-bit numerator, ruling out shorter significands.
+
+For each p from 1 through 213, [an equal-center witness](rational-outer-pointwise/README.md#one-witness-per-precision)
+passes the guards for every c ≥ 1/4. All seven inputs round to themselves,
+yet rounding reverses a strict increase. For
+[`outerPoint 213`](rational-outer-pointwise/README.md#independent-numerical-checks),
+H rises by `2^(−111)` while the 213-bit update falls by `2^(−107)`.
+
+Without the CFL box, exact updates over all compact dyadic triples and
+steps, including zero and negative steps, require
+[**538 bits**](rational-dyadic-sharp/README.md#offline-replay-and-trust).
 
 ## What the restricted solver checks
 
