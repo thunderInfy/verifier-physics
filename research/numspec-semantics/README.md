@@ -28,8 +28,34 @@ attainable radius for feasible data in either literal layout.
 [Run the worked example](four-guide/README.md#why-a-refuted-proposal-still-gets-a-certificate)
 to see why the checker can refute 1/2 and still certify a sharp 2/5.
 
-For any [fixed finite suite of order comparisons](finite-order/README.md),
-one checked file passes every comparison even though its proposed 1/2 is false.
+## What can order comparisons miss?
+
+The [example flux](order-grid/README.md) `F(p,q)=(P(p)²+P(−q)²)/2+(W−1)P(p)P(−q)`,
+with `P(x)=max(x,0)`, differs from local Rusanov. At W=17/8 and λ=1/2, all
+ordered comparisons in [−1,1]³ with centers on the quarter grid pass.
+Yet with both neighbors at −1, raising the center from 7/8 to 1
+**lowers H by 1/256**.
+
+For 2 < W < 5/2, the [maximum drop](order-tolerance/README.md) over ordered
+pairs in the half box (λ|x| ≤ 1/2 per coordinate) is `(W−2)²/(8λ)` in update
+units, or `(W−2)²/4` after multiplying by 2λ. No fixed absolute tolerance
+covers every positive λ.
+
+Every [fixed finite suite](finite-order/README.md) of exact comparisons
+misses some checked false 1/2 proposal. An [adaptive policy](adaptive-order/README.md)
+chooses valid comparisons using prior answers. It sees only the bit
+`H(u) ≤ H(v)` and cannot inspect syntax or numerical values.
+
+The [randomized proof](random-order/README.md) uses false files with
+`Wₙ=2+1/210^(n+1)`. Each finite run on a true proposal repeats on every
+file past a seed-dependent cutoff.
+
+Assume one seed law across files, measurable acceptance events and acceptance
+only on finite runs returning true. No such policy achieves a strict uniform
+acceptance gap, including ≥2/3 for every checked true proposal and ≤1/3
+for every checked false one.
+
+The symbolic checker reads the flux expression to certify the radius.
 
 ## Check the file and compare the output
 
