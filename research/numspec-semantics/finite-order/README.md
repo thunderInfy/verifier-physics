@@ -68,8 +68,9 @@ bound or a general JSON guarantee.
 The levels are state values, independent of the spatial mesh. The tests
 only compare updates. Finite symbolic certification can use more information.
 Even one exact value F(1,−1) = W identifies the weight in this family.
-The result makes no claim about adaptive tests or algorithms inspecting
-exact flux values, derivatives or syntax.
+The [adaptive extension](../adaptive-order/README.md) handles deterministic
+tests that see only these comparison bits. Algorithms inspecting exact flux
+values, derivatives or syntax remain outside its scope.
 
 ## Offline replay
 
