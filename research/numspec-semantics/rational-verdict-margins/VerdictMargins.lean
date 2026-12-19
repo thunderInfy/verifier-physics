@@ -61,17 +61,17 @@ theorem margin_spacing {s t : ℚ} (hs : MarginState s) (ht : MarginState t) (lt
 -- Combine the absolute and relative gaps without splitting on the size of B.
 private theorem margin_weight {s t M : ℚ} (hs : MarginState s) (ht : MarginState t)
     (lt : s < t) (lo : max |s| |t| ≤ M) (hi : M < 10^32) :
-    M^2 / (18 * 10^64) ≤ (t - s) * (M - max |s| |t| + (t - s)/2) / 4 := by
+    M^2 / (8 * 10^64) ≤ (t - s) * (M - max |s| |t| + (t - s)/2) / 4 := by
   obtain ⟨gap, rel⟩ := margin_spacing hs ht lt
   have combine {B h N : ℚ} (hn : 0 < N) (hb : 0 ≤ B) (bm : B ≤ M)
       (mh : M < N) (g : 1/N < h) (b : B ≤ N*h) :
-      M^2 / (18 * N^2) ≤ h * (M - B + h/2) / 4 := by
+      M^2 / (8 * N^2) ≤ h * (M - B + h/2) / 4 := by
     have big : M ≤ N^2 * h := by
       apply mh.le.trans
       linarith only [mul_le_mul_of_nonneg_left ((div_lt_iff₀ hn).mp g).le hn.le]
     rw [div_le_iff₀ (by positivity)]
     linarith only [pow_le_pow_left₀ hb b 2, mul_le_mul_of_nonneg_right big
-      (sub_nonneg.mpr bm), sq_nonneg (M - B), sq_nonneg M]
+      (sub_nonneg.mpr bm), sq_nonneg (M - B)]
   rw [show (10 : ℚ)^64 = (10^32)^2 by norm_num]
   exact combine (by positivity) ((abs_nonneg s).trans (le_max_left _ _)) lo hi gap rel
 
@@ -133,7 +133,7 @@ private theorem margin_signed_square {s t k : ℚ} (lt : s < t) :
 theorem margin_outer {s t y : ℚ} (hs : MarginState s) (ht : MarginState t)
     (hy : MarginState y) (lt : s < t) :
     let M := max (max |s| |t|) |y|
-    M^2 / (18 * 10^64) ≤ eval t y Paper.localFlux - eval s y Paper.localFlux := by
+    M^2 / (8 * 10^64) ≤ eval t y Paper.localFlux - eval s y Paper.localFlux := by
   have top := max_lt (max_lt (margin_size hs) (margin_size ht)) (margin_size hy)
   apply (margin_weight hs ht lt (le_max_left _ _) top).trans
   linarith only [margin_residual y lt, margin_signed_square (k := |y|) lt]
@@ -183,7 +183,7 @@ theorem margin_center {s t a c r : ℚ} (hs : MarginState s) (ht : MarginState t
     (ha : MarginState a) (hc : MarginState c) (lt : s < t) (hr : 0 < r)
     (box : r * max (max |s| |t|) (max |a| |c|) ≤ 1/3) :
     let M := max (max |s| |t|) (max |a| |c|)
-    M / (18 * 10^64) ≤ H Paper.localFlux r (a,t,c) - H Paper.localFlux r (a,s,c) := by
+    M / (6 * 10^64) ≤ H Paper.localFlux r (a,t,c) - H Paper.localFlux r (a,s,c) := by
   let M := max (max |s| |t|) (max |a| |c|)
   have lo : max |s| |t| ≤ M := le_max_left _ _
   have top : M < 10^32 := max_lt (max_lt (margin_size hs) (margin_size ht))
@@ -195,6 +195,6 @@ theorem margin_center {s t a c r : ℚ} (hs : MarginState s) (ht : MarginState t
     (le_max_of_le_right (le_max_right _ _)) box
   have weight := margin_weight hs ht lt lo top
   apply le_of_mul_le_mul_left _ pos
-  linarith only [bound, weight, sq_nonneg M]
+  linarith only [bound, weight]
 
 end NumSpec.Edge

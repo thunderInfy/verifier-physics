@@ -71,4 +71,4 @@ def replay() -> tuple[bytes, bytes]:
 
 
 if __name__ == "__main__":
-    verify(*replay())
+    verify(*replay(), timeout=1800)

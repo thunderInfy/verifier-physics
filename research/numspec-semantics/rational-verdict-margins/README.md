@@ -14,8 +14,8 @@ Write `F(x,y) = eval x y Paper.localFlux` and
 | Theorem | Additional hypotheses | Conclusion |
 | --- | --- | --- |
 | `margin_spacing` | None | `1/N < h` and `B ≤ N h` |
-| `margin_outer` | Compact `y`, with `M = max(B, abs(y))` | `F(t,y) − F(s,y) ≥ M²/(18 N²)` |
-| `margin_center` | Compact `a,c`, with `M = max(B, abs(a), abs(c))`, `0 < r` and `r M ≤ 1/3` | `H(a,t,c) − H(a,s,c) ≥ M/(18 N²)` |
+| `margin_outer` | Compact `y`, with `M = max(B, abs(y))` | `F(t,y) − F(s,y) ≥ M²/(8 N²)` |
+| `margin_center` | Compact `a,c`, with `M = max(B, abs(a), abs(c))`, `0 < r` and `r M ≤ 1/3` | `H(a,t,c) − H(a,s,c) ≥ M/(6 N²)` |
 
 The step can be any rational satisfying the two center hypotheses.
 The outer theorem treats the first coordinate only. This stage proves
@@ -40,7 +40,7 @@ M² ≤ B² + 2 M (M − B) ≤ N² h² + 2 N² h (M − B) = 2 N² W.
 ```
 
 Thus `margin_weight` can use the common lower bound
-`M²/(18 N²) ≤ W/4` without a case split on the ratio of `B` to `M`.
+`M²/(8 N²) ≤ W/4` without a case split on the ratio of `B` to `M`.
 
 ## Outer flux
 
@@ -100,17 +100,18 @@ the complete module.
 | Stream | Reports | Evaluations | Source bytes | Transcript bytes |
 | --- | ---: | ---: | ---: | ---: |
 | Parent | 763 | 595 | 777,373 | 81,511 |
-| Stage | 11 | 18 | 32,636 | 1,165 |
-| Complete | 774 | 613 | 810,009 | 82,676 |
+| Stage | 11 | 18 | 32,570 | 1,165 |
+| Complete | 774 | 613 | 809,943 | 82,676 |
 
 | Stream | Source SHA-256 | Transcript SHA-256 |
 | --- | --- | --- |
 | Parent | `b90748489c458664eb786837406d1528b322db92966cfbbd5a51d6a6bb31fe64` | `5f330a00e6d446d5a28e661eb1babb057586251e4c1478db60a3be1cf6234f4d` |
-| Stage | `83817674936bb129601daaf82873f0e598f21e23c9e422a5475780bca4309323` | `2fb23058c852ad582b0b29622692ba711cf32c8cbecc36f9f110ba785c2155d8` |
-| Complete | `8a946d3c05f8b631cc8eb68633f5139f86fe138dd97ae9906c8a2befcc410840` | `3e7577a45a5e56cc747fed83ebf4ceed9d12662442789040fe4069b421176319` |
+| Stage | `c2d139f5093bb6440c70f3413d2a0c694f9eb93a6d6e0af585053d7b30ebaa8e` | `2fb23058c852ad582b0b29622692ba711cf32c8cbecc36f9f110ba785c2155d8` |
+| Complete | `98d7fd22541e3cde65f72168b3f5176c866938805af9ea65a770e689002740f6` | `3e7577a45a5e56cc747fed83ebf4ceed9d12662442789040fe4069b421176319` |
 
 The [verifier](../rational-diagnosis/replay.py) runs the single module
-through `lean -j1 -DwarningAsError=true --stdin`. It requires exit zero,
+through `lean -j1 -DwarningAsError=true --stdin` with a 1,800-second
+timeout. It requires exit zero,
 byte-exact stdout and empty stderr. The expected reports require only
 `propext` for `MarginState` and exactly `propext`, `Classical.choice`
 and `Quot.sound` for the ten theorems, including all seven private helpers.

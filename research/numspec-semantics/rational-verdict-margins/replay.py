@@ -45,8 +45,8 @@ def sample(s, t, y, a, c, factor=1):
     r = 1 / (3 * factor * center)
     f, g = (FAMILY["flux"](x, y) for x in (s, t))
     u, v = (FAMILY["update"](r, (a, x, c)) for x in (s, t))
-    if not (0 < r*center <= Fraction(1, 3) and g-f >= outer**2 / (18*N**2)
-            and v-u >= center / (18*N**2)):
+    if not (0 < r*center <= Fraction(1, 3) and g-f >= outer**2 / (8*N**2)
+            and v-u >= center / (6*N**2)):
         raise ValueError("Unexpected exact margin.")
 
     return (
@@ -64,8 +64,8 @@ def sample(s, t, y, a, c, factor=1):
         f"  decide (max s.den t.den = {d} ∧ t-s = {h} ∧ 1/10^32 < t-s ∧\n"
         f"    b ≤ 10^32 * (t-s) ∧ m = {outer} ∧ w = {center} ∧ 0 < r ∧ r*w ≤ 1/3 ∧\n"
         f"    flux s = {f} ∧ flux t = {g} ∧ update s = {u} ∧ update t = {v} ∧\n"
-        "    m^2 / (18 * 10^64) ≤ flux t - flux s ∧\n"
-        "    w / (18 * 10^64) ≤ update t - update s)",
+        "    m^2 / (8 * 10^64) ≤ flux t - flux s ∧\n"
+        "    w / (6 * 10^64) ≤ update t - update s)",
         "true",
     )
 
@@ -108,4 +108,4 @@ def replay() -> tuple[bytes, bytes]:
 
 
 if __name__ == "__main__":
-    verify(*replay())
+    verify(*replay(), timeout=1800)

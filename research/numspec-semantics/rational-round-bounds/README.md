@@ -77,7 +77,8 @@ and complete module.
 | Transcript | `5f330a00e6d446d5a28e661eb1babb057586251e4c1478db60a3be1cf6234f4d` | `4cee3809da14c248c3241c7f564529e1dd638ab05d5f91be9293c0e9e8a6fc56` |
 
 The inherited [verifier](../rational-diagnosis/replay.py) invokes
-`lean -j1 -DwarningAsError=true --stdin` and requires success, exact
+`lean -j1 -DwarningAsError=true --stdin` with a 1,800-second timeout
+and requires success, exact
 stdout and empty stderr. Each public theorem and all five private
 helpers must report exactly `propext`, `Classical.choice` and `Quot.sound`.
 
