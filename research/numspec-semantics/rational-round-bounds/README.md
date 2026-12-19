@@ -13,7 +13,9 @@ theorem RN_relative (p : ℕ) (hp : 3 ≤ p) (x : ℚ) :
 Order is weak because distinct inputs can round to the same value.
 The error bound includes zero without dividing by the input. These laws
 concern a single rounding operation. They give no guarantee about a
-composed update, checker verdicts or hardware arithmetic.
+composed update, checker verdicts or hardware arithmetic. The
+[compact verdict proof](../rational-verdict-upper/README.md) combines both
+laws with local margins and forward errors.
 
 ## Derivation
 
@@ -78,9 +80,9 @@ and complete module.
 
 The inherited [verifier](../rational-diagnosis/replay.py) invokes
 `lean -j1 -DwarningAsError=true --stdin` with a 1,800-second timeout
-and requires success, exact
-stdout and empty stderr. Each public theorem and all five private
-helpers must report exactly `propext`, `Classical.choice` and `Quot.sound`.
+and requires success, exact stdout and empty stderr. Each public
+theorem and all five private helpers must report exactly `propext`,
+`Classical.choice` and `Quot.sound`.
 
 For each precision in `3, 53, 221` and exponent in `−1024, 0, 1024`,
 Python constructs an ordered list of 17 rational inputs spanning zero

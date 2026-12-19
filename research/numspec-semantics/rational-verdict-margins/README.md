@@ -18,10 +18,11 @@ Write `F(x,y) = eval x y Paper.localFlux` and
 | `margin_center` | Compact `a,c`, with `M = max(B, abs(a), abs(c))`, `0 < r` and `r M ≤ 1/3` | `H(a,t,c) − H(a,s,c) ≥ M/(6 N²)` |
 
 The step can be any rational satisfying the two center hypotheses.
-The outer theorem treats the first coordinate only. This stage proves
-exact changes and leaves rounding error and verdict comparison to
-separate work. It makes no claim of optimality, hardware behavior or
-file acceptance. The checker is unchanged.
+The outer theorem treats the first coordinate only. The
+[compact verdict proof](../rational-verdict-upper/README.md) uses reflection
+for the second coordinate and combines these margins with rounding errors.
+It makes no claim of optimality, hardware behavior or file acceptance.
+The checker is unchanged.
 
 ## A common estimate
 
@@ -111,10 +112,9 @@ the complete module.
 
 The [verifier](../rational-diagnosis/replay.py) runs the single module
 through `lean -j1 -DwarningAsError=true --stdin` with a 1,800-second
-timeout. It requires exit zero,
-byte-exact stdout and empty stderr. The expected reports require only
-`propext` for `MarginState` and exactly `propext`, `Classical.choice`
-and `Quot.sound` for the ten theorems, including all seven private helpers.
+timeout. It requires exit zero, byte-exact stdout and empty stderr.
+The expected reports require only `propext` for `MarginState` and exactly
+`propext`, `Classical.choice` and `Quot.sound` for the ten theorems, including all seven private helpers.
 
 The controls compare Lean with independent [Fraction calculations](../rational-output-family/replay.py)
 of both fluxes and updates. They check spacing, both margins and the box

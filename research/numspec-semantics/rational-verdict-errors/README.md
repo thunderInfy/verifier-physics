@@ -28,6 +28,8 @@ The inputs and step are exact rationals. No field size or dyadic restriction
 is required. The relative bound remains a premise. These are pointwise
 error bounds only. They establish neither sharpness nor agreement of
 verdicts. They make no claim about hardware behavior or file acceptance.
+The [compact verdict proof](../rational-verdict-upper/README.md) discharges
+the relative bound and compares the values before rounding.
 
 ## Proof
 
@@ -79,7 +81,7 @@ uv run --offline --no-project --no-cache python3 -B research/numspec-semantics/r
 
 The [driver](replay.py) calls the [sharp replay](../rational-dyadic-sharp/replay.py)
 once, checks its source and transcript, then appends `stage()` using the
-parent's `assemble`. For joint review, `stage()` returns just the added
+parent's `assemble`. The function `stage()` returns just the added
 Lean source and expected stdout as a pair of byte strings. The parent,
 stage and combined inventories reject duplicate commands and wrong counts.
 
@@ -93,8 +95,7 @@ The driver sets a 1,800-second timeout.
 
 Each new evaluation checks both interface fluxes, the rounded difference
 and step product, the pre-rounded values, their final roundings and
-all four error bounds against
-independent Python `Fraction` calculations. The
+all four error bounds against independent Python `Fraction` calculations. The
 [rounding trace](../rational-operation-rounding/replay.py) normalizes by
 repeated scaling and uses ties to even. The
 [exact formulas](../rational-output-family/replay.py) bypass rounding.
