@@ -236,10 +236,14 @@ using at most three states within that bound.
 [`localLeast`](rational-least/README.md) gives the shortest prefix length N
 admitting a counterexample. All three return `none` for rational c ≤ 1/3.
 
-For this decoder, the largest safe bound `t_B` on the first B slots
-satisfies [`B(t_B − 1/3) → 4/9`](rational-rate/README.md) as B grows.
+For this decoder, B ≥ 36 suffices for the largest safe bound `t_B` on the
+first B slots to be finite. As B grows,
+[`B(t_B − 1/3) → 4/9`](rational-rate/README.md).
 For c = 1/3 + δ, safety at N − 1 and failure at N therefore give
 [δN → 4/9](rational-inverse-rate/README.md) as positive rational δ tends to zero.
+The least failing height h satisfies [δh² → 2/9](rational-height-limit/README.md)
+independently of enumeration. For this decoder, counting repeated slots in N,
+the two limits give [N/h² → 2](rational-comparison/README.md).
 
 A [finite history](rational-history/README.md) of optima alone cannot
 certify safety at 1 across arbitrary `Flux` expressions. One fixed flux
