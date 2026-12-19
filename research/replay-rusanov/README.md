@@ -71,3 +71,35 @@ available library directories. `Cli` lacked a build and was unnecessary.
 The replay concerns these specific formal statements only. It does not
 establish novelty, validate every translation from the spec, or rerun
 the paper's suite.
+
+## Fresh run
+
+Python 3.12.15 and NumPy 2.5.5, with explicit external package paths.
+The table counts named axiom reports per invocation, including the repeated
+coverage declarations.
+
+| Lean input | Exit | Reports | Wall seconds |
+|---|---:|---:|---:|
+| PhysVerify.Harten | 0 | — | 96.6 |
+| PhysVerify.Scheme | 0 | — | 13.8 |
+| Sharp | 0 | 2 | 283.7 |
+| Generated.U7Gluing | 0 | 38 | 3159.7 |
+| RusanovFlagship | 0 | 1 | 33.9 |
+| Coverage | 0 | 33 | 1244.3 |
+
+All 74 reports matched the named checks and three axioms above. The only
+warning was `linter.unusedSectionVars` at `PhysVerify/Harten.lean:350`
+for `monotone_max_principle` and `[IsStrictOrderedRing α]`.
+
+| Generated source | Bytes | SHA-256 |
+|---|---:|---|
+| Coverage | 399703 | `08696da8baaaf72661e8c618e2a8cc8507d4992f223a778bd168264259e84743` |
+| Generated.U7Gluing | 532842 | `bbdf8f3c127850ddda07c313fc2f8510fc916665194b3076534712659e204d4c` |
+| Sharp | 2196 | `cb16dcec1cce2601d5ef9db6f711e5e569f2b767b398db0d49f39f28cc3edaa2` |
+
+Sharp's digest describes the new batch. Its historical comparison is
+field by field. The full run exited 0 in 4862.49 s with maximum RSS
+5,068,112 KiB (GNU time). The largest scratch snapshot measured after
+a Lean invocation was 13,912 KiB. The runner disables core dumps and
+limits each file to 80 MiB. This scratch count excludes the existing
+dependency cache.
