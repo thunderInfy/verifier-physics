@@ -22,6 +22,8 @@ packages, run this from the repository root.
 python3 -B research/numspec-semantics/rational-roundtrip/check.py 1/2 research/numspec-semantics/rational-check/half.json
 ```
 
+With rounded outputs, [how many fixed witnesses suffice](#why-one-more-denominator-digit-saves-one-fixed-witness)?
+
 **[Follow the proofs and replay them together](burgers/README.md)** for flux
 synthesis, sharp CFL one and cumulative bounds.
 
@@ -118,6 +120,40 @@ every λ > 0 and uses λ = 1 to disprove a uniform guarantee above it. Its
 independent bridge covers only the lower bound. The [file solver](pipeline/README.md)
 proves failure above R at **every** positive λ. Its [no-argument replay](pipeline/Regression.lean)
 connects both directions to the [independent statements](../next-paper/independent-target/full/target.lean).
+
+## Why one more denominator digit saves one fixed witness
+
+In `half.json`, H drops from −1/12 to −1/9. At precision p = 2 both round
+to −1/8, hiding the drop. Round only the completed H(u) and H(v) to the
+nearest multiple of `2^(−(p+1))`, with ties upward. All guards and
+intermediate calculations stay exact.
+
+Fix a list of witnesses (λ,u,v) before seeing the positive integer
+precision p or decoded proposal c. For every (p,c), some member
+must pass the guards and show a strict rounded drop exactly when
+c exceeds the sharp CFL bound 1/3.
+
+In lowest terms, state numerator magnitudes and denominators must be
+below `10^32` and the step numerator magnitude below `10^33`. The
+[minimum list length](rational-denominator-minimum/DenominatorMinimum.lean)
+for all positive precisions is **106** with at most 33 decimal digits
+in the reduced step denominator and **105** with at most 34. Through
+precision N ≥ 1 the minima are `min(N, 106)` and `min(N, 105)`, respectively.
+
+Take the least false decoded proposal `M/(3(M − 1))`, where `M = 10^32 − 1`.
+A visible drop needs a rounding midpoint in `(H(v), H(u)]`. That midpoint
+becomes a grid point at every finer precision, so a second hit needs a
+different midpoint. Through 105, compact states make every drop
+[too small to span both](rational-output-minimum/README.md#why-every-precision-needs-its-own-position).
+Each precision needs its own witness even without a step denominator limit.
+
+One witness detecting this proposal at 106 and any earlier precision
+needs a denominator ≥ [B = 38(M − 1) + 21](rational-denominator-minimum/README.md),
+a 34-digit number. The final witness in the shorter list uses λ = 13/B.
+Its rounded outputs tie at 104 but separate at **both 105 and 106**.
+From 107 onward the drop exceeds one grid spacing. The
+[single offline replay](rational-denominator-minimum/README.md#offline-replay)
+checks both lists and the proof.
 
 ## What the restricted solver checks
 

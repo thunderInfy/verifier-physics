@@ -1,7 +1,8 @@
 # Exact step denominator cutoff for 105 output witnesses
 
-Let `M = 10^32 − 1`. The least reduced step denominator needed in a fixed
-105-position list is
+Let `M = 10^32 − 1`. Among fixed lists of at most 105 witnesses that
+succeed for every precision ceiling, the smallest possible maximum
+reduced step denominator is
 
 ```
 B = outputDenominatorMinimum = 38(M − 1) + 21
@@ -9,8 +10,8 @@ B = outputDenominatorMinimum = 38(M − 1) + 21
 ```
 
 [OutputCoverBelow](../rational-output-wide/OutputWide.lean) requires
-`w.lam.den < D` for every member. **The least successful strict cap is
-B + 1**, or `3799999999999999999999999999999946`.
+`w.lam.den < D` for every member. The first strict cap that permits
+a denominator of B is **D = B + 1**, or `3799999999999999999999999999999946`.
 
 [DenominatorMinimum.lean](DenominatorMinimum.lean) proves three results in
 `NumSpec.Edge`. The list is fixed before choosing the precision and decoded
@@ -41,10 +42,11 @@ preserves both index drops in one orientation and gives a positive center
 x and ratio r with `x + 1 ≤ M` and `r(x + 1) ≤ heightProposal`.
 
 The [unit bound](../rational-rigid-side/RigidSide.lean) gives `3rx ≤ 1`.
-In the strict case [integrality](../rational-quantized-step/QuantizedStep.lean)
+For `3rx < 1`, [integrality](../rational-quantized-step/QuantizedStep.lean)
 and the [denominator obstruction](../rational-denominator-obstruction/DenominatorObstruction.lean)
-give `r.den ≥ B`. Equality forces `x = M − 1` by the box and `r = 1/(3x)`.
-At that ratio the two indices coincide at 106 in both orientations.
+give `r.den ≥ B`, allowing `r.den = B`. If `3rx = 1`, the box forces
+`x = M − 1` and the ratio is `r = 1/(3x)`. At that ratio the two indices
+coincide at 106 in both orientations.
 This argument uses no step numerator bound. For D ≤ B the 106 positive
 precisions therefore inject into distinct list positions.
 
