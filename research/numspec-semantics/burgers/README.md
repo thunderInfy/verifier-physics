@@ -15,6 +15,19 @@ Use [pinned Lean](../../../lean/lean-toolchain) with prebuilt packages in
 One serial Lean process checks the proofs, the four rational probe examples
 and equality of the supplied bytes with `Decision.localBytes`.
 
+The [Workshop working draft](../../../papers/workshop-numspec-inverse/README.md)
+asks for the largest CFL bound compatible with three flux values. The same
+flux must give a monotone update at every positive step ratio.
+
+These two proofs have separate replay commands outside the 68-source combined replay.
+
+* The [independent inverse statement](../inverse-target/README.md) covers general
+  feasibility, the optimal radius and simultaneous attainment at all scales.
+* The [fourth-value proof](../fourth-value/README.md) treats the local Rusanov
+  example separately. Among consistent real fluxes matching `F(1,0) = F(0,−1) = 3/4`
+  and `F(−1,1) = −1/2` at the optimal radius `1/2`, the exact range of
+  `F(1,−1)` is `[3/4, 3/2]`.
+
 | Question | Start here | Follow through to |
 | --- | --- | --- |
 | Which match does best? | [Joint defects](../rigidity/joint/Joint.lean) | [Synthesis](../rigidity/inverse/Inverse.lean) |
