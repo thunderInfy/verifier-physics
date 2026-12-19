@@ -28,6 +28,9 @@ attainable radius for feasible data in either literal layout.
 [Run the worked example](four-guide/README.md#why-a-refuted-proposal-still-gets-a-certificate)
 to see why the checker can refute 1/2 and still certify a sharp 2/5.
 
+See [finite order comparisons](finite-order/README.md) for how one flux
+can pass a fixed suite across step ratios yet fail at every positive ratio.
+
 ## Check the file and compare the output
 
 From the repository root, use `uv`, Python 3, the [pinned Lean](../../lean/lean-toolchain)
