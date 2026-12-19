@@ -79,7 +79,8 @@ rejection to the earlier export. Every accepted file for `1/2` returns
 A rejection after one call can indicate an incorrect depth or a failed
 witness check. Declaring depth 23 in `late.json` gives the first case.
 Setting the step ratio to zero gives the second. Rejection alone never
-establishes monotonicity.
+establishes monotonicity. The [diagnostic command](../rational-diagnosis/README.md)
+distinguishes these cases and reports whether the witness refutes the claim.
 
 Exit 2 gives no verdict and distinguishes invalid input from a replay error
 on stderr. Within the proposal limits,

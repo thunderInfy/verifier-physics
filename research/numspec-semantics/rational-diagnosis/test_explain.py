@@ -55,6 +55,16 @@ class Transcript(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.source, cls.reports, cls.checker = explain.proof_context()
+        fixtures = explain.BASE / "rational-ambiguity"
+        cls.drop = (fixtures / "drop.json").read_bytes()
+        cls.tie = (fixtures / "tie.json").read_bytes()
+
+    def test_literal_files(self):
+        upper = b"[64,[8,23],[[16,17],[-1,1],[16,17]],[[16,17],[-16,17],[16,17]]]\n"
+        lower = b"[64,[8,23],[[15,16],[-1,1],[15,16]],[[15,16],[-15,16],[15,16]]]\n"
+        self.assertEqual((len(self.drop), len(self.tie)), (64, 64))
+        self.assertEqual(self.drop, upper)
+        self.assertEqual(self.tie, lower)
 
     def test_context(self):
         original, reports, _ = explain.ROUNDTRIP["proof_context"]()
@@ -163,24 +173,37 @@ class Transcript(unittest.TestCase):
         half = (explain.BASE / "rational-check/half.json").read_bytes()
         wrong = half.replace(b"[12,", b"[13,", 1)
         invalid = wrong.replace(b"[1,1]", b"[6,7]", 1)
-        upper = b"[64,[8,23],[[16,17],[-1,1],[16,17]],[[16,17],[-16,17],[16,17]]]\n"
-        lower = b"[64,[8,23],[[15,16],[-1,1],[15,16]],[[15,16],[-15,16],[15,16]]]\n"
-        self.assertEqual((len(upper), len(lower)), (64, 64))
+        literals = (
+            (b"8/23", self.drop, ("8/23", 64, "wrongDepth", 1)),
+            (b"8/23", self.tie, ("8/23", 64, "invalidWitness", 1)),
+        )
+        verdicts = {
+            self.drop: "witness=refutes certificate=wrongDepth c=8/23 N=64 checker_calls=1\n",
+            self.tie: "witness=no_refutation certificate=invalidWitness c=8/23 N=64 checker_calls=1\n",
+        }
         cases = (
             (b"1/2", half, ("1/2", 12, "accepted", 31)),
             (b"1/2", wrong, ("1/2", 13, "wrongDepth", 1)),
             (b"1/2", invalid, ("1/2", 13, "invalidWitness", 1)),
             (b"2/4", half, None),
             (b"1/2", half[:-1], None),
-            (b"8/23", upper, ("8/23", 64, "wrongDepth", 1)),
-            (b"8/23", lower, ("8/23", 64, "invalidWitness", 1)),
+            *literals,
         )
         module = self.source + "".join(explain.evaluation(arg, data) for arg, data, _ in cases)
+        # Run the original checker on the same bytes in this Lean process.
+        module += "".join(explain.ROUNDTRIP["evaluation"](arg, data) for arg, data, _ in literals)
         lines = explain.run_lean(module, self.reports, self.checker).splitlines(keepends=True)
-        self.assertEqual(len(lines), len(cases))
-        for (arg, data, expected), line in zip(cases, lines):
+        self.assertEqual(len(lines), len(cases) + len(literals))
+        for (arg, data, expected), line in zip(cases, lines[:len(cases)]):
             with self.subTest(arg=arg, data=data):
                 self.assertEqual(explain.decision(line, arg), expected)
+                if arg == b"8/23":
+                    output, _ = self.run_cli(self.reports + line, arg=arg, data=data)
+                    self.assertEqual(output, (1, verdicts[data], ""))
+
+        drop, tie = lines[len(cases):]
+        self.assertEqual(drop, tie)
+        self.assertEqual(explain.ROUNDTRIP["decision"](drop, b"8/23"), ("8/23", 64, False, 1))
 
 
 if __name__ == "__main__":
