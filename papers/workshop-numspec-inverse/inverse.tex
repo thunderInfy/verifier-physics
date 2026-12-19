@@ -5,7 +5,8 @@ retain only three of its values,
 \[
  F(1,0)=F(0,-1)=3/4,\qquad F(-1,1)=-1/2.
 \]
-How large a CFL number can we obtain by changing the flux elsewhere?
+How large a CFL number can we obtain if the same consistent flux must
+match these values and satisfy \eqref{eq:order} for every \(\lambda>0\)?
 The answer is \(1/2\). We can attain this bound with a flux that also
 agrees with Rusanov on the two axes and both diagonals.
 
@@ -131,9 +132,10 @@ noting that \(P(w-h)=P(P(w)-h)\). Then use
  2[G(y,r)-G(x,r)]&\le Y^2-X^2,\\
  2[G(l,x)-G(l,y)]&\le (s-X)^2-(s-Y)^2.
 \end{align*}
-Adding gives \(D_G\le s\Delta_+\). Interchanging \(l,r\) gives
-the same bound for the flux \(-G(q,p)\). Reflecting the comparison
-to \((-r,-y,-x,-l)\) gives \(s\Delta_-\) for each reflected term.
+Adding gives \(D_G\le s\Delta_+\). The loss for \(-G(q,p)\) is
+\(D_G(r,x,y,l)\), with the same bound. For \(G(-q,-p)\) and
+\(-G(-p,-q)\) the losses are \(D_G(-r,-y,-x,-l)\) and
+\(D_G(-l,-y,-x,-r)\), respectively. Both are at most \(s\Delta_-\).
 Consequently
 \[
  D_F\le s(y-x)+(a+u)s\Delta_+ +(b+v)s\Delta_-
@@ -146,6 +148,15 @@ For nonnegative \(a,b,z\), the least admissible \(d\) is
 \(d_*=\max\{a,b,(a+b+z)/2\}\). Since \(1/(1+d)\) decreases for
 \(d\ge0\), choosing \(d=d_*\) attains \(c_*\). Neither the coefficients
 nor the choice of pieces depends on \(t\) or \(\lambda\).
+
+\paragraph{Why require every step ratio?}
+If we test only \(\lambda=1\), even \(c=3/4\) works for our three
+observations. Start with \(E\) and overwrite just its values at
+\((1,0),(0,-1),(-1,1)\) with \(3/4,3/4,-1/2\), respectively.
+All three pairs lie off the consistency diagonal and outside
+\([-3/4,3/4]^2\). Thus consistency survives and the update on the
+box is unchanged. It is monotone by the neighbor inequalities for
+\(E\) and \(D_E\le(3/4)(y-x)\). This example is a calculation by hand.
 
 \subsection{From rational observations to a formula}
 
@@ -161,8 +172,18 @@ At zero the box is a singleton.
 
 Otherwise the procedure compiles \eqref{eq:construct} at \(d_*\)
 into an expression with rational coefficients and applies the
-forward solver to it. The expression always resolves and is
-consistent, so the procedure returns a flux and a certificate.
+forward solver to it. Each signed sector fixes the weak signs of
+\(p,q,p-q\). Thus \(P(p)\) and \(P(-q)\) in \(E\) resolve. In \(G\)
+the inner \(P(q)\) becomes either \(0\) or \(q\), so the outer
+positive part tests either \(p\) or \(p-q\) against zero. In each
+test the same branch wins at both generators, allowing ties. Swaps
+and reflections permute the sectors, covering all four corrections
+and both orientations. Squaring and taking rational linear combinations
+completes the check for this syntax. Piecewise quadraticity alone
+would not guarantee success.
+
+Since the compiled flux is consistent, the procedure returns a flux
+and a certificate.
 The construction gives monotonicity at \(c_*\), so the sharp bound
 found for this flux is at least \(c_*\). The necessary conditions
 apply to the returned flux as well, so its bound is at most \(c_*\).

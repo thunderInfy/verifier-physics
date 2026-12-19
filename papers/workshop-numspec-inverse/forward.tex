@@ -167,19 +167,30 @@ gives the update difference
 \]
 strictly negative for small positive \(\theta\) whenever \(c>R\).
 For \(L\) we have \(g=1,k=-3,j=-1\).
-For a positive bound the two selected vertices share a center,
-so the two segments can vary it with \(g=1\). In each triangle take
-the edge parallel to the first coordinate, ordering its endpoints
-by that coordinate. Its range is \([-1,0]\) or \([0,1]\) according
-to the common sign. The mixed coefficients of a quadratic along the
-two segments differ by its slope at the selected vertex times
-this unit gap. Both interfaces are subtracted, so \(k=-M\).
 
-If any generator slope is negative, the solver uses the same edge
-construction to vary a neighbor instead. The two segments share
-the same center at each \(\theta\). The far neighbor stays zero and
-the unchanged interface cancels. Now \(g=0\), \(k\) is the negative slope itself
-and \(R=0\). The general proof in Lean checks the segment construction
+To see where \(k\) comes from, take one selected sector polynomial
+\(Q\) of \(U\) or \(V\). In the next identity \(Z,A,B\) denote the
+projections of the triples into its argument plane. Take \(Z\) at the
+selected generator and \(A,B\) on the triangle's edge parallel to the
+first coordinate, ordered from \(-1\) to \(0\) or from \(0\) to \(1\).
+Thus \(B-A=(1,0)\). Both segments stay in the sector. Homogeneity
+and quadratic expansion give
+\[
+ Q(\xi Z+\eta B)-Q(\xi Z+\eta A)
+ =\xi\eta\,\nabla Q(Z)\cdot(B-A)+\eta^2[Q(B)-Q(A)].
+\]
+Even at a tie the mixed coefficient is \(\partial_1 Q(Z)\), the
+slope of this polynomial. The flux need not be differentiable there.
+
+For a positive bound the two maximizing vertices share the same
+center and sign, so the ordered edges give the same center move
+with \(g=1\). The flux balance is \(-U(x,r)-V(x,l)\), giving
+\(k=-M\). If a generator slope is negative, vary the corresponding
+neighbor instead. The balance is \(U(l,x)+V(r,x)\), so the selected
+slope enters with a plus sign. The center agrees on both segments
+at each \(\theta\), the far neighbor stays zero and the unchanged
+interface cancels. Thus \(g=0\), \(k<0\) and \(R=0\).
+The general proof in Lean checks the segment construction
 for both triangle choices and either orientation, including ties.
 The checker also verifies the slope inequalities at the returned
 positive bound. At zero the singleton box suffices.
