@@ -36,6 +36,14 @@ INTERVAL_RESULTS = (
     "rusanov_interval_iff",
     "rusanov_simultaneous",
 )
+SLACK_RESULTS = (
+    "optimal_upper_bound",
+    "simultaneous_full_interval",
+    "simultaneous_coefficient",
+    "full_interval_iff",
+    "slack_one_interval",
+    "slack_four_interval",
+)
 
 
 def main():
@@ -54,8 +62,9 @@ def main():
     names.extend(f"NumSpec.Rigidity.Sharp.{name}" for name in JOINT["SHARP"]["RESULTS"])
     names.extend(f"NumSpec.Rigidity.Joint.{name}" for name in JOINT["RESULTS"])
     names.extend(f"NumSpec.Rigidity.Fourth.{name}" for name in (*RESULTS, *INTERVAL_RESULTS))
+    names.extend(f"NumSpec.Rigidity.Fourth.{name}" for name in SLACK_RESULTS)
     expected = {"NumSpec.sound", "NumSpec.Paper.accepted", "NumSpec.Paper.refuted", *names}
-    if len(expected) != 60 + len(INTERVAL_RESULTS):
+    if len(expected) != 68 + len(SLACK_RESULTS):
         sys.exit("Unexpected theorem inventory.")
     module = "\n".join([
         "import Mathlib.Data.Real.Archimedean",
@@ -66,6 +75,7 @@ def main():
         (RIGIDITY / "joint" / "Joint.lean").read_text(encoding="utf-8"),
         (HERE / "Fourth.lean").read_text(encoding="utf-8"),
         (HERE / "Interval.lean").read_text(encoding="utf-8"),
+        (HERE / "Slack.lean").read_text(encoding="utf-8"),
         *(f"#print axioms {name}" for name in names),
     ])
     run = subprocess.run(
