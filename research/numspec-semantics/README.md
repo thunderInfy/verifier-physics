@@ -6,6 +6,9 @@ For λ = Δt/Δx the update is `H(a,b,d) = b − λ(F(b,d) − F(a,b))`.
 Here `F(p,q) = (p² + q²)/4 − max(|p|, |q|)(q − p)/2`. Each call recomputes
 both interface fluxes and their local speeds for the new triple.
 
+**[Follow the proofs and replay them together](burgers/README.md)** for flux
+synthesis, sharp CFL one and cumulative bounds.
+
 ## Check the file and compare the output
 
 From the repository root, use `uv`, Python 3, the [pinned Lean](../../lean/lean-toolchain)
