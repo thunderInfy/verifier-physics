@@ -226,6 +226,14 @@ At every smaller positive precision, arbitrarily small steps can turn
 a strict increase into a rounded drop. Compact dyadic steps give agreement
 at every positive precision. The bound on c is conservative.
 
+With compact dyadic states and compact dyadic steps, the first nonzero
+guard product is `1/T`. The [first possible disagreement](rational-first-compact/README.md)
+occurs at **c = 4/T**. For c < 4/T, both checks return `false` on every
+witness at every positive precision. For every c ≥ 4/T, the same compact
+witness gives rounded `true` and exact `false` at p = 1. This ends agreement
+across all positive precisions without implying failure at every precision.
+Exact safety still holds for c < M.
+
 Without the CFL box, exact updates over all compact dyadic triples and
 steps, including zero and negative steps, require
 [**538 bits**](rational-dyadic-sharp/README.md#offline-replay-and-trust).
