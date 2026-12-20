@@ -79,7 +79,9 @@ gives agreement for $p\ge538$ at every rational $c$, and
 [`compactDyadic_guarded_verdict`](../rational-dyadic-guard/DyadicGuard.lean)
 gives it for $p\ge430$ when $c\le1/2$. The
 [joint verdict proof](../rational-high-verdict/README.md) extends the
-latter guarantee to $p\ge429$. For compact dyadic steps and states the
+latter guarantee to $p\ge429$. For $c\le2/5$,
+[`compactDyadic_penultimate_verdict`](../rational-penultimate-verdict/README.md)
+extends it to $p\ge428$. For compact dyadic steps and states the
 [guard grid](../rational-guard-grid/README.md) also extends the sharp
 214-bit classification just above $C$, up to but excluding the next
 grid point.

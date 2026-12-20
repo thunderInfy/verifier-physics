@@ -42,7 +42,12 @@ combines the misses with the quarter bound and the universal upper
 theorem. It proves 429 bits necessary and sufficient throughout
 $B\le c\le1/2$. The guide calls this common bound $G$ to distinguish
 it from `compactMissB`. The second pair already fits at `macroMissOneB`.
-Whether the sharp precision result extends below $G$ remains open.
+For $\mathtt{macroMissOneB}\le c\le1/2$, [429 is the least cutoff](../rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
+that guarantees agreement at every precision from the cutoff onward.
+The last pair's gaps of 4, 0 and 1 units at 427, 428 and 429 bits
+illustrate the distinction. Its miss at 428 excludes every cutoff
+at or below 428, while its hit at 427 settles only this pair.
+Whether the single-precision equivalence extends below $G$ remains open.
 
 ## Constructing the inputs
 

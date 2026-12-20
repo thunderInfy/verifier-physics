@@ -21,6 +21,12 @@ dyadic step with $k>2$ and the indicated box $rS\le c$.
 
 The localization results give necessary conditions for loss. This stage
 makes no sufficiency or checker verdict claim at 428 bits.
+[`compactDyadic_penultimate_verdict`](../rational-penultimate-verdict/README.md)
+combines these bounds with the [exact gap](../rational-penultimate-secant/README.md)
+for increasing centers. For $k>2$ and ordered triples in the $2/5$ box
+with strictly increasing centers, a changed endpoint forces an exact
+increase exceeding both errors together. The verdict theorem covers
+all compact dyadic witnesses at every $p\ge428$ for $c\le2/5$.
 
 ## Proof
 

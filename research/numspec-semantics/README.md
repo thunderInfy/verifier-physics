@@ -222,6 +222,17 @@ would require a rounded tie with a changed endpoint, but the
 values into nondecreasing order. At 429 bits a value can still change.
 For 1/3 ≤ c ≤ 1/2, recovering every admissible update requires 430 bits.
 
+For **c ≤ 2/5**, [`compactDyadic_penultimate_verdict`](rational-penultimate-verdict/README.md)
+gives agreement for **every p ≥ 428**. At 428 bits, positive steps up to
+`2/2^109` put both triples inside the 1/3 box. Equal centers give
+[nondecreasing updates](rational-outer-order/README.md). For larger steps
+and increasing centers, unchanged updates preserve the comparison directly.
+If either update changes, the [arithmetic proof](rational-penultimate-arithmetic/README.md)
+forces λ to be `3/2^109` or `5/2^109` and a neighbor at that endpoint
+to have magnitude below 5/4. The [exact increase](rational-penultimate-secant/README.md)
+is then at least `2^(−219)`, exceeding the sum of both error bounds
+`2 · 2^(−300)`. Both checks return false.
+
 The [compact dyadic guard grid](rational-guard-grid/README.md) separates
 the two step domains just above C. With compact dyadic steps and states,
 both verdicts depend on c only through `floor(Tc)`, where `T = 2^215`.
@@ -234,12 +245,16 @@ The sample’s exact decrease rounds to a tie from 214 through 234 bits.
 At 235 bits the checker detects that decrease. Write
 `A = 2/5 + 4/(5*2^107)` for the asymmetric guard. G denotes the
 [macro stage’s B](rational-macro-miss/README.md) (`macroMissB`),
-distinct from the sample B (`compactMissB`). We have B < A < G < 1/2.
+distinct from the sample B (`compactMissB`). The smaller macro bound is
+`L = macroMissOneB = 3 · 94679542947864866473235408207840/2^109`.
+These bounds satisfy B < 2/5 < A < L < G < 1/2.
 
 | Guard bound | Necessary for agreement on every witness | Sufficient |
 | --- | --- | --- |
-| B ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | p ≥ 429 |
-| A ≤ c < G | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 429 |
+| B ≤ c ≤ 2/5 | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 428](rational-penultimate-verdict/README.md) |
+| 2/5 < c < A | [p ≥ 235](rational-compact-miss/README.md) | p ≥ 429 |
+| A ≤ c < L | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 429 |
+| L ≤ c < G | p ≥ 320 and [p ≠ 428](rational-penultimate-verdict/README.md) | p ≥ 429 |
 | G ≤ c ≤ 1/2 | [p ≥ 429](rational-half-verdict/README.md) | p ≥ 429 |
 
 At one half, the [quadratic pair](rational-quadratic-miss/README.md)
@@ -248,9 +263,20 @@ ties from 214 through 421 bits and separates at 422. The
 is detected at 426, when the [right-neighbor pair](rational-right-miss/README.md)
 still ties. The two macro pairs cover 214 through 427 and 428 respectively.
 Together with the quarter bound and the upper theorem, they establish
-the sharp precision throughout the last row. The first two rows give
-bounds on the least precision. Whether the sharp 429-bit interval
-extends below G remains open.
+the single-precision equivalence throughout the last row. The earlier
+rows give bounds on the least agreeing precision. In particular, the
+first row narrows its range to **[235, 428]** by membership at 428.
+It remains open whether fewer bits suffice on this interval or the
+428-bit guarantee extends beyond 2/5.
+
+For **L ≤ c ≤ 1/2** the [least cutoff](rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
+is **429**. A cutoff p₀ guarantees agreement on every witness at **every**
+p ≥ p₀. At L, `macroMissOne` has exact drop `2^(−323)`. In those units
+the rounded drops at 427, 428 and 429 bits are 4, 0 and 1. The miss at
+428 rules out every cutoff ≤ 428. Detection at 427 on this pair does
+not establish universal agreement at 427. For L ≤ c < G a smaller
+single agreeing precision remains possible. Whether the cutoff result
+extends below L or the single-precision equivalence below G remains open.
 
 For `0 < c ≤ 2^(−450)` and compact dyadic states, agreement with arbitrary
 rational steps holds [exactly for **p ≥ 107**](rational-tiny-classification/README.md).

@@ -16,8 +16,13 @@ $r|x|\le 2/5$. The triples are ordered componentwise with strictly increasing
 centers. At least one of the four outer coordinates must have magnitude
 strictly below $5/4$. Any tighter CFL box implies this box.
 
-This is an exact separation estimate for use in studying 428-bit verdicts.
-It gives no rounding error estimate or universal precision guarantee.
+This estimate concerns exact updates. The [428-bit arithmetic proof](../rational-penultimate-arithmetic/README.md)
+bounds each rounding error by $2^{-300}$ and supplies the required step
+and small neighbor whenever rounding changes an update in this box at
+$r>2/2^{109}$ on a compact dyadic step.
+[`compactDyadic_penultimate_verdict`](../rational-penultimate-verdict/README.md)
+combines both estimates to prove agreement for every $p\ge428$ through
+$c=2/5$.
 
 ## Where the positive slope comes from
 

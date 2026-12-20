@@ -23,7 +23,9 @@ above then let the [order theorem](../rational-high-geometry/README.md)
 exclude the drop. With the small steps handled separately, the two
 Boolean checks agree for every $p\ge429$. Exact update recovery on all
 admissible triples [still needs 430 bits](../rational-dyadic-guard/README.md)
-for $1/3\le c\le1/2$.
+for $1/3\le c\le1/2$. At 428 bits the [correction can also change](../rational-penultimate-arithmetic/README.md).
+For $c\le2/5$, the [verdict proof](../rational-penultimate-verdict/README.md)
+uses a bound on the total error and an [exact separation estimate](../rational-penultimate-secant/README.md).
 
 ## Where the bits go
 

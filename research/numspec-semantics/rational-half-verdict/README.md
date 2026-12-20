@@ -85,6 +85,16 @@ $\mathtt{macroMissOneB}=3\cdot94679542947864866473235408207840/2^{109}<G$.
 The first pair requires $G$, so the joint lower bound uses $G$.
 Detection on one pair cannot establish agreement on every pair.
 
+Write $L=$ `macroMissOneB`. The [cutoff theorem](../rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
+uses just the 428-bit miss for $L\le c\le1/2$. Every starting precision
+at or below 428 would have to include that miss. Thus 429 is the least
+cutoff $p_0$ guaranteeing agreement for every $p\ge p_0$.
+The gaps $4,0,1$ at 427, 428 and 429 bits in the last row show why a
+miss at 428 alone cannot exclude agreement at 427. For $L\le c<G$ the
+least individual agreeing precision remains open. For $c\le2/5$ the
+[same stage](../rational-penultimate-verdict/README.md) proves agreement
+for all $p\ge428$.
+
 [replay.py](replay.py) computes these controls independently of Lean
 using Python `Fraction`, the [exact flux](../rational-output-family/replay.py)
 and the [nearest-even trace](../rational-operation-rounding/replay.py).

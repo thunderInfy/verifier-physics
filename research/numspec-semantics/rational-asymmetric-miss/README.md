@@ -94,6 +94,11 @@ The guard $A$ is the first bound admitting this witness. Its optimality
 for a 320-bit lower bound is open. On $B\le c<A$ the
 [earlier 235-bit lower bound](../rational-compact-miss/README.md)
 still applies, with $B$ defined there as `compactMissB`.
+The [428-bit theorem](../rational-penultimate-verdict/README.md)
+gives agreement from 428 bits for $B\le c\le2/5$, leaving the upper
+bound 429 on $2/5<c<A$. For $\mathtt{macroMissOneB}\le c<G$ the least
+cutoff $p_0$ guaranteeing agreement for every $p\ge p_0$ is 429.
+The least single agreeing precision there remains open.
 
 ## Independent controls
 

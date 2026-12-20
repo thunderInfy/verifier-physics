@@ -67,6 +67,8 @@ can occur arbitrarily close above $C$. The witness may depend on $p$.
 This argument leaves open whether a compact product reaches $D$ and
 whether 214 bits suffice there. The [429-bit guarantee](../rational-high-verdict/README.md)
 covers $D$ and every rational $c\le1/2$ on compact dyadic witnesses.
+The [428-bit theorem](../rational-penultimate-verdict/README.md) also
+covers $D$ and every rational $c\le2/5$ for all $p\ge428$.
 At and above [the sample guard](../rational-compact-miss/README.md),
 agreement on this domain requires at least 235 bits.
 
