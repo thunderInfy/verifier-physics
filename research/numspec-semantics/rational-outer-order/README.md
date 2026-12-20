@@ -12,14 +12,15 @@ theorem compactDyadic_outer_cutoff_iff (P : ℕ) (c : ℚ) (lo : 19/64 ≤ c) :
       checkRounded p ⟨Paper.localFlux,c⟩ w = check ⟨Paper.localFlux,c⟩ w) ↔ 214 ≤ P
 ```
 
-The obstruction at 213 rules out every earlier start. It leaves open which
-individual precisions below 213 fail on this restricted class. When centers
+The obstruction at 213 rules out every earlier start. The [pointwise theorem](../rational-outer-pointwise/README.md)
+also excludes each individual precision from 1 through 213 on this
+restricted class for every `c ≥ 1/4`. When centers
 may change, [`compactDyadic_false_refutation_213`](../rational-outer-reversal/OuterReversal.lean)
 gives a disagreement at each precision from 1 through 213 throughout
 `[19/64, 1/3]`. Thus `compactDyadic_verdict_lower_214` requires at least
 214 bits for uniform agreement at any positive precision in that setting.
-Sufficiency at 214 for that larger class
-would also require a center comparison. Equal-center agreement gives no
+The [full verdict theorem](../rational-verdict-sharp/README.md)
+proves sufficiency at 214 for that larger class on `[1/4, 1/3]`. Equal-center agreement gives no
 conclusion about whether the unrestricted proposal holds for `c > 1/3`.
 
 ## Order and verdicts

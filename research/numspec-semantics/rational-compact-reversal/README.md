@@ -31,7 +31,9 @@ theorem compactDyadic_verdict_lower {p : ℕ} (hp : 1 ≤ p)
 ```
 
 Thus **213 bits are necessary** for uniform verdict agreement at `1/3`
-among positive precisions. Whether 213 bits suffice remains open here.
+among positive precisions. The later [equal-center examples](../rational-outer-pointwise/README.md)
+exclude 213 as well, and the [sharp verdict theorem](../rational-verdict-sharp/README.md)
+proves sufficiency at 214.
 The [538-bit result](../rational-dyadic-sharp/README.md) concerns uniform
 equality of updates. The model rounds separate operations to nearest with
 ties to even and unbounded exponents. These results make no claims about

@@ -21,8 +21,10 @@ from 1 through 213, down to the bound `1/4`. The upper direction uses
 directly. At 214 bits and above both verdicts are false on this class.
 
 If centers may differ, `compactDyadic_quarter_lower` restricts any uniform
-agreement hypothesis to equal centers and concludes `214 ≤ p`. Sufficiency
-for that larger class at 214 bits remains open here. Precision zero and
+agreement hypothesis to equal centers and concludes `214 ≤ p`. The [sharp verdict proof](../rational-verdict-sharp/README.md)
+gives sufficiency for that larger class at 214 on `[1/4, 1/3]`. For
+`c ≥ compactMissB` a [missed drop](../rational-compact-miss/README.md)
+rules out 214. Precision zero and
 bounds below `1/4` are outside the theorem.
 
 ## One witness per precision
