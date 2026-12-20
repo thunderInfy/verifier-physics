@@ -274,7 +274,10 @@ undetermined, including whether it equals either endpoint.
   implies exact true on that witness. Every disagreement is a missed drop.
 * A missed drop exists at 428 **iff c ≥ F**. [One compact witness](rational-427-verdict/README.md#a-single-persistent-miss)
   of step r gives exact true and rounded false throughout **c ≥ F**.
-  Other witnesses could still give spurious drops above 21/50.
+* On the [exact tie `false428`](rational-false-428/README.md), the rounded
+  check gives a false positive at 428 **iff c ≥ `false428B`**. Since
+  `F ≤ pairOneB < 21/50 < false428B < 39/80`, both directions occur
+  on distinct witnesses for every c ≥ `false428B`.
 * A cutoff is a positive p₀ guaranteeing agreement on every witness at
   every p ≥ p₀. For **c ≤ 1/2**, the least cutoff is **429 iff c ≥ F**.
   The failure at 428 rules out every smaller cutoff. Below F, 428 itself
@@ -300,6 +303,13 @@ inside that interval, a contradiction. Its rational mixed ties involve
 nondyadic states. Since F ≤ C₁ < 21/50, the first failure must miss an
 exact drop. Widening the boxes keeps that exact drop and the disagreement
 on the same witness even above 21/50.
+
+At 428 bits, rounding turns the exact drop of `2^(−323)` on `pairOne`
+into a tie. On `false428`, the exact signed gap (lower update minus upper)
+is zero. Only the upper correction rounds up, so the rounded gap is
+`+2^(−323)`. Among precisions 426 through 430, only 428 reports a drop
+on this tie when both boxes pass. The least guard admitting any 428-bit
+false positive remains unknown.
 
 ### Bounds for one precision
 

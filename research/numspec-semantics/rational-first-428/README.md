@@ -8,8 +8,12 @@ same witness disagrees at every larger rational guard.
 [The direction theorem](../rational-427-verdict/README.md#excluding-spurious-drops)
 identifies every disagreement through $21/50$ as a missed exact drop.
 In particular `First428.missed` proves that one witness gives exact true
-and rounded false for **all** $c\ge F$. This leaves the possibility of
-other spurious drops above $21/50$ open.
+and rounded false for **all** $c\ge F$.
+
+A different witness, [an exact tie](../rational-false-428/README.md),
+gives exact false and rounded true at 428 bits iff $c\ge\mathtt{false428B}$.
+Since $F\le C_1<21/50<\mathtt{false428B}$, both directions occur for every
+such guard. The first guard for any 428-bit false positive is unknown.
 
 [First428.lean](First428.lean) proves that $F=rn$ for a natural index
 $n$ in a closed interval. Write
