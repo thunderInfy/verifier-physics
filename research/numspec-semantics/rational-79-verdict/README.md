@@ -11,8 +11,9 @@ E=\mathtt{first428E}=3\cdot86538280975580460475508272153669/2^{109}.
 $$
 
 The rational guard $c$ can equal either new product, $E+1/2^{110}$
-or $E+3/2^{110}$. The upper bound is strict. The proof gives no
-verdict at the excluded endpoint and does not determine the optimal cutoff.
+or $E+3/2^{110}$. The [simultaneous transition theorem](../rational-next-verdict/README.md)
+includes the endpoint $E+3/2^{109}$ and extends agreement to
+$c<E+4/2^{109}$. The optimal cutoff remains open.
 
 ## Statements and assumptions
 

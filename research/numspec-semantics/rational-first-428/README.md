@@ -27,13 +27,14 @@ $$
 
 This gives $N\le n\le U$ and agreement for $p\ge428$ below $E=rN$.
 The [boundary theorem](../rational-E-verdict/README.md) excludes $n=N$.
-Indeed, the witness at $F$ has step $r$, where every $p\ge427$ agrees
-for $c<E+r$. Thus **$N+1\le n\le U$** and every $p\ge428$ agrees for
-$c<E+r$ by `First428.below`. The exact index remains open.
+The [simultaneous transition theorem](../rational-next-verdict/README.md)
+excludes $n=N+1$ as well. The witness at $F$ has step $r$, where
+every $p\ge427$ agrees for $c<E+2r$. Thus **$N+2\le n\le U$**
+and every $p\ge428$ agrees for $c<E+2r$ by `First428.below`. The exact index remains open.
 With $A=E+2^{-109}$ the guard order is
 
 $$
-2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r \le F \le C_1=rU < C_7 < 21/50 < 1/2.
+2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r \le F \le C_1=rU < C_7 < 21/50 < 1/2.
 $$
 
 | Symbol | Lean name | Value |
@@ -103,8 +104,8 @@ in precision.
 | Guard | At 428 | Cutoff conclusion | Individual positive precisions |
 | --- | --- | --- | --- |
 | $c<E$ | Agreement | [427 suffices](../rational-427-extension/README.md) | Every $p\ge427$ agrees |
-| $E\le c<E+r$ | Agreement | [427 suffices](../rational-79-verdict/README.md) | Every $p\ge427$ agrees |
-| $E+r\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
+| $E\le c<E+4/2^{109}$ | Agreement | [427 suffices](../rational-next-verdict/README.md) | Every $p\ge427$ agrees |
+| $E+4/2^{109}\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
 | $F\le c<C_1$ | Miss | Least is 429 | Every $p\ge429$ agrees |
 | $C_1\le c<C_7$ | Miss | Least is 429 | Below 429 only the 22 candidates remain |
 | $C_7\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |

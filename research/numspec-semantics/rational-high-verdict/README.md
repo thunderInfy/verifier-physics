@@ -31,12 +31,12 @@ precision of 429 on $\mathtt{macroMissB}\le c\le1/2$. The
 [two smaller witnesses](../rational-pair-verdict/README.md) extend this
 down to $\mathtt{pairSevenB}$. Write $D=\mathtt{compactGuardNext}(2/5)$.
 The [first failing guard](../rational-first-428/README.md) $F$ satisfies
-$2/5<D<E=\mathtt{first428E}<A=E+2^{-109}<E+3/2^{109}\le F\le\mathtt{pairOneB}$
-by the [boundary theorem](../rational-E-verdict/README.md).
-The [half-grid theorem](../rational-79-verdict/README.md) gives
+$2/5<D<E=\mathtt{first428E}<A=E+2^{-109}<E+6/2^{109}\le F\le\mathtt{pairOneB}$
+by the [simultaneous transition theorem](../rational-next-verdict/README.md).
+It gives
 $[235,427]$ for $B\le c<A$. With the [asymmetric lower bound](../rational-asymmetric-miss/README.md)
-the bracket is $[320,427]$ for $A\le c<E+3/2^{109}$ and
-$[320,428]$ for $E+3/2^{109}\le c<F$. For $F\le c\le1/2$,
+the bracket is $[320,427]$ for $A\le c<E+4/2^{109}$ and
+$[320,428]$ for $E+4/2^{109}\le c<F$. For $F\le c\le1/2$,
 429 is the least cutoff guaranteeing agreement at every higher precision
 and at the cutoff itself.
 

@@ -13,12 +13,12 @@ operation to nearest with ties to even and unbounded binary exponents.
 | --- | --- |
 | $c<D=\mathtt{compactGuardNext}(2/5)$ | Every $p\ge427$ agrees with the exact check. |
 | $D\le c<E=\mathtt{first428E}$ | [Every $p\ge427$ agrees](../rational-427-extension/README.md). |
-| $E\le c<E+3/2^{109}$ | [Every $p\ge427$ agrees through both half-grid transitions](../rational-79-verdict/README.md). |
+| $E\le c<E+4/2^{109}$ | [Every $p\ge427$ agrees through the simultaneous transition](../rational-next-verdict/README.md). |
 | $c\le21/50$ | At 428 bits every rounded true verdict is exact. |
 | $c\ge F$ | One fixed witness gives exact true and rounded false at 428 bits throughout this range. |
 
 Here $F$ is the [first failing guard](../rational-first-428/README.md).
-We know $2/5<D<E<E+3/2^{109}\le F\le C_1=\mathtt{pairOneB}<21/50$.
+We know $2/5<D<E<E+6/2^{109}\le F\le C_1=\mathtt{pairOneB}<21/50$.
 At 428 bits agreement holds precisely for $c<F$. The first failure
 misses an exact drop. A [separate proof](../rational-false-428/README.md)
 shows that the exact tie `false428` gives a false positive at 428 bits
@@ -96,7 +96,8 @@ covers $D$ and extends all three conclusions below to $c<E$ using
 separate bounds at the possible step indices. The
 [step-three argument](../rational-E-verdict/README.md) extends them
 further to $c<E+2^{-110}$. The [half-grid proof](../rational-79-verdict/README.md)
-reaches $c<E+3/2^{109}$.
+reaches $c<E+3/2^{109}$. The [simultaneous transition theorem](../rational-next-verdict/README.md)
+extends the range to $c<E+4/2^{109}$.
 
 * `compactDyadic_427_cutoff` places 427 in `compactDyadicCutoffs c`.
   This covers every precision from 427 onward.
