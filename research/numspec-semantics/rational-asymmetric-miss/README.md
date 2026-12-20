@@ -95,8 +95,14 @@ for a 320-bit lower bound is open. On $B\le c<A$ the
 [earlier 235-bit lower bound](../rational-compact-miss/README.md)
 still applies, with $B$ defined there as `compactMissB`.
 The [428-bit theorem](../rational-penultimate-verdict/README.md)
-gives agreement from 428 bits for $B\le c\le2/5$, leaving the upper
-bound 429 on $2/5<c<A$. For $\mathtt{macroMissOneB}\le c<G$ the least
+gives agreement for every $p\ge428$ when $c\le2/5$. Its
+[guard grid corollary](../rational-penultimate-verdict/README.md#guard-grid-corollary)
+extends agreement to every $c<D$ for $D=2/5+4/(5\cdot 2^{215})$.
+Thus the least agreeing precision lies in $[235,428]$ for $B\le c<D$
+and in $[235,429]$ for $D\le c<A$. How far the 428-bit guarantee
+extends remains open.
+
+For $\mathtt{macroMissOneB}\le c<G$ the least
 cutoff $p_0$ guaranteeing agreement for every $p\ge p_0$ is 429.
 The least single agreeing precision there remains open.
 

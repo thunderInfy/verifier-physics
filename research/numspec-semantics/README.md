@@ -239,6 +239,15 @@ both verdicts depend on c only through `floor(Tc)`, where `T = 2^215`.
 For `C < c < (floor(TC) + 1)/T`, agreement still holds exactly for
 p ≥ 214, while arbitrary rational steps preclude any uniform positive p.
 
+The same grid extends the 428-bit guarantee. Here D denotes
+`compactGuardNext (2/5)`, distinct from the grid point after C in the
+guard grid study. Since `(2T) mod 5 = 1`, we have
+`D = 2/5 + 4/(5*2^215)` and `floor(Tc) = floor(2T/5)` for 2/5 ≤ c < D.
+Both box decisions stay fixed, so
+[`compactDyadic_guard_verdicts`](rational-guard-grid/GuardGrid.lean)
+preserves both the exact and rounded checker values on every compact
+dyadic witness. Thus **every p ≥ 428** gives agreement for **c < D**.
+
 For every c ≥ B, verdict agreement on all compact dyadic witnesses
 [requires at least **235 bits**](rational-compact-miss/README.md).
 The sample’s exact decrease rounds to a tie from 214 through 234 bits.
@@ -247,12 +256,12 @@ At 235 bits the checker detects that decrease. Write
 [macro stage’s B](rational-macro-miss/README.md) (`macroMissB`),
 distinct from the sample B (`compactMissB`). The smaller macro bound is
 `L = macroMissOneB = 3 · 94679542947864866473235408207840/2^109`.
-These bounds satisfy B < 2/5 < A < L < G < 1/2.
+These bounds satisfy B < 2/5 < D < A < L < G < 1/2.
 
 | Guard bound | Necessary for agreement on every witness | Sufficient |
 | --- | --- | --- |
-| B ≤ c ≤ 2/5 | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 428](rational-penultimate-verdict/README.md) |
-| 2/5 < c < A | [p ≥ 235](rational-compact-miss/README.md) | p ≥ 429 |
+| B ≤ c < D | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 428](rational-penultimate-verdict/README.md#guard-grid-corollary) |
+| D ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | p ≥ 429 |
 | A ≤ c < L | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 429 |
 | L ≤ c < G | p ≥ 320 and [p ≠ 428](rational-penultimate-verdict/README.md) | p ≥ 429 |
 | G ≤ c ≤ 1/2 | [p ≥ 429](rational-half-verdict/README.md) | p ≥ 429 |
@@ -265,9 +274,9 @@ still ties. The two macro pairs cover 214 through 427 and 428 respectively.
 Together with the quarter bound and the upper theorem, they establish
 the single-precision equivalence throughout the last row. The earlier
 rows give bounds on the least agreeing precision. In particular, the
-first row narrows its range to **[235, 428]** by membership at 428.
-It remains open whether fewer bits suffice on this interval or the
-428-bit guarantee extends beyond 2/5.
+first row gives **[235, 428]** throughout B ≤ c < D by membership at 428.
+Whether fewer bits suffice there and how far the 428-bit guarantee
+extends remain open.
 
 For **L ≤ c ≤ 1/2** the [least cutoff](rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
 is **429**. A cutoff p₀ guarantees agreement on every witness at **every**

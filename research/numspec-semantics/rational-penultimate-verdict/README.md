@@ -1,7 +1,10 @@
 # Compact verdict agreement through two fifths and the cutoff near one half
 
 For the local Rusanov flux, **every precision $p\ge428$ preserves the verdict
-on every compact dyadic witness when $c\le2/5$**. For $\mathtt{macroMissOneB}\le c\le1/2$,
+on every compact dyadic witness when $c\le2/5$**. The
+[guard grid corollary](#guard-grid-corollary) extends this guarantee to
+every $c<D$ where $D=2/5+4/(5\cdot 2^{215})$.
+For $\mathtt{macroMissOneB}\le c\le1/2$,
 **429** is the least cutoff guaranteeing agreement at that precision and
 every higher one.
 
@@ -60,10 +63,34 @@ $$
 Both updates increase, so neither strict drop test succeeds.
 `compactDyadic_high_bracket` supplies the least element and the lower
 bound 235. Membership at 428 improves the upper bound by minimality.
-This proof uses no assumption of upward closure. It leaves open
-whether fewer bits suffice on this interval or 428 works beyond $2/5$.
+This proof uses no assumption of upward closure.
 For $1/3\le c\le1/2$, [exact recovery of all admissible updates](../rational-dyadic-guard/README.md)
 still holds exactly when $p\ge430$.
+
+## Guard grid corollary
+
+Let $T=2^{215}$. Here $D$ denotes `compactGuardNext (2/5)`. The
+[guard grid study](../rational-guard-grid/README.md) uses $D$ for the
+next point after `compactStateLimit`. Since $2T\bmod 5=1$, we have
+
+$$
+D=\frac{\lfloor 2T/5\rfloor+1}{T}=\frac{2}{5}+\frac{4}{5T}<A.
+$$
+
+For $2/5\le c<D$, $\lfloor Tc\rfloor=\lfloor 2T/5\rfloor$. Both box
+decisions therefore agree with those at $2/5$ on every compact dyadic
+witness. By [`compactDyadic_guard_verdicts`](../rational-guard-grid/GuardGrid.lean),
+`check` and `checkRounded` each retain their value at $2/5$ for every
+precision. Applying `compactDyadic_penultimate_verdict` at $2/5$ gives
+agreement on this interval for every $p\ge428$.
+
+These two Lean theorems together give agreement for every $c<D$ and
+$p\ge428$. Thus 428 belongs to `compactDyadicPrecisions c`, and
+the least agreeing precision lies in $[235,428]$ throughout $B\le c<D$
+by the same lower bound and minimality argument. The floor changes at
+$D$, so the transfer does not settle agreement there. Whether fewer
+bits suffice on $B\le c<D$ and how far the 428-bit guarantee extends
+remain open.
 
 ## A cutoff and a single precision
 
