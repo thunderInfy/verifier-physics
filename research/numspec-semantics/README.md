@@ -179,7 +179,7 @@ and absolute numerator must be below `10^32` for states and `10^33` for
 steps. Admissibility requires λ > 0 and `λ|x| ≤ c` per coordinate.
 
 The sharp exact CFL bound is 1/3 on unrestricted real states and
-[C on compact dyadic states](rational-state-limit/README.md). The
+[C on compact dyadic states](rational-state-limit/README.md) with arbitrary rational steps. The
 [classification](rational-state-classification/README.md) extends the
 [earlier 214-bit guarantee](rational-verdict-sharp/README.md#pinned-offline-replay)
 from 1/3 to C.
@@ -199,6 +199,12 @@ every verdict. Below 214 bits the witnesses above give spurious drops.
 For each p ≥ 214, [a step chosen for p and c](rational-state-miss/README.md)
 makes the rounded updates tie, hiding an exact drop. With compact dyadic
 steps, 538 bits suffice for agreement at every c and 430 suffice for c ≤ 1/2.
+
+The [compact dyadic guard grid](rational-guard-grid/README.md) separates
+the two step domains just above C. With compact dyadic steps and states,
+both verdicts depend on c only through `floor(Tc)`, where `T = 2^215`.
+For `C < c < (floor(TC) + 1)/T`, agreement still holds exactly for
+p ≥ 214, while arbitrary rational steps preclude any uniform positive p.
 
 Without the CFL box, exact updates over all compact dyadic triples and
 steps, including zero and negative steps, require
