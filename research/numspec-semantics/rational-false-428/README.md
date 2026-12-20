@@ -25,8 +25,10 @@ The following verdicts assume $c\ge C$.
 
 Only 428 gives a false positive in this five-precision window. At 426
 the rounded update strictly increases. The guard is sharp for this
-witness because the upper center attains it. We make no global minimality
-claim and assume no monotonicity in precision.
+witness because the upper center attains it. This gives an upper bound
+on the [first spurious drop](../rational-428-directions/README.md) $P$,
+where $21/50<P\le C$. Whether $P=C$ is open. The proof assumes no
+monotonicity in precision.
 
 ## Constructing the tie
 

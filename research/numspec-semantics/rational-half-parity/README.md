@@ -13,7 +13,9 @@ If $H(v)/q=4n+1$ for some integer $n$, at least one neighbor has magnitude
 strictly below $5/4$. If also $b>2$, the **right** neighbor must have
 magnitude strictly below $5/4$. The residue is an assumption. This step
 of the 428-bit analysis concerns one exact update and makes no assertion
-about a pair of verdicts.
+about a pair of verdicts. The [combined proof](../rational-428-directions/README.md#why-step-five-is-necessary-through-half)
+obtains the residue from the half split, reflecting the exact pair in
+the negative orientation.
 
 ## Proof
 

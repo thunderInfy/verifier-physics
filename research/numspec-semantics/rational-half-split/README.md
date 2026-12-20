@@ -18,7 +18,9 @@ tie at $h$ and $|h|\notin(B/2,B)$. Exactly one row applies.
 | $\lvert C_v\rvert\le B/2$ | $C_u<-B/2$ | $-h/q\equiv 1\pmod 4$ |
 
 These are necessary arithmetic conditions. The theorem makes no geometric
-exclusion or checker claim.
+exclusion or checker claim. The [combined proof](../rational-428-directions/README.md#why-step-five-is-necessary-through-half)
+uses both rows to show that only index five can give a false positive
+through half.
 
 ## Why two rounding branches suffice
 

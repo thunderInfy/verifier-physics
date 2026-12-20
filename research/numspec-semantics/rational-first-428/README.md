@@ -12,8 +12,10 @@ and rounded false for **all** $c\ge F$.
 
 A different witness, [an exact tie](../rational-false-428/README.md),
 gives exact false and rounded true at 428 bits iff $c\ge\mathtt{false428B}$.
-Since $F\le C_1<21/50<\mathtt{false428B}$, both directions occur for every
-such guard. The first guard for any 428-bit false positive is unknown.
+The [two-threshold theorem](../rational-428-directions/README.md) gives
+a first spurious drop at $P$ with $F\le C_1<21/50<P\le\mathtt{false428B}$.
+Thus only missed drops can occur on $[F,P)$ and both directions occur on
+distinct witnesses for every $c\ge P$. The numerical indices remain open.
 
 [First428.lean](First428.lean) proves that $F=rn$ for a natural index
 $n$ in a closed interval. Write

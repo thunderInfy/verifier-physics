@@ -13,6 +13,9 @@ seven under these hypotheses and obtains a positive output at three.
 The theorem concerns exact geometry only. It assumes the small-neighbor
 conditions and the orientation. Reflection, parity arguments and any
 claim about agreement of 428-bit verdicts are outside its scope.
+The [combined proof](../rational-428-directions/README.md#why-step-five-is-necessary-through-half)
+supplies these hypotheses in both orientations and excludes the open
+output interval for a spurious drop.
 
 ## Proof
 

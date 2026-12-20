@@ -21,9 +21,10 @@ We know $2/5<D<E\le F\le C_1=\mathtt{pairOneB}<21/50$.
 At 428 bits agreement holds precisely for $c<F$. The first failure
 misses an exact drop. A [separate proof](../rational-false-428/README.md)
 shows that the exact tie `false428` gives a false positive at 428 bits
-iff $c\ge\mathtt{false428B}$. Since $F<21/50<\mathtt{false428B}$, every
-such guard admits both a missed drop and a spurious drop on distinct
-witnesses. The least guard for any 428-bit false positive remains unknown.
+iff $c\ge\mathtt{false428B}$. The [two-threshold theorem](../rational-428-directions/README.md)
+places the first spurious drop at $21/50<P\le\mathtt{false428B}$. Every
+disagreement on $[F,P)$ misses a drop. Both directions occur on distinct
+witnesses for all $c\ge P$. Neither global threshold has been evaluated.
 
 ## Excluding spurious drops
 

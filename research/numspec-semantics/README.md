@@ -274,10 +274,11 @@ undetermined, including whether it equals either endpoint.
   implies exact true on that witness. Every disagreement is a missed drop.
 * A missed drop exists at 428 **iff c ≥ F**. [One compact witness](rational-427-verdict/README.md#a-single-persistent-miss)
   of step r gives exact true and rounded false throughout **c ≥ F**.
-* On the [exact tie `false428`](rational-false-428/README.md), the rounded
-  check gives a false positive at 428 **iff c ≥ `false428B`**. Since
-  `F ≤ pairOneB < 21/50 < false428B < 39/80`, both directions occur
-  on distinct witnesses for every c ≥ `false428B`.
+* A spurious drop exists at 428 **iff c ≥ P**. The
+  [two thresholds](rational-428-directions/README.md) satisfy
+  `F ≤ pairOneB < 21/50 < P ≤ false428B < 39/80`. On **F ≤ c < P**
+  every disagreement misses an exact drop. On **c ≥ P** both directions
+  occur on distinct fixed witnesses, even above half.
 * A cutoff is a positive p₀ guaranteeing agreement on every witness at
   every p ≥ p₀. For **c ≤ 1/2**, the least cutoff is **429 iff c ≥ F**.
   The failure at 428 rules out every smaller cutoff. Below F, 428 itself
@@ -308,8 +309,33 @@ At 428 bits, rounding turns the exact drop of `2^(−323)` on `pairOne`
 into a tie. On `false428`, the exact signed gap (lower update minus upper)
 is zero. Only the upper correction rounds up, so the rounded gap is
 `+2^(−323)`. Among precisions 426 through 430, only 428 reports a drop
-on this tie when both boxes pass. The least guard admitting any 428-bit
-false positive remains unknown.
+on this tie when both boxes pass. Its [sharp guard](rational-false-428/README.md)
+is `false428B`. Whether that equals P remains open.
+
+### The first spurious drop at 428 bits
+
+For **c ≤ 1/2**, every false positive at 428 bits is an exact tie
+with step `s = 5/2^109`. At a changed endpoint the step index can only
+be three, five or seven. The [half split](rational-half-split/README.md)
+forces the tie and excludes the open interval from `2^105` to `2^106`
+for its magnitude. At three and seven, the signed residue supplies
+[neighbor bounds](rational-half-parity/README.md) that put the magnitude
+[inside that interval](rational-half-geometry-sign/README.md). For a large
+negative correction the argument reflects the exact pair and swaps the
+endpoints.
+
+Put `M = 54853647272552751427537703010347` and
+`U₅ = 63281117963393211722715424012369`. Below s · (M + 1) each
+coordinate fits at radius M. At the changed endpoint the correction
+magnitude is below `2^105` and the output magnitude is at most M.
+The excluded interval then puts both magnitudes at most `2^105`,
+contradicting the [arithmetic bound](rational-penultimate-arithmetic/PenultimateArithmetic.lean).
+
+The [least failing index for spurious drops](rational-428-directions/README.md#the-lower-bound-and-the-first-grid-point)
+gives **P = s · n₅** with **M + 1 ≤ n₅ ≤ U₅**. A smaller failure
+would survive rounding c down to the s grid. A witness at P persists
+at every larger c. This proves the global guard classification while
+leaving the numerical value of P open.
 
 ### Bounds for one precision
 
