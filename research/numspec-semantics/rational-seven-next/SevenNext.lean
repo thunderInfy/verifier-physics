@@ -685,26 +685,26 @@ theorem compactDyadic_427_at_seven_next {p : ℕ} (hp : 427 ≤ p) :
     compactDyadicAgrees p (first428E + 4/2^109) :=
   compactDyadic_427_through_seven_next hp (by decide +kernel)
 
-theorem compactDyadic_427_cutoff_through_seven_next {c : ℚ} (hi : c < first428E + 6/2^109) :
+theorem compactDyadic_427_seven_next_cutoff {c : ℚ} (hi : c < first428E + 6/2^109) :
     427 ∈ compactDyadicCutoffs c :=
   ⟨by decide, fun _ hp => compactDyadic_427_through_seven_next hp hi⟩
 
-theorem compactDyadic_427_mem_through_seven_next {c : ℚ} (hi : c < first428E + 6/2^109) :
+theorem compactDyadic_427_seven_next_mem {c : ℚ} (hi : c < first428E + 6/2^109) :
     427 ∈ compactDyadicPrecisions c :=
   ⟨by decide, compactDyadic_427_through_seven_next le_rfl hi⟩
 
-theorem compactDyadic_427_bracket_through_seven_next {c : ℚ} (lo : compactMissB ≤ c)
+theorem compactDyadic_427_seven_next_bracket {c : ℚ} (lo : compactMissB ≤ c)
     (hi : c < first428E + 6/2^109) :
     ∃ p : ℕ, IsLeast (compactDyadicPrecisions c) p ∧ 235 ≤ p ∧ p ≤ 427 := by
   have half : first428E + 6/2^109 ≤ 1/2 := by decide +kernel
   obtain ⟨p, least, lower, _⟩ := compactDyadic_high_bracket lo (hi.le.trans half)
-  exact ⟨p, least, lower, least.2 (compactDyadic_427_mem_through_seven_next hi)⟩
+  exact ⟨p, least, lower, least.2 (compactDyadic_427_seven_next_mem hi)⟩
 
-theorem compactDyadic_427_seven_next_asymmetric_bracket {c : ℚ} (lo : asymmetricGuard ≤ c)
+theorem compactDyadic_427_seven_next_asym_bracket {c : ℚ} (lo : asymmetricGuard ≤ c)
     (hi : c < first428E + 6/2^109) :
     ∃ p : ℕ, IsLeast (compactDyadicPrecisions c) p ∧ 320 ≤ p ∧ p ≤ 427 := by
   have half : first428E + 6/2^109 ≤ 1/2 := by decide +kernel
   obtain ⟨p, least, lower, _⟩ := compactDyadic_asymmetric_bracket lo (hi.le.trans half)
-  exact ⟨p, least, lower, least.2 (compactDyadic_427_mem_through_seven_next hi)⟩
+  exact ⟨p, least, lower, least.2 (compactDyadic_427_seven_next_mem hi)⟩
 
 end NumSpec.Edge
