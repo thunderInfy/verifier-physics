@@ -68,11 +68,11 @@ This argument leaves open whether a compact product reaches $D$ and
 whether 214 bits suffice there. The [429-bit guarantee](../rational-high-verdict/README.md)
 covers $D$ and every rational $c\le1/2$ on compact dyadic witnesses.
 The [427-bit proof](../rational-427-verdict/README.md#agreement-from-427-bits)
-uses this floor argument again at $2/5$. Every $p\ge427$ suffices
-for $c<\mathtt{compactGuardNext}(2/5)$, including $D$ as defined here.
-The [guide](../README.md#bounds-for-one-precision) uses the letter $D$
-for the larger successor after $2/5$.
-At and above [the sample guard](../rational-compact-miss/README.md),
+uses this floor argument again at $2/5$. The [guide](../README.md#bounds-for-one-precision)
+uses $D$ for that larger successor. The [extension](../rational-427-extension/README.md)
+covers both successors at every $p\ge427$ since both are below
+$\mathtt{first428E}$. The 214-bit question at the successor of $C$
+remains separate. At and above [the sample guard](../rational-compact-miss/README.md),
 agreement on this domain requires at least 235 bits.
 
 ## Independent controls

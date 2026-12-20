@@ -84,11 +84,10 @@ witness. By [`compactDyadic_guard_verdicts`](../rational-guard-grid/GuardGrid.le
 precision. Applying `compactDyadic_penultimate_verdict` at $2/5$ gives
 agreement on this interval for every $p\ge428$.
 
-The [427-bit proof](../rational-427-verdict/README.md#agreement-from-427-bits)
-lowers the sufficient cutoff to 427 for $c<D$ and gives $[235,427]$ for
-the least individual precision when $B\le c<D$. The floor changes at
-$D$. For $D\le c<E=\mathtt{first428E}$ the
-[step-three proof](../rational-first-428/README.md) gives $[235,428]$.
+The [427-bit extension](../rational-427-extension/README.md) covers
+$D$ and lowers the sufficient cutoff to 427 for $c<E=\mathtt{first428E}$.
+It gives $[235,427]$ for the least individual precision when $B\le c<E$.
+The [step-three proof](../rational-first-428/README.md) goes further at 428 bits.
 It gives agreement at 428 exactly for $c<F$, where $F$ is the first
 failing guard in $[E,\mathtt{pairOneB}]$. Its precise value remains
 unknown. A [fixed witness](../rational-427-verdict/README.md#a-single-persistent-miss)

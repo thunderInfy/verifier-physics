@@ -19,8 +19,11 @@ Throughout, $k\ge4$ and $rS\le13/32$.
   Its proof establishes $P(C)=C$ for every permitted triple at that step.
   The public conclusion is that $T\ne H$ implies $|H|>2^{104}$.
 
-These are necessary conditions on individual update losses. They leave
-open whether every candidate step can lose accuracy.
+The [step-six proof](../rational-427-extension/README.md#why-step-six-is-exact)
+excludes $k=6$ throughout this box. The controls below exhibit losses
+at each remaining candidate. At eleven the small field and large output
+at the changed endpoint give the [exact gap](../rational-427-eleven/README.md)
+needed for [verdict agreement](../rational-427-extension/README.md).
 
 ## Why the larger box fits
 

@@ -81,8 +81,8 @@ gives it for $p\ge430$ when $c\le1/2$. The
 [joint verdict proof](../rational-high-verdict/README.md) extends the
 latter guarantee to $p\ge429$. For $c<\mathtt{first428E}$ the
 [first guard theorem](../rational-first-428/README.md) gives agreement
-for $p\ge428$. For $c<\mathtt{compactGuardNext}(2/5)$ the
-[427-bit proof](../rational-427-verdict/README.md) gives it for $p\ge427$.
+for $p\ge428$. The [427-bit extension](../rational-427-extension/README.md)
+covers the same explicit range for $p\ge427$.
 For compact dyadic steps and states the
 [guard grid](../rational-guard-grid/README.md) also extends the sharp
 214-bit classification just above $C$, up to but excluding the next

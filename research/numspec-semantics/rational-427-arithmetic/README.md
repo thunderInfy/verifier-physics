@@ -23,9 +23,9 @@ at 427 significant bits with unbounded exponents.
 
 The [verdict proof](../rational-427-verdict/README.md#agreement-from-427-bits)
 combines these necessary conditions and the two endpoint error bounds
-with the [six exact gaps](../rational-427-secant/README.md). For compact
-dyadic witnesses, every $p\ge427$ preserves both verdict values whenever
-$c<\mathtt{compactGuardNext}(2/5)$, even if an update changes.
+with the [six exact gaps](../rational-427-secant/README.md).
+The [extension](../rational-427-extension/README.md) gives agreement
+for every $p\ge427$ and $c<\mathtt{first428E}$, even if an update changes.
 
 ## Where the bits go
 
@@ -101,7 +101,8 @@ are in units of $2^{-323}$.
 | $(s,s,e)$ | $4,6,8,10,12,13$ | All zero | Neither |
 
 The 35 cases include 13 changed updates. All sampled $k=6$ updates are
-exact. Whether loss occurs there is left open by this localization.
+exact. The [step-six proof](../rational-427-extension/README.md#why-step-six-is-exact)
+now excludes every such loss, even in the larger $13/32$ box.
 The remaining cases cover coarse triples, a fine center with coarse
 neighbors, equality at both field thresholds, constant triples at
 $\pm B,\pm B/2,\pm B/4$, the excluded lower step $k=2$ and three

@@ -20,7 +20,11 @@ $5/4$ for the other five rows below. The [427-bit arithmetic proof](../rational-
 supplies these cases when an update changes and bounds each error
 by $2^{-300}$. The [joint verdict theorem](../rational-427-verdict/README.md#agreement-from-427-bits)
 uses the gap to preserve the strict comparison and gives agreement for
-all $p\ge427$ and $c<\mathtt{compactGuardNext}(2/5)$.
+all $p\ge427$ and $c<\mathtt{compactGuardNext}(2/5)$. The
+[extension](../rational-427-extension/README.md) reaches every
+$c<\mathtt{first428E}$ by adapting the grid at five, proving exactness
+at six and using [endpoint geometry](../rational-427-eleven/README.md)
+at eleven.
 
 ## The last two possible magnitudes
 

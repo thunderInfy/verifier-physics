@@ -257,13 +257,34 @@ Both box decisions stay fixed, so
 preserves both the exact and rounded checker values on every compact
 dyadic witness. Thus **every p ≥ 427** gives agreement for **c < D**.
 At D the floor increases. A [compact example](rational-427-verdict/README.md#independent-controls)
-switches both verdicts from false to true there. The proof leaves
-universal agreement at 427 bits at D open.
+switches both verdicts from false to true there.
+
+### Agreement below the step-three boundary
+
+The [extension theorem](rational-427-extension/README.md) gives
+**agreement for every p ≥ 427 and every rational c < E**, including D.
+Here E is the first step-three box product above 2/5. At step three
+every coordinate in a passing box below E still fits at 2/5.
+For k ≥ 4 the [wider arithmetic bounds](rational-427-wide-arithmetic/README.md)
+apply through 13/32. If an endpoint changes, the proof uses its small field
+to separate the updates or to rule out the change.
+
+* At five the box gains one integer. At seven and nine the last
+  half-integers stay fixed. The secant estimate still gives the required gap.
+* [Step six is exact](rational-427-extension/README.md#why-step-six-is-exact)
+  throughout the wider box. A small field bounds the output tightly enough
+  to represent both the correction and the final subtraction at 427 bits.
+* At eleven a changed endpoint also has a large exact output.
+  The [endpoint distance bound](rational-427-eleven/README.md) restores
+  the gap where the old secant estimate fails.
+
+Agreement at 427 bits at E remains open. A box opening at E alone
+does not imply a disagreement.
 
 ### The first failure at 428 bits
 
-The [step-three grid](rational-first-428/README.md) gives a larger
-explicit interval **c < E** and characterizes the exact boundary.
+The [step-three grid](rational-first-428/README.md) gives the explicit
+interval **c < E** and characterizes the exact boundary.
 Set `r = 3/2^109`, `N₃ = 86538280975580460475508272153669` and
 `U = 86538281479608847961524266048709`. There is a first failing guard
 **F = r · n** for some natural **N₃ ≤ n ≤ U**. The proof leaves n
@@ -354,17 +375,15 @@ We know E ≤ F ≤ C₁. The table avoids assuming an order between F and A.
 
 | Guard | Necessary for universal agreement at a positive p | Sufficient | Cutoff |
 | --- | --- | --- | --- |
-| B ≤ c < D | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-427-verdict/README.md) | 427 suffices |
-| D ≤ c < E | p ≥ 235 | [p ≥ 428](rational-first-428/README.md) | 428 suffices |
+| B ≤ c < E | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-427-extension/README.md) | 427 suffices |
 | E ≤ c < A | p ≥ 235, excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
 | A ≤ c < C₁ | [p ≥ 320](rational-asymmetric-miss/README.md), excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
 | C₁ ≤ c < C₇ | [p ≥ 429 or p in the list below](rational-pair-verdict/README.md#kernel-results) | p ≥ 429 | 429 least |
 | C₇ ≤ c ≤ 1/2 | [p ≥ 429](rational-pair-verdict/README.md) | p ≥ 429 | 429 least |
 
 The least individual agreeing precision lies in **[235, 427]** for
-B ≤ c < D and **[235, 428]** for D ≤ c < E. These upper bounds are
-sufficient cutoffs. Their minimality is open. No monotonicity of
-agreement in precision is assumed.
+B ≤ c < E. The upper bound is a sufficient cutoff. Its minimality
+is open. No monotonicity of agreement in precision is assumed.
 On C₁ ≤ c < C₇, isolated agreement below 429 requires membership in
 `pairExceptions`. Its 22 entries are
 `323, 330, 331, 337, 341, 342, 357, 358, 366, 375, 378, 379, 389, 393, 397, 398, 403, 407, 408, 419, 425, 426`.

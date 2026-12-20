@@ -12,7 +12,7 @@ operation to nearest with ties to even and unbounded binary exponents.
 | Range | Guarantee on compact dyadic witnesses |
 | --- | --- |
 | $c<D=\mathtt{compactGuardNext}(2/5)$ | Every $p\ge427$ agrees with the exact check. |
-| $D\le c<E=\mathtt{first428E}$ | [Every $p\ge428$ agrees](../rational-first-428/README.md). |
+| $D\le c<E=\mathtt{first428E}$ | [Every $p\ge427$ agrees](../rational-427-extension/README.md). |
 | $c\le21/50$ | At 428 bits every rounded true verdict is exact. |
 | $c\ge F$ | One fixed witness gives exact true and rounded false at 428 bits throughout this range. |
 
@@ -90,7 +90,10 @@ gives $D=(\lfloor 2T/5\rfloor+1)/T=2/5+4/(5T)$. For $2/5\le c<D$,
 `Int.floor_eq_iff` gives $\lfloor Tc\rfloor=\lfloor2T/5\rfloor$.
 `compactDyadic_guard_verdicts` preserves both Booleans, so
 `compactDyadic_427_below_next` extends agreement to every $c<D$.
-The floor changes at $D$. The proof gives no 427-bit guarantee there.
+The floor changes at $D$. The [extension](../rational-427-extension/README.md)
+covers $D$ and extends all three conclusions below to $c<E$ using
+separate bounds at the possible step indices. Agreement at 427 bits
+at $E$ remains open.
 
 * `compactDyadic_427_cutoff` places 427 in `compactDyadicCutoffs c`.
   This covers every precision from 427 onward.

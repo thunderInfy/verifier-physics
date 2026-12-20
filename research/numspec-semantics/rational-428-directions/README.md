@@ -42,8 +42,10 @@ $U=63281117963393211722715424012369$. The two upper bounds are sharp
 for the explicit witnesses [One](../rational-pair-verdict/README.md)
 and [false428](../rational-false-428/README.md) respectively. Neither
 global index is computed. Whether either explicit witness attains its
-global threshold remains open. At 427 bits, universal agreement at
-$D=\mathtt{compactGuardNext}(2/5)$ also [remains open](../rational-427-verdict/README.md#agreement-from-427-bits).
+global threshold remains open. The [427-bit extension](../rational-427-extension/README.md)
+proves universal agreement for every $p\ge427$ below $\mathtt{first428E}$,
+including $D=\mathtt{compactGuardNext}(2/5)$. Agreement at 427 bits
+at $\mathtt{first428E}$ remains open.
 
 ## Why step five is necessary through half
 

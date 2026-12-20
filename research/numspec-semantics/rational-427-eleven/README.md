@@ -14,8 +14,10 @@ H_r(v)-H_r(u)\ge 2^{-219}.
 $$
 
 The hypothesis named `changed` records those two exact inequalities.
-Deriving them from a change at 427 bits is a separate arithmetic question.
-This theorem makes no claim about rounded updates or checker agreement.
+The [wide arithmetic proof](../rational-427-wide-arithmetic/README.md)
+derives both at the same endpoint from a change at 427 bits. The
+[extension](../rational-427-extension/README.md) compares this gap with
+the two error bounds to prove verdict agreement below $\mathtt{first428E}$.
 
 ## Why a large output limits the distances
 

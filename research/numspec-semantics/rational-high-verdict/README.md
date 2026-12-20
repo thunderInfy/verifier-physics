@@ -32,8 +32,9 @@ precision of 429 on $\mathtt{macroMissB}\le c\le1/2$. The
 down to $\mathtt{pairSevenB}$. Write $D=\mathtt{compactGuardNext}(2/5)$.
 The [first failing guard](../rational-first-428/README.md) $F$ satisfies
 $2/5<D<\mathtt{first428E}\le F\le\mathtt{pairOneB}$.
-The [427-bit proof](../rational-427-verdict/README.md#agreement-from-427-bits)
-gives $[235,427]$ for $B\le c<D$. For $D\le c<F$ the bracket
+The [427-bit extension](../rational-427-extension/README.md)
+gives $[235,427]$ for $B\le c<\mathtt{first428E}$. For
+$\mathtt{first428E}\le c<F$ the bracket
 is $[235,428]$. For $F\le c\le1/2$,
 429 is the least cutoff guaranteeing agreement at every higher precision
 and at the cutoff itself.
