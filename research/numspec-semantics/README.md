@@ -233,20 +233,32 @@ to have magnitude below 5/4. The [exact increase](rational-penultimate-secant/RE
 is then at least `2^(−219)`, exceeding the sum of both error bounds
 `2 · 2^(−300)`. Both checks return false.
 
+The [427-bit verdict theorem](rational-427-verdict/README.md#agreement-from-427-bits)
+lowers the sufficient cutoff to **427** through 2/5. The same small-step
+and equal-center arguments apply. For larger steps and increasing centers,
+[a changed update](rational-427-arithmetic/README.md) requires `λ = k/2^109`
+and a small coordinate at the changed endpoint. This can be the center.
+Its magnitude is below 5/2 for k = 3 or below 5/4 for k in {5, 6, 7, 9, 11}.
+The [six exact gaps](rational-427-secant/README.md) again give an increase
+of at least `2^(−219)`, larger than both errors combined.
+
 The [compact dyadic guard grid](rational-guard-grid/README.md) separates
 the two step domains just above C. With compact dyadic steps and states,
 both verdicts depend on c only through `floor(Tc)`, where `T = 2^215`.
 For `C < c < (floor(TC) + 1)/T`, agreement still holds exactly for
 p ≥ 214, while arbitrary rational steps preclude any uniform positive p.
 
-The same grid extends the 428-bit guarantee. Here D denotes
+The same grid extends the 427-bit guarantee. Here D denotes
 `compactGuardNext (2/5)`, distinct from the grid point after C in the
 guard grid study. Since `(2T) mod 5 = 1`, we have
 `D = 2/5 + 4/(5*2^215)` and `floor(Tc) = floor(2T/5)` for 2/5 ≤ c < D.
 Both box decisions stay fixed, so
 [`compactDyadic_guard_verdicts`](rational-guard-grid/GuardGrid.lean)
 preserves both the exact and rounded checker values on every compact
-dyadic witness. Thus **every p ≥ 428** gives agreement for **c < D**.
+dyadic witness. Thus **every p ≥ 427** gives agreement for **c < D**.
+At D the floor increases. A [compact example](rational-427-verdict/README.md#independent-controls)
+switches both verdicts from false to true there. The proof leaves
+universal agreement at 427 bits at D open.
 
 ### The first failure at 428 bits
 
@@ -258,8 +270,11 @@ Set `r = 3/2^109`, `N₃ = 86538280975580460475508272153669` and
 undetermined, including whether it equals either endpoint.
 
 * For every rational **c < F**, all precisions **p ≥ 428** agree.
-* For every **c ≥ F**, the same compact witness disagrees at 428.
-  The definition counts both missed drops and spurious drops.
+* For **c ≤ 21/50**, a [rounded true verdict at 428](rational-427-verdict/README.md#excluding-spurious-drops)
+  implies exact true on that witness. Every disagreement is a missed drop.
+* A missed drop exists at 428 **iff c ≥ F**. [One compact witness](rational-427-verdict/README.md#a-single-persistent-miss)
+  of step r gives exact true and rounded false throughout **c ≥ F**.
+  Other witnesses could still give spurious drops above 21/50.
 * A cutoff is a positive p₀ guaranteeing agreement on every witness at
   every p ≥ p₀. For **c ≤ 1/2**, the least cutoff is **429 iff c ≥ F**.
   The failure at 428 rules out every smaller cutoff. Below F, 428 itself
@@ -273,7 +288,18 @@ m + 1. An integer then fits at m. A noninteger has reduced denominator
 at least two, so its magnitude is below `10^32/2 ≤ m`. Both boxes
 still pass at r · m and the verdicts are unchanged. This makes the
 least failing grid point the first failure among **all** rational guards.
-Widening the boxes preserves that witness even above 21/50.
+The definition of failure counts both directions of disagreement.
+
+To establish the direction through 21/50, suppose rounding alone reports
+a drop. Localization also gives strictly increasing centers and a small
+neighbor. The [rounding proof](rational-cross-round/README.md) forces an
+exact tie with exactly one correction magnitude at most `2^105`. It
+excludes a common output magnitude strictly between `2^105` and `2^106`.
+The [geometry proof](rational-cross-geometry/README.md) puts the magnitude
+inside that interval, a contradiction. Its rational mixed ties involve
+nondyadic states. Since F ≤ C₁ < 21/50, the first failure must miss an
+exact drop. Widening the boxes keeps that exact drop and the disagreement
+on the same witness even above 21/50.
 
 ### Bounds for one precision
 
@@ -292,13 +318,17 @@ We know E ≤ F ≤ C₁. The table avoids assuming an order between F and A.
 
 | Guard | Necessary for universal agreement at a positive p | Sufficient | Cutoff |
 | --- | --- | --- | --- |
-| B ≤ c < E | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 428](rational-first-428/README.md) | 428 suffices |
+| B ≤ c < D | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-427-verdict/README.md) | 427 suffices |
+| D ≤ c < E | p ≥ 235 | [p ≥ 428](rational-first-428/README.md) | 428 suffices |
 | E ≤ c < A | p ≥ 235, excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
 | A ≤ c < C₁ | [p ≥ 320](rational-asymmetric-miss/README.md), excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
 | C₁ ≤ c < C₇ | [p ≥ 429 or p in the list below](rational-pair-verdict/README.md#kernel-results) | p ≥ 429 | 429 least |
 | C₇ ≤ c ≤ 1/2 | [p ≥ 429](rational-pair-verdict/README.md) | p ≥ 429 | 429 least |
 
-On B ≤ c < E the least individual agreeing precision lies in **[235, 428]**.
+The least individual agreeing precision lies in **[235, 427]** for
+B ≤ c < D and **[235, 428]** for D ≤ c < E. These upper bounds are
+sufficient cutoffs. Their minimality is open. No monotonicity of
+agreement in precision is assumed.
 On C₁ ≤ c < C₇, isolated agreement below 429 requires membership in
 `pairExceptions`. Its 22 entries are
 `323, 330, 331, 337, 341, 342, 357, 358, 366, 375, 378, 379, 389, 393, 397, 398, 403, 407, 408, 419, 425, 426`.
