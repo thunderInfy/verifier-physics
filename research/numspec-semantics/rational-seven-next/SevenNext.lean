@@ -3,7 +3,7 @@ namespace NumSpec.Edge
 /- Fixed neighbors and the center half grid -/
 
 private theorem sevenNextLimits {r T : ℚ} (step : r = 7/2^109 ∧ T = 37087834703820197346646402351573) :
-    0 < r ∧ 28*10^30 < T ∧ 5*T - 2/r + 2*10^32/(r*2^299) < 9/2 ∧
+    0 < r ∧ 31*10^30 < T ∧ 5*T - 2/r + 2*10^32/(r*2^299) < 9/2 ∧
       5*T - 2/r = 31/7 ∧ ∃ n : ℤ, T*2 = (n : ℚ) := by
   obtain ⟨rfl, rfl⟩ := step
   exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
@@ -11,7 +11,7 @@ private theorem sevenNextLimits {r T : ℚ} (step : r = 7/2^109 ∧ T = 37087834
 
 -- The one-sided bound gives a strict lower bound on the sum of increments.
 private theorem sevenNextLocalize {r T a d s t : ℚ} (hr : 0 < r)
-    (large : 28*10^30 < T) (budget : 5*T - 2/r + 2*10^32/(r*2^299) < 9/2)
+    (large : 31*10^30 < T) (budget : 5*T - 2/r + 2*10^32/(r*2^299) < 9/2)
     (hs : MarginState s) (ht : MarginState t)
     (ba : |a| ≤ T) (bd : |d| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
     (lt : s < t) (small : |a| < 5/4 ∨ |s| < 5/4 ∨ |t| < 5/4 ∨ |d| < 5/4)
@@ -91,7 +91,7 @@ private theorem sevenNextRows {r T x y s t : ℚ}
     linarith only [low, cap, lo]
 
 private theorem sevenNextPositive {r T x y s t : ℚ}
-    (large : 28*10^30 < T) (cap : 5*T - 2/r = 31/7) (top : ∃ n : ℤ, T*2 = (n : ℚ))
+    (large : 31*10^30 < T) (cap : 5*T - 2/r = 31/7) (top : ∃ n : ℤ, T*2 = (n : ℚ))
     (hs : MarginState s) (ht : MarginState t) (hy : MarginState y)
     (bs : |s| ≤ T) (bt : |t| ≤ T) (by' : |y| ≤ T)
     (lt : s < t) (pos : 0 < s) (near : T-23/8 < min |s| |t|) (small : |x| < 5/4)
@@ -112,7 +112,7 @@ private theorem sevenNextPositive {r T x y s t : ℚ}
     linarith only [lower, h, (sec427_neighbor lt bs bt bx).trans
       (mul_le_mul_of_nonneg_left upper h.le)]
   have first : 3*(t-s) < T*(T/10^62) := by
-    have sq := sq_nonneg (T-28*10^30)
+    have sq := sq_nonneg (T-31*10^30)
     linarith only [sq, large, tm, close]
   have second : 3*(t-s) < T*((t-s)/10^29) := by
     linarith only [mul_lt_mul_of_pos_right large h, h]
@@ -143,7 +143,7 @@ private theorem sevenNextCenters {r T a d s t : ℚ}
     (lt : s < t) (small : |a| < 5/4 ∨ |s| < 5/4 ∨ |t| < 5/4 ∨ |d| < 5/4)
     (gap : H Paper.localFlux r (a,t,d) - H Paper.localFlux r (a,s,d) ≤ 1/2^299)
     (pos : 0 < s) :
-    let h := H Paper.localFlux r
+    let h := H Paper.localFlux r;
     -(75 : ℚ)/28 < 2*(h (a,t,d) - h (a,s,d))/r ∧
     ∃ m u j : ℕ, u < m ∧ 3*m + 2*u ≤ 11 ∧ m ≤ j ∧ j ≤ 9 ∧
       s = T-(m : ℚ)/2 ∧ t = T-(u : ℚ)/2 ∧
@@ -376,5 +376,102 @@ private theorem sevenNextMotion {r T : ℚ} {a d A D : ℚ} {m i j : ℕ}
     obtain ⟨k, K, lo, ord, top, ez, ew, _⟩ :=
       sevenNextFar grid large ha hA ba bA oa hm.2 hj lc far
     exact ⟨k, K, n, X, lo, ord, top, hn, l, w, Or.inr ⟨ex, ey, ez, ew⟩⟩
+
+/- Integer certificate in units of 2^(-323) -/
+
+private def sevenNextScaled : ℤ := 3008922619101633905654800790962084209648169948790905163242012672
+
+private def sevenNextRow (A e : ℤ) (m u k K n : ℕ) : Bool :=
+  let C := grid79CertUpdate 7 A e u K n - grid79CertUpdate 7 A e m k 0
+  let L := grid79CertSlope 7 e (m-u) n
+  let d := C % L
+  decide (2^24 < d ∧ 2^24 < L - d)
+
+-- For m = 1 only u = 0 occurs. Both other lower indices allow u = 0 or 1.
+private theorem sevenNextTable {m u k K n : ℕ}
+    (hu : u < m) (hm : 3*m + 2*u ≤ 11) (hk : m ≤ k) (hK : k ≤ K ∧ K ≤ 10) (hn : n ≤ 6) :
+    sevenNextRow sevenNextScaled (-1) m u k k n = true ∧
+    sevenNextRow sevenNextScaled 1 m u k K n = true := by
+  have all : (List.range' 1 3).all (fun i =>
+      (List.range (min i 2)).all fun j =>
+        (List.range' i (11-i)).all fun a =>
+          (List.range 7).all fun d =>
+            sevenNextRow sevenNextScaled (-1) i j a a d &&
+              (List.range' a (11-a)).all fun b =>
+                sevenNextRow sevenNextScaled 1 i j a b d) = true := by
+    decide +kernel
+  have lower := List.all_eq_true.mp all m (List.mem_range'_1.mpr ⟨by omega, by omega⟩)
+  have upper := List.all_eq_true.mp lower u (List.mem_range.mpr (by omega))
+  have far := List.all_eq_true.mp upper k (List.mem_range'_1.mpr ⟨hk, by omega⟩)
+  obtain ⟨left, right⟩ := Bool.and_eq_true_iff.mp
+    (List.all_eq_true.mp far n (List.mem_range.mpr (by omega)))
+  exact ⟨left, List.all_eq_true.mp right K (List.mem_range'_1.mpr ⟨hK.1, by omega⟩)⟩
+
+set_option exponentiation.threshold 323 in
+private theorem sevenNextGap {A e X : ℤ} {m u k K n : ℕ} (hu : u < m)
+    (row : sevenNextRow A e m u k K n = true) :
+    1/2^299 < |(grid79CertUpdate 7 A e u K (X+n) : ℚ)/2^323 -
+      (grid79CertUpdate 7 A e m k X : ℚ)/2^323| := by
+  let C := grid79CertUpdate 7 A e u K n - grid79CertUpdate 7 A e m k 0
+  have affine : grid79CertUpdate 7 A e u K (X+n) - grid79CertUpdate 7 A e m k X =
+      C + grid79CertSlope 7 e (m-u) n * X := by
+    unfold C grid79CertSlope grid79CertUpdate
+    push_cast [Nat.cast_sub hu.le]
+    ring
+  have sep := grid79CertDistance C (grid79CertSlope 7 e (m-u) n) X (of_decide_eq_true row)
+  rw [← affine] at sep
+  have scale : (1 : ℚ)/2^299 = 2^24/2^323 := by decide +kernel
+  have pos : (0 : ℚ) < 2^323 := by decide +kernel
+  rw [scale, ← sub_div, abs_div, abs_of_pos pos, div_lt_div_iff_of_pos_right pos]
+  exact_mod_cast sep
+
+set_option exponentiation.threshold 323 in
+/-- Both interfaces can use the center speed even when the far field
+has exactly the same magnitude as the center. -/
+private theorem sevenNextFaces {ℓ A X : ℤ} {r T : ℚ} {m k : ℕ}
+    (hr : r = (ℓ : ℚ)/2^109) (ht : T = (A : ℚ)/2^106) (large : 10 ≤ T)
+    (hm : m ≤ 3) (hk : m ≤ k) (cap : k ≤ 10) (hx : |(X : ℚ)/2^106| ≤ 4) :
+    let x := (X : ℚ)/2^106
+    let b := T - (m : ℚ)/2
+    let y := (k : ℚ)/2 - T
+    let h := H Paper.localFlux r
+    h (x,b,y) = (grid79CertUpdate ℓ A (-1) m k X : ℚ)/2^323 ∧
+    h (y,b,x) = (grid79CertUpdate ℓ A 1 m k X : ℚ)/2^323 := by
+  have h₁ : (m : ℚ) ≤ 3 := by exact_mod_cast hm
+  have h₂ : (m : ℚ) ≤ k := by exact_mod_cast hk
+  have h₃ : (k : ℚ) ≤ 10 := by exact_mod_cast cap
+  have hb : 4 ≤ T - (m : ℚ)/2 := by linarith
+  have pos : 0 ≤ T - (m : ℚ)/2 := by linarith
+  have small := hx.trans hb
+  have far : |(k : ℚ)/2 - T| ≤ T - (m : ℚ)/2 := by
+    rw [abs_le]
+    constructor <;> linarith
+  simp only [H, local_eval, threeG, abs_of_nonneg pos, max_eq_left small, max_eq_right small,
+    max_eq_left far, max_eq_right far, grid79CertUpdate]
+  rw [hr, ht]
+  push_cast
+  constructor <;> ring
+
+private theorem sevenNextCertificate {r T : ℚ} {m u k K n : ℕ} {X : ℤ}
+    (step : r = 7/2^109 ∧ T = 37087834703820197346646402351573)
+    (hu : u < m) (hm : 3*m + 2*u ≤ 11) (hk : m ≤ k) (hK : k ≤ K ∧ K ≤ 10) (hn : n ≤ 6)
+    (hx : |(X : ℚ)/2^106| ≤ 4) (hx' : |((X : ℚ)+n)/2^106| ≤ 4) :
+    let x := (X : ℚ)/2^106
+    let x' := ((X : ℚ)+n)/2^106
+    let h := H Paper.localFlux r
+    (K = k → 1/2^299 < |h (x',T-(u : ℚ)/2,(K : ℚ)/2-T) - h (x,T-(m : ℚ)/2,(k : ℚ)/2-T)|) ∧
+    1/2^299 < |h ((K : ℚ)/2-T,T-(u : ℚ)/2,x') - h ((k : ℚ)/2-T,T-(m : ℚ)/2,x)| := by
+  obtain ⟨hr, ht, large⟩ : r = ((7 : ℤ) : ℚ)/2^109 ∧
+      T = (sevenNextScaled : ℚ)/2^106 ∧ 10 ≤ T := by
+    rw [step.1, step.2]
+    decide +kernel
+  obtain ⟨left, right⟩ := sevenNextTable hu hm hk hK hn
+  have lo := sevenNextFaces hr ht large (by omega : m ≤ 3) hk (hK.1.trans hK.2) hx
+  have up := sevenNextFaces (X := X+n) hr ht large (by omega : u ≤ 3)
+    (by omega : u ≤ K) hK.2 (by push_cast; exact hx')
+  simp only [Int.cast_add, Int.cast_natCast] at up
+  dsimp only
+  rw [lo.1, lo.2, up.1, up.2]
+  exact ⟨fun eq => sevenNextGap hu (eq.symm ▸ left), sevenNextGap hu right⟩
 
 end NumSpec.Edge
