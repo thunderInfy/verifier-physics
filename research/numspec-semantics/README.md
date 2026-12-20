@@ -206,6 +206,12 @@ both verdicts depend on c only through `floor(Tc)`, where `T = 2^215`.
 For `C < c < (floor(TC) + 1)/T`, agreement still holds exactly for
 p ≥ 214, while arbitrary rational steps preclude any uniform positive p.
 
+For `0 < c ≤ 2^(−450)` and compact dyadic states, agreement with arbitrary
+rational steps holds [exactly for **p ≥ 107**](rational-tiny-classification/README.md).
+At every smaller positive precision, arbitrarily small steps can turn
+a strict increase into a rounded drop. Compact dyadic steps give agreement
+at every positive precision. The bound on c is conservative.
+
 Without the CFL box, exact updates over all compact dyadic triples and
 steps, including zero and negative steps, require
 [**538 bits**](rational-dyadic-sharp/README.md#offline-replay-and-trust).
