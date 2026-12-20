@@ -5,6 +5,11 @@ at `Paper.localFlux`, the [rounded](../rational-operation-rounding/OperationRoun
 and [exact](../Checker.lean) verdicts agree universally at 428 bits
 precisely for **$c<F$**. At $F$ one compact witness disagrees and that
 same witness disagrees at every larger rational guard.
+[The direction theorem](../rational-427-verdict/README.md#excluding-spurious-drops)
+identifies every disagreement through $21/50$ as a missed exact drop.
+In particular `First428.missed` proves that one witness gives exact true
+and rounded false for **all** $c\ge F$. This leaves the possibility of
+other spurious drops above $21/50$ open.
 
 [First428.lean](First428.lean) proves that $F=rn$ for a natural index
 $n$ in a closed interval. Write
@@ -16,7 +21,7 @@ $$
 
 Then $N\le n\le U$. The proof does not compute $n$ or establish
 equality at either end. In particular **every $p\ge428$ agrees for
-$c<E=rN$**, including the old boundary $D$. The guard order is
+$c<E=rN$**, including $D$. The guard order is
 
 $$
 2/5 < D < E < A < C_1=rU < C_7 < 21/50 < 1/2.
@@ -88,10 +93,11 @@ in precision.
 
 | Guard | At 428 | Cutoff conclusion | Individual positive precisions |
 | --- | --- | --- | --- |
-| $c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
-| $F\le c<C_1$ | Disagreement | Least is 429 | Every $p\ge429$ agrees |
-| $C_1\le c<C_7$ | Disagreement | Least is 429 | Below 429 only the 22 candidates remain |
-| $C_7\le c\le1/2$ | Disagreement | Least is 429 | Agreement iff $p\ge429$ |
+| $c<D$ | Agreement | [427 suffices](../rational-427-verdict/README.md#agreement-from-427-bits) | Every $p\ge427$ agrees |
+| $D\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
+| $F\le c<C_1$ | Miss | Least is 429 | Every $p\ge429$ agrees |
+| $C_1\le c<C_7$ | Miss | Least is 429 | Below 429 only the 22 candidates remain |
+| $C_7\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |
 
 The [two witnesses](../rational-pair-verdict/README.md#kernel-results)
 give the last two rows. The list

@@ -96,7 +96,9 @@ $\mathtt{pairSevenB}<L$, the newer result also settles the least
 individual precision at 429 throughout $[L,G)$. The
 [first guard proof](../rational-first-428/README.md) gives a first
 failure $F\le\mathtt{pairOneB}$ at 428 bits. Every $p\ge428$ agrees
-for $c<F$. For $F\le c\le1/2$, 429 is the least cutoff.
+for $c<F$. For $F\le c\le1/2$, 429 is the least cutoff. The
+[persistent miss theorem](../rational-427-verdict/README.md#a-single-persistent-miss)
+gives a single exact drop missed at 428 bits for every $c\ge F$.
 
 [replay.py](replay.py) computes these controls independently of Lean
 using Python `Fraction`, the [exact flux](../rational-output-family/replay.py)

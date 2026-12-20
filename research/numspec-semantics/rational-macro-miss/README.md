@@ -52,6 +52,8 @@ the single-precision equivalence from $\mathtt{pairSevenB}$ through
 $1/2$, including the full interval from `macroMissOneB` to $G$.
 The [first failing guard](../rational-first-428/README.md) gives the
 exact lower endpoint for the least cutoff of 429 through $1/2$.
+A [single compact witness](../rational-427-verdict/README.md#a-single-persistent-miss)
+misses an exact drop at 428 bits from that endpoint onward.
 
 ## Constructing the inputs
 

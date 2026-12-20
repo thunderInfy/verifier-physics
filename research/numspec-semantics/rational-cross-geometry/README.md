@@ -17,7 +17,11 @@ $$
 The non-strict comparison includes equality on the low side. The theorem
 requires neither compactness nor a rounding hypothesis. It locates the
 common exact output in a case relevant to [operation rounding](../rational-operation-rounding/README.md).
-It leaves the rounded comparison and the exclusion of false positives open.
+The [rounding argument](../rational-cross-round/README.md) excludes this
+open interval for a spurious drop at step $r$. The
+[joint proof](../rational-427-verdict/README.md#excluding-spurious-drops)
+uses localization to rule out such drops at 428 bits on all compact
+dyadic witnesses for $c\le21/50$.
 
 ## Why the centers must be large
 
@@ -90,7 +94,9 @@ compares the eight hypotheses, both exact outputs, both signed corrections,
 each threshold decision and both strict output bounds with Python.
 
 For $s=129B/125$, $t=839B/750$, take $u=(-s,s,0)$ and $v=(-s,t,0)$.
-Both this pair and its reflection satisfy all hypotheses.
+Both this pair and its reflection satisfy all geometric hypotheses.
+The reduced denominator of $s$ is 125, so neither pair has compact
+dyadic states. These ties give no rounded verdict counterexample.
 
 | Pair | $C(u)/B$ | $C(v)/B$ | Common output divided by $B$ |
 | --- | ---: | ---: | ---: |

@@ -86,7 +86,9 @@ that both checks agree on compact dyadic witnesses for every `p ≥ 429`
 and `c ≤ 1/2`, even when one update changes. The
 [first guard theorem](../rational-first-428/README.md) gives agreement
 for all `p ≥ 428` below the first failure at 428 bits, in particular
-for `c < first428E`. The [least single agreeing precision](../rational-pair-verdict/README.md)
+for `c < first428E`. The [427-bit theorem](../rational-427-verdict/README.md#agreement-from-427-bits)
+covers every `p ≥ 427` for `c < compactGuardNext (2/5)`.
+The [least single agreeing precision](../rational-pair-verdict/README.md)
 is 429 for `pairSevenB ≤ c ≤ 1/2`, including the
 [macro range](../rational-half-verdict/README.md). These verdict results give no CFL
 monotonicity result. The model uses

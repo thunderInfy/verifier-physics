@@ -87,6 +87,8 @@ assumes monotonicity in precision. The
 [first guard theorem](../rational-first-428/README.md) locates the first
 428-bit failure at $F=3n/2^{109}$ with $\mathtt{first428E}\le F\le C_1$.
 For $c\le1/2$ the least cutoff is 429 exactly when $c\ge F$.
+The [persistent miss](../rational-427-verdict/README.md#a-single-persistent-miss)
+starts at $F$ itself. The sample `pairOne` proves $F\le C_1$. Whether equality holds is open.
 Whether $C_7$ is optimal for the least individual precision remains open.
 
 ## Constructing the samples

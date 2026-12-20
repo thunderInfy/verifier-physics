@@ -21,8 +21,11 @@ at 427 significant bits with unbounded exponents.
   small neighbor.
 * `compactDyadic_427_error` proves $|T-H|\le 2^{-300}$.
 
-These are necessary conditions and a per-update error bound. Comparing
-two ordered triples and proving verdict agreement are outside this stage.
+The [verdict proof](../rational-427-verdict/README.md#agreement-from-427-bits)
+combines these necessary conditions and the two endpoint error bounds
+with the [six exact gaps](../rational-427-secant/README.md). For compact
+dyadic witnesses, every $p\ge427$ preserves both verdict values whenever
+$c<\mathtt{compactGuardNext}(2/5)$, even if an update changes.
 
 ## Where the bits go
 

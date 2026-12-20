@@ -22,10 +22,12 @@ $2^{109}r$ for its index.
 
 These conditions are necessary. [The witness One](../rational-pair-verdict/README.md)
 has an exact drop that 428-bit rounding misses at $C_1=\mathtt{pairOneB}$.
-Whether a false positive can occur at 428 in this range remains open.
-The [first guard theorem](../rational-first-428/README.md) uses both
-directions of disagreement. It proves that failures start at a single
-step-three grid point $F$ with $\mathtt{first428E}\le F\le C_1$.
+The [joint exclusion](../rational-427-verdict/README.md#excluding-spurious-drops)
+uses the small neighbor to rule out false positives through $21/50$.
+The [first guard theorem](../rational-first-428/README.md) counts either
+kind of disagreement and locates the first at a grid point $F$ with
+$\mathtt{first428E}\le F\le C_1$. A [single witness](../rational-427-verdict/README.md#a-single-persistent-miss)
+misses a drop for all $c\ge F$, even beyond the localization range.
 
 ## Proof
 

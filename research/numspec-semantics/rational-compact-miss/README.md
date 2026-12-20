@@ -77,12 +77,13 @@ to this nonempty set gives the bracket without assuming upward closure.
 The [joint verdict theorem](../rational-high-verdict/README.md) gives
 agreement for every $p\ge429$ and $c\le1/2$ on compact dyadic witnesses.
 It reuses the least element above to narrow the bracket to **[235, 429]**
-for $B\le c\le1/2$. On $B\le c\le2/5$ the [428-bit verdict theorem](../rational-penultimate-verdict/README.md)
-gives membership at 428 and improves this bracket to **[235, 428]**.
+for $B\le c\le1/2$. Write $D=\mathtt{compactGuardNext}(2/5)$.
+The [427-bit proof](../rational-427-verdict/README.md#agreement-from-427-bits)
+tightens the bracket to **[235, 427]** for $B\le c<D$.
+For $D\le c<\mathtt{first428E}$ the
+[first guard theorem](../rational-first-428/README.md) gives **[235, 428]**.
 The [asymmetric pair](../rational-asymmetric-miss/README.md)
 raises the lower bound to 320 for $c\ge A$ with $A=$ `asymmetricGuard`.
-The [first guard theorem](../rational-first-428/README.md) extends the
-$[235,428]$ bracket to $B\le c<\mathtt{first428E}$, strictly past $2/5$.
 For $\mathtt{pairSevenB}\le c\le1/2$ the
 [least precision is 429](../rational-pair-verdict/README.md).
 The 235-bit lower bound leaves sufficiency unresolved on $B\le c<A$.

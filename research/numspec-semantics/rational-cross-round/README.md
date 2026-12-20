@@ -14,10 +14,14 @@ If $H(u)\le H(v)$ and $R(v)<R(u)$, then all three conclusions hold.
 * Exactly one of $|C(u)|$ and $|C(v)|$ is at most $2^{105}$.
 * The magnitude $|H_*|$ lies outside the open interval $(2^{105},2^{106})$.
 
-The hypothesis compares the exact updates. There is no componentwise
-order assumption. The theorem gives necessary conditions only. It leaves
-the geometric exclusion to a separate argument and establishes no
-occurrence of either kind of verdict disagreement on compact witnesses.
+This lemma assumes exact weak order. Componentwise order enters in
+the [geometric argument](../rational-cross-geometry/README.md).
+With [localization](../rational-three-localization/README.md) it forces
+the common magnitude strictly inside the excluded interval. The
+[joint proof](../rational-427-verdict/README.md#excluding-spurious-drops)
+therefore rules out spurious 428-bit drops on compact dyadic witnesses
+for every $c\le21/50$. The scalar examples below prescribe corrections
+without satisfying all the witness hypotheses.
 
 ## Proof
 

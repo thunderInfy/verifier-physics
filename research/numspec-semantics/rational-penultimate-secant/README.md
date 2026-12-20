@@ -22,7 +22,9 @@ and small neighbor whenever rounding changes an update in this box at
 $r>2/2^{109}$ on a compact dyadic step.
 [`compactDyadic_penultimate_verdict`](../rational-penultimate-verdict/README.md)
 combines both estimates to prove agreement for every $p\ge428$ through
-$c=2/5$.
+$c=2/5$. The [six-index estimate](../rational-427-secant/README.md)
+also allows a small center, as needed for the
+[427-bit proof](../rational-427-verdict/README.md#agreement-from-427-bits).
 
 ## Where the positive slope comes from
 

@@ -27,6 +27,10 @@ for increasing centers. For $k>2$ and ordered triples in the $2/5$ box
 with strictly increasing centers, a changed endpoint forces an exact
 increase exceeding both errors together. The verdict theorem covers
 all compact dyadic witnesses at every $p\ge428$ for $c\le2/5$.
+At 427 bits the [localization](../rational-427-arithmetic/README.md)
+allows six step indices and a small center. The
+[verdict proof](../rational-427-verdict/README.md#agreement-from-427-bits)
+handles all six.
 
 ## Proof
 

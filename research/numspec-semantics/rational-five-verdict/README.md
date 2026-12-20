@@ -18,7 +18,9 @@ its 428-bit rounding function.
 The step index is $2^{109}r$. The [localization proof](../rational-three-localization/README.md)
 uses the index-five result to show that every disagreement through
 $21/50$ must have index three. The [first guard theorem](../rational-first-428/README.md)
-then finds the first failure on that grid.
+then finds the first failure on that grid. The
+[direction theorem](../rational-427-verdict/README.md#excluding-spurious-drops)
+identifies every disagreement through $21/50$ as a missed exact drop.
 
 ## Exact correction
 

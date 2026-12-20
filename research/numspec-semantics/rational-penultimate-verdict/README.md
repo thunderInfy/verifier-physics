@@ -84,14 +84,15 @@ witness. By [`compactDyadic_guard_verdicts`](../rational-guard-grid/GuardGrid.le
 precision. Applying `compactDyadic_penultimate_verdict` at $2/5$ gives
 agreement on this interval for every $p\ge428$.
 
-These two Lean theorems together give agreement for every $c<D$ and
-$p\ge428$. Thus 428 belongs to `compactDyadicPrecisions c`, and
-the least agreeing precision lies in $[235,428]$ throughout $B\le c<D$
-by the same lower bound and minimality argument. The floor changes at
-$D$. The [step-three proof](../rational-first-428/README.md) extends the
-bracket to $B\le c<E$ with $E=\mathtt{first428E}>D$. It gives agreement
-at 428 exactly for $c<F$, where $F$ is the first failing guard in
-$[E,\mathtt{pairOneB}]$. Its precise value remains unknown.
+The [427-bit proof](../rational-427-verdict/README.md#agreement-from-427-bits)
+lowers the sufficient cutoff to 427 for $c<D$ and gives $[235,427]$ for
+the least individual precision when $B\le c<D$. The floor changes at
+$D$. For $D\le c<E=\mathtt{first428E}$ the
+[step-three proof](../rational-first-428/README.md) gives $[235,428]$.
+It gives agreement at 428 exactly for $c<F$, where $F$ is the first
+failing guard in $[E,\mathtt{pairOneB}]$. Its precise value remains
+unknown. A [fixed witness](../rational-427-verdict/README.md#a-single-persistent-miss)
+misses a drop at 428 for all $c\ge F$.
 
 ## A cutoff and a single precision
 

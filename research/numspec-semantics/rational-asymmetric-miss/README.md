@@ -94,14 +94,11 @@ The guard $A$ is the first bound admitting this witness. Its optimality
 for a 320-bit lower bound is open. On $B\le c<A$ the
 [earlier 235-bit lower bound](../rational-compact-miss/README.md)
 still applies, with $B$ defined there as `compactMissB`.
-The [428-bit theorem](../rational-penultimate-verdict/README.md)
-gives agreement for every $p\ge428$ when $c\le2/5$. Its
-[guard grid corollary](../rational-penultimate-verdict/README.md#guard-grid-corollary)
-extends agreement to every $c<D$ for $D=2/5+4/(5\cdot 2^{215})$.
-The [first guard proof](../rational-first-428/README.md) extends this
-guarantee to $c<E$ for $D<E=\mathtt{first428E}<A$. The least agreeing
-precision therefore lies in $[235,428]$ for $B\le c<E$ and in
-$[235,429]$ for $E\le c<A$.
+Put $D=\mathtt{compactGuardNext}(2/5)$ and $E=\mathtt{first428E}$,
+so $2/5<D<E<A$. The [427-bit verdict theorem](../rational-427-verdict/README.md#agreement-from-427-bits)
+and the [first guard proof](../rational-first-428/README.md) give the
+least individual precision brackets $[235,427]$ for $B\le c<D$,
+$[235,428]$ for $D\le c<E$ and $[235,429]$ for $E\le c<A$.
 
 The first 428-bit failure occurs at some $F\in[E,C_1]$ with
 $C_1=\mathtt{pairOneB}$. For $F\le c\le1/2$, 429 is the least cutoff.

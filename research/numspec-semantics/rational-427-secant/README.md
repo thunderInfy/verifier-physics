@@ -16,9 +16,11 @@ satisfies $r|x|\le 2/5$, so any tighter box also works. At least one of
 the six fields must satisfy $|x|<L$.
 
 The step is $r=k/2^{109}$. The threshold $L$ is $5/2$ for $k=3$ and
-$5/4$ for the other five rows below. This is an exact arithmetic lemma
-for the 427-bit question. It gives neither a bound on operation rounding
-nor a verdict agreement theorem at that precision.
+$5/4$ for the other five rows below. The [427-bit arithmetic proof](../rational-427-arithmetic/README.md)
+supplies these cases when an update changes and bounds each error
+by $2^{-300}$. The [joint verdict theorem](../rational-427-verdict/README.md#agreement-from-427-bits)
+uses the gap to preserve the strict comparison and gives agreement for
+all $p\ge427$ and $c<\mathtt{compactGuardNext}(2/5)$.
 
 ## The last two possible magnitudes
 
