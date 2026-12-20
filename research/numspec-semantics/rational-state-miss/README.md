@@ -101,8 +101,10 @@ For $1\le p\le213$, [`outerPoint_data` and `outerPoint_verdict`](../rational-out
 give the opposite discrepancy. The exact check is false and the
 rounded check is true since $c>C>1/4$. Together the two ranges cover
 all positive precisions. The [earlier equivalence](../rational-verdict-sharp/README.md)
-covers $1/4\le c\le1/3$. This proof leaves rounded agreement on
-$(1/3,C]$ open and does not establish an exact safety upper bound.
+covers $1/4\le c\le1/3$. The [classification](../rational-state-classification/README.md)
+combines [exact safety](../rational-state-limit/README.md) and
+[rounded safety](../rational-strip-upper/README.md) to extend that
+equivalence through $C$.
 
 ## Controls and replay
 

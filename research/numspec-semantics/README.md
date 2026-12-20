@@ -159,11 +159,13 @@ checks both lists and the proof.
 
 ## Why 214 bits preserve the verdict but 430 recover the update
 
-At c = 1/3, both local Rusanov guarantees use the same compact dyadic inputs.
+Let `N = 10^32` and `C = N/(3N − 2)`. Fix a rational bound c and choose
+one precision p for all inputs. Both rows assume compact dyadic states
+and steps for the local Rusanov update.
 
 | Guarantee and replay | Least p | Sharp for each rational c |
 | --- | --- | --- |
-| [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-verdict-sharp/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ 1/3 |
+| [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-state-classification/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ C |
 | [Exact update H on every admissible triple](rational-dyadic-guard/README.md#offline-replay-and-trust) | **430** | 1/3 ≤ c ≤ 1/2 |
 
 The fixed grid above rounds only outputs, with ties upward.
@@ -176,9 +178,13 @@ Reduced denominators are powers of two, including one. Each denominator
 and absolute numerator must be below `10^32` for states and `10^33` for
 steps. Admissibility requires λ > 0 and `λ|x| ≤ c` per coordinate.
 
-For c ≤ 1/3 and p ≥ 214, both checks always return `false`, even with
-arbitrary rational steps on compact dyadic states. Failed guards exclude
-refutation. Otherwise both updates preserve order for u ≤ v componentwise.
+The sharp exact CFL bound is 1/3 on unrestricted real states and
+[C on compact dyadic states](rational-state-limit/README.md). The
+[classification](rational-state-classification/README.md) extends the
+[earlier 214-bit guarantee](rational-verdict-sharp/README.md#pinned-offline-replay)
+from 1/3 to C.
+For c ≤ C and p ≥ 214, both checks always return `false` on compact
+dyadic states, even with arbitrary rational steps.
 Yet for [one admissible triple](rational-dyadic-guard/README.md#one-example-for-every-smaller-precision)
 at 1/3, H has an odd 430-bit numerator, ruling out shorter significands.
 
@@ -187,6 +193,12 @@ passes the guards for every c ≥ 1/4. All seven inputs round to themselves,
 yet rounding reverses a strict increase. For
 [`outerPoint 213`](rational-outer-pointwise/README.md#independent-numerical-checks),
 H rises by `2^(−111)` while the 213-bit update falls by `2^(−107)`.
+
+For c > C with arbitrary rational steps, no fixed positive p preserves
+every verdict. Below 214 bits the witnesses above give spurious drops.
+For each p ≥ 214, [a step chosen for p and c](rational-state-miss/README.md)
+makes the rounded updates tie, hiding an exact drop. With compact dyadic
+steps, 538 bits suffice for agreement at every c and 430 suffice for c ≤ 1/2.
 
 Without the CFL box, exact updates over all compact dyadic triples and
 steps, including zero and negative steps, require

@@ -24,9 +24,10 @@ The exponents are unbounded. Each exact flux is rounded once.
 
 Put `h = t−s`, `m = (a+s)+(c+s)`, `x = t/N` and `ΔD = D(t)−D(s)`.
 The premise `quarters` supplies `ΔD ≤ 3t−2` **only when `h = 1` and
-`m < 4`**. The conclusion is `J(t)−J(s) ≤ h`. The small-offset premise
-remains a separate proof obligation. This local result makes no claim
-of verdict agreement above the [previous interval](../rational-verdict-sharp/README.md).
+`m < 4`**. The conclusion is `J(t)−J(s) ≤ h`. The
+[rounded safety proof](../rational-strip-upper/README.md#proof)
+uses [`strip214_quarters`](../rational-strip-quarters/StripQuarters.lean)
+to supply this premise.
 
 ## Proof
 

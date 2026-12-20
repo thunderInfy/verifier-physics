@@ -14,8 +14,10 @@ The four states satisfy [MarginState](../rational-verdict-margins/VerdictMargins
 Each reduced denominator is a power of two, and both it and the absolute
 reduced numerator are strictly below `N`. The remaining hypotheses are
 `s < t`, `r M ≤ C`, `M/2 < B` and `0 ≤ s+t`. This compares the rounded
-corrections with fixed neighbors `a,c`. It leaves the integer premise open
-and makes no claim of general verdict agreement above `1/3`.
+corrections with fixed neighbors `a,c`. The
+[rounded safety proof](../rational-strip-upper/README.md#proof)
+supplies `grid` using [`strip214_integer`](../rational-strip-integer/StripInteger.lean)
+and [`strip214_quarters`](../rational-strip-quarters/StripQuarters.lean).
 
 ## Proof
 

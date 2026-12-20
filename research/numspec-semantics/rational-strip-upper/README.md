@@ -19,8 +19,10 @@ The [operation model](../rational-operation-rounding/OperationRounding.lean)
 uses binary nearest rounding with ties to even and unbounded exponents.
 Inputs are rational and guards are exact. Since `C > 1/3`, the
 [previous verdict agreement proof](../rational-verdict-sharp/README.md)
-does not cover the entire interval here. Exact safety, agreement and
-sharpness above `1/3` remain separate questions.
+stops short of `C`. The [classification](../rational-state-classification/README.md)
+combines this rounded bound with [exact safety](../rational-state-limit/README.md)
+and [counterexamples above `C`](../rational-state-miss/README.md) to
+characterize uniform agreement for arbitrary rational steps.
 
 ## Proof
 

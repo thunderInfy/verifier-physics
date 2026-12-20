@@ -5,11 +5,16 @@ arbitrary rational step, **one positive precision works for every witness
 if and only if $c\le C$**. This holds for every rational bound $c$.
 For $c\ge 1/4$ the following classification is sharp at each positive precision $p$.
 
-| Bound | Precisions preserving every verdict |
+| Bound | Verdict agreement for arbitrary rational steps |
 | --- | --- |
 | $1/4\le c\le C$ | Exactly $p\ge214$ |
-| $c>C$ | None |
-| $c<1/4$ | Every $p\ge214$ suffices. Necessity is left open. |
+| $c>C$ | No positive $p$ works for every witness. |
+| $c<1/4$ | Every $p\ge214$ suffices. |
+
+For $0<c<1/4$ the table gives only a sufficient precision. For $c\le0$
+both checks return false at every positive precision. A positive step
+cannot satisfy the box guards when $c<0$. At $c=0$ the guards force
+$u=v=(0,0,0)$, so a strict drop is impossible.
 
 [StateClassification.lean](StateClassification.lean) proves the following
 results in `NumSpec.Edge` for `Paper.localFlux`.
@@ -65,10 +70,16 @@ excludes every rounded hit at $p\ge214$. Choosing 214 proves existence.
   product is $C$ and the updates tie. A sufficiently small increase
   in $r$ produces a strict exact drop while the rounded updates still tie.
 
-For any $c>C$ these cases give a disagreeing witness for **each** positive
-precision. The step can depend on $p$ and $c$.
-The argument leaves open whether uniform agreement is possible above
-$C$ with the additional compact dyadic step restriction.
+For $c>C$ and arbitrary rational steps, **no positive precision** preserves
+every verdict. The disagreeing witness can depend on both $p$ and $c$.
+
+With compact dyadic steps, uniform agreement holds even above $C$.
+[`compactDyadic_verdict`](../rational-dyadic-sharp/DyadicSharp.lean)
+gives agreement for $p\ge538$ at every rational $c$, and
+[`compactDyadic_guarded_verdict`](../rational-dyadic-guard/DyadicGuard.lean)
+gives it for $p\ge430$ when $c\le1/2$. These are sufficient verdict
+precisions. The classification does not determine the least such precision
+for compact dyadic steps when $c>C$.
 
 ## Independent controls
 

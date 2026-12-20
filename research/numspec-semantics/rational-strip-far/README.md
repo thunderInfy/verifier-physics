@@ -15,10 +15,9 @@ r M ≤ 33335/100000   and   B ≤ M/2   imply   J(t) − J(s) ≤ h.
 Here [D and J](../rational-center-bounds/CenterBounds.lean) denote the
 rounded difference of the two rounded local fluxes and the rounded
 product of that difference with `r`. This compares the corrections
-before the final subtraction. For the auxiliary constant `C = N/(3N−2)`,
-we have `1/3 < C < 33335/100000`. The lemma makes no sharpness
-claim and leaves [verdict agreement](../rational-verdict-sharp/README.md)
-on the wider interval open.
+before the final subtraction. Since `C = N/(3N−2)` satisfies
+`1/3 < C < 33335/100000`, the [rounded safety proof](../rational-strip-upper/README.md#proof)
+uses this estimate for the far case through `C`.
 
 ## Proof
 
