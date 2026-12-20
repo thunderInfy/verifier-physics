@@ -26,7 +26,9 @@ The [joint exclusion](../rational-427-verdict/README.md#excluding-spurious-drops
 uses the small neighbor to rule out false positives through $21/50$.
 The [first guard theorem](../rational-first-428/README.md) counts either
 kind of disagreement and locates the first at a grid point $F$ with
-$\mathtt{first428E}\le F\le C_1$. A [single witness](../rational-427-verdict/README.md#a-single-persistent-miss)
+$\mathtt{first428E}\le F\le C_1$.
+The [boundary proof](../rational-E-verdict/README.md) improves the
+lower bound to $\mathtt{first428E}+3/2^{109}$. A [single witness](../rational-427-verdict/README.md#a-single-persistent-miss)
 misses a drop for all $c\ge F$, even beyond the localization range.
 
 ## Proof

@@ -44,8 +44,9 @@ and [false428](../rational-false-428/README.md) respectively. Neither
 global index is computed. Whether either explicit witness attains its
 global threshold remains open. The [427-bit extension](../rational-427-extension/README.md)
 proves universal agreement for every $p\ge427$ below $\mathtt{first428E}$,
-including $D=\mathtt{compactGuardNext}(2/5)$. Agreement at 427 bits
-at $\mathtt{first428E}$ remains open.
+including $D=\mathtt{compactGuardNext}(2/5)$. With $E=\mathtt{first428E}$,
+the [boundary theorem](../rational-E-verdict/README.md) extends this to
+$c<E+2^{-110}$ and proves $E+3/2^{109}\le F$.
 
 ## Why step five is necessary through half
 

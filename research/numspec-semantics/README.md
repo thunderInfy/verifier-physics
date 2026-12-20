@@ -278,8 +278,26 @@ to separate the updates or to rule out the change.
   The [endpoint distance bound](rational-427-eleven/README.md) restores
   the gap where the old secant estimate fails.
 
-Agreement at 427 bits at E remains open. A box opening at E alone
-does not imply a disagreement.
+### Agreement at and beyond E
+
+The [boundary theorem](rational-E-verdict/README.md) proves agreement for
+**every p ≥ 427 and c < E + 2^(−110)**. For **p ≥ 428** the explicit
+interval reaches **c < E + 3/2^109**. Both include E. Neither upper
+endpoint is claimed to be optimal.
+
+At step three, passing boxes below the next integer product already
+fit at E. A changed endpoint has a small field and the
+[combined error](rational-E-arithmetic/README.md) is at most 64 times
+`2^(−323)`. If the verdicts differ, fix the neighbors at that endpoint.
+The [center bounds](rational-E-centers/README.md) and
+[neighbor motion](rational-E-motion/README.md) then force one of the
+[integer cases](rational-E-certificate/README.md), each with a larger
+absolute gap. A [compact example](rational-E-verdict/README.md#transition-controls)
+at E has a changed update and both checks report a genuine drop.
+
+At 427 bits the next step-seven product limits this argument. Until
+that product, the boxes for steps five, seven and nine still fit at
+`E − 2/2^109`. The earlier bounds for six and eleven apply unchanged.
 
 ### The first failure at 428 bits
 
@@ -287,8 +305,9 @@ The [step-three grid](rational-first-428/README.md) gives the explicit
 interval **c < E** and characterizes the exact boundary.
 Set `r = 3/2^109`, `N₃ = 86538280975580460475508272153669` and
 `U = 86538281479608847961524266048709`. There is a first failing guard
-**F = r · n** for some natural **N₃ ≤ n ≤ U**. The proof leaves n
-undetermined, including whether it equals either endpoint.
+**F = r · n**. The grid proof gives N₃ ≤ n ≤ U. Its persistent witness
+has step r, so [`First428.next_lower`](rational-E-verdict/EVerdict.lean)
+strengthens this to **N₃ + 1 ≤ n ≤ U**. The exact index remains open.
 
 * For every rational **c < F**, all precisions **p ≥ 428** agree.
 * For **c ≤ 21/50**, a [rounded true verdict at 428](rational-427-verdict/README.md#excluding-spurious-drops)
@@ -371,18 +390,20 @@ appear in the table.
 * `C₁ = pairOneB = r · U = 259614844438826543884572798146127/2^109`
 
 The guards satisfy **B < 2/5 < D < E < A < C₁ < C₇ < 21/50 < 1/2**.
-We know E ≤ F ≤ C₁. The table avoids assuming an order between F and A.
+Since A = E + 2^(−109), we now have
+**E + 2^(−110) < A < E + r ≤ F ≤ C₁**.
 
 | Guard | Necessary for universal agreement at a positive p | Sufficient | Cutoff |
 | --- | --- | --- | --- |
-| B ≤ c < E | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-427-extension/README.md) | 427 suffices |
-| E ≤ c < A | p ≥ 235, excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
-| A ≤ c < C₁ | [p ≥ 320](rational-asymmetric-miss/README.md), excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
+| B ≤ c < E + 2^(−110) | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-E-verdict/README.md) | 427 suffices |
+| E + 2^(−110) ≤ c < A | p ≥ 235 | p ≥ 428 | 428 suffices |
+| A ≤ c < F | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 428 | 428 suffices |
+| F ≤ c < C₁ | p ≥ 320, excluding 428 | p ≥ 429 | 429 least |
 | C₁ ≤ c < C₇ | [p ≥ 429 or p in the list below](rational-pair-verdict/README.md#kernel-results) | p ≥ 429 | 429 least |
 | C₇ ≤ c ≤ 1/2 | [p ≥ 429](rational-pair-verdict/README.md) | p ≥ 429 | 429 least |
 
 The least individual agreeing precision lies in **[235, 427]** for
-B ≤ c < E. The upper bound is a sufficient cutoff. Its minimality
+B ≤ c < E + 2^(−110). The upper bound is a sufficient cutoff. Its minimality
 is open. No monotonicity of agreement in precision is assumed.
 On C₁ ≤ c < C₇, isolated agreement below 429 requires membership in
 `pairExceptions`. Its 22 entries are

@@ -13,7 +13,8 @@ local update differs from the exact update by at most $32q$ in absolute
 value. A nonzero difference requires
 $|a|<5/2$ or $|b|<5/2$ or $|d|<5/2$. Each endpoint can use the theorem
 independently. The corresponding triangle inequality budget for a gap
-is $64q$. This stage proves no geometry or verdict result.
+is $64q$. The [verdict proof](../rational-E-verdict/README.md) combines this
+bound with exact gap estimates for the changed endpoint.
 
 ## Proof
 

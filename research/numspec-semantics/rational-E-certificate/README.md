@@ -19,7 +19,9 @@ $128q/r=32/(3B^2)$.
 
 This result takes the parameter bounds as hypotheses. It needs no
 compactness assumption and makes no claim about localization, rounding
-or verdicts.
+or verdicts. The [verdict proof](../rational-E-verdict/README.md)
+obtains these hypotheses from [neighbor motion](../rational-E-motion/README.md)
+and compares the strict bound with both rounding errors combined.
 
 ## Reduction to integers
 

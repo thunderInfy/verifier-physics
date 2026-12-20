@@ -37,9 +37,11 @@ All six declarations are in `NumSpec.Edge`.
 The [lower bound](../rational-compact-miss/README.md) concerns a single
 agreeing precision. The upper bound also works at every higher precision
 by a separate [theorem from 428 bits](../rational-first-428/README.md).
-We assume no monotonicity in precision. Neither minimality of 427 nor
-universal agreement at 427 bits at $E$ follows. The [first missed drop
-at 428](../rational-428-directions/README.md) may occur at $E$ or later.
+We assume no monotonicity in precision. The [boundary proof](../rational-E-verdict/README.md)
+extends the agreement, cutoff, membership and bracket results to
+$c<E+2^{-110}$, including $E$. It also places the [first missed drop
+at 428](../rational-428-directions/README.md) at or above $E+3/2^{109}$.
+Minimality of 427 remains open.
 
 ## From a changed update to agreement
 

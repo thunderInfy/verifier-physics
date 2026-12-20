@@ -18,8 +18,10 @@ is at the lower endpoint, the changes are measured at center `S`. If
 the pair is at the upper endpoint, they are measured at center `S-i`.
 This stage assumes that localization and budget. The proof needs no
 rounding estimate and applies unchanged when the budget comes from a
-gap bound of `64q` with `q = 2^-323`. It proves neither the localization
-nor a verdict about rounded comparisons.
+gap bound of `64q` with `q = 2^-323`. The [verdict proof](../rational-E-verdict/README.md)
+derives the budget from the [center bound](../rational-E-centers/README.md)
+and applies the [integer certificate](../rational-E-certificate/README.md)
+to both layouts below.
 
 The small values are `X/B` and `(X+n)/B` for a signed integer `X` and
 `0 ≤ n ≤ 6`. Both have magnitude at most four. The far values are

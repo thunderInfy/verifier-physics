@@ -25,12 +25,15 @@ r=3/2^{109},\quad N=86538280975580460475508272153669,\quad
 U=86538281479608847961524266048709.
 $$
 
-Then $N\le n\le U$. The proof does not compute $n$ or establish
-equality at either end. In particular **every $p\ge428$ agrees for
-$c<E=rN$**, including $D$. The guard order is
+This gives $N\le n\le U$ and agreement for $p\ge428$ below $E=rN$.
+The [boundary theorem](../rational-E-verdict/README.md) excludes $n=N$.
+Indeed, the witness at $F$ has step $r$, where every $p\ge427$ agrees
+for $c<E+r$. Thus **$N+1\le n\le U$** and every $p\ge428$ agrees for
+$c<E+r$ by `First428.below`. The exact index remains open.
+With $A=E+2^{-109}$ the guard order is
 
 $$
-2/5 < D < E < A < C_1=rU < C_7 < 21/50 < 1/2.
+2/5 < D < E < E+2^{-110} < A < E+r \le F \le C_1=rU < C_7 < 21/50 < 1/2.
 $$
 
 | Symbol | Lean name | Value |
@@ -45,7 +48,7 @@ $$
 
 All declarations below are in `NumSpec.Edge`. The constants
 `first428Step`, `first428Lower` and `first428Upper` denote $r,N,U$.
-`compactDyadic_first428_order` gives the strict chain and $C_1=rU$.
+`compactDyadic_first428_order` gives $2/5<D<E<A<C_1<C_7<21/50<1/2$ and $C_1=rU$.
 Its local `compactGuardNext` uses the exact [guard grid formula](../rational-guard-grid/GuardGrid.lean)
 $z\mapsto(\lfloor2^{215}z\rfloor+1)/2^{215}$ because the shared replay
 prefix omits that separate stage.
@@ -100,7 +103,8 @@ in precision.
 | Guard | At 428 | Cutoff conclusion | Individual positive precisions |
 | --- | --- | --- | --- |
 | $c<E$ | Agreement | [427 suffices](../rational-427-extension/README.md) | Every $p\ge427$ agrees |
-| $E\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
+| $E\le c<E+2^{-110}$ | Agreement | [427 suffices](../rational-E-verdict/README.md) | Every $p\ge427$ agrees |
+| $E+2^{-110}\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
 | $F\le c<C_1$ | Miss | Least is 429 | Every $p\ge429$ agrees |
 | $C_1\le c<C_7$ | Miss | Least is 429 | Below 429 only the 22 candidates remain |
 | $C_7\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |

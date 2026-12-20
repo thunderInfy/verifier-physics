@@ -29,8 +29,9 @@ bounds this fixed-neighbor part.
 | 1 | 1, 2, 3, 4 |
 | 2 | 2 |
 
-Reflection of negative centers, motion of the neighbors, rounding
-and the final comparison of verdicts are outside these statements.
+The [verdict proof](../rational-E-verdict/README.md) reflects negative
+centers in the exact comparison. The lower bound of `−6` leaves at
+most seven for [neighbor motion](../rational-E-motion/README.md).
 
 ## Proof
 
