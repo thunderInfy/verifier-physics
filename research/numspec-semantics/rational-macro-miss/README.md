@@ -37,9 +37,12 @@ For `macroMissThree_equal` the kernel checks thirteen blocks of 16
 precisions and a final block of six using `decide +kernel`. Subtracting
 the block start gives the finite index. `macroMissOne_equal` checks the
 last precision directly. `macroMiss_recovery` proves all four rounded
-updates equal their exact values at 429 bits. These results concern
-the stated finite range and two samples. They give no universal
-sufficiency or sharpness result.
+updates equal their exact values at 429 bits. The [joint proof](../rational-half-verdict/README.md)
+combines the misses with the quarter bound and the universal upper
+theorem. It proves 429 bits necessary and sufficient throughout
+$B\le c\le1/2$. The guide calls this common bound $G$ to distinguish
+it from `compactMissB`. The second pair already fits at `macroMissOneB`.
+Whether the sharp precision result extends below $G$ remains open.
 
 ## Constructing the inputs
 

@@ -9,8 +9,10 @@ Both outcomes hide a strict decrease.
 
 [UnitMiss.lean](UnitMiss.lean) proves `compactDyadic_unit_miss` in
 `NumSpec.Edge`. The same witness gives a true rounded verdict at 426.
-This calculation leaves universal sufficiency at 426 open and gives no
-precision bracket.
+A [different witness](../rational-right-miss/README.md) is missed at
+426 bits for every $c\ge1/2$. At $c=1/2$ the
+[sharp threshold for universal agreement](../rational-half-verdict/README.md)
+is 429 bits.
 
 ## Witness and guard
 

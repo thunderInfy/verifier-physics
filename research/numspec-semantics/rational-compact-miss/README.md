@@ -77,7 +77,11 @@ to this nonempty set gives the bracket without assuming upward closure.
 The [joint verdict theorem](../rational-high-verdict/README.md) gives
 agreement for every $p\ge429$ and $c\le1/2$ on compact dyadic witnesses.
 It reuses the least element above to narrow the bracket to **[235, 429]**
-for $B\le c\le1/2$. Whether either endpoint is optimal there remains open.
+for $B\le c\le1/2$. The [asymmetric pair](../rational-asymmetric-miss/README.md)
+raises the lower bound to 320 for $c\ge A$ with $A=$ `asymmetricGuard`.
+For $G\le c\le1/2$ with $G=$ `macroMissB`, the
+[least precision is 429](../rational-half-verdict/README.md).
+The 235-bit lower bound leaves sufficiency unresolved on $B\le c<A$.
 
 For $C=N/(3N-2)$ the [exact compact threshold](../rational-compact-exact/README.md)
 satisfies $C<M\le B$. The sample gives only an upper bound on $M$.

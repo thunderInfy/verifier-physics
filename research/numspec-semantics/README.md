@@ -160,12 +160,14 @@ checks both lists and the proof.
 ## Verdict agreement and exact recovery on compact dyadic inputs
 
 Let `N = 10^32` and `C = N/(3N − 2)`. Fix a rational bound c and choose
-one precision p for all inputs. Both rows assume compact dyadic states
-and steps for the local Rusanov update.
+one precision p for all inputs. The table assumes compact dyadic states
+and steps for the local Rusanov update. The common guard for the two
+macro witnesses is `G = 289443854261878612834538734617945/2^109`.
 
 | Guarantee and replay | Least p | Sharp for each rational c |
 | --- | --- | --- |
 | [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-state-classification/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ C |
+| [Rounded and exact refutation checks agree on every witness near half CFL](rational-half-verdict/README.md) | **429** | G ≤ c ≤ 1/2 |
 | [Exact update H on every admissible triple](rational-dyadic-guard/README.md#offline-replay-and-trust) | **430** | 1/3 ≤ c ≤ 1/2 |
 
 The fixed grid above rounds only outputs, with ties upward.
@@ -229,11 +231,26 @@ p ≥ 214, while arbitrary rational steps preclude any uniform positive p.
 For every c ≥ B, verdict agreement on all compact dyadic witnesses
 [requires at least **235 bits**](rational-compact-miss/README.md).
 The sample’s exact decrease rounds to a tie from 214 through 234 bits.
-At 235 bits the checker detects that decrease. For B ≤ c ≤ 1/2 the
-[new bracket](rational-high-verdict/HighVerdict.lean) narrows [235, 430]
-to **[235, 429]** for the least positive precision giving agreement on
-all compact dyadic witnesses.
-The bounds leave open whether either endpoint is optimal.
+At 235 bits the checker detects that decrease. Write
+`A = 2/5 + 4/(5*2^107)` for the asymmetric guard. G denotes the
+[macro stage’s B](rational-macro-miss/README.md) (`macroMissB`),
+distinct from the sample B (`compactMissB`). We have B < A < G < 1/2.
+
+| Guard bound | Necessary for agreement on every witness | Sufficient |
+| --- | --- | --- |
+| B ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | p ≥ 429 |
+| A ≤ c < G | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 429 |
+| G ≤ c ≤ 1/2 | [p ≥ 429](rational-half-verdict/README.md) | p ≥ 429 |
+
+At one half, the [quadratic pair](rational-quadratic-miss/README.md)
+ties from 214 through 421 bits and separates at 422. The
+[unit drop](rational-unit-miss/README.md) reverses sign at 424 and
+is detected at 426, when the [right-neighbor pair](rational-right-miss/README.md)
+still ties. The two macro pairs cover 214 through 427 and 428 respectively.
+Together with the quarter bound and the upper theorem, they establish
+the sharp precision throughout the last row. The first two rows give
+bounds on the least precision. Whether the sharp 429-bit interval
+extends below G remains open.
 
 For `0 < c ≤ 2^(−450)` and compact dyadic states, agreement with arbitrary
 rational steps holds [exactly for **p ≥ 107**](rational-tiny-classification/README.md).

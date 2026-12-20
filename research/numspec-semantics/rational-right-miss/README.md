@@ -5,8 +5,10 @@ accepts a fixed compact dyadic witness for a strict decrease of the local
 Rusanov update. The [operation-rounded checker](../rational-operation-rounding/OperationRounding.lean)
 returns false at 426 bits and true at 427 bits on this witness.
 [RightMiss.lean](RightMiss.lean) exports this miss as
-`NumSpec.Edge.compactDyadic_right_miss`. This example alone gives no
-minimum or sufficient precision for agreement on all witnesses.
+`NumSpec.Edge.compactDyadic_right_miss`. The [two macro witnesses](../rational-macro-miss/README.md)
+give misses at 427 and 428 bits respectively for every $c\ge1/2$.
+At $c=1/2$ the [least precision for universal agreement](../rational-half-verdict/README.md)
+is 429 bits.
 
 ## Exact cancellation
 

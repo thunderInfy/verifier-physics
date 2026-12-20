@@ -85,7 +85,11 @@ strict decrease and a true rounded verdict for this pair.
 When $c\le1/2$, the [guarded upper theorem](../rational-dyadic-guard/DyadicGuard.lean)
 supplies a member of the precision set at 430. Applying `Nat.find`
 proves the least-element bracket without assuming upward closure.
-Sufficiency of 320 bits for universal agreement remains open.
+The [upper theorem](../rational-high-verdict/README.md) gives agreement
+from 429 bits for $c\le1/2$. With $G=$ `macroMissB`, the
+[sharp threshold](../rational-half-verdict/README.md) is 429 on
+$G\le c\le1/2$. On $A\le c<G$ these results bound the least precision
+between 320 and 429.
 The guard $A$ is the first bound admitting this witness. Its optimality
 for a 320-bit lower bound is open. On $B\le c<A$ the
 [earlier 235-bit lower bound](../rational-compact-miss/README.md)

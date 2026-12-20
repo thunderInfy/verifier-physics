@@ -24,7 +24,11 @@ hardware arithmetic or file acceptance.
 The [sample bracket](../rational-compact-miss/README.md) supplies a least
 element and its lower bound. Membership of 429 improves the upper bound
 by minimality, without assuming that agreement is monotone in precision.
-The bracket leaves open whether 429 is optimal on that guard interval.
+The [asymmetric bound](../rational-asymmetric-miss/README.md) requires
+at least 320 bits for $c\ge A$ with $A=$ `asymmetricGuard`.
+For $G=$ `macroMissB`, [429 is sharp](../rational-half-verdict/README.md)
+throughout $G\le c\le1/2$. The bracket and these bounds leave the
+least precision unresolved for $B\le c<G$.
 For each $1/3\le c\le1/2$,
 [exact recovery of every admissible update](../rational-dyadic-guard/README.md)
 on compact dyadic steps and states holds exactly when $p\ge430$.
