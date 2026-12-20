@@ -64,8 +64,11 @@ witnesses is equivalent to $214\le p$.
 `compactDyadic_states_exists_precision_iff` on the open interval.
 With arbitrary rational steps a [missed drop](../rational-state-miss/README.md)
 can occur arbitrarily close above $C$. The witness may depend on $p$.
-The proof leaves open whether a compact product reaches $D$, how far
-the precision classification extends, and what happens at $D$.
+This argument leaves open whether a compact product reaches $D$ and
+whether 214 bits suffice there. The [429-bit guarantee](../rational-high-verdict/README.md)
+covers $D$ and every rational $c\le1/2$ on compact dyadic witnesses.
+At and above [the sample guard](../rational-compact-miss/README.md),
+agreement on this domain requires at least 235 bits.
 
 ## Independent controls
 

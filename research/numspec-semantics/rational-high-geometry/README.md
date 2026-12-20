@@ -12,10 +12,15 @@ endpoint $w$ satisfies both $|H(w)|\ge B$ and
 $\min(|a|,|d|)<2$, then $H(u)\le H(v)$. The magnitude threshold includes
 equality. The small-neighbor test is strict.
 
-The theorem assumes a tie after rounding the exact updates once.
-It leaves open when the operation-rounded calculation produces those
-values and when an exceptional endpoint exists. It proves no product
-exactness, grid characterization or universal verdict agreement.
+The [joint verdict proof](../rational-high-verdict/README.md) supplies
+these hypotheses for a hypothetical missed drop at 429 bits on compact
+dyadic witnesses with $c\le1/2$. Passing guards give order. Steps up to
+$2/2^{109}$ already preclude a drop. For larger steps the boxes widen
+to $1/2$, so the [arithmetic theorem](../rational-high-arithmetic/README.md)
+identifies both updates with one final rounding. Monotonicity forces a
+tie if a strict drop disappears. At least one endpoint must then change,
+and the arithmetic theorem gives $r=3/2^{109}$ and both size conditions
+at that endpoint. The order conclusion here contradicts the drop.
 
 ## Why the centers are positive after reflection
 

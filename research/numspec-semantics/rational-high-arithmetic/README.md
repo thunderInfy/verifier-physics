@@ -15,9 +15,15 @@ then all three conditions hold.
 - $|H|\ge 2^{106}$
 - $|a|<2$ or $|d|<2$
 
-The implication is one way. This result concerns arithmetic on a single
-triple. Whether rounding preserves a strict comparison between two updates
-and hence the verdict remains outside this proof.
+The implication is one way and concerns one triple. The
+[joint verdict proof](../rational-high-verdict/README.md) applies it to
+both triples of a compact dyadic witness for $c\le1/2$. A missed strict
+drop would force a rounded tie with a changed endpoint. The conditions
+above then let the [order theorem](../rational-high-geometry/README.md)
+exclude the drop. With the small steps handled separately, the two
+Boolean checks agree for every $p\ge429$. Exact update recovery on all
+admissible triples [still needs 430 bits](../rational-dyadic-guard/README.md)
+for $1/3\le c\le1/2$.
 
 ## Where the bits go
 

@@ -74,12 +74,17 @@ precisions below 214. The fixed witness excludes the next 21.
 For $c\le1/2$ the [guarded update proof](../rational-dyadic-guard/DyadicGuard.lean)
 supplies `compactDyadic_guarded_verdict` at 430. Applying `Nat.find`
 to this nonempty set gives the bracket without assuming upward closure.
-Whether 235 bits suffice for every witness remains open.
+The [joint verdict theorem](../rational-high-verdict/README.md) gives
+agreement for every $p\ge429$ and $c\le1/2$ on compact dyadic witnesses.
+It reuses the least element above to narrow the bracket to **[235, 429]**
+for $B\le c\le1/2$. Whether either endpoint is optimal there remains open.
 
 For $C=N/(3N-2)$ the [exact compact threshold](../rational-compact-exact/README.md)
 satisfies $C<M\le B$. The sample gives only an upper bound on $M$.
-At $c<B$ the upper triple fails its box guard, so this sample leaves
-verdict agreement below $B$ unresolved.
+At $c<B$ the upper triple fails its box guard, so this sample gives
+no lower bound there. The [guard grid](../rational-guard-grid/README.md)
+already gives a sharp 214-bit result on $[1/4,(\lfloor TC\rfloor+1)/T)$
+for compact dyadic witnesses.
 
 ## Independent controls
 

@@ -80,7 +80,10 @@ The last rounding must return `i 2^k` with integral `i,k` and
 and a positive shift makes the result even. This excludes every
 smaller precision independently of the intermediate roundings.
 
-Sharpness concerns uniform update equality. The proof gives no minimum
+Sharpness concerns uniform update equality for `1/3 ≤ c ≤ 1/2`.
+The [429-bit verdict proof](../rational-high-verdict/README.md) shows
+that both checks agree on compact dyadic witnesses for every `p ≥ 429`
+and `c ≤ 1/2`, even when one update changes. This gives no minimum
 for verdict agreement and no CFL monotonicity result. The model uses
 separate binary operations, ties to even and unbounded exponents.
 It makes no hardware or file acceptance claims.

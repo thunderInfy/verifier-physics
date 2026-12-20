@@ -24,7 +24,7 @@ python3 -B research/numspec-semantics/rational-roundtrip/check.py 1/2 research/n
 
 With rounded outputs, [how many fixed witnesses suffice](#why-one-more-denominator-digit-saves-one-fixed-witness)?
 
-With rounded operations, [why do verdicts and values need different precisions](#why-214-bits-preserve-the-verdict-but-430-recover-the-update)?
+With rounded operations, [why do verdicts and values need different precisions](#verdict-agreement-and-exact-recovery-on-compact-dyadic-inputs)?
 
 **[Follow the proofs and replay them together](burgers/README.md)** for flux
 synthesis, sharp CFL one and cumulative bounds.
@@ -157,7 +157,7 @@ From 107 onward the drop exceeds one grid spacing. The
 [single offline replay](rational-denominator-minimum/README.md#offline-replay)
 checks both lists and the proof.
 
-## Why 214 bits preserve the verdict but 430 recover the update
+## Verdict agreement and exact recovery on compact dyadic inputs
 
 Let `N = 10^32` and `C = N/(3N − 2)`. Fix a rational bound c and choose
 one precision p for all inputs. Both rows assume compact dyadic states
@@ -205,7 +205,20 @@ For c > C with arbitrary rational steps, no fixed positive p preserves
 every verdict. Below 214 bits the witnesses above give spurious drops.
 For each p ≥ 214, [a step chosen for p and c](rational-state-miss/README.md)
 makes the rounded updates tie, hiding an exact drop. With compact dyadic
-steps, 538 bits suffice for agreement at every c and 430 suffice for c ≤ 1/2.
+steps, 538 bits suffice for agreement at every c. For c ≤ 1/2 the
+[guarded update proof](rational-dyadic-guard/README.md) gives agreement
+from 430 bits by recovering each update exactly.
+
+For compact dyadic steps and states, [**every p ≥ 429** preserves the
+verdict for c ≤ 1/2](rational-high-verdict/README.md). At 429 bits,
+positive steps up to `2/2^109` put every triple inside the box at 1/3,
+where both checks return false. For larger admissible steps, each update
+equals [one final rounding](rational-high-arithmetic/README.md) of its
+exact value. Monotonicity prevents a spurious drop. Hiding a genuine drop
+would require a rounded tie with a changed endpoint, but the
+[tie theorem](rational-high-geometry/README.md) then forces the exact
+values into nondecreasing order. At 429 bits a value can still change.
+For 1/3 ≤ c ≤ 1/2, recovering every admissible update requires 430 bits.
 
 The [compact dyadic guard grid](rational-guard-grid/README.md) separates
 the two step domains just above C. With compact dyadic steps and states,
@@ -215,10 +228,12 @@ p ≥ 214, while arbitrary rational steps preclude any uniform positive p.
 
 For every c ≥ B, verdict agreement on all compact dyadic witnesses
 [requires at least **235 bits**](rational-compact-miss/README.md).
-For B ≤ c ≤ 1/2, the least such positive precision lies in [235, 430].
 The sample’s exact decrease rounds to a tie from 214 through 234 bits.
-Detecting it at 235 bits leaves open whether that precision suffices
-for every witness.
+At 235 bits the checker detects that decrease. For B ≤ c ≤ 1/2 the
+[new bracket](rational-high-verdict/HighVerdict.lean) narrows [235, 430]
+to **[235, 429]** for the least positive precision giving agreement on
+all compact dyadic witnesses.
+The bounds leave open whether either endpoint is optimal.
 
 For `0 < c ≤ 2^(−450)` and compact dyadic states, agreement with arbitrary
 rational steps holds [exactly for **p ≥ 107**](rational-tiny-classification/README.md).

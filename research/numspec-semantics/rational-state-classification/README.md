@@ -77,9 +77,12 @@ With compact dyadic steps, uniform agreement holds even above $C$.
 [`compactDyadic_verdict`](../rational-dyadic-sharp/DyadicSharp.lean)
 gives agreement for $p\ge538$ at every rational $c$, and
 [`compactDyadic_guarded_verdict`](../rational-dyadic-guard/DyadicGuard.lean)
-gives it for $p\ge430$ when $c\le1/2$. These are sufficient verdict
-precisions. The classification does not determine the least such precision
-for compact dyadic steps when $c>C$.
+gives it for $p\ge430$ when $c\le1/2$. The
+[joint verdict proof](../rational-high-verdict/README.md) extends the
+latter guarantee to $p\ge429$. For compact dyadic steps and states the
+[guard grid](../rational-guard-grid/README.md) also extends the sharp
+214-bit classification just above $C$, up to but excluding the next
+grid point.
 
 ## Independent controls
 
