@@ -178,9 +178,16 @@ Reduced denominators are powers of two, including one. Each denominator
 and absolute numerator must be below `10^32` for states and `10^33` for
 steps. Admissibility requires λ > 0 and `λ|x| ≤ c` per coordinate.
 
-The sharp exact CFL bound is 1/3 on unrestricted real states and
-[C on compact dyadic states](rational-state-limit/README.md) with arbitrary rational steps. The
-[classification](rational-state-classification/README.md) extends the
+The sharp exact CFL bound is 1/3 on unrestricted real states. On compact
+dyadic states, exact local Rusanov safety holds for
+[arbitrary rational steps](rational-state-limit/README.md) if and only if c ≤ C. With
+[compact dyadic steps](rational-compact-exact/README.md) on the same states,
+safety holds exactly for **c < M** and fails at equality. M is the attained
+minimum of B(m) over the finite set of integers N/2 < m ≤ N.
+The sample guard `B = B(N − 613518)` gives only an upper bound on M,
+with `C < M ≤ B < C + 2/10^40`.
+
+The [classification](rational-state-classification/README.md) extends the
 [earlier 214-bit guarantee](rational-verdict-sharp/README.md#pinned-offline-replay)
 from 1/3 to C.
 For c ≤ C and p ≥ 214, both checks always return `false` on compact
@@ -205,6 +212,13 @@ the two step domains just above C. With compact dyadic steps and states,
 both verdicts depend on c only through `floor(Tc)`, where `T = 2^215`.
 For `C < c < (floor(TC) + 1)/T`, agreement still holds exactly for
 p ≥ 214, while arbitrary rational steps preclude any uniform positive p.
+
+For every c ≥ B, verdict agreement on all compact dyadic witnesses
+[requires at least **235 bits**](rational-compact-miss/README.md).
+For B ≤ c ≤ 1/2, the least such positive precision lies in [235, 430].
+The sample’s exact decrease rounds to a tie from 214 through 234 bits.
+Detecting it at 235 bits leaves open whether that precision suffices
+for every witness.
 
 For `0 < c ≤ 2^(−450)` and compact dyadic states, agreement with arbitrary
 rational steps holds [exactly for **p ≥ 107**](rational-tiny-classification/README.md).
