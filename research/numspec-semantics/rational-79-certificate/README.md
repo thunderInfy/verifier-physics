@@ -28,6 +28,10 @@ denominator below `N`. Its denominator divides `B` since `B < N < 2B`.
 At magnitude at least `T-10` the denominator is at most two because
 `4(T-10) > N`. The driver also checks `N > 2T` and `3(T-3) > B`.
 
+The [motion theorem](../rational-79-motion/README.md) supplies these
+indices in the [verdict proof](../rational-79-verdict/README.md).
+Only the small-left case uses equality of the far indices.
+
 ## Proof
 
 At the lower endpoint, `T-m/2 ≥ 4` and `|k/2-T| ≤ T-m/2`. At the upper

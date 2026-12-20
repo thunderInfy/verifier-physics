@@ -21,6 +21,11 @@ and a natural number `n ≤ 2`. Both magnitudes are at most four.
 The far neighbor goes from `k/2-T` to `K/2-T` with natural indices
 `m ≤ k ≤ K ≤ 8`. A far right neighbor stays fixed.
 
+The [verdict proof](../rational-79-verdict/README.md) derives the unit
+budget from the [fixed-neighbor bound](../rational-79-centers/README.md)
+and uses the [integer gaps](../rational-79-certificate/README.md)
+for the resulting pairs.
+
 ## Proof
 
 [Outer monotonicity](../rational-high-geometry/HighGeometry.lean) bounds

@@ -87,8 +87,9 @@ agreement on this interval for every $p\ge428$.
 The [427-bit extension](../rational-427-extension/README.md) covers
 $D$ and lowers the sufficient cutoff to 427 for $c<E=\mathtt{first428E}$.
 It gives $[235,427]$ for the least individual precision when $B\le c<E$.
-The [boundary proof](../rational-E-verdict/README.md) extends this bracket
-to $B\le c<E+2^{-110}$ and gives agreement for $p\ge428$ below $E+3/2^{109}$.
+The [half-grid proof](../rational-79-verdict/README.md) extends this bracket
+to $B\le c<E+3/2^{109}$, with a [lower bound of 320](../rational-asymmetric-miss/README.md)
+from $A$ onward.
 The [first guard theorem](../rational-first-428/README.md) goes further at 428 bits.
 It gives agreement at 428 exactly for $c<F$, where $F$ is the first
 failing guard in $[E+3/2^{109},\mathtt{pairOneB}]$. Its precise value remains

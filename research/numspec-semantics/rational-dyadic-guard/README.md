@@ -88,9 +88,8 @@ and `c ≤ 1/2`, even when one update changes. The
 for all `p ≥ 428` below the first failure at 428 bits, in particular
 for `c < first428E`. The [427-bit theorem](../rational-427-extension/README.md)
 covers every `p ≥ 427` for `c < first428E`.
-The [boundary theorem](../rational-E-verdict/README.md) reaches
-`c < first428E + 2^(-110)` from 427 bits and
-`c < first428E + 3/2^109` from 428 bits.
+The [half-grid theorem](../rational-79-verdict/README.md) reaches
+`c < first428E + 3/2^109` from 427 bits.
 The [least single agreeing precision](../rational-pair-verdict/README.md)
 is 429 for `pairSevenB ≤ c ≤ 1/2`, including the
 [macro range](../rational-half-verdict/README.md). These verdict results give no CFL

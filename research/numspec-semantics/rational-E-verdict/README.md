@@ -15,9 +15,9 @@ $r=\mathtt{first428Step}=3/2^{109}$ and $E=\mathtt{first428E}=rS$.
 All three statements include $E$. They concern the Boolean refutation
 verdict. An update can change even when both checks report a drop.
 Inputs and box comparisons stay exact. Arithmetic operations round to
-nearest with ties to even and unbounded binary exponents. The proof
-leaves open agreement at 427 bits at $E+2^{-110}$ and at 428 bits at
-$E+r$. It does not establish that 427 is least.
+nearest with ties to even and unbounded binary exponents. The [half-grid proof](../rational-79-verdict/README.md)
+extends the third row to $c<E+r$. This includes both transitions.
+Agreement at $E+r$ and minimality of 427 remain open.
 
 ## Public results
 
@@ -38,7 +38,8 @@ All declarations are in `NumSpec.Edge`. Write $F=rn$ for the
 The [235-bit lower bound](../rational-compact-miss/README.md) still
 applies. The [asymmetric guard](../rational-asymmetric-miss/README.md)
 is $A=E+2^{-109}$, so $E+2^{-110}<A<E+r\le F$. In particular the
-least agreeing precision on $A\le c<F$ lies in $[320,428]$.
+least agreeing precision lies in $[320,427]$ on $A\le c<E+r$
+and in $[320,428]$ on $E+r\le c<F$.
 The [guide](../README.md#bounds-for-one-precision) gives the wider ranges.
 
 ## Why the verdict survives
@@ -145,8 +146,8 @@ $$
 At $X=-39405824372808959680811802498546$ this gives a drop.
 The next integer gives an increase. At 427 bits rounding shortens each
 gap by $q$ in magnitude. The reflected pairs have the same gaps. At 428 and
-429 bits all these updates are exact. These controls give no universal
-427-bit conclusion at the excluded boundary.
+429 bits all these updates are exact. The [half-grid theorem](../rational-79-verdict/README.md)
+establishes agreement at this guard for all compact dyadic witnesses.
 
 ## Offline replay
 

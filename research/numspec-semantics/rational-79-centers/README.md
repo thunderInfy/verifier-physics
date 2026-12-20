@@ -32,6 +32,9 @@ negative change of much larger magnitude than $2^{-299}$. Both
 neighbors stay fixed throughout. These results make no claim about
 changes in the neighbors or rounded verdicts.
 
+The [verdict proof](../rational-79-verdict/README.md) fixes both
+neighbors at the endpoint whose update changed.
+
 ## Why the centers have the same sign
 
 Write $h=t-s$, $G(b,z)=\max(|b|,|z|)(b-z)$ and
@@ -112,8 +115,10 @@ $\Delta\le2^{-299}$ from $|\Delta|\le2^{-299}$.
   the strict small-field threshold, a larger neighbor, box overflow
   and equal centers.
 
-The rows describe possible parameters. None of the 22 sampled pairs
-meeting all the hypotheses of the sign theorem is an absolute near tie.
+The sign theorem requires compactness only for the two centers.
+Of the 64 comparisons, 26 satisfy its hypotheses. Four of those are
+absolute near ties with a non-dyadic neighbor. In the other 22 all
+four fields are compact and none is an absolute near tie.
 
 ## Offline replay
 
