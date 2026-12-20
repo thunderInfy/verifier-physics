@@ -95,7 +95,7 @@ PUBLIC = (
     "compactDyadic_428_through_next", "compactDyadic_427_through_next",
     "compactDyadic_427_at_simultaneous", "compactDyadic_427_cutoff_through_next",
     "compactDyadic_427_mem_through_next", "compactDyadic_427_bracket_through_next",
-    "compactDyadic_427_asymmetric_bracket_through_next",
+    "compactDyadic_427_next_asymmetric_bracket",
 )
 REPORTS = EXTENSION["PRIMARY"]["PRODUCER"]["standard"](
     (f"NumSpec.Edge.{name}" for name in PRIVATE + PUBLIC),
@@ -251,9 +251,9 @@ def stage() -> tuple[bytes, bytes]:
     source = (HERE / "NextVerdict.lean").read_text(encoding="utf-8")
     suffix = FAMILY["stage"](source, REPORTS, CASES)
     check_prefix(
-        suffix, 19, 89, 284496,
-        "728999cf8b6674d56970529dc5f6963b0d1f41423c43182a1983ab2beaaff297",
-        2558, "90a710bc2c4c5efc6ff40efeda4703bf1d754781b68aadb317c10a9aeafb8124",
+        suffix, 19, 89, 284480,
+        "59170ae25dc86688cc10cc2bfe47b31e04d1d70b99a5dcfd8a6186a38ad8ab05",
+        2550, "3e7fdf58b9db9fe9d90e303f5fba8977cb015173fc08c6e5eafb1c57011ebae0",
     )
     return suffix
 
@@ -263,9 +263,9 @@ def replay() -> tuple[bytes, bytes]:
     suffix = stage()
     result = assemble(joint, suffix)
     check_prefix(
-        result, 1486, 3493, 6883661,
-        "5651d2e1527600eca198e124ad6b9110719764c9df6c1615fc5d5eaa950ad5a4",
-        171303, "8314e469b5b232e5dfc9df2c0a3f400980c14db3aac445cf0be1a5aaa766221a",
+        result, 1486, 3493, 6883645,
+        "a9e01b571d1d62a425a4a8c9bfb7ecea7593abe8e95b8bd3cfd1f989d787c97a",
+        171295, "47812678b960d149f0e734f653668abac9ddf888f939fdc29e3e68c54d22761a",
     )
     driver = dict(globals(), replay=lambda: result)
     if checked_stage(driver, "NextVerdict.lean", *joint) != suffix:

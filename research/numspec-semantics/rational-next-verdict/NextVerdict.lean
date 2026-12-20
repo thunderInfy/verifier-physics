@@ -412,7 +412,7 @@ theorem compactDyadic_427_bracket_through_next {c : ℚ} (lo : compactMissB ≤ 
   obtain ⟨p, least, lower, _⟩ := compactDyadic_high_bracket lo (hi.le.trans half)
   exact ⟨p, least, lower, least.2 (compactDyadic_427_mem_through_next hi)⟩
 
-theorem compactDyadic_427_asymmetric_bracket_through_next {c : ℚ} (lo : asymmetricGuard ≤ c)
+theorem compactDyadic_427_next_asymmetric_bracket {c : ℚ} (lo : asymmetricGuard ≤ c)
     (hi : c < first428E + 4/2^109) :
     ∃ p : ℕ, IsLeast (compactDyadicPrecisions c) p ∧ 320 ≤ p ∧ p ≤ 427 := by
   have half : first428E + 4/2^109 ≤ 1/2 := by decide +kernel

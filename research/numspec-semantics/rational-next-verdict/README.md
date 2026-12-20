@@ -33,7 +33,7 @@ All declarations are in `NumSpec.Edge`. The last four rows assume $c<E+4U$.
 | `compactDyadic_427_cutoff_through_next` | $427\in\mathtt{compactDyadicCutoffs}\ c$ |
 | `compactDyadic_427_mem_through_next` | $427\in\mathtt{compactDyadicPrecisions}\ c$ |
 | `compactDyadic_427_bracket_through_next` | A least agreeing precision exists in $[235,427]$ if $\mathtt{compactMissB}\le c$ |
-| `compactDyadic_427_asymmetric_bracket_through_next` | It lies in $[320,427]$ if $\mathtt{asymmetricGuard}\le c$ |
+| `compactDyadic_427_next_asymmetric_bracket` | It lies in $[320,427]$ if $\mathtt{asymmetricGuard}\le c$ |
 
 Use the [235-bit lower bound](../rational-compact-miss/README.md) from
 `compactMissB` up to [the asymmetric guard](../rational-asymmetric-miss/README.md)
@@ -189,8 +189,8 @@ They supply no proof premises.
 | Five centers | 9 | 54 | 104465 | 1278 |
 | Five gap | 17 | 16 | 44537 | 2304 |
 | Combined prefix | 1467 | 3404 | 6599165 | 168745 |
-| Verdict suffix | 19 | 89 | 284496 | 2558 |
-| Full module | 1486 | 3493 | 6883661 | 171303 |
+| Verdict suffix | 19 | 89 | 284480 | 2550 |
+| Full module | 1486 | 3493 | 6883645 | 171295 |
 
 | Part | Source SHA-256 | Stdout SHA-256 |
 | --- | --- | --- |
@@ -203,5 +203,5 @@ They supply no proof premises.
 | Five centers | `c64abf38a823a20fc64219d227dd24b0667ac57fae1cd00e69042591bf28b993` | `0ecbf58745f579f5f94653e4e52f19424f61b1194d81aa08bfaa7d3416e43043` |
 | Five gap | `fd59a468a9dbee6b9e0d56022aedd7748bacb7bd3f29cf67cb89ba5e96a14c55` | `66ae19d0a93114899cd52feb042abadb01b42c4b66ee7aa6bc410ce73968d9ac` |
 | Combined prefix | `5f41e56d59e4960059bbffac4dd53b13eec7234dd3802af7e3aab3271f8c15e9` | `32d50f5b4692ba43edae6fdaee65e811c2f7ed9efaca3d2e94c711763b3d258a` |
-| Verdict suffix | `728999cf8b6674d56970529dc5f6963b0d1f41423c43182a1983ab2beaaff297` | `90a710bc2c4c5efc6ff40efeda4703bf1d754781b68aadb317c10a9aeafb8124` |
-| Full module | `5651d2e1527600eca198e124ad6b9110719764c9df6c1615fc5d5eaa950ad5a4` | `8314e469b5b232e5dfc9df2c0a3f400980c14db3aac445cf0be1a5aaa766221a` |
+| Verdict suffix | `59170ae25dc86688cc10cc2bfe47b31e04d1d70b99a5dcfd8a6186a38ad8ab05` | `3e7fdf58b9db9fe9d90e303f5fba8977cb015173fc08c6e5eafb1c57011ebae0` |
+| Full module | `a9e01b571d1d62a425a4a8c9bfb7ecea7593abe8e95b8bd3cfd1f989d787c97a` | `47812678b960d149f0e734f653668abac9ddf888f939fdc29e3e68c54d22761a` |
