@@ -13,7 +13,7 @@ operation to nearest with ties to even and unbounded binary exponents.
 | --- | --- |
 | $c<D=\mathtt{compactGuardNext}(2/5)$ | Every $p\ge427$ agrees with the exact check. |
 | $D\le c<E=\mathtt{first428E}$ | [Every $p\ge427$ agrees](../rational-427-extension/README.md). |
-| $E\le c<E+4/2^{109}$ | [Every $p\ge427$ agrees through the simultaneous transition](../rational-next-verdict/README.md). |
+| $E\le c<E+6/2^{109}$ | [Every $p\ge427$ agrees through the next step-seven product](../rational-seven-next/README.md). |
 | $c\le21/50$ | At 428 bits every rounded true verdict is exact. |
 | $c\ge F$ | One fixed witness gives exact true and rounded false at 428 bits throughout this range. |
 
@@ -97,7 +97,8 @@ separate bounds at the possible step indices. The
 [step-three argument](../rational-E-verdict/README.md) extends them
 further to $c<E+2^{-110}$. The [half-grid proof](../rational-79-verdict/README.md)
 reaches $c<E+3/2^{109}$. The [simultaneous transition theorem](../rational-next-verdict/README.md)
-extends the range to $c<E+4/2^{109}$.
+extends the range to $c<E+4/2^{109}$. The [step-seven theorem](../rational-seven-next/README.md)
+includes this product and reaches $c<E+6/2^{109}$.
 
 * `compactDyadic_427_cutoff` places 427 in `compactDyadicCutoffs c`.
   This covers every precision from 427 onward.

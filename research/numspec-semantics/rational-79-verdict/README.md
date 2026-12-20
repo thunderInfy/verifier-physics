@@ -13,7 +13,9 @@ $$
 The rational guard $c$ can equal either new product, $E+1/2^{110}$
 or $E+3/2^{110}$. The [simultaneous transition theorem](../rational-next-verdict/README.md)
 includes the endpoint $E+3/2^{109}$ and extends agreement to
-$c<E+4/2^{109}$. The optimal cutoff remains open.
+$c<E+4/2^{109}$. The [step-seven theorem](../rational-seven-next/README.md)
+includes the latter product and reaches $c<E+6/2^{109}$.
+The optimal cutoff remains open.
 
 ## Statements and assumptions
 

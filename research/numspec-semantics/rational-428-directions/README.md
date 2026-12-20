@@ -46,8 +46,8 @@ global threshold remains open. The [427-bit extension](../rational-427-extension
 proves universal agreement for every $p\ge427$ below $\mathtt{first428E}$,
 including $D=\mathtt{compactGuardNext}(2/5)$. With $E=\mathtt{first428E}$,
 the [simultaneous transition theorem](../rational-next-verdict/README.md) proves
-$E+6/2^{109}\le F$ and
-gives agreement from 427 bits for $c<E+4/2^{109}$.
+$E+6/2^{109}\le F$. The [step-seven theorem](../rational-seven-next/README.md)
+gives agreement from 427 bits for $c<E+6/2^{109}$.
 
 ## Why step five is necessary through half
 

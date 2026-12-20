@@ -39,9 +39,10 @@ Use the [235-bit lower bound](../rational-compact-miss/README.md) from
 `compactMissB` up to [the asymmetric guard](../rational-asymmetric-miss/README.md)
 $A=E+U$. At $A$ and above, the lower bound rises to 320.
 Both use membership at 427 to bound the existing least element.
-No monotonicity in precision is assumed. Whether 427 bits suffice at
-$E+4U$ remains open, as do the optimal precision and cutoff and the
-exact first failing index at 428. Agreement allows nonzero rounding errors.
+No monotonicity in precision is assumed. The [step-seven theorem](../rational-seven-next/README.md)
+includes $E+4U$ and extends all-step agreement at every $p\ge427$ to
+$c<E+6U$. The optimal precision and cutoff and the exact first failing
+index at 428 remain open. Agreement allows nonzero rounding errors.
 
 ## Step three
 

@@ -87,8 +87,8 @@ agreement on this interval for every $p\ge428$.
 The [427-bit extension](../rational-427-extension/README.md) covers
 $D$ and lowers the sufficient cutoff to 427 for $c<E=\mathtt{first428E}$.
 It gives $[235,427]$ for the least individual precision when $B\le c<E$.
-The [simultaneous transition theorem](../rational-next-verdict/README.md) extends this bracket
-to $B\le c<E+4/2^{109}$, with a [lower bound of 320](../rational-asymmetric-miss/README.md)
+The [step-seven theorem](../rational-seven-next/README.md) extends this bracket
+to $B\le c<E+6/2^{109}$, with a [lower bound of 320](../rational-asymmetric-miss/README.md)
 from $A$ onward.
 The [first guard theorem](../rational-first-428/README.md) goes further at 428 bits.
 It gives agreement at 428 exactly for $c<F$, where $F$ is the first

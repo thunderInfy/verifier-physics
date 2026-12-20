@@ -280,12 +280,12 @@ to separate the updates or to rule out the change.
 
 ### Agreement at and beyond E
 
-The [simultaneous transition theorem](rational-next-verdict/README.md)
-proves agreement for **every p ≥ 427 and c < E + 4/2^109**. Write
-`U = 2^(−109)` in this section. At `E + 3U` the largest passing magnitude
-increases by one for both step three and step five. The theorem includes
-that guard. Agreement at 427 bits at `E + 4U` and the optimal cutoff
-remain open.
+The [step-seven theorem](rational-seven-next/README.md)
+proves agreement for **every p ≥ 427 and c < E + 6/2^109**. Write
+`U = 2^(−109)` in this section. The interval includes the
+[simultaneous transition](rational-next-verdict/README.md) at `E + 3U`
+for steps three and five, and the next step-seven product at `E + 4U`.
+Agreement at 427 bits at `E + 6U` and the optimal cutoff remain open.
 
 At step three, all passing boxes below `E + 6U` fit at `E + 3U`.
 A disagreement requires a changed endpoint and an absolute gap of at
@@ -295,18 +295,22 @@ and [neighbor motion](rational-next-three-motion/README.md) to
 [1,060 cases](rational-next-three-certificate/README.md).
 Two exact ties survive the gap calculation. In each, multiplying
 every field by 2^104 gives an integer, so both updates are exact.
-This proves agreement at step three for p ≥ 427 throughout the longer
-interval. The first failure argument below extends that interval to
-all steps for p ≥ 428.
+This proves agreement at step three for p ≥ 427. The first failure
+argument below covers all steps for p ≥ 428.
 
 At 427 bits, step five allows a new maximum of
 `51922968585348276285304963292202`. The [center bound](rational-five-next-centers/README.md)
 leaves at most 7/2 for scaled neighbor motion. All
 [282 gaps](rational-five-next-gap/README.md) exceed the combined error
 in magnitude. The earlier results for six and eleven still apply.
-At seven and nine the next products are `E + 4U` and `E + 6U`.
-Both boxes therefore fit at `E + 3U/2`, where the
-[half-grid proof](rational-79-verdict/README.md) applies.
+The next products for five and nine are `E + 8U` and `E + 6U`,
+so both boxes still fit at `E + 3U`.
+
+At seven the [previous half grid](rational-79-verdict/README.md)
+gains one point at `E + 4U`. A possible disagreement leaves five pairs
+of center indices. The small neighbor moves at most six steps of 2^(−106).
+The [1,827 integer rows](rational-seven-next/README.md#integer-certificate)
+all give an absolute gap above 2^(−299), ruling out disagreement.
 
 ### The first failure at 428 bits
 
@@ -404,15 +408,15 @@ Since A = E + 2^(−109), we now have
 
 | Guard | Necessary for universal agreement at a positive p | Sufficient | Cutoff |
 | --- | --- | --- | --- |
-| B ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-next-verdict/README.md) | 427 suffices |
-| A ≤ c < E + 4/2^109 | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 427 | 427 suffices |
-| E + 4/2^109 ≤ c < F | p ≥ 320 | p ≥ 428 | 428 suffices |
+| B ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-seven-next/README.md) | 427 suffices |
+| A ≤ c < E + 6/2^109 | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 427 | 427 suffices |
+| E + 6/2^109 ≤ c < F | p ≥ 320 | p ≥ 428 | 428 suffices |
 | F ≤ c < C₁ | p ≥ 320, excluding 428 | p ≥ 429 | 429 least |
 | C₁ ≤ c < C₇ | [p ≥ 429 or p in the list below](rational-pair-verdict/README.md#kernel-results) | p ≥ 429 | 429 least |
 | C₇ ≤ c ≤ 1/2 | [p ≥ 429](rational-pair-verdict/README.md) | p ≥ 429 | 429 least |
 
 The least individual agreeing precision lies in **[235, 427]** for
-B ≤ c < A and **[320, 427]** for A ≤ c < E + 4/2^109. The upper bound is a
+B ≤ c < A and **[320, 427]** for A ≤ c < E + 6/2^109. The upper bound is a
 sufficient cutoff. Its minimality is open. No monotonicity of agreement
 in precision is assumed.
 On C₁ ≤ c < C₇, isolated agreement below 429 requires membership in

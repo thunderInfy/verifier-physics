@@ -79,8 +79,8 @@ agreement for every $p\ge429$ and $c\le1/2$ on compact dyadic witnesses.
 It reuses the least element above to narrow the bracket to **[235, 429]**
 for $B\le c\le1/2$. The [427-bit extension](../rational-427-extension/README.md)
 tightens the bracket to **[235, 427]** for $B\le c<\mathtt{first428E}$.
-The [simultaneous transition theorem](../rational-next-verdict/README.md) keeps that
-bracket for $B\le c<\mathtt{first428E}+4/2^{109}$.
+The [step-seven theorem](../rational-seven-next/README.md) keeps that
+bracket for $B\le c<\mathtt{first428E}+6/2^{109}$.
 The [asymmetric pair](../rational-asymmetric-miss/README.md)
 raises the lower bound to 320 for $c\ge A$ with $A=$ `asymmetricGuard`.
 For $\mathtt{pairSevenB}\le c\le1/2$ the
