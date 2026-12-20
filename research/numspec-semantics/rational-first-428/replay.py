@@ -72,6 +72,7 @@ def controls():
             and R*(N-1) < BASE < D < E-UNIT < E < ONE):
         raise ValueError("Unexpected step or guard order.")
     yield (
+        "let compactGuardNext := fun c : ℚ => ((⌊2^215 * c⌋ : ℚ) + 1) / 2^215\n  "
         f"decide (first428Step = {R} ∧ first428Lower = {N} ∧ first428Upper = {U} ∧\n"
         f"    compactGuardNext (2/5) = {D} ∧ first428E = {E} ∧ pairOneB = {ONE})",
         "true",
@@ -114,8 +115,8 @@ def stage() -> tuple[bytes, bytes]:
     source = (HERE / "First428.lean").read_text(encoding="utf-8")
     suffix = FAMILY["stage"](source, REPORTS, CASES)
     check_prefix(
-        suffix, 22, 24, 39745,
-        "9627e679b6d747a46339bb4a4cb431036fbe77997691d56709744570cb8f6cda",
+        suffix, 22, 24, 39905,
+        "585f79b930ed38ea38b64b216f9830c9b62b83c649b06666269be9aa403141fd",
         2139, "13d5329f1762be4b055908930ac3856a335e65a662aa3d613d1477365906a334",
     )
     return suffix
@@ -126,8 +127,8 @@ def replay() -> tuple[bytes, bytes]:
     suffix = stage()
     result = assemble(joint, suffix)
     check_prefix(
-        result, 1194, 2177, 3968988,
-        "4773a79311a3c0bbb833c91d5cd3af263b486acbf8793cf9fd21177d58584df1",
+        result, 1194, 2177, 3969148,
+        "9fec95bb0a3510f2e1f28148c874e2da605426bad7664620e1a80327138756ae",
         133205, "a016be717fb97866f06d3fbf79be28737fe6936255d83372243c456d43aa7d42",
     )
     driver = dict(globals(), replay=lambda: result)

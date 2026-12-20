@@ -6,6 +6,7 @@ def first428Upper : ℕ := 86538281479608847961524266048709
 def first428E : ℚ := first428Step * first428Lower
 
 theorem compactDyadic_first428_order :
+    let compactGuardNext := fun c : ℚ => ((⌊2^215 * c⌋ : ℚ) + 1) / 2^215
     (2/5 : ℚ) < compactGuardNext (2/5) ∧ compactGuardNext (2/5) < first428E ∧
     first428E < asymmetricGuard ∧ asymmetricGuard < pairOneB ∧
     pairOneB < pairSevenB ∧ pairSevenB < 21/50 ∧ (21/50 : ℚ) < 1/2 ∧

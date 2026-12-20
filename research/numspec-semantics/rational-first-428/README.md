@@ -35,6 +35,9 @@ $$
 All declarations below are in `NumSpec.Edge`. The constants
 `first428Step`, `first428Lower` and `first428Upper` denote $r,N,U$.
 `compactDyadic_first428_order` gives the strict chain and $C_1=rU$.
+Its local `compactGuardNext` uses the exact [guard grid formula](../rational-guard-grid/GuardGrid.lean)
+$z\mapsto(\lfloor2^{215}z\rfloor+1)/2^{215}$ because the shared replay
+prefix omits that separate stage.
 `Bad428 c` means some compact witness gives unequal Booleans in **either**
 direction. `compactDyadicAgrees p c` means equality on every such witness.
 `First428 n` says $n$ is the least natural index with `Bad428` at $rn$.
@@ -147,8 +150,8 @@ list only `propext`, `Classical.choice` and `Quot.sound`.
 | Localization | 1151 | 2118 | 3789101 | 128993 |
 | Pair suffix | 21 | 35 | 140142 | 2073 |
 | Joint parent | 1172 | 2153 | 3929243 | 131066 |
-| First guard suffix | 22 | 24 | 39745 | 2139 |
-| Full module | 1194 | 2177 | 3968988 | 133205 |
+| First guard suffix | 22 | 24 | 39905 | 2139 |
+| Full module | 1194 | 2177 | 3969148 | 133205 |
 
 | Part | Source SHA-256 | Stdout SHA-256 |
 | --- | --- | --- |
@@ -156,5 +159,5 @@ list only `propext`, `Classical.choice` and `Quot.sound`.
 | Localization | `3e1552298ade1443315eab53362e9df228cd9d20c2a6b7f27c61c2dbfb9d985e` | `cf06a9fae37251ea8f0e9d08b6290753ea7dacec30880cb0d6111e232fd49380` |
 | Pair suffix | `0a693db38fba6652dbb7ca745ab2b6705fdc94cb1ade6f2ba4a9b3c0db4c9cea` | `56310da171cfc866fa5dbba5f1f252c7852c31ff8406b4ed2666f4efdc0ee542` |
 | Joint parent | `09635a8f4e94ebf07bae23b824d55da4ad9153a8d1391b71f3a0b24a52b95d77` | `698d404c3b40beeee73a1dbef0aab8b7195a75a2d5c3bcc4b2a34039810da07b` |
-| First guard suffix | `9627e679b6d747a46339bb4a4cb431036fbe77997691d56709744570cb8f6cda` | `13d5329f1762be4b055908930ac3856a335e65a662aa3d613d1477365906a334` |
-| Full module | `4773a79311a3c0bbb833c91d5cd3af263b486acbf8793cf9fd21177d58584df1` | `a016be717fb97866f06d3fbf79be28737fe6936255d83372243c456d43aa7d42` |
+| First guard suffix | `585f79b930ed38ea38b64b216f9830c9b62b83c649b06666269be9aa403141fd` | `13d5329f1762be4b055908930ac3856a335e65a662aa3d613d1477365906a334` |
+| Full module | `9fec95bb0a3510f2e1f28148c874e2da605426bad7664620e1a80327138756ae` | `a016be717fb97866f06d3fbf79be28737fe6936255d83372243c456d43aa7d42` |
