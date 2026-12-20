@@ -26,15 +26,18 @@ element and its lower bound. Membership of 429 improves the upper bound
 by minimality, without assuming that agreement is monotone in precision.
 The [asymmetric bound](../rational-asymmetric-miss/README.md) requires
 at least 320 bits for $c\ge A$ with $A=$ `asymmetricGuard`.
-For $G=$ `macroMissB`, [429 is sharp](../rational-half-verdict/README.md)
-throughout $G\le c\le1/2$. The bracket and these bounds leave the
-least precision unresolved for $B\le c<G$. On $B\le c\le2/5$,
+The [macro witnesses](../rational-half-verdict/README.md) give a least
+precision of 429 on $\mathtt{macroMissB}\le c\le1/2$. The
+[two smaller witnesses](../rational-pair-verdict/README.md) extend this
+down to $\mathtt{pairSevenB}$. For $B\le c\le2/5$,
 [`compactDyadic_penultimate_bracket`](../rational-penultimate-verdict/README.md)
-tightens the interval to $[235,428]$. The [428-bit error estimate](../rational-penultimate-arithmetic/README.md)
-and [exact gap](../rational-penultimate-secant/README.md) give agreement
-from 428 bits through $2/5$. For $\mathtt{macroMissOneB}\le c\le1/2$, the
-[least cutoff](../rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
-$p_0$ guaranteeing agreement at every $p\ge p_0$ is 429.
+tightens the interval to $[235,428]$. The
+[first failing guard](../rational-first-428/README.md) $F$ satisfies
+$2/5<\mathtt{first428E}\le F\le\mathtt{pairOneB}$.
+The tighter bracket holds for $B\le c<F$. For $F\le c\le1/2$,
+429 is the least cutoff guaranteeing agreement at every higher precision
+and at the cutoff itself.
+
 For each $1/3\le c\le1/2$,
 [exact recovery of every admissible update](../rational-dyadic-guard/README.md)
 on compact dyadic steps and states holds exactly when $p\ge430$.

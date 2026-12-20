@@ -83,11 +83,12 @@ smaller precision independently of the intermediate roundings.
 Sharpness concerns uniform update equality for `1/3 ≤ c ≤ 1/2`.
 The [429-bit verdict proof](../rational-high-verdict/README.md) shows
 that both checks agree on compact dyadic witnesses for every `p ≥ 429`
-and `c ≤ 1/2`, even when one update changes. For `c ≤ 2/5`,
-[428 bits suffice](../rational-penultimate-verdict/README.md) and
-agreement holds at every higher precision. Near one half, the
-[least single agreeing precision](../rational-half-verdict/README.md)
-is 429 for `macroMissB ≤ c ≤ 1/2`. These verdict results give no CFL
+and `c ≤ 1/2`, even when one update changes. The
+[first guard theorem](../rational-first-428/README.md) gives agreement
+for all `p ≥ 428` below the first failure at 428 bits, in particular
+for `c < first428E`. The [least single agreeing precision](../rational-pair-verdict/README.md)
+is 429 for `pairSevenB ≤ c ≤ 1/2`, including the
+[macro range](../rational-half-verdict/README.md). These verdict results give no CFL
 monotonicity result. The model uses
 separate binary operations, ties to even and unbounded exponents.
 It makes no hardware or file acceptance claims.

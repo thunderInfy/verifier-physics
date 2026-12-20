@@ -88,9 +88,10 @@ These two Lean theorems together give agreement for every $c<D$ and
 $p\ge428$. Thus 428 belongs to `compactDyadicPrecisions c`, and
 the least agreeing precision lies in $[235,428]$ throughout $B\le c<D$
 by the same lower bound and minimality argument. The floor changes at
-$D$, so the transfer does not settle agreement there. Whether fewer
-bits suffice on $B\le c<D$ and how far the 428-bit guarantee extends
-remain open.
+$D$. The [step-three proof](../rational-first-428/README.md) extends the
+bracket to $B\le c<E$ with $E=\mathtt{first428E}>D$. It gives agreement
+at 428 exactly for $c<F$, where $F$ is the first failing guard in
+$[E,\mathtt{pairOneB}]$. Its precise value remains unknown.
 
 ## A cutoff and a single precision
 
@@ -112,12 +113,14 @@ For this pair, the following gaps are in units of $2^{-323}$ at $L$.
 
 Detection at 427 on this pair says nothing conclusive about universal
 agreement at 427. The miss at 428 excludes 428 as a single agreeing
-precision and rules out all cutoffs at or below it. On $L\le c<G$,
-a smaller single agreeing precision remains possible. At $G$ the second
+precision and rules out all cutoffs at or below it. At $G$ the second
 witness `macroMissThree` also fits. The [half verdict theorem](../rational-half-verdict/README.md)
 proves agreement at an individual positive $p$ exactly when $p\ge429$
-throughout $G\le c\le1/2$. These results leave open how far down the
-guard range the two 429-bit conclusions extend.
+throughout $G\le c\le1/2$. The [two newer witnesses](../rational-pair-verdict/README.md)
+extend this equivalence down to $C_7=\mathtt{pairSevenB}<L$, so it also
+holds on $[L,G)$. On $[C_1,C_7)$ with $C_1=\mathtt{pairOneB}$, 429 is
+the least cutoff and only the 22 entries of `pairExceptions` remain
+possible below 429. Membership alone does not prove agreement.
 
 ## Independent controls
 

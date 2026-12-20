@@ -15,8 +15,10 @@ its 428-bit rounding function.
   Boolean checkers for every such witness and every $c\le 21/50$,
   including inputs that fail a guard. Both verdict values occur.
 
-The step index is $2^{109}r$. Other indices and larger bounds are outside
-these results. They give no uniform 428-bit precision claim over all steps.
+The step index is $2^{109}r$. The [localization proof](../rational-three-localization/README.md)
+uses the index-five result to show that every disagreement through
+$21/50$ must have index three. The [first guard theorem](../rational-first-428/README.md)
+then finds the first failure on that grid.
 
 ## Exact correction
 

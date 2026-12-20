@@ -47,7 +47,11 @@ that guarantees agreement at every precision from the cutoff onward.
 The last pair's gaps of 4, 0 and 1 units at 427, 428 and 429 bits
 illustrate the distinction. Its miss at 428 excludes every cutoff
 at or below 428, while its hit at 427 settles only this pair.
-Whether the single-precision equivalence extends below $G$ remains open.
+The [two smaller witnesses](../rational-pair-verdict/README.md) prove
+the single-precision equivalence from $\mathtt{pairSevenB}$ through
+$1/2$, including the full interval from `macroMissOneB` to $G$.
+The [first failing guard](../rational-first-428/README.md) gives the
+exact lower endpoint for the least cutoff of 429 through $1/2$.
 
 ## Constructing the inputs
 

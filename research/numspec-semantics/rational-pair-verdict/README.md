@@ -83,9 +83,11 @@ fits even at $C_1$. This necessary condition gives no guarantee of
 agreement at any listed precision. The cutoff proof uses just One's tie
 at 428 for necessity. The [high verdict theorem](../rational-high-verdict/HighVerdict.lean)
 supplies sufficiency in both results for $c\le1/2$. Neither argument
-assumes monotonicity in precision. These guards need not be optimal.
-The [earlier guarantee](../rational-penultimate-verdict/README.md) through
-two fifths remains compatible with both losses.
+assumes monotonicity in precision. The
+[first guard theorem](../rational-first-428/README.md) locates the first
+428-bit failure at $F=3n/2^{109}$ with $\mathtt{first428E}\le F\le C_1$.
+For $c\le1/2$ the least cutoff is 429 exactly when $c\ge F$.
+Whether $C_7$ is optimal for the least individual precision remains open.
 
 ## Constructing the samples
 

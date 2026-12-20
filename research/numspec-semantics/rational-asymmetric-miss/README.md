@@ -86,10 +86,10 @@ When $c\le1/2$, the [guarded upper theorem](../rational-dyadic-guard/DyadicGuard
 supplies a member of the precision set at 430. Applying `Nat.find`
 proves the least-element bracket without assuming upward closure.
 The [upper theorem](../rational-high-verdict/README.md) gives agreement
-from 429 bits for $c\le1/2$. With $G=$ `macroMissB`, the
-[sharp threshold](../rational-half-verdict/README.md) is 429 on
-$G\le c\le1/2$. On $A\le c<G$ these results bound the least precision
-between 320 and 429.
+from 429 bits for $c\le1/2$. The
+[two-witness theorem](../rational-pair-verdict/README.md) gives a least
+individual precision of 429 for $C_7\le c\le1/2$ with $C_7=$ `pairSevenB`.
+On $A\le c<C_7$ these results bound the least precision between 320 and 429.
 The guard $A$ is the first bound admitting this witness. Its optimality
 for a 320-bit lower bound is open. On $B\le c<A$ the
 [earlier 235-bit lower bound](../rational-compact-miss/README.md)
@@ -98,13 +98,16 @@ The [428-bit theorem](../rational-penultimate-verdict/README.md)
 gives agreement for every $p\ge428$ when $c\le2/5$. Its
 [guard grid corollary](../rational-penultimate-verdict/README.md#guard-grid-corollary)
 extends agreement to every $c<D$ for $D=2/5+4/(5\cdot 2^{215})$.
-Thus the least agreeing precision lies in $[235,428]$ for $B\le c<D$
-and in $[235,429]$ for $D\le c<A$. How far the 428-bit guarantee
-extends remains open.
+The [first guard proof](../rational-first-428/README.md) extends this
+guarantee to $c<E$ for $D<E=\mathtt{first428E}<A$. The least agreeing
+precision therefore lies in $[235,428]$ for $B\le c<E$ and in
+$[235,429]$ for $E\le c<A$.
 
-For $\mathtt{macroMissOneB}\le c<G$ the least
-cutoff $p_0$ guaranteeing agreement for every $p\ge p_0$ is 429.
-The least single agreeing precision there remains open.
+The first 428-bit failure occurs at some $F\in[E,C_1]$ with
+$C_1=\mathtt{pairOneB}$. For $F\le c\le1/2$, 429 is the least cutoff.
+On $[C_1,C_7)$ the only remaining candidates for agreement below 429
+are the 22 [listed precisions](../rational-pair-verdict/README.md#kernel-results).
+The list gives a necessary condition only.
 
 ## Independent controls
 

@@ -161,13 +161,13 @@ checks both lists and the proof.
 
 Let `N = 10^32` and `C = N/(3N − 2)`. Fix a rational bound c and choose
 one precision p for all inputs. The table assumes compact dyadic states
-and steps for the local Rusanov update. The common guard for the two
-macro witnesses is `G = 289443854261878612834538734617945/2^109`.
+and steps for the local Rusanov update. Write
+`C₇ = pairSevenB = 259614854461831024754826741242727/2^109`.
 
 | Guarantee and replay | Least p | Sharp for each rational c |
 | --- | --- | --- |
 | [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-state-classification/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ C |
-| [Rounded and exact refutation checks agree on every witness near half CFL](rational-half-verdict/README.md) | **429** | G ≤ c ≤ 1/2 |
+| [Rounded and exact refutation checks agree on every witness near half CFL](rational-pair-verdict/README.md) | **429** | C₇ ≤ c ≤ 1/2 |
 | [Exact update H on every admissible triple](rational-dyadic-guard/README.md#offline-replay-and-trust) | **430** | 1/3 ≤ c ≤ 1/2 |
 
 The fixed grid above rounds only outputs, with ties upward.
@@ -248,44 +248,79 @@ Both box decisions stay fixed, so
 preserves both the exact and rounded checker values on every compact
 dyadic witness. Thus **every p ≥ 428** gives agreement for **c < D**.
 
-For every c ≥ B, verdict agreement on all compact dyadic witnesses
+### The first failure at 428 bits
+
+The [step-three grid](rational-first-428/README.md) gives a larger
+explicit interval **c < E** and characterizes the exact boundary.
+Set `r = 3/2^109`, `N₃ = 86538280975580460475508272153669` and
+`U = 86538281479608847961524266048709`. There is a first failing guard
+**F = r · n** for some natural **N₃ ≤ n ≤ U**. The proof leaves n
+undetermined, including whether it equals either endpoint.
+
+* For every rational **c < F**, all precisions **p ≥ 428** agree.
+* For every **c ≥ F**, the same compact witness disagrees at 428.
+  The definition counts both missed drops and spurious drops.
+* A cutoff is a positive p₀ guaranteeing agreement on every witness at
+  every p ≥ p₀. For **c ≤ 1/2**, the least cutoff is **429 iff c ≥ F**.
+  The failure at 428 rules out every smaller cutoff. Below F, 428 itself
+  is a cutoff. This argument uses no monotonicity in precision.
+
+Through 21/50, [localization](rational-three-localization/README.md)
+uses the [index-five verdict proof](rational-five-verdict/README.md)
+to force any disagreement to have step r and c > 2/5. Put
+`m = floor(c/r) ≥ N₃ − 1`. Each boxed coordinate has magnitude below
+m + 1. An integer then fits at m. A noninteger has reduced denominator
+at least two, so its magnitude is below `10^32/2 ≤ m`. Both boxes
+still pass at r · m and the verdicts are unchanged. This makes the
+least failing grid point the first failure among **all** rational guards.
+Widening the boxes preserves that witness even above 21/50.
+
+### Bounds for one precision
+
+For every c ≥ B, agreement on all compact dyadic witnesses
 [requires at least **235 bits**](rational-compact-miss/README.md).
 The sample’s exact decrease rounds to a tie from 214 through 234 bits.
-At 235 bits the checker detects that decrease. Write
-`A = 2/5 + 4/(5*2^107)` for the asymmetric guard. G denotes the
-[macro stage’s B](rational-macro-miss/README.md) (`macroMissB`),
-distinct from the sample B (`compactMissB`). The smaller macro bound is
-`L = macroMissOneB = 3 · 94679542947864866473235408207840/2^109`.
-These bounds satisfy B < 2/5 < D < A < L < G < 1/2.
+At 235 bits the checker detects that decrease. Three further guards
+appear in the table.
 
-| Guard bound | Necessary for agreement on every witness | Sufficient |
-| --- | --- | --- |
-| B ≤ c < D | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 428](rational-penultimate-verdict/README.md#guard-grid-corollary) |
-| D ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | p ≥ 429 |
-| A ≤ c < L | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 429 |
-| L ≤ c < G | p ≥ 320 and [p ≠ 428](rational-penultimate-verdict/README.md) | p ≥ 429 |
-| G ≤ c ≤ 1/2 | [p ≥ 429](rational-half-verdict/README.md) | p ≥ 429 |
+* `E = r · N₃ = 259614842926741381426524816461007/2^109`
+* `A = asymmetricGuard = 2/5 + 4/(5*2^107)`
+* `C₁ = pairOneB = r · U = 259614844438826543884572798146127/2^109`
+
+The guards satisfy **B < 2/5 < D < E < A < C₁ < C₇ < 21/50 < 1/2**.
+We know E ≤ F ≤ C₁. The table avoids assuming an order between F and A.
+
+| Guard | Necessary for universal agreement at a positive p | Sufficient | Cutoff |
+| --- | --- | --- | --- |
+| B ≤ c < E | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 428](rational-first-428/README.md) | 428 suffices |
+| E ≤ c < A | p ≥ 235, excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
+| A ≤ c < C₁ | [p ≥ 320](rational-asymmetric-miss/README.md), excluding 428 if c ≥ F | p ≥ 428 if c < F, otherwise p ≥ 429 | 429 least iff c ≥ F |
+| C₁ ≤ c < C₇ | [p ≥ 429 or p in the list below](rational-pair-verdict/README.md#kernel-results) | p ≥ 429 | 429 least |
+| C₇ ≤ c ≤ 1/2 | [p ≥ 429](rational-pair-verdict/README.md) | p ≥ 429 | 429 least |
+
+On B ≤ c < E the least individual agreeing precision lies in **[235, 428]**.
+On C₁ ≤ c < C₇, isolated agreement below 429 requires membership in
+`pairExceptions`. Its 22 entries are
+`323, 330, 331, 337, 341, 342, 357, 358, 366, 375, 378, 379, 389, 393, 397, 398, 403, 407, 408, 419, 425, 426`.
+Membership gives no guarantee of agreement. At C₁ the One witness misses
+an exact drop of `2^(−323)` at 428 bits. At C₇ the Seven witness also
+fits and excludes every listed precision.
+
+The [macro bounds](rational-macro-miss/README.md) remain valid special
+cases. With `L = macroMissOneB = 3 · 94679542947864866473235408207840/2^109`
+and `G = macroMissB = 289443854261878612834538734617945/2^109`, we have
+C₇ < L < G < 1/2. The [cutoff proof at L](rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
+uses a miss at 428. The [single-precision proof at G](rational-half-verdict/README.md)
+combines the two macro pairs covering 214 through 427 and 428 respectively
+with the quarter lower bound and the upper theorem.
 
 At one half, the [quadratic pair](rational-quadratic-miss/README.md)
 ties from 214 through 421 bits and separates at 422. The
 [unit drop](rational-unit-miss/README.md) reverses sign at 424 and
 is detected at 426, when the [right-neighbor pair](rational-right-miss/README.md)
-still ties. The two macro pairs cover 214 through 427 and 428 respectively.
-Together with the quarter bound and the upper theorem, they establish
-the single-precision equivalence throughout the last row. The earlier
-rows give bounds on the least agreeing precision. In particular, the
-first row gives **[235, 428]** throughout B ≤ c < D by membership at 428.
-Whether fewer bits suffice there and how far the 428-bit guarantee
-extends remain open.
+still ties.
 
-For **L ≤ c ≤ 1/2** the [least cutoff](rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
-is **429**. A cutoff p₀ guarantees agreement on every witness at **every**
-p ≥ p₀. At L, `macroMissOne` has exact drop `2^(−323)`. In those units
-the rounded drops at 427, 428 and 429 bits are 4, 0 and 1. The miss at
-428 rules out every cutoff ≤ 428. Detection at 427 on this pair does
-not establish universal agreement at 427. For L ≤ c < G a smaller
-single agreeing precision remains possible. Whether the cutoff result
-extends below L or the single-precision equivalence below G remains open.
+### Small guards and unrestricted steps
 
 For `0 < c ≤ 2^(−450)` and compact dyadic states, agreement with arbitrary
 rational steps holds [exactly for **p ≥ 107**](rational-tiny-classification/README.md).

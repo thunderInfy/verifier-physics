@@ -43,8 +43,9 @@ to nearest with ties to even and unbounded exponents.
    lower bound on every member of `compactDyadicPrecisions c`.
 5. `compactDyadic_half_least` specializes this `IsLeast` result to $c=1/2$.
 
-The upper implication stops at one half. The proof does not establish
-that $G$ is the smallest guard giving this precision threshold.
+The upper implication stops at one half. The
+[two smaller witnesses](../rational-pair-verdict/README.md) give the
+same equivalence for $\mathtt{pairSevenB}\le c\le1/2$.
 [Recovering every admissible update](../rational-dyadic-guard/README.md)
 on this interval requires 430 bits. A changed endpoint at 429 can
 preserve the verdict.
@@ -90,10 +91,12 @@ uses just the 428-bit miss for $L\le c\le1/2$. Every starting precision
 at or below 428 would have to include that miss. Thus 429 is the least
 cutoff $p_0$ guaranteeing agreement for every $p\ge p_0$.
 The gaps $4,0,1$ at 427, 428 and 429 bits in the last row show why a
-miss at 428 alone cannot exclude agreement at 427. For $L\le c<G$ the
-least individual agreeing precision remains open. For $c\le2/5$ the
-[same stage](../rational-penultimate-verdict/README.md) proves agreement
-for all $p\ge428$.
+miss at 428 alone cannot exclude agreement at 427. Since
+$\mathtt{pairSevenB}<L$, the newer result also settles the least
+individual precision at 429 throughout $[L,G)$. The
+[first guard proof](../rational-first-428/README.md) gives a first
+failure $F\le\mathtt{pairOneB}$ at 428 bits. Every $p\ge428$ agrees
+for $c<F$. For $F\le c\le1/2$, 429 is the least cutoff.
 
 [replay.py](replay.py) computes these controls independently of Lean
 using Python `Fraction`, the [exact flux](../rational-output-family/replay.py)

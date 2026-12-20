@@ -20,8 +20,12 @@ $2^{109}r$ for its index.
 * `compactDyadic_three_guard` requires $2/5<c$ for a disagreement, by
   [agreement through two fifths](../rational-penultimate-verdict/PenultimateVerdict.lean).
 
-These are necessary conditions. The results leave sufficiency, the direction
-of a possible disagreement and optimality open.
+These conditions are necessary. [The witness One](../rational-pair-verdict/README.md)
+has an exact drop that 428-bit rounding misses at $C_1=\mathtt{pairOneB}$.
+Whether a false positive can occur at 428 in this range remains open.
+The [first guard theorem](../rational-first-428/README.md) uses both
+directions of disagreement. It proves that failures start at a single
+step-three grid point $F$ with $\mathtt{first428E}\le F\le C_1$.
 
 ## Proof
 

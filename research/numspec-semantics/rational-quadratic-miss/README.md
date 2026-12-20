@@ -78,7 +78,8 @@ The [unit witness](../rational-unit-miss/README.md) rules out universal
 agreement at 422 for every $c\ge1/2$. At $c=1/2$ the
 [least precision is 429](../rational-half-verdict/README.md).
 The half guard is minimal for this pair. The lower bound of 422 already
-holds at the smaller guard `macroMissB` by the stronger 429-bit result.
+holds at `macroMissB` and even at [`pairSevenB`](../rational-pair-verdict/README.md)
+by the stronger 429-bit result.
 The proof needs no upward closure and gives no upper bound for $c>1/2$.
 
 ## Independent controls

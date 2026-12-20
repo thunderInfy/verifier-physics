@@ -81,8 +81,10 @@ for $B\le c\le1/2$. On $B\le c\le2/5$ the [428-bit verdict theorem](../rational-
 gives membership at 428 and improves this bracket to **[235, 428]**.
 The [asymmetric pair](../rational-asymmetric-miss/README.md)
 raises the lower bound to 320 for $c\ge A$ with $A=$ `asymmetricGuard`.
-For $G\le c\le1/2$ with $G=$ `macroMissB`, the
-[least precision is 429](../rational-half-verdict/README.md).
+The [first guard theorem](../rational-first-428/README.md) extends the
+$[235,428]$ bracket to $B\le c<\mathtt{first428E}$, strictly past $2/5$.
+For $\mathtt{pairSevenB}\le c\le1/2$ the
+[least precision is 429](../rational-pair-verdict/README.md).
 The 235-bit lower bound leaves sufficiency unresolved on $B\le c<A$.
 
 For $C=N/(3N-2)$ the [exact compact threshold](../rational-compact-exact/README.md)
