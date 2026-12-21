@@ -16,7 +16,7 @@ checked_stage = PARENT["checked_stage"]
 verify = PARENT["verify"]
 
 PRIVATE = ("NumSpec.Edge.threeRangeEndG", "NumSpec.Edge.threeRangeEndSum")
-PUBLIC = ("NumSpec.Edge.compactDyadic_three_range_size",
+PUBLIC = ("NumSpec.Edge.compactDyadic_three_range_endpoint",
           "NumSpec.Edge.compactDyadic_three_range_error")
 REPORTS = PARENT["EXTENSION"]["PRIMARY"]["PRODUCER"]["standard"](PRIVATE + PUBLIC, PRIVATE)
 
@@ -74,9 +74,9 @@ def stage() -> tuple[bytes, bytes]:
     source = (HERE / "ThreeRangeEndpoint.lean").read_text(encoding="utf-8")
     suffix = FAMILY["stage"](source, REPORTS, CASES)
     check_prefix(
-        suffix, 4, 16, 20281,
-        "b02fc95b52d064df903ac14565f678af985f9dfb2d32c33cabf9f5c414bc8d03",
-        591, "b4046a70b5c6b63307ca359c6d86e28ff3e3c8f07f646200798eabdbe85ba41f",
+        suffix, 4, 16, 20289,
+        "4db02fe6474ccfe53294e2cec2295e24821426e55a4b314380e14e28267ddc85",
+        595, "316ed492ecc5d43207c26b0ff293da0eea0495d56478664d86e835230a5f731a",
     )
     return suffix
 
@@ -91,9 +91,9 @@ def replay() -> tuple[bytes, bytes]:
     suffix = stage()
     result = assemble(parent, suffix)
     check_prefix(
-        result, 1490, 3509, 6903926,
-        "e7816410a58300ad21817bbcebd4c74e773313d0e4012777f09ee708575c9c65",
-        171886, "63addab5f4fb5b0b6eed740de42793d1d9bc54e41492195ad5b36540e721c474",
+        result, 1490, 3509, 6903934,
+        "585679f759f6ef90e3f62604e7f7a2b526d39d9aa896a20e6e69ebd1b3953f79",
+        171890, "f0243e1db896bd13db926a445031803bf92b302bdd9d6cae277f7ba8951d057c",
     )
     driver = dict(globals(), replay=lambda: result)
     if checked_stage(driver, "ThreeRangeEndpoint.lean", *parent) != suffix:

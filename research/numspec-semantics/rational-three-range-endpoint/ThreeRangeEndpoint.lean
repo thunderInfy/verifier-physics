@@ -31,7 +31,7 @@ private theorem threeRangeEndSum {s f b B : ℚ} (pos : 0 < B)
     (by positivity) (by constructor <;> linarith only [far.1, far.2, center.1, center.2])
   exact ⟨⟨by linarith only [ls, lf], by linarith only [us, uf]⟩, sq s hs, sq f hf⟩
 
-theorem compactDyadic_three_range_size {a b d B : ℚ} (hB : B = 2^106)
+theorem compactDyadic_three_range_endpoint {a b d B : ℚ} (hB : B = 2^106)
     (center : B ≤ b ∧ b ≤ 11*B/10)
     (side : (|a| ≤ B/10 ∧ B ≤ -d ∧ -d ≤ 11*B/10) ∨
             (|d| ≤ B/10 ∧ B ≤ -a ∧ -a ≤ 11*B/10)) :
