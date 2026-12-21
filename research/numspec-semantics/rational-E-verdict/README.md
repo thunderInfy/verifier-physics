@@ -23,7 +23,11 @@ The [step-seven theorem](../rational-seven-next/README.md) also reaches $c<E+2r$
 in the third row. The [step-three range proof](../rational-three-range-verdict/README.md)
 extends the second row to $c<E+1027001r$. The [427-bit range theorem](../rational-57-verdict/README.md)
 extends the first and third rows to the same interval.
-Minimality of 427 remains open.
+
+The [424-bit theorem](../rational-range-424/README.md) gives agreement
+for all steps at every $p\ge424$ throughout $c<E+1027001r$, so 427 is
+never minimal there. On $[E+2r,E+1027001r)$ the least agreeing precision
+and the least uniform cutoff are both 424.
 
 ## Public results
 

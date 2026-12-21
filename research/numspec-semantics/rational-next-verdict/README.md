@@ -43,8 +43,14 @@ includes $E+4U$ and extends all-step agreement at every $p\ge427$ to
 $c<E+6U$. The [427-bit range theorem](../rational-57-verdict/README.md)
 covers every step for $c<E+3081003U$ from 427 bits.
 It uses the [step-three range proof](../rational-three-range-verdict/README.md)
-for $p\ge428$. The optimal precision, the least cutoff and the exact first
-failing index at 428 remain open. Agreement allows nonzero rounding errors.
+for $p\ge428$.
+
+The [424-bit theorem](../rational-range-424/README.md) gives agreement
+for every $p\ge424$ throughout $c<E+3081003U$. On $[E+6U,E+3081003U)$
+the least agreeing precision and the least uniform cutoff are both 424.
+For $c<E+6U$ the theorem gives an upper bound of 424 for both minima.
+The exact first failing index at 428 remains open. Agreement allows
+nonzero rounding errors.
 
 ## Step three
 

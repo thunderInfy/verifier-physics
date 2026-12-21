@@ -42,7 +42,11 @@ places the [first missed drop at 428](../rational-428-directions/README.md)
 at or above $E+3081003/2^{109}$. The [427-bit range theorem](../rational-57-verdict/README.md)
 extends the agreement, cutoff, membership and bracket results to
 $c<E+3081003/2^{109}$.
-Minimality of 427 remains open.
+
+The [424-bit theorem](../rational-range-424/README.md) gives agreement
+for every $p\ge424$ throughout $c<E+3081003/2^{109}$, so 427 is never
+minimal there. On $[E+6/2^{109},E+3081003/2^{109})$ the least agreeing
+precision and the least uniform cutoff are both 424.
 
 ## From a changed update to agreement
 
