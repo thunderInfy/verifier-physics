@@ -1,5 +1,6 @@
 """Replay the compact dyadic verdict agreement from 424 bits and both precision minima."""
 
+import re
 from fractions import Fraction as F
 from pathlib import Path
 from runpy import run_path
@@ -33,10 +34,12 @@ NAMES = {
     "Localize": (
         "r424LocFace", "r424LocExact", "r424LocReduce", "range424Guard",
         "compactDyadic_424_localize", "compactDyadic_423_localize",
+        "compactDyadic_422_localize",
     ),
     "Error": (
-        "r424ErrorBound", "compactDyadic_423_error", "compactDyadic_423_reflect",
-        "compactDyadic_424_error", "compactDyadic_424_reflect",
+        "r424ErrorBound", "compactDyadic_422_error", "compactDyadic_422_reflect",
+        "compactDyadic_423_error", "compactDyadic_423_reflect", "compactDyadic_424_error",
+        "compactDyadic_424_reflect",
     ),
     "Bridge": (
         "compactDyadic_424_box", "compactDyadic_424_bridge",
@@ -333,8 +336,58 @@ end NumSpec.Edge
 """
 
 
+# These fragments use top-level declarations in a single namespace per block.
+DECLARATION = re.compile(
+    r"(private )?(?:noncomputable )?(?:theorem|def|abbrev|structure|inductive) (\S+)"
+)
+
+
+def check_declarations(module, expected):
+    namespace = ""
+    declarations = {}
+    queries = []
+    for line in module.decode("utf-8").splitlines():
+        if line.startswith("namespace "):
+            namespace = line.split()[1] + "."
+        elif line.startswith("end NumSpec"):
+            namespace = ""
+        elif match := DECLARATION.match(line):
+            name = namespace + match[2]
+            if name in declarations:
+                raise ValueError(f"Duplicate declaration {name}.")
+            declarations[name] = bool(match[1])
+        elif line.startswith("#print axioms "):
+            name = line.split()[2]
+            if not name.startswith("NumSpec."):
+                name = namespace + name
+            if name not in declarations:
+                raise ValueError(f"Missing declaration before query for {name}.")
+            queries.append(name)
+
+    reports = re.findall(
+        rb"^'(_private\._stdin\.0\.)?([^']+)' (?:depends on axioms:|does not depend on any axioms)",
+        expected, re.MULTILINE,
+    )
+    if len(queries) != len(set(queries)):
+        raise ValueError("Duplicate axiom query.")
+    for name, (private, reported) in zip(queries, reports, strict=True):
+        if name.encode() != reported or declarations[name] != bool(private):
+            raise ValueError(f"Inconsistent axiom report for {name}.")
+
+
+def check_fragment(source, reports):
+    blocks = re.findall(r"^(?:namespace |end ).*$", source, re.MULTILINE)
+    if blocks != ["namespace NumSpec.Edge", "end NumSpec.Edge"]:
+        raise ValueError("Unexpected range namespace.")
+    names = [f"NumSpec.Edge.{m[2]}" for line in source.splitlines()
+             if (m := DECLARATION.match(line))]
+    if names != [name for name, _ in reports]:
+        raise ValueError("Range declaration order differs from the axiom queries.")
+
+
 def checked_file(here, prefix, name, reports, cases):
     source = (here / name).read_bytes().decode("utf-8")
+    check_fragment(source, reports)
     suffix = FAMILY["stage"](source, reports, cases)
     result = assemble(prefix, suffix)
     driver = dict(HERE=here, REPORTS=reports, CASES=cases, replay=lambda: result)
@@ -367,14 +420,14 @@ PINS = {
         1180, "21294e3400b8488ff3b71a93c4705a5ab2f16e41e16bd30089847415f08e96fe",
     ),
     "Localize": (
-        6, 0, 8350,
-        "ccf7a36718f22c131aad2b73bde9fc5c61b14c0abd4ef60ee351b7052e6a0cd4",
-        605, "b69f920c846be9d79201539ecf51a544e5b0e68b6f5344c1ec7a9b53c40e2a2c",
+        7, 0, 9188,
+        "609153a097b303e3b51e637bf23db756c2f59ed3cc27967c044d1fdcd76377f0",
+        706, "1d7be32b888db83be0ff5c8fd543d1fba85e10a90f70a187f343971515ba4f6d",
     ),
     "Error": (
-        5, 0, 3240,
-        "3ef51f473b94a160b11b8f7e61156481bdaebdba983246d61dbf8276db78b610",
-        503, "5bf1477cc2257ca89189f508a17407a95104c666c46f7a4b42f760cbbb99bf0e",
+        7, 0, 3857,
+        "729d9f0ad527f14bdd4dc89a49c8664347815b07453e4409bd8d28cfb3553a8e",
+        701, "ccac2b3e10143a23e869b02a1de56975779fb94912ea99d8c5e6aca0bff32086",
     ),
     "Bridge": (
         2, 0, 5379,
@@ -535,159 +588,159 @@ PREFIXES = {
         214243, "ab01fd7454d7d3ad38192d9633f117f21d1036154735be47b354153d3f7145f9",
     ),
     "Localize": (
-        1842, 4855, 10472805,
-        "61acf8c5abfbd959ea8abf96727e5625174647e927d146ccde3d0223d3e64a08",
-        214848, "0e2fa286f789f1c96808d56d96d9197d676585baab42e6fa3ae9efce95de8c37",
+        1843, 4855, 10473643,
+        "be410befeba36d59e0c356b0f1db77e38dc1c5c1e2eb83dcdd28150dbf1ba0fc",
+        214949, "60494f746d8894e296c92053ad7daeb20f8b955cb49850ec76f9d42367f17c8b",
     ),
     "Error": (
-        1847, 4855, 10476045,
-        "9d47cc3aa23045a3b49fd25a8250d71a7038be74cf6e6640d06e72cd975ee2ba",
-        215351, "043d6dedb84f84868a7dfebb8e310c8a54d6944e5cb0307a6dde5438b31a5762",
+        1850, 4855, 10477500,
+        "6081053f41eb5e971c9093ee0f516c1eff6fdb17a63ea03bed91046677252a02",
+        215650, "3cc03945ac5fd21c8c43b44c0703217411fe62803cd447ea540a6ff73759e5f9",
     ),
     "Bridge": (
-        1849, 4855, 10481424,
-        "88add963c36d83eac1b96015d05ef69d2f5f167fc74eb17ec1d442365ccd19aa",
-        215546, "744c4916713e9d99f9f55e6ed0efc7eb15f9c53e1d97f39e52a4f22ed49abe54",
+        1852, 4855, 10482879,
+        "947d55b484c22db806a352173fe93ff24e30c624fad23a5d05f9d8c439310381",
+        215845, "0a63a25959f8e3c5cc753a2a3b004c54ca56865d38f2d51dd3a2669ce4385505",
     ),
     "Normalize": (
-        1852, 4855, 10487716,
-        "1cd39655eb6b87b2eadb5337ae78738c9add9b18bdd710506ad1021dcf23317e",
-        215858, "d021651f52f5e5feb45adf42d658217c667b6e60fb2757d16eff76565b42766e",
+        1855, 4855, 10489171,
+        "232d986778abbc5d4e559171322c4b13f9339a88eba58321a819e78c469662f8",
+        216157, "8f0fc9ee3d295d6e46ad347783bf291dbe37412ced63985de815a46bc419c9f2",
     ),
     "Data": (
-        1859, 4855, 10497053,
-        "0b9ace4aae3ad32b32f55b3b88ef6ad593b0da8c9472c8c4c48fc0e26b76d0f4",
-        216525, "f68af22476fd1ea9deb18b68d08f20d721e11c3e854a44f0805b0924b7a69b8f",
+        1862, 4855, 10498508,
+        "f285e30588cb84e164ebfcc9f0e4d25ecc79e337af90e93cb6cad3316394c079",
+        216824, "7c61e574d0a9bcae6da1e85cdef81426d23e57d7ce345ce02a9588ab69d44c98",
     ),
     "Size": (
-        1868, 4855, 10507514,
-        "a016d77dc802b88d22377661d12c594c069d2ef67c23dd8f5853b7237f694ded",
-        217443, "1af5ed673ff35d90345786b1ab29aa774e542a3b13b299a0c3942de34cb10e82",
+        1871, 4855, 10508969,
+        "4600e03050e3cd5b5ab408b6e5064b7edf16dfb9182a2d1ad95c137844c6599f",
+        217742, "dca802c6f964fbc666e2285fd01c4221e39728514d5d9f83f2842df263cf7900",
     ),
     "Reduction": (
-        1872, 4855, 10512399,
-        "8fde1b50e834a3f060c48ce089118602724aa6f542adc7b2ebd292f0666f5b07",
-        217867, "e028096d23e3ada4aa543dd7ffb8cfc25ae818478906306366b408bfc3789f83",
+        1875, 4855, 10513854,
+        "5e18c6fa009cba8ec41ad8e6244fa6695bc340a37bbee76fa0c1009f9e1dab77",
+        218166, "2e28fd67e5c6798303ceb1811050082153ce7c35e117a76df9dc8af69da2c3e7",
     ),
     "Caps": (
-        1875, 4855, 10516974,
-        "d0127aeaa8f288e6e29ba29d462e4fe3345878ca4c4671427ed7dc1eae1cf335",
-        218183, "a9aa1ee668fbd26bc4a71a01fbe590677c790bf8cb401e52c7066edf766bf41b",
+        1878, 4855, 10518429,
+        "d32b8c6fe0b92af3b14ff0cea2c0ad31e2704839698abe5fb5fbabb82a0ef1b1",
+        218482, "12fb009b3ec80334a9eca8d3d29509157d30f84dc2227317b22406db95a36e9b",
     ),
     "Parity": (
-        1880, 4855, 10520068,
-        "792acec173bbba7f8fafdad4950018f3ff28122043399abaaea6a54d75393dc1",
-        218697, "8a3f8cd570096146e9a535620067476d74c72560aeb2e1245b236c44d25c3cba",
+        1883, 4855, 10521523,
+        "944f5188a9f0d190cb01bd0a0c4fd8814aa7a3aab38befd30a6f7db8be99367c",
+        218996, "5707c5423c262de1d0a3e9cff04a627d003f06fbf60fbb6b14435eff699eed78",
     ),
     "Sieve": (
-        1885, 4855, 10523580,
-        "15f4029ae2c486e772370529d24852d8e304415fcdbb4241f94e7127ae0e58e9",
-        219091, "56442f35e35ff50e009c3a9fc5f8584931d499045f5d470affd3576cc5d86fdc",
+        1888, 4855, 10525035,
+        "44a6202ba8d1660e73f0ebd811d2e2dd5cd14421f999c39da04da40a710e4ac3",
+        219390, "c0ba22a31cf9f14a7dbcc51742c080340f8c57044dee1225378739408d040636",
     ),
     "Rows": (
-        1921, 4855, 10536430,
-        "5e68b775c5c5e867bcc7de4e6984027d30e1a1b02be6cd85d27adf070555fad5",
-        221887, "4562be8b4cc77bffafe1ec1275694702d4a3ada0db5ed4a9d9f28279b75b30a8",
+        1924, 4855, 10537885,
+        "916da7a81f1ae2c58f79843b122e83d3e4298f3137187b16c6b55920db64e61a",
+        222186, "1ccb678ce22a0f0a423a8f28d3069d6fc3377d39844db3855f583ccd6d4b9f1d",
     ),
     "Integer": (
-        1922, 4855, 10539042,
-        "559af0c56f5ae2969ffa51b6a533405efebc3c0a788aaf6fa44ce2d6d5c8b207",
-        221987, "2da15023d9f98262c10338ead82c7d6ab4554dac41043eb71c0f263411d760c3",
+        1925, 4855, 10540497,
+        "fc338bf059c295369b67c4628bff1783cda1b1d6cc389d05e81e8a5945f9aa7b",
+        222286, "041ce81a58c348f0ee109e24b2747ae8e9c478afcd15e61bdaccbfe9e9997b28",
     ),
     "Pair": (
-        1926, 4855, 10546352,
-        "a4b1f380dd6851254e00c7b14cad0ba7b00eef227e68a90124ed83b80d45a0d5",
-        222381, "c1321ab78382a7884286b57fa52da555be6c6580a1301569fab953b9ccd5700f",
+        1929, 4855, 10547807,
+        "48e0f62c74fcda06ba14c7f8f98559d5b9f9c22cee0cb2dbd15a1a44f34e0b65",
+        222680, "84f846b9571ab62375091c409e69587e9db7a2d4a9ae07f6f47d2ec0e69c6099",
     ),
     "Round": (
-        1932, 4855, 10549571,
-        "a13c15688a1fa62a6dcb89022ca2c4ef5a5b50b2567edfb885fcbb508b11a3ed",
-        222888, "2b4bdec9306ba0b71a195d66c3123de784cd6b549dda0331d7bbecb9b699c174",
+        1935, 4855, 10551026,
+        "923df5580e3786fe1aa6d6ebf600bf02bef42248ab31864789d930bce56d2a80",
+        223187, "92fe58627332f40c2600c8c2d3594fc1a16f050dd67dc9660f43903a7a9e4cc1",
     ),
     "Cover": (
-        1935, 4855, 10551512,
-        "c2af68d40daa088f983b2caedacc78e36d13f91b2fe1623d8b1493495c61d314",
-        223163, "5fbff0635cb3567f004c22eb2121efb81558099bd2155777773211cdcb62035a",
+        1938, 4855, 10552967,
+        "94577775963f8afbf8ce1f22307631bdc542d34162fdfc8c9c691c355f2d415a",
+        223462, "c1e5bd43e57f9ce378c9a0ed5b92285409b4eb323a8afb0eaf3d37f04de47e46",
     ),
     "Band": (
-        1941, 4855, 10555099,
-        "535cf58480512b91806a4cfeac04b806673a3732dfa40aee14463be1ae085120",
-        223687, "e30094e43309cae2dd07b4340e6df72baa1da6169ced340d7eb0c7a8c7aa5802",
+        1944, 4855, 10556554,
+        "f9b19af0b598a49a1a901b5c227ec1cb3cb083530ecede63724e35800cf687db",
+        223986, "67dc09b55b0a82a579787fade94acfd1b596c7f8ce346b517a36b77e54d0759f",
     ),
     "Trace": (
-        1950, 4855, 10559425,
-        "ad7c022aa7501638566dc16a86ee4808c3f95b0df806e95b3989b338ff25bc7a",
-        224284, "f33db2fa66ef328d07a9224673ececbaefe3ae9e59b7c0bb450db20a98482346",
+        1953, 4855, 10560880,
+        "ebb88b06fa63faf1908398396087f1caaade2208c4a9153bc00337bbf935bd19",
+        224583, "61569d9382da67c1824d3cbe588d01904b9e7ea9ca268bfc09604287e3cdad4a",
     ),
     "Flux": (
-        1952, 4855, 10563951,
-        "d1dea2301595d6911fcbe344351e51b1e55b6221fbf38ae34783b2875ef13d93",
-        224489, "340d59c7361bdd855ae6db8d5b1538d863ddfa4de443d3f5074b3a463bab97e0",
+        1955, 4855, 10565406,
+        "e8e2b5c1d95c30ba63cb9d5975465d5470f89883337c0ff1346c63dab3c1f00e",
+        224788, "e903b39b245df9ba6e2859672070ea1b2a0ca16032676e92dfd379a1dfddca30",
     ),
     "Bounds": (
-        1957, 4855, 10571093,
-        "6325edb26065e71dc3328c17503bc897ecc49696756279890758409105a84c81",
-        225012, "4f2bce3b2a7773b2987c080e5e03ebfed5ef4f8e4a55bfdb7540a4f25310114d",
+        1960, 4855, 10572548,
+        "9357aa9f1511d0757c49de4ec2d6a26b21e176378bb9aeddcb99ba42dfc677d9",
+        225311, "0bf46689d5d84441312cc6e6360817918cbbedc102a3059855afaacf6462a923",
     ),
     "Residues": (
-        1959, 4855, 10572805,
-        "5c39eac54a55c8dada3c37255fd34294d0c0effec829771be7a83665918b8368",
-        225186, "c712dd11a3cdad683d370c8608667c69eb400f5124bf540ca5e5fe38298748a5",
+        1962, 4855, 10574260,
+        "c13411afcecbe63014a508a88059374ff948325b3085eaeb8c123d1019561c15",
+        225485, "8349e4de934957ded4bf57cd7a564bebaf59a045c54e4662db142077e74fcaf0",
     ),
     "Table": (
-        1987, 4856, 10597197,
-        "489cba29a116535ba40266051ebf6fe410f52d09c75811ed1523f48432fd0f07",
-        227651, "21ca64a95fff949bbcea45a8569c2351a7bd4ec250c0d4a56679169b552799f7",
+        1990, 4856, 10598652,
+        "fa7367a2e98ce29024e861ca03b2191ccb65170d50fc907ede2ee401605fa419",
+        227950, "6651755ff7d233774573b6e8fa0bf63f265f8d118cabc337c0ca3cf44f3f0f7f",
     ),
     "Tail": (
-        1993, 4856, 10600747,
-        "0447c66972e05d1a515ea49b03f389c8bc3ab582ebb489e63fe706795a2cc477",
-        228176, "71843958fb4b42aef3944c6abfbc5b7de03906948d966bd414518292b5c082fb",
+        1996, 4856, 10602202,
+        "c71fa5753273d2b2ce1d2fa95b435e3f9eee348b9a7b0069323ebe46485e1cc4",
+        228475, "a91d953f6da2b20b45ababdfa4346ee7544923ac4f68ce4e9a8ca01ca3d2ecae",
     ),
     "Endpoint": (
-        1996, 4856, 10607000,
-        "60e936c3c6a32bcc9bc99db753cd20038fe151af9fa3dc41330e92dab8160151",
-        228499, "6d264f7e03cb2742d0f6c65f1caf4737cfe33fe767563ed1c3e04e2cf7c86384",
+        1999, 4856, 10608455,
+        "8eb29a1fc1a00878b861da92600ce9c8ec2c2464e42df00657ff9a300269e6e3",
+        228798, "2e04f9c1bbe84148d68b74f085600577a76a9a75efbe2590b837c500299b54c6",
     ),
     "Agreement": (
-        2000, 4856, 10610403,
-        "8302b366c6f404e320630d788bcba6dd33d999b7e55d6c464dd58dd7fb8279aa",
-        228910, "4758bab366f1310c3198844be2f0173e8ecb7b049cf182ed8db2efaf6ce24945",
+        2003, 4856, 10611858,
+        "d5ec5be42588753c762ea908b8560bd8559cb5d87e92a3af93101f0bbd4aefc2",
+        229209, "e1f3df8fab7df4ca384d7ae2b2427f2eb16cbfcbfd1113c3ac0f7d3ead3f8cf7",
     ),
     "Grid": (
-        2002, 4865, 10622476,
-        "489fd19d06474a482da1bcab96dec557126da8ae3ef810279078b602f462cf41",
-        229157, "9281a1cb40c9ea9d649bc7199b9a1d705cba90d6531164fb8abfaa1edb0014a4",
+        2005, 4865, 10623931,
+        "9144db25894694fcc6a676ea00de4e96e634b29358d32820ac9ccd6be0275b49",
+        229456, "018a73442a0a0015415c7a63f0c270f661ca89a2fb0fa9c9fed2ac8dda46cebe",
     ),
     "First": (
-        2008, 4865, 10627031,
-        "a8a0dc315d1e42d45224ae6377c472869845877439a61dd5872cdbdf541e5f01",
-        229754, "20a60d346d0a2e4fb1e2666e1ec963ec64d8575e0d7508ee2f07630c6d4680eb",
+        2011, 4865, 10628486,
+        "d492566bb9731515f9f53ef8c6dedb1f4dc18bede7ffb61d17ff1f9a9c2b2049",
+        230053, "c2ea11ffa50131bd36df4475cc8cf3a8b174e2a4105518c052e38ec7037d9db5",
     ),
     "Minima": (
-        2012, 4868, 10634351,
-        "1876b8a880781009828b796cb235038c4d3b24ad2c7fb89547b0844b38f19b31",
-        230153, "095032ef443742e130fa78aec6fa06a549e10cd2b3c2d1906674ab6bef3af44f",
+        2015, 4868, 10635806,
+        "f510d75197b0627c950a4bedf3c615e39c2bba14a2fe75725a797e598f5d5ef9",
+        230452, "4bdf4847b6db6290c821dd8b6c95b10f70a92c0132eb6cc2ee80bd3624e29fa6",
     ),
     "Corollaries": (
-        2016, 4877, 10649950,
-        "b65e9c2815d62ec3b30cd309a463b7b78bf8c9c20a818534b6b18bbb8d00b906",
-        230613, "439cac9bd11f9359eaf1349a2eb45c5d8d7333ba5eb9e2a4110fcf987d847b7f",
+        2019, 4877, 10651405,
+        "bfd3ac824d698812b2b7b60c153bf3f1c35aab2964c92eed4bcc459f37088fa4",
+        230912, "653919e81b99e3c36ec152856dfa5d1cfc52ea604fecd4c315523beb91a076f9",
     ),
     "Intervals": (
-        2020, 4877, 10653114,
-        "c7eb3ed9a80d755510bac712975ea2b9ac0cf155879a8adaffad1acafc9d786a",
-        231029, "0fefa1bf56131eb9a34aca6dda03c98affa9cecb69b507b4c4bb3b11e7ce19c0",
+        2023, 4877, 10654569,
+        "89a55c8aca5ad482d91db77024e253f9d05685c3cc233ad91c3b6d7d28059666",
+        231328, "96e0007e7418d7558e84cc0f4c2fcca63551fd1893291cba9a3b0d9606479623",
     ),
     "Contact": (
-        2026, 4877, 10657573,
-        "dac0985adcf0d2cb1eed99232d45b0caac56157d1ac1e5fdc39a7506f936c591",
-        231584, "f73d22da0080036f5df74935d5d3d2e2963051c42f9d0ac7e9c6470040ddb8f1",
+        2029, 4877, 10659028,
+        "e6d78f4ee51ca897d9c4325ba6b6963495c8100ed676bdc3802299302f32a277",
+        231883, "9d809e022fa07f8c6f27994b4d88d1c75ad34427b988299313de11890e228ff6",
     ),
     "Next": (
-        2032, 4877, 10661616,
-        "ea84ed4c96f183770f98699b7a0e55e2a42e32cf84e3704cd8ca81a246ed0727",
-        232189, "e39d26f6be434c20805b91db44e774c42ebdfeff18fc6a300f51ec27f9637e7e",
+        2035, 4877, 10663071,
+        "8e7a424007b595fa968257a9f00e909935d4ef79cc7d8613abd7d8c28ffaa79d",
+        232488, "88788cf9273293b8a0b32af94f9aab84010e6871dca52c19bf2a20633951596e",
     ),
 }
 FINAL_PINS = PREFIXES["Next"]
@@ -706,9 +759,10 @@ def replay() -> tuple[bytes, bytes]:
     check_prefix(result, *PARENT_PINS)
     for key in NAMES:
         result = append(result, key)
+    check_declarations(*result)
     check_prefix(result, *FINAL_PINS)
     return result
 
 
 if __name__ == "__main__":
-    verify(*replay(), timeout=5400)
+    verify(*replay(), timeout=10800)

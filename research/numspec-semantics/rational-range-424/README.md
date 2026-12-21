@@ -17,7 +17,7 @@ used $c<L$ with $L=E+1027001r$. Write
 and [$H_1=E+305989458170013r$](../rational-moving-pair/MovingPair.lean#L20).
 Measure guards in units of $2^{-114}$, so $T=2^{114}L=96(S+1027001)$
 and $U=2^{114}\mathrm{Low}$. The proof first covers $c\le W$
-with $W$ defined as `range424Guard` in [Localize](Range424Localize.lean#L114).
+with $W$ defined as `range424Guard` in [Localize](Range424Localize.lean#L115).
 It then covers the gap $W<c<Q$.
 
 $$
@@ -26,7 +26,10 @@ W=\frac{16\cdot2^{106}/5+3333210}{2^{109}}
 $$
 
 Thus $2/5<E<E+2r<L<W<Q<\mathrm{Low}<H_1<1/2$. Agreement includes
-$L$ itself. The theorem leaves agreement at $Q$ open.
+$L$ itself. At $Q$ the 427 and 428 grids force agreement.
+For each of 424 through 426 the first failure could equal $Q$. The
+bounds leave the order of the 427 and 428 thresholds relative to
+$\mathrm{Low}$ open.
 The [423-bit guide](../rational-range-423/README.md) gives the exact
 agreement threshold $E+2r$ at the preceding precision.
 
@@ -70,9 +73,9 @@ The [closed guard proof](Range424Agreement.lean#L19) treats 424 through
 
 1. **Localize the pair.** Very small steps cannot give a drop. At least
    one update changed, so `compactDyadic_424_localize` in
-   [Localize](Range424Localize.lean#L116) forces $\lambda=k/2^{109}$ with
+   [Localize](Range424Localize.lean#L117) forces $\lambda=k/2^{109}$ with
    $3\le k\le102$ and a field of magnitude below 5. In
-   [Error](Range424Error.lean#L47), `compactDyadic_424_error` bounds each
+   [Error](Range424Error.lean#L57), `compactDyadic_424_error` bounds each
    update error by $2^{-300}$. The [normalization](Range424Normalize.lean#L32)
    gives an exact gap of magnitude at most $2^{-299}$ before scaling
    and strictly increasing centers of the same sign. For negative
@@ -327,40 +330,51 @@ export LEAN_PATH="$(printf '%s\n' "$LEAN_PACKAGES"/*/.lake/build/lib/lean | past
 flock -x /tmp/numspec-boundary-E-launch.lock uv run --offline --no-project --no-cache python3 -B research/numspec-semantics/rational-range-424/replay.py
 ```
 
-[The driver](replay.py#L704) calls the [paired replay](../rational-paired-verdict/replay.py)
-once. It checks the source and expected stdout of each [file stage](replay.py#L358)
-and [cumulative prefix](replay.py#L526) by command counts, byte lengths
+[The driver](replay.py#L757) calls the [paired replay](../rational-paired-verdict/replay.py)
+once. It checks the source and expected stdout of each [file stage](replay.py#L411)
+and [cumulative prefix](replay.py#L579) by command counts, byte lengths
 and SHA-256. The verifier runs `lean -j1 -DwarningAsError=true --stdin`
-in `lean/` with a 5,400-second timeout and requires exit zero, empty
+in `lean/` with a 10,800-second timeout and requires exit zero, empty
 stderr and byte-exact stdout.
 
 | Cumulative inventory | Axiom reports | Evaluations | Source bytes | Stdout bytes |
 | --- | ---: | ---: | ---: | ---: |
 | Paired parent | 1815 | 4855 | 10439165 | 212014 |
-| Through First | 2008 | 4865 | 10627031 | 229754 |
-| Through Next | 2032 | 4877 | 10661616 | 232189 |
+| Through First | 2011 | 4865 | 10628486 | 230053 |
+| Through Next | 2035 | 4877 | 10663071 | 232488 |
 
-The [217 declarations](replay.py#L22) include 63 public theorems,
+The final SHA-256 digests are
+
+* Source `8e7a424007b595fa968257a9f00e909935d4ef79cc7d8613abd7d8c28ffaa79d`
+* Stdout `88788cf9273293b8a0b32af94f9aab84010e6871dca52c19bf2a20633951596e`
+
+Two of the 33 files also supply lemmas for the [422-bit proof](../rational-range-422/README.md).
+[Localization](Range424Localize.lean#L147) allows steps through $k=409$
+at 422 bits. The [error bound](Range424Error.lean#L23) and
+[reflection identity](Range424Error.lean#L40) hold from 422 bits on.
+The tighter 424-bit localization still gives $k\le102$.
+
+The [220 declarations](replay.py#L23) include 66 public theorems,
 22 public definitions and 132 private helpers (69 theorems, 58
-definitions and five abbreviations). Of the 217 reports, 12 use no
+definitions and five abbreviations). Of the 220 reports, 12 use no
 axioms, 48 use only `propext`, 29 use `propext` and `Quot.sound` and
-128 also use `Classical.choice`.
+131 also use `Classical.choice`.
 
 The 22 new Lean evaluations compare with exact Python predictions.
 
-* [Nine witness checks](replay.py#L222) compare both updates, the gaps
+* [Nine witness checks](replay.py#L225) compare both updates, the gaps
   and verdicts at admission and $2^{-215}$ below. They include the Low
   reflection at each precision from 424 to 427.
-* [Nine coordinate checks](replay.py#L233) compare divisors and reduced
+* [Nine coordinate checks](replay.py#L236) compare divisors and reduced
   coordinates at $T,T+1,T+2,U$ and $T+8070554$ through $T+8070558$.
-* [One integer check](replay.py#L253) uses synthetic residues and gaps
+* [One integer check](replay.py#L256) uses synthetic residues and gaps
   for a rounded tie, an exact tie and strict reversals in both directions.
-* [Three minimum checks](replay.py#L276) test coincident thresholds and
+* [Three minimum checks](replay.py#L279) test coincident thresholds and
   both hypothetical tuples above. Starting from $O=T+8070720$, they use
   3, 15 and 15 probes respectively. Each threshold is tested at equality
   and half a cell to either side.
 
-[Six Lean examples](replay.py#L303) check agreement and both minima
+[Six Lean examples](replay.py#L306) check agreement and both minima
 at $W$ and one grid cell below $Q$, the strict hypothesis at $Q$ and the
 three shifted lower bounds. The exhaustive order and width calculations
 are separate arithmetic checks.
