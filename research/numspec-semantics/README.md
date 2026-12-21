@@ -281,17 +281,12 @@ to separate the updates or to rule out the change.
 ### Agreement at and beyond E
 
 Write U = 2^(−109), r = 3U and E = first428E. The
-[joint verdict theorem](rational-three-427-verdict/README.md)
-proves agreement for **every p ≥ 427 and c < E + 15U/2**.
-The interval includes the [simultaneous transition](rational-next-verdict/README.md)
-at E + 3U for steps three and five, the [step-seven product](rational-seven-next/README.md)
-at E + 4U and the simultaneous step-three and step-nine product at E + 6U.
-Agreement at 427 bits at E + 15U/2 and the optimal cutoff remain open.
-
-The longer interval **c < E + 3081003U** applies to step three for
-**every p ≥ 427** and to [all steps for every p ≥ 428](rational-three-range-verdict/README.md).
-It includes rT for T = first428Lower + 1,027,000. The next step-three
-product r(T + 1) is excluded.
+[427-bit range theorem](rational-57-verdict/README.md) proves agreement on every
+compact dyadic witness for **every p ≥ 427 and c < E + 3081003U**.
+This is the same open interval as the [428-bit theorem](rational-three-range-verdict/README.md).
+It includes E + 15U/2 at seven, E + 8U at five and rT for
+T = first428Lower + 1,027,000. The next step-three product r(T + 1)
+is excluded. The optimal cutoff remains open.
 
 At step three, compactness brings each passing box back to rT.
 The [427-bit reduction](rational-three-427-verdict/README.md#step-three)
@@ -308,7 +303,8 @@ The shorter step-three proof for c < E + 6U uses the
 Two exact ties survive. In each, multiplying every field by 2^104
 gives an integer, so both updates are exact.
 
-At 427 bits, step five allows a new maximum of
+At the [simultaneous transition](rational-next-verdict/README.md) at
+E + 3U, step five allows a new maximum of
 `51922968585348276285304963292202`. The [center bound](rational-five-next-centers/README.md)
 leaves at most 7/2 for scaled neighbor motion. All
 [282 gaps](rational-five-next-gap/README.md) exceed the combined error
@@ -322,7 +318,15 @@ of center indices. The small neighbor moves at most six steps of 2^(−106).
 The [1,827 integer rows](rational-seven-next/README.md#integer-certificate)
 all give an absolute gap above 2^(−299), ruling out disagreement.
 The next products at five and seven are E + 8U and E + 15U/2.
-Strictly below the latter, both boxes still fit at E + 4U.
+Strictly below the latter, both boxes still fit at E + 4U by the
+[joint verdict proof](rational-three-427-verdict/README.md).
+
+Beyond these transitions, exact ties already occur at E + 29U/2 for
+seven and E + 18U for five. The [proof for five and seven](rational-57-verdict/README.md#steps-five-and-seven)
+writes the exact gap as Gq for an integer G. A disagreement would
+require both |G| ≤ 4 and divisibility of G by the step index, five or
+seven. This forces G = 0. Both updates use the same rounding grid, so the
+rounded comparison also ties.
 
 ### The first failure at 428 bits
 
@@ -426,16 +430,15 @@ Since A = E + 2^(−109), we now have
 
 | Guard | Necessary for universal agreement at a positive p | Sufficient | Cutoff |
 | --- | --- | --- | --- |
-| B ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-three-427-verdict/README.md) | 427 suffices |
-| A ≤ c < E + 15/2^110 | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 427 | 427 suffices |
-| E + 15/2^110 ≤ c < E + 1,027,001r | p ≥ 320 | [p ≥ 428](rational-three-range-verdict/README.md) | 428 suffices |
+| B ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-57-verdict/README.md) | 427 suffices |
+| A ≤ c < E + 1,027,001r | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 427 | 427 suffices |
 | E + 1,027,001r ≤ c < F | p ≥ 320 | p ≥ 428 | 428 suffices |
 | F ≤ c < C₁ | p ≥ 320, excluding 428 | p ≥ 429 | 429 least |
 | C₁ ≤ c < C₇ | [p ≥ 429 or p in the list below](rational-pair-verdict/README.md#kernel-results) | p ≥ 429 | 429 least |
 | C₇ ≤ c ≤ 1/2 | [p ≥ 429](rational-pair-verdict/README.md) | p ≥ 429 | 429 least |
 
 The least individual agreeing precision lies in **[235, 427]** for
-B ≤ c < A and **[320, 427]** for A ≤ c < E + 15/2^110. The upper bound is a
+B ≤ c < A and **[320, 427]** for A ≤ c < E + 1,027,001r. The upper bound is a
 sufficient cutoff. Its minimality is open. No monotonicity of agreement
 in precision is assumed.
 On C₁ ≤ c < C₇, isolated agreement below 429 requires membership in

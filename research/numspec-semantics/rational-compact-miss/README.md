@@ -79,8 +79,8 @@ agreement for every $p\ge429$ and $c\le1/2$ on compact dyadic witnesses.
 It reuses the least element above to narrow the bracket to **[235, 429]**
 for $B\le c\le1/2$. The [427-bit extension](../rational-427-extension/README.md)
 tightens the bracket to **[235, 427]** for $B\le c<\mathtt{first428E}$.
-The [joint verdict theorem](../rational-three-427-verdict/README.md) keeps that
-bracket for $B\le c<\mathtt{first428E}+15/2^{110}$.
+The [427-bit range theorem](../rational-57-verdict/README.md) keeps that
+bracket for $B\le c<\mathtt{first428E}+3081003/2^{109}$.
 The [asymmetric pair](../rational-asymmetric-miss/README.md)
 raises the lower bound to 320 for $c\ge A$ with $A=$ `asymmetricGuard`.
 The [step-three range proof](../rational-three-range-verdict/README.md) gives agreement for every

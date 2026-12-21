@@ -33,10 +33,10 @@ down to $\mathtt{pairSevenB}$. Write $D=\mathtt{compactGuardNext}(2/5)$.
 The [first failing guard](../rational-first-428/README.md) $F$ satisfies
 $2/5<D<E=\mathtt{first428E}<A=E+2^{-109}<E+15/2^{110}<E+3081003/2^{109}\le F\le\mathtt{pairOneB}$
 by the [step-three range proof](../rational-three-range-verdict/README.md).
-The [joint verdict theorem](../rational-three-427-verdict/README.md) gives
+The [427-bit range theorem](../rational-57-verdict/README.md) gives
 $[235,427]$ for $B\le c<A$. With the [asymmetric lower bound](../rational-asymmetric-miss/README.md)
-the bracket is $[320,427]$ for $A\le c<E+15/2^{110}$ and
-$[320,428]$ for $E+15/2^{110}\le c<F$. For $F\le c\le1/2$,
+the bracket is $[320,427]$ for $A\le c<E+3081003/2^{109}$ and
+$[320,428]$ for $E+3081003/2^{109}\le c<F$. For $F\le c\le1/2$,
 429 is the least cutoff guaranteeing agreement at every higher precision
 and at the cutoff itself.
 

@@ -13,8 +13,8 @@ $$
 The rational guard $c$ can equal either new product, $E+1/2^{110}$
 or $E+3/2^{110}$. The [simultaneous transition theorem](../rational-next-verdict/README.md)
 includes the endpoint $E+3/2^{109}$ and extends agreement to
-$c<E+4/2^{109}$. The [joint verdict theorem](../rational-three-427-verdict/README.md)
-includes the latter product and reaches $c<E+15/2^{110}$.
+$c<E+4/2^{109}$. The [427-bit range theorem](../rational-57-verdict/README.md)
+includes the latter product and reaches $c<E+3081003/2^{109}$.
 The [step-three range proof](../rational-three-range-verdict/README.md) gives agreement for every
 $p\ge428$ and $c<\mathtt{first428E}+3081003/2^{109}$.
 The optimal cutoff remains open.

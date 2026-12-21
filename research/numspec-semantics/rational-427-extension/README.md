@@ -39,9 +39,9 @@ agreeing precision. The upper bound also works at every higher precision
 by a separate [theorem from 428 bits](../rational-first-428/README.md).
 We assume no monotonicity in precision. The [step-three range proof](../rational-three-range-verdict/README.md)
 places the [first missed drop at 428](../rational-428-directions/README.md)
-at or above $E+3081003/2^{109}$. The [joint verdict theorem](../rational-three-427-verdict/README.md)
+at or above $E+3081003/2^{109}$. The [427-bit range theorem](../rational-57-verdict/README.md)
 extends the agreement, cutoff, membership and bracket results to
-$c<E+15/2^{110}$.
+$c<E+3081003/2^{109}$.
 Minimality of 427 remains open.
 
 ## From a changed update to agreement

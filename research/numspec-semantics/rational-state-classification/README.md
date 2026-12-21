@@ -83,8 +83,8 @@ latter guarantee to $p\ge429$. For $c<\mathtt{first428E}$ the
 [first guard theorem](../rational-first-428/README.md) gives agreement
 for $p\ge428$. The [427-bit extension](../rational-427-extension/README.md)
 covers the same explicit range for $p\ge427$. The
-[joint verdict theorem](../rational-three-427-verdict/README.md) reaches
-$c<\mathtt{first428E}+15/2^{110}$ from 427 bits.
+[427-bit range theorem](../rational-57-verdict/README.md) reaches
+$c<\mathtt{first428E}+3081003/2^{109}$ from 427 bits.
 The [step-three range proof](../rational-three-range-verdict/README.md) gives agreement for every
 $p\ge428$ and $c<\mathtt{first428E}+3081003/2^{109}$.
 For compact dyadic steps and states the

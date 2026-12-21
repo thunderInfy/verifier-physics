@@ -16,9 +16,9 @@ $E=rS$, $T=S+1027000$ and $q=2^{-323}$. Step $k$ means $kU$.
 | Three | $p\ge427$ | $c<r(T+1)=E+3081003U$ |
 | All | $p\ge428$ | [$c<r(T+1)$](../rational-three-range-verdict/README.md) |
 
-Each bound is strict. The longer interval includes $rT$. The results
-leave all-step agreement at 427 bits at $E+15U/2$ open. They give no
-extension to the next step-three product $r(T+1)$, no new bound on
+Each bound is strict. The [427-bit range theorem](../rational-57-verdict/README.md)
+covers all steps for $c<r(T+1)$, including $E+15U/2$, $E+8U$ and $rT$.
+These results give no extension to the next step-three product $r(T+1)$, no new bound on
 [the first failure at 428](../rational-first-428/README.md) and no
 optimality claim. A verdict can agree even when an update changes.
 

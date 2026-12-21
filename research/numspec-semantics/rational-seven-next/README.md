@@ -39,8 +39,8 @@ Membership bounds the existing least element from above. The lower
 bounds come from the [compact miss](../rational-compact-miss/README.md)
 and [asymmetric miss](../rational-asymmetric-miss/README.md). We use
 no monotonicity in precision. Agreement allows nonzero rounding errors.
-The [joint verdict theorem](../rational-three-427-verdict/README.md)
-includes $E+6U$ and extends all-step agreement from 427 bits to $c<E+15U/2$.
+The [427-bit range theorem](../rational-57-verdict/README.md)
+includes $E+6U$ and extends all-step agreement from 427 bits to $c<E+3081003U$.
 Optimal precision and cutoff remain open.
 The [step-three range proof](../rational-three-range-verdict/README.md) raises the lower bound on the
 [first failing index at 428](../rational-first-428/README.md) to $S+1027001$.
