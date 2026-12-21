@@ -97,10 +97,10 @@ still applies, with $B$ defined there as `compactMissB`.
 Put $D=\mathtt{compactGuardNext}(2/5)$ and $E=\mathtt{first428E}$,
 so $2/5<D<E<A$. The [427-bit extension](../rational-427-extension/README.md)
 gives $[235,427]$ for the least individual agreeing precision on
-$B\le c<E$. The [step-seven theorem](../rational-seven-next/README.md)
-extends the upper bound to $c<E+6/2^{109}$. Since $A=E+2^{-109}$,
+$B\le c<E$. The [joint verdict theorem](../rational-three-427-verdict/README.md)
+extends the upper bound to $c<E+15/2^{110}$. Since $A=E+2^{-109}$,
 the bracket is $[235,427]$ for $B\le c<A$, $[320,427]$ for
-$A\le c<E+6/2^{109}$ and $[320,428]$ for $E+6/2^{109}\le c<F$.
+$A\le c<E+15/2^{110}$ and $[320,428]$ for $E+15/2^{110}\le c<F$.
 
 The [step-three range proof](../rational-three-range-verdict/README.md) places the first 428-bit failure
 at some $F\in[E+3081003/2^{109},C_1]$ with

@@ -1,7 +1,7 @@
 # Compact verdict agreement across 1,027,000 step-three indices
 
-The [step-seven result](../rational-seven-next/README.md) gives agreement
-for **every $p\ge427$ and $c<E+6/2^{109}$**. [ThreeRangeVerdict.lean](ThreeRangeVerdict.lean)
+The [joint verdict theorem](../rational-three-427-verdict/README.md) gives agreement
+for **every $p\ge427$ and $c<E+15/2^{110}$**. [ThreeRangeVerdict.lean](ThreeRangeVerdict.lean)
 gives a wider interval for **every $p\ge428$ and $c<r(S+1027001)$**.
 Both statements cover every [compact dyadic witness](../rational-dyadic-exact/DyadicExact.lean)
 for the local Rusanov flux. Write
@@ -13,8 +13,9 @@ r=\mathtt{first428Step}=3/(8B),\quad E=rS,\quad q=2^{-323}.
 $$
 
 The new bound includes $rT$. Whether the verdicts agree at $r(T+1)$
-at 428 bits remains open. The proof gives no new interval at 427 bits
-and leaves the least sufficient precision open.
+at 428 bits remains open. The joint theorem also covers step three
+alone at 427 bits throughout $c<r(T+1)$. The least sufficient precision
+remains open.
 
 ## Statements
 
