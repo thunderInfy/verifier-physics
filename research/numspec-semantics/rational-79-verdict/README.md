@@ -17,7 +17,11 @@ $c<E+4/2^{109}$. The [427-bit range theorem](../rational-57-verdict/README.md)
 includes the latter product and reaches $c<E+3081003/2^{109}$.
 The [step-three range proof](../rational-three-range-verdict/README.md) gives agreement for every
 $p\ge428$ and $c<\mathtt{first428E}+3081003/2^{109}$.
-The optimal cutoff remains open.
+
+In the later extension, the [least individual precision and least
+uniform cutoff](../rational-range-424/Range424Corollaries.lean#L21)
+are both 424 for $E+6/2^{109}\le c<E+3081003/2^{109}$.
+This interval starts above both products studied here.
 
 ## Statements and assumptions
 

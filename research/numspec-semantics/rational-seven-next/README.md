@@ -41,7 +41,9 @@ and [asymmetric miss](../rational-asymmetric-miss/README.md). We use
 no monotonicity in precision. Agreement allows nonzero rounding errors.
 The [427-bit range theorem](../rational-57-verdict/README.md)
 includes $E+6U$ and extends all-step agreement from 427 bits to $c<E+3081003U$.
-Optimal precision and cutoff remain open.
+On the added interval $E+6U\le c<E+3081003U$, the [least individual
+precision and least uniform cutoff](../rational-range-424/Range424Corollaries.lean#L21)
+are both 424.
 The [step-three range proof](../rational-three-range-verdict/README.md) raises the lower bound on the
 [first failing index at 428](../rational-first-428/README.md) to $S+1027001$.
 It gives agreement for all $p\ge428$ and $c<E+3081003U$.

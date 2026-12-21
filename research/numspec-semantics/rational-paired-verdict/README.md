@@ -56,9 +56,10 @@ because 428 fails. If $F\le c<\mathrm{Low}$, failures at 427 and 428
 alone cannot exclude smaller individual precisions. The [five-threshold
 classification](../rational-range-424/README.md#both-minima-through-one-half)
 uses the first failures at 424, 425 and 426 as well. Both minima are
-424 on $[E+2r,L)$. They can differ only in $[L,\mathrm{Low})$, exactly
-where a success at 424, 425 or 426 is followed by a failure one bit
-higher. Whether this occurs is open.
+424 on $[E+2r,L)$. For $E+2r\le c\le 1/2$, they can differ only in
+$[L,\mathrm{Low})$, [exactly when](../rational-range-424/Range424Intervals.lean#L3)
+a success at 424, 425 or 426 is followed by a failure one bit higher.
+Whether this occurs is open.
 
 [Exact recovery](../rational-dyadic-guard/README.md)
 of every admissible numerical update requires 430 bits on $[1/3,1/2]$.

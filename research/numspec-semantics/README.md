@@ -302,7 +302,9 @@ compact dyadic witness for **every p ≥ 427 and c < E + 3081003U**.
 This is the same open interval as the [428-bit theorem](rational-three-range-verdict/README.md).
 It includes E + 15U/2 at seven, E + 8U at five and rT for
 T = first428Lower + 1,027,000. The next step-three product r(T + 1)
-is excluded. The optimal cutoff remains open.
+is excluded. For **E + 6U ≤ c < E + 3081003U**, the [least individual
+precision and least uniform cutoff](rational-range-424/Range424Corollaries.lean#L21)
+are both **424**.
 
 At step three, compactness brings each passing box back to rT.
 The [427-bit reduction](rational-three-427-verdict/README.md#step-three)

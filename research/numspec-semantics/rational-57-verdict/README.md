@@ -46,8 +46,9 @@ and [asymmetric](../rational-asymmetric-miss/README.md) examples. The
 [precision brackets](../rational-precision-brackets/README.md)
 raise the lower bound to 320 at $\mathtt{middleSpuriousGuard}$,
 405 at $\mathtt{earlySpuriousGuard}$, 423 at $E+r$ and 424 at $E+2r$.
-The upper endpoint $r(S+1027001)$ stays excluded. These bounds leave
-the exact least precision and least cutoff open in those brackets.
+The [424-bit corollary](../rational-range-424/Range424Corollaries.lean#L21)
+matches the last lower bound. For $E+2r\le c<r(S+1027001)$, the least
+individual precision and least uniform cutoff are both 424.
 
 ## Steps five and seven
 
