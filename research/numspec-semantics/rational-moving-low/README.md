@@ -89,7 +89,9 @@ misses at both precisions from $F$ onward. Agreement at
 From Low through half, `low_lower` therefore gives
 [equality of the sets of individual precisions and uniform cutoffs](../rational-paired-verdict/PairedFirst.lean#L84).
 Their [common minimum](../rational-paired-verdict/PairedFirst.lean#L90)
-has three cases. Each row is restricted to $[\mathrm{Low},1/2]$ and may be empty.
+has three cases on $[\mathrm{Low},1/2]$. Only the 427 and 428 rows may
+be empty. Since $\mathrm{Low}<H_1$ and $F\le H_1<1/2$, the 429 row
+$[\max(\mathrm{Low},F),1/2]$ contains $[H_1,1/2]$.
 
 | Additional condition | Least precision and least cutoff |
 | --- | ---: |

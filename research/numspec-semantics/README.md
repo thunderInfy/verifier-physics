@@ -176,8 +176,9 @@ Write `Low = movingLowB`,
 | [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **429** | Low ≤ c ≤ 1/2 and F ≤ c |
 | [Exact update H on every admissible triple](rational-dyadic-guard/README.md#offline-replay-and-trust) | **430** | 1/3 ≤ c ≤ 1/2 |
 
-The three rows from Low allow empty intervals. We know F₄₂₇ ≤ F ≤ H₁,
-but neither threshold has been ordered against Low.
+Only the 427 and 428 rows may be empty. We know F₄₂₇ ≤ F ≤ H₁ < 1/2
+and Low < H₁, so the 429 row [max(Low, F), 1/2] contains [H₁, 1/2].
+How Low compares with either threshold remains unknown.
 
 The fixed grid above rounds only outputs, with ties upward.
 Here [each arithmetic operation](rational-operation-rounding/README.md#inputs-and-arithmetic)
@@ -470,8 +471,10 @@ The guards satisfy **B < J < G < 2/5 < D < E < A < E + r < E + 2r < L ≤ F₄�
 Within this chain, the earlier products satisfy
 **E + 2^(−110) < A < E + 3/2^110 < E + r < E + 4/2^109 < E + 2r < E + 5r/2 < L**.
 Separately, **L < Low < H₁**. The order of Low against each threshold
-is unknown. The last three rows each intersect **[Low, 1/2]** and
-may be empty. In those rows the [two sets of precisions coincide](rational-paired-verdict/PairedFirst.lean#L84).
+is unknown. In the last three rows, restricted to **[Low, 1/2]**, the
+[two sets of precisions coincide](rational-paired-verdict/PairedFirst.lean#L84).
+Only the 427 and 428 rows may be empty. The 429 row covers
+[max(Low, F), 1/2], including [H₁, 1/2].
 
 | Guard | Necessary at one positive p | Sufficient | Uniform cutoff |
 | --- | --- | --- | --- |

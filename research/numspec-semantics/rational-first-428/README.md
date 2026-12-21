@@ -134,7 +134,9 @@ this makes the sets of individual positive precisions and uniform
 cutoffs [equal on the whole interval](../rational-paired-verdict/PairedFirst.lean#L84)
 $[\mathrm{Low},1/2]$. **Within that interval** the common minimum is
 427 for $c<F_{427}$, 428 for $F_{427}\le c<F$, and 429 for $F\le c$.
-Cases may be empty. Neither threshold is ordered against Low.
+Only the 427 and 428 cases may be empty. Neither threshold is ordered
+against Low. Since $\mathrm{Low}<H_1$ and $F\le H_1<1/2$, the 429
+interval $[\max(\mathrm{Low},F),1/2]$ contains $[H_1,1/2]$.
 Below Low the failures at 427 and 428 from $F$ alone cannot exclude
 lower individual precisions. The [moving witnesses](../rational-precision-brackets/README.md#two-429-bit-results)
 and Low still give 429 individually from $H_1$ through half.

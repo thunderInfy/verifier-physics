@@ -33,8 +33,10 @@ An [individual precision](../rational-compact-miss/CompactMiss.lean#L68)
 is a positive $p$ that agrees at $c$. A [uniform cutoff](../rational-first-428/First428.lean#L26)
 is a positive $p$ for which every precision at least $p$ agrees at $c$.
 On $[\mathrm{Low},1/2]$ these [sets are equal](PairedFirst.lean#L84).
-Their [common minimum](PairedFirst.lean#L90) is as follows. Each
-intersection may be empty.
+Their [common minimum](PairedFirst.lean#L90) is as follows. Only the
+427 and 428 rows may be empty. Since $\mathrm{Low}<H_1$ and
+$F\le H_1<1/2$, the 429 row $[\max(\mathrm{Low},F),1/2]$ contains
+$[H_1,1/2]$.
 
 | Guards | Least individual precision and least cutoff |
 | --- | ---: |
@@ -166,10 +168,12 @@ arithmetic.
 * [`movingOne` and `movingThree`](../rational-moving-pair/MovingPair.lean)
   and their signed reflections give four more pairs. For each of the
   nine pairs we check verdicts at its admission guard, a $2^{-215}$
-  cell to either side and at half. The signed gaps at admission in units of $q$, in exact, 427
-  and 428 order, are $(1,0,0)$ for `movingOne` and $(3,4,4)$ for
-  `movingThree`. The latter enters above $H_1$, outside the comparison
-  theorem. Neither admission test determines a first index.
+  cell to either side and at half. For the signed gaps, `compare` uses
+  $(H(u)-H(v))/q=-\Delta/q$ and the corresponding rounded differences
+  at 427 and 428 bits. At admission the gaps in that order are
+  $(1,0,0)$ for `movingOne` and $(3,4,4)$ for `movingThree`. The latter
+  enters above $H_1$, outside the comparison theorem. Neither admission
+  test determines a first index.
 * Three box tests check the grid spacing, strict numerator cap and
   admission at equality and one cell below, including an odd half-unit
   numerator at step seven. Seven hypothetical index pairs test strict
