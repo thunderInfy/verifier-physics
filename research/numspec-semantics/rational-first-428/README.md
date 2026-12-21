@@ -8,7 +8,8 @@ same witness disagrees at every larger rational guard.
 [The direction theorem](../rational-427-verdict/README.md#excluding-spurious-drops)
 identifies every disagreement through $21/50$ as a missed exact drop.
 In particular `First428.missed` proves that one witness gives exact true
-and rounded false for **all** $c\ge F$.
+and rounded false for **all** $c\ge F$. The [paired proof](../rational-paired-verdict/PairedTransfer.lean#L5)
+shows that this same witness misses at 427 throughout that range.
 
 A different witness, [an exact tie](../rational-false-428/README.md),
 gives exact false and rounded true at 428 bits iff $c\ge\mathtt{false428B}$.
@@ -35,10 +36,11 @@ By `First428.below`, every $p\ge428$ agrees for $c<E+1027001r$.
 The [moving witness](../rational-precision-brackets/README.md#the-first-failure-at-428)
 tightens the upper bound to $N+305989458170013$. The exact index remains open.
 Write $H_1=\mathtt{movingOneB}$ and $K=\mathtt{movingThreeB}$.
-With $A=E+2^{-109}$ the guard order is
+The [first 427-bit failure](../rational-paired-verdict/README.md#the-common-grid)
+is $F_{427}=m/2^{110}$. With $A=E+2^{-109}$ the guard order is
 
 $$
-2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r < E+5r/2 < E+1027001r \le F \le H_1 < K < C_1=rU < C_7 < 21/50 < 1/2.
+2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r < E+5r/2 < E+1027001r \le F_{427} \le F \le H_1 < K < C_1=rU < C_7 < 21/50 < 1/2.
 $$
 
 | Symbol | Lean name | Value |
@@ -105,21 +107,38 @@ every cutoff through 428. Below $F$, combining agreement at 428 with
 the high theorem makes 428 a cutoff. Neither argument assumes monotonicity
 in precision.
 
-| Guard | At 428 | Cutoff conclusion | Individual positive precisions |
-| --- | --- | --- | --- |
-| $c<E$ | Agreement | [427 suffices](../rational-427-extension/README.md) | Every $p\ge427$ agrees |
-| $E\le c<E+1027001r$ | Agreement | [427 suffices](../rational-57-verdict/README.md) | Every $p\ge427$ agrees |
-| $E+1027001r\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
-| $F\le c<H_1$ | Miss | Least is 429 | Every $p\ge429$ agrees, $p<424$ excluded |
-| $H_1\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |
+Write $L=r(N+1027001)$ and $\mathrm{Low}=\mathtt{movingLowB}$.
+[`First427.agree_iff`](../rational-paired-verdict/PairedFirst.lean#L54)
+gives agreement at 427 exactly when $c<F_{427}$, for every rational $c$.
+By [`First427.bounds`](../rational-paired-verdict/PairedFirst.lean#L27)
+and [`First428.moving_guard`](../rational-precision-brackets/PrecisionBrackets.lean#L66),
+$L\le F_{427}\le F\le H_1$. Neither index is computed. Only $[L,F)$
+can remain uncertain at 427, and it may be empty.
 
-The [moving witnesses](../rational-precision-brackets/README.md#two-429-bit-results)
-give the individual equivalence from $K$. The [Low witness](../rational-moving-low/README.md)
-excludes 424 through 426 from $\mathtt{movingLowB}$, extending the
-equivalence down to $H_1$. Throughout $E+1027001r\le c<H_1$ the
-necessary bound is 424, rising to 427 at $\mathtt{movingLowB}$.
-Individual agreement at 427 and the order of $\mathtt{movingLowB}$
-and $F$ remain open.
+| Guard | At 427 | At 428 | Uniform cutoff through $1/2$ |
+| --- | --- | --- | --- |
+| $c<L$ | Agreement | Agreement | [427 suffices](../rational-57-verdict/README.md) |
+| $L\le c<F_{427}$ | Agreement | Agreement | [427 suffices](../rational-paired-verdict/PairedTransfer.lean#L48) |
+| $F_{427}\le c<F$ | Disagreement | Agreement | 428 least |
+| $F\le c\le1/2$ | Miss | Miss | 429 least |
+
+If $F_{427}<F$, the [earlier failures](../rational-paired-verdict/PairedFirst.lean#L66)
+at $F_{427}$ can only have steps $5/2^{109}$ or $7/2^{109}$.
+Their direction is unspecified. Even an index divisible by six can
+lie on another step's grid.
+
+The [Low witness](../rational-moving-low/README.md) excludes 424
+through 426 from Low. Together with the earlier lower bounds and
+the [transfer theorem](../rational-paired-verdict/PairedTransfer.lean#L56)
+this makes the sets of individual positive precisions and uniform
+cutoffs [equal on the whole interval](../rational-paired-verdict/PairedFirst.lean#L84)
+$[\mathrm{Low},1/2]$. **Within that interval** the common minimum is
+427 for $c<F_{427}$, 428 for $F_{427}\le c<F$, and 429 for $F\le c$.
+Cases may be empty. Neither threshold is ordered against Low.
+Below Low the failures at 427 and 428 from $F$ alone cannot exclude
+lower individual precisions. The [moving witnesses](../rational-precision-brackets/README.md#two-429-bit-results)
+and Low still give 429 individually from $H_1$ through half.
+
 The [earlier candidate list](../rational-pair-verdict/README.md#kernel-results)
 is still necessary below 429 from $C_1$, where all its entries are now excluded.
 [Exact recovery](../rational-dyadic-guard/README.md)

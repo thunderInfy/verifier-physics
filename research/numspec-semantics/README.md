@@ -161,7 +161,9 @@ checks both lists and the proof.
 
 Let `N = 10^32` and `C = N/(3N − 2)`. Fix a rational bound c and choose
 one precision p for all inputs. The table assumes compact dyadic states
-and steps for the local Rusanov update. Write
+and steps for the local Rusanov update. The first failing guards at
+427 and 428 bits are [F₄₂₇ and F](rational-paired-verdict/README.md).
+Write `Low = movingLowB`,
 `H₁ = movingOneB = 259614842926741382344493190971046/2^109`,
 `K = movingThreeB = 259614842926741388058584580835635/2^109` and
 `C₇ = pairSevenB = 259614854461831024754826741242727/2^109`.
@@ -169,8 +171,13 @@ and steps for the local Rusanov update. Write
 | Guarantee and replay | Least p | Range proved for each rational c |
 | --- | --- | --- |
 | [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-state-classification/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ C |
-| [Rounded and exact refutation checks agree on every witness near half CFL](rational-moving-low/README.md) | **429** | H₁ ≤ c ≤ 1/2 |
+| [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **427** | Low ≤ c ≤ 1/2 and c < F₄₂₇ |
+| [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **428** | Low ≤ c ≤ 1/2 and F₄₂₇ ≤ c < F |
+| [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **429** | Low ≤ c ≤ 1/2 and F ≤ c |
 | [Exact update H on every admissible triple](rational-dyadic-guard/README.md#offline-replay-and-trust) | **430** | 1/3 ≤ c ≤ 1/2 |
+
+The three rows from Low allow empty intervals. We know F₄₂₇ ≤ F ≤ H₁,
+but neither threshold has been ordered against Low.
 
 The fixed grid above rounds only outputs, with ties upward.
 Here [each arithmetic operation](rational-operation-rounding/README.md#inputs-and-arithmetic)
@@ -393,6 +400,33 @@ is zero. Only the upper correction rounds up, so the rounded gap is
 on this tie when both boxes pass. Its [sharp guard](rational-false-428/README.md)
 is `false428B`. Whether that equals P remains open.
 
+### The first failure at 427 bits
+
+For every rational c, the [paired thresholds](rational-paired-verdict/README.md)
+give agreement at 427 iff **c < F₄₂₇** and at 428 iff **c < F**. Write
+`S = first428Lower = N₃` and `L = r · (S + 1,027,001)`. Then
+
+**L ≤ F₄₂₇ = m/2^110 ≤ F = r · n ≤ H₁**.
+
+At step r through H₁ the [two rounded checks coincide](rational-paired-verdict/PairedComparison.lean#L134).
+The updates can differ. With increasing centers, either rounded drop
+forces a one-sided bound on the exact rise. Freezing each pair of
+neighbors in turn gives [endpoint equality under that bound](rational-paired-verdict/README.md#why-the-step-three-checks-coincide).
+At F the same step-three witness misses at both precisions. It keeps
+missing at every larger guard. Thus [agreement at 427 implies agreement
+at every higher precision](rational-paired-verdict/PairedTransfer.lean#L48).
+This proves neither the converse nor general monotonicity in precision.
+
+Through H₁, a [427-bit disagreement](rational-paired-verdict/PairedGrid.lean#L109)
+can use only step numerators 3, 5 or 7 over 2^109. On the common grid
+of spacing 2^(−110), their indices are multiples of 6, 10 or 7 respectively.
+The last step allows half-integer coordinates. A [fixed witness](rational-paired-verdict/PairedFirst.lean#L38)
+disagrees from F₄₂₇ onward. Its direction is unspecified. If F₄₂₇ < F,
+[only five or seven](rational-paired-verdict/PairedFirst.lean#L66) can fail
+at F₄₂₇, even when 6 also divides m. Neither index is computed.
+Only **L ≤ c < F** can still be uncertain at 427, and that interval
+may be empty.
+
 ### The first spurious drop at 428 bits
 
 For **c ≤ 1/2**, every false positive at 428 bits is an exact tie
@@ -432,13 +466,12 @@ At 235 bits the checker detects that decrease. For the
 * `Low = movingLowB = E + 25087150853441r`
 * `H₁ = movingOneB = E + 305989458170013r` and `K = movingThreeB = E + 2210686588124876r`.
 
-The guards satisfy **B < J < G < 2/5 < D < E < A < E + r < E + 2r < L ≤ F ≤ H₁ < K < C₁ < C₇ < 21/50 < 1/2**.
+The guards satisfy **B < J < G < 2/5 < D < E < A < E + r < E + 2r < L ≤ F₄₂₇ ≤ F ≤ H₁ < K < C₁ < C₇ < 21/50 < 1/2**.
 Within this chain, the earlier products satisfy
 **E + 2^(−110) < A < E + 3/2^110 < E + r < E + 4/2^109 < E + 2r < E + 5r/2 < L**.
-Separately, **L < Low < H₁**. The order of Low and F is unknown.
-Throughout **L ≤ c < H₁**, individual agreement at 427 remains open.
-At 428, agreement holds exactly when **c < F = r · n**. Thus 428 is
-excluded as an individual precision for every c ≥ F.
+Separately, **L < Low < H₁**. The order of Low against each threshold
+is unknown. The last three rows each intersect **[Low, 1/2]** and
+may be empty. In those rows the [two sets of precisions coincide](rational-paired-verdict/PairedFirst.lean#L84).
 
 | Guard | Necessary at one positive p | Sufficient | Uniform cutoff |
 | --- | --- | --- | --- |
@@ -447,9 +480,13 @@ excluded as an individual precision for every c ≥ F.
 | G ≤ c < E + r | [p ≥ 405](rational-precision-brackets/README.md#four-brackets) | p ≥ 427 | 427 suffices |
 | E + r ≤ c < E + 2r | [p ≥ 423](rational-three-exclusions/README.md) | p ≥ 427 | 427 suffices |
 | E + 2r ≤ c < L | [p ≥ 424](rational-three-exclusions/README.md) | p ≥ 427 | 427 suffices |
-| L ≤ c < Low | p ≥ 424 | p ≥ 429, also 428 if c < F | 428 suffices if c < F, otherwise 429 least |
-| Low ≤ c < H₁ | [p ≥ 427](rational-moving-low/README.md#which-precisions-fail) | p ≥ 429, also 428 if c < F | 428 suffices if c < F, otherwise 429 least |
-| H₁ ≤ c ≤ 1/2 | [p ≥ 429](rational-moving-low/README.md) | p ≥ 429 | 429 least |
+| L ≤ c < Low | p ≥ 424 | p ≥ 427 if c < F₄₂₇, p ≥ 428 if c < F, p ≥ 429 throughout | 427 suffices below F₄₂₇, 428 least on [F₄₂₇, F), 429 least from F |
+| Low ≤ c ≤ 1/2 and c < F₄₂₇ | [p ≥ 427](rational-moving-low/README.md#which-precisions-fail) | p ≥ 427 | 427 least |
+| Low ≤ c ≤ 1/2 and F₄₂₇ ≤ c < F | p ≥ 428 | p ≥ 428 | 428 least |
+| Low ≤ c ≤ 1/2 and F ≤ c | p ≥ 429 | p ≥ 429 | 429 least |
+
+If F ≤ c < Low, the failures at 427 and 428 exclude every cutoff
+through 428. They alone cannot exclude smaller individual precisions.
 
 For c < L the first five rows bound the **least individual precision**
 between the necessary lower bound and 427. They leave open whether the

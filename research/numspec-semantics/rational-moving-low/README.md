@@ -7,7 +7,9 @@ $H_1=\mathtt{movingOneB}$. The [precision brackets](../rational-precision-bracke
 already give the least **uniform cutoff** of 429 there. A miss at 428
 rules out every smaller cutoff, but leaves open which smaller precisions
 work individually. [MovingLow.lean](MovingLow.lean) excludes the two
-remaining candidates, 425 and 426.
+remaining candidates, 425 and 426. The [paired thresholds](../rational-paired-verdict/README.md)
+use its lower bound to determine both minima throughout
+$[\mathrm{Low},1/2]$.
 
 ## Model and admission
 
@@ -71,14 +73,35 @@ The following theorems use the prefix `compactDyadic_`.
   The earlier individual result from $K=\mathtt{movingThreeB}$ still follows
   using `movingThree` at 425 and 426.
 
-The [first failing guard at 428](../rational-first-428/README.md) satisfies
-$L\le F\le H_1<K$. Separately $L<\mathrm{Low}<H_1$. The order of
-$\mathrm{Low}$ and $F$ is unknown. On $[L,\mathrm{Low})$ the necessary
-bound is 424, and on $[\mathrm{Low},H_1)$ it is 427. Individual agreement
-at 427 remains open across both intervals. At 428 agreement holds iff
-$c<F$. Below $F$, 428 suffices as a cutoff. From $F$ through half, 428
-fails and the least cutoff is 429. No step assumes monotonicity in
-precision or identifies the earliest guard for the new exclusions.
+Let $F=rn$ for [`First428 n`](../rational-first-428/First428.lean#L20)
+and $F_{427}=m/2^{110}$ for [`First427 m`](../rational-paired-verdict/PairedFirst.lean#L4).
+Then $L\le F_{427}\le F\le H_1<K$ and $L<\mathrm{Low}<H_1$.
+Neither index has been computed. The order of Low against either
+threshold remains unknown. At every rational guard, agreement at
+[427](../rational-paired-verdict/PairedFirst.lean#L54) holds exactly for
+$c<F_{427}$ and at [428](../rational-first-428/First428.lean#L126)
+exactly for $c<F$. The remaining uncertainty at 427 lies in $[L,F)$,
+possibly empty.
+
+The [same witness](../rational-paired-verdict/PairedTransfer.lean#L5)
+misses at both precisions from $F$ onward. Agreement at
+427 [extends to all higher precisions](../rational-paired-verdict/PairedTransfer.lean#L48).
+From Low through half, `low_lower` therefore gives
+[equality of the sets of individual precisions and uniform cutoffs](../rational-paired-verdict/PairedFirst.lean#L84).
+Their [common minimum](../rational-paired-verdict/PairedFirst.lean#L90)
+has three cases. Each row is restricted to $[\mathrm{Low},1/2]$ and may be empty.
+
+| Additional condition | Least precision and least cutoff |
+| --- | ---: |
+| $c<F_{427}$ | 427 |
+| $F_{427}\le c<F$ | 428 |
+| $F\le c$ | 429 |
+
+On $[L,\mathrm{Low})$ the necessary bound of 424 still applies.
+If $F\le c<\mathrm{Low}$, 429 is the least cutoff, but the two
+failures alone cannot exclude lower individual precisions. These
+statements concern verdicts. [Exact recovery](../rational-dyadic-guard/README.md)
+requires 430 bits from $1/3$ through half.
 
 ## Controls and replay
 
