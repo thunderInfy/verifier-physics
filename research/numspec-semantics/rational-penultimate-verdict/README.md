@@ -92,7 +92,8 @@ to $B\le c<E+6/2^{109}$, with a [lower bound of 320](../rational-asymmetric-miss
 from $A$ onward.
 The [first guard theorem](../rational-first-428/README.md) goes further at 428 bits.
 It gives agreement at 428 exactly for $c<F$, where $F$ is the first
-failing guard in $[E+6/2^{109},\mathtt{pairOneB}]$. Its precise value remains
+failing guard. The [step-three range proof](../rational-three-range-verdict/README.md) places $F$ in
+$[E+3081003/2^{109},\mathtt{pairOneB}]$. Its precise value remains
 unknown. A [fixed witness](../rational-427-verdict/README.md#a-single-persistent-miss)
 misses a drop at 428 for all $c\ge F$.
 

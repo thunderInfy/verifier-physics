@@ -83,6 +83,8 @@ The [step-seven theorem](../rational-seven-next/README.md) keeps that
 bracket for $B\le c<\mathtt{first428E}+6/2^{109}$.
 The [asymmetric pair](../rational-asymmetric-miss/README.md)
 raises the lower bound to 320 for $c\ge A$ with $A=$ `asymmetricGuard`.
+The [step-three range proof](../rational-three-range-verdict/README.md) gives agreement for every
+$p\ge428$ and $c<\mathtt{first428E}+3081003/2^{109}$.
 For $\mathtt{pairSevenB}\le c\le1/2$ the
 [least precision is 429](../rational-pair-verdict/README.md).
 The 235-bit lower bound leaves sufficiency unresolved on $B\le c<A$.

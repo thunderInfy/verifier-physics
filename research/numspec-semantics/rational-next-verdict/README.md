@@ -41,7 +41,8 @@ $A=E+U$. At $A$ and above, the lower bound rises to 320.
 Both use membership at 427 to bound the existing least element.
 No monotonicity in precision is assumed. The [step-seven theorem](../rational-seven-next/README.md)
 includes $E+4U$ and extends all-step agreement at every $p\ge427$ to
-$c<E+6U$. The optimal precision and cutoff and the exact first failing
+$c<E+6U$. The [step-three range proof](../rational-three-range-verdict/README.md) gives all-step agreement for
+$p\ge428$ and $c<E+3081003U$. The optimal precision and cutoff and the exact first failing
 index at 428 remain open. Agreement allows nonzero rounding errors.
 
 ## Step three

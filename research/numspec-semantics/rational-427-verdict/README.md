@@ -14,11 +14,12 @@ operation to nearest with ties to even and unbounded binary exponents.
 | $c<D=\mathtt{compactGuardNext}(2/5)$ | Every $p\ge427$ agrees with the exact check. |
 | $D\le c<E=\mathtt{first428E}$ | [Every $p\ge427$ agrees](../rational-427-extension/README.md). |
 | $E\le c<E+6/2^{109}$ | [Every $p\ge427$ agrees through the next step-seven product](../rational-seven-next/README.md). |
+| $E+6/2^{109}\le c<E+3081003/2^{109}$ | [Every $p\ge428$ agrees](../rational-three-range-verdict/README.md). |
 | $c\le21/50$ | At 428 bits every rounded true verdict is exact. |
 | $c\ge F$ | One fixed witness gives exact true and rounded false at 428 bits throughout this range. |
 
 Here $F$ is the [first failing guard](../rational-first-428/README.md).
-We know $2/5<D<E<E+6/2^{109}\le F\le C_1=\mathtt{pairOneB}<21/50$.
+We know $2/5<D<E<E+6/2^{109}<E+3081003/2^{109}\le F\le C_1=\mathtt{pairOneB}<21/50$.
 At 428 bits agreement holds precisely for $c<F$. The first failure
 misses an exact drop. A [separate proof](../rational-false-428/README.md)
 shows that the exact tie `false428` gives a false positive at 428 bits

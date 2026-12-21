@@ -102,7 +102,8 @@ extends the upper bound to $c<E+6/2^{109}$. Since $A=E+2^{-109}$,
 the bracket is $[235,427]$ for $B\le c<A$, $[320,427]$ for
 $A\le c<E+6/2^{109}$ and $[320,428]$ for $E+6/2^{109}\le c<F$.
 
-The first 428-bit failure occurs at some $F\in[E+6/2^{109},C_1]$ with
+The [step-three range proof](../rational-three-range-verdict/README.md) places the first 428-bit failure
+at some $F\in[E+3081003/2^{109},C_1]$ with
 $C_1=\mathtt{pairOneB}$. For $F\le c\le1/2$, 429 is the least cutoff.
 On $[C_1,C_7)$ the only remaining candidates for agreement below 429
 are the 22 [listed precisions](../rational-pair-verdict/README.md#kernel-results).

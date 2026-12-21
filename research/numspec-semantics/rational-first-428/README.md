@@ -28,13 +28,15 @@ $$
 This gives $N\le n\le U$ and agreement for $p\ge428$ below $E=rN$.
 The [boundary theorem](../rational-E-verdict/README.md) excludes $n=N$.
 The [simultaneous transition theorem](../rational-next-verdict/README.md)
-excludes $n=N+1$ as well. The witness at $F$ has step $r$, where
-every $p\ge427$ agrees for $c<E+2r$. Thus **$N+2\le n\le U$**
-and every $p\ge428$ agrees for $c<E+2r$ by `First428.below`. The exact index remains open.
+excludes $n=N+1$ as well. The [step-seven proof](../rational-seven-next/README.md)
+gives agreement for every $p\ge427$ and $c<E+2r$.
+The [step-three range proof](../rational-three-range-verdict/README.md) gives **$N+1027001\le n\le U$**.
+By `First428.below`, every $p\ge428$ agrees for $c<E+1027001r$.
+The exact index remains open.
 With $A=E+2^{-109}$ the guard order is
 
 $$
-2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r \le F \le C_1=rU < C_7 < 21/50 < 1/2.
+2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r < E+1027001r \le F \le C_1=rU < C_7 < 21/50 < 1/2.
 $$
 
 | Symbol | Lean name | Value |

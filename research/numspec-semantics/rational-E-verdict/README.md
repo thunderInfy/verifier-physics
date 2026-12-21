@@ -20,7 +20,8 @@ extends the third row to $c<E+r$. This includes both transitions.
 The [simultaneous transition theorem](../rational-next-verdict/README.md)
 includes $E+r$ and reaches $c<E+2r$ in the first two rows.
 The [step-seven theorem](../rational-seven-next/README.md) also reaches $c<E+2r$
-in the third row. Minimality of 427 remains open.
+in the third row. The [step-three range proof](../rational-three-range-verdict/README.md)
+extends the second row to $c<E+1027001r$. Minimality of 427 remains open.
 
 ## Public results
 
@@ -40,7 +41,7 @@ All declarations are in `NumSpec.Edge`. Write $F=rn$ for the
 
 The [235-bit lower bound](../rational-compact-miss/README.md) still
 applies. The [asymmetric guard](../rational-asymmetric-miss/README.md)
-is $A=E+2^{-109}$, so $E+2^{-110}<A<E+r<E+4/2^{109}<E+2r\le F$. In particular the
+is $A=E+2^{-109}$, so $E+2^{-110}<A<E+r<E+4/2^{109}<E+2r<E+1027001r\le F$. In particular the
 least agreeing precision lies in $[320,427]$ on $A\le c<E+2r$
 and in $[320,428]$ on $E+2r\le c<F$.
 The [guide](../README.md#bounds-for-one-precision) gives the wider ranges.

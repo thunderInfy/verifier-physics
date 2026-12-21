@@ -31,8 +31,8 @@ precision of 429 on $\mathtt{macroMissB}\le c\le1/2$. The
 [two smaller witnesses](../rational-pair-verdict/README.md) extend this
 down to $\mathtt{pairSevenB}$. Write $D=\mathtt{compactGuardNext}(2/5)$.
 The [first failing guard](../rational-first-428/README.md) $F$ satisfies
-$2/5<D<E=\mathtt{first428E}<A=E+2^{-109}<E+6/2^{109}\le F\le\mathtt{pairOneB}$
-by the [simultaneous transition theorem](../rational-next-verdict/README.md).
+$2/5<D<E=\mathtt{first428E}<A=E+2^{-109}<E+6/2^{109}<E+3081003/2^{109}\le F\le\mathtt{pairOneB}$
+by the [step-three range proof](../rational-three-range-verdict/README.md).
 The [step-seven theorem](../rational-seven-next/README.md) gives
 $[235,427]$ for $B\le c<A$. With the [asymmetric lower bound](../rational-asymmetric-miss/README.md)
 the bracket is $[320,427]$ for $A\le c<E+6/2^{109}$ and

@@ -86,7 +86,8 @@ that both checks agree on compact dyadic witnesses for every `p ≥ 429`
 and `c ≤ 1/2`, even when one update changes. The
 [first guard theorem](../rational-first-428/README.md) gives agreement
 for all `p ≥ 428` below the first failure at 428 bits, in particular
-for `c < first428E`. The [427-bit theorem](../rational-427-extension/README.md)
+for `c < first428E + 3081003/2^109` by the
+[step-three range proof](../rational-three-range-verdict/README.md). The [427-bit theorem](../rational-427-extension/README.md)
 covers every `p ≥ 427` for `c < first428E`.
 The [step-seven theorem](../rational-seven-next/README.md) reaches
 `c < first428E + 6/2^109` from 427 bits.

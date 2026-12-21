@@ -15,6 +15,8 @@ or $E+3/2^{110}$. The [simultaneous transition theorem](../rational-next-verdict
 includes the endpoint $E+3/2^{109}$ and extends agreement to
 $c<E+4/2^{109}$. The [step-seven theorem](../rational-seven-next/README.md)
 includes the latter product and reaches $c<E+6/2^{109}$.
+The [step-three range proof](../rational-three-range-verdict/README.md) gives agreement for every
+$p\ge428$ and $c<\mathtt{first428E}+3081003/2^{109}$.
 The optimal cutoff remains open.
 
 ## Statements and assumptions

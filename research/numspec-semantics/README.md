@@ -287,6 +287,11 @@ proves agreement for **every p ≥ 427 and c < E + 6/2^109**. Write
 for steps three and five, and the next step-seven product at `E + 4U`.
 Agreement at 427 bits at `E + 6U` and the optimal cutoff remain open.
 
+The [step-three range proof](rational-three-range-verdict/README.md)
+gives agreement for **every p ≥ 428 and c < E + 3081003U**.
+This includes the step-three product at index `first428Lower + 1027000`.
+Agreement at the next product at 428 bits remains open.
+
 At step three, all passing boxes below `E + 6U` fit at `E + 3U`.
 A disagreement requires a changed endpoint and an absolute gap of at
 most [64 times 2^(−323)](rational-next-three-arithmetic/README.md).
@@ -319,8 +324,14 @@ interval **c < E** and characterizes the exact boundary.
 Set `r = 3/2^109`, `N₃ = 86538280975580460475508272153669` and
 `Nₘₐₓ = 86538281479608847961524266048709`. There is a first failing guard
 **F = r · n**. The grid proof gives N₃ ≤ n ≤ Nₘₐₓ. Its persistent witness
-has step r, so [`First428.next_two_lower`](rational-next-verdict/NextVerdict.lean)
-strengthens this to **N₃ + 2 ≤ n ≤ Nₘₐₓ**. The exact index remains open.
+has step r. [`First428.range_lower`](rational-three-range-verdict/ThreeRangeVerdict.lean)
+strengthens the bound to **N₃ + 1,027,001 ≤ n ≤ Nₘₐₓ**. The exact index remains open.
+
+If n were smaller, that witness would still miss an exact drop at
+r · (N₃ + 1,027,000). A changed update forces a neighbor of magnitude
+below 5/4. The [signed exact drop](rational-three-range-verdict/README.md#signed-exact-drop)
+then exceeds twice 2^(−323) in magnitude. Each update changes by at most
+2^(−323), so the rounded comparison still detects the drop.
 
 * For every rational **c < F**, all precisions **p ≥ 428** agree.
 * For **c ≤ 21/50**, a [rounded true verdict at 428](rational-427-verdict/README.md#excluding-spurious-drops)
@@ -404,13 +415,14 @@ appear in the table.
 
 The guards satisfy **B < 2/5 < D < E < A < C₁ < C₇ < 21/50 < 1/2**.
 Since A = E + 2^(−109), we now have
-**E + 2^(−110) < A < E + 3/2^110 < E + r < E + 4/2^109 < E + 2r ≤ F ≤ C₁**.
+**E + 2^(−110) < A < E + 3/2^110 < E + r < E + 4/2^109 < E + 2r < E + 1,027,001r ≤ F ≤ C₁**.
 
 | Guard | Necessary for universal agreement at a positive p | Sufficient | Cutoff |
 | --- | --- | --- | --- |
 | B ≤ c < A | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 427](rational-seven-next/README.md) | 427 suffices |
 | A ≤ c < E + 6/2^109 | [p ≥ 320](rational-asymmetric-miss/README.md) | p ≥ 427 | 427 suffices |
-| E + 6/2^109 ≤ c < F | p ≥ 320 | p ≥ 428 | 428 suffices |
+| E + 6/2^109 ≤ c < E + 1,027,001r | p ≥ 320 | [p ≥ 428](rational-three-range-verdict/README.md) | 428 suffices |
+| E + 1,027,001r ≤ c < F | p ≥ 320 | p ≥ 428 | 428 suffices |
 | F ≤ c < C₁ | p ≥ 320, excluding 428 | p ≥ 429 | 429 least |
 | C₁ ≤ c < C₇ | [p ≥ 429 or p in the list below](rational-pair-verdict/README.md#kernel-results) | p ≥ 429 | 429 least |
 | C₇ ≤ c ≤ 1/2 | [p ≥ 429](rational-pair-verdict/README.md) | p ≥ 429 | 429 least |
