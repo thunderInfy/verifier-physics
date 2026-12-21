@@ -1,6 +1,6 @@
 namespace NumSpec.Edge
 
-private theorem r424LocFace {p j b : ℕ} (hp : 424 ≤ p) (bits : j+b ≤ 210)
+private theorem r424LocFace {p j b : ℕ} (hp : 423 ≤ p) (bits : j+b ≤ 210)
     {x y S : ℚ} (hx : DyadicBound j b x) (hy : DyadicBound j b y)
     (sx : |x| ≤ S) (sy : |y| ≤ S) (limit : 2*S^2 < 2^(b+b+1)) :
     evalRounded p x y Paper.localFlux = eval x y Paper.localFlux ∧
@@ -36,8 +36,8 @@ private theorem r424LocFace {p j b : ℕ} (hp : 424 ≤ p) (bits : j+b ≤ 210)
 
 /-- The difference fits the same magnitude bound as each face. The step adds
 109 more denominator bits to the correction and final subtraction. -/
-private theorem r424LocExact {p j b : ℕ} (hp : 424 ≤ p) (bits : j+b ≤ 210)
-    (outBits : b+2*j+111 ≤ 424) {r c : ℚ} {u : Triple ℚ}
+private theorem r424LocExact {p j b : ℕ} (hp : 423 ≤ p) (bits : j+b ≤ 210)
+    (outBits : b+2*j+111 ≤ p) {r c : ℚ} {u : Triple ℚ}
     (hr : CompactDyadicStep r) (pos : 0 < r) (box : inBox r c u) (half : c ≤ 1/2)
     (left : DyadicBound j b u.1) (mid : DyadicBound j b u.2.1)
     (right : DyadicBound j b u.2.2) :
@@ -72,24 +72,15 @@ private theorem r424LocExact {p j b : ℕ} (hp : 424 ≤ p) (bits : j+b ≤ 210)
   simp only [HRounded, er, el, diff.round fixed (by omega), corr.round fixed (by omega)]
   exact out.round fixed (by omega)
 
-private theorem r424LocLarge {x : ℚ} (field : DyadicField x)
-    (num : x.num.natAbs < 10^32) (large : 5 ≤ |x|) : DyadicBound 103 107 x := by
-  apply DyadicBound.of_field field (num.trans (by decide))
-  rw [abs_fraction, le_div_iff₀ (by exact_mod_cast x.den_pos)] at large
-  have h : 5 * x.den ≤ x.num.natAbs := by exact_mod_cast large
-  omega
-
-theorem compactDyadic_424_localize {p : ℕ} (hp : 424 ≤ p) {r c : ℚ} {u : Triple ℚ}
-    (hr : CompactDyadicStep r) (hu : CompactDyadicStates u)
-    (lo : 2/2^109 < r)
-    (hi : c < first428Step * (↑(first428Lower + 1027001 : ℕ) : ℚ))
-    (box : inBox r c u)
-    (changed : HRounded p Paper.localFlux r u ≠ H Paper.localFlux r u) :
-    (∃ k : ℤ, 3 ≤ k ∧ k ≤ 102 ∧ r = (k : ℚ)/2^109) ∧
-      (|u.1| < 5 ∨ |u.2.1| < 5 ∨ |u.2.2| < 5) := by
-  have pos : 0 < r := lt_trans (by decide +kernel) lo
-  have cap : c < 103/256 := hi.trans (by decide +kernel)
-  have half : c ≤ 1/2 := cap.le.trans (by decide +kernel)
+private theorem r424LocReduce {p b j m : ℕ} {n : ℤ} (hp : 423 ≤ p)
+    {r c : ℚ} {u : Triple ℚ} (hr : CompactDyadicStep r) (hu : CompactDyadicStates u)
+    (lo : 2/2^109 < r) (pos : 0 < r) (box : inBox r c u) (half : c ≤ 1/2)
+    (changed : HRounded p Paper.localFlux r u ≠ H Paper.localFlux r u)
+    (cap : c < ((n : ℚ) + 1)/2^109 * 2^b) (cut : 10^32 ≤ m * 2^(j+1))
+    (stepBits : b+2*106+111 ≤ p) (fieldBits : 107+2*j+111 ≤ p)
+    (stepFace : 106+b ≤ 210) (fieldFace : j+107 ≤ 210) :
+    (∃ k : ℤ, 3 ≤ k ∧ k ≤ n ∧ r = (k : ℚ)/2^109) ∧
+      (|u.1| < m ∨ |u.2.1| < m ∨ |u.2.2| < m) := by
   constructor
   · obtain ⟨k, hk⟩ := (dyadic_step_bound hr).2
     have two : (0 : ℚ) < 2^109 := by decide
@@ -97,20 +88,59 @@ theorem compactDyadic_424_localize {p : ℕ} (hp : 424 ≤ p) {r c : ℚ} {u : T
     have gt : (2 : ℤ) < k := by exact_mod_cast lo
     refine ⟨k, by omega, ?_, (eq_div_iff two.ne').mpr hk⟩
     by_contra! big
-    have ge : 103/2^109 ≤ r := by
+    have ge : ((n : ℚ) + 1)/2^109 ≤ r := by
       rw [div_le_iff₀ two, hk]
-      exact_mod_cast (show 103 ≤ k by omega)
+      exact_mod_cast (show n + 1 ≤ k by omega)
     have bound {x : ℚ} (grid : DyadicBound 106 107 x) (h : r * |x| ≤ c) :
-        DyadicBound 106 101 x := by
+        DyadicBound 106 b x := by
       refine ⟨?_, grid.2⟩
-      linarith only [(mul_le_mul_of_nonneg_right ge (abs_nonneg x)).trans h, cap]
+      exact lt_of_mul_lt_mul_left ((h.trans_lt cap).trans_le
+        (mul_le_mul_of_nonneg_right ge (by positivity))) pos.le
     obtain ⟨a, b, d⟩ := dyadic_state_bounds hu
-    exact changed (r424LocExact hp (by decide) (by decide) hr pos box half
+    exact changed (r424LocExact hp stepFace stepBits hr pos box half
       (bound a box.1) (bound b box.2.1) (bound d box.2.2))
   · by_contra! large
-    exact changed (r424LocExact hp (by decide) (by decide) hr pos box half
-      (r424LocLarge (hu.2 _ (by simp)) (hu.1 _ (by simp)).1 large.1)
-      (r424LocLarge (hu.2 _ (by simp)) (hu.1 _ (by simp)).1 large.2.1)
-      (r424LocLarge (hu.2 _ (by simp)) (hu.1 _ (by simp)).1 large.2.2))
+    have bound {x : ℚ} (mem : x ∈ [u.1, u.2.1, u.2.2]) (h : (m : ℚ) ≤ |x|) :
+        DyadicBound j 107 x := by
+      have num := (hu.1 x mem).1
+      apply DyadicBound.of_field (hu.2 x mem) (num.trans (by decide))
+      rw [abs_fraction, le_div_iff₀ (by exact_mod_cast x.den_pos)] at h
+      have prod : m * x.den ≤ x.num.natAbs := by exact_mod_cast h
+      exact lt_of_mul_lt_mul_left (prod.trans_lt (num.trans_le cut)) (Nat.zero_le _)
+    exact changed (r424LocExact hp fieldFace fieldBits hr pos box half
+      (bound (by simp) large.1) (bound (by simp) large.2.1) (bound (by simp) large.2.2))
+
+/-- Closed upper bound for the geometric reduction of a disagreement. -/
+def range424Guard : ℚ := (16*2^106/5 + 3333210)/2^109
+
+theorem compactDyadic_424_localize {p : ℕ} (hp : 424 ≤ p) {r c : ℚ} {u : Triple ℚ}
+    (hr : CompactDyadicStep r) (hu : CompactDyadicStates u)
+    (lo : 2/2^109 < r)
+    (hi : c ≤ range424Guard)
+    (box : inBox r c u)
+    (changed : HRounded p Paper.localFlux r u ≠ H Paper.localFlux r u) :
+    (∃ k : ℤ, 3 ≤ k ∧ k ≤ 102 ∧ r = (k : ℚ)/2^109) ∧
+      (|u.1| < 5 ∨ |u.2.1| < 5 ∨ |u.2.2| < 5) := by
+  have pos : 0 < r := lt_trans (by decide +kernel) lo
+  have cap : c < 103/256 := hi.trans_lt (by decide +kernel)
+  have half : c ≤ 1/2 := cap.le.trans (by decide +kernel)
+  exact r424LocReduce (b := 101) (j := 103) (m := 5) (by omega) hr hu lo pos box half
+    changed (cap.trans_le (by decide +kernel)) (by decide) (by omega) (by omega)
+    (by decide) (by decide)
+
+theorem compactDyadic_423_localize {p : ℕ} (hp : 423 ≤ p) {r c : ℚ} {u : Triple ℚ}
+    (hr : CompactDyadicStep r) (hu : CompactDyadicStates u)
+    (lo : 2/2^109 < r)
+    (hi : c ≤ first428E + 2 * first428Step)
+    (box : inBox r c u)
+    (changed : HRounded p Paper.localFlux r u ≠ H Paper.localFlux r u) :
+    (∃ k : ℤ, 3 ≤ k ∧ k ≤ 204 ∧ r = (k : ℚ)/2^109) ∧
+      (|u.1| < 10 ∨ |u.2.1| < 10 ∨ |u.2.2| < 10) := by
+  have pos : 0 < r := lt_trans (by decide +kernel) lo
+  have cap : c < 205/512 := hi.trans_lt (by decide +kernel)
+  have half : c ≤ 1/2 := cap.le.trans (by decide +kernel)
+  exact r424LocReduce (b := 100) (j := 102) (m := 10) hp hr hu lo pos box half
+    changed (cap.trans_le (by decide +kernel)) (by decide) (by omega) (by omega)
+    (by decide) (by decide)
 
 end NumSpec.Edge

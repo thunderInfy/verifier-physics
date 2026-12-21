@@ -50,6 +50,35 @@ theorem compactDyadic_424_mesh {k M : ℤ} {R x : ℚ} (kl : 3 ≤ k) (ku : k �
   rw [hm, Int.cast_pow, Int.cast_ofNat]
   exact ⟨i, (eq_div_iff (by positivity)).mpr (by exact_mod_cast hi)⟩
 
+-- Clear the mesh denominators with the same center cap used by the integer bound.
+private theorem r424DataOffset {k M P l : ℤ} {R s : ℚ}
+    (hk : 0 < (k : ℚ)) (hm : 0 < (M : ℚ))
+    (scale : M*P = 2^106) (hR : R = 16*2^106/(5*(k : ℚ)))
+    (hl : s = (l : ℚ)/M) (bs : |(k : ℚ)*(s-R)| ≤ 3333333) :
+    |5*k*l - 16*M^2*P| ≤ 5*M*3333333 := by
+  have sc : (M : ℚ)*P = 2^106 := by exact_mod_cast scale
+  have offset : 5*(k : ℚ)*l - 16*(M : ℚ)^2*P = 5*M*(k*(s-R)) := by
+    rw [hl, hR, ← sc]
+    field_simp
+  have bound : |5*(k : ℚ)*l - 16*(M : ℚ)^2*P| ≤ 5*(M : ℚ)*3333333 := by
+    rw [offset, abs_mul, abs_of_pos (by positivity : 0 < 5*(M : ℚ))]
+    exact mul_le_mul_of_nonneg_left bs (by positivity)
+  exact_mod_cast bound
+
+private theorem r424DataCost {k M h n : ℤ} {C δ : ℚ}
+    (hk : 0 < (k : ℚ)) (hm : 0 < (M : ℚ)) (hd : δ = (h : ℚ)/M)
+    (quad : C ≤ δ*(5*3333333/(k : ℚ)-3*δ))
+    (motion : (319 : ℚ)*n ≤ 100*k*C) :
+    319*k*n*M^2 ≤ 100*k*h*(5*3333333*M-3*k*h) := by
+  have cost : 319*(k : ℚ)*n*M^2 ≤ 100*k*h*(5*3333333*M-3*k*h) := by
+    calc
+      _ = (319 : ℚ)*n*(k*M^2) := by ring
+      _ ≤ 100*(k : ℚ)*(δ*(5*3333333/k-3*δ))*(k*M^2) :=
+        mul_le_mul_of_nonneg_right
+          (motion.trans (mul_le_mul_of_nonneg_left quad (by positivity))) (by positivity)
+      _ = _ := by rw [hd]; field_simp
+  exact_mod_cast cost
+
 /-- Mesh coordinates and the signed upper minus lower gap in units of 2^(-323). -/
 theorem compactDyadic_424_data {u v : Triple ℚ} {R r C y Y : ℚ} {k M P X n e : ℤ}
     (kl : 3 ≤ k) (ku : k ≤ 102) (mesh : M = range424Mesh k)
@@ -58,13 +87,13 @@ theorem compactDyadic_424_data {u v : Triple ℚ} {R r C y Y : ℚ} {k M P X n e
     (hs : MarginState u.2.1) (ht : MarginState v.2.1)
     (hy : MarginState y) (hY : MarginState Y)
     (lt : u.2.1 < v.2.1) (ord : y ≤ Y)
-    (bs : |(k : ℚ)*(u.2.1-R)| ≤ 3090000)
-    (bt : |(k : ℚ)*(v.2.1-R)| ≤ 3090000)
+    (bs : |(k : ℚ)*(u.2.1-R)| ≤ 3333333)
+    (bt : |(k : ℚ)*(v.2.1-R)| ≤ 3333333)
     (fy : R-20000000 ≤ |y|) (fY : R-20000000 ≤ |Y|)
     (su : |u.1| ≤ u.2.1 ∧ |u.2.2| ≤ u.2.1)
     (sv : |v.1| ≤ v.2.1 ∧ |v.2.2| ≤ v.2.1)
     (small : |(X : ℚ)/2^106| ≤ 6)
-    (quad : C ≤ (v.2.1-u.2.1)*(5*3090000/(k : ℚ)-3*(v.2.1-u.2.1)))
+    (quad : C ≤ (v.2.1-u.2.1)*(5*3333333/(k : ℚ)-3*(v.2.1-u.2.1)))
     (motion : (319 : ℚ)*n ≤ 100*k*C)
     (fixed : e = -1 → y = Y)
     (side :
@@ -77,15 +106,15 @@ theorem compactDyadic_424_data {u v : Triple ℚ} {R r C y Y : ℚ} {k M P X n e
       y = (↑(i-j+h : ℤ) : ℚ)/M ∧ Y = (↑(i-j+h+m : ℤ) : ℚ)/M ∧
       β = 5*k*j-16*M^2*P ∧
       A = -5*h*(2*β-5*k*h)+5*k*h^2+10*k*h*i+5*k*m*(2*h+2*i+m)+32*M^2*n ∧
-      |β-5*k*h| ≤ 5*M*3090000 ∧ |β| ≤ 5*M*3090000 ∧
-      |X| ≤ 6*(M*P) ∧ 319*k*n*M^2 ≤ 100*k*h*(5*3090000*M-3*k*h) ∧
+      |β-5*k*h| ≤ 5*M*3333333 ∧ |β| ≤ 5*M*3333333 ∧
+      |X| ≤ 6*(M*P) ∧ 319*k*n*M^2 ≤ 100*k*h*(5*3333333*M-3*k*h) ∧
       2^323*(H Paper.localFlux r v - H Paper.localFlux r u) = (G : ℚ) ∧
       5*G = A*P^2+2*n*β*P-5*k*e*n^2+10*k*(h*P-e*n)*X := by
   have hk : 0 < (k : ℚ) := by exact_mod_cast (show 0 < k by omega)
   have hm : 0 < (M : ℚ) := by
     have ml := (compactDyadic_424_scale kl ku mesh).1
     exact_mod_cast (show 0 < M by omega)
-  have center {s : ℚ} (hs : MarginState s) (bs : |(k : ℚ)*(s-R)| ≤ 3090000) :
+  have center {s : ℚ} (hs : MarginState s) (bs : |(k : ℚ)*(s-R)| ≤ 3333333) :
       ∃ l : ℤ, s = (l : ℚ)/M := by
     apply compactDyadic_424_mesh kl ku mesh hR hs
     apply le_trans _ (le_abs_self s)
@@ -118,7 +147,7 @@ theorem compactDyadic_424_data {u v : Triple ℚ} {R r C y Y : ℚ} {k M P X n e
     (n := n) (X := X) (Z := Z) (A := A) (β := β) rfl (side.imp And.left And.left)
     same rfl rfl rfl
   refine ⟨h, j, i, m, A, β, _, ?_, ?_, ?_, ?_, ?_, hj, ?_, ?_, rfl, ?_, ?_,
-    r57DataOffset hk hm scale hR hj bt, ?_, r57DataCost hk hm diff quad motion, ?_, poly.1⟩
+    r424DataOffset hk hm scale hR hj bt, ?_, r424DataCost hk hm diff quad motion, ?_, poly.1⟩
   · rw [hl, hj] at lt
     exact sub_pos.mpr (by exact_mod_cast (div_lt_div_iff_of_pos_right hm).mp lt)
   · rw [hl, ha, ← neg_div, div_le_div_iff_of_pos_right hm] at far
@@ -132,7 +161,7 @@ theorem compactDyadic_424_data {u v : Triple ℚ} {R r C y Y : ℚ} {k M P X n e
   · unfold A Z β i h m
     ring
   · rw [show β-5*k*h = 5*k*l - 16*M^2*P by unfold β h; ring]
-    exact r57DataOffset hk hm scale hR hl bs
+    exact r424DataOffset hk hm scale hR hl bs
   · rw [scale]
     rw [abs_div, abs_of_pos (by positivity : (0 : ℚ) < 2^106),
       div_le_iff₀ (by positivity)] at small

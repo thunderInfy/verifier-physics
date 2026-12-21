@@ -2,18 +2,18 @@ namespace NumSpec.Edge
 
 -- The smallest step controls the excess above R, the largest the mesh threshold.
 private theorem r424Geom_range {k R T : ℚ} (kl : 3 ≤ k) (ku : k ≤ 102)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+3081006/k) :
+    (hR : R = 16*2^106/(5*k)) (hT : T = R+3333210/k) :
     10^32/64 < T-6000000 ∧ 5*(T-R)+6 < 6000000 := by
   have kp : 0 < k := by linarith only [kl]
   have lower : 10^32/64+6000000 < R := by
     rw [hR, lt_div_iff₀ (by positivity)]
     linarith only [ku]
-  have width : 3081006/k ≤ 1027002 := by
+  have width : 3333210/k ≤ 1111111 := by
     rw [div_le_iff₀ kp]
     linarith only [kl]
   rw [hT]
   constructor
-  · linarith only [lower, show 0 < 3081006/k by positivity]
+  · linarith only [lower, show 0 < 3333210/k by positivity]
   · linarith only [width]
 
 -- Even a positive gap leaves a nonnegative budget after charging the allowance.
@@ -67,7 +67,7 @@ private theorem r424Geom_near {a d s t R T : ℚ}
 /-- Under the signed gap bound the two centers have the same strict sign. -/
 theorem compactDyadic_424_sign {a d s t k r R T : ℚ}
     (kl : 3 ≤ k) (ku : k ≤ 102) (hr : r = k/2^109)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+3081006/k)
+    (hR : R = 16*2^106/(5*k)) (hT : T = R+3333210/k)
     (hs : MarginState s) (ht : MarginState t)
     (ba : |a| ≤ T) (bd : |d| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
     (lt : s < t) (small : |a| < 5 ∨ |s| < 5 ∨ |t| < 5 ∨ |d| < 5)
@@ -149,41 +149,42 @@ private theorem r424Geom_inside {s y : ℚ} (hs : MarginState s) (hy : MarginSta
   omega
 
 private theorem r424Geom_bounds {s t k R T C : ℚ}
-    (kl : 3 ≤ k) (ku : k ≤ 102) (hT : T = R+3081006/k) (lt : s < t) (top : t ≤ T)
+    (kl : 3 ≤ k) (ku : k ≤ 102) (hT : T = R+3333210/k) (lt : s < t) (top : t ≤ T)
     (nn : 0 ≤ C) (sharp : C < (t-s)*(3*s+2*t-5*R+6)) :
-    |k*(s-R)| ≤ 3090000 ∧ |k*(t-R)| ≤ 3090000 ∧
-    C < 3*10^12 ∧ C ≤ (t-s)*(5*3090000/k-3*(t-s)) := by
+    |k*(s-R)| ≤ 3333333 ∧ |k*(t-R)| ≤ 3333333 ∧
+    C < 3*10^12 ∧ C ≤ (t-s)*(5*3333333/k-3*(t-s)) := by
   have h := sub_pos.mpr lt
   have coeff := pos_of_mul_pos_right (nn.trans_lt sharp) h.le
   have kp : 0 < k := by linarith only [kl]
-  have cap : k*(t-R) ≤ 3081006 :=
+  have cap : k*(t-R) ≤ 3333210 :=
     (le_div_iff₀' kp).mp (by linarith only [top, hT])
-  have lower : -3090000 ≤ k*(s-R) := by
+  have lower : -3333333 ≤ k*(s-R) := by
     linarith only [mul_pos kp coeff, cap, ku]
   have ord := mul_le_mul_of_nonneg_left (sub_le_sub_right lt.le R) kp.le
-  have slope : 5*(3081006/k)+6 < 5*3090000/k := by
+  -- At k = 102 this excess leaves 5*(3333333-3333210) - 6*102 = 3 after clearing k.
+  have slope : 5*(3333210/k)+6 < 5*3333333/k := by
     field_simp
     linarith only [ku]
-  have maxSlope : 5*3090000/k ≤ 5150000 := by
+  have maxSlope : 5*3333333/k ≤ 5555555 := by
     rw [div_le_iff₀ kp]
     linarith only [kl]
-  have quad : C ≤ (t-s)*(5*3090000/k-3*(t-s)) :=
+  have quad : C ≤ (t-s)*(5*3333333/k-3*(t-s)) :=
     sharp.le.trans (mul_le_mul_of_nonneg_left (by linarith only [top, hT, slope]) h.le)
-  have upper : k*(t-R) ≤ 3090000 := by linarith only [cap]
+  have upper : k*(t-R) ≤ 3333333 := by linarith only [cap]
   refine ⟨abs_le.mpr ⟨lower, ord.trans upper⟩, abs_le.mpr ⟨lower.trans ord, upper⟩, ?_, quad⟩
-  -- Completing the square bounds the cost by 5150000² / 12.
-  linarith only [quad, mul_le_mul_of_nonneg_left maxSlope h.le, sq_nonneg (6*(t-s)-5150000)]
+  -- Completing the square bounds the cost by 5555555² / 12.
+  linarith only [quad, mul_le_mul_of_nonneg_left maxSlope h.le, sq_nonneg (6*(t-s)-5555555)]
 
 private theorem r424Geom_pos {s t x y k R T C : ℚ}
-    (kl : 3 ≤ k) (ku : k ≤ 102) (hT : T = R+3081006/k)
+    (kl : 3 ≤ k) (ku : k ≤ 102) (hT : T = R+3333210/k)
     (big : 10^32/64 < T-6000000) (width : 5*(T-R)+6 < 6000000)
     (hs : MarginState s) (hy : MarginState y)
     (bx : |x| ≤ T) (bound : |y| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
     (lt : s < t) (small : |x| < 5) (pos : 0 < s) (near : T-6000000 < s) (nn : 0 ≤ C)
     (upper : C < (threeG t x - threeG s x) + (threeG t y - threeG s y) -
       (t-s)*(5*R-1)) :
-    |k*(s-R)| ≤ 3090000 ∧ |k*(t-R)| ≤ 3090000 ∧
-    C < 3*10^12 ∧ C ≤ (t-s)*(5*3090000/k-3*(t-s)) ∧ y < -T+6000000 ∧ |y| ≤ s := by
+    |k*(s-R)| ≤ 3333333 ∧ |k*(t-R)| ≤ 3333333 ∧
+    C < 3*10^12 ∧ C ≤ (t-s)*(5*3333333/k-3*(t-s)) ∧ y < -T+6000000 ∧ |y| ≤ s := by
   have top := (le_abs_self t).trans bt
   have h := sub_pos.mpr lt
   have cost : 3*T*(t-s) - (threeG t y - threeG s y) < 6000000*(t-s) := by
@@ -205,15 +206,15 @@ private theorem r424Geom_pos {s t x y k R T C : ℚ}
 /-- For positive centers the far field is negative and both speeds follow the center. -/
 theorem compactDyadic_424_centers {a d s t k r R T : ℚ}
     (kl : 3 ≤ k) (ku : k ≤ 102) (hr : r = k/2^109)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+3081006/k)
+    (hR : R = 16*2^106/(5*k)) (hT : T = R+3333210/k)
     (ha : MarginState a) (hd : MarginState d) (hs : MarginState s) (ht : MarginState t)
     (ba : |a| ≤ T) (bd : |d| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
     (lt : s < t) (small : |a| < 5 ∨ |s| < 5 ∨ |t| < 5 ∨ |d| < 5)
     (gap : H Paper.localFlux r (a,t,d) - H Paper.localFlux r (a,s,d) ≤ 1/2^299)
     (pos : 0 < s) :
     let C := 2*(H Paper.localFlux r (a,s,d) - H Paper.localFlux r (a,t,d) + 1/2^299)/r
-    T-6000000 < s ∧ |k*(s-R)| ≤ 3090000 ∧ |k*(t-R)| ≤ 3090000 ∧
-    C < 3*10^12 ∧ C ≤ (t-s)*(5*3090000/k-3*(t-s)) ∧
+    T-6000000 < s ∧ |k*(s-R)| ≤ 3333333 ∧ |k*(t-R)| ≤ 3333333 ∧
+    C < 3*10^12 ∧ C ≤ (t-s)*(5*3333333/k-3*(t-s)) ∧
     ((|a| < 5 ∧ d < -T+6000000 ∧ |d| ≤ s) ∨
      (|d| < 5 ∧ a < -T+6000000 ∧ |a| ≤ s)) := by
   intro C

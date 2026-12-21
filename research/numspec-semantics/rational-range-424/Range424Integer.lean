@@ -9,9 +9,9 @@ theorem compactDyadic_424_integer {k M P h n e X A β G j i m : ℤ}
     (ip : 0 ≤ i) (mp : 0 ≤ m) (fixed : e = -1 → m = 0)
     (hb : β = 5*k*j-16*M^2*P)
     (ha : A = -5*h*(2*β-5*k*h)+5*k*h^2+10*k*h*i+5*k*m*(2*h+2*i+m)+32*M^2*n)
-    (bot : |β-5*k*h| ≤ 5*M*3090000) (top : |β| ≤ 5*M*3090000)
+    (bot : |β-5*k*h| ≤ 5*M*3333333) (top : |β| ≤ 5*M*3333333)
     (small : |X| ≤ 6*(M*P))
-    (cost : 319*k*n*M^2 ≤ 100*k*h*(5*3090000*M-3*k*h))
+    (cost : 319*k*n*M^2 ≤ 100*k*h*(5*3333333*M-3*k*h))
     (gap : 5*G = A*P^2+2*n*β*P-5*k*e*n^2+10*k*(h*P-e*n)*X)
     (sx : MarginState ((X : ℚ)/2^106))
     (sy : MarginState (((X : ℚ)+n)/2^106))
@@ -24,7 +24,7 @@ theorem compactDyadic_424_integer {k M P h n e X A β G j i m : ℤ}
     · rw [← abs_neg G]
       exact (compactDyadic_424_rows row scale).2.1
   let W := A*(h*P+e*n)+2*n*h*β+10*k*h^2*X
-  obtain ⟨cap, sa, sw, sharp⟩ := compactDyadic_424_size (W := W) (J := 3090000)
+  obtain ⟨cap, sa, sw, sharp⟩ := compactDyadic_424_size (W := W) (J := 3333333)
     kl ku ml mu ratio scale side rfl hp np.le bot top small cost gap tiny rfl
   have kp : 0 < k := lt_of_lt_of_le (by decide : (0 : ℤ) < 3) kl
   rcases candidate with zero | row

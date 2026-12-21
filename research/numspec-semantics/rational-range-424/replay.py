@@ -31,10 +31,12 @@ NAMES = {
         "r424MotionUnit", "r424MotionFar", "compactDyadic_424_motion",
     ),
     "Localize": (
-        "r424LocFace", "r424LocExact", "r424LocLarge", "compactDyadic_424_localize",
+        "r424LocFace", "r424LocExact", "r424LocReduce", "range424Guard",
+        "compactDyadic_424_localize", "compactDyadic_423_localize",
     ),
     "Error": (
-        "r424ErrorBound", "compactDyadic_424_error", "compactDyadic_424_reflect",
+        "r424ErrorBound", "compactDyadic_423_error", "compactDyadic_423_reflect",
+        "compactDyadic_424_error", "compactDyadic_424_reflect",
     ),
     "Bridge": (
         "compactDyadic_424_box", "compactDyadic_424_bridge",
@@ -44,11 +46,11 @@ NAMES = {
     ),
     "Data": (
         "range424Mesh", "r424DataBand", "compactDyadic_424_scale", "compactDyadic_424_mesh",
-        "compactDyadic_424_data",
+        "r424DataOffset", "r424DataCost", "compactDyadic_424_data",
     ),
     "Size": (
-        "r424SizeCaps", "r424SizeGap", "r424SizeRoom", "r424SizeA", "r424SizeLimit",
-        "r424SizeCancel", "r424SizeW", "compactDyadic_424_size",
+        "r424SizeCaps", "r424SizeGap", "r424SizeRoom", "r424SizeA", "r424SizeProduct",
+        "r424SizeLimit", "r424SizeCancel", "r424SizeW", "compactDyadic_424_size",
     ),
     "Reduction": (
         "r424RedSmall", "r424RedResidues", "r424RedEliminate", "compactDyadic_424_reduction",
@@ -73,7 +75,8 @@ NAMES = {
         "compactDyadic_424_integer",
     ),
     "Pair": (
-        "range424Point", "r424PairPoint", "compactDyadic_424_pair",
+        "range424Point", "r424PairPoint", "compactDyadic_424_pair_guard",
+        "compactDyadic_424_pair",
     ),
     "Round": (
         "range424Round", "range424Error", "compactDyadic_424_round",
@@ -107,11 +110,16 @@ NAMES = {
         "r424TableKeys", "r424TableRows", "r424TableSigned", "r424TableLookup",
         "compactDyadic_424_table",
     ),
+    "Tail": (
+        "r424TailChoice", "r424TailKeys", "r424TailChecked", "r424TailSigned", "r424TailLookup",
+        "compactDyadic_424_tail_table",
+    ),
     "Endpoint": (
         "r424Endpoint_width", "r424Endpoint_faces", "compactDyadic_424_endpoint",
     ),
     "Agreement": (
-        "r424Agree_scaled", "compactDyadic_424_426_agree",
+        "r424Agree_scaled", "compactDyadic_424_427_guard", "compactDyadic_424_guard",
+        "compactDyadic_424_426_agree",
     ),
     "Grid": (
         "r424GridStep", "compactDyadic_424_grid",
@@ -131,24 +139,35 @@ NAMES = {
         "compactDyadic_424_adjacent_iff", "r424IntervalCases", "r424IntervalCompress",
         "compactDyadic_424_different_iff",
     ),
+    "Contact": (
+        "range424Next", "r424ContactA", "r424ContactN", "r424ContactGap", "r424ContactCoord",
+        "compactDyadic_424_contact",
+    ),
+    "Next": (
+        "compactDyadic_424_through_next", "compactDyadic_424_next_iff",
+        "compactDyadic_424_next_least", "FirstRange424.next_lower", "First427.next_lower",
+        "First428.range424_next_lower",
+    ),
 }
 
 NO_AXIOMS = {
     "range424Mesh", "r424SieveAll", "r424RowsEntry", "range424Round", "r424TableChoice",
-    "r424TableGroup", "r424TableUnit", "r424TableRows",
+    "r424TableGroup", "r424TableUnit", "r424TableRows", "r424TailChoice", "r424TailKeys",
+    "r424ContactA", "r424ContactN",
 }
 PROP = {
     "r424SievePass", "range424Clear", "r424RowsCover", "r424RowsCheck", "r424RowsBatch",
     *(f"r424RowsBatch{i:02}" for i in range(1, 30)), "r424RowsData", "range424Rows",
-    "range424Error", "range424Band", "compactDyadic_424_fixed", "range424Sum", "range424Face",
-    "range424Far", "range424Diff", "range424Corr", "range424Out", "range424Exact",
-    "range424Safe", "r424TableMargin",
+    "range424Error", "range424Band", "compactDyadic_424_fixed", "range424Sum",
+    "range424Face", "range424Far", "range424Diff", "range424Corr", "range424Out",
+    "range424Exact", "range424Safe", "r424TableMargin",
 }
 PROP_QUOT = {
     "r424SizeCancel", "r424SieveAt", "r424Round_square", "range424Cover", "range424Residues",
     "r424TableSafe", "r424TableCheck", "r424TableCheckGroup", "r424TableBatch",
     *(f"r424TableBatch{i:02}" for i in range(1, 13)), "r424TableData", "r424TableGroups",
-    "r424TableKeys", "r424TableSigned", "r424IntervalCases",
+    "r424TableKeys", "r424TableSigned", "r424TailChecked", "r424TailSigned",
+    "r424TailLookup", "r424IntervalCases",
 }
 
 
@@ -167,6 +186,7 @@ B, R, S = PARENT["B"], PARENT["R"], PARENT["S"]
 GRID = 2**114
 T = 96*(S+1027001)
 U = 96*(S+25087150853441)
+NEXT_INDEX = T+8070558
 
 
 def endpoints(name, pair, p, at, gap, rounded, flip=False):
@@ -212,9 +232,12 @@ def witnesses():
 
 def contact():
     # A single boundary coordinate, independent of the update and comparison.
-    for i in (T, T+1, T+2, U):
+    for i in (T, T+1, T+2, U, *range(NEXT_INDEX-4, NEXT_INDEX+1)):
         divisors = [k for k in range(3, 103) if i % k == 0]
         coords = [(k, F(i, 32*k)) for k in divisors if PARENT["fits"](F(i, 32*k), 32)]
+        if NEXT_INDEX-4 <= i <= NEXT_INDEX:
+            if [k for k, _ in coords] != ([51, 102] if i == NEXT_INDEX else []):
+                raise ValueError("Unexpected boundary contact steps.")
         expected = ", ".join(f"({k}, {x})" for k, x in coords)
         yield (
             f"let i : ℕ := {i}\n  let ks := (List.range 100).map (· + 3)\n"
@@ -252,8 +275,9 @@ def signed():
 
 def minima():
     # Hypothetical first failures on the common grid. Compare with direct suffix tests.
+    origin = 480*((NEXT_INDEX+479)//480)
     for offsets in ((0, 0, 0, 0, 0), (96, 0, 192, 160, 288), (0, 192, 288, 160, 384)):
-        indices = [T+j for j in offsets]
+        indices = [origin+j for j in offsets]
         a, b, d, m, n = indices
         if m % 16 or n % 96 or m > n:
             raise ValueError("Invalid hypothetical grid indices.")
@@ -276,57 +300,101 @@ CASES = {"Table": (signed(),), "Grid": tuple(contact()), "Minima": tuple(minima(
          "Corollaries": tuple(witnesses())}
 
 
-def fragment(key):
+BOUNDARIES = """namespace NumSpec.Edge
+
+example : compactDyadicAgrees 424 range424Guard :=
+  compactDyadic_424_guard le_rfl le_rfl
+
+example : IsLeast (compactDyadicPrecisions range424Guard) 424 ∧
+    IsLeast (compactDyadicCutoffs range424Guard) 424 :=
+  compactDyadic_424_next_least (by decide +kernel) (by decide +kernel)
+
+example : range424Guard < range424Next - 1/2^114 ∧
+    range424Next - 1/2^114 < range424Next ∧
+    range424Next = (↑(96*(first428Lower+1027001)+8070558 : ℕ) : ℚ)/2^114 ∧
+    ¬ range424Next < range424Next := by decide +kernel
+
+example : compactDyadicAgrees 512 (range424Next - 1/2^114) :=
+  compactDyadic_424_through_next (by decide) (by decide +kernel)
+
+example : IsLeast (compactDyadicPrecisions (range424Next - 1/2^114)) 424 ∧
+    IsLeast (compactDyadicCutoffs (range424Next - 1/2^114)) 424 :=
+  compactDyadic_424_next_least (by decide +kernel) (by decide +kernel)
+
+example {a m n : ℕ} (ha : FirstRange424 424 a) (hm : First427 m) (hn : First428 n) :
+    96*(first428Lower+1027001)+8070558 ≤ a ∧
+    96*(first428Lower+1027001)+8070560 ≤ 16*m ∧
+    96*(first428Lower+1027001)+8070624 ≤ 96*n := by
+  refine ⟨ha.next_lower le_rfl, ?_, ?_⟩
+  · exact le_trans (by decide +kernel) (Nat.mul_le_mul_left 16 hm.next_lower)
+  · exact le_trans (by decide +kernel) (Nat.mul_le_mul_left 96 hn.range424_next_lower)
+
+end NumSpec.Edge
+"""
+
+
+def checked_file(here, prefix, name, reports, cases):
+    source = (here / name).read_bytes().decode("utf-8")
+    suffix = FAMILY["stage"](source, reports, cases)
+    result = assemble(prefix, suffix)
+    driver = dict(HERE=here, REPORTS=reports, CASES=cases, replay=lambda: result)
+    if checked_stage(driver, name, *prefix) != suffix:
+        raise ValueError(f"Inconsistent range stage for {name}.")
+    return suffix
+
+
+def fragment(key, prefix):
     name = f"Range424{key}.lean"
     reports = PRODUCER["reports"](
         ((f"NumSpec.Edge.{n}", axioms(n)) for n in NAMES[key]),
         {f"NumSpec.Edge.{n}" for n in NAMES[key] if n.startswith("r424")},
     )
-    cases = CASES.get(key, ())
-    source = (HERE / name).read_bytes().decode("utf-8")
-    return name, reports, cases, FAMILY["stage"](source, reports, cases)
+    suffix = checked_file(HERE, prefix, name, reports, CASES.get(key, ()))
+    if key == "Next":
+        suffix = assemble(suffix, FAMILY["stage"](BOUNDARIES, (), ()))
+    return suffix
 
 
 PINS = {
     "Geometry": (
-        10, 0, 12315,
-        "423a9fb1fa0fcb2a9c68292aea24ccb78f46c733ead58e6a6ecc46e3d68b0cd3",
+        10, 0, 12400,
+        "0985d2a8aa7daa8098d7a0dfac816a54d09c8304e9eb18f905e723774fe041eb",
         1049, "6f38a6ae7c82f90df21624eee704582966cac6b9b8b8975d003d8fd3f8db7ee6",
     ),
     "Motion": (
         11, 0, 12890,
-        "f0d39c8eb25e6b543b7476c4e74602c6631de840160d51729af303734272e4c3",
+        "d41d0a9ea9f474a443a14175a87dc4949d1218d9f6d14a50f9128bf989c25a9a",
         1180, "21294e3400b8488ff3b71a93c4705a5ab2f16e41e16bd30089847415f08e96fe",
     ),
     "Localize": (
-        4, 0, 6505,
-        "c935da33e397711a282f20e99dd25d80900ab5bc5ecb22cd0c38804de5eed9b8",
-        415, "cbb685e46fcae7b3d22a247d437f3312fb0e88e5932546e4f5ddf1537e39485b",
+        6, 0, 8350,
+        "ccf7a36718f22c131aad2b73bde9fc5c61b14c0abd4ef60ee351b7052e6a0cd4",
+        605, "b69f920c846be9d79201539ecf51a544e5b0e68b6f5344c1ec7a9b53c40e2a2c",
     ),
     "Error": (
-        3, 0, 2623,
-        "ebf646f078e699a03aa248a6a2b61201c899e1df33f77c98af94d973c45e2a3b",
-        305, "23a6e9c28c9e6be70e1aec8073a6334b42f200c8d6510e49787a78dc0d8ab14c",
+        5, 0, 3240,
+        "3ef51f473b94a160b11b8f7e61156481bdaebdba983246d61dbf8276db78b610",
+        503, "5bf1477cc2257ca89189f508a17407a95104c666c46f7a4b42f760cbbb99bf0e",
     ),
     "Bridge": (
-        2, 0, 5442,
-        "ed9448379a02fea523e7cbac23260b5fbb2eb22aa62769b9be05af8521a62d2c",
+        2, 0, 5379,
+        "663717b564d52f22cc9e1d248e9e1f01e1e113d10fc5cde619b57353fceb176b",
         195, "5d77d6447ae0eac2b8c0275d697a241880be22fc408993aa4765c30236fc2a25",
     ),
     "Normalize": (
-        3, 0, 6379,
-        "220656cf4a5b78d21443de2e90c36676f8da40b4fe255bccbe07d93ae6f483f6",
+        3, 0, 6292,
+        "577cf1738262adc7b13e5b3b2f46f5d24cedaa83c8f6b136ba9149c1ec61969f",
         312, "eeec98e8ee50929fb3ac0ced048aa66ff28b50b290710e3ce09d8eb0244958ac",
     ),
     "Data": (
-        5, 0, 7849,
-        "7091379b5755bc2782c038cd64b92d74efc36ceff2fad80102b19f71c89d1d36",
-        455, "aa61c9ea33fc9458a0e8662d3d41e6daba1baa8835e7c555c30da02c77ea2009",
+        7, 0, 9337,
+        "eca780c5b39ea0f02b92a6e8c812d91849f1c6003d9ba51c3ec48a713c885633",
+        667, "47b1cce8eda268fe8b8f6adc7f59e0d7625a9cd3c160217822f5f31193eea66a",
     ),
     "Size": (
-        8, 0, 9969,
-        "c486d27ba1be409a1f9f1fe222b816e70e2b3fb9ab2c649eb530a13ae4a329de",
-        810, "0bc91df224f5d365f217bc1b8c441a8599d45c08f499ecefb56a4b0a74d83f2c",
+        9, 0, 10461,
+        "f53dbeee1635bc50a5a8cbe42d0e6b6ebd2113b80b993025ef41751312ff3515",
+        918, "66e93de090b9d61082628219442ede76c4e1cfbd8001651e623d9dda14318037",
     ),
     "Reduction": (
         4, 0, 4885,
@@ -340,7 +408,7 @@ PINS = {
     ),
     "Parity": (
         5, 0, 3094,
-        "eb6300bfc0f3de59b61eca252b63ffc8581c8759c0351e3085e97f77951f8737",
+        "e296c1892c539cafe2ba6c798218dafdb6895f27528fccc61b3105ebf4bf338a",
         514, "208c5b2ff1d91c0a5962625e725f5c6d99d8adb800b20d0d8dc8245f28b00442",
     ),
     "Sieve": (
@@ -355,13 +423,13 @@ PINS = {
     ),
     "Integer": (
         1, 0, 2612,
-        "a968643a58b75651530f6f6ead13a63e5b0fe78d4e1eb3ecda0b9cae9f14b742",
+        "6f0784ce32ea65aa81b6901a5a560c684cba65a8497f97cc21d370738cf2f7a1",
         100, "b736cc7aa0f0ff8465b2cf0afce32ddec0e0a2be8c653fb455b565670a1e3c84",
     ),
     "Pair": (
-        3, 0, 6341,
-        "b96a5b1d07ec59bff204a625bfdb4616295183cfd5d2c4471a05167ef4ddd83d",
-        291, "b66a6cae653c839f50122b44b99b0f5a787399523bd726838db41d7f4ab9cd5a",
+        4, 0, 7310,
+        "cc17f5037ce7a4c3628fabb6db41dded330c0e47b5259897a883746630fc79c0",
+        394, "ef5a1bcd7afdbfe34fcd5cfdf65d5411f97c7442cc583916d5f2f2127602e798",
     ),
     "Round": (
         6, 0, 3219,
@@ -403,20 +471,25 @@ PINS = {
         "3d3778b3b8531b1ab059627983393162b3cd8e9dd361bebc95379b5f0b89005e",
         2465, "b1834510ab6b2f84a35ea6043b139926acb188c21ee37653d9456950bb7102c6",
     ),
+    "Tail": (
+        6, 0, 3550,
+        "cf67cb9041c58f4ae8c3416773f1322873a3aa4bc12f558e72e71209b545b1c5",
+        525, "717aff80c4e1d506479eca9fafd65772a577f1b0c8c21c241b0c2d05bfd9923d",
+    ),
     "Endpoint": (
         3, 0, 6253,
         "1a60583813fff60666007ceb681b22a29050f58cbbc02cfbc8abf784fc474521",
         323, "83de61b5586f9696d763c2e59bc4e82c48b629288a486899d18fef62adef4caf",
     ),
     "Agreement": (
-        2, 0, 2552,
-        "042798e0e8c634455f75c16f0924b8e93fe1916a913e107e2985a0b131634077",
-        211, "4b4bdbba5cc2b9c7ebbd04623272383c338feec65d08c2bba2264fe0e4cdc9a0",
+        4, 0, 3403,
+        "b57ab9805f93fa114710c9293d642b039d375b8a472b30463b830466d38de01f",
+        411, "490e833d1de6c6597bc81840a8b3580aa6e01139e97930e19c095684f9d27930",
     ),
     "Grid": (
-        2, 4, 9469,
-        "6ec9b09e79124ab8f21d14c220b14238ab11cb793b883ff0c6a3fdcd6bba952e",
-        222, "0b80238b7df2fab84b480a11453335f9feb32dadc44f8a6ee15f57ef517ae66e",
+        2, 9, 12073,
+        "787e5fe82333e87b4bf02fb2b1af67f309e38a8b7755130273c112682a640deb",
+        247, "49ae4dc1c330e1a750bed479036e1a606acadebf523bc4353da2562c2480e0cc",
     ),
     "First": (
         6, 0, 4555,
@@ -425,7 +498,7 @@ PINS = {
     ),
     "Minima": (
         4, 3, 7320,
-        "d6c2a8a231e070e4caa7d00ca5d20953175c6d94bb34b2fd5cc7135883bea70f",
+        "4dd39a1fc60ba610c52a0b6f00f7007a821d2839ba551df576d97c8b18af46e2",
         399, "357008978426caa6fa498a1b7ff7bcabadbbd9e80b6a9b2a102f8441a451df27",
     ),
     "Corollaries": (
@@ -438,170 +511,192 @@ PINS = {
         "823ce98f02eb986a8b5425b06ffc28a135747992d7b8a26bfb58115f8046a92a",
         416, "ae4f263b3d5ea2f7d524325a8a545f6a633ffdd37eabdcbebc34b351ef0bd2ad",
     ),
+    "Contact": (
+        6, 0, 4459,
+        "907eb016e84e78cba4be3bb5fd9b730134527e32ce759dbfacfcbfaf790cb73c",
+        555, "be59ab5730e990f3eea0c8cd4fe8439c82c3585c29404cb4da426663cfafcce2",
+    ),
+    "Next": (
+        6, 0, 4043,
+        "00821fa36aaa316e3b1071529e4842b448117fe892c273e95a880a79dfc63c2f",
+        605, "74cfc378a0688bd2f1dfef90eb6a3dcd89f0c472683322048f5d7e4f8e60e234",
+    ),
 }
 
 PREFIXES = {
     "Geometry": (
-        1825, 4855, 10451480,
-        "3103bd2942e7e2b0edfcc8140be103d282242949e013abea1d230a28d9dc1cec",
+        1825, 4855, 10451565,
+        "a1889c4d2c5d62f62995ca567ef6e7ef5e821c5da5ab677e6a0ea87396468fa2",
         213063, "503b47336dd3fc8a36cf937bc146951f074c0c400e5b7b4af32a62471dd24fda",
     ),
     "Motion": (
-        1836, 4855, 10464370,
-        "89241de7385594d497610c9796ead16b5f3899b604a632433fc9778b56a7ae9d",
+        1836, 4855, 10464455,
+        "ca1f12c78d375f4a0c86794af1c0b2f8f4e1804cf87827a678f1e00dbd497a25",
         214243, "ab01fd7454d7d3ad38192d9633f117f21d1036154735be47b354153d3f7145f9",
     ),
     "Localize": (
-        1840, 4855, 10470875,
-        "85889ca5540c333eacb3ba10c3c233758180a354d20d420c5c1b5f807fd323fa",
-        214658, "2c0291306f6356189b368e9fc809d6bf90cb0f429ed741e38f70b7d6a1c4f53e",
+        1842, 4855, 10472805,
+        "61acf8c5abfbd959ea8abf96727e5625174647e927d146ccde3d0223d3e64a08",
+        214848, "0e2fa286f789f1c96808d56d96d9197d676585baab42e6fa3ae9efce95de8c37",
     ),
     "Error": (
-        1843, 4855, 10473498,
-        "5abaadf9aafd82a59b8908953de6d29027d1c14783033469f828a6a39ead0888",
-        214963, "b954de36cb87493fd698ccdb46b752931e3fc0e2bde589b50fa47e1d4ae0f9f5",
+        1847, 4855, 10476045,
+        "9d47cc3aa23045a3b49fd25a8250d71a7038be74cf6e6640d06e72cd975ee2ba",
+        215351, "043d6dedb84f84868a7dfebb8e310c8a54d6944e5cb0307a6dde5438b31a5762",
     ),
     "Bridge": (
-        1845, 4855, 10478940,
-        "d0b68edb10dd1fcb827daa86aa7c24b9b8f6044d1d7ea9df814127ce81de3d7b",
-        215158, "a3fa475a4139137b0859e6f9afe57862f4eb4927cf25a9ba5b2ac6c864760f62",
+        1849, 4855, 10481424,
+        "88add963c36d83eac1b96015d05ef69d2f5f167fc74eb17ec1d442365ccd19aa",
+        215546, "744c4916713e9d99f9f55e6ed0efc7eb15f9c53e1d97f39e52a4f22ed49abe54",
     ),
     "Normalize": (
-        1848, 4855, 10485319,
-        "e486f3e52a4d47d3c74b9a949fe3b6edf14159467534ffb376d71c772549d9a3",
-        215470, "3fb664a1f1594ac9f38706f79ce3819c3fa504283fd5c8036cc8619d90a0d5de",
+        1852, 4855, 10487716,
+        "1cd39655eb6b87b2eadb5337ae78738c9add9b18bdd710506ad1021dcf23317e",
+        215858, "d021651f52f5e5feb45adf42d658217c667b6e60fb2757d16eff76565b42766e",
     ),
     "Data": (
-        1853, 4855, 10493168,
-        "df55759c817068e98bd5d1b9021a7cdcfef340c353e56ee537cf6b8149d5a4ae",
-        215925, "a3b6f7fc09fc8d99f3216934289c2152a08361413bc20aa22e776ec82081db71",
+        1859, 4855, 10497053,
+        "0b9ace4aae3ad32b32f55b3b88ef6ad593b0da8c9472c8c4c48fc0e26b76d0f4",
+        216525, "f68af22476fd1ea9deb18b68d08f20d721e11c3e854a44f0805b0924b7a69b8f",
     ),
     "Size": (
-        1861, 4855, 10503137,
-        "729358ddebb77f72c62c378ef92b44b4262da6ff7c24bba536e511c760dd1c8b",
-        216735, "b2744a3d0d905ffc51020b682160659ceb602ed5205e12fb742d8d9963ce5c73",
+        1868, 4855, 10507514,
+        "a016d77dc802b88d22377661d12c594c069d2ef67c23dd8f5853b7237f694ded",
+        217443, "1af5ed673ff35d90345786b1ab29aa774e542a3b13b299a0c3942de34cb10e82",
     ),
     "Reduction": (
-        1865, 4855, 10508022,
-        "3d8614d5fa4fdfb35fbc9c12bf30e072f758b0db119e40155499ab98a2dd860e",
-        217159, "4ecb03e4a8e2fefe2dded2c68f3fa60fbca4c4772a79dacc2665d9f678958b22",
+        1872, 4855, 10512399,
+        "8fde1b50e834a3f060c48ce089118602724aa6f542adc7b2ebd292f0666f5b07",
+        217867, "e028096d23e3ada4aa543dd7ffb8cfc25ae818478906306366b408bfc3789f83",
     ),
     "Caps": (
-        1868, 4855, 10512597,
-        "3f80a22c4063dcacad53532db6b619f5bb5362f7702a47e5c3d072ed314f7489",
-        217475, "1c88aa2731fc47b6c7e23dbcb2bb6629c04bc1275eb32233e7537b7f705050d4",
+        1875, 4855, 10516974,
+        "d0127aeaa8f288e6e29ba29d462e4fe3345878ca4c4671427ed7dc1eae1cf335",
+        218183, "a9aa1ee668fbd26bc4a71a01fbe590677c790bf8cb401e52c7066edf766bf41b",
     ),
     "Parity": (
-        1873, 4855, 10515691,
-        "d8971356f22131b2312cc6312dd1541f92231150668c30d34f755e208bede4fd",
-        217989, "67e35ea1a4d1ded7f59ca97949e07c177149538d22afc14577a0317efe18d2b7",
+        1880, 4855, 10520068,
+        "792acec173bbba7f8fafdad4950018f3ff28122043399abaaea6a54d75393dc1",
+        218697, "8a3f8cd570096146e9a535620067476d74c72560aeb2e1245b236c44d25c3cba",
     ),
     "Sieve": (
-        1878, 4855, 10519203,
-        "c183214c3d5f547d6ac48c0bd0abd9f08b155871e6f4a14f8e6fac33b256223c",
-        218383, "369f3f36f984224142d3f94aa143e8fb28c4b4716ff4c8f2f364b564c6f97f94",
+        1885, 4855, 10523580,
+        "15f4029ae2c486e772370529d24852d8e304415fcdbb4241f94e7127ae0e58e9",
+        219091, "56442f35e35ff50e009c3a9fc5f8584931d499045f5d470affd3576cc5d86fdc",
     ),
     "Rows": (
-        1914, 4855, 10532053,
-        "aa2dca3d959b02b9909d2498fd95f9b16eae5f6d0aa34145a7417b6a0e3f04db",
-        221179, "f2c3edc19d1ec99ab3a0d848b38da9710c9ef848557415bd9a7583e2fbf0d881",
+        1921, 4855, 10536430,
+        "5e68b775c5c5e867bcc7de4e6984027d30e1a1b02be6cd85d27adf070555fad5",
+        221887, "4562be8b4cc77bffafe1ec1275694702d4a3ada0db5ed4a9d9f28279b75b30a8",
     ),
     "Integer": (
-        1915, 4855, 10534665,
-        "d6c18c4c91c22419cd693627689dc1921e8cffb0070e9a386308a22f2ebe7f78",
-        221279, "e5d1ec68a0ebeb8f43734b0a4849563e3765c798bd62f26a013321884a250276",
+        1922, 4855, 10539042,
+        "559af0c56f5ae2969ffa51b6a533405efebc3c0a788aaf6fa44ce2d6d5c8b207",
+        221987, "2da15023d9f98262c10338ead82c7d6ab4554dac41043eb71c0f263411d760c3",
     ),
     "Pair": (
-        1918, 4855, 10541006,
-        "28defa5910143417d06c6b0df2e21b58b55b1c7601a886ddd1ed8ce462f8d741",
-        221570, "43015b3efc4987290c1de6d4c34808486e751a4da58b6e463f3b4a976210cece",
+        1926, 4855, 10546352,
+        "a4b1f380dd6851254e00c7b14cad0ba7b00eef227e68a90124ed83b80d45a0d5",
+        222381, "c1321ab78382a7884286b57fa52da555be6c6580a1301569fab953b9ccd5700f",
     ),
     "Round": (
-        1924, 4855, 10544225,
-        "25a529296336063c8089170dc60c983dd3c16c1f9de0f6741a565a7ce358cf29",
-        222077, "0e1a63bda205684e9df07b5282fd48763a93ee6ba33ed7c43601bf84eeba0e79",
+        1932, 4855, 10549571,
+        "a13c15688a1fa62a6dcb89022ca2c4ef5a5b50b2567edfb885fcbb508b11a3ed",
+        222888, "2b4bdec9306ba0b71a195d66c3123de784cd6b549dda0331d7bbecb9b699c174",
     ),
     "Cover": (
-        1927, 4855, 10546166,
-        "02ffde101664bcc887738ae50e43806741173272158a543a1c80306b21d72fce",
-        222352, "acfca0c9c618f28a1cf37afca7b476f6cd42db0cb708718f582241a9139c5445",
+        1935, 4855, 10551512,
+        "c2af68d40daa088f983b2caedacc78e36d13f91b2fe1623d8b1493495c61d314",
+        223163, "5fbff0635cb3567f004c22eb2121efb81558099bd2155777773211cdcb62035a",
     ),
     "Band": (
-        1933, 4855, 10549753,
-        "be4664ffa6dde4db65881ca180aca56ba15bc768e25ac313eb77002c49f06c8f",
-        222876, "eebc387dfca6cb36246357c06f5295decb89cebbe5ba96cc217b83a7d2b38b90",
+        1941, 4855, 10555099,
+        "535cf58480512b91806a4cfeac04b806673a3732dfa40aee14463be1ae085120",
+        223687, "e30094e43309cae2dd07b4340e6df72baa1da6169ced340d7eb0c7a8c7aa5802",
     ),
     "Trace": (
-        1942, 4855, 10554079,
-        "765174ec887ff39aa95e6dc9c1b765c87d010c0cec60ce795ef829e2f3eaa4c3",
-        223473, "a96bb49ee40dad25d600f7498002eda913510302cec86d7cccf72a316a0ec152",
+        1950, 4855, 10559425,
+        "ad7c022aa7501638566dc16a86ee4808c3f95b0df806e95b3989b338ff25bc7a",
+        224284, "f33db2fa66ef328d07a9224673ececbaefe3ae9e59b7c0bb450db20a98482346",
     ),
     "Flux": (
-        1944, 4855, 10558605,
-        "2980a353d1872ec9344b821668e6df080c2b7f4966ee8cf4d1c172855a4d401d",
-        223678, "444a654ea59c65a433e8160eb387b83bc8f04a4a81f12585910bce2526cbb9a4",
+        1952, 4855, 10563951,
+        "d1dea2301595d6911fcbe344351e51b1e55b6221fbf38ae34783b2875ef13d93",
+        224489, "340d59c7361bdd855ae6db8d5b1538d863ddfa4de443d3f5074b3a463bab97e0",
     ),
     "Bounds": (
-        1949, 4855, 10565747,
-        "2d5975ae25a0dc3099239fc6e6da47b7244b02c186fe4b9f7a441b57d8b42ec3",
-        224201, "cf374db2c4978fb9e3adef2497a9976ec4d8ebfbf3c390fd9b8fc627f666e8f1",
+        1957, 4855, 10571093,
+        "6325edb26065e71dc3328c17503bc897ecc49696756279890758409105a84c81",
+        225012, "4f2bce3b2a7773b2987c080e5e03ebfed5ef4f8e4a55bfdb7540a4f25310114d",
     ),
     "Residues": (
-        1951, 4855, 10567459,
-        "88c8afb9ed73da60390da1e6a81099d14b014cc4b445d16a7286034fdae28ff2",
-        224375, "1b2e54a52e2e1327326a181be456f754635ecc71fff3628544aa0543cc79d886",
+        1959, 4855, 10572805,
+        "5c39eac54a55c8dada3c37255fd34294d0c0effec829771be7a83665918b8368",
+        225186, "c712dd11a3cdad683d370c8608667c69eb400f5124bf540ca5e5fe38298748a5",
     ),
     "Table": (
-        1979, 4856, 10591851,
-        "4de7865ded3061b699c72cb7a9fc5b625566754da30610328624e299c66cfe5c",
-        226840, "6fd8ed738645aebef2eb7c5e106084e41a99c805355fe70b41d325daf415dd66",
+        1987, 4856, 10597197,
+        "489cba29a116535ba40266051ebf6fe410f52d09c75811ed1523f48432fd0f07",
+        227651, "21ca64a95fff949bbcea45a8569c2351a7bd4ec250c0d4a56679169b552799f7",
+    ),
+    "Tail": (
+        1993, 4856, 10600747,
+        "0447c66972e05d1a515ea49b03f389c8bc3ab582ebb489e63fe706795a2cc477",
+        228176, "71843958fb4b42aef3944c6abfbc5b7de03906948d966bd414518292b5c082fb",
     ),
     "Endpoint": (
-        1982, 4856, 10598104,
-        "8086853fe221fdd0460a01281726cf1e0a307caaf3576db102aa56c2db8997e5",
-        227163, "ca15ad03a6c0968185dfbc62755f374ddfb1856d3e6b62d877fc2820a8f8be4f",
+        1996, 4856, 10607000,
+        "60e936c3c6a32bcc9bc99db753cd20038fe151af9fa3dc41330e92dab8160151",
+        228499, "6d264f7e03cb2742d0f6c65f1caf4737cfe33fe767563ed1c3e04e2cf7c86384",
     ),
     "Agreement": (
-        1984, 4856, 10600656,
-        "795d5fc93d802686faa95af68a7891af53319e31c28792aed67a60111f0b1d79",
-        227374, "f4e6fb0b452f16e5567b07324444d60a7f6bcc85b5891b0c6c4882a079b9e4e6",
+        2000, 4856, 10610403,
+        "8302b366c6f404e320630d788bcba6dd33d999b7e55d6c464dd58dd7fb8279aa",
+        228910, "4758bab366f1310c3198844be2f0173e8ecb7b049cf182ed8db2efaf6ce24945",
     ),
     "Grid": (
-        1986, 4860, 10610125,
-        "0e0fbf3bb7625571d03e6e6599b3a700f78892dec667e491d79083813070f8b1",
-        227596, "ad5ac1603c254cf3faf8a6769d016dcabe3183b42ab9bcbd070efe772ff3c07b",
+        2002, 4865, 10622476,
+        "489fd19d06474a482da1bcab96dec557126da8ae3ef810279078b602f462cf41",
+        229157, "9281a1cb40c9ea9d649bc7199b9a1d705cba90d6531164fb8abfaa1edb0014a4",
     ),
     "First": (
-        1992, 4860, 10614680,
-        "e186663593a5bb2b73fc8f961b3b075cdffb6e54b0f21fb5c1953633796486dd",
-        228193, "3f0029a12fad54b1c68c4b78a503a9a36ec91a8c2d0a93a1f3a04489b6949d9f",
+        2008, 4865, 10627031,
+        "a8a0dc315d1e42d45224ae6377c472869845877439a61dd5872cdbdf541e5f01",
+        229754, "20a60d346d0a2e4fb1e2666e1ec963ec64d8575e0d7508ee2f07630c6d4680eb",
     ),
     "Minima": (
-        1996, 4863, 10622000,
-        "d4b55d967d8a6d58ad0bf66916eda4a3747d332d626d4d93be89269ed7950d15",
-        228592, "94f0203d1e7b0dfb97aa2dd0fe687eb9badf0f245b9e3e29a416a26306548ed3",
+        2012, 4868, 10634351,
+        "1876b8a880781009828b796cb235038c4d3b24ad2c7fb89547b0844b38f19b31",
+        230153, "095032ef443742e130fa78aec6fa06a549e10cd2b3c2d1906674ab6bef3af44f",
     ),
     "Corollaries": (
-        2000, 4872, 10637599,
-        "11ea475b14a123dbea6e8badb42a263d3d8342ffac13e7411a771d5c7f5bd62c",
-        229052, "d9aadf403a294997f95bae1083d0a995273cab5af6c981dac06a85a68b82b349",
+        2016, 4877, 10649950,
+        "b65e9c2815d62ec3b30cd309a463b7b78bf8c9c20a818534b6b18bbb8d00b906",
+        230613, "439cac9bd11f9359eaf1349a2eb45c5d8d7333ba5eb9e2a4110fcf987d847b7f",
     ),
     "Intervals": (
-        2004, 4872, 10640763,
-        "71f471fff498e3eeb457e50e741a9733682833bf8c7647dc8a8fff38f0719aa9",
-        229468, "85ecf35de380dcceff3e544a8159409469d1e68d261812e9a24beb79a431b0a4",
+        2020, 4877, 10653114,
+        "c7eb3ed9a80d755510bac712975ea2b9ac0cf155879a8adaffad1acafc9d786a",
+        231029, "0fefa1bf56131eb9a34aca6dda03c98affa9cecb69b507b4c4bb3b11e7ce19c0",
+    ),
+    "Contact": (
+        2026, 4877, 10657573,
+        "dac0985adcf0d2cb1eed99232d45b0caac56157d1ac1e5fdc39a7506f936c591",
+        231584, "f73d22da0080036f5df74935d5d3d2e2963051c42f9d0ac7e9c6470040ddb8f1",
+    ),
+    "Next": (
+        2032, 4877, 10661616,
+        "ea84ed4c96f183770f98699b7a0e55e2a42e32cf84e3704cd8ca81a246ed0727",
+        232189, "e39d26f6be434c20805b91db44e774c42ebdfeff18fc6a300f51ec27f9637e7e",
     ),
 }
-FINAL_PINS = PREFIXES["Intervals"]
+FINAL_PINS = PREFIXES["Next"]
 
 
 def append(prefix, key):
-    name, reports, cases, suffix = fragment(key)
+    suffix = fragment(key, prefix)
     check_prefix(suffix, *PINS[key])
     result = assemble(prefix, suffix)
-    driver = dict(HERE=HERE, REPORTS=reports, CASES=cases, replay=lambda: result)
-    if checked_stage(driver, name, *prefix) != suffix:
-        raise ValueError(f"Inconsistent range stage for {name}.")
     check_prefix(result, *PREFIXES[key])
     return result
 

@@ -36,7 +36,7 @@ private theorem r424GridStep {p : ℕ} (hp : 424 ≤ p) {c : ℚ} (hi : c ≤ mo
     have fixed {z : Triple ℚ} (hz : CompactDyadicStates z) (box : inBox w.lam c z) :
         HRounded p Paper.localFlux w.lam z = H Paper.localFlux w.lam z := by
       obtain ⟨a, b, d⟩ := dyadic_state_bounds hz
-      exact r424LocExact hp (by decide) (by decide) hr pos box (cap.le.trans (by decide +kernel))
+      exact r424LocExact (by omega) (by decide) (by omega) hr pos box (cap.le.trans (by decide +kernel))
         (bound a box.1) (bound b box.2.1) (bound d box.2.2)
     exact diff (by rw [fixed hu bu, fixed hv bv])
   · rw [hk, ← Int.cast_natCast, Int.toNat_of_nonneg (by omega : 0 ≤ k)]

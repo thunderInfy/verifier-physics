@@ -179,7 +179,7 @@ private theorem r424MotionFar {left : Bool} {b x y s T C : ℚ}
 /-- Ordered neighbor motion under a scaled cost cap at the opposite center. -/
 theorem compactDyadic_424_motion {a d A D s t k r R T C : ℚ}
     (kl : 3 ≤ k) (ku : k ≤ 102) (hr : r = k/2^109)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+3081006/k)
+    (hR : R = 16*2^106/(5*k)) (hT : T = R+3333210/k)
     (ha : MarginState a) (hd : MarginState d) (hA : MarginState A) (hD : MarginState D)
     (hs : MarginState s) (low : T-6000000 < s)
     (st : s < t) (oa : a ≤ A) (od : d ≤ D)
@@ -218,7 +218,7 @@ theorem compactDyadic_424_motion {a d A D s t k r R T C : ℚ}
   -- Cancel k before estimating the loss from the localization width.
   have scale : 16*2^106/5 < k*T := by
     have base := (eq_div_iff (by positivity : 5*k ≠ 0)).mp hR
-    have extra := (eq_div_iff hk.ne').mp (show T-R = 3081006/k by rw [hT]; ring)
+    have extra := (eq_div_iff hk.ne').mp (show T-R = 3333210/k by rw [hT]; ring)
     linarith only [base, extra]
   have large : (10:ℚ)^32/64 < T-16000000 := by
     have bound := mul_le_mul_of_nonneg_right ku

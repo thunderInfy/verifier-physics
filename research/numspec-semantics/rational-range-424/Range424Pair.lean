@@ -14,7 +14,7 @@ private theorem r424PairPoint {k M P l a X e : ℤ} {R y : ℚ} {u : Triple ℚ}
     (kl : 3 ≤ k) (ml : 1 ≤ M) (scale : M*P = 2^106) (dvd : 64 ∣ P)
     (hR : R = 16*2^106/(5*(k : ℚ))) (hu : CompactDyadicStates u)
     (hl : u.2.1 = (l : ℚ)/M) (ha : y = (a : ℚ)/M)
-    (bs : |(k : ℚ)*(u.2.1-R)| ≤ 3090000) (byFar : |(-y)-R| ≤ 20000000)
+    (bs : |(k : ℚ)*(u.2.1-R)| ≤ 3333333) (byFar : |(-y)-R| ≤ 20000000)
     (speed : |u.1| ≤ u.2.1 ∧ |u.2.2| ≤ u.2.1)
     (small : |(X : ℚ)/2^106| ≤ 6)
     (side : (e = -1 ∧ u.1 = (X : ℚ)/2^106 ∧ u.2.2 = y) ∨
@@ -55,8 +55,8 @@ private theorem r424PairPoint {k M P l a X e : ℤ} {R y : ℚ} {u : Triple ℚ}
 
 /-- A disagreement gives two points on the same mesh. The integer conclusion
 requires positive motion and either a tie or a row indexed by the negated gap. -/
-theorem compactDyadic_424_pair {p : ℕ} (hp : 424 ≤ p) {c : ℚ}
-    (hi : c < first428Step * (↑(first428Lower + 1027001 : ℕ) : ℚ))
+theorem compactDyadic_424_pair_guard {p : ℕ} (hp : 424 ≤ p) {c : ℚ}
+    (hi : c ≤ range424Guard)
     {w : Witness} (hw : CompactDyadicWitness w)
     (bad : checkRounded p ⟨Paper.localFlux,c⟩ w ≠ check ⟨Paper.localFlux,c⟩ w) :
     ∃ (k M e z t X n Y V G : ℤ) (u v : Triple ℚ),
@@ -71,7 +71,7 @@ theorem compactDyadic_424_pair {p : ℕ} (hp : 424 ≤ p) {c : ℚ}
   obtain ⟨k, u, v, kl, ku, hr, hu, hv, bu, bv, ord, pos, lt, small, gap, _, _, diff⟩ :=
     compactDyadic_424_normalize hp hi hw bad
   let R : ℚ := 16*2^106/(5*(k : ℚ))
-  let T : ℚ := R+3081006/(k : ℚ)
+  let T : ℚ := R+3333210/(k : ℚ)
   have bound {x : ℚ} (b : w.lam*|x| ≤ c) : |x| ≤ T :=
     compactDyadic_424_box (R := R) kl hr rfl rfl hi b
   have ha : MarginState u.1 := r57A hu (by simp)
@@ -114,5 +114,20 @@ theorem compactDyadic_424_pair {p : ℕ} (hp : 424 ≤ p) {c : ℚ}
   · intro np candidate
     exact compactDyadic_424_integer kl ku ml mu ratio scale sign ph np ni nm fixm
       hb coeff bot top size cost poly hx hx' candidate
+
+theorem compactDyadic_424_pair {p : ℕ} (hp : 424 ≤ p) {c : ℚ}
+    (hi : c < first428Step * (↑(first428Lower + 1027001 : ℕ) : ℚ))
+    {w : Witness} (hw : CompactDyadicWitness w)
+    (bad : checkRounded p ⟨Paper.localFlux,c⟩ w ≠ check ⟨Paper.localFlux,c⟩ w) :
+    ∃ (k M e z t X n Y V G : ℤ) (u v : Triple ℚ),
+      3 ≤ k ∧ k ≤ 102 ∧ w.lam = (k : ℚ)/2^109 ∧ M = range424Mesh k ∧
+      (e = -1 ∨ e = 1) ∧ 0 ≤ n ∧
+      range424Point k e z X Y u ∧ range424Point k e t (X+n) V v ∧
+      2^323*(H Paper.localFlux w.lam v - H Paper.localFlux w.lam u) = (G : ℚ) ∧
+      ¬ (HRounded p Paper.localFlux w.lam v < HRounded p Paper.localFlux w.lam u ↔
+        H Paper.localFlux w.lam v < H Paper.localFlux w.lam u) ∧
+      (0 < n → (G = 0 ∨ (k,M,e,-G) ∈ range424Rows) →
+        G = 0 ∧ (X+n) % 32 = (-X) % 32) :=
+  compactDyadic_424_pair_guard hp (hi.le.trans (by decide +kernel)) hw bad
 
 end NumSpec.Edge

@@ -3,22 +3,23 @@ namespace NumSpec.Edge
 /-- The common guard bounds each field for every integer step from three onward. -/
 theorem compactDyadic_424_box {k : ℤ} {r c R T x : ℚ}
     (kl : 3 ≤ k) (hr : r = (k : ℚ)/2^109)
-    (hR : R = 16*2^106/(5*(k : ℚ))) (hT : T = R+3081006/(k : ℚ))
-    (hi : c < first428Step * (↑(first428Lower + 1027001 : ℕ) : ℚ))
+    (hR : R = 16*2^106/(5*(k : ℚ))) (hT : T = R+3333210/(k : ℚ))
+    (hi : c ≤ range424Guard)
     (box : r*|x| ≤ c) : |x| ≤ T := by
   have kp : 0 < (k : ℚ) := by exact_mod_cast (show 0 < k by omega)
   have rp : 0 < r := by rw [hr]; positivity
-  have scale : r*T = (16*2^106/5 + 3081006)/2^109 := by
+  have scale : r*T = range424Guard := by
+    unfold range424Guard
     rw [hr, hT, hR]
     field_simp
   apply le_of_mul_le_mul_left _ rp
   rw [scale]
-  exact box.trans (hi.trans (by decide +kernel)).le
+  exact box.trans hi
 
 /-- A small signed gap localizes positive centers and bounds ordered neighbor motion. -/
 theorem compactDyadic_424_bridge {a d A D s t k r R T : ℚ}
     (kl : 3 ≤ k) (ku : k ≤ 102) (hr : r = k/2^109)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+3081006/k)
+    (hR : R = 16*2^106/(5*k)) (hT : T = R+3333210/k)
     (ha : MarginState a) (hd : MarginState d) (hA : MarginState A) (hD : MarginState D)
     (hs : MarginState s) (ht : MarginState t)
     (ba : |a| ≤ T) (bd : |d| ≤ T) (bA : |A| ≤ T) (bD : |D| ≤ T)
@@ -28,10 +29,10 @@ theorem compactDyadic_424_bridge {a d A D s t k r R T : ℚ}
     (gap : H Paper.localFlux r (A,t,D) - H Paper.localFlux r (a,s,d) ≤ 1/2^299) :
     (0 < s ∨ t < 0) ∧
     (0 < s →
-      |k*(s-R)| ≤ 3090000 ∧ |k*(t-R)| ≤ 3090000 ∧
+      |k*(s-R)| ≤ 3333333 ∧ |k*(t-R)| ≤ 3333333 ∧
       (|a| ≤ s ∧ |d| ≤ s) ∧ (|A| ≤ t ∧ |D| ≤ t) ∧
       ∃ (C y Y : ℚ) (X n e : ℤ), 0 ≤ n ∧
-        C ≤ (t-s)*(5*3090000/k-3*(t-s)) ∧ (319 : ℚ)*n ≤ 100*k*C ∧
+        C ≤ (t-s)*(5*3333333/k-3*(t-s)) ∧ (319 : ℚ)*n ≤ 100*k*C ∧
         |(-y)-R| ≤ 20000000 ∧ |(-Y)-R| ≤ 20000000 ∧
         |(X : ℚ)/2^106| ≤ 6 ∧ |((X : ℚ)+n)/2^106| ≤ 6 ∧
         y ≤ Y ∧ (e = -1 → y = Y) ∧

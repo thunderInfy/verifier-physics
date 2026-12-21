@@ -20,7 +20,7 @@ private theorem r424ErrorBound {k p : ℕ} (hk : 219 ≤ k) (hp : k ≤ p)
   have pre := step.center (hb.trans (by linarith only [nn] : M ≤ 2*M)) size
   exact (pre.round hk hp rel (by decide)).2.trans_eq (by push_cast; ring)
 
-theorem compactDyadic_424_error {p : ℕ} (hp : 424 ≤ p) {r : ℚ} {u : Triple ℚ}
+theorem compactDyadic_423_error {p : ℕ} (hp : 423 ≤ p) {r : ℚ} {u : Triple ℚ}
     (hu : CompactDyadicStates u) (hr : 0 < r) (box : inBox r (1/2) u) :
     |HRounded p Paper.localFlux r u - H Paper.localFlux r u| ≤ 1/2^300 := by
   let M := max |u.1| (max |u.2.1| |u.2.2|)
@@ -37,11 +37,21 @@ theorem compactDyadic_424_error {p : ℕ} (hp : 424 ≤ p) {r : ℚ} {u : Triple
   apply (r424ErrorBound (by decide) hp ha hb hc hr small).trans
   exact (mul_le_mul_of_nonneg_left bound (by positivity)).trans (by decide +kernel)
 
-theorem compactDyadic_424_reflect {p : ℕ} (hp : 424 ≤ p) (r : ℚ) (u : Triple ℚ) :
+theorem compactDyadic_423_reflect {p : ℕ} (hp : 423 ≤ p) (r : ℚ) (u : Triple ℚ) :
     HRounded p Paper.localFlux r (-u.2.2,-u.2.1,-u.1) =
       -HRounded p Paper.localFlux r u := by
   change RN p (-u.2.1 - center214J p r (-u.2.2) (-u.2.1) (-u.1)) =
     -RN p (u.2.1 - center214J p r u.1 u.2.1 u.2.2)
   rw [verdict214_reflect (by omega), neg_sub_neg, ← neg_sub, (RN_roundLaw p (by omega)).1]
+
+theorem compactDyadic_424_error {p : ℕ} (hp : 424 ≤ p) {r : ℚ} {u : Triple ℚ}
+    (hu : CompactDyadicStates u) (hr : 0 < r) (box : inBox r (1/2) u) :
+    |HRounded p Paper.localFlux r u - H Paper.localFlux r u| ≤ 1/2^300 :=
+  compactDyadic_423_error (by omega) hu hr box
+
+theorem compactDyadic_424_reflect {p : ℕ} (hp : 424 ≤ p) (r : ℚ) (u : Triple ℚ) :
+    HRounded p Paper.localFlux r (-u.2.2,-u.2.1,-u.1) =
+      -HRounded p Paper.localFlux r u :=
+  compactDyadic_423_reflect (by omega) r u
 
 end NumSpec.Edge

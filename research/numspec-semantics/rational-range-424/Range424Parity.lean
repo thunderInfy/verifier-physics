@@ -27,7 +27,7 @@ private theorem r424ParityDvd {a b : ℤ} (pos : 0 < a) (small : a < 2^101)
 theorem compactDyadic_424_tie {k M P h n e X A β : ℤ}
     (kp : 0 < k) (mp : 0 < M) (mu : M ≤ 32)
     (scale : M*P = 2^106) (side : e = -1 ∨ e = 1)
-    (np : 0 < n) (cap : k*n < 6250000000000)
+    (np : 0 < n) (cap : k*n < 7500000000000)
     (gap : 0 = A*P^2+2*n*β*P-5*k*e*n^2+10*k*(h*P-e*n)*X) :
     (X+n) % 32 = (-X) % 32 := by
   have d : (2 : ℤ)^106 ∣ 5*M*(k*n)*(2*X+n) := by
@@ -55,7 +55,7 @@ private theorem r424ParityNum {x : ℚ} {X : ℤ} (sx : MarginState x)
 theorem compactDyadic_424_odd {x y : ℚ} {X n : ℤ}
     (sx : MarginState x) (sy : MarginState y)
     (gx : x * 2^106 = (X : ℚ)) (gy : y * 2^106 = (↑(X+n : ℤ) : ℚ))
-    (np : 0 < n) (cap : n < 6250000000000) (odd : n % 2 = 1) :
+    (np : 0 < n) (cap : n < 7500000000000) (odd : n % 2 = 1) :
     4*|X| ≤ 5*(2:ℤ)^106 := by
   by_cases hx : X % 2 = 1
   · have bound := r424ParityNum sx gx hx

@@ -2,7 +2,7 @@ namespace NumSpec.Edge
 
 private theorem r424NormSign {k : ℤ} {r c : ℚ} {u v : Triple ℚ}
     (kl : 3 ≤ k) (ku : k ≤ 102) (scale : r = (k : ℚ)/2^109)
-    (hi : c < first428Step * (↑(first428Lower + 1027001 : ℕ) : ℚ))
+    (hi : c ≤ range424Guard)
     (hu : CompactDyadicStates u) (hv : CompactDyadicStates v)
     (bu : inBox r c u) (bv : inBox r c v) (ord : ordered u v) (lt : u.2.1 < v.2.1)
     (small : |u.1| < 5 ∨ |u.2.1| < 5 ∨ |u.2.2| < 5 ∨
@@ -10,7 +10,7 @@ private theorem r424NormSign {k : ℤ} {r c : ℚ} {u v : Triple ℚ}
     (gap : H Paper.localFlux r v - H Paper.localFlux r u ≤ 1/2^299) :
     0 < u.2.1 ∨ v.2.1 < 0 := by
   let R : ℚ := 16*2^106/(5*(k : ℚ))
-  let T : ℚ := R+3081006/(k : ℚ)
+  let T : ℚ := R+3333210/(k : ℚ)
   have bound {x : ℚ} (b : r*|x| ≤ c) : |x| ≤ T :=
     compactDyadic_424_box (R := R) kl scale rfl rfl hi b
   exact (compactDyadic_424_bridge (a := u.1) (d := u.2.2) (A := v.1) (D := v.2.2)
@@ -30,7 +30,7 @@ private theorem r424NormFlip {r c : ℚ} {z : Triple ℚ}
 
 /-- Normalize a disagreement to increasing positive centers, preserving both signed gaps. -/
 theorem compactDyadic_424_normalize {p : ℕ} (hp : 424 ≤ p) {c : ℚ}
-    (hi : c < first428Step * (↑(first428Lower + 1027001 : ℕ) : ℚ))
+    (hi : c ≤ range424Guard)
     {w : Witness} (hw : CompactDyadicWitness w)
     (bad : checkRounded p ⟨Paper.localFlux,c⟩ w ≠ check ⟨Paper.localFlux,c⟩ w) :
     ∃ (k : ℤ) (u v : Triple ℚ),
@@ -71,7 +71,7 @@ theorem compactDyadic_424_normalize {p : ℕ} (hp : 424 ≤ p) {c : ℚ}
   · exact (diff (iff_of_false
       (not_lt_of_ge (compactDyadic_outer_mono bits hu hv pos ord same))
       (not_lt_of_ge (exact_outer_mono pos ord same)))).elim
-  have half : c ≤ 1/2 := hi.le.trans (by decide +kernel)
+  have half : c ≤ 1/2 := hi.trans (by decide +kernel)
   have gap : |H Paper.localFlux w.lam w.v - H Paper.localFlux w.lam w.u| ≤ 1/2^299 := by
     rw [abs_sub_comm]
     exact (threeLocGap (compactDyadic_424_error hp hu pos (guard_widen bu half))
