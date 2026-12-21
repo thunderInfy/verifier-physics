@@ -30,7 +30,7 @@ far left field may move. These labels specify positions and scales.
 The theorem needs no compactness, order or sign bound on the motion.
 
 At the first endpoint put $z=Pl$ and $Y=Pa$. Substituting the center
-for each maximum in the [face identity](../rational-center-geometry/CenterGeometry.lean)
+for each maximum in the [face identity](../rational-three/Three.lean)
 gives the integer
 
 $$
@@ -112,9 +112,16 @@ at all three stages.
 | Suffix | 5 | 45 | 54350 | 676 |
 | Full | 1491 | 3538 | 6937995 | 171971 |
 
+| Stage | Source SHA-256 | Expected stdout SHA-256 |
+| --- | --- | --- |
+| Parent | `a9e01b571d1d62a425a4a8c9bfb7ecea7593abe8e95b8bd3cfd1f989d787c97a` | `47812678b960d149f0e734f653668abac9ddf888f939fdc29e3e68c54d22761a` |
+| Suffix | `2f4da2725a4d957aaf59d32f7cbaab8707f3cbf8cc58b9ef6425f42a3175f564` | `3aa00babceafce8c3c7bbd3253cd96e3e019641c591e1c57db0c8dc834baea71` |
+| Full | `f3eab7ab9335b7b391d6729be82d6f745b001c916112e00840229de752434d2f` | `631d1208b8d3b519f888557aca6299d2bfe5322b753351918551e7f28c4efbdb` |
+
 The [verifier](../rational-diagnosis/replay.py) runs
 `lean -j1 -DwarningAsError=true --stdin` with a 5400-second timeout.
 It requires zero exit, empty stderr and byte-exact stdout.
-The five new reports cover all private and public declarations and
-allow only the listed subsets of `propext`, `Classical.choice` and
-`Quot.sound`. The kernel checks the proofs independently of the samples.
+Both public proofs and `r57GapFace` report `propext`, `Classical.choice`
+and `Quot.sound`. The polynomial proof reports only `propext` and
+`Quot.sound`. The endpoint definition reports only `propext`.
+The kernel checks the proofs independently of the samples.
