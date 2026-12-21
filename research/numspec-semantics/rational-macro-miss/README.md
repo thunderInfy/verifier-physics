@@ -40,7 +40,7 @@ last precision directly. `macroMiss_recovery` proves all four rounded
 updates equal their exact values at 429 bits. The [joint proof](../rational-half-verdict/README.md)
 combines the misses with the quarter bound and the universal upper
 theorem. It proves 429 bits necessary and sufficient throughout
-$B\le c\le1/2$. The guide calls this common bound $G$ to distinguish
+$B\le c\le1/2$. The guide calls this common bound $G_m$ to distinguish
 it from `compactMissB`. The second pair already fits at `macroMissOneB`.
 For $\mathtt{macroMissOneB}\le c\le1/2$, [429 is the least cutoff](../rational-penultimate-verdict/README.md#a-cutoff-and-a-single-precision)
 that guarantees agreement at every precision from the cutoff onward.
@@ -49,7 +49,9 @@ illustrate the distinction. Its miss at 428 excludes every cutoff
 at or below 428, while its hit at 427 settles only this pair.
 The [two smaller witnesses](../rational-pair-verdict/README.md) prove
 the single-precision equivalence from $\mathtt{pairSevenB}$ through
-$1/2$, including the full interval from `macroMissOneB` to $G$.
+$1/2$, including the full interval from `macroMissOneB` to $B$.
+The [moving witnesses](../rational-precision-brackets/README.md)
+extend that equivalence to $\mathtt{movingThreeB}\le c\le1/2$.
 The [first failing guard](../rational-first-428/README.md) gives the
 exact lower endpoint for the least cutoff of 429 through $1/2$.
 A [single compact witness](../rational-427-verdict/README.md#a-single-persistent-miss)

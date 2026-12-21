@@ -85,9 +85,10 @@ The [asymmetric pair](../rational-asymmetric-miss/README.md)
 raises the lower bound to 320 for $c\ge A$ with $A=$ `asymmetricGuard`.
 The [step-three range proof](../rational-three-range-verdict/README.md) gives agreement for every
 $p\ge428$ and $c<\mathtt{first428E}+3081003/2^{109}$.
-For $\mathtt{pairSevenB}\le c\le1/2$ the
-[least precision is 429](../rational-pair-verdict/README.md).
-The 235-bit lower bound leaves sufficiency unresolved on $B\le c<A$.
+The [stronger bounds](../rational-precision-brackets/README.md) already
+exclude 235 from $\mathtt{middleSpuriousGuard}$ onward. Sufficiency of
+235 remains unresolved on $B\le c<\mathtt{middleSpuriousGuard}$.
+For $\mathtt{movingThreeB}\le c\le1/2$ the least precision is 429.
 
 For $C=N/(3N-2)$ the [exact compact threshold](../rational-compact-exact/README.md)
 satisfies $C<M\le B$. The sample gives only an upper bound on $M$.

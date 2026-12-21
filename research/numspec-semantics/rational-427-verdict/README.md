@@ -66,7 +66,8 @@ disagreement at each such $c$ forces the rounded check to reject.
   so `h.bad_iff` gives necessity.
 
 The proof never computes $n$. The [explicit witness One](../rational-pair-verdict/README.md)
-starts missing at $C_1$ and gives the upper bound on $F$. Equality is open.
+starts missing at $C_1$. The [moving witness](../rational-precision-brackets/README.md)
+misses earlier, giving $F\le\mathtt{movingOneB}<C_1$. The exact value of $F$ remains open.
 
 ## Agreement from 427 bits
 

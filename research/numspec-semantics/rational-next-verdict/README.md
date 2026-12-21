@@ -35,10 +35,9 @@ All declarations are in `NumSpec.Edge`. The last four rows assume $c<E+4U$.
 | `compactDyadic_427_bracket_through_next` | A least agreeing precision exists in $[235,427]$ if $\mathtt{compactMissB}\le c$ |
 | `compactDyadic_427_next_asymmetric_bracket` | It lies in $[320,427]$ if $\mathtt{asymmetricGuard}\le c$ |
 
-Use the [235-bit lower bound](../rational-compact-miss/README.md) from
-`compactMissB` up to [the asymmetric guard](../rational-asymmetric-miss/README.md)
-$A=E+U$. At $A$ and above, the lower bound rises to 320.
-Both use membership at 427 to bound the existing least element.
+The compact and asymmetric examples give the displayed lower bounds.
+The [stronger brackets](../rational-precision-brackets/README.md)
+already require 405 at $A=E+U$ and 423 at $E+3U$.
 No monotonicity in precision is assumed. The [step-seven theorem](../rational-seven-next/README.md)
 includes $E+4U$ and extends all-step agreement at every $p\ge427$ to
 $c<E+6U$. The [427-bit range theorem](../rational-57-verdict/README.md)

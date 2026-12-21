@@ -32,11 +32,13 @@ excludes $n=N+1$ as well. The [427-bit range theorem](../rational-57-verdict/REA
 gives agreement for every $p\ge427$ and $c<E+1027001r$.
 The [step-three range proof](../rational-three-range-verdict/README.md) gives **$N+1027001\le n\le U$**.
 By `First428.below`, every $p\ge428$ agrees for $c<E+1027001r$.
-The exact index remains open.
+The [moving witness](../rational-precision-brackets/README.md#the-first-failure-at-428)
+tightens the upper bound to $N+305989458170013$. The exact index remains open.
+Write $H_1=\mathtt{movingOneB}$ and $K=\mathtt{movingThreeB}$.
 With $A=E+2^{-109}$ the guard order is
 
 $$
-2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r < E+5r/2 < E+1027001r \le F \le C_1=rU < C_7 < 21/50 < 1/2.
+2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r < E+5r/2 < E+1027001r \le F \le H_1 < K < C_1=rU < C_7 < 21/50 < 1/2.
 $$
 
 | Symbol | Lean name | Value |
@@ -108,15 +110,15 @@ in precision.
 | $c<E$ | Agreement | [427 suffices](../rational-427-extension/README.md) | Every $p\ge427$ agrees |
 | $E\le c<E+1027001r$ | Agreement | [427 suffices](../rational-57-verdict/README.md) | Every $p\ge427$ agrees |
 | $E+1027001r\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
-| $F\le c<C_1$ | Miss | Least is 429 | Every $p\ge429$ agrees |
-| $C_1\le c<C_7$ | Miss | Least is 429 | Below 429 only the 22 candidates remain |
-| $C_7\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |
+| $F\le c<H_1$ | Miss | Least is 429 | Every $p\ge429$ agrees, $p<424$ excluded |
+| $H_1\le c<K$ | Miss | Least is 429 | Every $p\ge429$ agrees, only 425 and 426 possible below |
+| $K\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |
 
-The [two witnesses](../rational-pair-verdict/README.md#kernel-results)
-give the last two rows. The list
-`323, 330, 331, 337, 341, 342, 357, 358, 366, 375, 378, 379, 389, 393, 397, 398, 403, 407, 408, 419, 425, 426`
-is necessary for isolated agreement below 429 on $[C_1,C_7)$.
-Membership gives no sufficiency result. [Exact recovery](../rational-dyadic-guard/README.md)
+The [moving witnesses](../rational-precision-brackets/README.md#two-429-bit-results)
+give the last two rows. The proof leaves 425 and 426 open on $[H_1,K)$.
+The [earlier candidate list](../rational-pair-verdict/README.md#kernel-results)
+is still necessary below 429 from $C_1$, where all its entries are now excluded.
+[Exact recovery](../rational-dyadic-guard/README.md)
 of every admissible update still needs 430 bits on $[1/3,1/2]$.
 The [guide](../README.md#verdict-agreement-and-exact-recovery-on-compact-dyadic-inputs)
 also gives the lower bounds at smaller guards.

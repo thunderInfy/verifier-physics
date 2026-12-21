@@ -43,9 +43,11 @@ All declarations are in `NumSpec.Edge`. Write $F=rn$ for the
 
 The [235-bit lower bound](../rational-compact-miss/README.md) still
 applies. The [asymmetric guard](../rational-asymmetric-miss/README.md)
-is $A=E+2^{-109}$, so $E+2^{-110}<A<E+r<E+4/2^{109}<E+2r<E+5r/2<E+1027001r\le F$. In particular the
-least agreeing precision lies in $[320,427]$ on $A\le c<E+1027001r$
-and in $[320,428]$ on $E+1027001r\le c<F$.
+is $A=E+2^{-109}$, so $E+2^{-110}<A<E+r<E+4/2^{109}<E+2r<E+5r/2<E+1027001r\le F$.
+The [precision brackets](../rational-precision-brackets/README.md) give
+$[405,427]$ at both $E$ and $A$, $[423,427]$ from $E+r$ and $[424,427]$
+from $E+2r$ up to the strict limit $E+1027001r$. From there to $F$
+(excluded) the bracket is $[424,428]$.
 The [guide](../README.md#bounds-for-one-precision) gives the wider ranges.
 
 ## Why the verdict survives

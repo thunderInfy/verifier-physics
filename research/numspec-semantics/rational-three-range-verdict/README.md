@@ -14,7 +14,9 @@ r=\mathtt{first428Step}=3/(8B),\quad E=rS,\quad q=2^{-323}.
 $$
 
 The new bound includes $rT$. Whether the verdicts agree at $r(T+1)$
-at 428 bits remains open. The least sufficient precision also remains open.
+at 428 bits remains open. The [moving witness](../rational-precision-brackets/README.md)
+combines with the lower bound here to give
+$S+1027001\le n\le S+305989458170013$ for every `First428` index $n$.
 
 ## Statements
 

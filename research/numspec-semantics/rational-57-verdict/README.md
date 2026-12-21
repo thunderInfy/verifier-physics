@@ -43,7 +43,11 @@ The corollaries below share the prefix `compactDyadic_427_range_`.
 
 The lower bounds come from the [compact](../rational-compact-miss/README.md)
 and [asymmetric](../rational-asymmetric-miss/README.md) examples. The
-least cutoff and the exact least agreeing precision remain open here.
+[precision brackets](../rational-precision-brackets/README.md)
+raise the lower bound to 320 at $\mathtt{middleSpuriousGuard}$,
+405 at $\mathtt{earlySpuriousGuard}$, 423 at $E+r$ and 424 at $E+2r$.
+The upper endpoint $r(S+1027001)$ stays excluded. These bounds leave
+the exact least precision and least cutoff open in those brackets.
 
 ## Steps five and seven
 

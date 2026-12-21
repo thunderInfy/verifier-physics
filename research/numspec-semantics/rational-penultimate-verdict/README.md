@@ -88,12 +88,14 @@ The [427-bit extension](../rational-427-extension/README.md) covers
 $D$ and lowers the sufficient cutoff to 427 for $c<E=\mathtt{first428E}$.
 It gives $[235,427]$ for the least individual precision when $B\le c<E$.
 The [427-bit range theorem](../rational-57-verdict/README.md) extends this bracket
-to $B\le c<E+3081003/2^{109}$, with a [lower bound of 320](../rational-asymmetric-miss/README.md)
-from $A$ onward.
+to $B\le c<E+3081003/2^{109}$. The [stronger brackets](../rational-precision-brackets/README.md)
+raise the lower bound to 320 and then 405 below $2/5$, and to 423 and
+424 at the next two step-three products after $E$.
 The [first guard theorem](../rational-first-428/README.md) goes further at 428 bits.
 It gives agreement at 428 exactly for $c<F$, where $F$ is the first
 failing guard. The [step-three range proof](../rational-three-range-verdict/README.md) places $F$ in
-$[E+3081003/2^{109},\mathtt{pairOneB}]$. Its precise value remains
+$[E+3081003/2^{109},\mathtt{pairOneB}]$. The moving witness tightens
+the upper bound to $\mathtt{movingOneB}$. The precise value of $F$ remains
 unknown. A [fixed witness](../rational-427-verdict/README.md#a-single-persistent-miss)
 misses a drop at 428 for all $c\ge F$.
 
@@ -122,9 +124,11 @@ witness `macroMissThree` also fits. The [half verdict theorem](../rational-half-
 proves agreement at an individual positive $p$ exactly when $p\ge429$
 throughout $G\le c\le1/2$. The [two newer witnesses](../rational-pair-verdict/README.md)
 extend this equivalence down to $C_7=\mathtt{pairSevenB}<L$, so it also
-holds on $[L,G)$. On $[C_1,C_7)$ with $C_1=\mathtt{pairOneB}$, 429 is
-the least cutoff and only the 22 entries of `pairExceptions` remain
-possible below 429. Membership alone does not prove agreement.
+holds on $[L,G)$. The [moving witnesses](../rational-precision-brackets/README.md)
+extend the individual equivalence to $\mathtt{movingThreeB}<\mathtt{pairOneB}$.
+On $[\mathtt{movingOneB},\mathtt{movingThreeB})$, 429 is the least
+cutoff and only 425 and 426 remain possible below it. Neither has been
+shown sufficient there.
 
 ## Independent controls
 

@@ -40,9 +40,10 @@ $$
 Here $M=54853647272552751427537703010347$, $L=M+1$ and
 $U=63281117963393211722715424012369$. The two upper bounds are sharp
 for the explicit witnesses [One](../rational-pair-verdict/README.md)
-and [false428](../rational-false-428/README.md) respectively. Neither
-global index is computed. Whether either explicit witness attains its
-global threshold remains open. The [427-bit extension](../rational-427-extension/README.md)
+and [false428](../rational-false-428/README.md) respectively. The [moving witness](../rational-precision-brackets/README.md)
+gives $F\le\mathtt{movingOneB}<C_1$, so One cannot attain $F$.
+Neither global index is computed. Whether $P=\mathtt{false428B}$ remains open.
+The [427-bit extension](../rational-427-extension/README.md)
 proves universal agreement for every $p\ge427$ below $\mathtt{first428E}$,
 including $D=\mathtt{compactGuardNext}(2/5)$. With $E=\mathtt{first428E}$,
 the [step-three range proof](../rational-three-range-verdict/README.md) gives

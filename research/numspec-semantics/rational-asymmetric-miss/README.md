@@ -89,25 +89,17 @@ The [upper theorem](../rational-high-verdict/README.md) gives agreement
 from 429 bits for $c\le1/2$. The
 [two-witness theorem](../rational-pair-verdict/README.md) gives a least
 individual precision of 429 for $C_7\le c\le1/2$ with $C_7=$ `pairSevenB`.
-On $A\le c<C_7$ these results bound the least precision between 320 and 429.
-The guard $A$ is the first bound admitting this witness. Its optimality
-for a 320-bit lower bound is open. On $B\le c<A$ the
-[earlier 235-bit lower bound](../rational-compact-miss/README.md)
-still applies, with $B$ defined there as `compactMissB`.
-Put $D=\mathtt{compactGuardNext}(2/5)$ and $E=\mathtt{first428E}$,
-so $2/5<D<E<A$. The [427-bit extension](../rational-427-extension/README.md)
-gives $[235,427]$ for the least individual agreeing precision on
-$B\le c<E$. The [427-bit range theorem](../rational-57-verdict/README.md)
-extends the upper bound to $c<E+3081003/2^{109}$. Since $A=E+2^{-109}$,
-the bracket is $[235,427]$ for $B\le c<A$, $[320,427]$ for
-$A\le c<E+3081003/2^{109}$ and $[320,428]$ for $E+3081003/2^{109}\le c<F$.
+The guard $A$ is the first bound admitting this witness. Other witnesses
+already require at least 320 bits at $\mathtt{middleSpuriousGuard}<2/5$ and 405 at
+$\mathtt{earlySpuriousGuard}<2/5$.
 
-The [step-three range proof](../rational-three-range-verdict/README.md) places the first 428-bit failure
-at some $F\in[E+3081003/2^{109},C_1]$ with
-$C_1=\mathtt{pairOneB}$. For $F\le c\le1/2$, 429 is the least cutoff.
-On $[C_1,C_7)$ the only remaining candidates for agreement below 429
-are the 22 [listed precisions](../rational-pair-verdict/README.md#kernel-results).
-The list gives a necessary condition only.
+Write $E=\mathtt{first428E}$, $r=3/2^{109}$ and $L=E+1027001r$.
+The [427-bit range theorem](../rational-57-verdict/README.md) supplies
+the upper bound below $L$. The [precision brackets](../rational-precision-brackets/README.md)
+give $[405,427]$ for $A\le c<E+r$, $[423,427]$ for $E+r\le c<E+2r$
+and $[424,427]$ for $E+2r\le c<L$. The first 428-bit failure satisfies
+$L\le F\le\mathtt{movingOneB}$. Through $1/2$, 429 is the least cutoff
+from $F$ and the least individual precision from $\mathtt{movingThreeB}$.
 
 ## Independent controls
 

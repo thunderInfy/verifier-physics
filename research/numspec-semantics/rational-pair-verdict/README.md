@@ -90,8 +90,11 @@ The [boundary proof](../rational-E-verdict/README.md) improves the
 lower bound to $\mathtt{first428E}+3/2^{109}$.
 For $c\le1/2$ the least cutoff is 429 exactly when $c\ge F$.
 The [persistent miss](../rational-427-verdict/README.md#a-single-persistent-miss)
-starts at $F$ itself. The sample `pairOne` proves $F\le C_1$. Whether equality holds is open.
-Whether $C_7$ is optimal for the least individual precision remains open.
+starts at $F$ itself. The [moving witnesses](../rational-precision-brackets/README.md)
+give $F\le\mathtt{movingOneB}<\mathtt{movingThreeB}<C_1$. They prove
+the individual equivalence from $\mathtt{movingThreeB}$ through $1/2$.
+This excludes all 22 entries even at $C_1$ and preserves the earlier
+necessary condition.
 
 ## Constructing the samples
 

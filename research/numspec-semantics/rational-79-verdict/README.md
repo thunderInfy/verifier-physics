@@ -40,11 +40,11 @@ the arithmetic in the two updates. It tests for a strict drop.
 | `compactDyadic_427_mem_through_79` | $427\in\mathtt{compactDyadicPrecisions}\ c$ for $c<E+3U$ |
 | `compactDyadic_427_bracket_through_79` | A least agreeing precision exists in $[235,427]$ for $\mathtt{compactMissB}\le c<E+3U$ |
 
-The [235-bit lower bound](../rational-compact-miss/README.md) applies
-up to the [asymmetric guard](../rational-asymmetric-miss/README.md)
-$A=E+U$. For $A\le c<E+3U$ the stronger lower bound gives
-**[320, 427]**. Thus the step-seven product lies below $A$ and the
-step-nine product lies above it. See the [guide](../README.md#bounds-for-one-precision)
+The step-seven product lies below the [asymmetric guard](../rational-asymmetric-miss/README.md)
+$A=E+U$ and the step-nine product lies above it. Both fall in the
+[stronger bracket](../rational-precision-brackets/README.md) **[405, 427]**
+for $\mathtt{earlySpuriousGuard}\le c<E+3U$.
+See the [guide](../README.md#bounds-for-one-precision)
 for the larger ranges. The argument uses no monotonicity in precision.
 
 ## Proof

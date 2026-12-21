@@ -29,16 +29,19 @@ at least 320 bits for $c\ge A$ with $A=$ `asymmetricGuard`.
 The [macro witnesses](../rational-half-verdict/README.md) give a least
 precision of 429 on $\mathtt{macroMissB}\le c\le1/2$. The
 [two smaller witnesses](../rational-pair-verdict/README.md) extend this
-down to $\mathtt{pairSevenB}$. Write $D=\mathtt{compactGuardNext}(2/5)$.
-The [first failing guard](../rational-first-428/README.md) $F$ satisfies
-$2/5<D<E=\mathtt{first428E}<A=E+2^{-109}<E+15/2^{110}<E+3081003/2^{109}\le F\le\mathtt{pairOneB}$
-by the [step-three range proof](../rational-three-range-verdict/README.md).
-The [427-bit range theorem](../rational-57-verdict/README.md) gives
-$[235,427]$ for $B\le c<A$. With the [asymmetric lower bound](../rational-asymmetric-miss/README.md)
-the bracket is $[320,427]$ for $A\le c<E+3081003/2^{109}$ and
-$[320,428]$ for $E+3081003/2^{109}\le c<F$. For $F\le c\le1/2$,
-429 is the least cutoff guaranteeing agreement at every higher precision
-and at the cutoff itself.
+down to $\mathtt{pairSevenB}$. The [moving witnesses and precision brackets](../rational-precision-brackets/README.md)
+extend the result to $\mathtt{movingThreeB}\le c\le1/2$.
+Put $E=\mathtt{first428E}$, $r=3/2^{109}$ and $L=E+1027001r$.
+The [first failing guard](../rational-first-428/README.md) satisfies
+$L\le F\le\mathtt{movingOneB}<\mathtt{movingThreeB}$.
+For $F\le c\le1/2$, 429 is the least uniform cutoff. On
+$[\mathtt{movingOneB},\mathtt{movingThreeB})$ only 425 and 426 remain
+possible below 429. The proof leaves both open.
+
+Below $L$ the [427-bit range theorem](../rational-57-verdict/README.md)
+bounds the least precision from above. The lower bound reaches 405
+already at $\mathtt{earlySpuriousGuard}$, 423 at $E+r$ and 424 at $E+2r$.
+For $L\le c<F$ the bracket is $[424,428]$.
 
 For each $1/3\le c\le1/2$,
 [exact recovery of every admissible update](../rational-dyadic-guard/README.md)

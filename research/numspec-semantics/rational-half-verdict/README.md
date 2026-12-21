@@ -95,7 +95,10 @@ miss at 428 alone cannot exclude agreement at 427. Since
 $\mathtt{pairSevenB}<L$, the newer result also settles the least
 individual precision at 429 throughout $[L,G)$. The
 [first guard proof](../rational-first-428/README.md) gives a first
-failure $F\le\mathtt{pairOneB}$ at 428 bits. Every $p\ge428$ agrees
+failure $F$ at 428 bits. The [moving witnesses](../rational-precision-brackets/README.md)
+give $F\le\mathtt{movingOneB}<\mathtt{movingThreeB}<\mathtt{pairOneB}$
+and settle the individual minimum from $\mathtt{movingThreeB}$ through $1/2$.
+Every $p\ge428$ agrees
 for $c<F$. For $F\le c\le1/2$, 429 is the least cutoff. The
 [persistent miss theorem](../rational-427-verdict/README.md#a-single-persistent-miss)
 gives a single exact drop missed at 428 bits for every $c\ge F$.
