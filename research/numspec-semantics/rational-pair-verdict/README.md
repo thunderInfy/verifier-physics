@@ -93,6 +93,8 @@ The [persistent miss](../rational-427-verdict/README.md#a-single-persistent-miss
 starts at $F$ itself. The [moving witnesses](../rational-precision-brackets/README.md)
 give $F\le\mathtt{movingOneB}<\mathtt{movingThreeB}<C_1$. They prove
 the individual equivalence from $\mathtt{movingThreeB}$ through $1/2$.
+The [Low proof](../rational-moving-low/README.md) extends the equivalence
+down to $\mathtt{movingOneB}$.
 This excludes all 22 entries even at $C_1$ and preserves the earlier
 necessary condition.
 

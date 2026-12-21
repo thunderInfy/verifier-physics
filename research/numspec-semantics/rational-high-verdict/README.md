@@ -34,9 +34,10 @@ extend the result to $\mathtt{movingThreeB}\le c\le1/2$.
 Put $E=\mathtt{first428E}$, $r=3/2^{109}$ and $L=E+1027001r$.
 The [first failing guard](../rational-first-428/README.md) satisfies
 $L\le F\le\mathtt{movingOneB}<\mathtt{movingThreeB}$.
-For $F\le c\le1/2$, 429 is the least uniform cutoff. On
-$[\mathtt{movingOneB},\mathtt{movingThreeB})$ only 425 and 426 remain
-possible below 429. The proof leaves both open.
+For $F\le c\le1/2$, 429 is the least uniform cutoff.
+The [Low witness](../rational-moving-low/README.md) excludes 425 and
+426 as well, giving least individual precision 429 throughout
+$\mathtt{movingOneB}\le c\le1/2$.
 
 Below $L$ the [427-bit range theorem](../rational-57-verdict/README.md)
 bounds the least precision from above. The lower bound reaches 405

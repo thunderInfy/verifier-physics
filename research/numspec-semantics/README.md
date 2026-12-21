@@ -162,13 +162,14 @@ checks both lists and the proof.
 Let `N = 10^32` and `C = N/(3N − 2)`. Fix a rational bound c and choose
 one precision p for all inputs. The table assumes compact dyadic states
 and steps for the local Rusanov update. Write
+`H₁ = movingOneB = 259614842926741382344493190971046/2^109`,
 `K = movingThreeB = 259614842926741388058584580835635/2^109` and
 `C₇ = pairSevenB = 259614854461831024754826741242727/2^109`.
 
 | Guarantee and replay | Least p | Range proved for each rational c |
 | --- | --- | --- |
 | [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-state-classification/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ C |
-| [Rounded and exact refutation checks agree on every witness near half CFL](rational-precision-brackets/README.md) | **429** | K ≤ c ≤ 1/2 |
+| [Rounded and exact refutation checks agree on every witness near half CFL](rational-moving-low/README.md) | **429** | H₁ ≤ c ≤ 1/2 |
 | [Exact update H on every admissible triple](rational-dyadic-guard/README.md#offline-replay-and-trust) | **430** | 1/3 ≤ c ≤ 1/2 |
 
 The fixed grid above rounds only outputs, with ties upward.
@@ -428,13 +429,16 @@ At 235 bits the checker detects that decrease. For the
 * `E = r · N₃ = 259614842926741381426524816461007/2^109` and `L = r · (N₃ + 1,027,001)`
 * `J = middleSpuriousGuard = E − 2745343095267/2^111` and `G = earlySpuriousGuard = E − 25/2^111`
 * `A = asymmetricGuard = E + 2^(−109)` and `C₁ = pairOneB = r · Nₘₐₓ`
+* `Low = movingLowB = E + 25087150853441r`
 * `H₁ = movingOneB = E + 305989458170013r` and `K = movingThreeB = E + 2210686588124876r`.
 
 The guards satisfy **B < J < G < 2/5 < D < E < A < E + r < E + 2r < L ≤ F ≤ H₁ < K < C₁ < C₇ < 21/50 < 1/2**.
 Within this chain, the earlier products satisfy
 **E + 2^(−110) < A < E + 3/2^110 < E + r < E + 4/2^109 < E + 2r < E + 5r/2 < L**.
-Either interval adjacent to F in the table may be empty. Throughout
-**L ≤ c < H₁**, agreement at 428 holds exactly when **c < F = r · n**.
+Separately, **L < Low < H₁**. The order of Low and F is unknown.
+Throughout **L ≤ c < H₁**, individual agreement at 427 remains open.
+At 428, agreement holds exactly when **c < F = r · n**. Thus 428 is
+excluded as an individual precision for every c ≥ F.
 
 | Guard | Necessary at one positive p | Sufficient | Uniform cutoff |
 | --- | --- | --- | --- |
@@ -443,10 +447,9 @@ Either interval adjacent to F in the table may be empty. Throughout
 | G ≤ c < E + r | [p ≥ 405](rational-precision-brackets/README.md#four-brackets) | p ≥ 427 | 427 suffices |
 | E + r ≤ c < E + 2r | [p ≥ 423](rational-three-exclusions/README.md) | p ≥ 427 | 427 suffices |
 | E + 2r ≤ c < L | [p ≥ 424](rational-three-exclusions/README.md) | p ≥ 427 | 427 suffices |
-| L ≤ c < F | p ≥ 424 | p ≥ 428 | 428 suffices |
-| F ≤ c < H₁ | p ≥ 424, excluding 428 | p ≥ 429 | 429 least |
-| H₁ ≤ c < K | p = 425, p = 426 or p ≥ 429 | p ≥ 429 | 429 least |
-| K ≤ c ≤ 1/2 | [p ≥ 429](rational-precision-brackets/README.md#two-429-bit-results) | p ≥ 429 | 429 least |
+| L ≤ c < Low | p ≥ 424 | p ≥ 429, also 428 if c < F | 428 suffices if c < F, otherwise 429 least |
+| Low ≤ c < H₁ | [p ≥ 427](rational-moving-low/README.md#which-precisions-fail) | p ≥ 429, also 428 if c < F | 428 suffices if c < F, otherwise 429 least |
+| H₁ ≤ c ≤ 1/2 | [p ≥ 429](rational-moving-low/README.md) | p ≥ 429 | 429 least |
 
 For c < L the first five rows bound the **least individual precision**
 between the necessary lower bound and 427. They leave open whether the
@@ -457,14 +460,19 @@ The [early witnesses](rational-early-spurious/README.md) raise the lower
 bound to 405 at G once the middle witnesses exclude 214 through 319
 and the quarter bound excludes smaller precisions.
 
-At H₁, `movingOne` misses at 424, 427 and 428. Its miss at 428 rules
-out every smaller cutoff. At K, `movingThree` also fits and misses at
-425 and 426. Neither precision is proved to work on [H₁, K).
+From Low onward, [`movingLow`](rational-moving-low/README.md) misses
+at 424, 425 and 426. At H₁, `movingOne` misses at 424, 427 and 428.
+Its miss at 428 alone rules out every smaller cutoff. Together with the
+lower bound of 424, the two witnesses exclude every individual precision
+below 429 there. The [earlier proof at K](rational-precision-brackets/README.md#two-429-bit-results)
+uses `movingThree` at 425 and 426. Neither argument determines the
+smallest guard for the individual result.
+
 The [earlier 22-entry list](rational-pair-verdict/README.md#kernel-results)
 `pairExceptions` remains a necessary condition below 429 from C₁.
 Its entries are
 `323, 330, 331, 337, 341, 342, 357, 358, 366, 375, 378, 379, 389, 393, 397, 398, 403, 407, 408, 419, 425, 426`.
-Since K < C₁, the moving witnesses now exclude the entire list there.
+Since H₁ < C₁, the new lower bound excludes the entire list there.
 
 The [macro bounds](rational-macro-miss/README.md) remain valid special
 cases. Write `Lₘ = macroMissOneB = 3 · 94679542947864866473235408207840/2^109`

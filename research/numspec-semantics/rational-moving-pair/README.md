@@ -48,6 +48,11 @@ These are sufficient guards for the displayed witnesses. The 429-bit
 column is a control for these two inputs. The argument neither locates
 the first possible miss nor extends the table to other precisions.
 
+The [Low witness](../rational-moving-low/README.md) has the same gap
+row as `movingThree` and fits before $\mathtt{movingOneB}$. Together
+with `movingOne` it gives the full 424 through 428 exclusion already at
+$\mathtt{movingOneB}$, preserving the earlier result at $\mathtt{movingThreeB}$.
+
 ## Public theorems in `NumSpec.Edge`
 
 ```lean

@@ -98,6 +98,8 @@ individual precision at 429 throughout $[L,G)$. The
 failure $F$ at 428 bits. The [moving witnesses](../rational-precision-brackets/README.md)
 give $F\le\mathtt{movingOneB}<\mathtt{movingThreeB}<\mathtt{pairOneB}$
 and settle the individual minimum from $\mathtt{movingThreeB}$ through $1/2$.
+The [Low proof](../rational-moving-low/README.md) gives the same minimum
+of 429 down to $\mathtt{movingOneB}$.
 Every $p\ge428$ agrees
 for $c<F$. For $F\le c\le1/2$, 429 is the least cutoff. The
 [persistent miss theorem](../rational-427-verdict/README.md#a-single-persistent-miss)

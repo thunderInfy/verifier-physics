@@ -127,8 +127,9 @@ extend this equivalence down to $C_7=\mathtt{pairSevenB}<L$, so it also
 holds on $[L,G)$. The [moving witnesses](../rational-precision-brackets/README.md)
 extend the individual equivalence to $\mathtt{movingThreeB}<\mathtt{pairOneB}$.
 On $[\mathtt{movingOneB},\mathtt{movingThreeB})$, 429 is the least
-cutoff and only 425 and 426 remain possible below it. Neither has been
-shown sufficient there.
+cutoff. The [Low witness](../rational-moving-low/README.md) excludes
+the remaining candidates 425 and 426, making 429 the least individual
+precision there too.
 
 ## Independent controls
 

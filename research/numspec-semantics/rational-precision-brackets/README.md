@@ -82,12 +82,17 @@ failure at $L$ is neither proved nor excluded.
   through $1/2$ the least cutoff is 429 exactly when $F\le c$.
 * **Individual precision.** For $H_1\le c$, `compactDyadic_moving_candidates`
   leaves only 425, 426 or $p\ge429$ for positive agreeing $p$. The first
-  moving witness misses at 424, 427 and 428. Neither 425 nor 426 is
-  established to work on $[H_1,K)$. For $K\le c$ the second witness also
+  moving witness misses at 424, 427 and 428. For $K\le c$ the second witness also
   fits, so `compactDyadic_moving_lower` requires $p\ge429$.
   Only with $c\le1/2$ do we use the [upper theorem](../rational-high-verdict/README.md)
   to obtain `compactDyadic_moving_iff` and `compactDyadic_moving_least`,
   giving the equivalence and `IsLeast (compactDyadicPrecisions c) 429`.
+
+The [Low witness](../rational-moving-low/README.md) excludes 424 through
+426 from $\mathtt{movingLowB}$ onward. Since
+$L<\mathtt{movingLowB}<H_1$, this removes both remaining candidates
+on $[H_1,K)$. The least individual precision is therefore 429 throughout
+$[H_1,1/2]$. The order of $F$ and $\mathtt{movingLowB}$ remains open.
 
 These guards are sufficient for the respective conclusions. The results
 do not establish different optimal guards. The earlier

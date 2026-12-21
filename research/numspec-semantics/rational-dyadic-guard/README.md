@@ -92,8 +92,9 @@ covers every `p ≥ 427` for `c < first428E`.
 The [427-bit range theorem](../rational-57-verdict/README.md) reaches
 `c < first428E + 3081003/2^109` from 427 bits.
 The [least single agreeing precision](../rational-precision-brackets/README.md)
-is 429 from `movingThreeB` through 1/2. The least uniform cutoff is already
-429 from `movingOneB` through 1/2, including the
+is 429 from `movingThreeB` through 1/2. The [Low proof](../rational-moving-low/README.md)
+extends this to `movingOneB`. Both the individual minimum and the least
+uniform cutoff are 429 from `movingOneB` through 1/2, including the
 [macro range](../rational-half-verdict/README.md). These verdict results give no CFL
 monotonicity result. The model uses
 separate binary operations, ties to even and unbounded exponents.

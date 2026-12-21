@@ -111,11 +111,15 @@ in precision.
 | $E\le c<E+1027001r$ | Agreement | [427 suffices](../rational-57-verdict/README.md) | Every $p\ge427$ agrees |
 | $E+1027001r\le c<F$ | Agreement | 428 suffices | Every $p\ge428$ agrees |
 | $F\le c<H_1$ | Miss | Least is 429 | Every $p\ge429$ agrees, $p<424$ excluded |
-| $H_1\le c<K$ | Miss | Least is 429 | Every $p\ge429$ agrees, only 425 and 426 possible below |
-| $K\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |
+| $H_1\le c\le1/2$ | Miss | Least is 429 | Agreement iff $p\ge429$ |
 
 The [moving witnesses](../rational-precision-brackets/README.md#two-429-bit-results)
-give the last two rows. The proof leaves 425 and 426 open on $[H_1,K)$.
+give the individual equivalence from $K$. The [Low witness](../rational-moving-low/README.md)
+excludes 424 through 426 from $\mathtt{movingLowB}$, extending the
+equivalence down to $H_1$. Throughout $E+1027001r\le c<H_1$ the
+necessary bound is 424, rising to 427 at $\mathtt{movingLowB}$.
+Individual agreement at 427 and the order of $\mathtt{movingLowB}$
+and $F$ remain open.
 The [earlier candidate list](../rational-pair-verdict/README.md#kernel-results)
 is still necessary below 429 from $C_1$, where all its entries are now excluded.
 [Exact recovery](../rational-dyadic-guard/README.md)

@@ -100,6 +100,8 @@ give $[405,427]$ for $A\le c<E+r$, $[423,427]$ for $E+r\le c<E+2r$
 and $[424,427]$ for $E+2r\le c<L$. The first 428-bit failure satisfies
 $L\le F\le\mathtt{movingOneB}$. Through $1/2$, 429 is the least cutoff
 from $F$ and the least individual precision from $\mathtt{movingThreeB}$.
+The [Low proof](../rational-moving-low/README.md) extends the individual
+result to $\mathtt{movingOneB}$.
 
 ## Independent controls
 

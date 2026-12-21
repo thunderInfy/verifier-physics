@@ -88,7 +88,9 @@ $p\ge428$ and $c<\mathtt{first428E}+3081003/2^{109}$.
 The [stronger bounds](../rational-precision-brackets/README.md) already
 exclude 235 from $\mathtt{middleSpuriousGuard}$ onward. Sufficiency of
 235 remains unresolved on $B\le c<\mathtt{middleSpuriousGuard}$.
-For $\mathtt{movingThreeB}\le c\le1/2$ the least precision is 429.
+The least precision is 429 from $\mathtt{movingThreeB}$ through $1/2$.
+The [Low proof](../rational-moving-low/README.md) extends this down to
+$\mathtt{movingOneB}$.
 
 For $C=N/(3N-2)$ the [exact compact threshold](../rational-compact-exact/README.md)
 satisfies $C<M\le B$. The sample gives only an upper bound on $M$.

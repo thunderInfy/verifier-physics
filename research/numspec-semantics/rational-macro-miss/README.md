@@ -52,6 +52,8 @@ the single-precision equivalence from $\mathtt{pairSevenB}$ through
 $1/2$, including the full interval from `macroMissOneB` to $B$.
 The [moving witnesses](../rational-precision-brackets/README.md)
 extend that equivalence to $\mathtt{movingThreeB}\le c\le1/2$.
+The [Low witness](../rational-moving-low/README.md) extends it further
+to $\mathtt{movingOneB}\le c\le1/2$.
 The [first failing guard](../rational-first-428/README.md) gives the
 exact lower endpoint for the least cutoff of 429 through $1/2$.
 A [single compact witness](../rational-427-verdict/README.md#a-single-persistent-miss)
