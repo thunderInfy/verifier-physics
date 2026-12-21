@@ -99,10 +99,14 @@ $[\max(\mathrm{Low},F),1/2]$ contains $[H_1,1/2]$.
 | $F_{427}\le c<F$ | 428 |
 | $F\le c$ | 429 |
 
-On $[L,\mathrm{Low})$ the necessary bound of 424 still applies.
-If $F\le c<\mathrm{Low}$, 429 is the least cutoff, but the two
-failures alone cannot exclude lower individual precisions. These
-statements concern verdicts. [Exact recovery](../rational-dyadic-guard/README.md)
+The [424-bit agreement theorem](../rational-range-424/README.md)
+gives both minima equal to 424 on $[E+2r,L)$. The Low misses bound
+the [first failures at 424–426](../rational-range-424/Range424Corollaries.lean#L10)
+from above. Each lies in $[L,\mathrm{Low}]$. Together with the paired
+thresholds they [determine both minima](../rational-range-424/README.md#both-minima-through-one-half)
+also on $[L,\mathrm{Low})$. If $F\le c<\mathrm{Low}$, 429 is the least
+cutoff and any individual success below it must be at 424, 425 or 426.
+These statements concern verdicts. [Exact recovery](../rational-dyadic-guard/README.md)
 requires 430 bits from $1/3$ through half.
 
 ## Controls and replay

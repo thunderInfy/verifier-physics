@@ -51,9 +51,15 @@ at $E+2r$.
 
 The private `bracket_of_lower` applies the necessary bound to the least
 member supplied by [`compactDyadic_427_range_bracket`](../rational-57-verdict/Range57Agreement.lean).
-That theorem supplies the upper bound 427. The proof assumes no monotonicity
-in precision. The lower endpoint need not be known to work, and these
-guards need not be the earliest possible.
+That theorem supplies the original upper bound 427. The proof assumes
+no monotonicity in precision.
+
+The [424-bit agreement theorem](../rational-range-424/Range424Corollaries.lean#L3)
+lowers the upper bound in all four brackets to 424. The last bracket
+therefore closes at **424**, also the [least uniform cutoff](../rational-range-424/Range424Corollaries.lean#L21)
+on $[E+2r,L)$. At and above $L$ through half, [five first failures](../rational-range-424/README.md#both-minima-through-one-half)
+determine the least individual precision and cutoff. Their numerical
+indices remain unknown.
 
 ## The first failure at 428
 
