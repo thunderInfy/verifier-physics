@@ -160,10 +160,20 @@ checks both lists and the proof.
 ## Verdict agreement and exact recovery on compact dyadic inputs
 
 Let `N = 10^32` and `C = N/(3N − 2)`. Fix a rational bound c and choose
-one precision p for all inputs. The table assumes compact dyadic states
-and steps for the local Rusanov update. Write `r = 3/2^109`,
-`E = r · first428Lower` and `L = E + 1027001r`. At **every rational
-c < L**, [all precisions from 424 agree](rational-range-424/Range424Corollaries.lean#L3).
+one precision p for all inputs. Agreement means that both checks give
+the same verdict on every compact dyadic witness for the local Rusanov
+update. A uniform cutoff requires agreement at every precision from
+that point up. Write `r = 3/2^109`, `E = r · first428Lower`,
+`L = E + 1027001r` and
+[`Q = range424Next = L + 8070558/2^114`](rational-range-424/Range424Contact.lean#L3).
+
+For **c < E + r**, [every p ≥ 422 agrees](rational-range-422/Range422Agreement.lean#L27).
+This bounds both minima from above. At **c ≥ E + 3r/4**, a
+[false drop at 406 bits](rational-range-422/Range406Spurious.lean#L49)
+forces every uniform cutoff to be at least 407. On [E + 3r/4, E + r),
+the [lower bound for one agreeing precision](#bounds-for-one-precision)
+remains 405. Whether 405 works for every witness is open.
+
 The first failing guards at
 427 and 428 bits are [F₄₂₇ and F](rational-paired-verdict/README.md).
 Write `Low = movingLowB`,
@@ -174,7 +184,8 @@ Write `Low = movingLowB`,
 | Guarantee and replay | Least p | Range proved for each rational c |
 | --- | --- | --- |
 | [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-state-classification/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ C |
-| [Verdict agreement and uniform cutoff](rational-range-424/README.md) | **424** | E + 2r ≤ c < L |
+| [Verdict agreement and uniform cutoff](rational-range-423/Range423Agreement.lean#L39) | **423** | E + r ≤ c < E + 2r |
+| [Verdict agreement and uniform cutoff](rational-range-424/Range424Next.lean#L12) | **424** | E + 2r ≤ c < Q |
 | [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **427** | Low ≤ c ≤ 1/2 and c < F₄₂₇ |
 | [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **428** | Low ≤ c ≤ 1/2 and F₄₂₇ ≤ c < F |
 | [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **429** | Low ≤ c ≤ 1/2 and F ≤ c |
@@ -183,8 +194,8 @@ Write `Low = movingLowB`,
 Only the 427 and 428 rows may be empty. We know F₄₂₇ ≤ F ≤ H₁ < 1/2
 and Low < H₁, so the 429 row [max(Low, F), 1/2] contains [H₁, 1/2].
 How Low compares with either paired threshold remains unknown.
-In the gap [L, Low), [five first failures determine both minima](rational-range-424/README.md#both-minima-through-one-half).
-Their numerical values and whether the minima ever differ remain open.
+In [Q, Low), [five first failures determine both minima](rational-range-424/README.md#both-minima-through-one-half).
+The five numerical thresholds and whether the minima ever differ there remain open.
 
 The fixed grid above rounds only outputs, with ties upward.
 Here [each arithmetic operation](rational-operation-rounding/README.md#inputs-and-arithmetic)
@@ -296,17 +307,22 @@ to separate the updates or to rule out the change.
 
 ### Agreement at and beyond E
 
-Write U = 2^(−109), r = 3U and E = first428E. The
-[427-bit range theorem](rational-57-verdict/README.md) proves agreement on every
+Write U = 2^(−109), r = 3U and E = first428E. Agreement at
+[422 bits](rational-range-422/Range422Agreement.lean#L3) holds exactly for c < E + r,
+and at [423 bits](rational-range-423/Range423Agreement.lean#L3) exactly for
+c < E + 2r. [Every p ≥ 424 agrees below Q](rational-range-424/Range424Next.lean#L3),
+including at L.
+
+The earlier [427-bit range theorem](rational-57-verdict/README.md) proves agreement on every
 compact dyadic witness for **every p ≥ 427 and c < E + 3081003U**.
 This is the same open interval as the [428-bit theorem](rational-three-range-verdict/README.md).
 It includes E + 15U/2 at seven, E + 8U at five and rT for
-T = first428Lower + 1,027,000. The next step-three product r(T + 1)
-is excluded. For **E + 6U ≤ c < E + 3081003U**, the [least individual
-precision and least uniform cutoff](rational-range-424/Range424Corollaries.lean#L21)
-are both **424**.
+T = first428Lower + 1,027,000. Those proofs stop short of r(T + 1) = L.
+The original [424-bit bound](rational-range-424/Range424Corollaries.lean#L3)
+also used c < L. It gave [both minima equal to 424](rational-range-424/Range424Corollaries.lean#L21)
+on [E + 6U, L). The extended result covers [E + 2r, Q).
 
-At step three, compactness brings each passing box back to rT.
+At step three below L, compactness brings each passing box back to rT.
 The [427-bit reduction](rational-three-427-verdict/README.md#step-three)
 uses the error and output grid to show that disagreement requires
 a small neighbor and an exact change Δ with −2q ≤ Δ < 0, where q = 2^(−323).
@@ -353,15 +369,16 @@ interval **c < E** and characterizes the exact boundary.
 Set `r = 3/2^109`, `N₃ = 86538280975580460475508272153669` and
 `Nₘₐₓ = 86538281479608847961524266048709`. There is a first failing guard
 **F = r · n**. The grid proof gives N₃ ≤ n ≤ Nₘₐₓ. Its persistent witness
-has step r. [`First428.range_lower`](rational-three-range-verdict/ThreeRangeVerdict.lean)
-raises the lower bound. The [moving pair](rational-moving-pair/README.md)
-misses a drop at H₁ = `movingOneB`. Thus F ≤ H₁, and
-[`First428.moving_bounds`](rational-precision-brackets/PrecisionBrackets.lean)
-gives **N₃ + 1,027,001 ≤ n ≤ N₃ + 305,989,458,170,013**.
+has step r. The [moving pair](rational-moving-pair/README.md) misses a
+drop at H₁ = `movingOneB`. Thus F ≤ H₁. The earlier
+[`First428.moving_bounds`](rational-precision-brackets/PrecisionBrackets.lean#L79)
+and the stronger [`First428.range424_next_lower`](rational-range-424/Range424Next.lean#L37)
+give **N₃ + 1,027,001 + 84,069 ≤ n ≤ N₃ + 305,989,458,170,013**.
 The exact index remains open.
 
-If n were below the lower bound, the persistent witness would miss a drop at
-r · (N₃ + 1,027,000). A changed update forces a neighbor of magnitude
+The earlier [`First428.range_lower`](rational-three-range-verdict/ThreeRangeVerdict.lean#L248)
+rules out n ≤ N₃ + 1,027,000. Otherwise the persistent witness would miss
+a drop at r · (N₃ + 1,027,000). A changed update forces a neighbor of magnitude
 below 5/4. The [signed exact drop](rational-three-range-verdict/README.md#signed-exact-drop)
 then exceeds twice 2^(−323) in magnitude. Each update changes by at most
 2^(−323), so the rounded comparison still detects the drop.
@@ -417,12 +434,14 @@ The two endpoint errors depend on residues modulo 32. The integer
 constraints force opposite residues in the only remaining case, an
 exact tie. Equal errors then preserve the tie.
 
-At each of 424, 425 and 426 bits there is a [least failing rational
-guard](rational-range-424/Range424Corollaries.lean#L10) in [L, Low] on
-the 2^(−114) grid. A [fixed witness](rational-range-424/Range424First.lean#L56)
-fails there and at every larger guard. The grid index is divisible by
-its step numerator k. A new coordinate can enter at L, but no failure
-there has been established.
+At each p from 424 through 426 there is a [least failing rational
+guard](rational-range-424/Range424Corollaries.lean#L10) Fₚ = i/2^114 in
+[Q, Low]. The [index bound](rational-range-424/Range424Next.lean#L23) is
+`96(N₃ + 1,027,001) + 8,070,558 ≤ i ≤ 2^114 · Low`.
+A [fixed witness](rational-range-424/Range424First.lean#L56) fails there
+and at every larger guard. Its step numerator k divides i.
+[New coordinates enter at Q](rational-range-424/README.md#from-the-closed-guard-to-the-next-coordinate).
+Whether any of these three precisions fails at Q remains open.
 
 ### The first failure at 427 bits
 
@@ -430,7 +449,11 @@ For every rational c, the [paired thresholds](rational-paired-verdict/README.md)
 give agreement at 427 iff **c < F₄₂₇** and at 428 iff **c < F**. Write
 `S = first428Lower = N₃` and `L = r · (S + 1,027,001)`. Then
 
-**L ≤ F₄₂₇ = m/2^110 ≤ F = r · n ≤ H₁**.
+**L < Q < F₄₂₇ = m/2^110 ≤ F = r · n ≤ H₁**.
+
+The [improved lower bound](rational-range-424/Range424Next.lean#L30) and
+[paired upper bound](rational-paired-verdict/PairedFirst.lean#L27) give
+`6(S + 1,027,001) + 504,410 ≤ m ≤ 6n`.
 
 At step r through H₁ the [two rounded checks coincide](rational-paired-verdict/PairedComparison.lean#L134).
 The updates can differ. With increasing centers, either rounded drop
@@ -448,8 +471,7 @@ The last step allows half-integer coordinates. A [fixed witness](rational-paired
 disagrees from F₄₂₇ onward. Its direction is unspecified. If F₄₂₇ < F,
 [only five or seven](rational-paired-verdict/PairedFirst.lean#L66) can fail
 at F₄₂₇, even when 6 also divides m. Neither index is computed.
-Only **L ≤ c < F** can still be uncertain at 427, and that interval
-may be empty.
+At 427, agreement holds through Q and failure is certain from F onward.
 
 ### The first spurious drop at 428 bits
 
@@ -482,18 +504,19 @@ For every c ≥ B, agreement on all compact dyadic witnesses
 [requires at least **235 bits**](rational-compact-miss/README.md).
 The sample’s exact decrease rounds to a tie from 214 through 234 bits.
 At 235 bits the checker detects that decrease. For the
-[stronger bounds](rational-precision-brackets/README.md), write
+[stronger bounds](rational-precision-brackets/README.md#improved-bounds-for-one-precision-and-a-cutoff), write
 
 * `E = r · N₃ = 259614842926741381426524816461007/2^109` and `L = r · (N₃ + 1,027,001)`
 * `J = middleSpuriousGuard = E − 2745343095267/2^111` and `G = earlySpuriousGuard = E − 25/2^111`
-* `A = asymmetricGuard = E + 2^(−109)` and `C₁ = pairOneB = r · Nₘₐₓ`
+* `A = asymmetricGuard = E + 2^(−109)` and [`spurious406Guard`](rational-range-422/Range406Spurious.lean#L3) `= E + 3r/4`
+* `Q = L + 8070558/2^114` and `C₁ = pairOneB = r · Nₘₐₓ`
 * `Low = movingLowB = E + 25087150853441r`
 * `H₁ = movingOneB = E + 305989458170013r` and `K = movingThreeB = E + 2210686588124876r`.
 
-The guards satisfy **B < J < G < 2/5 < D < E < A < E + r < E + 2r < L ≤ F₄₂₇ ≤ F ≤ H₁ < K < C₁ < C₇ < 21/50 < 1/2**.
+The guards satisfy **B < J < G < 2/5 < D < E < A < E + 3r/4 < E + r < E + 2r < L < Q < F₄₂₇ ≤ F ≤ H₁ < K < C₁ < C₇ < 21/50 < 1/2**.
 Within this chain, the earlier products satisfy
-**E + 2^(−110) < A < E + 3/2^110 < E + r < E + 4/2^109 < E + 2r < E + 5r/2 < L**.
-Separately, **L < Low < H₁**. The order of Low against F₄₂₇ and F
+**E + 2^(−110) < A < E + 3/2^110 < E + 3r/4 < E + r < E + 4/2^109 < E + 2r < E + 5r/2 < L**.
+Separately, **Q < Low < H₁**. The order of Low against F₄₂₇ and F
 is unknown. In the last three rows, restricted to **[Low, 1/2]**, the
 [two sets of precisions coincide](rational-paired-verdict/PairedFirst.lean#L84).
 Only the 427 and 428 rows may be empty. The 429 row covers
@@ -501,12 +524,13 @@ Only the 427 and 428 rows may be empty. The 429 row covers
 
 | Guard | Necessary at one positive p | Sufficient | Uniform cutoff |
 | --- | --- | --- | --- |
-| B ≤ c < J | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 424](rational-range-424/README.md) | 424 suffices |
-| J ≤ c < G | [p ≥ 320](rational-middle-spurious/README.md) | p ≥ 424 | 424 suffices |
-| G ≤ c < E + r | [p ≥ 405](rational-precision-brackets/README.md#four-brackets) | p ≥ 424 | 424 suffices |
-| E + r ≤ c < E + 2r | [p ≥ 423](rational-three-exclusions/README.md) | p ≥ 424 | 424 suffices |
-| E + 2r ≤ c < L | [p ≥ 424](rational-three-exclusions/README.md) | p ≥ 424 | [424 least](rational-range-424/Range424Corollaries.lean#L21) |
-| L ≤ c < Low | p ≥ 424 | c below the first failure at p for 424–428, or p ≥ 429 | [One past the last failure, or 424 if none](rational-range-424/Range424Minima.lean#L10) |
+| B ≤ c < J | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 422](rational-range-422/Range422Agreement.lean#L27) | 422 suffices |
+| J ≤ c < G | [p ≥ 320](rational-middle-spurious/README.md) | p ≥ 422 | 422 suffices |
+| G ≤ c < E + 3r/4 | [p ≥ 405](rational-precision-brackets/README.md#four-brackets) | p ≥ 422 | 422 suffices |
+| E + 3r/4 ≤ c < E + r | p ≥ 405 and p ≠ 406 | p ≥ 422 | [≥ 407](rational-range-422/Range406Spurious.lean#L49), 422 suffices |
+| E + r ≤ c < E + 2r | [p ≥ 423](rational-three-exclusions/README.md) | p ≥ 423 | [423 least](rational-range-423/Range423Agreement.lean#L39) |
+| E + 2r ≤ c < Q | [p ≥ 424](rational-three-exclusions/README.md) | p ≥ 424 | [424 least](rational-range-424/Range424Next.lean#L12) |
+| Q ≤ c < Low | p ≥ 424 | c < Fₚ for p = 424–428, or p ≥ 429 | [One past the last failure, or 424 if none](rational-range-424/Range424Minima.lean#L10) |
 | Low ≤ c ≤ 1/2 and c < F₄₂₇ | [p ≥ 427](rational-moving-low/README.md#which-precisions-fail) | p ≥ 427 | 427 least |
 | Low ≤ c ≤ 1/2 and F₄₂₇ ≤ c < F | p ≥ 428 | p ≥ 428 | 428 least |
 | Low ≤ c ≤ 1/2 and F ≤ c | p ≥ 429 | p ≥ 429 | 429 least |
@@ -514,16 +538,32 @@ Only the 427 and 428 rows may be empty. The 429 row covers
 If F ≤ c < Low, the failures at 427 and 428 exclude every cutoff
 through 428. They alone cannot exclude smaller individual precisions.
 
-The first four rows bound the least individual precision by 424 from
-above. The fifth is sharp because the [423-bit miss](rational-three-exclusions/ThreeExclusions.lean#L67)
-enters at E + 2r. Throughout [E + 2r, 1/2] the least individual precision
-is the first success in 424 through 429. It differs from the least cutoff
-exactly on [two possibly empty or overlapping intervals](rational-range-424/README.md#both-minima-through-one-half)
-in [L, Low). No monotonicity in precision is assumed.
-
 The [early witnesses](rational-early-spurious/README.md) raise the lower
 bound to 405 at G once the middle witnesses exclude 214 through 319
-and the quarter bound excludes smaller precisions.
+and the quarter bound excludes smaller precisions. On [E + 3r/4, E + r)
+that lower bound still applies. Agreement on every witness at 405 is open.
+
+On [one fixed pair](rational-range-422/Range406Spurious.lean#L18), the exact update
+rises by 98960/2^323. The rounded updates tie at 405 and 407 bits but
+fall by 524288/2^323 at 406. The [false drop](rational-range-422/Range406Spurious.lean#L26)
+occurs exactly for c ≥ E + 3r/4. There, the pair agrees at every
+[p ≥ 407](rational-range-422/Range406Tail.lean#L52), so its
+[least cutoff is 407](rational-range-422/Range406Tail.lean#L64). The failure at 406 gives
+only a lower bound on the cutoff for all witnesses.
+
+The [422-bit miss](rational-three-exclusions/ThreeExclusions.lean#L56)
+enters at E + r and the [423-bit miss](rational-three-exclusions/ThreeExclusions.lean#L67)
+at E + 2r. Write F₄₂₈ = F. Throughout [E + 2r, 1/2], the
+[least individual precision](rational-range-424/Range424Minima.lean#L76)
+is the first success in 424 through 429. For p = 424–428 success means
+c < Fₚ. The minima differ exactly when c lies in the
+[following union](rational-range-424/Range424Intervals.lean#L52) inside [Q, Low).
+
+`[min(F₄₂₅, F₄₂₆), max(F₄₂₄, F₄₂₅)) ∪ [F₄₂₇, F₄₂₆)`.
+
+The [classification](rational-range-424/README.md#both-minima-through-one-half)
+allows either interval to be empty and the two to overlap. It assumes
+no monotonicity in precision.
 
 From Low onward, [`movingLow`](rational-moving-low/README.md) misses
 at 424, 425 and 426. At H₁, `movingOne` misses at 424, 427 and 428.

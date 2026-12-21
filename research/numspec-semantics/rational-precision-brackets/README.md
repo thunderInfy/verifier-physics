@@ -22,15 +22,16 @@ $J=\mathtt{middleSpuriousGuard}=E-2745343095267/2^{111}$,
 $G=\mathtt{earlySpuriousGuard}=E-25/2^{111}$ and
 $A=\mathtt{asymmetricGuard}$. The moving guards are
 $H_1=\mathtt{movingOneB}$ and $K=\mathtt{movingThreeB}$.
-In `NumSpec.Edge`, `compactDyadic_bracket_guard_order` checks
+In `NumSpec.Edge`, [`compactDyadic_bracket_guard_order`](PrecisionBrackets.lean#L3) checks
 
 $$
 B<J<G<2/5<E<A<E+r<E+2r<L<H_1<K<\mathtt{pairOneB}<1/2.
 $$
 
-Each row assumes **$c<L$** and includes the lower guard at equality.
-It supplies a natural $p$ with `IsLeast (compactDyadicPrecisions c) p`
-in the indicated interval. The theorem names share the prefix `compactDyadic_`.
+The [original brackets](PrecisionBrackets.lean#L45) each assume **$c<L$**
+and include the lower guard at equality. Each supplies a natural $p$ with
+`IsLeast (compactDyadicPrecisions c) p` in the indicated interval.
+The theorem names share the prefix `compactDyadic_`.
 
 | Lower guard | Necessary bound | Least precision | Bracket theorem |
 | --- | --- | --- | --- |
@@ -50,34 +51,83 @@ exact true and rounded false for 320 through 422 at $E+r$ and for 423
 at $E+2r$.
 
 The private `bracket_of_lower` applies the necessary bound to the least
-member supplied by [`compactDyadic_427_range_bracket`](../rational-57-verdict/Range57Agreement.lean).
+member supplied by [`compactDyadic_427_range_bracket`](../rational-57-verdict/Range57Agreement.lean#L132).
 That theorem supplies the original upper bound 427. The proof assumes
 no monotonicity in precision.
 
-The [424-bit agreement theorem](../rational-range-424/Range424Corollaries.lean#L3)
-lowers the upper bound in all four brackets to 424. The last bracket
-therefore closes at **424**, also the [least uniform cutoff](../rational-range-424/Range424Corollaries.lean#L21)
-on $[E+2r,L)$. At and above $L$ through half, [five first failures](../rational-range-424/README.md#both-minima-through-one-half)
-determine the least individual precision and cutoff. Their numerical
-indices remain unknown.
+The [earlier 424-bit theorem](../rational-range-424/Range424Corollaries.lean#L3)
+lowered all four upper bounds to 424 and [closed the last bracket](../rational-range-424/Range424Corollaries.lean#L21)
+on $[E+2r,L)$.
+
+## Improved bounds for one precision and a cutoff
+
+A cutoff requires agreement on every witness at every precision from
+that point up. Write [`spurious406Guard`](../rational-range-422/Range406Spurious.lean#L3)
+$=E+9/2^{111}=E+3r/4$ and [`range424Next`](../rational-range-424/Range424Contact.lean#L3)
+$=Q=L+8070558/2^{114}$. With $\mathrm{Low}=\mathtt{movingLowB}$ we have
+
+$$
+E<A<E+3r/4<E+r<E+2r<L<Q<\mathrm{Low}<H_1.
+$$
+
+| Guard | Least agreeing precision | Least uniform cutoff |
+| --- | --- | --- |
+| $B\le c<J$ | $[235,422]$ | $[235,422]$ |
+| $J\le c<G$ | $[320,422]$ | $[320,422]$ |
+| $G\le c<E+3r/4$ | $[405,422]$ | $[405,422]$ |
+| $E+3r/4\le c<E+r$ | $[405,422]$ excluding 406 | $[407,422]$ |
+| $E+r\le c<E+2r$ | **423** | [**423**](../rational-range-423/Range423Agreement.lean#L39) |
+| $E+2r\le c<Q$ | **424** | [**424**](../rational-range-424/Range424Next.lean#L12) |
+
+The [sample lower bound](../rational-compact-miss/CompactMiss.lean#L58)
+starts at $B$. Below $E+r$, [every $p\ge422$ agrees](../rational-range-422/Range422Agreement.lean#L27).
+This gives an upper bound on both minima. Agreement at
+[422](../rational-range-422/Range422Agreement.lean#L3) and
+[423](../rational-range-423/Range423Agreement.lean#L3) ends at $E+r$ and
+$E+2r$ respectively, with failure at equality. The
+[424-bit extension](../rational-range-424/Range424Next.lean#L3) includes
+$L$. At $Q$, agreement remains open for 424 through 426 bits.
+
+For [one fixed pair](../rational-range-422/Range406Spurious.lean#L18),
+the exact update rises. The rounded updates tie at 405 and 407 bits.
+At 406 the checker [reports a false drop](../rational-range-422/Range406Spurious.lean#L26)
+exactly when $c\ge E+3r/4$. From that guard on, the
+[pair's least cutoff](../rational-range-422/Range406Tail.lean#L64) is 407,
+so this pair agrees at every $p\ge407$. The failure at 406 forces
+[every uniform cutoff](../rational-range-422/Range406Spurious.lean#L49)
+to be at least 407. On $[E+3r/4,E+r)$ the individual lower bound
+remains 405. Agreement at 405 on every witness is open.
+
+On $[Q,\mathrm{Low})$, the [five first failures](../rational-range-424/README.md#first-failures-over-rational-guards)
+at 424 through 428 determine both minima. For 424 through 426, the
+[first failing guard](../rational-range-424/Range424Next.lean#L23) is $i/2^{114}$
+in $[Q,\mathrm{Low}]$ with $i\ge96(S+1027001)+8070558$.
+The [427-bit lower bound](../rational-range-424/Range424Next.lean#L30) and
+[paired upper bound](../rational-paired-verdict/PairedFirst.lean#L27) give
+$6(S+1027001)+504410\le m\le6n$ for the first failures
+$Q<F_{427}=m/2^{110}\le F=rn$ at 427 and 428.
+On $[E+2r,1/2]$, the [two minima](../rational-range-424/README.md#both-minima-through-one-half)
+differ exactly on two possibly empty or overlapping intervals in
+$[Q,\mathrm{Low})$. Whether they ever differ there remains open.
 
 ## The first failure at 428
 
-For any [`h : First428 n`](../rational-first-428/First428.lean), put $F=rn$.
+For any [`h : First428 n`](../rational-first-428/First428.lean#L20), put $F=rn$.
 The [first moving witness](../rational-moving-pair/README.md) misses at
 428 bits at $H_1$. Applying `h.bad_iff` gives `First428.moving_guard`,
 $F\le H_1$. Since $H_1=r(S+305989458170013)$ and $r>0$,
 `First428.moving_upper` gives the corresponding index bound.
-`First428.moving_bounds` combines it with
-[`h.range_lower`](../rational-three-range-verdict/ThreeRangeVerdict.lean) to give
+[`First428.moving_bounds`](PrecisionBrackets.lean#L79) combines it with
+[`h.range_lower`](../rational-three-range-verdict/ThreeRangeVerdict.lean#L248) to give the original bounds
 
 $$
 S+1027001\le n\le S+305989458170013.
 $$
 
-The exact index remains open. On $L\le c<H_1$, as everywhere,
-`h.agree_iff` says 428 agrees exactly when $c<rn$. In particular, a
-failure at $L$ is neither proved nor excluded.
+The [stronger lower bound](../rational-range-424/Range424Next.lean#L37)
+gives **$S+1027001+84069\le n\le S+305989458170013$**.
+The exact index remains open. By [`h.agree_iff`](../rational-first-428/First428.lean#L126),
+428 agrees exactly when $c<rn$, in particular at both $L$ and $Q$.
 
 ## Two 429-bit results
 
@@ -96,9 +146,11 @@ failure at $L$ is neither proved nor excluded.
 
 The [Low witness](../rational-moving-low/README.md) excludes 424 through
 426 from $\mathtt{movingLowB}$ onward. Since
-$L<\mathtt{movingLowB}<H_1$, this removes both remaining candidates
+$Q<\mathrm{Low}<H_1$, this removes both remaining candidates
 on $[H_1,K)$. The least individual precision is therefore 429 throughout
-$[H_1,1/2]$. The order of $F$ and $\mathtt{movingLowB}$ remains open.
+$[H_1,1/2]$. On $[\mathrm{Low},1/2]$ the [common minimum](../rational-paired-verdict/PairedFirst.lean#L90)
+is 427 below $F_{427}$, 428 on $[F_{427},F)$ and 429 from $F$.
+How either threshold compares with Low remains open.
 
 These guards are sufficient for the respective conclusions. The results
 do not establish different optimal guards. The earlier

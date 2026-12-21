@@ -14,17 +14,24 @@ Write [$r=\mathtt{first428Step}=3/2^{109}$ and $S=\mathtt{first428Lower}$](../ra
 $E=rS$, $L=r(S+1027001)$, [$H_1=\mathtt{movingOneB}$](../rational-moving-pair/MovingPair.lean#L17)
 and [$\mathrm{Low}=\mathtt{movingLowB}$](../rational-moving-low/MovingLow.lean#L10).
 For [`First428 n`](../rational-first-428/First428.lean#L20) put $F=rn$.
-For [`First427 m`](PairedFirst.lean#L4) put $F_{427}=m/2^{110}$. Then
+For [`First427 m`](PairedFirst.lean#L4) put $F_{427}=m/2^{110}$. Write $Q=L+8070558/2^{114}$
+for [`range424Next`](../rational-range-424/Range424Contact.lean#L3). Then
 
 $$
-L\le F_{427}\le F\le H_1,\qquad L<\mathrm{Low}<H_1.
+L<Q<F_{427}\le F\le H_1,\qquad Q<\mathrm{Low}<H_1.
 $$
 
-These follow from [`First427.bounds`](PairedFirst.lean#L27),
+The upper bounds follow from [`First427.bounds`](PairedFirst.lean#L27),
 [`First428.moving_guard`](../rational-precision-brackets/PrecisionBrackets.lean#L66)
 and the [Low guard order](../rational-moving-low/MovingLow.lean#L15).
-Neither first index has been computed. Only the possibly empty interval
-$[L,F)$ can still be uncertain for 427. We do not know how Low compares
+The [Low offset](../rational-moving-low/MovingLow.lean#L12) gives $Q<\mathrm{Low}$.
+
+[`First427.next_lower`](../rational-range-424/Range424Next.lean#L30)
+gives $F_{427}\ge Q+2/2^{114}$ and
+[`First428.range424_next_lower`](../rational-range-424/Range424Next.lean#L37)
+gives $F\ge Q+66/2^{114}$. Thus $[L,F)$ contains $[L,Q]$, where both
+precisions agree. At 427 only $[Q+2/2^{114},F)$ can remain uncertain.
+Neither first index has been computed. We do not know how Low compares
 with either threshold.
 
 ## Precision minima
@@ -55,9 +62,11 @@ On all of $[F,1/2]$, [429 is the least cutoff](../rational-first-428/First428.le
 because 428 fails. If $F\le c<\mathrm{Low}$, failures at 427 and 428
 alone cannot exclude smaller individual precisions. The [five-threshold
 classification](../rational-range-424/README.md#both-minima-through-one-half)
-uses the first failures at 424, 425 and 426 as well. Both minima are
-424 on $[E+2r,L)$. For $E+2r\le c\le 1/2$, they can differ only in
-$[L,\mathrm{Low})$, [exactly when](../rational-range-424/Range424Intervals.lean#L3)
+uses the first failures at 424, 425 and 426 as well. By
+[`compactDyadic_424_next_least`](../rational-range-424/Range424Next.lean#L12)
+both minima are 424 on $[E+2r,Q)$. Agreement at $Q$ remains open for
+424 through 426. For $E+2r\le c\le 1/2$, the minima can differ only in
+$[Q,\mathrm{Low})$, [exactly when](../rational-range-424/Range424Intervals.lean#L3)
 a success at 424, 425 or 426 is followed by a failure one bit higher.
 Whether this occurs is open.
 

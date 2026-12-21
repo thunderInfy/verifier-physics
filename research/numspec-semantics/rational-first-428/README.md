@@ -37,10 +37,12 @@ The [moving witness](../rational-precision-brackets/README.md#the-first-failure-
 tightens the upper bound to $N+305989458170013$. The exact index remains open.
 Write $H_1=\mathtt{movingOneB}$ and $K=\mathtt{movingThreeB}$.
 The [first 427-bit failure](../rational-paired-verdict/README.md#the-common-grid)
-is $F_{427}=m/2^{110}$. With $A=E+2^{-109}$ the guard order is
+is $F_{427}=m/2^{110}$. Write $L=r(N+1027001)$ and $Q=L+8070558/2^{114}$
+for [`range424Next`](../rational-range-424/Range424Contact.lean#L3).
+With $A=E+2^{-109}$ the guard order is
 
 $$
-2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r < E+5r/2 < E+1027001r \le F_{427} \le F \le H_1 < K < C_1=rU < C_7 < 21/50 < 1/2.
+2/5 < D < E < E+2^{-110} < A < E+3/2^{110} < E+r < E+4/2^{109} < E+2r < E+5r/2 < L < Q < F_{427} \le F \le H_1 < K < C_1=rU < C_7 < 21/50 < 1/2.
 $$
 
 | Symbol | Lean name | Value |
@@ -107,13 +109,17 @@ every cutoff through 428. Below $F$, combining agreement at 428 with
 the high theorem makes 428 a cutoff. Neither argument assumes monotonicity
 in precision.
 
-Write $L=r(N+1027001)$ and $\mathrm{Low}=\mathtt{movingLowB}$.
+Write $\mathrm{Low}=\mathtt{movingLowB}$.
 [`First427.agree_iff`](../rational-paired-verdict/PairedFirst.lean#L54)
 gives agreement at 427 exactly when $c<F_{427}$, for every rational $c$.
 By [`First427.bounds`](../rational-paired-verdict/PairedFirst.lean#L27)
 and [`First428.moving_guard`](../rational-precision-brackets/PrecisionBrackets.lean#L66),
-$L\le F_{427}\le F\le H_1$. Neither index is computed. Only $[L,F)$
-can remain uncertain at 427, and it may be empty.
+$F_{427}\le F\le H_1$. On the two grids,
+[`First427.next_lower`](../rational-range-424/Range424Next.lean#L30)
+gives $F_{427}\ge Q+2/2^{114}$ and
+[`First428.range424_next_lower`](../rational-range-424/Range424Next.lean#L37)
+gives $F\ge Q+66/2^{114}$. Thus $[L,F)$ contains $[L,Q]$, where both
+precisions agree. Neither first index has been computed.
 
 | Guard | At 427 | At 428 | Uniform cutoff through $1/2$ |
 | --- | --- | --- | --- |

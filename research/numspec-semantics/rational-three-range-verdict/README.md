@@ -13,10 +13,18 @@ K=1027000,\quad T=S+K,\quad B=2^{106},\quad
 r=\mathtt{first428Step}=3/(8B),\quad E=rS,\quad q=2^{-323}.
 $$
 
-The new bound includes $rT$. Whether the verdicts agree at $r(T+1)$
-at 428 bits remains open. The [moving witness](../rational-precision-brackets/README.md)
-combines with the lower bound here to give
+The bound here includes $rT$ and stops short of $r(T+1)=L$. The
+[moving witness](../rational-precision-brackets/README.md#the-first-failure-at-428)
+combines with this bound to give
 $S+1027001\le n\le S+305989458170013$ for every `First428` index $n$.
+
+For this comparison of guards, write $Q=L+8070558/2^{114}$ for
+[`range424Next`](../rational-range-424/Range424Contact.lean#L3).
+The later [`compactDyadic_424_through_next`](../rational-range-424/Range424Next.lean#L3)
+gives agreement for every $p\ge424$ and $c<Q$, including $c=L$.
+[`First428.range424_next_lower`](../rational-range-424/Range424Next.lean#L37)
+raises the lower bound to $S+1027001+84069$, so agreement at 428 includes $Q$.
+The exact index and agreement at $Q$ for 424 through 426 remain open.
 
 ## Statements
 

@@ -75,13 +75,19 @@ The following theorems use the prefix `compactDyadic_`.
 
 Let $F=rn$ for [`First428 n`](../rational-first-428/First428.lean#L20)
 and $F_{427}=m/2^{110}$ for [`First427 m`](../rational-paired-verdict/PairedFirst.lean#L4).
-Then $L\le F_{427}\le F\le H_1<K$ and $L<\mathrm{Low}<H_1$.
+Write $Q=L+8070558/2^{114}$ for
+[`range424Next`](../rational-range-424/Range424Contact.lean#L3).
+Then $L<Q<F_{427}\le F\le H_1<K$ and $Q<\mathrm{Low}<H_1$.
 Neither index has been computed. The order of Low against either
 threshold remains unknown. At every rational guard, agreement at
 [427](../rational-paired-verdict/PairedFirst.lean#L54) holds exactly for
 $c<F_{427}$ and at [428](../rational-first-428/First428.lean#L126)
-exactly for $c<F$. The remaining uncertainty at 427 lies in $[L,F)$,
-possibly empty.
+exactly for $c<F$. On their respective grids,
+[`First427.next_lower`](../rational-range-424/Range424Next.lean#L30)
+gives $F_{427}\ge Q+2/2^{114}$ and
+[`First428.range424_next_lower`](../rational-range-424/Range424Next.lean#L37)
+gives $F\ge Q+66/2^{114}$. Hence $[L,F)$ contains $[L,Q]$, where both
+precisions agree.
 
 The [same witness](../rational-paired-verdict/PairedTransfer.lean#L5)
 misses at both precisions from $F$ onward. Agreement at
@@ -99,12 +105,17 @@ $[\max(\mathrm{Low},F),1/2]$ contains $[H_1,1/2]$.
 | $F_{427}\le c<F$ | 428 |
 | $F\le c$ | 429 |
 
-The [424-bit agreement theorem](../rational-range-424/README.md)
-gives both minima equal to 424 on $[E+2r,L)$. The Low misses bound
-the [first failures at 424–426](../rational-range-424/Range424Corollaries.lean#L10)
-from above. Each lies in $[L,\mathrm{Low}]$. Together with the paired
-thresholds they [determine both minima](../rational-range-424/README.md#both-minima-through-one-half)
-also on $[L,\mathrm{Low})$. If $F\le c<\mathrm{Low}$, 429 is the least
+The [earlier 424-bit theorem](../rational-range-424/Range424Corollaries.lean#L21)
+gave both minima equal to 424 on $[E+2r,L)$.
+[`compactDyadic_424_next_least`](../rational-range-424/Range424Next.lean#L12)
+extends this to $[E+2r,Q)$. The Low misses and
+[`FirstRange424.next_lower`](../rational-range-424/Range424Next.lean#L23)
+put the [first failures at 424–426](../rational-range-424/Range424Corollaries.lean#L10)
+in $[Q,\mathrm{Low}]$. Agreement at $Q$ remains open at each of these
+precisions. Together with the paired thresholds, these first failures
+[determine both minima](../rational-range-424/README.md#both-minima-through-one-half)
+on $[E+2r,1/2]$. Within this range the minima can differ only in
+$[Q,\mathrm{Low})$. If $F\le c<\mathrm{Low}$, 429 is the least
 cutoff and any individual success below it must be at 424, 425 or 426.
 These statements concern verdicts. [Exact recovery](../rational-dyadic-guard/README.md)
 requires 430 bits from $1/3$ through half.
