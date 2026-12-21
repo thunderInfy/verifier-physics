@@ -145,36 +145,47 @@ export LEAN_PATH="$(printf '%s\n' "$LEAN_PACKAGES"/*/.lake/build/lib/lean | past
 flock -x /tmp/numspec-boundary-E-launch.lock uv run --offline --no-project --no-cache python3 -B research/numspec-semantics/rational-range-423/replay.py
 ```
 
-[The driver](replay.py#L451) calls the [424-bit replay](../rational-range-424/replay.py)
-once. It checks the source and expected stdout of each [file stage](replay.py#L265)
-and [cumulative prefix](replay.py#L353) by command counts, byte lengths
+[The driver](replay.py#L462) calls the [424-bit replay](../rational-range-424/replay.py)
+once. It checks the source and expected stdout of each [file stage](replay.py#L276)
+and [cumulative prefix](replay.py#L364) by command counts, byte lengths
 and SHA-256. The verifier runs `lean -j1 -DwarningAsError=true --stdin`
-in `lean/` with a 5,400-second timeout and requires exit zero, empty
+in `lean/` with a 10,800-second timeout and requires exit zero, empty
 stderr and byte-exact stdout.
 
 | Cumulative inventory | Axiom reports | Evaluations | Source bytes | Stdout bytes |
 | --- | ---: | ---: | ---: | ---: |
-| 424-bit parent | 2032 | 4877 | 10661616 | 232189 |
-| Through Agreement | 2104 | 4877 | 10752112 | 239576 |
+| 424-bit parent | 2035 | 4877 | 10663071 | 232488 |
+| Through Agreement | 2136 | 4877 | 10779267 | 242808 |
 
-The [17 proof files](replay.py#L20) add 67 declarations, including
-22 public theorems, three public definitions, 35 private theorems and
+The final SHA-256 digests are
+
+* Source `16466652ba40ce65ef4bc83367668631f3debcdb994426d3d47a67d5bf58a74e`
+* Stdout `9d43e7dd4281e1a48063327995908882c597c5754998bf220d4a49f13cdc5337`
+
+The [422-bit proof](../rational-range-422/README.md) shares the alignment,
+geometry, motion and normalization arguments and the mesh, error and
+cancellation estimates. Twelve files now cover both precisions. At 422
+bits the mesh denominator can reach 128 and the gap bound doubles to
+$640q$. The 423-bit proof retains its tighter bounds and finite table.
+
+The [17 proof files](replay.py#L22) add 96 declarations, including
+36 public theorems, four public definitions, 49 private theorems and
 seven private definitions. The final stage also reports the axioms of
-[five private helpers](replay.py#L82). The witness definitions
+[five private helpers](replay.py#L93). The witness definitions
 `edge423Tie`, `edge423Miss` and `edge423Moving` supply the four cases.
 `edge423States` proves compactness from field bounds and denominator
 powers. `edge423Test` tests the guards, signed gaps and verdicts.
-Of the 72 reports, two use no axioms, two use `propext` and `Quot.sound`
-and the remaining 68 also use `Classical.choice`.
+Of the 101 reports, three use no axioms, two use `propext` and `Quot.sound`
+and the remaining 96 also use `Classical.choice`.
 
-The [25 Lean examples](replay.py#L102) add no `#eval` commands.
+The [25 Lean examples](replay.py#L113) add no `#eval` commands.
 
 * At $E$ the replay checks agreement at 423, 424 and 512 bits.
 * At $E+3U$ and $E+6U-2^{-215}$ it checks both minima and the agreement
   status at 422, 423, 424 and 512 bits.
 * At $E+6U$ and $E+7U$ it checks failure at 422 and 423 and agreement at
   424 and 512.
-* The [four concrete controls](replay.py#L183) check compactness,
+* The [four concrete controls](replay.py#L194) check compactness,
   step positivity, order, both boxes, equality at the upper center,
   both upper-minus-lower gaps and both Booleans for the three rows and
   the moving neighbor example. The strict and closed row counts are

@@ -1,25 +1,9 @@
 namespace NumSpec.Edge
 
-private theorem r423NormBounds {k r R T : ℚ}
-    (kl : 3 ≤ k) (ku : k ≤ 204) (hr : r = k/2^109)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+41/(5*k)) :
-    r*T = first428E + 2*first428Step ∧ 352 < T-50 := by
-  have kp : 0 < k := by linarith only [kl]
-  constructor
-  · have edge : (16*2^106+41)/5 = 3*((first428Lower : ℚ)+2) := by decide +kernel
-    calc
-      r*T = ((16*2^106+41)/5)/2^109 := by rw [hr, hT, hR, ← add_div]; field_simp
-      _ = first428E + 2*first428Step := by rw [edge, first428E, first428Step]; ring
-  · have base : 402 < R := by
-      rw [hR, lt_div_iff₀ (by positivity)]
-      linarith only [ku]
-    rw [hT]
-    linarith only [base, show 0 < 41/(5*k) by positivity]
-
 private theorem r423NormBridge {k r c R T : ℚ} {u v : Triple ℚ}
-    (kl : 3 ≤ k) (ku : k ≤ 204) (hr : r = k/2^109)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+41/(5*k))
-    (hi : c ≤ first428E + 2*first428Step)
+    (kl : 3 ≤ k) (ku : k ≤ 409) (hr : r = k/2^109)
+    (hR : R = 16*2^106/(5*k)) (hT : R < T ∧ T ≤ R+41/(5*k))
+    (hi : c ≤ r*T)
     (hu : CompactDyadicStates u) (hv : CompactDyadicStates v)
     (bu : inBox r c u) (bv : inBox r c v) (ord : ordered u v) (lt : u.2.1 < v.2.1)
     (small : |u.1| < 10 ∨ |u.2.1| < 10 ∨ |u.2.2| < 10 ∨
@@ -34,11 +18,11 @@ private theorem r423NormBridge {k r c R T : ℚ} {u v : Triple ℚ}
         0 ≤ n ∧ |(X : ℚ)/2^106| ≤ 11 ∧ |((X : ℚ)+n)/2^106| ≤ 11 ∧
         ((e = -1 ∧ u.1 = (X : ℚ)/2^106 ∧ u.2.2 = y ∧ v.1 = ((X : ℚ)+n)/2^106 ∧ v.2.2 = Y) ∨
          (e = 1 ∧ u.1 = y ∧ u.2.2 = (X : ℚ)/2^106 ∧ v.1 = Y ∧ v.2.2 = ((X : ℚ)+n)/2^106))) := by
-  obtain ⟨edge, big⟩ := r423NormBounds kl ku hr hR hT
+  have big := (r423Geom_range kl ku hR hT).1
   have kp : 0 < k := by linarith only [kl]
   have rp : 0 < r := by rw [hr]; positivity
   have bound {z : ℚ} (b : r*|z| ≤ c) : |z| ≤ T :=
-    le_of_mul_le_mul_left (b.trans (hi.trans_eq edge.symm)) rp
+    le_of_mul_le_mul_left (b.trans hi) rp
   rcases u with ⟨a,s,d⟩
   rcases v with ⟨A,t,D⟩
   obtain ⟨oa, _, od⟩ := ord
@@ -68,7 +52,7 @@ private theorem r423NormBridge {k r c R T : ℚ} {u v : Triple ℚ}
     rcases side with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact (sub_le_sub (highGeom_outer (b := t) rp oa od) le_rfl).trans gap
     · exact (sub_le_sub le_rfl (highGeom_outer (b := s) rp oa od)).trans gap
-  obtain ⟨sign, positive⟩ := compactDyadic_423_geometry kl ku hr hR hT hx hy hs ht
+  obtain ⟨sign, positive⟩ := r423Geom_common kl ku hr hR hT hx hy hs ht
     bx by' (bound bu.2.1) (bound bv.2.1) lt sm fixed
   refine ⟨sign, ?_⟩
   intro pos
@@ -77,7 +61,7 @@ private theorem r423NormBridge {k r c R T : ℚ} {u v : Triple ℚ}
   have pay {p q z : ℚ} (w : ℚ) (b : p-q ≤ z) :
       2*(p-w)/r ≤ 2*(q-w+z)/r ∧ 2*(w-q)/r ≤ 2*(w-p+z)/r := by
     constructor <;> apply div_le_div_of_nonneg_right _ rp.le <;> linarith only [b]
-  have motion := compactDyadic_423_motion kl ku hr hR hT ha hd hA hD hs low lt oa od cap
+  have motion := r423MotionCommon kl ku hr hR hT ha hd hA hD hs low lt oa od cap
   obtain ⟨X, n, nn, p, q, orient⟩ := motion (by
     rcases side with ⟨xa, yd⟩ | ⟨xA, yD⟩
     · subst x y
@@ -99,14 +83,21 @@ private theorem r423NormBridge {k r c R T : ℚ} {u v : Triple ℚ}
       ⟨u, ez.symm ▸ q.trans (size.trans lt.le)⟩, lo, oa, top, by norm_num, nn, p, q,
       .inr ⟨rfl, rfl, ex, rfl, ez⟩⟩
 
-/-- A verdict disagreement at the closed guard gives an ordered pair near the positive edge. -/
-theorem compactDyadic_423_normalize {c : ℚ} (hi : c ≤ first428E + 2*first428Step)
+-- Only the step limit, box offset and localization of a changed endpoint depend on precision.
+private theorem r423NormCommon {p : ℕ} {K : ℤ} (offset : ℚ)
+    (hp : 422 ≤ p) (limit : K ≤ 409) (hoff : 0 < offset ∧ offset ≤ 41)
+    {c : ℚ} (half : c ≤ 1/2) (hi : c ≤ ((16*2^106+offset)/5)/2^109)
     {w : Witness} (hw : CompactDyadicWitness w)
-    (bad : checkRounded 423 ⟨Paper.localFlux,c⟩ w ≠ check ⟨Paper.localFlux,c⟩ w) :
+    (localize : ∀ {u : Triple ℚ}, CompactDyadicStep w.lam → CompactDyadicStates u →
+      2/2^109 < w.lam → inBox w.lam c u →
+      HRounded p Paper.localFlux w.lam u ≠ H Paper.localFlux w.lam u →
+      (∃ k : ℤ, 3 ≤ k ∧ k ≤ K ∧ w.lam = (k : ℚ)/2^109) ∧
+        (|u.1| < 10 ∨ |u.2.1| < 10 ∨ |u.2.2| < 10))
+    (bad : checkRounded p ⟨Paper.localFlux,c⟩ w ≠ check ⟨Paper.localFlux,c⟩ w) :
     ∃ (k : ℤ) (u v : Triple ℚ) (y Y : ℚ) (X n e : ℤ),
       let R := 16*2^106/(5*(k : ℚ))
-      let T := R+41/(5*(k : ℚ))
-      3 ≤ k ∧ k ≤ 204 ∧ w.lam = (k : ℚ)/2^109 ∧
+      let T := R+offset/(5*(k : ℚ))
+      3 ≤ k ∧ k ≤ K ∧ w.lam = (k : ℚ)/2^109 ∧
       CompactDyadicStates u ∧ CompactDyadicStates v ∧
       inBox w.lam c u ∧ inBox w.lam c v ∧
       T-25 < u.2.1 ∧ u.2.1 < v.2.1 ∧
@@ -117,7 +108,7 @@ theorem compactDyadic_423_normalize {c : ℚ} (hi : c ≤ first428E + 2*first428
       ((e = -1 ∧ u.1 = (X : ℚ)/2^106 ∧ u.2.2 = y ∧ v.1 = ((X : ℚ)+n)/2^106 ∧ v.2.2 = Y) ∨
        (e = 1 ∧ u.1 = y ∧ u.2.2 = (X : ℚ)/2^106 ∧ v.1 = Y ∧ v.2.2 = ((X : ℚ)+n)/2^106)) ∧
       ¬ (H Paper.localFlux w.lam v < H Paper.localFlux w.lam u ↔
-        HRounded 423 Paper.localFlux w.lam v < HRounded 423 Paper.localFlux w.lam u) := by
+        HRounded p Paper.localFlux w.lam v < HRounded p Paper.localFlux w.lam u) := by
   rw [ne_eq, Bool.eq_iff_iff] at bad
   simp only [checkRounded, check, decide_eq_true_iff] at bad
   obtain ⟨pos, h⟩ := threeLocAnd bad
@@ -125,7 +116,7 @@ theorem compactDyadic_423_normalize {c : ℚ} (hi : c ≤ first428E + 2*first428
   obtain ⟨bv, h⟩ := threeLocAnd h
   obtain ⟨ord, diff⟩ := threeLocAnd h
   obtain ⟨hr, hu, hv⟩ := hw
-  have bits : 214 ≤ 423 := by decide
+  have bits : 214 ≤ p := by omega
   have lo : 2/2^109 < w.lam := by
     apply lt_of_not_ge
     intro low
@@ -142,27 +133,36 @@ theorem compactDyadic_423_normalize {c : ℚ} (hi : c ≤ first428E + 2*first428
   · exact (diff (iff_of_false
       (not_lt_of_ge (compactDyadic_outer_mono bits hu hv pos ord same))
       (not_lt_of_ge (exact_outer_mono pos ord same)))).elim
-  have half : c ≤ 1/2 := hi.trans (by decide +kernel)
   have gap : |H Paper.localFlux w.lam w.v - H Paper.localFlux w.lam w.u| ≤ 1/2^299 := by
     rw [abs_sub_comm]
-    exact (threeLocGap (compactDyadic_423_error (p := 423) le_rfl hu pos (guard_widen bu half))
-      (compactDyadic_423_error (p := 423) le_rfl hv pos (guard_widen bv half)) diff).trans (by decide +kernel)
+    exact (threeLocGap (compactDyadic_422_error hp hu pos (guard_widen bu half))
+      (compactDyadic_422_error hp hv pos (guard_widen bv half)) diff).trans (by decide +kernel)
   obtain ⟨⟨k, kl, ku, scale⟩, small⟩ :
-      (∃ k : ℤ, 3 ≤ k ∧ k ≤ 204 ∧ w.lam = (k : ℚ)/2^109) ∧
+      (∃ k : ℤ, 3 ≤ k ∧ k ≤ K ∧ w.lam = (k : ℚ)/2^109) ∧
       (|w.u.1| < 10 ∨ |w.u.2.1| < 10 ∨ |w.u.2.2| < 10 ∨
        |w.v.1| < 10 ∨ |w.v.2.1| < 10 ∨ |w.v.2.2| < 10) := by
-    by_cases eq : HRounded 423 Paper.localFlux w.lam w.u = H Paper.localFlux w.lam w.u
-    · have ne : HRounded 423 Paper.localFlux w.lam w.v ≠ H Paper.localFlux w.lam w.v :=
+    by_cases eq : HRounded p Paper.localFlux w.lam w.u = H Paper.localFlux w.lam w.u
+    · have ne : HRounded p Paper.localFlux w.lam w.v ≠ H Paper.localFlux w.lam w.v :=
         fun e => diff (by rw [eq, e])
-      obtain ⟨steps, field⟩ := compactDyadic_423_localize le_rfl hr hv lo hi bv ne
+      obtain ⟨steps, field⟩ := localize hr hv lo bv ne
       exact ⟨steps, .inr (.inr (.inr field))⟩
-    · obtain ⟨steps, field⟩ := compactDyadic_423_localize le_rfl hr hu lo hi bu eq
+    · obtain ⟨steps, field⟩ := localize hr hu lo bu eq
       exact ⟨steps, field.imp_right (Or.imp_right Or.inl)⟩
   let R := 16*2^106/(5*(k : ℚ))
-  let T := R+41/(5*(k : ℚ))
+  let T := R+offset/(5*(k : ℚ))
+  have lower : 3 ≤ (k : ℚ) := by exact_mod_cast kl
+  have upper : (k : ℚ) ≤ 409 := by exact_mod_cast ku.trans limit
+  have rangeT : R < T ∧ T ≤ R+41/(5*(k : ℚ)) := r423Geom_guard lower rfl hoff
+  have box : c ≤ w.lam*T := by
+    have kp : 0 < (k : ℚ) := by linarith only [lower]
+    apply hi.trans_eq
+    rw [scale]
+    unfold T R
+    rw [← add_div]
+    field_simp
   have bridge {u v : Triple ℚ} (h : CompactDyadicStates u) (g : CompactDyadicStates v) :=
     r423NormBridge (k := (k : ℚ)) (R := R) (T := T)
-      (by exact_mod_cast kl) (by exact_mod_cast ku) scale rfl rfl hi h g
+      lower upper scale rfl rangeT box h g
   obtain ⟨sign, positive⟩ := bridge hu hv bu bv ord lt small (abs_le.mp gap).2
   rcases sign with up | down
   · obtain ⟨y, Y, X, n, e, low, su, sv, lo, le, top, same, nn, p, q, side⟩ := positive up
@@ -182,8 +182,54 @@ theorem compactDyadic_423_normalize {c : ℚ} (hi : c ≤ first428E + 2*first428
     kl, ku, scale, hv', hu', bv', bu', low, neg_lt_neg lt, su, sv, lo, le, top, same,
     nn, p, q, side, ?_⟩
   rw [highGeom_reflect w.lam w.u, highGeom_reflect w.lam w.v,
-    compactDyadic_423_reflect le_rfl w.lam w.u, compactDyadic_423_reflect le_rfl w.lam w.v,
+    compactDyadic_422_reflect hp w.lam w.u, compactDyadic_422_reflect hp w.lam w.v,
     neg_lt_neg_iff, neg_lt_neg_iff]
   exact fun h => diff h.symm
+
+/-- A verdict disagreement at the closed guard gives an ordered pair near the positive edge. -/
+theorem compactDyadic_423_normalize {c : ℚ} (hi : c ≤ first428E + 2*first428Step)
+    {w : Witness} (hw : CompactDyadicWitness w)
+    (bad : checkRounded 423 ⟨Paper.localFlux,c⟩ w ≠ check ⟨Paper.localFlux,c⟩ w) :
+    ∃ (k : ℤ) (u v : Triple ℚ) (y Y : ℚ) (X n e : ℤ),
+      let R := 16*2^106/(5*(k : ℚ))
+      let T := R+41/(5*(k : ℚ))
+      3 ≤ k ∧ k ≤ 204 ∧ w.lam = (k : ℚ)/2^109 ∧
+      CompactDyadicStates u ∧ CompactDyadicStates v ∧
+      inBox w.lam c u ∧ inBox w.lam c v ∧
+      T-25 < u.2.1 ∧ u.2.1 < v.2.1 ∧
+      (|u.1| ≤ u.2.1 ∧ |u.2.2| ≤ u.2.1) ∧
+      (|v.1| ≤ v.2.1 ∧ |v.2.2| ≤ v.2.1) ∧
+      -u.2.1 ≤ y ∧ y ≤ Y ∧ Y < -T+50 ∧ (e = -1 → y = Y) ∧
+      0 ≤ n ∧ |(X : ℚ)/2^106| ≤ 11 ∧ |((X : ℚ)+n)/2^106| ≤ 11 ∧
+      ((e = -1 ∧ u.1 = (X : ℚ)/2^106 ∧ u.2.2 = y ∧ v.1 = ((X : ℚ)+n)/2^106 ∧ v.2.2 = Y) ∨
+       (e = 1 ∧ u.1 = y ∧ u.2.2 = (X : ℚ)/2^106 ∧ v.1 = Y ∧ v.2.2 = ((X : ℚ)+n)/2^106)) ∧
+      ¬ (H Paper.localFlux w.lam v < H Paper.localFlux w.lam u ↔
+        HRounded 423 Paper.localFlux w.lam v < HRounded 423 Paper.localFlux w.lam u) :=
+  r423NormCommon (p := 423) (K := 204) 41 (by decide) (by decide) (by decide +kernel)
+    (hi.trans (by decide +kernel)) (hi.trans_eq (by decide +kernel)) hw
+    (fun hr hu lo => compactDyadic_423_localize le_rfl hr hu lo hi) bad
+
+/-- A verdict disagreement at the closed guard gives an ordered pair near the positive edge. -/
+theorem compactDyadic_422_normalize {c : ℚ} (hi : c ≤ first428E + first428Step)
+    {w : Witness} (hw : CompactDyadicWitness w)
+    (bad : checkRounded 422 ⟨Paper.localFlux,c⟩ w ≠ check ⟨Paper.localFlux,c⟩ w) :
+    ∃ (k : ℤ) (u v : Triple ℚ) (y Y : ℚ) (X n e : ℤ),
+      let R := 16*2^106/(5*(k : ℚ))
+      let T := R+26/(5*(k : ℚ))
+      3 ≤ k ∧ k ≤ 409 ∧ w.lam = (k : ℚ)/2^109 ∧
+      CompactDyadicStates u ∧ CompactDyadicStates v ∧
+      inBox w.lam c u ∧ inBox w.lam c v ∧
+      T-25 < u.2.1 ∧ u.2.1 < v.2.1 ∧
+      (|u.1| ≤ u.2.1 ∧ |u.2.2| ≤ u.2.1) ∧
+      (|v.1| ≤ v.2.1 ∧ |v.2.2| ≤ v.2.1) ∧
+      -u.2.1 ≤ y ∧ y ≤ Y ∧ Y < -T+50 ∧ (e = -1 → y = Y) ∧
+      0 ≤ n ∧ |(X : ℚ)/2^106| ≤ 11 ∧ |((X : ℚ)+n)/2^106| ≤ 11 ∧
+      ((e = -1 ∧ u.1 = (X : ℚ)/2^106 ∧ u.2.2 = y ∧ v.1 = ((X : ℚ)+n)/2^106 ∧ v.2.2 = Y) ∨
+       (e = 1 ∧ u.1 = y ∧ u.2.2 = (X : ℚ)/2^106 ∧ v.1 = Y ∧ v.2.2 = ((X : ℚ)+n)/2^106)) ∧
+      ¬ (H Paper.localFlux w.lam v < H Paper.localFlux w.lam u ↔
+        HRounded 422 Paper.localFlux w.lam v < HRounded 422 Paper.localFlux w.lam u) :=
+  r423NormCommon (p := 422) (K := 409) 26 le_rfl (by decide) (by decide +kernel)
+    (hi.trans (by decide +kernel)) (hi.trans_eq (by decide +kernel)) hw
+    (fun hr hu lo => compactDyadic_422_localize le_rfl hr hu lo hi) bad
 
 end NumSpec.Edge

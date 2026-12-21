@@ -9,28 +9,32 @@ FAMILY = PARENT["FAMILY"]
 PRODUCER = PARENT["PRODUCER"]
 assemble = PARENT["assemble"]
 check_prefix = PARENT["check_prefix"]
+check_declarations = PARENT["check_declarations"]
+checked_file = PARENT["checked_file"]
 verify = PARENT["verify"]
 
 PARENT_PINS = (
-    2032, 4877, 10661616,
-    "ea84ed4c96f183770f98699b7a0e55e2a42e32cf84e3704cd8ca81a246ed0727",
-    232189, "e39d26f6be434c20805b91db44e774c42ebdfeff18fc6a300f51ec27f9637e7e",
+    2035, 4877, 10663071,
+    "8e7a424007b595fa968257a9f00e909935d4ef79cc7d8613abd7d8c28ffaa79d",
+    232488, "88788cf9273293b8a0b32af94f9aab84010e6871dca52c19bf2a20633951596e",
 )
 
 NAMES = {
     "Aligned": (
-        "compactDyadic_423_aligned",
+        "compactDyadic_422_aligned", "compactDyadic_423_aligned",
     ),
     "Geometry": (
-        "r423Geom_range", "r423Geom_near", "r423Geom_speed", "r423Geom_mesh", "r423Geom_inside",
-        "r423Geom_pos", "compactDyadic_423_geometry",
+        "r423Geom_guard", "r423Geom_range", "r423Geom_near", "r423Geom_speed",
+        "r423Geom_mesh", "r423Geom_inside", "r423Geom_pos", "r423Geom_common",
+        "compactDyadic_423_geometry", "compactDyadic_422_geometry",
     ),
     "Motion": (
-        "r423MotionSmall", "r423MotionTrial", "r423MotionExterior", "r423MotionGrid",
-        "r423MotionFar", "compactDyadic_423_motion",
+        "r423MotionSmall", "r423MotionTrial", "r423MotionExterior", "r423MotionFar",
+        "r423MotionCommon", "compactDyadic_423_motion", "compactDyadic_422_motion",
     ),
     "Normalize": (
-        "r423NormBounds", "r423NormBridge", "compactDyadic_423_normalize",
+        "r423NormBridge", "r423NormCommon", "compactDyadic_423_normalize",
+        "compactDyadic_422_normalize",
     ),
     "Finite": (
         "range423Mesh", "range423State", "r423FiniteAll", "r423FiniteEndpoints", "r423FiniteAtI",
@@ -38,31 +42,38 @@ NAMES = {
         "compactDyadic_423_clear",
     ),
     "Mesh": (
-        "r423MeshBand", "compactDyadic_423_scale", "compactDyadic_423_mesh",
-        "compactDyadic_423_limits",
+        "range422Mesh", "r423MeshBound", "r423MeshBand", "r422MeshBand", "r423MeshScale",
+        "compactDyadic_423_scale", "compactDyadic_422_scale", "r423MeshGrid",
+        "compactDyadic_423_mesh", "compactDyadic_422_mesh", "r423MeshLimits",
+        "compactDyadic_423_limits", "compactDyadic_422_limits",
     ),
     "Data": (
-        "r423DataSmall", "r423DataGuard", "compactDyadic_423_data",
+        "r423DataSmall", "r423DataGuard", "r423DataCoords", "compactDyadic_423_data",
+        "compactDyadic_422_data",
     ),
     "Cost": (
-        "r423CostMotion", "compactDyadic_423_cost",
+        "r423CostMotion", "compactDyadic_422_cost", "compactDyadic_423_cost",
     ),
     "Cancel": (
         "r423CancelBounds", "r423CancelZero", "r423CancelFive", "r423CancelMesh",
-        "compactDyadic_423_cancel",
+        "r423CancelCore", "compactDyadic_423_cancel", "compactDyadic_422_cancel",
     ),
     "Relative": (
-        "compactDyadic_423_relative",
+        "r423RelTiny", "r423RelBound", "compactDyadic_423_relative",
+        "compactDyadic_422_relative",
     ),
     "Faces": (
         "r423Faces_exact", "r423Faces_far", "r423Faces_round", "r423Faces_small",
-        "r423Faces_range", "r423Faces_difference", "compactDyadic_423_faces",
+        "r423Faces_range", "r423Faces_difference", "r423FacesBound",
+        "compactDyadic_423_faces", "compactDyadic_422_faces",
     ),
     "Gap": (
-        "r423GapGrid", "r423GapEndpoint", "r423GapCompare", "compactDyadic_423_gap",
+        "r423GapGrid", "r423GapEndpoint", "r423GapCompare", "r423GapBound",
+        "compactDyadic_423_gap", "compactDyadic_422_gap",
     ),
     "Positive": (
-        "r423PositiveMesh", "compactDyadic_423_positive",
+        "r423PositiveMesh", "r423PositiveCore", "compactDyadic_422_positive",
+        "compactDyadic_423_positive",
     ),
     "Caps": (
         "r423CapsGap", "r423CapsSquare", "compactDyadic_423_caps",
@@ -84,7 +95,7 @@ HELPERS = (
 )
 
 NO_AXIOMS = {
-    "range423Mesh", "r423FiniteAll",
+    "range423Mesh", "range422Mesh", "r423FiniteAll",
 }
 PROP_QUOT = {
     "r423CoverageAll", "edge423States",
@@ -250,9 +261,9 @@ def fragment(key, prefix):
     name = f"Range423{key}.lean"
     reports = PRODUCER["reports"](
         ((f"NumSpec.Edge.{n}", axioms(n)) for n in NAMES[key]),
-        {f"NumSpec.Edge.{n}" for n in NAMES[key] if n.startswith("r423")},
+        {f"NumSpec.Edge.{n}" for n in NAMES[key] if n.startswith(("r423", "r422"))},
     )
-    suffix = PARENT["checked_file"](HERE, prefix, name, reports, ())
+    suffix = checked_file(HERE, prefix, name, reports, ())
     if key == "Agreement":
         helpers = PRODUCER["reports"](
             ((f"NumSpec.Edge.{n}", axioms(n)) for n in HELPERS),
@@ -264,24 +275,24 @@ def fragment(key, prefix):
 
 PINS = {
     "Aligned": (
-        1, 0, 903,
-        "28f200b820695fb66142f3f9e72a15215ba51e784af590c8bebdc2fe7abc98c1",
-        100, "0a110f8f776a8559f8bdbc807800bc1a2f08bcdbdcb9b969332709b8551045c6",
+        2, 0, 1381,
+        "4d31fcfec7d9990f1948bc81dc1cb1b847ced84c80f8275a23e9bfd2f7674a9a",
+        200, "5846acefac5c62c1409066c81a536056932c43fc82605963c5262974079d4def",
     ),
     "Geometry": (
-        7, 0, 8682,
-        "f19c3c64c9588252fdfab35842236c460f9efddc43a177a5350197b22902492b",
-        740, "874bb734ac464691bf6c2e3953b24223814744d3636ce7a48891565f70596d3d",
+        10, 0, 10981,
+        "4c9cf019d57bb0439d0961c1b2c7db14948c84518e85f2961313b4abaafddf55",
+        1056, "174a8f93276ee43a7f5eccd36f962f3ad9d27c841acaaeff3faa0fa13e857fd6",
     ),
     "Motion": (
-        6, 0, 9704,
-        "c9127780bcd4210e81c528d1301dff36e558b47df3c186f105cbadd43bc868c9",
-        639, "1040b3a87f8893935b55d0729985e29ecb83c5113288af9ffcc5bad6de1acd8b",
+        7, 0, 11045,
+        "bdf25cb1877ce325366d9d0f0229d529ca81ada4cf8b09164bbf7208534e1786",
+        740, "740483563e90247cd2b290c9989c5c10fbbdd8861efa96d5a571d514379dcd54",
     ),
     "Normalize": (
-        3, 0, 10764,
-        "fd6916bae08bbf4841b9acce2e9e5dae03100345a2cf4054bdbc19a81be6f29f",
-        316, "94930befd0a9306d1c86fb5ef0464f9abff7c9d8981833103a3fb1bd6925859b",
+        4, 0, 13737,
+        "e624398945917c6dad809023b8d75baa589f6550970bff01e67f8a4136abb194",
+        418, "1908ebae70932b9fc6ae04c389c548f3a65c6cad727b77ea4a5c8310a500e42f",
     ),
     "Finite": (
         11, 0, 3124,
@@ -289,44 +300,44 @@ PINS = {
         1051, "ec6ec54d1f5357b18af39a1ed1219eb9b6301796344174061b3a82e31fcc26bd",
     ),
     "Mesh": (
-        4, 0, 4180,
-        "4a1e066a48bad5f1e5018e73e3bc810953809ecd66b452ee622c3690dcb2fa3a",
-        399, "7edc94d266860c617930602cbcf11fe31e0f8871a7db75907f391288326882e6",
+        13, 0, 7507,
+        "b2b8537470c57fac1af7e8878ab999ebc6041b7641653eb66e0df4760d2ef187",
+        1280, "0ad4a8cb414d9ba4ff8a82db5ba9a9896a5f2c8956edd5c95cb6de67516640ef",
     ),
     "Data": (
-        3, 0, 6243,
-        "0f1644a7e1e4ebf08f9a07f27d7aec2b256f39ffd620d488183a2b39b672df4e",
-        309, "654d21e4cb6d8d28abfe9b782816288cce46b96acabe50b7c1d8278e8f0ecc58",
+        5, 0, 10723,
+        "927a0f4bc34645c8798af4af2a83cd08e1a68b21c322d9cfbd0c7a7340787846",
+        513, "092c9f8f8703037bb5879f73f8c0a7ea8a546ad3359ad9091703b6606fbfb763",
     ),
     "Cost": (
-        2, 0, 2719,
-        "efd61d19f160d35c766dea9bd888a89ce92d2d251c095bee0ece6bf6540e1c9f",
-        204, "c5918adcf43e4b2fc8b7b61cd0d1945dec28ba3fb23175c6cae1451bfb08f6b8",
+        3, 0, 3402,
+        "b25754a8128edaea6ab7610ae2470dc160a916dd8fb993a081d067b71a0bad69",
+        301, "6fa8e43989606e5b3c99f018b0c9a1abfd66967a89ff146aeacc05ae6820d746",
     ),
     "Cancel": (
-        5, 0, 6864,
-        "3f43ca4cd33da9d81623c841dcb648e4b3f4c142d36da45db78d5f53d48a7861",
-        529, "da73dfc8091a20a84ae8fce9eb35946cf39efb443c1480aeed88f259b8bad3a8",
+        7, 0, 8846,
+        "d6478dbdaf8205c4ba3a3147c4311013af9b2c161e400dbd88b4cb2214c2889d",
+        735, "23ba697297bb75324e5d107d92a9e0263303ae4a7ca77880d196c2c3c23d6233",
     ),
     "Relative": (
-        1, 0, 2833,
-        "999fc52169177d85954712c987fc7bee90ef24c2df6da02b508469e8a8a44359",
-        101, "9533be1bf5941f6ad0c43e8716e734f00d67078c70c59b376b593efd28b8033b",
+        4, 0, 3967,
+        "c39fd7e6001a93f770d4bc046462de31186ea293d49022c93316daaf8d0d85c6",
+        411, "53c762b4f3f3b6b321efae96a3f01ae0c097b741ed0df70e2cba26fe59ba7917",
     ),
     "Faces": (
-        7, 0, 7363,
-        "3a4ace892496572da2ced13e3e1f68f07bedbed49b9382e028aa2b059674622c",
-        749, "d9d3aa901b1719c3b14c1694bc6ee4dd2ffe65ab253317a08bb1977db0a46690",
+        9, 0, 8838,
+        "55e01e31071e38c530e5bb86c22b45340460f51353baf0a0619bde7a4bc89631",
+        954, "c3ad302ac044b16ca4a937213f3fa8c17ac833b63ca8d11e96fd7b55cd7f963c",
     ),
     "Gap": (
-        4, 0, 5116,
-        "083920591cd46f3d14da432ffe58f7a991353b39ea12e7b0162d4a2e8ea18006",
-        415, "2f575c68c45bb63886cb9227e57aef86a9f233b8b4227976b87d5758026c423d",
+        6, 0, 7886,
+        "9c69d902f36f5a2eb17d3f238b5994e6739730da90ae58495ce96513fe37a86b",
+        616, "868025713cd15c2d5d85cd973cc1c0470bc91ef4e51346ff772cc416c6b8616e",
     ),
     "Positive": (
-        2, 0, 2789,
-        "d1ea254fcc3c37250e6df6371ccf840d5d567ab822ee9b8dc85012f31a0a30db",
-        210, "8ed9f600dd4571976c0346bf5c28fab05d5d542e09c67568742315193ef1fb78",
+        4, 0, 5547,
+        "a46b47baed4b1bf9daa038d2d16e8ddb53977844c57657189547568d0dbac689",
+        420, "c6744ad0785112440b57ddbfbb2b0822ac67c0f2b4e30cf0a7ac8c69d7307b16",
     ),
     "Caps": (
         3, 0, 3954,
@@ -352,89 +363,89 @@ PINS = {
 
 PREFIXES = {
     "Aligned": (
-        2033, 4877, 10662519,
-        "694f1be0f9808c80b8a0e9562d84b5a407c5cafb8830a7f1bc215df42c062793",
-        232289, "bf42e0f818b490fabc136a3bc009b5da50b3b1a5c5fca0b75061529a1d15f859",
+        2037, 4877, 10664452,
+        "a8f6b45e0dee9cd3b6deeb4dc17924dbf9e13c7a8e8d17e5c99a11f373a810e1",
+        232688, "6f617732889766870792250bbf0cebf4f9ef026ab0eee91fb048b83775294001",
     ),
     "Geometry": (
-        2040, 4877, 10671201,
-        "6f3e3fb0b89b0b9b17c05c58ca04077792f473be2f148138b94ee40cbd6c6c06",
-        233029, "7b1f1e504653f4b1acc1b57cd63d918c519696dd73efa6f0c107c598d6373b99",
+        2047, 4877, 10675433,
+        "5432326cb944f740c16c409cd5dd27789fc90215755497423c191a3bf6a3bcfc",
+        233744, "6a0a79321fed7fd44ce42fe8bcf58ba6b5c4b8f045e65c002c390280219b339d",
     ),
     "Motion": (
-        2046, 4877, 10680905,
-        "12a7634790c940640311fa46875c44e25d82c35bc9ec8d38f8a7c9aa64919e18",
-        233668, "e337f5580bc3aa28b4f117035920044c9685c74ca6fdb35f5157b22d7eb20994",
+        2054, 4877, 10686478,
+        "a088fb6c1c9d2dd59f845d760500adfc770d830a0ced88ef5166dea3f4a9dd22",
+        234484, "d4c99be2062d7256bbc3710b85cdba345017ef33b6a9d4fee89e16de339e788e",
     ),
     "Normalize": (
-        2049, 4877, 10691669,
-        "a2967f805c707ddf22a4794d8ba5fb766a93168a0423da520027ea6ae9e2cecc",
-        233984, "e4b880ea39e639c2d1025490edb0dc3832929e4277a67da1d9cb6f2cc552a9c2",
+        2058, 4877, 10700215,
+        "677b3df6bdf1d8d048e08c7c89be590723e5b59387eff5ef1482bd9c11b5dc49",
+        234902, "65eed3cff81d7dd54204f9e59d142363bf38208aa77977396b6fc6cb4590d198",
     ),
     "Finite": (
-        2060, 4877, 10694793,
-        "e65242504f06581b6e8ed0b5b5ff8e59e02e2ed3120901b4321d7ffb047e04bd",
-        235035, "a8966a542887c14fca1f401fbead893d0912ccd097e23bd3d15eb8bafe3bd279",
+        2069, 4877, 10703339,
+        "f6d4f33c958508cbebb8cad5ce5b437bf83173445f375189a483826b205146ce",
+        235953, "9ffa7d2231152c07ead4d87c376ff888f7da2bfe688ae6ab7f6911ac2a60326d",
     ),
     "Mesh": (
-        2064, 4877, 10698973,
-        "cc5296d013a25fba2c71e82acec7dd375dd1205f4fb2c38ee3ba878579da733c",
-        235434, "14b130ecf5f4dd47bbd9cccf034103c7233b5fe0e6e4c0fdae3d131f96b6f983",
+        2082, 4877, 10710846,
+        "1948257151acd5a6701a98fa6dbdf7a3de71610d771a8f210a7adbfee9735d68",
+        237233, "7e213fab7368f2a8652038fed0b4a3f7391ff0db17aff20651ed869ec264c6d1",
     ),
     "Data": (
-        2067, 4877, 10705216,
-        "f5fa199938a453f94393927c3a3353c9284f9a699e6b012e7971fbd8d951981a",
-        235743, "5d53eae5037e215a55af812c29c025940586bd75673f9b6b51cc7e408926647c",
+        2087, 4877, 10721569,
+        "56671c721a398d2234ca9c9bd216063811fc9e0b54529def1bd97b67c503350d",
+        237746, "911b137928a90800343ff582e776d4d41e2c9295119145c6109009d002e5b8b3",
     ),
     "Cost": (
-        2069, 4877, 10707935,
-        "93a52bcb238be45c329087be4e7b7ea9ebaae06b5b0e1b9beae71efb94b4fbd7",
-        235947, "fc8d6b8ba0e133e21b898c8d41a66bcda4cad0996ab8f86b2350354578fb4d69",
+        2090, 4877, 10724971,
+        "ee70a2b928bc88319ab467c9e17d455eedeaaccf92342b4b2419e0b60877253e",
+        238047, "d6fa7553bbd4f48e5c9e6109d3c7e13fc6bef48d9e49483104edcda59161620c",
     ),
     "Cancel": (
-        2074, 4877, 10714799,
-        "ded1911dc93e516ac252a5454f84a582ae85566ca423db1f8c8f5287f0fb4747",
-        236476, "f3afca3294b8cd8e3047d16b5a33188115aa89b61d54096e4f4dea5ec8fc1b11",
+        2097, 4877, 10733817,
+        "388a1f8e87581b00d79ea160e6de387d714f4b712fbe2b978086b1ab505f5062",
+        238782, "4a36bedb55d705ac638ce382ccaa22c4ec7b150af021a725db06c00309847a1f",
     ),
     "Relative": (
-        2075, 4877, 10717632,
-        "2e36407a71d6e24144ada464859da0324bf2a200d7901aed4108353d30a6d595",
-        236577, "9dccafe95ffd2a0db0aac4ed8988603647102eba32c69b42874136c5395a971d",
+        2101, 4877, 10737784,
+        "e716b0eae9c43e89680df576be97e4155c94d9c94f239c6a7fbb7884e248d24e",
+        239193, "bbdcd95cdecb079df08cb6199cba0fa44a4cfbf74de75923ef8222f16d08dca2",
     ),
     "Faces": (
-        2082, 4877, 10724995,
-        "f75ad4da7d138925aa934d8853866fee3ec1536142709e9124664f8ca2e9a8f2",
-        237326, "394ca16c4529ef743eb868ad8506fdde6592a701594d844163c5da09fb330389",
+        2110, 4877, 10746622,
+        "af6137e7776b0609172c1acd3f60ca9f0e53f1e993214d9b9a2d78eaa25c2843",
+        240147, "987bd085b544969ffab0fbe4345069ce48b9fe78f23666364b43c969a4f3d4ae",
     ),
     "Gap": (
-        2086, 4877, 10730111,
-        "0d41209ed4fac19c20798dcfe23313c549c692d902ae3538a3ecddd18b76c08d",
-        237741, "e56fa4f632ceec8532387359aa838623b29a23fbe606585122fddeb121fdd3a6",
+        2116, 4877, 10754508,
+        "e6dd797430de7c84fd3291c6dfb41d449fb0caba89e75ddc12bfc162b9de62b7",
+        240763, "395030cca461f3881eafc4a883abd662841fd9f90466f248a9646630378edb34",
     ),
     "Positive": (
-        2088, 4877, 10732900,
-        "4f451d9a532af92a9f70f0eed8fe42c1f6133480f1807f66710da811d15031b5",
-        237951, "74c83c867fffaf6cb657df21d86de3d8ebc46845c5ea424dfe744668b5c9ecbe",
+        2120, 4877, 10760055,
+        "47fb9963330a510173d97c964a0d3f35423c1e704afbee97dab87117edab6026",
+        241183, "873c0df46a58760587aa6e7bef22707a179de0c6cc7a0b572a9f19588d240dd6",
     ),
     "Caps": (
-        2091, 4877, 10736854,
-        "20b0b3b6db30342b4929f310c4eeac6c038a5c9c004ceb965e69baee07a895b3",
-        238259, "ba39ba7a6aa6c1c64894de5456cfbe38524d5feec247bdb93e0f6d5c0a06ea2d",
+        2123, 4877, 10764009,
+        "04967b510596d87ccb612c71f359f944a8b15c158ee19335cc7d7fafa92512b2",
+        241491, "716e8ed6ec175896ef131f63233e21459f7f3b81b6ee0f8b8e971e58a8ca29e7",
     ),
     "Coverage": (
-        2094, 4877, 10740635,
-        "52a0b6225e2d84ac6b90f32c0a6cb6353fa6cb8848cb643f7023c6ae5ad90f98",
-        238558, "4c225c5dabeb4152d489c446ee35986ab6bac240f156ae62e6322c408832bcd6",
+        2126, 4877, 10767790,
+        "26512e3ffb48be1503f155297ed55f6fa3494561f20b315600eda460c93c1641",
+        241790, "2c83523869d71b4652243a8082a8d1b877938c390fe8977ab5c3071b6ce6210b",
     ),
     "Reject": (
-        2095, 4877, 10742752,
-        "2fce7100eb7ce45fab7da1d246218c4f24ebb64c1989de6c63d91fbbd5bf0288",
-        238657, "6f6d78fd509a1c4335befcafad4a7fdbc3eac07b426aca796ca020bac814d260",
+        2127, 4877, 10769907,
+        "6545b939143847b0582a9d159b7a7f1b98a1411207095a10f095beb823ac269a",
+        241889, "c3bccd35536382f1c103db014edc448f31ce0a8cbbc6a6da1e3e6277df80a2d9",
     ),
     "Agreement": (
-        2104, 4877, 10752112,
-        "53801a09b58aee3f395ca5caec086edcc5bcc5a7aa3c542165051aad41069a66",
-        239576, "13b66d4ccdd50be9c3adef899bef1917df30e2bc8ced4474bdbb7ed4074f8316",
+        2136, 4877, 10779267,
+        "16466652ba40ce65ef4bc83367668631f3debcdb994426d3d47a67d5bf58a74e",
+        242808, "9d43e7dd4281e1a48063327995908882c597c5754998bf220d4a49f13cdc5337",
     ),
 }
 FINAL_PINS = PREFIXES["Agreement"]
@@ -453,9 +464,10 @@ def replay() -> tuple[bytes, bytes]:
     check_prefix(result, *PARENT_PINS)
     for key in NAMES:
         result = append(result, key)
+    check_declarations(*result)
     check_prefix(result, *FINAL_PINS)
     return result
 
 
 if __name__ == "__main__":
-    verify(*replay(), timeout=5400)
+    verify(*replay(), timeout=10800)

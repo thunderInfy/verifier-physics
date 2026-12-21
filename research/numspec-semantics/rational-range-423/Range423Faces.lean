@@ -6,67 +6,67 @@ private theorem r423Faces_exact {l r b : ℚ} (hs : max |l| |r| = b) :
   ring
 
 -- Both inputs on the coarse grid make even the final subtraction exact.
-private theorem r423Faces_far {l r b : ℚ} (hl : MarginState l) (hr : MarginState r)
-    (gl : DyadicBound 6 107 l) (gr : DyadicBound 6 107 r)
-    (gb : DyadicBound 6 107 b) (hs : max |l| |r| = b) :
-    evalRounded 423 l r Paper.localFlux = eval l r Paper.localFlux := by
-  have fixed := RN_fixed_scaled_int (by decide : 3 ≤ 423)
-  have sum : DyadicBound 12 215 (l^2+r^2) := by
+private theorem r423Faces_far {p : ℕ} (hp : 422 ≤ p)
+    {l r b : ℚ} (hl : MarginState l) (hr : MarginState r)
+    (gl : DyadicBound 7 107 l) (gr : DyadicBound 7 107 r)
+    (gb : DyadicBound 7 107 b) (hs : max |l| |r| = b) :
+    evalRounded p l r Paper.localFlux = eval l r Paper.localFlux := by
+  have fixed := RN_fixed_scaled_int (by omega : 3 ≤ p)
+  have sum : DyadicBound 14 215 (l^2+r^2) := by
     rw [sq, sq]
     exact (gl.mul gl).add (gr.mul gr)
   have prod := gb.mul (gr.sub gl)
-  have avg : DyadicBound 14 213 ((l^2+r^2)/4) := by
+  have avg : DyadicBound 16 213 ((l^2+r^2)/4) := by
     simpa only [show (2 : ℚ)^2 = 4 by norm_num, div_mul_eq_mul_div, one_mul] using
       DyadicBound.shift (b := 213) (d := 2) sum
-  have loss : DyadicBound 13 214 (b*(r-l)/2) := by
+  have loss : DyadicBound 15 214 (b*(r-l)/2) := by
     simpa only [pow_one, div_mul_eq_mul_div, one_mul] using
       DyadicBound.shift (b := 214) (d := 1) prod
-  change RN 423 (verdictFluxPre 423 l r) = _
-  rw [fluxGrid_pre (by decide) hl hr, hs, sum.round fixed (by decide),
-    prod.round fixed (by decide), r423Faces_exact hs]
+  change RN p (verdictFluxPre p l r) = _
+  rw [fluxGrid_pre (by omega) hl hr, hs, sum.round fixed (by omega),
+    prod.round fixed (by omega), r423Faces_exact hs]
   exact ((avg.widen le_rfl (by decide : 213 ≤ 214)).sub
-    (loss.widen (by decide : 13 ≤ 14) le_rfl)).round fixed (by decide)
+    (loss.widen (by decide : 15 ≤ 16) le_rfl)).round fixed (by omega)
 
 -- The second round sees the rounded sum, scaled by a quarter.
-private theorem r423Faces_round {S P B u : ℚ} (hu : u = 1/2^423)
+private theorem r423Faces_round {p : ℕ} (hp : 422 ≤ p)
+    {S P B u : ℚ} (hu : u = 1/2^p)
     (hB : 0 ≤ B) (hS : |S| ≤ 11/10*B) (hP : |P| ≤ 33/32*B) :
-    |RN 423 (RN 423 S / 4 - P / 2) - (S / 4 - P / 2)| ≤ 11/10*u*B := by
+    |RN p (RN p S / 4 - P / 2) - (S / 4 - P / 2)| ≤ 11/10*u*B := by
   have up : 0 ≤ u := by rw [hu]; positivity
-  have tiny : u ≤ 1/100 := by
+  have tiny : u ≤ 1/100 := by rw [hu]; exact r423RelTiny hp
+  have rel (t : ℚ) : |RN p t - t| ≤ u*|t| := by
     rw [hu]
-    apply one_div_le_one_div_of_le (by norm_num)
-    exact (by norm_num : (100 : ℚ) ≤ 2^7).trans (pow_le_pow_right₀ (by decide) (by decide))
-  have rel (t : ℚ) : |RN 423 t - t| ≤ u*|t| := by
-    rw [hu]
-    exact RN_relative _ (by decide) _
+    exact RN_relative _ (by omega) _
   have first := (rel S).trans (mul_le_mul_of_nonneg_left hS up)
-  let v := RN 423 S / 4 - P / 2
+  let v := RN p S / 4 - P / 2
   have raw : |v| ≤ 4/5*B := by
     apply (abs_sub _ _).trans
     rw [abs_div, abs_div, abs_of_pos (by norm_num : (0 : ℚ) < 4),
       abs_of_pos (by norm_num : (0 : ℚ) < 2)]
-    have h := abs_add_le (RN 423 S - S) S
+    have h := abs_add_le (RN p S - S) S
     rw [sub_add_cancel] at h
     linarith only [h, hS, hP, first, hB, mul_le_mul_of_nonneg_right tiny hB]
   have last := (rel v).trans (mul_le_mul_of_nonneg_left raw up)
   calc
-    _ = |(RN 423 v - v) + (RN 423 S - S) / 4| := by unfold v; congr 1; ring
-    _ ≤ |RN 423 v - v| + |(RN 423 S - S) / 4| := abs_add_le _ _
+    _ = |(RN p v - v) + (RN p S - S) / 4| := by unfold v; congr 1; ring
+    _ ≤ |RN p v - v| + |(RN p S - S) / 4| := abs_add_le _ _
     _ ≤ _ := by
       rw [abs_div, abs_of_pos (by norm_num : (0 : ℚ) < 4)]
       linarith only [first, last, mul_nonneg up hB]
 
-private theorem r423Faces_small {l r b x : ℚ} (hl : MarginState l) (hr : MarginState r)
+private theorem r423Faces_small {p : ℕ} (hp : 422 ≤ p)
+    {l r b x : ℚ} (hl : MarginState l) (hr : MarginState r)
     (gl : DyadicBound 106 107 l) (gr : DyadicBound 106 107 r)
-    (gb : DyadicBound 6 107 b) (pos : 0 < b) (small : |x| ≤ b/32)
+    (gb : DyadicBound 7 107 b) (pos : 0 < b) (small : |x| ≤ b/32)
     (hs : max |l| |r| = b) (side : (l = x ∧ r = b) ∨ (l = b ∧ r = x)) :
-    |evalRounded 423 l r Paper.localFlux - eval l r Paper.localFlux| ≤
-      11/10*(1/2^423)*b^2 := by
+    |evalRounded p l r Paper.localFlux - eval l r Paper.localFlux| ≤
+      11/10*(1/2^p)*b^2 := by
   have prod := gb.mul (gr.sub gl)
-  change |RN 423 (verdictFluxPre 423 l r) - _| ≤ _
-  rw [fluxGrid_pre (by decide) hl hr, hs,
-    prod.round (RN_fixed_scaled_int (by decide)) (by decide), r423Faces_exact hs]
-  apply r423Faces_round rfl (sq_nonneg b)
+  change |RN p (verdictFluxPre p l r) - _| ≤ _
+  rw [fluxGrid_pre (by omega) hl hr, hs,
+    prod.round (RN_fixed_scaled_int (by omega)) (by omega), r423Faces_exact hs]
+  apply r423Faces_round hp rfl (sq_nonneg b)
   · rw [abs_of_nonneg (by positivity : 0 ≤ l^2+r^2)]
     have hx : x^2 ≤ (b/32)^2 := sq_le_sq.mpr (by rwa [abs_of_pos (by positivity : 0 < b/32)])
     rcases side with ⟨hlx, hrx⟩ | ⟨hlx, hrx⟩ <;>
@@ -99,14 +99,15 @@ private theorem r423Faces_difference {A B C E D F t : ℚ}
   · rwa [sub_self, zero_sub, abs_neg]
   · rwa [sub_self, sub_zero]
 
-theorem compactDyadic_423_faces {a b d x y D F : ℚ}
+private theorem r423FacesBound {p : ℕ} (hp : 422 ≤ p)
+    {a b d x y D F : ℚ}
     (hu : CompactDyadicStates (a,b,d)) (pos : 0 < b)
     (small : |x| ≤ b/32) (far : |y| ≤ b)
-    (gb : ∃ j : ℤ, b*2^6 = (j : ℚ)) (gy : ∃ j : ℤ, y*2^6 = (j : ℚ))
+    (gb : ∃ j : ℤ, b*2^7 = (j : ℚ)) (gy : ∃ j : ℤ, y*2^7 = (j : ℚ))
     (side : (a = x ∧ d = y) ∨ (a = y ∧ d = x))
     (hd : D = eval b d Paper.localFlux - eval a b Paper.localFlux)
-    (hf : F = evalRounded 423 b d Paper.localFlux - evalRounded 423 a b Paper.localFlux) :
-    b^2/5 ≤ D ∧ D ≤ 9/5*b^2 ∧ |F-D| ≤ 11/10*(1/2^423)*b^2 := by
+    (hf : F = evalRounded p b d Paper.localFlux - evalRounded p a b Paper.localFlux) :
+    b^2/5 ≤ D ∧ D ≤ 9/5*b^2 ∧ |F-D| ≤ 11/10*(1/2^p)*b^2 := by
   have fields {q : ℚ} (hq : q ∈ [a,b,d]) : MarginState q :=
     ⟨(hu.1 q hq).1, (hu.1 q hq).2, hu.2 q hq⟩
   have ma := fields (q := a) (by simp)
@@ -116,7 +117,7 @@ theorem compactDyadic_423_faces {a b d x y D F : ℚ}
   have ga : DyadicBound 106 107 a := grid.1
   have g : DyadicBound 106 107 b := grid.2.1
   have gd : DyadicBound 106 107 d := grid.2.2
-  have cb : DyadicBound 6 107 b := ⟨g.1, gb⟩
+  have cb : DyadicBound 7 107 b := ⟨g.1, gb⟩
   have hx : |x| ≤ b := small.trans (div_le_self pos.le (by norm_num))
   have dom : |a| ≤ b ∧ |d| ≤ b ∧ |a|+|d| ≤ b+b/32 := by
     rcases side with ⟨ha, h⟩ | ⟨ha, h⟩ <;> rw [ha, h]
@@ -127,11 +128,35 @@ theorem compactDyadic_423_faces {a b d x y D F : ℚ}
   have right : max |b| |d| = b := by rw [abs_of_pos pos, max_eq_left dom.2.1]
   refine ⟨bounds.1, bounds.2, r423Faces_difference hf hd ?_⟩
   rcases side with ⟨ha, h⟩ | ⟨ha, h⟩
-  · have cd : DyadicBound 6 107 d := ⟨gd.1, by rwa [h]⟩
-    exact .inl ⟨r423Faces_far mb md cb cd cb right,
-      r423Faces_small ma mb ga g cb pos small left (.inl ⟨ha, rfl⟩)⟩
-  · have ca : DyadicBound 6 107 a := ⟨ga.1, by rwa [ha]⟩
-    exact .inr ⟨r423Faces_far ma mb ca cb cb left,
-      r423Faces_small mb md g gd cb pos small right (.inr ⟨rfl, h⟩)⟩
+  · have cd : DyadicBound 7 107 d := ⟨gd.1, by rwa [h]⟩
+    exact .inl ⟨r423Faces_far hp mb md cb cd cb right,
+      r423Faces_small hp ma mb ga g cb pos small left (.inl ⟨ha, rfl⟩)⟩
+  · have ca : DyadicBound 7 107 a := ⟨ga.1, by rwa [ha]⟩
+    exact .inr ⟨r423Faces_far hp ma mb ca cb cb left,
+      r423Faces_small hp mb md g gd cb pos small right (.inr ⟨rfl, h⟩)⟩
+
+theorem compactDyadic_423_faces {a b d x y D F : ℚ}
+    (hu : CompactDyadicStates (a,b,d)) (pos : 0 < b)
+    (small : |x| ≤ b/32) (far : |y| ≤ b)
+    (gb : ∃ j : ℤ, b*2^6 = (j : ℚ)) (gy : ∃ j : ℤ, y*2^6 = (j : ℚ))
+    (side : (a = x ∧ d = y) ∨ (a = y ∧ d = x))
+    (hd : D = eval b d Paper.localFlux - eval a b Paper.localFlux)
+    (hf : F = evalRounded 423 b d Paper.localFlux - evalRounded 423 a b Paper.localFlux) :
+    b^2/5 ≤ D ∧ D ≤ 9/5*b^2 ∧ |F-D| ≤ 11/10*(1/2^423)*b^2 := by
+  have refineGrid {q : ℚ} (g : ∃ j : ℤ, q*2^6 = (j : ℚ)) : ∃ j : ℤ, q*2^7 = (j : ℚ) := by
+    obtain ⟨j, hj⟩ := g
+    refine ⟨j*2, ?_⟩
+    rw [pow_succ, ← mul_assoc, hj, Int.cast_mul, Int.cast_ofNat]
+  exact r423FacesBound (by decide) hu pos small far (refineGrid gb) (refineGrid gy) side hd hf
+
+theorem compactDyadic_422_faces {a b d x y D F : ℚ}
+    (hu : CompactDyadicStates (a,b,d)) (pos : 0 < b)
+    (small : |x| ≤ b/32) (far : |y| ≤ b)
+    (gb : ∃ j : ℤ, b*2^7 = (j : ℚ)) (gy : ∃ j : ℤ, y*2^7 = (j : ℚ))
+    (side : (a = x ∧ d = y) ∨ (a = y ∧ d = x))
+    (hd : D = eval b d Paper.localFlux - eval a b Paper.localFlux)
+    (hf : F = evalRounded 422 b d Paper.localFlux - evalRounded 422 a b Paper.localFlux) :
+    b^2/5 ≤ D ∧ D ≤ 9/5*b^2 ∧ |F-D| ≤ 11/10*(1/2^422)*b^2 := by
+  exact r423FacesBound (by decide) hu pos small far gb gy side hd hf
 
 end NumSpec.Edge

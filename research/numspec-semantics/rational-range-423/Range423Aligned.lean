@@ -1,6 +1,6 @@
 namespace NumSpec.Edge
 
-theorem compactDyadic_423_aligned {p : ℕ} (hp : 423 ≤ p) {r c : ℚ} {u : Triple ℚ}
+theorem compactDyadic_422_aligned {p : ℕ} (hp : 422 ≤ p) {r c : ℚ} {u : Triple ℚ}
     (hr : CompactDyadicStep r) (hu : CompactDyadicStates u)
     (pos : 0 < r) (box : inBox r c u) (half : c ≤ 1/2)
     (mesh : ∀ x ∈ [u.1, u.2.1, u.2.2], ∃ X : ℤ, x = (X : ℚ)/2^106 ∧ 16 ∣ X) :
@@ -14,5 +14,12 @@ theorem compactDyadic_423_aligned {p : ℕ} (hp : 423 ≤ p) {r c : ℚ} {u : Tr
     ring
   exact r424LocExact (j := 102) (b := 107) hp (by decide) (by omega) hr pos box half
     (bound a (by simp)) (bound b (by simp)) (bound d (by simp))
+
+theorem compactDyadic_423_aligned {p : ℕ} (hp : 423 ≤ p) {r c : ℚ} {u : Triple ℚ}
+    (hr : CompactDyadicStep r) (hu : CompactDyadicStates u)
+    (pos : 0 < r) (box : inBox r c u) (half : c ≤ 1/2)
+    (mesh : ∀ x ∈ [u.1, u.2.1, u.2.2], ∃ X : ℤ, x = (X : ℚ)/2^106 ∧ 16 ∣ X) :
+    HRounded p Paper.localFlux r u = H Paper.localFlux r u :=
+  compactDyadic_422_aligned (by omega) hr hu pos box half mesh
 
 end NumSpec.Edge

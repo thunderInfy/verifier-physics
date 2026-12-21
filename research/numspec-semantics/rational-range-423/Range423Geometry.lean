@@ -1,23 +1,28 @@
 namespace NumSpec.Edge
 
--- The smallest step controls the excess above R, the largest the mesh threshold.
-private theorem r423Geom_range {k R T : ℚ} (kl : 3 ≤ k) (ku : k ≤ 204)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+41/(5*k)) :
-    10^32/128 < T-25 ∧ 5*(T-R)+11 < 25 := by
+private theorem r423Geom_guard {k R T c : ℚ} (kl : 3 ≤ k)
+    (hT : T = R+c/(5*k)) (hc : 0 < c ∧ c ≤ 41) :
+    R < T ∧ T ≤ R+41/(5*k) := by
   have kp : 0 < k := by linarith only [kl]
-  have lower : 10^32/128+25 < R := by
+  rw [hT]
+  exact ⟨lt_add_of_pos_right _ (div_pos hc.1 (by positivity)),
+    add_le_add le_rfl (div_le_div_of_nonneg_right hc.2 (by positivity))⟩
+
+-- The smallest step controls the excess above R, the largest the mesh threshold.
+private theorem r423Geom_range {k R T : ℚ} (kl : 3 ≤ k) (ku : k ≤ 409)
+    (hR : R = 16*2^106/(5*k)) (hT : R < T ∧ T ≤ R+41/(5*k)) :
+    10^32/256 < T-50 ∧ 5*(T-R)+11 < 25 := by
+  have kp : 0 < k := by linarith only [kl]
+  have lower : 10^32/256+50 < R := by
     rw [hR, lt_div_iff₀ (by positivity)]
     linarith only [ku]
   have width : 41/(5*k) < 14/5 := by
     rw [div_lt_iff₀ (by positivity)]
     linarith only [kl]
-  rw [hT]
-  constructor
-  · linarith only [lower, show 0 < 41/(5*k) by positivity]
-  · linarith only [width]
+  exact ⟨by linarith only [lower, hT.1], by linarith only [width, hT.2]⟩
 
 private theorem r423Geom_near {a d s t R T : ℚ}
-    (big : 10^32/128 < T-25) (width : 5*(T-R)+11 < 25)
+    (big : 10^32/256 < T-25) (width : 5*(T-R)+11 < 25)
     (ba : |a| ≤ T) (bd : |d| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
     (lt : s < t) (small : |a| < 10 ∨ |s| < 10 ∨ |t| < 10 ∨ |d| < 10)
     (sum : (t-s)*(5*R-1) < (threeG t a - threeG s a) + (threeG t d - threeG s d)) :
@@ -36,10 +41,10 @@ private theorem r423Geom_near {a d s t R T : ℚ}
 
 -- D measures how much of the center separation the far speed follows.
 private theorem r423Geom_speed {s t y T : ℚ}
-    (big : 10^32/128 < T-25)
+    (big : 10^32/256 < T-25)
     (lt : s < t) (pos : 0 < s) (near : T-25 < s) (top : t ≤ T) (bound : |y| ≤ T)
     (cost : 3*T*(t-s) - (threeG t y - threeG s y) < 25*(t-s)) :
-    y < -T+25 ∧ |y|-s < 1/64 := by
+    y < -T+25 ∧ |y|-s < 1/128 := by
   have h := sub_pos.mpr lt
   simp only [threeG, abs_of_pos pos, abs_of_pos (pos.trans lt)] at cost
   let D := max t |y| - max s |y|
@@ -62,7 +67,7 @@ private theorem r423Geom_speed {s t y T : ℚ}
     unfold D at loss
     rw [max_eq_right out, max_eq_right (lt.le.trans out), sub_self, sub_zero] at loss
     exact loss.not_ge (mul_le_mul_of_nonneg_right (by linarith only [big]) h.le)
-  have miss : t-s-D < 1/64 := by
+  have miss : t-s-D < 1/128 := by
     -- The loss is below 25² since the centers are less than 25 apart.
     apply lt_of_mul_lt_mul_left _ (show 0 ≤ 2*T by linarith only [big])
     linarith only [loss, big, near, top]
@@ -70,33 +75,34 @@ private theorem r423Geom_speed {s t y T : ℚ}
   rw [max_eq_left inside.le] at miss
   linarith only [miss, le_max_right s |y|]
 
--- Above this threshold the reduced dyadic denominator divides 64.
-private theorem r423Geom_mesh {x : ℚ} (hx : MarginState x) (large : 10^32/128 < |x|) :
-    ∃ n : ℤ, |x| * 64 = (n : ℚ) := by
-  have size : x.den < 2^(6+1) := by
+-- Above this threshold the reduced dyadic denominator divides 128.
+private theorem r423Geom_mesh {x : ℚ} (hx : MarginState x) (large : 10^32/256 < |x|) :
+    ∃ n : ℤ, x * 128 = (n : ℚ) := by
+  have size : x.den < 2^(7+1) := by
     by_contra! den
     apply large.not_ge
     rw [abs_fraction]
     exact div_le_div₀ (by positivity) (by exact_mod_cast hx.1.le) (by positivity)
-      (by exact_mod_cast (show 128 ≤ x.den from den))
-  obtain ⟨i, hi⟩ := margin_grid (compactExact_dvd (j := 6) hx.2.2 size)
+      (by exact_mod_cast (show 256 ≤ x.den from den))
+  obtain ⟨i, hi⟩ := margin_grid (compactExact_dvd (j := 7) hx.2.2 size)
   norm_num at hi
-  exact ⟨|i|, by rw [Int.cast_abs, ← hi, abs_mul, abs_of_pos (show (0 : ℚ) < 64 by norm_num)]⟩
+  exact ⟨i, hi⟩
 
 private theorem r423Geom_inside {s y : ℚ} (hs : MarginState s) (hy : MarginState y)
-    (large : 10^32/128 < s) (miss : |y|-s < 1/64) : |y| ≤ s := by
+    (large : 10^32/256 < s) (miss : |y|-s < 1/128) : |y| ≤ s := by
   by_contra! out
   obtain ⟨i, si⟩ := r423Geom_mesh hs (large.trans_le (le_abs_self s))
   obtain ⟨j, yj⟩ := r423Geom_mesh hy (large.trans out)
-  rw [abs_of_pos (show 0 < s by linarith only [large])] at si
-  have ij : i < j := by
-    exact_mod_cast (show (i : ℚ) < j by linarith only [si, yj, out])
-  have close : j - i < 1 := by
-    exact_mod_cast (show (j : ℚ) - i < 1 by linarith only [si, yj, miss])
+  have absY : |y| * 128 = (↑|j| : ℚ) := by
+    rw [Int.cast_abs, ← yj, abs_mul, abs_of_pos (show (0 : ℚ) < 128 by norm_num)]
+  have ij : i < |j| := by
+    exact_mod_cast (show (i : ℚ) < ↑|j| by linarith only [si, absY, out])
+  have close : |j| - i < 1 := by
+    exact_mod_cast (show (↑|j| : ℚ) - i < 1 by linarith only [si, absY, miss])
   omega
 
 private theorem r423Geom_pos {s t x y R T C : ℚ}
-    (big : 10^32/128 < T-25) (width : 5*(T-R)+11 < 25)
+    (big : 10^32/256 < T-25) (width : 5*(T-R)+11 < 25)
     (hs : MarginState s) (hy : MarginState y)
     (bx : |x| ≤ T) (bound : |y| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
     (lt : s < t) (small : |x| < 10) (pos : 0 < s) (near : T-25 < s) (nn : 0 ≤ C)
@@ -124,11 +130,9 @@ private theorem r423Geom_pos {s t x y R T C : ℚ}
     linarith only [sq_nonneg (6*(t-s)-25)]
   exact ⟨quad.trans_le (cap.trans (by norm_num)), low, inside⟩
 
-/-- A small frozen field and a one-sided gap bound force both centers near the same edge.
-For positive centers the other neighbor is negative and both speeds follow the center. -/
-theorem compactDyadic_423_geometry {a d s t k r R T : ℚ}
-    (kl : 3 ≤ k) (ku : k ≤ 204) (hr : r = k/2^109)
-    (hR : R = 16*2^106/(5*k)) (hT : T = R+41/(5*k))
+private theorem r423Geom_common {a d s t k r R T : ℚ}
+    (kl : 3 ≤ k) (ku : k ≤ 409) (hr : r = k/2^109)
+    (hR : R = 16*2^106/(5*k)) (hT : R < T ∧ T ≤ R+41/(5*k))
     (ha : MarginState a) (hd : MarginState d) (hs : MarginState s) (ht : MarginState t)
     (ba : |a| ≤ T) (bd : |d| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
     (lt : s < t) (small : |a| < 10 ∨ |s| < 10 ∨ |t| < 10 ∨ |d| < 10)
@@ -139,7 +143,8 @@ theorem compactDyadic_423_geometry {a d s t k r R T : ℚ}
       ((|a| < 10 ∧ d < -T+25 ∧ |d| ≤ s) ∨
        (|d| < 10 ∧ a < -T+25 ∧ |a| ≤ s))) := by
   intro C
-  obtain ⟨big, width⟩ := r423Geom_range kl ku hR hT
+  obtain ⟨large, width⟩ := r423Geom_range kl ku hR hT
+  have big : 10^32/256 < T-25 := by linarith only [large]
   obtain ⟨nn, upper⟩ := r424Geom_gap kl hr hR hs ht lt gap
   have sum := sub_pos.mp (nn.trans_lt upper)
   obtain ⟨outer, near⟩ := r423Geom_near big width ba bd bs bt lt small sum
@@ -163,5 +168,37 @@ theorem compactDyadic_423_geometry {a d s t k r R T : ℚ}
   · rw [add_comm (threeG t a - threeG s a)] at upper
     obtain ⟨cap, far⟩ := r423Geom_pos big width hs ha bd ba bs bt lt r pos close nn upper
     exact ⟨cap, .inr ⟨r, far⟩⟩
+
+/-- A small frozen field and a one-sided gap bound force both centers near the same edge.
+For positive centers the other neighbor is negative and both speeds follow the center. -/
+theorem compactDyadic_423_geometry {a d s t k r R T : ℚ}
+    (kl : 3 ≤ k) (ku : k ≤ 204) (hr : r = k/2^109)
+    (hR : R = 16*2^106/(5*k)) (hT : T = R+41/(5*k))
+    (ha : MarginState a) (hd : MarginState d) (hs : MarginState s) (ht : MarginState t)
+    (ba : |a| ≤ T) (bd : |d| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
+    (lt : s < t) (small : |a| < 10 ∨ |s| < 10 ∨ |t| < 10 ∨ |d| < 10)
+    (gap : H Paper.localFlux r (a,t,d) - H Paper.localFlux r (a,s,d) ≤ 1/2^299) :
+    let C := 2*(H Paper.localFlux r (a,s,d) - H Paper.localFlux r (a,t,d) + 1/2^299)/r
+    (0 < s ∨ t < 0) ∧
+    (0 < s → T-25 < s ∧ 0 ≤ C ∧ C < 60 ∧
+      ((|a| < 10 ∧ d < -T+25 ∧ |d| ≤ s) ∨
+       (|d| < 10 ∧ a < -T+25 ∧ |a| ≤ s))) := by
+  exact r423Geom_common kl (ku.trans (by norm_num)) hr hR (r423Geom_guard kl hT (by norm_num))
+    ha hd hs ht ba bd bs bt lt small gap
+
+theorem compactDyadic_422_geometry {a d s t k r R T : ℚ}
+    (kl : 3 ≤ k) (ku : k ≤ 409) (hr : r = k/2^109)
+    (hR : R = 16*2^106/(5*k)) (hT : T = R+26/(5*k))
+    (ha : MarginState a) (hd : MarginState d) (hs : MarginState s) (ht : MarginState t)
+    (ba : |a| ≤ T) (bd : |d| ≤ T) (bs : |s| ≤ T) (bt : |t| ≤ T)
+    (lt : s < t) (small : |a| < 10 ∨ |s| < 10 ∨ |t| < 10 ∨ |d| < 10)
+    (gap : H Paper.localFlux r (a,t,d) - H Paper.localFlux r (a,s,d) ≤ 1/2^299) :
+    let C := 2*(H Paper.localFlux r (a,s,d) - H Paper.localFlux r (a,t,d) + 1/2^299)/r
+    (0 < s ∨ t < 0) ∧
+    (0 < s → T-25 < s ∧ 0 ≤ C ∧ C < 60 ∧
+      ((|a| < 10 ∧ d < -T+25 ∧ |d| ≤ s) ∨
+       (|d| < 10 ∧ a < -T+25 ∧ |a| ≤ s))) := by
+  exact r423Geom_common kl ku hr hR (r423Geom_guard kl hT (by norm_num))
+    ha hd hs ht ba bd bs bt lt small gap
 
 end NumSpec.Edge
