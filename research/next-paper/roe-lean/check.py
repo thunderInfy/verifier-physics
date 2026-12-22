@@ -1,4 +1,4 @@
-"""A first Lean step for the depth-positivity bound of Roe's scheme.
+"""The depth-positivity bound of Roe's scheme in Lean: two sign cases, and the lower bound conditional on all leaves.
 
     uv run python research/next-paper/roe-lean/check.py write     # the generated files and cells.sha256
     uv run python research/next-paper/roe-lean/check.py build     # compile what changed, in order, timed

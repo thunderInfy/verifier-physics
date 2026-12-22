@@ -879,6 +879,162 @@
    "wall_s": 67.96,
    "peak_kb": 3532572,
    "output": ""
+  },
+  "Links": {
+   "exit": 0,
+   "wall_s": 25.45,
+   "peak_kb": 2552912,
+   "output": "'OneStep.right_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.left_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.wave_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Coverage": {
+   "exit": 0,
+   "wall_s": 9.99,
+   "peak_kb": 2398976,
+   "output": ""
+  },
+  "Outer": {
+   "exit": 0,
+   "wall_s": 8.38,
+   "peak_kb": 2375440,
+   "output": "'OneStep.cut_ok' depends on axioms: [propext]\n'OneStep.negCut_ok' depends on axioms: [propext]\n"
+  },
+  "LowerBound": {
+   "exit": 0,
+   "wall_s": 14.64,
+   "peak_kb": 2405832,
+   "output": "'OneStep.covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.faces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.flux_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.flux_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.lower_of_used_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.lower_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Rpp0_3": {
+   "exit": 0,
+   "wall_s": 19.36,
+   "peak_kb": 2677440,
+   "output": ""
+  },
+  "Rpp1_3": {
+   "exit": 0,
+   "wall_s": 8.66,
+   "peak_kb": 2399032,
+   "output": ""
+  },
+  "Rpm1_1": {
+   "exit": 0,
+   "wall_s": 9.48,
+   "peak_kb": 2421940,
+   "output": ""
+  },
+  "Rpm2_1": {
+   "exit": 0,
+   "wall_s": 7.2,
+   "peak_kb": 2385548,
+   "output": ""
+  },
+  "Rpm3_1": {
+   "exit": 0,
+   "wall_s": 10.69,
+   "peak_kb": 2487844,
+   "output": ""
+  },
+  "Lpp0_8": {
+   "exit": 0,
+   "wall_s": 18.41,
+   "peak_kb": 2637736,
+   "output": ""
+  },
+  "Lpp1_8": {
+   "exit": 0,
+   "wall_s": 9.38,
+   "peak_kb": 2431400,
+   "output": ""
+  },
+  "Lpm0_8": {
+   "exit": 0,
+   "wall_s": 155.9,
+   "peak_kb": 3142536,
+   "output": ""
+  },
+  "Lpm1_8": {
+   "exit": 0,
+   "wall_s": 5.85,
+   "peak_kb": 2536780,
+   "output": ""
+  },
+  "Lpm3_1": {
+   "exit": 0,
+   "wall_s": 6.56,
+   "peak_kb": 2614804,
+   "output": ""
+  },
+  "Rmp0_4": {
+   "exit": 0,
+   "wall_s": 21.43,
+   "peak_kb": 3115792,
+   "output": ""
+  },
+  "Rmp1_1": {
+   "exit": 0,
+   "wall_s": 5.88,
+   "peak_kb": 2559704,
+   "output": ""
+  },
+  "Rmp2_4": {
+   "exit": 0,
+   "wall_s": 5.38,
+   "peak_kb": 2489604,
+   "output": ""
+  },
+  "Rmp3_1": {
+   "exit": 0,
+   "wall_s": 6.84,
+   "peak_kb": 2570272,
+   "output": ""
+  },
+  "Rmm0_4": {
+   "exit": 0,
+   "wall_s": 6.95,
+   "peak_kb": 2545580,
+   "output": ""
+  },
+  "Rmm1_4": {
+   "exit": 0,
+   "wall_s": 5.28,
+   "peak_kb": 2430800,
+   "output": ""
+  },
+  "Lmp0_1": {
+   "exit": 0,
+   "wall_s": 6.55,
+   "peak_kb": 2550308,
+   "output": ""
+  },
+  "Lmp1_1": {
+   "exit": 0,
+   "wall_s": 3.76,
+   "peak_kb": 2411100,
+   "output": ""
+  },
+  "Lmp2_1": {
+   "exit": 0,
+   "wall_s": 4.06,
+   "peak_kb": 2423924,
+   "output": ""
+  },
+  "Lmp3_1": {
+   "exit": 0,
+   "wall_s": 5.51,
+   "peak_kb": 2544132,
+   "output": ""
+  },
+  "Lmm0_4": {
+   "exit": 0,
+   "wall_s": 12.76,
+   "peak_kb": 2847856,
+   "output": ""
+  },
+  "Lmm1_4": {
+   "exit": 0,
+   "wall_s": 4.68,
+   "peak_kb": 2463316,
+   "output": ""
   }
  },
  "measure": [
