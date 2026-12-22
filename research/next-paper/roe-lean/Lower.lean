@@ -128,6 +128,7 @@ Written by check.py. All 120 shared cells of the 20 sign cases that are possible
 -/
 
 namespace OneStep
+open Cone
 
 theorem Rpp0 : ∀ C ∈ cells, Passes (Case.mk true true true .mixed).system C.root := by
   simp only [cells, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]

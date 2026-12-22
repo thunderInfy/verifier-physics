@@ -371,7 +371,7 @@ def lower_source(folder: Path) -> str:
     out = [*(f"import {name}" for name in names), "import LowerBound", "import Failing", "", "/-!",
            "# The lower bound 333/400, and the whole result about the bytes of the problem file", "",
            f"Written by check.py. All {len(names)} shared cells of the {len(used)} sign cases that are possible go into "
-           "`lower_of_used_leaves`.", "-/", "", "namespace OneStep", ""]
+           "`lower_of_used_leaves`.", "-/", "", "namespace OneStep", "open Cone", ""]
     for sign, case, number in used:
         two = {LEFT: "system_sys", RIGHT: "system_sysR"}.get(case) if sign > 0 else None
         cells = "cells" if sign > 0 else "negCells"
