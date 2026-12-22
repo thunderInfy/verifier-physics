@@ -1,0 +1,100 @@
+# What main supports for the next paper
+
+Audit of main on 2026-12-22. We read theorem statements, ran the two recounts and two Roe scripts below, and ran no Lean. "Lean-checked" means that the statement is in the file and the repo records a successful check.
+
+## 1. The five priorities
+
+| Priority | Strongest result on main | Scope | Status | Biggest gap |
+|---|---|---|---|---|
+| 1. Novelty | Sharp CFL 1/3 for local Rusanov on Burgers: `papers/sclit-2027/rusanov.tex`; SSP comparison: `research/ssp-comparison/RESULTS.md` | One flux. SSP: 48 of 48 pairs on 12 known tableaux. Phocus: one known pilot box, no pair with exact evidence from both tools (`research/phocus-comparison/RESULTS.md`) | 1/3 Lean-checked; comparisons numerical, with exact SSP radii | Key sources unread; no fair Phocus result; no theorem-prover comparison |
+| 2. New mathematics | Sharp one-step depth-positivity limits for the first-order Roe solver: `research/milestone-sw/ROE_WET.md` | Shallow water, PyClaw's Roe formula, no entropy fix, no sources, periodic, every exact interface fan wet, real arithmetic | Written proof; exact Python checks on samples | No Lean; found by hand, not derived by the tool |
+| 3. Formal correctness | File bytes to sharp radius, with soundness: `research/numspec-semantics/pipeline/Pipeline.lean` | Two JSON layouts, small expression syntax, Burgers fluxes quadratic on cones | Lean-checked | The production reader and command line do not use it |
+| 4. Experiments | 486 SMT cases, 60 s limit: `papers/sclit-2027/evaluation.tex` | Mostly three-point scalar stencils: 428 agree, 1 weaker, 57 inconclusive | Numerical. All 58 since resolved exactly, 9 as malformed inputs, after the fact (`research/sclit-tvd/RESULTS.md`, `research/sclit-entropy-positivity/README.md`) | No unseen-scheme test found; no scaling study |
+| 5. Reproducibility | Replay instructions: `papers/sclit-2027/supp-reproduce.tex` | Archived proof replay: 4,862 s and 5 GB (`research/replay-rusanov/README.md`) | Repeated only by the team | No outside run |
+
+**On 1/3.** No prior statement found in two extended web searches, other than our own public paper (arXiv 2612.27144). Toro and Tokareva (arXiv 2412.03522) treat Rusanov monotonicity, but for linear advection only (introduction read, not the whole paper). The bound is elementary, and our paper claims no priority; nor should the next.
+
+### Recount for priority 3
+
+| Data | Command | Verdicts | Exact Python only | Known narrower |
+|---|---|---|---|---|
+| Paper's pin | `uv run python tools/sign_cover.py table --check --store papers/scheme-claims/lean_measured_b2cafbe.json` | 278 | **51** | **11** |
+| Current main | `uv run python tools/sign_cover.py table --check` | 380 | **62** | **13** |
+
+Both match the committed tables, `benchmark/sign_cover/ASSURANCE_PIN.md` and `benchmark/sign_cover/ASSURANCE.md`. They recount stored Lean records, not a fresh Lean run.
+
+Later Lean files cover part of the pinned gap, but the classification does not count them:
+
+- `research/closed-cfl/Closed.lean`: all 11 narrower statements, on closed intervals.
+- `research/periodic-linear/Periodic.lean`: 7 of the 51. `research/periodic-error/Error.lean`: 4 more. That leaves 40.
+
+In all three, the step from specification to Lean statement is manual, so the gap is not closed.
+
+## 2. Three results that could carry a paper
+
+### First: when does the Roe solver keep water depth positive?
+
+**Statement.** Take the first-order Roe update for the shallow-water equations on a periodic grid, with positive depths and data whose exact Riemann solutions stay wet. One step keeps every depth positive up to a sharp limit: 0.426–0.427 if CFL uses the Roe wave speeds, 0.885–0.886 if it uses \|u\|+√(gh) of the cell states. At state CFL at most 1/2, two steps are safe, but a third can fail: three cells starting at depths (1, 1, 3) reach a negative depth.
+
+**Proved.**
+
+- Limits and sharpness: `research/milestone-sw/ROE_WET.md`. Two steps: `research/milestone-sw/ROE_HALF.md`. One and two cells never fail: `research/milestone-sw/ROE_TWO_CELLS.md`. These are written proofs.
+- Third-step failure: rational interval certificate, `research/milestone-sw/roe_later.py`, described in `research/milestone-sw/ROE_LATER.md`. We ran it and `research/milestone-sw/roe_wet.py`; both pass.
+- PyClaw's adaptive controller accepts all three steps: `research/milestone-sw/ROE_CONTROLLER.md` (recorded run, not repeated here).
+- Lean-checked: HLL keeps depth positive at wave CFL at most 1, and a separate one-step Roe failure (`pyclaw_hll_depth_pos` and `roe_r3_negative_depth` in `lean/PhysVerify/ShallowWaterHLL.lean`).
+
+**Closest prior work cited.** LeVeque's 2002 book and, through it, Einfeldt, Munz, Roe and Sjögreen (1991), on Riemann problems where no linearization preserves positivity (`research/milestone-sw/SCOPE.md`). The repo has not read the 1991 paper. No prior statement of these limits, or of the delayed failure, found in two extended web searches. Pelanti, Bouchut and Mangeney, on a positive Roe-type solver, is the main unread lead; its PDF did not load.
+
+**Strongest objection.** "Everyone knows Roe is not positivity preserving; practitioners use HLLE or an entropy fix. You sharpen a constant for a method nobody should use near dry states, and your verifier did not find it." The answer is that the data are wet, the loss is delayed, and a published controller accepts it.
+
+### Second: a sharp Courant bound computed from the flux, and its inverse
+
+**Statement.** For a class of piecewise-quadratic Burgers fluxes, a verified program reads the flux and returns the exact largest CFL number for which the update is monotone, for every positive time-step ratio. Conversely, given three values of a flux, there is a formula for the largest monotone CFL number any consistent flux with those values can have, and one flux attains it. For the values Rusanov takes, the optimum is 1/2 against Rusanov's 1/3.
+
+**Proved.** Lean-checked: `sound` and `success_iff` in `research/numspec-semantics/pipeline/Pipeline.lean`; the 1/3 instance against a separately written target in `research/numspec-semantics/pipeline/Regression.lean` and `research/next-paper/independent-target/full/target.lean`; the inverse theorem in `research/numspec-semantics/inverse-target/Bridge.lean`.
+
+**Closest prior work cited.** Phocus, which bounds Courant numbers in nonlinear solvers (`papers/sclit-2027/discussion.tex`). The draft in `papers/workshop-numspec-inverse/` has only two references.
+
+**Strongest objection.** "This is one scalar equation and one property. The 1/3 is a short calculation already in your own paper, and the verified reader is not the tool you evaluate."
+
+### Third: sharp viscosity constants for power entropies
+
+**Statement.** For Burgers and each even entropy power p, there is an explicit sharp constant for the Rusanov-type viscosity that gives the two-state entropy inequality: 1/3 for p=2, 1/5 for p=4, about 0.245 for p=6, then rising to 1. No constant below 1 works for all even powers.
+
+**Proved.** Written proof in `research/entropy-viscosity/proof.md`; exact Python for p=2, 4, 6 in `research/entropy-viscosity/replay.py` (not run here). No Lean.
+
+**Closest prior work cited.** None in its notes. Tadmor and Zhong (2006) treat Burgers power entropies and must be read first.
+
+**Strongest objection.** "A calculus exercise about one interface, with no consequence shown for a scheme in use."
+
+The order of the first two is a judgement: the second is better verified, but the first says something about published code.
+
+## 3. What to leave out
+
+- **Finite precision: leave it out.** Its cleanest theorem says that all compact dyadic local updates are exact at p bits if and only if p ≥ 538 (`compactDyadic_update_iff` in `research/numspec-semantics/rational-dyadic-sharp/DyadicSharp.lean`). But `research/numspec-semantics/README.md` says the model covers neither hardware nor the command line. Thresholds of 405–430 bits tell users of binary64 nothing. Stop extending it.
+- Four-value inverse theorems (`research/numspec-semantics/fourth-value/Slack.lean`): appendix at most; same equation, more cases.
+- Periodic error rates (`research/periodic-error/ADJUSTED.md`): textbook schemes, sine data.
+- Minimal TVD test periods (`research/tvd-periods/README.md`): a separate short note.
+- Phocus or NodePy as a ranking: the evidence supports neither.
+- `research/numspec-sharp/README.md`: exact Python only, and its notes claim no novelty.
+- Counts of schemes, templates, tests and Lean lines.
+
+## 4. What to do next
+
+1. **Put the Roe theorem in Lean, after reading the prior work.**
+   - *Finish line:* the 1991 and Pelanti papers read and summarized; Lean proofs of both one-step limits, their sharpness and the three-step failure, stated on a definition matched to pinned PyClaw source.
+   - *Falsified by:* a wet state failing at or below a limit, or a prior statement of the result. Read first: it is cheap and could end the project.
+2. **Have the tool derive a sharp positivity limit for a published solver.**
+   - *Finish line:* from a specification alone, the production command returns the sharp HLL or Roe limit, a proof and a failing state above it, checked against a target written separately.
+   - *Falsified by:* the search needing the hand-found worst-case family as input. No sharp HLL limit above 1 was seen on main.
+3. **Connect the production reader to the verified semantics, then test on unseen schemes.**
+   - *Finish line:* generated Lean statements replace manual ones and the 62 and 13 fall on recount; then a frozen tool runs on schemes chosen by someone outside the team, who also repeats the replay, reporting coverage, time and memory.
+   - *Falsified by:* a generated statement that differs from its specification, or most unseen schemes ending in UNKNOWN.
+
+## 5. Mismatches
+
+- The 51 and 11 describe the paper's pin; current main has 62 and 13.
+- The paper's Lean shows failure above 1/3 only at time-step ratio 1 and scales by hand. Main now proves it for every positive ratio.
+- `research/milestone-sw/SCOPE.md` still says no Lean citation exists for HLL; `docs/systems.md` cites one.
+- `research/ssp-comparison/README.md` says only a smoke test ran; `research/ssp-comparison/RESULTS.md` reports the full run.
+- "Piecewise quadratic" in the inverse theorem allows any finite partition, which the workshop draft should say.
