@@ -35,9 +35,11 @@ In all three, the step from specification to Lean statement is manual, so the ga
 [END_TO_END.md](../milestone-burgers/END_TO_END.md) records a chain that starts from one spec, `specs/burgers.json`.
 
 - **Generated:** 43 files in `specs/generated/burgers/`, including the scheme rows the checker reads, Lean statements, the solver settings to require and a convergence report. The generator runs no Lean.
-- **Checked:** for the Godunov scheme, conservation, consistency and monotonicity up to CFL 1, in exact Python. For one fixed-step PyClaw setup, exact checks of its settings and boundaries. The report credits no Lean theorem to the Godunov scheme.
-- **Argued on paper:** that the flux is Lipschitz on the range the run reaches (the local property is checked), that the CFL bound holds at every step, and the reduction of the initial data.
-- **Limits:** one spec. The convergence theorem is cited, not proved here. The report covers only that fixed-step setup; the published notebook's variable-step setup is not covered.
+- **Lean-checked:** one theorem, `spec_godunov_H2_to_H6` in `research/milestone-burgers/GodunovSpec.lean.in`, about the Godunov flux Lean reads from the spec's bytes. For every box [m, M] and fixed λ = Δt/Δx > 0 with λ·max(\|m\|, \|M\|) ≤ 1, in real arithmetic, it gives consistency (H3), a Lipschitz bound on the box (H4), monotonicity on the box (H5), and, for data in the box, the CFL bound at every later step (H6). It also states conservation (H2), but that holds by the definition of the update: the spec gives only a flux.
+- **What that grade rests on:** a recorded Lean run, `research/milestone-burgers/GodunovSpec.check.json`. CI does not rerun Lean. The grade lapses if the spec, the Lean sources, the toolchain or the Mathlib pin change.
+- **Checked in exact Python:** for one fixed-step PyClaw setup, its settings, its boundaries and the CFL bound at the initial data.
+- **Argued on paper:** that a Lipschitz bound on a box is enough for the cited theorem, and the reduction of the initial data.
+- **Limits:** one spec. The convergence theorem is cited, not proved here, and the PyClaw run, which uses floating point, is not proven. The report covers only that fixed-step setup; the published notebook's variable-step setup is not covered.
 
 ## 2. Three results that could carry a paper
 
@@ -103,7 +105,7 @@ The order of the first two is a judgement: the first concerns published code, th
    - *Finish line:* from a specification alone, the production command returns the sharp HLL or Roe limit, a proof and a failing state above it, checked against a target written separately.
    - *Falsified by:* the search needing the hand-found worst-case family as input. No sharp HLL limit above 1 was seen on main.
 3. **Connect the production reader to the verified semantics, then test on unseen schemes.**
-   - *On main:* `physverify.spec` already generates Lean statements from the Burgers spec. It runs no Lean and does not use the verified reader.
+   - *On main:* `physverify.spec` already generates Lean statements from the Burgers spec. It runs no Lean and does not use the verified reader. The Godunov theorem in section 1 is about the spec's bytes, but it was written by hand for that one row and has its own reader, `research/milestone-burgers/SpecReader.lean`.
    - *Finish line:* generated Lean statements, checked by the kernel, replace manual ones and the 62 and 13 fall on recount; then a frozen tool runs on schemes chosen by someone outside the team, who also repeats the replay, reporting coverage, time and memory.
    - *Falsified by:* a generated statement that differs from its specification, or most unseen schemes ending in UNKNOWN.
 
