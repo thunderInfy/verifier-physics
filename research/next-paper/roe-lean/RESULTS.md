@@ -110,6 +110,6 @@ uv run python research/next-paper/roe-lean/check.py build --packages DIR     # D
 uv run python research/next-paper/roe-lean/check.py confirm --packages DIR   # hashes, counts, axioms; then: mutants, mutants-lower
 ```
 `build` writes the cell modules, which are not in git (sha256: `cells.sha256`), runs one Lean process at a time, and goes on
-where it stopped. Records: `runs.json`. The docstring of `LowerBound.lean` still calls the bound open: we kept that file fixed.
+where it stopped. Records: `runs.json`.
 The first checker failed on one cell (kernel memory, 9.04 GiB); we changed the method after seeing that: one theorem per
 leaf, and integer arithmetic on recursors. The details, and the earlier conditional report, are in the git history.

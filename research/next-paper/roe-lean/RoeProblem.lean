@@ -114,7 +114,7 @@ theorem defined {g : ℝ} {U1 U2 U3 : State} (h : p.Admissible g U1 U2 U3) : p.D
 
 /-- This is a definition of a statement, not a theorem. Whether it is proved is recorded in RESULTS.md. The statement: one
 step of the scheme in the file keeps the depth positive up to the CFL number 333/400. -/
-def OpenTarget : Prop := p.LowerBound (333 / 400)
+def BoundStatement : Prop := p.LowerBound (333 / 400)
 
 #print axioms reads
 #print axioms depth_flux

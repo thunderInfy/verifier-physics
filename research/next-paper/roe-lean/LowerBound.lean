@@ -4,8 +4,8 @@ import Outer
 /-!
 # The lower bound 333/400, if the leaves pass
 
-`lower_of_leaves` is **conditional**. Its hypothesis is that the checker accepts a tree for every shared cell in each of the
-24 sign cases. The lower bound itself stays open in Lean until all these trees are built.
+`lower_of_leaves` and `lower_of_used_leaves` are **conditional**. Their hypothesis is that the checker accepts a tree for every
+shared cell, in each of the 24 sign cases or in each of the 20 that are not crossed. `Lower.lean` supplies the trees of these 20.
 -/
 
 namespace OneStep
