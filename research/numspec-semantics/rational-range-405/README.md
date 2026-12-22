@@ -255,8 +255,15 @@ runs `lean -j1 -DwarningAsError=true -DElab.async=false --stdin` once in
 and byte-for-byte agreement with the expected stdout.
 
 We ran the joint input once to capture the expected streams. A second,
-separate run of the integrated driver on commit `e494d8ea`, on the same
-machine and toolchain, then reproduced them. Lean's exit status was 0,
+separate run, on the same machine and toolchain, then reproduced them. It used
+the integrated driver and proof files as they stood in the commit that added
+`Range405TailClosed.lean`, which this command finds:
+
+```sh
+git log --diff-filter=A -- research/numspec-semantics/rational-range-405/Range405TailClosed.lean
+```
+
+Lean's exit status was 0,
 stderr was empty and all 275,342 stdout bytes matched the pinned hash below.
 The final exit status of the outer wrapper supervising that second run was
 not recorded, because the launch replaced the shell that logs it. Our strict
