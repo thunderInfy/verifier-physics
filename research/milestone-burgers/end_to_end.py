@@ -413,10 +413,11 @@ def render(res: dict) -> str:
     trap = S[ORDER_TRAP]["text"]
     w("## What this does not show")
     w("")
-    w("- The convergence theorem is CITED, not proven. [CM]: the full text was not read; its theorem number and "
-      "its wording of the hypotheses are unconfirmed. [K]: not read; its hypotheses come from [S], Theorem 2.1. "
-      "What C_T depends on is unconfirmed (CONVERGENCE_SCOPE.md section 2).")
-    w("- The √Δx rate of [K] is an upper bound for all BV data, not a prediction. An observed rate near 1 "
+    w("- The convergence theorem is CITED, not proven. [CM] Theorem 1 (convergence, no rate) was read in "
+      "OCR, not on page images. The √Δx rate is [S] Theorem 2.1, a secondary statement: [K], read on page images, "
+      "proves it for the Lax scheme only. What C_T depends on is not stated in a source we read "
+      "(CONVERGENCE_SCOPE.md section 2).")
+    w("- The √Δx rate of [S] Theorem 2.1 is an upper bound for all BV data, not a prediction. An observed rate near 1 "
       "(step 5) is consistent with it and is not it (CONVERGENCE_SCOPE.md section 4).")
     w("- Float rounding is not modelled. The link and H10/H11 reason about the scheme in exact arithmetic; "
       "PyClaw runs in float64 (H10_REDUCTION.md, \"Not covered\").")

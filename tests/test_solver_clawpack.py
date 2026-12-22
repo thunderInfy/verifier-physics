@@ -1216,7 +1216,7 @@ def test_h10_data_class_cases(tmp_path, case):
     r, v = _h10_link(tmp_path, case)
     dc = v["data_class"]
     assert _h10_row(tmp_path, case) == H10_CASES[case][1:]
-    assert "hypothesis wording as cited in [S], not checked against [CM] or [K]" in dc["note"]
+    assert "hypothesis wording as cited in [S]; [CM] Theorem 1 (read in OCR) has the convergence part, not the rate" in dc["note"]
     assert "lines 40-43" in dc["note"] and "the initial data projected to cell averages" in dc["note"]
     text = r["summary"]["text"]
     assert (text.startswith("COVERED (argued: H10 ") if dc["argued"] and r["exit"] == 0 else
@@ -1334,7 +1334,7 @@ def test_h10_citations_point_at_the_text():
     flat = lambda s: " ".join(s.split())
     assert flat(C.H10_CITED.split('lines 40-43: "')[1].split('";')[0]) in flat(" ".join(scope[39:43]))
     assert "the initial data projected to cell averages" in " ".join(scope[52:54])
-    label = "hypothesis wording as cited in [S], not checked against [CM] or [K]"
+    label = "hypothesis wording as cited in [S]; [CM] Theorem 1 (read in OCR) has the convergence part, not the rate"
     row = next(line for line in scope if line.startswith("| H10 |"))
     assert ("H" + label[1:]) in row and "H10_REDUCTION.md" in row and "argued step not valid at this order" in row
     assert "COVERED (argued: H10" in " ".join(scope[:30])

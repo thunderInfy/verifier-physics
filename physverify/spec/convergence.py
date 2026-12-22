@@ -1,4 +1,4 @@
-"""The convergence report of a spec: for every scheme, the cited theorem ([CM]; [K] as stated in [S]), one row per
+"""The convergence report of a spec: for every scheme, the cited theorem ([CM]; [S] for the rate), one row per
 hypothesis H1-H11 of research/milestone-burgers/CONVERGENCE_SCOPE.md with what discharges it, a verdict line, the
 TESTED evidence and the gaps. Generated, untrusted: the report is evidence that points at checks, it decides nothing
 itself. Each row says what discharges it: a Lean theorem (named only when a kernel-accepted theorem of exactly that
@@ -50,11 +50,11 @@ LINK = "exact check (the solver link's per-field check of the run's setup, physv
 
 # (id, level, the hypothesis in CONVERGENCE_SCOPE.md section 3's wording, shortened)
 HYPOTHESES = (
-    ("H1", "spec", "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex)."),
+    ("H1", "spec", "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask)."),
     ("H2", "spec", "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical "
                    "flux F."),
     ("H3", "spec", "Consistency: F(u, u) = f(u) for all u."),
-    ("H4", "spec", "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed)."),
+    ("H4", "spec", "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named)."),
     ("H5", "spec", "Monotone: H non-decreasing in each argument on the states the run reaches."),
     ("H6", "run", "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps."),
     ("H7", "run", "Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 "
@@ -72,17 +72,17 @@ DIRECT = {"conservation": C.conservation, "consistency": C.consistency, "flux_li
 
 CITED = {
     "label": "CITED",
-    "K": "[K] N. N. Kuznetsov, USSR Comput. Math. Math. Phys. 16 (1976), no. 6, 105-119, as stated in [S] F. Şabac, "
-         "SIAM J. Numer. Anal. 34 (1997), 2306-2318, Theorem 2.1: a monotone, conservative and consistent scheme "
+    "K": "[S] F. Şabac, SIAM J. Numer. Anal. 34 (1997), 2306-2318, Theorem 2.1 (attributed there to Kuznetsov, 1976; [K] "
+         "is USSR Comput. Math. Math. Phys. 16 (1976), no. 6, 105-119): a monotone, conservative and consistent scheme "
          "with a Lipschitz continuous numerical flux converges in L∞([0,T], L1(R)) to the entropy solution for any "
          "u0 in L1 ∩ L∞(R); if u0 also has bounded variation, the L1 error is at most C_T·√Δx for 0 ≤ t ≤ T.",
-    "CM": "[CM] M. G. Crandall and A. Majda, Math. Comp. 34 (1980), no. 149, 1-21: conservation-form monotone "
-          "schemes converge to the entropy solution (as the abstract states it).",
+    "CM": "[CM] M. G. Crandall and A. Majda, Math. Comp. 34 (1980), no. 149, 1-21, Theorem 1: consistent conservation-form schemes, "
+          "monotone on [a, b], Lipschitz numerical fluxes, u0 in L1 ∩ L∞ in [a, b], fixed λ: L1 convergence, no rate.",
     "provenance": [
-        "[CM]: the full text was not read; the theorem number and its wording of the hypotheses are unconfirmed "
-        "(the list below follows the abstract and [S]).",
-        "[K]: the paper itself was not read; its hypotheses are taken from [S], Theorem 2.1.",
-        "C_T: what it depends on (TV(u0), T, the flux's Lipschitz constant) is unconfirmed from a primary source.",
+        "[CM]: the full text was read in OCR only, not on page images. Theorem 1 is printed for two space dimensions; "
+        "the 1D form is our reading.",
+        "[K]: read on page images; its Theorem 4 has the rate for the Lax scheme only, so the rate here rests on [S].",
+        "C_T: what it depends on (TV(u0), T, the flux's Lipschitz constant): no source we read says so for a merely Lipschitz flux.",
         "The √Δx rate is an upper bound for all BV data ([S] shows it attained for some data), not a prediction of "
         "any observed rate.",
     ],
@@ -249,7 +249,7 @@ def _missing(rows: list, needed: tuple) -> str:
 
 # What H6's extension to every step goes through: the maximum principle of a monotone scheme in conservation form.
 # H2 alone keeps a flat state (H(k, k, k) = k for every numerical flux F, consistent or not) and H5 gives the bounds,
-# so H3 is not among them (MAX_LEAN states it in Lean). The convergence theorem itself ([K], [CM]) still needs H3 and
+# so H3 is not among them (MAX_LEAN states it in Lean). The convergence theorem itself ([CM], [S]) still needs H3 and
 # H4: CONVERGENCE, the group the verdict reads (tests/test_convergence_report.py checks that H3 stays in it).
 MAX_PRINCIPLE, CONVERGENCE = ("H2", "H5"), ("H2", "H3", "H4", "H5")
 MAX_LEAN = "research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)"

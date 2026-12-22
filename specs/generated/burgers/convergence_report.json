@@ -1,12 +1,12 @@
 {
  "cited": {
-  "CM": "[CM] M. G. Crandall and A. Majda, Math. Comp. 34 (1980), no. 149, 1-21: conservation-form monotone schemes converge to the entropy solution (as the abstract states it).",
-  "K": "[K] N. N. Kuznetsov, USSR Comput. Math. Math. Phys. 16 (1976), no. 6, 105-119, as stated in [S] F. Şabac, SIAM J. Numer. Anal. 34 (1997), 2306-2318, Theorem 2.1: a monotone, conservative and consistent scheme with a Lipschitz continuous numerical flux converges in L∞([0,T], L1(R)) to the entropy solution for any u0 in L1 ∩ L∞(R); if u0 also has bounded variation, the L1 error is at most C_T·√Δx for 0 ≤ t ≤ T.",
+  "CM": "[CM] M. G. Crandall and A. Majda, Math. Comp. 34 (1980), no. 149, 1-21, Theorem 1: consistent conservation-form schemes, monotone on [a, b], Lipschitz numerical fluxes, u0 in L1 ∩ L∞ in [a, b], fixed λ: L1 convergence, no rate.",
+  "K": "[S] F. Şabac, SIAM J. Numer. Anal. 34 (1997), 2306-2318, Theorem 2.1 (attributed there to Kuznetsov, 1976; [K] is USSR Comput. Math. Math. Phys. 16 (1976), no. 6, 105-119): a monotone, conservative and consistent scheme with a Lipschitz continuous numerical flux converges in L∞([0,T], L1(R)) to the entropy solution for any u0 in L1 ∩ L∞(R); if u0 also has bounded variation, the L1 error is at most C_T·√Δx for 0 ≤ t ≤ T.",
   "label": "CITED",
   "provenance": [
-   "[CM]: the full text was not read; the theorem number and its wording of the hypotheses are unconfirmed (the list below follows the abstract and [S]).",
-   "[K]: the paper itself was not read; its hypotheses are taken from [S], Theorem 2.1.",
-   "C_T: what it depends on (TV(u0), T, the flux's Lipschitz constant) is unconfirmed from a primary source.",
+   "[CM]: the full text was read in OCR only, not on page images. Theorem 1 is printed for two space dimensions; the 1D form is our reading.",
+   "[K]: read on page images; its Theorem 4 has the rate for the Lax scheme only, so the rate here rests on [S].",
+   "C_T: what it depends on (TV(u0), T, the flux's Lipschitz constant): no source we read says so for a merely Lipschitz flux.",
    "The √Δx rate is an upper bound for all BV data ([S] shows it attained for some data), not a prediction of any observed rate."
   ],
   "source": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 2"
@@ -29,7 +29,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -73,7 +73,7 @@
     {
      "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row",
      "assurance": "argued",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz: that step is argued, not checked",
@@ -157,7 +157,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -201,7 +201,7 @@
     {
      "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row",
      "assurance": "argued",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz: that step is argued, not checked",
@@ -285,7 +285,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -328,7 +328,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); the step to Lipschitz on [min u0, max u0] goes through H5, which is not certified here (no CFL bound claimed), so it has no support",
@@ -411,7 +411,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -455,7 +455,7 @@
     {
      "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row",
      "assurance": "argued",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz: that step is argued, not checked",
@@ -539,7 +539,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -564,7 +564,7 @@
     {
      "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row",
      "assurance": "argued",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz: that step is argued, not checked",
@@ -647,7 +647,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -672,7 +672,7 @@
     {
      "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row",
      "assurance": "argued",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz: that step is argued, not checked",
@@ -755,7 +755,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -791,7 +791,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "no numerical flux: H2 is not certified, and shockspeed.flux_lipschitz reads the flux the update would have if it were conservative",
@@ -875,7 +875,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -918,7 +918,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); the step to Lipschitz on [min u0, max u0] goes through H5, which fails here (checks.monotonicity REFUTED under the claimed c = 1), so it has no support",
@@ -1010,7 +1010,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -1053,7 +1053,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); the step to Lipschitz on [min u0, max u0] goes through H5, which fails here (checks.monotonicity REFUTED under the claimed c = 1), so it has no support",
@@ -1145,7 +1145,7 @@
    "hypotheses": [
     {
      "assurance": "input",
-     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (C^1, convex).",
+     "hypothesis": "Scalar law u_t + f(u)_x = 0 with f = u^2/2 (smooth; also convex, which [CM] Theorem 1 does not ask).",
      "id": "H1",
      "level": "spec",
      "reason": "the spec's pde.flux = u^2/2: an input, not a check (C^1 and convexity are not checked). That the solver's Riemann solver uses this f is H9, decided per run.",
@@ -1189,7 +1189,7 @@
     },
     {
      "assurance": "not certified",
-     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM]: unconfirmed).",
+     "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
      "level": "spec",
      "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); the step to Lipschitz on [min u0, max u0] goes through H5, which is not certified here (no CFL bound claimed), so it has no support",
