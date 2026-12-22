@@ -1,8 +1,8 @@
 # H10 for Riemann data: the reduction to compactly supported data
 
 Note, 2026-12-17. Status: **argued** (our argument, not a cited step and not a check).
-Hypothesis wording as cited in [S], not checked against [CM] or [K]. The arithmetic parts (where x0 sits on the
-grid, N, the two cone widths, whether each cone stays in the window) are decided exactly by `data_class` in
+Hypothesis wording as cited in [S]; [CM] Theorem 1 (read in OCR) has the convergence part, not the rate.
+The arithmetic parts (where x0 sits on the grid, N, the two cone widths, whether each cone stays in the window) are decided exactly by `data_class` in
 physverify/solvers/clawpack.py
 (`_h10_l1`, `_h10_cells`, with `hypotheses.dependence_cones` and `hypotheses.cell_place`). The rest of this note
 is the argument those decisions feed.
@@ -67,7 +67,9 @@ s·T = 3/2 > 1 = x0 − L, with H11 CERTIFIED (test `test_h10_data_class_cases`,
    its value at step n ≤ N reads initial cells within U − L + n·Δx ≤ U − L + T/λ < R of x0, where v0 = u0. So the
    whole-line run from v0 equals W on the window, for every step up to N. At fixed λ, T/λ does not depend on Δx,
    so one R serves every Δx of a refinement at that λ. This is where "with fixed λ the numerical domain of
-   dependence is finite" is used.
+   dependence is finite" is used. The values of v0 lie in [min(min u0, 0), max(max u0, 0)], so that is the interval
+   on which the theorem needs the scheme monotone (its [a, b]). For Burgers the maximum of |u| on it is still s, so
+   the CFL bound does not change.
 
 3. **The entropy solutions agree on the window.** With v the entropy solution from v0 and u the one from u0,
    finite propagation speed (Kruzhkov's L1 contraction on cones: the L1 distance on [α + s·t, β − s·t] is at most

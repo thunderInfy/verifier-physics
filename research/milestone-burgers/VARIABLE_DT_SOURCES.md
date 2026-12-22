@@ -199,8 +199,8 @@ M. G. Crandall and A. Majda, "Monotone difference approximations for scalar cons
 
 - URL read: https://web.archive.org/web/2023id_/https://www.ams.org/journals/mcom/1980-34-149/S0025-5718-1980-0551288-3/S0025-5718-1980-0551288-3.pdf
   (the AMS original returns 403).
-- Access: **full text**, OCR only. CONVERGENCE_SCOPE.md §2 says of [CM] "Not read: the full text"; this is a full-text
-  reading of it, recorded here only. That paragraph is not edited by this file.
+- Access: **full text**, OCR only (read again in full on 2026-12-22; page images still not available to us).
+  CONVERGENCE_SCOPE.md section 3 matches Theorem 1 with H1-H11 on that reading.
 
 Introduction (p. 1-2): "For notational simplicity in the sequel we restrict the presentation to the case N = 2 for the
 most part. The corresponding definitions and results for the general case will be clear from this." With "the standard
