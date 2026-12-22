@@ -43,6 +43,14 @@ the PREREG, and it does not change anything above.
 None of these rates is a theorem. Kuznetsov's dx^(1/2) is an upper bound for all BV data, and every rate here is
 consistent with it. A rate in band is TESTED on these data and grids, and that is all it is.
 
+**Note, 22 December 2026: the source of the dx^(1/2) rate.** The paragraph above credits the bound to Kuznetsov. We
+have since read Kuznetsov's 1976 paper on page images: its Theorem 4 gives the rate for the Lax scheme only, and it
+states no theorem for general monotone schemes or for Godunov's. Kuznetsov and Voloshin (1976) state one for monotone
+schemes, but assume a twice continuously differentiable scheme function, which Godunov's flux does not give. For
+monotone schemes with a Lipschitz flux we rest the rate on Şabac (1997), Theorem 2.1, a secondary statement that
+attributes it to Kuznetsov. References and quotations: `research/milestone-burgers/CONVERGENCE_SCOPE.md`, section 2.
+The observed orders in this file do not change.
+
 ## Tables
 
 <!-- tables:begin -->
