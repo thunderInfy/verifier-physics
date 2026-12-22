@@ -54,7 +54,9 @@ one formula we rely on, (48), was rederived and checked exactly.
 | LeVeque (2002) | Quotations in [SCOPE](SCOPE.md) only | Negative Roe middle depth; no CFL number | 327–328 |
 
 Preprint page p of Pelanti et al. should be journal page p + 514. That is
-our inference from the page range. Shorter searches of the Zhang–Shu and Xing
+our inference from the page range. The two Pelanti
+links (ipgp.fr and ensta.fr) timed out from our machine; we read their text
+through a web extraction service. Shorter searches of the Zhang–Shu and Xing
 positivity papers found only state-CFL conditions for fluxes already
 assumed or shown positive, never for Roe.
 
