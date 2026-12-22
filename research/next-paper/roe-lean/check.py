@@ -24,7 +24,7 @@ PROBLEM = FIXTURES / "problem.json"
 READER = ROOT / "research/milestone-burgers/SpecReader.lean"
 RECORD = HERE / "runs.json"
 HEADER = "import Mathlib.Data.Real.Sqrt\n"
-MODULES = ["SpecReader", "Statement", "RoeProblem"]
+MODULES = ["SpecReader", "Statement", "RoeProblem", "Failing"]
 
 
 def tree(text: str, names: list[str]) -> str:
