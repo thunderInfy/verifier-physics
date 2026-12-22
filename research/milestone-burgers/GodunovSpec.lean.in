@@ -1,0 +1,43 @@
+/-!
+# The theorem of Godunov.lean about the bytes of specs/burgers.json
+
+check_godunov.py fills in the bytes of the file, 64 to a row, each row as one hexadecimal numeral with two digits per
+byte. Nothing else comes from it.
+-/
+
+namespace BurgersGodunov.Spec
+
+/-- specs/burgers.json, byte by byte. -/
+def bytes : Bytes := unpackAll [
+%s]
+
+/-- What the reader makes of the `godunov` row, with `p` for `max uL 0` and `q` for `min uR 0`. -/
+def tree : Expr :=
+  let p : Expr := .divNum (.add (.var 0) (.sqrt (.pow (.var 0) 2))) 2
+  let q : Expr := .divNum (.sub (.var 1) (.sqrt (.pow (.var 1) 2))) 2
+  .divNum (.pow (.divNum (.add (.sub p q) (.sqrt (.pow (.add p q) 2))) 2) 2) 2
+
+theorem byte_count : bytes.length = %d := by decide +kernel
+
+theorem reads_fluxes : readFluxes "godunov" bytes = some (tree, .divNum (.pow (.var 0) 2) 2) := by decide +kernel
+
+theorem tree_flux : tree.flux = F := by
+  funext a b
+  simp [tree, Expr.flux, Expr.meaning, F]
+
+/-- **H2 to H6 for the `godunov` row of specs/burgers.json**, as read from its bytes: the row and the PDE's flux are
+read, the PDE's flux is `u^2/2`, and the row's flux has H2 to H6 on every box `[m, M]` at every step ratio `lam > 0`
+with `lam * max |m| |M| ≤ 1`. -/
+theorem spec_godunov_H2_to_H6 :
+    ∃ G f : Expr, readFluxes "godunov" bytes = some (G, f) ∧
+      (∀ u, f.meaning (fun _ => u) = u ^ 2 / 2) ∧
+      ∀ m M lam : ℝ, m ≤ M → 0 < lam → lam * max |m| |M| ≤ 1 → HypothesesH2toH6 G.flux m M lam := by
+  refine ⟨_, _, reads_fluxes, fun u => by simp [Expr.meaning], fun m M lam hmM hlam hcfl => ?_⟩
+  rw [tree_flux]
+  exact godunov_H2_to_H6 m M lam hmM hlam hcfl
+
+#print axioms reads_fluxes
+#print axioms tree_flux
+#print axioms spec_godunov_H2_to_H6
+
+end BurgersGodunov.Spec

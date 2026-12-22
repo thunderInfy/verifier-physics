@@ -1,0 +1,22 @@
+{
+ "theorem": "BurgersGodunov.Spec.spec_godunov_H2_to_H6",
+ "scheme": "godunov",
+ "spec": "specs/burgers.json",
+ "spec_sha256": "4461ad50b0c3806be8a9df6f546beddda2791a5747a019d0143c1d95fe00d868",
+ "sources": {
+  "Godunov.lean": "89d2b20d893b93f497c6fd3164279fea9a9d9e918349f4ac79c2d4a0502158c3",
+  "SpecReader.lean": "e7c19eb23cb94f1427f1777c79e525bc61fc6e7e0231fbce4f0f2266e9a853c8",
+  "GodunovSpec.lean.in": "69611416b67da65c3fec8884871b3337ae34f60cbf7f2c82513a816ab5ab8abd"
+ },
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j1 -DwarningAsError=true --stdin",
+ "exit": 0,
+ "axioms": {
+  "BurgersGodunov.F_eq_max": "[propext, Classical.choice, Quot.sound]",
+  "BurgersGodunov.godunov_H2_to_H6": "[propext, Classical.choice, Quot.sound]",
+  "BurgersGodunov.Spec.reads_fluxes": "[propext, Classical.choice, Quot.sound]",
+  "BurgersGodunov.Spec.tree_flux": "[propext, Classical.choice, Quot.sound]",
+  "BurgersGodunov.Spec.spec_godunov_H2_to_H6": "[propext, Classical.choice, Quot.sound]"
+ }
+}
