@@ -1,0 +1,58 @@
+{
+ "problem": {
+  "state": [
+   "h",
+   "x"
+  ],
+  "domain": {
+   "h": "positive",
+   "x": "positive"
+  },
+  "flux": [
+   "0",
+   "0"
+  ],
+  "numerical_flux": [
+   "0",
+   "0"
+  ],
+  "speed": "1",
+  "keep_positive": "h"
+ },
+ "certificate": {
+  "lower": {
+   "value": "infinity",
+   "proved_for": "infinity",
+   "chart": {
+    "state_power": 1,
+    "shear": 0,
+    "param": {},
+    "normalised": [],
+    "weights": [],
+    "x0": true
+   },
+   "outer": [
+    [
+     {
+      "phi": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "den": 1,
+      "trees": [
+       [
+        "p"
+       ],
+       [
+        "p"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "upper": null
+ }
+}

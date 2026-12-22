@@ -1,0 +1,115 @@
+{
+ "problem": {
+  "state": [
+   "h",
+   "x"
+  ],
+  "domain": {
+   "h": "positive",
+   "x": "positive"
+  },
+  "parameters": {
+   "g": "positive"
+  },
+  "flux": [
+   "g*sqrt(2)*h*x",
+   "0"
+  ],
+  "numerical_flux": [
+   "g*sqrt(2)*hL*xL",
+   "0"
+  ],
+  "speed": "x",
+  "keep_positive": "h"
+ },
+ "certificate": {
+  "lower": {
+   "value": "1/4",
+   "proved_for": "1/2",
+   "chart": {
+    "state_power": 1,
+    "shear": 0,
+    "param": {
+     "g": [
+      1,
+      1
+     ]
+    },
+    "normalised": [
+     0
+    ],
+    "weights": [
+     [
+      1,
+      0,
+      36028797018963968,
+      36028797018963968,
+      0,
+      36028797018963968
+     ]
+    ],
+    "x0": false
+   },
+   "outer": [
+    [
+     {
+      "phi": [
+       0,
+       0,
+       2
+      ],
+      "den": 1,
+      "trees": [
+       [
+        [
+         "m",
+         1,
+         [
+          [
+           0,
+           [
+            [
+             0,
+             [
+              [
+               0,
+               2
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "p"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "upper": {
+   "value": 1,
+   "lam": "1/4",
+   "parameters": {
+    "g": 8
+   },
+   "states": [
+    {
+     "h": 1,
+     "x": 1
+    },
+    {
+     "h": 2,
+     "x": 1
+    },
+    {
+     "h": 1,
+     "x": 1
+    }
+   ]
+  }
+ }
+}

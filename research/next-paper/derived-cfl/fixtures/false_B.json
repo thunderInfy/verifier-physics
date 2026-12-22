@@ -1,0 +1,53 @@
+{
+ "problem": {
+  "state": [
+   "h",
+   "x"
+  ],
+  "domain": {
+   "h": "positive"
+  },
+  "flux": [
+   "h",
+   "0"
+  ],
+  "numerical_flux": [
+   "hL",
+   "0"
+  ],
+  "speed": "sqrt((x+1)^2)",
+  "keep_positive": "h"
+ },
+ "certificate": {
+  "lower": {
+   "value": 0,
+   "kind": "zero",
+   "chart": {
+    "state_power": 1,
+    "shear": 0,
+    "param": {},
+    "normalised": [],
+    "weights": [],
+    "x0": true
+   }
+  },
+  "upper": {
+   "value": 3,
+   "lam": 2,
+   "states": [
+    {
+     "h": 1,
+     "x": -1
+    },
+    {
+     "h": 2,
+     "x": -1
+    },
+    {
+     "h": 1,
+     "x": -1
+    }
+   ]
+  }
+ }
+}
