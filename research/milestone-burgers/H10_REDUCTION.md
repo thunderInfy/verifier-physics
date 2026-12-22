@@ -106,11 +106,18 @@ s·T = 3/2 > 1 = x0 − L, with H11 CERTIFIED (test `test_h10_data_class_cases`,
 Constant data (a = b) have no jump: the run and the entropy solution are that constant, and the cones constrain
 nothing (step 2 still makes the data compactly supported). For a = b = 0, u0 is in L1 and nothing is argued.
 
-## Unequal time steps (ARGUED)
+## Unequal time steps (ARGUED as a whole; steps 2 to 6 proved in Lean)
 
-Added 2026-12-22, for a run with PyClaw's variable step (route `os_route` in physverify/solvers/clawpack.py). Everything in
-this section is **argued**: our proof on paper, no machine check. We have not looked for a printed version. It replaces
-step 2 of the argument above, whose radius R rests on a fixed λ. Real arithmetic: float rounding is not modelled.
+Added 2026-12-22, for a run with PyClaw's variable step (route `os_route` in physverify/solvers/clawpack.py). The reduction as
+a whole is **argued**: our proof on paper. We have not looked for a printed version. It replaces step 2 of the argument
+above, whose radius R rests on a fixed λ. Real arithmetic: float rounding is not modelled.
+
+**Proved in Lean** (`VariableDt.lean`), for any two starting data bounded by M, the same steps in both runs and λ_n·M ≤ 1:
+- the bound |u_i^n| ≤ M of step 1: `abs_run_le`;
+- step 2: `abs_step_sub_step_le`; step 3: `abs_fluxGap_le`; step 4: `abs_weight_succ_sub_le`;
+- step 5: `weighted_step_le`; step 6: `weighted_run_le`. The sums converge: `summable_weighted_step`, `summable_weighted_run`.
+
+**Argued, not in Lean**: the rest of step 1 (the choice of v0, and that the two runs are the ones compared) and steps 7 to 10.
 
 **Setting.** Burgers, F the Godunov flux, u0 = a left of x0 and b right of it, M = max(|a|, |b|) > 0, a uniform grid on the whole
 line with cell centres x_i. Steps Δt_n > 0, not necessarily equal, with sum T, and λ_n = Δt_n/Δx. Assumed at every step:
@@ -170,8 +177,11 @@ converges from u0 too, in L1 on bounded sets of (x, t), 0 ≤ t ≤ T, to the en
 9. **The entropy solutions.** Let u and v be the entropy solutions from u0 and v0. By finite propagation speed (step 3 of the
    argument above, standard and not checked here), u = v where |x − x0| ≤ L and t ≤ T, once R ≥ L + M·T.
 
-10. **The limit.** On |x − x0| ≤ L, 0 ≤ t ≤ T, the L1 error of the run from u0 is at most (the two runs' distance, step 8) + (the L1
-    error of the run from v0) + (the distance of u and v, 0 for R large). Given ε, first fix R so that the first term is below ε
+10. **The limit.** On |x − x0| ≤ L, 0 ≤ t ≤ T, the L1 error of the run from u0 is at most (the two runs' distance) + (the L1
+    error of the run from v0) + (the distance of u and v, 0 for R large). For the first term use step 8 with L + Δx/2 in place
+    of L: a cell that overlaps an end of the interval can have its centre up to L + Δx/2 from x0. The exponent then has
+    R − L − 2Δx, which for α = 1 and Δx ≤ 1 costs a factor of at most e^{1/2}. Step 8 bounds the distance at each time, so on the
+    strip 0 ≤ t ≤ T it picks up a factor T. Given ε, first fix R so that the first term is below ε
     on every grid with Δx ≤ 1 and the third is 0. For that R the theorem applies to v0: |v_i^n| ≤ M and λ_n·M ≤ 1, so its CFL condition
     holds at every step. The second term goes to 0 as Δx → 0. As ε was arbitrary, the run from u0 converges. ∎
 

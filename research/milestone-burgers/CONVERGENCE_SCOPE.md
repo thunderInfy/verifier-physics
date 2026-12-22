@@ -389,7 +389,9 @@ Outcome (2026-12-17; items 1, 3 and 5 are about the fixed-step link and [V], see
 
 Update (2026-12-22): the adaptive setup is now **COVERED through [OS] Theorem 3** in the convergence report (`--run`), exit 0.
 This is a second route beside the fixed-step one. [OS] Theorem 3 is CITED. H10's reduction for unequal steps (H10_REDUCTION.md,
-"Unequal time steps") and the step from c_n ≤ 1 to the theorem's (4.5) are ARGUED. The CFL bounds, the complete log and the count
+"Unequal time steps") is ARGUED as a whole; its weighted comparison, steps 2 to 6, is PROVEN in Lean. The step from c_n ≤ 1 to
+the theorem's (4.5) is PROVEN in Lean (`cfl45_cells` in VariableDt.lean). That the CFL bound holds on finer grids is ARGUED
+(VARIABLE_DT_STATEMENT.md, Proposition B). The CFL bounds, the complete log and the count
 N ≤ constant cells are exact on the run's step log. The family is assumed: Δx → 0 with `dt_max`, `cfl_desired` and the output
 times fixed, and `max_steps` raised with the grid. Convergence only, no rate, and float rounding is not modelled. The route is
 for literal Riemann data. For other data PyClaw's step control does not guarantee the CFL bound (VARIABLE_DT_STATEMENT.md).

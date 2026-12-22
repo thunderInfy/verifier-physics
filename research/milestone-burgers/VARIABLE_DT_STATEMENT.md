@@ -7,8 +7,9 @@ the CFL bound the theorem needs. For general data: **state the limit**. The CFL 
 number can be smaller than the theorem's, even zero. One family of data breaks the bound; for fixed data on fine grids the
 question is open (B5).
 
-Labels: CITED (a published theorem, read on page images), ARGUED (our proof on paper, no machine check), READ (from the source
-code), TESTED (float runs, which prove nothing about the source), OPEN.
+Labels: CITED (a published theorem, read on page images), PROVEN (a Lean theorem in `VariableDt.lean`, real arithmetic), ARGUED
+(our proof on paper, no machine check), READ (from the source code), TESTED (float runs, which prove nothing about the source),
+OPEN.
 
 ## Symbols
 - Equation: u_t + (u²/2)_x = 0, initial data u0, end time T. Grid: cells of width Δx. Steps Δt_n, λ_n = Δt_n/Δx.
@@ -107,7 +108,8 @@ PyClaw run as in Proposition B with Riemann data. "General" = other L1 ∩ L∞ 
 | hypothesis of [OS] Theorem 3 | supplied by | verdict | reason |
 |---|---|---|---|
 | f and flux locally Lipschitz; flux monotone, consistent | formula of F | holds | with `efix=True` the code's update is (G) |
-| CFL (4.5) at every step | C1 and Prop. B | **argued** (Riemann) | c_n = p_n ≤ 1 |
+| CFL (4.5) at a step, from c_n ≤ 1 | C1 | **proven** in Lean | `cfl45_cells` |
+| c_n ≤ 1 at every step (Riemann) | step log; Prop. B | exact on the log for one run; **argued** for the family | c_n = p_n ≤ 1 |
 | the same, general data | p_n ≤ `cfl_max` | **not guaranteed** | p_n can be 0 while c_n is large; one family of data breaks it, fixed data on fine grids: OPEN (B5) |
 | Δx → 0 and max Δt_n → 0 | the family; Prop. B | argued | Δt_n ≤ Δx/M; for M = 0 the solution is 0 |
 | data in L1 ∩ L∞ ∩ BV | reduction, C2 | argued | Riemann data are not in L1 |
@@ -189,15 +191,17 @@ the left side is 1.11 and the condition fails; the test run took 450 steps again
 Smallest list, with the grade each item could reach:
 1. From the step log: every c_n ≤ 1, run complete, N ≤ constant cells each side: **EXACT** on the logged numbers. The log exists;
    the end-of-domain check must accept a logged N.
-2. The reduction in C2 for equal Δt_n: **ARGUED**, a rewrite of `H10_REDUCTION.md` step 2.
+2. The reduction in C2 for unequal Δt_n: **ARGUED** as a whole, a rewrite of `H10_REDUCTION.md` step 2. Its weighted comparison is
+   **PROVEN** (C2).
 3. A named route "[OS] Theorem 3" in the report: **CITED**, the family stated as an assumption (Δx → 0, fixed settings,
    `max_steps` raised).
-4. Optional, each **PROVEN**: (4.5) from c_n ≤ 1 (C1); one step of Proposition B; Proposition C as arithmetic about min(`dt_max`,
-   κΔx/σ) with cuts. That the source follows these rules stays **ARGUED**.
+4. Optional, each could be **PROVEN**: (4.5) from c_n ≤ 1 (C1), done; one step of Proposition B, and Proposition C as arithmetic
+   about min(`dt_max`, κΔx/σ) with cuts, not done. That the source follows these rules stays **ARGUED**.
 
 **Built 2026-12-22: items 1 to 3.** The route also checks λ_n·M ≤ 1 at every logged step (C2 needs it), the family condition of
 C3, κ ≤ `cfl_max` ≤ 1, and M > 0 (for M = 0 the step control does not shrink Δt_n). C2 is written out step by step in
-`H10_REDUCTION.md`, "Unequal time steps". Item 4 is not built.
+`H10_REDUCTION.md`, "Unequal time steps". Of item 4, (4.5) from c_n ≤ 1 is proven in Lean (`cfl45_cells`). One step of
+Proposition B and Proposition C are not; both stay argued.
 
 Items 1 to 3 are enough for one argued route. The limit to state for general data: *PyClaw's accepted Courant number does not
 bound λ_n·max|u^n|, so its step control does not guarantee the CFL hypothesis of the theorem.* Item 1's first test can still
