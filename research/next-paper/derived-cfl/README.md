@@ -11,6 +11,8 @@ keeps a density or depth positive. `derive` searches for a certificate, and `che
 `check` accepted false certificates, so the original failed that run's success criteria on soundness. The
 repaired copy is not a second attempt at those criteria. No bound here is claimed to be sharp.
 
+`RUN_REPORT.md` reports the blind run: the bars we fixed before it, what happened, and why it missed them.
+
 | file | content |
 |---|---|
 | `original/derive_bound.py` | the original, unchanged |
