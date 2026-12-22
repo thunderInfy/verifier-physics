@@ -702,848 +702,848 @@
  "build": {
   "SpecReader": {
    "exit": 0,
-   "wall_s": 99.94,
-   "peak_kb": 2525416,
+   "wall_s": 29.77,
+   "peak_kb": 2560468,
    "output": ""
   },
   "Statement": {
    "exit": 0,
-   "wall_s": 25.34,
-   "peak_kb": 2549816,
+   "wall_s": 26.01,
+   "peak_kb": 2550876,
    "output": ""
   },
   "RoeProblem": {
    "exit": 0,
-   "wall_s": 6.69,
-   "peak_kb": 2608060,
+   "wall_s": 6.78,
+   "peak_kb": 2620360,
    "output": "'OneStep.reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.depth_flux' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Failing": {
    "exit": 0,
-   "wall_s": 12.99,
-   "peak_kb": 2427896,
+   "wall_s": 15.63,
+   "peak_kb": 2425680,
    "output": "'OneStep.failing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Face": {
    "exit": 0,
-   "wall_s": 4.13,
-   "peak_kb": 2380760,
+   "wall_s": 4.08,
+   "peak_kb": 2382004,
    "output": "'OneStep.right_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.left_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.flux_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Checker": {
    "exit": 0,
-   "wall_s": 7.26,
-   "peak_kb": 2170932,
+   "wall_s": 6.82,
+   "peak_kb": 2170312,
    "output": ""
   },
   "SignCase": {
    "exit": 0,
-   "wall_s": 10.1,
-   "peak_kb": 2419856,
+   "wall_s": 9.5,
+   "peak_kb": 2423596,
    "output": ""
   },
   "RightCase": {
    "exit": 0,
-   "wall_s": 7.25,
-   "peak_kb": 2451276,
+   "wall_s": 7.06,
+   "peak_kb": 2449984,
    "output": ""
   },
   "Cells": {
    "exit": 0,
-   "wall_s": 2.94,
-   "peak_kb": 2358828,
+   "wall_s": 3.01,
+   "peak_kb": 2361452,
    "output": ""
   },
   "Systems": {
    "exit": 0,
-   "wall_s": 3.29,
-   "peak_kb": 2382320,
+   "wall_s": 3.35,
+   "peak_kb": 2379036,
    "output": ""
   },
   "CellsNeg": {
    "exit": 0,
-   "wall_s": 2.93,
-   "peak_kb": 2358756,
+   "wall_s": 2.92,
+   "peak_kb": 2360640,
    "output": ""
   },
   "Lpm0_8": {
    "exit": 0,
-   "wall_s": 21.87,
-   "peak_kb": 3369276,
+   "wall_s": 21.68,
+   "peak_kb": 3339660,
    "output": ""
   },
   "Right4": {
    "exit": 0,
-   "wall_s": 57.41,
-   "peak_kb": 4056824,
+   "wall_s": 58.02,
+   "peak_kb": 4293912,
    "output": ""
   },
   "Right6": {
    "exit": 0,
-   "wall_s": 53.9,
-   "peak_kb": 3790960,
+   "wall_s": 56.22,
+   "peak_kb": 3663632,
    "output": ""
   },
   "Rpp0_2": {
    "exit": 0,
-   "wall_s": 144.16,
-   "peak_kb": 3976416,
+   "wall_s": 44.49,
+   "peak_kb": 4120732,
    "output": ""
   },
   "Lmm0_3": {
    "exit": 0,
-   "wall_s": 33.68,
-   "peak_kb": 3569616,
+   "wall_s": 31.32,
+   "peak_kb": 3435296,
    "output": ""
   },
   "Rmp1_3": {
    "exit": 0,
-   "wall_s": 53.54,
-   "peak_kb": 4984864,
+   "wall_s": 54.78,
+   "peak_kb": 4975628,
    "output": ""
   },
   "Lpm0_1": {
    "exit": 0,
-   "wall_s": 41.13,
-   "peak_kb": 4215052,
+   "wall_s": 41.72,
+   "peak_kb": 4413220,
    "output": ""
   },
   "Lmm0_2": {
    "exit": 0,
-   "wall_s": 27.06,
-   "peak_kb": 3462228,
+   "wall_s": 27.87,
+   "peak_kb": 3310396,
    "output": ""
   },
   "Rpp0_4": {
    "exit": 0,
-   "wall_s": 20.08,
-   "peak_kb": 3151304,
+   "wall_s": 19.81,
+   "peak_kb": 3150136,
    "output": ""
   },
   "Rpp0_6": {
    "exit": 0,
-   "wall_s": 20.71,
-   "peak_kb": 3100136,
+   "wall_s": 24.62,
+   "peak_kb": 2987716,
    "output": ""
   },
   "Lpp0_5": {
    "exit": 0,
-   "wall_s": 22.95,
-   "peak_kb": 3170712,
+   "wall_s": 51.0,
+   "peak_kb": 3271944,
    "output": ""
   },
   "Rmp0_2": {
    "exit": 0,
-   "wall_s": 30.52,
-   "peak_kb": 3701604,
+   "wall_s": 37.69,
+   "peak_kb": 3826708,
    "output": ""
   },
   "Left2": {
    "exit": 0,
-   "wall_s": 28.02,
-   "peak_kb": 3841004,
+   "wall_s": 33.33,
+   "peak_kb": 3789316,
    "output": ""
   },
   "Rpp0_5": {
    "exit": 0,
-   "wall_s": 15.83,
-   "peak_kb": 2864940,
+   "wall_s": 15.59,
+   "peak_kb": 2952408,
    "output": ""
   },
   "Lpm0_4": {
    "exit": 0,
-   "wall_s": 26.17,
-   "peak_kb": 3435352,
+   "wall_s": 28.11,
+   "peak_kb": 3179616,
    "output": ""
   },
   "Rmp0_1": {
    "exit": 0,
-   "wall_s": 21.81,
-   "peak_kb": 3472880,
+   "wall_s": 22.04,
+   "peak_kb": 3481924,
    "output": ""
   },
   "Rpp0_1": {
    "exit": 0,
-   "wall_s": 25.19,
-   "peak_kb": 3736768,
+   "wall_s": 26.28,
+   "peak_kb": 3821844,
    "output": ""
   },
   "Lpp0_6": {
    "exit": 0,
-   "wall_s": 17.87,
-   "peak_kb": 3218972,
+   "wall_s": 18.47,
+   "peak_kb": 3179636,
    "output": ""
   },
   "Lmp0_3": {
    "exit": 0,
-   "wall_s": 14.13,
-   "peak_kb": 3008832,
+   "wall_s": 14.24,
+   "peak_kb": 2991796,
    "output": ""
   },
   "Lpp0_4": {
    "exit": 0,
-   "wall_s": 17.1,
-   "peak_kb": 3183940,
+   "wall_s": 17.63,
+   "peak_kb": 3116760,
    "output": ""
   },
   "Right7": {
    "exit": 0,
-   "wall_s": 10.57,
-   "peak_kb": 2720056,
+   "wall_s": 10.73,
+   "peak_kb": 2596964,
    "output": ""
   },
   "Right5": {
    "exit": 0,
-   "wall_s": 9.04,
-   "peak_kb": 2677748,
+   "wall_s": 9.48,
+   "peak_kb": 2705560,
    "output": ""
   },
   "Lmm0_1": {
    "exit": 0,
-   "wall_s": 11.87,
-   "peak_kb": 2984880,
+   "wall_s": 13.02,
+   "peak_kb": 2907440,
    "output": ""
   },
   "Rpp0_7": {
    "exit": 0,
-   "wall_s": 8.98,
-   "peak_kb": 2591508,
+   "wall_s": 9.55,
+   "peak_kb": 2643464,
    "output": ""
   },
   "Left4": {
    "exit": 0,
-   "wall_s": 13.7,
-   "peak_kb": 3141412,
+   "wall_s": 15.01,
+   "peak_kb": 3005192,
    "output": ""
   },
   "Lpm0_6": {
    "exit": 0,
-   "wall_s": 22.94,
-   "peak_kb": 3383360,
+   "wall_s": 24.56,
+   "peak_kb": 3427640,
    "output": ""
   },
   "Rmp0_3": {
    "exit": 0,
-   "wall_s": 23.83,
-   "peak_kb": 3622204,
+   "wall_s": 24.36,
+   "peak_kb": 3449400,
    "output": ""
   },
   "Lpm0_2": {
    "exit": 0,
-   "wall_s": 22.24,
-   "peak_kb": 3565812,
+   "wall_s": 22.41,
+   "peak_kb": 3456028,
    "output": ""
   },
   "Lpp0_7": {
    "exit": 0,
-   "wall_s": 14.68,
-   "peak_kb": 3074548,
+   "wall_s": 15.17,
+   "peak_kb": 3121360,
    "output": ""
   },
   "Right3": {
    "exit": 0,
-   "wall_s": 8.83,
-   "peak_kb": 2691060,
+   "wall_s": 9.17,
+   "peak_kb": 2715936,
    "output": ""
   },
   "Rpp0_3": {
    "exit": 0,
-   "wall_s": 8.16,
-   "peak_kb": 2654508,
+   "wall_s": 8.19,
+   "peak_kb": 2651832,
    "output": ""
   },
   "Left6": {
    "exit": 0,
-   "wall_s": 24.14,
-   "peak_kb": 2848336,
+   "wall_s": 10.19,
+   "peak_kb": 2845476,
    "output": ""
   },
   "Left7": {
    "exit": 0,
-   "wall_s": 25.39,
-   "peak_kb": 2827460,
+   "wall_s": 10.43,
+   "peak_kb": 2837876,
    "output": ""
   },
   "Lpm0_7": {
    "exit": 0,
-   "wall_s": 27.52,
-   "peak_kb": 3308128,
+   "wall_s": 22.76,
+   "peak_kb": 3296432,
    "output": ""
   },
   "Left3": {
    "exit": 0,
-   "wall_s": 12.19,
-   "peak_kb": 2849292,
+   "wall_s": 11.29,
+   "peak_kb": 2862104,
    "output": ""
   },
   "Lpp0_2": {
    "exit": 0,
-   "wall_s": 15.41,
-   "peak_kb": 3242956,
+   "wall_s": 15.39,
+   "peak_kb": 3220620,
    "output": ""
   },
   "Rmp1_2": {
    "exit": 0,
-   "wall_s": 9.42,
-   "peak_kb": 2795772,
+   "wall_s": 9.83,
+   "peak_kb": 2836940,
    "output": ""
   },
   "Rmp0_4": {
    "exit": 0,
-   "wall_s": 15.83,
-   "peak_kb": 3177164,
+   "wall_s": 16.6,
+   "peak_kb": 3252180,
    "output": ""
   },
   "Left5": {
    "exit": 0,
-   "wall_s": 9.08,
-   "peak_kb": 2797840,
+   "wall_s": 9.16,
+   "peak_kb": 2775508,
    "output": ""
   },
   "Lpm0_3": {
    "exit": 0,
-   "wall_s": 28.89,
-   "peak_kb": 3782720,
+   "wall_s": 29.57,
+   "peak_kb": 3782676,
    "output": ""
   },
   "Lmm0_4": {
    "exit": 0,
-   "wall_s": 10.69,
-   "peak_kb": 2888876,
+   "wall_s": 10.68,
+   "peak_kb": 2931984,
    "output": ""
   },
   "Rmm0_3": {
    "exit": 0,
-   "wall_s": 12.12,
-   "peak_kb": 3032840,
+   "wall_s": 12.39,
+   "peak_kb": 3031304,
    "output": ""
   },
   "Right2": {
    "exit": 0,
-   "wall_s": 5.96,
-   "peak_kb": 2583688,
+   "wall_s": 6.06,
+   "peak_kb": 2570024,
    "output": ""
   },
   "Lmp0_2": {
    "exit": 0,
-   "wall_s": 6.02,
-   "peak_kb": 2583236,
+   "wall_s": 6.08,
+   "peak_kb": 2603016,
    "output": ""
   },
   "Rmm0_2": {
    "exit": 0,
-   "wall_s": 12.6,
-   "peak_kb": 3033728,
+   "wall_s": 12.51,
+   "peak_kb": 3003572,
    "output": ""
   },
   "Lmp0_1": {
    "exit": 0,
-   "wall_s": 5.33,
-   "peak_kb": 2553024,
+   "wall_s": 5.75,
+   "peak_kb": 2579344,
    "output": ""
   },
   "Lpp1_4": {
    "exit": 0,
-   "wall_s": 7.43,
-   "peak_kb": 2624588,
+   "wall_s": 7.58,
+   "peak_kb": 2648472,
    "output": ""
   },
   "Lpp1_6": {
    "exit": 0,
-   "wall_s": 7.55,
-   "peak_kb": 2662552,
+   "wall_s": 7.71,
+   "peak_kb": 2648104,
    "output": ""
   },
   "Lpp1_7": {
    "exit": 0,
-   "wall_s": 7.42,
-   "peak_kb": 2684580,
+   "wall_s": 7.62,
+   "peak_kb": 2663000,
    "output": ""
   },
   "Lpm0_5": {
    "exit": 0,
-   "wall_s": 19.04,
-   "peak_kb": 3328000,
+   "wall_s": 39.5,
+   "peak_kb": 3290048,
    "output": ""
   },
   "Lpm1_5": {
    "exit": 0,
-   "wall_s": 7.75,
-   "peak_kb": 2677136,
+   "wall_s": 13.4,
+   "peak_kb": 2651332,
    "output": ""
   },
   "Rmm1_2": {
    "exit": 0,
-   "wall_s": 7.2,
-   "peak_kb": 2647568,
+   "wall_s": 8.23,
+   "peak_kb": 2646096,
    "output": ""
   },
   "Rpp0_8": {
    "exit": 0,
-   "wall_s": 6.68,
-   "peak_kb": 2665108,
+   "wall_s": 6.98,
+   "peak_kb": 2600992,
    "output": ""
   },
   "Lpp0_3": {
    "exit": 0,
-   "wall_s": 12.85,
-   "peak_kb": 3000848,
+   "wall_s": 12.98,
+   "peak_kb": 3013164,
    "output": ""
   },
   "Left8": {
    "exit": 0,
-   "wall_s": 7.4,
-   "peak_kb": 2648724,
+   "wall_s": 7.49,
+   "peak_kb": 2649388,
    "output": ""
   },
   "Lpm1_4": {
    "exit": 0,
-   "wall_s": 7.97,
-   "peak_kb": 2646248,
+   "wall_s": 7.68,
+   "peak_kb": 2641816,
    "output": ""
   },
   "Lpm1_6": {
    "exit": 0,
-   "wall_s": 7.49,
-   "peak_kb": 2642960,
+   "wall_s": 7.78,
+   "peak_kb": 2659596,
    "output": ""
   },
   "Lpm1_2": {
    "exit": 0,
-   "wall_s": 6.24,
-   "peak_kb": 2595432,
+   "wall_s": 7.33,
+   "peak_kb": 2589152,
    "output": ""
   },
   "Lmm1_2": {
    "exit": 0,
-   "wall_s": 6.14,
-   "peak_kb": 2559620,
+   "wall_s": 6.36,
+   "peak_kb": 2546376,
    "output": ""
   },
   "Lpp1_2": {
    "exit": 0,
-   "wall_s": 6.22,
-   "peak_kb": 2576020,
+   "wall_s": 6.84,
+   "peak_kb": 2590108,
    "output": ""
   },
   "Lpp1_5": {
    "exit": 0,
-   "wall_s": 6.58,
-   "peak_kb": 2611456,
+   "wall_s": 6.89,
+   "peak_kb": 2568868,
    "output": ""
   },
   "Rmm1_3": {
    "exit": 0,
-   "wall_s": 6.32,
-   "peak_kb": 2591624,
+   "wall_s": 6.89,
+   "peak_kb": 2567488,
    "output": ""
   },
   "Rmp1_1": {
    "exit": 0,
-   "wall_s": 5.2,
-   "peak_kb": 2530828,
+   "wall_s": 5.55,
+   "peak_kb": 2537216,
    "output": ""
   },
   "Left1": {
    "exit": 0,
-   "wall_s": 5.21,
-   "peak_kb": 2551120,
+   "wall_s": 5.44,
+   "peak_kb": 2530964,
    "output": ""
   },
   "Rmp2_2": {
    "exit": 0,
-   "wall_s": 5.59,
-   "peak_kb": 2548460,
+   "wall_s": 5.92,
+   "peak_kb": 2537664,
    "output": ""
   },
   "Lpm1_1": {
    "exit": 0,
-   "wall_s": 5.18,
-   "peak_kb": 2537316,
+   "wall_s": 5.5,
+   "peak_kb": 2537876,
    "output": ""
   },
   "Rmp1_4": {
    "exit": 0,
-   "wall_s": 5.22,
-   "peak_kb": 2541624,
+   "wall_s": 5.38,
+   "peak_kb": 2571396,
    "output": ""
   },
   "Rpp1_1": {
    "exit": 0,
-   "wall_s": 4.94,
-   "peak_kb": 2512352,
+   "wall_s": 5.06,
+   "peak_kb": 2512896,
    "output": ""
   },
   "Lmm1_1": {
    "exit": 0,
-   "wall_s": 5.38,
-   "peak_kb": 2558756,
+   "wall_s": 4.95,
+   "peak_kb": 2536996,
    "output": ""
   },
   "Right1": {
    "exit": 0,
-   "wall_s": 5.4,
-   "peak_kb": 2558684,
+   "wall_s": 5.1,
+   "peak_kb": 2557320,
    "output": ""
   },
   "Right8": {
    "exit": 0,
-   "wall_s": 6.64,
-   "peak_kb": 2609452,
+   "wall_s": 6.49,
+   "peak_kb": 2666312,
    "output": ""
   },
   "Rmp2_1": {
    "exit": 0,
-   "wall_s": 4.97,
-   "peak_kb": 2513312,
+   "wall_s": 4.95,
+   "peak_kb": 2514460,
    "output": ""
   },
   "Rmp2_3": {
    "exit": 0,
-   "wall_s": 5.5,
-   "peak_kb": 2538888,
+   "wall_s": 5.19,
+   "peak_kb": 2531140,
    "output": ""
   },
   "Lpm1_3": {
    "exit": 0,
-   "wall_s": 5.39,
-   "peak_kb": 2551044,
+   "wall_s": 5.29,
+   "peak_kb": 2565168,
    "output": ""
   },
   "Lpp0_1": {
    "exit": 0,
-   "wall_s": 7.22,
-   "peak_kb": 2737680,
+   "wall_s": 7.07,
+   "peak_kb": 2707632,
    "output": ""
   },
   "Lpm1_7": {
    "exit": 0,
-   "wall_s": 5.1,
-   "peak_kb": 2564640,
+   "wall_s": 5.17,
+   "peak_kb": 2544440,
    "output": ""
   },
   "Rmp2_4": {
    "exit": 0,
-   "wall_s": 4.61,
-   "peak_kb": 2488108,
+   "wall_s": 4.7,
+   "peak_kb": 2506500,
    "output": ""
   },
   "Lpp1_3": {
    "exit": 0,
-   "wall_s": 4.77,
-   "peak_kb": 2530668,
+   "wall_s": 4.85,
+   "peak_kb": 2508608,
    "output": ""
   },
   "Rpp1_2": {
    "exit": 0,
-   "wall_s": 4.34,
-   "peak_kb": 2483096,
+   "wall_s": 4.3,
+   "peak_kb": 2487536,
    "output": ""
   },
   "Lmm1_3": {
    "exit": 0,
-   "wall_s": 4.27,
-   "peak_kb": 2488644,
+   "wall_s": 4.45,
+   "peak_kb": 2478204,
    "output": ""
   },
   "Lpp1_1": {
    "exit": 0,
-   "wall_s": 4.48,
-   "peak_kb": 2504044,
+   "wall_s": 4.4,
+   "peak_kb": 2494356,
    "output": ""
   },
   "Rmm1_1": {
    "exit": 0,
-   "wall_s": 4.9,
-   "peak_kb": 2486144,
+   "wall_s": 4.4,
+   "peak_kb": 2496724,
    "output": ""
   },
   "Lmm1_4": {
    "exit": 0,
    "wall_s": 4.16,
-   "peak_kb": 2480016,
+   "peak_kb": 2490068,
    "output": ""
   },
   "Lpm1_8": {
    "exit": 0,
-   "wall_s": 4.67,
-   "peak_kb": 2541396,
+   "wall_s": 5.14,
+   "peak_kb": 2543636,
    "output": ""
   },
   "Rmm0_1": {
    "exit": 0,
-   "wall_s": 6.09,
-   "peak_kb": 2641236,
+   "wall_s": 6.29,
+   "peak_kb": 2651472,
    "output": ""
   },
   "Rpp1_3": {
    "exit": 0,
-   "wall_s": 3.54,
-   "peak_kb": 2421868,
+   "wall_s": 3.63,
+   "peak_kb": 2418804,
    "output": ""
   },
   "Rpp1_4": {
    "exit": 0,
-   "wall_s": 3.47,
-   "peak_kb": 2419120,
+   "wall_s": 3.53,
+   "peak_kb": 2425572,
    "output": ""
   },
   "Rpp1_5": {
    "exit": 0,
-   "wall_s": 3.58,
-   "peak_kb": 2420860,
+   "wall_s": 3.57,
+   "peak_kb": 2418112,
    "output": ""
   },
   "Rpp1_6": {
    "exit": 0,
-   "wall_s": 3.54,
-   "peak_kb": 2421040,
+   "wall_s": 3.57,
+   "peak_kb": 2415716,
    "output": ""
   },
   "Rpp1_7": {
    "exit": 0,
-   "wall_s": 3.59,
-   "peak_kb": 2420256,
+   "wall_s": 3.56,
+   "peak_kb": 2418088,
    "output": ""
   },
   "Rpp1_8": {
    "exit": 0,
-   "wall_s": 3.63,
-   "peak_kb": 2425288,
+   "wall_s": 3.61,
+   "peak_kb": 2422380,
    "output": ""
   },
   "Rpm1_1": {
    "exit": 0,
-   "wall_s": 3.66,
-   "peak_kb": 2427864,
+   "wall_s": 3.69,
+   "peak_kb": 2435512,
    "output": ""
   },
   "Rpm1_2": {
    "exit": 0,
-   "wall_s": 3.67,
-   "peak_kb": 2434984,
+   "wall_s": 3.68,
+   "peak_kb": 2435280,
    "output": ""
   },
   "Rpm1_3": {
    "exit": 0,
-   "wall_s": 3.72,
-   "peak_kb": 2453224,
+   "wall_s": 3.74,
+   "peak_kb": 2439924,
    "output": ""
   },
   "Rpm1_4": {
    "exit": 0,
-   "wall_s": 3.74,
-   "peak_kb": 2438464,
+   "wall_s": 3.78,
+   "peak_kb": 2445796,
    "output": ""
   },
   "Rpm1_5": {
    "exit": 0,
-   "wall_s": 3.72,
-   "peak_kb": 2445652,
+   "wall_s": 4.03,
+   "peak_kb": 2433568,
    "output": ""
   },
   "Rpm1_6": {
    "exit": 0,
-   "wall_s": 3.71,
-   "peak_kb": 2441532,
+   "wall_s": 3.94,
+   "peak_kb": 2427032,
    "output": ""
   },
   "Rpm1_7": {
    "exit": 0,
-   "wall_s": 3.75,
-   "peak_kb": 2438044,
+   "wall_s": 3.92,
+   "peak_kb": 2435728,
    "output": ""
   },
   "Rpm1_8": {
    "exit": 0,
-   "wall_s": 3.8,
-   "peak_kb": 2449900,
+   "wall_s": 3.99,
+   "peak_kb": 2449564,
    "output": ""
   },
   "Rpm2_2": {
    "exit": 0,
-   "wall_s": 3.56,
-   "peak_kb": 2419572,
+   "wall_s": 3.78,
+   "peak_kb": 2425220,
    "output": ""
   },
   "Rpm2_3": {
    "exit": 0,
-   "wall_s": 3.52,
-   "peak_kb": 2423004,
+   "wall_s": 3.85,
+   "peak_kb": 2425356,
    "output": ""
   },
   "Rpm2_4": {
    "exit": 0,
-   "wall_s": 3.49,
-   "peak_kb": 2416404,
+   "wall_s": 3.67,
+   "peak_kb": 2395632,
    "output": ""
   },
   "Rpm2_5": {
    "exit": 0,
-   "wall_s": 3.51,
-   "peak_kb": 2423084,
+   "wall_s": 3.83,
+   "peak_kb": 2430880,
    "output": ""
   },
   "Rpm2_6": {
    "exit": 0,
-   "wall_s": 3.53,
-   "peak_kb": 2426572,
+   "wall_s": 3.75,
+   "peak_kb": 2420456,
    "output": ""
   },
   "Rpm2_7": {
    "exit": 0,
-   "wall_s": 3.57,
-   "peak_kb": 2419192,
+   "wall_s": 3.79,
+   "peak_kb": 2420692,
    "output": ""
   },
   "Rpm2_8": {
    "exit": 0,
-   "wall_s": 3.52,
-   "peak_kb": 2422856,
+   "wall_s": 3.62,
+   "peak_kb": 2399648,
    "output": ""
   },
   "Lpp0_8": {
    "exit": 0,
-   "wall_s": 6.11,
-   "peak_kb": 2623864,
+   "wall_s": 6.34,
+   "peak_kb": 2640204,
    "output": ""
   },
   "Lpp1_8": {
    "exit": 0,
-   "wall_s": 3.63,
-   "peak_kb": 2441504,
+   "wall_s": 3.76,
+   "peak_kb": 2433892,
    "output": ""
   },
   "Rmm0_4": {
    "exit": 0,
-   "wall_s": 5.16,
-   "peak_kb": 2584276,
+   "wall_s": 5.83,
+   "peak_kb": 2569416,
    "output": ""
   },
   "Rmm1_4": {
    "exit": 0,
-   "wall_s": 3.64,
-   "peak_kb": 2436208,
+   "wall_s": 3.78,
+   "peak_kb": 2421472,
    "output": ""
   },
   "Lmp0_4": {
    "exit": 0,
-   "wall_s": 5.21,
-   "peak_kb": 2564392,
+   "wall_s": 5.54,
+   "peak_kb": 2609580,
    "output": ""
   },
   "Lmp1_2": {
    "exit": 0,
-   "wall_s": 3.56,
-   "peak_kb": 2422104,
+   "wall_s": 3.74,
+   "peak_kb": 2407648,
    "output": ""
   },
   "Lmp1_3": {
    "exit": 0,
-   "wall_s": 4.05,
-   "peak_kb": 2420496,
+   "wall_s": 3.81,
+   "peak_kb": 2425176,
    "output": ""
   },
   "Lmp2_1": {
    "exit": 0,
-   "wall_s": 3.7,
-   "peak_kb": 2430880,
+   "wall_s": 3.92,
+   "peak_kb": 2425400,
    "output": ""
   },
   "Lmp2_2": {
    "exit": 0,
-   "wall_s": 3.62,
-   "peak_kb": 2435100,
+   "wall_s": 3.93,
+   "peak_kb": 2437516,
    "output": ""
   },
   "Lmp2_3": {
    "exit": 0,
-   "wall_s": 3.67,
-   "peak_kb": 2439720,
+   "wall_s": 4.12,
+   "peak_kb": 2420808,
    "output": ""
   },
   "Lmp2_4": {
    "exit": 0,
-   "wall_s": 3.71,
-   "peak_kb": 2440052,
+   "wall_s": 4.07,
+   "peak_kb": 2439948,
    "output": ""
   },
   "Lmp1_4": {
    "exit": 0,
-   "wall_s": 3.5,
-   "peak_kb": 2405968,
+   "wall_s": 3.6,
+   "peak_kb": 2397400,
    "output": ""
   },
   "Rpm2_1": {
    "exit": 0,
-   "wall_s": 3.37,
-   "peak_kb": 2401492,
+   "wall_s": 3.49,
+   "peak_kb": 2397056,
    "output": ""
   },
   "Lmp1_1": {
    "exit": 0,
-   "wall_s": 3.42,
-   "peak_kb": 2410092,
+   "wall_s": 3.68,
+   "peak_kb": 2412772,
    "output": ""
   },
   "Rpm3_1": {
    "exit": 0,
-   "wall_s": 4.59,
-   "peak_kb": 2507872,
+   "wall_s": 4.95,
+   "peak_kb": 2465728,
    "output": ""
   },
   "Lpm3_1": {
    "exit": 0,
-   "wall_s": 6.04,
-   "peak_kb": 2599032,
+   "wall_s": 6.2,
+   "peak_kb": 2600104,
    "output": ""
   },
   "Rmp3_1": {
    "exit": 0,
-   "wall_s": 4.78,
-   "peak_kb": 2534188,
+   "wall_s": 5.2,
+   "peak_kb": 2569056,
    "output": ""
   },
   "Lmp3_1": {
    "exit": 0,
-   "wall_s": 4.8,
-   "peak_kb": 2498452,
+   "wall_s": 5.11,
+   "peak_kb": 2498356,
    "output": ""
   },
   "SignCases": {
    "exit": 0,
-   "wall_s": 3.1,
-   "peak_kb": 2374132,
+   "wall_s": 3.21,
+   "peak_kb": 2376712,
    "output": "'OneStep.sign_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.hard_sign_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Links": {
    "exit": 0,
-   "wall_s": 12.16,
-   "peak_kb": 2571896,
+   "wall_s": 16.19,
+   "peak_kb": 2566964,
    "output": "'OneStep.right_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.left_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.wave_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Coverage": {
    "exit": 0,
-   "wall_s": 4.1,
-   "peak_kb": 2405524,
+   "wall_s": 4.42,
+   "peak_kb": 2404036,
    "output": ""
   },
   "Outer": {
    "exit": 0,
-   "wall_s": 3.07,
-   "peak_kb": 2381072,
+   "wall_s": 3.09,
+   "peak_kb": 2381612,
    "output": "'OneStep.cut_ok' depends on axioms: [propext]\n'OneStep.negCut_ok' depends on axioms: [propext]\n"
   },
   "LowerBound": {
    "exit": 0,
-   "wall_s": 10.1,
-   "peak_kb": 2407260,
+   "wall_s": 5.58,
+   "peak_kb": 2411692,
    "output": "'OneStep.covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.faces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.flux_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.flux_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.lower_of_used_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.lower_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Lower": {
    "exit": 0,
-   "wall_s": 5.46,
-   "peak_kb": 2404456,
+   "wall_s": 4.06,
+   "peak_kb": 2404588,
    "output": "'OneStep.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.result' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   }
  },
@@ -2177,112 +2177,112 @@
     "out": 84,
     "pos": 14,
     "mult": 110,
-    "wall_s": 249.8
+    "wall_s": 155.5
    },
    "Rpp1": {
     "cells": 8,
     "out": 44,
     "pos": 65,
     "mult": 0,
-    "wall_s": 30.6
+    "wall_s": 30.8
    },
    "Rpm0": {
     "cells": 8,
     "out": 32,
     "pos": 22,
     "mult": 99,
-    "wall_s": 157.8
+    "wall_s": 161.3
    },
    "Rpm1": {
     "cells": 8,
     "out": 39,
     "pos": 41,
     "mult": 0,
-    "wall_s": 29.8
+    "wall_s": 30.8
    },
    "Rpm2": {
     "cells": 8,
     "out": 31,
     "pos": 46,
     "mult": 0,
-    "wall_s": 28.1
+    "wall_s": 29.8
    },
    "Lpp0": {
     "cells": 8,
     "out": 98,
     "pos": 33,
     "mult": 70,
-    "wall_s": 114.2
+    "wall_s": 144.1
    },
    "Lpp1": {
     "cells": 8,
     "out": 115,
     "pos": 161,
     "mult": 0,
-    "wall_s": 48.1
+    "wall_s": 49.6
    },
    "Lpm0": {
     "cells": 8,
     "out": 226,
     "pos": 109,
     "mult": 85,
-    "wall_s": 209.8
+    "wall_s": 230.3
    },
    "Lpm1": {
     "cells": 8,
     "out": 241,
     "pos": 29,
     "mult": 0,
-    "wall_s": 49.8
+    "wall_s": 57.3
    },
    "Lpm2": {
     "cells": 8,
     "out": 233,
     "pos": 61,
     "mult": 167,
-    "wall_s": 125.1
+    "wall_s": 102.3
    },
    "Rmm0": {
     "cells": 4,
     "out": 40,
     "pos": 14,
     "mult": 31,
-    "wall_s": 36.0
+    "wall_s": 37.0
    },
    "Rmm1": {
     "cells": 4,
     "out": 47,
     "pos": 70,
     "mult": 0,
-    "wall_s": 22.1
+    "wall_s": 23.3
    },
    "Rmp0": {
     "cells": 4,
     "out": 109,
     "pos": 46,
     "mult": 48,
-    "wall_s": 92.0
+    "wall_s": 100.7
    },
    "Rmp1": {
     "cells": 4,
     "out": 114,
     "pos": 62,
     "mult": 132,
-    "wall_s": 73.4
+    "wall_s": 75.5
    },
    "Rmp2": {
     "cells": 4,
     "out": 80,
     "pos": 28,
     "mult": 0,
-    "wall_s": 20.7
+    "wall_s": 20.8
    },
    "Lmm0": {
     "cells": 4,
     "out": 55,
     "pos": 5,
     "mult": 74,
-    "wall_s": 83.3
+    "wall_s": 82.9
    },
    "Lmm1": {
     "cells": 4,
@@ -2296,21 +2296,21 @@
     "out": 16,
     "pos": 8,
     "mult": 28,
-    "wall_s": 30.7
+    "wall_s": 31.6
    },
    "Lmp1": {
     "cells": 4,
     "out": 14,
     "pos": 21,
     "mult": 0,
-    "wall_s": 14.5
+    "wall_s": 14.8
    },
    "Lmp2": {
     "cells": 4,
     "out": 22,
     "pos": 18,
     "mult": 0,
-    "wall_s": 14.7
+    "wall_s": 16.0
    }
   },
   "leaves": {

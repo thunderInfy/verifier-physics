@@ -26,8 +26,9 @@ The lower number is not claimed to be sharp. The argument is in `ROE_BOUND.md`.
   not the wave speeds of the Roe matrix.
 
 **Since then, both numbers have been proved in Lean**, about the flux read from the bytes of the problem file: the lower bound
-333/400 and the failing case at 442853/500000. The gap between them is open. This was done after the run and does not change
-its verdict. See `research/next-paper/roe-lean/RESULTS.md`.
+333/400 and the failing case at 442853/500000. The gap between them is open. The proof was built twice, the second
+time from a clean checkout on the same machine. This was done after the run and does not change its verdict. See
+`research/next-paper/roe-lean/RESULTS.md`.
 
 ## 3. What was fixed before the run
 

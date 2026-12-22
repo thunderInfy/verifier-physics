@@ -31,9 +31,10 @@ cells with `Face.lean` replace the density argument (section 8). For `pos` with 
 also lists the constraint w₊ > 0. No tree uses it, and our system leaves it out.
 
 ## Cells and leaves
-Counted by `check.py confirm` in the module texts on disk, after comparing them with `cells.sha256`. Times are one run each.
+Counted by `check.py confirm` in the module texts on disk, after comparing them with `cells.sha256`. The counts are the
+same in both builds (see "Time and memory"). The times in this table are those of the first build, one run each.
 
-| case | v2 | face | v_j | speeds | cells | out / pos / mult | leaves | s |
+| case | v2 | face | v_j | speeds | cells | out / pos / mult | leaves | s, first build |
 |---|---|---|---|---|---|---|---|---|
 | Rpp0 | + | right | + | mixed | 8 | 84 / 14 / 110 | 208 | 249.8 |
 | Rpp1 | + | right | + | pos | 8 | 44 / 65 / 0 | 109 | 30.6 |
@@ -61,17 +62,28 @@ The certificate has 3905 leaves. The other **460** belong to the 4 cases w₋ > 
 impossible (`not_crossed`), so the theorem does not need them. Lean had accepted the smallest cell of each; they are still built.
 
 ## Time and memory
-**All 141 modules, one Lean process at a time: 1691 s = 28 min of wall time, peak 4.75 GiB** (`Rmp1_3`), with `/usr/bin/time -v`,
-4 CPUs, 15 GiB. No cell had to be split.
+**First build, all 141 modules, one Lean process at a time: 1691 s = 28 min of wall time, peak 4.75 GiB** (`Rmp1_3`), with
+`/usr/bin/time -v`, 4 CPUs, 15 GiB. No cell had to be split.
 
-| module | wall (s) | peak (GiB) |
-|---|---|---|
-| cell `Rpp0_2` | 144.2 | 3.79 |
-| cell `Right4` | 57.4 | 3.87 |
-| cell `Right6` | 53.9 | 3.62 |
-| cell `Rmp1_3` | 53.5 | 4.75 |
-| the 17 modules that are not cells | 220.8 | 2.49 |
-| of these, `Lower` | 5.5 | 2.29 |
+**Built a second time, 2026-12-22, from a clean checkout** of main at cbe6ec76, on the same machine and with the same Mathlib
+build; Mathlib was not rebuilt. Two edits came first: the docstring of `LowerBound.lean`, and the name `BoundStatement` in
+`RoeProblem.lean` (before: `OpenTarget`). All 141 modules compiled, 1587 s = 26 min, peak 4.75 GiB (`Rmp1_3`), and `confirm` passed.
+Lean printed for `lower` and for `result`: `depends on axioms: [propext, Classical.choice, Quot.sound]`. Modules, leaves by kind
+and case, axioms and Lean's messages are the same as in the first build; only times and peaks differ. No module's peak
+changed by more than 8 %. Single times vary much more: `Rpp0_2` and `SpecReader` took a third of their first time, `Left6` and
+`Left7` less than half, `Lpp0_5` and `Lpm0_5` twice as long. We did not look for the cause; a few light tests ran on the
+machine during the second build.
+
+| module | first build: wall (s) | peak (GiB) | second build: wall (s) | peak (GiB) |
+|---|---|---|---|---|
+| cell `Rpp0_2` | 144.2 | 3.79 | 44.5 | 3.93 |
+| cell `Right4` | 57.4 | 3.87 | 58.0 | 4.09 |
+| cell `Right6` | 53.9 | 3.62 | 56.2 | 3.49 |
+| cell `Rmp1_3` | 53.5 | 4.75 | 54.8 | 4.75 |
+| all 120 cells | 1450.4 | 4.75 | 1414.3 | 4.75 |
+| the 17 modules that are not cells | 220.8 | 2.49 | 151.5 | 2.50 |
+| of these, `SpecReader` | 99.9 | 2.41 | 29.8 | 2.44 |
+| of these, `Lower` | 5.5 | 2.29 | 4.1 | 2.29 |
 
 ## Mutations
 | change | what Lean reports |
@@ -93,7 +105,8 @@ impossible (`not_crossed`), so the theorem does not need them. Lean had accepted
 | older, hard case (+, right, −, mixed): φ or a multiplier less 10 % | a `mult` leaf fails; φ at another generator less 10 % or that multiplier plus 10 % **pass**: slack, not a hole |
 | older: `/(2*sqrt` to `/(3*sqrt` in the bytes; also with `p` rewritten | `reads` fails; `depth_flux` and `defined` fail |
 
-All rows were run after the full build. The rows from "outer cell" on had been run before it too, with the same outcomes.
+All rows were run after the first full build, and not again after the second. The rows from "outer cell" on
+had been run before the first full build too, with the same outcomes.
 
 ## Not proved
 - The best constant. Nothing is said about lambda*S between 333/400 and 442853/500000.
@@ -110,6 +123,7 @@ uv run python research/next-paper/roe-lean/check.py build --packages DIR     # D
 uv run python research/next-paper/roe-lean/check.py confirm --packages DIR   # hashes, counts, axioms; then: mutants, mutants-lower
 ```
 `build` writes the cell modules, which are not in git (sha256: `cells.sha256`), runs one Lean process at a time, and goes on
-where it stopped. Records: `runs.json`.
+where it stopped. Records: `runs.json`. Its parts `build`, `rejected` and `confirm` are those of the second build; the other parts,
+with the mutations, are older. The record of the first build is in the git history (`runs.json` at cbe6ec76).
 The first checker failed on one cell (kernel memory, 9.04 GiB); we changed the method after seeing that: one theorem per
 leaf, and integer arithmetic on recursors. The details, and the earlier conditional report, are in the git history.
