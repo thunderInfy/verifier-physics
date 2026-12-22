@@ -377,7 +377,7 @@ def mutants(packages: Path) -> bool:
     return ok
 
 
-# The same for the conditional theorem. One sign in Systems.lean, then the smallest cell of an unproved case, and the links to
+# The same for the other cases. One sign in Systems.lean, then the smallest cell of the case it is in, and the links to
 # the flux, which are proved for every case at once. For each change: must the cell pass, must the links compile? A cell
 # passes if the changed inequality is weaker or not used by its tree. The links compile if a changed constraint still holds.
 LEFT = "(smul (873005580288 * sg k.mid) (f 1)), c 0)", "(smul (-873005580288 * sg k.mid) (f 1)), c 0)"
