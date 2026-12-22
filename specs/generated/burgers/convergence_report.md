@@ -9,7 +9,7 @@ Generated from the spec, untrusted: evidence that points at checks; the hypothes
 - [S] F. Şabac, SIAM J. Numer. Anal. 34 (1997), 2306-2318, Theorem 2.1 (attributed there to Kuznetsov, 1976; [K] is USSR Comput. Math. Math. Phys. 16 (1976), no. 6, 105-119): a monotone, conservative and consistent scheme with a Lipschitz continuous numerical flux converges in L∞([0,T], L1(R)) to the entropy solution for any u0 in L1 ∩ L∞(R); if u0 also has bounded variation, the L1 error is at most C_T·√Δx for 0 ≤ t ≤ T.
 - [CM] M. G. Crandall and A. Majda, Math. Comp. 34 (1980), no. 149, 1-21, Theorem 1: consistent conservation-form schemes, monotone on [a, b], Lipschitz numerical fluxes, u0 in L1 ∩ L∞ in [a, b], fixed λ: L1 convergence, no rate.
 
-- Provenance: [CM]: the full text was read in OCR only, not on page images. Theorem 1 is printed for two space dimensions; the 1D form is our reading.
+- Provenance: [CM]: the full text was read on page images (2026-12-22). Theorem 1 is printed for two space dimensions; the 1D form is our reading.
 - Provenance: [K]: read on page images; its Theorem 4 has the rate for the Lax scheme only, so the rate here rests on [S].
 - Provenance: C_T: what it depends on (TV(u0), T, the flux's Lipschitz constant): no source we read says so for a merely Lipschitz flux.
 - Provenance: The √Δx rate is an upper bound for all BV data ([S] shows it attained for some data), not a prediction of any observed rate.

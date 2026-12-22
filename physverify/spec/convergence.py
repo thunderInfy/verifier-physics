@@ -82,7 +82,7 @@ CITED = {
     "CM": "[CM] M. G. Crandall and A. Majda, Math. Comp. 34 (1980), no. 149, 1-21, Theorem 1: consistent conservation-form schemes, "
           "monotone on [a, b], Lipschitz numerical fluxes, u0 in L1 ∩ L∞ in [a, b], fixed λ: L1 convergence, no rate.",
     "provenance": [
-        "[CM]: the full text was read in OCR only, not on page images. Theorem 1 is printed for two space dimensions; "
+        "[CM]: the full text was read on page images (2026-12-22). Theorem 1 is printed for two space dimensions; "
         "the 1D form is our reading.",
         "[K]: read on page images; its Theorem 4 has the rate for the Lax scheme only, so the rate here rests on [S].",
         "C_T: what it depends on (TV(u0), T, the flux's Lipschitz constant): no source we read says so for a merely Lipschitz flux.",

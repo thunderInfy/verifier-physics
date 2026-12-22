@@ -447,8 +447,8 @@ def render(res: dict) -> str:
     trap = S[ORDER_TRAP]["text"]
     w("## What this does not show")
     w("")
-    w("- The convergence theorem is CITED, not proven. [CM] Theorem 1 (convergence, no rate) was read in "
-      "OCR, not on page images. The √Δx rate is [S] Theorem 2.1, a secondary statement: [K], read on page images, "
+    w("- The convergence theorem is CITED, not proven. [CM] Theorem 1 (convergence, no rate) was read on "
+      "page images. The √Δx rate is [S] Theorem 2.1, a secondary statement: [K], read on page images, "
       "proves it for the Lax scheme only. What C_T depends on is not stated in a source we read "
       "(CONVERGENCE_SCOPE.md section 2).")
     w("- The √Δx rate of [S] Theorem 2.1 is an upper bound for all BV data, not a prediction. An observed rate near 1 "

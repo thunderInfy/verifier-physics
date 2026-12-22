@@ -1,7 +1,7 @@
 """Exact decisions for hypotheses of the cited convergence theorems on one run of a first-order scheme with a
 three-point stencil (research/milestone-burgers/CONVERGENCE_SCOPE.md, H7 with H6 at the data, H11, and the parts of
 H10 that are arithmetic: where x0 sits on the grid, and the two dependence cones of
-research/milestone-burgers/H10_REDUCTION.md; H10: hypothesis wording as cited in [S]; [CM] Theorem 1 (read in OCR) has the convergence part, not the rate),
+research/milestone-burgers/H10_REDUCTION.md; H10: hypothesis wording as cited in [S]; [CM] Theorem 1 (read on page images) has the convergence part, not the rate),
 from values a setup reader has already resolved to rationals. Nothing here knows a particular code: solvers/clawpack.py reads
 the values, decides whether they are resolved, and says what of the code each step rests on. Trust label: exact
 (tested, not proven). Every decision is in Fraction arithmetic; floating-point rounding of the run is not modelled.
