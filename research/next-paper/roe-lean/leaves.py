@@ -67,33 +67,41 @@ def rescaled(p: dict, f: list) -> dict:
     return {e: x * prod(a ** b for a, b in zip(f, e)) for e, x in p.items()}
 
 
-def target(V: list) -> dict:
-    """The target of `sys` in SignCase.lean in the weights of the generators V, coordinates (z, u, T, φ, a, y)."""
-    def times(p, row):
-        out = {}
-        for e, x in p.items():
-            for i, y in enumerate(row):
-                if y:
-                    k = tuple(a + (i == j) for j, a in enumerate(e))
-                    out[k] = out.get(k, 0) + x * y
-        return out
-    z, u, T, phi, a, y = map(list, zip(*V))
-    one = {(0,) * len(V): 1}
-    first = times(times(times(one, [1048576000000 * s - 832563 * t for s, t in zip(T, phi)]), z), z)
-    second = times(times(times(one, a), a), y)
-    return {k: v for k in first | second if (v := first.get(k, 0) - 873005580288 * second.get(k, 0))}
+def system(pr, m: int, case, c1) -> list[dict]:
+    """[target, constraint 0, ...] of a sign case, each {power of q: polynomial in (z, u, T, φ, a, y)}. For CASE this is
+    what `sys` in SignCase.lean says, in the same units."""
+    wide = lambda e, phi=0, T=0: (e[0], e[1], e[2] + T, phi, *e[3:])
+    top = {q: {} for q in {**case.KD, **case.N}}
+    (a, b), den, right = c1, 1048576, case.id[0] == "R"
+    for q, v in case.KD.items():
+        for e, x in dense(pr, m, *v).items():
+            if right:
+                top[q][wide(e, phi=1)] = x
+            else:
+                top[q] |= {wide(e, T=1): a * den * x, wide(e, phi=1): -b * x}
+    for q, v in case.N.items():
+        for e, x in dense(pr, m, *v).items():
+            top[q][wide(e)] = top[q].get(wide(e), 0) + (-den if right else den * b) * x
+    return [top] + [{} if c is None else {q: {wide(e): x for e, x in dense(pr, m, *v).items()} for q, v in c[1].items()}
+                    for c in case.cons]
 
 
-def trees(folder: Path) -> list[tuple[list, str, int]]:
+def value(p: dict, point: list):
+    return sum(x * prod(a ** b for a, b in zip(point, e)) for e, x in p.items())
+
+
+def trees(folder: Path, wanted: tuple = CASE) -> list[tuple[list, str, int]]:
     """For every shared cell with v2 > 0: its generators (z, u, T, φ), its tree as a Lean term, the number of leaves."""
     pr, chart, built, lo, cells = load(folder)
     m, mo = chart.m, chart.mo
-    n = next(n for n, case in enumerate(built[0][1]) if case.id == CASE)
+    n = next(n for n, case in enumerate(built[0][1]) if case.id == wanted)
+    c1 = pr.c1_pair(lo["proved_for"])
+    top = system(pr, m, built[0][1][n], c1)[0]
     result = []
     for (V, cases), leaf in cells[0]:
         case, phi = cases[n], leaf["phi"]
         assert leaf["den"] == 1048576
-        P = pr.make_P(m, mo, case, phi, leaf["den"], case.id[0], [V[i][2] for i in range(mo)], pr.c1_pair(lo["proved_for"]))
+        P = pr.make_P(m, mo, case, phi, leaf["den"], case.id[0], [V[i][2] for i in range(mo)], c1)
         ours = [[*v[:3], phi[i] if i < mo else 0, *v[3:]] for i, v in enumerate(V)]
         tokens = iter(leaf["trees"][n])
         number = 0
@@ -119,18 +127,18 @@ def trees(folder: Path) -> list[tuple[list, str, int]]:
                 f1, f2 = list(f), list(f)
                 f1[j] = f2[i] = new
                 pad = "\n" + " " * min(depth, 30)
-                return f"(.split {i} {j} {x} {y}{pad}{go(a, left, f1, depth + 1)}{pad}{go(b, right, f2, depth + 1)})"
+                return f"(.split {i} {j} {x} {y} [{', '.join(map(integer, w))}]{pad}{go(a, left, f1, depth + 1)}{pad}{go(b, right, f2, depth + 1)})"
             number += 1
             if t == "p":
-                return "(.pos none)"
+                return f"(.pos {bounds(c, f) if 1 in c.P else 'none'})"
             if isinstance(t, int):
                 return f"(.out {t} {bounds(c, f) if len(c.cons[t][1]) > 1 else 'none'})"
             _, den, items = t
-            theirs, mine = rescaled(dense(pr, m, *c.P[0]), f), target(V)
-            assert set(c.P) == {0} and theirs.keys() == mine.keys()
-            ratio = {Fraction(theirs[k], 1) / mine[k] for k in mine}
-            assert len(ratio) == 1
-            (ratio,) = ratio
+            # The program divided its target by a common factor. One point is enough to find it.
+            at = [2, 3, 5, 7, 11]
+            q = next(iter(top))
+            ratio = value(rescaled(dense(pr, m, *c.P[q]), f), at) / value(top[q], [sum(
+                w * x for w, x in zip(at, column)) for column in zip(*V)])
             mus = []
             for t, parts in items:
                 mu = {0: {}, 1: {}}
@@ -170,3 +178,35 @@ def source(folder: Path) -> str:
             "  exact ⟨" + ", ".join(f"leftBound_of_check ok{i}" for i in range(1, len(data) + 1)) + "⟩", "",
             "#print axioms sign_case", "end OneStep", ""]
     return "\n".join(out)
+
+
+def lean_surd(s: dict, n: int = 6) -> str:
+    """A polynomial with root as a Lean term in the coordinates `f 0`, ..., nested as in Horner's rule."""
+    def go(p, k) -> str:
+        if not p:
+            return "c 0"
+        if k == n:
+            return f"c {integer(p[(0,) * n])}"
+        low = {e: x for e, x in p.items() if e[k] == 0}
+        high = {(*e[:k], e[k] - 1, *e[k + 1:]): x for e, x in p.items() if e[k]}
+        if not high:
+            return go(low, k + 1)
+        term = f"mul (f {k}) ({go(high, k)})"
+        return f"add ({term}) ({go(low, k + 1)})" if low else term
+    return f"({go(s.get(0, {}), 0)}, {go(s.get(1, {}), 0)})"
+
+
+def probe(folder: Path, wanted: tuple, pick: int) -> tuple[str, int]:
+    """Only for timing: another sign case, with polynomials copied from the program instead of derived from the flux, so
+    it proves nothing about the scheme. Shared cell number `pick` among those with v2 > 0. Returns the Lean text and the leaves."""
+    pr, chart, built, lo, _ = load(folder)
+    case = next(case for case in built[0][1] if case.id == wanted)
+    top, *cons = (lean_surd(s) for s in system(pr, chart.m, case, pr.c1_pair(lo["proved_for"])))
+    out = ["import SignCase", "namespace OneStep", "open Cone Cone.Poly", "def other : System where", "  R := sys.R",
+           f"  target f := {top}", "  cons f := [" + ",\n    ".join(cons) + "]"]
+    data = trees(folder, wanted)[pick:pick + 1]
+    for i, (gens, tree, _) in enumerate(data, 1):
+        cell = ", ".join("(" + ", ".join(map(str, g)) + ")" for g in gens)
+        out += [f"def cell{i} : Cell := ⟨{cell}⟩", f"def tree{i} : Tree :=\n  {tree}",
+                f"theorem ok{i} : check other tree{i} cell{i}.root = true := by decide +kernel"]
+    return "\n".join([*out, "end OneStep", ""]), sum(d[2] for d in data)

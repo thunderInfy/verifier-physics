@@ -233,6 +233,30 @@ theorem comb_getD (r s : Int) (v w : List Int) (k : ℕ) :
     | zero => cases w <;> simp only [comb, List.getD_cons_zero, List.headD_nil, List.headD_cons, List.getD_nil] <;> rfl
     | succ k => rw [comb, List.getD_cons_succ, List.getD_cons_succ, ih]; cases w <;> simp
 
+def intEq : Int → Int → Bool
+  | .ofNat a, .ofNat b => Nat.beq a b
+  | .negSucc a, .negSucc b => Nat.beq a b
+  | _, _ => false
+
+def rowEq : List Int → List Int → Bool
+  | [], [] => true
+  | v :: vs, w :: ws => intEq v w && rowEq vs ws
+  | _, _ => false
+
+theorem intEq_sound {a b : Int} (h : intEq a b = true) : a = b := by
+  cases a <;> cases b <;> simp only [intEq, Bool.false_eq_true] at h <;> rw [Nat.eq_of_beq_eq_true h]
+
+theorem rowEq_sound {v w : List Int} (h : rowEq v w = true) : v = w := by
+  induction v generalizing w with
+  | nil => cases w with
+    | nil => rfl
+    | cons => cases h
+  | cons a v ih => cases w with
+    | nil => cases h
+    | cons b w =>
+      simp only [rowEq, Bool.and_eq_true] at h
+      rw [intEq_sound h.1, ih h.2]
+
 /-- The weights after generator `j` is replaced by `r * V i + s * V j`. -/
 noncomputable def newWeights (i j : ℕ) (r s : ℝ) (e : ℕ → ℝ) (k : ℕ) : ℝ :=
   if k = j then e j / s else if k = i then e i - r * (e j / s) else e k
@@ -287,13 +311,14 @@ structure System where
   cons : (ℕ → Poly) → List Surd
 
 /-- A subdivision with a reason for every cell that is left.
-* `split i j r s a b`: put `r * V i + s * V j` in place of generator `j` for `a`, in place of generator `i` for `b`
+* `split i j r s w a b`: `w` is `r * V i + s * V j`; put it in place of generator `j` for `a`, in place of generator
+  `i` for `b`. (It is stored so that the kernel works it out once and not again in every leaf below.)
 * `pos b`: the target has nonnegative coefficients
 * `out t b`: constraint `t` has nonpositive coefficients, so it is not positive anywhere on the closed cell
 * `mult den b ms`: `den * target - Σ m * (constraint t)` over the pairs `(t, m)` in `ms` has nonnegative coefficients,
   and so has every `m` -/
 inductive Tree where
-  | split (i j r s : ℕ) (a b : Tree)
+  | split (i j r s : ℕ) (w : List Int) (a b : Tree)
   | pos (b : Option Bounds)
   | out (t : ℕ) (b : Option Bounds)
   | mult (den : ℕ) (b : Option Bounds) (ms : List (ℕ × Surd))
@@ -304,10 +329,11 @@ def multOk (R : Poly) (cs : List Surd) (b : Option Bounds) : List (ℕ × Surd) 
   | (t, m) :: ms, acc => surdNonneg b m && multOk R cs b ms (acc.sub (m.mul R (cs.getD t (c 0, c 0))))
 
 def check (S : System) : Tree → Gens → Bool
-  | .split i j r s a b, V =>
+  | .split i j r s w a b, V =>
     Nat.blt i V.length && Nat.blt j V.length && !Nat.beq i j && Nat.blt 0 r && Nat.blt 0 s &&
-      check S a (V.set j (comb (Int.ofNat r) (Int.ofNat s) (V.getD i []) (V.getD j []))) &&
-      check S b (V.set i (comb (Int.ofNat s) (Int.ofNat r) (V.getD j []) (V.getD i [])))
+      rowEq w (comb (Int.ofNat r) (Int.ofNat s) (V.getD i []) (V.getD j [])) &&
+      rowEq w (comb (Int.ofNat s) (Int.ofNat r) (V.getD j []) (V.getD i [])) &&
+      check S a (V.set j w) && check S b (V.set i w)
   | .pos b, V => boundsOk (S.R (form V)) b && surdNonneg b (S.target (form V))
   | .out t b, V => boundsOk (S.R (form V)) b && match (S.cons (form V))[t]? with
     | some s => surdNonneg b (smul (-1) s.1, smul (-1) s.2)
@@ -342,9 +368,11 @@ theorem check_sound (S : System) {T : (ℕ → ℝ) → ℝ → ℝ} {C : (ℕ �
     (tree : Tree) (V : Gens) (h : check S tree V = true) (e : ℕ → ℝ) (he : ∀ i, 0 ≤ e i) (q : ℝ) (hq : 0 ≤ q)
     (hR : q ^ 2 = Q (point V e)) (hc : C (point V e) q) : 0 ≤ T (point V e) q := by
   induction tree generalizing V e with
-  | split i j r s a b iha ihb =>
+  | split i j r s w a b iha ihb =>
     simp only [check, Bool.and_eq_true, Nat.blt_eq, Bool.not_eq_true'] at h
-    obtain ⟨⟨⟨⟨⟨⟨hi, hj⟩, hij⟩, hr⟩, hs⟩, ha⟩, hb⟩ := h
+    obtain ⟨⟨⟨⟨⟨⟨⟨⟨hi, hj⟩, hij⟩, hr⟩, hs⟩, hw⟩, hw'⟩, ha⟩, hb⟩ := h
+    rw [rowEq_sound hw] at ha
+    rw [rowEq_sound hw'] at hb
     have hij : i ≠ j := fun h => by simp [h] at hij
     have hr' : (0 : ℝ) < r := by exact_mod_cast hr
     have hs' : (0 : ℝ) < s := by exact_mod_cast hs

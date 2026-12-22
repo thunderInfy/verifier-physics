@@ -2,6 +2,9 @@
 
     uv run python research/next-paper/roe-lean/check.py write     # RoeProblem.lean and Leaves.lean
     uv run python research/next-paper/roe-lean/check.py build     # compile what changed, in order, timed
+    uv run python research/next-paper/roe-lean/check.py measure   # every module three times
+    uv run python research/next-paper/roe-lean/check.py probe     # one cell of other sign cases, timing only
+    uv run python research/next-paper/roe-lean/check.py mutants   # changed bytes and changed data: these must fail
 
 `--packages DIR` is a `.lake/packages` with a built Mathlib (default: lean/.lake/packages). It is only read. Our own
 modules and scratch files go to lean/.lake/build/roe-lean. Nothing in this script is trusted by the theorems except the
@@ -106,9 +109,97 @@ def build(packages: Path, everything: bool) -> bool:
     return True
 
 
+# (case, number of the shared cell): one cell of each case of degree 5 with v2 > 0, the largest cell of the slowest case,
+# and one cell each of degree 3 and 1 without multipliers
+PROBES = [(("R", (1,), 0), 4), (("R", (-1,), 0), 6), (("R", (-1,), 0), 3), (("R", (-1,), 3), 3), (("L", (1,), 0), 3),
+          (("L", (-1,), 0), 3), (("L", (-1,), 3), 0), (("L", (1,), 1), 2), (("L", (-1,), 1), 2)]
+
+
+def measure(packages: Path) -> bool:
+    runs = []
+    for _ in range(3):
+        run = {}
+        for name in MODULES:
+            r = lean(packages, OUT / f"{name}.lean", "-o", str(OUT / f"{name}.olean"))
+            run[name] = {k: r[k] for k in ("exit", "wall_s", "peak_kb")}
+            print(name, *run[name].values(), flush=True)
+        runs.append(run)
+        record("measure", runs)
+    return all(not r["exit"] for run in runs for r in run.values())
+
+
+def probe(packages: Path) -> bool:
+    """Lean may use 9000 MB: a cell that needs more is over the bar anyway."""
+    path, rows = OUT / "Probe.lean", []
+    for case, pick in PROBES:
+        text, leaves_here = leaves.probe(FIXTURES.parent, case, pick)
+        path.write_text(text)
+        r = lean(packages, path, "-M", "9000")
+        rows.append({"case": case, "cell": pick + 1, "leaves": leaves_here, "multiplier_leaves": text.count("(.mult"),
+                     **r, "output": r["output"][:300]})
+        print(rows[-1], flush=True)
+        record("probe", rows)
+    return all(not r["exit"] for r in rows)
+
+
+# Changed inputs. In the bytes: the first `2*sqrt(...)` under the depth flux becomes `3*sqrt(...)`. In the data: the value of
+# phi at the first generator of cell 1, and the first multiplier in tree 1.
+FLUX = (b"*(hR - hL))/(2*sqrt(", b"*(hR - hL))/(3*sqrt(")
+PHI = ("def cell1 : Cell := ⟨(1, 0, 1, 629967)", "def cell1 : Cell := ⟨(1, 0, 1, 692964)")
+MULTIPLIER = ("(.c 7051134649632817152)", "(.c 14102269299265634304)")
+
+# `redo` works out the stored generators again, so that a changed phi reaches the leaves. `why` names the parts that fail.
+LOOK = """
+def redo : Tree → Gens → Tree
+  | .split i j r s _ a b, V =>
+    let w := comb r s (V.getD i []) (V.getD j [])
+    .split i j r s w (redo a (V.set j w)) (redo b (V.set i w))
+  | t, _ => t
+
+def why : Tree → Gens → List String
+  | .split i j r s w a b, V =>
+    (if rowEq w (comb r s (V.getD i []) (V.getD j [])) then [] else ["split"]) ++ why a (V.set j w) ++ why b (V.set i w)
+  | .pos b, V => if check sys (.pos b) V then [] else ["pos"]
+  | .out t b, V => if check sys (.out t b) V then [] else ["out"]
+  | .mult d b ms, V => if check sys (.mult d b ms) V then [] else ["mult"]
+
+#eval why (redo tree1 cell1.root) cell1.root
+theorem mutant : check sys (redo tree1 cell1.root) cell1.root = true := by decide +kernel
+end OneStep
+"""
+
+
+def swap(text, old, new):
+    assert old in text
+    return text.replace(old, new, 1)
+
+
+def mutants(packages: Path) -> bool:
+    """The unchanged first cell must compile. Every other entry must not."""
+    raw, name = PROBLEM.read_bytes(), str(PROBLEM.relative_to(ROOT))
+    good, bad = problem_source(raw, name), problem_source(swap(raw, *FLUX), name)
+    table = lambda text: text[text.index("unpackAll ["):text.index("theorem size")]
+    data = (HERE / "Leaves.lean").read_text()
+    first = data[:data.index("theorem ok1")] + LOOK
+    texts = {"cell 1, unchanged": first,
+             "flux coefficient in the bytes only": swap(good, table(good), table(bad)),
+             "flux coefficient in the bytes, formula trees written again": bad,
+             "phi of cell 1": swap(first, *PHI),
+             "a multiplier of cell 1": swap(first, *MULTIPLIER)}
+    path, done, ok = OUT / "Mutant.lean", {}, True
+    for what, text in texts.items():
+        path.write_text(text)
+        r = lean(packages, path)
+        done[what] = {"exit": r["exit"], "output": r["output"][:1500]}
+        print(what, r["exit"], r["output"][:1500], flush=True)
+        ok &= (r["exit"] == 0) == (what == "cell 1, unchanged")
+        record("mutants", done)
+    return ok
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=["write", "build"])
+    ap.add_argument("what", choices=["write", "build", "measure", "probe", "mutants"])
     ap.add_argument("--packages", type=Path, default=LEAN / ".lake/packages")
     ap.add_argument("--all", action="store_true", help="build: also what has not changed")
     a = ap.parse_args()
@@ -117,7 +208,11 @@ def main() -> int:
         (HERE / "Leaves.lean").write_text(leaves.source(FIXTURES.parent))
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
-    return 0 if build(a.packages.resolve(), a.all) else 1
+    packages = a.packages.resolve()
+    ok = build(packages, a.all)
+    if a.what != "build":
+        ok = ok and {"measure": measure, "probe": probe, "mutants": mutants}[a.what](packages)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
