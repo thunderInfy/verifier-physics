@@ -702,159 +702,183 @@
  "build": {
   "SpecReader": {
    "exit": 0,
-   "wall_s": 19.36,
-   "peak_kb": 2534484,
+   "wall_s": 65.36,
+   "peak_kb": 2560816,
    "output": ""
   },
   "Statement": {
    "exit": 0,
-   "wall_s": 24.93,
-   "peak_kb": 2542496,
+   "wall_s": 43.91,
+   "peak_kb": 2545956,
    "output": ""
   },
   "RoeProblem": {
    "exit": 0,
-   "wall_s": 6.63,
-   "peak_kb": 2632468,
+   "wall_s": 12.15,
+   "peak_kb": 2617676,
    "output": "'OneStep.reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.depth_flux' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Failing": {
    "exit": 0,
-   "wall_s": 14.12,
-   "peak_kb": 2433060,
+   "wall_s": 23.86,
+   "peak_kb": 2424904,
    "output": "'OneStep.failing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Face": {
    "exit": 0,
-   "wall_s": 3.84,
-   "peak_kb": 2376668,
+   "wall_s": 6.23,
+   "peak_kb": 2378584,
    "output": "'OneStep.right_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.left_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.flux_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "Checker": {
    "exit": 0,
-   "wall_s": 6.78,
-   "peak_kb": 2164756,
+   "wall_s": 12.69,
+   "peak_kb": 2171436,
    "output": ""
   },
   "SignCase": {
    "exit": 0,
-   "wall_s": 9.83,
-   "peak_kb": 2419788,
+   "wall_s": 16.12,
+   "peak_kb": 2416096,
    "output": ""
   },
   "RightCase": {
    "exit": 0,
-   "wall_s": 7.08,
-   "peak_kb": 2446372,
+   "wall_s": 13.75,
+   "peak_kb": 2436328,
    "output": ""
   },
   "Cells": {
    "exit": 0,
-   "wall_s": 2.88,
-   "peak_kb": 2356200,
+   "wall_s": 5.31,
+   "peak_kb": 2354944,
    "output": ""
   },
   "Left1": {
    "exit": 0,
-   "wall_s": 5.59,
-   "peak_kb": 2549988,
+   "wall_s": 9.21,
+   "peak_kb": 2546404,
    "output": ""
   },
   "Left2": {
    "exit": 0,
-   "wall_s": 29.58,
-   "peak_kb": 3841016,
+   "wall_s": 53.15,
+   "peak_kb": 3854332,
    "output": ""
   },
   "Left3": {
    "exit": 0,
-   "wall_s": 11.55,
-   "peak_kb": 2908956,
+   "wall_s": 21.53,
+   "peak_kb": 2915968,
    "output": ""
   },
   "Left4": {
    "exit": 0,
-   "wall_s": 14.92,
-   "peak_kb": 3079448,
+   "wall_s": 25.84,
+   "peak_kb": 3091320,
    "output": ""
   },
   "Left5": {
    "exit": 0,
-   "wall_s": 9.89,
-   "peak_kb": 2788992,
+   "wall_s": 16.57,
+   "peak_kb": 2759120,
    "output": ""
   },
   "Left6": {
    "exit": 0,
-   "wall_s": 10.6,
-   "peak_kb": 2867132,
+   "wall_s": 21.62,
+   "peak_kb": 2873612,
    "output": ""
   },
   "Left7": {
    "exit": 0,
-   "wall_s": 13.28,
-   "peak_kb": 2800588,
+   "wall_s": 21.41,
+   "peak_kb": 2831076,
    "output": ""
   },
   "Left8": {
    "exit": 0,
-   "wall_s": 6.75,
-   "peak_kb": 2630056,
+   "wall_s": 14.06,
+   "peak_kb": 2653680,
    "output": ""
   },
   "Right1": {
    "exit": 0,
-   "wall_s": 5.0,
-   "peak_kb": 2511956,
+   "wall_s": 9.4,
+   "peak_kb": 2523856,
    "output": ""
   },
   "Right2": {
    "exit": 0,
-   "wall_s": 5.92,
-   "peak_kb": 2597000,
+   "wall_s": 12.74,
+   "peak_kb": 2585136,
    "output": ""
   },
   "Right3": {
    "exit": 0,
-   "wall_s": 8.98,
-   "peak_kb": 2567920,
+   "wall_s": 18.77,
+   "peak_kb": 2567316,
    "output": ""
   },
   "Right4": {
    "exit": 0,
-   "wall_s": 55.94,
-   "peak_kb": 3914900,
+   "wall_s": 122.41,
+   "peak_kb": 3852248,
    "output": ""
   },
   "Right5": {
    "exit": 0,
-   "wall_s": 8.92,
-   "peak_kb": 2716112,
+   "wall_s": 20.02,
+   "peak_kb": 2666076,
    "output": ""
   },
   "Right6": {
    "exit": 0,
-   "wall_s": 57.61,
-   "peak_kb": 3923260,
+   "wall_s": 172.34,
+   "peak_kb": 3770496,
    "output": ""
   },
   "Right7": {
    "exit": 0,
-   "wall_s": 20.87,
-   "peak_kb": 2650032,
+   "wall_s": 21.99,
+   "peak_kb": 2716368,
    "output": ""
   },
   "Right8": {
    "exit": 0,
-   "wall_s": 13.24,
-   "peak_kb": 2665604,
+   "wall_s": 13.08,
+   "peak_kb": 2569344,
    "output": ""
   },
   "SignCases": {
    "exit": 0,
-   "wall_s": 3.25,
-   "peak_kb": 2368184,
+   "wall_s": 6.5,
+   "peak_kb": 2365596,
    "output": "'OneStep.sign_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.hard_sign_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Systems": {
+   "exit": 0,
+   "wall_s": 6.32,
+   "peak_kb": 2374724,
+   "output": ""
+  },
+  "CellsNeg": {
+   "exit": 0,
+   "wall_s": 5.13,
+   "peak_kb": 2356280,
+   "output": ""
+  },
+  "Rmp1_3": {
+   "exit": 0,
+   "wall_s": 127.65,
+   "peak_kb": 4812120,
+   "output": ""
+  },
+  "Rmp0_2": {
+   "exit": 0,
+   "wall_s": 67.96,
+   "peak_kb": 3532572,
+   "output": ""
   }
  },
  "measure": [
@@ -1289,7 +1313,27 @@
   },
   "once_s": 85,
   "total_s": 2999,
-  "peak_kb": 4222964
+  "peak_kb": 4222964,
+  "Left_largest": {
+   "cell": "Rmp1_3",
+   "leaves": 206,
+   "entries": 635,
+   "wall_s": 127.65,
+   "peak_kb": 4812120,
+   "all_cells_s": 683,
+   "alone_all_cells_s": 1233
+  },
+  "Right_largest": {
+   "cell": "Rmp0_2",
+   "leaves": 65,
+   "entries": 349,
+   "wall_s": 67.96,
+   "peak_kb": 3532572,
+   "all_cells_s": 2177,
+   "alone_all_cells_s": 2971
+  },
+  "total_with_largest_s": 3172,
+  "total_largest_alone_s": 4516
  },
  "mutants": {
   "cell 1, unchanged": {

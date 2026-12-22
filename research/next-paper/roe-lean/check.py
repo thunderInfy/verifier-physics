@@ -74,8 +74,8 @@ def problem_source(raw: bytes, name: str) -> str:
 
 
 def lean(packages: Path, path: Path, *args: str) -> dict:
-    """One Lean process under /usr/bin/time -v."""
-    paths = [OUT, *sorted(packages.glob("*/.lake/build/lib/lean"))]
+    """One Lean process under /usr/bin/time -v. Modules next to the file come before those of the build."""
+    paths = [path.parent, OUT, *sorted(packages.glob("*/.lake/build/lib/lean"))]
     env = os.environ | {"LEAN_PATH": os.pathsep.join(map(str, paths))}
     p = subprocess.run(["/usr/bin/time", "-v", "lean", "-j2", "-DwarningAsError=true", *args, str(path)], cwd=LEAN,
                        env=env, capture_output=True, text=True)
@@ -99,25 +99,48 @@ def texts() -> dict[str, str]:
             for name in WRITTEN} | leaves.sources(FIXTURES.parent)
 
 
+def singles() -> dict[str, str]:
+    """The two largest cells, and the smallest cell of each of the 22 cases that are not proved."""
+    out = {}
+    for sign, case, k, *_ in [*leaves.LARGEST, *leaves.smallest(FIXTURES.parent)]:
+        out |= leaves.single(FIXTURES.parent, sign, case, k)
+    return out
+
+
+def later() -> dict[str, str]:
+    """The modules of the conditional theorem, after those of `texts`."""
+    folder, one = FIXTURES.parent, singles()
+    big = {name: one.pop(name) for name in list(one)[:len(leaves.LARGEST)]}
+    own = lambda *names: {name: (HERE / f"{name}.lean").read_text() for name in names}
+    return own("Systems") | {"CellsNeg": leaves.negative_source(folder)} | big | own("Links", "Coverage") | {
+        "Outer": leaves.outer_source(folder)} | own("LowerBound") | one
+
+
 def generated() -> dict[Path, str]:
     """The files that `write` makes and git keeps."""
     cells = leaves.sources(FIXTURES.parent)
-    hashes = "".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {name}.lean\n" for name, t in cells.items())
+    hashes = "".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {name}.lean\n" for name, t in [*cells.items(), *singles().items()])
     return {HERE / "RoeProblem.lean": problem_source(PROBLEM.read_bytes(), str(PROBLEM.relative_to(ROOT))),
-            HERE / "Cells.lean": cells["Cells"], HERE / "SignCases.lean": cells["SignCases"], HASHES: hashes}
+            HERE / "Cells.lean": cells["Cells"], HERE / "SignCases.lean": cells["SignCases"], HASHES: hashes,
+            HERE / "CellsNeg.lean": leaves.negative_source(FIXTURES.parent),
+            HERE / "Outer.lean": leaves.outer_source(FIXTURES.parent)}
 
 
 def build(packages: Path, everything: bool) -> bool:
-    """Compile what changed since the last build, and everything after it. `--all` compiles every module."""
+    """Compile what changed since the last build, and everything that imports it. `--all` compiles every module."""
     done = json.loads(RECORD.read_text()).get("build", {}) if RECORD.exists() and not everything else {}
-    fresh = True
-    for name, text in texts().items():
+    modules = texts() | later()
+    for name, text in modules.items():
         path = OUT / f"{name}.lean"
-        fresh = fresh and name in done and path.exists() and path.read_text() == text
-        if fresh:
+        if name in done and path.exists() and path.read_text() == text:
             continue
         path.write_text(text)
-        done.pop(name, None)
+        stale = {name}
+        for other, its in modules.items():
+            if stale & {other, *re.findall(r"^import (\w+)$", its, re.M)}:
+                stale.add(other)
+                done.pop(other, None)
+        record("build", done)
         r = lean(packages, path, "-o", str(OUT / f"{name}.olean"))
         print(name, r["exit"], r["wall_s"], "s", r["peak_kb"], "kB\n" + r["output"], flush=True)
         if r["exit"]:
@@ -162,6 +185,21 @@ def estimate() -> None:
     result["once_s"] = round(sum(wall[n] for n in [*WRITTEN, "Cells", "SignCases"] if n not in links))
     result["total_s"] = result["once_s"] + sum(result[f][k] for f in leaves.CASES for k in ("all_cells_s", "all_links_s"))
     result["peak_kb"] = max(r["peak_kb"] for run in runs for r in run.values())
+    # The same with the largest cell of each kind added, and with that cell alone.
+    built, rows = json.loads(RECORD.read_text())["build"], {r[:2]: r[2] for r in leaves.by_cell(FIXTURES.parent)}
+    for face, (sign, case, k) in zip(leaves.CASES, leaves.LARGEST):
+        own = next(r for r in counts if r[0] == 1 and r[1] == leaves.CASES[face][0])
+        kind, (n, entries) = [r for r in counts if r[4] == own[4]], rows[sign, case][k - 1]
+        n, name = sum(n.values()), f"{leaves.case_name(sign, case)}_{k}"
+        new = {"cell": name, "leaves": n, "entries": entries, "wall_s": built[name]["wall_s"], "peak_kb": built[name]["peak_kb"]}
+        for what, base in (("all_cells_s", (sum(own[2].values()), own[3], result[face]["cells_s"])), ("alone_all_cells_s", (0, 0, 0))):
+            ratio = max(sum(sum(r[2].values()) for r in kind) / (base[0] + n), sum(r[3] for r in kind) / (base[1] + entries))
+            new[what] = round((base[2] + new["wall_s"]) * ratio)
+        result[f"{face}_largest"] = new
+    fixed = result["total_s"] - sum(result[f]["all_cells_s"] for f in leaves.CASES)
+    for what in ("all_cells_s", "alone_all_cells_s"):
+        result["total_with_largest_s" if what == "all_cells_s" else "total_largest_alone_s"] = fixed + sum(
+            result[f"{f}_largest"][what] for f in leaves.CASES)
     record("estimate", result)
     print(json.dumps(result, indent=1))
 
@@ -199,13 +237,15 @@ def scaled(term: str, tenths: int) -> str:
     return head + "[(" + tail.replace(f".c {big})", f".c {int(big) * tenths // 10})", 1)
 
 
-def refuted(packages: Path, text: str, failing: list[str]) -> bool:
+def refuted(packages: Path, text: str, failing: list[str], folder: Path = OUT) -> bool:
     """The kernel evaluates the failing checks to `false`. So they do not fail for a limit or an error of another kind."""
     found = {m[1]: (m[2], m[3]) for m in
-             re.finditer(r"theorem (n\d+) : Passes sysR (.*) :=\n  \.leaf (.*) \(by decide \+kernel\)", text)}
-    path = OUT / "Refuted.lean"
-    path.write_text("import RightCase\nnamespace OneStep\nopen Cone Cone.Poly\n" + "".join(
-        "example : check sysR {1} {0} = false := by decide +kernel\n".format(*found[n]) for n in failing) + "end OneStep\n")
+             re.finditer(r"theorem (n\d+) : Passes (?:sysR|\(Case.mk [^)]*\)\.system) (.*) :=\n  \.leaf (.*) \(by decide \+kernel\)", text)}
+    system = re.search(r"theorem n1 : Passes (sysR|\(Case.mk [^)]*\)\.system) ", text)[1]
+    path = folder / "Refuted.lean"
+    path.write_text(("import RightCase" if system == "sysR" else "import Systems") + "\nnamespace OneStep\n"
+                    "open Cone Cone.Poly\n" + "".join("example : check {2} {1} {0} = false := by decide +kernel\n".format(
+                        *found[n], system) for n in failing) + "end OneStep\n")
     return lean(packages, path)["exit"] == 0
 
 
@@ -249,6 +289,59 @@ def mutants(packages: Path) -> bool:
     return ok
 
 
+# The same for the conditional theorem. One sign in Systems.lean, and the smallest cell of an unproved case that sees it.
+SIGNS = {
+    "Rpm1_1": ("the sign of the flux in (R), both speeds negative", "(smul (-1048576 * sg k.nb) (mul (mul (f 4) (f 4)) (f 5))), c 0)",
+               "(smul (1048576 * sg k.nb) (mul (mul (f 4) (f 4)) (f 5))), c 0)"),
+    "Lmp1_1": ("the sign of the flux in (L), both speeds negative", "(smul (873005580288 * sg k.mid) (f 1)), c 0)",
+               "(smul (-873005580288 * sg k.mid) (f 1)), c 0)"),
+    "Lmm0_4": ("a sign in the rational part, one speed of each sign", "| true => smul (-2) (mul", "| true => smul 2 (mul"),
+    "Rmm0_4": ("the sign of a speed constraint, U and V negative", "| false, false, .mixed => [speed s t f 1 true]",
+               "| false, false, .mixed => [speed s t f (-1) true]")}
+# One entry of the outer cells or cuts: (list of cells, cuts).
+OUTER = {
+    "unchanged": ("cells", "cut"),
+    "cell 3, v2 > 0: (2, 5, 8) becomes (2, 5, 9)": ("(cells.set 2 ⟨cell3.v1, (2, 5, 9, cell3.v2.2.2.2), cell3.v3⟩)", "cut"),
+    "cell 2, v2 < 0: (0, 3, 4) becomes (0, 3, 5)":
+        ("(negCells.set 1 ⟨negCell2.v1, (0, 3, 5, negCell2.v2.2.2.2), negCell2.v3⟩)", "negCut"),
+    "a kept cell is claimed to be empty": ("cells", "(.split 2 0 1 1 [1, 0, 1] (.drop 1) (.drop 1))"),
+    "phi of cell 3 becomes 0 (coverage does not read phi)": ("(cells.set 2 ⟨cell3.v1, (2, 5, 8, 0), cell3.v3⟩)", "cut")}
+
+
+def mutants_later(packages: Path) -> bool:
+    """Coverage with a changed cell must be refuted. With a changed sign in a system, a leaf of its small cell must be."""
+    folder, done, ok, one = OUT / "mutant", {}, True, singles()
+    folder.mkdir(exist_ok=True)
+    path = folder / "Mutant.lean"
+    for what, (cells, cut) in OUTER.items():
+        for value in ("true", "false"):
+            path.write_text(f"import Outer\nnamespace OneStep\n"
+                            f"example : Cut.check {cells} {cut} start = {value} := by decide +kernel\nend OneStep\n")
+            r = lean(packages, path)
+            done.setdefault(what, {})[f"is_{value}"] = r["exit"] == 0
+        ok &= done[what] == {"is_true": "unchanged" in what or "phi" in what, "is_false": not ("unchanged" in what or "phi" in what)}
+        print(what, done[what], flush=True)
+        record("mutants_conditional", done)
+    for name, (what, old, new) in SIGNS.items():
+        system = folder / "Systems.lean"
+        system.write_text(swap((HERE / "Systems.lean").read_text(), old, new))
+        assert (r := lean(packages, system, "-o", str(folder / "Systems.olean")))["exit"] == 0, r["output"]
+        path.write_text(one[name])
+        r = lean(packages, path)
+        lines = one[name].split("\n")
+        hit = [int(n) for n in re.findall(r"^Mutant\.lean:(\d+):\d+: error", r["output"], re.M)]
+        failing = [re.match(r"theorem (n\d+)", lines[n - 2])[1] for n in hit]
+        kinds = [re.match(r"  \.leaf \(\.(\w+)", lines[n - 1])[1] for n in hit]
+        done[f"{name}: {what}"] = row = {"exit": r["exit"], "failing": [f"{a} {b}" for a, b in zip(failing, kinds)],
+                                         "checks_are_false": bool(hit) and refuted(packages, one[name], failing, folder)}
+        ok &= row["exit"] != 0 and row["checks_are_false"]
+        print(name, what, row, flush=True)
+        record("mutants_conditional", done)
+    for f in folder.glob("Systems.*"):      # a changed module must not be found by anything else
+        f.unlink()
+    return ok
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("what", choices=["write", "build", "measure", "mutants", "estimate"])
@@ -269,7 +362,7 @@ def main() -> int:
     if a.what == "measure":
         ok = ok and measure(packages, a.fresh)
     if a.what == "mutants":
-        ok = ok and mutants(packages)
+        ok = ok and mutants(packages) and mutants_later(packages)
     return 0 if ok else 1
 
 
