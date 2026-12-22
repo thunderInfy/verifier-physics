@@ -1,0 +1,61 @@
+
+exact Python only: 62
+  C limiter class: 2 verdicts, 2 without duplicates, 0 proved in the later Lean files; cited: 0
+    2 tvd_limiter_class [harten_class.limiter_class]: sweby-region-class, van-leer-limiter-class
+  H 2x2 discriminant: 3 verdicts, 3 without duplicates, 0 proved in the later Lean files; cited: 0
+    3 hyperbolic [systems.hyperbolicity]: broken-shallow-water-nonconservative, shallow-water-lax-friedrichs, shallow-water-rusanov
+  I rational identity: 7 verdicts, 7 without duplicates, 0 proved in the later Lean files; cited: 0
+    7 stated_identity [identity.stated_identity]: amplification-upwind, entropy-balance-burgers-corrected, entropy-balance-zero-flux-corrected, entropy-conservative-burgers, entropy-pair-burgers, tecno-entropy-conservative-burgers, viscosity-lax-friedrichs
+  L three-point linear: 14 verdicts, 12 without duplicates, 7 proved in the later Lean files; cited: 0
+    1 consistent [checks.consistency]: advection-upwind-update-form
+    6 consistent_order_p [linear.truncation_order]: advection-lax-friedrichs, advection-lax-wendroff, advection-lax-wendroff*, advection-upwind, advection-upwind*, broken-advection-ftcs
+    3 stable_for_small_cfl [linear.von_neumann_small_cfl]: advection-lax-friedrichs, advection-lax-wendroff, advection-upwind
+    4 von_neumann_stable_under_cfl [linear.von_neumann]: advection-lax-friedrichs, advection-lax-wendroff, advection-upwind, upwind-advection
+  R Runge-Kutta form: 5 verdicts, 5 without duplicates, 0 proved in the later Lean files; cited: 0
+    5 ssp_preserves [ssp.ssp / ssp.ssp_linear]: advection-muscl-minmod-ssprk33, advection-muscl-minmod-ssprk33-max-principle, advection-muscl-minmod-ssprk54, advection-upwind-rk4, advection-upwind-ssprk33
+  S piecewise sign: 6 verdicts, 6 without duplicates, 0 proved in the later Lean files; cited: 0
+    6 entropy_stable_tadmor [checks.entropy_stability]: burgers-engquist-osher, burgers-engquist-osher-integral, burgers-godunov-squared-form, burgers-lax-friedrichs, burgers-rusanov, burgers-rusanov-u-squared
+  V variational Taylor: 9 verdicts, 9 without duplicates, 0 proved in the later Lean files; cited: 0
+    9 consistent_order_p [variational.judge_order]: anharmonic-trapezoid, central-quartic-trapezoid, free-particle-2d, isotropic-oscillator-mixed-quadrature, oscillator-midpoint, oscillator-rectangle-rule, oscillator-rectangle-rule, position-dependent-mass-midpoint, position-dependent-mass-rectangle
+  W WENO series: 1 verdicts, 1 without duplicates, 0 proved in the later Lean files; cited: 0
+    1 reconstruction_order_p [reconstruction.decide]: weno5-m-fd
+  X cited theorem: 15 verdicts, 12 without duplicates, 4 proved in the later Lean files; cited: 15
+    4 converges_order_p [linear.truncation_order + von_neumann; cites Lax-Richtmyer]: advection-lax-friedrichs, advection-lax-wendroff, advection-lax-wendroff*, advection-upwind
+    3 correct_shock_speed [checks.monotonicity + shockspeed; cites Crandall-Majda]: burgers-engquist-osher, burgers-lax-friedrichs, burgers-lax-friedrichs*
+    1 limit_is_weak_solution [checks.conservation; cites Lax-Wendroff]: burgers-lax-friedrichs
+    4 selects_entropy_solution [checks.monotonicity + shockspeed; cites Crandall-Majda]: burgers-engquist-osher, burgers-engquist-osher*, burgers-lax-friedrichs, burgers-rusanov
+    3 selects_entropy_solution_semidiscrete [checks.entropy_stability; cites Tadmor]: burgers-engquist-osher, burgers-lax-friedrichs, burgers-rusanov
+  cites a theorem: 15; no cited theorem: 47; duplicates (*): 5; proved in later Lean files: 11
+
+restricted Lean: 13
+  L three-point linear: 8 verdicts, 7 without duplicates, 8 proved in the later Lean files; cited: 0
+    7 positive_under_cfl [checks.positivity]: advection-lax-friedrichs, advection-lax-friedrichs*, advection-lax-friedrichs-update-form, advection-upwind, advection-upwind-update-form, harten-q-quadratic-advection, upwind-advection
+    1 tvd_under_cfl [harten.tvd (Harten's lemma, in Lean)]: harten-q-quadratic-advection
+  N wider or non-linear update: 5 verdicts, 3 without duplicates, 3 proved in the later Lean files; cited: 0
+    1 positive_under_cfl [checks.positivity]: ssp-rk2-upwind-advection
+    4 tvd_under_cfl [harten.tvd (Harten's lemma, in Lean)]: advection-minmod, advection-minmod*, advection-superbee, advection-superbee*
+  cites a theorem: 0; no cited theorem: 13; duplicates (*): 3; proved in later Lean files: 11
+
+monomial products / largest polynomial / file bytes
+  I tecno-entropy-conservative-burgers.json: 201 / 4 / 650
+  I amplification-upwind.json: 11 / 2 / 322
+  I entropy-balance-burgers-corrected.json: 341 / 7 / 753
+  I entropy-balance-zero-flux-corrected.json: 139 / 5 / 669
+  I entropy-conservative-burgers.json: 201 / 4 / 512
+  I entropy-pair-burgers.json: 39 / 1 / 303
+  I viscosity-lax-friedrichs.json: 61 / 4 / 348
+  H broken-shallow-water-nonconservative.json: 10 / 2 / 1060
+  H shallow-water-lax-friedrichs.json: 3 / 2 / 959
+  H shallow-water-rusanov.json: 3 / 2 / 1283
+  L advection-lax-friedrichs.json: 77 / 2 / 684
+  L advection-lax-wendroff.json: 97 / 2 / 572
+  L advection-upwind.json: 77 / 2 / 674
+  L broken-advection-ftcs.json: 72 / 2 / 602
+  V anharmonic-trapezoid.json: 131 / 5 / 932
+  V central-quartic-trapezoid.json: 322 / 12 / 1425
+  V free-particle-2d.json: 120 / 6 / 966
+  V isotropic-oscillator-mixed-quadrature.json: 181 / 9 / 1085
+  V oscillator-midpoint.json: 148 / 9 / 1254
+  V oscillator-rectangle-rule.json: 153 / 5 / 1614
+  V position-dependent-mass-midpoint.json: 734 / 38 / 668
+  V position-dependent-mass-rectangle.json: 672 / 38 / 856
