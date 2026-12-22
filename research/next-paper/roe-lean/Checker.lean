@@ -1,0 +1,395 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-!
+# A checker for subdivision proofs of polynomial inequalities with one square root
+
+A cone is given by its generators, and a point of it by nonnegative weights `e`. The inequality `0 ≤ target` is wanted
+where a list of constraints is positive; target and constraints may contain one square root `q` linearly. A `Tree` cuts
+the cone into smaller ones and gives a reason for each. `check` tests the reasons with integer arithmetic and
+`check_sound` proves, once, that a tree that passes proves the inequality. The tree is data: nothing in it is trusted.
+This file knows nothing about any scheme.
+-/
+
+namespace Cone
+
+/-! ## Polynomials: `c z` is a constant, `x p q` is `p + (first variable) * q`, with `p` in the later variables -/
+
+inductive Poly where
+  | c (z : Int)
+  | x (p q : Poly)
+
+namespace Poly
+
+def eval : Poly → (ℕ → ℝ) → ℝ
+  | c z, _ => z
+  | x p q, e => p.eval (fun i => e (i + 1)) + e 0 * q.eval e
+
+def addC (z : Int) : Poly → Poly
+  | c w => c (Int.add z w)
+  | x p q => x (addC z p) q
+
+def add : Poly → Poly → Poly
+  | c z, r => addC z r
+  | x p q, c w => x (addC w p) q
+  | x p q, x p' q' => x (add p p') (add q q')
+
+def smul (z : Int) : Poly → Poly
+  | c w => c (Int.mul z w)
+  | x p q => x (smul z p) (smul z q)
+
+/-- Apply `f` to the part of every coefficient that does not contain the first variable. -/
+def low (f : Poly → Poly) : Poly → Poly
+  | c z => x (f (c z)) (c 0)
+  | x p q => x (f p) (low f q)
+
+def mul : Poly → Poly → Poly
+  | c z, r => smul z r
+  | x p q, r => add (low (mul p) r) (x (c 0) (mul q r))
+
+/-- All coefficients are nonnegative. -/
+def nonneg : Poly → Bool
+  | c (.ofNat _) => true
+  | c (.negSucc _) => false
+  | x p q => nonneg p && nonneg q
+
+def isZero : Poly → Bool
+  | c (.ofNat n) => Nat.beq n 0
+  | c (.negSucc _) => false
+  | x p q => isZero p && isZero q
+
+/-- The linear form with these coefficients. -/
+def lin : List Int → Poly
+  | [] => c 0
+  | z :: zs => x (lin zs) (c z)
+
+@[simp] theorem eval_c (z : Int) (e : ℕ → ℝ) : (c z).eval e = z := rfl
+
+theorem eval_addC (z : Int) (p : Poly) (e : ℕ → ℝ) : (addC z p).eval e = z + p.eval e := by
+  induction p generalizing e with
+  | c w => exact Int.cast_add z w
+  | x p q hp _ => simp only [addC, eval, hp]; ring
+
+@[simp] theorem eval_add (p r : Poly) (e : ℕ → ℝ) : (add p r).eval e = p.eval e + r.eval e := by
+  induction p generalizing r e with
+  | c z => exact eval_addC z r e
+  | x p q hp hq =>
+    cases r with
+    | c w => simp only [add, eval, eval_addC]; ring
+    | x p' q' => simp only [add, eval, hp, hq]; ring
+
+@[simp] theorem eval_smul (z : Int) (p : Poly) (e : ℕ → ℝ) : (smul z p).eval e = z * p.eval e := by
+  induction p generalizing e with
+  | c w => exact Int.cast_mul z w
+  | x p q hp hq => simp only [smul, eval, hp, hq]; ring
+
+theorem eval_low (f : Poly → Poly) (v : ℝ) (e : ℕ → ℝ)
+    (h : ∀ r, (f r).eval (fun i => e (i + 1)) = v * r.eval (fun i => e (i + 1))) (r : Poly) :
+    (low f r).eval e = v * r.eval e := by
+  induction r with
+  | c z => simp only [low, eval, h]; push_cast; ring
+  | x p q _ hq => simp only [low, eval, h, hq]; ring
+
+@[simp] theorem eval_mul (p r : Poly) (e : ℕ → ℝ) : (mul p r).eval e = p.eval e * r.eval e := by
+  induction p generalizing r e with
+  | c z => exact eval_smul z r e
+  | x p q hp hq =>
+    simp only [mul, eval_add, eval, hq]
+    rw [eval_low (mul p) _ e fun r => hp r _]
+    push_cast
+    ring
+
+theorem nonneg_sound {p : Poly} (h : nonneg p = true) {e : ℕ → ℝ} (he : ∀ i, 0 ≤ e i) : 0 ≤ p.eval e := by
+  induction p generalizing e with
+  | c z => cases z with
+    | ofNat n =>
+      rw [eval_c]
+      exact Int.cast_nonneg (Int.natCast_nonneg n)
+    | negSucc n => cases h
+  | x p q hp hq =>
+    simp only [nonneg, Bool.and_eq_true] at h
+    exact add_nonneg (hp h.1 fun i => he _) (mul_nonneg (he 0) (hq h.2 he))
+
+theorem isZero_sound {p : Poly} (h : isZero p = true) (e : ℕ → ℝ) : p.eval e = 0 := by
+  induction p generalizing e with
+  | c z => cases z with
+    | ofNat n => simp [Nat.eq_of_beq_eq_true h]
+    | negSucc n => cases h
+  | x p q hp hq =>
+    simp only [isZero, Bool.and_eq_true] at h
+    simp [eval, hp h.1, hq h.2]
+
+theorem eval_lin (l : List Int) (e : ℕ → ℝ) :
+    (lin l).eval e = ∑ k ∈ Finset.range l.length, (l.getD k 0 : ℝ) * e k := by
+  induction l generalizing e with
+  | nil => simp [lin]
+  | cons z zs ih =>
+    rw [List.length_cons, Finset.sum_range_succ', lin, eval, ih]
+    simp [mul_comm]
+
+end Poly
+open Poly
+
+/-! ## Numbers `a + q b` with a square root `q` -/
+
+abbrev Surd := Poly × Poly
+
+noncomputable def Surd.eval (s : Surd) (e : ℕ → ℝ) (q : ℝ) : ℝ := s.1.eval e + q * s.2.eval e
+
+/-- `K * q` lies between the linear forms `lo` and `hi`. -/
+structure Bounds where
+  lo : List Int
+  hi : List Int
+  K : ℕ
+
+/-- The bounds are right for `q = √R`, by the coefficients of `K²R - lo²` and `hi² - K²R`. -/
+def boundsOk (R : Poly) : Option Bounds → Bool
+  | none => true
+  | some b => Nat.blt 0 b.K && nonneg (lin b.hi) &&
+      nonneg (add (smul (Int.ofNat (b.K * b.K)) R) (smul (-1) (mul (lin b.lo) (lin b.lo)))) &&
+      nonneg (add (mul (lin b.hi) (lin b.hi)) (smul (-Int.ofNat (b.K * b.K)) R))
+
+/-- `a + q b` has nonnegative coefficients at both ends of the bounds for `q`. -/
+def surdNonneg : Option Bounds → Surd → Bool
+  | none, s => isZero s.2 && nonneg s.1
+  | some b, s => nonneg (add (smul (Int.ofNat b.K) s.1) (mul (lin b.lo) s.2)) &&
+      nonneg (add (smul (Int.ofNat b.K) s.1) (mul (lin b.hi) s.2))
+
+theorem surdNonneg_sound {R : Poly} {b : Option Bounds} {s : Surd} (hb : boundsOk R b = true)
+    (hs : surdNonneg b s = true) {e : ℕ → ℝ} (he : ∀ i, 0 ≤ e i) {q : ℝ} (hq : 0 ≤ q) (hR : q ^ 2 = R.eval e) :
+    0 ≤ s.eval e q := by
+  cases b with
+  | none =>
+    simp only [surdNonneg, Bool.and_eq_true] at hs
+    simpa [Surd.eval, isZero_sound hs.1] using nonneg_sound hs.2 he
+  | some b =>
+    simp only [surdNonneg, boundsOk, Bool.and_eq_true] at hs hb
+    obtain ⟨⟨⟨hK, h1⟩, h2⟩, h3⟩ := hb
+    have hK : (0 : ℝ) < b.K := by exact_mod_cast (Nat.blt_eq ▸ hK : 0 < b.K)
+    have h1 := nonneg_sound h1 he
+    have h2 := nonneg_sound h2 he
+    have h3 := nonneg_sound h3 he
+    have s1 := nonneg_sound hs.1 he
+    have s2 := nonneg_sound hs.2 he
+    simp only [eval_add, eval_smul, eval_mul, ← hR, Int.ofNat_eq_natCast] at h2 h3 s1 s2
+    push_cast at h2 h3 s1 s2
+    have lo : (lin b.lo).eval e ≤ b.K * q := le_of_sq_le (by positivity) (by nlinarith)
+    have hi : b.K * q ≤ (lin b.hi).eval e := le_of_sq_le h1 (by nlinarith)
+    have : 0 ≤ b.K * s.1.eval e + b.K * q * s.2.eval e := by
+      rcases le_total 0 (s.2.eval e) with h | h
+      · linarith [mul_le_mul_of_nonneg_right lo h]
+      · linarith [mul_le_mul_of_nonpos_right hi h]
+    refine nonneg_of_mul_nonneg_right (a := (b.K : ℝ)) ?_ hK
+    rw [Surd.eval]
+    linarith
+where
+  le_of_sq_le {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤ b := le_of_abs_le (abs_le_of_sq_le_sq h hb)
+
+def Surd.mul (R : Poly) (s t : Surd) : Surd :=
+  (add (Poly.mul s.1 t.1) (Poly.mul R (Poly.mul s.2 t.2)), add (Poly.mul s.1 t.2) (Poly.mul s.2 t.1))
+
+def Surd.sub (s t : Surd) : Surd := (add s.1 (smul (-1) t.1), add s.2 (smul (-1) t.2))
+
+theorem Surd.eval_mul {R : Poly} {e : ℕ → ℝ} {q : ℝ} (hR : q ^ 2 = R.eval e) (s t : Surd) :
+    (Surd.mul R s t).eval e q = s.eval e q * t.eval e q := by
+  simp only [Surd.eval, Surd.mul, eval_add, Poly.eval_mul, ← hR]
+  ring
+
+theorem Surd.eval_sub (s t : Surd) (e : ℕ → ℝ) (q : ℝ) : (Surd.sub s t).eval e q = s.eval e q - t.eval e q := by
+  simp only [Surd.eval, Surd.sub, eval_add, eval_smul]
+  push_cast
+  ring
+
+/-! ## Cones and their subdivision -/
+
+/-- The generators, one list of coordinates each. -/
+abbrev Gens := List (List Int)
+
+/-- Coordinate `k` of the point with weights `e`, as a linear form in `e`. -/
+def form (V : Gens) (k : ℕ) : Poly := lin (V.map fun v => v.getD k 0)
+
+/-- The coordinates of the point with weights `e`. -/
+noncomputable def point (V : Gens) (e : ℕ → ℝ) (k : ℕ) : ℝ := (form V k).eval e
+
+/-- `r * v + s * w`. -/
+def comb (r s : Int) : List Int → List Int → List Int
+  | [], [] => []
+  | [], w :: ws => Int.mul s w :: comb r s [] ws
+  | v :: vs, [] => Int.mul r v :: comb r s vs []
+  | v :: vs, w :: ws => Int.add (Int.mul r v) (Int.mul s w) :: comb r s vs ws
+
+theorem comb_getD (r s : Int) (v w : List Int) (k : ℕ) :
+    (comb r s v w).getD k 0 = r * v.getD k 0 + s * w.getD k 0 := by
+  induction v generalizing w k with
+  | nil =>
+    induction w generalizing k with
+    | nil => simp [comb]
+    | cons w ws ih => cases k with
+      | zero => simp only [comb, List.getD_cons_zero, List.getD_nil]; show s * w = _; ring
+      | succ k => simpa [comb] using ih k
+  | cons v vs ih =>
+    cases w with
+    | nil => cases k with
+      | zero => simp only [comb, List.getD_cons_zero, List.getD_nil]; show r * v = _; ring
+      | succ k => simpa [comb] using ih [] k
+    | cons w ws => cases k with
+      | zero => simp only [comb, List.getD_cons_zero]; rfl
+      | succ k => simpa [comb] using ih ws k
+
+/-- The weights after generator `j` is replaced by `r * V i + s * V j`. -/
+noncomputable def newWeights (i j : ℕ) (r s : ℝ) (e : ℕ → ℝ) (k : ℕ) : ℝ :=
+  if k = j then e j / s else if k = i then e i - r * (e j / s) else e k
+
+theorem sum_set {l : List Int} {i j : ℕ} (hi : i < l.length) (hj : j < l.length) (hij : i ≠ j) {r s : ℝ} (hs : 0 < s)
+    {v : Int} (hv : (v : ℝ) = r * l.getD i 0 + s * l.getD j 0) (e : ℕ → ℝ) :
+    (lin (l.set j v)).eval (newWeights i j r s e) = (lin l).eval e := by
+  have split : ∀ f : ℕ → ℝ, ∑ k ∈ Finset.range l.length, f k =
+      f i + (f j + ∑ k ∈ ((Finset.range l.length).erase i).erase j, f k) := fun f => by
+    rw [Finset.add_sum_erase _ f (Finset.mem_erase.2 ⟨hij.symm, Finset.mem_range.2 hj⟩),
+      Finset.add_sum_erase _ f (Finset.mem_range.2 hi)]
+  rw [eval_lin, eval_lin, List.length_set, split, split]
+  have rest : ∑ k ∈ ((Finset.range l.length).erase i).erase j, (((l.set j v).getD k 0 : Int) : ℝ) *
+      newWeights i j r s e k = ∑ k ∈ ((Finset.range l.length).erase i).erase j, (l.getD k 0 : ℝ) * e k := by
+    refine Finset.sum_congr rfl fun k hk => ?_
+    simp only [Finset.mem_erase] at hk
+    simp [newWeights, hk.1, hk.2.1, List.getD_eq_getElem?_getD, List.getElem?_set_ne (Ne.symm hk.1)]
+  have at_i : (l.set j v).getD i 0 = l.getD i 0 := by
+    simp [List.getD_eq_getElem?_getD, List.getElem?_set_ne hij.symm]
+  have at_j : (l.set j v).getD j 0 = v := by
+    simp [List.getD_eq_getElem?_getD, List.getElem?_set_self hj]
+  rw [rest, at_i, at_j, hv]
+  simp only [newWeights, if_neg hij, if_true]
+  field_simp
+  ring
+
+/-- Splitting the edge from `i` to `j` moves no point. -/
+theorem point_set {V : Gens} {i j : ℕ} (hi : i < V.length) (hj : j < V.length) (hij : i ≠ j) {r s : ℕ} (hs : 0 < s)
+    (e : ℕ → ℝ) : point (V.set j (comb (Int.ofNat r) (Int.ofNat s) (V.getD i []) (V.getD j []))) (newWeights i j r s e) =
+      point V e := by
+  funext k
+  rw [point, point, form, form, List.map_set]
+  refine sum_set (by simpa using hi) (by simpa using hj) hij (by exact_mod_cast hs) ?_ e
+  rw [comb_getD]
+  simp [List.getD_eq_getElem?_getD, hi, hj]
+
+theorem newWeights_nonneg {i j : ℕ} {r s : ℝ} (hs : 0 < s) {e : ℕ → ℝ} (he : ∀ k, 0 ≤ e k)
+    (h : r * (e j / s) ≤ e i) (k : ℕ) : 0 ≤ newWeights i j r s e k := by
+  unfold newWeights
+  split_ifs
+  · exact div_nonneg (he j) hs.le
+  · linarith
+  · exact he k
+
+/-! ## The checker -/
+
+/-- What is to be proved, as polynomials in the coordinates of the cone: `0 ≤ target` where every constraint is
+positive and `q = √R`. -/
+structure System where
+  R : (ℕ → Poly) → Poly
+  target : (ℕ → Poly) → Surd
+  cons : (ℕ → Poly) → List Surd
+
+/-- A subdivision with a reason for every cell that is left.
+* `split i j r s a b`: put `r * V i + s * V j` in place of generator `j` for `a`, in place of generator `i` for `b`
+* `pos b`: the target has nonnegative coefficients
+* `out t b`: constraint `t` has nonpositive coefficients, so it is not positive anywhere on the closed cell
+* `mult den b ms`: `den * target - Σ m * (constraint t)` over the pairs `(t, m)` in `ms` has nonnegative coefficients,
+  and so has every `m` -/
+inductive Tree where
+  | split (i j r s : ℕ) (a b : Tree)
+  | pos (b : Option Bounds)
+  | out (t : ℕ) (b : Option Bounds)
+  | mult (den : ℕ) (b : Option Bounds) (ms : List (ℕ × Surd))
+
+/-- Subtract the products and test what is left. -/
+def multOk (R : Poly) (cs : List Surd) (b : Option Bounds) : List (ℕ × Surd) → Surd → Bool
+  | [], acc => surdNonneg b acc
+  | (t, m) :: ms, acc => surdNonneg b m && multOk R cs b ms (acc.sub (m.mul R (cs.getD t (c 0, c 0))))
+
+def check (S : System) : Tree → Gens → Bool
+  | .split i j r s a b, V =>
+    Nat.blt i V.length && Nat.blt j V.length && !Nat.beq i j && Nat.blt 0 r && Nat.blt 0 s &&
+      check S a (V.set j (comb (Int.ofNat r) (Int.ofNat s) (V.getD i []) (V.getD j []))) &&
+      check S b (V.set i (comb (Int.ofNat s) (Int.ofNat r) (V.getD j []) (V.getD i [])))
+  | .pos b, V => boundsOk (S.R (form V)) b && surdNonneg b (S.target (form V))
+  | .out t b, V => boundsOk (S.R (form V)) b && match (S.cons (form V))[t]? with
+    | some s => surdNonneg b (smul (-1) s.1, smul (-1) s.2)
+    | none => false
+  | .mult den b ms, V => boundsOk (S.R (form V)) b && Nat.blt 0 den &&
+      multOk (S.R (form V)) (S.cons (form V)) b ms
+        (smul (Int.ofNat den) (S.target (form V)).1, smul (Int.ofNat den) (S.target (form V)).2)
+
+theorem multOk_sound {R : Poly} {cs : List Surd} {b : Option Bounds} (hb : boundsOk R b = true) {e : ℕ → ℝ}
+    (he : ∀ i, 0 ≤ e i) {q : ℝ} (hq : 0 ≤ q) (hR : q ^ 2 = R.eval e) (hc : ∀ s ∈ cs, 0 < s.eval e q)
+    (ms : List (ℕ × Surd)) (acc : Surd) (h : multOk R cs b ms acc = true) : 0 ≤ acc.eval e q := by
+  induction ms generalizing acc with
+  | nil => exact surdNonneg_sound hb h he hq hR
+  | cons m ms ih =>
+    simp only [multOk, Bool.and_eq_true] at h
+    have h1 := surdNonneg_sound hb h.1 he hq hR
+    have h2 := ih _ h.2
+    have h3 : 0 ≤ (cs.getD m.1 (c 0, c 0)).eval e q := by
+      rw [List.getD_eq_getElem?_getD]
+      cases hm : cs[m.1]? with
+      | none => simp [Surd.eval]
+      | some s => exact (hc s (List.mem_of_getElem? hm)).le
+    rw [Surd.eval_sub, Surd.eval_mul hR] at h2
+    linarith [mul_nonneg h1 h3]
+
+/-- **Soundness.** If the tree passes on the cone `V`, the target is nonnegative at every point of the closed cone at
+which all constraints are positive. `T`, `C` and `Q` say in real numbers what the system says in polynomials. -/
+theorem check_sound (S : System) {T : (ℕ → ℝ) → ℝ → ℝ} {C : (ℕ → ℝ) → ℝ → Prop} {Q : (ℕ → ℝ) → ℝ}
+    (hQ : ∀ f e, (S.R f).eval e = Q fun k => (f k).eval e)
+    (hT : ∀ f e q, (S.target f).eval e q = T (fun k => (f k).eval e) q)
+    (hC : ∀ f e q, C (fun k => (f k).eval e) q → ∀ s ∈ S.cons f, 0 < s.eval e q)
+    (tree : Tree) (V : Gens) (h : check S tree V = true) (e : ℕ → ℝ) (he : ∀ i, 0 ≤ e i) (q : ℝ) (hq : 0 ≤ q)
+    (hR : q ^ 2 = Q (point V e)) (hc : C (point V e) q) : 0 ≤ T (point V e) q := by
+  induction tree generalizing V e with
+  | split i j r s a b iha ihb =>
+    simp only [check, Bool.and_eq_true, Nat.blt_eq, Bool.not_eq_true'] at h
+    obtain ⟨⟨⟨⟨⟨⟨hi, hj⟩, hij⟩, hr⟩, hs⟩, ha⟩, hb⟩ := h
+    have hij : i ≠ j := fun h => by simp [h] at hij
+    have hr' : (0 : ℝ) < r := by exact_mod_cast hr
+    have hs' : (0 : ℝ) < s := by exact_mod_cast hs
+    rcases le_total ((r : ℝ) * (e j / s)) (e i) with h | h
+    · have hp := point_set hi hj hij (r := r) hs e
+      have := iha _ ha _ (newWeights_nonneg hs' he h) (by rw [hp]; exact hR) (by rw [hp]; exact hc)
+      rwa [hp] at this
+    · have hp := point_set hj hi (Ne.symm hij) (r := s) hr e
+      have h' : (s : ℝ) * (e i / r) ≤ e j := by
+        rw [mul_div_assoc', div_le_iff₀ hr']
+        rw [mul_div_assoc', le_div_iff₀ hs'] at h
+        linarith
+      have := ihb _ hb _ (newWeights_nonneg hr' he h') (by rw [hp]; exact hR) (by rw [hp]; exact hc)
+      rwa [hp] at this
+  | pos b =>
+    simp only [check, Bool.and_eq_true] at h
+    have := surdNonneg_sound h.1 h.2 he hq (hR.trans (hQ _ _).symm)
+    rwa [hT] at this
+  | out t b =>
+    simp only [check, Bool.and_eq_true] at h
+    obtain ⟨hb, h⟩ := h
+    split at h
+    · rename_i s hs
+      have h1 := surdNonneg_sound hb h he hq (hR.trans (hQ _ _).symm)
+      have h2 := hC _ _ _ hc s (List.mem_of_getElem? hs)
+      simp only [Surd.eval, eval_smul] at h1 h2
+      push_cast at h1
+      linarith
+    · cases h
+  | mult den b ms =>
+    simp only [check, Bool.and_eq_true, Nat.blt_eq] at h
+    have hd : (0 : ℝ) < den := by exact_mod_cast h.1.2
+    have := multOk_sound h.1.1 he hq (hR.trans (hQ _ _).symm) (hC _ _ _ hc) ms _ h.2
+    have e1 := hT (form V) e q
+    simp only [Surd.eval, eval_smul, Int.ofNat_eq_natCast, Int.cast_natCast] at this e1
+    refine nonneg_of_mul_nonneg_right (a := (den : ℝ)) ?_ hd
+    change 0 ≤ (den : ℝ) * T (fun k => (form V k).eval e) q
+    rw [← e1]
+    linarith
+
+end Cone
