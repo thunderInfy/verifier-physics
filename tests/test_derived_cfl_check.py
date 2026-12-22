@@ -333,3 +333,9 @@ def test_family_search_proves_the_true_number_and_nothing_above():
     assert search_family(upwind(), "1")             # the control: the family does contain proofs
     assert not search_family(upwind(), "1001/1000")
     assert not search_family(upwind(), "3")
+
+
+def test_identities_of_the_roe_argument():
+    p = subprocess.run([sys.executable, "-B", str(HERE / "roe_identities.py")], capture_output=True, text=True)
+    assert p.returncode == 0 and p.stdout.splitlines()[-1] == "ALL IDENTITIES HOLD", p.stdout + p.stderr
+    assert "sign cases: 24, 12 for each sign of v2" in p.stdout and p.stdout.count("dropped: ") == 6
