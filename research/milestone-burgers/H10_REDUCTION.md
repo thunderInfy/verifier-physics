@@ -1,7 +1,7 @@
 # H10 for Riemann data: the reduction to compactly supported data
 
 Note, 2026-12-17. Status: **argued** (our argument, not a cited step and not a check).
-Hypothesis wording as cited in [S]; [CM] Theorem 1 (read in OCR) has the convergence part, not the rate.
+Hypothesis wording as cited in [S]; [CM] Theorem 1 (read on page images) has the convergence part, not the rate.
 The arithmetic parts (where x0 sits on the grid, N, the two cone widths, whether each cone stays in the window) are decided exactly by `data_class` in
 physverify/solvers/clawpack.py
 (`_h10_l1`, `_h10_cells`, with `hypotheses.dependence_cones` and `hypotheses.cell_place`). The rest of this note

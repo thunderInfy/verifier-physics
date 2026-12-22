@@ -24,10 +24,10 @@ check decides each separately); nothing about higher-order or limited runs, syst
 
 **[CM]** M. G. Crandall and A. Majda, "Monotone difference approximations for scalar conservation laws",
 *Mathematics of Computation* 34 (1980), no. 149, 1-21. doi:10.1090/S0025-5718-1980-0551288-3; JSTOR 2006218;
-MR 551288. *Bibliographic data confirmed* (JSTOR record, AMS reference lists). *Full text*: **read in OCR, all 21
-pages** (the Wayback copy of the AMS PDF, 2026-12-22). **Not read on page images**: the AMS site returned 403 and we
-found no other free copy whose pages we could view. The OCR text of Theorem 1 is clear prose; some displayed
-formulas, (0.4) among them, are garbled in it. Theorem 1 (p. 3) gives L1 convergence, uniform on bounded time
+MR 551288. *Bibliographic data confirmed* (JSTOR record, AMS reference lists). *Full text*: **read on
+page images, all 21 pages, 2026-12-22** (first read in OCR). Corrected then from the images: Theorem 1 ends "uniformly
+for bounded t ≥ 0" (we had t > 0), and (0.4) is now read. No row of section 3 changes its status.
+Theorem 1 (p. 3) gives L1 convergence, uniform on bounded time
 intervals, as Δt → 0 at fixed λ, for conservation-form, consistent schemes monotone on [a, b] with Lipschitz
 continuous numerical fluxes and data in L1 ∩ L∞ with values in [a, b]. It gives **no rate** and asks for no BV,
 convexity or named CFL number. Quoted in VARIABLE_DT_SOURCES.md, section [CM]; matched with H1-H11 in section 3.
@@ -55,8 +55,8 @@ the initial data projected to cell averages.
 
 **[KV]** N. N. Kuznetsov and S. A. Voloshin, "On monotone difference approximations of a first-order quasilinear
 equation" (our translation of the title), *Doklady AN SSSR* 229 (1976), no. 6, 1317-1320; English in *Soviet Math.
-Dokl.* 17 (1976), 1203-1206 (pages from [CM]'s reference list, OCR). **Read on page images in full** (the original,
-free from Math-Net.Ru, 2026-12-22). [CM] names it in a note added in proof (p. 4, OCR) as stating "the main result of
+Dokl.* 17 (1976), 1203-1206 (pages from [CM]'s reference list, p. 21). **Read on page images in full** (the original,
+free from Math-Net.Ru, 2026-12-22). [CM] names it in a note added in proof (p. 4) as stating "the main result of
 this work together with an error estimate under stronger regularity assumptions than used here".
 
 **What we read in [K] and [KV]** (page images; the translations are ours).
@@ -83,7 +83,7 @@ this work together with an error estimate under stronger regularity assumptions 
   дифференцируемая»), and defines monotone by its partial derivatives being ≥ 0 (p. 1318). The Godunov flux of Burgers
   has kinks, so **[KV] does not cover the Godunov row by its letter** (our reading).
 
-So, for the Godunov row: convergence is [CM] Theorem 1, a primary statement read in OCR. The √Δx rate is [S] Theorem
+So, for the Godunov row: convergence is [CM] Theorem 1, a primary statement read on page images. The √Δx rate is [S] Theorem
 2.1, a secondary statement; it is the only one we have read that asks for no more than a Lipschitz flux.
 
 **[V]** J.-P. Vila, "Convergence and error estimates in finite volume schemes for general multidimensional scalar
@@ -184,7 +184,7 @@ the scheme row alone), **run** (by the solver link on one setup), or both.
 | H7 | Explicit one-step (forward Euler) update with λ = Δt/Δx fixed, uniform grid, refinement Δx → 0 at fixed λ. | `checks.update` builds exactly this update from the spec (by construction, not a check). For the run, `dt_variable: false` selects fixed mode (PyClaw defaults to true). The derived `fixed_schedule` line checks the uniform grid and the exact steps to each output time, as described below. The `time_integrator` line checks forward Euler for the order-1 Python step. Three more lines: `source_split` (the wanted value, or inert when `step_source` is None), `before_step` (must be None: a function run before every step can change q) and `index_capa` (must be -1: with a capacity index the step divides dt/dx by aux). Not covered: the refinement itself (one run is one Δx), and that the run goes through Controller.run, which sets Δt = `dt_initial` (upstream controller.py, not vendored). A variable-Δt run stays REFUTED here, and the H7v row beside it decides the CFL number of every logged accepted step exactly (local speed and initial-hull speed, `per_step_cfl` in physverify/solvers/hypotheses.py), the numbers [V]'s variable-step CFL condition (1.8) is read from, though not (1.8) itself, which in 1D asks for less than half that bound (below, "Variable Δt"). | run |
 | H8 | The run is that first-order update: order 1, no limiter, no second-order correction. | `code`, `solver`, `kernel_language`, `order` and `limiters` in `check_config` (physverify/solvers/clawpack.py). `code` and `solver` name the solver class; `kernel_language` is a decisive line: it requires the Python kernel (another kernel is REFUTED, one not read UNRESOLVED), since the link reads only the vendored Python step (H9). `order` holds only when the setup sets order 1; unset resolves to PyClaw's default, order 2, and the run is NOT COVERED (UNRESOLVED when the solver class is not resolved). `limiters` holds for an explicit none, and for any known limiter (minmod when unset) at order 1 with the Python kernel of ClawSolver1D, where it is inert: `limiter_gate` reads from the vendored classic step, with `ast`, that the only `tvd.limit` call sits under `order == 2` (UNRESOLVED if the file no longer shows that). A nonzero limiter at order 2 (set or the default) is NOT COVERED. `time_integrator` reads the classic step (no correction when order ≠ 2). The `limiters` line leaves undecided order 1 with a Fortran or unresolved kernel, and SharpClaw (UNRESOLVED). | run |
 | H9 | The run computes the update the spec writes (PyClaw's fluctuations equal the flux differences of the selected F at the setup's `efix`). | `conservation` and `implied flux` (`implied_flux_matches` in physverify/solvers/clawpack.py) run the vendored `burgers_1D_py` step on exact symbolic inputs with the efix the setup sets, and check exactly that amdq + apdq = f(uR) − f(uL) and f(uL) + amdq = the spec's F as polynomial identities on each face of a partition of the (uL, uR) plane: exact, for all states. Assumed: what the run executes is that pinned file. Not decided (UNRESOLVED): the compiled Fortran solvers, any other Riemann solver, an efix the AST cannot read. This is what lets H2-H5, proved on the spec, speak about the run. | run |
-| H10 | Data: convergence for u0 in L1 ∩ L∞, rate for u0 also in BV ([S]); initial values as cell averages. Hypothesis wording as cited in [S]; [CM] Theorem 1 (read in OCR) has the convergence part, not the rate. | `data_class` in `check_config` (`_data_class` in physverify/solvers/clawpack.py, with `hypotheses.cell_place` and `hypotheses.dependence_cones`), on literal Riemann data u0 = a for x ≤ x0, b for x > x0, in Fraction arithmetic; never REFUTED. **Certified** (exact): L∞ (max(\|a\|, \|b\|)), BV (TV(u0) = \|a − b\|), L1 when a = b = 0, and the cell averages when x0 is on a face xlower + k·Δx or outside the window (assumed: float rounding of the centres, each at least Δx/2 from x0, does not carry a cell across x0). **Argued** (PASS, the note in the line's `argued`, the summary COVERED (argued: ...)): u0 not in L1(R), reduced to compactly supported data by H11's `bc_certificate` and the finite dependence cones at fixed λ, research/milestone-burgers/H10_REDUCTION.md; the check computes both cones exactly, the PDE's max\|f'(u)\|·T and the scheme's N·Δx = T/λ on each side of x0, and both must lie in the window. Also x0 strictly inside cell k, off its centre: an O(Δx) L1 change of the discrete data that L1 contraction keeps O(Δx), enough for convergence and the √Δx rate, tagged `argued step not valid at this order (x0 inside cell k)` for a first-order rate. Also x0 within 1e-12·max(1, \|x0\|) of the centre of cell k: the run may give cell k either state (float rounding is not modelled), and either way the data differ from the cell averages in cell k alone, by at most \|a − b\|·(1/2 + gap/Δx)·Δx in L1 (gap = \|x0 − centre\|, computed exactly), the same O(Δx) change, tagged `argued step not valid at this order (x0 at the centre of cell k)`. **Unresolved**: the L1 part when `bc_certificate` is not CERTIFIED, N is not resolved or a cone leaves the window; x0 within 1e-12·max(1, \|x0\|) of a centre when that threshold reaches Δx/2; periodic boundaries (a torus, outside R), or a boundary not read as a named PyClaw BC; data other than literal Riemann data, or a grid not read. The same reduction is behind physverify/schemes/claims.py, `_CM_SHOCK` (convergence only, no rate). | run |
+| H10 | Data: convergence for u0 in L1 ∩ L∞, rate for u0 also in BV ([S]); initial values as cell averages. Hypothesis wording as cited in [S]; [CM] Theorem 1 (read on page images) has the convergence part, not the rate. | `data_class` in `check_config` (`_data_class` in physverify/solvers/clawpack.py, with `hypotheses.cell_place` and `hypotheses.dependence_cones`), on literal Riemann data u0 = a for x ≤ x0, b for x > x0, in Fraction arithmetic; never REFUTED. **Certified** (exact): L∞ (max(\|a\|, \|b\|)), BV (TV(u0) = \|a − b\|), L1 when a = b = 0, and the cell averages when x0 is on a face xlower + k·Δx or outside the window (assumed: float rounding of the centres, each at least Δx/2 from x0, does not carry a cell across x0). **Argued** (PASS, the note in the line's `argued`, the summary COVERED (argued: ...)): u0 not in L1(R), reduced to compactly supported data by H11's `bc_certificate` and the finite dependence cones at fixed λ, research/milestone-burgers/H10_REDUCTION.md; the check computes both cones exactly, the PDE's max\|f'(u)\|·T and the scheme's N·Δx = T/λ on each side of x0, and both must lie in the window. Also x0 strictly inside cell k, off its centre: an O(Δx) L1 change of the discrete data that L1 contraction keeps O(Δx), enough for convergence and the √Δx rate, tagged `argued step not valid at this order (x0 inside cell k)` for a first-order rate. Also x0 within 1e-12·max(1, \|x0\|) of the centre of cell k: the run may give cell k either state (float rounding is not modelled), and either way the data differ from the cell averages in cell k alone, by at most \|a − b\|·(1/2 + gap/Δx)·Δx in L1 (gap = \|x0 − centre\|, computed exactly), the same O(Δx) change, tagged `argued step not valid at this order (x0 at the centre of cell k)`. **Unresolved**: the L1 part when `bc_certificate` is not CERTIFIED, N is not resolved or a cone leaves the window; x0 within 1e-12·max(1, \|x0\|) of a centre when that threshold reaches Δx/2; periodic boundaries (a torus, outside R), or a boundary not read as a named PyClaw BC; data other than literal Riemann data, or a grid not read. The same reduction is behind physverify/schemes/claims.py, `_CM_SHOCK` (convergence only, no rate). | run |
 | H11 | Whole line, no boundaries. | `bc_certificate` (`_bc_certificate` in physverify/solvers/clawpack.py, `hypotheses.dependence_certificate`): a discrete certificate. With extrapolation at both ends, the order-1 three-point step and N steps from H7's `fixed_schedule`, if N ≤ the number of constant cells between each boundary and the Riemann jump, the run's cells equal the whole-line run's bit for bit (proof in physverify/solvers/hypotheses.py; tested against the vendored solver on two domain sizes). Not covered: periodic or other boundaries, data other than literal Riemann data, or output schedules outside the check below. Sufficient, not necessary: outflow ends often agree for longer. | run |
 
 **The `godunov` row.** `BurgersGodunov.Spec.spec_godunov_H2_to_H6` (research/milestone-burgers/GodunovSpec.lean.in, with
@@ -206,11 +206,11 @@ no run or its convergence is proven. H7–H11 are unchanged.
 
 ### Theorem 1 of [CM], hypothesis by hypothesis
 
-Everything quoted here was **read in OCR**, not on a page image. The columns "formal statement" and "status" are
+Everything quoted here was **read on page images, 2026-12-22**. The columns "formal statement" and "status" are
 **our reading**. Theorem 1 (p. 3) in full, up to typesetting: "Suppose u_0 ∈ L1(R²) ∩ L∞(R²) and a ≤ u_0 ≤ b a.e. Let
 (0.2) be a consistent conservation-form difference approximation to (0.1)(i) which is monotone on [a, b] and which has
 Lipschitz continuous numerical fluxes g_i, i = 1, 2. Let u_Δt be given by (0.2), (0.6), (0.7). Then as Δt → 0 with λ^x,
-λ^y fixed, u_Δt converges to S(t)u_0 in L1(R²) uniformly for bounded t > 0. More precisely," (0.8): for each T > 0, the
+λ^y fixed, u_Δt converges to S(t)u_0 in L1(R²) uniformly for bounded t ≥ 0. More precisely," (0.8): for each T > 0, the
 sup over 0 ≤ t ≤ T of the L1(R²) distance between u_Δt and S(t)u_0 tends to 0 as Δt → 0.
 
 Below, λ > 0, a ≤ b, and H(x, y, z) = y − λ(F(y, z) − F(x, y)), the 1D three-point case.
@@ -218,7 +218,7 @@ Below, λ > 0, a ≤ b, and H(x, y, z) = y − λ(F(y, z) − F(x, y)), the 1D t
 | As printed in [CM] (page) | Our row | What a formal 1D statement must say | Status |
 |---|---|---|---|
 | "f_i ... are smooth real-valued functions" (p. 1) | H1 | f(u) = u²/2. Smooth is enough. | Needed. **Convexity is not**: f'' > 0 appears only in the Godunov example of §1 (p. 5). |
-| "conservation-form", (0.4) (p. 2; the display is garbled in OCR) | H2 | ∀ x y z ∈ ℝ, the update is y − λ(F(y, z) − F(x, y)), with one F for both faces, every cell and every step. | Needed, matches. |
+| "conservation-form", (0.4) (p. 2): G(U)_{j,k} = U_{j,k} − λ^x Δ_+^x g_1(U_{j−p,k−r}, …, U_{j+q,k+s+1}) − λ^y Δ_+^y g_2(U_{j−p,k−r}, …, U_{j+q+1,k+s}) | H2 | ∀ x y z ∈ ℝ, the update is y − λ(F(y, z) − F(x, y)), with one F for both faces, every cell and every step. | Needed, matches. |
 | "consistent", (0.5): g_i(u, …, u) = f_i(u) for u ∈ R (p. 2) | H3 | ∀ u ∈ ℝ, F(u, u) = u²/2. Printed for all real u; the proof uses it on [a, b] only. | Needed, matches. |
 | "Lipschitz continuous numerical fluxes g_i" (p. 3) | H4 | ∃ L ≥ 0, ∀ u u' v v' ∈ [a, b], \|F(u, v) − F(u', v')\| ≤ L(\|u − u'\| + \|v − v'\|). L may depend on a, b, not on Δt or on the step. For Godunov, L = max(\|a\|, \|b\|). | Needed. The theorem names no interval. A Lipschitz bound on all of ℝ would exclude Burgers, since F(u, u) = u²/2, so we read it on [a, b]: iterates stay there (Prop. 3.1(b), p. 11), and changing F outside [a, b] changes no iterate. |
 | "monotone on the interval [a, b] if G(…) is a nondecreasing function of each argument α_i so long as all arguments lie in [a, b]" (p. 2) | H5 with H6 | ∀ x ≤ x', y ≤ y', z ≤ z', all in [a, b], H(x, y, z) ≤ H(x', y', z'). State it by order, not by derivatives: "not everywhere differentiable" is said of the Godunov flux itself (p. 6). | Needed, matches. The theorem names **no CFL number**. λ·max(\|a\|, \|b\|) ≤ 1 is how the Godunov row earns this line, as in (1.2), p. 4. |
@@ -252,7 +252,7 @@ solution or the whole line. Those stay with H7, H10, H11 and the citation.
 definition of the update. For item 3 it gives the sharper max(|a|, |b|)·max(|u − u'|, |v − v'|), and the lemma it uses,
 `F_lipschitz`, has no λ in it. It holds for every m ≤ M, so also for an interval widened to contain 0 (next paragraph).
 
-**What the proof uses that the statement leaves implicit** (§§3-5 in OCR; our reading).
+**What the proof uses that the statement leaves implicit** (§§3-5 on page images; our reading).
 
 - *The interval contains 0.* The proof takes compactly supported data first, then passes to L1 data by density with
   a ≤ u_{0,m} ≤ b (§5, p. 17), so 0 must be in [a, b]. For u0 ∈ L1(ℝ) with a ≤ u0 ≤ b this is automatic. For our Riemann
@@ -260,7 +260,8 @@ definition of the update. For item 3 it gives the sharper max(|a|, |b|)·max(|u 
   [min(min u0, 0), max(max u0, 0)], not [min u0, max u0]. For Burgers nothing changes in the checks, since the maximum
   of |f'(u)| = |u| is the same on both and H5's region λ·|u| ≤ c contains 0. For another flux it could matter.
 - *BV* is used for a dense class of data (§5, p. 17), not assumed of u_0.
-- *Lipschitz* gives the bound in time, (1/Δt)‖G(U) − U‖ ≤ const·‖U‖_BV (Prop. 3.5). §4 needs "only continuity of the
+- *Lipschitz* gives the bound in time, (1/Δt)‖G(U) − U‖ ≤ L(p + q + 2)(r + s + 2)·‖U‖_BV (Prop. 3.5, p. 13), L a
+  Lipschitz constant of g_1, g_2. §4 needs "only continuity of the
   numerical fluxes" (p. 4).
 - *Fixed λ* gives a finite speed of propagation for the scheme (§5, p. 17: "because λ^x, λ^y are fixed").
 
@@ -379,9 +380,9 @@ Outcome (2026-12-17):
 4. Primary sources for variable Δt (Osher-Sanders 1983, Sanders 1983, Cockburn-Coquel-LeFloch 1994, Crandall-Majda
    1980) are quoted in research/milestone-burgers/VARIABLE_DT_SOURCES.md (2026-12-18). Sanders 1983 Theorem III
    (in our 1D reading) and Osher-Sanders 1983 Theorem 3 (with Remark 2) are candidates for the adaptive run.
-   We read their displayed formulas from OCR only. The original page images were unavailable.
-5. If we revisit adaptive Δt, we should verify the displayed formulas against the original pages, especially
-   whether the CFL bound is < 1 or ≤ 1. We should then check applicability to our Riemann data outside L^1(ℝ) and
+   Their displayed formulas were read on page images on 2026-12-22 (at first in OCR only).
+5. Both CFL bounds are printed with ≤ 1 ([Sa] (2.4), [OS] (4.5) and (4.7)). If we revisit adaptive Δt, what
+   remains is to check applicability to our Riemann data outside L^1(ℝ) and
    our finite domain with extrapolation boundaries. H10 and H11 remain undecided for variable steps (item 3).
    The adaptive run stays NOT COVERED.
 
