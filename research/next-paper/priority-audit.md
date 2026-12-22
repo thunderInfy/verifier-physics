@@ -43,9 +43,14 @@ In all three, the step from specification to Lean statement is manual, so the ga
 - PyClaw's adaptive controller accepts all three steps: `research/milestone-sw/ROE_CONTROLLER.md` (recorded run, not repeated here).
 - Lean-checked: HLL keeps depth positive at wave CFL at most 1, and a separate one-step Roe failure (`pyclaw_hll_depth_pos` and `roe_r3_negative_depth` in `lean/PhysVerify/ShallowWaterHLL.lean`).
 
-**Closest prior work cited.** LeVeque's 2002 book and, through it, Einfeldt, Munz, Roe and Sjögreen (1991), on Riemann problems where no linearization preserves positivity (`research/milestone-sw/SCOPE.md`). The repo has not read the 1991 paper. No prior statement of these limits, or of the delayed failure, found in two extended web searches. Pelanti, Bouchut and Mangeney, on a positive Roe-type solver, is the main unread lead; its PDF did not load.
+**Closest prior work cited.** LeVeque's 2002 book and, through it, Einfeldt, Munz, Roe and Sjögreen (1991), on Riemann problems where no linearization preserves positivity (`research/milestone-sw/SCOPE.md`; 1991 paper unread). Two sources we found are not cited:
 
-**Strongest objection.** "Everyone knows Roe is not positivity preserving; practitioners use HLLE or an entropy fix. You sharpen a constant for a method nobody should use near dry states, and your verifier did not find it." The answer is that the data are wet, the loss is delayed, and a published controller accepts it.
+- Clawpack's online Riemann book shows Roe giving a negative middle depth on wet data (h=1, u=∓1.5, g=1). Failure on wet data is therefore known in kind.
+- Pelanti, Bouchut and Mangeney (2011), Appendix A, gives a positivity-preserving Roe method. We could read only the preview.
+
+No prior statement of the sharp limits or the delayed failure found in four web searches.
+
+**Strongest objection.** "Everyone knows Roe is not positivity preserving. You sharpen a constant for a method nobody should use near dry states, and your verifier did not find it." The answer is the sharp limits and a delayed loss that a published controller accepts.
 
 ### Second: a sharp Courant bound computed from the flux, and its inverse
 
@@ -65,25 +70,25 @@ In all three, the step from specification to Lean statement is manual, so the ga
 
 **Closest prior work cited.** None in its notes. Tadmor and Zhong (2006) treat Burgers power entropies and must be read first.
 
-**Strongest objection.** "A calculus exercise about one interface, with no consequence shown for a scheme in use."
+**Strongest objection.** "A calculus exercise about one interface; no consequence for a real scheme."
 
-The order of the first two is a judgement: the second is better verified, but the first says something about published code.
+The order of the first two is a judgement: the first concerns published code, the second is better verified. If the unread Roe papers contain the limits, they swap.
 
 ## 3. What to leave out
 
-- **Finite precision: leave it out.** Its cleanest theorem says that all compact dyadic local updates are exact at p bits if and only if p ≥ 538 (`compactDyadic_update_iff` in `research/numspec-semantics/rational-dyadic-sharp/DyadicSharp.lean`). But `research/numspec-semantics/README.md` says the model covers neither hardware nor the command line. Thresholds of 405–430 bits tell users of binary64 nothing. Stop extending it.
-- Four-value inverse theorems (`research/numspec-semantics/fourth-value/Slack.lean`): appendix at most; same equation, more cases.
+- **Finite precision: leave it out.** Its cleanest theorem says that all compact dyadic local updates are exact at p bits if and only if p ≥ 538 (`compactDyadic_update_iff` in `research/numspec-semantics/rational-dyadic-sharp/DyadicSharp.lean`). But `research/numspec-semantics/README.md` says the model covers neither hardware nor the command line. Thresholds of 405–430 bits tell binary64 users nothing.
+- Four-value inverse theorems (`research/numspec-semantics/fourth-value/Slack.lean`): appendix at most.
 - Periodic error rates (`research/periodic-error/ADJUSTED.md`): textbook schemes, sine data.
-- Minimal TVD test periods (`research/tvd-periods/README.md`): a separate short note.
+- Minimal TVD test periods (`research/tvd-periods/README.md`): a separate note.
 - Phocus or NodePy as a ranking: the evidence supports neither.
-- `research/numspec-sharp/README.md`: exact Python only, and its notes claim no novelty.
-- Counts of schemes, templates, tests and Lean lines.
+- `research/numspec-sharp/README.md`: exact Python only; claims no novelty.
+- Raw counts.
 
 ## 4. What to do next
 
 1. **Put the Roe theorem in Lean, after reading the prior work.**
    - *Finish line:* the 1991 and Pelanti papers read and summarized; Lean proofs of both one-step limits, their sharpness and the three-step failure, stated on a definition matched to pinned PyClaw source.
-   - *Falsified by:* a wet state failing at or below a limit, or a prior statement of the result. Read first: it is cheap and could end the project.
+   - *Falsified by:* a wet state failing at or below a limit, or a prior statement of the result. Read first; this could end the project.
 2. **Have the tool derive a sharp positivity limit for a published solver.**
    - *Finish line:* from a specification alone, the production command returns the sharp HLL or Roe limit, a proof and a failing state above it, checked against a target written separately.
    - *Falsified by:* the search needing the hand-found worst-case family as input. No sharp HLL limit above 1 was seen on main.
