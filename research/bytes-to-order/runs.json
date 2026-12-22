@@ -1,0 +1,139 @@
+{
+ "build": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 31.31,
+   "peak_kb": 2516928,
+   "output": ""
+  },
+  "OneSpec": {
+   "exit": 0,
+   "wall_s": 20.15,
+   "peak_kb": 2867124,
+   "output": ""
+  },
+  "ThreePoint": {
+   "exit": 0,
+   "wall_s": 7.45,
+   "peak_kb": 3249116,
+   "output": ""
+  }
+ },
+ "measure": {
+  "imports_only": [
+   {
+    "exit": 0,
+    "wall_s": 3.78,
+    "peak_kb": 3175016,
+    "output": ""
+   },
+   {
+    "exit": 0,
+    "wall_s": 3.89,
+    "peak_kb": 3174964,
+    "output": ""
+   },
+   {
+    "exit": 0,
+    "wall_s": 4.04,
+    "peak_kb": 3174548,
+    "output": ""
+   }
+  ],
+  "LaxWendroff": [
+   {
+    "exit": 0,
+    "wall_s": 5.15,
+    "peak_kb": 3308616,
+    "output": "'BytesToOrder.bytes_to_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+   },
+   {
+    "exit": 0,
+    "wall_s": 5.3,
+    "peak_kb": 3304972,
+    "output": "'BytesToOrder.bytes_to_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+   },
+   {
+    "exit": 0,
+    "wall_s": 5.16,
+    "peak_kb": 3306348,
+    "output": "'BytesToOrder.bytes_to_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+   }
+  ]
+ },
+ "mutants": {
+  "1 second term /2 to /3": {
+   "exit": 1,
+   "wall_s": 5.47,
+   "peak_kb": 3305392,
+   "output": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nMutant0.lean:51:2: error: unsolved goals\ncase «2»\nlam : ℝ\nj : ℕ\nhj : 2 ≤ 2\n⊢ lam ^ 2 * (2 / 3) = lam ^ 2\n'BytesToOrder.bytes_to_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "fails_in": [
+    "moments"
+   ]
+  },
+  "2 claimed order 2 to 3": {
+   "exit": 1,
+   "wall_s": 7.87,
+   "peak_kb": 3298516,
+   "output": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nMutant1.lean:51:2: error: unsolved goals\ncase «3»\nlam : ℝ\nj : ℕ\nhj : 3 ≤ 3\n⊢ -lam = -lam ^ 3\n'BytesToOrder.bytes_to_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "fails_in": [
+    "moments"
+   ]
+  },
+  "3 PDE flux a*u to 2*a*u": {
+   "exit": 1,
+   "wall_s": 7.94,
+   "peak_kb": 3298056,
+   "output": "Mutant2.lean:36:49: error: unsolved goals\nu : ℝ\n⊢ 2 * u = u\n'BytesToOrder.bytes_to_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "fails_in": [
+    "pde_flux"
+   ]
+  },
+  "4 sign of the second term": {
+   "exit": 1,
+   "wall_s": 7.48,
+   "peak_kb": 3291444,
+   "output": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nMutant3.lean:51:2: error: unsolved goals\ncase «2»\nlam : ℝ\nj : ℕ\nhj : 2 ≤ 2\n⊢ -lam ^ 2 = lam ^ 2\n'BytesToOrder.bytes_to_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "fails_in": [
+    "moments"
+   ]
+  },
+  "5 extra update key": {
+   "exit": 1,
+   "wall_s": 5.61,
+   "peak_kb": 3273288,
+   "output": "Mutant4.lean:33:49: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n'BytesToOrder.bytes_to_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+   "fails_in": [
+    "reads"
+   ],
+   "valid_json_but_refused": {
+    "exit": 0,
+    "wall_s": 4.98,
+    "peak_kb": 3230072,
+    "output": "'BytesToOrder.refused' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+   }
+  },
+  "6 consistent_order_p not named": {
+   "exit": 1,
+   "wall_s": 7.81,
+   "peak_kb": 3293016,
+   "output": "Mutant5.lean:32:49: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n'BytesToOrder.bytes_to_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+   "fails_in": [
+    "reads"
+   ],
+   "valid_json_but_refused": {
+    "exit": 0,
+    "wall_s": 6.78,
+    "peak_kb": 3240112,
+    "output": "'BytesToOrder.refused' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+   }
+  },
+  "control: a = 3/2": {
+   "exit": 0,
+   "wall_s": 8.0,
+   "peak_kb": 3300240,
+   "output": "'BytesToOrder.bytes_to_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BytesToOrder.bytes_not_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "fails_in": []
+  }
+ }
+}

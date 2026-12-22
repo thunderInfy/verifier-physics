@@ -1,0 +1,66 @@
+import ThreePoint
+
+/-!
+Written by research/bytes-to-order/check.py from the bytes of %(name)s. Do not edit.
+
+`bytes` is the file, 64 bytes to a row, each row one hexadecimal numeral with two digits per byte. `spec` is what the
+script takes the bytes to say. It is not trusted: `reads` has the kernel run `readSpec` on the bytes and compare.
+-/
+
+namespace BytesToOrder
+open BurgersGodunov.Spec
+
+def bytes : Bytes := unpackAll [
+%(rows)s]
+
+def spec : Spec where
+  pdeTree := %(pde)s
+  fluxTree := %(flux)s
+  a := %(a)s
+  order := %(order)s
+
+theorem byte_count : bytes.length = %(count)d := by decide +kernel
+
+theorem reads : readSpec bytes = some spec := by decide +kernel
+
+theorem speed : spec.a ≠ 0 := by decide +kernel
+
+theorem pde_flux : ∀ u, spec.f u = spec.a * u := by
+  intro u
+  norm_num [spec, Spec.f, Expr.meaning]
+
+theorem linear : spec.Linear := by
+  intro lam l u r
+  simp only [spec, Spec.step, Spec.F, Expr.meaning, reduceIte, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, one_ne_zero]
+  push_cast
+  ring
+
+/-- The moments agree at every `lam`, 0 included. -/
+theorem moments (lam : ℝ) : ∀ j ≤ spec.order, spec.moment lam j = (-(spec.a*lam))^j := by
+  intro j hj
+  simp only [spec] at hj
+  interval_cases j <;>
+  · simp only [spec, Spec.moment, Spec.step, Spec.F, Expr.meaning, reduceIte, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one,
+      one_ne_zero]
+    push_cast
+    ring
+
+theorem has_order : Order spec spec.order := order_of_moments linear fun lam _ => moments lam
+
+/-- **From the bytes to the order.** The bytes are read, the PDE is `u_t + a u_x = 0` with `a` not 0, and the scheme
+is consistent of the order that the bytes claim. -/
+theorem bytes_to_order :
+    ∃ s, readSpec bytes = some s ∧ s.a ≠ 0 ∧ (∀ u, s.f u = s.a * u) ∧ Order s s.order :=
+  ⟨spec, reads, speed, pde_flux, has_order⟩
+
+/-- The statement can fail: the same spec does not have order 3. -/
+theorem bytes_not_order_three : ∃ s, readSpec bytes = some s ∧ ¬ Order s 3 := by
+  refine ⟨spec, reads, not_order_of_moment (lam := 1/2) (by norm_num) linear (by norm_num) ?_⟩
+  simp only [spec, Spec.moment, Spec.step, Spec.F, Expr.meaning, reduceIte, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one,
+    one_ne_zero]
+  norm_num
+
+#print axioms bytes_to_order
+#print axioms bytes_not_order_three
+
+end BytesToOrder
