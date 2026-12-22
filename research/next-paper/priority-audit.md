@@ -7,7 +7,7 @@ Audit of main on 2026-12-22. We read theorem statements, ran the two recounts an
 | Priority | Strongest result on main | Scope | Status | Biggest gap |
 |---|---|---|---|---|
 | 1. Novelty | Sharp CFL 1/3 for local Rusanov on Burgers: `papers/sclit-2027/rusanov.tex`; SSP comparison: `research/ssp-comparison/RESULTS.md` | One flux. SSP: 48 of 48 pairs on 12 known tableaux. Phocus: one known pilot box, no pair with exact evidence from both tools (`research/phocus-comparison/RESULTS.md`) | 1/3 Lean-checked; comparisons numerical, with exact SSP radii | Key sources unread; no fair Phocus result; no theorem-prover comparison |
-| 2. New mathematics | Sharp one-step depth-positivity limits for the first-order Roe solver: `research/milestone-sw/ROE_WET.md` | Shallow water, PyClaw's Roe formula, no entropy fix, no sources, periodic, every exact interface fan wet, real arithmetic | Written proof; exact Python checks on samples | No Lean; found by hand, not derived by the tool |
+| 2. New mathematics | Sharp one-step depth-positivity limits for the first-order Roe solver: `research/milestone-sw/ROE_WET.md` | Shallow water, PyClaw's Roe formula, no entropy fix, no sources, periodic, every exact interface fan wet, real arithmetic | Written proof; exact Python checks on samples | As of 22 December 2026: no Lean; found by hand, not derived by the tool |
 | 3. Formal correctness | File bytes to sharp radius, with soundness: `research/numspec-semantics/pipeline/Pipeline.lean` | Two JSON layouts, small expression syntax, Burgers fluxes quadratic on cones | Lean-checked | The production reader and command line do not use it |
 | 4. Experiments | 486 SMT cases, 60 s limit: `papers/sclit-2027/evaluation.tex` | Mostly three-point scalar stencils: 428 agree, 1 weaker, 57 inconclusive | Numerical. All 58 since resolved exactly, 9 as malformed inputs, after the fact (`research/sclit-tvd/RESULTS.md`, `research/sclit-entropy-positivity/README.md`) | No unseen-scheme test found; no scaling study |
 | 5. Reproducibility | Replay instructions: `papers/sclit-2027/supp-reproduce.tex` | Archived proof replay: 4,862 s and 5 GB (`research/replay-rusanov/README.md`) | Repeated only by the team | No outside run |
@@ -30,6 +30,15 @@ Later Lean files cover part of the pinned gap, but the classification does not c
 
 In all three, the step from specification to Lean statement is manual, so the gap is not closed.
 
+### Burgers milestone: from one spec to a convergence report
+
+[END_TO_END.md](../milestone-burgers/END_TO_END.md) records a chain that starts from one spec, `specs/burgers.json`.
+
+- **Generated:** 43 files in `specs/generated/burgers/`, including the scheme rows the checker reads, Lean statements, the solver settings to require and a convergence report. The generator runs no Lean.
+- **Checked:** for the Godunov scheme, conservation, consistency and monotonicity up to CFL 1, in exact Python. For one fixed-step PyClaw setup, exact checks of its settings and boundaries. The report credits no Lean theorem to the Godunov scheme.
+- **Argued on paper:** that the flux is Lipschitz on the range the run reaches (the local property is checked), that the CFL bound holds at every step, and the reduction of the initial data.
+- **Limits:** one spec. The convergence theorem is cited, not proved here. The report covers only that fixed-step setup; the published notebook's variable-step setup is not covered.
+
 ## 2. Three results that could carry a paper
 
 ### First: when does the Roe solver keep water depth positive?
@@ -43,12 +52,13 @@ In all three, the step from specification to Lean statement is manual, so the ga
 - PyClaw's adaptive controller accepts all three steps: `research/milestone-sw/ROE_CONTROLLER.md` (recorded run, not repeated here).
 - Lean-checked: HLL keeps depth positive at wave CFL at most 1, and a separate one-step Roe failure (`pyclaw_hll_depth_pos` and `roe_r3_negative_depth` in `lean/PhysVerify/ShallowWaterHLL.lean`).
 
-**Closest prior work cited.** LeVeque's 2002 book and, through it, Einfeldt, Munz, Roe and Sjögreen (1991), on Riemann problems where no linearization preserves positivity (`research/milestone-sw/SCOPE.md`; 1991 paper unread). Two sources we found are not cited:
+**Closest prior work.** [ROE_PRIOR_WORK.md](../milestone-sw/ROE_PRIOR_WORK.md) lists the sources read, including all of Pelanti, Bouchut and Mangeney (2011) and the positivity section of Clawpack's online Riemann book.
 
-- Clawpack's online Riemann book shows Roe giving a negative middle depth on wet data (h=1, u=∓1.5, g=1). Failure on wet data is therefore known in kind.
-- Pelanti, Bouchut and Mangeney (2011), Appendix A, gives a positivity-preserving Roe method. We could read only the preview.
+- *Known:* the formula for the Roe middle depth and when it is negative (Pelanti et al., eq. (48)). Roe can lose positivity; Clawpack's book says so for h=1, u=∓1.5, which is wet data at g=1. Wave CFL at most 1/2 is safe when all Roe middle depths are nonnegative (Pelanti et al., Lemma 4.2).
+- *Follows in a few lines:* some positive CFL number is enough on wet data.
+- *No earlier statement found:* the two sharp limits on wet data, and the failure at step three on wet data. Pelanti et al. do report safe first steps and then a crash, numerically, on data that form a vacuum.
 
-No prior statement of the sharp limits or the delayed failure found in four web searches.
+Einfeldt, Munz, Roe and Sjögreen (1991) and Bouchut's 2004 book are still unread. The 1991 paper could change this, so first place is provisional.
 
 **Strongest objection.** "Everyone knows Roe is not positivity preserving. You sharpen a constant for a method nobody should use near dry states, and your verifier did not find it." The answer is the sharp limits and a delayed loss that a published controller accepts.
 
@@ -72,7 +82,7 @@ No prior statement of the sharp limits or the delayed failure found in four web 
 
 **Strongest objection.** "A calculus exercise about one interface; no consequence for a real scheme."
 
-The order of the first two is a judgement: the first concerns published code, the second is better verified. If the unread Roe papers contain the limits, they swap.
+The order of the first two is a judgement: the first concerns published code, the second is better verified. If the unread 1991 paper or Bouchut's book contains the limits, they swap.
 
 ## 3. What to leave out
 
@@ -86,20 +96,21 @@ The order of the first two is a judgement: the first concerns published code, th
 
 ## 4. What to do next
 
-1. **Put the Roe theorem in Lean, after reading the prior work.**
-   - *Finish line:* the 1991 and Pelanti papers read and summarized; Lean proofs of both one-step limits, their sharpness and the three-step failure, stated on a definition matched to pinned PyClaw source.
+1. **Read the 1991 paper, then put the two one-step Roe limits in Lean.**
+   - *Finish line:* the 1991 paper read and summarized (Pelanti et al. is done); Lean proofs of both one-step limits and their sharpness, stated on a definition matched to pinned PyClaw source.
    - *Falsified by:* a wet state failing at or below a limit, or a prior statement of the result. Read first; this could end the project.
 2. **Have the tool derive a sharp positivity limit for a published solver.**
    - *Finish line:* from a specification alone, the production command returns the sharp HLL or Roe limit, a proof and a failing state above it, checked against a target written separately.
    - *Falsified by:* the search needing the hand-found worst-case family as input. No sharp HLL limit above 1 was seen on main.
 3. **Connect the production reader to the verified semantics, then test on unseen schemes.**
-   - *Finish line:* generated Lean statements replace manual ones and the 62 and 13 fall on recount; then a frozen tool runs on schemes chosen by someone outside the team, who also repeats the replay, reporting coverage, time and memory.
+   - *On main:* `physverify.spec` already generates Lean statements from the Burgers spec. It runs no Lean and does not use the verified reader.
+   - *Finish line:* generated Lean statements, checked by the kernel, replace manual ones and the 62 and 13 fall on recount; then a frozen tool runs on schemes chosen by someone outside the team, who also repeats the replay, reporting coverage, time and memory.
    - *Falsified by:* a generated statement that differs from its specification, or most unseen schemes ending in UNKNOWN.
 
 ## 5. Mismatches
 
 - The 51 and 11 describe the paper's pin; current main has 62 and 13.
 - The paper's Lean shows failure above 1/3 only at time-step ratio 1 and scales by hand. Main now proves it for every positive ratio.
-- `research/milestone-sw/SCOPE.md` still says no Lean citation exists for HLL; `docs/systems.md` cites one.
-- `research/ssp-comparison/README.md` says only a smoke test ran; `research/ssp-comparison/RESULTS.md` reports the full run.
-- "Piecewise quadratic" in the inverse theorem allows any finite partition, which the workshop draft should say.
+- **Fixed:** `research/milestone-sw/SCOPE.md` said no Lean citation exists for HLL. The row is now marked superseded and gives the scope from `docs/systems.md`.
+- **Left as is:** `research/ssp-comparison/README.md` says only setup and smoke calls ran. It is the frozen document from before the measurements, and `offline.py` checks its hash, so an edit breaks the replay. `research/ssp-comparison/RESULTS.md` reports the full run.
+- **Fixed:** the workshop draft now says that "piecewise quadratic" in the inverse theorem allows any finite partition.
