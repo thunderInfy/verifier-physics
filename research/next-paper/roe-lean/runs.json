@@ -1,0 +1,359 @@
+{
+ "build": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 383.74,
+   "peak_kb": 2527868,
+   "output": ""
+  },
+  "Statement": {
+   "exit": 0,
+   "wall_s": 33.01,
+   "peak_kb": 2568416,
+   "output": ""
+  },
+  "RoeProblem": {
+   "exit": 0,
+   "wall_s": 9.65,
+   "peak_kb": 2637856,
+   "output": "'OneStep.reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.depth_flux' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Failing": {
+   "exit": 0,
+   "wall_s": 19.17,
+   "peak_kb": 2437504,
+   "output": "'OneStep.failing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Checker": {
+   "exit": 0,
+   "wall_s": 9.26,
+   "peak_kb": 2185192,
+   "output": ""
+  },
+  "SignCase": {
+   "exit": 0,
+   "wall_s": 15.2,
+   "peak_kb": 2441732,
+   "output": ""
+  },
+  "Leaves": {
+   "exit": 0,
+   "wall_s": 259.3,
+   "peak_kb": 6065052,
+   "output": "'OneStep.sign_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+ },
+ "probe": {
+  "empty_s": 3.08,
+  "cells": [
+   {
+    "case": [
+     "R",
+     [
+      1
+     ],
+     0
+    ],
+    "cell": 5,
+    "leaves": 18,
+    "multiplier_leaves": 10,
+    "exit": 0,
+    "wall_s": 73.38,
+    "peak_kb": 6430360,
+    "output": ""
+   },
+   {
+    "case": [
+     "R",
+     [
+      -1
+     ],
+     0
+    ],
+    "cell": 7,
+    "leaves": 11,
+    "multiplier_leaves": 7,
+    "exit": 0,
+    "wall_s": 65.61,
+    "peak_kb": 5430652,
+    "output": ""
+   },
+   {
+    "case": [
+     "R",
+     [
+      -1
+     ],
+     3
+    ],
+    "cell": 4,
+    "leaves": 10,
+    "multiplier_leaves": 6,
+    "exit": 0,
+    "wall_s": 41.52,
+    "peak_kb": 4868012,
+    "output": ""
+   },
+   {
+    "case": [
+     "L",
+     [
+      1
+     ],
+     0
+    ],
+    "cell": 4,
+    "leaves": 26,
+    "multiplier_leaves": 11,
+    "exit": 0,
+    "wall_s": 75.59,
+    "peak_kb": 6605076,
+    "output": ""
+   },
+   {
+    "case": [
+     "L",
+     [
+      -1
+     ],
+     0
+    ],
+    "cell": 4,
+    "leaves": 49,
+    "multiplier_leaves": 17,
+    "exit": 0,
+    "wall_s": 118.67,
+    "peak_kb": 8512928,
+    "output": ""
+   },
+   {
+    "case": [
+     "L",
+     [
+      -1
+     ],
+     3
+    ],
+    "cell": 1,
+    "leaves": 16,
+    "multiplier_leaves": 2,
+    "exit": 0,
+    "wall_s": 16.84,
+    "peak_kb": 3356788,
+    "output": ""
+   },
+   {
+    "case": [
+     "L",
+     [
+      1
+     ],
+     1
+    ],
+    "cell": 3,
+    "leaves": 22,
+    "multiplier_leaves": 0,
+    "exit": 0,
+    "wall_s": 5.38,
+    "peak_kb": 2559272,
+    "output": ""
+   },
+   {
+    "case": [
+     "L",
+     [
+      -1
+     ],
+     1
+    ],
+    "cell": 3,
+    "leaves": 24,
+    "multiplier_leaves": 0,
+    "exit": 0,
+    "wall_s": 5.9,
+    "peak_kb": 2594944,
+    "output": ""
+   },
+   {
+    "case": [
+     "R",
+     [
+      -1
+     ],
+     0
+    ],
+    "cell": 4,
+    "leaves": 48,
+    "multiplier_leaves": 35,
+    "exit": 1,
+    "wall_s": 643.8,
+    "peak_kb": 9479020,
+    "output": "Probe.lean:113:56: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\n\n  (kernel) excessive memory consumption detected\n"
+   }
+  ]
+ },
+ "mutants": {
+  "cell 1, unchanged": {
+   "exit": 0,
+   "output": "[]\n"
+  },
+  "flux coefficient in the bytes only": {
+   "exit": 1,
+   "output": "Mutant.lean:53:49: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n(true, false)\n'OneStep.depth_flux' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "flux coefficient in the bytes, formula trees written again": {
+   "exit": 1,
+   "output": "Mutant.lean:68:94: error: unsolved goals\ng hL mL hR mR : ℝ\n⊢ min ((mL / √hL + mR / √hR) / (√hL + √hR) - √(g * (hL + hR)) / √2) 0 *\n        (mL - mR + ((mL / √hL + mR / √hR) / (√hL + √hR) + √(g * (hL + hR)) / √2) * (hR - hL)) /\n      (3 * (√(g * (hL + hR)) / √2)) =\n    min ((mL / √hL + mR / √hR) / (√hL + √hR) - √(g * (hL + hR)) / √2) 0 *\n        (mL - mR + ((mL / √hL + mR / √hR) / (√hL + √hR) + √(g * (hL + hR)) / √2) * (hR - hL)) /\n      (2 * (√(g * (hL + hR)) / √2))\nMutant.lean:91:111: error: unsolved goals\ng : ℝ\nU V : State\nhU : 0 < U.1\nhV : 0 < V.1\nhg : 0 < g\ne1 : √U.1 ≠ 0\ne2 : √V.1 ≠ 0\ne3 : √U.1 + √V.1 ≠ 0\ne4 : 0 ≤ g * (U.1 + V.1) / 2\ne5 : 2 * √(g * (U.1 + V.1) / 2) ≠ 0\ne6 : 0 ≤ g * U.1\ne7 : 0 ≤ g * V.1\n⊢ ((True ∧ True ∧ ¬3 * √(g * (U.1 + V.1) / 2) = 0) ∧ True) ∧ True\n'OneStep.reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.depth_flux' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  },
+  "phi of cell 1": {
+   "exit": 1,
+   "output": "[\"mult\", \"mult\", \"mult\"]\nMutant.lean:75:75: error: Tactic `decide` proved that the proposition\n  check sys (redo tree1 cell1.root) cell1.root = true\nis false\n"
+  },
+  "a multiplier of cell 1": {
+   "exit": 1,
+   "output": "[\"mult\"]\nMutant.lean:75:75: error: Tactic `decide` proved that the proposition\n  check sys (redo tree1 cell1.root) cell1.root = true\nis false\n"
+  }
+ },
+ "measure": [
+  {
+   "SpecReader": {
+    "exit": 0,
+    "wall_s": 28.69,
+    "peak_kb": 2574696
+   },
+   "Statement": {
+    "exit": 0,
+    "wall_s": 24.86,
+    "peak_kb": 2562200
+   },
+   "RoeProblem": {
+    "exit": 0,
+    "wall_s": 6.55,
+    "peak_kb": 2624224
+   },
+   "Failing": {
+    "exit": 0,
+    "wall_s": 13.31,
+    "peak_kb": 2442324
+   },
+   "Checker": {
+    "exit": 0,
+    "wall_s": 6.31,
+    "peak_kb": 2178460
+   },
+   "SignCase": {
+    "exit": 0,
+    "wall_s": 9.65,
+    "peak_kb": 2446132
+   },
+   "Leaves": {
+    "exit": 0,
+    "wall_s": 171.49,
+    "peak_kb": 6130580
+   }
+  },
+  {
+   "SpecReader": {
+    "exit": 0,
+    "wall_s": 19.66,
+    "peak_kb": 2550664
+   },
+   "Statement": {
+    "exit": 0,
+    "wall_s": 25.95,
+    "peak_kb": 2563096
+   },
+   "RoeProblem": {
+    "exit": 0,
+    "wall_s": 6.74,
+    "peak_kb": 2630076
+   },
+   "Failing": {
+    "exit": 0,
+    "wall_s": 13.15,
+    "peak_kb": 2438316
+   },
+   "Checker": {
+    "exit": 0,
+    "wall_s": 6.34,
+    "peak_kb": 2192176
+   },
+   "SignCase": {
+    "exit": 0,
+    "wall_s": 9.55,
+    "peak_kb": 2442796
+   },
+   "Leaves": {
+    "exit": 0,
+    "wall_s": 166.8,
+    "peak_kb": 6068900
+   }
+  },
+  {
+   "SpecReader": {
+    "exit": 0,
+    "wall_s": 19.54,
+    "peak_kb": 2575324
+   },
+   "Statement": {
+    "exit": 0,
+    "wall_s": 25.39,
+    "peak_kb": 2564640
+   },
+   "RoeProblem": {
+    "exit": 0,
+    "wall_s": 6.73,
+    "peak_kb": 2630348
+   },
+   "Failing": {
+    "exit": 0,
+    "wall_s": 13.51,
+    "peak_kb": 2451016
+   },
+   "Checker": {
+    "exit": 0,
+    "wall_s": 6.36,
+    "peak_kb": 2187108
+   },
+   "SignCase": {
+    "exit": 0,
+    "wall_s": 9.86,
+    "peak_kb": 2443540
+   },
+   "Leaves": {
+    "exit": 0,
+    "wall_s": 229.92,
+    "peak_kb": 6067860
+   }
+  }
+ ],
+ "estimate": {
+  "one_rate": 1427,
+  "by_case": 5889,
+  "by_degree": {
+   "5": {
+    "leaves": 1916,
+    "seconds": 5463
+   },
+   "3": {
+    "leaves": 1282,
+    "seconds": 343
+   },
+   "1": {
+    "leaves": 707,
+    "seconds": 83
+   }
+  },
+  "seconds_per_leaf": {
+   "('R', (1,), 0)": 3.91,
+   "('R', (-1,), 0)": 5.68,
+   "('R', (-1,), 3)": 3.84,
+   "('L', (1,), 0)": 2.79,
+   "('L', (-1,), 0)": 2.36,
+   "('L', (-1,), 3)": 0.86,
+   "('L', (1,), 1)": 0.1,
+   "('L', (-1,), 1)": 0.12,
+   "('L', (-1,), 2)": 0.37
+  }
+ }
+}
