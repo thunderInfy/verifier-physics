@@ -2168,5 +2168,212 @@
    "note": "the slowest small cell again, no other Lean process of ours, other jobs on the machine"
   }
  },
- "rejected": {}
+ "rejected": {},
+ "confirm": {
+  "ok": true,
+  "cases": {
+   "Rpp0": {
+    "cells": 8,
+    "out": 84,
+    "pos": 14,
+    "mult": 110,
+    "wall_s": 249.8
+   },
+   "Rpp1": {
+    "cells": 8,
+    "out": 44,
+    "pos": 65,
+    "mult": 0,
+    "wall_s": 30.6
+   },
+   "Rpm0": {
+    "cells": 8,
+    "out": 32,
+    "pos": 22,
+    "mult": 99,
+    "wall_s": 157.8
+   },
+   "Rpm1": {
+    "cells": 8,
+    "out": 39,
+    "pos": 41,
+    "mult": 0,
+    "wall_s": 29.8
+   },
+   "Rpm2": {
+    "cells": 8,
+    "out": 31,
+    "pos": 46,
+    "mult": 0,
+    "wall_s": 28.1
+   },
+   "Lpp0": {
+    "cells": 8,
+    "out": 98,
+    "pos": 33,
+    "mult": 70,
+    "wall_s": 114.2
+   },
+   "Lpp1": {
+    "cells": 8,
+    "out": 115,
+    "pos": 161,
+    "mult": 0,
+    "wall_s": 48.1
+   },
+   "Lpm0": {
+    "cells": 8,
+    "out": 226,
+    "pos": 109,
+    "mult": 85,
+    "wall_s": 209.8
+   },
+   "Lpm1": {
+    "cells": 8,
+    "out": 241,
+    "pos": 29,
+    "mult": 0,
+    "wall_s": 49.8
+   },
+   "Lpm2": {
+    "cells": 8,
+    "out": 233,
+    "pos": 61,
+    "mult": 167,
+    "wall_s": 125.1
+   },
+   "Rmm0": {
+    "cells": 4,
+    "out": 40,
+    "pos": 14,
+    "mult": 31,
+    "wall_s": 36.0
+   },
+   "Rmm1": {
+    "cells": 4,
+    "out": 47,
+    "pos": 70,
+    "mult": 0,
+    "wall_s": 22.1
+   },
+   "Rmp0": {
+    "cells": 4,
+    "out": 109,
+    "pos": 46,
+    "mult": 48,
+    "wall_s": 92.0
+   },
+   "Rmp1": {
+    "cells": 4,
+    "out": 114,
+    "pos": 62,
+    "mult": 132,
+    "wall_s": 73.4
+   },
+   "Rmp2": {
+    "cells": 4,
+    "out": 80,
+    "pos": 28,
+    "mult": 0,
+    "wall_s": 20.7
+   },
+   "Lmm0": {
+    "cells": 4,
+    "out": 55,
+    "pos": 5,
+    "mult": 74,
+    "wall_s": 83.3
+   },
+   "Lmm1": {
+    "cells": 4,
+    "out": 42,
+    "pos": 66,
+    "mult": 0,
+    "wall_s": 19.9
+   },
+   "Lmp0": {
+    "cells": 4,
+    "out": 16,
+    "pos": 8,
+    "mult": 28,
+    "wall_s": 30.7
+   },
+   "Lmp1": {
+    "cells": 4,
+    "out": 14,
+    "pos": 21,
+    "mult": 0,
+    "wall_s": 14.5
+   },
+   "Lmp2": {
+    "cells": 4,
+    "out": 22,
+    "pos": 18,
+    "mult": 0,
+    "wall_s": 14.7
+   }
+  },
+  "leaves": {
+   "out": 1682,
+   "pos": 919,
+   "mult": 844
+  },
+  "crossed": 460,
+  "certificate": 3905,
+  "output": "'OneStep.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.result' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+ },
+ "mutants_lower": {
+  "Rpp0_4, the largest entry of one mult leaf, less 10 %": {
+   "exit": 1,
+   "failing": [
+    "n2"
+   ],
+   "changed": "n2",
+   "checks_are_false": true,
+   "output": "Mutant.lean:10:17395: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n"
+  },
+  "Rpp0_4, the largest entry of one mult leaf, more 10 %": {
+   "exit": 1,
+   "failing": [
+    "n2"
+   ],
+   "changed": "n2",
+   "checks_are_false": true,
+   "output": "Mutant.lean:10:17395: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n"
+  },
+  "Rpp0_4, the largest entry of one mult leaf, other sign": {
+   "exit": 1,
+   "failing": [
+    "n2"
+   ],
+   "changed": "n2",
+   "checks_are_false": true,
+   "output": "Mutant.lean:10:17398: error: Tactic `decide` proved that the proposition\n  check { right := true, mid := true, nb := true, wave := Wave.mixed }.system\n      (Tree.mult\n        1121128223256472555218292224638564995741010102299856149782191865894617373038507900810463576072090075653871043044713602527111441005016593529659236228878836316883949508182554788630327572280681876348631427029615783286848932077964507699173245241856023203633744655347492981460843669582403151238629877362943862754375236901579338927040264905\n        (some\n          { lo := [5842418, 11684836, 11684836, 24088906, 26128086],\n      "
+  },
+  "Lower.lean without Rpp0_4: import and use": {
+   "exit": 1,
+   "failing": [
+    "Rpp0",
+    "Rpp0",
+    "Rpp0"
+   ],
+   "output": "Mutant.lean:134:42: error: Application type mismatch: The argument\n  Rpp0_5.ok\nhas type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell5.root\nbut is expected to have type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell4.root\nin the application\n  And.intro Rpp0_5.ok\nMutant.lean:134:53: error: Application type mismatch: The argument\n  Rpp0_6.ok\nhas type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell6.root\nbut is expected to have type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell5.root\nin the application\n  And.intro Rpp0_6.ok\nMutant.lean:134:64: error: Application type mismatch: The argument\n  Rpp0_7.ok\nhas type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell7.root\nbut is expected to have type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell6.root\nin the application\n  And.intro Rpp0_7.ok\n'OneStep.lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'OneStep.result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  },
+  "Lower.lean without Rpp0_4: use only": {
+   "exit": 1,
+   "failing": [
+    "Rpp0",
+    "Rpp0",
+    "Rpp0"
+   ],
+   "output": "Mutant.lean:135:42: error: Application type mismatch: The argument\n  Rpp0_5.ok\nhas type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell5.root\nbut is expected to have type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell4.root\nin the application\n  And.intro Rpp0_5.ok\nMutant.lean:135:53: error: Application type mismatch: The argument\n  Rpp0_6.ok\nhas type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell6.root\nbut is expected to have type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell5.root\nin the application\n  And.intro Rpp0_6.ok\nMutant.lean:135:64: error: Application type mismatch: The argument\n  Rpp0_7.ok\nhas type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell7.root\nbut is expected to have type\n  Passes { right := true, mid := true, nb := true, wave := Wave.mixed }.system cell6.root\nin the application\n  And.intro Rpp0_7.ok\n'OneStep.lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'OneStep.result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  },
+  "Lower.lean without Rpp0_4: import only": {
+   "exit": 1,
+   "failing": [
+    "Rpp0"
+   ],
+   "output": "Mutant.lean:134:42: error(lean.unknownIdentifier): Unknown identifier `Rpp0_4.ok`\n'OneStep.lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'OneStep.result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  }
+ }
 }

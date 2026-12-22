@@ -1,4 +1,5 @@
 """The generated files in research/next-paper/roe-lean agree with their sources. Lean is not run here."""
+import json
 import re
 import subprocess
 import sys
@@ -25,10 +26,32 @@ def test_the_generated_files_are_what_the_program_writes():
     assert (done.returncode, done.stdout) == (0, "[]\n"), done.stderr
 
 
-def test_the_lower_bound_is_reported_as_conditional():
-    """It is open in Lean until all leaves are built. `H` speaks about the checker and nothing else."""
-    text = (ROOT / "roe-lean/LowerBound.lean").read_text()
-    assert ("theorem lower_of_leaves (H : ∀ k ∈ cases, ∀ C ∈ cellsOf k.mid, Passes k.system C.root) : "
-            "p.LowerBound (333 / 400) :=") in text
+def test_the_lower_bound_has_no_hypothesis():
+    """The statements in the module that `check.py build` compiles last. That Lean accepts it is recorded in runs.json."""
+    text = (ROOT / "roe-lean/Lower.lean").read_text()
+    assert "\ntheorem lower : p.LowerBound (333 / 400) := lower_of_used_leaves all_pass\n" in text
+    assert ("\ntheorem result : ∃ p, readProblem bytes = some p ∧ p.LowerBound (333 / 400) ∧ p.FailingCase (442853 / 500000) :=\n"
+            "  ⟨p, reads, lower, failing⟩\n") in text
+    assert not re.search(r"^(variable|axiom)\b", text, re.M)
     first = (ROOT / "roe-lean/RESULTS.md").read_text().split("\n")[0]
-    assert "conditional on the leaves" in first and "still open in Lean until all leaves are built" in first
+    assert "333/400" in first and "conditional" not in first and "still open" not in first
+
+
+def test_the_record_of_the_build_belongs_to_these_files():
+    """`check.py confirm` compared the built modules with cells.sha256. Its counts are those of the certificate."""
+    runs = json.loads((ROOT / "roe-lean/runs.json").read_text())
+    cells = [line.split()[1].removesuffix(".lean") for line in (ROOT / "roe-lean/cells.sha256").read_text().splitlines()]
+    assert set(cells) | {"LowerBound", "Failing", "Lower"} <= runs["build"].keys() and not runs["rejected"]
+    assert all(r["exit"] == 0 for r in runs["build"].values())
+    done = runs["confirm"]
+    assert done["ok"] and len(done["cases"]) == 20 and sum(c["cells"] for c in done["cases"].values()) == 120
+    assert sum(done["leaves"].values()) + done["crossed"] == done["certificate"] == 3905
+    assert done["output"].count("depends on axioms: [propext, Classical.choice, Quot.sound]") == 2
+
+
+def test_no_module_skips_a_proof():
+    """Also the generated ones that are not in git."""
+    code = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); import check\n"
+            "print([n for n, text in check.modules().items() if check.FORBIDDEN.search(text)], len(check.modules()))")
+    done = subprocess.run([sys.executable, "-c", code, str(ROOT / "roe-lean")], capture_output=True, text=True)
+    assert (done.returncode, done.stdout) == (0, "[] 141\n"), done.stderr

@@ -25,8 +25,9 @@ The lower number is not claimed to be sharp. The argument is in `ROE_BOUND.md`.
 - **State CFL:** λS, with λ = Δt/Δx and S the maximum over the three cells of |v_i| + √(g·h_i). It uses the cell states,
   not the wave speeds of the Roe matrix.
 
-In Lean, the failing case is now proved, and so is one of the 24 sign cases of the lower bound. **The lower bound itself is
-not proved in Lean.** See `research/next-paper/roe-lean/RESULTS.md`.
+**Since then, both numbers have been proved in Lean**, about the flux read from the bytes of the problem file: the lower bound
+333/400 and the failing case at 442853/500000. The gap between them is open. This was done after the run and does not change
+its verdict. See `research/next-paper/roe-lean/RESULTS.md`.
 
 ## 3. What was fixed before the run
 
