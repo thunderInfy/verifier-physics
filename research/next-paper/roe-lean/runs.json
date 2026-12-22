@@ -698,5 +698,638 @@
    "peak_kb": 3914784,
    "output": ""
   }
- ]
+ ],
+ "build": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 19.36,
+   "peak_kb": 2534484,
+   "output": ""
+  },
+  "Statement": {
+   "exit": 0,
+   "wall_s": 24.93,
+   "peak_kb": 2542496,
+   "output": ""
+  },
+  "RoeProblem": {
+   "exit": 0,
+   "wall_s": 6.63,
+   "peak_kb": 2632468,
+   "output": "'OneStep.reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.depth_flux' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Failing": {
+   "exit": 0,
+   "wall_s": 14.12,
+   "peak_kb": 2433060,
+   "output": "'OneStep.failing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Face": {
+   "exit": 0,
+   "wall_s": 3.84,
+   "peak_kb": 2376668,
+   "output": "'OneStep.right_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.left_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.flux_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Checker": {
+   "exit": 0,
+   "wall_s": 6.78,
+   "peak_kb": 2164756,
+   "output": ""
+  },
+  "SignCase": {
+   "exit": 0,
+   "wall_s": 9.83,
+   "peak_kb": 2419788,
+   "output": ""
+  },
+  "RightCase": {
+   "exit": 0,
+   "wall_s": 7.08,
+   "peak_kb": 2446372,
+   "output": ""
+  },
+  "Cells": {
+   "exit": 0,
+   "wall_s": 2.88,
+   "peak_kb": 2356200,
+   "output": ""
+  },
+  "Left1": {
+   "exit": 0,
+   "wall_s": 5.59,
+   "peak_kb": 2549988,
+   "output": ""
+  },
+  "Left2": {
+   "exit": 0,
+   "wall_s": 29.58,
+   "peak_kb": 3841016,
+   "output": ""
+  },
+  "Left3": {
+   "exit": 0,
+   "wall_s": 11.55,
+   "peak_kb": 2908956,
+   "output": ""
+  },
+  "Left4": {
+   "exit": 0,
+   "wall_s": 14.92,
+   "peak_kb": 3079448,
+   "output": ""
+  },
+  "Left5": {
+   "exit": 0,
+   "wall_s": 9.89,
+   "peak_kb": 2788992,
+   "output": ""
+  },
+  "Left6": {
+   "exit": 0,
+   "wall_s": 10.6,
+   "peak_kb": 2867132,
+   "output": ""
+  },
+  "Left7": {
+   "exit": 0,
+   "wall_s": 13.28,
+   "peak_kb": 2800588,
+   "output": ""
+  },
+  "Left8": {
+   "exit": 0,
+   "wall_s": 6.75,
+   "peak_kb": 2630056,
+   "output": ""
+  },
+  "Right1": {
+   "exit": 0,
+   "wall_s": 5.0,
+   "peak_kb": 2511956,
+   "output": ""
+  },
+  "Right2": {
+   "exit": 0,
+   "wall_s": 5.92,
+   "peak_kb": 2597000,
+   "output": ""
+  },
+  "Right3": {
+   "exit": 0,
+   "wall_s": 8.98,
+   "peak_kb": 2567920,
+   "output": ""
+  },
+  "Right4": {
+   "exit": 0,
+   "wall_s": 55.94,
+   "peak_kb": 3914900,
+   "output": ""
+  },
+  "Right5": {
+   "exit": 0,
+   "wall_s": 8.92,
+   "peak_kb": 2716112,
+   "output": ""
+  },
+  "Right6": {
+   "exit": 0,
+   "wall_s": 57.61,
+   "peak_kb": 3923260,
+   "output": ""
+  },
+  "Right7": {
+   "exit": 0,
+   "wall_s": 20.87,
+   "peak_kb": 2650032,
+   "output": ""
+  },
+  "Right8": {
+   "exit": 0,
+   "wall_s": 13.24,
+   "peak_kb": 2665604,
+   "output": ""
+  },
+  "SignCases": {
+   "exit": 0,
+   "wall_s": 3.25,
+   "peak_kb": 2368184,
+   "output": "'OneStep.sign_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.hard_sign_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+ },
+ "measure": [
+  {
+   "SpecReader": {
+    "exit": 0,
+    "wall_s": 19.75,
+    "peak_kb": 2532472
+   },
+   "Statement": {
+    "exit": 0,
+    "wall_s": 25.04,
+    "peak_kb": 2546252
+   },
+   "RoeProblem": {
+    "exit": 0,
+    "wall_s": 6.61,
+    "peak_kb": 2608308
+   },
+   "Failing": {
+    "exit": 0,
+    "wall_s": 12.89,
+    "peak_kb": 2420684
+   },
+   "Face": {
+    "exit": 0,
+    "wall_s": 3.68,
+    "peak_kb": 2378244
+   },
+   "Checker": {
+    "exit": 0,
+    "wall_s": 6.67,
+    "peak_kb": 2164452
+   },
+   "SignCase": {
+    "exit": 0,
+    "wall_s": 9.43,
+    "peak_kb": 2417088
+   },
+   "RightCase": {
+    "exit": 0,
+    "wall_s": 6.9,
+    "peak_kb": 2448076
+   },
+   "Cells": {
+    "exit": 0,
+    "wall_s": 2.93,
+    "peak_kb": 2356328
+   },
+   "Left1": {
+    "exit": 0,
+    "wall_s": 4.97,
+    "peak_kb": 2540632
+   },
+   "Left2": {
+    "exit": 0,
+    "wall_s": 30.89,
+    "peak_kb": 3824228
+   },
+   "Left3": {
+    "exit": 0,
+    "wall_s": 11.54,
+    "peak_kb": 2894596
+   },
+   "Left4": {
+    "exit": 0,
+    "wall_s": 15.33,
+    "peak_kb": 3097552
+   },
+   "Left5": {
+    "exit": 0,
+    "wall_s": 11.38,
+    "peak_kb": 2785528
+   },
+   "Left6": {
+    "exit": 0,
+    "wall_s": 13.23,
+    "peak_kb": 2842332
+   },
+   "Left7": {
+    "exit": 0,
+    "wall_s": 12.41,
+    "peak_kb": 2856508
+   },
+   "Left8": {
+    "exit": 0,
+    "wall_s": 7.85,
+    "peak_kb": 2638860
+   },
+   "Right1": {
+    "exit": 0,
+    "wall_s": 5.92,
+    "peak_kb": 2575260
+   },
+   "Right2": {
+    "exit": 0,
+    "wall_s": 6.83,
+    "peak_kb": 2583324
+   },
+   "Right3": {
+    "exit": 0,
+    "wall_s": 10.6,
+    "peak_kb": 2659300
+   },
+   "Right4": {
+    "exit": 0,
+    "wall_s": 69.03,
+    "peak_kb": 4222964
+   },
+   "Right5": {
+    "exit": 0,
+    "wall_s": 9.21,
+    "peak_kb": 2720120
+   },
+   "Right6": {
+    "exit": 0,
+    "wall_s": 54.96,
+    "peak_kb": 3883956
+   },
+   "Right7": {
+    "exit": 0,
+    "wall_s": 11.55,
+    "peak_kb": 2711892
+   },
+   "Right8": {
+    "exit": 0,
+    "wall_s": 6.81,
+    "peak_kb": 2603244
+   },
+   "SignCases": {
+    "exit": 0,
+    "wall_s": 3.11,
+    "peak_kb": 2367820
+   },
+   "Empty": {
+    "exit": 0,
+    "wall_s": 3.0,
+    "peak_kb": 2354852
+   }
+  },
+  {
+   "SpecReader": {
+    "exit": 0,
+    "wall_s": 20.86,
+    "peak_kb": 2560464
+   },
+   "Statement": {
+    "exit": 0,
+    "wall_s": 26.51,
+    "peak_kb": 2543840
+   },
+   "RoeProblem": {
+    "exit": 0,
+    "wall_s": 7.05,
+    "peak_kb": 2614576
+   },
+   "Failing": {
+    "exit": 0,
+    "wall_s": 13.71,
+    "peak_kb": 2420828
+   },
+   "Face": {
+    "exit": 0,
+    "wall_s": 3.74,
+    "peak_kb": 2377904
+   },
+   "Checker": {
+    "exit": 0,
+    "wall_s": 7.03,
+    "peak_kb": 2164124
+   },
+   "SignCase": {
+    "exit": 0,
+    "wall_s": 10.54,
+    "peak_kb": 2416764
+   },
+   "RightCase": {
+    "exit": 0,
+    "wall_s": 9.07,
+    "peak_kb": 2446248
+   },
+   "Cells": {
+    "exit": 0,
+    "wall_s": 3.3,
+    "peak_kb": 2356360
+   },
+   "Left1": {
+    "exit": 0,
+    "wall_s": 5.72,
+    "peak_kb": 2567232
+   },
+   "Left2": {
+    "exit": 0,
+    "wall_s": 29.86,
+    "peak_kb": 3750032
+   },
+   "Left3": {
+    "exit": 0,
+    "wall_s": 11.22,
+    "peak_kb": 2914788
+   },
+   "Left4": {
+    "exit": 0,
+    "wall_s": 13.71,
+    "peak_kb": 3047748
+   },
+   "Left5": {
+    "exit": 0,
+    "wall_s": 9.24,
+    "peak_kb": 2781460
+   },
+   "Left6": {
+    "exit": 0,
+    "wall_s": 10.5,
+    "peak_kb": 2810640
+   },
+   "Left7": {
+    "exit": 0,
+    "wall_s": 10.85,
+    "peak_kb": 2848984
+   },
+   "Left8": {
+    "exit": 0,
+    "wall_s": 6.92,
+    "peak_kb": 2624264
+   },
+   "Right1": {
+    "exit": 0,
+    "wall_s": 5.12,
+    "peak_kb": 2555708
+   },
+   "Right2": {
+    "exit": 0,
+    "wall_s": 8.99,
+    "peak_kb": 2594052
+   },
+   "Right3": {
+    "exit": 0,
+    "wall_s": 16.46,
+    "peak_kb": 2689736
+   },
+   "Right4": {
+    "exit": 0,
+    "wall_s": 81.42,
+    "peak_kb": 3887756
+   },
+   "Right5": {
+    "exit": 0,
+    "wall_s": 10.7,
+    "peak_kb": 2701224
+   },
+   "Right6": {
+    "exit": 0,
+    "wall_s": 60.48,
+    "peak_kb": 3963328
+   },
+   "Right7": {
+    "exit": 0,
+    "wall_s": 13.25,
+    "peak_kb": 2670876
+   },
+   "Right8": {
+    "exit": 0,
+    "wall_s": 7.26,
+    "peak_kb": 2588764
+   },
+   "SignCases": {
+    "exit": 0,
+    "wall_s": 3.5,
+    "peak_kb": 2369980
+   },
+   "Empty": {
+    "exit": 0,
+    "wall_s": 2.99,
+    "peak_kb": 2354980
+   }
+  },
+  {
+   "SpecReader": {
+    "exit": 0,
+    "wall_s": 23.34,
+    "peak_kb": 2536592
+   },
+   "Statement": {
+    "exit": 0,
+    "wall_s": 26.27,
+    "peak_kb": 2542880
+   },
+   "RoeProblem": {
+    "exit": 0,
+    "wall_s": 6.84,
+    "peak_kb": 2622792
+   },
+   "Failing": {
+    "exit": 0,
+    "wall_s": 15.51,
+    "peak_kb": 2420568
+   },
+   "Face": {
+    "exit": 0,
+    "wall_s": 4.21,
+    "peak_kb": 2378180
+   },
+   "Checker": {
+    "exit": 0,
+    "wall_s": 8.88,
+    "peak_kb": 2160356
+   },
+   "SignCase": {
+    "exit": 0,
+    "wall_s": 11.23,
+    "peak_kb": 2417032
+   },
+   "RightCase": {
+    "exit": 0,
+    "wall_s": 8.38,
+    "peak_kb": 2432932
+   },
+   "Cells": {
+    "exit": 0,
+    "wall_s": 3.15,
+    "peak_kb": 2356412
+   },
+   "Left1": {
+    "exit": 0,
+    "wall_s": 5.64,
+    "peak_kb": 2537380
+   },
+   "Left2": {
+    "exit": 0,
+    "wall_s": 32.33,
+    "peak_kb": 3824156
+   },
+   "Left3": {
+    "exit": 0,
+    "wall_s": 12.56,
+    "peak_kb": 2918544
+   },
+   "Left4": {
+    "exit": 0,
+    "wall_s": 14.92,
+    "peak_kb": 3049216
+   },
+   "Left5": {
+    "exit": 0,
+    "wall_s": 9.23,
+    "peak_kb": 2812032
+   },
+   "Left6": {
+    "exit": 0,
+    "wall_s": 11.11,
+    "peak_kb": 2844676
+   },
+   "Left7": {
+    "exit": 0,
+    "wall_s": 10.89,
+    "peak_kb": 2842268
+   },
+   "Left8": {
+    "exit": 0,
+    "wall_s": 7.06,
+    "peak_kb": 2646572
+   },
+   "Right1": {
+    "exit": 0,
+    "wall_s": 5.13,
+    "peak_kb": 2551576
+   },
+   "Right2": {
+    "exit": 0,
+    "wall_s": 6.1,
+    "peak_kb": 2589984
+   },
+   "Right3": {
+    "exit": 0,
+    "wall_s": 9.06,
+    "peak_kb": 2630620
+   },
+   "Right4": {
+    "exit": 0,
+    "wall_s": 58.04,
+    "peak_kb": 4032868
+   },
+   "Right5": {
+    "exit": 0,
+    "wall_s": 9.69,
+    "peak_kb": 2681108
+   },
+   "Right6": {
+    "exit": 0,
+    "wall_s": 59.59,
+    "peak_kb": 3838708
+   },
+   "Right7": {
+    "exit": 0,
+    "wall_s": 11.42,
+    "peak_kb": 2693880
+   },
+   "Right8": {
+    "exit": 0,
+    "wall_s": 7.77,
+    "peak_kb": 2652728
+   },
+   "SignCases": {
+    "exit": 0,
+    "wall_s": 3.2,
+    "peak_kb": 2372000
+   },
+   "Empty": {
+    "exit": 0,
+    "wall_s": 3.49,
+    "peak_kb": 2352880
+   }
+  }
+ ],
+ "estimate": {
+  "Left": {
+   "cells_s": 101.29,
+   "by_leaves": 4.315,
+   "by_entries": 1.884,
+   "all_cells_s": 437,
+   "link_s": 10.54,
+   "all_links_s": 126
+  },
+  "Right": {
+   "cells_s": 179.68,
+   "by_leaves": 12.523,
+   "by_entries": 3.883,
+   "all_cells_s": 2250,
+   "link_s": 8.38,
+   "all_links_s": 101
+  },
+  "once_s": 85,
+  "total_s": 2999,
+  "peak_kb": 4222964
+ },
+ "mutants": {
+  "cell 1, unchanged": {
+   "exit": 0,
+   "output": "",
+   "failing": []
+  },
+  "phi of cell 1, generator 1, less 10 % (slack)": {
+   "exit": 0,
+   "output": "",
+   "failing": []
+  },
+  "phi of cell 1, generator 2, less 10 %": {
+   "exit": 1,
+   "output": "Mutant.lean:24:457: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n",
+   "failing": [
+    "n8 mult"
+   ],
+   "checks_are_false": true
+  },
+  "a multiplier of cell 1, more 10 % (slack)": {
+   "exit": 0,
+   "output": "",
+   "failing": []
+  },
+  "a multiplier of cell 1, less 10 %": {
+   "exit": 1,
+   "output": "Mutant.lean:10:299: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n",
+   "failing": [
+    "n1 mult"
+   ],
+   "checks_are_false": true
+  },
+  "flux coefficient in the bytes only": {
+   "exit": 1,
+   "output": "Mutant.lean:53:49: error: [Error pretty printing: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information]\n(true, false)\n'OneStep.depth_flux' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "flux coefficient in the bytes, formula trees written again": {
+   "exit": 1,
+   "output": "Mutant.lean:68:94: error: unsolved goals\ng hL mL hR mR : ℝ\n⊢ min ((mL / √hL + mR / √hR) / (√hL + √hR) - √(g * (hL + hR)) / √2) 0 *\n        (mL - mR + ((mL / √hL + mR / √hR) / (√hL + √hR) + √(g * (hL + hR)) / √2) * (hR - hL)) /\n      (3 * (√(g * (hL + hR)) / √2)) =\n    min ((mL / √hL + mR / √hR) / (√hL + √hR) - √(g * (hL + hR)) / √2) 0 *\n        (mL - mR + ((mL / √hL + mR / √hR) / (√hL + √hR) + √(g * (hL + hR)) / √2) * (hR - hL)) /\n      (2 * (√(g * (hL + hR)) / √2))\nMutant.lean:91:111: error: unsolved goals\ng : ℝ\nU V : State\nhU : 0 < U.1\nhV : 0 < V.1\nhg : 0 < g\ne1 : √U.1 ≠ 0\ne2 : √V.1 ≠ 0\ne3 : √U.1 + √V.1 ≠ 0\ne4 : 0 ≤ g * (U.1 + V.1) / 2\ne5 : 2 * √(g * (U.1 + V.1) / 2) ≠ 0\ne6 : 0 ≤ g * U.1\ne7 : 0 ≤ g * V.1\n⊢ ((True ∧ True ∧ ¬3 * √(g * (U.1 + V.1) / 2) = 0) ∧ True) ∧ True\n'OneStep.reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.depth_flux' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  }
+ }
 }

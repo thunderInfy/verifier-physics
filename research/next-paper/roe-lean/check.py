@@ -167,16 +167,18 @@ def estimate() -> None:
 
 
 # Changed inputs. In the bytes: the first `2*sqrt(...)` under the depth flux becomes `3*sqrt(...)`. In the data of the hard
-# case, cell 1: phi at the first generator 10 % smaller, or the largest multiplier entry of its first leaf with multipliers
-# 10 % larger.
+# case, cell 1: phi at one generator, or the largest multiplier entry of the first leaf with multipliers. A certificate has
+# slack, and any phi and multiplier that satisfy the checks are a proof. So two of these changes pass, and that is correct.
 FLUX = (b"*(hR - hL))/(2*sqrt(", b"*(hR - hL))/(3*sqrt(")
 
 
-def cell1(phi=lambda x: x, change=lambda term: term) -> tuple[str, list[str]]:
-    """Cell 1 of the hard case with changed data, and the kind of each theorem. The generators below the root are worked
-    out from the changed root, so a changed phi reaches the leaves."""
+def cell1(phi=(0, 10), entry=10) -> tuple[str, list[str]]:
+    """Cell 1 of the hard case, and the kind of each theorem. `phi=(k, n)`: phi at generator k becomes n/10 of what it is;
+    `entry=n` likewise. The generators below the root are worked out from the changed root, so a changed phi reaches the
+    leaves."""
     gens, tree = leaves.trees(FIXTURES.parent, leaves.RIGHT)[0]
-    gens = [[*gens[0][:3], phi(gens[0][3]), *gens[0][4:]], *gens[1:]]
+    gens = [list(v) for v in gens]
+    gens[phi[0]][3] = gens[phi[0]][3] * phi[1] // 10
     seen = []
 
     def go(t):
@@ -184,17 +186,27 @@ def cell1(phi=lambda x: x, change=lambda term: term) -> tuple[str, list[str]]:
             return *t[:5], go(t[5]), go(t[6])
         if t[0] == "mult" and not seen:
             seen.append(t)
-            return t[0], change(t[1])
+            return t[0], scaled(t[1], entry)
         return t
     text = leaves.module("Right", 1, gens, go(tree)).replace("cell1.root", f"(Cell.root {leaves.cell(gens)})")
     return text, leaves.nodes(gens, tree, "sysR")[1]
 
 
-def larger(term: str) -> str:
+def scaled(term: str, tenths: int) -> str:
     """The largest entry of the multipliers, not of the leading factor or the root bounds."""
-    head, tail = term.split("[(", 1) if "[(" in term else (term, "")
+    head, tail = term.split("[(", 1)
     big = max(re.findall(r"\.c (\d+)\)", tail), key=int)
-    return head + "[(" + tail.replace(f".c {big})", f".c {int(big) * 11 // 10})", 1)
+    return head + "[(" + tail.replace(f".c {big})", f".c {int(big) * tenths // 10})", 1)
+
+
+def refuted(packages: Path, text: str, failing: list[str]) -> bool:
+    """The kernel evaluates the failing checks to `false`. So they do not fail for a limit or an error of another kind."""
+    found = {m[1]: (m[2], m[3]) for m in
+             re.finditer(r"theorem (n\d+) : Passes sysR (.*) :=\n  \.leaf (.*) \(by decide \+kernel\)", text)}
+    path = OUT / "Refuted.lean"
+    path.write_text("import RightCase\nnamespace OneStep\nopen Cone Cone.Poly\n" + "".join(
+        "example : check sysR {1} {0} = false := by decide +kernel\n".format(*found[n]) for n in failing) + "end OneStep\n")
+    return lean(packages, path)["exit"] == 0
 
 
 def swap(text, old, new):
@@ -203,14 +215,16 @@ def swap(text, old, new):
 
 
 def mutants(packages: Path) -> bool:
-    """The unchanged first cell must compile. Every other entry must not."""
+    """The unchanged first cell and the two changes marked as slack must compile. Every other entry must not."""
     raw, name = PROBLEM.read_bytes(), str(PROBLEM.relative_to(ROOT))
     good, bad = problem_source(raw, name), problem_source(swap(raw, *FLUX), name)
     table = lambda text: text[text.index("unpackAll ["):text.index("theorem size")]
     first, kinds = cell1()
     entries = {"cell 1, unchanged": first,
-               "phi of cell 1": cell1(phi=lambda x: x * 9 // 10)[0],
-               "a multiplier of cell 1": cell1(change=larger)[0],
+               "phi of cell 1, generator 1, less 10 % (slack)": cell1(phi=(0, 9))[0],
+               "phi of cell 1, generator 2, less 10 %": cell1(phi=(1, 9))[0],
+               "a multiplier of cell 1, more 10 % (slack)": cell1(entry=11)[0],
+               "a multiplier of cell 1, less 10 %": cell1(entry=9)[0],
                "flux coefficient in the bytes only": swap(
                    good, table(good), table(bad)).replace("#print axioms reads", "-- accepted by the reader? equal to p?\n"
                    "#eval ((readProblem bytes).isSome, decide (readProblem bytes = some p))"),
@@ -226,9 +240,11 @@ def mutants(packages: Path) -> bool:
             hit = [int(n) for n in re.findall(r"^Mutant\.lean:(\d+):\d+: error", r["output"], re.M)]
             names = [re.match(r"theorem n(\d+)", lines[n - 2]) for n in hit]
             row["failing"] = [f"n{m[1]} {kinds[int(m[1]) - 1]}" if m else "other" for m in names]
+            if hit:
+                row["checks_are_false"] = refuted(packages, text, [x.split()[0] for x in row["failing"]])
         done[what] = row
-        print(what, row["exit"], row.get("failing", ""), row["output"][:700], flush=True)
-        ok &= (r["exit"] == 0) == (what == "cell 1, unchanged")
+        print(what, row["exit"], row.get("failing", ""), row.get("checks_are_false", ""), row["output"][:700], flush=True)
+        ok &= (r["exit"] == 0) == ("unchanged" in what or "slack" in what) and row.get("checks_are_false", True)
         record("mutants", done)
     return ok
 

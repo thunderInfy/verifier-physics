@@ -1,100 +1,100 @@
-# NO-GO: one of the 24 sign cases is proved in Lean, but all 3905 leaves do not fit the limits
+# GO: two of the 24 sign cases are proved in Lean, and all 3905 leaves are estimated at 50 min and 4.03 GiB
 
-The bars, fixed before the work: the whole case proved, and an estimate for all leaves of at most 2 h and 8 GB. The case is
-proved. The rate of this case alone gives 24 min and 5.85 GiB for all leaves, inside the limits. That rate does not
-carry over: this case has polynomials of degree 3, and half of the leaves have degree 5. In timing runs on other cases,
-two of the seven degree-5 cells tried needed more than 8 GB; one of them hit the limit we set and failed.
+The bars, unchanged: both cases proved with the link to the flux, and an estimate for all 3905 leaves of at most 2 h and 8 GB,
+counting every module with its imports, one Lean process at a time. We spelled out this counting rule after the first timings.
 **The lower bound 333/400 stays open in Lean.** No novelty is claimed. Lean 4.30.0-rc1, Mathlib f369f66e, 2026-12-22.
 
-## The statements, as compiled
+**We changed the method after seeing numbers.** The first checker met the bars on its own case, but not on others: cell 7 below
+took 65.6 s and 5.18 GiB; cell 4 failed with "(kernel) excessive memory consumption detected" after 643.8 s at 9.04 GiB (limit
+9000 MB); a cell of (left, −, v2 > 0, n = 0) needed 8.12 GiB; the estimate was 98 min without the failed cell and at least 121 with
+it. Two earlier tries at cell 4, made while a 2 h search was running, also failed: with the default recursion limit after 286 s at
+9.2 GB, and with a higher `maxRecDepth` and an 11 GB limit after 606 s, out of memory. So kernel memory was the obstacle, not
+recursion depth. Statement, certificate, case and bars stayed as they were. This is the last design under these bars.
+
+## The statements, as compiled (`p` is the problem read from the bytes of the file)
 ```lean
-def LowerBound (p : Problem) (c : ℝ) : Prop :=
-  ∀ (g lam : ℝ) (U1 U2 U3 : State), p.Admissible g U1 U2 U3 → p.Defined g U1 U2 U3 → 0 < lam →
-    lam * p.S g U1 U2 U3 ≤ c → 0 < p.step g lam U1 U2 U3
-def FailingCase (p : Problem) (c : ℝ) : Prop :=
-  ∃ (g lam : ℝ) (U1 U2 U3 : State), p.Admissible g U1 U2 U3 ∧ p.Defined g U1 U2 U3 ∧ 0 < lam ∧
-    lam * p.S g U1 U2 U3 ≤ c ∧ p.step g lam U1 U2 U3 < 0
 def Cell.LeftBound (C : Cell) : Prop :=
   ∀ h m U T φ : ℝ, C.Holds U T φ → p.Positive 1 (h, m) → p.Pair 1 (h, m) (1, U) →
     p.speedAt 1 (h, m) < T → p.speedAt 1 (1, U) < T → m ≤ 0 → 0 ≤ uRoe h m 1 U - cRoe 1 h 1 →
     0 ≤ T / (832563 / 1000000) - φ + p.F 1 (h, m) (1, U)
-theorem reads : readProblem bytes = some p
-theorem defined (h : p.Admissible g U1 U2 U3) : p.Defined g U1 U2 U3
-theorem failing : p.FailingCase (442853 / 500000)
-theorem sign_case : ∀ C ∈ cells, C.LeftBound
-def OpenTarget : Prop := p.LowerBound (333 / 400)   -- OPEN: a definition, not a theorem
+def Cell.RightBound (C : Cell) : Prop :=
+  ∀ h m U T φ : ℝ, C.Holds U T φ → p.Positive 1 (h, m) → p.Pair 1 (1, U) (h, m) →
+    p.speedAt 1 (h, m) < T → p.speedAt 1 (1, U) < T → m ≤ 0 →
+    uRoe 1 U h m - cRoe 1 1 h < 0 → 0 < uRoe 1 U h m + cRoe 1 1 h → 0 ≤ φ - p.F 1 (1, U) (h, m)
+theorem sign_case : ∀ C ∈ cells, C.LeftBound         -- left, −, v2 > 0, n = 2: 461 leaves, 816 multiplier entries
+theorem hard_sign_case : ∀ C ∈ cells, C.RightBound   -- right, −, v2 > 0, n = 0: 153 leaves, 3930 entries
+theorem right_face (h2 : 0 < U2.1) (hh : 0 < h)      -- `left_face` likewise, with K + p.F g (h, m) U2
+    (H : ∀ m, p.Pair g U2 (h, m) → p.speedAt g (h, m) < T → m ≠ 0 → uRoe U2.1 U2.2 h m - cRoe g U2.1 h ≠ 0 →
+      uRoe U2.1 U2.2 h m + cRoe g U2.1 h ≠ 0 → 0 ≤ φ - p.F g U2 (h, m)) :
+    ∀ m, p.Pair g U2 (h, m) → p.speedAt g (h, m) < T → 0 ≤ φ - p.F g U2 (h, m)
+theorem flux_consistent (h : p.Positive g U) :
+    p.numericalFlux.1.value (pairEnv g U U) = p.flux.1.value (cellEnv g U) ∧
+      p.numericalFlux.2.value (pairEnv g U U) = p.flux.2.value (cellEnv g U)
 ```
+These five and `reads`, `depth_flux`, `defined`, `failing` depend on `propext`, `Classical.choice`, `Quot.sound` only. No
+`sorry`, no `native_decide`. **Clean rebuild first:** at c3b48f4a on main all seven modules compiled from nothing, with the
+same axioms for `reads`, `depth_flux`, `defined`, `failing` and `sign_case`.
 
-`depth_flux` proves that the depth flux read from the bytes is the formula for F in section 1 of `../derived-cfl/ROE_BOUND.md`.
-All five theorems depend on `propext`, `Classical.choice`, `Quot.sound` only. No `native_decide`, no `sorry`, no new axiom.
+## Not proved
+- The lower bound; the other 22 sign cases; that the cells cover every (v2, T); adding (R) and (L); scaling back from h2 = g = 1.
+- `speed` is declared in the problem file. Nobody proves here that abs(m/h) + sqrt(g*h) is the largest wave speed of the PDE flux.
+- **For the final assembly.** Zero wave speeds and zero momenta: `right_face` and `left_face` fill them in, with the middle state,
+  the other depth, T and φ held fixed. So each state first gets one sign of v2 (either, if v2 = 0) and one cell, before either face
+  is treated. The certificate lists only some sign combinations; the empty ones (for example w₋ > 0 > w₊) must be proved empty.
 
-## The sign case
-Leaves per case in the certificate; n numbers the signs of the wave speeds as the program does; [degree of the polynomial]:
+## What a leaf cost, and what changed
+Leaves of cell 4 alone, first checker, wall seconds with 3.0 s of imports in each:
 
-| face, sign of v_j | v2 > 0: n = 0, 1, 2, 3 | v2 < 0: n = 0, 1, 2, 3 |
-|---|---|---|
-| right, + | 208 [5], 109 [1] | 203 [5], 308 [3], 108 [1], 92 [5] |
-| right, − | 153 [5], 80 [3], 77 [1], 77 [5] | 85 [5], 117 [3] |
-| left, + | 201 [5], 276 [3] | 52 [5], 35 [1], 40 [3], 35 [5] |
-| left, − | 420 [5], 270 [1], **461 [3]**, 256 [5] | 134 [5], 108 [1] |
+| leaf | read data | root bounds | + substitution | + products | + signs = all |
+|---|---|---|---|---|---|
+| multipliers, first / a larger one (105 coefficients) | 3.05 / – | 3.08 / 3.19 | 5.64 / 5.78 | 7.73 / 8.73 | 8.59 / 9.64 |
+| nonnegative coefficients; excluded | 2.97; 2.94 | | | | 6.24; 2.97 |
 
-- **Proved:** the largest case, 461 leaves in 8 cells (61 with nonnegative coefficients, 233 excluded, 167 with multipliers):
-  v2 ≥ 0, left face, v1 ≤ 0, both wave speeds ≥ 0. `sign_case` is about the flux read from the bytes, at h2 = g = 1.
-- **Open:** the other 23 cases; that the cells cover every (v2, T) that can occur; adding (R) and (L); scaling back.
-- **Method:** one checker, proved sound once (`check_sound`), run by `decide +kernel` on the cuts and multipliers as data. All
-  leaves have the same three forms, so one proof serves all, and a leaf costs data, not a generated proof. Cells, φ, cuts,
-  multipliers and root bounds are untrusted.
-- **The density argument (section 8) is not needed here.** With the five slacks strict, an excluded leaf is contradicted on
-  the closed cell too, so cell faces and zero momenta are covered. A wave speed equal to 0 is not covered by that alone,
-  because its constraint is then 0. There we decrease a = √h1 slightly at fixed v2, T, φ and v1, which makes the wave speed positive, and
-  pass to the limit in this one variable (`closed_of_check`).
+So reading costs nothing, and the arithmetic on polynomials costs nearly all. Variants, on cells 4 and 7 only, seconds:
 
-## Cost (`/usr/bin/time -v`, three runs, after 18:00 UTC, one Lean process)
+| variant | excluded | nonneg. | mult., first | mult., larger | cell 7 | cell 4 |
+|---|---|---|---|---|---|---|
+| first checker | 2.97 | 6.24 | 8.59 | 9.64 | 65.6, 5.18 GiB | failed, 9.04 GiB |
+| one theorem per leaf | | | | | 44.61, 2.77 GiB | |
+| + each polynomial evaluated once, before use | 2.63 | 5.42 | 6.81 | 8.20 | | |
+| + integer arithmetic on recursors, short cuts for 0 | 2.62 | 3.26 | 3.73 | 4.01 | 10.21, 2.20 GiB | 56.16, 3.55 GiB |
+| the last, but one theorem for the cell | | | | | 11.31, 2.53 GiB | |
+| **committed:** the last, target of the hard case factored | | | | | 10.76, 2.56 GiB | 59.73, 3.73 GiB |
+
+One theorem per leaf saves memory; the recursors save most of the time. Four versions of the checker and one trial file did not
+compile. `check_sound` keeps its meaning. `Passes.split` joins leaves; each cell is a module.
+
+## Cost of the committed design (`/usr/bin/time -v`, three runs, medians below)
 | module | wall, 3 runs (s) | peak (GiB) |
 |---|---|---|
-| **`Leaves`, the per-leaf work** | 171.49, 166.8, 229.92 | 5.85, 5.79, 5.79 |
-| `SignCase`, from the formula to the polynomial | 9.65, 9.55, 9.86 | 2.33 |
-| `Checker`; `Failing` | 6.31, 6.34, 6.36; 13.31, 13.15, 13.51 | at most 2.34 |
-| `RoeProblem` | 6.55, 6.74, 6.73 | at most 2.51 |
-| `Statement`; `SpecReader` (the JSON reader, unchanged) | 24.86, 25.95, 25.39; 28.69, 19.66, 19.54 | at most 2.46 |
+| **easy case**, `Left1` … `Left8` (first checker: 171.49, 166.8, 229.92 s, 5.85 GiB) | 107.6, 98.0, 103.7 | 3.65 |
+| **hard case**, `Right1` … `Right8` | 174.9, 203.7, 166.8 | 4.03 |
+| links: `SignCase`; `RightCase` | 9.43, 10.54, 11.23; 6.90, 9.07, 8.38 | 2.33 |
+| `SpecReader`; `Statement` | 19.75, 20.86, 23.34; 25.04, 26.51, 26.27 | 2.44 |
+| `RoeProblem`; `Failing` | 6.61, 7.05, 6.84; 12.89, 13.71, 15.51 | 2.50 |
+| `Face`; `Checker`; `Cells`; `SignCases` | 3.7, 3.7, 4.2; 6.7, 7.0, 8.9; 2.9, 3.3, 3.2; 3.1, 3.5, 3.2 | 2.27 |
 
-All but `Leaves` are compiled once. We do not know why its third run was slower.
-**Other cases, timing only.** The kernel ran the checker on nine cells from eight other cases, all with v2 > 0, one run each.
-These polynomials are copied from the program and not linked to the flux, so **the runs prove nothing about the scheme**.
+**Estimate, not a measurement.** Sums of module medians, times the larger of the two ratios; each case also gets one link:
+- 12 cases without a root: leaves 1989/461 = 4.315, entries 1537/816 = 1.884. 101.29 s × 4.315 = 437 s; links 12 × 10.54 = 126 s.
+- 12 cases with a root: leaves 1916/153 = 12.523, entries 15259/3930 = 3.883. 179.68 s × 12.523 = 2250 s; links 12 × 8.38 = 101 s.
+- Once: 85 s. **Total 2999 s = 50 min, peak 4.03 GiB.**
 
-| case of degree 5: face, v_j, n | leaves (with multiplier) | wall (s) | peak (GiB) |
-|---|---|---|---|
-| right, +, 0 | 18 (10) | 73.38 | 6.13 |
-| right, −, 0 | 11 (7) | 65.61 | 5.18 |
-| right, −, 0, a second cell | 48 (35) | 643.8, **failed** | 9.04 |
-| right, −, 3 | 10 (6) | 41.52 | 4.64 |
-| left, +, 0 | 26 (11) | 75.59 | 6.30 |
-| left, −, 0 | 49 (17) | 118.67 | **8.12** |
-| left, −, 3 | 16 (2) | 16.84 | 3.20 |
+Doubts: scaling by leaves undercounts imports in small cells of the first kind, by about 110 s. The peak for the other cases is
+assumed: the largest cell in multiplier entries (1600) was timed, but the largest in leaves (206, no root) was not; it can be split.
 
-The failure is "(kernel) excessive memory consumption detected", with Lean's memory limit set to 9000 MB. One cell each of degree
-3 (left, +, 1) and 1 (left, −, 1) took 5.38 s and 5.9 s, at most 2.47 GiB; neither has a multiplier leaf.
-
-**Estimates for all 3905 leaves (not measurements).** At the rate of the proved case: 24 min. With the rate of the probed cell
-for its case and the mean rate of its degree elsewhere: 98 min (degree 5: 91, 3: 6, 1: 1), without the failed cell. With that
-cell counted at the time it ran before it stopped: 121 min, still too low. So time is at the edge of the bar, and
-one cell per case is a small sample. What blocks it is memory in the degree-5 cells. One module per subtree should cap that;
-we did not try it, and it does not lower the time.
-
-## Mutations: all fail, for the intended reason
-| change | what Lean reports |
+## Mutations
+| change | what Lean reports (for the first three failures also "Error pretty printing: maximum recursion depth") |
 |---|---|
-| none (cell 1 alone) | passes |
-| depth flux `/(2*sqrt` to `/(3*sqrt`, in the bytes only | `reads` fails; `#eval` shows the bytes are read, but not as `p` |
-| the same, with `p` written again to match | `reads` passes; `depth_flux` stops at `… / (3 * …) = … / (2 * …)` |
-| φ of cell 1 at one generator, 629967 to 692964 | `decide` proves the check is false; 3 multiplier leaves fail |
-| first multiplier of cell 1, less 10 % | `decide` proves the check is false; 1 multiplier leaf fails |
+| none (cell 1 of the hard case) | passes |
+| φ at generator 2, less 10 % | leaf `n8` (multipliers) fails; the kernel proves `check … = false` |
+| largest multiplier entry of the first such leaf, less 10 % | leaf `n1` (multipliers) fails; the kernel proves `check … = false` |
+| depth flux `/(2*sqrt` to `/(3*sqrt`, in the bytes only | `reads` fails; `#eval`: the bytes are read, but not as `p` |
+| the same, with `p` written again to match | `depth_flux` fails at `… / (3 * …) = … / (2 * …)`; so does `defined` |
 
-For the first change Lean's own message is only "Error pretty printing: maximum recursion depth", hence the `#eval`. Doubling that
-multiplier still passes. That is correct: any multiplier that works is a proof, and there is room at this leaf.
+**Our first two choices passed:** φ at generator 1 less 10 %, and the same multiplier plus 10 %. That is slack in the
+certificate, not a hole: any φ and multiplier that satisfy the checks are a proof. We then tried more changes and chose two that fail.
 
 ## Trusted, and how to run it
-- Trusted: Lean's kernel, Mathlib and the three axioms; the definitions in `Statement.lean`, with the JSON reader behind them, as
-  the meaning of the file; the comparison of the byte list with `problem.json` (`tests/test_roe_lean.py`). CI does not run Lean.
-- `check.py write` makes `RoeProblem.lean` and `Leaves.lean`, then `build`, `measure`, `probe`, `estimate`, `mutants`. Raw
-  records: `runs.json`. Mathlib was read from another built checkout with `--packages`.
+Trusted: Lean's kernel, Mathlib, the three axioms, `Statement.lean` with the JSON reader, and the comparison of the bytes with
+`problem.json` (`tests/test_roe_lean.py`; CI does not run Lean). Cells, φ, cuts and multipliers are not trusted. `check.py write`, then
+`build`, `measure`, `estimate`, `mutants`; records: `runs.json`. `build` writes `Left*`, `Right*` (1.4 MB; sha256: `cells.sha256`).
