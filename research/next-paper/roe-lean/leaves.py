@@ -43,6 +43,11 @@ def counts(folder: Path) -> list[tuple]:
             for (so, cases), part in zip(built, cells) for n, case in enumerate(cases)]
 
 
+def degrees(folder: Path) -> dict:
+    """{(sign of v2, case): degree of the polynomial}"""
+    return {(so[0], case.id): case.D for so, cases in load(folder)[2] for case in cases}
+
+
 # Polynomials as {exponents: integer}
 
 def lean_poly(p: dict, n: int = 5) -> str:
@@ -202,7 +207,8 @@ def probe(folder: Path, wanted: tuple, pick: int) -> tuple[str, int]:
     pr, chart, built, lo, _ = load(folder)
     case = next(case for case in built[0][1] if case.id == wanted)
     top, *cons = (lean_surd(s) for s in system(pr, chart.m, case, pr.c1_pair(lo["proved_for"])))
-    out = ["import SignCase", "namespace OneStep", "open Cone Cone.Poly", "def other : System where", "  R := sys.R",
+    out = ["import SignCase", "namespace OneStep", "open Cone Cone.Poly", "set_option maxRecDepth 100000",
+           "set_option maxHeartbeats 0", "def other : System where", "  R := sys.R",
            f"  target f := {top}", "  cons f := [" + ",\n    ".join(cons) + "]"]
     data = trees(folder, wanted)[pick:pick + 1]
     for i, (gens, tree, _) in enumerate(data, 1):

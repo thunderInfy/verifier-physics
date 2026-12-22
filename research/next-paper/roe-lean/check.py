@@ -5,6 +5,7 @@
     uv run python research/next-paper/roe-lean/check.py measure   # every module three times
     uv run python research/next-paper/roe-lean/check.py probe     # one cell of other sign cases, timing only
     uv run python research/next-paper/roe-lean/check.py mutants   # changed bytes and changed data: these must fail
+    uv run python research/next-paper/roe-lean/check.py estimate  # all leaves, from the recorded times
 
 `--packages DIR` is a `.lake/packages` with a built Mathlib (default: lean/.lake/packages). It is only read. Our own
 modules and scratch files go to lean/.lake/build/roe-lean. Nothing in this script is trusted by the theorems except the
@@ -109,10 +110,11 @@ def build(packages: Path, everything: bool) -> bool:
     return True
 
 
-# (case, number of the shared cell): one cell of each case of degree 5 with v2 > 0, the largest cell of the slowest case,
-# and one cell each of degree 3 and 1 without multipliers
-PROBES = [(("R", (1,), 0), 4), (("R", (-1,), 0), 6), (("R", (-1,), 0), 3), (("R", (-1,), 3), 3), (("L", (1,), 0), 3),
-          (("L", (-1,), 0), 3), (("L", (-1,), 3), 0), (("L", (1,), 1), 2), (("L", (-1,), 1), 2)]
+# (case, number of the shared cell): one cell of each case of degree 5 with v2 > 0, one cell each of degree 3 and 1
+# without multipliers, and last the cell with the most multipliers, which does not fit into the memory
+PROBES = [(("R", (1,), 0), 4), (("R", (-1,), 0), 6), (("R", (-1,), 3), 3), (("L", (1,), 0), 3),
+          (("L", (-1,), 0), 3), (("L", (-1,), 3), 0), (("L", (1,), 1), 2), (("L", (-1,), 1), 2),
+          (("R", (-1,), 0), 3)]
 
 
 def measure(packages: Path) -> bool:
@@ -129,24 +131,49 @@ def measure(packages: Path) -> bool:
 
 
 def probe(packages: Path) -> bool:
-    """Lean may use 9000 MB: a cell that needs more is over the bar anyway."""
+    """Lean may use 9000 MB: a cell that needs more is over the bar anyway. All cells but the last must pass."""
     path, rows = OUT / "Probe.lean", []
+    path.write_text("import SignCase\n")
+    empty = lean(packages, path)["wall_s"]
     for case, pick in PROBES:
-        text, leaves_here = leaves.probe(FIXTURES.parent, case, pick)
+        text, number = leaves.probe(FIXTURES.parent, case, pick)
         path.write_text(text)
         r = lean(packages, path, "-M", "9000")
-        rows.append({"case": case, "cell": pick + 1, "leaves": leaves_here, "multiplier_leaves": text.count("(.mult"),
+        rows.append({"case": case, "cell": pick + 1, "leaves": number, "multiplier_leaves": text.count("(.mult"),
                      **r, "output": r["output"][:300]})
         print(rows[-1], flush=True)
-        record("probe", rows)
-    return all(not r["exit"] for r in rows)
+        record("probe", {"empty_s": empty, "cells": rows})
+    return all(not r["exit"] for r in rows[:-1])
+
+
+def estimate() -> None:
+    """Two estimates for all leaves, in seconds. `one_rate`: every leaf costs what a leaf of the proved case costs.
+    `by_case`: the rate of the probed cell for its case, and the mean rate of its degree for every other case."""
+    runs = json.loads(RECORD.read_text())
+    empty, size = runs["probe"]["empty_s"], {(so, case): k for so, case, k in leaves.counts(FIXTURES.parent)}
+    own = (1, leaves.CASE)
+    seconds = sorted(r["Leaves"]["wall_s"] for r in runs["measure"])[1] - empty
+    rate = {(1, (r["case"][0], tuple(r["case"][1]), r["case"][2])): (r["wall_s"] - empty) / r["leaves"]
+            for r in runs["probe"]["cells"] if not r["exit"]}
+    rate[own] = seconds / size[own]
+    degrees, total = leaves.degrees(FIXTURES.parent), {}
+    for d in (5, 3, 1):
+        known = [k for k in rate if degrees[k] == d]
+        mean = sum(rate[k] * size[k] for k in known) / sum(size[k] for k in known)
+        here = [k for k in size if degrees[k] == d]
+        total[d] = {"leaves": sum(size[k] for k in here), "seconds": round(sum(rate.get(k, mean) * size[k] for k in here))}
+    result = {"one_rate": round(rate[own] * sum(size.values())), "by_case": sum(t["seconds"] for t in total.values()),
+              "by_degree": total, "seconds_per_leaf": {str(k[1]): round(v, 2) for k, v in rate.items()}}
+    record("estimate", result)
+    print(result)
 
 
 # Changed inputs. In the bytes: the first `2*sqrt(...)` under the depth flux becomes `3*sqrt(...)`. In the data: the value of
-# phi at the first generator of cell 1, and the first multiplier in tree 1.
+# phi at the first generator of cell 1, and the first multiplier in tree 1, made 10 % smaller.
+# (Twice that multiplier still passes: the inequality has room there, and any multiplier that works is a proof.)
 FLUX = (b"*(hR - hL))/(2*sqrt(", b"*(hR - hL))/(3*sqrt(")
 PHI = ("def cell1 : Cell := ⟨(1, 0, 1, 629967)", "def cell1 : Cell := ⟨(1, 0, 1, 692964)")
-MULTIPLIER = ("(.c 7051134649632817152)", "(.c 14102269299265634304)")
+MULTIPLIER = ("(.c 7051134649632817152)", "(.c 6346021184669535436)")
 
 # `redo` works out the stored generators again, so that a changed phi reaches the leaves. `why` names the parts that fail.
 LOOK = """
@@ -182,7 +209,9 @@ def mutants(packages: Path) -> bool:
     data = (HERE / "Leaves.lean").read_text()
     first = data[:data.index("theorem ok1")] + LOOK
     texts = {"cell 1, unchanged": first,
-             "flux coefficient in the bytes only": swap(good, table(good), table(bad)),
+             "flux coefficient in the bytes only": swap(
+                 good, table(good), table(bad)).replace("#print axioms reads", "-- accepted by the reader? equal to p?\n"
+                 "#eval ((readProblem bytes).isSome, decide (readProblem bytes = some p))"),
              "flux coefficient in the bytes, formula trees written again": bad,
              "phi of cell 1": swap(first, *PHI),
              "a multiplier of cell 1": swap(first, *MULTIPLIER)}
@@ -199,13 +228,16 @@ def mutants(packages: Path) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=["write", "build", "measure", "probe", "mutants"])
+    ap.add_argument("what", choices=["write", "build", "measure", "probe", "mutants", "estimate"])
     ap.add_argument("--packages", type=Path, default=LEAN / ".lake/packages")
     ap.add_argument("--all", action="store_true", help="build: also what has not changed")
     a = ap.parse_args()
     if a.what == "write":
         (HERE / "RoeProblem.lean").write_text(problem_source(PROBLEM.read_bytes(), str(PROBLEM.relative_to(ROOT))))
         (HERE / "Leaves.lean").write_text(leaves.source(FIXTURES.parent))
+        return 0
+    if a.what == "estimate":
+        estimate()
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     packages = a.packages.resolve()
