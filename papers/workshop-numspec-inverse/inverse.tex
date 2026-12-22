@@ -31,6 +31,9 @@ Consequently, for nonnegative \(a,b,z\) the largest attainable CFL number is
 \]
 The optimization ranges over all real two-point fluxes. A single
 piecewise quadratic flux attains the bound at all scales simultaneously.
+Here piecewise quadratic means a polynomial of total degree at most two
+on each piece of some finite partition of the plane. Any finite number
+of pieces, of any shape, is allowed.
 
 
 \subsection{Necessary conditions}
@@ -179,7 +182,8 @@ test the same branch wins at both generators, allowing ties. Swaps
 and reflections permute the sectors, covering all four corrections
 and both orientations. The remaining operations are squares and
 rational linear combinations. This argument depends on the syntax
-of the formula. Being piecewise quadratic alone is insufficient.
+of the formula. Being quadratic on each piece of an arbitrary finite
+partition is insufficient alone.
 
 Since the compiled flux is consistent, the procedure returns a flux
 and a certificate.
