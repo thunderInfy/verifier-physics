@@ -86,8 +86,9 @@ def test_the_good_schemes_with_a_claimed_cfl_hold_at_flux_level(committed):
     held = {s["slug"]: s["monotone_cfl"] for s in committed["schemes"] if s["verdict"].startswith("flux-level")}
     assert set(held) == {"engquist-osher", "lax-friedrichs", "godunov", "godunov-max-form", "rusanov"}
     for s in committed["schemes"]:
-        if s["slug"] in held:
-            assert [by_id(s)[h]["status"] for h in FLUX] == [V.CERTIFIED, V.CERTIFIED, V.ARGUED, V.CERTIFIED]
+        if s["slug"] in held:  # H4 is argued, except for the one row with a Lean theorem (test_godunov_theorem.py)
+            h4 = V.CERTIFIED if s["slug"] == "godunov" else V.ARGUED
+            assert [by_id(s)[h]["status"] for h in FLUX] == [V.CERTIFIED, V.CERTIFIED, h4, V.CERTIFIED], s["slug"]
 
 
 def test_proved_only_next_to_a_lean_theorem(committed, spec_bytes):
@@ -109,7 +110,8 @@ def test_a_named_lean_theorem_is_kernel_accepted_in_the_measured_store(committed
     accepted = {n for spec in store["specs"].values() for n, sha in spec["theorems"]
                 if store["theorems"].get(sha, {}).get("status") == "accepted"}
     statements = (OUT / "lean_statements.md").read_text()
-    named = 0
+    record = V.spec_theorem(committed["spec_sha256"])
+    named, recorded = 0, []
     for s in committed["schemes"]:
         for r in s["hypotheses"]:
             lt = r.get("lean")
@@ -119,6 +121,12 @@ def test_a_named_lean_theorem_is_kernel_accepted_in_the_measured_store(committed
                 assert r["assurance"] in (V.EXACT, V.BY_ARGUMENT, V.AN_INPUT, V.NONE), (s["slug"], r["id"])
             if not lt:
                 continue
+            if "record" in lt:  # outside the measured store: it rests on a recorded run about these spec bytes
+                assert record and record["exit"] == 0 and lt["record"] == V.THEOREM_RECORD
+                assert s["slug"] == record["scheme"] and lt["theorem"] == record["theorem"] in record["axioms"]
+                assert f"{V.LEAN} {lt['theorem'].rpartition('.')[2]} " in r["assurance"], (s["slug"], r["id"])
+                recorded.append((s["slug"], r["id"]))
+                continue
             ours, theirs = lt["theorem"], lt["store_theorem"]
             assert f"\n### {ours}\n" in statements, (s["slug"], r["id"], ours)
             assert theirs in accepted, (s["slug"], r["id"], theirs)
@@ -126,10 +134,13 @@ def test_a_named_lean_theorem_is_kernel_accepted_in_the_measured_store(committed
             assert ours in r[lt["cited_in"]], (s["slug"], r["id"])
             named += 1
     assert named > 0
+    assert recorded == [("godunov", h) for h in FLUX]
 
 
 def _cited(committed) -> list:
-    return [(s["slug"], r) for s in committed["schemes"] for r in s["hypotheses"] if r.get("lean")]
+    """The rows that cite a theorem of lean_statements.md (the godunov rows cite one of GodunovSpec.lean.in)."""
+    return [(s["slug"], r) for s in committed["schemes"] for r in s["hypotheses"]
+            if r.get("lean") and "record" not in r["lean"]]
 
 
 def _statement(md: str, name: str) -> str:
@@ -200,7 +211,8 @@ def test_the_gaps_say_when_the_argued_steps_have_no_support(committed):
         else:
             assert set(st.values()) == {V.CERTIFIED}, s["slug"]
             assert not any("has no support" in g for g in s["gaps"]), s["slug"]
-            assert by_id(s)["H6"].get("argued_in"), s["slug"]
+            assert bool(by_id(s)["H6"].get("argued_in")) == (s["slug"] != "godunov"), s["slug"]
+            assert ("H6" in gap) == (s["slug"] != "godunov"), s["slug"]
 
 
 def test_the_nonconservative_h6_reason_names_h2_only(committed):

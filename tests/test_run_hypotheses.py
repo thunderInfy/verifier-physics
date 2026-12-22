@@ -55,9 +55,9 @@ def test_cli_ignores_cached_run_rows(scratch, setup):
                           V.NOT_CERTIFIED, V.NOT_CERTIFIED]
     else:
         assert result["run"]["verdict"] == "COVERED" and result["run"]["exit"] == 0
-        assert status == [V.ARGUED, V.CERTIFIED, V.CERTIFIED, V.CERTIFIED, V.CERTIFIED, V.ARGUED, V.CERTIFIED]
+        assert status == [V.CERTIFIED, V.CERTIFIED, V.CERTIFIED, V.CERTIFIED, V.CERTIFIED, V.ARGUED, V.CERTIFIED]
     assert {r["id"]: r["argued_in"] for r in rows[5:] if "argued_in" in r} == (
-        V.RUN_ARGUED if setup == FIXED else {})
+        {h: a for h, a in V.RUN_ARGUED.items() if h != "H6"} if setup == FIXED else {})
     assert all("note" not in r for r in rows[5:])
     assert rows[7]["step_log"]["accepted"] > 0
 
@@ -104,7 +104,7 @@ def test_direct_rows_use_supplied_premises_and_direct_h10(scratch, tmp_path):
         assert h10["status"] == V.CERTIFIED and h10["assurance"] == V.LINK and "argued_in" not in h10
     assert control[5]["status"] == V.ARGUED and control[5]["argued_in"] == V.RUN_ARGUED["H6"]
     cached = {r["id"]: r for r in scheme["hypotheses"]}
-    del cached["H6"]["argued_in"]
+    cached["H6"].pop("argued_in", None)
     assert direct() == control
     cached["H6"]["argued_in"] = "fake"
     for hid in ("H2", "H5"):

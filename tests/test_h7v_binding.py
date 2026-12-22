@@ -72,7 +72,7 @@ def test_only_changing_cached_bound_cannot_turn_equality_into_a_pass(scratch):
     code, changed = run()
     assert code == 0 and changed["run"] == honest["run"]
     assert "bound" in undecided(changed)
-    assert row(honest, "H6")["status"] == V.ARGUED
+    assert row(honest, "H6")["status"] == V.CERTIFIED
     assert row(changed, "H6")["status"] == V.NOT_CERTIFIED and "bound" in row(changed, "H6")["reason"]
     statuses = lambda s: [(r["id"], r["status"]) for r in s["hypotheses"] if r["id"] not in ("H6", "H7v")]
     assert statuses(changed) == statuses(honest)

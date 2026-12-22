@@ -17,13 +17,14 @@ H6 and H7v recheck the selected scheme's H5 status and bound. H6 also rechecks H
 step. Run mode uses only H1-H5 from the cached hypotheses and rebuilds every run row. The H6 shock-study
 note belongs to the spec-only report.
 
-`lean_evidence` is the one function here that reads files (the measured Lean store, the schemes/*.json files it ran
-and, for the hand files the spec replaced, the generated rows with the same bytes: replaced.py); `report` and
-`render` are pure."""
+Two functions here read files: `lean_evidence` (the measured Lean store, the schemes/*.json files it ran and, for the
+hand files the spec replaced, the generated rows with the same bytes: replaced.py) and `spec_theorem` (the record of
+the Lean theorem about the bytes of this spec); `report` and `render` are pure."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -41,6 +42,8 @@ RESULTS = "research/milestone/scalar-riemann-l1/RESULTS.md"
 H10_REDUCTION = "research/milestone-burgers/H10_REDUCTION.md"
 PAPER_NUMBERS = "papers/scheme-claims/paper_numbers.py"
 SCHEME_LEAN = "lean/PhysVerify/Scheme.lean"
+THEOREM_DIR = "research/milestone-burgers"
+THEOREM_RECORD = f"{THEOREM_DIR}/GodunovSpec.check.json"  # written by check_godunov.py --write
 
 CERTIFIED, NOT_CERTIFIED, ARGUED, INPUT, PER_RUN = "CERTIFIED", "NOT CERTIFIED", "ARGUED", "INPUT", "decided per run"
 REFUTED = "REFUTED"  # the check refuted the hypothesis (NOT CERTIFIED: no support either way)
@@ -193,6 +196,22 @@ def lean_evidence(slugs: list, rows: list, statements: list, root: Path = ROOT) 
     return out
 
 
+def spec_theorem(spec_sha: str, root: Path = ROOT) -> dict | None:
+    """The record of the Lean run on H2 to H6 for one row of a spec (THEOREM_RECORD), or None when there is none, when
+    it is about other bytes than the spec's, or when a Lean source, the toolchain or the Mathlib pin has changed since.
+    The record says what a run printed; `check_godunov.py` repeats that run."""
+    path = root / THEOREM_RECORD
+    if not path.is_file():
+        return None
+    rec = json.loads(path.read_text())
+    now = lambda p: hashlib.sha256((root / p).read_bytes()).hexdigest()
+    same = (rec["exit"] == 0 and rec["spec_sha256"] == spec_sha
+            and all(now(f"{THEOREM_DIR}/{name}") == sha for name, sha in rec["sources"].items())
+            and rec["toolchain"] == (root / "lean/lean-toolchain").read_text().strip()
+            and rec["lake_manifest_sha256"] == now("lean/lake-manifest.json"))
+    return rec if same else None
+
+
 # ------------------------------------------------------------------ the report (pure)
 
 def _flux_results(row: dict, report: dict) -> dict:
@@ -279,7 +298,11 @@ def gaps(rows: list, c) -> list:
     not certified, since the convergence theorem needs it), the H10 reductions, and the run-level hypotheses."""
     st = {r["id"]: r["status"] for r in rows}
     h4 = f"{SCOPE}, section 3, H4 row"
-    if st["H4"] == ARGUED:
+    if st["H4"] == CERTIFIED:
+        g4 = ("H4: the Lean theorem gives the Lipschitz bound on each box of states [m, M], not on all of R (F is "
+              "quadratic); that the box is enough for the cited theorem is argued: the scheme never leaves it (H6), "
+              f"so F may be changed outside it ({h4}).")
+    elif st["H4"] == ARGUED:
         g4 = (f"H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is "
               f"argued, through H5 and H6 ({h4}).")
     elif st["H2"] != CERTIFIED:
@@ -417,23 +440,66 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
             "verdict": verdict(rows, c), "tested": TESTED.get(slug, NO_STUDY), "gaps": gaps(rows, c)}
 
 
+def with_theorem(scheme: dict, rec: dict) -> dict:
+    """The scheme's report with H2 to H5, and H6's extension to every step, resting on the Lean theorem of `rec`
+    (`spec_theorem`). It changes assurances and words, and one status: H4 from ARGUED to CERTIFIED. A scheme whose
+    exact checks do not give H2, H3 and H5, or whose claimed bound is not the theorem's 1, is left as it is."""
+    rows, c = {r["id"]: r for r in scheme["hypotheses"]}, scheme["monotone_cfl"]
+    if [rows[h]["status"] for h in CONVERGENCE] != [CERTIFIED, CERTIFIED, ARGUED, CERTIFIED] or Fraction(str(c)) != 1:
+        return scheme
+    name = rec["theorem"].rpartition(".")[2]
+    by = (f"{LEAN} {name} ({THEOREM_DIR}/GodunovSpec.lean.in), kernel-accepted for the flux Lean reads from the bytes "
+          f"of this spec ({THEOREM_RECORD}); real arithmetic, no rounding")
+    box = "for all real m <= M and lam > 0 with lam*max(|m|, |M|) <= 1"
+    says = {
+        "H2": "the spec gives this row a numerical flux F and no separate update; the update is defined from F in this "
+              "form (docs/spec-format.md), so the form is a definition, not a finding. The theorem states what it "
+              "gives: over any run of neighbouring cells the sum changes by -lam times F at the right end minus F at "
+              "the left end",
+        "H3": "F(u, u) = u^2/2 for every real u, and u^2/2 is the pde.flux Lean reads from the same bytes",
+        "H4": "|F(a, b) - F(a', b')| <= max(|m|, |M|)*max(|a - a'|, |b - b'|) for a, b, a', b' in [m, M], every m <= "
+              "M: Lipschitz on each box of states, not on all of R",
+        "H5": f"{box}, the update is non-decreasing in each of its three arguments on [m, M]"}
+    new = []
+    for r in scheme["hypotheses"]:
+        if r["id"] in says:
+            r = {k: v for k, v in r.items() if k not in ("argued_in", "note", "lean")}
+            r.update(status=CERTIFIED, assurance=by, lean={"theorem": rec["theorem"], "record": THEOREM_RECORD,
+                                                           "cited_in": "assurance"},
+                     reason=f"{says[r['id']]}. The exact check agrees: {rows[r['id']]['reason'].partition('; with H5')[0]}")
+        elif r["id"] == "H6":
+            r = {k: v for k, v in r.items() if k != "argued_in"}
+            r["reason"] = ("a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed "
+                           f"step); the extension to every step is part of the {by}: {box}, from any data in [m, M] on "
+                           "the whole line, every later step stays in [m, M], so lam*|u| <= 1 at every step")
+        new.append(r)
+    gone = [g for g in gaps(new, c) if not g.startswith("H6: ")]
+    return dict(scheme, hypotheses=new, verdict=verdict(new, c), gaps=gone)
+
+
 def verdict(rows: list, c) -> str:
     """The flux-level verdict line: H2-H5 (CONVERGENCE, H3 included even where H6's maximum principle does not need
     it) hold under c, or the hypotheses that fail or are not certified."""
     bad = [r for r in rows if r["id"] in CONVERGENCE and r["status"] in (REFUTED, NOT_CERTIFIED)]
     if not bad:
-        return (f"flux-level hypotheses H2-H5 hold under CFL c = {c}, H4 through an argued step (the run-level "
-                "hypotheses are decided per run)")
+        h4 = {r["id"]: r["status"] for r in rows}["H4"]
+        how = "H4 through an argued step" if h4 == ARGUED else "by one Lean theorem in real arithmetic, H4 on each box"
+        return (f"flux-level hypotheses H2-H5 hold under CFL c = {c}, {how} (the run-level hypotheses are decided per "
+                "run)")
     return ("theorem not shown to apply: " + "; ".join(r["short"] for r in bad) + ". A failed hypothesis does not by itself imply "
             "non-convergence: it means only that the cited theorem is not shown to cover this scheme.")
 
 
-def report(spec: dict, sha: str, slugs: list, rows: list, reports: list, lean: dict) -> dict:
+def report(spec: dict, sha: str, slugs: list, rows: list, reports: list, lean: dict, theorem: dict | None = None) -> dict:
+    """`theorem` is `spec_theorem(sha)`: it regrades the one scheme it names."""
+    schemes = [scheme_report(s, r, rep, lean) for s, r, rep in zip(slugs, rows, reports, strict=True)]
+    if theorem:
+        schemes = [with_theorem(s, theorem) if s["slug"] == theorem["scheme"] else s for s in schemes]
     return {"format": FORMAT, "generator": "physverify.spec.convergence", "label": "generated, untrusted: evidence "
             "that points at checks", "spec_sha256": sha, "system": spec["system"].get("slug"), "scope": SCOPE,
             "cited": CITED, "levels": {"spec": "decided from the spec (H1-H5)", "run": "decided per run by the "
             "solver link (H6-H11; H1 and H2 also have run lines)"},
-            "schemes": [scheme_report(s, r, rep, lean) for s, r, rep in zip(slugs, rows, reports, strict=True)]}
+            "schemes": schemes}
 
 
 # ------------------------------------------------------------------ run mode (the link's verdicts, unchanged)
@@ -472,10 +538,11 @@ def _run_hypotheses(scheme: dict) -> list:
     return rows
 
 
-def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None) -> dict:
+def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None, theorem: dict | None = None) -> dict:
     """Apply the link's verdicts to H6-H11 and add its lines for H1 and H2. A refutation at the data takes
     precedence over any missing support for induction. The CLI supplies the selected spec's checked CFL
-    premises. Without them, H6 is conditional on the supplied report's H2 and H5."""
+    premises. Without them, H6 is conditional on the supplied report's H2 and H5. With `theorem` (`spec_theorem` of the
+    selected spec, never the supplied report) naming this scheme, H6's step to every time step is that theorem's."""
     if checked_cfl is None:
         _, h6_issue = c_mono(scheme)
         h6_issue = h6_issue or _h2_issue(scheme)
@@ -509,6 +576,10 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None) -> 
             elif h == "H6" and h6_issue:
                 r.update(status=NOT_CERTIFIED, assurance=NONE, reason="every link line holds at the data; the "
                          f"extension to every step has no support: {h6_issue}")
+            elif h == "H6" and theorem and theorem["scheme"] == scheme.get("slug"):
+                r.update(status=CERTIFIED, assurance=LINK, reason="every link line holds at the data; the step from "
+                         f"the data to every step at this fixed λ is {theorem['theorem'].rpartition('.')[2]} "
+                         f"({THEOREM_RECORD}), in real arithmetic on the whole line, not PyClaw's floating point")
             elif h in RUN_ARGUED and (h != "H10" or any(a.startswith("H10") for a in s["argued"])):
                 r.update(status=ARGUED, assurance=BY_ARGUMENT, argued_in=RUN_ARGUED[h],
                          reason="every link line holds" + ("; " + "; ".join(a for a in s["argued"] if a.startswith(h))
@@ -753,7 +824,8 @@ def artifacts(spec: dict, sha: str, head: str, slugs: list, rows: list, reports,
 
     @functools.cache
     def rep():
-        return report(spec, sha, slugs, rows, reports(), lean_evidence(slugs, rows, statements()))
+        return report(spec, sha, slugs, rows, reports(), lean_evidence(slugs, rows, statements()),
+                      spec_theorem(sha))
     return [("convergence_report.json", lambda: dump(rep())),
             ("convergence_report.md", lambda: render(rep(), head).encode())]
 
@@ -808,7 +880,8 @@ def main(argv=None) -> int:
         from ..solvers import clawpack as K
         res = K.link(a.run, required, a.function)
         cfl = _checked_cfl(spec, a.scheme, rep["schemes"])
-        current = run_rows(rep["schemes"][0], res, K.HYPOTHESIS, checked_cfl=cfl)
+        current = run_rows(rep["schemes"][0], res, K.HYPOTHESIS, checked_cfl=cfl,
+                           theorem=spec_theorem(hashlib.sha256(data).hexdigest()))
         rep = dict(rep, run={"setup": a.run, "required": required},
                    schemes=[with_per_step(current, res["config"], spec["system"]["pde"]["flux"], checked_h5=cfl[0])])
         code = res["exit"]

@@ -8,7 +8,7 @@ reports).
 
 --check writes nothing: it regenerates in memory and exits 1 naming the first file that differs from DIR (or is
 missing, or is in DIR without being generated), 0 if every byte agrees. All I/O is here, except that the convergence report reads the measured Lean store
-(physverify.spec.convergence.lean_evidence); the other generators are pure."""
+(physverify.spec.convergence, lean_evidence and spec_theorem); the other generators are pure."""
 
 
 import sys

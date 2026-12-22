@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-115 files, 2,163 top-level functions and classes, 31,035 lines.
+115 files, 2,165 top-level functions and classes, 31,096 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1318 | 19,017 | 12 (one replay function that no verdict path calls yet) |
-| domain | 42 | 1,083 | 11 |
-| io | 114 | 1,580 | 73 |
+| kernel | 1318 | 19,021 | 12 (one replay function that no verdict path calls yet) |
+| domain | 42 | 1,086 | 11 |
+| io | 115 | 1,591 | 73 |
 | utils | 137 | 1,070 | 283 |
-| services | 494 | 0 | 6,813 |
-| cli | 58 | 160 (bench plumbing, run decisions and reporting) | 933 |
-| total | 2,163 | 22,910 | 8,125 |
+| services | 495 | 0 | 6,855 |
+| cli | 58 | 161 (bench plumbing, run decisions and reporting) | 933 |
+| total | 2,165 | 22,929 | 8,167 |
 
-So 74% of the package is trusted today, and kernel/ would hold 19,029 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 19,033 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -129,6 +129,11 @@ On 2026-12-18 we reclassified the six lines of `spec/convergence.py:store_path` 
 because the runtime citation checks rely on it to select the active measured store. The count
 reaches 22,910 of 31,035 (73.8%, rounded to 74%).
 
+The Lean theorem on H2–H6 for the `godunov` row (2026-12-22) adds 61 code lines to `spec/convergence.py`: 19
+trusted (`spec_theorem`, its use in run mode and two paths) and 42 untrusted (`with_theorem` and the report's
+wording). The Lean sources and `check_godunov.py` are in `research/milestone-burgers`, outside this count. The total
+is 22,929 of 31,096 (74%).
+
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
 With `--spec` it checks both manifest hashes and
@@ -146,7 +151,8 @@ spec hash permits reuse. Other cached spec content, including evidence text, gap
 remains unvalidated. These checks establish neither cache integrity nor a proof of a run or convergence.
 
 A refutation at the data takes precedence for H6. With passing link lines the extension to every step
-is ARGUED only on verified H2 conservation form and H5 monotonicity with matching report premises.
+is ARGUED only on verified H2 conservation form and H5 monotonicity with matching report premises. For `godunov`, with
+the same premises and a matching record of the Lean theorem on H2–H6, it is CERTIFIED, in real arithmetic.
 The induction is independent of H3 consistency, which convergence still requires. Missing
 support leaves H6 NOT CERTIFIED. H7v needs only H5 of these premises. Without a checked positive bound it stays NOT
 CERTIFIED with no log. Neither decision overrides the link summary or exit. Direct `run_rows` calls
@@ -563,6 +569,8 @@ domain, io, utils, kernel, services, cli.
 | `spec/__main__.py` | `main`, (module level) | cli | U | entry point: writes or `--check`s the artifacts; all file I/O of the generator |
 | `spec/convergence.py` | `store_path` | io | T | Parses the `MAIN_STORE` filename from `papers/scheme-claims/paper_numbers.py` for `schemes/lean_cite.py:_store_path`. A wrong path can make the HLL and both Burgers citations read older evidence with matching registry entries. |
 | `spec/convergence.py` | `_suffixes`, `_store_rows`, `lean_evidence`, `negation`, `_flux_results`, `_lean`, `_lean_text`, `_missing`, `_scope_detail`, `gaps`, `scheme_report`, `verdict`, `report`, `artifacts` | services | U | Spec report generation. These artifacts supply evidence, never the selected H9 flux or solver-link verdict. |
+| `spec/convergence.py` | `spec_theorem` | io | T | Reads the record of the Lean run on the `godunov` row (`research/milestone-burgers/GodunovSpec.check.json`) and returns it only when it has exit 0 and the sha256 of the spec, the three Lean sources, the toolchain and the Mathlib pin all match. Run mode grades H6's extension to every step by it. It trusts the record: Lean is rerun by `research/milestone-burgers/check_godunov.py`, not here, and not in CI. |
+| `spec/convergence.py` | `with_theorem` | services | U | Rewords the `godunov` row of the spec-only report. Run mode does not read it for H6–H11. |
 | `spec/convergence.py` | `_spec_level` | io | T | Selects the report by spec hash or regenerates it with `--fresh`. Wrong retrieval can mislabel a run or block selection. The CLI assumes a readable report with the expected structure and a matching scheme. It needs no cached run rows. |
 | `spec/convergence.py` | (module level) | domain | T | The hypothesis definitions, `_SPEC_IDS`, status and assurance strings and argument references determine which claims get run decisions and what those decisions say. The count includes all module statements. |
 | `spec/convergence.py` | `_selected_row`, `_checked_h5`, `c_mono` | kernel | T | Select by spec slug, normalize with `schemes.exact_numbers`, validate named claims, exclude systems and class-only rows, check `undefined` and require guarded VERIFIED monotonicity. Read a positive `limits.fraction` of the spec's `monotone_cfl`. Require a single report matching slug and name and agreement on the verified CFL left side and exact bound. A wrong bound can change H6 and H7v. |

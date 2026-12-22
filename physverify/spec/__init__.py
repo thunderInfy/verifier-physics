@@ -15,7 +15,7 @@ reads them; dt_variable and cfl_bound are its H7 fields: a fixed step, dt/dx * m
 reads a file, the clock or the environment; each returns the same output for the same input. One exception, in
 convergence.py: the convergence report reads the measured Lean store and the files it ran (`lean_evidence`; a
 replaced hand file through replaced.py, only when the generated file has its sha256) to name a Lean theorem only when
-the kernel accepted one for an equal row."""
+the kernel accepted one for an equal row, and the record of the Lean theorem on this spec (`spec_theorem`)."""
 
 from __future__ import annotations
 

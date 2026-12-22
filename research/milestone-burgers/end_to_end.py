@@ -24,6 +24,8 @@ import re
 import sys
 from pathlib import Path
 
+from physverify.spec import convergence as C
+
 ROOT = Path(__file__).resolve().parents[2]
 DOC = "research/milestone-burgers/END_TO_END.md"
 SPEC = "specs/burgers.json"
@@ -72,7 +74,6 @@ def run_all() -> dict:
     from physverify.schemes import check, load
     from physverify.solvers import clawpack as K
     from physverify.spec import __main__ as spec_cli
-    from physverify.spec import convergence as C
 
     out = {"regen": capture(spec_cli.main, [SPEC, "--check"]), "setups": {}, "flux": []}
     for setup, _ in SETUPS + [(ORDER_TRAP, "")]:
@@ -95,7 +96,7 @@ LEAN = re.compile(r"Lean theorem")
 
 
 def grade(r: dict) -> str:
-    """The grade of one hypothesis status, from its status and assurance only (never raised by this file)."""
+    """The grade of one hypothesis status, from what the report says of it (never raised by this file)."""
     st, a = r["status"], r["assurance"]
     if st == "INPUT":
         return "INPUT (taken from the spec, not checked)"
@@ -105,10 +106,19 @@ def grade(r: dict) -> str:
         return "not decided"
     if st in ("CERTIFIED", "REFUTED"):
         if LEAN.search(a) and "not Lean" not in a:
+            a = "Lean theorem, real arithmetic" if (r.get("lean") or dict()).get("record") else a
             return f"PROVEN ({a})" if st == "CERTIFIED" else f"refuted, PROVEN ({a})"
         if a.startswith("exact check"):
+            if st == "CERTIFIED" and r["id"] == "H6" and C.THEOREM_RECORD in r["reason"]:
+                return "EXACT at the data; every later step at this λ PROVEN (Lean theorem, real arithmetic)"
             return "EXACT" if st == "CERTIFIED" else "not met (EXACT refutation)"
     raise SystemExit(f"end_to_end.py: no grade for status {st!r}, assurance {a!r}; extend grade() by hand")
+
+
+def lean_rows(scheme: dict) -> dict:
+    """The hypotheses the report rests on the recorded Lean theorem about this spec: {id: theorem name}. Empty when
+    the record does not match the spec or its sources (convergence.spec_theorem)."""
+    return {h["id"]: h["lean"]["theorem"] for h in scheme["hypotheses"] if h.get("lean", {}).get("record")}
 
 
 def link_line(text: str, name: str) -> str:
@@ -206,6 +216,8 @@ def render(res: dict) -> str:
     cited = sl["cited"]
     S = res["setups"]
     flux = {f["slug"]: f for f in res["flux"]}
+    proven = lean_rows(god)
+    thm = next(iter(proven.values()), None)
     L = []
     w = L.append
 
@@ -220,7 +232,12 @@ def render(res: dict) -> str:
       "read by the solver link, which decides the run-level hypotheses H6-H11. When all hold, the theorem "
       "(CITED, not proven here) covers the run. Grades: PROVEN (Lean kernel), EXACT (exact check in Python), "
       "ARGUED (an argument in a named file), CITED, TESTED (float runs on stated data), INPUT (taken, not "
-      "checked). No step here is PROVEN: no Lean theorem states any of H1-H11 for this scheme.")
+      "checked). " + (
+          f"PROVEN here: {', '.join(proven)} for `{SCHEME}`, and H6's extension from the data to every step at a "
+          f"fixed λ, by one Lean theorem, `{thm}`, about the flux Lean reads from the bytes of `{SPEC}`. It is a "
+          "theorem in real arithmetic, not about PyClaw's floating point. The convergence theorem and the run are "
+          "not proven." if proven else
+          "No step here is PROVEN: no Lean theorem states any of H1-H11 for this scheme."))
     w("")
 
     # ---- headline
@@ -271,7 +288,9 @@ def render(res: dict) -> str:
     w("## Inputs (sha256)")
     w("")
     inputs = [SPEC, f"{GEN}/MANIFEST.json", f"{GEN}/numerics_config.json", f"{GEN}/convergence_report.json",
-              f"{GEN}/{SCHEME}.json"] + [s for s, _ in SETUPS] + [ORDER_TRAP,
+              f"{GEN}/{SCHEME}.json"] + ([C.THEOREM_RECORD] + [
+                  f"{C.THEOREM_DIR}/{n}" for n in json.loads((ROOT / C.THEOREM_RECORD).read_text())["sources"]]
+                  if proven else []) + [s for s, _ in SETUPS] + [ORDER_TRAP,
               "research/milestone-burgers/claims.json", "research/milestone-burgers/CLAIMS.md"]
     w("| file | sha256 |")
     w("|---|---|")
@@ -313,7 +332,22 @@ def render(res: dict) -> str:
             w(f"| {h['id']} | {cell(h['hypothesis'])} | {h['status']} | {cell(h['assurance'])} | "
               f"{cell(grade(h))} | {cell(h['reason'])} |")
     w("")
-    w("No step here is PROVEN. The Lean code covers one-step discrete facts and their induction over steps "
+    if proven:
+        w(f"PROVEN: {', '.join(proven)}, by `{thm}`. Lean reads `{SPEC}` itself: a reader and a formula parser, "
+          "written in Lean, take the file's bytes to the row's flux F and the PDE's flux, and the theorem is about "
+          "the real functions those formulas mean. For every real m <= M and λ > 0 with λ·max(|m|, |M|) <= 1 it "
+          "gives H2 (the sum over neighbouring cells changes only by the two end fluxes), H3, H4 on [m, M] with "
+          "constant max(|m|, |M|), H5 on [m, M], and that data in [m, M] stay there at every later step (H6). H2 "
+          "has little content: the spec gives a flux and no separate update, so the flux form is how the update "
+          "is defined (docs/spec-format.md). Real arithmetic throughout, no rounding.")
+        w("")
+        w(f"What was run: `uv run python research/milestone-burgers/check_godunov.py` inserts the bytes of `{SPEC}` "
+          f"and runs Lean; its last recorded run is `{C.THEOREM_RECORD}`. The report uses the record only while the "
+          "spec, the three Lean sources, the toolchain and the Mathlib pin have the recorded sha256. This document "
+          "does not rerun Lean. Trusted: the Lean kernel, Mathlib's definitions, the script that inserts the "
+          "bytes, the record, and that the reader's definitions in SpecReader.lean say what the spec format means.")
+    else:
+        w("No step here is PROVEN. The Lean code covers one-step discrete facts and their induction over steps "
       "(`conserves_of_telescoping` in lean/PhysVerify/Scheme.lean, `tvd_monotone_class_meaning` and "
       "`local_max_principle_monotone_class_meaning` in lean/PhysVerify/Harten.lean, `iterate_le` in "
       "lean/PhysVerify/AllN.lean; CONVERGENCE_SCOPE.md section 5); the report names a Lean theorem for a "
@@ -419,11 +453,13 @@ def render(res: dict) -> str:
       "(CONVERGENCE_SCOPE.md section 2).")
     w("- The √Δx rate of [S] Theorem 2.1 is an upper bound for all BV data, not a prediction. An observed rate near 1 "
       "(step 5) is consistent with it and is not it (CONVERGENCE_SCOPE.md section 4).")
-    w("- Float rounding is not modelled. The link and H10/H11 reason about the scheme in exact arithmetic; "
+    w("- Float rounding is not modelled. " + ("The Lean theorem is about real numbers. " if proven else "") + "The link and H10/H11 reason about the scheme in exact arithmetic; "
       "PyClaw runs in float64 (H10_REDUCTION.md, \"Not covered\").")
     w("- H10 for Riemann data is ARGUED, not checked: u0 is not in L1(R), and the reduction to compact support "
-      "through finite dependence cones is an argument (H10_REDUCTION.md). H4 and H6 also rest on argued steps "
-      "(CONVERGENCE_SCOPE.md section 3).")
+      "through finite dependence cones is an argument (H10_REDUCTION.md). " + (
+          "H4 is proven on each box [m, M], not on all of R; that a box is enough for the cited theorem, since the "
+          "scheme never leaves it, is argued (CONVERGENCE_SCOPE.md section 3)." if "H4" in proven else
+          "H4 and H6 also rest on argued steps (CONVERGENCE_SCOPE.md section 3)."))
     w("- One run is one Δx. COVERED says the theorem's hypotheses hold for that run's configuration; it does not "
       "measure the run's error or decide the refinement.")
     w("- The order-2 default trap: PyClaw's ClawSolver1D defaults to order 2 with a minmod limiter, and to "

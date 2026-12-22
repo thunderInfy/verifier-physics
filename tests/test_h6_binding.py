@@ -59,7 +59,7 @@ def test_borrowed_citation_and_positive_premise(scratch, slug, premise):
     honest = run(slug)
     assert row(honest, premise)["status"] == V.REFUTED
     unsupported(honest, premise)
-    row(cache[slug], "H6")["argued_in"] = row(cache["godunov"], "H6")["argued_in"]
+    row(cache[slug], "H6")["argued_in"] = row(cache["godunov-max-form"], "H6")["argued_in"]
     assert run(slug) == honest
     row(cache[slug], premise).update(row(cache["godunov"], premise))
     forged = run(slug)
@@ -133,11 +133,23 @@ def test_only_current_h6_can_appear(scratch, damage):
     assert h6["level"] == "run" and h6["hypothesis"] == claim
 
 
-def test_supported_induction_needs_neither_cached_citation_nor_h3(scratch):
+@pytest.mark.parametrize("slug", ["godunov", "rusanov"])
+def test_supported_induction_needs_neither_cached_citation_nor_h3(scratch, slug):
     cache, _, run = scratch
-    s = cache["godunov"]
+    s = cache[slug]
     row(s, "H3")["status"] = V.REFUTED
-    del row(s, "H6")["argued_in"]
+    row(s, "H6").pop("argued_in", None)
+    h6 = row(run(slug, dt="0.001"), "H6")
+    if slug == "godunov":
+        assert h6["status"] == V.CERTIFIED and h6["assurance"] == V.LINK and "argued_in" not in h6
+        assert V.THEOREM_RECORD in h6["reason"]
+    else:
+        assert h6["status"] == V.ARGUED and h6["argued_in"] == V.RUN_ARGUED["H6"]
+
+
+def test_without_the_lean_record_the_induction_is_argued(scratch, monkeypatch):
+    _, _, run = scratch
+    monkeypatch.setattr(V, "spec_theorem", lambda sha: None)
     h6 = row(run(), "H6")
     assert h6["status"] == V.ARGUED and h6["argued_in"] == V.RUN_ARGUED["H6"]
 
@@ -154,16 +166,19 @@ def test_refutation_at_data_takes_precedence(scratch, slug):
 
 def test_honest_runs_match_report_and_link_for_all_schemes(scratch):
     cache, setup, run = scratch
-    spec = S.loads((ROOT / "specs/burgers.json").read_bytes())
+    data = (ROOT / "specs/burgers.json").read_bytes()
+    spec, theorem = S.loads(data), V.spec_theorem(S.sha256(data))
     assert len(cache) == 10
     for slug, scheme in cache.items():
         actual = run(slug)
         res = K.link(setup, V.required_for(spec, slug, S.numerics_config(spec)))
-        direct = V.run_rows(scheme, res, K.HYPOTHESIS)
+        direct = V.run_rows(scheme, res, K.HYPOTHESIS, theorem=theorem)
         expected = V.with_per_step(direct, res["config"], spec["system"]["pde"]["flux"])
         assert actual == expected, slug
         h6 = row(actual, "H6")
-        if "argued_in" in row(scheme, "H6"):
+        if slug == "godunov":
+            assert h6["status"] == V.CERTIFIED and "argued_in" not in h6
+        elif "argued_in" in row(scheme, "H6"):
             assert h6["status"] == V.ARGUED and h6["argued_in"] == V.RUN_ARGUED["H6"], slug
         else:
             assert h6["status"] == V.NOT_CERTIFIED and "argued_in" not in h6, slug

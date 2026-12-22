@@ -531,8 +531,7 @@
   },
   {
    "gaps": [
-    "H4: the step from locally Lipschitz (the exact check, by form) to Lipschitz on [min u0, max u0] is argued, through H5 and H6 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
-    "H6: the extension of the CFL condition from the data to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle of a monotone scheme in conservation form, which needs H2 and H5, not H3 (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row).",
+    "H4: the Lean theorem gives the Lipschitz bound on each box of states [m, M], not on all of R (F is quadratic); that the box is enough for the cited theorem is argued: the scheme never leaves it (H6), so F may be changed outside it (research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row).",
     "H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in research/milestone-burgers/H10_REDUCTION.md.",
     "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run mode: the solver link)."
    ],
@@ -546,47 +545,65 @@
      "status": "INPUT"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem spec_godunov_H2_to_H6 (research/milestone-burgers/GodunovSpec.lean.in), kernel-accepted for the flux Lean reads from the bytes of this spec (research/milestone-burgers/GodunovSpec.check.json); real arithmetic, no rounding",
      "hypothesis": "Conservation form: the update is u_j - λ(F(u_j, u_{j+1}) - F(u_{j-1}, u_j)) for one numerical flux F.",
      "id": "H2",
+     "lean": {
+      "cited_in": "assurance",
+      "record": "research/milestone-burgers/GodunovSpec.check.json",
+      "theorem": "BurgersGodunov.Spec.spec_godunov_H2_to_H6"
+     },
      "level": "spec",
-     "reason": "checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0)",
+     "reason": "the spec gives this row a numerical flux F and no separate update; the update is defined from F in this form (docs/spec-format.md), so the form is a definition, not a finding. The theorem states what it gives: over any run of neighbouring cells the sum changes by -lam times F at the right end minus F at the left end. The exact check agrees: checks.conservation: update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)) (assumed: lam = dt/dx != 0)",
      "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem spec_godunov_H2_to_H6 (research/milestone-burgers/GodunovSpec.lean.in), kernel-accepted for the flux Lean reads from the bytes of this spec (research/milestone-burgers/GodunovSpec.check.json); real arithmetic, no rounding",
      "hypothesis": "Consistency: F(u, u) = f(u) for all u.",
      "id": "H3",
+     "lean": {
+      "cited_in": "assurance",
+      "record": "research/milestone-burgers/GodunovSpec.check.json",
+      "theorem": "BurgersGodunov.Spec.spec_godunov_H2_to_H6"
+     },
      "level": "spec",
-     "reason": "checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
+     "reason": "F(u, u) = u^2/2 for every real u, and u^2/2 is the pde.flux Lean reads from the same bytes. The exact check agrees: checks.consistency VERIFIED: F(u,u) - f(u) normalizes to 0",
      "status": "CERTIFIED"
     },
     {
-     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H4 row",
-     "assurance": "argued",
+     "assurance": "Lean theorem spec_godunov_H2_to_H6 (research/milestone-burgers/GodunovSpec.lean.in), kernel-accepted for the flux Lean reads from the bytes of this spec (research/milestone-burgers/GodunovSpec.check.json); real arithmetic, no rounding",
      "hypothesis": "F Lipschitz ([S]: \"Lipschitz continuous\"; [CM] Theorem 1: the same, no interval named).",
      "id": "H4",
+     "lean": {
+      "cited_in": "assurance",
+      "record": "research/milestone-burgers/GodunovSpec.check.json",
+      "theorem": "BurgersGodunov.Spec.spec_godunov_H2_to_H6"
+     },
      "level": "spec",
-     "reason": "shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check); with H5 and H6 the values stay in [min u0, max u0], where local means Lipschitz: that step is argued, not checked",
-     "status": "ARGUED"
+     "reason": "|F(a, b) - F(a', b')| <= max(|m|, |M|)*max(|a - a'|, |b - b'|) for a, b, a', b' in [m, M], every m <= M: Lipschitz on each box of states, not on all of R. The exact check agrees: shockspeed.flux_lipschitz VERIFIED: F is locally Lipschitz by form (exact check)",
+     "status": "CERTIFIED"
     },
     {
-     "assurance": "exact check (exact arithmetic in Python, not Lean)",
+     "assurance": "Lean theorem spec_godunov_H2_to_H6 (research/milestone-burgers/GodunovSpec.lean.in), kernel-accepted for the flux Lean reads from the bytes of this spec (research/milestone-burgers/GodunovSpec.check.json); real arithmetic, no rounding",
      "cfl_range": "lam > 0 and states with lam*|f'(u)| <= 1",
      "hypothesis": "Monotone: H non-decreasing in each argument on the states the run reaches.",
      "id": "H5",
+     "lean": {
+      "cited_in": "assurance",
+      "record": "research/milestone-burgers/GodunovSpec.check.json",
+      "theorem": "BurgersGodunov.Spec.spec_godunov_H2_to_H6"
+     },
      "level": "spec",
-     "reason": "checks.monotonicity: monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1 (c = claims.monotone_cfl = 1); every partial of H is >= 0 on each of 12 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "reason": "for all real m <= M and lam > 0 with lam*max(|m|, |M|) <= 1, the update is non-decreasing in each of its three arguments on [m, M]. The exact check agrees: checks.monotonicity: monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1 (c = claims.monotone_cfl = 1); every partial of H is >= 0 on each of 12 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
      "status": "CERTIFIED"
     },
     {
-     "argued_in": "research/milestone-burgers/CONVERGENCE_SCOPE.md, section 3, H6 row; research/milestone-burgers/MaxPrinciple.lean, MaxPrincipleH6.iterate_mem_Icc (lake env lean, unmeasured)",
      "assurance": "not certified",
      "hypothesis": "CFL: λ·max|f'(u)| ≤ c over [min u0, max u0], the range a monotone conservative scheme keeps.",
      "id": "H6",
      "level": "run",
      "note": "the spec's own shock-study cases (shockspeed.shock_scope_monotone): VERIFIED: every shock-study case is inside the monotone range (structural, exact). A note on the spec's study, not a hypothesis of a run.",
-     "reason": "a run's data and λ decide it (the solver link's cfl_bound line, for a fixed step); the extension to every step is argued for lam > 0 and states with lam*|f'(u)| <= 1 (the H5 row's range), through the maximum principle, which needs H2 and H5, not H3",
+     "reason": "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); the extension to every step is part of the Lean theorem spec_godunov_H2_to_H6 (research/milestone-burgers/GodunovSpec.lean.in), kernel-accepted for the flux Lean reads from the bytes of this spec (research/milestone-burgers/GodunovSpec.check.json); real arithmetic, no rounding: for all real m <= M and lam > 0 with lam*max(|m|, |M|) <= 1, from any data in [m, M] on the whole line, every later step stays in [m, M], so lam*|u| <= 1 at every step",
      "status": "decided per run"
     },
     {
@@ -635,7 +652,7 @@
    "name": "Godunov (exact Riemann solver), Burgers: F = ((p - q + |p + q|)/2)^2/2 with p = max(uL, 0), q = min(uR, 0), the square of max(|p|, |q|) halved; written so on the identities flux-equality-godunov-square-form and flux-equality-godunov-max-form-square-form",
    "slug": "godunov",
    "tested": "research/milestone/scalar-riemann-l1/RESULTS.md (specs in research/milestone/scalar-riemann-l1/specs/): riemann_l1 NOT_REFUTED on the preregistered Riemann cases (shock, one-sided and transonic rarefaction), so converges_to_riemann_solution is NOT_REFUTED (empirical, never VERIFIED). The observed orders in that file are TESTED on those data and grids; none of them is the cited theorem. The study ran this flux in its max form (the row godunov-max-form), equal to this one by the identity flux-equality-godunov-max-form-square-form (VERIFIED, the row's licence). Also TESTED (float, on those data and grids): research/milestone/pyclaw-step/README.md, section 2, ran PyClaw's classic order-1 solver (Python kernel, efix on), whose step equals the godunov row's update cell for cell on that file's 8 exact cases (section 1: TESTED, not a proof), in float64 on its four Riemann problems to T = 1/4 at dt/dx = 2/5, N = 80 to 5120, with a boundary certificate on every row. Its observed L1 errors hold for those data and grids only; none of them is the cited theorem. That run's flux is this row's.",
-   "verdict": "flux-level hypotheses H2-H5 hold under CFL c = 1, H4 through an argued step (the run-level hypotheses are decided per run)"
+   "verdict": "flux-level hypotheses H2-H5 hold under CFL c = 1, by one Lean theorem in real arithmetic, H4 on each box (the run-level hypotheses are decided per run)"
   },
   {
    "gaps": [
