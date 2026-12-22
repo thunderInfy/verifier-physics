@@ -1,9 +1,11 @@
 # Convergence with a variable time step: what theorem, and do its hypotheses hold?
-Note, 2026-12-22. No check, verdict or coverage changes. Real arithmetic; **rounding is not modelled**.
+Note, 2026-12-22. Real arithmetic; **rounding is not modelled**. Items 1 to 3 of the recommendation are built (same day): `os_route`
+in `physverify/solvers/clawpack.py`, shown by the convergence report in run mode.
 
 **Answer.** For Riemann data (one jump), first order, with the entropy fix: **build it**. PyClaw's step control then gives exactly
-the CFL bound the theorem needs. For general data: **state the limit**. The CFL bound fails there: PyClaw's Courant number can be
-smaller than the theorem's, even zero.
+the CFL bound the theorem needs. For general data: **state the limit**. The CFL bound is not guaranteed there: PyClaw's Courant
+number can be smaller than the theorem's, even zero. One family of data breaks the bound; for fixed data on fine grids the
+question is open (B5).
 
 Labels: CITED (a published theorem, read on page images), ARGUED (our proof on paper, no machine check), READ (from the source
 code), TESTED (float runs, which prove nothing about the source), OPEN.
@@ -106,7 +108,7 @@ PyClaw run as in Proposition B with Riemann data. "General" = other L1 ∩ L∞ 
 |---|---|---|---|
 | f and flux locally Lipschitz; flux monotone, consistent | formula of F | holds | with `efix=True` the code's update is (G) |
 | CFL (4.5) at every step | C1 and Prop. B | **argued** (Riemann) | c_n = p_n ≤ 1 |
-| the same, general data | p_n ≤ `cfl_max` | **fails** | p_n can be 0 while c_n is large (B5) |
+| the same, general data | p_n ≤ `cfl_max` | **not guaranteed** | p_n can be 0 while c_n is large; one family of data breaks it, fixed data on fine grids: OPEN (B5) |
 | Δx → 0 and max Δt_n → 0 | the family; Prop. B | argued | Δt_n ≤ Δx/M; for M = 0 the solution is 0 |
 | data in L1 ∩ L∞ ∩ BV | reduction, C2 | argued | Riemann data are not in L1 |
 | start from cell averages | setup | holds / argued | exact if x0 is a face; else an O(Δx) change in L1, which the scheme does not enlarge |
@@ -193,9 +195,14 @@ Smallest list, with the grade each item could reach:
 4. Optional, each **PROVEN**: (4.5) from c_n ≤ 1 (C1); one step of Proposition B; Proposition C as arithmetic about min(`dt_max`,
    κΔx/σ) with cuts. That the source follows these rules stays **ARGUED**.
 
+**Built 2026-12-22: items 1 to 3.** The route also checks λ_n·M ≤ 1 at every logged step (C2 needs it), the family condition of
+C3, κ ≤ `cfl_max` ≤ 1, and M > 0 (for M = 0 the step control does not shrink Δt_n). C2 is written out step by step in
+`H10_REDUCTION.md`, "Unequal time steps". Item 4 is not built.
+
 Items 1 to 3 are enough for one argued route. The limit to state for general data: *PyClaw's accepted Courant number does not
-bound λ_n·max|u^n|, so its step control does not supply the CFL hypothesis of the theorem.* Item 1's first test can still check
-one such run. This says the hypothesis fails, not that convergence fails.
+bound λ_n·max|u^n|, so its step control does not guarantee the CFL hypothesis of the theorem.* Item 1's first test can still
+check one such run. This says the hypothesis is not guaranteed. It says neither that it fails for given data on fine grids
+(OPEN, B5) nor that convergence fails.
 
 ## Doubts
 - [OS]'s proof is partly outlined and partly cited, and (4.5) has a misprint. We rely on the statement as printed. "On any bounded

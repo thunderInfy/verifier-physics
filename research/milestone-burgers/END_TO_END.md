@@ -356,7 +356,7 @@ Not decided (UNKNOWN), and why:
 - BA-08, parts 1 and 3: part 1 is the structure of the exact Riemann solution (a PDE fact); part 3 is convergence, as BA-05 part 3.
 - BA-09, reading A: a definition plus W1 + W2 = uR - uL, true by substitution and saying nothing about the solver; not stated.
 - BA-10, parts 1 and 2; part 3's signs: parts 1 and 2 are PDE facts; part 3's sign conditions are inequalities, which the flux-equality form cannot state.
-- BA-12, parts 1-3: statements about the notebook's efix=True runs and their limit. Part 1 needs a comparison of two runs (or a spec that writes PyClaw's entropy-fixed solver as one flux; none does), part 2 has no measure, part 3 is convergence. The link below shows what is decided for an efix=True run: with PyClaw's variable dt (setup_corrected.py, the notebook's configuration) the run is NOT COVERED by H7, so the cited theorem does not reach the notebook's runs; only the fixed-step variant is COVERED, and that is one run at one Δx, whose data (-1, 1) are not the notebook's (-1, 2).
+- BA-12, parts 1-3: statements about the notebook's efix=True runs and their limit. Part 1 needs a comparison of two runs (or a spec that writes PyClaw's entropy-fixed solver as one flux; none does), part 2 has no measure, part 3 is convergence. The link below shows what is decided for an efix=True run: with PyClaw's variable dt (setup_corrected.py, the notebook's configuration) the run is NOT COVERED by H7, and the report's variable-step route needs literal data, which that setup leaves to its caller. So no cited theorem reaches the notebook's runs here; what is COVERED is one run at one Δx each, whose data (-1, 1) are not the notebook's (-1, 2).
 
 Per claim, today:
 
@@ -425,6 +425,13 @@ NOT COVERED: H7 not met (dt_variable=True, time_integrator='order 2'); H8 not me
 
   Link exit 1.
 - The notebook's own runs are not covered: with PyClaw's default variable dt the link REFUTES H7 (dt_variable) for both named setups, whatever efix is. `cfl_monitor` (and, with variable dt, `per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|.
+- A variable-step run of literal Riemann data has a second route in the convergence report, [OS] Theorem 3 (cited, with argued steps; VARIABLE_DT_STATEMENT.md). For `tests/fixtures/clawpack/setup_variable_step.py` the route says HOLDS, report exit 0; the link on its own still prints exit 1, as H7 is about the fixed-step theorem. The report's summary:
+
+```
+COVERED through [OS] Theorem 3 (Osher & Sanders, Math. Comp. 41 (1983), p. 331) (cited; argued: H10 u0 not in L1(R), reduced to compact support by H11 and a weighted comparison for unequal steps; and that the CFL bound gives the theorem's condition (4.5) and holds on finer grids, research/milestone-burgers/VARIABLE_DT_STATEMENT.md). Convergence only, no rate. Exact on this run's log: dt_n/dx * max|u^n| <= 1 and dt_n/dx * max|u0| <= 1 at all 60 accepted steps (largest about 0.9), and every output time up to T = 1/2 is met. Assumed, the family: dx -> 0 with dt_max, cfl_desired and the output times fixed, and max_steps raised with the grid. Checked exactly: T * max|u0| / cfl_desired = 4503599627370496/8106479329266893 (about 0.555556) < 1, the distance from the jump to the nearer end, so the constant cells suffice on every fine enough grid of the family (argued). Real arithmetic: float rounding is not modelled
+```
+
+  For `setup_corrected.py` the route says REFUSED: grid: num_cells: `N` is a parameter of setup() (default 500): the caller chooses it; initial data: `q_l` is a parameter of setup(): the caller chooses it; `q_r` is a parameter of setup(): the caller chooses it.
 - BA-05 and BA-12 (the runs and their limits) stay UNKNOWN; so do the parts listed in step 6.
 
 ## Findings against the expected verdicts

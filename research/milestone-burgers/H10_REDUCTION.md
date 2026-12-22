@@ -5,7 +5,8 @@ Hypothesis wording as cited in [S]; [CM] Theorem 1 (read on page images) has the
 The arithmetic parts (where x0 sits on the grid, N, the two cone widths, whether each cone stays in the window) are decided exactly by `data_class` in
 physverify/solvers/clawpack.py
 (`_h10_l1`, `_h10_cells`, with `hypotheses.dependence_cones` and `hypotheses.cell_place`). The rest of this note
-is the argument those decisions feed.
+is the argument those decisions feed. It is written for a fixed time step; the section "Unequal time steps" (2026-12-22)
+has the version for a variable one.
 
 ## What [S] asks of the data
 
@@ -105,6 +106,93 @@ s·T = 3/2 > 1 = x0 − L, with H11 CERTIFIED (test `test_h10_data_class_cases`,
 Constant data (a = b) have no jump: the run and the entropy solution are that constant, and the cones constrain
 nothing (step 2 still makes the data compactly supported). For a = b = 0, u0 is in L1 and nothing is argued.
 
+## Unequal time steps (ARGUED)
+
+Added 2026-12-22, for a run with PyClaw's variable step (route `os_route` in physverify/solvers/clawpack.py). Everything in
+this section is **argued**: our proof on paper, no machine check. We have not looked for a printed version. It replaces
+step 2 of the argument above, whose radius R rests on a fixed λ. Real arithmetic: float rounding is not modelled.
+
+**Setting.** Burgers, F the Godunov flux, u0 = a left of x0 and b right of it, M = max(|a|, |b|) > 0, a uniform grid on the whole
+line with cell centres x_i. Steps Δt_n > 0, not necessarily equal, with sum T, and λ_n = Δt_n/Δx. Assumed at every step:
+**λ_n·M ≤ 1**. This is the global CFL bound, on max|u0| and not on the current values. The route checks it on the logged steps.
+On finer grids it is Proposition B of VARIABLE_DT_STATEMENT.md.
+
+**Claim.** If the scheme converges from every initial datum in L1 ∩ L∞ ∩ BV (this is what [OS] Theorem 3 gives, cited), then it
+converges from u0 too, in L1 on bounded sets of (x, t), 0 ≤ t ≤ T, to the entropy solution from u0. No rate is claimed.
+
+1. **Two runs with the same steps.** Fix R > 0. Let v0 = u0 where |x − x0| ≤ R, and 0 elsewhere. v0 is in L1 ∩ L∞ ∩ BV and |v0| ≤ M.
+   Let u_i^n and v_i^n be the runs from the cell averages of u0 and v0, both with the *same* Δt_n. For
+   H(p, q, r) = q − λ_n [F(q, r) − F(p, q)], λ_n·M ≤ 1 makes H non-decreasing in each argument on [−M, M]. It also
+   maps [−M, M]³ into [−M, M], because H(c, c, c) = c. So |u_i^n| ≤ M and |v_i^n| ≤ M for all n, by induction.
+
+2. **One step of the difference.** Write ∨ for the larger and ∧ for the smaller of two numbers, and d_i^n = |u_i^n − v_i^n| =
+   u_i^n ∨ v_i^n − u_i^n ∧ v_i^n. As H is monotone, H at the three values u ∨ v is at least u_i^{n+1} and at least v_i^{n+1}. H at the
+   three values u ∧ v is at most both. Subtract:
+
+       d_i^{n+1} ≤ d_i^n − λ_n (G_{i+1/2} − G_{i−1/2}),
+       G_{i+1/2} = F(u_i ∨ v_i, u_{i+1} ∨ v_{i+1}) − F(u_i ∧ v_i, u_{i+1} ∧ v_{i+1})   (all at step n).
+
+3. **The flux of the difference.** On [−M, M], F is Lipschitz with constant M in each argument: F(l, r) =
+   max(max(l, 0)²/2, min(r, 0)²/2) is a maximum of two terms, each depending on one argument with slope at most M. Changing one
+   argument at a time gives |G_{i+1/2}| ≤ M (d_i^n + d_{i+1}^n).
+
+4. **The weight.** Let α > 0 and g_i = exp(−α|x_i − x0|). Neighbouring centres are Δx apart, so g_i and g_{i+1} differ by a factor
+   between e^{−αΔx} and e^{αΔx}. Hence
+
+       |g_{i+1} − g_i| ≤ (e^{αΔx} − 1) min(g_i, g_{i+1}) ≤ αΔx e^{αΔx} min(g_i, g_{i+1}),
+   the last step because e^y − 1 ≤ y e^y for y ≥ 0.
+
+5. **Summation by parts.** Let S_n = Σ_i g_i d_i^n. It is finite, as Σ g_i converges and d_i^n ≤ 2M. G is bounded too, so all sums
+   below converge absolutely and no end term is left:
+
+       Σ_i g_i (G_{i+1/2} − G_{i−1/2}) = −Σ_i G_{i+1/2} (g_{i+1} − g_i).
+   Multiply step 2 by g_i and add. With steps 3 and 4, and min(g_i, g_{i+1}) at most either weight,
+
+       S_{n+1} ≤ S_n + λ_n Σ_i |G_{i+1/2}| |g_{i+1} − g_i|
+               ≤ S_n + λ_n M αΔx e^{αΔx} Σ_i (g_i d_i^n + g_{i+1} d_{i+1}^n)
+               = (1 + 2αM e^{αΔx} Δt_n) S_n,      since λ_n Δx = Δt_n.
+
+6. **All steps.** As 1 + y ≤ e^y, the product of the factors up to any step is at most exp(2αM e^{αΔx} ΣΔt_n) ≤
+   exp(2αM e^{αΔx} T). **Only ΣΔt_n = T enters.** The number of steps N does not, and neither does a lower bound on Δt_n.
+
+7. **The start.** d_i^0 ≤ M, and d_i^0 = 0 unless cell i reaches beyond distance R from x0, which needs |x_i − x0| ≥ R − Δx/2. Take
+   R > Δx/2. On each side of x0 these centres are Δx apart, so with a geometric sum
+
+       Δx S_0 ≤ 2M e^{−α(R − Δx/2)} Δx/(1 − e^{−αΔx}) ≤ (2M/α) e^{−α(R − 3Δx/2)},
+   using αΔx/(1 − e^{−αΔx}) ≤ e^{αΔx}.
+
+8. **On a fixed interval.** Let L > 0. Where |x_i − x0| ≤ L, g_i ≥ e^{−αL}. So for every step n up to T
+
+       Δx Σ_{|x_i − x0| ≤ L} d_i^n ≤ (2M/α) exp(−α(R − L − 3Δx/2) + 2αM e^{αΔx} T).
+   Take α = 1, say. For Δx ≤ 1 the right side is at most a constant (depending on M, L and T) times e^{−R}. So it goes to 0 as
+   R → ∞, uniformly in the grid, in the steps and in n.
+
+9. **The entropy solutions.** Let u and v be the entropy solutions from u0 and v0. By finite propagation speed (step 3 of the
+   argument above, standard and not checked here), u = v where |x − x0| ≤ L and t ≤ T, once R ≥ L + M·T.
+
+10. **The limit.** On |x − x0| ≤ L, 0 ≤ t ≤ T, the L1 error of the run from u0 is at most (the two runs' distance, step 8) + (the L1
+    error of the run from v0) + (the distance of u and v, 0 for R large). Given ε, first fix R so that the first term is below ε
+    on every grid with Δx ≤ 1 and the third is 0. For that R the theorem applies to v0: |v_i^n| ≤ M and λ_n·M ≤ 1, so its CFL condition
+    holds at every step. The second term goes to 0 as Δx → 0. As ε was arbitrary, the run from u0 converges. ∎
+
+**From the whole line to the window.** Step 1 of the argument above (H11) counts steps and never uses that they are equal. Within
+one step every cell uses the same Δt_n. So the bounded run is the whole-line run while N, the number of accepted steps, is at
+most the number of constant cells on each side of x0. For one run the route reads N from the step log. For a family it asks,
+exactly and strictly, T·M/κ < the distance from x0 to each end (κ = `cfl_desired`; VARIABLE_DT_STATEMENT.md, C3). With `dt_max`, κ
+and the output times fixed, this gives enough constant cells on every fine enough grid.
+
+**Cell averages.** Step 6 of the argument above works step by step: its L1 contraction needs each step monotone, not equal steps.
+The O(Δx) change of the starting data stays O(Δx). This is enough for convergence, and we claim no rate.
+
+**Worked example: tests/fixtures/clawpack/setup_variable_step.py.** a = −1, b = 1, x0 = 0 (a cell face), window [−1, 1], Δx = 1/100,
+T = 1/2, κ = 0.9, N = 60 logged accepted steps.
+
+- Scheme cone: N·Δx = 60/100 = 0.6 on each side. PDE cone: M·T = 1/2. Both lie in the window.
+- `bc_certificate` with the logged N: 60 ≤ 100 constant cells on each side.
+- Family condition: T·M/κ ≈ 0.5556 < 1.
+
+The report says COVERED through [OS] Theorem 3, with this section as the argued part.
+
 ## Worked example: tests/fixtures/clawpack/setup_fixed_step.py
 
 a = −1, b = 1, x0 = 0, window [L, U] = [−1, 1], M = 200 cells, Δx = 1/100, Δt = 1/200, λ = 1/2, T = 1/2,
@@ -125,7 +213,8 @@ run".
 - Periodic boundaries: the data live on a torus, outside R (UNRESOLVED). So is a boundary condition not read as a
   named PyClaw BC (a raw number such as 2.0 may be periodic to PyClaw).
 - Data other than literal Riemann data (UNRESOLVED: the setup reader reads only those).
+- With a variable step: data whose run does not keep λ_n·max|u0| ≤ 1, and any rate.
 - A certificate that is not CERTIFIED, N not resolved, or a cone leaving the window (UNRESOLVED).
 - Float rounding of the run (not modelled), and the refinement itself (one run is one Δx; step 2 only shows that
-  the reduction is uniform in Δx at fixed λ).
+  the reduction is uniform in Δx at fixed λ, and "Unequal time steps" that it is uniform in the grid and the steps).
 - Any first-order rate when x0 lies inside a cell or at its centre (step 6).

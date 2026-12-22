@@ -1,6 +1,7 @@
 # Variable Δt: primary-source theorem quotes (H7, adaptive Clawpack run)
 
-Written 2026-12-18. Reading and quoting only: no verdict, code, test or coverage changes here.
+Written 2026-12-18. Reading and quoting only. The coverage question at the end was settled on 2026-12-22: a route that cites
+[OS] Theorem 3 is built (section "Coverage proposal").
 
 The run in question is the adaptive Clawpack setup of CONVERGENCE_SCOPE.md §3 ("Variable Δt"):
 tests/fixtures/clawpack/setup_variable_step.py, Riemann data u0 = −1 for x ≤ 0, 1 for x > 0 on [−1, 1], 200 cells
@@ -251,30 +252,32 @@ numerical flux: H4. u_0 ∈ L1 ∩ L∞: H10. ℝ^N: H11. Fixed λ: H7. This is 
 
 | candidate | variable dt in theorem? | λ hypothesis | 1D CFL constant (Godunov, Burgers) | other hypotheses vs H-rows | usable for cfl 0.9 |
 |---|---|---|---|---|---|
-| [OS] Thm 3 | yes: Δt^n varies with n (and locally in space, via 𝒞^n) | bounded above only, locally, per step: (4.5) (for Godunov, Remark 2's (4.7) Λ_j^n\|f'(u)\| ≤ 1 on neighbouring values); no lower bound; Δ = max(Δx_j, Δt^n) → 0 | 1, local: max_j c_n ≤ 1 per step, H7v's c_n (run: ≈ 0.9) | H1, H3, H4, H5, H9 as for the fixed run; L∞ ∩ L1 ∩ BV data by cell averaging (§4, not inside the theorem): H10; whole line: H11; the family Δ → 0: (c) | only if H10's L1 reduction and H11's certificate are decided for a variable step |
-| [Sa] Thm III | yes: Δt^n = \|t^{n+1} − t^n\| | bounded above only: Λ^x = max_{j,n} Δt^n/Δx_j in (2.4), "uniformly as δ → 0"; no lower bound | 1, global: (2.4) ⇔ max c_n* ≤ 1, H7v's starred form (run: ≈ 0.90000000000000013) | H2-H5, H8, H9; L1 ∩ L∞ ∩ BV data, T_δ cell averages: H10; ℝ^2 (ℝ, our 1D reading of "We lose no generality"): H11; uniformity in δ: (c) | only if H10's L1 reduction and H11's certificate are decided for a variable step |
+| [OS] Thm 3 | yes: Δt^n varies with n (and locally in space, via 𝒞^n) | bounded above only, locally, per step: (4.5) (for Godunov, Remark 2's (4.7) Λ_j^n\|f'(u)\| ≤ 1 on neighbouring values); no lower bound; Δ = max(Δx_j, Δt^n) → 0 | 1, local: max_j c_n ≤ 1 per step, H7v's c_n (run: ≈ 0.9) | H1, H3, H4, H5, H9 as for the fixed run; L∞ ∩ L1 ∩ BV data by cell averaging (§4, not inside the theorem): H10; whole line: H11; the family Δ → 0: (c) | yes, for Riemann data: built 2026-12-22 (H10's L1 reduction argued, H11 with the logged step count) |
+| [Sa] Thm III | yes: Δt^n = \|t^{n+1} − t^n\| | bounded above only: Λ^x = max_{j,n} Δt^n/Δx_j in (2.4), "uniformly as δ → 0"; no lower bound | 1, global: (2.4) ⇔ max c_n* ≤ 1, H7v's starred form (run: ≈ 0.90000000000000013) | H2-H5, H8, H9; L1 ∩ L∞ ∩ BV data, T_δ cell averages: H10; ℝ^2 (ℝ, our 1D reading of "We lose no generality"): H11; uniformity in δ: (c) | the same reductions would serve; not built, [OS] is the one cited |
 | [CCL] Thm 2.1 | no (uniform t_n = nτ); a remark says it "remains true for nonuniform time-discretizations satisfying the standard restrictions", unstated | τ bounded above and below, (2.1) h/γ ≤ τ ≤ γh | 1/2 (p_K = 2 in 1D, (2.7)) | H2-H5; BV ∩ L∞ (no L1, local estimate on A_t): H10; mesh (2.1)-(2.3): the uniform grid | no (0.9 > 1/2; τ fixed in the theorem) |
 | [CM] Thm 1 | no | fixed λ^x | 1 ((1.2), λ max\|f'\| ≤ 1 on [a, b]) | H2-H6, H10, H11; fixed λ: H7 | no (the run has no fixed λ) |
 
 ## Does a cited theorem cover the run?
 
-Not today. Two primary sources do cover the time-step part at CFL 1: [Sa] Theorem III, whose CFL condition (2.4) for
+Yes, since 2026-12-22, for Riemann data and with argued steps: [OS] Theorem 3. Two primary sources cover the time-step part at CFL 1: [Sa] Theorem III, whose CFL condition (2.4) for
 the Godunov flux of Burgers is max c_n* ≤ 1, decided exactly by H7v's starred form, and [OS] Theorem 3, whose local
 condition is H7v's c_n ≤ 1 per step (via Remark 2, a remark, for the reduction to |f'|). Neither asks for a fixed λ or
 a lower bound on Δt^n, so a short clipped final step does not matter, unlike [V] (1.11). Both require u_0 ∈ L∞ ∩ L1 ∩
 BV on the whole line with cell-average initial values. The run's Riemann data (−1, 1) are not in L1, and the run has a
 finite domain with extrapolation boundaries. For the fixed run the link closes that gap with H10's argued reduction
-(H10_REDUCTION.md, cones at fixed λ) and H11's `bc_certificate` (N = T/Δt). Both are built for a fixed Δt, and for the
-variable run the link leaves them undecided (NOT CERTIFIED). So the hypotheses our link decides do not yet include
-everything [Sa] or [OS] needs, and **NOT COVERED stays**. A proposal to close the gap follows in the next section.
+(H10_REDUCTION.md, cones at fixed λ) and H11's `bc_certificate` (N = T/Δt). For the variable run the convergence report
+does the same in its second route: H11 with N = the logged accepted steps, and H10 by the comparison in H10_REDUCTION.md,
+"Unequal time steps". The report then says COVERED through [OS] Theorem 3. The link on its own still says NOT COVERED: it
+decides the fixed-step theorem, and it runs nothing, so it has no step log.
 The reading also has a limit: [Sa] prints its theorems for ℝ^2, and our 1D reading rests on its "We lose no generality by
 doing this" and on its proofs, which are partly written in 1D (section [Sa]).
 
-## Coverage proposal (not implemented)
+## Coverage proposal (2026-12-18; replaced by a built route, 2026-12-22)
 
-A proposal only: no code, test, verdict or coverage changes. Its aim is to let the variable run be COVERED (argued)
-the way the fixed run is, with [Sa] Theorem III in place of [CM]/[S] for the time steps. Every step below is to be
-built and checked first. Until then the run stays NOT COVERED.
+**Status.** Built, with [OS] Theorem 3 in place of [Sa] Theorem III: `os_route` in physverify/solvers/clawpack.py and
+`with_os_route` in physverify/spec/convergence.py. The reasons are in VARIABLE_DT_STATEMENT.md. Item by item: 1 built; 2 built;
+3 **outdated**, corrected in place below; 4 replaced ([OS] is cited, [Sa] is not used); 5 built with [OS]'s local bound, plus the
+global bound that the reduction needs. The text below is the proposal as written, except item 3. It is kept as a record.
 
 1. **H11 for a variable step.** The `bc_certificate` proof (physverify/solvers/hypotheses.py, module docstring) counts
    steps. It asks that each step update cell i from cells i − 1, i, i + 1 by the same floating-point operations at
@@ -288,7 +291,11 @@ built and checked first. Until then the run stays NOT COVERED.
    cones are computed as now, with N from the log. Scheme cone: N·Δx = 60 · 1/100 = 0.6. PDE cone: max|f'|·T = 1 · 1/2
    = 0.5. Both lie inside [−1, 1] on each side of x0 = 0. Then `data_class` can be decided for the variable run, as
    it is for the fixed run: L∞ and BV exactly, L1 argued.
-3. **Step 2 of the reduction needs a family hypothesis.** It fixes R > (U − L) + T/λ, "one R [for] every Δx of a
+3. **Step 2 of the reduction needs a family hypothesis.** *Corrected 2026-12-22: it does not need N_h·Δx_h bounded. A weighted
+   comparison of the two runs uses only ΣΔt_n = T (H10_REDUCTION.md, "Unequal time steps"). PyClaw's steps keep N_h·Δx_h bounded
+   anyway for Riemann data with `dt_max`, `cfl_desired` and the output times fixed (VARIABLE_DT_STATEMENT.md, C2). The family
+   does need a condition for the finite domain, T·M/`cfl_desired` < the distance from x0 to each end (C3), which the route
+   checks. The old text:* It fixes R > (U − L) + T/λ, "one R [for] every Δx of a
    refinement at that λ". For a variable step the bound becomes R > (U − L) + sup_h N_h·Δx_h over the refinement
    family. [Sa] puts no lower bound on Δt^n, so a family whose steps shrink faster than Δx has N_h·Δx_h → ∞, and no one
    R works. The reduction therefore needs its own hypothesis: N_h·Δx_h bounded over the family (for instance, Δt_n/Δx
@@ -307,7 +314,7 @@ built and checked first. Until then the run stays NOT COVERED.
    (`cfl_bound`, fixed ratio) would be replaced by H7v's starred form on that route. The hypotheses shared with the
    fixed run (H1-H5, H8, H9) are unchanged.
 
-Doubts to settle before any of this is built:
+Doubts listed on 2026-12-18 (the 1D reading and the global speed of [Sa] no longer matter, as [OS] is 1D and local):
 
 - ~~The formulas read in OCR only: [Sa] (2.4) (≤ or <), its u_0 class and Theorem IV, and [OS] (4.5)-(4.7).~~ Settled
   2026-12-22 on page images: (2.4), (4.5) and (4.7) are all printed with ≤, the class is L1 ∩ L∞ ∩ BV, and Theorem IV's

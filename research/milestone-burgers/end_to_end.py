@@ -43,6 +43,7 @@ SETUPS = [
     (f"{FIX}/setup_fixed_step_no_efix.py", "setup_fixed_step.py with efix=False; nothing else changed"),
 ]
 ORDER_TRAP = f"{FIX}/setup_default_order.py"
+VARIABLE = f"{FIX}/setup_variable_step.py"     # literal Riemann data (-1, 1) with PyClaw's variable dt
 
 # What the brief expected each run to give (the milestone's stated expectation), and the efix the setup writes.
 EXPECT = {
@@ -76,7 +77,7 @@ def run_all() -> dict:
     from physverify.spec import __main__ as spec_cli
 
     out = {"regen": capture(spec_cli.main, [SPEC, "--check"]), "setups": {}, "flux": []}
-    for setup, _ in SETUPS + [(ORDER_TRAP, "")]:
+    for setup, _ in SETUPS + [(ORDER_TRAP, ""), (VARIABLE, "")]:
         code, text = capture(K.main, [setup, "--spec", SPEC])
         ccode, js = capture(C.main, [SPEC, "--scheme", SCHEME, "--run", setup, "--json"])
         out["setups"][setup] = {"exit": code, "text": text, "conv_exit": ccode, "conv": json.loads(js)}
@@ -194,9 +195,10 @@ UNKNOWN = [
     ("BA-12", "parts 1-3", "statements about the notebook's efix=True runs and their limit. Part 1 needs a "
      "comparison of two runs (or a spec that writes PyClaw's entropy-fixed solver as one flux; none does), part 2 "
      "has no measure, part 3 is convergence. The link below shows what is decided for an efix=True run: with "
-     "PyClaw's variable dt (setup_corrected.py, the notebook's configuration) the run is NOT COVERED by H7, so "
-     "the cited theorem does not reach the notebook's runs; only the fixed-step variant is COVERED, and that is "
-     "one run at one Δx, whose data (-1, 1) are not the notebook's (-1, 2)"),
+     "PyClaw's variable dt (setup_corrected.py, the notebook's configuration) the run is NOT COVERED by H7, and "
+     "the report's variable-step route needs literal data, which that setup leaves to its caller. So "
+     "no cited theorem reaches the notebook's runs here; what is COVERED is one run at one Δx each, "
+     "whose data (-1, 1) are not the notebook's (-1, 2)"),
 ]
 
 
@@ -472,6 +474,16 @@ def render(res: dict) -> str:
     w("- The notebook's own runs are not covered: with PyClaw's default variable dt the link REFUTES H7 "
       "(dt_variable) for both named setups, whatever efix is. `cfl_monitor` (and, with variable dt, "
       "`per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|.")
+    var, own = S[VARIABLE], S[f"{FIX}/setup_corrected.py"]
+    vrun, orun = (x["conv"]["schemes"][0]["run"] for x in (var, own))
+    w(f"- A variable-step run of literal Riemann data has a second route in the convergence report, [OS] Theorem 3 "
+      f"(cited, with argued steps; VARIABLE_DT_STATEMENT.md). For `{VARIABLE}` the route says {vrun['route']['verdict']}, report "
+      f"exit {var['conv_exit']}; the link on its own still prints exit {var['exit']}, as H7 is about the fixed-step theorem. The "
+      "report's summary:")
+    w("")
+    L.extend(fence(vrun["summary"]))
+    w("")
+    w(f"  For `setup_corrected.py` the route says {orun['route']['verdict']}: {'; '.join(orun['route']['reasons'])}.")
     w("- BA-05 and BA-12 (the runs and their limits) stay UNKNOWN; so do the parts listed in step 6.")
     w("")
 
