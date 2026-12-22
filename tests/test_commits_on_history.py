@@ -111,6 +111,13 @@ OFF_HISTORY = {
                 "held file by sha256 and tests/test_g1enc_prereg.py checks those, never this commit"),
     "55ef26e": ("research/next-paper/g1enc-referee/arm-10ii/PREREG-10ii.md: the rev3 text the team signed, on a work "
                 "branch; the merge gate rebased it to fa564115 (same folder tree 7b8e5d7b)"),
+    "bb460a8": ("research/numspec-semantics/rational-mixed-precision/README.md, table 'Source trees': the original tip of "
+                "rational-proposal-ties, a direct child of d25ff898; the change was applied to the shared tip as "
+                "3110349f, and the README gives the directory tree 7177a6fc that both have"),
+    "d67004d": ("research/numspec-semantics/rational-shared-precision/README.md, table 'Reviewed inputs': the original "
+                "commit of rational-proposal-rounding, before its local transfer as 37a162db (same tree 27237669)"),
+    "1f64c97": ("research/numspec-semantics/rational-shared-precision/README.md, table 'Reviewed inputs': the original "
+                "commit of rational-grid-cut, before its local transfer as d25ff898 (same tree f4c0d6ae)"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
