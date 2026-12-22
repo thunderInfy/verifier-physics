@@ -92,8 +92,8 @@ theorem defined {g : ℝ} {U1 U2 U3 : State} (h : p.Admissible g U1 U2 U3) : p.D
 
 /-! ## The target -/
 
-/-- **OPEN. This is a definition of a statement, not a theorem.** One step of the scheme in the file keeps the depth
-positive up to the CFL number 333/400. Nothing in this directory proves it. -/
+/-- This is a definition of a statement, not a theorem. Whether it is proved is recorded in RESULTS.md. The statement: one
+step of the scheme in the file keeps the depth positive up to the CFL number 333/400. -/
 def OpenTarget : Prop := p.LowerBound (333 / 400)
 
 #print axioms reads
