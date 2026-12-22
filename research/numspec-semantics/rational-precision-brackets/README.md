@@ -63,21 +63,22 @@ on $[E+2r,L)$.
 
 A cutoff requires agreement on every witness at every precision from
 that point up. Write [$S_{406}=\mathtt{spurious406Guard}$](../rational-range-422/Range406Spurious.lean#L3)
-$=E+9/2^{111}=E+3r/4$, $T_{406}=S_{406}+2^{-215}$ and
+$=E+9/2^{111}=E+3r/4$, $T_{406}=S_{406}+2^{-215}$,
+$R_{406}=S_{406}+2^{-133}$ and
 [`range424Next`](../rational-range-424/Range424Contact.lean#L3)
 $=Q=L+8070558/2^{114}$. With $\mathrm{Low}=\mathtt{movingLowB}$ we have
 
 $$
-E<A<S_{406}<T_{406}<E+r<E+2r<L<Q<\mathrm{Low}<H_1.
+E<A<S_{406}<T_{406}<R_{406}<E+r<E+2r<L<Q<\mathrm{Low}<H_1.
 $$
 
 | Guard | Least agreeing precision | Least uniform cutoff |
 | --- | --- | --- |
-| $B\le c<J$ | $[235,405]$ | $[235,422]$ excluding 406 |
-| $J\le c<G$ | $[320,405]$ | $[320,422]$ excluding 406 |
-| $G\le c<S_{406}$ | **405** | 405 or $[407,422]$ |
-| $S_{406}\le c<T_{406}$ | **405** | $[407,422]$ |
-| $T_{406}\le c<E+r$ | $[405,422]$ excluding 406 | $[407,422]$ |
+| $B\le c<J$ | $[235,405]$ | $[235,405]$ |
+| $J\le c<G$ | $[320,405]$ | $[320,405]$ |
+| $G\le c<S_{406}$ | **405** | **405** |
+| $S_{406}\le c<R_{406}$ | **405** | **407** |
+| $R_{406}\le c<E+r$ | $[405,422]$ excluding 406 | $[407,422]$ |
 | $E+r\le c<E+2r$ | **423** | [**423**](../rational-range-423/Range423Agreement.lean#L39) |
 | $E+2r\le c<Q$ | **424** | [**424**](../rational-range-424/Range424Next.lean#L12) |
 
@@ -90,12 +91,12 @@ $E+2r$ respectively, with failure at equality. The
 [424-bit extension](../rational-range-424/Range424Next.lean#L3) includes
 $L$ and requires $c<Q$.
 
-[Agreement at 405](../rational-range-405/README.md) holds for every $c<T_{406}$.
-`compactDyadic_405_through_guard` covers $c\le S_{406}$ and
-`compactDyadic_405_distinct` covers $S_{406}\le c<T_{406}$.
-Combining this with [`compactDyadic_spurious_lower`](PrecisionBrackets.lean#L12)
-gives [`compactDyadic_405_least`](../rational-range-405/Range405Least.lean#L3).
-The least positive agreeing precision is 405 on $[G,T_{406})$.
+For every $c<S_{406}$, [405 through 421 agree](../rational-range-405/Range405TailAgreement.lean#L38-L40).
+Together with the bound from 422 this makes 405 a cutoff, even below $G$.
+From $G$ onward, [the lower bound](PrecisionBrackets.lean#L12-L17) excludes
+smaller precisions. The [exact sets](../rational-range-405/Range405TailSets.lean#L3-L48)
+contain every $p\ge405$ on $[G,S_{406})$. On $[S_{406},R_{406})$, only
+406 drops out of the precision set, so the cutoffs start at 407.
 
 No rational guard has 406 as its least uniform cutoff.
 Below $S_{406}$, agreement at 405 extends any tail starting at 406
@@ -108,12 +109,12 @@ exactly when $c\ge S_{406}$. From that guard on, the
 [pair's least cutoff](../rational-range-422/Range406Tail.lean#L64) is 407,
 so this pair agrees at every $p\ge407$. The failure at 406 forces
 [every uniform cutoff](../rational-range-422/Range406Spurious.lean#L49)
-to be at least 407. Thus the minima differ on $[S_{406},T_{406})$ by
-[`compactDyadic_405_minima`](../rational-range-405/Range405Least.lean#L14).
-The table follows the theorem's strict upper bound $T_{406}$.
-A [separate deduction outside the replay](../rational-range-405/README.md#agreement-beyond-the-grid-cell)
-extends the bounds in the $[S_{406},T_{406})$ row to
-$T_{406}\le c<S_{406}+2^{-133}$.
+to be at least 407. The [earlier result](../rational-range-405/Range405Least.lean#L14-L20)
+bounds the least cutoff on $[S_{406},T_{406})$. The
+[transfer of both sets](../rational-range-405/Range405GuardSets.lean#L81-L84)
+includes $T_{406}$ and stops before $R_{406}$. The
+[exact minima](../rational-range-405/Range405TailSets.lean#L50-L60) use
+agreement on all witnesses throughout that wider cell.
 
 On $[Q,\mathrm{Low})$, the [five first failures](../rational-range-424/README.md#first-failures-over-rational-guards)
 at 424 through 428 determine both minima. For 424 through 426, the

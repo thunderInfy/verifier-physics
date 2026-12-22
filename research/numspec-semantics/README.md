@@ -167,13 +167,12 @@ that point up. Write `r = 3/2^109`, `E = r · first428Lower`,
 `L = E + 1027001r` and
 [`Q = range424Next = L + 8070558/2^114`](rational-range-424/Range424Contact.lean#L3).
 
-For the 405-bit result, write `G = earlySpuriousGuard`,
-`S₄₀₆ = spurious406Guard = E + 3r/4` and `T₄₀₆ = S₄₀₆ + 2^(−215)`.
-[405 bits suffice](rational-range-405/README.md) for every **c < T₄₀₆**.
-For **G ≤ c < T₄₀₆**, [405 is the least positive agreeing precision](#bounds-for-one-precision).
-On **S₄₀₆ ≤ c < T₄₀₆** the two minima differ. A
-[false drop at 406 bits](rational-range-422/Range406Spurious.lean#L49)
-forces every uniform cutoff to be at least 407 for c ≥ S₄₀₆.
+Write `G = earlySpuriousGuard`, `S₄₀₆ = spurious406Guard = E + 3r/4`
+and `R₄₀₆ = S₄₀₆ + 2^(−133)`. For **G ≤ c < R₄₀₆**, the
+[least agreeing precision is 405](rational-range-405/README.md).
+Within that interval the least uniform cutoff rises from **405 to 407**
+at S₄₀₆, where one pair first gives a
+[false drop at 406 bits](rational-range-422/Range406Spurious.lean#L26-L30).
 For **c < E + r**, [every p ≥ 422 agrees](rational-range-422/Range422Agreement.lean#L27).
 
 The first failing guards at
@@ -186,7 +185,9 @@ Write `Low = movingLowB`,
 | Guarantee and replay | Least p | Range proved for each rational c |
 | --- | --- | --- |
 | [Rounded and exact refutation checks agree on every witness (λ,u,v)](rational-state-classification/README.md#pinned-offline-replay) | **214** | 1/4 ≤ c ≤ C |
-| [Verdict agreement on every witness at one precision](rational-range-405/Range405Least.lean#L3) | **405** | G ≤ c < T₄₀₆ |
+| [Verdict agreement and uniform cutoff](rational-range-405/Range405TailSets.lean#L50-L60) | **405** | G ≤ c < S₄₀₆ |
+| [Verdict agreement at one precision](rational-range-405/Range405TailSets.lean#L3-L5) | **405** | S₄₀₆ ≤ c < R₄₀₆ |
+| [Uniform cutoff](rational-range-405/Range405TailSets.lean#L29-L31) | **407** | S₄₀₆ ≤ c < R₄₀₆ |
 | [Verdict agreement and uniform cutoff](rational-range-423/Range423Agreement.lean#L39) | **423** | E + r ≤ c < E + 2r |
 | [Verdict agreement and uniform cutoff](rational-range-424/Range424Next.lean#L12) | **424** | E + 2r ≤ c < Q |
 | [Verdict agreement and uniform cutoff](rational-paired-verdict/README.md#precision-minima) | **427** | Low ≤ c ≤ 1/2 and c < F₄₂₇ |
@@ -512,14 +513,14 @@ At 235 bits the checker detects that decrease. For the
 * `E = r · N₃ = 259614842926741381426524816461007/2^109` and `L = r · (N₃ + 1,027,001)`
 * `J = middleSpuriousGuard = E − 2745343095267/2^111` and `G = earlySpuriousGuard = E − 25/2^111`
 * `A = asymmetricGuard = E + 2^(−109)`
-* [`S₄₀₆ = spurious406Guard = E + 3r/4`](rational-range-422/Range406Spurious.lean#L3) and `T₄₀₆ = S₄₀₆ + 2^(−215)`
+* [`S₄₀₆ = spurious406Guard = E + 3r/4`](rational-range-422/Range406Spurious.lean#L3), `T₄₀₆ = S₄₀₆ + 2^(−215)` and `R₄₀₆ = S₄₀₆ + 2^(−133)`
 * `Q = L + 8070558/2^114` and `C₁ = pairOneB = r · Nₘₐₓ`
 * `Low = movingLowB = E + 25087150853441r`
 * `H₁ = movingOneB = E + 305989458170013r` and `K = movingThreeB = E + 2210686588124876r`.
 
-The guards satisfy **B < J < G < 2/5 < D < E < A < S₄₀₆ < T₄₀₆ < E + r < E + 2r < L < Q < F₄₂₇ ≤ F ≤ H₁ < K < C₁ < C₇ < 21/50 < 1/2**.
+The guards satisfy **B < J < G < 2/5 < D < E < A < S₄₀₆ < T₄₀₆ < R₄₀₆ < E + r < E + 2r < L < Q < F₄₂₇ ≤ F ≤ H₁ < K < C₁ < C₇ < 21/50 < 1/2**.
 Within this chain, the earlier products satisfy
-**E + 2^(−110) < A < E + 3/2^110 < S₄₀₆ < T₄₀₆ < E + r < E + 4/2^109 < E + 2r < E + 5r/2 < L**.
+**E + 2^(−110) < A < E + 3/2^110 < S₄₀₆ < T₄₀₆ < R₄₀₆ < E + r < E + 4/2^109 < E + 2r < E + 5r/2 < L**.
 Separately, **Q < Low < H₁**. The order of Low against F₄₂₇ and F
 is unknown. In the last three rows, restricted to **[Low, 1/2]**, the
 [two sets of precisions coincide](rational-paired-verdict/PairedFirst.lean#L84).
@@ -528,11 +529,11 @@ Only the 427 and 428 rows may be empty. The 429 row covers
 
 | Guard | Necessary at one positive p | Sufficient | Uniform cutoff |
 | --- | --- | --- | --- |
-| B ≤ c < J | [p ≥ 235](rational-compact-miss/README.md) | [p = 405](rational-range-405/README.md) or [p ≥ 422](rational-range-422/Range422Agreement.lean#L27) | 422 suffices |
-| J ≤ c < G | [p ≥ 320](rational-middle-spurious/README.md) | p = 405 or p ≥ 422 | 422 suffices |
-| G ≤ c < S₄₀₆ | [p ≥ 405](rational-precision-brackets/README.md#four-brackets) | p = 405 or p ≥ 422 | Least is 405 or lies in [407, 422] |
-| S₄₀₆ ≤ c < T₄₀₆ | p ≥ 405 and p ≠ 406 | p = 405 or p ≥ 422 | [≥ 407](rational-range-422/Range406Spurious.lean#L49), 422 suffices |
-| T₄₀₆ ≤ c < E + r | p ≥ 405 and p ≠ 406 | p ≥ 422 | [≥ 407](rational-range-422/Range406Spurious.lean#L49), 422 suffices |
+| B ≤ c < J | [p ≥ 235](rational-compact-miss/README.md) | [p ≥ 405](rational-range-405/README.md) | 405 suffices |
+| J ≤ c < G | [p ≥ 320](rational-middle-spurious/README.md) | p ≥ 405 | 405 suffices |
+| G ≤ c < S₄₀₆ | [p ≥ 405](rational-precision-brackets/README.md#four-brackets) | p ≥ 405 | [405 least](rational-range-405/Range405TailSets.lean#L50-L53) |
+| S₄₀₆ ≤ c < R₄₀₆ | p ≥ 405 and p ≠ 406 | p = 405 or p ≥ 407 | [407 least](rational-range-405/Range405TailSets.lean#L50-L53) |
+| R₄₀₆ ≤ c < E + r | p ≥ 405 and p ≠ 406 | [p ≥ 422](rational-range-422/Range422Agreement.lean#L27) | [≥ 407](rational-range-422/Range406Spurious.lean#L49), 422 suffices |
 | E + r ≤ c < E + 2r | [p ≥ 423](rational-three-exclusions/README.md) | p ≥ 423 | [423 least](rational-range-423/Range423Agreement.lean#L39) |
 | E + 2r ≤ c < Q | [p ≥ 424](rational-three-exclusions/README.md) | p ≥ 424 | [424 least](rational-range-424/Range424Next.lean#L12) |
 | Q ≤ c < Low | p ≥ 424 | c < Fₚ for p = 424–428, or p ≥ 429 | [One past the last failure, or 424 if none](rational-range-424/Range424Minima.lean#L10) |
@@ -545,13 +546,12 @@ through 428. They alone cannot exclude smaller individual precisions.
 
 The [early witnesses](rational-early-spurious/README.md) raise the lower
 bound to 405 at G once the middle witnesses exclude 214 through 319
-and the quarter bound excludes smaller precisions. Since 405 suffices
-below T₄₀₆, it is [least](rational-range-405/Range405Least.lean#L3) for G ≤ c < T₄₀₆.
-On [T₄₀₆, E + r), the least agreeing precision lies in [405, 422]
-excluding 406. The table uses the strict upper bound T₄₀₆ from the theorem.
-A [separate deduction outside the replay](rational-range-405/README.md#agreement-beyond-the-grid-cell)
-gives 405 as the least agreeing precision and puts the least cutoff
-in [407, 422] for T₄₀₆ ≤ c < S₄₀₆ + 2^(−133).
+and the quarter bound excludes smaller precisions. The
+[exact sets](rational-range-405/Range405TailSets.lean#L3-L48) give both
+minima on [G, R₄₀₆). The [transfer of agreement](rational-range-405/README.md#how-the-guard-changes-the-sets)
+includes T₄₀₆, where the finer guard grid changes. On [R₄₀₆, E + r),
+the least agreeing precision lies in [405, 422] excluding 406 and the
+least cutoff lies in [407, 422].
 
 No rational guard has 406 as its least uniform cutoff.
 Below S₄₀₆, agreement at 405 extends any tail starting at 406 down

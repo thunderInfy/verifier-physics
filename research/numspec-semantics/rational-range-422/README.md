@@ -12,8 +12,8 @@ In [the definitions](../rational-first-428/First428.lean#L3),
 Thus 422 belongs to [the cutoff set](../rational-first-428/First428.lean#L26)
 exactly when $c<J$, since a cutoff must work at its own precision too.
 Below $J$ this gives an upper bound on both minima. The
-[405-bit result](../rational-range-405/README.md) determines the least
-agreeing positive precision on part of that range. At $J$
+[405-bit result](../rational-range-405/README.md) determines both minima
+on part of that range. At $J$
 [both minima are 423](../rational-range-423/Range423Agreement.lean#L39).
 Verdict agreement implies neither exact endpoint values nor general
 monotonicity in precision.
@@ -183,19 +183,20 @@ At 406 the right face of $v$, next to the small state, hits a midpoint. Rounding
 
 For $c\ge S_{406}$, [`spurious406_gaps`, `spurious406_verdicts` and `compactDyadic_406_cutoff`](Range406Spurious.lean) imply that every universal compact dyadic cutoff is at least 407. For this pair, [`spurious406_tail` and `spurious406_least_cutoff`](Range406Tail.lean#L52) prove agreement at every precision from 407 onward. The failure at 406 makes 407 its least tail cutoff. The upper endpoint is still inexact at 420 (gap $98944q$). Both endpoints are exact from 421 by [`spurious406_exact_tail`](Range406Tail.lean#L46).
 
-Write $G_{405}=\mathtt{earlySpuriousGuard}=E-25U/4$ and
-$T_{406}=S_{406}+2^{-215}$. For $c<T_{406}$, [405 bits suffice for every witness](../rational-range-405/README.md).
-On $[G_{405},T_{406})$ the [least positive agreeing precision](../rational-range-405/Range405Least.lean#L3)
-is 405. No rational guard has 406 as its least uniform cutoff.
-Below $S_{406}$, any tail starting at 406 extends to 405. At or above
-$S_{406}$, the pair rules out 406.
+For all witnesses, put $G_{405}=\mathtt{earlySpuriousGuard}=E-25U/4$ and
+$R_{406}=S_{406}+2^{-133}$. Below $S_{406}$ the
+[405 through 421 proof](../rational-range-405/Range405TailAgreement.lean#L38-L40)
+and the bound from 422 give agreement at every $p\ge405$. At and above
+$S_{406}$ the pair rules out 406. Hence no rational guard has 406 as
+its least uniform cutoff.
 
-On $[S_{406},T_{406})$ the least uniform cutoff lies in $[407,422]$.
-Whether 407 bits suffice for every witness in this cell remains open.
-On $[T_{406},J)$ the least cutoff has the same bounds and the least agreeing
-precision lies in $[405,422]$ excluding 406. The 405-bit theorem requires $c<T_{406}$.
-A [separate deduction outside the replay](../rational-range-405/README.md#agreement-beyond-the-grid-cell)
-shows that 405 is the least agreeing precision for $T_{406}\le c<S_{406}+2^{-133}$ as well.
+[Both minima](../rational-range-405/Range405TailSets.lean#L50-L60) are 405
+on $[G_{405},S_{406})$. On $[S_{406},R_{406})$, 405 remains least and
+[every precision from 407 agrees](../rational-range-405/Range405TailSets.lean#L3-L27),
+so the least cutoff is 407. This includes $S_{406}+2^{-215}$ by
+[transfer of both sets](../rational-range-405/Range405GuardSets.lean#L81-L84).
+On $[R_{406},J)$ the least agreeing precision lies in $[405,422]$ excluding
+406 and the least cutoff in $[407,422]$.
 
 ## Strict offline replay
 
