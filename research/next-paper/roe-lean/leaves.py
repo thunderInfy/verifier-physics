@@ -333,3 +333,63 @@ def smallest(folder: Path) -> list[tuple]:
 def single(folder: Path, sign: int, case: tuple, k: int) -> dict[str, str]:
     """{module: text} for one cell of any case."""
     return {f"{case_name(sign, case)}_{k}": cell_module(sign, case, k, *trees(folder, case, sign, k)[0])}
+
+
+def ordered(folder: Path) -> list[tuple]:
+    """The rows of `by_cell` in the order of `cases` in Systems.lean. `cases_eq` in Lower.lean checks this order in Lean."""
+    return sorted(by_cell(folder), key=lambda r: (-r[0], r[1][0] == "L", r[1][1][0] != r[0], r[1][2]))
+
+
+def crossed(case: tuple) -> bool:
+    return case[2] == 3
+
+
+def cell_name(sign: int, case: tuple, k: int) -> str:
+    """The module of a cell. Two cases were built first, under `sys` and `sysR`, and keep their names."""
+    old = {LEFT: "Left", RIGHT: "Right"}.get(case) if sign > 0 else None
+    return f"{old}{k}" if old else f"{case_name(sign, case)}_{k}"
+
+
+def every_cell(folder: Path) -> dict[str, str]:
+    """{module: text} for every shared cell of the 20 cases that are possible, the slowest known cell first, then by size."""
+    out, size = {}, {}
+    for sign, case, rows, _ in ordered(folder):
+        if crossed(case):
+            continue
+        for k, ((gens, tree), (kinds, entries)) in enumerate(zip(trees(folder, case, sign), rows, strict=True), 1):
+            name = cell_name(sign, case, k)
+            out[name] = cell_module(sign, case, k, gens, tree) if "_" in name else module(name[:-1], k, gens, tree)
+            size[name] = sum(kinds.values()) + entries
+    return {name: out[name] for name in sorted(out, key=lambda n: (n != "Lpm0_8", -size[n]))}
+
+
+def lower_source(folder: Path) -> str:
+    """The lower bound without a hypothesis. A cell that is missing here leaves a goal open, and Lean rejects the module."""
+    rows = ordered(folder)
+    used = [(sign, case, len(cells)) for sign, case, cells, _ in rows if not crossed(case)]
+    names = [cell_name(sign, case, k) for sign, case, number in used for k in range(1, number + 1)]
+    out = [*(f"import {name}" for name in names), "import LowerBound", "import Failing", "", "/-!",
+           "# The lower bound 333/400, and the whole result about the bytes of the problem file", "",
+           f"Written by check.py. All {len(names)} shared cells of the {len(used)} sign cases that are possible go into "
+           "`lower_of_used_leaves`.", "-/", "", "namespace OneStep", ""]
+    for sign, case, number in used:
+        two = {LEFT: "system_sys", RIGHT: "system_sysR"}.get(case) if sign > 0 else None
+        cells = "cells" if sign > 0 else "negCells"
+        out += [f"theorem {case_name(sign, case)} : ∀ C ∈ {cells}, Passes {lean_case(sign, case)}.system C.root := by",
+                *([f"  rw [{two}]"] if two else []),
+                f"  simp only [{cells}, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]",
+                "  exact ⟨" + ", ".join(f"{cell_name(sign, case, k)}.ok" for k in range(1, number + 1)) + "⟩", ""]
+    out += ["/-- The cases of the certificate are `cases`, in this order. -/", "theorem cases_eq : cases = [",
+            ",\n".join("    " + lean_case(sign, case)[1:-1] for sign, case, *_ in rows) + "] := rfl", "",
+            "/-- The hypothesis of `lower_of_used_leaves`, which excludes the four crossed cases. -/",
+            "theorem all_pass : ∀ k ∈ cases, k.wave ≠ .crossed → ∀ C ∈ cellsOf k.mid, Passes k.system C.root := by",
+            "  rw [cases_eq]", "  exact"]
+    out += ["    List.forall_mem_cons.2 ⟨" + ("fun h => absurd rfl h" if crossed(case) else f"fun _ => {case_name(sign, case)}")
+            + "," for sign, case, *_ in rows]
+    out += ["    List.forall_mem_nil _" + "⟩" * len(rows), "",
+            "/-- **The lower bound.** One step of the scheme in the file keeps the depth positive if `lam * S ≤ 333/400`. -/",
+            "theorem lower : p.LowerBound (333 / 400) := lower_of_used_leaves all_pass", "",
+            "/-- **The whole result**, about the bytes of the file: what they say, the lower bound, and a failing case above it. -/",
+            "theorem result : ∃ p, readProblem bytes = some p ∧ p.LowerBound (333 / 400) ∧ p.FailingCase (442853 / 500000) :=",
+            "  ⟨p, reads, lower, failing⟩", "", "#print axioms lower", "#print axioms result", "end OneStep", ""]
+    return "\n".join(out)

@@ -1,18 +1,20 @@
-"""The depth-positivity bound of Roe's scheme in Lean: two sign cases, and the lower bound conditional on all leaves.
+"""The depth-positivity bound of Roe's scheme in Lean: every leaf of the certificate, and the lower bound from them.
 
     uv run python research/next-paper/roe-lean/check.py write     # the generated files and cells.sha256
     uv run python research/next-paper/roe-lean/check.py build     # compile what changed, in order, timed
+    uv run python research/next-paper/roe-lean/check.py confirm   # hashes, counts and axioms of what was built
     uv run python research/next-paper/roe-lean/check.py measure   # one timed run of every module (add --fresh to start over)
     uv run python research/next-paper/roe-lean/check.py mutants   # changed bytes and changed data: these must fail
+    uv run python research/next-paper/roe-lean/check.py mutants-lower  # the same for a new cell and for Lower.lean
     uv run python research/next-paper/roe-lean/check.py estimate  # all leaves, from the recorded times
 
 `--packages DIR` is a `.lake/packages` with a built Mathlib (default: lean/.lake/packages). It is only read. Our own
 modules and scratch files go to lean/.lake/build/roe-lean. Nothing in this script is trusted by the theorems except the
 copy of the bytes, which `write` makes and tests/test_roe_lean.py compares with the disk.
 
-The modules Left1 ... Right8, one for each shared cell and sign case, are 1.4 MB of generated text and not in git. The
-same holds for the two largest and the 22 smallest cells of the other cases (names like Rmp1_3: face, signs, case, cell).
-`build` writes them to the scratch directory, and cells.sha256 holds their hashes.
+The modules of the cells are generated text and not in git: Left1 ... Right8 for two cases, and names like Rmp1_3 (face,
+signs, case, cell) for the others. `build` writes them to the scratch directory, and cells.sha256 holds their hashes. A
+build that was stopped goes on where it was: a module is compiled again if its text or a module it imports has changed.
 """
 import argparse
 import ast
@@ -101,54 +103,139 @@ def texts() -> dict[str, str]:
 
 
 def singles() -> dict[str, str]:
-    """The two largest cells, and the smallest cell of each of the 22 cases that are not proved."""
+    """The two largest cells, and the smallest cell of each of the 22 cases other than the first two."""
     out = {}
     for sign, case, k, *_ in [*leaves.LARGEST, *leaves.smallest(FIXTURES.parent)]:
         out |= leaves.single(FIXTURES.parent, sign, case, k)
     return out
 
 
-def later() -> dict[str, str]:
-    """The modules of the conditional theorem, after those of `texts`."""
-    folder, one = FIXTURES.parent, singles()
-    big = {name: one.pop(name) for name in list(one)[:len(leaves.LARGEST)]}
+def cell_modules() -> dict[str, str]:
+    """Every cell of the 20 possible cases, and the smallest cell of each of the four crossed cases, which nothing needs."""
+    every = leaves.every_cell(FIXTURES.parent)
+    return every | {name: text for name, text in singles().items() if name not in every}
+
+
+def modules() -> dict[str, str]:
+    """Every module in the order of the build: the cells as early as possible, then what rests on them."""
+    folder, first = FIXTURES.parent, texts()
     own = lambda *names: {name: (HERE / f"{name}.lean").read_text() for name in names}
-    return own("Systems") | {"CellsNeg": leaves.negative_source(folder)} | big | own("Links", "Coverage") | {
-        "Outer": leaves.outer_source(folder)} | own("LowerBound") | one
+    return {name: first[name] for name in [*WRITTEN, "Cells"]} | own("Systems") | {
+        "CellsNeg": leaves.negative_source(folder)} | cell_modules() | {"SignCases": first["SignCases"]} | own(
+        "Links", "Coverage") | {"Outer": leaves.outer_source(folder)} | own("LowerBound") | {"Lower": leaves.lower_source(folder)}
 
 
 def generated() -> dict[Path, str]:
     """The files that `write` makes and git keeps."""
     cells = leaves.sources(FIXTURES.parent)
-    hashes = "".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {name}.lean\n" for name, t in [*cells.items(), *singles().items()])
+    hashes = "".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {name}.lean\n" for name, t in
+                     [("Cells", cells["Cells"]), *cell_modules().items(), ("SignCases", cells["SignCases"])])
     return {HERE / "RoeProblem.lean": problem_source(PROBLEM.read_bytes(), str(PROBLEM.relative_to(ROOT))),
             HERE / "Cells.lean": cells["Cells"], HERE / "SignCases.lean": cells["SignCases"], HASHES: hashes,
             HERE / "CellsNeg.lean": leaves.negative_source(FIXTURES.parent),
-            HERE / "Outer.lean": leaves.outer_source(FIXTURES.parent)}
+            HERE / "Outer.lean": leaves.outer_source(FIXTURES.parent),
+            HERE / "Lower.lean": leaves.lower_source(FIXTURES.parent)}
+
+
+def imports(text: str) -> list[str]:
+    return re.findall(r"^import (\w+)$", text, re.M)
+
+
+# Nothing here may assume or skip a proof: no `sorry`, no new axiom, no compiled evaluation. `#print axioms` only reports.
+FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide|ofReduceBool|trustCompiler|unsafe|implemented_by|extern|skipKernelTC)\b"
+                       r"|^\s*axiom\b", re.M)
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+LIMIT_KB, LIMIT_S = 8 * 1024 ** 2, 9000       # stop: one module over 8 GiB, or 2.5 h of Lean time
 
 
 def build(packages: Path, everything: bool) -> bool:
-    """Compile what changed since the last build, and everything that imports it. `--all` compiles every module."""
+    """Compile what changed since the last build, and everything that imports it. `--all` compiles every module. If a module
+    is rejected, the others are still built, except those that import it."""
     done = json.loads(RECORD.read_text()).get("build", {}) if RECORD.exists() and not everything else {}
-    modules = texts() | later()
-    for name, text in modules.items():
+    ours, failed = modules(), {}
+    done = {name: r for name, r in done.items() if name in ours}
+    for name, text in ours.items():
+        assert not (bad := FORBIDDEN.search(text)), (name, bad)
         path = OUT / f"{name}.lean"
-        if name in done and path.exists() and path.read_text() == text:
+        olean = path.with_suffix(".olean")
+        if name in done and path.exists() and olean.exists() and path.read_text() == text:
             continue
-        path.write_text(text)
         stale = {name}
-        for other, its in modules.items():
-            if stale & {other, *re.findall(r"^import (\w+)$", its, re.M)}:
+        for other, its in ours.items():
+            if stale & {other, *imports(its)}:
                 stale.add(other)
                 done.pop(other, None)
         record("build", done)
-        r = lean(packages, path, "-o", str(OUT / f"{name}.olean"))
-        print(name, r["exit"], r["wall_s"], "s", r["peak_kb"], "kB\n" + r["output"], flush=True)
+        if failed.keys() & set(imports(text)):
+            failed[name] = "imports a rejected module"
+            print(name, failed[name], flush=True)
+            continue
+        path.write_text(text)
+        olean.unlink(missing_ok=True)
+        r = lean(packages, path, "-o", str(olean))
+        spent = sum(x["wall_s"] for x in done.values()) + r["wall_s"]
+        print(name, r["exit"], r["wall_s"], "s", r["peak_kb"], f"kB; {len(done) + 1} of {len(ours)}, {spent:.0f} s\n" + r["output"],
+              flush=True)
         if r["exit"]:
-            return False
-        done[name] = r
+            failed[name] = r["output"][:1500]
+        else:
+            done[name] = r
         record("build", done)
-    return True
+        record("rejected", failed)
+        if r["peak_kb"] > LIMIT_KB or spent > LIMIT_S:
+            print("STOP: over a limit", flush=True)
+            return False
+    record("rejected", failed)
+    return not failed
+
+
+def confirm(packages: Path) -> bool:
+    """From the files on disk: the cells are those of cells.sha256, all were accepted, their leaves by kind add up to the
+    certificate, no forbidden word occurs, and Lean compiles Lower.lean again and prints the three standard axioms only."""
+    built, kinds, ok = json.loads(RECORD.read_text())["build"], {}, True
+    for line in HASHES.read_text().splitlines():
+        digest, file = line.split()
+        path = OUT / file
+        same = path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == digest
+        if not (same and path.with_suffix(".olean").exists() and path.stem in built):
+            print("NOT CONFIRMED", file, "is not built" if same else "has another text, or is missing")
+            ok = False
+        elif re.search(r"\d$", path.stem):
+            found = re.findall(r"^  \.leaf \(\.(\w+)", path.read_text(), re.M)
+            kinds[path.stem] = {k: found.count(k) for k in ("out", "pos", "mult")}
+    ours = modules()
+    for name, text in ours.items():
+        path = OUT / f"{name}.lean"
+        if not path.exists() or path.read_text() != text or name not in built or FORBIDDEN.search(text):
+            print("NOT CONFIRMED", name)
+            ok = False
+    total, crossed, used, table = {"out": 0, "pos": 0, "mult": 0}, 0, set(), {}
+    for sign, case, rows, _ in leaves.ordered(FIXTURES.parent):
+        certificate = {k: sum(r[0][k] for r in rows) for k in total}
+        if leaves.crossed(case):
+            crossed += sum(certificate.values())
+            continue
+        names = [leaves.cell_name(sign, case, k) for k in range(1, len(rows) + 1)]
+        used |= set(names)
+        disk = {k: sum(kinds.get(n, {}).get(k, 0) for n in names) for k in total}
+        table[leaves.case_name(sign, case)] = {"cells": sum(n in kinds for n in names), **disk,
+                                               "wall_s": round(sum(built[n]["wall_s"] for n in names if n in built), 1)}
+        ok &= disk == certificate
+        total = {k: total[k] + disk[k] for k in total}
+        print(leaves.case_name(sign, case), leaves.lean_case(sign, case), table[leaves.case_name(sign, case)],
+              "" if disk == certificate else f"THE CERTIFICATE HAS {certificate}")
+    whole, here = sum(sum(r[2].values()) for r in leaves.counts(FIXTURES.parent)), sum(total.values())
+    ok &= here + crossed == whole and set(imports(ours["Lower"])) == used | {"LowerBound", "Failing"}
+    print(f"{len(used & kinds.keys())} cells, {here} leaves {total}; {crossed} leaves of the 4 crossed cases are not needed; "
+          f"the certificate has {whole}")
+    r = lean(packages, OUT / "Lower.lean")
+    print(r["output"])
+    axioms = {n: set(a.split(", ")) for n, a in
+              re.findall(r"'OneStep\.(\w+)' depends on axioms: \[([^]]*)\]", " ".join(r["output"].split()))}
+    ok &= r["exit"] == 0 and axioms.keys() == {"lower", "result"} and all(a <= AXIOMS for a in axioms.values())
+    record("confirm", {"ok": ok, "cases": table, "leaves": total, "crossed": crossed, "certificate": whole, "output": r["output"]})
+    print("CONFIRMED" if ok else "NOT CONFIRMED")
+    return ok
 
 
 def measure(packages: Path, fresh: bool) -> bool:
@@ -359,9 +446,45 @@ def mutants_later(packages: Path) -> bool:
     return ok
 
 
+def mutants_lower(packages: Path) -> bool:
+    """The largest multiplier entry of one `mult` leaf, in a cell that no earlier work had built, and Lower.lean without
+    that cell. Lower.lean must fail in the theorem of the case. Whether a changed entry passes is only reported, since a
+    certificate has slack; at least one change must fail, and a check that fails must be false."""
+    name, done, good = "Rpp0_4", {}, modules()
+    path = OUT / "Mutant.lean"
+    start = good[name].index("(.mult ")
+    end = good[name].index("(by decide", start)
+    head, tail = good[name][start:end].split("[(", 1)
+    big = max(re.findall(r"\.c (\d+)\)", tail), key=int)
+    for what, new in (("less 10 %", str(int(big) * 9 // 10)), ("more 10 %", str(int(big) * 11 // 10)), ("other sign", f"(-{big})")):
+        text = good[name][:start] + head + "[(" + swap(tail, f".c {big})", f".c {new})") + good[name][end:]
+        path.write_text(text)
+        r, lines = lean(packages, path), text.split("\n")
+        hit = [int(n) for n in re.findall(r"^Mutant\.lean:(\d+):\d+: error", r["output"], re.M)]
+        failing = [re.match(r"theorem (n\d+)", lines[n - 2])[1] for n in hit]
+        done[f"{name}, the largest entry of one mult leaf, {what}"] = row = {
+            "exit": r["exit"], "failing": failing, "changed": re.findall(r"^theorem (n\d+)", good[name][:start], re.M)[-1],
+            "checks_are_false": bool(hit) and refuted(packages, text, failing), "output": r["output"][:600]}
+        print(what, row, flush=True)
+        record("mutants_lower", done)
+    cells, lower = list(done.values()), good["Lower"]
+    no_import, no_use = lambda t: swap(t, f"import {name}\n", ""), lambda t: swap(t, f"{name}.ok, ", "")
+    for what, text in (("import and use", no_import(no_use(lower))), ("use only", no_use(lower)), ("import only", no_import(lower))):
+        path.write_text(text)
+        r = lean(packages, path)
+        hit = [int(n) for n in re.findall(r"^Mutant\.lean:(\d+):\d+: error", r["output"], re.M)]
+        above = [re.findall(r"^theorem (\w+)", "\n".join(text.split("\n")[:n]), re.M)[-1] for n in hit]
+        done[f"Lower.lean without {name}: {what}"] = row = {"exit": r["exit"], "failing": above, "output": r["output"][:1200]}
+        print(what, row["exit"], above, row["output"], flush=True)
+        record("mutants_lower", done)
+    bad = [r for r in cells if r["exit"]]
+    return bool(bad) and all(r["checks_are_false"] and r["failing"] == [r["changed"]] for r in bad) and all(
+        r["exit"] and set(r["failing"]) == {"Rpp0"} for r in list(done.values())[len(cells):])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=["write", "build", "measure", "mutants", "estimate"])
+    ap.add_argument("what", choices=["write", "build", "confirm", "measure", "mutants", "mutants-lower", "estimate"])
     ap.add_argument("--packages", type=Path, default=LEAN / ".lake/packages")
     ap.add_argument("--all", action="store_true", help="build: also what has not changed")
     ap.add_argument("--fresh", action="store_true", help="measure: drop the recorded runs")
@@ -375,11 +498,15 @@ def main() -> int:
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     packages = a.packages.resolve()
+    if a.what == "confirm":
+        return 0 if confirm(packages) else 1
     ok = build(packages, a.all)
     if a.what == "measure":
         ok = ok and measure(packages, a.fresh)
     if a.what == "mutants":
         ok = ok and mutants(packages) and mutants_later(packages)
+    if a.what == "mutants-lower":
+        ok = ok and mutants_lower(packages)
     return 0 if ok else 1
 
 
