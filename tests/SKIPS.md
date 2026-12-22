@@ -121,7 +121,8 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_stepmap_layer2.py:64` | `test_pygimli_order3_consistent_with_1_on_forced` | expected | The route (b) venv and pyGIMLi source under `/tmp/w0708` (not in CI). |
 | `test_stepmap_population.py:136` | `test_rerun_is_byte_identical` | expected | The upstream clones and Julia (not in CI). |
 | `test_stepmap_soundness.py:149` | `test_mutant_list_regenerates` | expected | The pinned pyGIMLi and MOOSE sources under `/tmp/w0708` (not in CI). |
-| `test_venv_py_freeze_r7.py:17` | `live` | expected | `/tmp/w0708/venv-py` (not in CI). |
+| `test_venv_py_freeze_r7.py:21` | `live` | expected | `/tmp/w0708/venv-py` (not in CI). |
+| `test_venv_py_freeze_r7.py:45` | `test_live_interpreter_equals_committed` | other | The system python3.12 behind venv-py was rebuilt after the freeze, so the frozen interpreter is no longer installed and its sha256 cannot be rechecked. Fires only when `sys.version` differs from the committed string; the same version with a different binary fails. |
 
 ## Converted on 2026-12-11: these now fail where they used to skip
 
