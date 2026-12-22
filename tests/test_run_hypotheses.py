@@ -50,7 +50,9 @@ def test_cli_ignores_cached_run_rows(scratch, setup):
     assert {r["id"]: r["hypothesis"] for r in rows[5:]} == claims
     status = [r["status"] for r in rows[5:]]
     if setup == VARIABLE:
-        assert result["run"]["verdict"] == "NOT COVERED" and result["run"]["exit"] == 1
+        # covered through the variable-step route; the fixed-step result and every row stay as they were
+        assert result["run"]["verdict"] == "COVERED" and result["run"]["exit"] == 0
+        assert result["run"]["fixed_step"]["verdict"] == "NOT COVERED" and result["run"]["fixed_step"]["exit"] == 1
         assert status == [V.NOT_CERTIFIED, V.REFUTED, V.CERTIFIED, V.CERTIFIED, V.CERTIFIED,
                           V.NOT_CERTIFIED, V.NOT_CERTIFIED]
     else:

@@ -89,6 +89,15 @@ def dependence_cones(x0: Fraction, t_end: Fraction, steps: int, dx: Fraction, ma
     return {"pde": pde, "scheme": scheme, "pde_inside": inside(pde), "scheme_inside": inside(scheme)}
 
 
+def family_condition(x0: Fraction, t_end: Fraction, max_speed: Fraction, kappa: Fraction,
+                     lower: Fraction, upper: Fraction) -> dict:
+    """T * max|u0| / kappa < distance from x0 to the nearer end, strictly (VARIABLE_DT_STATEMENT.md, C3): then a step
+    control that aims at Courant number kappa takes fewer steps than there are constant cells on every fine grid."""
+    width = Fraction(t_end) * Fraction(max_speed) / Fraction(kappa)
+    room = min(Fraction(x0) - Fraction(lower), Fraction(upper) - Fraction(x0))
+    return {"holds": width < room, "width": width, "room": room}
+
+
 _LINEAR = re.compile(r"(?:([-+]?\d+(?:/\d+)?)\*)?u")
 
 

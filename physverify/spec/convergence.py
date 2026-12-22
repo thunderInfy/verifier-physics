@@ -769,6 +769,31 @@ def with_per_step(scheme: dict, config: dict, flux: str, *, checked_h5=None) -> 
     return dict(scheme, hypotheses=rows[:at] + [h7v] + rows[at:])
 
 
+def with_os_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
+    """The report of a run with a variable time step, with the second route in run["route"]: [OS] Theorem 3
+    (clawpack.os_route, on the H7v row's step log) once H1-H5, H8 and H9 hold as for the fixed step. When it holds, the
+    run's summary, verdict and exit code are the route's (0, as for any argued coverage) and run["fixed_step"] keeps
+    the link's. No hypothesis row changes: H6, H7, H10 and H11 are the fixed-step theorem's. Any other run: unchanged."""
+    from ..solvers import clawpack as K
+    if K._variable(res["config"])[:2] != ("ok", True):
+        return scheme
+    status = {r["id"]: r for r in scheme["hypotheses"]}
+    s, (h5, issue) = res["summary"], checked_cfl
+    mine = {"H6": ["cfl_bound"], "H7": ["dt_variable=True"], "H10": ["data_class"], "H11": ["bc_certificate"]}  # the route's own
+    reasons = [f"{h} {word}: {', '.join(left)}" for word, lines in (("not met", s["not met"]), ("not decided", s["not decided"]))
+               for h in lines for left in [[x for x in lines[h] if x not in mine.get(h, [])]] if left]
+    reasons += [f"{h} is {status[h]['status']}" for h, ok in (("H2", (CERTIFIED,)), ("H3", (CERTIFIED,)),
+                                                             ("H4", (CERTIFIED, ARGUED))) if status[h]["status"] not in ok]
+    reasons += [issue] if issue else []
+    route = K.os_route(res["config"], status["H7v"].get("step_log"), h5[0], status["H7v"].get("reason", ""))
+    if reasons or route["verdict"] != "HOLDS":
+        route = {**{k: v for k, v in route.items() if k != "text"}, "verdict": "REFUSED", "reasons": reasons + route["reasons"]}
+        return dict(scheme, run=dict(scheme["run"], route=route))
+    old = scheme["run"]
+    return dict(scheme, run=dict(old, summary=route["text"], verdict="COVERED", exit=0, route=route,
+                                 fixed_step={k: old[k] for k in ("summary", "verdict", "exit")}))
+
+
 # ------------------------------------------------------------------ markdown
 
 def _cell(x) -> str:
@@ -791,7 +816,12 @@ def render(rep: dict, head: str = "") -> str:
     for s in rep["schemes"]:
         out += [f"## {s['slug']}", "", f"{s['name']}", "", f"**Verdict:** {s['verdict']}", ""]
         if "run" in s:
-            out += [f"**Run (the solver link's summary, unchanged):** {s['run']['summary']}", ""]
+            run, route = s["run"], s["run"].get("route", {})
+            out += [f"**Run (the solver link's summary, unchanged):** {run.get('fixed_step', run)['summary']}", ""]
+            if route:
+                out += ["**Run, variable-step route:** " + (
+                    f"{run['summary']}." if route["verdict"] == "HOLDS" else
+                    f"not covered through {route['theorem']} either: {'; '.join(route['reasons'])}."), ""]
         out += ["| # | level | hypothesis | status | assurance | reason |", "|---|---|---|---|---|---|"]
         for r in s["hypotheses"]:
             parts = [r["reason"]] + [f"{label}: {r[k]}" for k, label in
@@ -882,9 +912,10 @@ def main(argv=None) -> int:
         cfl = _checked_cfl(spec, a.scheme, rep["schemes"])
         current = run_rows(rep["schemes"][0], res, K.HYPOTHESIS, checked_cfl=cfl,
                            theorem=spec_theorem(hashlib.sha256(data).hexdigest()))
-        rep = dict(rep, run={"setup": a.run, "required": required},
-                   schemes=[with_per_step(current, res["config"], spec["system"]["pde"]["flux"], checked_h5=cfl[0])])
-        code = res["exit"]
+        current = with_per_step(current, res["config"], spec["system"]["pde"]["flux"], checked_h5=cfl[0])
+        current = with_os_route(current, res, cfl)
+        rep = dict(rep, run={"setup": a.run, "required": required}, schemes=[current])
+        code = current["run"]["exit"]
     if a.json:
         print(json.dumps(rep, indent=1, ensure_ascii=False, sort_keys=True))
     else:

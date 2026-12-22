@@ -41,12 +41,16 @@ def test_h7v_sits_right_after_h7_and_changes_no_other_row(reports):
         ids = [r["id"] for r in s["hypotheses"]]
         assert ids == ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H7v", "H8", "H9", "H10", "H11"], n
         assert _rows(s)["H7v"]["level"] == "run"
-    # H7 and the exit code stay as the link has them: fixed dt covered, variable dt not covered by H7
+    # H7 stays as the link has it: fixed dt covered, variable dt not covered by the fixed-step theorem. The variable
+    # fixture is covered through the second route (tests/test_os_route.py), the other two are not.
     assert reports["setup_fixed_step.py"][0] == 0 and _rows(reports["setup_fixed_step.py"][1])["H7"]["status"] == V.CERTIFIED
     for n in SETUPS[1:]:
         code, s = reports[n]
-        assert code == 1 and _rows(s)["H7"]["status"] == V.REFUTED, n
-        assert s["run"]["summary"].startswith("NOT COVERED: H7 not met (dt_variable=True)"), n
+        covered = n == "setup_variable_step.py"
+        assert code == (0 if covered else 1) and _rows(s)["H7"]["status"] == V.REFUTED, n
+        assert s["run"]["route"]["verdict"] == ("HOLDS" if covered else "REFUSED"), n
+        link = s["run"]["fixed_step"] if covered else s["run"]
+        assert link["exit"] == 1 and link["summary"].startswith("NOT COVERED: H7 not met (dt_variable=True)"), n
 
 
 def test_with_per_step_only_inserts_the_row():
