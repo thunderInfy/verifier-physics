@@ -73,11 +73,14 @@ def test_the_generated_row_has_the_hand_files_bytes_today(old):
 def test_the_report_cites_the_theorems_it_cited_before_the_deletion():
     committed = json.loads((OUT / "convergence_report.json").read_text())
     got = [(s["slug"], r["id"], r["lean"]["theorem"], r["lean"]["store_theorem"], r["lean"]["file"])
-           for s in committed["schemes"] for r in s["hypotheses"] if r.get("lean")]
+           for s in committed["schemes"] for r in s["hypotheses"] if r.get("lean") and "record" not in r["lean"]]
     assert got == CITED_AT_7F063D97
+    # the rows graded since by the recorded theorem about the spec's bytes cite no store file
+    assert [(s["slug"], r["id"]) for s in committed["schemes"] for r in s["hypotheses"]
+            if "record" in (r.get("lean") or {})] == [("godunov", h) for h in ("H2", "H3", "H4", "H5")]  # H6: per run
     for s in committed["schemes"]:
         for r in s["hypotheses"]:
-            if r.get("lean"):
+            if r.get("lean") and "record" not in r["lean"]:
                 assert r["lean"]["now"] == REPLACED[r["lean"]["file"]], (s["slug"], r["id"])
 
 
