@@ -126,8 +126,8 @@ removes our dependence on its Remark 2. [Sa] is a second source: for Riemann dat
 
 ### C1. One dimension
 **[OS]: (4.5) for the Godunov flux, directly** (PROVEN in Lean: `cfl45_cells` in `VariableDt.lean`, for real numbers, any λ_n ≥ 0
-with λ_n·|u_i^n| ≤ 1 for all i, and every u, w. It does not cover that a run has c_n ≤ 1, nor [OS] Theorem 3). [OS] writes h(r, l) for the flux, right value first, so h(r, l) = F(l,
-r). At step n, (4.5) asks, for all u, w, v1 ≠ v2 between the values of u_{i−1}^n, u_i^n, u_{i+1}^n,
+with λ_n·|u_i^n| ≤ 1 for all i, and every u, w. It does not cover that a run has c_n ≤ 1, nor [OS] Theorem 3).
+[OS] writes h(r, l) for the flux, right value first, so h(r, l) = F(l, r). At step n, (4.5) asks, for all u, w, v1 ≠ v2 between the values of u_{i−1}^n, u_i^n, u_{i+1}^n,
 
     λ_n · [ (F(v1, u) − F(v2, u))/(v1 − v2) − (F(w, v1) − F(w, v2))/(v1 − v2) ] ≤ 1.
 (The page prints "v_w" for one v2, a misprint: the proof uses v2.) Bounding each quotient by max|v| would lose a factor 2.
@@ -168,9 +168,9 @@ the size of their difference and g_i = exp(−α|x_i − x0|), α > 0. The usual
 Multiply by g_i, sum by parts, use |g_{i+1} − g_i| ≤ αΔx·e^{αΔx}·min(g_i, g_{i+1}): the sum Σ g_i d_i grows per step by a factor
 at most 1 + 2αM·e^{αΔx}·Δt_n. Over [0, T] the factor is at most exp(2αM·e^{αΔx}·T). **Only ΣΔt_n = T enters, not N.** These two
 bounds are **PROVEN** in Lean (`weighted_step_le` and `weighted_run_le` in `VariableDt.lean`), for any two starting data bounded by
-M, x_i = iΔx (x0 is any real), the same steps in both runs and λ_n M ≤ 1; the sums converge (`summable_weighted_run`). Not
-covered, so still ARGUED or CITED: everything from here to the end of this paragraph, and rounding. The starting
-sum times Δx is O(e^{−αR}). So on any fixed interval the two runs differ by an amount that goes to 0 as R → ∞, uniformly in the
+M, x_i = iΔx (x0 is any real), the same steps in both runs and λ_n M ≤ 1; the sums converge (`summable_weighted_run`).
+Rounding is not covered. Everything from here to the end of this paragraph is not covered either, and stays ARGUED or CITED. The
+starting sum times Δx is O(e^{−αR}). So on any fixed interval the two runs differ by an amount that goes to 0 as R → ∞, uniformly in the
 grid. [OS] applies to v0 for each R, and the two entropy solutions agree on the interval for R large (finite speed). Let Δx → 0,
 then R → ∞. This needs λ_n M ≤ 1, the *global* bound, which holds for Riemann data on the whole line. (`H10_REDUCTION.md` step 2
 also works, given Proposition C.)
