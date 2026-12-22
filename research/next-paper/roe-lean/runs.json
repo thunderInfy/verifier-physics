@@ -1531,5 +1531,131 @@
    "exit": 1,
    "output": "Mutant.lean:68:94: error: unsolved goals\ng hL mL hR mR : ℝ\n⊢ min ((mL / √hL + mR / √hR) / (√hL + √hR) - √(g * (hL + hR)) / √2) 0 *\n        (mL - mR + ((mL / √hL + mR / √hR) / (√hL + √hR) + √(g * (hL + hR)) / √2) * (hR - hL)) /\n      (3 * (√(g * (hL + hR)) / √2)) =\n    min ((mL / √hL + mR / √hR) / (√hL + √hR) - √(g * (hL + hR)) / √2) 0 *\n        (mL - mR + ((mL / √hL + mR / √hR) / (√hL + √hR) + √(g * (hL + hR)) / √2) * (hR - hL)) /\n      (2 * (√(g * (hL + hR)) / √2))\nMutant.lean:91:111: error: unsolved goals\ng : ℝ\nU V : State\nhU : 0 < U.1\nhV : 0 < V.1\nhg : 0 < g\ne1 : √U.1 ≠ 0\ne2 : √V.1 ≠ 0\ne3 : √U.1 + √V.1 ≠ 0\ne4 : 0 ≤ g * (U.1 + V.1) / 2\ne5 : 2 * √(g * (U.1 + V.1) / 2) ≠ 0\ne6 : 0 ≤ g * U.1\ne7 : 0 ≤ g * V.1\n⊢ ((True ∧ True ∧ ¬3 * √(g * (U.1 + V.1) / 2) = 0) ∧ True) ∧ True\n'OneStep.reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.depth_flux' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'OneStep.defined' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
   }
+ },
+ "mutants_conditional": {
+  "unchanged": {
+   "is_true": true,
+   "is_false": false
+  },
+  "cell 3, v2 > 0: (2, 5, 8) becomes (2, 5, 9)": {
+   "is_true": false,
+   "is_false": true
+  },
+  "cell 2, v2 < 0: (0, 3, 4) becomes (0, 3, 5)": {
+   "is_true": false,
+   "is_false": true
+  },
+  "a kept cell is claimed to be empty": {
+   "is_true": false,
+   "is_false": true
+  },
+  "phi of cell 3 becomes 0 (coverage does not read phi)": {
+   "is_true": true,
+   "is_false": false
+  },
+  "Rpm1_1: the sign of the flux in (R), both speeds negative": {
+   "exit": 1,
+   "failing": [
+    "n2 pos",
+    "n3 pos",
+    "n8 pos",
+    "n9 pos",
+    "n13 pos"
+   ],
+   "checks_are_false": true,
+   "links_exit": 1,
+   "links_failing": [
+    "goal_eval"
+   ],
+   "links_output": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTr"
+  },
+  "Lpm1_8: the sign of the flux in (L), both speeds negative, v2 > 0": {
+   "exit": 1,
+   "failing": [
+    "n23 pos",
+    "n24 pos"
+   ],
+   "checks_are_false": true,
+   "links_exit": 1,
+   "links_failing": [
+    "goal_eval"
+   ],
+   "links_output": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTr"
+  },
+  "Lmp1_1: the same change for v2 < 0, where it gives a weaker inequality": {
+   "exit": 0,
+   "failing": [],
+   "checks_are_false": false,
+   "links_exit": 1,
+   "links_failing": [
+    "goal_eval"
+   ],
+   "links_output": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTr"
+  },
+  "Lmm0_4: a sign in the rational part, one speed of each sign": {
+   "exit": 1,
+   "failing": [
+    "n3 pos",
+    "n4 pos",
+    "n5 pos",
+    "n15 mult",
+    "n16 mult",
+    "n23 mult",
+    "n24 mult",
+    "n25 mult",
+    "n26 mult",
+    "n28 mult"
+   ],
+   "checks_are_false": true,
+   "links_exit": 1,
+   "links_failing": [
+    "goal_eval"
+   ],
+   "links_output": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nTr"
+  },
+  "Rpp0_3: the larger speed is positive instead of the smaller negative: true, but the tree needs the other": {
+   "exit": 1,
+   "failing": [
+    "n1 mult",
+    "n2 mult",
+    "n3 mult",
+    "n8 mult",
+    "n9 mult",
+    "n13 mult"
+   ],
+   "checks_are_false": true,
+   "links_exit": 0,
+   "links_failing": [],
+   "links_output": "'OneStep.right_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.left_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.wave_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Rmm0_4: the smaller speed is negative instead of the larger positive: true, and the tree uses neither": {
+   "exit": 0,
+   "failing": [],
+   "checks_are_false": false,
+   "links_exit": 0,
+   "links_failing": [],
+   "links_output": "'OneStep.right_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.left_of_passes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneStep.wave_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Rpp1_3: the smaller speed is negative instead of positive: false, and the tree does not use it": {
+   "exit": 0,
+   "failing": [],
+   "checks_are_false": false,
+   "links_exit": 1,
+   "links_failing": [
+    "waves_pos"
+   ],
+   "links_output": "Links.lean:42:4: error: linarith failed to find a contradiction\ncase pos.true.true.h\nf : ℕ → Poly\ne : ℕ → ℝ\nq W B : ℝ\nhB : B = ((f 0).eval e + (f 4).eval e) * q\nhq : 0 ≤ B\nh1 : 0 < W - B\nh2 : 0 < W + B\nhW : W = 2 * (1 * ((f 0).eval e * (f 1).eval e) + 1 * ((f 4).eval e * (f 5).eval e))\na✝ :\n  -2 * ((f 0).eval e * (f 1).eval e) + -2 * ((f 4).eval e * (f 5).eval e) + q * (-1 * ((f 0).eval e + (f 4).eval e)) ≤ 0\n⊢ False\nfailed\n'OneStep.right_of_passes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'OneStep.left_of_passes' depends on axioms: [propext, sorryAx, Classical.choic"
+  }
+ },
+ "alone": {
+  "Lpm0_8": {
+   "exit": 0,
+   "leaves": 40,
+   "wall_s": 83.76,
+   "user_s": 39.95,
+   "system_s": 35.32,
+   "peak_kb": 3302064,
+   "note": "the slowest small cell again, no other Lean process of ours, other jobs on the machine"
+  }
  }
 }

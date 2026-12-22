@@ -10,7 +10,8 @@
 modules and scratch files go to lean/.lake/build/roe-lean. Nothing in this script is trusted by the theorems except the
 copy of the bytes, which `write` makes and tests/test_roe_lean.py compares with the disk.
 
-The modules Left1 ... Right8, one for each shared cell and sign case, are 1.4 MB of generated text and not in git.
+The modules Left1 ... Right8, one for each shared cell and sign case, are 1.4 MB of generated text and not in git. The
+same holds for the two largest and the 22 smallest cells of the other cases (names like Rmp1_3: face, signs, case, cell).
 `build` writes them to the scratch directory, and cells.sha256 holds their hashes.
 """
 import argparse
@@ -289,15 +290,23 @@ def mutants(packages: Path) -> bool:
     return ok
 
 
-# The same for the conditional theorem. One sign in Systems.lean, and the smallest cell of an unproved case that sees it.
+# The same for the conditional theorem. One sign in Systems.lean, then the smallest cell of an unproved case, and the links to
+# the flux, which are proved for every case at once. For each change: must the cell pass, must the links compile? A cell
+# passes if the changed inequality is weaker or not used by its tree. The links compile if a changed constraint still holds.
+LEFT = "(smul (873005580288 * sg k.mid) (f 1)), c 0)", "(smul (-873005580288 * sg k.mid) (f 1)), c 0)"
 SIGNS = {
-    "Rpm1_1": ("the sign of the flux in (R), both speeds negative", "(smul (-1048576 * sg k.nb) (mul (mul (f 4) (f 4)) (f 5))), c 0)",
+    "Rpm1_1": ("the sign of the flux in (R), both speeds negative", False, False,
+               "(smul (-1048576 * sg k.nb) (mul (mul (f 4) (f 4)) (f 5))), c 0)",
                "(smul (1048576 * sg k.nb) (mul (mul (f 4) (f 4)) (f 5))), c 0)"),
-    "Lmp1_1": ("the sign of the flux in (L), both speeds negative", "(smul (873005580288 * sg k.mid) (f 1)), c 0)",
-               "(smul (-873005580288 * sg k.mid) (f 1)), c 0)"),
-    "Lmm0_4": ("a sign in the rational part, one speed of each sign", "| true => smul (-2) (mul", "| true => smul 2 (mul"),
-    "Rmm0_4": ("the sign of a speed constraint, U and V negative", "| false, false, .mixed => [speed s t f 1 true]",
-               "| false, false, .mixed => [speed s t f (-1) true]")}
+    "Lpm1_8": ("the sign of the flux in (L), both speeds negative, v2 > 0", False, False, *LEFT),
+    "Lmp1_1": ("the same change for v2 < 0, where it gives a weaker inequality", True, False, *LEFT),
+    "Lmm0_4": ("a sign in the rational part, one speed of each sign", False, False, "| true => smul (-2) (mul", "| true => smul 2 (mul"),
+    "Rpp0_3": ("the larger speed is positive instead of the smaller negative: true, but the tree needs the other", False, True,
+               "| true, true, .mixed => [speed s t f (-1) true]", "| true, true, .mixed => [speed s t f 1 true]"),
+    "Rmm0_4": ("the smaller speed is negative instead of the larger positive: true, and the tree uses neither", True, True,
+               "| false, false, .mixed => [speed s t f 1 true]", "| false, false, .mixed => [speed s t f (-1) true]"),
+    "Rpp1_3": ("the smaller speed is negative instead of positive: false, and the tree does not use it", True, False,
+               "| _, _, .pos => [", "| true, true, .pos => [speed s t f (-1) false]\n  | _, _, .pos => [")}
 # One entry of the outer cells or cuts: (list of cells, cuts).
 OUTER = {
     "unchanged": ("cells", "cut"),
@@ -309,7 +318,8 @@ OUTER = {
 
 
 def mutants_later(packages: Path) -> bool:
-    """Coverage with a changed cell must be refuted. With a changed sign in a system, a leaf of its small cell must be."""
+    """Coverage with a changed cell must be refuted. With a changed sign in a system, its small cell and the links to the
+    flux must pass or fail as listed in SIGNS, and the failing checks of a cell must be false."""
     folder, done, ok, one = OUT / "mutant", {}, True, singles()
     folder.mkdir(exist_ok=True)
     path = folder / "Mutant.lean"
@@ -322,7 +332,7 @@ def mutants_later(packages: Path) -> bool:
         ok &= done[what] == {"is_true": "unchanged" in what or "phi" in what, "is_false": not ("unchanged" in what or "phi" in what)}
         print(what, done[what], flush=True)
         record("mutants_conditional", done)
-    for name, (what, old, new) in SIGNS.items():
+    for name, (what, cell_passes, links_pass, old, new) in SIGNS.items():
         system = folder / "Systems.lean"
         system.write_text(swap((HERE / "Systems.lean").read_text(), old, new))
         assert (r := lean(packages, system, "-o", str(folder / "Systems.olean")))["exit"] == 0, r["output"]
@@ -334,10 +344,17 @@ def mutants_later(packages: Path) -> bool:
         kinds = [re.match(r"  \.leaf \(\.(\w+)", lines[n - 1])[1] for n in hit]
         done[f"{name}: {what}"] = row = {"exit": r["exit"], "failing": [f"{a} {b}" for a, b in zip(failing, kinds)],
                                          "checks_are_false": bool(hit) and refuted(packages, one[name], failing, folder)}
-        ok &= row["exit"] != 0 and row["checks_are_false"]
+        ok &= (r["exit"] == 0) == cell_passes and row["checks_are_false"] != cell_passes
+        links = folder / "Links.lean"
+        links.write_text((HERE / "Links.lean").read_text())
+        r = lean(packages, links)
+        hit = [int(n) for n in re.findall(r"^Links\.lean:(\d+):\d+: error", r["output"], re.M)]
+        above = lambda n: re.findall(r"^theorem (\w+)", "\n".join(links.read_text().split("\n")[:n]), re.M)[-1]
+        row |= {"links_exit": r["exit"], "links_failing": sorted({above(n) for n in hit}), "links_output": r["output"][:600]}
+        ok &= (r["exit"] == 0) == links_pass and bool(hit) != links_pass
         print(name, what, row, flush=True)
         record("mutants_conditional", done)
-    for f in folder.glob("Systems.*"):      # a changed module must not be found by anything else
+    for f in [*folder.glob("Systems.*"), *folder.glob("Links.*")]:      # nothing else must find a changed module
         f.unlink()
     return ok
 

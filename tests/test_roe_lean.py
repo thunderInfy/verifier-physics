@@ -23,3 +23,12 @@ def test_the_generated_files_are_what_the_program_writes():
             "print([p.name for p, text in check.generated().items() if p.read_text() != text])")
     done = subprocess.run([sys.executable, "-c", code, str(ROOT / "roe-lean")], capture_output=True, text=True)
     assert (done.returncode, done.stdout) == (0, "[]\n"), done.stderr
+
+
+def test_the_lower_bound_is_reported_as_conditional():
+    """It is open in Lean until all leaves are built. `H` speaks about the checker and nothing else."""
+    text = (ROOT / "roe-lean/LowerBound.lean").read_text()
+    assert ("theorem lower_of_leaves (H : ∀ k ∈ cases, ∀ C ∈ cellsOf k.mid, Passes k.system C.root) : "
+            "p.LowerBound (333 / 400) :=") in text
+    first = (ROOT / "roe-lean/RESULTS.md").read_text().split("\n")[0]
+    assert "conditional on the leaves" in first and "still open in Lean until all leaves are built" in first
