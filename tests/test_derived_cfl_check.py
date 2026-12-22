@@ -1,15 +1,18 @@
 """The certificate checker for the largest positive time step: the faults of the original, and the repair.
 
 `original/derive_bound.py` accepts five false certificates (A to E).  We repaired `check` after that run and
-after seeing them.  These tests run `check` only, never the search."""
+after seeing them.  The repaired `check` still has a known fault, which we have not repaired: it prints a false
+upper number for certificate F.  These tests run `check` only, never the search."""
 import copy
 import hashlib
 import importlib.util
 import itertools
 import json
 import pathlib
+import re
 import subprocess
 import sys
+from fractions import Fraction
 
 import pytest
 
@@ -78,6 +81,35 @@ def test_repaired_prints_the_condition_of_D():
     assert rc == 6 and "conditional: domain regularity not shown" in lines
     assert "radicand in pair_hypotheses: ((-xL^(2)) * hL)" in text
     assert "CHECK PASSED" not in text and "lower = 2   certified" not in text
+
+
+# ---------------------------------------------------------------- a known fault that we have not repaired
+# `check_upper` never evaluates the physical flux or the entry of `numerical_flux` that is not kept.  At the
+# witness of false_F.json that entry is sqrt(-1), so the witness is not admissible and the upper number is false.
+# The next test records the WRONG verdict.  If it fails because the checker got better, change the text of
+# README.md, ARGUMENT.md and this file.  It does not say that the verdict is right.
+
+def test_known_unrepaired_fault_false_upper_number_of_F():
+    problem, cert = pair("F")
+    rc, lines = run(NEW, problem, cert)
+    assert rc == NEW.CONDITIONAL == 6
+    assert "upper = 2   certified by the failing case" in lines                                 # false
+    assert "  radicand in numerical_flux: (hL + (-hR))" in lines
+    rc, lines = run(NEW, problem, {"upper": cert["upper"]})
+    assert rc == NEW.NO_LOWER == 5
+    assert "upper = 2   certified by the failing case" in lines                                 # false
+    assert not any("radicand" in line for line in lines)            # at exit 5 there is not even a warning
+
+
+def test_unused_flux_entry_of_F_is_undefined_at_the_witness():
+    problem, cert = pair("F")
+    assert problem["numerical_flux"] == ["hL", "sqrt(hL-hR)"] and problem["keep_positive"] == problem["state"][0] == "h"
+    h1, h2, h3 = (Fraction(s["h"]) for s in cert["upper"]["states"])
+    lam = Fraction(cert["upper"]["lam"])
+    assert h1 - h2 == -1                                            # the radicand on face (1, 2): no real root
+    assert h2 - lam * (h2 - h1) == 0                                # the "failure" that the check sees
+    # Where both roots are real, h1 >= h2 >= h3 > 0, so h2 - lam*(h2 - h1) >= h2 > 0 for every lam > 0:
+    # this problem has no failing case at all, and every finite upper number is false.
 
 
 def test_exit_codes_differ():
@@ -339,3 +371,14 @@ def test_identities_of_the_roe_argument():
     p = subprocess.run([sys.executable, "-B", str(HERE / "roe_identities.py")], capture_output=True, text=True)
     assert p.returncode == 0 and p.stdout.splitlines()[-1] == "ALL IDENTITIES HOLD", p.stdout + p.stderr
     assert "sign cases: 24, 12 for each sign of v2" in p.stdout and p.stdout.count("dropped: ") == 6
+
+
+def test_replay_of_the_second_reader():
+    """independent_audit.py reads only certificate.json in the current folder.  Its checks are `assert`
+    statements: -I ignores PYTHONOPTIMIZE, which would switch them off."""
+    p = subprocess.run([sys.executable, "-I", "-B", str(HERE / "independent_audit.py")], cwd=FIX,
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
+    last = {k: int(n) for k, n in re.findall(r"'(\w+)': (\d+)", p.stdout.splitlines()[-1])}
+    assert last == {"outer": 12, "drop": 6, "p": 919, "excl": 2070, "m": 916}
+    assert last["p"] + last["excl"] + last["m"] == 3905
