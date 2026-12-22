@@ -215,30 +215,23 @@ def form (V : Gens) (k : ℕ) : Poly := lin (V.map fun v => v.getD k 0)
 /-- The coordinates of the point with weights `e`. -/
 noncomputable def point (V : Gens) (e : ℕ → ℝ) (k : ℕ) : ℝ := (form V k).eval e
 
-/-- `r * v + s * w`. -/
+/-- `r * v + s * w`, by recursion on `v` alone so that the kernel can unfold it. -/
 def comb (r s : Int) : List Int → List Int → List Int
-  | [], [] => []
-  | [], w :: ws => Int.mul s w :: comb r s [] ws
-  | v :: vs, [] => Int.mul r v :: comb r s vs []
-  | v :: vs, w :: ws => Int.add (Int.mul r v) (Int.mul s w) :: comb r s vs ws
+  | [], w => w.map (Int.mul s)
+  | v :: vs, w => Int.add (Int.mul r v) (Int.mul s (w.headD 0)) :: comb r s vs w.tail
 
 theorem comb_getD (r s : Int) (v w : List Int) (k : ℕ) :
     (comb r s v w).getD k 0 = r * v.getD k 0 + s * w.getD k 0 := by
   induction v generalizing w k with
   | nil =>
-    induction w generalizing k with
-    | nil => simp [comb]
-    | cons w ws ih => cases k with
-      | zero => simp only [comb, List.getD_cons_zero, List.getD_nil]; show s * w = _; ring
-      | succ k => simpa [comb] using ih k
+    simp only [comb, List.getD_eq_getElem?_getD, List.getElem?_map]
+    cases w[k]? with
+    | none => simp
+    | some z => simp only [Option.map_some, Option.getD_some, List.getElem?_nil, Option.getD_none, mul_zero, zero_add]; rfl
   | cons v vs ih =>
-    cases w with
-    | nil => cases k with
-      | zero => simp only [comb, List.getD_cons_zero, List.getD_nil]; show r * v = _; ring
-      | succ k => simpa [comb] using ih [] k
-    | cons w ws => cases k with
-      | zero => simp only [comb, List.getD_cons_zero]; rfl
-      | succ k => simpa [comb] using ih ws k
+    cases k with
+    | zero => cases w <;> simp only [comb, List.getD_cons_zero, List.headD_nil, List.headD_cons, List.getD_nil] <;> rfl
+    | succ k => rw [comb, List.getD_cons_succ, List.getD_cons_succ, ih]; cases w <;> simp
 
 /-- The weights after generator `j` is replaced by `r * V i + s * V j`. -/
 noncomputable def newWeights (i j : ℕ) (r s : ℝ) (e : ℕ → ℝ) (k : ℕ) : ℝ :=

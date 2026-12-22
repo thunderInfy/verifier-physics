@@ -1,6 +1,6 @@
 """A first Lean step for the depth-positivity bound of Roe's scheme.
 
-    uv run python research/next-paper/roe-lean/check.py write     # RoeProblem.lean from problem.json
+    uv run python research/next-paper/roe-lean/check.py write     # RoeProblem.lean and Leaves.lean
     uv run python research/next-paper/roe-lean/check.py build     # compile what changed, in order, timed
 
 `--packages DIR` is a `.lake/packages` with a built Mathlib (default: lean/.lake/packages). It is only read. Our own
@@ -15,6 +15,8 @@ import re
 import subprocess
 from pathlib import Path
 
+import leaves
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 LEAN = ROOT / "lean"
@@ -24,7 +26,7 @@ PROBLEM = FIXTURES / "problem.json"
 READER = ROOT / "research/milestone-burgers/SpecReader.lean"
 RECORD = HERE / "runs.json"
 HEADER = "import Mathlib.Data.Real.Sqrt\n"
-MODULES = ["SpecReader", "Statement", "RoeProblem", "Failing"]
+MODULES = ["SpecReader", "Statement", "RoeProblem", "Failing", "Checker", "SignCase", "Leaves"]
 
 
 def tree(text: str, names: list[str]) -> str:
@@ -112,6 +114,7 @@ def main() -> int:
     a = ap.parse_args()
     if a.what == "write":
         (HERE / "RoeProblem.lean").write_text(problem_source(PROBLEM.read_bytes(), str(PROBLEM.relative_to(ROOT))))
+        (HERE / "Leaves.lean").write_text(leaves.source(FIXTURES.parent))
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     return 0 if build(a.packages.resolve(), a.all) else 1
