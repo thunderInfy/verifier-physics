@@ -60,13 +60,16 @@ def proof_replay() -> tuple[bytes, bytes]:
     return module, expected + results
 
 
-def verify(module, expected, *, timeout=EXPORT["TIMEOUT"]):
+def verify(module, expected, *, timeout=EXPORT["TIMEOUT"], synchronous=False):
     try:
         env = EXPORT["lean_env"]()
     except EXPORT["ExportError"] as exc:
         sys.exit(str(exc))
+    cmd = ["lean", "-j1", "-DwarningAsError=true", "--stdin"]
+    if synchronous:
+        cmd.insert(-1, "-DElab.async=false")
     run = subprocess.run(
-        ["lean", "-j1", "-DwarningAsError=true", "--stdin"], cwd=EXPORT["LEAN"], env=env,
+        cmd, cwd=EXPORT["LEAN"], env=env,
         input=module, capture_output=True, timeout=timeout,
     )
     sys.stdout.buffer.write(run.stdout)

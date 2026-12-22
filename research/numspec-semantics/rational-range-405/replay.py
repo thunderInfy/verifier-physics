@@ -397,7 +397,34 @@ NAMES = {
     "Result": ("compactDyadic_405_through_guard", "compactDyadic_405_distinct"),
 }
 
+NEW_NAMES = {
+    "TailZero": ("compactDyadic_tail_zero",),
+    "GuardSets": (
+        "r405CellMax", "r405CellMove", "compactDyadic_agrees_grid133",
+        "compactDyadic_406_guard_sets", "compactDyadic_406_guard_minima",
+    ),
+    "TailAgreement": ("r405TailStrict", "compactDyadic_tail_agree"),
+    "TailSets": (
+        "compactDyadic_tail_precisions", "compactDyadic_tail_cutoffs", "compactDyadic_tail_minima",
+    ),
+    "TailExamples": (),
+}
+NEW_AXIOMS = {
+    "compactDyadic_tail_zero": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "r405CellMax": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "r405CellMove": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "compactDyadic_agrees_grid133": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "compactDyadic_406_guard_sets": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "compactDyadic_406_guard_minima": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "r405TailStrict": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "compactDyadic_tail_agree": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "compactDyadic_tail_precisions": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "compactDyadic_tail_cutoffs": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "compactDyadic_tail_minima": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+}
+
 PRIVATE = {
+    "r405CellMax", "r405CellMove", "r405TailStrict",
     "r405PairEndpoint", "r405IntervalScan", "r405IntervalReverse", "r405IntervalResidue",
     "r405IntervalCeiling", "r405IntervalDown", "r405ResidueCast", "r405DivisorGap",
     "r405DivisorEq", *NAMES["Closed"][:-1], "r405Sep_floor",
@@ -467,10 +494,62 @@ PINS = {
         6, 0, 5316, "af7fb72ba63020590e6ddb5b20eed4dd5eb3c84c826ee77d3adf4a9f0459ec10",
         535, "5fa581e993cf7940417f1e78f6b53b796b277ab267e4b85058f018249767145a",
     ),
+    "TailZero": (
+        1, 0, 2059, "58711ce3093158248e0f3044f92729972050d0bfb805837d9b4f8dc958ac035a",
+        98, "0b9c8cb7cb0ef911e6b717dd7f903fb1eaf651860d7c47307731feec2b9d4316",
+    ),
+    "GuardSets": (
+        5, 0, 6918, "8d5e9fa53320df3d7115103cab6c1dfe7350bb869aaa4d3a77f19f174556857e",
+        520, "28d6dfa8b886213ebe0feb4da00b7d433a784bbe7305c2407b255946da1b90c9",
+    ),
+    "TailAgreement": (
+        2, 0, 4046, "e3baaa27851d5e06a3205b73c736e6a04b2149f82b68070d4c5704fc14da0788",
+        206, "ea7aa9986ddf1864344cd38e5f1bde864459e5fe37cba87afa1002b4c0abd8c8",
+    ),
+    "TailSets": (
+        3, 0, 2827, "9205474bb8bbd79522531747bde49860b42edbdeed811464d3455740562993c4",
+        305, "1ef913ca7ab199fdde5af4d4b25e9e21fa52d97620d41ca327bd0ab8edbc0a5f",
+    ),
+    "TailExamples": (
+        0, 0, 2052, "fb6e5e013d87c829881ef036b01485f194d360820904246e91d802ac43edb758",
+        0, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ),
 }
 SUFFIX = (
-    177, 0, 124671, "dc0d8b36e5ea1f8f8318555bb656762965644c632475fc35843bab9f6947f413",
-    12749, "4064de72a77d9c97a620bc9d0763d845533f09e3fb3ce985efb132c212070e0e",
+    208, 0, 148735, "552f074e299a239c9c06d3b582ecf3bb29874d9324ee5664347f18d657d3fbbc",
+    15030, "af60759702eee487a966bce718ad60900d467e0bcef20c5c9630e42c8c819f4a",
+)
+
+# Source and output offsets from the start of the module, followed by the group pins.
+GROUPS = (
+    (0, 0, (  # Inherited through Pair
+        2299, 4877, 10996819, "4ebb7b46e85e04b7c10dfe345b2e679527640244b71b376d1d2195df7e747cff",
+        259290, "d842e687f2493b9adf5c11a0d18bb3bddabe197fe74e78b70820e5347dbb8631",
+    )),
+    (10996819, PREFIX_FINAL[4] + PINS["Pair"][4], (  # Search through TailBridge
+        126, 0, 72151, "6fd3b394b151579f7a4929d2ff44f22e08b64906d692cbebddfa2035282a1442",
+        8203, "a714529012e53c7a508a4bf27851c83daeb11038b0cdcf13355bcdb4283458ce",
+    )),
+    (11042389, 263479, (  # Tail through TailZero
+        57, 0, 28640, "1d750da2fcfeb425a8612d68e9490344e8f55b78c5a43cbcf7a40a90ac60522e",
+        4112, "8541ae6b5cde5be3546565e7163486d93ba3d56381cd1fd908cfe9d4970a6ed4",
+    )),
+    (11071029, 267591, (  # Zero through Least
+        81, 0, 71627, "dcca20decc7926e39fab2368536648d2723d7405cbd6c44dfdb3a43e5b0f868a",
+        6720, "25106b06657f17819fc88a48b560d28f39a4bf60b9db69117a506dd43a8195e0",
+    )),
+    (11142656, 274311, (  # GuardSets through TailExamples
+        10, 0, 15843, "9f23079b1ad559defa26a7a65dae0cf4acdf6550536220e4c57100a17d717bd3",
+        1031, "58284bcd11ace69251d74fab98c82d5aadf41125a4854d44810da1718b9a2d8a",
+    )),
+    (10804754, PREFIX_PARENT[4], (  # Halve through TailExamples
+        357, 0, 353745, "e36eed06956f92afc1701e466da1b3fea01501c8d1bbe905ebb6f6477f6b763c",
+        30147, "be9613e8e7383f2f2c6eaea0f3c630b13b26b8d63af1171db5d85bcfc506791c",
+    )),
+)
+FINAL_PINS = (
+    2517, 4877, 11158499, "84deec3b8da06fdbe462782e3be5226d0ffad4a752366b9a901063eceae81a58",
+    275342, "1da797eb2c20e6f75bf2ca65a45ab2438965df67b5f96a935f378ef022feb5b9",
 )
 
 
@@ -486,8 +565,12 @@ def axioms(name, producer):
 
 def edge_stage(key, prefix, here, parent):
     producer = parent["PRODUCER"]
+    if key in NEW_NAMES:
+        items = ((n, NEW_AXIOMS[n]) for n in NEW_NAMES[key])
+    else:
+        items = ((n, axioms(n, producer)) for n in NAMES[key])
     reports = producer["reports"](
-        ((f"NumSpec.Edge.{n}", axioms(n, producer)) for n in NAMES[key]),
+        ((f"NumSpec.Edge.{n}", result) for n, result in items),
         {f"NumSpec.Edge.{n}" for n in PRIVATE},
     )
     if key == "Interval":
@@ -500,7 +583,8 @@ def edge_stage(key, prefix, here, parent):
         parent["check_prefix"](proofs, *PINS["IntervalProofs"])
         part = parent["assemble"](defs, proofs)
     else:
-        part = parent["checked_file"](here, prefix, f"Range405{key}.lean", reports, ())
+        filename = "RangeTailZero.lean" if key == "TailZero" else f"Range405{key}.lean"
+        part = parent["checked_file"](here, prefix, filename, reports, ())
     parent["check_prefix"](part, *PINS[key])
     return part
 
@@ -509,7 +593,7 @@ def append_suffix(prefix, here, parent):
     """The caller checks the incoming prefix and pins the complete replay separately."""
     direct = here / "direct.py"
     if sha256(direct.read_bytes()).hexdigest() != (
-        "60faea9f1fa823b55c3f8ddb877585db2d00164aa1d37505620e6e11e232bb8c"
+        "3796b31bfe3288f523eeb410c3b83cf30180a7e98e249203d11be40ba12fe5f1"
     ):
         raise ValueError("Unexpected Direct driver.")
     append_direct = run_path(str(direct))["append_direct"]
@@ -518,6 +602,8 @@ def append_suffix(prefix, here, parent):
         result = parent["assemble"](result, edge_stage(key, result, here, parent))
         if key == "Pair":
             result = append_direct(result, here, parent)
+            tail_zero = edge_stage("TailZero", result, here, parent)
+            result = parent["assemble"](result, tail_zero)
 
     # Examples supply their own namespace after the Result queries at top level.
     examples = parent["checked_file"](here, result, "Examples.lean", (), ())
@@ -532,9 +618,9 @@ def append_suffix(prefix, here, parent):
 def append_least(prefix, here, parent):
     """Append the least precision and separation results after the examples."""
     check = parent["check_prefix"]
-    check(prefix, 2474, 4877, 11116790,
-          "0223801e1aeaa462d768835a1a49a179cd5f31bfa36af6f947ccfc5ba6e5befb",
-          271833, "94f169ca7cb33e4b23f781559a5fe0a9af81e777b03da2b976bcb10d97be16c2")
+    check(prefix, 2505, 4877, 11140854,
+          "9d9d964be79adf109a02d607b316074102f7d809b7ff7da04da14af51b989922",
+          274114, "80f382bcce81c616b4978550abbc7118a0bafef1564c1298f4a1b01b34135ca1")
     producer = parent["PRODUCER"]
     reports = producer["reports"](
         (f"NumSpec.Edge.compactDyadic_405_{name}", producer["STANDARD"])
@@ -545,9 +631,9 @@ def append_least(prefix, here, parent):
           "a628c7de618388786c5510a5dcb497bb6c294154d60ee8248ee0386f714054ac",
           197, "b492894901cc5c73ebfc7e6791639252128fe4557e930c8f15f3aa3c7c672885")
     result = parent["assemble"](prefix, stage)
-    check(result, 2476, 4877, 11118592,
-          "2482e7dfae56eddc53ed91666fb0be8959f41dd24aaf1d09fdbf9cac7f6e4cba",
-          272030, "7def687aa305ab1db79057ca997c5f414b3ed74b530b227aafaf1c248a26b32a")
+    check(result, 2507, 4877, 11142656,
+          "12a2349dbb677d23acda044aed7f56eb64c311f4818e8a56498ed539d60a153d",
+          274311, "865bf06780e8fdcf9f9e1a67647332d8dbad6b63d1035515fb8734bbf4311833")
     parent["check_declarations"](*result)
     return result
 
@@ -555,8 +641,17 @@ def append_least(prefix, here, parent):
 def replay() -> tuple[bytes, bytes]:
     prefix = append_prefix(PARENT["replay"](), HERE, PARENT)
     result = append_suffix(prefix, HERE, PARENT)
-    return append_least(result, HERE, PARENT)
+    result = append_least(result, HERE, PARENT)
+    for key in ("GuardSets", "TailAgreement", "TailSets", "TailExamples"):
+        result = PARENT["assemble"](result, edge_stage(key, result, HERE, PARENT))
+    source, output = result
+    for start, offset, pins in GROUPS:
+        group = source[start:start + pins[2]], output[offset:offset + pins[4]]
+        PARENT["check_prefix"](group, *pins)
+    PARENT["check_prefix"](result, *FINAL_PINS)
+    PARENT["check_declarations"](*result)
+    return result
 
 
 if __name__ == "__main__":
-    PARENT["verify"](*replay(), timeout=10800)
+    PARENT["verify"](*replay(), timeout=10800, synchronous=True)

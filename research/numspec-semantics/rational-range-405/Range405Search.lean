@@ -249,12 +249,16 @@ theorem signs_member {k v e : Int} {f : Int → Bool}
     rw [if_pos allowed] at yes
     exact yes
 
-theorem atV_to_h {k M j0 b v h e : Int} (ok : atV boolWalk k M j0 b v = true)
+-- Only the leaf varies. Both through and signs use just skip and join.
+def visitWalk (accept : Row → Bool) : Walk Bool := ⟨true, Bool.and, fun _ x => x, accept⟩
+
+theorem atV_to_h {accept : Row → Bool} {k M j0 b v h e : Int}
+    (ok : atV (visitWalk accept) k M j0 b v = true)
     (sign : e = -1 ∨ e = 1) (allowed : side k v e = true) :
     let T := 20*b+25*gcd v 512*M*k
     let base := 319*v*M*M
     0 < T → 240*k*base < T*T → 1 ≤ h → h ≤ (T-1)/(60*k) →
-    atH boolWalk k M j0 b v T base (side k v (-1)) (side k v 1) h = true := by
+    atH (visitWalk accept) k M j0 b v T base (side k v (-1)) (side k v 1) h = true := by
   intro T base pos disc low high
   have active : (side k v (-1) || side k v 1) = true := by
     apply Bool.or_eq_true_iff.mpr
@@ -269,7 +273,8 @@ theorem atV_to_h {k M j0 b v h e : Int} (ok : atV boolWalk k M j0 b v = true)
   let empty := signs boolWalk neg plus (fun _ => true)
   change (if !(neg || plus) then true else empty &&
     (if T ≤ 0 || T*T ≤ 240*k*base then true else empty &&
-      through boolWalk 1 ((T-1)/(60*k)) (atH boolWalk k M j0 b v T base neg plus))) = true at ok
+      through boolWalk 1 ((T-1)/(60*k))
+        (atH (visitWalk accept) k M j0 b v T base neg plus))) = true at ok
   have enabled : (!(neg || plus)) = false := by
     exact congrArg Bool.not active
   rw [if_neg (Bool.eq_false_iff.mp enabled)] at ok
@@ -277,22 +282,22 @@ theorem atV_to_h {k M j0 b v h e : Int} (ok : atV boolWalk k M j0 b v = true)
   rw [if_neg (Bool.eq_false_iff.mp live)] at inner
   exact through_member (Bool.and_eq_true_iff.mp inner).2 low high
 
-theorem atH_to_sign {k M j0 b v T base h e : Int}
-    (ok : atH boolWalk k M j0 b v T base (side k v (-1)) (side k v 1) h = true)
+theorem atH_to_sign {accept : Row → Bool} {k M j0 b v T base h e : Int}
+    (ok : atH (visitWalk accept) k M j0 b v T base (side k v (-1)) (side k v 1) h = true)
     (sign : e = -1 ∨ e = 1) (allowed : side k v e = true) :
     let C := h*(T-60*k*h)-base-1
     let p := h*(B/M)
     let a := 6*k*h*h-2*h*b+32*M*M*v
-    0 ≤ C → atSign boolWalk k e M j0 b v h C p a = true := by
+    0 ≤ C → atSign (visitWalk accept) k e M j0 b v h C p a = true := by
   intro C p a cost
   change (if C < 0 then true else signs boolWalk (side k v (-1)) (side k v 1)
-    (fun e => atSign boolWalk k e M j0 b v h C p a)) = true at ok
+    (fun e => atSign (visitWalk accept) k e M j0 b v h C p a)) = true at ok
   rw [if_neg (Int.not_lt_of_ge cost)] at ok
-  exact signs_member (e := e) (f := fun e => atSign boolWalk k e M j0 b v h C p a)
+  exact signs_member (e := e) (f := fun e => atSign (visitWalk accept) k e M j0 b v h C p a)
     ok sign allowed
 
-theorem atSign_to_m {k e M j0 b v h C p a m : Int}
-    (ok : atSign boolWalk k e M j0 b v h C p a = true)
+theorem atSign_to_m {accept : Row → Bool} {k e M j0 b v h C p a m : Int}
+    (ok : atSign (visitWalk accept) k e M j0 b v h C p a = true)
     (hk : 0 ≤ k) (hv : 1 ≤ v) (hh : 1 ≤ h) (sign : e = -1 ∨ e = 1) :
     let H := p+e*(5*v)
     let Y := -a*H-2*v*h*b
@@ -304,7 +309,7 @@ theorem atSign_to_m {k e M j0 b v h C p a m : Int}
     let rm := R-25*v*v*s
     Y % k = 0 → p % k ≠ 0 → 0 ≤ R → 0 ≤ m →
     (e < 0 → m = 0) → (0 < e → m ≤ C/(20*k*h)) → 0 ≤ cm → 0 ≤ rm →
-    atM boolWalk k e M j0 v h H D0 d Y m s cm rm = true := by
+    atM (visitWalk accept) k e M j0 v h H D0 d Y m s cm rm = true := by
   intro H Y D0 R d s cm rm divisible translation spreadOK hm neg pos cost room
   let last := if e < 0 then 0 else (C/(20*k*h)).toNat + 1
   have bound : m.toNat ≤ last := by
@@ -315,7 +320,7 @@ theorem atSign_to_m {k e M j0 b v h C p a m : Int}
       exact Nat.le_refl 0
     · have limit := pos (by omega)
       omega
-  let f := atM boolWalk k e M j0 v h H D0 d Y
+  let f := atM (visitWalk accept) k e M j0 v h H D0 d Y
   change (if Y % k != 0 then true else if p % k == 0 then true else
     if R < 0 then true else probes k h v C R last f (last+1)) = true at ok
   rw [if_neg (Bool.eq_false_iff.mp (bne_eq_false_iff_eq.mpr divisible)),
@@ -323,31 +328,49 @@ theorem atSign_to_m {k e M j0 b v h C p a m : Int}
       if_neg (Int.not_lt_of_ge spreadOK)] at ok
   exact probes_member hk hh hv hm bound cost room (last+1) (Nat.le_refl _) (by omega) ok
 
-theorem atM_to_i {k e M j0 v h H D0 d Y m s cm rm i : Int}
-    (ok : atM boolWalk k e M j0 v h H D0 d Y m s cm rm = true) :
+theorem atM_to_i {accept : Row → Bool} {k e M j0 v h H D0 d Y m s cm rm i : Int}
+    (ok : atM (visitWalk accept) k e M j0 v h H D0 d Y m s cm rm = true) :
     let Y0 := Y-s*H
     let l := (h+m)*H
     let I := 2*k*(h+m)
     Y0 % (2*k*gcd d l) = 0 → 0 ≤ i → i ≤ min (cm/(10*I)) (rm/(25*v*v*I)) →
-    atI boolWalk k e M j0 v h H D0 d m s cm rm I Y0 l i = true := by
+    atI (visitWalk accept) k e M j0 v h H D0 d m s cm rm I Y0 l i = true := by
   intro Y0 l I modM low high
   change (if Y0 % (2*k*gcd d l) != 0 then true else
     through boolWalk 0 (min (cm/(10*I)) (rm/(25*v*v*I)))
-      (atI boolWalk k e M j0 v h H D0 d m s cm rm I Y0 l)) = true at ok
+      (atI (visitWalk accept) k e M j0 v h H D0 d m s cm rm I Y0 l)) = true at ok
   rw [if_neg (Bool.eq_false_iff.mp (bne_eq_false_iff_eq.mpr modM))] at ok
   exact through_member ok low high
 
-theorem atI_to_t {k e M j0 v h H D0 d m s cm rm I Y0 l i t : Int}
-    (ok : atI boolWalk k e M j0 v h H D0 d m s cm rm I Y0 l i = true) :
+theorem atI_to_t {accept : Row → Bool} {k e M j0 v h H D0 d m s cm rm I Y0 l i t : Int}
+    (ok : atI (visitWalk accept) k e M j0 v h H D0 d m s cm rm I Y0 l i = true) :
     let y := Y0-2*k*l*i
     let top := min ((cm-10*I*i)/(100*k*h)) ((rm-25*v*v*I*i)/(25*v*v*(10-2*e)*k*h))
     y % (2*k*d) = 0 → 0 ≤ t → t ≤ top →
-    atT boolWalk k e M j0 v h H D0 m s I i y t = true := by
+    atT (visitWalk accept) k e M j0 v h H D0 m s I i y t = true := by
   intro y top modI low high
   change (if y % (2*k*d) != 0 then true else through boolWalk 0 top
-    (atT boolWalk k e M j0 v h H D0 m s I i y)) = true at ok
+    (atT (visitWalk accept) k e M j0 v h H D0 m s I i y)) = true at ok
   rw [if_neg (Bool.eq_false_iff.mp (bne_eq_false_iff_eq.mpr modI))] at ok
   exact through_member ok low high
+
+theorem atT_visit {accept : Row → Bool} {k e M j0 v h H D0 m s I i y t : Int}
+    (ok : atT (visitWalk accept) k e M j0 v h H D0 m s I i y t = true) :
+    let num := y-2*k*h*(5*H-5*v)*t
+    let den := 2*k*h*h
+    let D := D0 + 5*(s+I*i) + (10-2*e)*5*k*h*t
+    let r : Row := ⟨k,e,M,j0-t,h,v,i,m,num/den,D⟩
+    num % den = 0 → accept r = true := by
+  intro num den D r divides
+  change (if num % den != 0 then true else accept r) = true at ok
+  rw [if_neg (Bool.eq_false_iff.mp (bne_eq_false_iff_eq.mpr divides))] at ok
+  exact ok
+
+theorem test_scaled {r : Row} (ok : test true false r = true) (keep : refine r = true) :
+    0 ≤ scaled r := by
+  unfold test at ok
+  rw [keep] at ok
+  exact of_decide_eq_true (p := 0 ≤ scaled r) ok
 
 theorem atT_scaled {k e M j0 v h H D0 m s I i y t : Int}
     (ok : atT boolWalk k e M j0 v h H D0 m s I i y t = true) :
@@ -357,11 +380,7 @@ theorem atT_scaled {k e M j0 v h H D0 m s I i y t : Int}
     let r : Row := ⟨k,e,M,j0-t,h,v,i,m,num/den,D⟩
     num % den = 0 → refine r = true → 0 ≤ scaled r := by
   intro num den D r divides keep
-  change (if num % den != 0 then true else test true false r) = true at ok
-  rw [if_neg (Bool.eq_false_iff.mp (bne_eq_false_iff_eq.mpr divides))] at ok
-  unfold test at ok
-  rw [keep] at ok
-  exact of_decide_eq_true (p := 0 ≤ scaled r) ok
+  exact test_scaled (atT_visit (accept := test true false) ok divides) keep
 
 def jStart (k : Nat) : Int :=
   let M := mesh k
@@ -421,10 +440,10 @@ def Retained (k : Nat) (v h e m i t : Int) : Prop :=
   0 ≤ t ∧ t ≤ min ((cm-10*I*i)/(100*z*h)) ((rm-25*v*v*I*i)/(25*v*v*(10-2*e)*z*h)) ∧
   num % den = 0 ∧ refine (candidate k v h e m i t) = true
 
-theorem atV_member {k : Nat} {v h e m i t : Int}
-    (ok : atV boolWalk (Int.ofNat k) (mesh k) (jStart k) (offset k) v = true)
+theorem atV_visit {accept : Row → Bool} {k : Nat} {v h e m i t : Int}
+    (ok : atV (visitWalk accept) (Int.ofNat k) (mesh k) (jStart k) (offset k) v = true)
     (hv : 1 ≤ v) (guards : Retained k v h e m i t) :
-    0 ≤ scaled (candidate k v h e m i t) := by
+    accept (candidate k v h e m i t) = true ∧ refine (candidate k v h e m i t) = true := by
   obtain ⟨sign, allowed, pos, disc, hh, htop, cost, modK, translation, spreadOK,
     hm, neg, bound, cm, rm, modM, ilow, ihigh, modI, tlow, thigh, divides, keep⟩ := guards
   have ho := atV_to_h (h := h) ok sign allowed pos disc hh htop
@@ -433,7 +452,23 @@ theorem atV_member {k : Nat} {v h e m i t : Int}
     modK translation spreadOK hm neg bound cm rm
   have io := atM_to_i (i := i) mo modM ilow ihigh
   have toK := atI_to_t (t := t) io modI tlow thigh
-  exact atT_scaled toK divides keep
+  exact ⟨atT_visit toK divides, keep⟩
+
+theorem atV_member {k : Nat} {v h e m i t : Int}
+    (ok : atV boolWalk (Int.ofNat k) (mesh k) (jStart k) (offset k) v = true)
+    (hv : 1 ≤ v) (guards : Retained k v h e m i t) :
+    0 ≤ scaled (candidate k v h e m i t) := by
+  obtain ⟨pass, keep⟩ := atV_visit (accept := test true false) ok hv guards
+  exact test_scaled pass keep
+
+theorem visit_member {accept : Row → Bool} {k : Nat} {v h e m i t : Int}
+    (ok : search (visitWalk accept) k = true)
+    (low : 1 ≤ v) (high : v ≤ 1024 / Int.ofNat k)
+    (guards : Retained k v h e m i t) :
+    accept (candidate k v h e m i t) = true := by
+  change through boolWalk 1 (1024 / Int.ofNat k)
+    (atV (visitWalk accept) (Int.ofNat k) (mesh k) (jStart k) (offset k)) = true at ok
+  exact (atV_visit (accept := accept) (through_member ok low high) low guards).1
 
 theorem check_member {k : Nat} {v h e m i t : Int}
     (ok : check k true false = true)
