@@ -4,6 +4,18 @@ This is the soundness argument for `check` in `derive_bound_repaired.py`. We rew
 program, after the original run and after seeing false certificates that the original `check` accepted. It is
 a written argument. No proof assistant has checked it.
 
+**The general checker is known to be unsound:** at exit codes 5 and 6 it can print an upper number for a failing case
+where the formulas are not defined. `reports/referee-2-repaired.md` gives an example. We have not repaired it. The
+result for `problem.json` is not affected.
+
+What this argument supports, by exit code:
+
+- **0:** both numbers. No false certificate is known.
+- **4:** the lower number.
+- **5:** nothing. The upper number, if one is printed, can be false.
+- **6:** the lower number, under a condition that the program prints and does not test. The upper number, if one is
+  printed, can be false.
+
 "Checked" means the program tests it in exact integer or rational arithmetic. "Argued" means it is shown
 only here.
 
@@ -22,7 +34,10 @@ kept entry of the numerical flux, and s the speed.
 
 **Upper number.** There are admissible data and a λ > 0 with λS ≤ `upper` and K2' ≤ 0.
 
-The two numbers bracket the largest safe value of λS. Nothing here says that either one is sharp.
+Call a number c *safe* if K2' > 0 for all admissible data and all λ > 0 with λS ≤ c. If both statements hold, the
+supremum of the safe numbers lies from `lower` to `upper`. We say supremum because a largest safe number need not exist. Take
+speed 1 and flux hL·min(1, abs(vL)), with h positive and v free. Then D ≤ h2, with equality for v1 = 0 and
+v2 = 1, so exactly the numbers below 1 are safe. Nothing here says that either number is sharp.
 
 ## Step 0. What is read, and when the domain is regular
 
@@ -35,13 +50,20 @@ has been rounded before the program sees it. Also refused: a key given twice, an
 problem, a number of state components other than two, a name declared differently in `domain` and
 `parameters`, and a domain entry for an undeclared name.
 
-Only the kept entry of `numerical_flux`, the speed, the domain and the hypotheses enter the claim. The
-physical `flux` and the other entry of `numerical_flux` do not. `irregular` still looks at them, which can only
-make the verdict weaker.
+K2' and S use only the kept entry of `numerical_flux` and the speed. The physical `flux` and the other entry of
+`numerical_flux` do not appear in them. But they still matter for the claim, because data are admissible only if *every*
+formula is defined.
+
+- *Lower number:* it is about all admissible data. At such data the formulas the proof uses are defined, and the proof needs
+  no value of the others. `irregular` looks at the others too. That can only make the verdict weaker.
+- *Upper number:* the failing case must itself be admissible, so the other formulas must be defined there. The program does not
+  test this. An earlier version of this text said that the other formulas do not enter the claim and "can only make the
+  verdict weaker". That is false for the upper number. See "The upper number" below.
 
 **The regularity test (checked).** `guarded` lists every divisor (including the base of a negative power) and
 every radicand in all formulas. `positive` accepts an expression only if it is built from positive numbers and
-variables declared positive by `+`, `*`, `/`, powers and roots.
+variables declared positive by `+`, `*`, `/`, powers and roots. A constant exponent is computed exactly before
+this test, so a divisor inside one, as in hL^((−1)/(−1)), is not listed. Such a divisor is a nonzero number.
 
 **Lemma 0 (argued).** If every divisor and radicand passes, then on the whole declared domain every formula
 is defined and continuous, and the admissible set is open.
@@ -104,11 +126,11 @@ We call these strict inequalities the *necessary constraints*.
 
 For any number φ, the left side of (2) is the sum of
 
-> (R) K2·φ − F(U2, U3) and (L) K2·(T/C1 − φ) + F(U1, U2).
+> (right) K2·φ − F(U2, U3) and (left) K2·(T/C1 − φ) + F(U1, U2).
 
-(R) does not contain U1, and (L) does not contain U3. If φ depends only on the shared data (U2, T, parameters)
+(right) does not contain U1, and (left) does not contain U3. If φ depends only on the shared data (U2, T, parameters)
 and both are ≥ 0, then (2) holds. The certificate gives φ on each outer cell as a linear form with integer
-coefficients over a positive integer. `make_P` uses the same form for both faces. It multiplies (R) and (L)
+coefficients over a positive integer. `make_P` uses the same form for both faces. It multiplies (right) and (left)
 by positive numbers only. A bad φ makes a leaf fail; it cannot make a false statement pass. φ may jump from one
 outer cell to the next (see step 10).
 
@@ -150,12 +172,16 @@ result has p1 = p2 = … = 1. Because the weights of the two neighbours and of c
 rescaling of the whole triple: both faces see the same new U2, T and parameters. Homogeneity keeps the
 sign of every constraint, so the rescaled point lies in the same sign cases.
 
-On each face F/K2 = N/KD is multiplied by the same positive number μ as T. So at the rescaled point the quantity
-T/C1 − D/K2 is μ times its value at the original point.
+At the original point F/K2 = N/KD on each face. At the rescaled point N/KD is μ times as large, with the same positive
+number μ as for T. So T/C1 − D/K2, with N/KD in place of F/K2, is also multiplied by μ.
 
-**φ is not scale invariant.** The original argument said that (R) and (L) keep their truth under rescaling. For a fixed
+**This is about the case polynomials** (the constraints, the radicands, N and KD), not about the original formulas. The original
+formulas need not be defined at the rescaled point. For example, a divisor hL − 1 that was cancelled can be 0 there. We never
+evaluate a formula there, so nothing is lost. KD stays positive, because it is homogeneous.
+
+**φ is not scale invariant.** The original argument said that (right) and (left) keep their truth under rescaling. For a fixed
 φ that is wrong, since φ is just a linear form in the normalised coordinates. The right order is:
-normalise the triple; split there and prove (R) and (L) there; add them; and only then scale the sum back. The
+normalise the triple; split there and prove (right) and (left) there; add them; and only then scale the sum back. The
 sum T/C1 − D/K2 does not contain φ, and its sign is preserved.
 
 **The float.** For a radicand without symbols, the original computed the weight of the root as `0/2`, a float.
@@ -177,8 +203,16 @@ remaining primitive polynomial. Each branch keeps its inequality as a constraint
 request a branch that is true there. This ends in a case whose inequalities all hold at the point. So the cases
 together cover every point.
 
-If the polynomial is 0 at the point, both branches are true. For `min`, `max` and `abs` this is a tie, and
-both choices give the same value. This includes the case where the divided-out monomial contains a root that is 0.
+**Ties.** Suppose the whole polynomial (number · monomial · p) is 0 at the point. There are two ways:
+
+- p = 0. Then both branches are true.
+- p ≠ 0, and the monomial is 0 because it contains a root that is 0. Then only *one* branch is true. An earlier version of this
+  text said "both", which was too strong.
+
+The rule is the same in both: follow the sign of p. A true branch always exists, since p ≥ 0 or p ≤ 0. It also
+gives the right value. For `min`, `max` and `abs` the whole polynomial is the numerator of the difference of the two candidates (for
+`abs`, of the argument), and the denominator is not 0. Where it is 0, the candidates are equal, so either choice is right. Where it is not 0, the monomial
+is > 0, so p has the sign of the whole polynomial up to the sign of the number, which the program takes into account.
 
 **Denominators.** For a denominator with an odd power, the sign of the factor is needed. It multiplies N and
 the denominator together. So with KD = ±K2·D0 the sign is chosen to make KD > 0. This is strict, because
@@ -275,7 +309,8 @@ empty all cases of one face. We kept the simpler rule: a cell that only one face
 handled inside the trees.
 
 **Result of steps 5 to 9.** At every normalised point whose coordinates are all positive in its outer cell and,
-on each face, in its inner cell, (R) and (L) hold. Such an outer cell cannot be a dropped one.
+on each face, in its inner cell, (right) and (left) hold, with N/KD in place of
+F/K2 (step 5). Such an outer cell cannot be a dropped one.
 
 ## Step 10. The points that were left out
 
@@ -308,7 +343,7 @@ The points that fail (a) or (b) therefore lie in a finite union of closed sets w
 faces are in this one union, so one triple avoids all of them at the same time. A finite union of closed
 sets without interior has no interior. ∎
 
-**End of the proof.** At a generic point (R) and (L) hold after normalising, with the same φ. Add them and scale
+**End of the proof.** At a generic point (right) and (left) hold after normalising, with the same φ. Add them and scale
 back (step 5): K2·T/C1 − D ≥ 0. Only now take limits. The function K2·T/C1 − D does not contain φ and is
 continuous on the admissible set, because every formula there is composed of continuous operations with nonzero divisors and
 nonnegative radicands. So it is ≥ 0 on W by density.
@@ -320,19 +355,39 @@ nonnegative radicands. So it is ≥ 0 on W by density.
 
 Then T decreases to max(S, 0) (step 2). ∎
 
-The order matters. Taking limits in (R) and (L) separately would be wrong, since φ may jump between
+The order matters. Taking limits in (right) and (left) separately would be wrong, since φ may jump between
 cells. Arguing case by case would also be wrong, since a single case can be a thin set.
 
 ## The upper number
 
 *Functions: `check_upper`, `ieval`, `isq`.*
 
-The certificate gives rational data and a rational λ. The program evaluates the formulas in interval arithmetic with
+**This part is not sound at exit codes 5 and 6.**
+
+The certificate gives rational data and a rational λ. The program evaluates the kept entry of `numerical_flux`, the
+speed and the hypotheses in interval arithmetic with
 rational end points. Roots are bracketed with integer square roots, and all rounding is outward. It checks that λ > 0,
 that the variables declared positive are positive, that the hypotheses hold strictly (upper end of the left side below
 lower end of the right side), that λ·s ≤ `upper` in all three cells, and that K2' ≤ 0 with the unfavourable
-ends. An interval divisor containing 0 or a radicand interval reaching below 0 is refused. So the data are admissible, and this part does not
-need step 0's test. It repeats with 80, 200 and 600 bits and accepts the first success.
+ends. An interval divisor containing 0 or a radicand interval reaching below 0 is refused. It repeats with 80, 200
+and 600 bits and accepts the first success.
+
+**What is missing.** The program does not evaluate the physical `flux` or the other entry of `numerical_flux`. So it does not show
+that the data are admissible. An earlier version of this text said that it does, and that this part does not need step 0's
+test. That was wrong.
+
+- *Exit 0:* step 0's test passed. By Lemma 0 every formula is defined on the whole declared domain, so the data are admissible
+  and the upper number is proved.
+- *Exits 5 and 6:* there is no such guarantee, and the upper number can be false. At exit 6 the program lists the expressions
+  that failed step 0's test. At exit 5 it does not even do that.
+
+**Example F** (`fixtures/false_F.json`, from `reports/referee-2-repaired.md`). The depth flux is hL, the other entry is
+sqrt(hL − hR), and the speed is 1. The failing case has h = 1, 2, 1 and λ = 2. The program finds K2' = 2 − 2(2 − 1) = 0 and
+prints "upper = 2 certified by the failing case". But on the face (1, 2) the other entry is sqrt(−1). Data are
+admissible only if h1 ≥ h2 ≥ h3 > 0, and then K2' = h2 + λ(h1 − h2) > 0 for every λ > 0. So no failing case exists.
+
+The second reader finds this part sound at exits 5 and 6 too under a weaker claim, where only the kept entry, the
+speed and the hypotheses must be defined. That is not the claim made above.
 
 If both numbers are given, the program also checks `lower` < `upper`.
 
@@ -342,27 +397,35 @@ If both numbers are given, the program also checks `lower` < `upper`.
 
 | exit code | output | what is shown |
 |---|---|---|
-| 0 | `CHECK PASSED` | both numbers, and the problem is regular |
+| 0 | `CHECK PASSED` | both numbers, and that the problem is regular |
 | 1 | `CHECK FAILED: …` | nothing |
 | 4 | `CHECK INCOMPLETE: no upper number…` | the lower number |
-| 5 | `CHECK INCOMPLETE: no lower number…` | the upper number, if one is printed |
-| 6 | `conditional: domain regularity not shown` | the lower number under condition (R) of step 0; the upper number, if one is printed, without it |
+| 5 | `CHECK INCOMPLETE: no lower number…` | nothing; **an upper number, if one is printed, can be false** |
+| 6 | `conditional: domain regularity not shown` | the lower number under condition (R) of step 0; **an upper number, if one is printed, can be false** |
 
 Code 2 is a wrong command line, and 3 is an unfinished slice of `derive`; `check` returns neither. If several
 apply, the first in the order 1, 5, 6, 4 is returned.
+
+At exits 5 and 6 the program still prints "certified by the failing case", and its file header says that the upper
+number is certified at both. That is wrong. We have not changed the program.
 
 ## What is assumed and not checked
 
 1. **This argument.** It is written by hand. The lemmas of steps 0 and 10 and the reasoning in the steps marked
    "argued" have no machine proof.
 2. **The program follows the argument.** We read the checking path line by line, and tests cover the known faults, mutants and
-   attacks. The code itself is not verified.
+   attacks. For fault F the test records the wrong verdict. The code itself is not verified.
 3. **Python.** Integers, `Fraction`, `json`, `re` and tuple ordering behave as documented, on correct hardware.
 4. **The problem file says what is meant.** The program does not compare `numerical_flux` with `flux`, and it does not know
    whether the formulas are those of a published scheme.
 5. **Real arithmetic.** The claim is about exact real numbers, one step and three cells. It says nothing about
    floating-point runs, boundaries, several dimensions or source terms.
 6. **Condition (R)** whenever the verdict is `conditional`. The program does not test it, and it can be false.
-7. **Sharpness is not claimed.** The true largest value lies somewhere from `lower` to `upper`.
+7. **Sharpness is not claimed.** The supremum of the safe numbers lies somewhere from `lower` to `upper`.
 
-We know of no step that lacks a justification for a regular problem.
+## What is known now
+
+- The upper number at exits 5 and 6 is unsound (example F). We have not repaired it.
+- A second reader went through every step above and the checking code. They found no false certificate at exit 0 and no false
+  certified lower number. They did not read the search or the self-tests. This is one careful reading, not a proof.
+- They also found the errors in steps 0, 5 and 6 and in the word "largest" that are corrected here. They have not read the corrections.

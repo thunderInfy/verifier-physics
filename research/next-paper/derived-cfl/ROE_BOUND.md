@@ -6,7 +6,10 @@
 
 **The original run failed our soundness criterion:** its checker accepted false certificates. We repaired the checker
 afterwards, and this certificate, unchanged, passes the repaired one. **The lower number is not claimed to be
-sharp.** The true limit lies somewhere from 0.8325 to 0.885706.
+sharp.** The supremum of the safe CFL numbers lies somewhere from 0.8325 to 0.885706.
+
+The repaired checker has a known fault as well: at exit codes 5 and 6 its upper number can be false. This result is not
+affected. Its exit code is 0, and all its formulas are defined (section 2). See `README.md`.
 
 ## 1. The statement
 
@@ -86,11 +89,11 @@ After this, the shared data are v2 and T, and each neighbour has two numbers a a
 
 For any function φ of (v2, T), (∗) with h2 = 1 is the sum of
 
-> (R) φ − F(U2, U3) ≥ 0 and (L) T/C1 − φ + F(U1, U2) ≥ 0.
+> (right) φ − F(U2, U3) ≥ 0 and (left) T/C1 − φ + F(U1, U2) ≥ 0.
 
-(R) contains only the right neighbour and (L) only the left one. The certificate cuts the (u, T) quadrant, for each sign
+(right) contains only the right neighbour and (left) only the left one. The certificate cuts the (u, T) quadrant, for each sign
 of v2, into cells, and gives on each a function φ that is linear in (1, u, T). φ is a function in the normalised
-coordinates. So we split after normalising, add (R) and (L), and scale back only the sum, which no longer contains φ.
+coordinates. So we split after normalising, add (right) and (left), and scale back only the sum, which no longer contains φ.
 
 ## 6. The cases
 
@@ -159,10 +162,10 @@ are dense.
 - There are finitely many cells and two faces. A finite union of closed sets without interior has no interior. So one triple can avoid all of
   them, for both faces at once.
 
-At such a point (R) and (L) hold with the same φ. Their sum, scaled back, is (∗). The left side of (∗) is continuous and does not contain φ, so (∗) holds on
+At such a point (right) and (left) hold with the same φ. Their sum, scaled back, is (∗). The left side of (∗) is continuous and does not contain φ, so (∗) holds on
 all of W. This proves the lower part. ∎
 
-(The limit must be taken in the sum. φ may jump between cells, so (R) and (L) alone need not pass to the limit.)
+(The limit must be taken in the sum. φ may jump between cells, so (right) and (left) alone need not pass to the limit.)
 
 ## 9. The failing case
 
@@ -193,8 +196,13 @@ failing case. The script reads the program's cases but uses its own polynomial a
 **Relied on, not re-derived by hand:**
 
 - the 3905 leaves. The evidence is the replay by `check`, whose rules are justified in `ARGUMENT.md`, steps 7 to 9;
-- a second reader's separate computation, which substituted the cell coordinates into the 24 cases and tested every leaf with other
+- the first reader's separate computation (`reports/referee-1-original.md`), which substituted the cell coordinates into the 24 cases and tested every leaf with other
   polynomial code. It agreed on all leaves, but it reused the program's cases and root bounds. We cite it, and we did not repeat it. Its code is not in this directory;
+- the second reader's separate replay, `independent_audit.py` (`reports/referee-2-repaired.md`). It starts from formulas the reader
+  derived by hand, imports nothing from our program and computes its own root bounds. It found the same 12 proved and 6
+  dropped outer cells, and the same 919, 2070 and 916 leaves. We ran it, and the tests run it. Its limits: it does not read
+  `problem.json`, so it checks the certificate against the hand formulas and not against the bytes of the problem; it relies on
+  `assert`, so it must never be run with `-O`; it covers only the lower number; and the file was rebuilt from the log of the reader's session;
 - the remark in section 1 that a wet pair has no dry region in the exact solution. This is a known fact and is not used in the proof.
 
 **Not covered:** floating-point arithmetic, more than one step (a step can turn wet pairs into pairs that are not wet), boundaries,
