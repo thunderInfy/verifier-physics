@@ -24,15 +24,34 @@ def _load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     old, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    limit = sys.getrecursionlimit()             # both scripts raise it at import
     try:
         spec.loader.exec_module(mod)
     finally:
         sys.dont_write_bytecode = old
+        sys.setrecursionlimit(limit)
     return mod
 
 
-OLD = _load("derived_cfl_original", HERE / "original" / "derive_bound.py")
-NEW = _load("derived_cfl_repaired", HERE / "derive_bound_repaired.py")
+SCRIPTS = {"derived_cfl_original": HERE / "original" / "derive_bound.py",
+           "derived_cfl_repaired": HERE / "derive_bound_repaired.py"}
+OLD, NEW = (_load(name, path) for name, path in SCRIPTS.items())
+
+
+@pytest.fixture(autouse=True)
+def recursion_limit():
+    """the limit that the scripts set for themselves, for the tests of this file only"""
+    old = sys.getrecursionlimit()
+    sys.setrecursionlimit(20000)
+    yield
+    sys.setrecursionlimit(old)
+
+
+def test_loading_the_scripts_keeps_the_recursion_limit():
+    sys.setrecursionlimit(5000)                 # not the scripts' own 20000; the fixture restores the old limit
+    for name, path in SCRIPTS.items():
+        _load(name, path)
+        assert sys.getrecursionlimit() == 5000, name
 
 
 def run(mod, problem, cert):
