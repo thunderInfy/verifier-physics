@@ -69,6 +69,10 @@ def test_the_variable_fixture_is_covered_through_os(run):
                  "Assumed, the family: dx -> 0 with dt_max, cfl_desired and the output times fixed, and max_steps raised",
                  "Checked exactly: T * max|u0| / cfl_desired = ", "float rounding is not modelled"):
         assert part in r["summary"], part
+    # condition (4.5) is a Lean theorem, so it is not in the argued part; the finer grids are
+    argued, proved = r["summary"].split("argued: ", 1)[1].split("VARIABLE_DT_STATEMENT.md; ", 1)
+    assert "(4.5)" not in argued and argued.count("the CFL bound holds on finer grids") == 1
+    assert proved.startswith("that the CFL bound gives the theorem's condition (4.5) is proved in Lean, in real arithmetic)")
     # the fixed-step result stays beside it, and H7 stays a true statement about the fixed-step theorem
     assert (r["fixed_step"]["verdict"], r["fixed_step"]["exit"]) == ("NOT COVERED", 1)
     assert r["fixed_step"]["summary"].startswith(LINK)

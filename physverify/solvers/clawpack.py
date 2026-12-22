@@ -1621,9 +1621,9 @@ def os_route(config, log, bound, why="") -> dict:
         return {**refused(reasons), "numbers": numbers}
     argued = [a for x in parts for a in x["argued"]]
     text = (f"COVERED through {OS_THEOREM} (cited; argued: H10 {'; '.join(a['short'] for a in argued)}; and that the CFL bound "
-            f"gives the theorem's condition (4.5) and holds on finer grids, {OS_NOTE}). Convergence only, no rate. Exact on "
-            f"this run's log: dt_n/dx * max|u^n| <= {cap} and dt_n/dx * max|u0| <= {cap} at all {len(steps)} accepted steps "
-            f"(largest about {float(max(local['max_c'], start['max_c'])):.6g}), and every output time up to T = {T} is met. Assumed, "
+            f"holds on finer grids, {OS_NOTE}; that the CFL bound gives the theorem's condition (4.5) is proved in Lean, in real "
+            f"arithmetic). Convergence only, no rate. Exact on this run's log: dt_n/dx * max|u^n| <= {cap} and dt_n/dx * max|u0| <= {cap} "
+            f"at all {len(steps)} accepted steps (largest about {float(max(local['max_c'], start['max_c'])):.6g}), and every output time up to T = {T} is met. Assumed, "
             f"the family: dx -> 0 with dt_max, cfl_desired and the output times fixed, and max_steps raised with the grid. "
             f"Checked exactly: T * max|u0| / cfl_desired = {f['width']} (about {float(f['width']):.6g}) < {f['room']}, the distance from "
             f"the jump to the nearer end, so the constant cells suffice on every fine enough grid of the family (argued). "
