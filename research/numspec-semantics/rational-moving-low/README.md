@@ -111,8 +111,8 @@ gave both minima equal to 424 on $[E+2r,L)$.
 extends this to $[E+2r,Q)$. The Low misses and
 [`FirstRange424.next_lower`](../rational-range-424/Range424Next.lean#L23)
 put the [first failures at 424–426](../rational-range-424/Range424Corollaries.lean#L10)
-in $[Q,\mathrm{Low}]$. Agreement at $Q$ remains open at each of these
-precisions. Together with the paired thresholds, these first failures
+in $[Q,\mathrm{Low}]$. The [agreement theorem](../rational-range-424/Range424Next.lean#L3)
+requires $c<Q$. Together with the paired thresholds, these first failures
 [determine both minima](../rational-range-424/README.md#both-minima-through-one-half)
 on $[E+2r,1/2]$. Within this range the minima can differ only in
 $[Q,\mathrm{Low})$. If $F\le c<\mathrm{Low}$, 429 is the least

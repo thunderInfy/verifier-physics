@@ -64,8 +64,8 @@ alone cannot exclude smaller individual precisions. The [five-threshold
 classification](../rational-range-424/README.md#both-minima-through-one-half)
 uses the first failures at 424, 425 and 426 as well. By
 [`compactDyadic_424_next_least`](../rational-range-424/Range424Next.lean#L12)
-both minima are 424 on $[E+2r,Q)$. Agreement at $Q$ remains open for
-424 through 426. For $E+2r\le c\le 1/2$, the minima can differ only in
+both minima are 424 on $[E+2r,Q)$. The theorem assumes $c<Q$.
+For $E+2r\le c\le 1/2$, the minima can differ only in
 $[Q,\mathrm{Low})$, [exactly when](../rational-range-424/Range424Intervals.lean#L3)
 a success at 424, 425 or 426 is followed by a failure one bit higher.
 Whether this occurs is open.

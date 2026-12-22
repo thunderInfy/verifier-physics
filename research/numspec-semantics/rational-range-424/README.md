@@ -27,7 +27,7 @@ $$
 
 Thus $2/5<E<E+2r<L<W<Q<\mathrm{Low}<H_1<1/2$. Agreement includes
 $L$ itself. At $Q$ the 427 and 428 grids force agreement.
-For each of 424 through 426 the first failure could equal $Q$. The
+For 424 through 426 the [first failure is at least $Q$](Range424Next.lean#L23). The
 bounds leave the order of the 427 and 428 thresholds relative to
 $\mathrm{Low}$ open.
 The [423-bit guide](../rational-range-423/README.md) gives the exact

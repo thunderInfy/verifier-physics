@@ -24,7 +24,8 @@ The later [`compactDyadic_424_through_next`](../rational-range-424/Range424Next.
 gives agreement for every $p\ge424$ and $c<Q$, including $c=L$.
 [`First428.range424_next_lower`](../rational-range-424/Range424Next.lean#L37)
 raises the lower bound to $S+1027001+84069$, so agreement at 428 includes $Q$.
-The exact index and agreement at $Q$ for 424 through 426 remain open.
+The exact index remains open. For 424 through 426 the agreement
+theorem requires $c<Q$.
 
 ## Statements
 

@@ -11,8 +11,10 @@ In [the definitions](../rational-first-428/First428.lean#L3),
 [agreement at every $p\ge422$](Range422Agreement.lean#L27) below $J$.
 Thus 422 belongs to [the cutoff set](../rational-first-428/First428.lean#L26)
 exactly when $c<J$, since a cutoff must work at its own precision too.
-Below $J$ this determines neither the least agreeing positive precision
-nor the least cutoff. At $J$ [both minima are 423](../rational-range-423/Range423Agreement.lean#L39).
+Below $J$ this gives an upper bound on both minima. The
+[405-bit result](../rational-range-405/README.md) determines the least
+agreeing positive precision on part of that range. At $J$
+[both minima are 423](../rational-range-423/Range423Agreement.lean#L39).
 Verdict agreement implies neither exact endpoint values nor general
 monotonicity in precision.
 
@@ -150,9 +152,13 @@ No candidates remain for the [423-bit finite table](../rational-range-423/Range4
 
 ## Why 406 bits gives a false drop
 
-At $c\ge F$, the rounded checker reports no drop at 405 bits, a drop at 406, then no drop at 407. It always asks whether the upper output minus the lower output is strictly negative. The exact gap is positive, $98960q$, where $q=2^{-323}$.
+In this section write $r=3U$ and [$S_{406}=\mathtt{spurious406Guard}$](Range406Spurious.lean#L3)
+$=E+9U/4=E+3r/4$. For $c\ge S_{406}$ the rounded checker reports no drop at
+405 bits, a drop at 406, then no drop at 407 on the following pair.
+It always asks whether the upper output minus the lower output is strictly
+negative. The exact gap is positive, $98960q$, where $q=2^{-323}$.
 
-Set $U=2^{-109}$, $B=2^{106}$, $E=(16B+11)U/5$ and $F=E+9U/4$. The [compact dyadic pair `spurious406`](Range406Spurious.lean#L5-L15) uses $\lambda=31U$ and $D=33498689409902113732454815027223$.
+The [compact dyadic pair `spurious406`](Range406Spurious.lean#L5-L15) uses $\lambda=31U$ and $D=33498689409902113732454815027223$.
 
 $$
 \begin{aligned}
@@ -161,7 +167,7 @@ v&=(-D/4,\ D/4+1,\ -88163054648131051278286842283587/2^{104}).
 \end{aligned}
 $$
 
-Both checkers require $\lambda>0$, $u\le v$ coordinatewise and $\lambda |x|\le c$ for every coordinate. The largest scaled magnitudes are $F-31U$ for $u$ and $F$ for $v$. The upper center therefore sets the exact admission threshold.
+Both checkers require $\lambda>0$, $u\le v$ coordinatewise and $\lambda |x|\le c$ for every coordinate. The largest scaled magnitudes are $S_{406}-31U$ for $u$ and $S_{406}$ for $v$. The upper center therefore sets the exact admission threshold.
 
 For $(a,b,d)$ let $f_p$ be `evalRounded` for `Paper.localFlux`. Compute $\Delta_p=\mathrm{RN}_p(f_p(b,d)-f_p(a,b))$. To see what correction rounding does, first form $b-\lambda\Delta_p$. Then compare it with `HRounded`, which rounds $\lambda\Delta_p$ before subtracting and rounds the result again. Subtract the common 405-bit output from each endpoint and measure everything in units of $8192q$. Pairs list lower first.
 
@@ -175,7 +181,21 @@ Why does the more negative intermediate gap (−92 versus −30) give equal outp
 
 At 406 the right face of $v$, next to the small state, hits a midpoint. Rounding to even selects the higher neighbor. As a diagnostic only, choosing the other neighbor lowers that face by $2^{-200}$. The upper offset rises by $\lambda 2^{-200}/(8192q)=62$ to 26, giving equal outputs.
 
-For $c\ge F$, [`spurious406_gaps`, `spurious406_verdicts` and `compactDyadic_406_cutoff`](Range406Spurious.lean) imply that every universal compact dyadic cutoff is at least 407. For this pair, [`spurious406_tail` and `spurious406_least_cutoff`](Range406Tail.lean#L52) prove agreement at every precision from 407 onward. The failure at 406 makes 407 its least tail cutoff. The upper endpoint is still inexact at 420 (gap $98944q$). Both endpoints are exact from 421 by [`spurious406_exact_tail`](Range406Tail.lean#L46). The global least agreeing precision, universal agreement at 405 and the global least cutoff remain open here.
+For $c\ge S_{406}$, [`spurious406_gaps`, `spurious406_verdicts` and `compactDyadic_406_cutoff`](Range406Spurious.lean) imply that every universal compact dyadic cutoff is at least 407. For this pair, [`spurious406_tail` and `spurious406_least_cutoff`](Range406Tail.lean#L52) prove agreement at every precision from 407 onward. The failure at 406 makes 407 its least tail cutoff. The upper endpoint is still inexact at 420 (gap $98944q$). Both endpoints are exact from 421 by [`spurious406_exact_tail`](Range406Tail.lean#L46).
+
+Write $G_{405}=\mathtt{earlySpuriousGuard}=E-25U/4$ and
+$T_{406}=S_{406}+2^{-215}$. For $c<T_{406}$, [405 bits suffice for every witness](../rational-range-405/README.md).
+On $[G_{405},T_{406})$ the [least positive agreeing precision](../rational-range-405/Range405Least.lean#L3)
+is 405. No rational guard has 406 as its least uniform cutoff.
+Below $S_{406}$, any tail starting at 406 extends to 405. At or above
+$S_{406}$, the pair rules out 406.
+
+On $[S_{406},T_{406})$ the least uniform cutoff lies in $[407,422]$.
+Whether 407 bits suffice for every witness in this cell remains open.
+On $[T_{406},J)$ the least cutoff has the same bounds and the least agreeing
+precision lies in $[405,422]$ excluding 406. The 405-bit theorem requires $c<T_{406}$.
+A [separate deduction outside the replay](../rational-range-405/README.md#agreement-beyond-the-grid-cell)
+shows that 405 is the least agreeing precision for $T_{406}\le c<S_{406}+2^{-133}$ as well.
 
 ## Strict offline replay
 
