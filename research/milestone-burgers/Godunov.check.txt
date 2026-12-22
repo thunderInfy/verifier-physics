@@ -1,0 +1,9 @@
+Godunov.lean, checked 2026-12-22 from lean/ with: lake env lean -j1 ../research/milestone-burgers/Godunov.lean
+file sha256: 89d2b20d893b93f497c6fd3164279fea9a9d9e918349f4ac79c2d4a0502158c3
+toolchain: leanprover/lean4:v4.30.0-rc1 (lean/lean-toolchain); Mathlib as pinned in lean/lake-manifest.json
+exit status 0; no errors, no warnings; 35 s, 2.4 GB peak; full output:
+
+'BurgersGodunov.F_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurgersGodunov.godunov_H2_to_H6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Not part of the PhysVerify library and not in the measured Lean store: no lakefile entry, so the Lean key is unchanged.
