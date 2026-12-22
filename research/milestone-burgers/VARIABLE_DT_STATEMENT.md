@@ -27,7 +27,7 @@ Then the piecewise constant solutions converge in L1_loc(ℝ) on the strip [0, T
 and no bound on N·Δx is asked.
 - The convergence: **CITED**, [OS] Theorem 3 (p. 331), scalar, one space dimension, for monotone locally Lipschitz consistent
   fluxes and data in L∞ ∩ L1 ∩ BV (p. 330).
-- c_n ≤ 1 implies [OS]'s own CFL condition (4.5): **ARGUED**, proved in C1.
+- c_n ≤ 1 implies [OS]'s own CFL condition (4.5): **PROVEN** in Lean, see C1.
 - **Theorem A'.** The same holds for u0 = a left of x0 and b right of x0, although u0 is not in L1: **ARGUED** (C2).
 
 *Local or global.* If c_n ≤ 1 at every step, the scheme is monotone at every step, so s_{n+1} ≤ s_n ≤ M. Hence c_n ≤ c_n*: the
@@ -125,7 +125,8 @@ PyClaw run as in Proposition B with Riemann data. "General" = other L1 ∩ L∞ 
 removes our dependence on its Remark 2. [Sa] is a second source: for Riemann data its global bound holds too.
 
 ### C1. One dimension
-**[OS]: (4.5) for the Godunov flux, directly** (ARGUED). [OS] writes h(r, l) for the flux, right value first, so h(r, l) = F(l,
+**[OS]: (4.5) for the Godunov flux, directly** (PROVEN in Lean: `cfl45_cells` in `VariableDt.lean`, for real numbers, any λ_n ≥ 0
+with λ_n·|u_i^n| ≤ 1 for all i, and every u, w. It does not cover that a run has c_n ≤ 1, nor [OS] Theorem 3). [OS] writes h(r, l) for the flux, right value first, so h(r, l) = F(l,
 r). At step n, (4.5) asks, for all u, w, v1 ≠ v2 between the values of u_{i−1}^n, u_i^n, u_{i+1}^n,
 
     λ_n · [ (F(v1, u) − F(v2, u))/(v1 − v2) − (F(w, v1) − F(w, v2))/(v1 − v2) ] ≤ 1.
@@ -135,7 +136,8 @@ Instead:
    is a maximum of two terms, only one of which depends on v.
 2. So the bracket is the average, over v between v1 and v2, of ∂F/∂l(v, u) − ∂F/∂r(w, v) ≤ max(v,0) + max(−v,0) = |v|.
 3. |v| is at most the largest of |u_{i−1}^n|, |u_i^n|, |u_{i+1}^n|, so at most s_n. Hence c_n ≤ 1 gives (4.5), for every u and w.
-   ∎ The argument is complete; what stays CITED is the theorem itself.
+   ∎ The argument is complete; what stays CITED is the theorem itself. The Lean proof replaces steps 1-2 by an inequality for
+   differences (`F_middle` in `Godunov.lean`), with no derivative.
 
 **[Sa]: data constant in y** (ARGUED). Constant-in-y data are not in L1 of the plane, so cut them: use u0(x)·1{|y| < 1/2} with
 second flux 0, which [Sa]'s conditions (2.2) allow. With grid lines on y = ±1/2, rows do not interact: each row inside the strip
@@ -164,7 +166,10 @@ the size of their difference and g_i = exp(−α|x_i − x0|), α > 0. The usual
 
     d_i^{n+1} ≤ d_i^n − λ_n (G_{i+1/2} − G_{i−1/2}),   |G_{i+1/2}| ≤ M (d_i^n + d_{i+1}^n).
 Multiply by g_i, sum by parts, use |g_{i+1} − g_i| ≤ αΔx·e^{αΔx}·min(g_i, g_{i+1}): the sum Σ g_i d_i grows per step by a factor
-at most 1 + 2αM·e^{αΔx}·Δt_n. Over [0, T] the factor is at most exp(2αM·e^{αΔx}·T). **Only ΣΔt_n = T enters, not N.** The starting
+at most 1 + 2αM·e^{αΔx}·Δt_n. Over [0, T] the factor is at most exp(2αM·e^{αΔx}·T). **Only ΣΔt_n = T enters, not N.** These two
+bounds are **PROVEN** in Lean (`weighted_step_le` and `weighted_run_le` in `VariableDt.lean`), for any two starting data bounded by
+M, x_i = iΔx (x0 is any real), the same steps in both runs and λ_n M ≤ 1; the sums converge (`summable_weighted_run`). Not
+covered, so still ARGUED or CITED: everything from here to the end of this paragraph, and rounding. The starting
 sum times Δx is O(e^{−αR}). So on any fixed interval the two runs differ by an amount that goes to 0 as R → ∞, uniformly in the
 grid. [OS] applies to v0 for each R, and the two entropy solutions agree on the interval for R large (finite speed). Let Δx → 0,
 then R → ∞. This needs λ_n M ≤ 1, the *global* bound, which holds for Riemann data on the whole line. (`H10_REDUCTION.md` step 2
