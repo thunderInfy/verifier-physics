@@ -1,5 +1,7 @@
-"""The bytes in research/next-paper/roe-lean/RoeProblem.lean are problem.json on disk. Lean is not run here."""
+"""The generated files in research/next-paper/roe-lean agree with their sources. Lean is not run here."""
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "research/next-paper"
@@ -13,3 +15,11 @@ def test_the_lean_file_holds_the_bytes_of_the_problem():
     raw = (ROOT / "derived-cfl/fixtures/problem.json").read_bytes()
     assert bytes.fromhex("".join(row[2] for row in rows)) == raw
     assert f"bytes.length = {len(raw)} :=" in text
+
+
+def test_the_generated_files_are_what_the_program_writes():
+    """Among them the hashes of the modules that are not in git. In a process of its own, because of the module names."""
+    code = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); import check\n"
+            "print([p.name for p, text in check.generated().items() if p.read_text() != text])")
+    done = subprocess.run([sys.executable, "-c", code, str(ROOT / "roe-lean")], capture_output=True, text=True)
+    assert (done.returncode, done.stdout) == (0, "[]\n"), done.stderr

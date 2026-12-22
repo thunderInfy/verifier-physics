@@ -9,7 +9,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 Section 5 of ROE_BOUND.md splits the bound into an inequality (R) for the right face and an inequality (L) for the left
 face. This file is about (L) in normalised coordinates (middle depth 1, gravity 1), when the left cell moves to the left
 or stands still and neither wave speed on the face is negative. `leftBound_of_check` says that a tree accepted by the
-checker proves (L) for one cell of the certificate. No tree is in this file.
+checker proves (L) for one cell of the certificate. RightCase.lean does the same for a case of (R). No tree is in this file.
 -/
 
 namespace OneStep
@@ -47,7 +47,8 @@ Coordinates: 0 is `z` (equal to 1), 1 is `U`, 2 is `T`, 3 is `2^20 φ`, 4 is `a 
 
 /-- `T/C1 - φ - a² y`, times `832563 * 2^20`, made homogeneous with `z`; then the constraints in the order of the
 certificate: `T - 1 - U`, `T - 1 + U`, `T - a + y`, `T - a - y`, the pair condition, and `b (ũ - c)`. -/
-def sys : System where
+noncomputable def sys : System where
+  dim := 6
   R f := add (smul 2 (mul (f 0) (f 0))) (smul 2 (mul (f 4) (f 4)))
   target f := (add (mul (add (smul 1048576000000 (f 2)) (smul (-832563) (f 3))) (mul (f 0) (f 0)))
     (smul (-873005580288) (mul (mul (f 4) (f 4)) (f 5))), c 0)
@@ -63,10 +64,11 @@ def Cell.root (C : Cell) : Gens :=
     [C.v3.1, C.v3.2.1, C.v3.2.2.1, C.v3.2.2.2, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]
 
 /-- An accepted tree proves the inequality where all six constraints are strict. -/
-theorem strict_of_check {C : Cell} {tree : Tree} (h : check sys tree C.root = true) {U T φ a y : ℝ}
+theorem strict_of_check {C : Cell} (h : Passes sys C.root) {U T φ a y : ℝ}
     (hC : C.Holds U T φ) (ha : 0 ≤ a) (hy : 0 ≤ y) (c0 : 0 < T - 1 - U) (c1 : 0 < T - 1 + U) (c2 : 0 < T - a + y)
     (c3 : 0 < T - a - y) (c4 : 0 < 2 * (1 + a) - U - y) (c5 : 0 < 2 * U - 2 * a * y - (1 + a) * √(2 + 2 * a ^ 2)) :
     0 ≤ T / (832563 / 1000000) - φ - a ^ 2 * y := by
+  obtain ⟨tree, h⟩ := h
   obtain ⟨l1, l2, l3, h1, h2, h3, e0, e1, e2, e3⟩ := hC
   let e : ℕ → ℝ := fun k => match k with
     | 0 => l1 | 1 => l2 | 2 => l3 | 3 => a | 4 => y | _ => 0
@@ -103,7 +105,7 @@ theorem strict_of_check {C : Cell} {tree : Tree} (h : check sys tree C.root = tr
 /-- The last constraint may be zero: the smaller wave speed is then zero. A slightly smaller left depth, with everything
 else fixed, makes it positive and keeps the others, and the inequality passes to the limit. `U`, `T` and so `φ` do not move,
 so nothing about the other face is needed. -/
-theorem closed_of_check {C : Cell} {tree : Tree} (h : check sys tree C.root = true) {U T φ a y : ℝ}
+theorem closed_of_check {C : Cell} (h : Passes sys C.root) {U T φ a y : ℝ}
     (hC : C.Holds U T φ) (ha : 0 < a) (hy : 0 ≤ y) (c0 : 0 < T - 1 - U) (c1 : 0 < T - 1 + U) (c2 : 0 < T - a + y)
     (c3 : 0 < T - a - y) (c4 : 0 < 2 * (1 + a) - U - y) (c5 : 0 ≤ 2 * U - 2 * a * y - (1 + a) * √(2 + 2 * a ^ 2)) :
     0 ≤ T / (832563 / 1000000) - φ - a ^ 2 * y := by
@@ -124,7 +126,7 @@ theorem closed_of_check {C : Cell} {tree : Tree} (h : check sys tree C.root = tr
     (by nlinarith [mul_le_mul_of_nonneg_right hba.le hy])
 
 /-- **The link.** An accepted tree proves (L) for the flux in the file. -/
-theorem leftBound_of_check {C : Cell} {tree : Tree} (h : check sys tree C.root = true) : C.LeftBound := by
+theorem leftBound_of_check {C : Cell} (h : Passes sys C.root) : C.LeftBound := by
   intro d m U T φ hC hpos hpair hs1 hs2 hm hw
   obtain ⟨hd, -⟩ := (positive_iff _ _ _).1 hpos
   rw [pair_iff] at hpair

@@ -17,6 +17,84 @@ This file knows nothing about any scheme.
 
 namespace Cone
 
+/-! ## Working out a value once
+
+The kernel replaces a variable by the term it stands for, not by its value, so a term that is used twice is worked out
+twice or kept in a cache. `force p k` is `k p`, but by recursion on `p`, so `k` gets a polynomial written out in full. -/
+
+/-- `k n`, after `n` has been worked out. -/
+noncomputable def forceNat {α : Type} (n : ℕ) (k : ℕ → α) : α := Nat.rec (k 0) (fun m _ => k (Nat.succ m)) n
+
+theorem forceNat_eq {α : Type} (n : ℕ) (k : ℕ → α) : forceNat n k = k n := by cases n <;> rfl
+
+noncomputable def forceInt {α : Type} (z : Int) (k : Int → α) : α :=
+  Int.rec (fun n => forceNat n fun n => k (.ofNat n)) (fun n => forceNat n fun n => k (.negSucc n)) z
+
+theorem forceInt_eq {α : Type} (z : Int) (k : Int → α) : forceInt z k = k z := by
+  cases z with
+  | ofNat n => exact forceNat_eq n fun n => k (.ofNat n)
+  | negSucc n => exact forceNat_eq n fun n => k (.negSucc n)
+
+/-- `m - (n + 1)`. -/
+noncomputable def subSucc (m n : ℕ) : Int :=
+  Bool.rec (.ofNat (Nat.sub m (Nat.succ n))) (.negSucc (Nat.sub n m)) (Nat.ble m n)
+
+theorem subSucc_eq (m n : ℕ) : subSucc m n = Int.ofNat m + Int.negSucc n := by
+  unfold subSucc
+  cases h : Nat.ble m n with
+  | false =>
+    have : ¬ m ≤ n := fun h' => by rw [Nat.ble_eq_true_of_le h'] at h; cases h
+    simp only [Int.ofNat_eq_natCast, Nat.sub_eq, Nat.succ_eq_add_one, Int.negSucc_eq]
+    omega
+  | true =>
+    have : m ≤ n := Nat.le_of_ble_eq_true h
+    simp only [Int.ofNat_eq_natCast, Nat.sub_eq, Int.negSucc_eq]
+    omega
+
+/-- `a + b`, in steps the kernel does on whole numbers. -/
+noncomputable def addInt (a b : Int) : Int :=
+  Int.rec (fun m => Int.rec (fun n => .ofNat (Nat.add m n)) (fun n => subSucc m n) b)
+    (fun m => Int.rec (fun n => subSucc n m) (fun n => .negSucc (Nat.succ (Nat.add m n))) b) a
+
+theorem addInt_eq (a b : Int) : addInt a b = a + b := by
+  cases a <;> cases b
+  · rfl
+  · exact subSucc_eq _ _
+  · exact (subSucc_eq _ _).trans (Int.add_comm _ _)
+  · rfl
+
+/-- `a * b`, likewise. -/
+noncomputable def mulInt (a b : Int) : Int :=
+  Int.rec (fun m => Int.rec (fun n => .ofNat (Nat.mul m n)) (fun n => negNat (Nat.mul m (Nat.succ n))) b)
+    (fun m => Int.rec (fun n => negNat (Nat.mul (Nat.succ m) n))
+      (fun n => .ofNat (Nat.mul (Nat.succ m) (Nat.succ n))) b) a
+where
+  negNat (n : ℕ) : Int := Nat.rec (.ofNat 0) (fun k _ => .negSucc k) n
+
+theorem negNat_eq (n : ℕ) : mulInt.negNat n = -(n : Int) := by cases n <;> rfl
+
+theorem mulInt_eq (a b : Int) : mulInt a b = a * b := by
+  cases a <;> cases b
+  · rfl
+  · refine (negNat_eq _).trans ?_
+    simp only [Nat.mul_eq, Nat.succ_eq_add_one, Int.ofNat_eq_natCast, Int.negSucc_eq]
+    push_cast
+    ring
+  · refine (negNat_eq _).trans ?_
+    simp only [Nat.mul_eq, Nat.succ_eq_add_one, Int.ofNat_eq_natCast, Int.negSucc_eq]
+    push_cast
+    ring
+  · rfl
+
+/-- `k` if `z` is zero, `l` if not. -/
+noncomputable def ifZero {α : Type} (z : Int) (k l : α) : α :=
+  Int.rec (fun n => Nat.rec k (fun _ _ => l) n) (fun _ => l) z
+
+theorem ifZero_eq {α : Type} (z : Int) (k l : α) : ifZero z k l = if z = 0 then k else l := by
+  cases z with
+  | ofNat n => cases n <;> rfl
+  | negSucc n => rfl
+
 /-! ## Polynomials: `c z` is a constant, `x p q` is `p + (first variable) * q`, with `p` in the later variables -/
 
 inductive Poly where
@@ -29,33 +107,54 @@ def eval : Poly → (ℕ → ℝ) → ℝ
   | c z, _ => z
   | x p q, e => p.eval (fun i => e (i + 1)) + e 0 * q.eval e
 
-def addC (z : Int) : Poly → Poly
-  | c w => c (Int.add z w)
-  | x p q => x (addC z p) q
+/-! The next functions are written with the recursor, which is what the kernel runs, and not by pattern matching, which
+it would have to unfold first. The equations are the lemmas marked `simp`. -/
 
-def add : Poly → Poly → Poly
-  | c z, r => addC z r
-  | x p q, c w => x (addC w p) q
-  | x p q, x p' q' => x (add p p') (add q q')
+noncomputable def addC (z : Int) (p : Poly) : Poly :=
+  ifZero z p (Poly.rec (fun w => c (addInt z w)) (fun _ q hp _ => x hp q) p)
 
-def smul (z : Int) : Poly → Poly
-  | c w => c (Int.mul z w)
-  | x p q => x (smul z p) (smul z q)
+noncomputable def add (p : Poly) : Poly → Poly :=
+  Poly.rec (fun z r => addC z r)
+    (fun p q hp hq r => Poly.rec (fun w => x (addC w p) q) (fun p' q' _ _ => x (hp p') (hq q')) r) p
+
+@[simp] theorem add_c (z : Int) (r : Poly) : add (c z) r = addC z r := rfl
+@[simp] theorem add_x_c (p q : Poly) (w : Int) : add (x p q) (c w) = x (addC w p) q := rfl
+@[simp] theorem add_x_x (p q p' q' : Poly) : add (x p q) (x p' q') = x (add p p') (add q q') := rfl
+
+noncomputable def smul (z : Int) (p : Poly) : Poly :=
+  ifZero z (c 0) (Poly.rec (fun w => c (mulInt z w)) (fun _ _ hp hq => x hp hq) p)
 
 /-- Apply `f` to the part of every coefficient that does not contain the first variable. -/
-def low (f : Poly → Poly) : Poly → Poly
-  | c z => x (f (c z)) (c 0)
-  | x p q => x (f p) (low f q)
+noncomputable def low (f : Poly → Poly) (p : Poly) : Poly :=
+  Poly.rec (fun z => x (f (c z)) (c 0)) (fun p _ _ hq => x (f p) hq) p
 
-def mul : Poly → Poly → Poly
-  | c z, r => smul z r
-  | x p q, r => add (low (mul p) r) (x (c 0) (mul q r))
+@[simp] theorem low_c (f : Poly → Poly) (z : Int) : low f (c z) = x (f (c z)) (c 0) := rfl
+@[simp] theorem low_x (f : Poly → Poly) (p q : Poly) : low f (x p q) = x (f p) (low f q) := rfl
+
+/-- `k p`, after `p` has been worked out. -/
+noncomputable def force {α : Type} (p : Poly) : (Poly → α) → α :=
+  Poly.rec (fun z k => forceInt z fun z => k (c z)) (fun _ _ hp hq k => hp fun p => hq fun q => k (x p q)) p
+
+@[simp] theorem force_eq {α : Type} (p : Poly) (k : Poly → α) : force p k = k p := by
+  induction p generalizing k with
+  | c z => exact forceInt_eq z fun z => k (c z)
+  | x p q hp hq => exact (hp _).trans (hq _)
+
+noncomputable def mulOut (p : Poly) : Poly → Poly :=
+  Poly.rec (fun z r => smul z r) (fun _ _ hp hq r => add (low hp r) (x (c 0) (hq r))) p
+
+@[simp] theorem mulOut_c (z : Int) (r : Poly) : mulOut (c z) r = smul z r := rfl
+@[simp] theorem mulOut_x (p q r : Poly) : mulOut (x p q) r = add (low (mulOut p) r) (x (c 0) (mulOut q r)) := rfl
+
+noncomputable def mul (p r : Poly) : Poly := force p fun p => force r fun r => mulOut p r
 
 /-- All coefficients are nonnegative. -/
-def nonneg : Poly → Bool
-  | c (.ofNat _) => true
-  | c (.negSucc _) => false
-  | x p q => nonneg p && nonneg q
+noncomputable def nonneg (p : Poly) : Bool :=
+  Poly.rec (fun z => Int.rec (fun _ => true) (fun _ => false) z) (fun _ _ hp hq => Bool.rec false hq hp) p
+
+theorem nonneg_x (p q : Poly) : nonneg (x p q) = (nonneg p && nonneg q) := by
+  rw [show nonneg (x p q) = Bool.rec (motive := fun _ => Bool) false (nonneg q) (nonneg p) from rfl]
+  cases nonneg p <;> rfl
 
 def isZero : Poly → Bool
   | c (.ofNat n) => Nat.beq n 0
@@ -70,38 +169,50 @@ def lin : List Int → Poly
 @[simp] theorem eval_c (z : Int) (e : ℕ → ℝ) : (c z).eval e = z := rfl
 
 theorem eval_addC (z : Int) (p : Poly) (e : ℕ → ℝ) : (addC z p).eval e = z + p.eval e := by
-  induction p generalizing e with
-  | c w => exact Int.cast_add z w
-  | x p q hp _ => simp only [addC, eval, hp]; ring
+  rw [addC, ifZero_eq]
+  split_ifs with hz
+  · simp [hz]
+  · induction p generalizing e with
+    | c w => exact (congrArg _ (addInt_eq z w)).trans (Int.cast_add z w)
+    | x p q hp _ => exact (congrArg (· + e 0 * q.eval e) (hp _)).trans (add_assoc _ _ _)
 
 @[simp] theorem eval_add (p r : Poly) (e : ℕ → ℝ) : (add p r).eval e = p.eval e + r.eval e := by
   induction p generalizing r e with
   | c z => exact eval_addC z r e
   | x p q hp hq =>
     cases r with
-    | c w => simp only [add, eval, eval_addC]; ring
-    | x p' q' => simp only [add, eval, hp, hq]; ring
+    | c w => simp only [add_x_c, eval, eval_addC]; ring
+    | x p' q' => simp only [add_x_x, eval, hp, hq]; ring
 
 @[simp] theorem eval_smul (z : Int) (p : Poly) (e : ℕ → ℝ) : (smul z p).eval e = z * p.eval e := by
-  induction p generalizing e with
-  | c w => exact Int.cast_mul z w
-  | x p q hp hq => simp only [smul, eval, hp, hq]; ring
+  rw [smul, ifZero_eq]
+  split_ifs with hz
+  · simp [hz]
+  · induction p generalizing e with
+    | c w => exact (congrArg _ (mulInt_eq z w)).trans (Int.cast_mul z w)
+    | x p q hp hq =>
+      refine (congrArg₂ (fun a b => a + e 0 * b) (hp _) (hq _)).trans ?_
+      simp only [eval]
+      ring
 
 theorem eval_low (f : Poly → Poly) (v : ℝ) (e : ℕ → ℝ)
     (h : ∀ r, (f r).eval (fun i => e (i + 1)) = v * r.eval (fun i => e (i + 1))) (r : Poly) :
     (low f r).eval e = v * r.eval e := by
   induction r with
-  | c z => simp only [low, eval, h]; push_cast; ring
-  | x p q _ hq => simp only [low, eval, h, hq]; ring
+  | c z => simp only [low_c, eval, h]; push_cast; ring
+  | x p q _ hq => simp only [low_x, eval, h, hq]; ring
 
-@[simp] theorem eval_mul (p r : Poly) (e : ℕ → ℝ) : (mul p r).eval e = p.eval e * r.eval e := by
+theorem eval_mulOut (p r : Poly) (e : ℕ → ℝ) : (mulOut p r).eval e = p.eval e * r.eval e := by
   induction p generalizing r e with
   | c z => exact eval_smul z r e
   | x p q hp hq =>
-    simp only [mul, eval_add, eval, hq]
-    rw [eval_low (mul p) _ e fun r => hp r _]
+    simp only [mulOut_x, eval_add, eval, hq]
+    rw [eval_low (mulOut p) _ e fun r => hp r _]
     push_cast
     ring
+
+@[simp] theorem eval_mul (p r : Poly) (e : ℕ → ℝ) : (mul p r).eval e = p.eval e * r.eval e := by
+  rw [mul, force_eq, force_eq, eval_mulOut]
 
 theorem nonneg_sound {p : Poly} (h : nonneg p = true) {e : ℕ → ℝ} (he : ∀ i, 0 ≤ e i) : 0 ≤ p.eval e := by
   induction p generalizing e with
@@ -111,7 +222,7 @@ theorem nonneg_sound {p : Poly} (h : nonneg p = true) {e : ℕ → ℝ} (he : �
       exact Int.cast_nonneg (Int.natCast_nonneg n)
     | negSucc n => cases h
   | x p q hp hq =>
-    simp only [nonneg, Bool.and_eq_true] at h
+    simp only [nonneg_x, Bool.and_eq_true] at h
     exact add_nonneg (hp h.1 fun i => he _) (mul_nonneg (he 0) (hq h.2 he))
 
 theorem isZero_sound {p : Poly} (h : isZero p = true) (e : ℕ → ℝ) : p.eval e = 0 := by
@@ -138,6 +249,11 @@ open Poly
 
 abbrev Surd := Poly × Poly
 
+noncomputable def Surd.force {α : Type} (s : Surd) (k : Surd → α) : α := s.1.force fun a => s.2.force fun b => k (a, b)
+
+@[simp] theorem Surd.force_eq {α : Type} (s : Surd) (k : Surd → α) : s.force k = k s := by
+  rw [Surd.force, Poly.force_eq, Poly.force_eq]
+
 noncomputable def Surd.eval (s : Surd) (e : ℕ → ℝ) (q : ℝ) : ℝ := s.1.eval e + q * s.2.eval e
 
 /-- `K * q` lies between the linear forms `lo` and `hi`. -/
@@ -147,17 +263,17 @@ structure Bounds where
   K : ℕ
 
 /-- The bounds are right for `q = √R`, by the coefficients of `K²R - lo²` and `hi² - K²R`. -/
-def boundsOk (R : Poly) : Option Bounds → Bool
+noncomputable def boundsOk (R : Poly) : Option Bounds → Bool
   | none => true
   | some b => Nat.blt 0 b.K && nonneg (lin b.hi) &&
       nonneg (add (smul (Int.ofNat (b.K * b.K)) R) (smul (-1) (mul (lin b.lo) (lin b.lo)))) &&
       nonneg (add (mul (lin b.hi) (lin b.hi)) (smul (-Int.ofNat (b.K * b.K)) R))
 
 /-- `a + q b` has nonnegative coefficients at both ends of the bounds for `q`. -/
-def surdNonneg : Option Bounds → Surd → Bool
+noncomputable def surdNonneg : Option Bounds → Surd → Bool
   | none, s => isZero s.2 && nonneg s.1
-  | some b, s => nonneg (add (smul (Int.ofNat b.K) s.1) (mul (lin b.lo) s.2)) &&
-      nonneg (add (smul (Int.ofNat b.K) s.1) (mul (lin b.hi) s.2))
+  | some b, s => s.2.force fun t => (smul (Int.ofNat b.K) s.1).force fun r =>
+      nonneg (add r (mul (lin b.lo) t)) && nonneg (add r (mul (lin b.hi) t))
 
 theorem surdNonneg_sound {R : Poly} {b : Option Bounds} {s : Surd} (hb : boundsOk R b = true)
     (hs : surdNonneg b s = true) {e : ℕ → ℝ} (he : ∀ i, 0 ≤ e i) {q : ℝ} (hq : 0 ≤ q) (hR : q ^ 2 = R.eval e) :
@@ -167,7 +283,7 @@ theorem surdNonneg_sound {R : Poly} {b : Option Bounds} {s : Surd} (hb : boundsO
     simp only [surdNonneg, Bool.and_eq_true] at hs
     simpa [Surd.eval, isZero_sound hs.1] using nonneg_sound hs.2 he
   | some b =>
-    simp only [surdNonneg, boundsOk, Bool.and_eq_true] at hs hb
+    simp only [surdNonneg, Poly.force_eq, boundsOk, Bool.and_eq_true] at hs hb
     obtain ⟨⟨⟨hK, h1⟩, h2⟩, h3⟩ := hb
     have hK : (0 : ℝ) < b.K := by exact_mod_cast (Nat.blt_eq ▸ hK : 0 < b.K)
     have h1 := nonneg_sound h1 he
@@ -189,10 +305,10 @@ theorem surdNonneg_sound {R : Poly} {b : Option Bounds} {s : Surd} (hb : boundsO
 where
   le_of_sq_le {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤ b := le_of_abs_le (abs_le_of_sq_le_sq h hb)
 
-def Surd.mul (R : Poly) (s t : Surd) : Surd :=
+noncomputable def Surd.mul (R : Poly) (s t : Surd) : Surd :=
   (add (Poly.mul s.1 t.1) (Poly.mul R (Poly.mul s.2 t.2)), add (Poly.mul s.1 t.2) (Poly.mul s.2 t.1))
 
-def Surd.sub (s t : Surd) : Surd := (add s.1 (smul (-1) t.1), add s.2 (smul (-1) t.2))
+noncomputable def Surd.sub (s t : Surd) : Surd := (add s.1 (smul (-1) t.1), add s.2 (smul (-1) t.2))
 
 theorem Surd.eval_mul {R : Poly} {e : ℕ → ℝ} {q : ℝ} (hR : q ^ 2 = R.eval e) (s t : Surd) :
     (Surd.mul R s t).eval e q = s.eval e q * t.eval e q := by
@@ -306,6 +422,8 @@ theorem newWeights_nonneg {i j : ℕ} {r s : ℝ} (hs : 0 < s) {e : ℕ → ℝ}
 /-- What is to be proved, as polynomials in the coordinates of the cone: `0 ≤ target` where every constraint is
 positive and `q = √R`. -/
 structure System where
+  /-- coordinates `0`, ..., `dim - 1` are worked out once per leaf; this is about speed only -/
+  dim : ℕ
   R : (ℕ → Poly) → Poly
   target : (ℕ → Poly) → Surd
   cons : (ℕ → Poly) → List Surd
@@ -324,23 +442,40 @@ inductive Tree where
   | mult (den : ℕ) (b : Option Bounds) (ms : List (ℕ × Surd))
 
 /-- Subtract the products and test what is left. -/
-def multOk (R : Poly) (cs : List Surd) (b : Option Bounds) : List (ℕ × Surd) → Surd → Bool
+noncomputable def multOk (R : Poly) (cs : List Surd) (b : Option Bounds) : List (ℕ × Surd) → Surd → Bool
   | [], acc => surdNonneg b acc
-  | (t, m) :: ms, acc => surdNonneg b m && multOk R cs b ms (acc.sub (m.mul R (cs.getD t (c 0, c 0))))
+  | (t, m) :: ms, acc => surdNonneg b m && Surd.force (cs.getD t (c 0, c 0)) fun s =>
+      (acc.sub (m.mul R s)).force fun acc => multOk R cs b ms acc
 
-def check (S : System) : Tree → Gens → Bool
+/-- `k f`, after `f 0`, ..., `f (n - 1)` have been worked out. -/
+noncomputable def forceTo {α : Type} : ℕ → (ℕ → Poly) → ((ℕ → Poly) → α) → α
+  | 0, f, k => k f
+  | n + 1, f, k => (f 0).force fun p => forceTo n (fun i => f (i + 1)) fun g => k fun i => Nat.rec p (fun i _ => g i) i
+
+theorem forceTo_eq {α : Type} (n : ℕ) (f : ℕ → Poly) (k : (ℕ → Poly) → α) : forceTo n f k = k f := by
+  induction n generalizing f k with
+  | zero => rfl
+  | succ n ih =>
+    rw [forceTo, Poly.force_eq, ih]
+    congr 1
+    funext i
+    cases i <;> rfl
+
+/-- The edge from `i` to `j` can be cut at `w`. -/
+def cutOk (i j r s : ℕ) (w : List Int) (V : Gens) : Bool :=
+  Nat.blt i V.length && Nat.blt j V.length && !Nat.beq i j && Nat.blt 0 r && Nat.blt 0 s &&
+    rowEq w (comb (Int.ofNat r) (Int.ofNat s) (V.getD i []) (V.getD j [])) &&
+    rowEq w (comb (Int.ofNat s) (Int.ofNat r) (V.getD j []) (V.getD i []))
+
+noncomputable def check (S : System) : Tree → Gens → Bool
   | .split i j r s w a b, V =>
-    Nat.blt i V.length && Nat.blt j V.length && !Nat.beq i j && Nat.blt 0 r && Nat.blt 0 s &&
-      rowEq w (comb (Int.ofNat r) (Int.ofNat s) (V.getD i []) (V.getD j [])) &&
-      rowEq w (comb (Int.ofNat s) (Int.ofNat r) (V.getD j []) (V.getD i [])) &&
-      check S a (V.set j w) && check S b (V.set i w)
-  | .pos b, V => boundsOk (S.R (form V)) b && surdNonneg b (S.target (form V))
-  | .out t b, V => boundsOk (S.R (form V)) b && match (S.cons (form V))[t]? with
+    cutOk i j r s w V && check S a (V.set j w) && check S b (V.set i w)
+  | .pos b, V => forceTo S.dim (form V) fun f => boundsOk (S.R f) b && surdNonneg b (S.target f)
+  | .out t b, V => forceTo S.dim (form V) fun f => boundsOk (S.R f) b && match (S.cons f)[t]? with
     | some s => surdNonneg b (smul (-1) s.1, smul (-1) s.2)
     | none => false
-  | .mult den b ms, V => boundsOk (S.R (form V)) b && Nat.blt 0 den &&
-      multOk (S.R (form V)) (S.cons (form V)) b ms
-        (smul (Int.ofNat den) (S.target (form V)).1, smul (Int.ofNat den) (S.target (form V)).2)
+  | .mult den b ms, V => forceTo S.dim (form V) fun f => (S.R f).force fun R => boundsOk R b && Nat.blt 0 den &&
+      multOk R (S.cons f) b ms (smul (Int.ofNat den) (S.target f).1, smul (Int.ofNat den) (S.target f).2)
 
 theorem multOk_sound {R : Poly} {cs : List Surd} {b : Option Bounds} (hb : boundsOk R b = true) {e : ℕ → ℝ}
     (he : ∀ i, 0 ≤ e i) {q : ℝ} (hq : 0 ≤ q) (hR : q ^ 2 = R.eval e) (hc : ∀ s ∈ cs, 0 < s.eval e q)
@@ -348,7 +483,7 @@ theorem multOk_sound {R : Poly} {cs : List Surd} {b : Option Bounds} (hb : bound
   induction ms generalizing acc with
   | nil => exact surdNonneg_sound hb h he hq hR
   | cons m ms ih =>
-    simp only [multOk, Bool.and_eq_true] at h
+    simp only [multOk, Surd.force_eq, Bool.and_eq_true] at h
     have h1 := surdNonneg_sound hb h.1 he hq hR
     have h2 := ih _ h.2
     have h3 : 0 ≤ (cs.getD m.1 (c 0, c 0)).eval e q := by
@@ -369,7 +504,7 @@ theorem check_sound (S : System) {T : (ℕ → ℝ) → ℝ → ℝ} {C : (ℕ �
     (hR : q ^ 2 = Q (point V e)) (hc : C (point V e) q) : 0 ≤ T (point V e) q := by
   induction tree generalizing V e with
   | split i j r s w a b iha ihb =>
-    simp only [check, Bool.and_eq_true, Nat.blt_eq, Bool.not_eq_true'] at h
+    simp only [check, cutOk, Bool.and_eq_true, Nat.blt_eq, Bool.not_eq_true'] at h
     obtain ⟨⟨⟨⟨⟨⟨⟨⟨hi, hj⟩, hij⟩, hr⟩, hs⟩, hw⟩, hw'⟩, ha⟩, hb⟩ := h
     rw [rowEq_sound hw] at ha
     rw [rowEq_sound hw'] at hb
@@ -388,11 +523,11 @@ theorem check_sound (S : System) {T : (ℕ → ℝ) → ℝ → ℝ} {C : (ℕ �
       have := ihb _ hb _ (newWeights_nonneg hr' he h') (by rw [hp]; exact hR) (by rw [hp]; exact hc)
       rwa [hp] at this
   | pos b =>
-    simp only [check, Bool.and_eq_true] at h
+    simp only [check, forceTo_eq, Bool.and_eq_true] at h
     have := surdNonneg_sound h.1 h.2 he hq (hR.trans (hQ _ _).symm)
     rwa [hT] at this
   | out t b =>
-    simp only [check, Bool.and_eq_true] at h
+    simp only [check, forceTo_eq, Bool.and_eq_true] at h
     obtain ⟨hb, h⟩ := h
     split at h
     · rename_i s hs
@@ -403,7 +538,7 @@ theorem check_sound (S : System) {T : (ℕ → ℝ) → ℝ → ℝ} {C : (ℕ �
       linarith
     · cases h
   | mult den b ms =>
-    simp only [check, Bool.and_eq_true, Nat.blt_eq] at h
+    simp only [check, forceTo_eq, Poly.force_eq, Bool.and_eq_true, Nat.blt_eq] at h
     have hd : (0 : ℝ) < den := by exact_mod_cast h.1.2
     have := multOk_sound h.1.1 he hq (hR.trans (hQ _ _).symm) (hC _ _ _ hc) ms _ h.2
     have e1 := hT (form V) e q
@@ -412,5 +547,41 @@ theorem check_sound (S : System) {T : (ℕ → ℝ) → ℝ → ℝ} {C : (ℕ �
     change 0 ≤ (den : ℝ) * T (fun k => (form V k).eval e) q
     rw [← e1]
     linarith
+
+/-! ## One theorem per leaf
+
+A single run of `check` on a large tree keeps everything the kernel has seen in its memory. So each leaf gets its own
+theorem, and `Passes.split` joins two of them. -/
+
+/-- Some tree passes on the cone `V`. -/
+def Passes (S : System) (V : Gens) : Prop := ∃ tree, check S tree V = true
+
+theorem Passes.leaf {S : System} {V : Gens} (t : Tree) (h : check S t V = true) : Passes S V := ⟨t, h⟩
+
+def gensEq : Gens → Gens → Bool
+  | [], [] => true
+  | v :: V, w :: W => rowEq v w && gensEq V W
+  | _, _ => false
+
+theorem gensEq_sound {V W : Gens} (h : gensEq V W = true) : V = W := by
+  induction V generalizing W with
+  | nil => cases W with
+    | nil => rfl
+    | cons => cases h
+  | cons v V ih => cases W with
+    | nil => cases h
+    | cons w W =>
+      simp only [gensEq, Bool.and_eq_true] at h
+      rw [rowEq_sound h.1, ih h.2]
+
+theorem Passes.split {S : System} {V Va Vb : Gens} (i j r s : ℕ) (w : List Int)
+    (h : (cutOk i j r s w V && gensEq Va (V.set j w) && gensEq Vb (V.set i w)) = true)
+    (ha : Passes S Va) (hb : Passes S Vb) : Passes S V := by
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨a, ha⟩ := ha
+  obtain ⟨b, hb⟩ := hb
+  rw [gensEq_sound h.1.2] at ha
+  rw [gensEq_sound h.2] at hb
+  exact ⟨.split i j r s w a b, by simp only [check, h.1.1, ha, hb, Bool.and_self]⟩
 
 end Cone

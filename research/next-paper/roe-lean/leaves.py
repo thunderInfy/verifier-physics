@@ -1,4 +1,5 @@
-"""From the certificate to the trees of Leaves.lean, for one sign case: left face, v_j < 0, both wave speeds positive.
+"""From the certificate to the Lean files in cells/, for two sign cases with v2 > 0 and v_j < 0. LEFT is the left face with
+both wave speeds positive, RIGHT the right face with one wave speed of each sign.
 
 The certificate was written for the replay program next to it, so that program walks its trees here. It divides common
 factors out of generators and polynomials; Checker.lean does not, and the factors are put into the multipliers. All of
@@ -11,7 +12,10 @@ from fractions import Fraction
 from math import gcd, lcm, prod
 from pathlib import Path
 
-CASE = ("L", (-1,), 2)      # (face, sign of v_j, number of the wave-speed case) in the numbering of the program
+# (face, sign of v_j, number of the wave-speed case) in the numbering of the program, and the names in Lean
+LEFT, RIGHT = ("L", (-1,), 2), ("R", (-1,), 0)
+CASES = {"Left": (LEFT, "SignCase", "sys", "leftBound_of_check"),
+         "Right": (RIGHT, "RightCase", "sysR", "rightBound_of_check")}
 
 
 def program(folder: Path):
@@ -36,16 +40,17 @@ def load(folder: Path):
 
 
 def counts(folder: Path) -> list[tuple]:
-    """(sign of v2, case, number of leaves) for the 24 sign cases."""
+    """(sign of v2, case, leaves by kind, multiplier entries, whether the root is in the target) for the 24 sign cases.
+    The entries are the stored coefficients of the multipliers."""
     _, _, built, _, cells = load(folder)
-    leaf = lambda t: not (isinstance(t, list) and t[0] != "m")
-    return [(so[0], case.id, sum(leaf(t) for _, x in part for t in x["trees"][n]))
-            for (so, cases), part in zip(built, cells) for n, case in enumerate(cases)]
-
-
-def degrees(folder: Path) -> dict:
-    """{(sign of v2, case): degree of the polynomial}"""
-    return {(so[0], case.id): case.D for so, cases in load(folder)[2] for case in cases}
+    rows = []
+    for (so, cases), part in zip(built, cells):
+        for n, case in enumerate(cases):
+            ts = [t for _, x in part for t in x["trees"][n] if not (isinstance(t, list) and t[0] != "m")]
+            mult = [t for t in ts if isinstance(t, list)]
+            rows.append((so[0], case.id, {"mult": len(mult), "out": sum(isinstance(t, int) for t in ts), "pos": ts.count("p")},
+                         sum(len(e) for t in mult for _, parts in t[2] for _, e in parts), 1 in {**case.KD, **case.N}))
+    return rows
 
 
 # Polynomials as {exponents: integer}
@@ -73,8 +78,8 @@ def rescaled(p: dict, f: list) -> dict:
 
 
 def system(pr, m: int, case, c1) -> list[dict]:
-    """[target, constraint 0, ...] of a sign case, each {power of q: polynomial in (z, u, T, φ, a, y)}. For CASE this is
-    what `sys` in SignCase.lean says, in the same units."""
+    """[target, constraint 0, ...] of a sign case, each {power of q: polynomial in (z, u, T, φ, a, y)}. For LEFT and
+    RIGHT this is what `sys` and `sysR` say, in the same units."""
     wide = lambda e, phi=0, T=0: (e[0], e[1], e[2] + T, phi, *e[3:])
     top = {q: {} for q in {**case.KD, **case.N}}
     (a, b), den, right = c1, 1048576, case.id[0] == "R"
@@ -95,8 +100,9 @@ def value(p: dict, point: list):
     return sum(x * prod(a ** b for a, b in zip(point, e)) for e, x in p.items())
 
 
-def trees(folder: Path, wanted: tuple = CASE) -> list[tuple[list, str, int]]:
-    """For every shared cell with v2 > 0: its generators (z, u, T, φ), its tree as a Lean term, the number of leaves."""
+def trees(folder: Path, wanted: tuple) -> list[tuple[list, tuple]]:
+    """For every shared cell with v2 > 0: the generators of its root and its tree. A tree is ("split", i, j, r, s, left,
+    right) or (kind, Lean term)."""
     pr, chart, built, lo, cells = load(folder)
     m, mo = chart.m, chart.mo
     n = next(n for n, case in enumerate(built[0][1]) if case.id == wanted)
@@ -109,15 +115,13 @@ def trees(folder: Path, wanted: tuple = CASE) -> list[tuple[list, str, int]]:
         P = pr.make_P(m, mo, case, phi, leaf["den"], case.id[0], [V[i][2] for i in range(mo)], c1)
         ours = [[*v[:3], phi[i] if i < mo else 0, *v[3:]] for i, v in enumerate(V)]
         tokens = iter(leaf["trees"][n])
-        number = 0
 
         def bounds(c, f) -> str:
             k, low, high = c.bounds(m, case, [0])[0]
             row = lambda v: "[" + ", ".join(integer(x * y) for x, y in zip(v, f)) + "]"
             return f"(some ⟨{row(low)}, {row(high)}, {2 ** k}⟩)"
 
-        def go(c, V, f, depth) -> str:
-            nonlocal number
+        def go(c, V, f) -> tuple:
             t = next(tokens)
             if isinstance(t, list) and t[0] != "m":
                 i, j, r, s = t
@@ -131,13 +135,11 @@ def trees(folder: Path, wanted: tuple = CASE) -> list[tuple[list, str, int]]:
                 left[j] = right[i] = w
                 f1, f2 = list(f), list(f)
                 f1[j] = f2[i] = new
-                pad = "\n" + " " * min(depth, 30)
-                return f"(.split {i} {j} {x} {y} [{', '.join(map(integer, w))}]{pad}{go(a, left, f1, depth + 1)}{pad}{go(b, right, f2, depth + 1)})"
-            number += 1
+                return "split", i, j, x, y, go(a, left, f1), go(b, right, f2)
             if t == "p":
-                return f"(.pos {bounds(c, f) if 1 in c.P else 'none'})"
+                return "pos", f"(.pos {bounds(c, f) if 1 in c.P else 'none'})"
             if isinstance(t, int):
-                return f"(.out {t} {bounds(c, f) if len(c.cons[t][1]) > 1 else 'none'})"
+                return "out", f"(.out {t} {bounds(c, f) if len(c.cons[t][1]) > 1 else 'none'})"
             _, den, items = t
             # The program divided its target by a common factor. One point is enough to find it.
             at = [2, 3, 5, 7, 11]
@@ -157,62 +159,79 @@ def trees(folder: Path, wanted: tuple = CASE) -> list[tuple[list, str, int]]:
             down = gcd(*(int(x * up) for x in numbers))
             fix = lambda p: {k: int(x * up) // down for k, x in p.items()}
             row = ", ".join(f"({t}, {lean_poly(fix(a))}, {lean_poly(fix(b))})" for t, a, b in mus)
-            return f"(.mult {int(numbers[0] * up) // down} {bounds(c, f)} [{row}])"
+            return "mult", f"(.mult {int(numbers[0] * up) // down} {bounds(c, f)} [{row}])"
 
         f = [Fraction(1)] * m
-        text = go(pr.root_cell(V, m, case, P), ours, f, 2)
+        tree = go(pr.root_cell(V, m, case, P), ours, f)
         assert next(tokens, None) is None
-        result.append(([v[:4] for v in ours[:mo]], text, number))
+        result.append((ours, tree))
     return result
 
 
-def source(folder: Path) -> str:
-    out = ["import SignCase", "", "/-!", "# The leaves of one sign case, as data, and the kernel's check of them", "",
-           "Written by check.py from fixtures/certificate.json. Nothing here is trusted.", "-/", "",
-           "namespace OneStep", "open Cone", ""]
-    data = trees(folder)
-    for i, (gens, tree, number) in enumerate(data, 1):
-        cell = ", ".join("(" + ", ".join(map(str, g)) + ")" for g in gens)
-        out += [f"def cell{i} : Cell := ⟨{cell}⟩", "", f"/-- {number} leaves -/", f"def tree{i} : Tree :=\n  {tree}", "",
-                f"theorem ok{i} : check sys tree{i} cell{i}.root = true := by decide +kernel", ""]
-    names = [f"cell{i}" for i in range(1, len(data) + 1)]
-    out += ["/-- All shared cells of the certificate with `v2 > 0`. -/", f"def cells : List Cell := [{', '.join(names)}]", "",
-            f"/-- **The sign case**: inequality (L) on every one of these cells, {sum(d[2] for d in data)} leaves in all. -/",
-            "theorem sign_case : ∀ C ∈ cells, C.LeftBound := by",
-            "  simp only [cells, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]",
-            "  exact ⟨" + ", ".join(f"leftBound_of_check ok{i}" for i in range(1, len(data) + 1)) + "⟩", "",
-            "#print axioms sign_case", "end OneStep", ""]
-    return "\n".join(out)
+def rows(V: list) -> str:
+    return "[" + ", ".join("[" + ", ".join(map(integer, v)) + "]" for v in V) + "]"
 
 
-def lean_surd(s: dict, n: int = 6) -> str:
-    """A polynomial with root as a Lean term in the coordinates `f 0`, ..., nested as in Horner's rule."""
-    def go(p, k) -> str:
-        if not p:
-            return "c 0"
-        if k == n:
-            return f"c {integer(p[(0,) * n])}"
-        low = {e: x for e, x in p.items() if e[k] == 0}
-        high = {(*e[:k], e[k] - 1, *e[k + 1:]): x for e, x in p.items() if e[k]}
-        if not high:
-            return go(low, k + 1)
-        term = f"mul (f {k}) ({go(high, k)})"
-        return f"add ({term}) ({go(low, k + 1)})" if low else term
-    return f"({go(s.get(0, {}), 0)}, {go(s.get(1, {}), 0)})"
+def cell(gens: list) -> str:
+    return "⟨" + ", ".join("(" + ", ".join(map(str, v[:4])) + ")" for v in gens[:3]) + "⟩"
 
 
-def probe(folder: Path, wanted: tuple, pick: int) -> tuple[str, int]:
-    """Only for timing: another sign case, with polynomials copied from the program instead of derived from the flux, so
-    it proves nothing about the scheme. Shared cell number `pick` among those with v2 > 0. Returns the Lean text and the leaves."""
-    pr, chart, built, lo, _ = load(folder)
-    case = next(case for case in built[0][1] if case.id == wanted)
-    top, *cons = (lean_surd(s) for s in system(pr, chart.m, case, pr.c1_pair(lo["proved_for"])))
-    out = ["import SignCase", "namespace OneStep", "open Cone Cone.Poly", "set_option maxRecDepth 100000",
-           "set_option maxHeartbeats 0", "def other : System where", "  R := sys.R",
-           f"  target f := {top}", "  cons f := [" + ",\n    ".join(cons) + "]"]
-    data = trees(folder, wanted)[pick:pick + 1]
-    for i, (gens, tree, _) in enumerate(data, 1):
-        cell = ", ".join("(" + ", ".join(map(str, g)) + ")" for g in gens)
-        out += [f"def cell{i} : Cell := ⟨{cell}⟩", f"def tree{i} : Tree :=\n  {tree}",
-                f"theorem ok{i} : check other tree{i} cell{i}.root = true := by decide +kernel"]
-    return "\n".join([*out, "end OneStep", ""]), sum(d[2] for d in data)
+def nodes(gens: list, tree: tuple, name: str) -> tuple[list[str], list[str]]:
+    """One theorem per node, children first, and the kind of each. The generators are worked out here, from the root."""
+    lines, kinds = [], []
+
+    def go(V, t) -> str:
+        if t[0] == "split":
+            _, i, j, r, s, a, b = t
+            w = [r * x + s * y for x, y in zip(V[i], V[j])]
+            left, right = list(V), list(V)
+            left[j] = right[i] = w
+            a, b = go(left, a), go(right, b)
+            proof = f".split {i} {j} {r} {s} [{', '.join(map(integer, w))}] (by decide +kernel) {a} {b}"
+        else:
+            proof = f".leaf {t[1]} (by decide +kernel)"
+        kinds.append(t[0])
+        lines.append(f"theorem n{len(kinds)} : Passes {name} {rows(V)} :=\n  {proof}")
+        return f"n{len(kinds)}"
+
+    go(gens, tree)
+    return lines, kinds
+
+
+def cells_source(folder: Path) -> str:
+    data = trees(folder, LEFT)
+    out = ["import SignCase", "", "/-! The shared cells of the certificate with `v2 > 0`. Written by check.py. Nothing here is trusted. -/", "",
+           "namespace OneStep", ""]
+    out += [f"def cell{k} : Cell := {cell(gens)}" for k, (gens, _) in enumerate(data, 1)]
+    names = ", ".join(f"cell{k}" for k in range(1, len(data) + 1))
+    return "\n".join([*out, "", f"def cells : List Cell := [{names}]", "", "end OneStep", ""])
+
+
+def module(face: str, k: int, gens: list, tree: tuple) -> str:
+    """The check of one shared cell in one sign case."""
+    _, file, system_name, _ = CASES[face]
+    lines, kinds = nodes(gens, tree, system_name)
+    return "\n".join([f"import {file}", "import Cells", "",
+                      f"/-! Cell {k}, {sum(x != 'split' for x in kinds)} leaves. Written by check.py. Nothing here is trusted. -/", "",
+                      f"namespace OneStep.{face}{k}", "open Cone Cone.Poly", "", *lines, "",
+                      f"theorem ok : Passes {system_name} cell{k}.root := n{len(kinds)}", "", f"end OneStep.{face}{k}", ""])
+
+
+def last_source(number: int) -> str:
+    out = [*(f"import {face}{k}" for face in CASES for k in range(1, number + 1)), "",
+           "/-! Two sign cases on every shared cell with `v2 > 0`. Written by check.py. -/", "", "namespace OneStep", ""]
+    for name, face, text in (("sign_case", "Left", "Inequality (L), both wave speeds positive, no root in the target."),
+                             ("hard_sign_case", "Right", "Inequality (R), one wave speed of each sign, with the root.")):
+        out += [f"/-- {text} -/", f"theorem {name} : ∀ C ∈ cells, C.{face}Bound := by",
+                "  simp only [cells, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]",
+                "  exact ⟨" + ",\n    ".join(f"{CASES[face][3]} {face}{k}.ok" for k in range(1, number + 1)) + "⟩", ""]
+    return "\n".join([*out, "#print axioms sign_case", "#print axioms hard_sign_case", "end OneStep", ""])
+
+
+def sources(folder: Path) -> dict[str, str]:
+    """{module: text} of everything in cells/, in the order of the build."""
+    out = {"Cells": cells_source(folder)}
+    for face, (case, *_) in CASES.items():
+        data = trees(folder, case)
+        out |= {f"{face}{k}": module(face, k, *d) for k, d in enumerate(data, 1)}
+    return out | {"SignCases": last_source(len(data))}
