@@ -93,6 +93,49 @@ The refusals carry no theorem. They say only that no bound is given.
 `max`, `min`, `abs` and a leading minus were small, so they are included: they are rewritten to the `sqrt(x^2)` form,
 and `maxE_meaning`, `minE_meaning`, `absE_meaning` and `negE_meaning` prove that the rewriting has the intended value.
 
+### The accepted syntax, and what is refused by design
+
+This is the whole list for `scheme.numerical_flux`, as the code has it. It is closed: we add a spelling only if it means
+the same as one that is listed.
+
+Accepted:
+
+- **Names**: `uL` and `uR`. (In the PDE flux: `u`.)
+- **Numbers**: `12`, `1.2`, `1.`, `.2`, read exactly.
+- **Operators**: `+`, `-`, `*`, `/` and round brackets, with Python's precedence, from left to right.
+- **A leading minus** at the start of the formula, of a bracket or of an argument. `-x^2` is `-(x^2)`.
+- **Powers**: `x^n` or `x**n`, where `n` is one plain numeral, at most 4. In a divisor at most 32.
+- **Division** by one number, or by one power or bracket made only of numbers, `+ - * /` and powers, with a value that is
+  not 0.
+- **Functions**: `abs(x)`; `sqrt(x^2)` for any accepted `x`; `max` and `min` with two or more arguments.
+  `max(a, b, c)` is `max(max(a, b), c)`, and so on to the left.
+- **Spaces** between any two of these, but not inside a number, a name or `**`.
+
+Refused by design:
+
+- `lam`, named parameters, and the states of other cells (`uLL`, `uRR`);
+- every other function: `sign`, `minmod`, `tanh`, `sin`, `exp`;
+- cases: `if`, `else`, and comparisons;
+- division by a formula with a state, by `sqrt`, `abs`, `max` or `min`, and by zero;
+- `sqrt` of anything that is not written as a square, also `sqrt(4)`;
+- a power above 4, also of a number (`2^5*uL`), and an exponent that is not one plain numeral: `x^0.5`, `x^2.0`, `x^(2)`,
+  `x^uR`, `x^2^3`;
+- a sign inside a product, a doubled sign and a leading plus: `2*-x`, `--x`, `+x`;
+- numbers with an exponent: `1e-3`;
+- `max` or `min` of one argument or none, an empty argument (`max(x, y,)`), `* *` for `**`, tabs, and every character
+  that is not ASCII.
+
+A formula that is read may still get no bound: the solver answers `unsupported` for some forms. One of them is the maximum
+of three squares, below. The command also runs exact Python on the same file, and Python has its own bounds
+(`physverify/limits.py`: for example nesting up to 7). A text past them gets `NOT CHECKED`, exit 3, before Lean is asked.
+
+### `**`, and `max` and `min` with more than two arguments
+
+`lexemes` reads two `*` with nothing between them as the token of `^`. One loop beside `watom` reads the arguments after
+the second and folds them to the left with `maxE` or `minE`, the functions that two arguments already used. No statement
+and no proof changed. The value is right because `maxE_meaning` and `minE_meaning` hold for every fold step; that the loop
+builds this fold is a definition, checked on trees in `Controls.lean`.
+
 ### Decimals and constant divisors
 
 A decimal `digits.digits`, `digits.` or `.digits` is one token of the second parser, read from the bytes, so `0.05` is
@@ -136,7 +179,9 @@ taken of `p - q` and `p + q` only, and the solver can do that when they are line
 - A negative `k` is rewritten too, correctly: the rule has `|k|`. Controls: `max(-A, -B)` for the two halves `A`, `B` of
   Godunov's flux is inconsistent, and `-min(-A, -B)` is certified 1.
 - Unequal scales are not rewritten, and those controls are `unsupported`. The same holds for a square written `p*p`, and
-  for a `max` of three squares.
+  for a `max` of three squares. Real runs of `max(max(uL, 0)^2/2, min(uR, 0)^2/2, 0)` and of the same with `uL^2/2` as
+  the third argument: both are read and both are `unsupported`. Exact Python verifies the claimed bound 1/3 for the
+  first and refutes it for the second.
 
 ### Controls
 
@@ -158,6 +203,11 @@ taken of `p - q` and `p + q` only, and the solver can do that when they are line
 | `0.249*(uL^2 + uR^2)` for `(uL^2 + uR^2)/4` | Rusanov | inconsistent |
 | `2.5e-1*(uL^2 + uR^2)` for `(uL^2 + uR^2)/4` | Rusanov | outside: number with an exponent |
 | `/(1-1)` for `/4` | Rusanov | outside: division by zero |
+| `(uL**2 + uR ** 2)/2**2` for `(uL^2 + uR^2)/4` | Rusanov | certified 1/3 |
+| `max(abs(uL), abs(uR), 0)/2` for the maximum written with `sqrt` | Rusanov | certified 1/3 |
+| `max(uL, -uL, uR, -uR)/2` for the same | Rusanov | certified 1/3 |
+| `max(uL, uR, 0)/2` for the same, so no absolute values | Rusanov | certified **0** |
+| `uL* *2` for `uL^2` | Rusanov | not readable: syntax |
 | a missing colon | Engquist-Osher | not readable |
 
 ### Coverage of the development set, before and after
@@ -258,20 +308,19 @@ Three runs each, one process at a time, on this 4-CPU VM, which other jobs share
 
 | file | answer | Lean process (s) | whole command (s) |
 |---|---|---|---|
-| (import only) | | 3.45, 3.11, 4.19 | |
-| Engquist-Osher | 1 | 5.35, 5.16, 5.85 | 13.06, 13.95, 13.79 |
-| Rusanov | 1/3 | 5.01, 5.22, 4.78 | 16.78, 11.01, 12.68 |
-| Godunov, square form | 1 | 6.61, 6.22, 5.75 | |
-| Roe without entropy fix | 0 | 5.63, 4.49, 4.67 | |
-| Godunov, max form | 1 | 6.98, 5.67, 5.27 | |
+| (import only) | | 3.36, 3.03, 3.00 | |
+| Engquist-Osher | 1 | 4.11, 4.03, 3.97 | 8.96, 9.00, 9.05 |
+| Rusanov | 1/3 | 4.09, 4.19, 4.13 | 11.77, 12.10, 16.38 |
+| Godunov, square form | 1 | 4.39, 4.21, 4.07 | |
+| Roe without entropy fix | 0 | 3.76, 3.90, 3.86 | |
+| Godunov, max form | 1 | 4.31, 4.27, 4.31 | |
 
-The runs before decimals were read took 3.8 to 4.3 s per file in Lean and 8.9 to 10.1 s for the command. The machine was
-busy this time (load about 4 on 4 CPUs), and the import alone was slower too. We did not time the two versions side
-by side, so we cannot say how much of the difference comes from the new parser.
+These are the runs of the present reader. The runs before the last two spellings took 4.5 to 7.0 s per file in Lean, on a
+busier machine (the import alone took 3.1 to 4.2 s then). We did not time the versions side by side.
 
 The old route took 84 to 247 s per file. Inside the Lean time: the whole process, with start, imports, reading the bytes,
 solving, the kernel's check and the axiom report. The command adds Python and the exact Python checks. Outside: compiling the modules once
-(57.5 s and 65.0 s at the same time, then 18.0 s), and building Mathlib.
+(72.7 s and 75.2 s at the same time, then 7.9 s), and building Mathlib.
 
 ### Proven, tested, not covered
 
@@ -285,12 +334,12 @@ solving, the kernel's check and the axiom report. The command adds Python and th
   definition, and is tested only.
 
 **Tested**: the controls and changed files above, the 42 strings, the agreement with exact Python on 21 claims, and our
-formula parser against Python's on 1,906 texts (next section).
+formula parser against Python's on 2,816 texts (next section).
 
 **Trusted, not proved**:
 - the reader's meaning of JSON and formulas. `read` and `Expr.meaning` *define* what the file says. That this is what a
   person or `physverify` reads there is tested only. This covers our parser for `max`, `min`, `abs`, the leading
-  minus, decimals and constant divisors, compared with Python's;
+  minus, decimals, constant divisors, `**` and longer `max` and `min`, compared with Python's;
 - that a step is `u - lam (F(u, right) - F(left, u))` and the CFL condition is `lam |u| <= c`: definitions, to be read;
 - the Lean kernel, and the compiled Mathlib we were given;
 - `tools/sharp_bound.py`: it copies the bytes into a Lean file, reads back one line and checks the stamps (sha256 of the
@@ -311,41 +360,57 @@ boundaries, floating point and time integrators other than one forward Euler ste
 `check.py parser` asks Lean for the tree of each text and keeps it in `parsers.json`. `parsers.py` reads the same text with
 `physverify/expr.py` and compares the two trees, and their values at 10 pairs of rational states, without rounding.
 
-| texts | number | same tree | other tree, same values | both refuse | only Python reads | different value | only Lean reads |
-|---|---|---|---|---|---|---|---|
-| written by hand | 163 | 98 | 9 | 28 | 28 | 0 | 0 |
-| generated (seed 2645) | 500 | 230 | 270 | 0 | 0 | 0 | 0 |
-| the first 300 of these, one token damaged | 300 | 26 | 32 | 206 | 36 | 0 | 0 |
-| decimals and constant divisors, by hand | 143 | 6 | 68 | 27 | 42 | 0 | 0 |
-| the same, generated (seed 2648) | 500 | 33 | 295 | 0 | 172 | 0 | 0 |
-| the first 300 of these, one token damaged | 300 | 3 | 28 | 222 | 47 | 0 | 0 |
+| texts | number | same tree | other tree, same values | both refuse | only Python reads | past Python's bounds, Lean reads |
+|---|---|---|---|---|---|---|
+| written by hand | 163 | 101 | 9 | 27 | 26 | 0 |
+| generated (seed 2645) | 500 | 230 | 270 | 0 | 0 | 0 |
+| the first 300 of these, one token damaged | 300 | 27 | 33 | 205 | 35 | 0 |
+| decimals and constant divisors, by hand | 143 | 6 | 69 | 27 | 41 | 0 |
+| the same, generated (seed 2648) | 500 | 33 | 295 | 0 | 172 | 0 |
+| the first 300 of these, one token damaged | 300 | 4 | 28 | 222 | 46 | 0 |
+| `**` and longer `max` and `min`, by hand | 110 | 55 | 4 | 36 | 13 | 2 |
+| the same, generated (seed 2652) | 500 | 123 | 323 | 1 | 47 | 6 |
+| the first 300 of these, one token damaged | 300 | 13 | 37 | 210 | 38 | 2 |
 
-Before this change the first three rows had 36, 0 and 66 texts that only Python reads.
+Two more outcomes are possible, a different value and a text inside Python's bounds that only Lean reads. Both are 0 in
+every row.
 
-| why Lean refuses what Python reads | by hand | damaged | numbers, by hand | numbers, generated | numbers, damaged |
-|---|---|---|---|---|---|
-| syntax | 16 | 13 | 9 | 0 | 9 |
-| unknown name | 5 | 14 | 2 | 0 | 8 |
-| unknown function | 4 | 0 | 0 | 0 | 0 |
-| division by a formula | 1 | 9 | 15 | 0 | 5 |
-| division by zero | 1 | 0 | 10 | 172 | 25 |
-| number with an exponent | 1 | 0 | 6 | 0 | 0 |
+The first six rows are the texts from before the last two spellings. Every text that Lean read then gets the same answer
+now. Six of the others are read now: `x**2`, `x**2*y`, `x/2**2`, `x -y**1`, `max(x,y,0)` and a damaged text with a `min`
+of three. One more, `-x**2 + ... /.0 ...`, is still refused, now for its division by zero and not as syntax.
+
+| why Lean refuses what Python reads | by hand | damaged | numbers, by hand | numbers, generated | numbers, damaged | spellings, by hand | spellings, generated | spellings, damaged |
+|---|---|---|---|---|---|---|---|---|
+| syntax | 14 | 12 | 8 | 0 | 7 | 7 | 0 | 13 |
+| unknown name | 5 | 14 | 2 | 0 | 8 | 2 | 0 | 12 |
+| unknown function | 4 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| division by a formula | 1 | 9 | 15 | 0 | 5 | 2 | 0 | 8 |
+| division by zero | 1 | 0 | 10 | 172 | 26 | 1 | 47 | 5 |
+| number with an exponent | 1 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 
 - **No text is read by both with different values.** This is a test on these texts, not a proof.
 - "Other tree, same values" was looked at for the texts written by hand: a leading minus before a product or a
   quotient (Python reads `-x*y` as `(-x)*y`, Lean as `0 - x*y`), a decimal (a literal in Python, a quotient in Lean), and
   a constant divisor (its formula in Python, its value in Lean). For the generated and damaged texts of this kind we rely on
   the values.
-- Only Python reads: a sign inside a product or doubled (`2*-x`, `--x`, `+x`), `x**2`, a power that is not a plain
+- Only Python reads: a sign inside a product or doubled (`2*-x`, `--x`, `+x`), a power that is not a plain
   numeral, `x/-2`, numbers like `1e-3`, division by a formula, division by zero, `minmod`, `sin`, `exp`, `log`, `pi`,
   names with a digit or `_`, and a tab. Our reader refuses these, so they cost an answer and cannot make a wrong one.
 - **Division by zero.** Python's parser reads `x/(1-1)`, and the failure comes only when it is evaluated. For each of the
-  208 texts Lean refuses for this reason, Python's own tree divides by 0 at all 10 states. So 328 of the 500 generated
+  262 texts Lean refuses for this reason, Python's own tree divides by 0 at all 10 states. So 328 of the 500 generated
   texts with decimals are compared by value, not 500.
 - **A sign is no longer a name in Python.** Before, `expr.parse("/")` was a variable called `/`, and 30 damaged texts were
-  read that way. Now `physverify/expr.py` raises a `ValueError` there, and both parsers refuse the 30. On all 1,906 texts
+  read that way. Now `physverify/expr.py` raises a `ValueError` there, and both parsers refuse the 30. On all 2,816 texts
   Python fails with no other error than `ValueError`. `tools/sharp_bound.py` and `python -m physverify.schemes` print
   `MALFORMED:` with the reason for such a file and exit with 3 (`tests/test_formula_errors.py`).
+- **Python has a bound on nesting, 7, and Lean has none.** Ten texts are past it and Lean reads them:
+  `max(x,y,0,1,2,3,4,5,6)`, `max(max(x,y,0,1,2),y,0,1,2)`, six generated and two damaged ones. Each argument after
+  the second counts as one more level, as in the form written out. The command refuses such a file before Lean is asked.
+- **A third reader**, written separately and built on Python's own syntax, read the same 2,816 texts. It gives no
+  different value on any of them. What it accepts differs. It refuses 107 texts that Lean reads: 106 with a leading zero
+  in a number (`03`), and one for the power 224. Lean refuses texts that it reads: a sign inside a product or an exponent
+  (`x*-2`, `x**-2`), `x**(2)`, `x**2.0`, `max(x,y,)`, `1e-3`, and division by a formula. That reader is not in this folder,
+  and `parsers.json` does not record this run.
 - A root of a number that is not a square has no exact rational value. There both sides use the same rational stand-in.
 
 ## Part B: the command

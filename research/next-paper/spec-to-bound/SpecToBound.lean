@@ -11,6 +11,9 @@ research/numspec-semantics/discover (`Discover.burgers`) with its proofs, on its
 
 To know what `sound` says, read the section "The statement", the reader below it, and `Expr.meaning`. `Flux` is not in
 the statement: it is used between the reader and the solver only, and `toFlux_meaning` proves that nothing is lost there.
+
+The accepted syntax is closed, and is listed in RESULTS.md. The last two spellings added are `**` for `^`, and `max` and
+`min` of three or more, which are folded from the left: `max(a,b,c)` is the tree of `max(max(a,b),c)`.
 -/
 
 set_option maxRecDepth 4096
@@ -47,8 +50,8 @@ structure SharpRadius (F : ℝ → ℝ → ℝ) (R : ℚ) : Prop where
 /-! ## Formulas
 
 A formula goes to the parser of `SpecReader` first. Only a text it refuses goes to the parser below, which also knows
-`max`, `min`, `abs`, a minus sign at the start of a sum, finite decimals and constant divisors, and says why it refuses
-the rest. -/
+`max` and `min` of two or more, `abs`, a minus sign at the start of a sum, `**` for `^`, finite decimals and constant
+divisors, and says why it refuses the rest. -/
 
 /-- Why a file gets no radius. A name, a key or a function is given by its bytes. -/
 inductive Reason where
@@ -134,7 +137,8 @@ def number (s : Bytes) : Lexeme × Bytes :=
     (if exponentAt rest then .sci else .dec (numeral (whole ++ part)) part.length, rest)
   | rest => (if exponentAt rest then .sci else .num (numeral whole), rest)
 
-/-- As `tokens`, but for the numbers. The first argument bounds the number of steps. -/
+/-- As `tokens`, but for the numbers and `**`, which is `^` (without a space inside). The first argument bounds the number
+of steps. -/
 def lexemes : ℕ → Bytes → Option (List Lexeme)
   | _, [] => some []
   | 0, _ :: _ => none
@@ -144,6 +148,7 @@ def lexemes : ℕ → Bytes → Option (List Lexeme)
       (lexemes n (number (c :: s)).2).map ((number (c :: s)).1 :: ·)
     else if isLetter c then
       (lexemes n (s.dropWhile isLetter)).map (.name ((c :: s).takeWhile isLetter) :: ·)
+    else if c == 42 && s.head? == some 42 then (lexemes n s.tail).map (.sym 94 :: ·)
     else (lexemes n s).map (.sym c :: ·)
 
 /-- The decimal `m / 10^k`. -/
@@ -298,15 +303,21 @@ def watom (names : List Bytes) : ℕ → List Lexeme → Except Reason (Expr × 
       | .error e => .error e
     else if w == ascii "max" || w == ascii "min" then
       match wsum names n ts with
-      | .ok (a, .sym 44 :: ts) => match wsum names n ts with
-        | .ok (b, .sym 41 :: ts) => .ok (if w == ascii "max" then maxE a b else minE a b, ts)
-        | .ok _ => .error .syntax
-        | .error e => .error e
+      | .ok (a, .sym 44 :: ts) => wargs names w n a (.sym 44 :: ts)
       | .ok _ => .error .syntax
       | .error e => .error e
     else .error (.unknownFunction w)
   | _ + 1, .name w :: ts => if names.contains w then .ok (.var (names.idxOf w), ts) else .error (.unknownName w)
   | _ + 1, _ => .error .syntax
+
+/-- The arguments of `max` (or `min`) after the first, up to the bracket: `max(a,b,c)` is `max(max(a,b),c)`. -/
+def wargs (names : List Bytes) (w : Bytes) : ℕ → Expr → List Lexeme → Except Reason (Expr × List Lexeme)
+  | 0, _, _ => .error .tooLong
+  | n + 1, a, .sym 44 :: ts => match wsum names n ts with
+    | .ok (b, ts) => wargs names w n (if w == ascii "max" then maxE a b else minE a b) ts
+    | .error e => .error e
+  | _ + 1, a, .sym 41 :: ts => .ok (a, ts)
+  | _ + 1, _, _ => .error .syntax
 
 end
 

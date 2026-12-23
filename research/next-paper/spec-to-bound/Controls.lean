@@ -111,7 +111,31 @@ example : ["x/(1-1)", "x/0.0", "x/0.", "x/0^2", "x/(1/0)", "x/(2*0)", "0/(1-1)"]
     (fun s => refusal s = some .divisionByZero) = true := by decide +kernel
 example : ["x/(x-y)", "x/x", "x/(x-x)", "x/(0*x)", "x/(0.5*y)", "x/sqrt(4)", "x/abs(2)", "x/max(1, 2)", "x/2^33"].all
     (fun s => refusal s = some .divisionByFormula) = true := by decide +kernel
--- in a full file
+
+/-! ## `**`, and `max` and `min` of more than two -/
+
+-- two adjacent `*` are one power sign, and give the tree of `^`
+example : ([("x**2", "x^2"), ("x ** 2", "x^2"), ("-x**2*y", "-x^2*y"), ("(x**2 + y^2)/2**2", "(x^2 + y^2)/2^2"),
+    ("max(x**2, y)**2", "max(x^2, y)^2")] : List (String × String)).all
+    (fun p => (tree p.1).isSome && tree p.1 == tree p.2) = true := by decide +kernel
+example : ["x* *2", "x***2", "x****2", "x**", "x**y", "x**2**3", "x^*2", "x*^2", "**2", "x**-2", "x**0.5", "x**(2)"].all
+    (fun s => refusal s = some .syntax) = true := by decide +kernel
+-- the fold is from the left, and the order counts
+example : tree "max(x, y, 0)" = some (maxE (maxE (.var 0) (.var 1)) (.num 0)) := by decide +kernel
+example : ([("min(x, y, 1)", "min(min(x, y), 1)"), ("max(x,y,1,2)", "max(max(max(x,y),1),2)"),
+    ("min(x,y,1,2,3)", "min(min(min(min(x,y),1),2),3)"), ("max(x, min(y, 1, 2), -x)", "max(max(x, min(min(y, 1), 2)), -x)"),
+    ("max(max(x, y, 1), y)", "max(max(max(x, y), 1), y)")] : List (String × String)).all
+    (fun p => (tree p.1).isSome && tree p.1 == tree p.2) = true := by decide +kernel
+example : (tree "max(x, y, 0)" == tree "max(x, max(y, 0))") = false := by decide +kernel
+example : ["max()", "max(x)", "min(x)", "max(x,)", "max(,x)", "max(x,y,)", "max(x,,y)", "max(x,y,0", "max(x y, 0)",
+    "abs(x,y)", "sqrt(x,y,0)"].all (fun s => refusal s = some .syntax) = true := by decide +kernel
+example : (refusal "max(x, y, lam)", refusal "minmod(x, y, 0)") =
+    (some (.unknownName (ascii "lam")), some (.unknownFunction (ascii "minmod"))) := by decide +kernel
+
+/-! ## In a full file -/
+
+example : answer b "(uL**2 + uR**2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2" = .certified (1/3) := by decide +kernel
+example : answer b "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR), 0)*(uR - uL)/2" = .certified (1/3) := by decide +kernel
 example : ["0.5*uL^2", "uL^2/(1+1)", "2*uL^2/2^2", "-uL^2/(1-3)", "uL^2/2.0"].all
     (fun f => answer b f = answer b "uL^2/2") = true := by decide +kernel
 example : answer b "uL^2/2" = .certified 0 := by decide +kernel

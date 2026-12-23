@@ -1,10 +1,10 @@
 {
  "build": {
   "wall_s": {
-   "SpecReader": 57.51,
-   "Solver": 65.04,
-   "SpecToBound": 17.97,
-   "Controls": 68.8
+   "SpecReader": 72.72,
+   "Solver": 75.16,
+   "SpecToBound": 7.94,
+   "Controls": 47.79
   },
   "axioms": [
    "'SpecToBound.toFlux_meaning' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -15,7 +15,7 @@
   "stamps": {
    "SpecReader": "03174e484037ccd6ac0d8cae28affdba2cafdada49ab62210c71187859e8d23c",
    "Solver": "b881b8a45704d0326a9c1cf96fd2c517c117a00b1f6244550c4346c16f1c3957",
-   "SpecToBound": "d192d334de4f8f9deccd2d84857b8e17846ef5d44acb02ec47bdf9c0435eebc0"
+   "SpecToBound": "01ac4c233d75c8b1094f225cb0e5919c781604d6bf8998a491265bf93875586e"
   }
  },
  "mutants": {
@@ -103,6 +103,36 @@
    "is": "(uL^2 + uR^2)/(1-1)",
    "answer": "outside division-by-zero"
   },
+  "** for ^": {
+   "file": "rusanov",
+   "was": "(uL^2 + uR^2)/4",
+   "is": "(uL**2 + uR ** 2)/2**2",
+   "answer": "certified 1/3"
+  },
+  "a maximum of 3": {
+   "file": "rusanov",
+   "was": "(sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4",
+   "is": "max(abs(uL), abs(uR), 0)/2",
+   "answer": "certified 1/3"
+  },
+  "a maximum of 4": {
+   "file": "rusanov",
+   "was": "(sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4",
+   "is": "max(uL, -uL, uR, -uR)/2",
+   "answer": "certified 1/3"
+  },
+  "a maximum of 3 without abs": {
+   "file": "rusanov",
+   "was": "(sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4",
+   "is": "max(uL, uR, 0)/2",
+   "answer": "certified 0/1"
+  },
+  "* * for ^": {
+   "file": "rusanov",
+   "was": "(uL^2 + uR^2)/4",
+   "is": "(uL* *2 + uR^2)/4",
+   "answer": "not-readable syntax"
+  },
   "not JSON": {
    "file": "engquist-osher",
    "was": "\"numerical_flux\":",
@@ -112,72 +142,72 @@
  },
  "measure": {
   "import only": [
-   3.45,
-   3.11,
-   4.19
+   3.36,
+   3.03,
+   3.0
   ],
   "engquist-osher": {
    "answer": "certified 1/1",
    "lean_s": [
-    5.35,
-    5.16,
-    5.85
+    4.11,
+    4.03,
+    3.97
    ],
    "command_s": [
-    13.06,
-    13.95,
-    13.79
+    8.96,
+    9.0,
+    9.05
    ]
   },
   "rusanov": {
    "answer": "certified 1/3",
    "lean_s": [
-    5.01,
-    5.22,
-    4.78
+    4.09,
+    4.19,
+    4.13
    ],
    "command_s": [
-    16.78,
-    11.01,
-    12.68
+    11.77,
+    12.1,
+    16.38
    ]
   },
   "godunov": {
    "answer": "certified 1/1",
    "lean_s": [
-    6.61,
-    6.22,
-    5.75
+    4.39,
+    4.21,
+    4.07
    ]
   },
   "broken-roe-no-entropy-fix": {
    "answer": "certified 0/1",
    "lean_s": [
-    5.63,
-    4.49,
-    4.67
+    3.76,
+    3.9,
+    3.86
    ]
   },
   "godunov-max-form": {
    "answer": "certified 1/1",
    "lean_s": [
-    6.98,
-    5.67,
-    5.27
+    4.31,
+    4.27,
+    4.31
    ]
   }
  },
  "coverage": {
   "files": 123,
   "lean_s": [
-   49.81,
-   33.62,
-   50.31,
-   87.72,
-   91.82,
-   65.64,
-   42.65,
-   43.43
+   31.22,
+   23.12,
+   34.76,
+   45.56,
+   27.12,
+   29.93,
+   26.83,
+   29.76
   ],
   "claims_compared_with_python": 21,
   "strings": [

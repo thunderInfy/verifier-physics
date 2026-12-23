@@ -24,10 +24,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import sharp_bound as tool  # noqa: E402
 import parsers  # noqa: E402
+from physverify.schemes import load  # noqa: E402
 
 RUNS = HERE / "runs.json"
 BURGERS = "specs/generated/burgers/"
 TIMED = ["engquist-osher", "rusanov", "godunov", "broken-roe-no-entropy-fix", "godunov-max-form"]
+SPEED = "(sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4"       # max(|uL|, |uR|)/2 in rusanov
 # file, text to replace, its replacement, the answer ("other" = certified, but not at the radius of the file)
 MUTANTS = {
     "unchanged": ("engquist-osher", "", "", "certified 1/1"),
@@ -45,6 +47,11 @@ MUTANTS = {
     "a rounded decimal, 0.249": ("rusanov", "(uL^2 + uR^2)/4", "0.249*(uL^2 + uR^2)", "inconsistent"),
     "a number with an exponent": ("rusanov", "(uL^2 + uR^2)/4", "2.5e-1*(uL^2 + uR^2)", "outside exponent-notation"),
     "a constant divisor that is 0": ("rusanov", "(uL^2 + uR^2)/4", "(uL^2 + uR^2)/(1-1)", "outside division-by-zero"),
+    "** for ^": ("rusanov", "(uL^2 + uR^2)/4", "(uL**2 + uR ** 2)/2**2", "certified 1/3"),
+    "a maximum of 3": ("rusanov", SPEED, "max(abs(uL), abs(uR), 0)/2", "certified 1/3"),
+    "a maximum of 4": ("rusanov", SPEED, "max(uL, -uL, uR, -uR)/2", "certified 1/3"),
+    "a maximum of 3 without abs": ("rusanov", SPEED, "max(uL, uR, 0)/2", "certified 0/1"),
+    "* * for ^": ("rusanov", "(uL^2 + uR^2)/4", "(uL* *2 + uR^2)/4", "not-readable syntax"),
     "not JSON": ("engquist-osher", '"numerical_flux":', '"numerical_flux"', "not-readable json"),
 }
 
@@ -121,7 +128,7 @@ def burgers_files() -> dict[str, list[tuple[str, str | None]]]:
 
 def python_row(name: str) -> tuple[str | None, str | None]:
     """The claimed bound and what exact Python says about it."""
-    spec = tool.load(ROOT / name)
+    spec = load(ROOT / name)
     return spec.get("claims", {}).get("monotone_cfl"), tool.checks.monotonicity(spec)["status"]
 
 

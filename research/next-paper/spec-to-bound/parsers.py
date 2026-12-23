@@ -14,10 +14,10 @@ import re
 from fractions import Fraction
 from pathlib import Path
 
-from physverify import expr
+from physverify import expr, limits
 
 RECORD = Path(__file__).resolve().parent / "parsers.json"
-SEED, SEED_NUMBERS = 2645, 2648
+SEED, SEED_NUMBERS, SEED_SPELLINGS = 2645, 2648, 2652
 STATES = [(Fraction(x), Fraction(y)) for x, y in
           [(4, 9), (9, 4), (-3, 2), (3, -2), (-2, -5), (-5, -2), (0, 1), (1, 0), ("9/4", "1/4"), ("-7/3", "5/2")]]
 BY_HAND = """-x^2|a/2*b|a/2/3|a-b-c|a-(b-c)|a-b+c|a-(b+c)|a*b/2/3|a/2*b/3|2*-x|2--x|2+-x|--x|-(-x)|-x*y|-x/2|-x/2*y|-x-y|-x+y
@@ -45,6 +45,20 @@ max(x/(1-3),y/.5)|abs(x/(1-3))|(x^2+y^2)/(2*2)-0.25*(y-x)*(1/.5)|x/(1.5-0.5)|x/(
     "\n", "|").split("|")
 
 
+# `**` for `^`, and `max` and `min` of more than two
+SPELLINGS = """x**2|x ** 2|x** 2|x **2|-x**2|(-x)**2|x**2*y|y*x**2|x**0|x**1|x**3|(x+y)**2/2|x**2+y^2|x^2+y**2|(x**2)^2|(x^2)**2|x/2**2
+x/(2**2)|(x/2)**2|0.5**2*x|max(x,y)**2|sqrt((x-y)**2)|sqrt(x**2)|abs(x)**3|2**3|x*y**2*2|max(x**2,y**2)/2
+x***2|x* *2|x**|x**y|x**2**3|x**2^3|x^2**3|x****2|x^*2|x*^2|x^^2|**2|x**-2|x**+2|x**(2)|x**0.5|x**2.|x**2.0|x*** 2|x** *2|x**1e0|x**(1/2)
+max(x,y,0)|min(x,y,0)|max(x,y,1,2)|min(x,y,-1,-2)|max(x,y,1,2,3)|min(x,y,0,-x,-y)|max(0,x,y)|max(x,0,y)|max(-x,-y,x-y)|max( x , y , 0 )
+max(max(x,y),0)|max(x,max(y,0))|max(max(x,y,0),1)|max(x,y,min(x,y,0))|max(min(x,y,0),min(x,y,1),x)|max(abs(x),abs(y),0)|-max(x,y,0)
+max(x,y,0)^2|max(x,y,0)**2/2|max(x,y,0)*(y-x)/2|max(x^2,y^2,1)|max(x**2,y**2,x*y)|max(x,y,.5)|x/max(1,2,3)|abs(max(x,y,0)-min(x,y,0))
+max(x,x,x)|max(1,2,3)|min((x),(y),(0))|max(x,y,0,1,2,3,4)|max(x,y,0,1,2,3,4,5)|max(x,y,0,1,2,3,4,5,6)|max(max(x,y,0,1,2),y,0,1)
+max(max(x,y,0,1,2),y,0,1,2)|max(x,y,0,1,2,max(x,y,0))|max(x,y,0,1,2,max(x,y,0,1))
+max(x,)|max(,x)|max(x,y,)|max()|min()|max(,)|max(x,,y)|max(x)|min(x)|max(x,y,0|max x,y,0|max(x,y;0)|max(x,y 0)|(x,y,0)|abs(x,y,0)
+sqrt(x,y,0)|minmod(x,y,0)|minmod(x)|abs()|max(x,y,z)|max(x,y,sin(x))|max(x,y,lam)|max(x,y,1/0)|max(x,y,x/y)|max(x,y,0))|max((x,y),0)""".replace(
+    "\n", "|").split("|")
+
+
 def number(rng: random.Random) -> str:
     """A finite decimal in one of its three forms, or a numeral."""
     whole, part = rng.choice(["0", "1", "2", "03", "12"]), rng.choice(["5", "25", "05", "0", "125", "001"])
@@ -59,16 +73,19 @@ def constant(rng: random.Random, depth: int = 1) -> str:
     return f"({rng.choice(['', '', '-'])}{a}{rng.choice('+-*/')}{b})" + rng.choice(["", "", "", "^2", "^3"])
 
 
-def generated(rng: random.Random, depth: int, numbers: bool = False) -> str:
+def generated(rng: random.Random, depth: int, numbers: bool = False, wide: bool = False) -> str:
     """A formula of both languages, written from the rules (sums of products of powers), not from a tree. With
-    `numbers`, its numbers can be decimals and its divisors any constant."""
+    `numbers`, its numbers can be decimals and its divisors any constant. With `wide`, `max` and `min` take 2 to 5 arguments."""
     def atom() -> str:
         kind = rng.choice(["name"] * 4 + ["numeral"] * 2 + (["group"] * 2 + ["max", "min", "abs", "sqrt"]) * (depth > 0))
         if kind == "name":
             return rng.choice("xy")
         if kind == "numeral":
             return number(rng) if numbers else str(rng.randrange(5))
-        inner = generated(rng, depth - 1, numbers)
+        inner = generated(rng, depth - 1, numbers, wide)
+        if kind in ("max", "min") and wide:
+            more = [space() + generated(rng, depth - 1, numbers, wide) for _ in range(rng.choice([1, 2, 2, 3, 4]))]
+            return f"{kind}({','.join([inner, *more])})"
         if kind in ("max", "min"):
             return f"{kind}({inner},{space()}{generated(rng, depth - 1, numbers)})"
         return {"group": f"({inner})", "abs": f"abs({inner})", "sqrt": f"sqrt(({inner})^2)"}[kind]
@@ -98,14 +115,22 @@ def damaged(rng: random.Random, text: str) -> str:
     return "".join(parts)
 
 
+def respelled(rng: random.Random, text: str) -> str:
+    """Each `^` stays, or becomes `**`, with or without spaces around it."""
+    return re.sub(r"\^", lambda _: rng.choice(["^", "**", "**", " ** "]), text)
+
+
 def texts() -> dict[str, list[str]]:
     rng = random.Random(SEED)
     good = [generated(rng, rng.choice([0, 1, 1, 2])) for _ in range(500)]
     old = {"by hand": BY_HAND, "generated": good, "damaged": [damaged(rng, t) for t in good[:300]]}
     rng = random.Random(SEED_NUMBERS)
     good = [generated(rng, rng.choice([0, 1, 1, 2]), numbers=True) for _ in range(500)]
-    return old | {"numbers by hand": NUMBERS, "numbers generated": good,
-                  "numbers damaged": [damaged(rng, t) for t in good[:300]]}
+    old |= {"numbers by hand": NUMBERS, "numbers generated": good, "numbers damaged": [damaged(rng, t) for t in good[:300]]}
+    rng = random.Random(SEED_SPELLINGS)
+    good = [respelled(rng, generated(rng, rng.choice([1, 1, 2]), numbers=rng.random() < 0.2, wide=True)) for _ in range(500)]
+    return old | {"spellings by hand": SPELLINGS, "spellings generated": good,
+                  "spellings damaged": [damaged(rng, t) for t in good[:300]]}
 
 
 # Lean prints a tree in prefix form: "sub num 0 var 1" is 0 - y.
@@ -223,10 +248,11 @@ def divides_by_zero(e: expr.E) -> bool:
 
 def compare(text: str, answer: str) -> str:
     """What the two readers do with one text."""
+    past = False
     try:
         e = expr.parse(text)
-    except ValueError:
-        e = None
+    except ValueError as ex:
+        e, past = None, isinstance(ex, limits.OutsideBounds)
     except Exception:
         return "PYTHON FAILS WITH ANOTHER ERROR"
     if answer.startswith("refused "):
@@ -234,7 +260,7 @@ def compare(text: str, answer: str) -> str:
             return "LEAN SEES A ZERO DIVISOR THAT IS NOT THERE"
         return "both refuse" if e is None else "only Python reads"
     if e is None:
-        return "ONLY LEAN READS"
+        return "past Python's bounds, Lean reads" if past else "ONLY LEAN READS"
     ours = lean_tree(answer.removeprefix("read "))
     try:
         same = all(lean_value(ours, s) == python_value(e, s) for s in STATES)
