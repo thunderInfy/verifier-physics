@@ -3,7 +3,8 @@ Note, 2026-12-22, built and corrected 2026-12-23 (`os_route` in `physverify/solv
 replaced the same day. Real arithmetic; **float rounding is not modelled**. We have not looked for a printed version of our own steps.
 
 **Answer.** Yes, for all three data (2, 1), (1, 2), (−1, 2), with the entropy fix. On every grid the L1 window error is at most
-|a − b|·(√(M·T·Δx) + (3/2)Δx), up to the time the run reaches. The proof is direct (ARGUED). It asks for accepted steps and nothing
+|a − b|·(√(M·T·Δx) + (3/2)Δx), up to the time the run reaches. The proof is direct, and for the scheme, with the jump on a cell
+face, the bound is proved in Lean. The link to PyClaw's runs is ARGUED (labels under Statement N). It asks for accepted steps and nothing
 else of the step control. A second, older route goes through [OS] Theorem 3. It asks for more and gives no rate, and it is the one the
 code follows. The one case left out is a > 0 > b.
 
@@ -14,12 +15,12 @@ statement speaks about the time the run reaches.
 
 Labels: CITED (published theorem), PROVEN (in Lean already), ARGUED (our proof on paper), READ (from the source code), TESTED (runs,
 which prove nothing), OPEN. Two more since 2026-12-23, both over the real numbers, with the theorem named beside the label:
-- **proved in Lean**: `NotebookRuns.lean`, about the scheme (G) with given steps;
+- **proved in Lean**: `NotebookRuns.lean`, `FanRate.lean` and `ShockRate.lean`, about the scheme (G) with given steps;
 - **proved in Lean for the idealised control**: `NotebookCfl.lean`. Its structure `Control` assumes λ_k ≥ 0, λ_k s_k ≤ 1,
   λ_k s_{k−1} ≤ κ for k ≥ 1, and Σλ_k Δx ≤ T.
 
-Not covered by either file: Statement N, steps 9 and 10, that PyClaw's control satisfies `Control`, that the code takes the same path,
-and floats. The verdict of this note is therefore "covered", not VERIFIED.
+Not in Lean: that PyClaw's accepted steps satisfy (A), that its control satisfies `Control`, that the code computes (G), the move of x0 to
+the nearest face, steps 9 and 10, and floats. The verdict of this note is therefore "covered", not VERIFIED.
 
 Symbols, Theorem A, Propositions B and C, and [OS] are those of `VARIABLE_DT_STATEMENT.md`; "H10" is
 `H10_REDUCTION.md`, "Unequal time steps". In short: F(l, r) = max(max(l,0)²/2, min(r,0)²/2); (G) is u_i' = u_i − λ_n[F(u_i, u_{i+1}) −
@@ -42,7 +43,20 @@ Python kernel, `extrap` at both ends. The time-step settings are PyClaw's defaul
 **Statement N.** Under (S), (D), (E), (A), on every grid and for every t ≤ τ,
 
     L1 window error at t  ≤  |a − b|·( √(M·T·Δx) + (3/2)·Δx ).
-The error is the integral over the window of |run − entropy solution from the jump at x0|. (ARGUED.)
+The error is the integral over the window of |run − entropy solution from the jump at x0|.
+
+**Labels of Statement N.** Proved in Lean for scheme (G) with the jump on a face; ARGUED: the Δx/2 shift, and PyClaw's accepted steps
+satisfy (A); CITED: fan and shock are the entropy solutions; floats not modelled. In detail:
+- *Proved in Lean*, for real numbers, a jump on a cell face, and given steps with 0 ≤ λ_k and λ_k·|cell| ≤ 1 on the window. At the end t_n
+  of a step the error is at most |a − b|√(M·t_n·Δx): `fan_rate` for a < b; `shock_rate` for a > b under (E), where the shock may leave the
+  window; `jump_rate`, both in one inequality. Inside a step it is at most |a − b|(√(M·t·Δx) + Δx): `fan_rate_between`,
+  `shock_rate_between`. These two need a next step, so at t = τ use the theorems for the end of a step. `fan_limit`, `shock_limit`: one mesh
+  width serves all grids, windows, accepted steps and step ends up to T.
+- *The (3/2)Δx.* One Δx is the term inside a step, as in Lean. The other Δx/2 is for a jump x0 off the cell faces: moving it to the nearest
+  face costs at most |a − b|Δx/2 (Fan 1, Shock 1). This shift is ARGUED. The Lean theorems start from a jump on a face, so they have no such term.
+- *ARGUED*: PyClaw's accepted steps satisfy (A) (below), and the code computes (G).
+- *CITED*: the explicit fan and the explicit shock, against which Lean measures the error, are the entropy solutions.
+- *Not covered*: floating-point numbers, and a > 0 > b.
 
 So on any grids Δx → 0 with a, b, T fixed, the error up to τ tends to 0, uniformly in t ≤ τ, with this rate. The steps, κ, `max_steps` and
 the window may change with the grid. If a run stops at τ < T, nothing is said about (τ, T]. That a run reaches T is a separate fact, read
@@ -59,7 +73,8 @@ other than the one jump of (D). A √Δx rate for monotone schemes is classical 
 ## The proof
 Assume a ≠ b, so M > 0. The reflection x → −x, u → −u maps (G) to itself and (a, b) to (−b, −a). "Mirror" means this.
 Let W be the run of (G) on the whole line, from a left of the starting jump and b right of it, **with the steps Δt_n the bounded run took**.
-"Left cells" and "right cells" are those left and right of the jump in the starting data.
+"Left cells" and "right cells" are those left and right of the jump in the starting data. This is the proof on paper. The Lean proof bounds
+the same squared error, but as sums over the cells, and does not state every step below.
 
 **Step 1. Signs** (proved in Lean: `run_right_nonneg`, mirror `run_left_nonpos`). *If b ≥ 0 and λ_k M ≤ 1 for all k < n, all right cells of W are ≥ 0 at step n.* Take a right cell with value
 q ≥ 0, right neighbour r ≥ 0 and left neighbour p of any sign. Then F(q, r) = q²/2 and F(p, q) ≥ 0, so
@@ -82,7 +97,8 @@ Only the exact fan is used. λ_n M ≤ 1 may fail here, so the run need not equa
 
 **Fan 1. Setting.** Move the exact solution's jump from x0 to the face where the data jump. That changes it by at most (b − a)Δx/2 in L1, at
 every time. By induction on the steps, from λ_n s_n ≤ 1 alone:
-- The cells stay in [a, b] (proved in Lean: `windowRun_mem_range`) and sorted (Proposition B, ARGUED).
+- The cells stay in [a, b] (proved in Lean: `windowRun_mem_range`) and sorted (Proposition B; proved in Lean for the right
+  cells when b > 0, `rightCells_run`; the left cells are the mirror).
 - Right cells stay ≥ 0 if b ≥ 0, left cells ≤ 0 if a ≤ 0. This is the argument of step 1, which needs only λ_n q ≤ 2 for the cell's own value q.
 - If a > 0, left cells stay a: all cells are ≥ 0, and `extrap` copies a. If b < 0, right cells stay b (mirror).
 
@@ -120,6 +136,7 @@ bounded run is W on the window.* Induct: if λ_k M ≤ 1 for k < n, then the bou
 (step 2). So s_n = M, and acceptance gives λ_n M ≤ 1. (The bound is step 5, `shock_cfl`.) From here work with W on the whole line; the
 window error is at most the error on the line. Let u_1, u_2, … be the right cells of W and u_0 = a. By step 2 the flux is l²/2 everywhere, so
 u_i′ = u_i + (λ_n/2)(u_{i−1}² − u_i²). As λ_n a ≤ 1, the values stay in [b, a] and fall with i. After n steps u_i = b for i > n.
+(Proved in Lean: `run_shockCells`.)
 
 **Shock 2. Positions.** For a level v in (b, a) let X_n(v) = Δx·#{i ≥ 1 : u_i^n ≥ v}, measured from the face. It falls as v grows. The exact
 shock has every level at the same place, σt_n. At t = 0 both are 0. Levels may leave the window; they are counted on the line.
@@ -145,9 +162,9 @@ The target σt_{n+1} is the same for all levels, so any rearrangement of Z keeps
 graphs, ∫|X_n − σt_n| dv ≤ (a − b)√(M·T·Δx) by Cauchy–Schwarz. For t inside a step use a cut step as in Fan 6. It differs from u^n by
 Δx·Σ(λ/2)(u_{i−1}² − u_i²) = Δx·λσ(a − b) ≤ (a − b)Δx. ∎
 
-**What the main proof uses.** From Lean: `windowRun_mem_range` (Fan 1); `run_right_nonneg`, `run_left_eq`, `windowRun_eq_run`, `shock_cfl` and the
-mirrors (Shock 1). From the second route only step 5. Not used: κ, any rule for choosing steps, a distance to the ends, [OS]. The two
-inductions, the positions, the rearrangement and the sums are ARGUED, not in Lean.
+**What the main proof uses.** Steps 1, 2 and 3, and from the second route only step 5. It uses no cited convergence theorem. Not used: κ, any rule
+for choosing steps, a distance to the ends, [OS]. In Lean the growth of the squared error is `energy_step_le` and `right_energy` for a fan (Fan 4),
+`shock_energy_step` and `shock_energy` for a shock (Shock 4). The rearrangement (Fan 3, Shock 3) belongs to the paper proof only: ARGUED.
 
 ## Second route, through [OS] Theorem 3
 This is the older proof. It gives λ_n M ≤ 1 for rarefactions too, and convergence without a rate. **The code route (`os_route`) follows it
@@ -164,7 +181,8 @@ on [OS] Theorem 3, CITED.) The steps keep their old numbers.
 
 **Step 4. What the step control gives.** The labels differ by part:
 - the rules: READ in PyClaw's source, `get_dt` and `accept_reject_step`; no code checks that the source follows them;
-- W monotone in i: proved in Lean for a ≤ b (`run_mono_cell`); for a > b, and for p_n = c_n, ARGUED;
+- W monotone in i: proved in Lean for a ≤ b (`run_mono_cell`), and for a > b under (E) by `run_shockCells` with step 2 and the mirror;
+  p_n = c_n is ARGUED;
 - λ_n M ≤ 1 as long as a window cell that starts at size M keeps size κM or more: proved in Lean for the idealised control
   (`cfl_of_end_cell`). The rules enter there as the hypotheses `accepted` and `first`.
 
@@ -241,7 +259,7 @@ Window [−1, 1], x0 = 0, T = 1/2, κ = 0.9, M = 2 in all three.
 | second route: λ_n M ≤ 1 | every grid (step 5) | fine grids (step 8) | fine grids (step 8) |
 | second route: even N enough for (T) | none needed | 7146 | 8710 |
 | old condition T·M/κ < 1 | 1.11, fails | 1.11, fails | 1.11, fails |
-| **verdict** | **covered (argued)** | **covered (argued)** | **covered (argued)** |
+| **verdict** | **covered**: bound proved in Lean for (G), link to the code argued | same | same |
 
 The N in (T) comes from a crude bound. Below it, λ_n M ≤ 1 is read from the log of each run. Statement N does not need it. (−1, 1) is covered
 too: (E) holds and (R) reads 0.475 < 1.
@@ -311,7 +329,19 @@ a step that is not lengthened has λ_n s_n ≤ κ and is accepted. At t = 0 noth
 
 **A lengthened attempt that is rejected is never repaired.** The rejection means tend − t > C·Δx/s_n. The next proposal is not shorter than the
 first one, so it is lengthened to tend − t again. The same step is rejected until the attempts run out. PyClaw then raises no error:
-`solver.py:662-664` compares *accepted* steps with `max_steps`. The run stops short of the output time.
+`solver.py:662-664` compares *accepted* steps with `max_steps`. The run stops short of that output time. If
+the controller then asks for the next output, the run goes on from where it stopped.
+
+**When a lengthened attempt can be rejected.** Let n ≥ 1. The proposal is at most κΔx/s_n, and lengthening needs tend − t − proposal < ρt.
+So a lengthened attempt is rejected only if
+
+    C·Δx/s_n  <  tend − t  <  κ·Δx/s_n + ρt.
+This window is empty unless ρ·t·s_n > (C − κ)Δx. As t < T and s_n ≤ M:
+- **If κ < C and Δx ≥ ρTM/(C − κ), no lengthened attempt is rejected.** Every output time is then reached while attempts last.
+- For the notebook (ρ = 1e-14, T = 1/2, M = 2, C − κ = 1/10) that means Δx ≥ 1e-13, or N ≤ 2·10¹³. `max_steps` = 10000 attempts per output
+  binds long before: an output interval is T/10 = 0.05 and a step about κΔx/M = 0.9/N, so it takes about N/18 steps. That reaches
+  10000 near N = 180,000 (ESTIMATE, not run).
+- **If κ = C, the window is open at every Δx.** "Tests of the proof" has a run that falls into it.
 
 **So landing needs a coarse enough grid.** Take a landing step from t, not the first step of its output interval, and the step before it, from
 t_prev. That one did not land, so it was not lengthened, and tend − t ≥ ρ·t_prev. Acceptance gives tend − t ≤ C·Δx/s_n. Hence
@@ -323,7 +353,8 @@ t_prev. That one did not land, so it was not lengthened, and tend − t ≥ ρ·
   solution is at least c in size. So s_n < c/2 would make the error at least cd/4, which Statement N excludes on fine grids.
 
 So every accepted step is O(Δx). A landing on the first step of an output interval is then excluded too, and t_prev tends to the output time.
-For the notebook the scale is Δx ~ 1e-14, that is N ~ 2·10¹⁴. *No family Δx → 0 with the literal rule has all its runs reach T.*
+So for κ < C there are two scales. For the notebook a miss is possible only below Δx = 1e-13 (N above 2·10¹³), and landing is
+impossible below about 1e-14 (N above about 2·10¹⁴). *No family Δx → 0 with the literal rule has all its runs reach T.*
 
 **What is left up to τ.** If the controller goes on to the later output times after a missed one (ours does, `logged_run`; PyClaw's own is
 not in our copy) and has enough attempts, then T − τ < ρT + κΔx/s, s the last speed. The solution moves by at most M|a − b| per unit time. So the
@@ -340,11 +371,17 @@ Script: `notebook_lengthening.py`, beside this note; a short version is `tests/t
   and, with x0 off the face, inside them. For a < b, λ_n M > 1 occurs in 346 cases, up to 30. The error reaches 0.74 (fan) and 0.77
   (shock) of |a − b|√(M·t·Δx).
 - The vendored solver, floats, T = 1/2, N = 200 and 1600: the errors in "The three data". At N = 200 the bound holds at every step too.
-- κ = 1, (1, 2), T = 1, N = 200: λ_n M reaches 1.88; the error at T is 0.0026, the bound 0.156. At N = 1600 the same run misses T and
-  stops 6e-4 short, after many rejected attempts. No step was lengthened by that much; reaching T is indeed a separate fact, also in floats.
+- κ = 1, (1, 2), T = 1, 10 outputs, N = 200: every output is reached; λ_n M reaches 1.88; the error at T is 0.0026, the bound 0.156.
+- The same at N = 1600, with PyClaw's own cap of 10000 attempts per output: the run misses the outputs 0.2, 0.4 and 0.5. Each time it stops
+  6.25e-4 = Δx/2 short and uses up the 10000 attempts, with no error. The time left is longer than Δx/s_n by 2e-15 to 4e-15, less than
+  1e-14·t: the window for κ = C. After each miss it goes on, and it does reach T = 1, with error 0.00036 against the bound 0.052. With a
+  cap of 400 attempts the same three outputs are missed. So reaching an output is indeed a separate fact, also in floats.
 - 1000 runs of the step rule in exact rationals, with ρ from 1/100 to 1/3 and `cfl_max` equal to 1 or κ, each stopped after 7 accepted
   steps: the claims of the last section on proposals, repair and landing hold. 208 lengthened steps were accepted, and 195 output times were
   seen to be never reached.
+- 3000 runs of the same rule in exact rationals, with a random nonincreasing s_n in place of the cells, ρ from 1/200 to 1/10, 4 outputs and at most
+  60 attempts for each. Every rejected lengthened attempt lies in the window of the last section. With κ < C and Δx ≥ ρTM/(C − κ) (1083 runs) none
+  is rejected and no output is missed. With κ < C and Δx below that (1160 runs) 278 runs miss an output; with κ = C (757 runs) 169 do.
 - *A lengthened step in PyClaw itself.* The notebook's setup for (1, 2), N = 200, with one output time, moved to T = 0.45450000000000085.
   Step 100, the last, from t = 0.45, is proposed as 0.0045 and taken 5.6e-16 longer (1.2e-15·t). λ_k s_k ≤ 1 holds (0.9);
   **λ_k s_{k−1} ≤ κ fails by 1.1e-13**, about 400 times the largest rounding excess in the table above.
@@ -353,7 +390,7 @@ Script: `notebook_lengthening.py`, beside this note; a short version is `tests/t
   attempts, 88 of them accepted, with no error.
 
 ## What the code checks, assumes and is told
-The code follows the second route. It does not know the new Statement N.
+The code follows the second route. It does not use Statement N or its bound.
 
 **Checked exactly, on one run.** The settings, as read from the setup. (D), (E) and (R) as comparisons of rationals. From the log: run complete,
 c_n ≤ 1 and λ_n M ≤ 1 at every step. With these, step 3 makes this run the whole-line run; H11's count is not asked. The signs, the
@@ -361,7 +398,7 @@ constant inflow cells and s_{n−1} ≥ κM would test the argument. They are no
 
 **Assumed of the family.** (F) in its old form, with every run reaching T. The report says so. By "The step rule at an output time" the literal rule
 does not satisfy it for ever. Nor does PyClaw's default `max_steps` = 10000 per output interval: here it is reached near N = 180,000
-(ARGUED, from Proposition C).
+(ESTIMATE, not run; see that section).
 
 **Not checked.** That PyClaw's step control (`get_dt`, `accept_reject_step`, `evolve_to_time`) follows the rules above: we READ them in our copy.
 The output-time controller is not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced output times. The 12 runs
@@ -372,16 +409,14 @@ that are *not* the notebook's (200, True). For the notebook's run pass all four:
 The report prints each as "given by the caller". Without q_l or q_r the setup stays UNRESOLVED. A default used for N or `efix` is
 printed as "default of setup(), not given". An unknown name is an error. N matters to one logged run only, not to the family.
 
-*2026-12-23: the next table is not yet updated to the new Statement N; held until the Lean result.*
-
 ## What this would decide
 | claim | decided? |
 |---|---|
-| BA-12 part 3, "converges to the correct weak solution", (−1, 2) | **yes**, argued: L1 on the window, at every t ≤ T. The claim names no norm; the report must name ours |
+| BA-12 part 3, "converges to the correct weak solution", (−1, 2) | **yes**, by Statement N with its labels: the L1 window error is at most 3(√(2TΔx) + (3/2)Δx), at every t the run reaches. The claim names no norm; the report must name ours |
 | BA-12 part 3, "a small entropy glitch remains" | no. L1 convergence allows it and does not show it |
 | BA-12 part 1, reading A: runs identical with and without the fix | **yes** for (2, 1), (1, 2), argued, on every grid, N = 200 included, in exact arithmetic: the values stay in [1, 2] (Proposition B; for (G) with accepted steps proved in Lean, `windowRun_mem_range`), so the branch l < 0 < r is never taken ("the same run", above). Bit for bit in floats: TESTED on four grids |
 | BA-12 part 1, reading B; part 2, "greatly improved" | no: plots, and no measure given |
-| BA-05 part 1, reading B (`efix=False`, (2, 1), (1, 2)) | **yes**, argued: the same runs as with the fix ("the same run", above; Proposition B, not steps 1-3), so Statement N carries over |
+| BA-05 part 1, reading B (`efix=False`, (2, 1), (1, 2)) | **yes**: the same runs as with the fix (ARGUED: "the same run", above; Proposition B, not steps 1-3), so Statement N carries over with its labels: at most √(2TΔx) + (3/2)Δx |
 | BA-05 part 1, reading A ("good" at N = 200) | no: no measure |
 | BA-05 parts 2 and 3 ((−1, 2) without the fix) | no: the flux is not Godunov's there |
 
@@ -390,13 +425,13 @@ printed as "default of setup(), not given". An unknown name is an error. N matte
 2. Explicit arguments for q_l, q_r, N, `efix`, as above.
 3. `efix=False` with a, b ≥ 0 (or both ≤ 0) gives the same run on any grid, by Proposition B. The route accepts it then, and only then.
 
-In Lean since 2026-12-23: steps 1, 2, 3, 6 and the bound of step 7 (proved in Lean); steps 5, 8 and the control part of 4 (proved in
-Lean for the idealised control). Not in Lean: Statement N, steps 9 and 10, and that PyClaw's control satisfies `Control`. The new Statement N
-is not built into the code.
+In Lean since 2026-12-23: the bound of Statement N for a jump on a face, steps 1, 2, 3, 6 and the bound of step 7 (proved in Lean); steps 5, 8
+and the control part of 4 (proved in Lean for the idealised control). Not in Lean: the Δx/2 shift, steps 9 and 10, that PyClaw's accepted steps
+satisfy (A), and that its control satisfies `Control`. Statement N is not built into the code.
 
 ## Doubts and open points
-- **Weakest step: Fan 3 and its twin Shock 3**, that the rearranged levels are exactly the scheme's step. ARGUED and TESTED, not in Lean.
-- Statement N also needs that the cells stay sorted (Proposition B, ARGUED) and that the code's step is (G) with p_n = λ_n s_n (READ and ARGUED).
+- **Weakest link of Statement N: from the code to the scheme**, that the code's step is (G) with p_n = λ_n s_n, so that accepted steps satisfy (A).
+  READ and ARGUED, not in Lean.
 - In the second route the weak point is that PyClaw's control is the idealised one: READ, and assumed for the family. That route also rests on
   [OS] Theorem 3 as printed, with the doubts listed in `VARIABLE_DT_STATEMENT.md`. Statement N uses neither.
 - (R) is sufficient for λ_n M ≤ 1. We do not know that it is necessary. With κ = 1 that bound can fail: proved in Lean for the idealised control
