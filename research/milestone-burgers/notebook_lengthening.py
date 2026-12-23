@@ -1,15 +1,17 @@
-"""Lengthened steps on a Burgers rarefaction: the inequalities of NOTEBOOK_RUNS_STATEMENT.md, "Lengthened steps", attacked.
+"""The inequalities of NOTEBOOK_RUNS_STATEMENT.md, "The proof" and "The step rule at an output time", attacked.
 
     uv run python research/milestone-burgers/notebook_lengthening.py
 
 TESTED, which proves nothing. Four parts:
-1. `scheme_case`: the bounded run of (G) from a random jump a < b with random accepted steps, in exact rationals (dx = 1).
-   Only lam_n * s_n <= 1 is asked, so lam_n * M is often far above 1. Asserted: the one-step claims of L1 and
-   the comparison with linear upwind, L4, and the squared-error step of L6. Not the exponential bound, which is in Lean.
+1. `scheme_case`: the bounded run of (G) from a random jump, a < b (fan) or a > b with one sign (shock), with random accepted
+   steps, in exact rationals (dx = 1). Only 0 <= lam_n * s_n <= 1 is asked. Three checks, computed in three ways:
+   (i) the squared error over the levels grows in one step by no more than the proof allows; (ii) the levels, moved and
+   rearranged, are the scheme's step, which is computed from the fluxes; (iii) the L1 error, read along x from the cells and
+   the exact solution alone, is below the bound of Statement N, also with x0 off the face and between two steps.
 2. `control_case`: PyClaw's step rule in exact rationals with the factor 1e-14 replaced by a large one, so that lengthened
-   steps matter. Asserts the claims of steps L2 and L5 about the rule.
-3. `kappa_one`: float runs at cfl_desired = 1 without lengthening, for the size of the L1 error.
-4. `lengthened_run`, `late_start`: runs of the vendored PyClaw solver in which its own lengthening fires.
+   steps matter.
+3. `float_case`: runs of the vendored PyClaw solver, L1 error against the bound.
+4. `lengthened_run`, `late_start`: runs of the vendored solver in which its own lengthening fires.
 No file is written.
 """
 import random
@@ -40,8 +42,9 @@ def step(u, lam):
     return [v - lam * (f[i + 1] - f[i]) for i, v in enumerate(u)]
 
 
-def pos(v):
-    return max(v, Q(0))
+def reflect(u):
+    """x -> -x, u -> -u."""
+    return [-v for v in reversed(u)]
 
 
 # ---- 1. the scheme ------------------------------------------------------------------------------------------------------
@@ -53,44 +56,20 @@ def random_jump(rng):
     return a, b, rng.randint(1, 4), rng.randint(1, 4)
 
 
+def random_shock(rng):
+    """(a, b, left cells, right cells) with a > b >= 0."""
+    a = Q(rng.randint(1, 12), rng.randint(1, 4))
+    return a, a * Q(rng.randint(0, 11), 12), rng.randint(1, 4), rng.randint(1, 4)
+
+
 def ratio(rng, s):
-    """An accepted ratio: 0 < lam <= 1/s, half of the time exactly 1/s."""
-    return 1 / s if rng.random() < 0.5 else Q(rng.randint(1, 16), 16) / s
-
-
-def check_right_end(u, new, lam, a, M, nl, eta):
-    """Step L1 for one step: the values stay sorted in [a, b], the signs, and the bound on y_i with nu = min(1, .)."""
-    assert new == sorted(new) and a <= new[0] and new[-1] <= M
-    assert all(v >= 0 for v in new[nl:])
-    assert all(v == a for v in new[:nl]) if a > 0 else all(v <= 0 for v in new[:nl])
-    w, w1 = [max(a, Q(0)), *u[nl:]], [max(a, Q(0)), *new[nl:]]
-    nu = min(Q(1), lam * (M - eta / 2))
-    y, y1 = [pos(M - v - eta) for v in w], [pos(M - v - eta) for v in w1]
-    for i in range(1, len(w)):
-        theta = lam * (w[i] + w[i - 1]) / 2
-        assert 0 <= theta <= 1 and w1[i] == w[i] - theta * (w[i] - w[i - 1])
-        assert y1[i] <= (1 - nu) * y[i] + nu * y[i - 1]
-    return nu
-
-
-def check_pair(u, v, lam, a, b, M, nl):
-    """Step L4 for one step: u takes lam, v takes lam' = min(lam, 1/M). Returns both, and the cost lam - lam'."""
-    cut = min(lam, 1 / M)
-    fu = fluxes(u)
-    cost = (lam - cut) * sum(abs(y - x) for x, y in zip(fu, fu[1:]))
-    assert sum(abs(y - x) for x, y in zip(fu, fu[1:])) <= M * (b - a)
-    u1, mid, v1 = step(u, lam), step(u, cut), step(v, cut)
-    assert sum(abs(x - y) for x, y in zip(u1, mid)) == cost
-    gap = [p - q for p, q in zip(fluxes([max(x) for x in zip(u, v)]), fluxes([min(x) for x in zip(u, v)]))]
-    for i, (x, y) in enumerate(zip(u, v)):
-        assert abs(mid[i] - v1[i]) <= abs(x - y) - cut * (gap[i + 1] - gap[i])
-    assert gap[-1] >= 0 and (gap[0] == 0 if a > 0 else gap[0] <= 0)
-    assert sum(abs(x - y) for x, y in zip(mid, v1)) <= sum(abs(x - y) for x, y in zip(u, v))
-    return u1, v1, lam - cut
+    """An accepted ratio 0 <= lam <= 1/s: often exactly 1/s, sometimes 0."""
+    x = rng.random()
+    return 1 / s if x < 0.45 else Q(0) if x < 0.55 else Q(rng.randint(1, 16), 16) / s
 
 
 def level_errors(w, w0, t):
-    """Step L6, dx = 1: (integral of (X - Y)^2, integral of |X - Y|) over the levels v in (w0, M), exact. X(v) = number of
+    """Fan, dx = 1: (integral of (X - Y)^2, integral of |X - Y|) over the levels v in (w0, M), exact. X(v) = number of
     cells below v, Y(v) = min(v*t, R), for the cells w_1 <= ... <= w_R; the levels above w_R sit at R."""
     M, R, two, one = w[-1], len(w) - 1, Q(0), Q(0)
     for i, (lo, hi) in enumerate(zip([w0, *w], w)):
@@ -102,43 +81,118 @@ def level_errors(w, w0, t):
 
 
 def check_levels(right, M, w0, t, last, lam):
-    """Step L6 for one step that ends at time t: the squared error grows by at most lam*(M^2 - w0^2)/2."""
+    """One fan step that ends at time t: the squared error grows by at most lam*(M^2 - w0^2)/2."""
     two, one = level_errors([*right, M], w0, t)
     assert two <= last + lam * (M * M - w0 * w0) / 2 and one * one <= (M - w0) * two
     return two
 
 
-def scheme_case(rng, steps=6):
-    """One random jump. Returns the largest lam_n * M and the largest (distance) / (bound of step L4)."""
-    a, b, nl, nr = random_jump(rng)
-    M, u = b, [a] * nl + [b] * nr
-    eta = M * Q(rng.randint(1, 15), 16)
-    v, whole = list(u), [a] * (nl + steps + 1) + [b] * (nr + steps + 1)
-    upwind, J, excess, top, used = [Q(0)] * nr, pos(M - max(a, Q(0)) - eta), Q(0), Q(0), Q(0)
-    t, squares = Q(0), [Q(0), Q(0)]
+def shock_errors(right, a, s, t):
+    """The same for a > b >= 0, dx = 1: X(v) = number of right cells >= v for v in (b, a), Y(v) = s*t for every v. The last
+    right cell must still be b."""
+    w = [a, *right]
+    steps = [(hi - lo, i - s * t) for i, (hi, lo) in enumerate(zip(w, w[1:]))]
+    return sum(m * e * e for m, e in steps), sum(m * abs(e) for m, e in steps)
+
+
+def check_shock(right, a, b, t, last, lam):
+    """One shock step that ends at time t: the squared error grows by at most lam*s*(a - b)."""
+    s = (a + b) / 2
+    two, one = shock_errors(right, a, s, t)
+    assert two <= last + lam * s * (a - b) and one * one <= (a - b) * two
+    return two
+
+
+def moved(intervals, lam, last=None):
+    """Mass of the levels by position after the move. `intervals`: (position, lo, hi). Of level v the share lam*v goes one cell
+    on, except from position `last`."""
+    mass = {}
+    for i, lo, hi in intervals:
+        assert 0 <= lo <= hi and (lo == hi or i == last or lam * hi <= 1)  # a share is at most 1
+        go = Q(0) if i == last else lam * (lo + hi) / 2 * (hi - lo)  # integral of lam*v over (lo, hi)
+        mass[i] = mass.get(i, Q(0)) + hi - lo - go
+        mass[i + 1] = mass.get(i + 1, Q(0)) + go
+    return mass
+
+
+def rearranged_fan(right, M, w0, lam):
+    """The right cells after one step, read back from the moved levels: w_i' - w_0 = mass at positions < i."""
+    w = [w0, *right, M]
+    mass = moved([(i, w[i], w[i + 1]) for i in range(len(w) - 1)], lam, last=len(right))
+    return [w0 + sum(m for j, m in mass.items() if j < i) for i in range(1, len(right) + 1)]
+
+
+def rearranged_shock(right, a, b, lam):
+    """The same for a > b >= 0: u_i' - b = mass at positions >= i."""
+    w = [a, *right, b]
+    mass = moved([(i, w[i + 1], w[i]) for i in range(len(w) - 1)], lam)
+    return [b + sum(m for j, m in mass.items() if j >= i) for i in range(1, len(right) + 1)]
+
+
+def l1_along_x(cells, nl, a, b, t, dx=Q(1), x0=0):
+    """Integral over the window of |cells - entropy solution at time t|. The face between left and right cells is x = 0, the
+    exact solution starts from the jump at x0. Uses the cells and the exact solution only: no levels."""
+    knots = [x0 + a * t, x0 + b * t] if a < b else [x0 + (a + b) * t / 2]
+
+    def exact(x):  # only asked at midpoints, never at a jump
+        if a > b or t == 0:
+            return a if x < knots[0] else b
+        return min(max((x - x0) / t, a), b)
+    total = 0
+    for i, w in enumerate(cells):
+        lo, hi = (i - nl) * dx, (i - nl + 1) * dx
+        inside = sorted(c for c in (*knots, x0 + w * t) if lo < c < hi)
+        for p, q in zip([lo, *inside], [*inside, hi]):
+            total += (q - p) * abs(w - exact((p + q) / 2))  # linear and of one sign: the midpoint is exact
+    return total
+
+
+def below_bound(err, jump, M, t, dx=1, extra=Q(3, 2)):
+    """err <= jump * (sqrt(M*t*dx) + extra*dx), decided by squares."""
+    rest = err / jump - extra * dx
+    return rest <= 0 or rest * rest <= M * t * dx
+
+
+def scheme_case(rng, steps=6, shock=False):
+    """One random jump, half of the time reflected. Returns the largest lam_n*M and the largest err / (|a - b| sqrt(M*t*dx))."""
+    a, b, nl, nr = (random_shock if shock else random_jump)(rng)
+    flip = rng.random() < 0.5
+    A, B, NL = (-b, -a, nr) if flip else (a, b, nl)  # the data the run really has
+    M, u = max(abs(a), abs(b)), [A] * NL + [B] * (nl + nr - NL)
+    line = [a] + [b] * (nr + steps + 1)  # shock: a right side long enough to be the whole line
+    t, squares, top, near = Q(0), [Q(0), Q(0)], Q(0), 0.0
     for _ in range(steps):
         s = max(map(abs, u))
         lam = ratio(rng, s)
-        t += lam
-        new = step(u, lam)
-        assert max(map(abs, new)) <= s
-        nu = check_right_end(u, new, lam, a, M, nl, eta)
-        upwind = [(1 - nu) * x + nu * y for x, y in zip(upwind, [J, *upwind])]
-        assert all(pos(M - x - eta) <= y for x, y in zip(new[nl:], upwind))
-        squares[0] = check_levels(new[nl:], b, max(a, Q(0)), t, squares[0], lam)
-        if a < 0:  # the left side, reflected
-            squares[1] = check_levels([-x for x in reversed(new[:nl])], -a, Q(0), t, squares[1], lam)
-        whole = step(whole, min(lam, 1 / M))
-        mirror = step([-x for x in reversed(u)], lam)  # the other side carries M: the same run, reflected
-        assert mirror == [-x for x in reversed(new)]
-        u, v, more = check_pair(u, v, lam, a, b, M, nl)
-        assert u == new and v == whole[steps + 1:steps + 1 + nl + nr]
-        excess, top = excess + more, max(top, lam * M)
-        dist = sum(abs(x - y) for x, y in zip(u, v))
-        assert dist <= M * (b - a) * excess
-        if excess:
-            used = max(used, dist / (M * (b - a) * excess))
-    return top, used
+        x0, now = Q(rng.randint(-8, 8), 16), t + lam * Q(rng.randint(0, 15), 16)
+        assert below_bound(l1_along_x(u, NL, A, B, now, x0=x0), abs(a - b), M, now)  # Statement N, inside the step
+        old, u = u, step(u, lam)
+        t, top = t + lam, max(top, lam * M)
+        assert max(map(abs, u)) <= s
+        v, w = (reflect(old), reflect(u)) if flip else (old, u)
+        err = l1_along_x(u, NL, A, B, t)
+        if shock:
+            assert s == M and all(x == a for x in w[:nl])
+            before, line = line[1:], step(line, lam)
+            assert w[nl:] == line[1:nr + 1]                               # the window run is the whole-line run
+            assert rearranged_shock(before, a, b, lam) == line[1:]        # (ii)
+            squares[0] = check_shock(line[1:], a, b, t, squares[0], lam)  # (i)
+            whole = l1_along_x(line, 1, a, b, t)
+            assert whole == shock_errors(line[1:], a, (a + b) / 2, t)[1] and err <= whole
+        else:
+            w0, both = max(a, Q(0)), Q(0)
+            assert w == sorted(w) and a <= w[0] and all(x >= 0 for x in w[nl:])
+            assert all(x == a for x in w[:nl]) if a > 0 else all(x <= 0 for x in w[:nl])
+            sides = [(v[nl:], w[nl:], b, w0)] + ([(reflect(v[:nl]), reflect(w[:nl]), -a, Q(0))] if a < 0 else [])
+            for k, (was, new, high, low) in enumerate(sides):
+                assert rearranged_fan(was, high, low, lam) == new              # (ii)
+                squares[k] = check_levels(new, high, low, t, squares[k], lam)  # (i)
+                both += level_errors([*new, high], low, t)[1]
+            assert err == both                                                 # along x = along the levels
+        assert below_bound(err, abs(a - b), M, t, extra=0)                # (iii) from the face, at the end of a step
+        if t:
+            near = max(near, float(err / abs(a - b)) / float(M * t) ** 0.5)
+    return top, near
 
 
 # ---- 2. the step rule ---------------------------------------------------------------------------------------------------
@@ -173,7 +227,7 @@ def control_run(u, kappa, rho, targets, first, cmax=Q(1), attempts=30, limit=7):
 
 
 def control_case(rng):
-    """The claims of steps L2 and L5 on one random run. Returns (accepted lengthened steps, stuck outputs, largest lam*M)."""
+    """The claims of "The step rule at an output time" on one random run. Returns (accepted lengthened steps, stuck outputs, largest lam*M)."""
     a, b, nl, nr = random_jump(rng)
     kappa, rho = rng.choice([Q(3, 10), Q(1, 2), Q(9, 10), Q(1)]), rng.choice([Q(1, 100), Q(1, 10), Q(1, 3)])
     cmax = rng.choice([Q(1), kappa])
@@ -190,37 +244,29 @@ def control_case(rng):
     for e in log[1:]:
         assert not e["fails"]  # after step 0 no rejected attempt is followed by an accepted one in the same interval ...
         if e["lands"] and e["t_prev"]:
-            assert rho * e["t_prev"] <= e["dt"] <= cmax / e["s"]  # the landing condition of step L5
+            assert rho * e["t_prev"] <= e["dt"] <= cmax / e["s"]  # the landing condition
     for e in stuck:  # ... because the retry is lengthened to the same step, for ever
         assert len({dt for _, dt in e["fails"][1:]}) == 1 and e["fails"][-1][1] == e["short"]
         assert e["short"] * e["s"] > cmax and e["short"] < rho * e["t"] + kappa / e["s"]
     return len(longer), len(stuck), max(e["dt"] * b for e in log)
 
 
-# ---- 3. cfl_desired = 1 -------------------------------------------------------------------------------------------------
+# ---- 3. and 4. the vendored solver --------------------------------------------------------------------------------------
 
-def kappa_one(a, b, n, t_end=0.5, kappa=1.0, outputs=10):
-    """Floats, window [-1, 1], x0 = 0, first step 0.1*dx, then kappa*dx/s_(n-1), cut at the output times. Returns (max lam*M,
-    the sum X of step L3, the L1 distance at t_end to the cell averages of the exact fan)."""
-    dx, t, over = 2 / n, 0.0, 0.0
-    u = np.where(np.arange(n) < n // 2, float(a), float(b))
-    M = max(abs(a), abs(b))
-    prev, top, k = None, 0.0, 1
-    while t < t_end:
-        tend = t_end * k / outputs
-        lam = min(0.1 if prev is None else kappa / prev, (tend - t) / dx)
-        prev = np.abs(u).max()
-        p = np.concatenate([u[:1], u, u[-1:]])
-        f = np.maximum(np.maximum(p[:-1], 0) ** 2, np.minimum(p[1:], 0) ** 2) / 2
-        u = u - lam * np.diff(f)
-        top, over = max(top, lam * M), over + max(lam - 1 / M, 0) * dx
-        t, k = (tend, k + 1) if lam * dx >= tend - t else (t + lam * dx, k)
-    face = np.linspace(-1, 1, n + 1) / t_end
-    knot = lambda x: np.where(x < a, a * x, np.where(x > b, b * x - (b * b - a * a) / 2, (x * x + a * a) / 2))  # noqa: E731
-    return top, over, float(dx * np.abs(u - np.diff(knot(face)) * t_end / dx).sum())
+def float_case(a, b, n, t_end=0.5, kappa=0.9):
+    """The notebook's setup, floats. Returns (largest lam*M, L1 error at t_end, largest L1 error over the steps if n <= 200, the
+    bound at t_end)."""
+    run = S.logged_run(dict(params(a, b, n, t_end), cfl_desired=kappa), keep_cells=True)
+    assert run["complete"]
+    dx, M, t, worst = float(run["dx"]), max(abs(a), abs(b)), 0.0, 0.0
+    if n <= 200:
+        for (dt, _), cells in zip(run["log"], run["cells"]):
+            worst = max(worst, l1_along_x([float(v) for v in cells], n // 2, a, b, t, dx))
+            t += float(dt)
+    err = l1_along_x([float(v) for v in run["final"]], n // 2, a, b, t_end, dx)
+    return (max(float(dt) for dt, _ in run["log"]) / dx * M, err, max(worst, err),
+            abs(a - b) * ((M * t_end * dx) ** 0.5 + 1.5 * dx))
 
-
-# ---- 4. the vendored solver ---------------------------------------------------------------------------------------------
 
 def lengthened_run(a=1, b=2, n=200, at=100, ulps=10):
     """The notebook's setup with one output, T moved so that step `at` would end `ulps` floats short of T: PyClaw lengthens
@@ -277,21 +323,22 @@ def big_accepted(dx=1e-13, at=110):
 
 
 def main():
+    for shock in (False, True):
+        rng = random.Random(1)
+        got = [scheme_case(rng, shock=shock) for _ in range(400)]
+        print(f"1. {'shock' if shock else 'fan'}: {len(got)} random jumps, 6 accepted steps each, exact: every check holds. "
+              f"lam*M > 1 in {sum(t > 1 for t, _ in got)} cases, at most {float(max(t for t, _ in got)):.3g}; "
+              f"largest err / (|a - b| sqrt(M t dx)): {max(u for _, u in got):.3f}")
     rng = random.Random(1)
-    got = [scheme_case(rng) for _ in range(1500)]
-    print(f"1. {len(got)} random jumps, 6 accepted steps each, exact: every inequality holds. "
-          f"lam*M > 1 in {sum(t > 1 for t, _ in got)} cases, at most {float(max(t for t, _ in got)):.3g}; "
-          f"largest distance / bound of step L4: {float(max(u for _, u in got)):.3f}")
-    got = [control_case(rng) for _ in range(3000)]
+    got = [control_case(rng) for _ in range(1000)]
     print(f"2. {len(got)} runs of the step rule, factor 1/100 to 1/3 for 1e-14, exact: every claim holds. "
           f"{sum(g[0] for g in got)} accepted lengthened steps, {sum(g[1] for g in got)} outputs never reached, "
           f"lam*M at most {float(max(g[2] for g in got)):.3g}")
-    print("3. cfl_desired = 1, window [-1, 1], floats: T, N, max lam*M, X, L1 error to the fan's cell averages, bound of L6")
-    for a, b, t_end in ((1, 2, 0.5), (-1, 2, 0.5), (1, 2, 1.0), (-1, 2, 1.0)):
-        for n in (200, 1600):
-            top, over, err = kappa_one(a, b, n, t_end)
-            bound = (b - a) * ((b * t_end * 2 / n) ** 0.5 + 3 / n)
-            print(f"   ({a}, {b}) T = {t_end} {n:5d}  {top:.4f}  {over:.2e}  {err:.4f}  {bound:.4f}")
+    print("3. vendored solver: data, T, cfl_desired, N, max lam*M, L1 error at T, largest over the steps (N = 200), bound at T")
+    for a, b, t_end, kappa in ((2, 1, 0.5, 0.9), (1, 2, 0.5, 0.9), (-1, 2, 0.5, 0.9), (1, 2, 1.0, 1.0)):
+        for n in (200, 1600) if kappa < 1 else (200,):
+            top, err, worst, bound = float_case(a, b, n, t_end, kappa)
+            print(f"   ({a}, {b}) {t_end} {kappa} {n:5d}  {top:.4f}  {err:.5f}  {worst:.5f}  {bound:.4f}")
     p, run, e, k = lengthened_run()
     dt, s = run["log"][k]
     first, t = replay(p, run)[0][k]

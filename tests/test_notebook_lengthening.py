@@ -1,7 +1,7 @@
-"""Lengthened steps on a Burgers rarefaction (research/milestone-burgers/notebook_lengthening.py), a short version.
+"""The bound of Statement N for the notebook's runs (research/milestone-burgers/notebook_lengthening.py), a short version.
 
-The cases assert, in exact rationals, the inequalities of steps L1, L2, L4, L5 and L6 of NOTEBOOK_RUNS_STATEMENT.md, "Lengthened steps".
-TESTED, not a proof. The full counts are the script's.
+The cases assert, in exact rationals, the steps of NOTEBOOK_RUNS_STATEMENT.md, "The proof" (fan and shock) and "The step rule at an
+output time". The runs of the vendored solver are floats. TESTED, not a proof. The full counts are the script's.
 """
 import importlib.util
 import random
@@ -24,24 +24,43 @@ def script():
         yield mod
 
 
-def test_one_step_inequalities_with_large_ratios(script):
+@pytest.mark.parametrize("shock", [False, True])
+def test_the_proof_step_by_step(script, shock):
+    """Growth of the squared error, rearranged levels = scheme's step, L1 error along x below the bound."""
     rng = random.Random(7)
-    got = [script.scheme_case(rng, steps=5) for _ in range(80)]
-    assert max(top for top, _ in got) > 4  # lam*M far above 1 was really tried
-    assert Fraction(1, 2) < max(used for _, used in got) <= 1  # the constant of step L4 is not idle
+    got = [script.scheme_case(rng, steps=5, shock=shock) for _ in range(100)]
+    top = max(top for top, _ in got)
+    assert top == 1 if shock else top > 4       # a fan was really tried with lam*M far above 1; a shock reaches 1
+    assert 0.5 < max(near for _, near in got) <= 1  # the bound is not idle
+
+
+def test_the_checks_can_fail(script, monkeypatch):
+    """Steps longer than acceptance allows break the share; without the factor M the bound is false."""
+    one, two, lam = Fraction(1), Fraction(2), Fraction(3, 2)
+    for shock in (lambda: script.rearranged_shock([one, one], two, one, lam),
+                  lambda: script.rearranged_fan([Fraction(3, 2), two], two, one, lam)):
+        with pytest.raises(AssertionError):
+            shock()
+    real = script.below_bound
+    monkeypatch.setattr(script, "below_bound", lambda err, jump, M, t, **kw: real(err, jump, 1, t, **kw))
+    for shock in (False, True):
+        rng = random.Random(7)
+        with pytest.raises(AssertionError):
+            for _ in range(100):
+                script.scheme_case(rng, steps=5, shock=shock)
+
+
+@pytest.mark.parametrize("data, n", [((2, 1), 200), ((1, 2), 200), ((-1, 2), 200), ((-1, 2), 800)])
+def test_the_notebook_runs_are_below_the_bound(script, data, n):
+    """TESTED on the vendored solver, floats: T = 1/2, cfl_desired = 0.9. The script runs N = 1600, for all three."""
+    _, err, worst, bound = script.float_case(*data, n)
+    assert 0 < err <= worst < bound / 2
 
 
 def test_the_step_rule_with_a_large_factor(script):
     rng = random.Random(7)
     got = [script.control_case(rng) for _ in range(150)]
     assert sum(g[0] for g in got) > 10 and sum(g[1] for g in got) > 5  # lengthened steps, and outputs never reached
-
-
-def test_the_checks_can_fail(script):
-    """A step longer than acceptance allows breaks step L1."""
-    u, lam = [Fraction(1), Fraction(1), Fraction(2), Fraction(2)], Fraction(3, 2)
-    with pytest.raises(AssertionError):
-        script.check_right_end(u, script.step(u, lam), lam, Fraction(1), Fraction(2), 2, Fraction(1, 2))
 
 
 def test_the_vendored_solver_lengthens(script):
