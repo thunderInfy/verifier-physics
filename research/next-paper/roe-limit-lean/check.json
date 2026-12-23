@@ -1,0 +1,130 @@
+{
+ "sources": {
+  "research/milestone-burgers/SpecReader.lean": "e7c19eb23cb94f1427f1777c79e525bc61fc6e7e0231fbce4f0f2266e9a853c8",
+  "research/next-paper/roe-lean/Statement.lean": "7ba41ed6bd21e2321f51d35a1cc25790783ef685ca3d75fb188d4c1f9a2e98b8",
+  "research/next-paper/roe-lean/RoeProblem.lean": "72602cac933992a902cbd72412a73a4ca4a5aeb62535004a24cf68283dbe2930",
+  "research/next-paper/roe-limit-lean/Loss.lean": "9442ee2dd5d94dd90b612db24f175e87582aaedccf63aa7c28294bfabe82482a",
+  "research/next-paper/roe-limit-lean/MiddleCell.lean": "1e02894704449a8559bbbbff2fccf25f3a93604ea5571cd9ec1c7a0ca1e7b559",
+  "research/next-paper/roe-limit-lean/StateLimit.lean": "1278826e24cebfa85f62bffe2c0d7d92607fc796b4055ba13c633904ceaa4ae0",
+  "research/next-paper/roe-limit-lean/Limit.lean": "68b36f06fdd07a601aadd6dd2cab8b4f9f92d089f0805da530f5092838a57594",
+  "research/next-paper/derived-cfl/fixtures/problem.json": "dba32aee00072c4d234993dd578f369385c503be74ba35612beb8541091c616c"
+ },
+ "check_py_sha256": "d804c511461d1477cd030e6165aed2c33f6267898f933717597ae7cacf77445a",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "runs": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 20.44,
+   "peak_kb": 2569232
+  },
+  "Statement": {
+   "exit": 0,
+   "wall_s": 26.32,
+   "peak_kb": 2556616
+  },
+  "RoeProblem": {
+   "exit": 0,
+   "wall_s": 7.03,
+   "peak_kb": 2632928
+  },
+  "Loss": {
+   "exit": 0,
+   "wall_s": 14.34,
+   "peak_kb": 2461004
+  },
+  "MiddleCell": {
+   "exit": 0,
+   "wall_s": 6.47,
+   "peak_kb": 2429436
+  },
+  "StateLimit": {
+   "exit": 0,
+   "wall_s": 6.14,
+   "peak_kb": 2423836
+  },
+  "Limit": {
+   "exit": 0,
+   "wall_s": 7.02,
+   "peak_kb": 2477528
+  }
+ },
+ "wall_s": 87.8,
+ "peak_kb": 2632928,
+ "axioms": {
+  "middle_cell": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "lowerBound_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "failingCase_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "safe_177_200": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "fails_886_1000": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "lowerBound_iff_cubic": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "failingCase_iff_cubic": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "result": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "mutants": {
+  "LowerBound (886/1000)": {
+   "module": "StateLimit",
+   "exit": 1,
+   "errors_in": [
+    "safe_177_200"
+   ]
+  },
+  "FailingCase (177/200)": {
+   "module": "StateLimit",
+   "exit": 1,
+   "errors_in": [
+    "fails_886_1000"
+   ]
+  },
+  "343 to 344 in the cubic, everywhere": {
+   "module": "Limit",
+   "exit": 1,
+   "errors_in": [
+    "b0_sq",
+    "T_r0",
+    "tangent",
+    "mul_T_le_at_root"
+   ]
+  },
+  "c * T r < 1 in the equivalence for LowerBound": {
+   "module": "StateLimit",
+   "exit": 1,
+   "errors_in": [
+    "lowerBound_iff"
+   ]
+  }
+ }
+}
