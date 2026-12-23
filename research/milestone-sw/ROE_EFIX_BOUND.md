@@ -276,8 +276,11 @@ negative depth below the limit.
 ## 7. How it would go in Lean
 
 Done for hh1: the one-face inequality, the whole run at CFL 2/3 and a failing step for every CFL number above 2/3 are in
-[hh1-run-lean](../next-paper/hh1-run-lean/RESULTS.md), which also says where that proof leaves this page. Not done for hh2.
-The plan below was written before the hh1 proof.
+[hh1-run-lean](../next-paper/hh1-run-lean/RESULTS.md), which also says where that proof leaves this page. Done for hh2, with
+1/κ₂ in place of 2/3: [hh2-run-lean](../next-paper/hh2-run-lean/RESULTS.md). There the flux of the scheme is defined by cases.
+The one-line formula in the problem file has the same value at every face where it is defined, but it divides 0 by 0 where a
+wave has l = d = 0, so the run is a theorem about the scheme and about the file only with that qualification.
+The plan below was written before both proofs.
 
 State the one-face inequality for x = √hL, y = √hR > 0 and c > 0 with 2c² = x² + y², so that no square root is left
 except c, and S with S ≥ x + |u|, S ≥ y + |v|. Scale to x = 1 or keep it homogeneous.
@@ -298,8 +301,10 @@ hh1 alone needs neither 6 nor 7 and gives CFL 2/3, so it is the natural part to 
 
 - *Proved in Lean, for hh1:* the one-face inequality, the whole-run statement (at CFL 2/3 too), and that 2/3 cannot be raised
   ([hh1-run-lean](../next-paper/hh1-run-lean/RESULTS.md)).
-- *Proved by hand, not in Lean:* the same for hh2, with Bounds A and B and the family of section 5; and for hh1 the bounds
-  M ≤ W of single cases, where Lean has only M < 3W/2. The densest steps are 3c for hh2 and 2a for û < 0. A second
+- *Proved in Lean, for hh2:* the one-face inequality, the whole run of the scheme (at CFL 1/κ₂ too), that 1/κ₂ cannot be
+  raised, that κ₂ is attained, and 0.88856 < 1/κ₂ < 0.88857 ([hh2-run-lean](../next-paper/hh2-run-lean/RESULTS.md)).
+- *Proved by hand, not stated in Lean:* Bounds A and B, for both fixes; for hh1 the bounds M ≤ W of single cases, where Lean
+  has only M < 3W/2; in 3d the stronger M ≤ W − 3/4. The densest steps are 3c for hh2 and 2a for û < 0. A second
   reader checked every case by hand. An independent derivation by another route, made without sight of this one, gave the
   same two constants.
 - *Exact arithmetic on a computer:* that K′ has one root in (0, 1), the decimals of κ₂ and t*, the example at CFL 8/9.
