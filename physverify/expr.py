@@ -98,19 +98,18 @@ class _Parser:
 
     def _exponent(self, paren: bool = False) -> Fraction:
         # exponents are literal numbers: 2, -3, -2.1, (1/2), (-21/10)
-        neg = False
         if self.peek() == "(":
             self.take()
             q = self._exponent(paren=True)
             self.take(")")
             return q
-        if self.peek() == "-":
-            self.take()
-            neg = True
+        neg = self.peek() == "-"
+        if neg: self.take()
         q = limits.fraction(self.take())
         if paren and self.peek() == "/":
             self.take()
-            q /= limits.fraction(self.take())
+            if (d := limits.fraction(self.take())) == 0: raise ValueError("a zero denominator in an exponent")
+            q /= d
         return -q if neg else q
 
     def atom(self) -> E:
@@ -141,6 +140,7 @@ class _Parser:
             arg = self.expr()
             self.take(")")
             return E("sqrt", (arg,)) if tok == "sqrt" else E("app", (arg,), name=tok)
+        if not tok.isidentifier(): raise ValueError(f"expected a name, a number or '(', got {tok!r}")
         return var(tok)
 
 

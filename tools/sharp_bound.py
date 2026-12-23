@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from physverify.schemes import poly as P  # noqa: E402
-from physverify.schemes import check, checks, claims, failed, load, malformed, render  # noqa: E402
+from physverify.schemes import check, checks, claims, failed, limits, load, malformed, render  # noqa: E402
 
 LEAN = ROOT / "lean"
 OUT = LEAN / ".lake/build/spec-to-bound"
@@ -51,9 +51,10 @@ ANSWER = re.compile(r"ANSWER SpecToBound\.Run\.checked(\d+) (.*) AXIOMS \[(.*)\]
 REASONS = {
     "json": "the file is not JSON the reader accepts", "field": "a key is missing or occurs twice:",
     "row": "no such row:", "extra-key": "a key the reader does not know:", "syntax": "a formula it cannot parse",
-    "too-long": "a formula too long for the parser", "decimal": "a decimal number in a formula",
+    "too-long": "a formula too long for the parser", "exponent-notation": "a number with an exponent, like 1e-3",
     "unknown-name": "a name other than the states:", "unknown-function": "a function it does not know:",
-    "division-by-zero": "division by zero", "division-by-formula": "division by something that is not a numeral",
+    "division-by-zero": "division by zero",
+    "division-by-formula": "division by something that is not a constant it can evaluate",
     "bare-sqrt": "sqrt of something that is not written as a square", "power": "a power above 4:",
     "pde-undecided": "a PDE flux it cannot compare with u^2/2"}
 
@@ -263,8 +264,12 @@ def main(argv: list[str]) -> int | None:
         return None
     pkgs, code = packages(argv), 0
     for path in paths:
-        raw, spec = Path(path).read_bytes(), load(path)
-        report, sharp = check(spec), None
+        try:
+            raw, spec, sharp = Path(path).read_bytes(), load(path), None
+            report = check(spec)
+        except ValueError as ex:
+            print(f"{'NOT CHECKED' if isinstance(ex, limits.OutsideBounds) else 'MALFORMED'}: {path}: {ex}")
+            return 3
         inconsistent = any(v["verdict"] == claims.INCONSISTENT for v in report["claims"])
         now = 3 if inconsistent or malformed(report) else 1 if failed(report) else 0
         if is_burgers(spec):
