@@ -149,6 +149,10 @@ by a square root"). On that row only, `sw_lean.depth_positivity_exact` tries the
   has h = 289 and u = 0. The three-cell grid with copied ends has the same two middle faces. The Roe step gives
   h_1 = -121/400, so the Roe spec is `REFUTED`, and the row says "supplied (SCOPE.md R3)": the witness was found by
   hand, not by a search here. On the HLL spec R3 gives h > 0 and nothing is refuted.
+  The claim refuted here assumes positive depths only. If every pair of neighbours also satisfies
+  u_R − u_L < 2(√(g h_L) + √(g h_R)), one step in exact arithmetic has an exact state CFL limit, about 0.885433:
+  [a separate Lean proof](../research/next-paper/roe-limit-lean/RESULTS.md), not a verdict of the checker. R3 meets that
+  condition too, and its state CFL 1 is above the limit.
 - A constructed witness for rational 0 < C < 1 on the pinned order-1 Roe flux with efix off. The checker
   matches both components of the PDE and numerical flux by parsed expression trees. It requires exactly
   the positive h and g domain, state (h,m), no parameter substitutions and no alternative update.
@@ -251,6 +255,10 @@ A [fixed-step rejection](../research/milestone-sw/ATTEMPTS.md) raises an excepti
 the possibly negative trial visible. Reaching the target time is not guaranteed.
 
 The checker accepts one-step Roe witnesses with positive depths even if an exact fan is dry.
+With positive depths only, [no positive CFL bound is safe](../research/milestone-sw/ROE_CFL.md) (by hand). With wet
+exact fans at both faces of a cell, one step has [an exact state CFL limit, about
+0.885433](../research/next-paper/roe-limit-lean/RESULTS.md) (proved in Lean, in real arithmetic, separately from the
+checker). More than one step is a different question.
 Now require positive initial depths and initially wet exact fans at every face, including closure
 (`u_R − u_L < 2(√h_L + √h_R)`). Use the pinned first-order Python Roe update in real arithmetic on a
 finite periodic grid with `efix=False`, g = dx = 1, no sources or capacity scaling, and

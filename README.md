@@ -248,7 +248,7 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 23,154 of 31,321 c
 | [docs/schemes.md](docs/schemes.md) | scheme checks, the check-to-claim table, denominators, float studies, entropy, order and stability, shock speed, stated identities |
 | [docs/spec-format.md](docs/spec-format.md) | the fields of a scheme spec, the expression language, the keys under `claims`, what makes a spec invalid |
 | [docs/limiters.md](docs/limiters.md) | five-point stencils: sign cells, TVD both ways, truncation per branch, global order by norm |
-| [docs/systems.md](docs/systems.md) | shallow water: hyperbolicity, depth positivity, Riemann studies |
+| [docs/systems.md](docs/systems.md) | shallow water: hyperbolicity, depth positivity, Riemann studies. Not a verdict of the checker but a separate research proof in Lean: [the exact CFL limit for a positive depth after one step of Roe's scheme](research/next-paper/roe-limit-lean/RESULTS.md), in exact arithmetic and for wet data (`research/` is in `.gitignore`: search it with `git grep`) |
 | [docs/reconstruction.md](docs/reconstruction.md) | WENO order at critical points, cell-average maximum principle, ENO sign and jump ratio, the scaling limiter |
 | [docs/reconstruction-spec-format.md](docs/reconstruction-spec-format.md) | the fields of a reconstruction spec, its formulas, the keys of each claim kind, what raises and what is undecided |
 | [docs/ALL_N_LAYER.md](docs/ALL_N_LAYER.md) | claims "for every time step n" from a one-step kind by induction: the kinds that qualify, the refusal rule |

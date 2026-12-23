@@ -13,6 +13,10 @@ is continuous in λ and preserves strict positivity for sufficiently small λ. T
 positive bound over the input domain of the [Roe spec](../../specs/shallow-water/broken-shallow-water-roe-order1.json).
 We attribute no such guarantee to PyClaw.
 
+These data violate the wet pair condition `u_R − u_L < 2(√h_L + √h_R)` between cells 1 and 2; if it holds at both faces
+of a cell, there is a positive limit for one step: state CFL about 0.885433, [exact and proved in
+Lean](../next-paper/roe-limit-lean/RESULTS.md).
+
 ## Proof
 
 Fix `B = min(C, 1)`. Starting at `(r,b) = (7,5)`, iterate `(r,b) ↦ (3r+4b, 2r+3b)`. These positive integers
