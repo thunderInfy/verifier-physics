@@ -7,6 +7,11 @@ ones prefixed `broken-`). The output prints claim verdicts first, then the raw c
 [limiters.md](limiters.md), [systems.md](systems.md), [lean-certificates.md](lean-certificates.md).
 The fields of a spec and the expression language: [spec-format.md](spec-format.md).
 
+`uv run python -m physverify <spec.json>` prints the same report, and for Burgers' equation also who decided the sharp
+monotone CFL bound (the largest one): a Lean program that reads the file itself and proves its answer, or exact Python,
+which only gives an interval, or nobody. It says why. If the two contradict each other it stops with exit code 5. What
+is proven, tested and not covered: [RESULTS.md](../research/next-paper/spec-to-bound/RESULTS.md).
+
 ## Checks and claims
 
 A check is evidence about a claim. The trusted table in `physverify/schemes/claims.py` fixes, for each claim,

@@ -1,0 +1,172 @@
+"""The sharp Burgers bound in `python -m physverify SCHEME.json` (tools/sharp_bound.py), without Lean: Lean's answers are
+given by hand here, and the recorded real ones are in research/next-paper/spec-to-bound/runs.json."""
+
+import functools
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from physverify.__main__ import main as command
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("sharp_bound", ROOT / "tools/sharp_bound.py")
+tool = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(tool)
+real_check = tool.check
+
+FOLDER = ROOT / "research/next-paper/spec-to-bound"
+RUNS = json.loads((FOLDER / "runs.json").read_text())
+SPECS = ROOT / "specs/generated/burgers"
+EO, RUSANOV, WIDE, MAX_FORM = (str(SPECS / f"{n}.json") for n in
+                               ("engquist-osher", "rusanov", "broken-rusanov-wide-cfl", "godunov-max-form"))
+GOOD = "ANSWER SpecToBound.Run.checked0 certified 1/3 AXIOMS [Classical.choice, Quot.sound, propext]"
+
+
+@functools.cache
+def report(path):
+    return real_check(tool.load(path))
+
+
+@pytest.fixture
+def run(monkeypatch, capsys):
+    """Run the tool on one file with Lean's answer given (None: Lean is not installed). -> exit code, report, section"""
+    def go(path, answer, *args):
+        monkeypatch.setattr(tool, "check", lambda spec: report(path))
+        if answer is None:
+            monkeypatch.setattr(tool.shutil, "which", lambda name: None)
+        else:
+            monkeypatch.setattr(tool, "not_ready", lambda pkgs: None)
+            monkeypatch.setattr(tool, "ask", lambda pkgs, files: ([answer], {}))
+        code = tool.main([path, *args])
+        out = capsys.readouterr().out
+        head = tool.render(tool.load(path), report(path)) + "\n"
+        return (code, out) if args else (code, out.startswith(head), out[len(head):])
+    return go
+
+
+@pytest.mark.parametrize("path, answer, bound", [(EO, "certified 1/1", "1"), (RUSANOV, "certified 1/3", "1/3")])
+def test_the_lean_answer_comes_first_and_the_report_is_unchanged(run, path, answer, bound):
+    code, unchanged, section = run(path, answer)
+    assert code == 0 and unchanged
+    assert "decided by the verified Lean program" in section and f"sharp bound {bound}, certified" in section
+    assert f"claimed bound {bound}: VERIFIED by exact Python, in agreement; it is sharp" in section
+
+
+def test_json(run):
+    code, out = run(EO, "certified 1/1", "--json")
+    got = json.loads(out)
+    assert code == 0 and got.pop("sharp_cfl_bound")["sharp_bound"] == "1"
+    assert got == json.loads(json.dumps({"scheme": tool.load(EO)["name"], **report(EO)}))
+
+
+@pytest.mark.parametrize("answer, reason", [
+    (None, "Lean is not installed"),
+    ("unsupported", "its solver does not support this form of the flux"),
+    ("outside bare-sqrt", "sqrt of something that is not written as a square"),
+    ("outside extra-key update", "a key the reader does not know: update"),
+    ("not-readable syntax", "a formula it cannot parse")])
+def test_a_refusal_is_printed_and_python_never_certifies(run, answer, reason):
+    code, unchanged, section = run(EO, answer)
+    assert code == 0 and unchanged and reason in section
+    assert "decided by exact Python" in section and "1 <= sharp bound < 101/100" in section
+    assert "certified" not in section
+
+
+def test_nobody(run):
+    code, unchanged, section = run(WIDE, "unsupported")
+    assert code == 1 and unchanged and "decided by nobody" in section and "certified" not in section
+
+
+def test_a_refuted_claim_agrees_with_a_smaller_sharp_bound(run):
+    code, unchanged, section = run(WIDE, "certified 1/3")
+    assert code == 1 and unchanged and "REFUTED by exact Python, in agreement" in section
+
+
+@pytest.mark.parametrize("path, answer", [
+    (EO, "certified 1/2"),          # Python: monotone at 1
+    (WIDE, "certified 1/1"),        # Python: not monotone at the claimed bound
+    (EO, "inconsistent"), (EO, "pde-not-burgers")])
+def test_a_disagreement_stops_without_a_bound(run, path, answer):
+    code, unchanged, section = run(path, answer)
+    assert code == 5 and unchanged and "THE TWO ROUTES DISAGREE" in section
+    assert "decided by" not in section
+
+
+def test_a_claim_python_leaves_open_is_judged_by_the_sharp_bound():
+    spec = tool.load(RUSANOV)
+    rows = {"checks": [{"check": "monotonicity", "status": "UNKNOWN"}, {"check": "consistency", "status": "VERIFIED"}]}
+    assert tool.decide(spec, rows, "certified 1/4", None)["claim_fails"]
+    assert not tool.decide(spec, rows, "certified 1/3", None)["claim_fails"]
+
+
+def test_only_a_clean_lean_run_counts():
+    ok = {"exit": 0, "output": "Question.lean:9:0: info: " + GOOD}
+    assert tool.answers(ok, 1) == ["certified 1/3"]
+    assert tool.answers(ok | {"output": GOOD.replace("[", "[\n ").replace(" AXIOMS", "\n  AXIOMS")}, 1) == ["certified 1/3"]
+    assert tool.answers(ok | {"exit": 1}, 1) is None
+    assert tool.answers(ok | {"exit": None}, 1) is None
+    assert tool.answers(ok, 2) is None
+    assert tool.answers(ok | {"output": GOOD + "\n" + GOOD}, 1) is None
+    assert tool.answers(ok | {"output": GOOD.replace("propext", "sorryAx")}, 1) is None
+    assert tool.answers(ok | {"output": GOOD.replace("propext", "Lean.ofReduceBool")}, 1) is None
+    assert tool.answers(ok | {"output": ""}, 1) is None
+
+
+def test_lean_gets_the_bytes_of_the_file():
+    raw = Path(EO).read_bytes()
+    text = tool.question([(None, raw), ("rusanov", b"{}")])
+    first = text[:text.index("def bytes1")]
+    cells = re.findall(r"\((\d+), 0x([0-9a-f]+)\)", first)
+    assert all(int(n) == len(bytes.fromhex(h)) for n, h in cells)
+    assert b"".join(bytes.fromhex(h) for _, h in cells) == raw
+    assert 'run (some "rusanov") bytes1' in text and "run none bytes0" in text
+    with pytest.raises(AssertionError):
+        tool.question([('x") sorry', raw)])
+
+
+def test_the_command_reaches_the_tool(capsys, tmp_path, monkeypatch):
+    monkeypatch.setenv("PATH", str(tmp_path))                                  # no Lean there
+    assert command([EO]) == 0
+    assert "Lean: Lean is not installed" in capsys.readouterr().out
+    assert command([str(ROOT / "specs/burgers.json")]) == 2                     # a file with rows
+    assert "give a file with one" in capsys.readouterr().out
+    (tmp_path / "neither.json").write_text('{"name": "x"}')
+    assert command([str(tmp_path / "neither.json")]) == 3
+    assert capsys.readouterr().out.startswith("MALFORMED: ")
+
+
+def test_another_pde_is_not_asked(capsys, monkeypatch):
+    monkeypatch.setattr(tool, "check", lambda spec: {"checks": [], "claims": []})
+    monkeypatch.setattr(tool, "ask", None)
+    assert tool.main([str(ROOT / "schemes/advection-upwind.json")]) == 0
+    assert "not asked for" in capsys.readouterr().out
+
+
+def test_the_record_is_of_these_lean_files():
+    assert RUNS["build"]["stamps"] == tool.stamps()
+    for line in RUNS["build"]["axioms"]:
+        assert tool.allowed(line[line.index("[") + 1:-1])
+    for name in ("SpecToBound.lean", "Controls.lean"):
+        assert not re.search(r"\b(sorry|native_decide|axiom)\b", (FOLDER / name).read_text())
+
+
+def test_the_recorded_answers():
+    m = {k: v["answer"] for k, v in RUNS["mutants"].items()}
+    assert m["unchanged"] == "certified 1/1" and m["more viscosity"] == "certified 1/6"
+    assert (m["inconsistent flux"], m["PDE flux u^2/3"], m["update beside the flux"], m["bare sqrt"]) == (
+        "inconsistent", "pde-not-burgers", "outside extra-key update", "outside bare-sqrt")
+    # the claimed bounds exact Python verifies are inside Lean's radius, on the strings of the development set
+    got = {s["numerical_flux"]: s["answers"] for s in RUNS["coverage"]["strings"]}
+    for path, answer in ((EO, "certified 1/1"), (RUSANOV, "certified 1/3"), (MAX_FORM, "unsupported")):
+        assert answer in got[tool.load(path)["scheme"]["numerical_flux"]]
+
+
+def test_exact_python_agrees_with_the_changed_flux():
+    spec = tool.load(RUSANOV)
+    flux = spec["scheme"]["numerical_flux"].replace("/4*(uR - uL)", "/2*(uR - uL)")
+    at = lambda c: tool.checks.monotonicity(spec | {"scheme": {"numerical_flux": flux},
+                                                    "claims": {"monotone_cfl": c}})["status"]
+    assert at("1/6") == "VERIFIED" and at("17/100") == "REFUTED"

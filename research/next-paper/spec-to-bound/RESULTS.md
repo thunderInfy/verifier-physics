@@ -188,3 +188,34 @@ solving, the kernel's check and the axiom report. The command adds Python and th
 **Not covered**: fluxes with `lam`, a parameter, limiters or more than two states; decimals; division by a formula; `abs`
 or `max` of quadratic expressions; any PDE but Burgers; `update` forms; boundaries, floating point and time integrators
 other than one forward Euler step.
+
+## Part B: the command
+
+`python -m physverify SPEC.json` now takes a scheme spec. It prints the report of `python -m physverify.schemes`,
+unchanged, and then who decided the sharp bound. For Rusanov (real run, with Lean):
+
+    sharp monotone CFL bound: decided by the verified Lean program
+        sharp bound 1/3, certified: monotone at the CFL number c exactly when c <= 1/3
+        Lean: read from the bytes of the file
+        claimed bound 1/3: VERIFIED by exact Python, in agreement; it is sharp
+
+1. **The Lean program**, on the bytes of the file.
+2. If it refuses, or Lean, Mathlib or the compiled modules are missing: **exact Python**. It cannot give a sharp value,
+   only an interval: the claimed bound holds and 101/100 of it fails. It never prints "certified" for the sharp bound.
+3. Else **nobody**. In the cases 2 and 3 the reason for not using Lean is printed. For the max form of Godunov: the
+   solver does not support this form of the flux.
+
+A claimed bound is still checked by exact Python. If the two routes contradict each other (on the claimed bound, on
+consistency, or on the PDE flux), the command prints `THE TWO ROUTES DISAGREE`, gives no bound and exits with 5. If
+exact Python leaves a claim open and it is above the proven sharp bound, the claim is reported as failing and the exit code is
+1. Other exit codes are those of `python -m physverify.schemes`. `--json` adds the key `sharp_cfl_bound`.
+
+Existing verdicts do not change: `physverify/schemes` was not edited, and `python -m physverify.schemes` does not call
+the new route. Theories against data work as before, and a file that is neither still gives `MALFORMED`, exit 3.
+
+**Limits.** A file with several rows is refused with exit 2 (`specs/generated` has one file per row; `run` itself takes
+a row). The modules are not compiled by themselves: the command says which line to run. For another PDE the command says
+that the sharp bound was not asked for. The route lives in `tools/`, so an installed package without the repo does not have it.
+
+**Tested** (not proved) in `tests/test_sharp_bound.py`, which needs no Lean: the choice of the route, the refusals, the
+disagreement, the reading of Lean's line, the copy of the bytes, the unchanged report, and that `runs.json` was made from these Lean sources.

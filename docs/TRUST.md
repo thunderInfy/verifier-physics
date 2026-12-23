@@ -233,7 +233,7 @@ domain, io, utils, kernel, services, cli.
 
 | file | function(s) | target | T/U | reason / re-checked by |
 |---|---|---|---|---|
-| `__main__.py` | `main`, (module level) | cli | U | entry point: loads, calls planner.plan then judge.judge, prints judge.render; exit code from report.verdict (a wrong exit-code map would misreport to a shell caller, not in the printed text) |
+| `__main__.py` | `main`, (module level) | cli | U | entry point: loads, calls planner.plan then judge.judge, prints judge.render; a file that is no theory goes to `tools/sharp_bound.py` (outside the package and this count), which answers for scheme specs; exit code from report.verdict (a wrong exit-code map would misreport to a shell caller, not in the printed text) |
 | `__init__.py` | (module level) | services | U | empty package file |
 | `all_n.py` | `invariant`, `_number`, `_strings`, `refusals`, `_fixed_method`, `_leaves`, `_row`, `_global_violation`, `judge`, `check`, (module level) | kernel | T | the all-n layer (docs/ALL_N_LAYER.md): the refusal rule read from the spec and the map from the one-step verdict to the all-n verdict; a wrong refusal rule or map gives a wrong all-n verdict. The induction it cites is lean/PhysVerify/AllN.lean (core Lean, no axioms); the one-step verdict is schemes.check's |
 | `all_n.py` | `main` | cli | U | prints the verdicts as JSON |
