@@ -1,0 +1,190 @@
+# A test on fluxes we did not choose
+
+`tools/sharp_bound.py` takes a numerical flux F(uL, uR) for Burgers' equation, given as text, to its sharp monotone CFL
+radius R, with a Lean proof. This folder holds what surrounds that tool in the test: a generator of random fluxes, a
+third reader of flux strings, and a judge that tries to contradict every answer. It is frozen together with the tool.
+Set A is written by others. Set B and set I come from `generate.py`.
+
+| file | what it does |
+|---|---|
+| `third_reader.py` | reads a flux string by Python's own syntax rules (`ast`), evaluates it in exact fractions |
+| `generate.py` | writes set B (kinds M, S, F) and set I from a seed |
+| `judge.py` | runs the tool on each string, tries to contradict the answer, writes the summary |
+| `plants.py` | hands the judge wrong answers and shows which ones it catches |
+| `trial/` | a trial with a throwaway seed. **Its numbers are not results.** |
+
+## Commands
+
+    uv run python research/next-paper/unseen-fluxes/generate.py --seed SEED --out B.json
+    uv run python research/next-paper/unseen-fluxes/judge.py run B.json --set B --out DIR_B --lean-packages=PACKAGES
+    uv run python research/next-paper/unseen-fluxes/judge.py run A.json --set A --out DIR_A --lean-packages=PACKAGES
+    uv run python research/next-paper/unseen-fluxes/judge.py summary B.json --set B --out DIR_B
+
+PACKAGES is a `.lake/packages` directory with a built Mathlib. A second `run` with the same arguments does only what is
+missing. It stops if the input or the tool has changed since the first one.
+
+Seeds used so far, all throwaway: `trial-1` (the trial, and the tests) and `trial-2` (the tests only). The real seed will
+be a hash of the freeze commit. It must not be tried before the freeze.
+
+## The generator
+
+200 strings in set B, 40 at each size. **Size n** means n + 1 blocks for the kinds M and S (a convex combination of 1 to
+min(4, n) fluxes, the rest dissipation blocks with positive factors), and n random terms in A for the kind F. Every flux
+is homogeneous of degree 2 and consistent.
+
+- **M**, 15 of 40: built from the blocks below, so it is monotone and R > 0 is known beforehand.
+- **S**, 9 of 40: the same, but only squares of max and min. No `(uL-uR)*A` on the page.
+- **F**, 16 of 40: `(uL^2+uR^2)/4 + (uR-uL)*A` with A a random sum of linear, abs, max and min terms, nested up to
+  twice. In half of them all terms are dissipative in tendency ("leaning"). Nothing is known about R.
+- **I**, 20 more: a flux of size 1 or 2 with a fault, and a recorded u where F(u, u) != u^2/2.
+
+Why the kinds M and S have R > 0: on each of finitely many cones F is a quadratic form, so its slopes are at most
+C max(|uL|, |uR|). H(a, u, b) = u - lam (F(u, b) - F(a, u)) is nondecreasing in a and nonincreasing in the second place of
+F by the arguments below. Its slope in u is at least 1 - 2 C lam m, where m is the largest of |a|, |u|, |b|. The CFL
+condition says lam m <= c, so the slope is nonnegative as soon as c <= 1/(2C).
+
+The spelling is random: exact decimals, `/2` or `0.5*`, `/(2*2)`, order of terms, factors and arguments, brackets,
+spaces, `x*x` or `x^2`. **Two forms are left out on purpose**, because the tool is known not to take them and set B does
+not test reading: a sign right after an operator (`a*-b`), and `x*x` inside a max or min of two squares.
+
+Checks before a file is written, each from the final text with the third reader: the random spelling has the values of a
+plain one at 29 states; F(u, u) = u^2/2 at u = 1, -1, 2, -2 (or fails there, set I); kinds M and S are nondecreasing in uL
+and nonincreasing in uR on the quarters in [-4, 4]. A string that fails stops the generator. It is never dropped.
+
+### The argument for each block
+
+All blocks are continuous and are polynomials on finitely many cones. So it is enough to show dF/duL >= 0 and
+dF/duR <= 0 inside each cone. Write L = uL, R = uR. The **mirror** (L, R) -> (-R, -L) turns "nondecreasing in uL" into
+"nonincreasing in uR": if F(L, R) = F(-R, -L), then dF/duR at (L, R) is minus dF/duL at (-R, -L). A block equal to its own
+mirror image therefore needs only the first claim. sgn(x) is the sign of x.
+
+Fluxes. Each equals u^2/2 on the diagonal.
+
+- **rusanov** `(L^2+R^2)/4 + (L-R) max(|L|,|R|)/2`. Its own mirror. If |L| < |R|: dF/dL = (L + |R|)/2 >= 0. If |L| > |R|:
+  dF/dL = L/2 + |L|/2 + sgn(L)(L-R)/2 = (L + |L|)/2 + (|L| - sgn(L) R)/2, and both terms are >= 0.
+- **rusanov-sum** `(L^2+R^2)/4 + (L-R)(|L|+|R|)/2`. Its own mirror.
+  dF/dL = (L + |L|)/2 + (|L| + |R| - sgn(L) R)/2, and both terms are >= 0.
+- **split** `max(L,0)^2/2 + min(R,0)^2/2`. The first term is nondecreasing in L and free of R. The second is
+  nonincreasing in R and free of L.
+- **split-abs** `L(L+|L|)/4 + R(R-|R|)/4`. L(L+|L|) is 2L^2 for L > 0 and 0 otherwise; R(R-|R|) is 2R^2 for R < 0 and 0
+  otherwise. So it is the function split.
+- **godunov-square** `max(max(L,0), -min(R,0))^2/2`. The inner max is >= 0, nondecreasing in L and nonincreasing in R.
+  Squaring keeps the order of numbers >= 0.
+- **godunov-max** `max(max(L,0)^2, min(R,0)^2)/2`. The maximum of a function nondecreasing in L and one nonincreasing in
+  R, each free of the other variable.
+
+The min form of Godunov's flux is not used: it is inconsistent (RESULTS.md in `spec-to-bound/`). It is one of the faults
+of set I.
+
+Dissipation blocks. Each is 0 on the diagonal.
+
+- **own-abs** `L|L| - R|R|`. u|u| is increasing.
+- **jump-abs-jump** `(L-R)|L-R|`. It is w|w| with w = L - R, increasing in w.
+- **jump-abs-sum** `(L-R)(|L|+|R|)`. Its own mirror. d/dL = |L| + |R| + sgn(L)(L-R) = 2|L| + |R| - sgn(L) R >= 0.
+- **jump-max-abs** `(L-R) max(|L|,|R|)`. Its own mirror. If |L| < |R|: d/dL = |R| >= 0. If |L| > |R|:
+  d/dL = |L| + sgn(L)(L-R) = 2|L| - sgn(L) R >= |L| >= 0.
+- **jump-max-pos** `(L-R) A` with A = max(L, R, 0). Where L is the largest and positive, d/dL = L + (L-R) >= 0 and
+  d/dR = -A <= 0. Where R is the largest and positive, d/dL = A >= 0 and d/dR = -R + (L-R) <= -R <= 0. Where both are
+  negative, A = 0 and the block is 0.
+- **jump-max-neg** `(L-R) max(-L, -R, 0)`. The mirror image of jump-max-pos: (L-R) is its own mirror, and
+  max(L, R, 0) becomes max(-R, -L, 0). So both claims follow from the two claims there.
+- **jump-pos-jump** `(L-R) max(L-R, 0)`. It is max(w, 0)^2 with w = L - R, nondecreasing in w.
+- **sq-jump** `max(L-R, 0)^2`. The same function, spelled as a square.
+- **sq-pos** `max(L,0)^2 - max(R,0)^2`. max(u,0)^2 is nondecreasing.
+- **sq-neg** `min(R,0)^2 - min(L,0)^2`. min(u,0)^2 is nonincreasing.
+
+Sums with factors >= 0 keep both properties. A convex combination of the fluxes stays consistent.
+
+A >= 0 alone is not enough. split + `(L-R) max(L,0)` at R = 1/2 is 0 at L = 0 and -1/32 at L = 1/4. The tests show that the
+grid check rejects this one, and the same with |L|, |R| and |L+R|.
+
+## The judge
+
+For each string:
+
+1. The command `python -m physverify SPEC.json --json` in its own process, stopped after 300 s. We record the answer, the
+   reason, the time and the peak memory. After a stop the peak may miss the Lean process.
+2. If Lean read the string: the values of Lean's reading, of `physverify/expr.py` and of the third reader at 55 rational
+   states. A difference is a contradiction. "Third reader refuses" is counted apart, with its reason.
+3. Certified R > 0: exact Python must certify R and refute 101/100 R, else 11/10 R. R = 0: it must refute 1/100. If Python
+   refutes R, or certifies a number above it, that is a contradiction. Python has 300 s per question.
+4. "Inconsistent" must be confirmed by a rational u with F(u, u) != u^2/2. A certified bound must have none among nine u.
+5. R = 0 or "inconsistent" on the kinds M and S, and a certified bound on set I, are contradictions.
+
+One contradiction makes the headline FAIL.
+
+**Where Python is undecided** the judge looks for a decreasing pair of states itself, in exact fractions with the third
+reader's values (`decreasing_pair`). A pair above R shows that the bound cannot be larger there. A pair at R is a
+contradiction. This is a separate column. It is never counted as Python's agreement: those answers stay "not decided by
+Python". If it finds nothing, that says nothing.
+
+Exact Python and the tool share `physverify/expr.py`. The third reader and the pair search share no code with it.
+
+## The trial (its numbers are not results)
+
+Seed `trial-1`, 8 strings per size and set I: 60 strings, in `trial/`. We saw these strings while we wrote the judge. They
+show that the machinery works and what it costs. They are no evidence about the tool.
+
+    uv run python research/next-paper/unseen-fluxes/generate.py --seed trial-1 --per-size 8 --out trial/input.json
+
+- 60 of 60 judged, no contradiction. Certified R > 0: 25 (all 15 of kind M, all 10 of kind S). R = 0: 3 of kind F.
+  Inconsistent: all 20 of set I. Unsupported: 12, all of kind F.
+- R > 0 runs from 10/1297 to 4/7, and all 25 values differ. The list is in `trial/summary.txt`.
+- The three readings agree at all 55 states for all 60 strings.
+
+| size | strings | seconds, median | seconds, largest | peak MB, largest | judge's seconds, largest |
+|---|---|---|---|---|---|
+| 1 | 8 | 9.9 | 12.7 | 2390 | 25 |
+| 2 | 8 | 10.5 | 13.1 | 2425 | 13 |
+| 4 | 8 | 15.5 | 34.6 | 2483 | 25 |
+| 8 | 8 | 16.6 | 22.2 | 2569 | 41 |
+| 16 | 8 | 19.7 | 26.3 | 2733 | 20 |
+| set I | 20 | 7.5 | 11.5 | 2443 | 0 |
+
+The machine has 4 shared CPUs and had a load of 5 to 9, so the times are too long rather than too short.
+
+**Length of the full run.** The 40 strings of set B took 578 s in the command and 270 s in the judge, set I 154 s and 0 s.
+Five times set B plus set I is about 51 minutes of commands, one at a time, and 11 minutes of judging with two workers:
+about 1 h 5 min. Set A adds 10 to 20 s per string.
+
+**Python undecided: 6 of 28 certified bounds**, which is more than one in ten. By kind and size: M at 1, 4, 8 and 16, S at 2
+and 8, one each. Python certifies R in all six, but finds no pair of states at 101/100 R or 11/10 R. For 3 more (S, one of
+size 8 and two of size 16) it needed the step 11/10 R. Our own search found a pair at 101/100 R in all 9. That search is
+the remedy we chose, since it leaves `physverify/` as it is. The six stay "not decided by Python" in the summary.
+
+**What the solver does not support.** All 12 unsupported strings have a max, min or abs that changes branch on a line other
+than uL = 0, uR = 0, uL = uR or uL = -uR, for example `abs(uL + 2*uR)`. None of the 3 answered strings of kind F has one.
+The smallest case we found is `(uL^2 + uR^2)/4 - (uR - uL)*abs(uL + 2*uR)`. With `abs(uL + uR)/2` in its place the
+answer is R = 0. This is a pattern in few strings, not a proven rule. It is a missing answer, not a wrong one. Expect most
+of kind F to stay without an answer in the real run.
+
+### Planted wrong answers
+
+`plants.py` changes the tool's answer, or its reading, for strings that were really judged. Three strings with 0.05 were
+written by hand for it (P1 to P3, in `trial/plants-input.json`).
+
+    uv run python research/next-paper/unseen-fluxes/plants.py trial trial/plants --out trial/plants.json
+
+| plant | caught | what caught it |
+|---|---|---|
+| R doubled | 5 of 5 | Python refutes R |
+| R halved | 5 of 5 | Python certifies numbers above R |
+| R times 1.05 | 28 of 28 | Python refutes R in 21; our own pair at R in 7, where Python was undecided |
+| uL and uR swapped in the reading | 5 of 5 | the readings differ |
+| a decimal misread (0.05 as 0.5) | 5 of 5 | the readings differ |
+| "inconsistent" on a consistent flux | 5 of 5 | F(u, u) = u^2/2 at the tested u |
+| certified bound on an inconsistent flux | 5 of 5 | F(u, u) differs from u^2/2, and the string is in set I |
+| R = 0 on kind M or S | 5 of 5 | kind, and Python certifies 1/100 |
+
+Each plant includes at least one string of kind S, except the one that needs an inconsistent flux. The 28 strings for R
+times 1.05 are 17 of kind M and 11 of kind S. Without our own pair search 7 of the 28 would not have been caught.
+
+## What is proven, tested and not covered
+
+- Proven in Lean, by the tool: each certified R, for the function Lean read. Nothing in this folder adds a proof.
+- Argued by hand above: the monotonicity of each block. A grid check supports it. It is not a Lean proof.
+- Tested: that the three readings agree, at finitely many states. That R is sharp, by exact Python or by a pair 1% or 10%
+  above R. An error in R smaller than the step that was confirmed is not seen by the judge.
+- Not covered: whether the tool answers fluxes that people write. Set B says nothing about it, since we wrote the
+  generator. Only set A does.
+- "Tested equal" functions have the same values at the 55 states. They may still differ elsewhere.

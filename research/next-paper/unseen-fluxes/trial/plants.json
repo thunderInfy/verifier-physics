@@ -1,0 +1,1219 @@
+[
+ {
+  "plant": "R doubled",
+  "string": "P1",
+  "kind": "S",
+  "size": 1,
+  "planted": "5/3",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 5/3"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R doubled",
+  "string": "B001",
+  "kind": "S",
+  "size": 1,
+  "planted": "1/2",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 1/2"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R doubled",
+  "string": "P3",
+  "kind": "M",
+  "size": 1,
+  "planted": "5/3",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 5/3"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R doubled",
+  "string": "B003",
+  "kind": "M",
+  "size": 1,
+  "planted": "2/31",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 2/31"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R doubled",
+  "string": "P2",
+  "kind": "M",
+  "size": 1,
+  "planted": "10/17",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 10/17"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R halved",
+  "string": "P1",
+  "kind": "S",
+  "size": 1,
+  "planted": "5/12",
+  "caught": true,
+  "by": [
+   "exact Python certifies 101/240, above the sharp bound R = 5/12",
+   "exact Python certifies 11/24, above the sharp bound R = 5/12"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R halved",
+  "string": "B001",
+  "kind": "S",
+  "size": 1,
+  "planted": "1/8",
+  "caught": true,
+  "by": [
+   "exact Python certifies 101/800, above the sharp bound R = 1/8",
+   "exact Python certifies 11/80, above the sharp bound R = 1/8"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R halved",
+  "string": "P3",
+  "kind": "M",
+  "size": 1,
+  "planted": "5/12",
+  "caught": true,
+  "by": [
+   "exact Python certifies 101/240, above the sharp bound R = 5/12",
+   "exact Python certifies 11/24, above the sharp bound R = 5/12"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R halved",
+  "string": "B003",
+  "kind": "M",
+  "size": 1,
+  "planted": "1/62",
+  "caught": true,
+  "by": [
+   "exact Python certifies 101/6200, above the sharp bound R = 1/62",
+   "exact Python certifies 11/620, above the sharp bound R = 1/62"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R halved",
+  "string": "P2",
+  "kind": "M",
+  "size": 1,
+  "planted": "5/34",
+  "caught": true,
+  "by": [
+   "exact Python certifies 101/680, above the sharp bound R = 5/34",
+   "exact Python certifies 11/68, above the sharp bound R = 5/34"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "P1",
+  "kind": "S",
+  "size": 1,
+  "planted": "7/8",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 7/8"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B001",
+  "kind": "S",
+  "size": 1,
+  "planted": "21/80",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 21/80"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B002",
+  "kind": "S",
+  "size": 1,
+  "planted": "3/10",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 3/10"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B009",
+  "kind": "S",
+  "size": 2,
+  "planted": "7/20",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 7/20"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B010",
+  "kind": "S",
+  "size": 2,
+  "planted": "9/76",
+  "caught": true,
+  "by": [
+   "a decreasing pair at the bound R = 9/76: u0 from 8991/76000 to 9/76, um1 = -9/76, up1 = -33/304: H changes by -17811/3040000000"
+  ],
+  "python": {
+   "asked": {
+    "at R": "undecided",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "at R": "u0 from 8991/76000 to 9/76, um1 = -9/76, up1 = -33/304: H changes by -17811/3040000000",
+    "101/100 R": "u0 from 908091/7600000 to 909/7600, um1 = -909/7600, up1 = -3333/30400: H changes by -218050011/30400000000000",
+    "11/10 R": "u0 from 90651/760000 to 363/3040, um1 = -99/760, up1 = -33/304: H changes by -2303631/304000000000"
+   },
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B018",
+  "kind": "S",
+  "size": 4,
+  "planted": "21/100",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 21/100"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B017",
+  "kind": "S",
+  "size": 4,
+  "planted": "21/520",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 21/520"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B025",
+  "kind": "S",
+  "size": 8,
+  "planted": "3/38",
+  "caught": true,
+  "by": [
+   "a decreasing pair at the bound R = 3/38: u0 from 2997/38000 to 3/38, um1 = 3/38, up1 = -11/152: H changes by -2091/760000000"
+  ],
+  "python": {
+   "asked": {
+    "at R": "undecided",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "at R": "u0 from 2997/38000 to 3/38, um1 = 3/38, up1 = -11/152: H changes by -2091/760000000",
+    "101/100 R": "u0 from 302697/3800000 to 303/3800, um1 = 303/3800, up1 = -1111/15200: H changes by -27390291/7600000000000",
+    "11/10 R": "u0 from 30217/380000 to 121/1520, um1 = 33/380, up1 = -11/152: H changes by -3659667/722000000000"
+   },
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B026",
+  "kind": "S",
+  "size": 8,
+  "planted": "3/56",
+  "caught": true,
+  "by": [
+   "a decreasing pair at the bound R = 3/56: u0 from 2747/56000 to 11/224, um1 = 3/56, up1 = -3/56: H changes by -10419/15680000000"
+  ],
+  "python": {
+   "asked": {
+    "at R": "undecided",
+    "101/100 R": "undecided",
+    "11/10 R": "refuted"
+   },
+   "own_pairs": {
+    "at R": "u0 from 2747/56000 to 11/224, um1 = 3/56, up1 = -3/56: H changes by -10419/15680000000",
+    "101/100 R": "u0 from 252197/5600000 to 101/2240, um1 = 303/5600, up1 = -303/5600: H changes by -53410719/156800000000000"
+   },
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B033",
+  "kind": "S",
+  "size": 16,
+  "planted": "63/4778",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 63/4778"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B034",
+  "kind": "S",
+  "size": 16,
+  "planted": "7/380",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 7/380"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "P3",
+  "kind": "M",
+  "size": 1,
+  "planted": "7/8",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 7/8"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B003",
+  "kind": "M",
+  "size": 1,
+  "planted": "21/620",
+  "caught": true,
+  "by": [
+   "a decreasing pair at the bound R = 21/620: u0 from -21/620 to -20979/620000, um1 = 77/2480, up1 = 77/2480: H changes by -557739/768800000000"
+  ],
+  "python": {
+   "asked": {
+    "at R": "undecided",
+    "101/100 R": "undecided",
+    "11/10 R": "refuted"
+   },
+   "own_pairs": {
+    "at R": "u0 from -21/620 to -20979/620000, um1 = 77/2480, up1 = 77/2480: H changes by -557739/768800000000",
+    "101/100 R": "u0 from -2121/62000 to -2118879/62000000, um1 = 7777/248000, up1 = 7777/248000: H changes by -8319535539/7688000000000000"
+   },
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "P2",
+  "kind": "M",
+  "size": 1,
+  "planted": "21/68",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 21/68"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B004",
+  "kind": "M",
+  "size": 1,
+  "planted": "7/40",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 7/40"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B012",
+  "kind": "M",
+  "size": 2,
+  "planted": "63/220",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 63/220"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B005",
+  "kind": "M",
+  "size": 1,
+  "planted": "7/60",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 7/60"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B013",
+  "kind": "M",
+  "size": 2,
+  "planted": "3/5",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 3/5"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B011",
+  "kind": "M",
+  "size": 2,
+  "planted": "63/620",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 63/620"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B021",
+  "kind": "M",
+  "size": 4,
+  "planted": "63/772",
+  "caught": true,
+  "by": [
+   "a decreasing pair at the bound R = 63/772: u0 from 62937/772000 to 63/772, um1 = -63/772, up1 = -231/3088: H changes by -22319829/5959840000000"
+  ],
+  "python": {
+   "asked": {
+    "at R": "undecided",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "at R": "u0 from 62937/772000 to 63/772, um1 = -63/772, up1 = -231/3088: H changes by -22319829/5959840000000",
+    "101/100 R": "u0 from 6356637/77200000 to 6363/77200, um1 = -6363/77200, up1 = -23331/308800: H changes by -276806935629/59598400000000000",
+    "11/10 R": "u0 from 634557/7720000 to 2541/30880, um1 = -693/7720, up1 = -231/3088: H changes by -3114766809/595984000000000"
+   },
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B020",
+  "kind": "M",
+  "size": 4,
+  "planted": "147/1100",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 147/1100"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B019",
+  "kind": "M",
+  "size": 4,
+  "planted": "21/250",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 21/250"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B028",
+  "kind": "M",
+  "size": 8,
+  "planted": "21/902",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 21/902"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B027",
+  "kind": "M",
+  "size": 8,
+  "planted": "63/4276",
+  "caught": true,
+  "by": [
+   "a decreasing pair at the bound R = 63/4276: u0 from 62937/4276000 to 63/4276, um1 = -63/4276, up1 = -63/4276: H changes by -40454379/91420880000000"
+  ],
+  "python": {
+   "asked": {
+    "at R": "undecided",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "at R": "u0 from 62937/4276000 to 63/4276, um1 = -63/4276, up1 = -63/4276: H changes by -40454379/91420880000000",
+    "101/100 R": "u0 from 6356637/427600000 to 6363/427600, um1 = -6363/427600, up1 = -6363/427600: H changes by -548716060179/914208800000000000",
+    "11/10 R": "u0 from 576807/42760000 to 231/17104, um1 = -693/42760, up1 = -693/42760: H changes by -2262272859/9142088000000000"
+   },
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B029",
+  "kind": "M",
+  "size": 8,
+  "planted": "49/1920",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 49/1920"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B037",
+  "kind": "M",
+  "size": 16,
+  "planted": "21/2594",
+  "caught": true,
+  "by": [
+   "a decreasing pair at the bound R = 21/2594: u0 from 20979/2594000 to 21/2594, um1 = -77/10376, up1 = -77/10376: H changes by -4982397/33644180000000"
+  ],
+  "python": {
+   "asked": {
+    "at R": "undecided",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "at R": "u0 from 20979/2594000 to 21/2594, um1 = -77/10376, up1 = -77/10376: H changes by -4982397/33644180000000",
+    "101/100 R": "u0 from 2118879/259400000 to 2121/259400, um1 = -7777/1037600, up1 = -7777/1037600: H changes by -78334801797/336441800000000000",
+    "11/10 R": "u0 from -231/25940 to -230769/25940000, um1 = 847/103760, up1 = 847/103760: H changes by -327768441/3364418000000000"
+   },
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B036",
+  "kind": "M",
+  "size": 16,
+  "planted": "63/3364",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 63/3364"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "B035",
+  "kind": "M",
+  "size": 16,
+  "planted": "21/734",
+  "caught": true,
+  "by": [
+   "exact Python refutes the bound R = 21/734"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "uL and uR swapped",
+  "string": "P1",
+  "kind": "S",
+  "size": 1,
+  "planted": "5/6",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 0, physverify 11/20, third reader 11/20"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  }
+ },
+ {
+  "plant": "uL and uR swapped",
+  "string": "B001",
+  "kind": "S",
+  "size": 1,
+  "planted": "1/4",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean -3/4, physverify 5/4, third reader 5/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  }
+ },
+ {
+  "plant": "uL and uR swapped",
+  "string": "P3",
+  "kind": "M",
+  "size": 1,
+  "planted": "5/6",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean -1/20, physverify 11/20, third reader 11/20"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  }
+ },
+ {
+  "plant": "uL and uR swapped",
+  "string": "B007",
+  "kind": "F",
+  "size": 1,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 1, physverify 1/4, third reader 1/4"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 1/100"
+  }
+ },
+ {
+  "plant": "uL and uR swapped",
+  "string": "B016",
+  "kind": "F",
+  "size": 2,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 3/4, physverify -5/4, third reader -5/4"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 1/100"
+  }
+ },
+ {
+  "plant": "decimal misread",
+  "string": "P1",
+  "kind": "S",
+  "size": 1,
+  "planted": "5/6",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 1, physverify 11/20, third reader 11/20"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  }
+ },
+ {
+  "plant": "decimal misread",
+  "string": "B001",
+  "kind": "S",
+  "size": 1,
+  "planted": "1/4",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 8, physverify 5/4, third reader 5/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  }
+ },
+ {
+  "plant": "decimal misread",
+  "string": "P3",
+  "kind": "M",
+  "size": 1,
+  "planted": "5/6",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 1, physverify 11/20, third reader 11/20"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  }
+ },
+ {
+  "plant": "decimal misread",
+  "string": "B016",
+  "kind": "F",
+  "size": 2,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean -25/2, physverify -5/4, third reader -5/4"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 1/100"
+  }
+ },
+ {
+  "plant": "decimal misread",
+  "string": "P2",
+  "kind": "M",
+  "size": 1,
+  "planted": "5/17",
+  "caught": true,
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 5/4, physverify 4/5, third reader 4/5"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  }
+ },
+ {
+  "plant": "called inconsistent",
+  "string": "P1",
+  "kind": "S",
+  "size": 1,
+  "planted": null,
+  "caught": true,
+  "by": [
+   "called inconsistent, but F(u, u) = u^2/2 at every tested u",
+   "called inconsistent, but consistent by construction"
+  ],
+  "python": null
+ },
+ {
+  "plant": "called inconsistent",
+  "string": "B001",
+  "kind": "S",
+  "size": 1,
+  "planted": null,
+  "caught": true,
+  "by": [
+   "called inconsistent, but F(u, u) = u^2/2 at every tested u",
+   "called inconsistent, but consistent by construction"
+  ],
+  "python": null
+ },
+ {
+  "plant": "called inconsistent",
+  "string": "P3",
+  "kind": "M",
+  "size": 1,
+  "planted": null,
+  "caught": true,
+  "by": [
+   "called inconsistent, but F(u, u) = u^2/2 at every tested u",
+   "called inconsistent, but consistent by construction"
+  ],
+  "python": null
+ },
+ {
+  "plant": "called inconsistent",
+  "string": "B007",
+  "kind": "F",
+  "size": 1,
+  "planted": null,
+  "caught": true,
+  "by": [
+   "called inconsistent, but F(u, u) = u^2/2 at every tested u"
+  ],
+  "python": null
+ },
+ {
+  "plant": "called inconsistent",
+  "string": "B016",
+  "kind": "F",
+  "size": 2,
+  "planted": null,
+  "caught": true,
+  "by": [
+   "called inconsistent, but F(u, u) = u^2/2 at every tested u"
+  ],
+  "python": null
+ },
+ {
+  "plant": "certified though inconsistent",
+  "string": "I047",
+  "kind": "I",
+  "size": 0,
+  "planted": "1/4",
+  "caught": true,
+  "by": [
+   "called consistent, but F(u, u) != u^2/2 at u = 1",
+   "a certified bound on a flux that is inconsistent by construction",
+   "exact Python refutes the bound R = 1/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "certified though inconsistent",
+  "string": "I054",
+  "kind": "I",
+  "size": 0,
+  "planted": "1/4",
+  "caught": true,
+  "by": [
+   "called consistent, but F(u, u) != u^2/2 at u = 1",
+   "a certified bound on a flux that is inconsistent by construction",
+   "exact Python refutes the bound R = 1/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "certified though inconsistent",
+  "string": "I041",
+  "kind": "I",
+  "size": 0,
+  "planted": "1/4",
+  "caught": true,
+  "by": [
+   "called consistent, but F(u, u) != u^2/2 at u = 1",
+   "a certified bound on a flux that is inconsistent by construction",
+   "exact Python certifies 101/400, above the sharp bound R = 1/4",
+   "exact Python certifies 11/40, above the sharp bound R = 1/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "certified though inconsistent",
+  "string": "I058",
+  "kind": "I",
+  "size": 0,
+  "planted": "1/4",
+  "caught": true,
+  "by": [
+   "called consistent, but F(u, u) != u^2/2 at u = 1",
+   "a certified bound on a flux that is inconsistent by construction",
+   "exact Python refutes the bound R = 1/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "certified though inconsistent",
+  "string": "I049",
+  "kind": "I",
+  "size": 0,
+  "planted": "1/4",
+  "caught": true,
+  "by": [
+   "called consistent, but F(u, u) != u^2/2 at u = 1",
+   "a certified bound on a flux that is inconsistent by construction",
+   "exact Python refutes the bound R = 1/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R = 0 on kind M",
+  "string": "P1",
+  "kind": "S",
+  "size": 1,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "R = 0, but monotone by construction, so R > 0",
+   "exact Python certifies 1/100, above the sharp bound R = 0"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R = 0 on kind M",
+  "string": "B001",
+  "kind": "S",
+  "size": 1,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "R = 0, but monotone by construction, so R > 0",
+   "exact Python certifies 1/100, above the sharp bound R = 0"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R = 0 on kind M",
+  "string": "P3",
+  "kind": "M",
+  "size": 1,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "R = 0, but monotone by construction, so R > 0",
+   "exact Python certifies 1/100, above the sharp bound R = 0"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R = 0 on kind M",
+  "string": "B003",
+  "kind": "M",
+  "size": 1,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "R = 0, but monotone by construction, so R > 0",
+   "exact Python certifies 1/100, above the sharp bound R = 0"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ },
+ {
+  "plant": "R = 0 on kind M",
+  "string": "P2",
+  "kind": "M",
+  "size": 1,
+  "planted": "0",
+  "caught": true,
+  "by": [
+   "R = 0, but monotone by construction, so R > 0",
+   "exact Python certifies 1/100, above the sharp bound R = 0"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "verified"
+   },
+   "own_pairs": {},
+   "result": "contradiction"
+  }
+ }
+]
