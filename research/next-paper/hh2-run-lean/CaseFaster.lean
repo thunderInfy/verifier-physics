@@ -13,6 +13,31 @@ namespace OneStep
 theorem below_kappa2 {x y : ℝ} (hy : 0 < y) (h : x ≤ 9 / 8 * y) : x < kappa2 * y :=
   h.trans_lt (mul_lt_mul_of_pos_right nine_eighths_lt_kappa2 hy)
 
+/-- The gap of the first wave: the right cell decides it. -/
+theorem gap_first {t c e d : ℝ} (ht : 0 < t) (hc : 0 < c) (hcc : 2 * c ^ 2 = 1 + t ^ 2) (h1 : t ≤ 1) (he : 0 < e)
+    (g : Gap d (t * e + 1 - c) (e + c - t)) : d = e + c - t := by
+  obtain ⟨t1, ct, c1, cb⟩ := shallow_facts ht hc hcc h1
+  have := mul_nonneg t1 he.le
+  rcases g.2.2.2 with r | r | r
+  · linarith [g.2.2.1]
+  · linarith [g.2.2.1]
+  · exact r
+
+/-- The gap of the second wave: it is 0 or the right cell decides it. -/
+theorem gap_second {t c e d : ℝ} (ht : 0 < t) (hc : 0 < c) (hcc : 2 * c ^ 2 = 1 + t ^ 2) (h1 : t ≤ 1)
+    (g : Gap d (t * e + c - 1) (e - c + t)) : d = 0 ∨ d = e - c + t := by
+  obtain ⟨t1, ct, c1, cb⟩ := shallow_facts ht hc hcc h1
+  rcases g.2.2.2 with r | r | r
+  · exact .inl r
+  · refine .inr (le_antisymm ?_ g.2.2.1)
+    have h2 : 0 ≤ t * e + c - 1 := r ▸ g.1
+    have := mul_nonneg t1 h2
+    have := mul_nonneg hc.le cb
+    rw [r]
+    refine le_of_mul_le_mul_left ?_ ht
+    linarith
+  · exact .inr r
+
 theorem faster_shallow {t c a e W m1 m2 d1 d2 : ℝ} (ht : 0 < t) (hc : 0 < c) (hcc : 2 * c ^ 2 = 1 + t ^ 2) (h1 : t ≤ 1)
     (he : 0 < e) (w0 : 1 ≤ W) (w1 : 1 + 2 * a + 2 * t * e ≤ W) (w3 : t + (1 + t) * e ≤ W)
     (g1 : Gap d1 (t * e + 1 - c) (e + c - t)) (x1 : Half m1 (-a - c) d1)
@@ -20,23 +45,8 @@ theorem faster_shallow {t c a e W m1 m2 d1 d2 : ℝ} (ht : 0 < t) (hc : 0 < c) (
     m1 * (c * (1 - t ^ 2) + t * (1 + t) * e) + m2 * (c * (1 - t ^ 2) - t * (1 + t) * e) < kappa2 * (c * W) := by
   obtain ⟨t1, ct, c1, cb⟩ := shallow_facts ht hc hcc h1
   have cW : 0 < c * W := mul_pos hc (by linarith)
-  have z1 : d1 = e + c - t := by
-    have := mul_nonneg t1 he.le
-    rcases g1.2.2.2 with r | r | r
-    · linarith [g1.2.2.1]
-    · linarith [g1.2.2.1]
-    · exact r
-  have z2 : d2 = 0 ∨ d2 = e - c + t := by
-    rcases g2.2.2.2 with r | r | r
-    · exact .inl r
-    · refine .inr (le_antisymm ?_ g2.2.2.1)
-      have h2 : 0 ≤ t * e + c - 1 := r ▸ g2.1
-      have := mul_nonneg t1 h2
-      have := mul_nonneg hc.le cb
-      rw [r]
-      refine le_of_mul_le_mul_left ?_ ht
-      linarith
-    · exact .inr r
+  have z1 := gap_first ht hc hcc h1 he g1
+  have z2 := gap_second ht hc hcc h1 g2
   have y2 := g2.2.2.1
   have d0 := g2.1
   subst z1

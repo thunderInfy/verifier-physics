@@ -15,15 +15,15 @@ cell seen from the other side.
 
 namespace OneStep
 
-/-- The left cell of depth 1, the right cell of depth `t²`, `g = 1`. -/
-theorem loss_scaled {t c u v w S : ℝ} (ht : 0 < t) (hc : 0 < c) (hcc : 2 * c ^ 2 = 1 + t ^ 2)
-    (hw : w = (u + t * v) / (1 + t)) (sU : |u| + 1 ≤ S) (sV : |v| + t ≤ S) :
-    (u + t ^ 2 * v) / 2 - (fix2 (w - c) (u - 1) (v - t) *
-        ((-(t ^ 2 * v - u) + (w + c) * (t ^ 2 - 1)) / (2 * c)) +
-      fix2 (w + c) (u + 1) (v + t) * ((t ^ 2 * v - u - (w - c) * (t ^ 2 - 1)) / (2 * c))) / 2 <
-      (kappa2 * S + (2 - kappa2) * u) / 2 := by
+/-- The flux in the scaled letters: the left cell has depth 1, the right cell depth `t²`, `g = 1`. Each wave counts with
+half of `q - l`. Both sides are multiplied by the mean wave speed `c`. -/
+theorem loss_eq {t c u v w e : ℝ} (ht : 0 < t) (hc : 0 < c)
+    (hw : w = (u + t * v) / (1 + t)) (he : e = (v - u) / (1 + t)) (x y : ℝ) :
+    c * ((u + t ^ 2 * v) / 2 - (x * ((-(t ^ 2 * v - u) + (w + c) * (t ^ 2 - 1)) / (2 * c)) +
+      y * ((t ^ 2 * v - u - (w - c) * (t ^ 2 - 1)) / (2 * c))) / 2) =
+      c * u + ((x - (w - c)) / 2 * (c * (1 - t ^ 2) + t * (1 + t) * e) +
+        (y - (w + c)) / 2 * (c * (1 - t ^ 2) - t * (1 + t) * e)) / 2 := by
   have h1t : 0 < 1 + t := by linarith
-  obtain ⟨e, he⟩ : ∃ e, e = (v - u) / (1 + t) := ⟨_, rfl⟩
   obtain ⟨z, hz⟩ : ∃ z, z = t * (v - u) / c := ⟨_, rfl⟩
   have hv : v = e + w := by rw [he, hw]; field_simp; ring
   have hu : u = w - t * e := by rw [he, hw]; field_simp; ring
@@ -34,45 +34,49 @@ theorem loss_scaled {t c u v w S : ℝ} (ht : 0 < t) (hc : 0 < c) (hcc : 2 * c ^
   have a2 : (t ^ 2 * v - u - (w - c) * (t ^ 2 - 1)) / (2 * c) = -(1 - t ^ 2 - z) / 2 := by
     rw [div_eq_div_iff (by positivity) two_ne_zero, hv, hu]
     linear_combination (-2) * hzc
-  rw [a1, a2]
+  rw [a1, a2, hv, hu]
+  linear_combination ((x - y) / 4) * hzc
+
+/-- The left cell of depth 1 loses less than the bound. -/
+theorem loss_scaled {t c u v w S : ℝ} (ht : 0 < t) (hc : 0 < c) (hcc : 2 * c ^ 2 = 1 + t ^ 2)
+    (hw : w = (u + t * v) / (1 + t)) (sU : |u| + 1 ≤ S) (sV : |v| + t ≤ S) :
+    (u + t ^ 2 * v) / 2 - (fix2 (w - c) (u - 1) (v - t) *
+        ((-(t ^ 2 * v - u) + (w + c) * (t ^ 2 - 1)) / (2 * c)) +
+      fix2 (w + c) (u + 1) (v + t) * ((t ^ 2 * v - u - (w - c) * (t ^ 2 - 1)) / (2 * c))) / 2 <
+      (kappa2 * S + (2 - kappa2) * u) / 2 := by
+  have h1t : 0 < 1 + t := by linarith
+  obtain ⟨e, he⟩ : ∃ e, e = (v - u) / (1 + t) := ⟨_, rfl⟩
+  have hv : v = e + w := by rw [he, hw]; field_simp; ring
+  have hu : u = w - t * e := by rw [he, hw]; field_simp; ring
+  refine lt_of_mul_lt_mul_left ?_ hc.le
+  rw [loss_eq ht hc hw he]
   have x1 := half_fix2 (w - c) (u - 1) (v - t)
   have x2 := half_fix2 (w + c) (u + 1) (v + t)
   have g1 := gap_spec (w - c) (u - 1) (v - t)
   have g2 := gap_spec (w + c) (u + 1) (v + t)
-  generalize fix2 (w - c) (u - 1) (v - t) = x at *
-  generalize fix2 (w + c) (u + 1) (v + t) = y at *
+  generalize (fix2 (w - c) (u - 1) (v - t) - (w - c)) / 2 = m1 at *
+  generalize (fix2 (w + c) (u + 1) (v + t) - (w + c)) / 2 = m2 at *
   generalize gap (w - c) (u - 1) (v - t) = d1 at *
   generalize gap (w + c) (u + 1) (v + t) = d2 at *
-  have key : (x - (w - c)) / 2 * (1 - t ^ 2 + z) + (y - (w + c)) / 2 * (1 - t ^ 2 - z) < kappa2 * (S - u) := by
-    generalize (x - (w - c)) / 2 = m1 at *
-    generalize (y - (w + c)) / 2 = m2 at *
-    obtain ⟨a, ha⟩ : ∃ a, a = -w := ⟨_, rfl⟩
-    have w0 : 1 ≤ S - u := by linarith [le_abs_self u]
-    have w1 : 1 + 2 * a + 2 * t * e ≤ S - u := by linarith [neg_abs_le u]
-    have w2 : t + 2 * a + (t - 1) * e ≤ S - u := by linarith [neg_abs_le v]
-    have w3 : t + (1 + t) * e ≤ S - u := by linarith [le_abs_self v]
-    rw [show w - c - (u - 1) = t * e + 1 - c by linarith, show v - t - (w - c) = e + c - t by linarith] at g1
-    rw [show w + c - (u + 1) = t * e + c - 1 by linarith, show v + t - (w + c) = e - c + t by linarith] at g2
-    rw [show w - c = -a - c by linarith] at x1
-    rw [show w + c = -a + c by linarith] at x2
-    have cW : 0 < c * (S - u) := mul_pos hc (by linarith)
-    have cases : m1 * (c * (1 - t ^ 2) + t * (1 + t) * e) + m2 * (c * (1 - t ^ 2) - t * (1 + t) * e) <
-        kappa2 * (c * (S - u)) := by
-      rcases le_or_gt e 0 with h | h
-      · rcases le_total t 1 with k | k
-        · exact below_kappa2 cW (by linarith [slower_shallow ht hc hcc k h w0 w1 w2 g1 x1 g2 x2])
-        · exact below_kappa2 cW (by linarith [slower_deep hc hcc k h w0 g1 x1 g2 x2])
-      · rcases le_total t 1 with k | k
-        · exact faster_shallow ht hc hcc k h w0 w1 w3 g1 x1 g2 x2
-        · exact below_kappa2 cW (by linarith [faster_deep k hc hcc h w0 w1 g1 x1 g2 x2])
-    refine lt_of_mul_lt_mul_left ?_ hc.le
-    refine (lt_of_eq_of_lt ?_ cases).trans_eq (by ring)
-    linear_combination (m1 - m2) * hzc
-  have total : (u + t ^ 2 * v) / 2 - (x * (-(1 - t ^ 2 + z) / 2) + y * (-(1 - t ^ 2 - z) / 2)) / 2 =
-      u + ((x - (w - c)) / 2 * (1 - t ^ 2 + z) + (y - (w + c)) / 2 * (1 - t ^ 2 - z)) / 2 := by
-    rw [hv, hu]
-    linear_combination (-1 / 2) * hzc
-  rw [total]
+  obtain ⟨a, ha⟩ : ∃ a, a = -w := ⟨_, rfl⟩
+  have w0 : 1 ≤ S - u := by linarith [le_abs_self u]
+  have w1 : 1 + 2 * a + 2 * t * e ≤ S - u := by linarith [neg_abs_le u]
+  have w2 : t + 2 * a + (t - 1) * e ≤ S - u := by linarith [neg_abs_le v]
+  have w3 : t + (1 + t) * e ≤ S - u := by linarith [le_abs_self v]
+  rw [show w - c - (u - 1) = t * e + 1 - c by linarith, show v - t - (w - c) = e + c - t by linarith] at g1
+  rw [show w + c - (u + 1) = t * e + c - 1 by linarith, show v + t - (w + c) = e - c + t by linarith] at g2
+  rw [show w - c = -a - c by linarith] at x1
+  rw [show w + c = -a + c by linarith] at x2
+  have cW : 0 < c * (S - u) := mul_pos hc (by linarith)
+  have cases : m1 * (c * (1 - t ^ 2) + t * (1 + t) * e) + m2 * (c * (1 - t ^ 2) - t * (1 + t) * e) <
+      kappa2 * (c * (S - u)) := by
+    rcases le_or_gt e 0 with h | h
+    · rcases le_total t 1 with k | k
+      · exact below_kappa2 cW (by linarith [slower_shallow ht hc hcc k h w0 w1 w2 g1 x1 g2 x2])
+      · exact below_kappa2 cW (by linarith [slower_deep hc hcc k h w0 g1 x1 g2 x2])
+    · rcases le_total t 1 with k | k
+      · exact faster_shallow ht hc hcc k h w0 w1 w3 g1 x1 g2 x2
+      · exact below_kappa2 cW (by linarith [faster_deep k hc hcc h w0 w1 g1 x1 g2 x2])
   linarith
 
 theorem gap_mul {k : ℝ} (hk : 0 < k) (l p q : ℝ) : gap (k * l) (k * p) (k * q) = k * gap l p q := by
