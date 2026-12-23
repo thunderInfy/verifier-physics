@@ -72,7 +72,7 @@ written proof). Neither searches for a limit in the parts read. Phocus and Hück
 
 FP line numbers are for the main branches on 2026-12-23: `formal-papers-YYYY/…/Papers/arxiv_<id>/<File>.lean`, YYYY from the arXiv number. "Read" there means the statement, not the proof.
 
-- **FP 2512.02989**, `SchemePositivity.lean`: `twoCanalIter_sw_pos` :911 (whole run), `twoCanalIter_sw_nonneg` :933, `counterexample_positivity_without_cfl` (near :1136), `counterexample_dry_unit_cfl_negativity` (near :1161).
+- **FP 2512.02989**, `SchemePositivity.lean`: `twoCanalIter_sw_pos` :911 (whole run), `twoCanalIter_sw_nonneg` :933, `counterexample_positivity_without_cfl` :1136, `counterexample_dry_unit_cfl_negativity` :1161.
 - **FP 2604.26383**, `MonotoneShock.lean`: `isBoxMonotoneStep_burgers_fqnm` :918.
 - **FP depth**: 2207.07261 `EntropyFixAndProperties.lean`:406; 2011.06143 `CentralUpwindScheme.lean`:838 (one triangle; mass outflow bound is a hypothesis); 2510.26862 `Positivity.lean`:504 (the CFL ≤ 1/4 is from the docstring).
 - **FP admissible states**: 2111.03709 `RusanovPositivity.lean`:928; 2203.11184 `HLLCPositivity.lean`:597 (pure phase, CFL ≤ 1/2); 2410.14292 `EulerSystem.lean`:503.
