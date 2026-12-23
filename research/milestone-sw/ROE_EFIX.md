@@ -107,7 +107,9 @@ The failing random pairs end near this pattern. In the run of `ROE_RUN.md` only 
 
 - *Exact, by hand, not in Lean:* the formula and sign condition for h*, and the paragraph on equal depths.
 - *Measured:* the Fortran runs (one compiler, one machine), the tables, the 50-digit repeats.
-- *Conjectured:* on two cells, hh1 keeps every wet pair positive at C ≤ 1/2; a pair that collapses under hh2 at some
-  C ≤ 1/2 collapses at every smaller one.
+- *Proved since, by hand, in `ROE_EFIX_BOUND.md`* (it was a conjecture here): hh1 keeps every depth positive at C ≤ 1/2. The
+  proof covers any number of cells and any positive data, up to C = 2/3, and hh2 up to C = 0.88856. It does not say that
+  the run reaches a given time.
+- *Conjectured:* a pair that collapses under hh2 at some C ≤ 1/2 collapses at every smaller one.
 - *Not covered:* order 2 (PyClaw's default), PyClaw's step rule, whole Clawpack runs, periodic grids, more than two
   cells, dry cells, other fixes and other compilers. The Fortran runs are not repeated by the test.
