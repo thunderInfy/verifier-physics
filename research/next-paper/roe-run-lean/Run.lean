@@ -88,7 +88,8 @@ theorem run_ends {lam : ℕ → ℝ} {c : ℝ} {N : ℕ} (hc : 0 < c)
   exact absurd hk (not_le.2 (r k).1)
 
 /-- **No CFL limit protects a whole run.** The start `W` is chosen before `C`. Every step has a CFL number of at most
-`C` on its own input, every input is wet and defined, and the last step makes the depth of cell 1 negative. -/
+`C` on its own input, every input has positive depths and is defined, and the last step makes the depth of cell 1
+negative. -/
 theorem no_cfl_limit_for_a_run : ∃ (p : Problem) (W : Grid), readProblem bytes = some p ∧
     W = ((1 / 4, -7 / 10), (1, 1 / 10)) ∧ p.PositiveGrid 1 W ∧ p.DefinedGrid 1 W ∧ p.PairGrid 1 W ∧
     ∀ C : ℝ, 0 < C → ∃ (n : ℕ) (lam : ℕ → ℝ),

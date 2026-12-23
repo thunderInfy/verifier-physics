@@ -66,8 +66,6 @@ theorem run_ends {lam : ℕ → ℝ} {c : ℝ} {N : ℕ} (hc : 0 < c)
     ∃ k, (p.run 1 lam ((1 / 4, -7 / 10), (1, 1 / 10)) k).1.1 ≤ 0
 ```
 
-The note asks for CFL at least `c` from the second step on. That is `N = 1`; here any `N` will do.
-
 ## Longer rows of cells
 
 Theorem 3 of the note: Theorems 1 and 2 hold with any number `a` of extra copies of the left state on the left, and
@@ -142,7 +140,7 @@ always twice that, so the case of a depth of exactly 0 needs no treatment of its
 
 ## The recorded run
 
-`check.json`: eleven modules, one Lean process at a time, 276.8 s in all, peak 2.51 GiB.
+`check.json`: eleven modules, one Lean process at a time, 130.4 s in all, peak 2.52 GiB.
 
 Each changed statement below keeps its proof. Lean rejects all three, with an error in the theorem named. That shows
 that the proof depends on what was changed; it does not by itself prove the changed statement false.
@@ -158,7 +156,8 @@ f2 is the momentum flux of cell 2, 51/100. It is changed in the lemma that gets 
 ## Not covered
 
 - The corollary of the note about PyClaw's step rule. It is proved by hand only.
-- Changed statements of Theorem 3. The three changes above are about two cells.
+- Changed statements of Theorem 3. The three changes above are about two cells. For a row of 3 cells, three `example`s
+  in `LongStatement.lean` check the ghost copy on each side and the two neighbours of the middle cell.
 - Periodic grids.
 - Order 2, and Roe's scheme with an entropy fix.
 - Wave CFL. The theorem speaks of state CFL: `lam` times the largest |v| + √(g·h) of the cells.

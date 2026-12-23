@@ -18,6 +18,15 @@ def leftOf (W : Row) (i : ℕ) : State := W (i - 1)
 /-- The right neighbour of cell `i` in a row of `n` cells. The last cell sees a copy of itself. -/
 def rightOf (n : ℕ) (W : Row) (i : ℕ) : State := W (min (i + 1) (n - 1))
 
+-- In a row of 3 cells, the left neighbour of cell 0 is cell 0: the left ghost copy.
+example (W : Row) : leftOf W 0 = W 0 := rfl
+
+-- In a row of 3 cells, the right neighbour of cell 2 is cell 2: the right ghost copy.
+example (W : Row) : rightOf 3 W 2 = W 2 := rfl
+
+-- In a row of 3 cells, the neighbours of cell 1 are cells 0 and 2.
+example (W : Row) : leftOf W 1 = W 0 ∧ rightOf 3 W 1 = W 2 := ⟨rfl, rfl⟩
+
 namespace Problem
 
 /-- **One step of a row of `n` cells**: both components of every cell, from its two neighbours. -/
