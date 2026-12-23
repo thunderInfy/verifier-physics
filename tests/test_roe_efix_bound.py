@@ -50,7 +50,7 @@ def test_flux_agrees_with_the_scheme_of_roe_efix(bound):
     import numpy as np
     other = load("roe_efix")
     for h, m, k, n in other.sample(200):
-        for fix in ("hh1", "hh2"):
+        for fix in bound.FIXES:
             want = other.middle_flux(*(np.array([z]) for z in (h, m, k, n)), fix)
             got = bound.fluxes(h, m / h, k, n / k, fix)
             assert all(abs(a - b[0]) < 1e-12 for a, b in zip(got, want))
@@ -90,3 +90,37 @@ def test_speeds_in_many_digits(bound):
     first, second = (bound.growth(fix, starts=9, steps=60) for fix in ("hh1", "hh2"))
     assert max(first) < 1.2 < 10 < max(second)
     assert math.isfinite(max(second))
+
+
+def test_shifted_double_rarefactions(bound):
+    """Both limits are separated by start A; the rows are those of the page."""
+    rows = bound.shifted_rows()  # also asserts that no depth is negative below the limit
+    assert len(rows) == 6 and all(row in TEXT for row in rows)
+    for fix, below, above in (("hh1", "0.66", "0.67"), ("hh2", "0.888", "0.889")):
+        assert Q(below) < 1 / Q(bound.KAPPA[fix]) < Q(above)
+        for digits in (None, 60):
+            assert bound.shifted("A", fix, below, 20, digits)[0] == "end"
+            assert bound.shifted("A", fix, above, 1, digits)[0] == "empty"
+    for start in bound.SHIFTED:
+        for fix in bound.FIXES:
+            for cfl in bound.SHIFTED_CFL:
+                assert bound.shifted(start, fix, cfl, 20)[:2] == bound.shifted(start, fix, cfl, 20, 60)[:2]
+
+
+def test_many_cells(bound):
+    """hh1 reaches time 1, hh2 stalls, also in binary64; the rows are those of the page."""
+    rows = bound.many_rows()  # 60 digits, as on the page
+    assert len(rows) == 3 and all(row in TEXT for row in rows), rows
+    for cfl in bound.MANY_CFL:
+        assert bound.many_cells("hh1", cfl)[0] == "end"
+        how, _, time, low = bound.many_cells("hh2", cfl)
+        assert how == "stall" and time < 0.054 and low > 0
+    assert bound.many_cells("none", "2/3")[:2] == ("empty", 8)  # rounding: 60 digits have no negative depth there
+
+
+def test_long_runs_in_fewer_steps(bound):
+    said = []
+    bound.long_runs(said.append, digits=100, steps=60)
+    tops = [float(line.split("|")[2]) for line in said if line.startswith("| (")]
+    assert len(tops) == 2 and max(tops) < 1.003
+    assert [line.split("|")[3].strip() for line in said if "digits |" in line] == ["19", "39"]

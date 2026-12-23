@@ -11,6 +11,10 @@ all depths > 0 at the start. For a face with left state (hL, uL) and right state
 - where |lₖ| < δₖ: qₖ = δₖ for hh1 and qₖ = (lₖ²/δₖ + δₖ)/2 for hh2. Otherwise qₖ = |lₖ|;
 - depth flux F = (hL uL + hR uR)/2 − (q₁a₁ + q₂a₂)/2.
 
+These fixes use the two cell states only. LeVeque's form of the fix uses the middle state of the Roe solver instead. Its
+depth can be negative, and then the root in its wave speed fails. The fix in Clawpack's Fortran solver is of that kind
+(`ROE_EFIX.md`, section 1). Nothing here applies to it.
+
 S is any number ≥ |u| + √h in every cell concerned. The CFL number of a step is C = S dt/dx.
 
 ## 1. Results
@@ -34,14 +38,18 @@ It is never reached.
 **Whole run.** If every step has C ≤ 1/κ, every depth stays positive, for any number of cells and steps, any dt/dx that
 varies from step to step, on a periodic row or with ghost cells whose states satisfy the same speed bound S.
 
-| fix | κ | largest safe CFL | is the limit itself safe? |
+| fix | κ | largest CFL that keeps every depth positive | also at the limit itself? |
 |---|---|---|---|
 | hh1 | 3/2 | 2/3 | yes |
 | hh2 | 1.125415529… | 0.888560690… | yes |
 
+**Positive depths do not mean that the run finishes.** With hh2 the time steps can shrink to nothing, and the run then never
+reaches its final time. In `ROE_EFIX.md`, of 1000 random wet pairs at CFL 1/2, 36 hh2 runs do that by time 40, and none
+empties a cell. With hh1 we have seen no such run in many digits, but the theorem does not exclude it (section 6).
+
 Above the limit there is data for which one step gives a negative depth. In particular the limit for hh2 is a little
-below 8/9: at CFL 8/9 a step can fail (section 5). At CFL 1/2 both fixes are safe, with room to spare; Bound A alone
-gives C ≤ 1/2, because its inequality is strict.
+below 8/9: at CFL 8/9 a step can fail (section 5). At CFL 1/2 both fixes keep the depths positive, with room to
+spare; Bound A alone gives C ≤ 1/2, because its inequality is strict.
 
 *Proof of the consequences.* The reflection x → −x swaps the two cells of a face, changes the sign of both velocities,
 swaps the waves, and keeps S and each qₖ. It turns −F(a,b) into a flux whose left state is (h_b, −u_b). This gives the
@@ -261,8 +269,9 @@ For hh1 we leave the question open. What is known:
 In binary64 the speeds of some hh1 pairs do seem to blow up once the depths are tiny. We ran two of those starts again in 400
 digits for 400 steps: (h, u) = (0.00048, −9.8749), (0.00041, 12.3132) and (0.00128, −1.3124), (0.00392, 1.2483), with ghost
 copies, at CFL 1/2. S never passed 1.003 times its start value, and both velocities settled at a constant, so there the blow-up
-was rounding. (These two runs are not in the script.) The wave strengths have size S√h and the flux only S h, so rounding eats the result as h → 0. The
-theorem is about real arithmetic; in floating point a nearly dry cell can get a negative depth at a safe CFL number.
+was rounding. (The script repeats both with `--long`, under 10 s more.) The wave strengths have size S√h and the flux only
+S h, so rounding eats the result as h → 0. The theorem is about real arithmetic; in floating point a nearly dry cell can get a
+negative depth below the limit.
 
 ## 7. How it would go in Lean
 
@@ -283,11 +292,56 @@ hh1 alone needs neither 6 nor 7 and gives CFL 2/3, so it is the natural part to 
 
 ## 8. What stands on what
 
-- *Proved by hand, not in Lean, not yet read by a second person:* the one-face inequality, Bounds A and B, the whole-run
-  statement, the limits and that they are safe, and the families of section 5. The densest steps are 3c for hh2 and 2a for û < 0.
+- *Proved by hand, not in Lean:* the one-face inequality, Bounds A and B, the whole-run statement (at the limits too), and
+  the families of section 5. The densest steps are 3c for hh2 and 2a for û < 0. A second reader checked every case by hand.
+  An independent derivation by another route, made without sight of this one, gave the same two constants.
 - *Exact arithmetic on a computer:* that K′ has one root in (0, 1), the decimals of κ₂ and t*, the example at CFL 8/9.
-- *Measured, as support only:* `uv run python -B research/milestone-sw/roe_efix_bound.py` (about 20 s) tests the bound of every
-  case on 6 million random pairs and repeats the tightest in 60 digits. No bound fails. It also prints the numbers of
-  sections 5 and 6.
+- *Measured, as support only:* `uv run python -B research/milestone-sw/roe_efix_bound.py` (about 40 s) tests the bound of
+  every case on 6 million random pairs and repeats the tightest in 60 digits. No bound fails. It also prints the numbers of
+  sections 5, 6 and 9.
 - *Open:* whether time can stop with hh1; the best limits for wet pairs only.
 - *Not covered:* order 2, dry cells, a bottom that is not flat, other fixes, floating-point arithmetic.
+
+## 9. Two more tests
+
+**Shifted double rarefaction.** Two cells with ghost copies, velocities W − V and W + V. With W = 0 and equal depths the flux
+at the middle face is 0 for every q, so the first step would test nothing. Start A: depths 1 and 10⁻⁴, W = 0.495, V = 10⁴,
+close to the family of section 5. Start B: depths 1 and 1/4, W = 1, V = 3. Smallest depth after 1 step / within 20 steps, in
+60 digits; a negative value ends the run, at step 1 or at the step in brackets. Binary64 ends every run at the same step.
+
+| start | fix | 0.66 | 0.67 | 0.888 | 0.889 | 1 |
+|---|---|---|---|---|---|---|
+| A | none | 1.0e-04 / −2.0e-06 (10) | 1.0e-04 / −4.6e-07 (10) | 1.0e-04 / −1.7e-05 (5) | 1.0e-04 / −1.7e-05 (5) | −4.9e-09 |
+| A | hh1 | 1.0e-02 / 1.0e-02 | −4.9e-03 | −3.3e-01 | −3.3e-01 | −5.0e-01 |
+| A | hh2 | 8.3e-02 / 8.3e-02 | 8.4e-02 / 8.4e-02 | 1.1e-03 / 1.1e-03 | −4.9e-05 | −1.2e-01 |
+| B | none | 7.3e-02 / −7.3e-02 (2) | 7.1e-02 / −7.2e-02 (2) | 1.3e-02 / −2.2e-02 (2) | 1.2e-02 / −2.2e-02 (2) | −1.7e-02 |
+| B | hh1 | 3.3e-01 / 9.7e-09 | 3.3e-01 / 6.2e-09 | 3.0e-01 / 1.4e-01 | 3.0e-01 / 1.4e-01 | 2.1e-01 / 1.3e-01 |
+| B | hh2 | 1.8e-01 / 7.4e-09 | 1.8e-01 / 5.0e-09 | 1.6e-01 / 5.5e-11 | 1.6e-01 / 6.9e-11 | 1.5e-01 / −1.6e-09 (19) |
+
+No depth is negative below the limit of its fix. Start A fails just above both limits. Start B does not (hh1 even at CFL 1):
+the limits are for the worst data.
+
+**Many cells.** 100 cells on [−5, 5], depth 0.1, velocities −3 | 3, g = 9.81 (depth 0.981 for g = 1), to time 1. Not a wet
+pair. "Stall": a speed passed 10⁴ with all depths positive, and we stop. Steps and smallest depth, 60 digits:
+
+| fix | 0.5 | 2/3 | 0.8 | 0.88 | 1 |
+|---|---|---|---|---|---|
+| none | stall 13, 2.0e-04 | stall 9, 1.0e-04 | stall 6, 1.8e-04 | stall 5, 1.1e-04 | stall 3, 8.4e-06 |
+| hh1 | end 80, 4.6e-17 | end 60, 8.4e-19 | end 50, 1.2e-20 | end 46, 5.1e-22 | end 40, 7.8e-25 |
+| hh2 | stall 22, 4.2e-07 | stall 13, 1.4e-06 | stall 9, 1.7e-06 | stall 7, 1.9e-06 | stall 3, 3.5e-05 |
+
+In 60 digits no run empties a cell before we stop it. All hh1 runs reach time 1, also above 2/3; all hh2 runs stall before time 0.054, also
+below the limit. With no fix the later sign of the depth is rounding: at CFL 0.5 it turns negative at step 19 in 60 digits and
+at step 39 in 300 (`--long`), and binary64 has a negative depth at step 8 at CFL 2/3, which 60 digits do not confirm.
+
+## 10. Earlier work (provisional)
+
+- That a fix can help is a known remark. Pelanti, Bouchut and Mangeney (2011), section 8.1.2, on the start of our second test:
+  Roe's scheme fails after a few steps even at CFL 0.1, LeVeque's form of the fix has the root problem above, and other forms
+  may cure it, sometimes only for small enough CFL. This is a paraphrase of machine-read text. They give no proof and no constant.
+- [Pelanti, Quartapelle and Vigevano (2001)](https://perso.ensta.fr/~pelanti/pelanti_oxford.pdf) (machine-read), for Euler,
+  switch to HLLE speeds where a Roe middle state is not physical, and take positivity from there. That is a different fix.
+- Einfeldt, Munz, Roe and Sjögreen (1991) do not contradict us: their proof is about the intermediate states of a linearised
+  solver, for Euler, and computes no cell average.
+- Not read: Monthe, Benkhaldoun and Elmahi, CMAME 178 (1999) 215–232. Its abstract claims dry areas without loss of mass
+  positivity. We found no proof of a CFL limit for hh1 or hh2 elsewhere, but we have not read everything.
