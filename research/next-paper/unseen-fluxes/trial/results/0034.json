@@ -1,0 +1,55 @@
+{
+ "row": {
+  "name": "B035",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.375 * max(-uR + uL,0)^2 + max(max(-uL, -uR), 0) * (-2*(uR) + 2*uL) / 2/2 + 3*max(uL - uR, 0)^2 / (1/0.2) + (1/4)*(2 * (abs(uR)*2 + 2*abs(uL))/2*(-uR + uL) + 4*(uR^2/(1/0.5) + uL^2/2)/2) / 4 + 0.1*max(0, max(-uR, -uL))*(uL - uR) + (1/4) * (1/2*max(abs(uR), abs(uL))*(-uR + (uL)) +(0.5 * uL^2 + uR*uR/2) / 2) + 0.4*1/2 * (2*uL - uR*2)*max(uL- uR,0) + max(-min(uR, 0), max(uL, 0))^2/(1/0.5) / (2*2) + (uL -uR) * max(abs(uR), abs(uL))/5+(min(uR, 0)*min(uR, 0) -min(uL, 0)^2)*2 + 6*(-2*uR + 2*uL)/2*max(0,max(-uR, -uL))/5 +(-uR +uL) * max(0, max(uL, uR))*5 / 8 +(max(abs(uR), abs(uL))*(uL - uR)/2 + (uL^2/4+ 1/4 * uR^2))*0.25 + (uL - uR) * max(max(-uR, -uL), 0) * 0.2 +4*(-abs(uR)*uR + uL*abs(uL))/(1/0.2) + 0.3*max(-uR + uL, 0)*max(-uR + uL, 0) + max(uL -uR,0) * (2 * uL - 2*uR)/2/2.5",
+  "kind": "M",
+  "size": 16,
+  "blocks": [
+   "godunov-square",
+   "rusanov",
+   "rusanov-sum",
+   "rusanov",
+   "jump-pos-jump",
+   "jump-max-pos",
+   "jump-max-neg",
+   "jump-max-neg",
+   "sq-jump",
+   "sq-jump",
+   "jump-max-neg",
+   "jump-pos-jump",
+   "sq-jump",
+   "jump-max-neg",
+   "jump-max-abs",
+   "sq-neg",
+   "own-abs"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "10/367",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 26.3,
+  "peak_mb": 2733
+ },
+ "lean_tree": "read add add add add add add add add add add add add add add add add mul div 1000 num 375 pow 2 div 2 add add add sub num 0 var 1 var 0 num 0 sqrt pow 2 sub add sub num 0 var 1 var 0 num 0 div 2 div 2 mul div 2 add add div 2 add add sub num 0 var 0 sub num 0 var 1 sqrt pow 2 sub sub num 0 var 0 sub num 0 var 1 num 0 sqrt pow 2 sub div 2 add add sub num 0 var 0 sub num 0 var 1 sqrt pow 2 sub sub num 0 var 0 sub num 0 var 1 num 0 add sub num 0 mul num 2 var 1 mul num 2 var 0 div 5 mul num 3 pow 2 div 2 add add sub var 0 var 1 num 0 sqrt pow 2 sub sub var 0 var 1 num 0 div 4 mul div 4 num 1 add mul div 2 mul num 2 add mul sqrt pow 2 var 1 num 2 mul num 2 sqrt pow 2 var 0 add sub num 0 var 1 var 0 div 2 mul num 4 add div 2 pow 2 var 1 div 2 pow 2 var 0 mul mul div 10 num 1 div 2 add add num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 sub var 0 var 1 mul div 4 num 1 add mul mul div 2 num 1 div 2 add add sqrt pow 2 var 1 sqrt pow 2 var 0 sqrt pow 2 sub sqrt pow 2 var 1 sqrt pow 2 var 0 add sub num 0 var 1 var 0 div 2 add mul div 10 num 5 pow 2 var 0 div 2 mul var 1 var 1 mul mul div 2 mul div 10 num 4 num 1 sub mul num 2 var 0 mul var 1 num 2 div 2 add add sub var 0 var 1 num 0 sqrt pow 2 sub sub var 0 var 1 num 0 div 4 div 2 pow 2 div 2 add add sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sqrt pow 2 sub sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 5 mul sub var 0 var 1 div 2 add add sqrt pow 2 var 1 sqrt pow 2 var 0 sqrt pow 2 sub sqrt pow 2 var 1 sqrt pow 2 var 0 mul sub mul div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 num 2 div 5 mul div 2 mul num 6 add sub num 0 mul num 2 var 1 mul num 2 var 0 div 2 add add num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 div 8 mul mul add sub num 0 var 1 var 0 div 2 add add num 0 div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 sqrt pow 2 sub num 0 div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 num 5 mul add div 2 mul div 2 add add sqrt pow 2 var 1 sqrt pow 2 var 0 sqrt pow 2 sub sqrt pow 2 var 1 sqrt pow 2 var 0 sub var 0 var 1 add div 4 pow 2 var 0 mul div 4 num 1 pow 2 var 1 div 100 num 25 mul mul sub var 0 var 1 div 2 add add div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 num 0 sqrt pow 2 sub div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 num 0 div 10 num 2 div 5 mul num 4 add sub num 0 mul sqrt pow 2 var 1 var 1 mul var 0 sqrt pow 2 var 0 mul mul div 10 num 3 div 2 add add add sub num 0 var 1 var 0 num 0 sqrt pow 2 sub add sub num 0 var 1 var 0 num 0 div 2 add add add sub num 0 var 1 var 0 num 0 sqrt pow 2 sub add sub num 0 var 1 var 0 num 0 div 5 mul num 2 div 2 mul div 2 add add sub var 0 var 1 num 0 sqrt pow 2 sub sub var 0 var 1 num 0 sub mul num 2 var 0 mul num 2 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 7.5
+ }
+}

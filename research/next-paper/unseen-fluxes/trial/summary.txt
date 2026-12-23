@@ -1,0 +1,66 @@
+NO CONTRADICTION FOUND
+60 of 60 strings judged
+outcomes:
+    25  certified, R > 0
+    20  inconsistent
+    12  unsupported
+     3  certified, R = 0
+reasons where there is no answer:
+    12  the Lean program read the file, but its solver does not support this form of the flux
+by kind:
+    20  I: inconsistent
+    15  M: certified
+    12  F: unsupported
+    10  S: certified
+     3  F: certified, R = 0
+distribution of R:
+     3  0
+     1  10/1297
+     1  30/2389
+     1  15/1069
+     1  1/57
+     1  15/841
+     1  10/451
+     1  7/288
+     1  10/367
+     1  1/31
+     1  1/26
+     1  5/98
+     1  10/133
+     1  15/193
+     1  2/25
+     1  3/31
+     1  1/9
+     1  15/133
+     1  7/55
+     1  1/6
+     1  1/5
+     1  1/4
+     1  3/11
+     1  2/7
+     1  1/3
+     1  4/7
+exact Python on the certified bounds:
+    16  confirmed at 101/100 R
+     6  not decided by Python, our own pair at 101/100 R
+     3  confirmed at 1/100
+     3  confirmed at 11/10 R
+not decided by Python, by kind and size:
+     1  kind M, size  1: {'at R': 'verified', '101/100 R': 'undecided', '11/10 R': 'undecided'}
+     1  kind M, size  4: {'at R': 'verified', '101/100 R': 'undecided', '11/10 R': 'undecided'}
+     1  kind M, size  8: {'at R': 'verified', '101/100 R': 'undecided', '11/10 R': 'undecided'}
+     1  kind M, size 16: {'at R': 'verified', '101/100 R': 'undecided', '11/10 R': 'undecided'}
+     1  kind S, size  2: {'at R': 'verified', '101/100 R': 'undecided', '11/10 R': 'undecided'}
+     1  kind S, size  8: {'at R': 'verified', '101/100 R': 'undecided', '11/10 R': 'undecided'}
+third reader, where the tool's reading was compared:
+    60  compared at 55 of 55 states
+time and memory of the command, by size:
+  set I: 20 strings; seconds median 7.5, largest 11.5; MB median 2393.0, largest 2443; judge's seconds median 0.0, largest 0.0
+  size  1: 8 strings; seconds median 9.850000000000001, largest 12.7; MB median 2383.0, largest 2390; judge's seconds median 1.55, largest 25.2
+  size  2: 8 strings; seconds median 10.5, largest 13.1; MB median 2400.0, largest 2425; judge's seconds median 2.85, largest 13.0
+  size  4: 8 strings; seconds median 15.5, largest 34.6; MB median 2470.0, largest 2483; judge's seconds median 2.3, largest 24.7
+  size  8: 8 strings; seconds median 16.55, largest 22.2; MB median 2531.0, largest 2569; judge's seconds median 5.300000000000001, largest 41.2
+  size 16: 8 strings; seconds median 19.7, largest 26.3; MB median 2695.0, largest 2733; judge's seconds median 6.15, largest 20.1
+distinct strings: 60; distinct functions (tested equal at 55 states): 60 among the 60 strings the third reader takes
+repeats of the 42 development strings: 0 as strings, 0 as functions (tested equal)
+answer rate: 48 of 60. This is no evidence of coverage: we wrote the generator.

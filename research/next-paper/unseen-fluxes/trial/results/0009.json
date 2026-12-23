@@ -1,0 +1,45 @@
+{
+ "row": {
+  "name": "B010",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.5*max(min(0, uR)^2, max(uL, 0)^2) + 3/10*.5*(-2*max(0, uR) * max(0, uR) + max(uL, 0)^2*2) + 5*(-max(uR, 0)^2 +max(uL, 0)^2)/3",
+  "kind": "S",
+  "size": 2,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "sq-pos"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "15/133",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 10.5,
+  "peak_mb": 2415
+ },
+ "lean_tree": "read add add mul div 10 num 5 div 2 add add pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sqrt pow 2 sub pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul mul div 10 num 3 div 10 num 5 add sub num 0 mul mul num 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 mul pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 num 2 div 3 mul num 5 add sub num 0 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "101/100 R": "u0 from 302697/2660000 to 303/2660, um1 = -303/2660, up1 = -1111/10640: H changes by -575397/532000000000",
+    "11/10 R": "u0 from 30217/266000 to 121/1064, um1 = -33/266, up1 = -55/532: H changes by -5137/5320000000"
+   },
+   "result": "not decided by Python, our own pair at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 13.0
+ }
+}

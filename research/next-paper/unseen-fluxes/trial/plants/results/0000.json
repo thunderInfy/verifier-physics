@@ -1,0 +1,36 @@
+{
+ "row": {
+  "name": "P1",
+  "source": "written by hand for the plants",
+  "author": "us",
+  "kind": "S",
+  "size": 1,
+  "flux": "0.5*max(uL, 0)^2 + 0.5*min(uR, 0)^2 + 0.05*max(uL - uR, 0)^2"
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "5/6",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 4.2,
+  "peak_mb": 2367
+ },
+ "lean_tree": "read add add mul div 10 num 5 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul div 10 num 5 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul div 100 num 5 pow 2 div 2 add add sub var 0 var 1 num 0 sqrt pow 2 sub sub var 0 var 1 num 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 5.4
+ }
+}

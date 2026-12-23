@@ -1,0 +1,33 @@
+{
+ "row": {
+  "name": "I059",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "((1/2) * (2*0.5*max(min(0, uR)^2, max(0,uL)^2) + 0.6*(max(uL,0)^2 - max(0, uR)^2))*2 - 1/2*min(0, uL)^2) / 2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "extra-neg"
+  ],
+  "fails_at": "-1"
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "inconsistent",
+  "reason": "the Lean program proved that the numerical flux is not consistent, F(u, u) = u^2/2 fails",
+  "exit": 1,
+  "seconds": 6.9,
+  "peak_mb": 2401
+ },
+ "lean_tree": "read div 2 sub mul mul div 2 num 1 add mul mul num 2 div 10 num 5 div 2 add add pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 sqrt pow 2 sub pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 mul div 10 num 6 sub pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 num 2 mul div 2 num 1 pow 2 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "fails at u = -1",
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

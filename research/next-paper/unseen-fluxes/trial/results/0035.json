@@ -1,0 +1,55 @@
+{
+ "row": {
+  "name": "B036",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(5/3)*(2*max(0, uL) * max(0, uL) - max(0, uR)^2 * 2)/2 + (min(0, uR)^2 -min(uL, 0)^2)*3/(2*2) + (abs(uL) + abs(uR)) * (2*uL - 2*uR)/2 + (uL - uR) * abs(0.5*(-2*uR + 2*uL))/4 + 2*(uL- uR) * max(0, max(uR, uL))+ 1/5*abs(uL - uR)*(uL - uR) + 0.4*max(0, max(uL, uR))*(-uR + uL) + (3/5)*1/2*((-uR+ uL) * (abs(uR)+abs(uL)) + 2*0.5*((1/2) * uL * uL + uR * uR*0.5))+ 3*(uL*abs(uL) - abs(uR)*uR)/5 +(-abs(uR) * uR+ uL * abs(uL))*2+ (min(0, uR)^2- min(uL, 0)^2)*2 / 3 +(((uR*uR)/4 + uL^2*0.25) +((uL) -uR)*max(abs(uR), abs(uL)) / 2)/(2*5) + ((1/2)*(2 * abs(uR)+ abs(uL)*2))*1/2*(-2*uR + uL*2) * 1.2 + (uL - uR)*abs(1/2*(-2*uR + 2*uL))*0.05 + ((min(0, uR)^2)*4 - 4*min(0, uL)^2)/4*0.25 + 1/5*(-(min(0, uL))^2 + min(uR, 0)^2) +(3/10)*((min(uR,0)*min(uR,0))/2 + (1/2)*max(0, uL) * max(0, uL))",
+  "kind": "M",
+  "size": 16,
+  "blocks": [
+   "rusanov-sum",
+   "split",
+   "rusanov",
+   "jump-abs-sum",
+   "jump-abs-sum",
+   "jump-abs-jump",
+   "sq-pos",
+   "sq-neg",
+   "jump-abs-jump",
+   "jump-max-pos",
+   "jump-abs-jump",
+   "own-abs",
+   "sq-neg",
+   "own-abs",
+   "jump-max-pos",
+   "sq-neg",
+   "sq-neg"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "15/841",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 20.5,
+  "peak_mb": 2698
+ },
+ "lean_tree": "read add add add add add add add add add add add add add add add add div 2 mul div 3 num 5 sub mul mul num 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 mul pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 num 2 div 4 mul sub pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 num 3 div 2 mul add sqrt pow 2 var 0 sqrt pow 2 var 1 sub mul num 2 var 0 mul num 2 var 1 div 4 mul sub var 0 var 1 sqrt pow 2 mul div 10 num 5 add sub num 0 mul num 2 var 1 mul num 2 var 0 mul mul num 2 sub var 0 var 1 div 2 add add num 0 div 2 add add var 1 var 0 sqrt pow 2 sub var 1 var 0 sqrt pow 2 sub num 0 div 2 add add var 1 var 0 sqrt pow 2 sub var 1 var 0 mul mul div 5 num 1 sqrt pow 2 sub var 0 var 1 sub var 0 var 1 mul mul div 10 num 4 div 2 add add num 0 div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 sqrt pow 2 sub num 0 div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 add sub num 0 var 1 var 0 mul div 2 mul div 5 num 3 num 1 add mul add sub num 0 var 1 var 0 add sqrt pow 2 var 1 sqrt pow 2 var 0 mul mul num 2 div 10 num 5 add mul mul div 2 num 1 var 0 var 0 mul mul var 1 var 1 div 10 num 5 div 5 mul num 3 sub mul var 0 sqrt pow 2 var 0 mul sqrt pow 2 var 1 var 1 mul add sub num 0 mul sqrt pow 2 var 1 var 1 mul var 0 sqrt pow 2 var 0 num 2 div 3 mul sub pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 num 2 div 10 add add div 4 mul var 1 var 1 mul pow 2 var 0 div 100 num 25 div 2 mul sub var 0 var 1 div 2 add add sqrt pow 2 var 1 sqrt pow 2 var 0 sqrt pow 2 sub sqrt pow 2 var 1 sqrt pow 2 var 0 mul mul div 2 mul mul div 2 num 1 add mul num 2 sqrt pow 2 var 1 mul sqrt pow 2 var 0 num 2 num 1 add sub num 0 mul num 2 var 1 mul var 0 num 2 div 10 num 12 mul mul sub var 0 var 1 sqrt pow 2 mul div 2 num 1 add sub num 0 mul num 2 var 1 mul num 2 var 0 div 100 num 5 mul div 4 sub mul pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 num 4 mul num 4 pow 2 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 100 num 25 mul div 5 num 1 add sub num 0 pow 2 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul div 10 num 3 add div 2 mul div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul mul div 2 num 1 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 4.8
+ }
+}

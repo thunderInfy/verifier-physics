@@ -1,0 +1,44 @@
+{
+ "row": {
+  "name": "B003",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "5*(1/2) * (-2*uR + uL*2)*max(abs(uL),abs(uR)) + max(max(0,uL)^2, min(0, uR)^2)/2",
+  "kind": "M",
+  "size": 1,
+  "blocks": [
+   "godunov-max",
+   "jump-max-abs"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "1/31",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 10.3,
+  "peak_mb": 2390
+ },
+ "lean_tree": "read add mul mul mul num 5 div 2 num 1 add sub num 0 mul num 2 var 1 mul var 0 num 2 div 2 add add sqrt pow 2 var 0 sqrt pow 2 var 1 sqrt pow 2 sub sqrt pow 2 var 0 sqrt pow 2 var 1 div 2 div 2 add add pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 sqrt pow 2 sub pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "101/100 R": "u0 from -101/3100 to -100899/3100000, um1 = 14443/446400, up1 = 14443/446400: H changes by -41678761/172980000000000",
+    "11/10 R": "u0 from -11/310 to -10989/310000, um1 = 121/3720, up1 = 121/3720: H changes by -1433377/576600000000"
+   },
+   "result": "not decided by Python, our own pair at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 25.2
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "row": {
+  "name": "B006",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4)*(uR*uR + uL*uL) + (uR - uL)*(-(3/8)*abs(max(0,2*uR + uL)))",
+  "kind": "F",
+  "size": 1,
+  "blocks": [
+   "any"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "unsupported",
+  "reason": "the Lean program read the file, but its solver does not support this form of the flux",
+  "exit": 0,
+  "seconds": 8.7,
+  "peak_mb": 2332
+ },
+ "lean_tree": "read add mul div 4 num 1 add mul var 1 var 1 mul var 0 var 0 mul sub var 1 var 0 sub num 0 mul div 8 num 3 sqrt pow 2 div 2 add add num 0 add mul num 2 var 1 var 0 sqrt pow 2 sub num 0 add mul num 2 var 1 var 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,883 @@
+[
+ {
+  "name": "B001",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.75*(-2*(max(uR,0))^2+2 * max(uL,0)*max(uL,0))/(1/0.5)+max(-min(0,uR),max(uL,0))^2*0.5",
+  "kind": "S",
+  "size": 1,
+  "blocks": [
+   "godunov-square",
+   "sq-pos"
+  ]
+ },
+ {
+  "name": "B002",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(2*(min(uR, 0) * min(uR, 0)/2 + 0.5*max(0, uL)^2) + 5*(-min(0, uL)^2 + min(uR, 0)^2)/2^2)/2",
+  "kind": "S",
+  "size": 1,
+  "blocks": [
+   "split",
+   "sq-neg"
+  ]
+ },
+ {
+  "name": "B003",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "5*(1/2) * (-2*uR + uL*2)*max(abs(uL),abs(uR)) + max(max(0,uL)^2, min(0, uR)^2)/2",
+  "kind": "M",
+  "size": 1,
+  "blocks": [
+   "godunov-max",
+   "jump-max-abs"
+  ]
+ },
+ {
+  "name": "B004",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/2*(uL-uR)*max(abs(uR),abs(uL))+((1/4)*uL^2+uR^2 / 2^2))+(uL-uR)*(max(0,max(-uL,-uR)))*0.5",
+  "kind": "M",
+  "size": 1,
+  "blocks": [
+   "rusanov",
+   "jump-max-neg"
+  ]
+ },
+ {
+  "name": "B005",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "max(0, max(uL, uR))*(uL - uR) + (1/2*(-uR + uL)*max(abs(uR), abs(uL)) + (uR^2*0.5 + 0.5 * uL*uL)/(1/0.5))",
+  "kind": "M",
+  "size": 1,
+  "blocks": [
+   "rusanov",
+   "jump-max-pos"
+  ]
+ },
+ {
+  "name": "B006",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4)*(uR*uR + uL*uL) + (uR - uL)*(-(3/8)*abs(max(0,2*uR + uL)))",
+  "kind": "F",
+  "size": 1,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B007",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/2 * (2*(3*max(0,uR)/4*(2 * uR - 2*uL) / 2)+ (uR^2 + uL*uL)/4*2)",
+  "kind": "F",
+  "size": 1,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B008",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/2)*(uR*2 - 2*uL)*max(0, uL*2+ uR) * 3/4 + (uR^2 * 0.5 + uL^2/2) / 2",
+  "kind": "F",
+  "size": 1,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B009",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4)*(max(0,uL)^2*2+2*min(uR,0)^2)/5+4/5 * max(max(0,uL),-min(uR,0))^2/2+0.5*max(0,uL-uR)^2",
+  "kind": "S",
+  "size": 2,
+  "blocks": [
+   "godunov-square",
+   "split",
+   "sq-jump"
+  ]
+ },
+ {
+  "name": "B010",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.5*max(min(0, uR)^2, max(uL, 0)^2) + 3/10*.5*(-2*max(0, uR) * max(0, uR) + max(uL, 0)^2*2) + 5*(-max(uR, 0)^2 +max(uL, 0)^2)/3",
+  "kind": "S",
+  "size": 2,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "sq-pos"
+  ]
+ },
+ {
+  "name": "B011",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/6) * ((1/4*uR^2 + uL^2*0.25) + (max(abs(uR), abs(uL))*(-2*uR +2*uL)/2)/2) + (-uR + uL)*max(0,max(-uL, -uR)) * 3/2 + 5/6*(0.25*(2 * min(0, uR)^2 + 2*max(0, uL)^2))",
+  "kind": "M",
+  "size": 2,
+  "blocks": [
+   "split",
+   "rusanov",
+   "jump-max-neg"
+  ]
+ },
+ {
+  "name": "B012",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/8) * (1/2)*max(-min(0,uR),max(0,uL))^2+(uL-uR)*abs(-uR+uL)/3+.875*(min(uR,0)^2/2+max(uL,0)^2*0.5)",
+  "kind": "M",
+  "size": 2,
+  "blocks": [
+   "split",
+   "godunov-square",
+   "jump-abs-jump"
+  ]
+ },
+ {
+  "name": "B013",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4)*(2*(0.25*(4*uL + 4*abs(uL))*uL*0.25 + (1/4) * uR*(-abs(uR) +uR)) + (0.5*max(0, uL)^2 + 0.5*min(0, uR)^2)*2+ max(abs(uR),abs(uL))*(uL - uR)/2)",
+  "kind": "M",
+  "size": 2,
+  "blocks": [
+   "split-abs",
+   "split",
+   "jump-max-abs"
+  ]
+ },
+ {
+  "name": "B014",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/2*(8*max((4 * uL - 2*uR)/2, 0) - 4*max(abs(uR), uR))*(2*uR-2*uL)/2 + ((1/2)*uL*uL + (1/2) * uR^2)/2",
+  "kind": "F",
+  "size": 2,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B015",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/2)*(-2*uL + 2 * uR)*(-abs(min(uL - uR, -uL))/2 - (max(abs(uL + 2 * uR), uL - uR))/5)/2 + 0.25*(uL^2 + uR*uR)",
+  "kind": "F",
+  "size": 2,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ {
+  "name": "B016",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": ".25*(4*(-uL+uR)*(-max(uR,uR)+1.5*abs(uR-uL))+4*(uR^2+uL^2)/(1/0.25))",
+  "kind": "F",
+  "size": 2,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B017",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(12*1/4*(-min(0, uL)*min(0, uL)*4 + 4*min(0, uR)^2)+ 4*(-2*max(0, uR)^2 + 2 * max(uL,0)^2)/2 + 2*(max(uL, 0)^2/2 + min(0, uR) * min(0, uR)*0.5) + (2*max(uL, 0)^2 - 2*max(uR, 0)^2)/2*3 / 2 + max(0,1/4*(-4*uR + 4*uL))*max(0,1/4*(-4*uR + 4*uL))/2)/2",
+  "kind": "S",
+  "size": 4,
+  "blocks": [
+   "split",
+   "sq-jump",
+   "sq-neg",
+   "sq-pos",
+   "sq-pos"
+  ]
+ },
+ {
+  "name": "B018",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(min(uR,0)^2 - min(0, uL)^2) + max(max(0, uL), -min(0, uR))*max(max(0, uL), -min(0, uR))/2/4 +max(max(uL,0)^2,min(uR, 0)^2)/2/(2*2) + (1/2) * max(max(0, uL)^2, min(uR, 0)^2)/2^2+(min(0, uR)^2/2 + 0.5*max(0, uL)^2) * 0.25",
+  "kind": "S",
+  "size": 4,
+  "blocks": [
+   "split",
+   "godunov-max",
+   "godunov-square",
+   "godunov-max",
+   "sq-neg"
+  ]
+ },
+ {
+  "name": "B019",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": ".1*((uL^2 * 0.25 + 0.25 * (uR^2)) + 1/2*(2*uL- 2*uR)*max(abs(uL), abs(uR))/2) + max(0,max(uR, uL)) * (uL - uR)*1.2 +(2*(abs(uL) + abs(uR)) * (4*uL -4*uR) / 4 + 4*(uL * uL / 4+ (uR)*(uR)*0.25))/4*0.3 + (2/5)*(abs(uR) + abs(uL))*(-uR + uL) + (3/5) * ((1/2)*max(0, uL)^2 + (min(uR, 0) * min(uR, 0))/2)",
+  "kind": "M",
+  "size": 4,
+  "blocks": [
+   "split",
+   "rusanov",
+   "rusanov-sum",
+   "jump-abs-sum",
+   "jump-max-pos"
+  ]
+ },
+ {
+  "name": "B020",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(uL - uR)*max(0, max(uL, uR)) * 0.5 + 3*((1/4)*(4*((1/4)*uR^2 + uL^2*0.25) + 2*max(abs(uR), abs(uL))*(-uR + uL)))/7 + (1/2*max(0, uL)*max(0, uL) + min(0, uR)*min(0, uR) * 0.5)/7 + (1/2)*max(abs(uL),abs(uR))*(uL - uR) + (uL*(uL+ abs(uL)) + uR*(-abs(uR) + uR))/4*3/7",
+  "kind": "M",
+  "size": 4,
+  "blocks": [
+   "rusanov",
+   "split-abs",
+   "split",
+   "jump-max-pos",
+   "jump-max-abs"
+  ]
+ },
+ {
+  "name": "B021",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(4 * (-max(0, uR)^2+ max(uL,0)*max(uL,0)) + ((-4*uR*abs(uR)+ abs(uL)*uL*4)/2^2)*6 +(1/2)*(max(min(uR, 0)^2, max(0, uL)^2))*4 +(uL -uR)*max(0, max(-uL,-uR))/0.75+4 * max(max(uL, uR), 0)*(4*uL- 4*uR)/(1/0.25) / 5)/2^2",
+  "kind": "M",
+  "size": 4,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "jump-max-neg",
+   "own-abs",
+   "jump-max-pos"
+  ]
+ },
+ {
+  "name": "B022",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.5*(2*(1/4)*(-4 * uL + uR*4)*(-1/4*(max(0, uL + uR)) - max(max(uR, 0), 0)/2 - max(-uL,-uL) - abs(uL - 2*uR)*0.3) +2*((1/4) * uL^2 + uR*uR*0.25))",
+  "kind": "F",
+  "size": 4,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ {
+  "name": "B023",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(2*(-max(-uR+uL,-uR+2*uL)*16/5-4*max(-uL,0)-2*abs(uL)-(-uR)*20) / (2*2)*(1/2)*(2*(uR)-2*(uL))+2*(uL^2+uR*uR)/4)/2",
+  "kind": "F",
+  "size": 4,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B024",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(-abs(abs(uL + 2*uR))*3/(1/0.2) - 3*max(uL- 2*uR,0) / 10 - max(uR + 2*uL, -uR+ 2*uL) * 3 - 3 * max(min(0, -uR), 0)/5)*(uR*4 - uL*4)/4+ (.25 * uL^2 + .25*uR^2)",
+  "kind": "F",
+  "size": 4,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ {
+  "name": "B025",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4)*max(0, (1/2)*(-2*uR+2*uL))^2 + (-max(uR, 0)^2 + max(uL, 0)^2) * 0.5 + (-min(uL, 0)^2 + min(uR, 0)^2)/5+max(min(0,uR)^2, max(0, uL)^2)/2 + max(0, 0.5 * (-2*uR + 2*uL))^2/(2*2) + 4*(max(0, uL)^2 - max(0, uR)^2) / 5 + max(0, -uR + uL)^2/1.6 + 0.25*(-max(0, uR)^2 + (max(uL, 0)^2))+ 2/5*(4*max(0, uL)^2 - 4*max(0, uR)^2)/4",
+  "kind": "S",
+  "size": 8,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "sq-pos",
+   "sq-jump",
+   "sq-neg",
+   "sq-jump",
+   "sq-jump",
+   "sq-pos",
+   "sq-pos"
+  ]
+ },
+ {
+  "name": "B026",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/4*(2*max(0,-uR+uL)*max(0,-uR+uL)+1.6*max(0,-uR+uL)^2+(max(uL,0)^2-max(uR,0)^2)+12*max(0,(1/4)*(-4*uR+4*uL))^2+12/5*0.25*(min(0,uR)^2*2+2*max(uL,0) * max(uL,0))+2*(max(uL,0)^2 * 2-2*max(uR,0)*max(uR,0))/2+0.4*max(max(uL,0)^2,min(0,uR)^2)/2+2/5*max(max(uL,0),-min(uR,0))*max(max(uL,0),-min(uR,0)) * 0.5+max(-min(uR,0),max(0,uL))*max(-min(uR,0),max(0,uL)) * 0.5*4/5)",
+  "kind": "S",
+  "size": 8,
+  "blocks": [
+   "godunov-max",
+   "godunov-square",
+   "godunov-square",
+   "split",
+   "sq-pos",
+   "sq-jump",
+   "sq-pos",
+   "sq-jump",
+   "sq-jump"
+  ]
+ },
+ {
+  "name": "B027",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4*(2*(-2*uR+2*uL)/2*max(abs(uL),abs(uR))+(0.25*uR^2+0.25*uL * uL)*4) / 0.75+(uL-uR)*abs(uL-uR)+max(0,max(-uR,-uL))*(-uR+uL)*8+(1/2)*(-2*max(uR,0)*max(uR,0)+2 * max(0,uL)*max(0,uL))*4.8+(max(0,uL) * max(0,uL)-max(uR,0)^2) * 12+((abs(uL))+(abs(uR)))*(1/4)*(uL*4-4*uR)+20*(abs(uL)+abs(uR))*(-uR+uL)+8/3*(1/2)*max(max(0,uL)^2,min(0,uR)^2)+(24/5)*(-(uR)*abs(uR)+abs(uL)*uL)) / 4",
+  "kind": "M",
+  "size": 8,
+  "blocks": [
+   "rusanov",
+   "godunov-max",
+   "sq-pos",
+   "jump-abs-jump",
+   "jump-abs-sum",
+   "own-abs",
+   "sq-pos",
+   "jump-abs-sum",
+   "jump-max-neg"
+  ]
+ },
+ {
+  "name": "B028",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/2*((2/5)*(abs(uL)*uL-abs(uR)*uR)+.3*(-uR+uL) * max(max(uL,uR),0)+2*(min(uR,0)^2-min(0,uL)^2)+(max(0,uL) * max(0,uL)+min(uR,0)^2)/2+12*max(0,max(-uR,-uL))*(-uR+uL)+(max(0,uL)^2-max(0,uR)^2)+(-min(0,uL)*min(0,uL)+min(uR,0)^2) * 3/2+0.5 * max(max(uL,0),-min(0,uR))^2*0.5+0.5*(uL*(2*uL+2*abs(uL))/2 * 0.5+(-abs(uR)+uR)*uR/2)/2)",
+  "kind": "M",
+  "size": 8,
+  "blocks": [
+   "godunov-square",
+   "split",
+   "split-abs",
+   "sq-neg",
+   "jump-max-neg",
+   "sq-neg",
+   "sq-pos",
+   "jump-max-pos",
+   "own-abs"
+  ]
+ },
+ {
+  "name": "B029",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/2*(8*max(1/4 * (4*uL - 4*uR), 0)^2+ 3 * (uL - uR)*abs(uL - uR) / (1/0.2) + (8/7)*(((2*uL - 2*uR)/2*max(abs(uR),abs(uL)))/2+((1/4)*uR^2 +uL^2/4)) + max(uL- uR,0)*(uL - uR) + 5*max(0, uL - uR)^2 +(4/7)*.5*((1/4) * (uR * uR + uL^2)*2+ max(abs(uL), abs(uR))*(uL - uR)) + 2/7*((uL - uR)*(abs(uR)+ abs(uL))/2 + .25*(uR^2 + uL*uL)) + max(0, (4*uL - 4 * uR)/4)^2*4/5 + 2*max(max(-uL, -uR), 0)*0.25*(-4*uR + 4*uL))",
+  "kind": "M",
+  "size": 8,
+  "blocks": [
+   "rusanov",
+   "rusanov",
+   "rusanov-sum",
+   "sq-jump",
+   "jump-pos-jump",
+   "sq-jump",
+   "jump-abs-jump",
+   "sq-jump",
+   "jump-max-neg"
+  ]
+ },
+ {
+  "name": "B030",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/2*((uR*uR/4 +0.25*uL*uL)*2 + 2*(-uL + uR) * (-.6*max(uR * 2 + uL,abs(-uL)) - abs(max(-uL,uR))/3 - 0.8*abs(-2*uR +uL)- abs(1/2 * (-2 * uR+ uL*4)) - max((4*uL + uR * 4)/4, -uL) / 5 - abs(max(2*uR + uL, 0)) * 3/(1/0.2) -abs(abs(-uR))/(1/0.5) - max(0, uR + uL)*0.5))",
+  "kind": "F",
+  "size": 8,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ {
+  "name": "B031",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.5*(2*(abs(2*uL-uR)+max(abs((uR*2+4*uL)/2),0)/(2*2)+6 * min(uL,-2*uR+uL)-3*abs(max((8*uL+4 * uR)/4,uL+uR))/4+2/5 * max((2*uL-2*uR) / 2,1/4*(4*uL+uR*4))+3*min((-4*uR+8*uL)/4,uL+uR*2)+0.2*abs(uR-uL)+4*max(uR-uL,0)/3)*(uR-uL)+2*(uR^2 / 4+0.25*uL^2))",
+  "kind": "F",
+  "size": 8,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B032",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(2 * (uL*uL/2^2+uR^2/4)+2*(-3*abs(-uR)-5*abs(uL+uR)-.4 * max(0,(-4*uR+4*uL) / 4)-4*max(-uL,uL-2*uR)-max(-uR+uL,0) * 2 / 3-8*max(1/2*(uL * 2-2*uR),-uL)-max(max(-uR+2*uL,uL-2*uR),0)/0.4-3*abs(uL * 2+uR)/5)/2 * (-uL*4+4*uR)/(1/0.25))/2",
+  "kind": "F",
+  "size": 8,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ {
+  "name": "B033",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.5*.5*(-2*min(uL,0)*min(uL,0)+2*(min(uR,0))^2)+0.25*(4*min(uR,0)^2-4*min(uL,0)^2)+5*0.5*(-min(uL,0)^2*2+2*min(0,uR)^2)+(-max(0,uR)^2+max(uL,0)^2) / 5+(1/4)*(4*max(uL,0)^2-max(uR,0)^2 * 4)*2/3+(3/5)*max(-uR+uL,0)*max(-uR+uL,0)+(min(uR,0)^2-min(0,uL)^2)*2+max(-uR+uL,0)^2*0.125+0.25 * (-max(0,uR)^2+max(uL,0)^2)+(3/2)*(max(0,uL)^2-(max(0,uR)*max(0,uR)))+(5/4)*(-max(uR,0)^2+(max(0,uL))^2)+max(min(0,uR)^2,max(uL,0)^2)*0.5 / 2.4+(7/12)*0.5*max(min(uR,0)^2,max(uL,0)^2)+5 * (-min(0,uL)^2+min(0,uR)^2)+4/3*(-min(uL,0)^2+min(0,uR)*min(0,uR))+4 * max(uL-uR,0) * max(uL-uR,0)+0.1*(-min(uL,0)*min(uL,0)+min(0,uR)^2)",
+  "kind": "S",
+  "size": 16,
+  "blocks": [
+   "godunov-max",
+   "godunov-max",
+   "sq-jump",
+   "sq-pos",
+   "sq-neg",
+   "sq-pos",
+   "sq-pos",
+   "sq-jump",
+   "sq-jump",
+   "sq-neg",
+   "sq-neg",
+   "sq-neg",
+   "sq-neg",
+   "sq-pos",
+   "sq-pos",
+   "sq-neg",
+   "sq-neg"
+  ]
+ },
+ {
+  "name": "B034",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.4*(max(uL,0)*max(uL,0)-max(uR,0)^2)+3/5*.5*(2*min(uR,0)^2-2*min(uL,0)^2)+(1/3)*0.5*max(max(0,uL)^2,min(uR,0)^2)+(-max(0,uR)^2+max(uL,0) * max(uL,0))/2+(2*(max(uL,0))^2-2*max(uR,0)^2) / 2/10+1/2*(-2*min(uL,0)^2+2*min(uR,0)^2) / 4+5*(-min(uL,0)^2+min(uR,0)^2)+2*(min(0,uR)*min(0,uR)-min(uL,0) * min(uL,0))/5+3 * (-min(0,uL)^2+min(0,uR)^2)+2.5*((max(uL,0)^2)-max(uR,0)*max(uR,0))+(1/3)*(-min(uL,0) * min(uL,0)+min(uR,0)^2)+(2/3)*(min(0,uR)^2+max(uL,0)^2)/2+(5/3)*max(uL-uR,0)*max(uL-uR,0)+2*(min(uR,0)*min(uR,0)-min(uL,0)^2)+0.125*(max(uL,0)*max(uL,0)-max(uR,0)^2)+5 * (-max(0,uR)^2+max(uL,0)^2)/2+max(0,(1/2) * (-2*uR+2*uL))*max(0,(1/2) * (-2*uR+2*uL))*0.75",
+  "kind": "S",
+  "size": 16,
+  "blocks": [
+   "split",
+   "godunov-max",
+   "sq-pos",
+   "sq-neg",
+   "sq-neg",
+   "sq-pos",
+   "sq-jump",
+   "sq-neg",
+   "sq-neg",
+   "sq-pos",
+   "sq-pos",
+   "sq-jump",
+   "sq-neg",
+   "sq-pos",
+   "sq-neg",
+   "sq-pos",
+   "sq-neg"
+  ]
+ },
+ {
+  "name": "B035",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.375 * max(-uR + uL,0)^2 + max(max(-uL, -uR), 0) * (-2*(uR) + 2*uL) / 2/2 + 3*max(uL - uR, 0)^2 / (1/0.2) + (1/4)*(2 * (abs(uR)*2 + 2*abs(uL))/2*(-uR + uL) + 4*(uR^2/(1/0.5) + uL^2/2)/2) / 4 + 0.1*max(0, max(-uR, -uL))*(uL - uR) + (1/4) * (1/2*max(abs(uR), abs(uL))*(-uR + (uL)) +(0.5 * uL^2 + uR*uR/2) / 2) + 0.4*1/2 * (2*uL - uR*2)*max(uL- uR,0) + max(-min(uR, 0), max(uL, 0))^2/(1/0.5) / (2*2) + (uL -uR) * max(abs(uR), abs(uL))/5+(min(uR, 0)*min(uR, 0) -min(uL, 0)^2)*2 + 6*(-2*uR + 2*uL)/2*max(0,max(-uR, -uL))/5 +(-uR +uL) * max(0, max(uL, uR))*5 / 8 +(max(abs(uR), abs(uL))*(uL - uR)/2 + (uL^2/4+ 1/4 * uR^2))*0.25 + (uL - uR) * max(max(-uR, -uL), 0) * 0.2 +4*(-abs(uR)*uR + uL*abs(uL))/(1/0.2) + 0.3*max(-uR + uL, 0)*max(-uR + uL, 0) + max(uL -uR,0) * (2 * uL - 2*uR)/2/2.5",
+  "kind": "M",
+  "size": 16,
+  "blocks": [
+   "godunov-square",
+   "rusanov",
+   "rusanov-sum",
+   "rusanov",
+   "jump-pos-jump",
+   "jump-max-pos",
+   "jump-max-neg",
+   "jump-max-neg",
+   "sq-jump",
+   "sq-jump",
+   "jump-max-neg",
+   "jump-pos-jump",
+   "sq-jump",
+   "jump-max-neg",
+   "jump-max-abs",
+   "sq-neg",
+   "own-abs"
+  ]
+ },
+ {
+  "name": "B036",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(5/3)*(2*max(0, uL) * max(0, uL) - max(0, uR)^2 * 2)/2 + (min(0, uR)^2 -min(uL, 0)^2)*3/(2*2) + (abs(uL) + abs(uR)) * (2*uL - 2*uR)/2 + (uL - uR) * abs(0.5*(-2*uR + 2*uL))/4 + 2*(uL- uR) * max(0, max(uR, uL))+ 1/5*abs(uL - uR)*(uL - uR) + 0.4*max(0, max(uL, uR))*(-uR + uL) + (3/5)*1/2*((-uR+ uL) * (abs(uR)+abs(uL)) + 2*0.5*((1/2) * uL * uL + uR * uR*0.5))+ 3*(uL*abs(uL) - abs(uR)*uR)/5 +(-abs(uR) * uR+ uL * abs(uL))*2+ (min(0, uR)^2- min(uL, 0)^2)*2 / 3 +(((uR*uR)/4 + uL^2*0.25) +((uL) -uR)*max(abs(uR), abs(uL)) / 2)/(2*5) + ((1/2)*(2 * abs(uR)+ abs(uL)*2))*1/2*(-2*uR + uL*2) * 1.2 + (uL - uR)*abs(1/2*(-2*uR + 2*uL))*0.05 + ((min(0, uR)^2)*4 - 4*min(0, uL)^2)/4*0.25 + 1/5*(-(min(0, uL))^2 + min(uR, 0)^2) +(3/10)*((min(uR,0)*min(uR,0))/2 + (1/2)*max(0, uL) * max(0, uL))",
+  "kind": "M",
+  "size": 16,
+  "blocks": [
+   "rusanov-sum",
+   "split",
+   "rusanov",
+   "jump-abs-sum",
+   "jump-abs-sum",
+   "jump-abs-jump",
+   "sq-pos",
+   "sq-neg",
+   "jump-abs-jump",
+   "jump-max-pos",
+   "jump-abs-jump",
+   "own-abs",
+   "sq-neg",
+   "own-abs",
+   "jump-max-pos",
+   "sq-neg",
+   "sq-neg"
+  ]
+ },
+ {
+  "name": "B037",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "((-uR + uL)*1/2*(2*abs(uR)+2*abs(uL)) + 1.2*(uL- uR)*(4*abs(uL) +4*abs(uR))/2^2 + 10 * (uL - uR)*(max(-uR + uL, 0)) + 10*(-uR + uL)*max(abs(uL), abs(uR)) + 1/2*1/4*(4*uL - 4*uR) * abs(-uR + (uL)) + 12/5 * (min(0,uR) * min(0,uR) - min(uL,0)^2) + (-min(uL, 0)^2 + (min(uR, 0)*min(uR, 0)))/0.625 + 0.5*(uL*2 - 2*uR)*max(-uR+ uL,0)*10 +(min(0, uR) * min(0, uR) + max(uL, 0)^2)/2/5 +0.1*(1/4)*(-4*uR + 4 * uL)*max(abs(uR), abs(uL)) + 12*0.5*(-2*max(uR, 0)*max(uR, 0) + max(uL, 0)^2*2) + 3*abs(0.5 * (uL*2- uR*2))*(-4*uR + 4*uL)/4 + 9*(max(uL,0)^2 / 2 + 1/2*min(0, uR)*min(0, uR)) / 5 + 2 * (-uR+ uL) * abs((-4*uR + 4*uL) / (2*2)) + 0.8*((max(0, uL))^2 - max(uR, 0)^2) + max(uL - uR, 0)*(-uR+ uL) + (8/3)*0.5*(-min(0,uL) * min(0,uL)*2 + 2 * min(uR, 0)*min(uR, 0)))/2",
+  "kind": "M",
+  "size": 16,
+  "blocks": [
+   "split",
+   "split",
+   "jump-abs-jump",
+   "sq-neg",
+   "sq-pos",
+   "sq-pos",
+   "sq-neg",
+   "sq-neg",
+   "jump-abs-sum",
+   "jump-pos-jump",
+   "jump-max-abs",
+   "jump-pos-jump",
+   "jump-abs-sum",
+   "jump-abs-jump",
+   "jump-abs-jump",
+   "jump-pos-jump",
+   "jump-max-abs"
+  ]
+ },
+ {
+  "name": "B038",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "((-uL+uR)*(3*(uL+uR*2)/(1/0.125)+min(uR+uL,(4*uR-4*uL)/4)*0.6-(max(max((4*uR+8 * uL)/4,0),(uR)+uL))*3+max(uL+uR,uL) * 0.1+2 * max(abs(0.25*(8*uL+uR*4)),-uL)+(-uR+2*uL)*3+max(uL+2*uR,(2*uL-2*uR)/2)*5+(3/8)*max(min(0,-uL),-uR)+3 * min(max(0,-uL),(1/2) * (2*uR-2*uL))-abs(min((2*uL-2*uR)/2,-uL)) / 2-0.8 * max(-uR,max(0,(1/2) * (-uR*4+2*uL)))+5*1/2*(-2*uL+2*uR)-5*abs(uL-2*uR)-max(abs(-uR),-uL)/1.25-(3/8)*min(0,uR+2*uL)-abs(-uL)/0.75)*2+2*(0.25*uL^2+uR*uR/4))/(1/0.5)",
+  "kind": "F",
+  "size": 16,
+  "blocks": [
+   "any"
+  ]
+ },
+ {
+  "name": "B039",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(4*(-max(uR,uL)/1.6-abs(-uL)/(2*5)-abs(-uR+uL) / 8-max(max(-uR,uL),0)-(3/4)*abs(uL-uR)-4*max(min(0,1/2*(2*uR-uL*2)),0)-(1/5)*max(uR-uL,max(0.25*(8*uR+4*uL),0))-(3/2)*max(-(uL),uR)-0.4*abs(uR)-3 * max(0.5*(-2*uL+2*uR),-uR)-max(-uR,0) * 5-4/3*max(1/2*(-uR*2+2*uL),uL)-3 * (max(0,(4*uL+4*(uR)) / 4))/10-6/5*abs(min(0,(-uR*8+uL*4)/2^2))-2*max(max(-uR,-uR*2+uL),uR)-.25*max(uR-uL,max(0.25*(-uR*8+uL*4),uL+uR*2)))*(2 * uR-2*uL)/2+4 * (1/4*uL*uL+(1/4)*uR*uR))/2^2",
+  "kind": "F",
+  "size": 16,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ {
+  "name": "B040",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4)*((uR^2/2 + 1/2*uL * uL)/2*4+ 4*(.5 * (-2*uL+ 2*uR)*0.5*(-1/10*abs((1/4)*(uL*4 - 4 * uR))- 4*abs(uR)- max(uR + uL*2,uL)*0.4 - 1/5 * abs(uR + uL) - max(abs((uL*8 + 4*uR) / (2*2)), uR)*0.4 - max(uR, -(uL))*2 - abs((2*uR + uL*2)/2) - 6*max(max(2*uL + uR, uL -uR*2), -2*uR +uL)- abs(-uR) / 5 -2*max(0, abs(uL- 2 * uR)) - 2*abs(max(0,uL - uR*2)) - 8*abs(-uR + 2 * uL) - abs(max(uR- uL, uR)) -max(-uR, (-4*(uR) +8*uL)/4)*4 - 2 * max(uR + uL, uR - uL) - 4*max(-uR, uL - uR*2))))",
+  "kind": "F",
+  "size": 16,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ {
+  "name": "I041",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(0.5 * max(min(0, uR)^2, max(uL, 0)^2) + (max(0, uL)^2 -max(uR, 0)^2)*0.2)*1.1",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "scaled"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I042",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.3*uL^2+(max(max(-uL,-uR),0)*(2 * uL-2*uR) / 2*5/8+((-(uR)*4+4 * uL)/4*max(abs(uL),abs(uR))/2+(uR^2+uL^2)/4))",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "rusanov",
+   "jump-max-neg",
+   "extra-square"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I043",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "-1/5*uR*uL + (3*(0.5*max(min(0, uR)^2, max(uL, 0)^2)) / 5 + 1.25 * max((1/4)*(-4*uR + 4*uL), 0)*max((1/4)*(-4*uR + 4*uL), 0)+ (1/2)*max(min(uR, 0)^2, max(uL, 0)^2)*2/5)",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-max",
+   "godunov-max",
+   "sq-jump",
+   "extra-product"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I044",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(4*(3*(min(uR, 0)*min(uR, 0) - min(uL, 0)*min(uL, 0))/2 + (1/2)*max(-min(uR, 0), max(0,uL))^2) + 12*max(0, uR) * max(0, uR)) / 4",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-square",
+   "sq-neg",
+   "extra-pos"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I045",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(-min(0, uL)^2/2 + 4 * (max(max(uL, uR), 0)*(uL - uR) / 8 + 0.5*((abs(uL)*4 +4*abs(uR))/(1/0.25)*(2*uL -2*uR)/2 / 2 +(0.25*uL^2+ uR^2/4)) +(1/2)*0.25*(4*1/2*(uR^2/(1/0.5) + uL^2/2) + 2*(max(abs(uR), abs(uL))) * (uL - uR))))/2^2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "rusanov-sum",
+   "rusanov",
+   "jump-max-pos",
+   "extra-neg"
+  ],
+  "fails_at": "-1"
+ },
+ {
+  "name": "I046",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/2)*(2*(4*(max(uL,0)^2+min(0,uR)^2)/2+4*1/2*(min(uR,0)*min(uR,0)*2-min(uL,0)^2*2))/4+abs(uL)*uR * 4)",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "split",
+   "sq-neg",
+   "extra-abs"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I047",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "max(abs(uL), abs(uR))*(-uR +uL)*4/3 + min(min(uR, 0)^2, max(0, uL)^2) / 2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "min-form"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I048",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(((-abs(uR)+ uR) * uR/4 + (4*abs(uL) + uL*4)/4*uL/4)*2+.5*(-max(uR, 0)^2*2 + max(uL,0)*max(uL,0)*2)/2 + 10*0.5*(-2*min(0, uL)^2 + min(uR, 0) * min(uR, 0)*2))/(1/0.5)*9/(2*5)",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "split-abs",
+   "sq-pos",
+   "sq-neg",
+   "scaled"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I049",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "-5/3*uL^2+(2*(max(0,uL)^2-max(0,uR)^2)/5+(max(max(0,uL),-min(uR,0))^2)/2+max(0,-uR+uL)^2 * 0.8)",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-square",
+   "sq-pos",
+   "sq-jump",
+   "extra-square"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I050",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(-uL*uR*0.8 + 2*((max(uL, 0)^2 - max(0,uR)*max(0,uR))*0.6 + max(-min(0,uR), max(0, uL))^2/2))/2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-square",
+   "sq-pos",
+   "extra-product"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I051",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(4*(3/10*(abs(uR)+abs(uL))*((-uR*2+2*uL)/2)+(2*max(0,uL)^2+min(uR,0)^2*2)/2^2+1.2*(-max(uR,0)^2+max(0,uL)^2))+(16/3)*max(0,uR)^2)/4",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "split",
+   "jump-abs-sum",
+   "sq-pos",
+   "extra-pos"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I052",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1.25*min(0,uL)^2 + ((2*(1/2)*(uR*uR/2 + 1/2*uL^2) + 0.5*(abs(uL)*2+ 2*abs(uR))*(uL - uR))/2/3 +3/4*(abs(uL)*uL - abs(uR) * uR) + 2*(max(0, uL)*max(0, uL) + min(0, uR)^2)/2/3)",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "rusanov-sum",
+   "split",
+   "own-abs",
+   "extra-neg"
+  ],
+  "fails_at": "-1"
+ },
+ {
+  "name": "I053",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.25*(4*(0.5*max(max(uL, 0)^2, min(uR, 0)^2)/5+ (-uR + uL)*(abs(uL) + abs(uR))+ max(max(0, uL),-min(uR, 0))^2/2*4/5) - 16*uR*abs(uL))",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-max",
+   "godunov-square",
+   "jump-abs-sum",
+   "extra-abs"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I054",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "abs((1/2)*(2*uL -uR*2))*(-uR + uL)*0.4 + min(max(0, uL)^2, min(uR, 0)^2)/2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "min-form"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I055",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "0.95 * ((1/2)*(2*((min(0,uR))^2-min(0,uL)*min(0,uL))+4*(2*min(uR,0) * min(uR,0)+2 * max(uL,0)*max(uL,0))/4 / 3+(2/3)*(1/2) * max(max(uL,0)^2,min(uR,0)^2)))",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-max",
+   "split",
+   "sq-neg",
+   "scaled"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I056",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "-uL^2/2 +(11*0.5 * (min(uR, 0)^2 + max(0, uL)^2)/10 + 3*max(0,max(uR, uL))*1/4*(-4*uR + uL*4)/10 + ((uR- abs(uR))*uR + uL*(uL + (abs(uL))))/4*9/10) / 2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "split-abs",
+   "split",
+   "jump-max-pos",
+   "extra-square"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I057",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "((1/4)*(.25*(-4*abs(uR) +uR*4) * uR + uL * (4 * uL+ 4*abs(uL))/4) +(-uR * 4 + uL*4) / (2*2)*max(abs(uR), abs(uL)) / 2.5 + max(min(uR,0)^2, max(0, uL)^2)/2)/2 +(uL*uR)*0.4",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "split-abs",
+   "godunov-max",
+   "jump-max-abs",
+   "extra-product"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I058",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "-5*(max(uR,0))^2/3+(0.8 * (max(0,uL)^2-max(uR,0)^2)+2*(1/2)*max(max(0,uL)^2,min(uR,0)^2))/2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "extra-pos"
+  ],
+  "fails_at": "1"
+ },
+ {
+  "name": "I059",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "((1/2) * (2*0.5*max(min(0, uR)^2, max(0,uL)^2) + 0.6*(max(uL,0)^2 - max(0, uR)^2))*2 - 1/2*min(0, uL)^2) / 2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "extra-neg"
+  ],
+  "fails_at": "-1"
+ },
+ {
+  "name": "I060",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "2*uR*abs(uL)/5 + (2*(min(uR, 0)^2 - min(0, uL)*min(0, uL)) + (1/2)*max(-min(0, uR), max(0, uL))^2)",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "godunov-square",
+   "sq-neg",
+   "extra-abs"
+  ],
+  "fails_at": "1"
+ }
+]

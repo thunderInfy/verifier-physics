@@ -1,0 +1,51 @@
+{
+ "row": {
+  "name": "B025",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(1/4)*max(0, (1/2)*(-2*uR+2*uL))^2 + (-max(uR, 0)^2 + max(uL, 0)^2) * 0.5 + (-min(uL, 0)^2 + min(uR, 0)^2)/5+max(min(0,uR)^2, max(0, uL)^2)/2 + max(0, 0.5 * (-2*uR + 2*uL))^2/(2*2) + 4*(max(0, uL)^2 - max(0, uR)^2) / 5 + max(0, -uR + uL)^2/1.6 + 0.25*(-max(0, uR)^2 + (max(uL, 0)^2))+ 2/5*(4*max(0, uL)^2 - 4*max(0, uR)^2)/4",
+  "kind": "S",
+  "size": 8,
+  "blocks": [
+   "godunov-max",
+   "sq-pos",
+   "sq-pos",
+   "sq-jump",
+   "sq-neg",
+   "sq-jump",
+   "sq-jump",
+   "sq-pos",
+   "sq-pos"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "10/133",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 17.0,
+  "peak_mb": 2531
+ },
+ "lean_tree": "read add add add add add add add add mul div 4 num 1 pow 2 div 2 add add num 0 mul div 2 num 1 add sub num 0 mul num 2 var 1 mul num 2 var 0 sqrt pow 2 sub num 0 mul div 2 num 1 add sub num 0 mul num 2 var 1 mul num 2 var 0 mul add sub num 0 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 10 num 5 div 5 add sub num 0 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 div 2 add add pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 sqrt pow 2 sub pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 4 pow 2 div 2 add add num 0 mul div 10 num 5 add sub num 0 mul num 2 var 1 mul num 2 var 0 sqrt pow 2 sub num 0 mul div 10 num 5 add sub num 0 mul num 2 var 1 mul num 2 var 0 div 5 mul num 4 sub pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 8 mul num 5 pow 2 div 2 add add num 0 add sub num 0 var 1 var 0 sqrt pow 2 sub num 0 add sub num 0 var 1 var 0 mul div 100 num 25 add sub num 0 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 4 mul div 5 num 2 sub mul num 4 pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 mul num 4 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "undecided",
+    "11/10 R": "undecided"
+   },
+   "own_pairs": {
+    "101/100 R": "u0 from 1801739/23940000 to 257651/3420000, um1 = 101/1330, up1 = -7171/95760: H changes by -47964799/318402000000000",
+    "11/10 R": "u0 from 30217/399000 to 121/1596, um1 = 11/133, up1 = -55/798: H changes by -174889/265335000000"
+   },
+   "result": "not decided by Python, our own pair at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 19.2
+ }
+}

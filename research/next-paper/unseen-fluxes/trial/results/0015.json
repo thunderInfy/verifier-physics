@@ -1,0 +1,38 @@
+{
+ "row": {
+  "name": "B016",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": ".25*(4*(-uL+uR)*(-max(uR,uR)+1.5*abs(uR-uL))+4*(uR^2+uL^2)/(1/0.25))",
+  "kind": "F",
+  "size": 2,
+  "blocks": [
+   "any"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "0",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 9.6,
+  "peak_mb": 2343
+ },
+ "lean_tree": "read mul div 100 num 25 add mul mul num 4 add sub num 0 var 0 var 1 add sub num 0 div 2 add add var 1 var 1 sqrt pow 2 sub var 1 var 1 mul div 10 num 15 sqrt pow 2 sub var 1 var 0 div 4 mul num 4 add pow 2 var 1 pow 2 var 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 1/100"
+  },
+  "contradictions": [],
+  "seconds": 0.7
+ }
+}

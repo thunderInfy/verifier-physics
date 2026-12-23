@@ -1,0 +1,34 @@
+{
+ "row": {
+  "name": "I052",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1.25*min(0,uL)^2 + ((2*(1/2)*(uR*uR/2 + 1/2*uL^2) + 0.5*(abs(uL)*2+ 2*abs(uR))*(uL - uR))/2/3 +3/4*(abs(uL)*uL - abs(uR) * uR) + 2*(max(0, uL)*max(0, uL) + min(0, uR)^2)/2/3)",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "rusanov-sum",
+   "split",
+   "own-abs",
+   "extra-neg"
+  ],
+  "fails_at": "-1"
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "inconsistent",
+  "reason": "the Lean program proved that the numerical flux is not consistent, F(u, u) = u^2/2 fails",
+  "exit": 1,
+  "seconds": 6.6,
+  "peak_mb": 2375
+ },
+ "lean_tree": "read add mul div 100 num 125 pow 2 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 add add div 3 div 2 add mul mul num 2 div 2 num 1 add div 2 mul var 1 var 1 mul div 2 num 1 pow 2 var 0 mul mul div 10 num 5 add mul sqrt pow 2 var 0 num 2 mul num 2 sqrt pow 2 var 1 sub var 0 var 1 mul div 4 num 3 sub mul sqrt pow 2 var 0 var 0 mul sqrt pow 2 var 1 var 1 div 3 div 2 mul num 2 add mul div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "fails at u = -1",
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

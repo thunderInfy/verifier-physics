@@ -1,0 +1,43 @@
+{
+ "row": {
+  "name": "B020",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(uL - uR)*max(0, max(uL, uR)) * 0.5 + 3*((1/4)*(4*((1/4)*uR^2 + uL^2*0.25) + 2*max(abs(uR), abs(uL))*(-uR + uL)))/7 + (1/2*max(0, uL)*max(0, uL) + min(0, uR)*min(0, uR) * 0.5)/7 + (1/2)*max(abs(uL),abs(uR))*(uL - uR) + (uL*(uL+ abs(uL)) + uR*(-abs(uR) + uR))/4*3/7",
+  "kind": "M",
+  "size": 4,
+  "blocks": [
+   "rusanov",
+   "split-abs",
+   "split",
+   "jump-max-pos",
+   "jump-max-abs"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "7/55",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 15.1,
+  "peak_mb": 2463
+ },
+ "lean_tree": "read add add add add mul mul sub var 0 var 1 div 2 add add num 0 div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 sqrt pow 2 sub num 0 div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 div 10 num 5 div 7 mul num 3 mul div 4 num 1 add mul num 4 add mul div 4 num 1 pow 2 var 1 mul pow 2 var 0 div 100 num 25 mul mul num 2 div 2 add add sqrt pow 2 var 1 sqrt pow 2 var 0 sqrt pow 2 sub sqrt pow 2 var 1 sqrt pow 2 var 0 add sub num 0 var 1 var 0 div 7 add mul mul div 2 num 1 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 mul mul div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 10 num 5 mul mul div 2 num 1 div 2 add add sqrt pow 2 var 0 sqrt pow 2 var 1 sqrt pow 2 sub sqrt pow 2 var 0 sqrt pow 2 var 1 sub var 0 var 1 div 7 mul div 4 add mul var 0 add var 0 sqrt pow 2 var 0 mul var 1 add sub num 0 sqrt pow 2 var 1 var 1 num 3",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 4.3
+ }
+}

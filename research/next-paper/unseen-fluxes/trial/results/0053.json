@@ -1,0 +1,31 @@
+{
+ "row": {
+  "name": "I054",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "abs((1/2)*(2*uL -uR*2))*(-uR + uL)*0.4 + min(max(0, uL)^2, min(uR, 0)^2)/2",
+  "kind": "I",
+  "size": 0,
+  "blocks": [
+   "min-form"
+  ],
+  "fails_at": "1"
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "inconsistent",
+  "reason": "the Lean program proved that the numerical flux is not consistent, F(u, u) = u^2/2 fails",
+  "exit": 1,
+  "seconds": 8.2,
+  "peak_mb": 2387
+ },
+ "lean_tree": "read add mul mul sqrt pow 2 mul div 2 num 1 sub mul num 2 var 0 mul var 1 num 2 add sub num 0 var 1 var 0 div 10 num 4 div 2 div 2 sub add pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 sqrt pow 2 sub pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "fails at u = 1",
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "row": {
+  "name": "B026",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/4*(2*max(0,-uR+uL)*max(0,-uR+uL)+1.6*max(0,-uR+uL)^2+(max(uL,0)^2-max(uR,0)^2)+12*max(0,(1/4)*(-4*uR+4*uL))^2+12/5*0.25*(min(0,uR)^2*2+2*max(uL,0) * max(uL,0))+2*(max(uL,0)^2 * 2-2*max(uR,0)*max(uR,0))/2+0.4*max(max(uL,0)^2,min(0,uR)^2)/2+2/5*max(max(uL,0),-min(uR,0))*max(max(uL,0),-min(uR,0)) * 0.5+max(-min(uR,0),max(0,uL))*max(-min(uR,0),max(0,uL)) * 0.5*4/5)",
+  "kind": "S",
+  "size": 8,
+  "blocks": [
+   "godunov-max",
+   "godunov-square",
+   "godunov-square",
+   "split",
+   "sq-pos",
+   "sq-jump",
+   "sq-pos",
+   "sq-jump",
+   "sq-jump"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "5/98",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 22.2,
+  "peak_mb": 2569
+ },
+ "lean_tree": "read mul div 4 num 1 add add add add add add add add mul mul num 2 div 2 add add num 0 add sub num 0 var 1 var 0 sqrt pow 2 sub num 0 add sub num 0 var 1 var 0 div 2 add add num 0 add sub num 0 var 1 var 0 sqrt pow 2 sub num 0 add sub num 0 var 1 var 0 mul div 10 num 16 pow 2 div 2 add add num 0 add sub num 0 var 1 var 0 sqrt pow 2 sub num 0 add sub num 0 var 1 var 0 sub pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul num 12 pow 2 div 2 add add num 0 mul div 4 num 1 add sub num 0 mul num 4 var 1 mul num 4 var 0 sqrt pow 2 sub num 0 mul div 4 num 1 add sub num 0 mul num 4 var 1 mul num 4 var 0 mul mul div 5 num 12 div 100 num 25 add mul pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 num 2 mul mul num 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 mul num 2 sub mul pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 num 2 mul mul num 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 mul div 10 num 4 div 2 add add pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 sqrt pow 2 sub pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 mul mul mul div 5 num 2 div 2 add add div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 sqrt pow 2 sub div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 sqrt pow 2 sub div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 10 num 5 div 5 mul mul mul div 2 add add sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 sqrt pow 2 sub sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add add sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 sqrt pow 2 sub sub num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 10 num 5 num 4",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "undecided",
+    "11/10 R": "refuted"
+   },
+   "own_pairs": {
+    "101/100 R": "u0 from 1801739/35280000 to 257651/5040000, um1 = 101/1960, up1 = -7171/141120: H changes by -4769321/34574400000000"
+   },
+   "result": "confirmed at 11/10 R"
+  },
+  "contradictions": [],
+  "seconds": 27.9
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "row": {
+  "name": "B028",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "1/2*((2/5)*(abs(uL)*uL-abs(uR)*uR)+.3*(-uR+uL) * max(max(uL,uR),0)+2*(min(uR,0)^2-min(0,uL)^2)+(max(0,uL) * max(0,uL)+min(uR,0)^2)/2+12*max(0,max(-uR,-uL))*(-uR+uL)+(max(0,uL)^2-max(0,uR)^2)+(-min(0,uL)*min(0,uL)+min(uR,0)^2) * 3/2+0.5 * max(max(uL,0),-min(0,uR))^2*0.5+0.5*(uL*(2*uL+2*abs(uL))/2 * 0.5+(-abs(uR)+uR)*uR/2)/2)",
+  "kind": "M",
+  "size": 8,
+  "blocks": [
+   "godunov-square",
+   "split",
+   "split-abs",
+   "sq-neg",
+   "jump-max-neg",
+   "sq-neg",
+   "sq-pos",
+   "jump-max-pos",
+   "own-abs"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "certified",
+  "R": "10/451",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 16.1,
+  "peak_mb": 2531
+ },
+ "lean_tree": "read mul div 2 num 1 add add add add add add add add mul div 5 num 2 sub mul sqrt pow 2 var 0 var 0 mul sqrt pow 2 var 1 var 1 mul mul div 10 num 3 add sub num 0 var 1 var 0 div 2 add add div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 num 0 sqrt pow 2 sub div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 num 0 mul num 2 sub pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 pow 2 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add mul div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul mul num 12 div 2 add add num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 add sub num 0 var 1 var 0 sub pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 2 mul add sub num 0 mul div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 num 3 mul mul div 10 num 5 pow 2 div 2 add add div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 sqrt pow 2 sub div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 10 num 5 div 2 mul div 10 num 5 add mul div 2 mul var 0 add mul num 2 var 0 mul num 2 sqrt pow 2 var 0 div 10 num 5 div 2 mul add sub num 0 sqrt pow 2 var 1 var 1 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": "holds at the tested u",
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "own_pairs": {},
+   "result": "confirmed at 101/100 R"
+  },
+  "contradictions": [],
+  "seconds": 3.7
+ }
+}

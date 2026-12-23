@@ -1,0 +1,29 @@
+{
+ "row": {
+  "name": "B024",
+  "source": "generate.py, seed trial-1",
+  "author": "generator",
+  "flux": "(-abs(abs(uL + 2*uR))*3/(1/0.2) - 3*max(uL- 2*uR,0) / 10 - max(uR + 2*uL, -uR+ 2*uL) * 3 - 3 * max(min(0, -uR), 0)/5)*(uR*4 - uL*4)/4+ (.25 * uL^2 + .25*uR^2)",
+  "kind": "F",
+  "size": 4,
+  "blocks": [
+   "leaning"
+  ]
+ },
+ "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "answer": {
+  "outcome": "unsupported",
+  "reason": "the Lean program read the file, but its solver does not support this form of the flux",
+  "exit": 0,
+  "seconds": 14.0,
+  "peak_mb": 2347
+ },
+ "lean_tree": "read add div 4 mul sub sub sub sub num 0 div 5 mul sqrt pow 2 sqrt pow 2 add var 0 mul num 2 var 1 num 3 div 10 mul num 3 div 2 add add sub var 0 mul num 2 var 1 num 0 sqrt pow 2 sub sub var 0 mul num 2 var 1 num 0 mul div 2 add add add var 1 mul num 2 var 0 add sub num 0 var 1 mul num 2 var 0 sqrt pow 2 sub add var 1 mul num 2 var 0 add sub num 0 var 1 mul num 2 var 0 num 3 div 5 mul num 3 div 2 add add div 2 sub add num 0 sub num 0 var 1 sqrt pow 2 sub num 0 sub num 0 var 1 num 0 sqrt pow 2 sub div 2 sub add num 0 sub num 0 var 1 sqrt pow 2 sub num 0 sub num 0 var 1 num 0 sub mul var 1 num 4 mul var 0 num 4 add mul div 100 num 25 pow 2 var 0 mul div 100 num 25 pow 2 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}
