@@ -67,6 +67,8 @@ In all three, the step from specification to Lean statement is manual, so the ga
 
 Einfeldt, Munz, Roe and Sjögreen (1991) and Bouchut's 2004 book are still unread. The 1991 paper could change this, so first place is provisional.
 
+*Update 2026-12-23:* we have now read the 1991 paper in full and Bouchut's book in part (the rest only by keyword search). We found no CFL number for positive depth with the unmodified Roe scheme in either. The closest is a partial case that we derived from Bouchut's Prop. 2.11, which the book does not state: with S the largest \|u\|+√(gh) of the cell states, λS ≤ 1/2 keeps depth positive when both Roe middle depths are positive. It does not cover all wet data. Murillo et al. (2008) and Murillo et al. (2009) are still unread and, of the works we saw cited, are the likeliest to hold such a condition, so first place stays provisional. See [ROE_PRIOR_ART.md](derived-cfl/ROE_PRIOR_ART.md).
+
 **Strongest objection.** "Everyone knows Roe is not positivity preserving. You sharpen a constant for a method nobody should use near dry states, and your verifier did not find it." The answer is the sharp limits and a delayed loss that a published controller accepts.
 
 ### Second: a sharp Courant bound computed from the flux, and its inverse
@@ -89,7 +91,7 @@ Einfeldt, Munz, Roe and Sjögreen (1991) and Bouchut's 2004 book are still unrea
 
 **Strongest objection.** "A calculus exercise about one interface; no consequence for a real scheme."
 
-The order of the first two is a judgement: the first concerns published code, the second is better verified. If the unread 1991 paper or Bouchut's book contains the limits, they swap.
+The order of the first two is a judgement: the first concerns published code, the second is better verified. If the unread 1991 paper or Bouchut's book contains the limits, they swap. *Update 2026-12-23:* the 1991 paper does not contain them, and we did not find them in Bouchut's book (read in part), so the order stands. The same condition now applies to the unread Murillo papers of 2008 and 2009: if either contains the limits, they swap.
 
 ## 3. What to leave out
 
@@ -103,7 +105,7 @@ The order of the first two is a judgement: the first concerns published code, th
 
 ## 4. What to do next
 
-1. **Read the 1991 paper, then put the two one-step Roe limits in Lean.**
+1. **Read the 1991 paper, then put the two one-step Roe limits in Lean.** *Update 2026-12-23:* the 1991 paper is read and summarized in [ROE_PRIOR_ART.md](derived-cfl/ROE_PRIOR_ART.md); it does not state the limits. The papers to read next are Murillo et al. (2008) and Murillo et al. (2009).
    - *Finish line:* the 1991 paper read and summarized (Pelanti et al. is done); Lean proofs of both one-step limits and their sharpness, stated on a definition matched to pinned PyClaw source.
    - *Update 2026-12-23:* the state-CFL half is in Lean (`research/next-paper/roe-limit-lean/Limit.lean`), about the formulas in its problem file, not PyClaw's code. The wave-CFL half is still by hand only.
    - *Falsified by:* a wet state failing at or below a limit, or a prior statement of the result. Read first; this could end the project.
