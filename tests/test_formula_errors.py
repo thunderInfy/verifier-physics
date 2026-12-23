@@ -187,3 +187,37 @@ def test_no_spec_of_the_repository_is_near_the_bounds():
         spec = read_spec(path)
         for where, tree in expressions(spec):
             limits.tree_ok(tree, where)
+
+
+@pytest.mark.parametrize("text, written_out", [
+    ("max(a, b, 0)", "max(max(a, b), 0)"), ("min(a,b,1,2)", "min(min(min(a,b),1),2)"),
+    ("max(a, min(b, 1, 2), -a)", "max(max(a, min(min(b, 1), 2)), -a)"), ("max(a**2, b)**3", "max(a^2, b)^3")])
+def test_more_arguments_and_the_other_power_sign_give_the_same_tree(text, written_out):
+    assert parse(text) == parse(written_out)
+
+
+@pytest.mark.parametrize("text, written_out", [
+    ("max(a,b,1,2,3,4,5,6)", "max(max(max(max(max(max(max(a,b),1),2),3),4),5),6)"),
+    ("max(a,b,1,2,3,4,5,6,7)", "max(max(max(max(max(max(max(max(a,b),1),2),3),4),5),6),7)"),
+    ("max(max(a,b,1,2,3),b,1,2)", "max(max(max(max(max(max(max(a,b),1),2),3),b),1),2)"),
+    ("max(max(a,b,1,2,3),b,1,2,3)", "max(max(max(max(max(max(max(max(a,b),1),2),3),b),1),2),3)"),
+    ("max(a,b,1,2,3,max(a,b,1))", "max(max(max(max(max(a,b),1),2),3),max(max(a,b),1))"),
+    ("max(a,b,1,2,3,abs(max(a,b,1,2,3,4)))", "max(max(max(max(max(a,b),1),2),3),abs(max(max(max(max(max(a,b),1),2),3),4)))"),
+    ("max(a,b,1,2,3,abs(max(a,b,1,2,3,4,5)))",
+     "max(max(max(max(max(a,b),1),2),3),abs(max(max(max(max(max(max(a,b),1),2),3),4),5)))")])
+def test_the_nesting_bound_counts_more_arguments_as_if_written_out(text, written_out):
+    """A list of arguments is no way round the bound, and is not refused earlier than the long form."""
+    def result(t):
+        try:
+            return parse(t)
+        except limits.OutsideBounds:
+            return "outside"
+    assert result(text) == result(written_out)
+
+
+@pytest.mark.parametrize("text", [
+    "a***2", "a* *2", "a**", "a**b", "a**2**3", "max(a,)", "max(,a)", "max(a,b,)", "max()", "max(a)", "min(a)",
+    "minmod(a,b,0)", "minmod(a)", "abs(a,b)", "sqrt(a,b)"])
+def test_the_wrong_number_of_arguments_or_stars_is_refused(text):
+    with pytest.raises(ValueError):
+        parse(text)

@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-115 files, 2,176 top-level functions and classes, 31,295 lines.
+115 files, 2,184 top-level functions and classes, 31,387 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1325 | 19,150 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1325 | 19,152 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
-| io | 119 | 1,640 | 73 |
+| io | 127 | 1,651 | 147 |
 | utils | 137 | 1,070 | 283 |
 | services | 495 | 0 | 6,855 |
-| cli | 58 | 182 (bench plumbing, run decisions and reporting) | 933 |
-| total | 2,176 | 23,128 | 8,167 |
+| cli | 58 | 182 (bench plumbing, run decisions and reporting) | 938 |
+| total | 2,184 | 23,141 | 8,246 |
 
-So 74% of the package is trusted today, and kernel/ would hold 19,162 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 19,164 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -143,6 +143,10 @@ arguments a caller gives with `--arg` add 138 trusted lines. The total is 23,154
 The variable-step route now decides our L1 bound for one jump (2026-12-23; `jump_route`, `jump_bound`, `rounded`,
 `_accepted_steps`, `_jump_text`, `with_jump_route`), and the two old ways are removed. That
 takes away 26 trusted lines. The total is 23,128 of 31,295 (74%).
+
+A spec whose formulas we cannot take is refused with its reason where it is loaded, and `max` and `min` take more than
+two arguments (2026-12-23). That adds 13 trusted lines and 79 untrusted ones, most of them the guards in `limits.py`.
+The total is 23,141 of 31,387 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.

@@ -51,7 +51,7 @@ def _tokens(s: str) -> list[str]:
 
 class _Parser:
     def __init__(self, s: str):
-        self.t, self.i, self.depth = _tokens(s), 0, 0
+        self.t, self.i, self.depth, self.deepest = _tokens(s), 0, 0, 0
 
     def peek(self):
         return self.t[self.i] if self.i < len(self.t) else None
@@ -126,15 +126,22 @@ class _Parser:
             self.take("(")
             self.depth += 1
             limits.depth_ok(self.depth, tok)
-            args = [self.expr()]
-            while self.peek() == ",":
-                self.take(",")
+            args, reach, before = [], [], self.deepest
+            while not args or self.peek() == ",":
+                if args: self.take(",")
+                self.deepest = self.depth
                 args.append(self.expr())
+                reach.append(self.deepest)
             self.take(")")
             self.depth -= 1
-            if len(args) != PIECEWISE[tok]:
+            if len(args) != PIECEWISE[tok] and not (tok in ("max", "min") and len(args) > 2):
                 raise ValueError(f"{tok} takes {PIECEWISE[tok]} argument(s), got {len(args)}")
-            return piecewise(tok, *args)
+            # max(a, b, c) is max(max(a, b), c): the nesting is counted as if written so
+            self.deepest = max(before, *(r + max(len(args) - 1, 1) - max(k, 1) for k, r in enumerate(reach)))
+            limits.depth_ok(self.deepest, tok)
+            node = piecewise(tok, *args[:2])
+            for a in args[2:]: node = piecewise(tok, node, a)
+            return node
         if tok in FUNCS or tok == "sqrt":
             self.take("(")
             arg = self.expr()

@@ -31,6 +31,9 @@ others in `checks.FLUX_ARGS`); the cells `checks.STENCIL5` and `lam` in `scheme.
 `params`. A name that is none of these is refused. We do not check names here in systems and in specs with claims about a
 whole class only.
 
+`max` and `min` take two or more arguments, from left to right: `max(a, b, c)` is `max(max(a, b), c)`, and counts as that
+towards the bound on nesting. `**` is `^`.
+
 ## Checks and claims
 
 A check is evidence about a claim. The trusted table in `physverify/schemes/claims.py` fixes, for each claim,
