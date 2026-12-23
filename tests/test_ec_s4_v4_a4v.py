@@ -5,7 +5,6 @@ toy's own code), the label fields, the Julia promotion record, the STEP 2 record
 mutation records. Toys only; no key."""
 import hashlib
 import json
-import sys
 from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,6 +12,7 @@ from types import SimpleNamespace
 import pytest
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 EC = ROOT / "benchmark" / "ec_s4"
@@ -24,37 +24,35 @@ ENTRY_SHA = "570207d3ec81f72817f9980fcfaa964681c3d6b0cbf8e6a361977c96984c4f46"
 AMEND1_SHA = "7aaf504d8fda4b72f5043e2b4247c7e965b38dfd717204c3e87fbee666a67774"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "overload_a4", "run_toys_a4",
-         "make_toys_a4", "mutate_a4", "step2_a4", "julia_point_a4", "make_toys_a4n", "mutate_a4n", "make_toys_a4v",
-         "mutate_a4v", "julia_sliver_a4v")
 ENTRIES = [f"V{i}" for i in range(1, 9)] + [f"W{i}" for i in range(1, 9)]
 KW = dict(name="flux_toy", direction="orientation")
 TOYS = V4 / "toys" / "a4v"
 F64_1EM4 = Fraction(float("1.0e-4"))
+# The entry expects VERIFIED-UNDER for these three; A7, added later, refuses them, rightly: the helper takes only
+# BigFloat or Float32, the flux calls it with Float64, and Julia throws a MethodError. The new verdicts are recorded in
+# benchmark/ec_s4/v4/out/a7/STEP2_A7.md, lines 84 to 86 (V1, V4, V5; also named in out/a7/A4V_SCORING.md, line 3).
+A7_RECORD = V4 / "out" / "a7" / "STEP2_A7.md"
+A7_REFUSED = {"thr_lit_bigfloat_sliver": 84, "thr_lit_all_float32": 85, "thr_lit_f64_float32_args": 86}
 
 
 @pytest.fixture(scope="module")
 def a4():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import overload_a4 as A
-        import run_toys_a4 as RT
+    with ec_s4_modules(V4, "overload_a4", "run_toys_a4") as (A, RT):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(A=A, RT=RT, TW=A.TW)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def toy(t_id):
     d = TOYS / t_id
     return {str(p.relative_to(d)): p.read_text() for p in sorted(d.rglob("*.jl"))}
+
+
+def a4_label(A, r, files, system="euler1d"):
+    """The label the A4 layer gives a reading, from A4's own functions on the records and the trace in the certificate.
+    `check_key` skips this step when A7 has refused the reading; A4's part is the same either way."""
+    helpers, sqrts = A.a4_records(r["certificate"])
+    assert all(h["exact"] for hs in helpers.values() for h in hs)      # else check_key would not reach the label
+    return A.hypotheses(r["certificate"], files, A.C.SYSTEMS[system][0], None, helpers, sqrts)[0]
 
 
 def manifest():
@@ -80,15 +78,9 @@ def test_reader_trees_untouched(a4):
 
 
 def test_toy_tree_is_what_make_toys_a4v_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a4v as MT
+    with ec_s4_modules(V4, "make_toys_a4v") as MT:
         MT.OUT = tmp_path / "a4v"
         n = MT.write()
-    finally:
-        sys.path.remove(str(V4))
-        for m in ("make_toys_a4v", "make_toys_a4n", "make_toys_a4", "make_toys_a2"):
-            sys.modules.pop(m, None)
     assert n == 16
     have = {str(p.relative_to(TOYS)): p.read_bytes() for p in TOYS.rglob("*") if p.is_file()}
     want = {str(p.relative_to(tmp_path / "a4v")): p.read_bytes() for p in (tmp_path / "a4v").rglob("*")
@@ -99,10 +91,14 @@ def test_toy_tree_is_what_make_toys_a4v_writes(tmp_path):
 # ------------------------------------------------------------------------------------------------ the toys
 
 def test_a4v_toys_match_the_entry(a4):
+    """Verdict, tags and label of each toy as the entry fixes them, except the three A7 refuses (next test)."""
     m = manifest()
     assert [t["entry"] for t in m] == ENTRIES
+    assert set(A7_REFUSED) < {t["id"] for t in m}
     bad = {}
     for t in m:
+        if t["id"] in A7_REFUSED:
+            continue
         g = a4.RT.run_one(a4.A, a4.A.check_key, a4.A.combine, TOYS, t, "v4a4", a4.A)
         c = a4.RT.checks(t, g, None)
         if not all(c.values()):
@@ -114,10 +110,33 @@ def test_a4v_toys_match_the_entry(a4):
     assert bad == {}
 
 
+@pytest.mark.parametrize("t_id", A7_REFUSED)
+def test_a7_refuses_the_toy_and_a4_still_reads_its_threshold(a4, t_id):
+    """UNKNOWN with the reason of the A7 record, no label; and the label A4 itself computes is the entry's."""
+    (t,) = [t for t in manifest() if t["id"] == t_id]
+    assert t["expected"]["counted"] == t["expected"]["reader"] == "VERIFIED-UNDER"
+    g = a4.RT.run_one(a4.A, a4.A.check_key, a4.A.combine, TOYS, t, "v4a4", a4.A)
+    assert g["counted"] == g["reader"] == "UNKNOWN" and g["label"] == []
+    assert g["counted_reason"].startswith("external call: A7a: ln_mean(Float64, Float64) no method shown to apply; ")
+    line = A7_RECORD.read_text().splitlines()[A7_REFUSED[t_id] - 1]
+    assert line.startswith(f"- [a4/a4v] {t_id}: main VERIFIED-UNDER (None) -> new UNKNOWN ({g['counted_reason']}).")
+    assert not {x for x in g["counted_tags"] if x.startswith("overload:package-math:")}
+    r = a4.A.check_key(toy(t_id), "src/flux.jl", "euler1d", **KW)
+    c = a4.RT.checks(t, g | {"label": a4_label(a4.A, r, toy(t_id))}, None)
+    assert {k for k, ok in c.items() if not ok} == {"counted", "reader", "tags"}       # the label holds
+
+
+def test_a4_label_helper_gives_what_check_key_gives(a4):
+    files = toy("thr_lit_f64_untyped")
+    r = a4.A.check_key(files, "src/flux.jl", "euler1d", **KW)
+    assert r["verdict"] == "VERIFIED-UNDER" and a4_label(a4.A, r, files) == r["a4"]["label"] != []
+
+
 def test_sliver_point_is_outside_the_label_and_inside_the_decimal_reading(a4):
-    r = a4.A.check_key(toy("thr_lit_bigfloat_sliver"), "src/flux.jl", "euler1d", **KW)
-    assert r["verdict"] == "VERIFIED-UNDER"
-    (h,) = r["a4"]["label"]
+    files = toy("thr_lit_bigfloat_sliver")
+    r = a4.A.check_key(files, "src/flux.jl", "euler1d", **KW)
+    assert r["verdict"] == "UNKNOWN" and r["a4"]["label"] == []        # A7; see A7_REFUSED
+    (h,) = a4_label(a4.A, r, files)
     v = Fraction(h["thr_value"])
     assert v == F64_1EM4 and h["thr_cmp"] == "BigFloat" and h["thr_literal_type"] == "Float64"
     assert h["thr_exact"] == ("1.00000000000000004792173602385929598312941379845142364501953125E-4 = "
@@ -131,12 +150,8 @@ def test_sliver_point_is_outside_the_label_and_inside_the_decimal_reading(a4):
 
 
 def test_sliver_point_takes_the_series_branch_in_julia():
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_sliver_a4v as JS
-    finally:
-        sys.path.remove(str(V4))
-    j = JS.run()
+    with ec_s4_modules(V4, "julia_sliver_a4v") as JS:
+        j = JS.run()
     if j.get("julia") is None:
         pytest.skip("no Julia")
     assert j.get("version") == "1.10.14" and j["precision"] == "256", j
@@ -189,14 +204,9 @@ def test_series_side_op_assignment_is_read_not_a_crash(a4):
     (the body allowlist) replaced _check_near and refuses an op-assignment anywhere: `s += u` on the series side, which
     this test first asserted admitted (the series is not read), is now refused with its node kind, and `c[1] += u` is
     refused at its array literal."""
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a4 as MT
-        import make_toys_a4n as MN
-    finally:
-        sys.path.remove(str(V4))
-    ok = MT.files(MN.helper(assign="", cond="u < 1.0e-6", near="        s = u\n        s += u\n"))
-    bad = MT.files(MN.helper(assign="", cond="u < 1.0e-6", near="        c = [0.0]\n        c[1] += u\n"))
+    with ec_s4_modules(V4, "make_toys_a4", "make_toys_a4n") as (MT, MN):
+        ok = MT.files(MN.helper(assign="", cond="u < 1.0e-6", near="        s = u\n        s += u\n"))
+        bad = MT.files(MN.helper(assign="", cond="u < 1.0e-6", near="        c = [0.0]\n        c[1] += u\n"))
     r = a4.A.check_key(ok, "src/flux.jl", "euler1d", **KW)
     assert r["verdict"] == "UNKNOWN"
     assert any("opassign at line 6" in x["a4"] for x in r["certificate"]["a4"]["refusals"])
