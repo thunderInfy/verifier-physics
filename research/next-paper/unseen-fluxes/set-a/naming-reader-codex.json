@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Davis speeds for f'(u)=u are the endpoint minimum SL and maximum SR. The outer branches upwind correctly and the middle numerator is SR*f(uL)-SL*f(uR)+SL*SR*(uR-uL), divided by SR-SL."
+  },
+  {
+    "id": 2,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The shock speed is (uL+uR)/2, so its sign selects the trace at zero. In a rarefaction the trace is zero clipped to [uL,uR], exactly as in the remaining branches."
+  },
+  {
+    "id": 3,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The Burgers secant speed is (uL+uR)/2, including its continuous extension at equal states. Murman-Roe subtracts half its magnitude times the state jump from the mean flux."
+  },
+  {
+    "id": 4,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Factoring the flux jump gives (uL+uR)/2 times the state jump. The dissipation uses precisely the absolute value of this Roe speed with the required factor of one half."
+  },
+  {
+    "id": 5,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The Roe-LLF switch uses Roe upwinding on intervals with strictly one sign and the maximum absolute characteristic speed for LLF otherwise. The zero-endpoint case follows the stated LLF convention."
+  },
+  {
+    "id": 6,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The centered flux averages the two physical fluxes with equal weights and no jump term, giving (uL^2+uR^2)/4."
+  },
+  {
+    "id": 7,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Classical Lax-Friedrichs subtracts half the state jump times dx/dt from the mean physical flux. Here dx/dt is 1/lam."
+  },
+  {
+    "id": 8,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Integrating the positive and negative parts of f'(u)=u from zero gives max(u,0)^2/2 and min(u,0)^2/2. The split uses the first at uL and the second at uR."
+  },
+  {
+    "id": 9,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The KNP speeds are aPlus=max(0,uL,uR) and aMinus=min(0,uL,uR), with the product of the speeds multiplying the jump over their difference. The usual quotient also gives 0/0 at uL=uR=0, where the continuous extension is zero."
+  },
+  {
+    "id": 10,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "For increasing states the maximum of the two clipped fluxes gives the interval minimum, including zero across a sonic fan. For decreasing states it gives the larger endpoint flux, the Godunov shock value."
+  },
+  {
+    "id": 11,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Richtmyer predicts the interface state as the mean state minus lam/2 times the physical flux jump. Applying f to this predictor gives the displayed half square."
+  },
+  {
+    "id": 12,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Writing G for the mean of Lax-Friedrichs and Richtmyer, the repeated predictors are uL-lam*(G-f(uL)) and uR-lam*(f(uR)-G), with G evaluated on the original pair. The outer expression applies FORCE to that updated pair, giving one local predictor followed by the corrector."
+  },
+  {
+    "id": 13,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The exact shock travels at half the sum of the states, and either trace gives the same flux for a stationary shock. The fan branches sample the left state, right state or sonic state at x/t=0."
+  },
+  {
+    "id": 14,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Rusanov uses the mean physical flux minus half the jump times the maximum absolute wave speed. For Burgers this maximum is max(abs(uL),abs(uR))."
+  },
+  {
+    "id": 15,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The stated Davis bounds select the left flux when SL>=0 and the right flux when SR<=0. Between the waves the expression is the HLL balance with jump coefficient SL*SR/(SR-SL)."
+  },
+  {
+    "id": 16,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Substituting f(u)=u^2/2 into the arithmetic mean of the two physical fluxes gives exactly this expression."
+  },
+  {
+    "id": 17,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The KNP formula weights the left and right fluxes by aPlus and -aMinus and adds aPlus*aMinus times the jump, all over aPlus-aMinus. Both speeds vanish only at the origin, where zero is the consistent extension."
+  },
+  {
+    "id": 18,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Harten's regularization replaces the magnitude of the Roe speed s by (s^2+delta^2)/(2*delta) below the threshold and leaves it unchanged elsewhere. The formula applies this coefficient to half the state jump."
+  },
+  {
+    "id": 19,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The jump coefficient is -dx/(2*dt)=-0.5/lam, which gives the classical Lax-Friedrichs neighbor average in the conservative update."
+  },
+  {
+    "id": 20,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "For a rarefaction the clipped terms select the incident state flux or both vanish when the fan spans zero. For a shock their maximum is the larger endpoint flux, as required by Godunov."
+  },
+  {
+    "id": 21,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The Jacobian form corrects the flux average by subtracting lam/2 times the interface Jacobian times the flux jump. Since f'(u)=u, the prescribed Jacobian is the arithmetic mean state."
+  },
+  {
+    "id": 22,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "A backward predictor updates the right state to uR-lam*(f(uR)-f(uL)). Combining the forward corrector with the predictor averages this predicted right flux and the original left flux."
+  },
+  {
+    "id": 23,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "GFORCE assigns weight 1/(1+cfl) to the Richtmyer half-step flux and the complementary weight to Lax-Friedrichs. The given expression uses the prescribed Courant number in exactly that combination."
+  },
+  {
+    "id": 24,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The cubic entropy potential u^3/6 for quadratic entropy yields the displayed symmetric polynomial by divided differences. Subtracting half the maximum absolute endpoint speed times the jump supplies LLF dissipation."
+  },
+  {
+    "id": 25,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The local spectral radius is max(abs(uL),abs(uR)) because f'(u)=u. Its product with half the state jump is subtracted from the physical flux average."
+  },
+  {
+    "id": 26,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The usual left-going fluctuation is min((uL+uR)/2,0)*(uR-uL). In a transonic fan it becomes f(0)-f(uL), so adding the left flux gives zero as shown."
+  },
+  {
+    "id": 27,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The sign of the Burgers secant speed (uL+uR)/2 selects the upwind flux. At zero speed both endpoint fluxes agree."
+  },
+  {
+    "id": 28,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "With aPlus and aMinus the clipped endpoint speeds, the repeated quotient is the intermediate state w=(aPlus*uR-aMinus*uL-(f(uR)-f(uL)))/(aPlus-aMinus). The Kurganov-Lin correction subtracts minmod(uR-w,w-uL) from the jump, and the zero-speed branch gives the consistent flux."
+  },
+  {
+    "id": 29,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "For quadratic entropy the entropy variable is u and the entropy potential is u^3/6. Multiplying the flux by the state jump gives the potential jump minus max(abs(uL),abs(uR))*(uR-uL)^2/2, establishing the specified entropy dissipation."
+  },
+  {
+    "id": 30,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The local Courant number is lam*max(abs(uL),abs(uR)). The Richtmyer flux receives weight one over one plus this number, and the remaining weight multiplies Lax-Friedrichs."
+  },
+  {
+    "id": 31,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "For s=(uL+uR)/2 the inner branch is Harten's quadratic smoothing of abs(s), matching its value and slope at both thresholds. The outer branch retains the ordinary Roe viscosity."
+  },
+  {
+    "id": 32,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "With constant reconstruction the semidiscrete Kurganov-Tadmor flux uses a symmetric speed bound max(abs(uL),abs(uR)). This gives the indicated Rusanov jump term and arithmetic flux average."
+  },
+  {
+    "id": 33,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "FORCE averages the classical Lax-Friedrichs flux with the flux of the Richtmyer predicted state. The outer half applies equally to these two terms."
+  },
+  {
+    "id": 34,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The forward predictor gives uL-lam*(f(uR)-f(uL)) on the left. The backward corrector makes the combined interface flux the mean of its physical flux and the original right flux."
+  },
+  {
+    "id": 35,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Tadmor's quadratic-entropy condition requires (uR-uL)*F=(uR^3-uL^3)/6. Factoring the difference of cubes gives the stated polynomial, also equal to f(uL) at equal states."
+  },
+  {
+    "id": 36,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The first summand inside the average has Lax-Friedrichs viscosity 1/lam, and the second evaluates f at the Richtmyer half-step state. Their equal weighting is FORCE."
+  },
+  {
+    "id": 37,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Combining MacCormack's two differences pairs the original right flux with the flux of the forward-predicted left state. Each has weight one half and the predictor uses the full lam."
+  },
+  {
+    "id": 38,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Collecting the alpha terms gives -alpha*(uR-uL)/2 in addition to the mean physical flux. The common grid bound makes this global Lax-Friedrichs."
+  },
+  {
+    "id": 39,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "An antiderivative of abs(u) is u*abs(u)/2. Subtracting half its oriented increment from the mean physical flux gives the displayed Engquist-Osher expression."
+  },
+  {
+    "id": 40,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The Engquist-Osher positive-speed contribution comes from uL and the negative-speed contribution from uR. Integrating each part of the Burgers speed gives the two half squares shown."
+  },
+  {
+    "id": 41,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The single Roe wave moves at (uL+uR)/2, giving the stated choice of incident flux. At zero speed the fluxes coincide even for opposite states."
+  },
+  {
+    "id": 42,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The first Harten-Hyman cutoff uses max(0,s-uL,uR-s) with Roe speed s=(uL+uR)/2. The conditional takes the larger of this cutoff and abs(s), as required for the stated variant."
+  },
+  {
+    "id": 43,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The stated Einfeldt adaptation bounds the Roe speed s by SL=min(uL,s) and SR=max(uR,s). The HLL branches and intermediate balance use these bounds correctly, with coincident speeds handled by the outer branches."
+  },
+  {
+    "id": 44,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The minimum of u^2/2 on an increasing interval occurs at the point closest to zero. Convexity puts the maximum on the reversed interval at an endpoint, giving the shock branch shown."
+  },
+  {
+    "id": 45,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The Lax-Wendroff correction is -lam/2 times f' at the mean state times the physical flux difference. Here the derivative equals the mean state itself."
+  },
+  {
+    "id": 46,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The expression squares the Richtmyer predictor, the arithmetic mean minus half the mesh ratio times the flux difference, and divides by two to evaluate the Burgers flux."
+  },
+  {
+    "id": 47,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The nested tests isolate uL<0 and uR>0, where the corrected left fluctuation cancels f(uL). Elsewhere the formula adds the negative part of the Roe speed times the jump to f(uL)."
+  },
+  {
+    "id": 48,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "The entropy variable is u and the entropy potential is u^3/6. Its divided difference is the given symmetric flux, with the correct equal-state extension u^2/2."
+  },
+  {
+    "id": 49,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Along the straight path the absolute Jacobian is abs(uL+t*(uR-uL)). The nodes 0.5 and 0.5±0.5*sqrt(3/5) with weights 8/18 and 5/18 each for the outer nodes give the specified DOT quadrature even when the path crosses zero."
+  },
+  {
+    "id": 50,
+    "answer": "yes",
+    "should_be": "",
+    "differs_at": "",
+    "reason": "Engquist-Osher subtracts half the oriented integral of abs(f'(u)) from the flux average. Evaluating that integral using u*abs(u)/2 gives the last bracket with the correct sign."
+  }
+]
