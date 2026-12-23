@@ -1,0 +1,59 @@
+{
+ "sources": {
+  "Godunov.lean": "89d2b20d893b93f497c6fd3164279fea9a9d9e918349f4ac79c2d4a0502158c3",
+  "VariableDt.lean": "f1b3bc8aa9d47af16e49aa562c1cfb3a0f919d325dba86bfb88ead81f79d6b03",
+  "NotebookRuns.lean": "5fb14ec48d1ba091041767d13d03479a55232dfa98307449ae396b0f7c58f727"
+ },
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j1 -DwarningAsError=true --root=DIR -o OLEAN SOURCE",
+ "runs": {
+  "Godunov.lean": {
+   "exit": 0,
+   "seconds": 18,
+   "peak_gb": 2.3,
+   "axioms": {
+    "BurgersGodunov.F_eq_max": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.godunov_H2_to_H6": "[propext, Classical.choice, Quot.sound]"
+   }
+  },
+  "VariableDt.lean": {
+   "exit": 0,
+   "seconds": 13,
+   "peak_gb": 2.6,
+   "axioms": {
+    "BurgersGodunov.summable_weight": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.summable_weighted": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.summable_weighted_step": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.weighted_step_le": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.abs_run_le": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.summable_weighted_run": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.weighted_run_le": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.cfl45": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.cfl45_cells": "[propext, Classical.choice, Quot.sound]"
+   }
+  },
+  "NotebookRuns.lean": {
+   "exit": 0,
+   "seconds": 15,
+   "peak_gb": 2.6,
+   "axioms": {
+    "BurgersGodunov.run_right_nonneg": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.run_left_nonpos": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.run_left_eq": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.run_right_eq": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.windowRun_eq_run": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.windowRun_ne_run": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.windowRun_mem_range": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.windowRun_no_sign_change": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.windowRun_local_cfl": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.run_mono_cell": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.rarefaction_le": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.rarefaction_le_mirror": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.signs_inflow_window_example": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.rarefaction_example": "[propext, Classical.choice, Quot.sound]",
+    "BurgersGodunov.range_example": "[propext, Classical.choice, Quot.sound]"
+   }
+  }
+ }
+}
