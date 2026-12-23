@@ -1,0 +1,55 @@
+{
+ "row": {
+  "name": "B104",
+  "source": "generate.py, seed 92f44e8b02090fe0551cce28d4ca24882ab9cc3a",
+  "author": "generator",
+  "flux": "(12*(-min(uL, 0)^2 + min(uR, 0)*min(uR, 0))+ (uL*(1/4) * (abs(uL)*4 + 4*uL)/4 + (uR - abs(uR))*uR*0.25)+ 4*1/4*(4 * uL - 4 * uR)*max(abs(uL), abs(uR)) / (1/0.2) + max(max(uL, 0)^2, min(uR,0)^2)/2 + (max(uL, 0)^2 -(max(uR, 0))*(max(uR, 0)))*1.25)/2",
+  "kind": "M",
+  "size": 4,
+  "blocks": [
+   "godunov-max",
+   "split-abs",
+   "jump-max-abs",
+   "sq-neg",
+   "sq-pos"
+  ]
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "5/137",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 5.4,
+  "peak_mb": 2467
+ },
+ "lean_tree": "read div 2 add add add add mul num 12 add sub num 0 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 add div 4 mul mul var 0 div 4 num 1 add mul sqrt pow 2 var 0 num 4 mul num 4 var 0 mul mul sub var 1 sqrt pow 2 var 1 var 1 div 100 num 25 div 5 mul mul div 4 mul num 4 num 1 sub mul num 4 var 0 mul num 4 var 1 div 2 add add sqrt pow 2 var 0 sqrt pow 2 var 1 sqrt pow 2 sub sqrt pow 2 var 0 sqrt pow 2 var 1 div 2 div 2 add add pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 sqrt pow 2 sub pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul sub pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 100 num 125",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "undecided",
+    "11/10 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {
+    "101/100 R": "u0 from -101/2740 to -100899/2740000, um1 = 1111/32880, up1 = 1111/32880: H changes by -58549801/225228000000000"
+   },
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "pair search": "101/100",
+    "exact Python": "11/10"
+   }
+  },
+  "contradictions": [],
+  "seconds": 10.3
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "row": {
+  "name": "B098",
+  "source": "generate.py, seed 92f44e8b02090fe0551cce28d4ca24882ab9cc3a",
+  "author": "generator",
+  "flux": "4/5*(uL*abs(uL)-abs(uR)*uR)+(max(uL,0)^2-max(uR,0)^2) * 2+1/8*max(max(0,uL),-min(0,uR))^2/2+max(max(uL,0),-min(0,uR))^2/2*0.875+(-max(0,uR)^2+max(0,uL)*max(0,uL))*0.6",
+  "kind": "M",
+  "size": 4,
+  "blocks": [
+   "godunov-square",
+   "godunov-square",
+   "sq-pos",
+   "sq-pos",
+   "own-abs"
+  ]
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "5/73",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 5.1,
+  "peak_mb": 2441
+ },
+ "lean_tree": "read add add add add mul div 5 num 4 sub mul var 0 sqrt pow 2 var 0 mul sqrt pow 2 var 1 var 1 mul sub pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 num 2 div 2 mul div 8 num 1 pow 2 div 2 add add div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 sqrt pow 2 sub div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 mul div 2 pow 2 div 2 add add div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 sqrt pow 2 sub div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 1000 num 875 mul add sub num 0 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 mul div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 10 num 6",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 0.9
+ }
+}

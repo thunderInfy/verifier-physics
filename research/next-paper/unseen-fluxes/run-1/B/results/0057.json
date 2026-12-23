@@ -1,0 +1,49 @@
+{
+ "row": {
+  "name": "B058",
+  "source": "generate.py, seed 92f44e8b02090fe0551cce28d4ca24882ab9cc3a",
+  "author": "generator",
+  "flux": "((1/4)*uL*(uL + abs(uL)) + uR * (-4*abs(uR)+ 4*uR)/2^2 / 4)/(1/0.125) + (2/5)*(-2*uR + uL * 2)/2*max(0, max(-uR, -(uL))) + 0.25 * ((0.25*uL^2 + 0.25*uR^2)*4+ 2*(-uR + uL)*(abs(uR) + (abs(uL))))*7/(1/0.125)",
+  "kind": "M",
+  "size": 2,
+  "blocks": [
+   "split-abs",
+   "rusanov-sum",
+   "jump-max-neg"
+  ]
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "40/241",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 4.7,
+  "peak_mb": 2426
+ },
+ "lean_tree": "read add add div 8 add mul mul div 4 num 1 var 0 add var 0 sqrt pow 2 var 0 div 4 div 4 mul var 1 add sub num 0 mul num 4 sqrt pow 2 var 1 mul num 4 var 1 mul div 2 mul div 5 num 2 add sub num 0 mul num 2 var 1 mul var 0 num 2 div 2 add add num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub num 0 div 2 add add sub num 0 var 1 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 1 sub num 0 var 0 div 8 mul mul div 100 num 25 add mul add mul div 100 num 25 pow 2 var 0 mul div 100 num 25 pow 2 var 1 num 4 mul mul num 2 add sub num 0 var 1 var 0 add sqrt pow 2 var 1 sqrt pow 2 var 0 num 7",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 2.0
+ }
+}

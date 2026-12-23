@@ -1,0 +1,29 @@
+{
+ "row": {
+  "name": "B065",
+  "source": "generate.py, seed 92f44e8b02090fe0551cce28d4ca24882ab9cc3a",
+  "author": "generator",
+  "flux": "(2*((uR) -(uL))*(4*min(-uR, uL*2 + uR) - 3/2 * abs((2*(uR)+ uL*4)/2))/4+ 2*(uL^2*0.25 + uR^2*0.25))/2",
+  "kind": "F",
+  "size": 2,
+  "blocks": [
+   "any"
+  ]
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "unsupported",
+  "reason": "the Lean program read the file, but its solver does not support this form of the flux",
+  "exit": 0,
+  "seconds": 3.7,
+  "peak_mb": 2338
+ },
+ "lean_tree": "read div 2 add div 4 mul mul num 2 sub var 1 var 0 sub mul num 4 div 2 sub add sub num 0 var 1 add mul var 0 num 2 var 1 sqrt pow 2 sub sub num 0 var 1 add mul var 0 num 2 var 1 mul div 2 num 3 sqrt pow 2 div 2 add mul num 2 var 1 mul var 0 num 4 mul num 2 add mul pow 2 var 0 div 100 num 25 mul pow 2 var 1 div 100 num 25",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "row": {
+  "name": "B113",
+  "source": "generate.py, seed 92f44e8b02090fe0551cce28d4ca24882ab9cc3a",
+  "author": "generator",
+  "flux": "(max(abs((2*uR -2*uL)/2), 0) + 3 * max(max(uL,-uR), 0) / (1/0.125) - 2*max((uR) - uL,0) - abs(uR + uL)/2^2)*(uR - uL) + (uL^2/2^2 + 1/4*uR*uR)",
+  "kind": "F",
+  "size": 4,
+  "blocks": [
+   "any"
+  ]
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "0",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 4.3,
+  "peak_mb": 2383
+ },
+ "lean_tree": "read add mul sub sub add div 2 add add sqrt pow 2 div 2 sub mul num 2 var 1 mul num 2 var 0 num 0 sqrt pow 2 sub sqrt pow 2 div 2 sub mul num 2 var 1 mul num 2 var 0 num 0 div 8 mul num 3 div 2 add add div 2 add add var 0 sub num 0 var 1 sqrt pow 2 sub var 0 sub num 0 var 1 num 0 sqrt pow 2 sub div 2 add add var 0 sub num 0 var 1 sqrt pow 2 sub var 0 sub num 0 var 1 num 0 mul num 2 div 2 add add sub var 1 var 0 num 0 sqrt pow 2 sub sub var 1 var 0 num 0 div 4 sqrt pow 2 add var 1 var 0 sub var 1 var 0 add div 4 pow 2 var 0 mul mul div 4 num 1 var 1 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "pair_above_R": {
+    "exact Python": "1/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 3.1
+ }
+}
