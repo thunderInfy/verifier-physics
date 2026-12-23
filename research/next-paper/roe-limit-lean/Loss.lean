@@ -84,7 +84,8 @@ theorem F_le (hr : 0 < r) (hb : 0 < b) (hb2 : 2 * b ^ 2 = 1 + r ^ 2) {s : ℝ} (
   · refine le_of_sq_le_sq ?_ hs.le
     have e : (b * (2 - r)) ^ 2 = 2 - r * (4 - 5 * r + r ^ 2 * (4 - r)) / 2 := by
       linear_combination ((2 - r) ^ 2 / 2) * hb2
-    have h1 : 0 ≤ 4 - 5 * r + r ^ 2 * (4 - r) := by nlinarith [sq_nonneg (4 * r - 5), mul_nonneg (sq_nonneg r) (sub_nonneg.2 h)]
+    have h1 : 0 ≤ 4 - 5 * r + r ^ 2 * (4 - r) := by
+      nlinarith [sq_nonneg (4 * r - 5), mul_nonneg (sq_nonneg r) (sub_nonneg.2 h)]
     rw [e, hs2]
     linarith [mul_nonneg hr.le h1]
 
@@ -228,7 +229,8 @@ theorem loss_lt_of_pos {c y : ℝ} (hr : 0 < r) (hb : 0 < b) (hb2 : 2 * b ^ 2 = 
 
 end face
 
-/-- **Both faces.** `y` is the speed of the middle cell. The neighbour behind has `r1`, `x1`, the one ahead `r2`, `x2`. -/
+/-- **Both faces.** `y` is the speed of the middle cell. The neighbour behind has `r1`, `x1`, the one ahead
+`r2`, `x2`. -/
 theorem two_faces {c : ℝ} (hc0 : 0 < c) (hc : ∀ r, 0 < r → c * T r ≤ 1) {y r1 x1 r2 x2 : ℝ} (hy : 0 ≤ y)
     (h1 : 0 < r1) (h2 : 0 < r2) (hx1 : x1 < 2 * r1) :
     c * (loss r1 (bRoe r1) (-y) x1 + loss r2 (bRoe r2) y x2) < 1 + y := by

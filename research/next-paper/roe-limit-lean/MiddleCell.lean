@@ -4,8 +4,8 @@ import Loss
 /-!
 # One step in units of the middle cell
 
-`RoeProblem.lean` (in ../roe-lean) gives the depth flux of the problem file as a formula. Here the step is rewritten with
-the two losses of `Loss.lean`, for the middle cell scaled to depth 1 and `g = 1`. The result is `middle_cell`.
+`RoeProblem.lean` (in ../roe-lean) gives the depth flux of the problem file as a formula. Here the step is rewritten
+with the two losses of `Loss.lean`, for the middle cell scaled to depth 1 and `g = 1`. The result is `middle_cell`.
 -/
 
 namespace OneStep
