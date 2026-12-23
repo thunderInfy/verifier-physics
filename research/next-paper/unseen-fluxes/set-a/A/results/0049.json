@@ -1,0 +1,43 @@
+{
+ "row": {
+  "name": "Entropy-stable flux with local Lax-Friedrichs dissipation",
+  "source": "none",
+  "flux": "(uL^2+uL*uR+uR^2)/6-0.5*max(abs(uL),abs(uR))*(uR-uL)",
+  "note": "Tadmor's quadratic-entropy flux with scalar dissipation applied to the jump in entropy variables. Stability here refers to the semidiscrete entropy inequality.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "1/3",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 3.9,
+  "peak_mb": 2363
+ },
+ "lean_tree": "read sub div 6 add add pow 2 var 0 mul var 0 var 1 pow 2 var 1 mul mul div 10 num 5 div 2 add add sqrt pow 2 var 0 sqrt pow 2 var 1 sqrt pow 2 sub sqrt pow 2 var 0 sqrt pow 2 var 1 sub var 1 var 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 1.1
+ }
+}

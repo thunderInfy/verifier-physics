@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "MacCormack (backward predictor)",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+(uR-lam*(uR^2/2-uL^2/2))^2/2)",
+  "note": "Backward difference in the predictor and forward difference in the corrector.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "refused",
+  "reason": "outside what the Lean program handles: a name other than the states: lam",
+  "exit": 0,
+  "seconds": 3.3,
+  "peak_mb": 2320
+ },
+ "lean_tree": "refused unknown-name lam",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

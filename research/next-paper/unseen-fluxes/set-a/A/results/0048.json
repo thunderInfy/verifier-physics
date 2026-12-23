@@ -1,0 +1,41 @@
+{
+ "row": {
+  "name": "Tadmor entropy-conservative flux",
+  "source": "U. S. Fjordholm, S. Mishra and E. Tadmor, Arbitrarily High-Order Accurate Entropy Stable Essentially Nonoscillatory Schemes for Systems of Conservation Laws",
+  "flux": "(uL^2+uL*uR+uR^2)/6",
+  "note": "For the quadratic entropy u^2/2. Entropy conservation refers to the semidiscrete scheme.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "0",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 3.5,
+  "peak_mb": 2325
+ },
+ "lean_tree": "read div 6 add add pow 2 var 0 mul var 0 var 1 pow 2 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "pair_above_R": {
+    "exact Python": "1/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 0.3
+ }
+}

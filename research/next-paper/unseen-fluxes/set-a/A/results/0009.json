@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Murman-Roe (upwind cases)",
+  "source": "LeVeque, Finite Volume Methods for Hyperbolic Problems (2002)",
+  "flux": "if(0.5*(uL + uR) >= 0, uL^2/2, uR^2/2)",
+  "note": "No entropy fix.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 37
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

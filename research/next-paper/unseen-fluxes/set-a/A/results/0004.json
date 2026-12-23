@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Godunov (min/max form)",
+  "source": "Osher's formula, as given in LeVeque, Finite Volume Methods for Hyperbolic Problems (2002)",
+  "flux": "if(uL <= uR, if(uL > 0, uL^2/2, if(uR < 0, uR^2/2, 0)), max(uL^2/2, uR^2/2))",
+  "note": "min of f over [uL,uR] if uL <= uR, otherwise max of f over [uR,uL]; the inner cases are the minimum of u^2/2 on the interval.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 37
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Richtmyer two-step Lax-Wendroff",
+  "source": "Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "0.5*(0.5*(uL + uR) - 0.5*lam*(uR^2/2 - uL^2/2))^2",
+  "note": "",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "refused",
+  "reason": "outside what the Lean program handles: a name other than the states: lam",
+  "exit": 0,
+  "seconds": 6.0,
+  "peak_mb": 2320
+ },
+ "lean_tree": "refused unknown-name lam",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

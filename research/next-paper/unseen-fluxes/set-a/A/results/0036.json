@@ -1,0 +1,41 @@
+{
+ "row": {
+  "name": "Centered arithmetic flux",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+uR^2/2)",
+  "note": "No numerical viscosity. The forward Euler centered scheme is unstable about a nonzero constant state.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "0",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 3.4,
+  "peak_mb": 2328
+ },
+ "lean_tree": "read mul div 10 num 5 add div 2 pow 2 var 0 div 2 pow 2 var 1",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "pair_above_R": {
+    "exact Python": "1/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 0.3
+ }
+}

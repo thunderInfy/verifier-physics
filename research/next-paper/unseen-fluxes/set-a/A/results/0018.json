@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "GFORCE",
+  "source": "Toro and Titarev (2006)",
+  "flux": "(1/(1 + cfl))*(0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2) + (1 - (1/(1 + cfl)))*(0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL)))",
+  "note": "cfl is the prescribed Courant number, 0 < cfl <= 1, a free parameter.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown name cfl in scheme.numerical_flux (known there: uLL, uL, uR, uRR, lam)",
+  "exit": 3,
+  "seconds": 0.6,
+  "peak_mb": 38
+ },
+ "lean_tree": "refused unknown-name cfl",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Dumbser-Osher-Toro (DOT)",
+  "source": "Dumbser and Toro (2011)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*(5/18*abs(uL + (0.5 - 0.5*sqrt(3/5))*(uR - uL)) + 8/18*abs(uL + (0.5)*(uR - uL)) + 5/18*abs(uL + (0.5 + 0.5*sqrt(3/5))*(uR - uL)))*(uR - uL)",
+  "note": "Osher-type flux on a straight path; integral of abs(u) by three-point Gauss-Legendre quadrature.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "refused",
+  "reason": "outside what the Lean program handles: sqrt of something that is not written as a square",
+  "exit": 0,
+  "seconds": 5.7,
+  "peak_mb": 2345
+ },
+ "lean_tree": "read sub mul div 10 num 5 add div 2 pow 2 var 0 div 2 pow 2 var 1 mul mul div 10 num 5 add add mul div 18 num 5 sqrt pow 2 add var 0 mul sub div 10 num 5 mul div 10 num 5 sqrt div 5 num 3 sub var 1 var 0 mul div 18 num 8 sqrt pow 2 add var 0 mul div 10 num 5 sub var 1 var 0 mul div 18 num 5 sqrt pow 2 add var 0 mul add div 10 num 5 mul div 10 num 5 sqrt div 5 num 3 sub var 1 var 0 sub var 1 var 0",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

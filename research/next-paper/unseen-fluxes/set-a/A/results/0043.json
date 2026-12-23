@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "HLL (Davis wave speeds)",
+  "source": "E. F. Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "if(min(uL,uR)>=0,uL^2/2,if(max(uL,uR)<=0,uR^2/2,(max(uL,uR)*(uL^2/2)-min(uL,uR)*(uR^2/2)+min(uL,uR)*max(uL,uR)*(uR-uL))/(max(uL,uR)-min(uL,uR))))",
+  "note": "Uses the smallest and largest endpoint characteristic speeds.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 38
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

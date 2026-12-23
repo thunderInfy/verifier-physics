@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Roe with LeVeque transonic fix (Clawpack fluctuation form)",
+  "source": "Clawpack, rp1_burgers",
+  "flux": "uL^2/2 + if(uL < 0 && uR > 0, -0.5*uL^2, min(0.5*(uL + uR), 0)*(uR - uL))",
+  "note": "&& is logical and. Flux recovered as f(uL) + amdq, the left-going fluctuation; the code itself stores fluctuations. From memory.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 37
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

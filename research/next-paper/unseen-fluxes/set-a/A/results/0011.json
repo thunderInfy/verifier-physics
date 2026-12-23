@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Roe with Harten's entropy fix",
+  "source": "Harten (1983)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*if(abs(0.5*(uL + uR)) < delta, ((0.5*(uL + uR))^2 + delta^2)/(2*delta), abs(0.5*(uL + uR)))*(uR - uL)",
+  "note": "delta > 0 is a small free parameter, e.g. 0.1.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 38
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

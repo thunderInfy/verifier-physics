@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Roe with a transonic rarefaction fix",
+  "source": "Clawpack, riemann/burgers_1D_py.py",
+  "flux": "if(uL<0,if(uR>0,0,uL^2/2+min((uL+uR)/2,0)*(uR-uL)),uL^2/2+min((uL+uR)/2,0)*(uR-uL))",
+  "note": "Reconstructed from the left physical flux plus the left-going fluctuation with the entropy fix enabled.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 37
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

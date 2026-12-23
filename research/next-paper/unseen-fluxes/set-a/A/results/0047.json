@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Kurganov-Lin central-upwind with antidiffusion",
+  "source": "A. Kurganov and C.-T. Lin, On the Reduction of Numerical Dissipation in Central-Upwind Schemes",
+  "flux": "if(max(0,uL,uR)-min(0,uL,uR)==0,0,(max(0,uL,uR)*(uL^2/2)-min(0,uL,uR)*(uR^2/2))/(max(0,uL,uR)-min(0,uL,uR))+max(0,uL,uR)*min(0,uL,uR)/(max(0,uL,uR)-min(0,uL,uR))*(uR-uL-minmod(uR-(max(0,uL,uR)*uR-min(0,uL,uR)*uL-(uR^2/2-uL^2/2))/(max(0,uL,uR)-min(0,uL,uR)),(max(0,uL,uR)*uR-min(0,uL,uR)*uL-(uR^2/2-uL^2/2))/(max(0,uL,uR)-min(0,uL,uR))-uL)))",
+  "note": "Piecewise constant interface states. minmod(a,b) returns the argument of smaller magnitude if both have the same sign and zero otherwise.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 38
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

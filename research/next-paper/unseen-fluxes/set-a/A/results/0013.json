@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Roe with local Lax-Friedrichs entropy fix (Roe-LLF, RF)",
+  "source": "Shu and Osher (1989)",
+  "flux": "if(uL*uR > 0, if(0.5*(uL + uR) >= 0, uL^2/2, uR^2/2), 0.5*(uL^2/2 + uR^2/2) - 0.5*max(abs(uL), abs(uR))*(uR - uL))",
+  "note": "First-order version: Roe upwinding where f'(u) = u keeps its sign, LLF otherwise. The treatment of uL*uR = 0 is my choice.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 38
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

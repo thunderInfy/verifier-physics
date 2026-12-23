@@ -1,0 +1,43 @@
+{
+ "row": {
+  "name": "Engquist-Osher (absolute-value form)",
+  "source": "none",
+  "flux": "(uL^2+uR^2)/4-(uR*abs(uR)-uL*abs(uL))/4",
+  "note": "The dissipation uses the oriented integral of abs(u) from uL to uR.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "1",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 3.8,
+  "peak_mb": 2349
+ },
+ "lean_tree": "read sub div 4 add pow 2 var 0 pow 2 var 1 div 4 sub mul var 1 sqrt pow 2 var 1 mul var 0 sqrt pow 2 var 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 0.9
+ }
+}

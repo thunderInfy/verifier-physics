@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Kurganov-Noelle-Petrova central-upwind",
+  "source": "A. Kurganov, S. Noelle and G. Petrova, Semidiscrete Central-Upwind Schemes for Hyperbolic Conservation Laws and Hamilton-Jacobi Equations",
+  "flux": "if(max(0,uL,uR)-min(0,uL,uR)==0,0,(max(0,uL,uR)*(uL^2/2)-min(0,uL,uR)*(uR^2/2))/(max(0,uL,uR)-min(0,uL,uR))+max(0,uL,uR)*min(0,uL,uR)/(max(0,uL,uR)-min(0,uL,uR))*(uR-uL))",
+  "note": "Piecewise constant reconstruction. The zero-speed branch avoids division by zero.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 38
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

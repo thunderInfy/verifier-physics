@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Global Lax-Friedrichs (spectral radius form)",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+alpha*uL)+0.5*(uR^2/2-alpha*uR)",
+  "note": "alpha is a common upper bound on abs(u) across the grid at the current step.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown name alpha in scheme.numerical_flux (known there: uLL, uL, uR, uRR, lam)",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 38
+ },
+ "lean_tree": "refused unknown-name alpha",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

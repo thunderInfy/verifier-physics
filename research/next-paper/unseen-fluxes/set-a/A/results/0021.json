@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "Central-upwind (Kurganov-Noelle-Petrova)",
+  "source": "Kurganov, Noelle and Petrova (2001)",
+  "flux": "(max(uL, uR, 0)*uL^2/2 - min(uL, uR, 0)*uR^2/2)/(max(uL, uR, 0) - min(uL, uR, 0)) + max(uL, uR, 0)*min(uL, uR, 0)/(max(uL, uR, 0) - min(uL, uR, 0))*(uR - uL)",
+  "note": "First-order version. max and min have three arguments. 0/0 if uL = uR = 0; codes then set the flux to the mean flux, 0.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "refused",
+  "reason": "outside what the Lean program handles: division by something that is not a constant it can evaluate",
+  "exit": 0,
+  "seconds": 6.8,
+  "peak_mb": 2336
+ },
+ "lean_tree": "refused division-by-formula",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

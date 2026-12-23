@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "MUSTA (one predictor stage, FORCE)",
+  "source": "Toro (2006), multi-stage predictor-corrector fluxes",
+  "flux": "0.5*((0.5*((uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2))^2/2 + (uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2))))^2/2) - 0.5/lam*((uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)))) - (uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2)))) + (0.5*(0.5*((uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2)) + (uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2))))) - 0.5*lam*((uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2))))^2/2 - (uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2))^2/2))^2))",
+  "note": "FORCE as predictor and corrector, local time step and mesh ratio equal to the global lam. Stage counting differs between papers. From memory.",
+  "author": "claude"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "refused",
+  "reason": "outside what the Lean program handles: a name other than the states: lam",
+  "exit": 0,
+  "seconds": 10.6,
+  "peak_mb": 2451
+ },
+ "lean_tree": "refused unknown-name lam",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "row": {
+  "name": "Roe (central flux plus dissipation)",
+  "source": "P. L. Roe, Approximate Riemann Solvers, Parameter Vectors, and Difference Schemes",
+  "flux": "0.5*(uL^2/2+uR^2/2)-0.5*abs((uL+uR)/2)*(uR-uL)",
+  "note": "Scalar specialization without an entropy fix.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "0",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 3.6,
+  "peak_mb": 2341
+ },
+ "lean_tree": "read sub mul div 10 num 5 add div 2 pow 2 var 0 div 2 pow 2 var 1 mul mul div 10 num 5 sqrt pow 2 div 2 add var 0 var 1 sub var 1 var 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "1/100": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "pair_above_R": {
+    "exact Python": "1/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 0.4
+ }
+}

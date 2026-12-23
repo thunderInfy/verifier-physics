@@ -1,0 +1,22 @@
+{
+ "row": {
+  "name": "HLLE (Einfeldt wave speeds)",
+  "source": "B. Einfeldt, On Godunov-Type Methods for Gas Dynamics",
+  "flux": "if(min(uL,(uL+uR)/2)>=0,uL^2/2,if(max(uR,(uL+uR)/2)<=0,uR^2/2,(max(uR,(uL+uR)/2)*(uL^2/2)-min(uL,(uL+uR)/2)*(uR^2/2)+min(uL,(uL+uR)/2)*max(uR,(uL+uR)/2)*(uR-uL))/(max(uR,(uL+uR)/2)-min(uL,(uL+uR)/2))))",
+  "note": "Scalar adaptation using the Roe speed and the respective one-sided characteristic speeds.",
+  "author": "codex"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "malformed",
+  "reason": "unknown function if in scheme.numerical_flux",
+  "exit": 3,
+  "seconds": 0.3,
+  "peak_mb": 37
+ },
+ "lean_tree": "refused unknown-function if",
+ "judged": {
+  "contradictions": [],
+  "seconds": 0.0
+ }
+}
