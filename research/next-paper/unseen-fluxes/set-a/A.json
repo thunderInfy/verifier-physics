@@ -1,0 +1,352 @@
+[
+ {
+  "name": "Central (arithmetic mean) flux",
+  "source": "LeVeque, Finite Volume Methods for Hyperbolic Problems (2002)",
+  "flux": "0.5*(uL^2/2 + uR^2/2)",
+  "note": "Unstable with forward Euler in time.",
+  "author": "claude"
+ },
+ {
+  "name": "Lax-Friedrichs",
+  "source": "LeVeque, Finite Volume Methods for Hyperbolic Problems (2002)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5/lam*(uR - uL)",
+  "note": "",
+  "author": "claude"
+ },
+ {
+  "name": "Rusanov / local Lax-Friedrichs",
+  "source": "Rusanov (1961); Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*max(abs(uL), abs(uR))*(uR - uL)",
+  "note": "",
+  "author": "claude"
+ },
+ {
+  "name": "Godunov (exact Riemann solver, shock/rarefaction cases)",
+  "source": "Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "if(uL > uR, if(0.5*(uL + uR) > 0, uL^2/2, uR^2/2), if(uL >= 0, uL^2/2, if(uR <= 0, uR^2/2, 0)))",
+  "note": "Flux of the exact Riemann solution sampled at x/t = 0; the last value is f(0) = 0.",
+  "author": "claude"
+ },
+ {
+  "name": "Godunov (min/max form)",
+  "source": "Osher's formula, as given in LeVeque, Finite Volume Methods for Hyperbolic Problems (2002)",
+  "flux": "if(uL <= uR, if(uL > 0, uL^2/2, if(uR < 0, uR^2/2, 0)), max(uL^2/2, uR^2/2))",
+  "note": "min of f over [uL,uR] if uL <= uR, otherwise max of f over [uR,uL]; the inner cases are the minimum of u^2/2 on the interval.",
+  "author": "claude"
+ },
+ {
+  "name": "Godunov (compact form for convex flux)",
+  "source": "none",
+  "flux": "max(0.5*max(uL, 0)^2, 0.5*min(uR, 0)^2)",
+  "note": "Common in codes: max(f(max(uL,0)), f(min(uR,0))), sonic point at 0.",
+  "author": "claude"
+ },
+ {
+  "name": "Engquist-Osher (split form)",
+  "source": "Engquist and Osher (1981)",
+  "flux": "0.5*max(uL, 0)^2 + 0.5*min(uR, 0)^2",
+  "note": "",
+  "author": "claude"
+ },
+ {
+  "name": "Engquist-Osher (viscosity form)",
+  "source": "Engquist and Osher (1981)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*(0.5*uR*abs(uR) - 0.5*uL*abs(uL))",
+  "note": "The last bracket is the integral of abs(u) from uL to uR.",
+  "author": "claude"
+ },
+ {
+  "name": "Murman-Roe (viscosity form)",
+  "source": "Roe (1981)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*abs(0.5*(uL + uR))*(uR - uL)",
+  "note": "No entropy fix.",
+  "author": "claude"
+ },
+ {
+  "name": "Murman-Roe (upwind cases)",
+  "source": "LeVeque, Finite Volume Methods for Hyperbolic Problems (2002)",
+  "flux": "if(0.5*(uL + uR) >= 0, uL^2/2, uR^2/2)",
+  "note": "No entropy fix.",
+  "author": "claude"
+ },
+ {
+  "name": "Roe with LeVeque transonic fix (Clawpack fluctuation form)",
+  "source": "Clawpack, rp1_burgers",
+  "flux": "uL^2/2 + if(uL < 0 && uR > 0, -0.5*uL^2, min(0.5*(uL + uR), 0)*(uR - uL))",
+  "note": "&& is logical and. Flux recovered as f(uL) + amdq, the left-going fluctuation; the code itself stores fluctuations. From memory.",
+  "author": "claude"
+ },
+ {
+  "name": "Roe with Harten's entropy fix",
+  "source": "Harten (1983)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*if(abs(0.5*(uL + uR)) < delta, ((0.5*(uL + uR))^2 + delta^2)/(2*delta), abs(0.5*(uL + uR)))*(uR - uL)",
+  "note": "delta > 0 is a small free parameter, e.g. 0.1.",
+  "author": "claude"
+ },
+ {
+  "name": "Roe with Harten-Hyman entropy fix",
+  "source": "Harten and Hyman (1983)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*if(abs(0.5*(uL + uR)) < max(0, 0.5*(uL + uR) - uL, uR - 0.5*(uL + uR)), max(0, 0.5*(uL + uR) - uL, uR - 0.5*(uL + uR)), abs(0.5*(uL + uR)))*(uR - uL)",
+  "note": "First Harten-Hyman variant, abs(a) replaced by the local threshold. max has three arguments. From memory.",
+  "author": "claude"
+ },
+ {
+  "name": "Roe with local Lax-Friedrichs entropy fix (Roe-LLF, RF)",
+  "source": "Shu and Osher (1989)",
+  "flux": "if(uL*uR > 0, if(0.5*(uL + uR) >= 0, uL^2/2, uR^2/2), 0.5*(uL^2/2 + uR^2/2) - 0.5*max(abs(uL), abs(uR))*(uR - uL))",
+  "note": "First-order version: Roe upwinding where f'(u) = u keeps its sign, LLF otherwise. The treatment of uL*uR = 0 is my choice.",
+  "author": "claude"
+ },
+ {
+  "name": "Lax-Wendroff (Jacobian form)",
+  "source": "Lax and Wendroff (1960)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*lam*(0.5*(uL + uR))*(uR^2/2 - uL^2/2)",
+  "note": "Jacobian evaluated at the arithmetic mean.",
+  "author": "claude"
+ },
+ {
+  "name": "Richtmyer two-step Lax-Wendroff",
+  "source": "Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "0.5*(0.5*(uL + uR) - 0.5*lam*(uR^2/2 - uL^2/2))^2",
+  "note": "",
+  "author": "claude"
+ },
+ {
+  "name": "MacCormack",
+  "source": "MacCormack (1969)",
+  "flux": "0.5*(uR^2/2 + 0.5*(uL - lam*(uR^2/2 - uL^2/2))^2)",
+  "note": "Forward predictor, backward corrector, written as a single conservative flux.",
+  "author": "claude"
+ },
+ {
+  "name": "FORCE",
+  "source": "Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2))",
+  "note": "Mean of the Lax-Friedrichs and Richtmyer fluxes.",
+  "author": "claude"
+ },
+ {
+  "name": "GFORCE",
+  "source": "Toro and Titarev (2006)",
+  "flux": "(1/(1 + cfl))*(0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2) + (1 - (1/(1 + cfl)))*(0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL)))",
+  "note": "cfl is the prescribed Courant number, 0 < cfl <= 1, a free parameter.",
+  "author": "claude"
+ },
+ {
+  "name": "MUSTA (one predictor stage, FORCE)",
+  "source": "Toro (2006), multi-stage predictor-corrector fluxes",
+  "flux": "0.5*((0.5*((uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2))^2/2 + (uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2))))^2/2) - 0.5/lam*((uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)))) - (uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2)))) + (0.5*(0.5*((uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2)) + (uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2))))) - 0.5*lam*((uR - lam*(uR^2/2 - 0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2))))^2/2 - (uL - lam*(0.5*((0.5*((uL)^2/2 + (uR)^2/2) - 0.5/lam*((uR) - (uL))) + (0.5*(0.5*((uL) + (uR)) - 0.5*lam*((uR)^2/2 - (uL)^2/2))^2)) - uL^2/2))^2/2))^2))",
+  "note": "FORCE as predictor and corrector, local time step and mesh ratio equal to the global lam. Stage counting differs between papers. From memory.",
+  "author": "claude"
+ },
+ {
+  "name": "HLL",
+  "source": "Harten, Lax and van Leer (1983); Davis (1988) speeds",
+  "flux": "if(min(uL, uR) >= 0, uL^2/2, if(max(uL, uR) <= 0, uR^2/2, (max(uL, uR)*uL^2/2 - min(uL, uR)*uR^2/2 + min(uL, uR)*max(uL, uR)*(uR - uL))/(max(uL, uR) - min(uL, uR))))",
+  "note": "Wave speeds SL = min(uL,uR), SR = max(uL,uR).",
+  "author": "claude"
+ },
+ {
+  "name": "Central-upwind (Kurganov-Noelle-Petrova)",
+  "source": "Kurganov, Noelle and Petrova (2001)",
+  "flux": "(max(uL, uR, 0)*uL^2/2 - min(uL, uR, 0)*uR^2/2)/(max(uL, uR, 0) - min(uL, uR, 0)) + max(uL, uR, 0)*min(uL, uR, 0)/(max(uL, uR, 0) - min(uL, uR, 0))*(uR - uL)",
+  "note": "First-order version. max and min have three arguments. 0/0 if uL = uR = 0; codes then set the flux to the mean flux, 0.",
+  "author": "claude"
+ },
+ {
+  "name": "Entropy-conservative flux (Tadmor)",
+  "source": "Tadmor (1987)",
+  "flux": "(uL^2 + uL*uR + uR^2)/6",
+  "note": "Conserves the entropy u^2/2 semi-discretely; no dissipation.",
+  "author": "claude"
+ },
+ {
+  "name": "Entropy-stable flux with local Lax-Friedrichs dissipation",
+  "source": "none",
+  "flux": "(uL^2 + uL*uR + uR^2)/6 - 0.5*max(abs(uL), abs(uR))*(uR - uL)",
+  "note": "Tadmor's entropy-conservative flux plus Rusanov dissipation, as used in split-form DG codes.",
+  "author": "claude"
+ },
+ {
+  "name": "Dumbser-Osher-Toro (DOT)",
+  "source": "Dumbser and Toro (2011)",
+  "flux": "0.5*(uL^2/2 + uR^2/2) - 0.5*(5/18*abs(uL + (0.5 - 0.5*sqrt(3/5))*(uR - uL)) + 8/18*abs(uL + (0.5)*(uR - uL)) + 5/18*abs(uL + (0.5 + 0.5*sqrt(3/5))*(uR - uL)))*(uR - uL)",
+  "note": "Osher-type flux on a straight path; integral of abs(u) by three-point Gauss-Legendre quadrature.",
+  "author": "claude"
+ },
+ {
+  "name": "Godunov (exact Riemann solver)",
+  "source": "R. J. LeVeque, Finite Volume Methods for Hyperbolic Problems",
+  "flux": "if(uL>uR,if((uL+uR)/2>=0,uL^2/2,uR^2/2),if(uL>=0,uL^2/2,if(uR<=0,uR^2/2,0)))",
+  "note": "The first branch selects the upwind state using the shock speed. The other branch samples the rarefaction at zero speed.",
+  "author": "codex"
+ },
+ {
+  "name": "Godunov (convex scalar form)",
+  "source": "none",
+  "flux": "max(max(uL,0)^2/2,min(uR,0)^2/2)",
+  "note": "",
+  "author": "codex"
+ },
+ {
+  "name": "Engquist-Osher (split flux)",
+  "source": "B. Engquist and S. Osher, One-sided difference approximations for nonlinear conservation laws",
+  "flux": "max(uL,0)^2/2+min(uR,0)^2/2",
+  "note": "",
+  "author": "codex"
+ },
+ {
+  "name": "Engquist-Osher (absolute-value form)",
+  "source": "none",
+  "flux": "(uL^2+uR^2)/4-(uR*abs(uR)-uL*abs(uL))/4",
+  "note": "The dissipation uses the oriented integral of abs(u) from uL to uR.",
+  "author": "codex"
+ },
+ {
+  "name": "Roe (upwind form)",
+  "source": "R. J. LeVeque, Finite Volume Methods for Hyperbolic Problems",
+  "flux": "if((uL+uR)/2>=0,uL^2/2,uR^2/2)",
+  "note": "Without an entropy fix.",
+  "author": "codex"
+ },
+ {
+  "name": "Roe (central flux plus dissipation)",
+  "source": "P. L. Roe, Approximate Riemann Solvers, Parameter Vectors, and Difference Schemes",
+  "flux": "0.5*(uL^2/2+uR^2/2)-0.5*abs((uL+uR)/2)*(uR-uL)",
+  "note": "Scalar specialization without an entropy fix.",
+  "author": "codex"
+ },
+ {
+  "name": "Roe with a transonic rarefaction fix",
+  "source": "Clawpack, riemann/burgers_1D_py.py",
+  "flux": "if(uL<0,if(uR>0,0,uL^2/2+min((uL+uR)/2,0)*(uR-uL)),uL^2/2+min((uL+uR)/2,0)*(uR-uL))",
+  "note": "Reconstructed from the left physical flux plus the left-going fluctuation with the entropy fix enabled.",
+  "author": "codex"
+ },
+ {
+  "name": "Roe with Harten's entropy fix",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+uR^2/2)-0.5*if(abs((uL+uR)/2)<delta,(((uL+uR)/2)^2+delta^2)/(2*delta),abs((uL+uR)/2))*(uR-uL)",
+  "note": "delta is a positive speed threshold for the quadratic regularization.",
+  "author": "codex"
+ },
+ {
+  "name": "Lax-Friedrichs",
+  "source": "R. J. LeVeque, Finite Volume Methods for Hyperbolic Problems",
+  "flux": "0.5*(uL^2/2+uR^2/2)-1/(2*lam)*(uR-uL)",
+  "note": "",
+  "author": "codex"
+ },
+ {
+  "name": "Rusanov (local Lax-Friedrichs)",
+  "source": "E. F. Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "0.5*(uL^2/2+uR^2/2)-0.5*max(abs(uL),abs(uR))*(uR-uL)",
+  "note": "",
+  "author": "codex"
+ },
+ {
+  "name": "Global Lax-Friedrichs (spectral radius form)",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+alpha*uL)+0.5*(uR^2/2-alpha*uR)",
+  "note": "alpha is a common upper bound on abs(u) across the grid at the current step.",
+  "author": "codex"
+ },
+ {
+  "name": "Centered arithmetic flux",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+uR^2/2)",
+  "note": "No numerical viscosity. The forward Euler centered scheme is unstable about a nonzero constant state.",
+  "author": "codex"
+ },
+ {
+  "name": "Lax-Wendroff (one-step Jacobian form)",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+uR^2/2)-0.5*lam*((uL+uR)/2)*(uR^2/2-uL^2/2)",
+  "note": "The flux Jacobian is evaluated at the arithmetic mean state.",
+  "author": "codex"
+ },
+ {
+  "name": "Richtmyer (two-step Lax-Wendroff)",
+  "source": "E. F. Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "(0.5*(uL+uR)-0.5*lam*(uR^2/2-uL^2/2))^2/2",
+  "note": "",
+  "author": "codex"
+ },
+ {
+  "name": "MacCormack (forward predictor)",
+  "source": "none",
+  "flux": "0.5*(uR^2/2+(uL-lam*(uR^2/2-uL^2/2))^2/2)",
+  "note": "Forward difference in the predictor and backward difference in the corrector, combined into one conservative update.",
+  "author": "codex"
+ },
+ {
+  "name": "MacCormack (backward predictor)",
+  "source": "none",
+  "flux": "0.5*(uL^2/2+(uR-lam*(uR^2/2-uL^2/2))^2/2)",
+  "note": "Backward difference in the predictor and forward difference in the corrector.",
+  "author": "codex"
+ },
+ {
+  "name": "FORCE",
+  "source": "E. F. Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "0.5*((0.5*(uL^2/2+uR^2/2)-0.5/lam*(uR-uL))+(0.5*(uL+uR)-0.5*lam*(uR^2/2-uL^2/2))^2/2)",
+  "note": "Equal weights on the Lax-Friedrichs and Richtmyer fluxes.",
+  "author": "codex"
+ },
+ {
+  "name": "GFORCE",
+  "source": "E. F. Toro and V. A. Titarev, MUSTA fluxes for systems of conservation laws",
+  "flux": "1/(1+lam*max(abs(uL),abs(uR)))*(0.5*(uL+uR)-0.5*lam*(uR^2/2-uL^2/2))^2/2+(1-1/(1+lam*max(abs(uL),abs(uR))))*(0.5*(uL^2/2+uR^2/2)-0.5/lam*(uR-uL))",
+  "note": "Uses the local Courant number to set the Richtmyer weight.",
+  "author": "codex"
+ },
+ {
+  "name": "HLL (Davis wave speeds)",
+  "source": "E. F. Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics",
+  "flux": "if(min(uL,uR)>=0,uL^2/2,if(max(uL,uR)<=0,uR^2/2,(max(uL,uR)*(uL^2/2)-min(uL,uR)*(uR^2/2)+min(uL,uR)*max(uL,uR)*(uR-uL))/(max(uL,uR)-min(uL,uR))))",
+  "note": "Uses the smallest and largest endpoint characteristic speeds.",
+  "author": "codex"
+ },
+ {
+  "name": "HLLE (Einfeldt wave speeds)",
+  "source": "B. Einfeldt, On Godunov-Type Methods for Gas Dynamics",
+  "flux": "if(min(uL,(uL+uR)/2)>=0,uL^2/2,if(max(uR,(uL+uR)/2)<=0,uR^2/2,(max(uR,(uL+uR)/2)*(uL^2/2)-min(uL,(uL+uR)/2)*(uR^2/2)+min(uL,(uL+uR)/2)*max(uR,(uL+uR)/2)*(uR-uL))/(max(uR,(uL+uR)/2)-min(uL,(uL+uR)/2))))",
+  "note": "Scalar adaptation using the Roe speed and the respective one-sided characteristic speeds.",
+  "author": "codex"
+ },
+ {
+  "name": "Kurganov-Tadmor",
+  "source": "A. Kurganov and E. Tadmor, New High-Resolution Central Schemes for Nonlinear Conservation Laws and Convection-Diffusion Equations",
+  "flux": "(uR^2/2+uL^2/2)/2-max(abs(uL),abs(uR))/2*(uR-uL)",
+  "note": "Semidiscrete flux with piecewise constant reconstruction. Coincides with Rusanov here.",
+  "author": "codex"
+ },
+ {
+  "name": "Kurganov-Noelle-Petrova central-upwind",
+  "source": "A. Kurganov, S. Noelle and G. Petrova, Semidiscrete Central-Upwind Schemes for Hyperbolic Conservation Laws and Hamilton-Jacobi Equations",
+  "flux": "if(max(0,uL,uR)-min(0,uL,uR)==0,0,(max(0,uL,uR)*(uL^2/2)-min(0,uL,uR)*(uR^2/2))/(max(0,uL,uR)-min(0,uL,uR))+max(0,uL,uR)*min(0,uL,uR)/(max(0,uL,uR)-min(0,uL,uR))*(uR-uL))",
+  "note": "Piecewise constant reconstruction. The zero-speed branch avoids division by zero.",
+  "author": "codex"
+ },
+ {
+  "name": "Kurganov-Lin central-upwind with antidiffusion",
+  "source": "A. Kurganov and C.-T. Lin, On the Reduction of Numerical Dissipation in Central-Upwind Schemes",
+  "flux": "if(max(0,uL,uR)-min(0,uL,uR)==0,0,(max(0,uL,uR)*(uL^2/2)-min(0,uL,uR)*(uR^2/2))/(max(0,uL,uR)-min(0,uL,uR))+max(0,uL,uR)*min(0,uL,uR)/(max(0,uL,uR)-min(0,uL,uR))*(uR-uL-minmod(uR-(max(0,uL,uR)*uR-min(0,uL,uR)*uL-(uR^2/2-uL^2/2))/(max(0,uL,uR)-min(0,uL,uR)),(max(0,uL,uR)*uR-min(0,uL,uR)*uL-(uR^2/2-uL^2/2))/(max(0,uL,uR)-min(0,uL,uR))-uL)))",
+  "note": "Piecewise constant interface states. minmod(a,b) returns the argument of smaller magnitude if both have the same sign and zero otherwise.",
+  "author": "codex"
+ },
+ {
+  "name": "Tadmor entropy-conservative flux",
+  "source": "U. S. Fjordholm, S. Mishra and E. Tadmor, Arbitrarily High-Order Accurate Entropy Stable Essentially Nonoscillatory Schemes for Systems of Conservation Laws",
+  "flux": "(uL^2+uL*uR+uR^2)/6",
+  "note": "For the quadratic entropy u^2/2. Entropy conservation refers to the semidiscrete scheme.",
+  "author": "codex"
+ },
+ {
+  "name": "Entropy-stable flux with local Lax-Friedrichs dissipation",
+  "source": "none",
+  "flux": "(uL^2+uL*uR+uR^2)/6-0.5*max(abs(uL),abs(uR))*(uR-uL)",
+  "note": "Tadmor's quadratic-entropy flux with scalar dissipation applied to the jump in entropy variables. Stability here refers to the semidiscrete entropy inequality.",
+  "author": "codex"
+ }
+]
