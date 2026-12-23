@@ -6,8 +6,8 @@ Audit of main on 2026-12-22. We read theorem statements, ran the two recounts an
 
 | Priority | Strongest result on main | Scope | Status | Biggest gap |
 |---|---|---|---|---|
-| 1. Novelty | Sharp CFL 1/3 for local Rusanov on Burgers: `papers/sclit-2027/rusanov.tex`; SSP comparison: `research/ssp-comparison/RESULTS.md` | One flux. SSP: 48 of 48 pairs on 12 known tableaux. Phocus: one known pilot box, no pair with exact evidence from both tools (`research/phocus-comparison/RESULTS.md`) | 1/3 Lean-checked; comparisons numerical, with exact SSP radii | Key sources unread; no fair Phocus result; no theorem-prover comparison |
-| 2. New mathematics | Sharp one-step depth-positivity limits for the first-order Roe solver: `research/milestone-sw/ROE_WET.md` | Shallow water, PyClaw's Roe formula, no entropy fix, no sources, periodic, every exact interface fan wet, real arithmetic | Written proof; exact Python checks on samples | As of 22 December 2026: no Lean; found by hand, not derived by the tool |
+| 1. Novelty | Sharp CFL 1/3 for local Rusanov on Burgers: `papers/sclit-2027/rusanov.tex`; SSP comparison: `research/ssp-comparison/RESULTS.md` | One flux. SSP: 48 of 48 pairs on 12 known tableaux. Phocus: one known pilot box, no pair with exact evidence from both tools (`research/phocus-comparison/RESULTS.md`) | 1/3 Lean-checked; comparisons numerical, with exact SSP radii | Key sources unread; no fair Phocus result; no theorem-prover comparison. *Update 2026-12-23: that comparison is now `research/next-paper/PROVER_COMPARISON.md`* |
+| 2. New mathematics | Sharp one-step depth-positivity limits for the first-order Roe solver: `research/milestone-sw/ROE_WET.md` | Shallow water, PyClaw's Roe formula, no entropy fix, no sources, periodic, every exact interface fan wet, real arithmetic | Written proof; exact Python checks on samples | As of 22 December 2026: no Lean; found by hand, not derived by the tool. *Update 2026-12-23: the state-CFL limit now has a Lean proof, `research/next-paper/roe-limit-lean/Limit.lean`; the wave-CFL limit is still by hand only* |
 | 3. Formal correctness | File bytes to sharp radius, with soundness: `research/numspec-semantics/pipeline/Pipeline.lean` | Two JSON layouts, small expression syntax, Burgers fluxes quadratic on cones | Lean-checked | The production reader and command line do not use it |
 | 4. Experiments | 486 SMT cases, 60 s limit: `papers/sclit-2027/evaluation.tex` | Mostly three-point scalar stencils: 428 agree, 1 weaker, 57 inconclusive | Numerical. All 58 since resolved exactly, 9 as malformed inputs, after the fact (`research/sclit-tvd/RESULTS.md`, `research/sclit-entropy-positivity/README.md`) | No unseen-scheme test found; no scaling study |
 | 5. Reproducibility | Replay instructions: `papers/sclit-2027/supp-reproduce.tex` | Archived proof replay: 4,862 s and 5 GB (`research/replay-rusanov/README.md`) | Repeated only by the team | No outside run |
@@ -54,7 +54,7 @@ In all three, the step from specification to Lean statement is manual, so the ga
 
 **Proved.**
 
-- Limits and sharpness: `research/milestone-sw/ROE_WET.md`. Two steps: `research/milestone-sw/ROE_HALF.md`. One and two cells never fail: `research/milestone-sw/ROE_TWO_CELLS.md`. These are written proofs.
+- Limits and sharpness: `research/milestone-sw/ROE_WET.md`. Two steps: `research/milestone-sw/ROE_HALF.md`. One and two cells never fail: `research/milestone-sw/ROE_TWO_CELLS.md`. These are written proofs. *Update 2026-12-23: the one-step state-CFL limit and its sharpness are now also proved in Lean (`research/next-paper/roe-limit-lean/Limit.lean`, recorded run in `RESULTS.md` there). The wave-CFL limit is still by hand only.*
 - Third-step failure: rational interval certificate, `research/milestone-sw/roe_later.py`, described in `research/milestone-sw/ROE_LATER.md`. We ran it and `research/milestone-sw/roe_wet.py`; both pass.
 - PyClaw's adaptive controller accepts all three steps: `research/milestone-sw/ROE_CONTROLLER.md` (recorded run, not repeated here).
 - Lean-checked: HLL keeps depth positive at wave CFL at most 1, and a separate one-step Roe failure (`pyclaw_hll_depth_pos` and `roe_r3_negative_depth` in `lean/PhysVerify/ShallowWaterHLL.lean`).
@@ -105,6 +105,7 @@ The order of the first two is a judgement: the first concerns published code, th
 
 1. **Read the 1991 paper, then put the two one-step Roe limits in Lean.**
    - *Finish line:* the 1991 paper read and summarized (Pelanti et al. is done); Lean proofs of both one-step limits and their sharpness, stated on a definition matched to pinned PyClaw source.
+   - *Update 2026-12-23:* the state-CFL half is in Lean (`research/next-paper/roe-limit-lean/Limit.lean`), about the formulas in its problem file, not PyClaw's code. The wave-CFL half is still by hand only.
    - *Falsified by:* a wet state failing at or below a limit, or a prior statement of the result. Read first; this could end the project.
 2. **Have the tool derive a sharp positivity limit for a published solver.**
    - *Finish line:* from a specification alone, the production command returns the sharp HLL or Roe limit, a proof and a failing state above it, checked against a target written separately.
