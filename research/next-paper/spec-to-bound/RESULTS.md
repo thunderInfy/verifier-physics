@@ -194,7 +194,8 @@ does not apply to it.
 - The gap is no weakness of their theorem. It is sharp for the class: above the bound some flux with these slopes fails.
 - A pen-and-paper condition, with one supremum over the shared middle state, also gives 1/3, 1 and 1 for these monotone
   fluxes. We do not claim that condition. What we add: the program computes the number from the file, with a Lean proof that it
-  is exact, and returns a failing pair of states for a broken flux.
+  is exact. For a broken flux the command also prints a failing pair of states: that pair is found and checked by exact
+  Python, while Lean proves that one exists above the limit (`fails`).
 
 **The 6 wave-propagation rows: the language is the limit, not the old script.** All six fluxes contain `lam`, and four
 also use `minmod` and the outer states `uLL`, `uRR`. Our reader's formulas, the solver, and the statement itself know

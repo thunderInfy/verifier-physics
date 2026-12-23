@@ -228,7 +228,8 @@ def test_the_general_theorem_column():
         limit = slopes.exact_limit(text)
         assert limit == 1 / slopes.Fraction(hand[2])
         assert cells.pop(names.get(name, name)) == [str(1 / slopes.Fraction(hand[0] + hand[1])), str(limit)]
-    assert cells.pop("Roe without entropy fix (broken twin)") == ["-", "0"]
+    roe = slopes.exact_limit("(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2")
+    assert cells.pop("Roe without entropy fix (broken twin)") == ["-", str(roe)]
     assert set(map(tuple, cells.values())) == {("-", "-")}
 
 

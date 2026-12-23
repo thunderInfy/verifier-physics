@@ -19,7 +19,8 @@ All CFL numbers are `M dt/dx`, for Burgers (`f(u) = u^2/2`) with states in `[-M,
   flux in the class can do better.
 - **The better number is not new mathematics.** On paper, one supremum over the shared middle state gives 1/3, 1 and 1
   too (last section). We do not claim that condition. What we add: a program computes the number from the file, with a
-  Lean proof that it is exact, and returns a failing pair of states for a broken flux.
+  Lean proof that it is exact. For a broken flux the command also prints a failing pair of states: that pair is found and
+  checked by exact Python, while Lean proves that one exists above the limit.
 
 ## The source
 
