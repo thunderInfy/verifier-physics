@@ -554,7 +554,9 @@ theorem sound_inconsistent (h : run row bytes = .inconsistent) :
 /-! ## Reporting
 
 `snapshot% t` runs `t` outside the kernel and leaves only the answer as a literal. The theorem that uses it is checked by
-the kernel. `#answer checked` prints the right-hand side of that theorem, taken from its statement, and its axioms. -/
+the kernel. `#answer checked` takes the right-hand side from the statement of that theorem, applies `sound` (or
+`sound_pde`, `sound_inconsistent`) to the theorem where one of them speaks of this answer, and prints the answer and the
+axioms of both. -/
 
 open Lean Meta Elab Command Term
 
@@ -596,8 +598,16 @@ elab "#answer " id:ident : command => liftTermElabM do
   let name ← realizeGlobalConstNoOverloadWithInfo id
   let some (_, _, rhs) := (← getConstInfo name).type.eq? | throwError "not an equation"
   let r ← evalResult rhs
-  let axioms ← collectAxioms name
-  logInfo m!"ANSWER {r.render} AXIOMS {axioms.qsort Name.lt}"
+  let mut axioms ← collectAxioms name
+  let about := match r with
+    | .certified _ => some ``sound
+    | .pdeNotBurgers => some ``sound_pde
+    | .inconsistent => some ``sound_inconsistent
+    | _ => none
+  if let some thm := about then
+    check (← mkAppM thm #[mkConst name])
+    axioms := axioms ++ (← collectAxioms thm).filter (!axioms.contains ·)
+  logInfo m!"ANSWER {name} {r.render} AXIOMS {axioms.qsort Name.lt}"
 
 #print axioms toFlux_meaning
 #print axioms sound

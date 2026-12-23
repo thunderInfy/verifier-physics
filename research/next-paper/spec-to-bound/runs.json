@@ -1,0 +1,576 @@
+{
+ "build": {
+  "wall_s": {
+   "SpecReader": 29.79,
+   "Solver": 31.1,
+   "SpecToBound": 6.47,
+   "Controls": 15.75
+  },
+  "axioms": [
+   "'SpecToBound.toFlux_meaning' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'SpecToBound.sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'SpecToBound.sound_pde' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'SpecToBound.sound_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "stamps": {
+   "SpecReader": "03174e484037ccd6ac0d8cae28affdba2cafdada49ab62210c71187859e8d23c",
+   "Solver": "b881b8a45704d0326a9c1cf96fd2c517c117a00b1f6244550c4346c16f1c3957",
+   "SpecToBound": "3a3e6a4ba8c31b9063376075d8c54a70df24d4dbb97236d04568b4594eff5d94"
+  }
+ },
+ "mutants": {
+  "unchanged": {
+   "file": "engquist-osher",
+   "was": "",
+   "is": "",
+   "answer": "certified 1/1"
+  },
+  "more viscosity": {
+   "file": "rusanov",
+   "was": "/4*(uR - uL)",
+   "is": "/2*(uR - uL)",
+   "answer": "certified 1/6"
+  },
+  "inconsistent flux": {
+   "file": "engquist-osher",
+   "was": "/2)^2/2 + ",
+   "is": "/2)^2/3 + ",
+   "answer": "inconsistent"
+  },
+  "PDE flux u^2/3": {
+   "file": "engquist-osher",
+   "was": "\"u^2/2\"",
+   "is": "\"u^2/3\"",
+   "answer": "pde-not-burgers"
+  },
+  "update beside the flux": {
+   "file": "engquist-osher",
+   "was": "\"numerical_flux\"",
+   "is": "\"update\": \"u\", \"numerical_flux\"",
+   "answer": "outside extra-key update"
+  },
+  "bare sqrt": {
+   "file": "engquist-osher",
+   "was": "sqrt(uL^2)",
+   "is": "sqrt(uL)",
+   "answer": "outside bare-sqrt"
+  },
+  "lam in the flux": {
+   "file": "engquist-osher",
+   "was": "sqrt(uL^2)",
+   "is": "sqrt(uL^2)*lam",
+   "answer": "outside unknown-name lam"
+  },
+  "division by a state": {
+   "file": "engquist-osher",
+   "was": "/2)^2/2 + ",
+   "is": "/uL)^2/2 + ",
+   "answer": "outside division-by-formula"
+  },
+  "division by zero": {
+   "file": "engquist-osher",
+   "was": "/2)^2/2 + ",
+   "is": "/0)^2/2 + ",
+   "answer": "outside division-by-zero"
+  },
+  "not JSON": {
+   "file": "engquist-osher",
+   "was": "\"numerical_flux\":",
+   "is": "\"numerical_flux\"",
+   "answer": "not-readable json"
+  }
+ },
+ "measure": {
+  "import only": [
+   3.31,
+   3.38,
+   3.29
+  ],
+  "engquist-osher": {
+   "answer": "certified 1/1",
+   "lean_s": [
+    4.57,
+    4.5,
+    3.95
+   ],
+   "command_s": [
+    9.95,
+    9.06,
+    9.36
+   ]
+  },
+  "rusanov": {
+   "answer": "certified 1/3",
+   "lean_s": [
+    3.96,
+    8.16,
+    7.05
+   ],
+   "command_s": [
+    9.85,
+    10.25,
+    9.81
+   ]
+  },
+  "godunov": {
+   "answer": "certified 1/1",
+   "lean_s": [
+    13.07,
+    10.35,
+    14.68
+   ]
+  },
+  "broken-roe-no-entropy-fix": {
+   "answer": "certified 0/1",
+   "lean_s": [
+    6.75,
+    4.04,
+    3.97
+   ]
+  },
+  "godunov-max-form": {
+   "answer": "unsupported",
+   "lean_s": [
+    3.9,
+    3.81,
+    3.78
+   ]
+  }
+ },
+ "coverage": {
+  "files": 123,
+  "lean_s": [
+   23.94,
+   14.71,
+   23.61,
+   33.56,
+   27.05,
+   26.26,
+   27.35,
+   30.54
+  ],
+  "claims_compared_with_python": 18,
+  "strings": [
+   {
+    "numerical_flux": "(uL^2/2 + uR^2/2)/2 - ((uR - uL) + sqrt((uR - uL)^2))/2/8",
+    "in_specs": false,
+    "answers": {
+     "unsupported": 1
+    },
+    "example": {
+     "unsupported": "benchmark/outside/specs/a2/tadmor-6-14-burgers-as-printed.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2/2 + uR^2/2)/2 - ((uR - uL) + sqrt((uR - uL)^2))/2/8*(uR - uL)",
+    "in_specs": false,
+    "answers": {
+     "certified 0/1": 1
+    },
+    "example": {
+     "certified 0/1": "benchmark/outside/specs/a2/tadmor-6-14-burgers-with-dv-factor.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uL*uR + uR^2)/12",
+    "in_specs": false,
+    "answers": {
+     "inconsistent": 1
+    },
+    "example": {
+     "inconsistent": "benchmark/outside/specs/half-entropy-conservative-burgers.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uL*uR + uR^2)/6 - (uR - uL)/2",
+    "in_specs": false,
+    "answers": {
+     "unsupported": 3
+    },
+    "example": {
+     "unsupported": "benchmark/outside/specs/tecno-entropy-balance-burgers-as-transcribed.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uL*uR + uR^2)/6",
+    "in_specs": false,
+    "answers": {
+     "certified 0/1": 6
+    },
+    "example": {
+     "certified 0/1": "benchmark/outside/specs/tecno-entropy-conservative-burgers.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2/2 + uR^2/2)/2 - (uR - uL)/(4*lam)",
+    "in_specs": false,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "benchmark/outside_v2/specs/a2/barsukow-modified-lf-burgers-flux.json"
+    }
+   },
+   {
+    "numerical_flux": "max(max(uL, 0)^2, min(uR, 0)^2)/2",
+    "in_specs": false,
+    "answers": {
+     "unsupported": 1
+    },
+    "example": {
+     "unsupported": "benchmark/outside_v2/specs/chen-shu-godunov-burgers.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))/2*(uR - uL)",
+    "in_specs": false,
+    "answers": {
+     "certified 1/3": 1
+    },
+    "example": {
+     "certified 1/3": "benchmark/outside_v2/specs/chen-shu-hll-rusanov-burgers.json"
+    }
+   },
+   {
+    "numerical_flux": "max(uL, 0)^2 + min(uR, 0)^2",
+    "in_specs": false,
+    "answers": {
+     "pde-not-burgers": 1
+    },
+    "example": {
+     "pde-not-burgers": "benchmark/published/specs/1b_fv/hes-engquist-osher-u2-monotone-1.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/2 - (uR - uL)/(2*lam)",
+    "in_specs": false,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "benchmark/published/specs/1b_fv/hes-lax-friedrichs-u2.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/2 - lam*(uL + uR)*(uR^2 - uL^2)/2",
+    "in_specs": false,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "benchmark/published/specs/1b_fv/hes-lax-wendroff-u2.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/2 - abs(uL + uR)*(uR - uL)/2",
+    "in_specs": false,
+    "answers": {
+     "pde-not-burgers": 1
+    },
+    "example": {
+     "pde-not-burgers": "benchmark/published/specs/1b_fv/hes-roe-u2-entropy.json"
+    }
+   },
+   {
+    "numerical_flux": "max(max((uL + minmod(uR - uL, uL - uLL)/2), 0)^2/2, min((uR - minmod(uRR - uR, uR - uL)/2), 0)^2/2)",
+    "in_specs": false,
+    "answers": {
+     "outside unknown-function minmod": 1
+    },
+    "example": {
+     "outside unknown-function minmod": "benchmark/published/specs/gs98-fe-muscl-minmod-godunov-burgers.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4",
+    "in_specs": false,
+    "answers": {
+     "certified 0/1": 2
+    },
+    "example": {
+     "certified 0/1": "benchmark/published/specs/mfa-central-burgers-cc.json"
+    }
+   },
+   {
+    "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2",
+    "in_specs": false,
+    "answers": {
+     "certified 1/1": 3
+    },
+    "example": {
+     "certified 1/1": "benchmark/published/specs/mfa-engquist-osher-burgers-cc.json"
+    }
+   },
+   {
+    "numerical_flux": "max(max(uL, 0)^2/2, min(uR, 0)^2/2)",
+    "in_specs": false,
+    "answers": {
+     "unsupported": 3
+    },
+    "example": {
+     "unsupported": "benchmark/published/specs/mfa-godunov-burgers-cc.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name lam": 10
+    },
+    "example": {
+     "outside unknown-name lam": "benchmark/published/specs/mfa-lax-friedrichs-burgers-cc.json"
+    }
+   },
+   {
+    "numerical_flux": "uL^2/2",
+    "in_specs": false,
+    "answers": {
+     "certified 0/1": 3
+    },
+    "example": {
+     "certified 0/1": "benchmark/published/specs/mfa-one-sided-burgers-cc.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - abs(uL + uR)*(uR - uL)/4",
+    "in_specs": false,
+    "answers": {
+     "certified 0/1": 4
+    },
+    "example": {
+     "certified 0/1": "benchmark/published/specs/mfa-roe-burgers-cc.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2",
+    "in_specs": false,
+    "answers": {
+     "certified 1/3": 3
+    },
+    "example": {
+     "certified 1/3": "benchmark/published/specs/mfa-rusanov-burgers-cc.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (uR*sqrt(uR^2) - uL*sqrt(uL^2))/4",
+    "in_specs": false,
+    "answers": {
+     "certified 1/1": 1
+    },
+    "example": {
+     "certified 1/1": "benchmark/scheme-claims/specs/burgers-engquist-osher-integral.json"
+    }
+   },
+   {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2",
+    "in_specs": true,
+    "answers": {
+     "certified 1/1": 5
+    },
+    "example": {
+     "certified 1/1": "benchmark/scheme-claims/specs/burgers-godunov-squared-form.json"
+    }
+   },
+   {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2 + sqrt((((uL + sqrt(uL^2))/2)^2/2 - ((uR - sqrt(uR^2))/2)^2/2)^2))/2",
+    "in_specs": true,
+    "answers": {
+     "unsupported": 6
+    },
+    "example": {
+     "unsupported": "benchmark/scheme-claims/specs/burgers-godunov.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - lam*(uL + uR)*(uR^2 - uL^2)/8",
+    "in_specs": false,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "benchmark/scheme-claims/specs/burgers-lax-wendroff.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/2 - (sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/2*(uR - uL)",
+    "in_specs": false,
+    "answers": {
+     "pde-not-burgers": 1
+    },
+    "example": {
+     "pde-not-burgers": "benchmark/scheme-claims/specs/burgers-rusanov-u-squared.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2+uR^2)/4-max(abs(uL),abs(uR))*(uR-uL)/2",
+    "in_specs": false,
+    "answers": {
+     "certified 1/3": 2
+    },
+    "example": {
+     "certified 1/3": "papers/sclit-2027/burgers.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - sqrt(((uL + uR)/2)^2)*(uR - uL)/2",
+    "in_specs": true,
+    "answers": {
+     "certified 0/1": 20
+    },
+    "example": {
+     "certified 0/1": "research/milestone/scalar-riemann-l1/specs/broken-burgers-roe-no-entropy-fix-riemann.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (sqrt(uL^2) + sqrt(uR^2) + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4*(uR - uL)",
+    "in_specs": true,
+    "answers": {
+     "certified 1/3": 6
+    },
+    "example": {
+     "certified 1/3": "research/next-paper/g1enc-referee/arm-10ii/common/specs/u05.json"
+    }
+   },
+   {
+    "numerical_flux": "((uL + sqrt(uL^2))/2)^2/2 + ((uR - sqrt(uR^2))/2)^2/2",
+    "in_specs": true,
+    "answers": {
+     "certified 1/1": 3
+    },
+    "example": {
+     "certified 1/1": "research/next-paper/g1enc-referee/arm-10ii/common/specs/u21.json"
+    }
+   },
+   {
+    "numerical_flux": "1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)",
+    "in_specs": true,
+    "answers": {
+     "outside decimal": 4
+    },
+    "example": {
+     "outside decimal": "research/next-paper/seeded-referee/b1/diag/bundle/common/specs/d16.json"
+    }
+   },
+   {
+    "numerical_flux": "((uL + minmod(uR - uL, uL - uLL)/2)^2 + (uR - minmod(uRR - uR, uR - uL)/2)^2)/4 - max(abs((uL + minmod(uR - uL, uL - uLL)/2)), abs((uR - minmod(uRR - uR, uR - uL)/2)))/2*((uR - minmod(uRR - uR, uR - uL)/2) - (uL + minmod(uR - uL, uL - uLL)/2))",
+    "in_specs": false,
+    "answers": {
+     "outside unknown-function minmod": 3
+    },
+    "example": {
+     "outside unknown-function minmod": "research/next-paper/seeded-referee/b1/diag/bundle/common/specs/d27.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - (sqrt(((uL + uR)/2)^2) + ((delta - sqrt(((uL + uR)/2)^2) + sqrt((delta - sqrt(((uL + uR)/2)^2))^2))/2)^2/(2*delta))*(uR - uL)/2",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name delta": 3
+    },
+    "example": {
+     "outside unknown-name delta": "research/next-paper/seeded-referee/b1/diag/bundle/common/specs/d34.json"
+    }
+   },
+   {
+    "numerical_flux": "((uL + minmod(uR - uL, uL - uLL)/2)^2 + (uR - minmod(uRR - uR, uR - uL)/2)^2)/4 - abs((uL + minmod(uR - uL, uL - uLL)/2) + (uR - minmod(uRR - uR, uR - uL)/2))/4*((uR - minmod(uRR - uR, uR - uL)/2) - (uL + minmod(uR - uL, uL - uLL)/2))",
+    "in_specs": false,
+    "answers": {
+     "outside unknown-function minmod": 1
+    },
+    "example": {
+     "outside unknown-function minmod": "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json"
+    }
+   },
+   {
+    "numerical_flux": "(max(uL, 0)^2/2 + min(uR, 0)^2/2 - abs(max(uL, 0)^2/2 - min(uR, 0)^2/2))/2",
+    "in_specs": true,
+    "answers": {
+     "unsupported": 1
+    },
+    "example": {
+     "unsupported": "specs/generated/burgers/broken-flux-equality-godunov-min-form.json"
+    }
+   },
+   {
+    "numerical_flux": "((uR/2)*uL^2/2 - (uL/2)*uR^2/2 + (uL/2)*(uR/2)*(uR - uL))/((uR/2) - (uL/2))",
+    "in_specs": true,
+    "answers": {
+     "outside division-by-formula": 4
+    },
+    "example": {
+     "outside division-by-formula": "specs/generated/burgers/broken-flux-equality-hll-middle-state.json"
+    }
+   },
+   {
+    "numerical_flux": "((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))",
+    "in_specs": true,
+    "answers": {
+     "outside division-by-formula": 4
+    },
+    "example": {
+     "outside division-by-formula": "specs/generated/burgers/broken-flux-equality-hll-single-wave.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - abs(uL + uR)/4*(uR - uL) + (1 - abs(uL + uR)/2*lam)/2*(max(uL + uR, 0)/2*minmod((uR - uLL)/2, 2*minmod(uR - uL, uL - uLL)) + max(-uL - uR, 0)/2*minmod((uRR - uL)/2, 2*minmod(uR - uL, uRR - uR)))",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name lam": 3
+    },
+    "example": {
+     "outside unknown-name lam": "specs/wave-propagation/broken-burgers-wave-propagation-mc-roe-cfl-1.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - abs(uL + uR)/4*(uR - uL) + (1 - abs(uL + uR)/2*lam)/2*(max(uL + uR, 0)/2*minmod(uR - uL, uL - uLL) + max(-uL - uR, 0)/2*minmod(uR - uL, uRR - uR))",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name lam": 3
+    },
+    "example": {
+     "outside unknown-name lam": "specs/wave-propagation/broken-burgers-wave-propagation-minmod-roe-cfl-1.json"
+    }
+   },
+   {
+    "numerical_flux": "(uL^2 + uR^2)/4 - abs(uL + uR)/4*(uR - uL) + abs(uL + uR)/2*(1 - abs(uL + uR)/2*lam)*(uR - uL)/2",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "specs/wave-propagation/broken-burgers-wave-propagation-unlimited-roe-tvd.json"
+    }
+   },
+   {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 + abs(uL + uR)/2*(1 - abs(uL + uR)/2*lam)*(uR - uL)/2",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "specs/wave-propagation/broken-burgers-wave-propagation-unlimited-tvd.json"
+    }
+   },
+   {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 + (1 - abs(uL + uR)/2*lam)/2*(max(uL + uR, 0)/2*minmod((uR - uLL)/2, 2*minmod(uR - uL, uL - uLL)) + max(-uL - uR, 0)/2*minmod((uRR - uL)/2, 2*minmod(uR - uL, uRR - uR)))",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "specs/wave-propagation/burgers-wave-propagation-mc.json"
+    }
+   },
+   {
+    "numerical_flux": "(((uL + sqrt(uL^2))/2 - (uR - sqrt(uR^2))/2 + sqrt(((uL + sqrt(uL^2))/2 + (uR - sqrt(uR^2))/2)^2))/2)^2/2 + (1 - abs(uL + uR)/2*lam)/2*(max(uL + uR, 0)/2*minmod(uR - uL, uL - uLL) + max(-uL - uR, 0)/2*minmod(uR - uL, uRR - uR))",
+    "in_specs": true,
+    "answers": {
+     "outside unknown-name lam": 1
+    },
+    "example": {
+     "outside unknown-name lam": "specs/wave-propagation/burgers-wave-propagation-minmod.json"
+    }
+   }
+  ]
+ }
+}
