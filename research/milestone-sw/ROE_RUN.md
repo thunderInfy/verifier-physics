@@ -359,6 +359,7 @@ The last row uses the default CFL settings, but still order 1. It is outside the
 
 - Roe without entropy fix, order 1, one space dimension, flat bottom, real arithmetic.
   What an entropy fix does at this start is in [ROE_EFIX.md](ROE_EFIX.md).
+  With two such fixes the depths stay positive up to an exact CFL limit: [ROE_EFIX_BOUND.md](ROE_EFIX_BOUND.md).
 - The start is special. This does not say that typical runs fail.
 - Theorems 1 to 3 concern outflow boundaries. The periodic case is a conjecture.
 - Theorems 1 to 3 are [in Lean](../next-paper/roe-run-lean/RESULTS.md) for g = dx = 1 and state CFL. The other proofs

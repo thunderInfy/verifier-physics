@@ -110,6 +110,7 @@ every constant some data fail. They attribute Roe's failure to the 1991 paper
   reported**. The evidence is numerical, and the data form a vacuum
   (6 > 2(c_L + c_R) ≈ 3.96). It is outside our wet class, and so does not
   contain [ROE_LATER](ROE_LATER.md), where every initial interface is wet.
+  The same start with an entropy fix: [ROE_EFIX_BOUND.md](ROE_EFIX_BOUND.md), section 9.
 - Gressier et al. (p. 203): a non-positive scheme may need "an extremely
   small time step" and "may not be able to produce a physically admissible
   solution after a finite period of time". This is a remark, not a theorem.

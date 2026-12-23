@@ -8,8 +8,10 @@ what happens with a fix, first in Clawpack's Fortran solver, then for the two fi
 - *Clawpack's Fortran fix* does not act at this start: the test for it takes the square root of a negative depth. The
   run is the run without a fix. With floating-point traps on, the program stops in the first step.
 - *Harten and Hyman's first fix* saved every run we tried, at every CFL limit, 1/2 included.
-- *Harten and Hyman's second fix* saves this start but not others: 36 of 1000 random wet pairs fail at 1/2, and all 36
-  still fail at 1/50. For some starts a hand proof shows that no CFL limit helps.
+- *Harten and Hyman's second fix* saves this start but not others: of 1000 random wet pairs at 1/2, 36 collapse by time
+  40. No depth becomes negative there; the time steps shrink to nothing, so the run never reaches its final time. All 36
+  still collapse at 1/50. For some starts a hand proof shows that no CFL limit helps.
+- That neither fix empties a cell at 1/2 was an observation here. It is now proved: [ROE_EFIX_BOUND.md](ROE_EFIX_BOUND.md).
 
 ## 1. The Fortran solver
 
