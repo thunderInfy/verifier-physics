@@ -254,6 +254,8 @@ Consequences (each CHECKED on 300 random periodic cases, exact):
 - **HLL**: exact wave CFL ν = exact state CFL on a periodic grid. For each cell j, s1 at j+1/2 is ≤ u_j - c_j and s2
   at j-1/2 is ≥ u_j + c_j, so max|s| ≥ |u_j| + c_j for every j, and the lemma gives the reverse inequality.
 - So in real arithmetic HLL is positive under the verifier's exact state CFL ≤ 1 as well.
+- For whole runs on a row of cells with ghost copies at the ends, this is
+  [proved in Lean](../next-paper/hll-run-lean/RESULTS.md).
 
 On a single 3-cell stencil, the two interfaces' |s| are bounded by the state CFL of the three cells. An exact
 sweep of 3000 random stencils at state CFL = 1 gave a stencil ν ≤ 1 in every case and min h'_1/h_1 = 0.0777

@@ -362,6 +362,8 @@ The last row uses the default CFL settings, but still order 1. It is outside the
 - Theorems 1 to 3 concern outflow boundaries. The periodic case is a conjecture.
 - Theorems 1 to 3 are [in Lean](../next-paper/roe-run-lean/RESULTS.md) for g = dx = 1 and state CFL. The other proofs
   are by hand only: wave CFL, general g and dx, and the corollary.
+- HLL with Einfeldt's speeds keeps all depths positive from the same start at state CFL ≤ 1:
+  [in Lean](../next-paper/hll-run-lean/RESULTS.md).
 - Pelanti, Bouchut and Mangeney report a Roe crash at CFL 0.1 numerically, for data whose
   exact solution has a dry middle; see [ROE_PRIOR_WORK](ROE_PRIOR_WORK.md). Several
   related papers are still unread.

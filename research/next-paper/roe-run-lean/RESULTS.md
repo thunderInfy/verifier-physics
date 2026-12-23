@@ -6,6 +6,7 @@ and 3 of that note are proved here too. All are about the flux read from the byt
 file](../derived-cfl/fixtures/problem.json), the same bytes and the same reader as in
 [roe-limit-lean](../roe-limit-lean/RESULTS.md). That proof gives the exact state-CFL limit for **one** step from wet
 data, about 0.885433. For a run there is no such limit, because the states after the start need not be wet.
+HLL does have one: [every depth stays positive for a whole run at state CFL at most 1](../hll-run-lean/RESULTS.md).
 
 The setting is two cells with a ghost copy on each side, or [a longer row](#longer-rows-of-cells) with the same
 Riemann problem, order 1, no entropy fix, g = 1 and real arithmetic. No novelty is claimed. Lean 4.30.0-rc1,
