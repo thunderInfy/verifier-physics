@@ -54,7 +54,7 @@ theorem result : ∃ p, readProblem bytes = some p ∧
 | `Loss.lean` | T, the loss of depth at one face, and the bound for both faces together |
 | `MiddleCell.lean` | scaling to depth 1 and g = 1; `middle_cell` |
 | `StateLimit.lean` | the failing data; the two equivalences with T; the two decimals |
-| `Limit.lean` | the root of the cubic, the point r0 where equality holds, the two equivalences with the cubic; `result` |
+| `Limit.lean` | the root of the cubic; the point r0 where equality holds; the equivalences with the cubic; `result` |
 
 ## The recorded run
 
@@ -88,4 +88,5 @@ uv run python research/next-paper/roe-limit-lean/check.py --packages DIR   # DIR
 
 It compiles everything from source except Mathlib, prints the statements and axioms, and runs the four changes. With
 `--write` it records the run. `tests/test_roe_limit_lean.py` compares the record with the files, without Lean;
-`tests/test_roe_lean.py` compares the bytes in `RoeProblem.lean` with `problem.json`. CI does not run Lean on this proof.
+`tests/test_roe_lean.py` compares the bytes in `RoeProblem.lean` with `problem.json`.
+CI does not run Lean on this proof.
