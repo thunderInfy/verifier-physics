@@ -47,7 +47,8 @@ structure SharpRadius (F : ℝ → ℝ → ℝ) (R : ℚ) : Prop where
 /-! ## Formulas
 
 A formula goes to the parser of `SpecReader` first. Only a text it refuses goes to the parser below, which also knows
-`max`, `min`, `abs` and a minus sign at the start of a sum, and says why it refuses the rest. -/
+`max`, `min`, `abs`, a minus sign at the start of a sum, finite decimals and constant divisors, and says why it refuses
+the rest. -/
 
 /-- Why a file gets no radius. A name, a key or a function is given by its bytes. -/
 inductive Reason where
@@ -57,7 +58,7 @@ inductive Reason where
   | extraKey (key : Bytes)
   | syntax
   | tooLong
-  | decimal
+  | exponentNotation
   | unknownName (name : Bytes)
   | unknownFunction (name : Bytes)
   | divisionByZero
@@ -101,10 +102,140 @@ theorem minE_meaning (env : ℕ → ℝ) (a b : Expr) :
 theorem negE_meaning (env : ℕ → ℝ) (a : Expr) : (negE a).meaning env = -a.meaning env := by
   simp [negE, Expr.meaning]
 
+/-! ### Numbers
+
+`tokens` of `SpecReader` gives `0.05` and `0.5` the same tokens, so the second parser has its own, made from the bytes. -/
+
+/-- A piece of a formula. `dec m k` is the decimal `m / 10^k`, with `k` digits after the point. `sci` is a number with an
+exponent, as `1e-3`, which we do not read. -/
+inductive Lexeme where
+  | sym (c : ℕ)
+  | num (n : ℕ)
+  | dec (m k : ℕ)
+  | sci
+  | name (s : Bytes)
+  deriving DecidableEq
+
+/-- The value of a row of digits. -/
+def numeral (ds : Bytes) : ℕ := ds.foldl (fun v d => 10 * v + (d - 48)) 0
+
+/-- Does the text go on with an exponent, as `e5`, `E+5` or `e-5`? -/
+def exponentAt : Bytes → Bool
+  | c :: d :: s => (c == 101 || c == 69) && (isDigit d || ((d == 43 || d == 45) && s.head?.any isDigit))
+  | _ => false
+
+/-- The number at the start of the text, and the text after it: `12`, `1.2`, `1.` or `.2`, without a space inside. -/
+def number (s : Bytes) : Lexeme × Bytes :=
+  let whole := s.takeWhile isDigit
+  match s.dropWhile isDigit with
+  | 46 :: r =>
+    let part := r.takeWhile isDigit
+    let rest := r.dropWhile isDigit
+    (if exponentAt rest then .sci else .dec (numeral (whole ++ part)) part.length, rest)
+  | rest => (if exponentAt rest then .sci else .num (numeral whole), rest)
+
+/-- As `tokens`, but for the numbers. The first argument bounds the number of steps. -/
+def lexemes : ℕ → Bytes → Option (List Lexeme)
+  | _, [] => some []
+  | 0, _ :: _ => none
+  | n + 1, c :: s =>
+    if c == 32 then lexemes n s
+    else if isDigit c || (c == 46 && s.head?.any isDigit) then
+      (lexemes n (number (c :: s)).2).map ((number (c :: s)).1 :: ·)
+    else if isLetter c then
+      (lexemes n (s.dropWhile isLetter)).map (.name ((c :: s).takeWhile isLetter) :: ·)
+    else (lexemes n s).map (.sym c :: ·)
+
+/-- The decimal `m / 10^k`. -/
+def decE (m k : ℕ) : Expr := .divNum (.num m) (10 ^ k)
+
+theorem decE_meaning (env : ℕ → ℝ) (m k : ℕ) : (decE m k).meaning env = m / 10 ^ k := by
+  simp [decE, Expr.meaning]
+
+/-- The digits before and after the point, read as one number, are `whole + part / 10^k`. -/
+theorem numeral_append (whole part : Bytes) :
+    numeral (whole ++ part) = numeral whole * 10 ^ part.length + numeral part := by
+  have key : ∀ (l : Bytes) (v : ℕ), l.foldl (fun v d => 10 * v + (d - 48)) v = v * 10 ^ l.length + numeral l := by
+    intro l
+    induction l with
+    | nil => intro v; simp [numeral]
+    | cons d l ih =>
+      intro v
+      rw [numeral, List.foldl_cons, List.foldl_cons, ih, ih (10 * 0 + (d - 48)), List.length_cons]
+      ring
+  rw [numeral, List.foldl_append, key]
+  rfl
+
+/-- `whole.part` is read as `whole + part / 10^k`, where `k` counts the digits in `part`. -/
+theorem decimal_meaning (env : ℕ → ℝ) (whole part : Bytes) :
+    (decE (numeral (whole ++ part)) part.length).meaning env =
+      numeral whole + (numeral part : ℝ) / 10 ^ part.length := by
+  rw [decE_meaning, numeral_append]
+  push_cast
+  field_simp
+
+/-- The value of a formula without a variable. None if it divides by zero, so that no caller can drop such a formula. The
+bound on the power is that of physverify/limits.py. -/
+def constant : Expr → Option ℚ
+  | .num n => some n
+  | .add a b => do some ((← constant a) + (← constant b))
+  | .sub a b => do some ((← constant a) - (← constant b))
+  | .mul a b => do some ((← constant a) * (← constant b))
+  | .divNum a n => if n = 0 then none else do some ((← constant a) / n)
+  | .pow a n => if n ≤ 32 then do some ((← constant a) ^ n) else none
+  | _ => none
+
+theorem constant_meaning (env : ℕ → ℝ) {e : Expr} {q : ℚ} (h : constant e = some q) : e.meaning env = q := by
+  induction e generalizing q with
+  | num n => cases h; simp [Expr.meaning]
+  | add a b ha hb | sub a b ha hb | mul a b ha hb =>
+    simp only [constant, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at h
+    obtain ⟨x, hx, y, hy, rfl⟩ := h
+    simp [Expr.meaning, ha hx, hb hy]
+  | divNum a n ha =>
+    simp only [constant] at h
+    split at h
+    · cases h
+    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at h
+    obtain ⟨x, hx, rfl⟩ := h
+    simp [Expr.meaning, ha hx]
+  | pow a n ha =>
+    simp only [constant] at h
+    split at h
+    · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at h
+      obtain ⟨x, hx, rfl⟩ := h
+      simp [Expr.meaning, ha hx]
+    · cases h
+  | var | sqrt => simp [constant] at h
+
+/-- `a / q`. For a natural number `q` it is `divNum a q`; for `q = -n/d` it is `0 - d a / n`. -/
+def divE (a : Expr) (q : ℚ) : Expr :=
+  let b := .divNum (if q.den = 1 then a else .mul (.num q.den) a) q.num.natAbs
+  if q < 0 then negE b else b
+
+theorem divE_meaning (env : ℕ → ℝ) (a : Expr) (q : ℚ) : (divE a q).meaning env = a.meaning env / q := by
+  have hd : (q.den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr q.den_nz
+  have hb : (if q.den = 1 then a else .mul (.num q.den) a).meaning env = q.den * a.meaning env := by
+    split_ifs with h <;> simp [Expr.meaning, h]
+  have hn : ((q.num.natAbs : ℕ) : ℝ) = |(q.num : ℝ)| := by rw [Nat.cast_natAbs, Int.cast_abs]
+  have hq : a.meaning env / (q : ℝ) = q.den * a.meaning env / q.num := by
+    rw [Rat.cast_def q, div_div_eq_mul_div, mul_comm]
+  rw [hq]
+  rcases lt_or_ge q 0 with h | h
+  · have hs : (q.num : ℝ) < 0 := Int.cast_lt_zero.mpr (Rat.num_neg.mpr h)
+    simp only [divE, if_pos h, negE_meaning, Expr.meaning, hb, hn, abs_of_neg hs, div_neg, neg_neg]
+  · have hs : (0 : ℝ) ≤ q.num := Int.cast_nonneg (Rat.num_nonneg.mpr h)
+    simp only [divE, if_neg (not_lt.mpr h), Expr.meaning, hb, hn, abs_of_nonneg hs]
+
+/-- The divisor lemma: what the parser builds for `a / d` with a constant `d` means the quotient. -/
+theorem divE_constant (env : ℕ → ℝ) (a : Expr) {d : Expr} {q : ℚ} (h : constant d = some q) :
+    (divE a q).meaning env = a.meaning env / d.meaning env := by
+  rw [divE_meaning, constant_meaning env h]
+
 mutual
 
 /-- A leading minus belongs to the first product, so `-x^2` is `-(x^2)`. -/
-def wsum (names : List Bytes) : ℕ → List Token → Except Reason (Expr × List Token)
+def wsum (names : List Bytes) : ℕ → List Lexeme → Except Reason (Expr × List Lexeme)
   | 0, _ => .error .tooLong
   | n + 1, .sym 45 :: ts => match wproduct names n ts with
     | .ok (a, ts) => wsumRest names n (negE a) ts
@@ -113,7 +244,7 @@ def wsum (names : List Bytes) : ℕ → List Token → Except Reason (Expr × Li
     | .ok (a, ts) => wsumRest names n a ts
     | .error e => .error e
 
-def wsumRest (names : List Bytes) : ℕ → Expr → List Token → Except Reason (Expr × List Token)
+def wsumRest (names : List Bytes) : ℕ → Expr → List Lexeme → Except Reason (Expr × List Lexeme)
   | 0, _, _ => .error .tooLong
   | n + 1, a, .sym 43 :: ts => match wproduct names n ts with
     | .ok (b, ts) => wsumRest names n (.add a b) ts
@@ -123,36 +254,38 @@ def wsumRest (names : List Bytes) : ℕ → Expr → List Token → Except Reaso
     | .error e => .error e
   | _ + 1, a, ts => .ok (a, ts)
 
-def wproduct (names : List Bytes) : ℕ → List Token → Except Reason (Expr × List Token)
+def wproduct (names : List Bytes) : ℕ → List Lexeme → Except Reason (Expr × List Lexeme)
   | 0, _ => .error .tooLong
   | n + 1, ts => match wfactor names n ts with
     | .ok (a, ts) => wproductRest names n a ts
     | .error e => .error e
 
-/-- `/` takes a numeral other than 0. Any other divisor is read only to name the reason of the refusal. -/
-def wproductRest (names : List Bytes) : ℕ → Expr → List Token → Except Reason (Expr × List Token)
+/-- `/` takes one factor, as in Python: `a/2^2` is `a/(2^2)`, and `a/2*b` is `(a/2)*b`. The factor must be a constant other
+than 0. -/
+def wproductRest (names : List Bytes) : ℕ → Expr → List Lexeme → Except Reason (Expr × List Lexeme)
   | 0, _, _ => .error .tooLong
   | n + 1, a, .sym 42 :: ts => match wfactor names n ts with
     | .ok (b, ts) => wproductRest names n (.mul a b) ts
     | .error e => .error e
-  | _ + 1, _, .sym 47 :: .num _ :: .sym 46 :: _ => .error .decimal
-  | _ + 1, _, .sym 47 :: .num 0 :: _ => .error .divisionByZero
-  | n + 1, a, .sym 47 :: .num (d + 1) :: ts => wproductRest names n (.divNum a (d + 1)) ts
-  | n + 1, _, .sym 47 :: ts => match wfactor names n ts with
-    | .ok _ => .error .divisionByFormula
+  | n + 1, a, .sym 47 :: ts => match wfactor names n ts with
+    | .ok (d, ts) => match constant d with
+      | some q => if q = 0 then .error .divisionByZero else wproductRest names n (divE a q) ts
+      | none => .error .divisionByFormula
     | .error e => .error e
   | _ + 1, a, ts => .ok (a, ts)
 
-def wfactor (names : List Bytes) : ℕ → List Token → Except Reason (Expr × List Token)
+/-- An exponent is a numeral without a point. -/
+def wfactor (names : List Bytes) : ℕ → List Lexeme → Except Reason (Expr × List Lexeme)
   | 0, _ => .error .tooLong
   | n + 1, ts => match watom names n ts with
     | .ok (a, .sym 94 :: .num k :: ts) => .ok (.pow a k, ts)
     | r => r
 
-def watom (names : List Bytes) : ℕ → List Token → Except Reason (Expr × List Token)
+def watom (names : List Bytes) : ℕ → List Lexeme → Except Reason (Expr × List Lexeme)
   | 0, _ => .error .tooLong
-  | _ + 1, .num _ :: .sym 46 :: _ => .error .decimal
   | _ + 1, .num k :: ts => .ok (.num k, ts)
+  | _ + 1, .dec m k :: ts => .ok (decE m k, ts)
+  | _ + 1, .sci :: _ => .error .exponentNotation
   | n + 1, .sym 40 :: ts => match wsum names n ts with
     | .ok (a, .sym 41 :: ts) => .ok (a, ts)
     | .ok _ => .error .syntax
@@ -181,7 +314,7 @@ end
 def formula (names : List String) (text : Bytes) : Except Reason Expr :=
   match parse names text with
   | some e => .ok e
-  | none => match tokens text.length text with
+  | none => match lexemes text.length text with
     | none => .error .syntax
     | some ts => match wsum (names.map ascii) (8 * ts.length + 8) ts with
       | .ok (a, []) => .ok a
@@ -260,15 +393,6 @@ def read (row : Option String) (bytes : Bytes) : Except Reason Written :=
 
 open NumSpec (Flux Triple)
 
-/-- The value of a formula without a variable. None if it divides by zero, so that no caller can drop such a formula. -/
-def constant : Expr → Option ℚ
-  | .num n => some n
-  | .add a b => do some ((← constant a) + (← constant b))
-  | .sub a b => do some ((← constant a) - (← constant b))
-  | .mul a b => do some ((← constant a) * (← constant b))
-  | .divNum a n => if n = 0 then none else do some ((← constant a) / n)
-  | _ => none
-
 /-- The solver has no rule for a numeral, so `0` is `L - L`, `0 - b` is `(-1) b`, and a constant factor is a scale. -/
 def direct : Expr → Except Reason Flux
   | .var 0 => .ok .L
@@ -306,22 +430,6 @@ def direct : Expr → Except Reason Flux
     | .ok f => .ok (.abs f)
     | .error e => .error e
   | .sqrt _ => .error .bareSqrt
-
-theorem constant_meaning (env : ℕ → ℝ) {e : Expr} {q : ℚ} (h : constant e = some q) : e.meaning env = q := by
-  induction e generalizing q with
-  | num n => cases h; simp [Expr.meaning]
-  | add a b ha hb | sub a b ha hb | mul a b ha hb =>
-    simp only [constant, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at h
-    obtain ⟨x, hx, y, hy, rfl⟩ := h
-    simp [Expr.meaning, ha hx, hb hy]
-  | divNum a n ha =>
-    simp only [constant] at h
-    split at h
-    · cases h
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at h
-    obtain ⟨x, hx, rfl⟩ := h
-    simp [Expr.meaning, ha hx]
-  | var | pow | sqrt => simp [constant] at h
 
 /-! ### The maximum of two squares
 
@@ -678,7 +786,7 @@ def Reason.render : Reason → String
   | .extraKey k => s!"extra-key {chars k}"
   | .syntax => "syntax"
   | .tooLong => "too-long"
-  | .decimal => "decimal"
+  | .exponentNotation => "exponent-notation"
   | .unknownName k => s!"unknown-name {chars k}"
   | .unknownFunction k => s!"unknown-function {chars k}"
   | .divisionByZero => "division-by-zero"

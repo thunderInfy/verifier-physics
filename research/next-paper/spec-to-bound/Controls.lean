@@ -37,12 +37,13 @@ example : answer b "uL^2/2 + sqrt(uL*uR)" = .outside .bareSqrt := by decide +ker
 example : answer b "uL^2/(2*lam)" = .outside (.unknownName (ascii "lam")) := by decide +kernel
 example : answer b "uL^2/(uR - uL)" = .outside .divisionByFormula := by decide +kernel
 example : answer b "uL^2/0" = .outside .divisionByZero := by decide +kernel
-example : answer b "1.01*uL^2/2" = .outside .decimal := by decide +kernel
-example : answer b "uL^2/2.5" = .outside .decimal := by decide +kernel
+example : answer b "uL^2/2 - delta*(uR - uL)" = .outside (.unknownName (ascii "delta")) := by decide +kernel
+example : answer b "uL^2/2 - theta*(uR - uL)/2" = .outside (.unknownName (ascii "theta")) := by decide +kernel
+example : answer b "uL^2/2/delta" = .outside (.unknownName (ascii "delta")) := by decide +kernel
+example : answer b "uL^2/(uL - uR)" = .outside .divisionByFormula := by decide +kernel
 example : answer b "minmod(uL, uR)^2/2" = .outside (.unknownFunction (ascii "minmod")) := by decide +kernel
 example : answer b "uL^2/2 +" = .notReadable .syntax := by decide +kernel
 example : answer b "uL^2^2" = .notReadable .syntax := by decide +kernel
-example : answer b "uL/2^2" = .notReadable .syntax := by decide +kernel
 example : run none (ascii "{") = .notReadable .json := by decide +kernel
 example : run none (file "" "\"flux\": \"u^2/2\"" "") = .notReadable (.field (ascii "numerical_flux")) := by decide +kernel
 -- `max a b` and `min a b` are read as the same trees as the formulas with `sqrt` and `abs` written out
@@ -73,5 +74,53 @@ example : (formula ["x"] (ascii "-x^2 - x - 1")).toOption =
     some (.sub (.sub (negE (.pow (.var 0) 2)) (.var 0)) (.num 1)) := by decide +kernel
 example : (formula ["x", "y"] (ascii "2*max(-x, y)/3")).toOption =
     some (.divNum (.mul (.num 2) (maxE (negE (.var 0)) (.var 1))) 3) := by decide +kernel
+
+/-! ## Decimals and constant divisors -/
+
+private def tree (s : String) : Option Expr := (formula ["x", "y"] (ascii s)).toOption
+private def refusal (s : String) : Option Reason := match formula ["x", "y"] (ascii s) with
+  | .ok _ => none
+  | .error e => some e
+
+-- the digits after the point count
+example : (tree "0.05", tree "0.5", tree ".5", tree "2.", tree "12.340") =
+    (some (decE 5 2), some (decE 5 1), some (decE 5 1), some (decE 2 0), some (decE 12340 3)) := by decide +kernel
+example : (["0.05", "0.5", ".5", "2.", "12.340"].map fun s => (tree s).bind constant) =
+    [some (1/20), some (1/2), some (1/2), some 2, some (617/50)] := by decide +kernel
+-- a decimal is no name and no call, and it has no second point and no space inside
+example : (refusal "sqrt.5", refusal "max.5, x)") =
+    (some (.unknownName (ascii "sqrt")), some (.unknownName (ascii "max"))) := by decide +kernel
+example : ["1.2.3", "0 . 5", "0. 5", "0 .5", ".", "x.", "x.5", "2.x", "..5", "2..5"].all
+    (fun s => refusal s = some .syntax) = true := by decide +kernel
+-- an exponent is a numeral without a point
+example : ["x^0.5", "x^2.0", "x^2.", "x^.5", "x/2^0.5"].all (fun s => refusal s = some .syntax) = true := by decide +kernel
+-- a number with an exponent
+example : ["1e-3", "1E3", "1.5e+3", "2.e1", ".5e1", "x/1e3", "x + 1e3*y"].all
+    (fun s => refusal s = some .exponentNotation) = true := by decide +kernel
+example : ["1e", "1e+", "1.5e-x"].all (fun s => refusal s = some .syntax) = true := by decide +kernel
+-- constant divisors: `x/d` is `x` divided by the value of `d`
+example : ([("x/(2)", 2), ("x/(2*2)", 4), ("x/0.5", 1/2), ("x/.5", 1/2), ("x/2.", 2), ("x/(1-3)", -2), ("x/2^2", 4),
+    ("x/(2^2)", 4), ("x/(1/3)", 1/3), ("x/(-0.75)", -3/4), ("x/2^0", 1), ("x/(1+2)^2", 9)] : List (String × ℚ)).all
+    (fun p => tree p.1 = some (divE (.var 0) p.2)) = true := by decide +kernel
+example : divE (.var 0) (-3/4) = negE (.divNum (.mul (.num 4) (.var 0)) 3) := by decide +kernel
+-- `/` takes one factor, from left to right
+example : (tree "x/2.*y", tree "x/(2)/3", tree "x/2^2*y") =
+    (some (.mul (.divNum (.var 0) 2) (.var 1)), some (.divNum (.divNum (.var 0) 2) 3),
+      some (.mul (.divNum (.var 0) 4) (.var 1))) := by decide +kernel
+example : ["x/(1-1)", "x/0.0", "x/0.", "x/0^2", "x/(1/0)", "x/(2*0)", "0/(1-1)"].all
+    (fun s => refusal s = some .divisionByZero) = true := by decide +kernel
+example : ["x/(x-y)", "x/x", "x/(x-x)", "x/(0*x)", "x/(0.5*y)", "x/sqrt(4)", "x/abs(2)", "x/max(1, 2)", "x/2^33"].all
+    (fun s => refusal s = some .divisionByFormula) = true := by decide +kernel
+-- in a full file
+example : ["0.5*uL^2", "uL^2/(1+1)", "2*uL^2/2^2", "-uL^2/(1-3)", "uL^2/2.0"].all
+    (fun f => answer b f = answer b "uL^2/2") = true := by decide +kernel
+example : answer b "uL^2/2" = .certified 0 := by decide +kernel
+example : answer "0.5*u^2" "0.5*max(uL, 0.)^2 + min(uR, 0)^2/(4*0.5)" = .certified 1 := by decide +kernel
+example : answer b "0.25*(uL^2 + uR^2) - .5*max(abs(uL), abs(uR))*(uR - uL)" = .certified (1/3) := by decide +kernel
+-- a decimal is not rounded: 0.333 is not 1/3
+example : answer b "(uL^2 + uL*uR + uR^2)/6" = answer b "0.5*(1/3)*(uL^2 + uL*uR + uR^2)" := by decide +kernel
+example : answer b "0.5*(1/3)*(uL^2 + uL*uR + uR^2)" ≠ .inconsistent := by decide +kernel
+example : answer b "0.5*0.333*(uL^2 + uL*uR + uR^2)" = .inconsistent := by decide +kernel
+example : answer b "0.05*uL^2" = .inconsistent := by decide +kernel
 
 end SpecToBound.Controls
