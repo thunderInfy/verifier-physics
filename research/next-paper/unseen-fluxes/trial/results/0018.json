@@ -14,14 +14,14 @@
    "jump-max-pos"
   ]
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "certified",
   "R": "2/25",
   "reason": "the verified Lean program",
   "exit": 0,
-  "seconds": 15.3,
-  "peak_mb": 2477
+  "seconds": 5.6,
+  "peak_mb": 2482
  },
  "lean_tree": "read add add add add mul div 10 num 1 add add mul pow 2 var 0 div 100 num 25 mul div 100 num 25 pow 2 var 1 div 2 mul mul div 2 num 1 sub mul num 2 var 0 mul num 2 var 1 div 2 add add sqrt pow 2 var 0 sqrt pow 2 var 1 sqrt pow 2 sub sqrt pow 2 var 0 sqrt pow 2 var 1 mul mul div 2 add add num 0 div 2 add add var 1 var 0 sqrt pow 2 sub var 1 var 0 sqrt pow 2 sub num 0 div 2 add add var 1 var 0 sqrt pow 2 sub var 1 var 0 sub var 0 var 1 div 10 num 12 mul div 4 add div 4 mul mul num 2 add sqrt pow 2 var 0 sqrt pow 2 var 1 sub mul num 4 var 0 mul num 4 var 1 mul num 4 add div 4 mul var 0 var 0 mul mul var 1 var 1 div 100 num 25 div 10 num 3 mul mul div 5 num 2 add sqrt pow 2 var 1 sqrt pow 2 var 0 add sub num 0 var 1 var 0 mul div 5 num 3 add mul div 2 num 1 pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 div 2 mul div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0",
  "judged": {
@@ -46,6 +46,6 @@
    }
   },
   "contradictions": [],
-  "seconds": 5.3
+  "seconds": 3.1
  }
 }

@@ -140,8 +140,9 @@ def test_plant_is_caught(name):
 
 def test_without_a_plant_there_is_no_contradiction():
     found = plants.records([TRIAL / "plants"])
-    assert len(found) == 3
-    assert [plants.examine(r)["contradictions"] for r in found] == [[], [], []]
+    assert len(found) == 6
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        assert [v["contradictions"] for v in pool.map(plants.examine, found)] == [[]] * 6
 
 
 def halves(R, asked):

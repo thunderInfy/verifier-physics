@@ -1,0 +1,44 @@
+{
+ "row": {
+  "name": "P6",
+  "source": "written by hand for the plants",
+  "author": "us",
+  "kind": "M",
+  "size": 1,
+  "flux": "(uL**2 + uR**2)/4 + (uL - uR)*(abs(uL) + abs(uR))/2 + (uL - uR)*max(uL, uR, 0)/10"
+ },
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
+ "answer": {
+  "outcome": "certified",
+  "R": "5/23",
+  "reason": "the verified Lean program",
+  "exit": 0,
+  "seconds": 4.3,
+  "peak_mb": 2377
+ },
+ "lean_tree": "read add add div 4 add pow 2 var 0 pow 2 var 1 div 2 mul sub var 0 var 1 add sqrt pow 2 var 0 sqrt pow 2 var 1 div 10 mul sub var 0 var 1 div 2 add add div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 num 0 sqrt pow 2 sub div 2 add add var 0 var 1 sqrt pow 2 sub var 0 var 1 num 0",
+ "judged": {
+  "readings": {
+   "third_reader": "compared at 55 of 55 states"
+  },
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  },
+  "contradictions": [],
+  "seconds": 1.6
+ }
+}

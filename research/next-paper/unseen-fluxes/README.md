@@ -15,6 +15,7 @@ Set A is written by others. Set B and set I come from `generate.py`.
 
 ## Commands
 
+    uv run python tools/sharp_bound.py build --lean-packages=PACKAGES
     uv run python research/next-paper/unseen-fluxes/generate.py --seed SEED --out B.json
     uv run python research/next-paper/unseen-fluxes/judge.py run B.json --set B --out DIR_B --lean-packages=PACKAGES
     uv run python research/next-paper/unseen-fluxes/judge.py run A.json --set A --out DIR_A --lean-packages=PACKAGES
@@ -175,30 +176,43 @@ show that the machinery works and what it costs. They are no evidence about the 
 
     uv run python research/next-paper/unseen-fluxes/generate.py --seed trial-1 --per-size 8 --out trial/input.json
 
-- 60 of 60 judged, no contradiction. Certified R > 0: 25 (all 15 of kind M, all 10 of kind S). R = 0: 3 of kind F.
-  Inconsistent: all 20 of set I. Unsupported: 12, all of kind F.
+The numbers below are from a run on the final tool, in a fresh output folder. An earlier run, on the tool before it took
+`**` and a max of three arguments, gave the same outcome, R, readings and answers of exact Python for all 60 strings. Only
+the times changed.
+
+- 60 of 60 judged, no contradiction, no crash, no timeout. Certified R > 0: 25 (all 15 of kind M, all 10 of kind S). R = 0:
+  3 of kind F, three different functions. Inconsistent: all 20 of set I. Unsupported: 12, all of kind F, all in the group
+  "solver does not support this form".
 - R > 0 runs from 10/1297 to 4/7, and all 25 values differ. The list is in `trial/summary.txt`.
 - The three readings agree at all 55 states for all 60 strings.
 
 | size | strings | seconds, median | seconds, largest | peak MB, largest | judge's seconds, largest |
 |---|---|---|---|---|---|
-| 1 | 8 | 9.9 | 12.7 | 2390 | 25 |
-| 2 | 8 | 10.5 | 13.1 | 2425 | 13 |
-| 4 | 8 | 15.5 | 34.6 | 2483 | 25 |
-| 8 | 8 | 16.6 | 22.2 | 2569 | 41 |
-| 16 | 8 | 19.7 | 26.3 | 2733 | 20 |
-| set I | 20 | 7.5 | 11.5 | 2443 | 0 |
+| 1 | 8 | 4.4 | 35.1 | 2394 | 12 |
+| 2 | 8 | 4.5 | 5.7 | 2428 | 7 |
+| 4 | 8 | 5.3 | 5.6 | 2487 | 16 |
+| 8 | 8 | 6.3 | 6.9 | 2573 | 24 |
+| 16 | 8 | 8.9 | 9.9 | 2740 | 13 |
+| set I | 20 | 4.3 | 5.0 | 2447 | 0 |
 
-The machine has 4 shared CPUs and had a load of 5 to 9, so the times are too long rather than too short.
+The 35.1 s is the very first command of the run. The other seven strings of size 1 took 3.7 to 4.9 s. We did not look into
+why; files not yet in memory are a likely reason. The machine has 4 shared CPUs. In the earlier run it was busier, and the
+median over all strings was 10.4 s instead of 4.6 s. So take these times as a rough guide.
 
-**Length of the full run.** The 40 strings of set B took 578 s in the command and 270 s in the judge, set I 154 s and 0 s.
-Five times set B plus set I is about 51 minutes of commands, one at a time, and 11 minutes of judging with two workers:
-about 1 h 5 min. Set A adds 10 to 20 s per string.
+**Length of the full run.** The 40 strings of set B took 246 s in the command and 164 s in the judge, set I 89 s and 0 s.
+Five times set B plus set I is about 22 minutes of commands, one at a time, and 7 minutes of judging with two workers: half
+an hour, or twice that on a busy machine. Set A adds 5 to 20 s per string.
 
-**Python undecided: 6 of 28 certified bounds**, which is more than one in ten. By kind and size: M at 1, 4, 8 and 16, S at 2
-and 8, one each. Python certifies R in all six, but finds no pair of states at 101/100 R or 11/10 R. For 3 more (S, one of
-size 8 and two of size 16) it needed the step 11/10 R. Our own search found a pair at 101/100 R in all 9. That search is
-the remedy we chose, since it leaves `physverify/` as it is. The six stay "not decided by Python" in the summary.
+**The two halves, for the 25 strings with R > 0.** Both halves by exact Python: 19 of 25.
+
+| | exact Python | only the pair search | nobody |
+|---|---|---|---|
+| (a) monotone at R | 25 | cannot show it | 0 |
+| (b) a decreasing pair just above R | 19: 16 at 101/100, 3 at 11/10 | 6, at 101/100 | 0 |
+
+In the 6, Python certifies R but finds no pair at 101/100 R or 11/10 R. By kind and size: M at 1, 4, 8 and 16, S at 2 and
+8, one each. In the 3 where Python needs 11/10 (S, one of size 8 and two of size 16), the pair search has a pair at 101/100.
+For the 3 strings with R = 0 exact Python shows a decreasing pair at 1/100.
 
 **What the solver does not support.** All 12 unsupported strings have a max, min or abs that changes branch on a line other
 than uL = 0, uR = 0, uL = uR or uL = -uR, for example `abs(uL + 2*uR)`. None of the 3 answered strings of kind F has one.
@@ -208,24 +222,36 @@ of kind F to stay without an answer in the real run.
 
 ### Planted wrong answers
 
-`plants.py` changes the tool's answer, or its reading, for strings that were really judged. Three strings with 0.05 were
-written by hand for it (P1 to P3, in `trial/plants-input.json`).
+`plants.py` changes the tool's answer, or its reading, for strings that were really judged. Six strings were written by hand
+for it, in `trial/plants-input.json`: P1 to P3 have the decimal 0.05, P4 to P6 have `**`, and P6 also a max of three arguments.
 
+    uv run python research/next-paper/unseen-fluxes/judge.py run trial/plants-input.json --set B --out trial/plants --lean-packages=PACKAGES
     uv run python research/next-paper/unseen-fluxes/plants.py trial trial/plants --out trial/plants.json
 
-| plant | caught | what caught it |
+The three small changes of R are tried on all 31 certified strings with R > 0 (12 of kind S, 19 of kind M):
+
+| plant | caught | by exact Python | only by the pair search | by nobody |
+|---|---|---|---|---|
+| R times 1.05 | 31 of 31 | 24 | 7 | 0 |
+| R times 1.01 | 31 of 31 | 22 | 9 | 0 |
+| R times 0.99 | 31 of 31 | 31 | 0 | 0 |
+
+A bound that is too large needs a decreasing pair at the claimed R, and Python does not always find one. A bound that is too
+small is caught when Python certifies a number above it. The pair search cannot do that.
+
+| other plant | caught | what caught it |
 |---|---|---|
 | R doubled | 5 of 5 | Python refutes R |
 | R halved | 5 of 5 | Python certifies numbers above R |
-| R times 1.05 | 28 of 28 | Python refutes R in 21; our own pair at R in 7, where Python was undecided |
 | uL and uR swapped in the reading | 5 of 5 | the readings differ |
 | a decimal misread (0.05 as 0.5) | 5 of 5 | the readings differ |
-| "inconsistent" on a consistent flux | 5 of 5 | F(u, u) = u^2/2 at the tested u |
+| `x**2` read as `x*2` | 3 of 3 | the readings differ |
+| "inconsistent" on a consistent flux, one of them of kind F | 5 of 5 | no failing u among 211, and the kind |
 | certified bound on an inconsistent flux | 5 of 5 | F(u, u) differs from u^2/2, and the string is in set I |
 | R = 0 on kind M or S | 5 of 5 | kind, and Python certifies 1/100 |
 
-Each plant includes at least one string of kind S, except the one that needs an inconsistent flux. The 28 strings for R
-times 1.05 are 17 of kind M and 11 of kind S. Without our own pair search 7 of the 28 would not have been caught.
+Each plant includes at least one string of kind S, except the one that needs an inconsistent flux. Changes of R below 1% were
+not tried.
 
 ## What is proven, tested and not covered
 

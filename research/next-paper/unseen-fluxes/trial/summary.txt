@@ -68,14 +68,14 @@ strings without an answer, each in the first group that applies: 12
      0  other
 third reader, where the tool's reading was compared:
     60  compared at 55 of 55 states
-seconds of the command over all strings: median 10.4, largest 34.6; timeouts: 0
+seconds of the command over all strings: median 4.6, largest 35.1; timeouts: 0
 time and memory of the command, by size:
-  set I: 20 strings; seconds median 7.5, largest 11.5; MB median 2393.0, largest 2443; judge's seconds median 0.1, largest 0.2
-  size  1: 8 strings; seconds median 9.9, largest 12.7; MB median 2383.0, largest 2390; judge's seconds median 1.1, largest 19.1
-  size  2: 8 strings; seconds median 10.5, largest 13.1; MB median 2400.0, largest 2425; judge's seconds median 2.8, largest 10.6
-  size  4: 8 strings; seconds median 15.5, largest 34.6; MB median 2470.0, largest 2483; judge's seconds median 2.9, largest 60.9
-  size  8: 8 strings; seconds median 16.6, largest 22.2; MB median 2531.0, largest 2569; judge's seconds median 8.2, largest 97.7
-  size 16: 8 strings; seconds median 19.7, largest 26.3; MB median 2695.0, largest 2733; judge's seconds median 13.2, largest 34.2
+  set I: 20 strings; seconds median 4.3, largest 5.0; MB median 2397.0, largest 2447; judge's seconds median 0.0, largest 0.0
+  size  1: 8 strings; seconds median 4.4, largest 35.1; MB median 2363.5, largest 2394; judge's seconds median 1.0, largest 11.6
+  size  2: 8 strings; seconds median 4.5, largest 5.7; MB median 2402.0, largest 2428; judge's seconds median 1.6, largest 6.8
+  size  4: 8 strings; seconds median 5.3, largest 5.6; MB median 2473.0, largest 2487; judge's seconds median 1.4, largest 15.9
+  size  8: 8 strings; seconds median 6.3, largest 6.9; MB median 2538.0, largest 2573; judge's seconds median 2.8, largest 24.1
+  size 16: 8 strings; seconds median 8.9, largest 9.9; MB median 2703.0, largest 2740; judge's seconds median 4.7, largest 13.4
 distinct strings: 60; distinct functions (tested equal at 55 states): 60 among the 60 strings the third reader takes
 repeats of the 42 development strings: 0 as strings, 0 as functions (tested equal)
 coverage (certified or inconsistent; a timeout counts as no answer): 48 of 60 strings; 48 of 60 of those in uL and uR alone; 48 of 60 of those that also use no function but abs, max, min

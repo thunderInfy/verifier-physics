@@ -11,14 +11,14 @@
    "sq-pos"
   ]
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "certified",
   "R": "1/4",
   "reason": "the verified Lean program",
   "exit": 0,
-  "seconds": 12.7,
-  "peak_mb": 2389
+  "seconds": 35.1,
+  "peak_mb": 2339
  },
  "lean_tree": "read add div 2 mul div 100 num 75 add sub num 0 mul num 2 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul mul num 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul pow 2 div 2 add add sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 sqrt pow 2 sub sub num 0 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 10 num 5",
  "judged": {
@@ -43,6 +43,6 @@
    }
   },
   "contradictions": [],
-  "seconds": 1.3
+  "seconds": 1.0
  }
 }

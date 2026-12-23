@@ -1,6 +1,30 @@
 [
  {
   "plant": "R doubled",
+  "string": "P4",
+  "kind": "S",
+  "size": 1,
+  "planted": "2",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python refutes the bound R = 2"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "nobody",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "R doubled",
   "string": "P1",
   "kind": "S",
   "size": 1,
@@ -25,14 +49,14 @@
  },
  {
   "plant": "R doubled",
-  "string": "B001",
-  "kind": "S",
+  "string": "P5",
+  "kind": "M",
   "size": 1,
-  "planted": "1/2",
+  "planted": "2/3",
   "caught": true,
   "caught_by": "exact Python",
   "by": [
-   "exact Python refutes the bound R = 1/2"
+   "exact Python refutes the bound R = 2/3"
   ],
   "python": {
    "asked": {
@@ -96,27 +120,27 @@
   }
  },
  {
-  "plant": "R doubled",
-  "string": "P2",
-  "kind": "M",
+  "plant": "R halved",
+  "string": "P4",
+  "kind": "S",
   "size": 1,
-  "planted": "10/17",
+  "planted": "1/2",
   "caught": true,
   "caught_by": "exact Python",
   "by": [
-   "exact Python refutes the bound R = 10/17"
+   "exact Python certifies 101/200, above the sharp bound R = 1/2",
+   "exact Python certifies 11/20, above the sharp bound R = 1/2"
   ],
   "python": {
    "asked": {
-    "at R": "refuted",
-    "101/100 R": "refuted"
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "verified"
    },
    "crashes": {},
    "own_pairs": {},
-   "monotone_at_R": "nobody",
-   "pair_above_R": {
-    "exact Python": "101/100"
-   }
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {}
   }
  },
  {
@@ -145,15 +169,15 @@
  },
  {
   "plant": "R halved",
-  "string": "B001",
-  "kind": "S",
+  "string": "P5",
+  "kind": "M",
   "size": 1,
-  "planted": "1/8",
+  "planted": "1/6",
   "caught": true,
   "caught_by": "exact Python",
   "by": [
-   "exact Python certifies 101/800, above the sharp bound R = 1/8",
-   "exact Python certifies 11/80, above the sharp bound R = 1/8"
+   "exact Python certifies 101/600, above the sharp bound R = 1/6",
+   "exact Python certifies 11/60, above the sharp bound R = 1/6"
   ],
   "python": {
    "asked": {
@@ -216,27 +240,27 @@
   }
  },
  {
-  "plant": "R halved",
-  "string": "P2",
-  "kind": "M",
+  "plant": "R times 1.05",
+  "string": "P4",
+  "kind": "S",
   "size": 1,
-  "planted": "5/34",
+  "planted": "21/20",
   "caught": true,
   "caught_by": "exact Python",
   "by": [
-   "exact Python certifies 101/680, above the sharp bound R = 5/34",
-   "exact Python certifies 11/68, above the sharp bound R = 5/34"
+   "exact Python refutes the bound R = 21/20"
   ],
   "python": {
    "asked": {
-    "at R": "verified",
-    "101/100 R": "verified",
-    "11/10 R": "verified"
+    "at R": "refuted",
+    "101/100 R": "refuted"
    },
    "crashes": {},
    "own_pairs": {},
-   "monotone_at_R": "exact Python",
-   "pair_above_R": {}
+   "monotone_at_R": "nobody",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
   }
  },
  {
@@ -518,6 +542,30 @@
  },
  {
   "plant": "R times 1.05",
+  "string": "P5",
+  "kind": "M",
+  "size": 1,
+  "planted": "7/20",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python refutes the bound R = 7/20"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "nobody",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "R times 1.05",
   "string": "P3",
   "kind": "M",
   "size": 1,
@@ -566,6 +614,30 @@
    "pair_above_R": {
     "pair search": "101/100",
     "exact Python": "11/10"
+   }
+  }
+ },
+ {
+  "plant": "R times 1.05",
+  "string": "P6",
+  "kind": "M",
+  "size": 1,
+  "planted": "21/92",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python refutes the bound R = 21/92"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "nobody",
+   "pair_above_R": {
+    "exact Python": "101/100"
    }
   }
  },
@@ -943,6 +1015,30 @@
  },
  {
   "plant": "R times 1.01",
+  "string": "P4",
+  "kind": "S",
+  "size": 1,
+  "planted": "101/100",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python refutes the bound R = 101/100"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "nobody",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "R times 1.01",
   "string": "P1",
   "kind": "S",
   "size": 1,
@@ -1224,6 +1320,30 @@
  },
  {
   "plant": "R times 1.01",
+  "string": "P5",
+  "kind": "M",
+  "size": 1,
+  "planted": "101/300",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python refutes the bound R = 101/300"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "nobody",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "R times 1.01",
   "string": "P3",
   "kind": "M",
   "size": 1,
@@ -1271,6 +1391,30 @@
    "monotone_at_R": "nobody",
    "pair_above_R": {
     "pair search": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "R times 1.01",
+  "string": "P6",
+  "kind": "M",
+  "size": 1,
+  "planted": "101/460",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python refutes the bound R = 101/460"
+  ],
+  "python": {
+   "asked": {
+    "at R": "refuted",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "nobody",
+   "pair_above_R": {
+    "exact Python": "101/100"
    }
   }
  },
@@ -1648,6 +1792,31 @@
  },
  {
   "plant": "R times 0.99",
+  "string": "P4",
+  "kind": "S",
+  "size": 1,
+  "planted": "99/100",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python certifies 9999/10000, above the sharp bound R = 99/100"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "11/10"
+   }
+  }
+ },
+ {
+  "plant": "R times 0.99",
   "string": "P1",
   "kind": "S",
   "size": 1,
@@ -1927,6 +2096,31 @@
  },
  {
   "plant": "R times 0.99",
+  "string": "P5",
+  "kind": "M",
+  "size": 1,
+  "planted": "33/100",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python certifies 3333/10000, above the sharp bound R = 33/100"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "11/10"
+   }
+  }
+ },
+ {
+  "plant": "R times 0.99",
   "string": "P3",
   "kind": "M",
   "size": 1,
@@ -1974,6 +2168,31 @@
    "monotone_at_R": "exact Python",
    "pair_above_R": {
     "pair search": "11/10"
+   }
+  }
+ },
+ {
+  "plant": "R times 0.99",
+  "string": "P6",
+  "kind": "M",
+  "size": 1,
+  "planted": "99/460",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "exact Python certifies 9999/46000, above the sharp bound R = 99/460"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "verified",
+    "11/10 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "11/10"
    }
   }
  },
@@ -2360,6 +2579,30 @@
  },
  {
   "plant": "uL and uR swapped",
+  "string": "P4",
+  "kind": "S",
+  "size": 1,
+  "planted": "1",
+  "caught": true,
+  "caught_by": "another check",
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 0, physverify 1/2, third reader 1/2"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "uL and uR swapped",
   "string": "P1",
   "kind": "S",
   "size": 1,
@@ -2384,14 +2627,14 @@
  },
  {
   "plant": "uL and uR swapped",
-  "string": "B001",
-  "kind": "S",
+  "string": "P5",
+  "kind": "M",
   "size": 1,
-  "planted": "1/4",
+  "planted": "1/3",
   "caught": true,
   "caught_by": "another check",
   "by": [
-   "readings differ at (uL, uR) = (1, 0): Lean -3/4, physverify 5/4, third reader 5/4"
+   "readings differ at (uL, uR) = (1, 0): Lean -1/4, physverify 3/4, third reader 3/4"
   ],
   "python": {
    "asked": {
@@ -2440,28 +2683,6 @@
   "caught_by": "another check",
   "by": [
    "readings differ at (uL, uR) = (1, 0): Lean 1, physverify 1/4, third reader 1/4"
-  ],
-  "python": {
-   "asked": {
-    "1/100": "refuted"
-   },
-   "crashes": {},
-   "own_pairs": {},
-   "pair_above_R": {
-    "exact Python": "1/100"
-   }
-  }
- },
- {
-  "plant": "uL and uR swapped",
-  "string": "B016",
-  "kind": "F",
-  "size": 2,
-  "planted": "0",
-  "caught": true,
-  "caught_by": "another check",
-  "by": [
-   "readings differ at (uL, uR) = (1, 0): Lean 3/4, physverify -5/4, third reader -5/4"
   ],
   "python": {
    "asked": {
@@ -2593,6 +2814,92 @@
   }
  },
  {
+  "plant": "** read as *",
+  "string": "P4",
+  "kind": "S",
+  "size": 1,
+  "planted": "1",
+  "caught": true,
+  "caught_by": "another check",
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 1, physverify 1/2, third reader 1/2"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "** read as *",
+  "string": "P5",
+  "kind": "M",
+  "size": 1,
+  "planted": "1/3",
+  "caught": true,
+  "caught_by": "another check",
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 1, physverify 3/4, third reader 3/4"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "** read as *",
+  "string": "P6",
+  "kind": "M",
+  "size": 1,
+  "planted": "5/23",
+  "caught": true,
+  "caught_by": "another check",
+  "by": [
+   "readings differ at (uL, uR) = (1, 0): Lean 11/10, physverify 17/20, third reader 17/20"
+  ],
+  "python": {
+   "asked": {
+    "at R": "verified",
+    "101/100 R": "refuted"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
+  }
+ },
+ {
+  "plant": "called inconsistent",
+  "string": "P4",
+  "kind": "S",
+  "size": 1,
+  "planted": null,
+  "caught": true,
+  "caught_by": "another check",
+  "by": [
+   "called inconsistent, but no failing u found among 211",
+   "called inconsistent, but consistent by construction"
+  ],
+  "python": null
+ },
+ {
   "plant": "called inconsistent",
   "string": "P1",
   "kind": "S",
@@ -2608,8 +2915,8 @@
  },
  {
   "plant": "called inconsistent",
-  "string": "B001",
-  "kind": "S",
+  "string": "P5",
+  "kind": "M",
   "size": 1,
   "planted": null,
   "caught": true,
@@ -2639,20 +2946,6 @@
   "string": "B007",
   "kind": "F",
   "size": 1,
-  "planted": null,
-  "caught": true,
-  "caught_by": "another check",
-  "by": [
-   "called inconsistent, but no failing u found among 211",
-   "called inconsistent, but consistent by construction"
-  ],
-  "python": null
- },
- {
-  "plant": "called inconsistent",
-  "string": "B016",
-  "kind": "F",
-  "size": 2,
   "planted": null,
   "caught": true,
   "caught_by": "another check",
@@ -2794,6 +3087,27 @@
  },
  {
   "plant": "R = 0 on kind M",
+  "string": "P4",
+  "kind": "S",
+  "size": 1,
+  "planted": "0",
+  "caught": true,
+  "caught_by": "exact Python",
+  "by": [
+   "R = 0, but monotone by construction, so R > 0",
+   "exact Python certifies 1/100, above the sharp bound R = 0"
+  ],
+  "python": {
+   "asked": {
+    "1/100": "verified"
+   },
+   "crashes": {},
+   "own_pairs": {},
+   "pair_above_R": {}
+  }
+ },
+ {
+  "plant": "R = 0 on kind M",
   "string": "P1",
   "kind": "S",
   "size": 1,
@@ -2815,8 +3129,8 @@
  },
  {
   "plant": "R = 0 on kind M",
-  "string": "B001",
-  "kind": "S",
+  "string": "P5",
+  "kind": "M",
   "size": 1,
   "planted": "0",
   "caught": true,
@@ -2858,27 +3172,6 @@
  {
   "plant": "R = 0 on kind M",
   "string": "B003",
-  "kind": "M",
-  "size": 1,
-  "planted": "0",
-  "caught": true,
-  "caught_by": "exact Python",
-  "by": [
-   "R = 0, but monotone by construction, so R > 0",
-   "exact Python certifies 1/100, above the sharp bound R = 0"
-  ],
-  "python": {
-   "asked": {
-    "1/100": "verified"
-   },
-   "crashes": {},
-   "own_pairs": {},
-   "pair_above_R": {}
-  }
- },
- {
-  "plant": "R = 0 on kind M",
-  "string": "P2",
   "kind": "M",
   "size": 1,
   "planted": "0",

@@ -7,14 +7,14 @@
   "size": 1,
   "flux": "(uL^2 + uR^2)/4 + 0.5*(uL - uR)*max(abs(uL), abs(uR)) + 0.05*(uL - uR)*abs(uL - uR)"
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "certified",
   "R": "5/17",
   "reason": "the verified Lean program",
   "exit": 0,
-  "seconds": 4.5,
-  "peak_mb": 2365
+  "seconds": 4.7,
+  "peak_mb": 2369
  },
  "lean_tree": "read add add div 4 add pow 2 var 0 pow 2 var 1 mul mul div 10 num 5 sub var 0 var 1 div 2 add add sqrt pow 2 var 0 sqrt pow 2 var 1 sqrt pow 2 sub sqrt pow 2 var 0 sqrt pow 2 var 1 mul mul div 100 num 5 sub var 0 var 1 sqrt pow 2 sub var 0 var 1",
  "judged": {
@@ -39,6 +39,6 @@
    }
   },
   "contradictions": [],
-  "seconds": 2.8
+  "seconds": 3.4
  }
 }

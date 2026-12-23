@@ -10,13 +10,13 @@
    "leaning"
   ]
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "unsupported",
   "reason": "the Lean program read the file, but its solver does not support this form of the flux",
   "exit": 0,
-  "seconds": 19.9,
-  "peak_mb": 2345
+  "seconds": 3.8,
+  "peak_mb": 2348
  },
  "lean_tree": "read mul div 10 num 5 add mul mul mul num 2 div 4 num 1 add sub num 0 mul num 4 var 0 mul var 1 num 4 sub sub sub sub num 0 mul div 4 num 1 div 2 add add num 0 add var 0 var 1 sqrt pow 2 sub num 0 add var 0 var 1 div 2 div 2 add add div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 num 0 sqrt pow 2 sub div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 num 0 div 2 add add sub num 0 var 0 sub num 0 var 0 sqrt pow 2 sub sub num 0 var 0 sub num 0 var 0 mul sqrt pow 2 sub var 0 mul num 2 var 1 div 10 num 3 mul num 2 add mul div 4 num 1 pow 2 var 0 mul mul var 1 var 1 div 100 num 25",
  "judged": {

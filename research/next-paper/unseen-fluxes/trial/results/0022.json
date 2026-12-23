@@ -10,14 +10,14 @@
    "any"
   ]
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "certified",
   "R": "0",
   "reason": "the verified Lean program",
   "exit": 0,
-  "seconds": 34.6,
-  "peak_mb": 2366
+  "seconds": 4.0,
+  "peak_mb": 2371
  },
  "lean_tree": "read div 2 add mul mul div 4 mul num 2 sub sub sub sub num 0 div 5 mul div 2 add add add sub num 0 var 1 var 0 add sub num 0 var 1 mul num 2 var 0 sqrt pow 2 sub add sub num 0 var 1 var 0 add sub num 0 var 1 mul num 2 var 0 num 16 mul num 4 div 2 add add sub num 0 var 0 num 0 sqrt pow 2 sub sub num 0 var 0 num 0 mul num 2 sqrt pow 2 var 0 mul sub num 0 var 1 num 20 div 2 num 1 sub mul num 2 var 1 mul num 2 var 0 div 4 mul num 2 add pow 2 var 0 mul var 1 var 1",
  "judged": {
@@ -40,6 +40,6 @@
    }
   },
   "contradictions": [],
-  "seconds": 0.6
+  "seconds": 0.4
  }
 }

@@ -10,13 +10,13 @@
    "any"
   ]
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "unsupported",
   "reason": "the Lean program read the file, but its solver does not support this form of the flux",
   "exit": 0,
-  "seconds": 10.5,
-  "peak_mb": 2367
+  "seconds": 4.2,
+  "peak_mb": 2369
  },
  "lean_tree": "read mul div 10 num 5 add mul mul num 2 add add add add sub add add sqrt pow 2 sub mul num 2 var 0 var 1 div 4 div 2 add add sqrt pow 2 div 2 add mul var 1 num 2 mul num 4 var 0 num 0 sqrt pow 2 sub sqrt pow 2 div 2 add mul var 1 num 2 mul num 4 var 0 num 0 mul num 6 div 2 sub add var 0 add sub num 0 mul num 2 var 1 var 0 sqrt pow 2 sub var 0 add sub num 0 mul num 2 var 1 var 0 div 4 mul num 3 sqrt pow 2 div 2 add add div 4 add mul num 8 var 0 mul num 4 var 1 add var 0 var 1 sqrt pow 2 sub div 4 add mul num 8 var 0 mul num 4 var 1 add var 0 var 1 mul div 5 num 2 div 2 add add div 2 sub mul num 2 var 0 mul num 2 var 1 mul div 4 num 1 add mul num 4 var 0 mul var 1 num 4 sqrt pow 2 sub div 2 sub mul num 2 var 0 mul num 2 var 1 mul div 4 num 1 add mul num 4 var 0 mul var 1 num 4 mul num 3 div 2 sub add div 4 add sub num 0 mul num 4 var 1 mul num 8 var 0 add var 0 mul var 1 num 2 sqrt pow 2 sub div 4 add sub num 0 mul num 4 var 1 mul num 8 var 0 add var 0 mul var 1 num 2 mul div 10 num 2 sqrt pow 2 sub var 1 var 0 div 3 mul num 4 div 2 add add sub var 1 var 0 num 0 sqrt pow 2 sub sub var 1 var 0 num 0 sub var 1 var 0 mul num 2 add div 4 pow 2 var 1 mul div 100 num 25 pow 2 var 0",
  "judged": {
@@ -24,6 +24,6 @@
    "third_reader": "compared at 55 of 55 states"
   },
   "contradictions": [],
-  "seconds": 0.4
+  "seconds": 0.0
  }
 }

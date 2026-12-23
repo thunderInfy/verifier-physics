@@ -14,13 +14,13 @@
   ],
   "fails_at": "1"
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "inconsistent",
   "reason": "the Lean program proved that the numerical flux is not consistent, F(u, u) = u^2/2 fails",
   "exit": 1,
-  "seconds": 7.5,
-  "peak_mb": 2421
+  "seconds": 4.7,
+  "peak_mb": 2424
  },
  "lean_tree": "read div 10 mul div 2 add add mul add div 4 mul add sub num 0 sqrt pow 2 var 1 var 1 var 1 div 4 mul div 4 add mul num 4 sqrt pow 2 var 0 mul var 0 num 4 var 0 num 2 div 2 mul div 10 num 5 add sub num 0 mul pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 num 2 mul mul div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 num 2 mul mul num 10 div 10 num 5 add sub num 0 mul num 2 pow 2 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 mul mul div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 num 2 num 9",
  "judged": {
@@ -33,6 +33,6 @@
    "only_on_the_wide_list": false
   },
   "contradictions": [],
-  "seconds": 0.1
+  "seconds": 0.0
  }
 }

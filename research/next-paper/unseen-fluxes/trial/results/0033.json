@@ -26,14 +26,14 @@
    "sq-neg"
   ]
  },
- "tool": "9d61997b752a3c800ea33be6b31fdf9bc82e99df0e5835b5ad2a79171b04c3d1",
+ "tool": "ab3b25a0fc3f3fb97dd83c3b54af8f42422faa63a61b5ddc1669546bf7234d06",
  "answer": {
   "outcome": "certified",
   "R": "1/57",
   "reason": "the verified Lean program",
   "exit": 0,
-  "seconds": 23.8,
-  "peak_mb": 2708
+  "seconds": 9.3,
+  "peak_mb": 2718
  },
  "lean_tree": "read add add add add add add add add add add add add add add add add mul div 10 num 4 sub mul div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul mul div 5 num 3 div 10 num 5 sub mul num 2 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul num 2 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul mul div 3 num 1 div 10 num 5 div 2 add add pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 sqrt pow 2 sub pow 2 div 2 add add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add sub num 0 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 mul div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 10 div 2 sub mul num 2 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul num 2 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 4 mul div 2 num 1 add sub num 0 mul num 2 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul num 2 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul num 5 add sub num 0 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 5 mul num 2 sub mul div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 mul div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul num 3 add sub num 0 pow 2 div 2 sub add num 0 var 0 sqrt pow 2 sub num 0 var 0 pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 mul div 10 num 25 sub pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 mul div 3 num 1 add sub num 0 mul div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 mul div 3 num 2 add pow 2 div 2 sub add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul mul div 3 num 5 div 2 add add sub var 0 var 1 num 0 sqrt pow 2 sub sub var 0 var 1 num 0 div 2 add add sub var 0 var 1 num 0 sqrt pow 2 sub sub var 0 var 1 num 0 mul num 2 sub mul div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 sub add var 1 num 0 sqrt pow 2 sub var 1 num 0 pow 2 div 2 sub add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul div 1000 num 125 sub mul div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 pow 2 div 2 add add var 1 num 0 sqrt pow 2 sub var 1 num 0 div 2 mul num 5 add sub num 0 pow 2 div 2 add add num 0 var 1 sqrt pow 2 sub num 0 var 1 pow 2 div 2 add add var 0 num 0 sqrt pow 2 sub var 0 num 0 mul mul div 2 add add num 0 mul div 2 num 1 add sub num 0 mul num 2 var 1 mul num 2 var 0 sqrt pow 2 sub num 0 mul div 2 num 1 add sub num 0 mul num 2 var 1 mul num 2 var 0 div 2 add add num 0 mul div 2 num 1 add sub num 0 mul num 2 var 1 mul num 2 var 0 sqrt pow 2 sub num 0 mul div 2 num 1 add sub num 0 mul num 2 var 1 mul num 2 var 0 div 100 num 75",
  "judged": {
@@ -62,6 +62,6 @@
    }
   },
   "contradictions": [],
-  "seconds": 31.6
+  "seconds": 11.0
  }
 }
