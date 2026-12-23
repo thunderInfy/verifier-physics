@@ -19,8 +19,11 @@ checked on the page images.
 **Our result**, as defined in `ROE_BOUND.md`: 1D shallow water, Roe's scheme without entropy fix, first order, one
 step, three cells, positive depths, both pairs wet (v_R − v_L < 2(√(g·h_L) + √(g·h_R))), real arithmetic. State CFL is λS with
 S = max(|v| + √(g·h)) over the three cells. The new middle depth is positive for λS ≤ 0.8325, and an exact state
-fails at λS = 0.885706. The failing case is proved in Lean. The lower bound rests on a Python-checked certificate and a
-written argument, is not proved in Lean, and is not claimed to be sharp.
+fails at λS = 0.885706. Both are proved in Lean (`../roe-lean/RESULTS.md`; 0.8325 = 333/400). The number 0.8325 is not
+sharp. The exact state limit, about 0.885433, is a limit we proved by hand on 18 Dec, now in Lean
+(`../roe-limit-lean/RESULTS.md`): it is the one real root of 864c³ − 1161c² + 738c − 343, it is itself safe, and every
+larger c has a failing case. The program did not find it: its number stays 0.8325. We claim no novelty for any of these.
+The prior-art question stays open until the Murillo papers are read (section 4 in full, and the two at the end of section 6).
 
 ## 1. Einfeldt, Munz, Roe, Sjögreen 1991, "On Godunov-type methods near low densities", J. Comput. Phys. 92, 273–295
 
@@ -132,7 +135,7 @@ Read: pp. 1561–1566. The rest was only searched by keyword.
 "In that framework" is our reading; Bouchut says "not possible" without the qualifier.
 
 Do not write: "first" or "new"; that we refute the 1991 paper; that Roe's scheme is positivity preserving at CFL 0.8325
-(one step and wet pairs only); that the lower bound is proved in Lean or sharp.
+(one step and wet pairs only); that 0.8325 is sharp, or that the program found the exact limit.
 
 Sources to read before a stronger statement, all cited in the papers above and not checked by us:
 - B. Dubroca, "Positively conservative schemes for Gas Dynamics", C. R. Acad. Sci. Paris 329 (1999), 827–832. Gallice (p. 674)
