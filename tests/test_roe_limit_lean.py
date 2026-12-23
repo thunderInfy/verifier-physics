@@ -30,6 +30,13 @@ def test_the_record_belongs_to_these_files():
     assert RECORD["lake_manifest_sha256"] == ask("check.sha256(check.LEAN / 'lake-manifest.json')")
 
 
+def test_the_byte_check_accepts_the_files_and_rejects_a_changed_byte():
+    ours = "check.has_bytes(check.text_of('RoeProblem')"
+    raw = "check.PROBLEM.read_bytes()"
+    assert ask(f"[{ours}, {raw}), {ours}, {raw}.replace(b'positive', b'positivf', 1)), {ours}, {raw} + b' '),"
+               f" check.has_bytes('', {raw})]") == [True, False, False, False]
+
+
 def test_every_module_compiled_and_only_the_standard_axioms_are_used():
     assert list(RECORD["runs"]) == ask("list(check.SOURCES)")
     assert all(run["exit"] == 0 for run in RECORD["runs"].values())

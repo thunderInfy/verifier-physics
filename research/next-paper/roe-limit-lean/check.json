@@ -9,49 +9,49 @@
   "research/next-paper/roe-limit-lean/Limit.lean": "68b36f06fdd07a601aadd6dd2cab8b4f9f92d089f0805da530f5092838a57594",
   "research/next-paper/derived-cfl/fixtures/problem.json": "dba32aee00072c4d234993dd578f369385c503be74ba35612beb8541091c616c"
  },
- "check_py_sha256": "d804c511461d1477cd030e6165aed2c33f6267898f933717597ae7cacf77445a",
+ "check_py_sha256": "d8474767f7ba45d7a757f8788b2362d4e30938208760f7e8b5c661159cd7de6d",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
  "runs": {
   "SpecReader": {
    "exit": 0,
-   "wall_s": 20.44,
-   "peak_kb": 2569232
+   "wall_s": 196.58,
+   "peak_kb": 2578132
   },
   "Statement": {
    "exit": 0,
-   "wall_s": 26.32,
-   "peak_kb": 2556616
+   "wall_s": 30.39,
+   "peak_kb": 2564940
   },
   "RoeProblem": {
    "exit": 0,
-   "wall_s": 7.03,
-   "peak_kb": 2632928
+   "wall_s": 7.61,
+   "peak_kb": 2623488
   },
   "Loss": {
    "exit": 0,
-   "wall_s": 14.34,
-   "peak_kb": 2461004
+   "wall_s": 11.74,
+   "peak_kb": 2471404
   },
   "MiddleCell": {
    "exit": 0,
-   "wall_s": 6.47,
-   "peak_kb": 2429436
+   "wall_s": 5.4,
+   "peak_kb": 2443048
   },
   "StateLimit": {
    "exit": 0,
-   "wall_s": 6.14,
-   "peak_kb": 2423836
+   "wall_s": 5.71,
+   "peak_kb": 2434540
   },
   "Limit": {
    "exit": 0,
-   "wall_s": 7.02,
-   "peak_kb": 2477528
+   "wall_s": 14.37,
+   "peak_kb": 2495260
   }
  },
- "wall_s": 87.8,
- "peak_kb": 2632928,
+ "wall_s": 271.8,
+ "peak_kb": 2623488,
  "axioms": {
   "middle_cell": [
    "Classical.choice",

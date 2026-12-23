@@ -1,10 +1,13 @@
 # The exact state-CFL limit for a positive depth after one step of Roe's scheme, in Lean
 
 This is a limit we proved by hand on 18 Dec, now in Lean: the state half of
-[ROE_WET.md](../../milestone-sw/ROE_WET.md#sharp-limits). It is about the flux read from the bytes of the problem file.
-From admissible data, the depth stays positive after one step whenever `lambda*S <= c`, **exactly for the c > 0 with
-864c³ − 1161c² + 738c − 343 ≤ 0**. The limit is the one real root of that cubic, about 0.885433, and it is itself safe.
-Above it there is a failing case for every c.
+[ROE_WET.md](../../milestone-sw/ROE_WET.md#sharp-limits). It is about the flux read from the bytes of the
+[problem file](../derived-cfl/fixtures/problem.json). The data are three neighbouring cells with positive depths and
+g > 0, and both pairs of neighbours satisfy the pair condition of the file, v_R − v_L < 2(√(g·h_L) + √(g·h_R)), where v is
+the velocity. From such data the depth stays positive after one step whenever `lambda*S <= c`, **exactly for the c > 0
+with 864c³ − 1161c² + 738c − 343 ≤ 0**. Here `lambda` = dt/dx and `S` is the largest |v| + √(g·h) of the three cells.
+The limit is the one real root of that cubic, about 0.885433, and it is itself safe. Above it there is a failing case
+for every c.
 
 This closes the gap that [roe-lean](../roe-lean/RESULTS.md) left between 333/400 and 442853/500000. The
 [blind run](../derived-cfl/RUN_REPORT.md) did not find this limit: its lower number stays 0.8325, and its verdict stays
@@ -58,7 +61,9 @@ theorem result : ∃ p, readProblem bytes = some p ∧
 
 ## The recorded run
 
-`check.json`: seven modules, one Lean process at a time, 87.8 s in all, peak 2.51 GiB. Mathlib was already built.
+`check.json`: seven modules, one Lean process at a time, 271.8 s in all, peak 2.50 GiB. This was the first run after
+`lake exe cache get`, on a machine doing other work; the first module alone took 197 s. An earlier run of the same Lean
+files, with Mathlib already in use, took 87.8 s.
 
 Each changed statement below keeps its proof. Lean rejects all four, with an error in the theorem named. That shows that
 the proof depends on what was changed; it does not by itself prove the changed statement false.
@@ -82,11 +87,18 @@ the proof depends on what was changed; it does not by itself prove the changed s
 
 ## How to run it
 
+You need `uv`, Lean through `elan`, and GNU time at `/usr/bin/time` (on Debian and Ubuntu: the package `time`). From the
+top of the repository:
+
 ```
-uv run python research/next-paper/roe-limit-lean/check.py --packages DIR   # DIR: a .lake/packages with a built Mathlib
+cd lean && lake exe cache get && cd ..     # the prebuilt Mathlib, several GB; a full `lake build` is not needed
+uv run python research/next-paper/roe-limit-lean/check.py
 ```
 
-It compiles everything from source except Mathlib, prints the statements and axioms, and runs the four changes. With
-`--write` it records the run. `tests/test_roe_limit_lean.py` compares the record with the files, without Lean;
-`tests/test_roe_lean.py` compares the bytes in `RoeProblem.lean` with `problem.json`.
+With a built Mathlib of the same version elsewhere, skip the first line and add `--packages DIR`, where DIR is its
+`.lake/packages`.
+
+The script first compares the bytes in `RoeProblem.lean` with `problem.json` and stops if they differ. Then it compiles
+everything from source except Mathlib, prints the statements and axioms, and runs the four changes. With `--write` it
+records the run. `tests/test_roe_limit_lean.py` compares the record with the files, without Lean.
 CI does not run Lean on this proof.

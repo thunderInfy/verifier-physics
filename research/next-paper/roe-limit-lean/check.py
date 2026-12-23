@@ -5,6 +5,7 @@
 Compiles, one after the other in a temporary directory: the reader (SpecReader.lean), Statement.lean and RoeProblem.lean
 of ../roe-lean, all unchanged, then the modules here. A last module prints the statements and their axioms. Then the
 mutants: a changed statement with the same proof, which Lean must reject inside a theorem that the change touches.
+Before any of that, the bytes written in RoeProblem.lean must be those of ../derived-cfl/fixtures/problem.json.
 Exit 0 only if all of that holds. `--write` records the run in check.json, which tests/test_roe_limit_lean.py compares
 with the files, without Lean.
 
@@ -67,6 +68,14 @@ def text_of(module: str) -> str:
     return HEADER + text if module == "SpecReader" else text
 
 
+def has_bytes(text: str, raw: bytes) -> bool:
+    """The table `bytes` in the text of RoeProblem.lean, rows (length, hex number), is `raw`, and so is its length."""
+    table = re.search(r"def bytes : Bytes := unpackAll \[\n(.*?)\]\n", text, re.S)
+    rows = [re.fullmatch(r"  \((\d+), 0x([0-9a-f]+)\)", row) for row in table[1].split(",\n")] if table else [None]
+    return (all(row and len(row[2]) == 2 * int(row[1]) for row in rows)
+            and bytes.fromhex("".join(row[2] for row in rows)) == raw and f"bytes.length = {len(raw)} :=" in text)
+
+
 def mutate(name: str) -> tuple[str, str]:
     """The module of a mutant and its changed text."""
     module, old, new, count, _ = MUTANTS[name]
@@ -112,6 +121,8 @@ def main() -> int:
         if (a.packages.resolve().parents[1] / pin).read_bytes() != (LEAN / pin).read_bytes():
             ap.error(f"{pin} beside --packages is not ours")
     before = hashes()
+    if not has_bytes(text_of("RoeProblem"), PROBLEM.read_bytes()):
+        ap.error("the bytes in RoeProblem.lean are not those of problem.json")
     for module in SOURCES:
         if FORBIDDEN.search(text_of(module)):
             ap.error(f"{module} has a forbidden word")
