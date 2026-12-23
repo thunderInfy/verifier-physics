@@ -8,6 +8,14 @@ limits, or for our multi-step and controller results on wet data.
 Einfeldt, Munz, Roe and Sjögreen (1991), has no open copy we could find and
 **was not read**. Bouchut's 2004 book was not read either.
 
+**Note, 2026-12-23.** Both have been read since: the 1991 paper in full, the
+book in part. So has Gallice (2003), except for some algebra that was only
+skimmed. Notes: [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md).
+The verdict has not changed: no earlier statement of a CFL number for positive
+depth with the unmodified Roe scheme was found. It is still provisional,
+because two papers by Murillo et al. (2008, 2009) are unread. Details are
+[below](#not-read-and-what-to-look-up).
+
 Part of what we have is already known, or follows in a few lines:
 
 | Our statement | Status |
@@ -163,6 +171,33 @@ The wetting and drying paper's remark that no CFL condition can be defined is
 right for unrestricted data. Ours holds for wet data only.
 
 ## Not read, and what to look up
+
+**Note, 2026-12-23.** The list below is kept as written. Since then we read
+five sources for the one-step bound; notes and page numbers are in
+[ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md).
+
+| Item | Read since |
+|---|---|
+| 1, Einfeldt et al. | all pages |
+| 2, Bouchut | pp. 13–32, 47–52, 86–89, 121–125; the rest searched by keyword |
+| 3, Batten et al. | pp. 1561–1566; the rest searched by keyword |
+| 5, Gallice | all pages; the MHD algebra on pp. 684–695 only skimmed |
+| 6, Murillo and García-Navarro (2012) | pp. 6861–6878, 6885–6889, 6904–6906; the rest searched by keyword |
+
+*Verdict unchanged.* None of the five states a CFL number for positive depth
+with the unmodified Roe scheme, and none directly implies our one-step bound.
+On the questions in item 1: the 1991 paper proves failure through the
+intermediate states of the linearised solver, for the Euler equations, with no
+CFL number attached. In its tests, at CFL 1/2, Roe's scheme "explodes after a
+few time-steps". The notes check the one-step bound only, not our multi-step
+and controller results.
+
+*Still unread:* Linde and Roe (item 4), Dubroca (item 5) and Parent (item 6,
+abstract only). Also two papers not listed below: Murillo et al., Int. J.
+Numer. Meth. Fluids 56 (2008) 661–686, and Murillo et al., J. Comput. Phys. 228
+(2009) 5539. Of the works we saw cited, these two are the likeliest to hold a
+time-step condition for Roe's scheme in shallow water, so they, not item 1, are
+now the ones to check before any claim of priority.
 
 1. **Einfeldt, Munz, Roe, Sjögreen**, JCP 92 (1991) 273–295,
    doi 10.1016/0021-9991(91)90211-3. **This one can change the verdict.** Read

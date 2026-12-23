@@ -13,13 +13,13 @@ beforehand: its program returned the weaker number 0.8325 and a failing case at 
 to be unsound. We proved both numbers in Lean afterwards.
 
 Positivity arguments for approximate Riemann solvers often ask that every state of the approximate Riemann solution be
-positive. Roe's linearisation can violate this [Einfeldt et al. 1991], and Bouchut [2004, p. 24] leaves Roe's scheme out
-because its positivity cannot be analysed in that framework. Positive intermediate states are sufficient but not
-necessary for positive cell averages [Gallice 2003, pp. 695, 700]. Pelanti et al. [2011] give the Roe middle depth,
-eq. (48), and a positivity lemma (Lemma 4.2) that covers wave CFL up to 1/2 when all middle depths are nonnegative. A few
-routine lines from (48) already give some positive limit on wet data (1/5). We bound the new cell average directly, for
-one step on wet data. We found no earlier statement of the exact limit in the sources we read; two papers likely to
-contain a time-step condition for this scheme (Murillo et al. 2008, 2009) we have not been able to read.
+positive. Roe's linearisation can violate this [Einfeldt et al. 1991], and Bouchut [2004, p. 24] sets Roe's scheme aside
+because “it is not possible to analyze its positivity”. Positive intermediate states are sufficient but not necessary
+for positive cell averages [Gallice 2003, pp. 695, 700]. Pelanti et al. [2011] give the Roe middle depth, eq. (48), and
+a positivity lemma (Lemma 4.2) that covers wave CFL up to 1/2 when all middle depths are nonnegative. A few routine
+lines from (48) already give some positive limit on wet data (1/5). We bound the new cell average directly, for one step
+on wet data. We found no earlier statement of the exact limit in the sources we read; two papers likely to contain a
+time-step condition for this scheme (Murillo et al. 2008, 2009) we have not been able to read.
 
 **A whole run.** The bound covers one step from wet data, and a step can return data that is no longer wet. After that
 it says nothing, and no CFL limit, however small, protects every run. Take g = Δx = 1 and two cells with
@@ -36,29 +36,32 @@ it says nothing, and no CFL limit, however small, protects every run. Take g = �
 All three are proved in Lean, for g = Δx = 1 and the state CFL. The step limit does not bound the water a cell loses, as
 a fraction of its depth, when its neighbour moves away. At constant state CFL 1/2, 1/10 and 1/50 the first step that
 starts from data that is not wet is step 2, 2 and 5, and the first negative depth comes at step 6, 52 and 349 (computed
-with outward-rounded intervals, not in Lean). By hand only, we extended the result to PyClaw's rule for choosing steps,
-at order 1 with 0 < cfl_desired ≤ cfl_max ≤ 1/2, assuming that its rounding of output times never lengthens a step.
-PyClaw's defaults (order 2, 0.9 and 1.0) are outside it. This is one special start: it does not show that typical runs
-fail. Failures at small CFL numbers have been seen before: Pelanti, Bouchut and Mangeney report a crash of Roe's scheme at
-CFL 0.1, for data whose exact solution has a dry region from the start, so not wet in our sense; the evidence there is
-numerical.
+with outward-rounded intervals, not in Lean). By hand only, we extended the two-cell result to PyClaw's rule for
+choosing steps: at order 1, with 0 < cfl_desired ≤ cfl_max ≤ 1/2, a last output time of at least 3, and max_steps and
+dt_max too large to matter, the depth becomes zero or negative before time 2.7. This assumes that PyClaw's rounding of
+output times never lengthens a step, and it does not cover the longer rows of statement 3. PyClaw's defaults (order 2,
+0.9 and 1.0) are outside it. This is one special start: it does not show that typical runs fail. Failures at small CFL
+numbers have been seen before: Pelanti, Bouchut and Mangeney report a crash of Roe's scheme at CFL 0.1, for data whose
+exact solution has a dry region from the start, so not wet in our sense; the evidence there is numerical.
 
 **Entropy fixes.** Clawpack's Fortran solver has an entropy fix, but at this start it changes nothing: its test takes the
 square root of the negative middle depth, gets NaN, and both comparisons are false (measured, v5.15.0, one compiler).
 Other fixes behave differently: both fixes of Harten and Hyman kept this start positive at the three CFL limits we ran,
-up to time 40 (measured), though the second fails from some other starts.
+up to time 40 (measured), though from some other starts the second never gets past a finite time, at any CFL limit below
+1 (by hand).
 
 **HLL.** The HLL scheme with Einfeldt's wave speeds has no such problem. For any g > 0, any number of cells, any positive
 starting depths and any momenta, if every step has state CFL at most 1, every depth stays positive for the whole run.
-This includes the start above. The result is of a classical kind; what we add is a Lean proof. It holds for order 1, the
-same outflow boundaries and real arithmetic. In binary64 a depth can still round to zero. That our formulas match
-PyClaw's HLL solver is tested, not proved.
+This includes the start above. Results of this kind are classical: LeVeque [2002, p. 329] reports one for the Euler
+equations. What we add is a Lean proof for shallow water. It holds for order 1, the same outflow boundaries and real
+arithmetic. In binary64 a depth can still round to zero: our example is one step on two periodic cells that PyClaw's
+kernel accepts. That our formulas match PyClaw's HLL solver is tested, not proved.
 
 ## Sources, one per claim (not for the paper text)
 
 | claim | status | source |
 |---|---|---|
-| exact one-step limit, root safe, failing case above it | hand, then Lean | `research/milestone-sw/ROE_WET.md`; `research/next-paper/roe-limit-lean/RESULTS.md` |
+| exact one-step limit, root safe, failing case above it | hand, then Lean | `research/milestone-sw/ROE_WET.md`: the limit by hand, as 1/B between 0.885 and 0.886; `research/next-paper/roe-limit-lean/RESULTS.md`: the cubic, 0.885433 and the Lean proof |
 | blind run: 0.8325, 0.885706, unsound checker | run result | `research/next-paper/derived-cfl/RUN_REPORT.md` |
 | both blind-run numbers in Lean afterwards | Lean | `research/next-paper/roe-lean/RESULTS.md` |
 | prior art: Einfeldt, Bouchut, Gallice; Murillo unread | literature, five sources, most read in part | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 6 |
@@ -66,8 +69,8 @@ PyClaw's HLL solver is tested, not proved.
 | run statements 1 to 3 | Lean, g = Δx = 1 | `research/next-paper/roe-run-lean/RESULTS.md` |
 | step counts, mechanism, PyClaw's step rule | certified runs; hand | `research/milestone-sw/ROE_RUN.md` |
 | Roe crash at CFL 0.1 | literature | `research/milestone-sw/ROE_PRIOR_WORK.md` |
-| entropy fixes | measured | `research/milestone-sw/ROE_EFIX.md` |
+| entropy fixes | measured; one failure by hand | `research/milestone-sw/ROE_EFIX.md` |
 | HLL, whole run | Lean | `research/next-paper/hll-run-lean/RESULTS.md` |
 | our HLL formulas match PyClaw's solver | tested on 6000 random faces | `research/next-paper/hll-run-lean/RESULTS.md` |
-| HLL is classical | hand proof, literature | `research/milestone-sw/SCOPE.md` section b |
+| HLL is classical | hand proof, literature | `research/milestone-sw/SCOPE.md`: hand proof in section b; literature in section e (LeVeque p. 329, stated for the Euler equations; Einfeldt et al. 1991 is marked UNVERIFIED there) |
 | HLL rounding to zero | exact example | `research/milestone-sw/HLL_FLOAT.md` |

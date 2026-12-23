@@ -127,12 +127,12 @@ Read: pp. 1561–1566. The rest was only searched by keyword.
 ## 6. Wording we can defend
 
 > Positivity arguments for approximate Riemann solvers often ask that every state of the approximate Riemann solution be
-> positive. Roe's linearisation can violate this [Einfeldt et al. 1991], and Bouchut [2004, p. 24] leaves Roe's scheme
-> out because its positivity cannot be analysed in that framework. Positive intermediate states are sufficient but not
+> positive. Roe's linearisation can violate this [Einfeldt et al. 1991], and Bouchut [2004, p. 24] sets Roe's scheme
+> aside because “it is not possible to analyze its positivity”. Positive intermediate states are sufficient but not
 > necessary for positive cell averages [Gallice 2003, pp. 695, 700]. We bound the new cell average directly, for
 > one step on wet shallow water data. We found no earlier statement of such a bound in the sources listed.
 
-"In that framework" is our reading; Bouchut says "not possible" without the qualifier.
+Note, 2026-12-23: the wording now quotes Bouchut. It used to say "in that framework", a qualifier the book does not give.
 
 Do not write: "first" or "new"; that we refute the 1991 paper; that Roe's scheme is positivity preserving at CFL 0.8325
 (one step and wet pairs only); that 0.8325 is sharp, or that the program found the exact limit.
