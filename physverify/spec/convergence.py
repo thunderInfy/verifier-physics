@@ -773,13 +773,17 @@ def with_os_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
     """The report of a run with a variable time step, with the second route in run["route"]: [OS] Theorem 3
     (clawpack.os_route, on the H7v row's step log) once H1-H5, H8 and H9 hold as for the fixed step. When it holds, the
     run's summary, verdict and exit code are the route's (0, as for any argued coverage) and run["fixed_step"] keeps
-    the link's. No hypothesis row changes: H6, H7, H10 and H11 are the fixed-step theorem's. Any other run: unchanged."""
+    the link's. No hypothesis row changes: H6, H7, H10 and H11 are the fixed-step theorem's. Any other run: unchanged.
+    H9 with efix=False: the route takes the run for data of one sign, where it is the run with the fix
+    (clawpack.same_run_without_fix), and only if the flux with the fix is the spec's."""
     from ..solvers import clawpack as K
     if K._variable(res["config"])[:2] != ("ok", True):
         return scheme
     status = {r["id"]: r for r in scheme["hypotheses"]}
     s, (h5, issue) = res["summary"], checked_cfl
     mine = {"H6": ["cfl_bound"], "H7": ["dt_variable=True"], "H10": ["data_class"], "H11": ["bc_certificate"]}  # the route's own
+    if res.get("implied_flux_with_fix") == "PASS" and K.same_run_without_fix(res["config"]):
+        mine["H9"] = [x for x in s["not met"].get("H9", []) if x == "efix=False" or x.startswith("implied flux fails")]
     reasons = [f"{h} {word}: {', '.join(left)}" for word, lines in (("not met", s["not met"]), ("not decided", s["not decided"]))
                for h in lines for left in [[x for x in lines[h] if x not in mine.get(h, [])]] if left]
     reasons += [f"{h} is {status[h]['status']}" for h, ok in (("H2", (CERTIFIED,)), ("H3", (CERTIFIED,)),
@@ -877,11 +881,14 @@ def main(argv=None) -> int:
     ap.add_argument("--scheme")
     ap.add_argument("--run")
     ap.add_argument("--function")
+    ap.add_argument("--arg", action="append", metavar="NAME=VALUE")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--fresh", action="store_true")
     a = ap.parse_args(argv)
     if a.run and not a.scheme:
         ap.error("--run needs --scheme")
+    if a.arg and not a.run:
+        ap.error("--arg needs --run")
     from . import loads, numerics_config, slugs
     path = Path(a.spec)
     data = path.read_bytes()
@@ -908,13 +915,17 @@ def main(argv=None) -> int:
     code = 0
     if a.run:
         from ..solvers import clawpack as K
-        res = K.link(a.run, required, a.function)
+        try:
+            res = K.link(a.run, required, a.function, K.parse_arguments(a.arg))
+        except K.SetupArgumentError as exc:
+            ap.error(str(exc))
+        told = {"arguments": res["config"]["arguments"]} if a.arg else {}
         cfl = _checked_cfl(spec, a.scheme, rep["schemes"])
         current = run_rows(rep["schemes"][0], res, K.HYPOTHESIS, checked_cfl=cfl,
                            theorem=spec_theorem(hashlib.sha256(data).hexdigest()))
         current = with_per_step(current, res["config"], spec["system"]["pde"]["flux"], checked_h5=cfl[0])
         current = with_os_route(current, res, cfl)
-        rep = dict(rep, run={"setup": a.run, "required": required}, schemes=[current])
+        rep = dict(rep, run={"setup": a.run, "required": required, **told}, schemes=[current])
         code = current["run"]["exit"]
     if a.json:
         print(json.dumps(rep, indent=1, ensure_ascii=False, sort_keys=True))
@@ -924,6 +935,8 @@ def main(argv=None) -> int:
             bound = f"cfl_bound = {req['cfl_bound']}" if "cfl_bound" in req else "no cfl_bound claimed"
             print(f"Run mode: {a.run}; solver binding with {a.scheme} selected, dt_variable = false, "
                   f"{bound} for {a.scheme}: {json.dumps(req, sort_keys=True)}\n")
+            if a.arg:
+                print("Arguments of the setup function:\n" + "".join(f"- {x}\n" for x in K.argument_lines(res["config"])))
         print(render(rep))
     return code
 

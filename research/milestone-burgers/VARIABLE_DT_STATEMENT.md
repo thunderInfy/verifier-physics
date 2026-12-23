@@ -69,7 +69,7 @@ controller is not in our copy: we assume it starts at `dt_initial` and visits ev
   (TESTED with `dt_initial` 1e-9). If the last number was 0, dt = `dt_max` (default 1e99).
 - Then dt is cut to land on the next output time, and lengthened by at most 1e-14·t if that lands on it. The lengthening adds up to
   1e-14·T/Δx to λ_n, unbounded as Δx → 0. The acceptance test still gives c_n ≤ `cfl_max`. A bound that rests on the *proposed* dt
-  needs the step control without the lengthening as a hypothesis (Proposition C; `NOTEBOOK_RUNS_STATEMENT.md`, (F)).
+  needs the step control without the lengthening as a hypothesis (`NOTEBOOK_RUNS_STATEMENT.md`, (F)).
 - After a rejection q is unchanged, so the retry has number at most κ ≤ `cfl_max` (κ > `cfl_max` raises, S:595). So there is at
   most one rejection per accepted step, apart from the 1e-14·t lengthening.
 - `max_steps` (default 10000) counts attempts, separately for each output interval (S:605). The error at its end fires only if
@@ -154,7 +154,7 @@ itself "to one space dimension" for the explicit scheme (p. 99). This route is c
 
 ### C2. Is N·Δx bounded, and do we need it?
 **Proposition C** (ARGUED). Assume Proposition B's settings, `max_steps` never exhausted, M > 0, `dt_max` > 0, and δ :=
-min(`dt_max`, κΔx/M). Assume the step control without the 1e-14·t lengthening (a hypothesis, not a rounding remark). Then
+min(`dt_max`, κΔx/M). The 1e-14·t lengthening is allowed: a longer step only lowers N. Then
 
     N ≤ K + 1 + T/δ,   so   N·Δx ≤ (K + 1)Δx + max( T·M/κ, T·Δx/dt_max ).
 *Proof.* Every attempt but the first of the run proposes min(`dt_max`, κΔx/σ) ≥ δ, as σ ≤ M (a zero number proposes `dt_max` ≥ δ).

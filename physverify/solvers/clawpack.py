@@ -568,13 +568,72 @@ def _bindings(stmts, nodes) -> dict:
     return out
 
 
-def _resolver(tree: ast.Module, fn):
+class SetupArgumentError(ValueError):
+    """An argument the caller names or writes in a way the setup function cannot take (exit 2 on the command line)."""
+
+
+def parse_arguments(items) -> dict | None:
+    """{name: value} from the command line's NAME=VALUE texts (None when there are none): each value a Python literal
+    number, True, False or quoted string."""
+    out = {}
+    for item in items or ():
+        name, eq, text = item.partition("=")
+        if not eq or not name.isidentifier() or name in out:
+            raise SetupArgumentError(f"--arg {item}: " + ("given twice" if name in out else "expected NAME=VALUE"))
+        try:
+            out[name] = ast.literal_eval(text.strip())
+        except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError) as exc:
+            raise SetupArgumentError(f"--arg {item}: the value is not a Python literal ({type(exc).__name__})") from exc
+    return out or None
+
+
+def _arguments(fn, given: dict, params: dict, local: dict) -> dict:
+    """{parameter: (status, value or reason, source)} for a setup function the caller calls with `given`: the given
+    value, else a literal default of the function, else UNRESOLVED (no value). A parameter the body binds again, or a
+    decorated function, is UNRESOLVED. A name the function does not have is a SetupArgumentError."""
+    if fn is None:
+        raise SetupArgumentError("arguments given, but no setup function takes them")
+    star = {a.arg for a in (fn.args.vararg, fn.args.kwarg) if a is not None}
+    names = [n for n in params if n not in star]
+    for n, v in given.items():
+        if n not in names:
+            raise SetupArgumentError(f"{fn.name}() has no parameter `{n}` (it has {', '.join(names) or 'none'})")
+        if type(v) not in (int, float, bool, str) or isinstance(v, float) and not math.isfinite(v):
+            raise SetupArgumentError(f"`{n}` = {v!r}: only a finite number, True, False or a string can be given")
+    out = {}
+    for n in names:
+        d = params[n]
+        literal = d.operand if isinstance(d, ast.UnaryOp) and isinstance(d.op, (ast.USub, ast.UAdd)) else d
+        if n in given:
+            st, v, source = "ok", given[n], "given by the caller"
+        elif isinstance(literal, ast.Constant) and (literal is d or type(literal.value) in (int, float)):
+            st, v, source = "ok", ast.literal_eval(d), f"default of {fn.name}(), not given"
+        else:
+            st, source = "UNRESOLVED", "no value given"
+            v = f"`{n}` is a parameter of {fn.name}(): no value given" + (
+                f", and its default {ast.unparse(d)} is not a literal" if d is not None else "")
+        if st == "ok" and (fn.decorator_list or n in local):
+            st, v = "UNRESOLVED", f"`{n}` is a parameter of {fn.name}(), which " + (
+                "has a decorator" if fn.decorator_list else "binds it again") + ": its value is not followed"
+        out[n] = (st, v, source)
+    return out
+
+
+def argument_lines(config: dict) -> list:
+    """'q_l = 2: given by the caller' for each parameter, when the caller gave any argument (else empty)."""
+    return [f"{a['name']}" + (f" = {a['value']!r}" if "value" in a else "") + f": {a['source']}"
+            + (f" (UNRESOLVED: {a['why']})" if "why" in a and a["source"] != "no value given" else "")
+            for a in config.get("arguments", [])]
+
+
+def _resolver(tree: ast.Module, fn, given: dict | None = None):
     """(resolve, the function's bindings); resolve(node) -> ('ok', value) or ('UNRESOLVED', why). Literals, lists/tuples of them, a dotted name whose
     root is an imported module (value {'name': full dotted path}), and a name with exactly one binding, an
     unconditional `name = value` or import, in the function (or, if the function binds it nowhere, at module level).
     A name met in a module-level value is looked up at module level. With loose=True a name imported only as one
     of several clawpack modules resolves to all of them (used to recognise PyClaw constructors only). A function parameter, a conditional, repeated
-    or other kind of binding, or any computed value is UNRESOLVED."""
+    or other kind of binding, or any computed value is UNRESOLVED. With `given` (the caller's arguments) a parameter
+    has the value of `_arguments`."""
     params = {}
     if fn is not None:
         args = fn.args.posonlyargs + fn.args.args
@@ -587,6 +646,8 @@ def _resolver(tree: ast.Module, fn):
                                                        if not _inside(n, fn)])
     else:
         local, module = _bindings(_walk(tree.body, [], []), [n for s in tree.body for n in ast.walk(s)]), {}
+
+    called = {} if given is None else _arguments(fn, given, params, local)
 
     def resolve(node, depth=0, mod=False, loose=False):
         if depth > 20:
@@ -608,6 +669,8 @@ def _resolver(tree: ast.Module, fn):
             return ("UNRESOLVED", base) if st != "ok" else ("UNRESOLVED", f"`{ast.unparse(node)}` is no name")
         if isinstance(node, ast.Name):
             n = node.id
+            if n in called and not mod:
+                return called[n][:2]
             if n in params and not mod:
                 d = params[n]
                 return "UNRESOLVED", (f"`{n}` is a parameter of {fn.name}()" +
@@ -628,7 +691,7 @@ def _resolver(tree: ast.Module, fn):
                      f" (line {ln}" + (f", if {' and '.join(c)})" if c else ")") for k, v, c, ln in got]
             return "UNRESOLVED", f"`{n}` is bound more than once or under a condition: " + "; ".join(cands)
         return "UNRESOLVED", f"computed value `{ast.unparse(node)}`"
-    return resolve, local
+    return resolve, local, called
 
 
 def _inside(node, fn) -> bool:
@@ -751,7 +814,7 @@ def _shape(s, solvers: set, sroots: set, states: set, resolve):
     return None
 
 
-def read_setup(path, function: str | None = None) -> dict:
+def read_setup(path, function: str | None = None, args: dict | None = None) -> dict:
     """The run configuration a PyClaw setup script sets, read with `ast` and never executed. Fields: solver (the
     class constructed) and riemann_solver (its argument), the solver attributes in FIELDS, bc_lower / bc_upper
     (`solver.bc_lower[0] = ...`, `solver.bc_lower = [x]`, `solver.all_bcs = ...`), efix (`state.problem_data['efix']
@@ -766,7 +829,9 @@ def read_setup(path, function: str | None = None) -> dict:
     any other such statement, a use inside a nested def, lambda or class, a second binding of the solver's or the
     state's name (except constructions in exclusive branches), a second unconditional solver, or a field set before
     a later construction makes the fields of that object UNRESOLVED. Reads the setup function only (the one
-    constructing a solver, or `function`); what a caller changes on the solver after it returns is not seen."""
+    constructing a solver, or `function`); what a caller changes on the solver after it returns is not seen. With `args`, {parameter: value}, the function is
+    read as called with them and the others at their literal defaults; `arguments` then lists every parameter with its
+    value and source (`_arguments`). Without `args` every parameter stays UNRESOLVED."""
     tree = ast.parse(Path(path).read_text())
     fns = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
     if function is not None:
@@ -779,7 +844,7 @@ def read_setup(path, function: str | None = None) -> dict:
             raise ValueError(f"several functions construct a solver: {[f.name for f in hits]}; name one")
         fn = hits[0] if hits else None
     scope = fn if fn is not None else tree
-    resolve, local = _resolver(tree, fn)
+    resolve, local, called = _resolver(tree, fn, args)
     stmts = _walk(scope.body, [], [])
     solvers, states, built, made = set(), set(), [], []
     for k, (s, conds) in enumerate(stmts):          # pass 1: the solver, its aliases and the state
@@ -868,6 +933,9 @@ def read_setup(path, function: str | None = None) -> dict:
         bad_state.append("more than one State is constructed")
 
     out = {"path": str(path), "function": fn.name if fn is not None else None}
+    if args is not None:
+        out["arguments"] = [{"name": n, "source": source, "value" if st == "ok" else "why": v}
+                            for n, (st, v, source) in called.items()]
     last_built = max((b[0] for b in built), default=-1)
     for field in SOLVER_KEYS + CONTROLLER_KEYS + ("efix", "index_capa"):
         got = found.get(field, [])
@@ -1574,14 +1642,25 @@ def _data_class(config, bc) -> dict:
 
 OS_THEOREM = "[OS] Theorem 3 (Osher & Sanders, Math. Comp. 41 (1983), p. 331)"
 OS_NOTE = "research/milestone-burgers/VARIABLE_DT_STATEMENT.md"
+SIGNS_NOTE = "research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md"
+
+
+def same_run_without_fix(config) -> bool:
+    """Whether the Riemann data are read and have one sign (a, b >= 0 or a, b <= 0). Then a Burgers run under
+    Proposition B's settings never has l < 0 < r at an interface, the one place where efix acts, so the runs with and
+    without it are the same in exact arithmetic (SIGNS_NOTE, argued)."""
+    q = config.get("q0", {"status": "unset"})
+    return q["status"] == "set" and q["value"]["left"] * q["value"]["right"] >= 0
 
 
 def os_route(config, log, bound, why="") -> dict:
     """The variable-step route: does [OS] Theorem 3 (cited, not checked) cover this run of a Riemann problem? `log` is
     the step log of the H7v row (convergence.py; `why` is that row's reason), `bound` the checked H5 bound (or None). HOLDS only if every condition
     of OS_NOTE does, each decided in Fraction arithmetic; else REFUSED, with the reasons. Decided here: the setting of
-    Proposition B, dt_n/dx * max|u^n| <= 1 and dt_n/dx * max|u0| <= 1 at every logged step, a complete log, H11 with N =
-    the logged accepted steps, H10 with that N, and the family condition of C3. The caller decides H1-H5, H8 and H9.
+    Proposition B, dt_n/dx * max|u^n| <= 1 and dt_n/dx * max|u0| <= 1 at every logged step, a complete log, and the ends of
+    the window in one of two ways, named in `ends`: "step count" (H11 with N = the logged accepted steps, H10 with that N,
+    and the family condition of C3) or, if that fails, "end signs" (hypotheses.end_signs; SIGNS_NOTE). efix=False is
+    accepted only for data of one sign (`same_run_without_fix`). The caller decides H1-H5, H8 and H9.
     "Reaches T": PyClaw's clock equals the binary64 number of every output time on return, the last being T. The sum
     of the logged dt_n can differ from T by the clock's rounding; the gap is reported, not judged."""
     from . import pyclaw_step
@@ -1595,7 +1674,7 @@ def os_route(config, log, bound, why="") -> dict:
     steps, dx, T, M = [(Fraction(d), Fraction(s)) for d, s in log["steps"]], Fraction(log["dx"]), p["t_end"], data["max_abs"]
     need = lambda ok, why: None if ok else reasons.append(why)
     need(p["dt_variable"], "dt_variable is false: the fixed-step route decides this run")
-    need(p["efix"], "efix=False: the flux is not Godunov's")
+    need(p["efix"] or same_run_without_fix(config), "efix=False: the flux is not Godunov's")
     need(kappa <= c_max <= 1, f"cfl_desired = {p['cfl_desired']} <= cfl_max = {p['cfl_max']} <= 1 fails, so the step control "
                               "does not keep the CFL bound on finer grids")
     need(M > 0, "max|u0| = 0: the step control does not shrink dt with dx")
@@ -1608,28 +1687,77 @@ def os_route(config, log, bound, why="") -> dict:
         f"output {m['output']} (t = {m['target']!r}) returned at t = {m['returned']!r}" for m in log["missed_outputs"]))
     bc = _bc_certificate(config, _verdict("logged_schedule", "PASS", {
         "steps": len(steps), "outputs": p["outputs"], "T": str(T), "logged": True}, None, None))
-    need(bc["verdict"] == "CERTIFIED", bc["note"])
-    parts = [_h10_l1(config, data, g, bc, logged=True), _h10_cells(data, g)]
-    reasons += [f"H10: {x['note']}" for x in parts if x["verdict"] != "PASS"]
+    l1, cells = _h10_l1(config, data, g, bc, logged=True), _h10_cells(data, g)
+    need(cells["verdict"] == "PASS", f"H10: {cells['note']}")
     f = H.family_condition(data["x0"], T, M, kappa, g["lower"], g["upper"])
-    need(f["holds"], f"family condition: T * max|u0| / cfl_desired = {f['width']} (about {float(f['width']):.6g}) is not < {f['room']}, "
-                     "the distance from the jump to the nearer end, so finer grids may run out of constant cells")
+    count = [why for ok, why in (
+        (bc["verdict"] == "CERTIFIED", bc["note"]), (l1["verdict"] == "PASS", f"H10: {l1['note']}"),
+        (f["holds"], f"family condition: T * max|u0| / cfl_desired = {f['width']} (about {float(f['width']):.6g}) is not < {f['room']}, "
+                     "the distance from the jump to the nearer end, so finer grids may run out of constant cells")) if not ok]
+    e = H.end_signs(data["left"], data["right"], data["x0"], T, kappa, g["lower"], g["upper"])
+    if e["holds"] and 0 in H.riemann_constant_cells(g["lower"], g["upper"], g["num_cells"], data["x0"]):
+        e.update(holds=False, why="there is not a whole cell on each side of the jump")
+    if premises := _h11_premises(config, logged=True) + _run_values(config)[3]:
+        e.update(holds=False, why="; ".join(premises))
+    by_signs = bool(count) and e["holds"]
+    if count and not e["holds"]:
+        reasons += count + [f"end signs: {e['why']}"]
     numbers = {"N": len(steps), "constant_cells": [(bc["value"] or {}).get(k) for k in ("left", "right")],
                "max_c": str(local["max_c"]), "max_c_star": str(start["max_c"]), "family_width": str(f["width"]),
                "family_room": str(f["room"]), "sum_dt_minus_T": str(sum(d for d, _ in steps) - T)}
     if reasons:
         return {**refused(reasons), "numbers": numbers}
-    argued = [a for x in parts for a in x["argued"]]
+    same = [] if p["efix"] else [{"short": "efix=False gives the same run as efix=True, as a and b have one sign", "note": (
+        f"efix=False: a = {data['left']} and b = {data['right']} have one sign, so no interface has l < 0 < r and the run is the one with "
+        f"the fix, step for step, in exact arithmetic ({SIGNS_NOTE}) — our argument, not a cited step")}]
+    if by_signs:
+        return _os_by_signs(data, g, T, M, kappa, cap, local, start, e, cells["argued"] + same, numbers)
+    argued = l1["argued"] + cells["argued"] + same
     text = (f"COVERED through {OS_THEOREM} (cited; argued: H10 {'; '.join(a['short'] for a in argued)}; and that the CFL bound "
             f"holds on finer grids, {OS_NOTE}; that the CFL bound gives the theorem's condition (4.5) is proved in Lean, in real "
             f"arithmetic). Convergence only, no rate. Exact on this run's log: dt_n/dx * max|u^n| <= {cap} and dt_n/dx * max|u0| <= {cap} "
-            f"at all {len(steps)} accepted steps (largest about {float(max(local['max_c'], start['max_c'])):.6g}), and every output time up to T = {T} is met. Assumed, "
+            f"at all {len(steps)} accepted steps (largest about {float(max(local['max_c'], start['max_c'])):.6g}), and every output time up to T = {T} is met. Ends of the "
+            f"window: by the step count (H11). Assumed, "
             f"the family: dx -> 0 with dt_max, cfl_desired and the output times fixed, and max_steps raised with the grid. "
+            f"PyClaw's lengthening of a step by up to 1e-14*t to land on an output time does no harm here (argued). "
             f"Checked exactly: T * max|u0| / cfl_desired = {f['width']} (about {float(f['width']):.6g}) < {f['room']}, the distance from "
             f"the jump to the nearer end, so the constant cells suffice on every fine enough grid of the family (argued). "
             f"Real arithmetic: float rounding is not modelled")
-    return {"theorem": OS_THEOREM, "verdict": "HOLDS", "reasons": [], "argued": [a["note"] for a in argued],
-            "numbers": numbers, "text": text}
+    return {"theorem": OS_THEOREM, "verdict": "HOLDS", "ends": "step count", "reasons": [],
+            "argued": [a["note"] for a in argued], "numbers": numbers, "text": text}
+
+
+def _os_by_signs(data, g, T, M, kappa, cap, local, start, e, argued, numbers) -> dict:
+    """os_route's result when every condition holds and the ends are decided by the signs of the data (`e`)."""
+    a, b, about, window = data["left"], data["right"], f"{float(start['max_c']):.6g}", f"[{g['lower']}, {g['upper']}]"
+    note = (f"u0 is not in L1(R); {'a <= 0' if a <= 0 else 'b >= 0'} and dt_n/dx * max|u0| <= 1 at every step make this run the "
+            f"whole-line run on the window, with no step count, and a weighted comparison for unequal steps carries the "
+            f"convergence over ({SIGNS_NOTE}) — our argument, not a cited step")
+    short = "; ".join(["u0 not in L1(R), reduced by the signs of a and b and a weighted comparison for unequal steps",
+                       *(x["short"] for x in argued)])
+    if e["shock"]:
+        cfl = ("dt_n/dx * max|u0| <= 1 was read from this log; for a shock it also holds on every grid (argued)")
+        length = "PyClaw's lengthening of a step by up to 1e-14*t to land on an output time does no harm here (argued)"
+        checked = "a > b, so no condition on the distance to the ends is needed"
+    else:
+        cfl = (f"dt_n/dx * max|u0| <= 1 (largest about {about}) was read from this log, not derived: the argument gives it "
+               "on fine enough grids only")
+        length = ("Assumed too: the step control without PyClaw's lengthening of a step by up to 1e-14*t to land on an output time")
+        checked = (f"cfl_desired < 1 and T * max|u0| * (1 + cfl_desired)/2 = {e['width']} (about {float(e['width']):.6g}) < {e['room']}, "
+                   f"the distance from the jump to the {e['side']} end")
+    text = (f"COVERED through {OS_THEOREM} (cited; argued: H10 {short}; and that the CFL bound holds on finer grids, {SIGNS_NOTE}; "
+            f"that the CFL bound gives the theorem's condition (4.5) is proved in Lean, in real arithmetic). What is covered: the "
+            f"family of runs as dx -> 0 converges to the entropy solution in L1 on the window {window}, at every t <= T = {T}; no rate. "
+            f"Exact on this run's log: dt_n/dx * max|u^n| <= {cap} and dt_n/dx * max|u0| <= {cap} at all {local['accepted']} accepted steps "
+            f"(largest about {float(max(local['max_c'], start['max_c'])):.6g}), and every output time up to T is met. {cfl}. "
+            f"Ends of the window: by the signs of the data ({'a' if a <= 0 else 'b'} = {a if a <= 0 else b} {'<=' if a <= 0 else '>='} 0), not by "
+            f"the step count. Checked exactly: {checked}. Assumed, the family: dx -> 0 on the same window with the data, T, the output "
+            f"times and the solver settings fixed, and max_steps raised with the grid. {length}. Real arithmetic: float rounding "
+            f"is not modelled")
+    if not e["shock"]:
+        numbers.update(rarefaction_width=str(e["width"]), rarefaction_room=str(e["room"]))
+    return {"theorem": OS_THEOREM, "verdict": "HOLDS", "ends": "end signs", "reasons": [],
+            "argued": [note, *(x["note"] for x in argued)], "numbers": numbers, "text": text}
 
 
 def check_config(config: dict, required: dict) -> list:
@@ -1902,15 +2030,16 @@ def _bound_flux(required: dict, efix: bool | None) -> tuple[str | None, str]:
     return None, "unsupported spec_scheme.scheme.numerical_flux for godunov; expected the Burgers square or max form"
 
 
-def link(setup, required: dict, function: str | None = None) -> dict:
+def link(setup, required: dict, function: str | None = None, args: dict | None = None) -> dict:
     """The whole link for one setup script: the configuration it sets, the flux link for its efix (conservation and
     the implied flux against the required scheme's flux; with efix=False also, as information, against the broken
     Roe spec), the configuration verdicts, the summary line and the exit code: 0 when the summary is COVERED, 1
     when NOT COVERED, 3 when UNDETERMINED (the OPEN lines and the information line do not count; a NOT_CERTIFIED
     H11 certificate leaves the run UNDETERMINED). When the setup's order reads as 2, also "order2": order2.rows (the
     spec its limiter and efix select, the step against that spec, TVD, the weak-solution limit, entropy); they leave
-    the summary and the exit code as they are."""
-    config = read_setup(setup, function)
+    the summary and the exit code as they are. `args`: the caller's arguments (`read_setup`). With efix=False also
+    "implied_flux_with_fix": the verdict the implied flux would have with the fix on (used by the variable-step route)."""
+    config = read_setup(setup, function, args)
     st, efix, how = efix_value(config)
     valid = (isinstance(required, dict) and isinstance(required.get("required"), dict)
              and all(isinstance(required.get(k), str) for k in ("code", "solver", "riemann_solver")))
@@ -1933,10 +2062,13 @@ def link(setup, required: dict, function: str | None = None) -> dict:
         flux.append({"check": "implied flux", "verdict": "UNRESOLVED", "why": f"efix not known: {how}",
                      "if efix=True": implied_flux_matches(spec, True)["verdict"],
                      "if efix=False": implied_flux_matches(spec, False)["verdict"]})
+    with_fix = implied_flux_matches(spec, True)["verdict"] if efix is False and spec and rname == "burgers_1D_py" else None
     cfg = check_config(config, required) if valid else []
     s = summary(flux, cfg)
     res = {"config": config, "flux": flux, "verdicts": cfg, "summary": s,
            "exit": {"COVERED": 0, "NOT COVERED": 1, "UNDETERMINED": 3}[s["verdict"]]}
+    if with_fix:
+        res["implied_flux_with_fix"] = with_fix
     ost, order, _ = _effective(config, "order")
     if ost == "ok" and order == 2 and not isinstance(order, bool):
         from . import order2
@@ -1969,8 +2101,9 @@ def spec_binding(path) -> tuple[dict | None, str]:
 
 def main(argv=None) -> int:
     """python -m physverify.solvers.clawpack SETUP.py (--spec SPEC.json | --required REQUIRED.json) [--function NAME]
-    [--json]
-    Prints `link`'s summary line, flux link and configuration verdicts (then, at order 2, the order-2 line and rows)
+    [--arg NAME=VALUE ...] [--json]
+    --arg gives an argument of the setup function (repeat it for each); the others take their literal defaults, and the
+    report says which is which. Prints `link`'s summary line, flux link and configuration verdicts (then, at order 2, the order-2 line and rows)
     and returns its exit code. --spec reads the
     required configuration from the spec's generated numerics_config.json (`spec_binding`; exit 2 if it was not
     generated from these spec bytes) and names the spec's sha256 in the report."""
@@ -1980,6 +2113,7 @@ def main(argv=None) -> int:
     given.add_argument("--spec")
     given.add_argument("--required")
     ap.add_argument("--function")
+    ap.add_argument("--arg", action="append", metavar="NAME=VALUE")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if a.spec:
@@ -1994,13 +2128,18 @@ def main(argv=None) -> int:
         except (OSError, ValueError, RecursionError) as exc:
             print(f"invalid required configuration: {exc}")
             return 2
-    res = link(a.setup, required, a.function)
+    try:
+        res = link(a.setup, required, a.function, parse_arguments(a.arg))
+    except SetupArgumentError as exc:
+        ap.error(str(exc))
     if sha:
         res["spec"] = {"path": a.spec, "sha256": sha}
     if a.json:
         print(json.dumps(res, indent=1, default=str))
         return res["exit"]
     print(res["summary"]["text"])
+    for line in argument_lines(res["config"]):
+        print(f"argument {line}")
     if sha:
         print(f"required configuration: the generated numerics_config.json of {a.spec}, sha256 {sha}")
     for f in res["flux"]:
