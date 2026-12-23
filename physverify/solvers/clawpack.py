@@ -1633,12 +1633,11 @@ def _data_class(config, bc) -> dict:
 
 JUMP_NOTE = "research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md"
 JUMP_BOUND = f"our bound for one jump (Statement N, {JUMP_NOTE})"
-JUMP_LABELS = (      # what the bound rests on; research/milestone-burgers/end_to_end.py prints the same words
+JUMP_PROOF = (       # what the bound rests on
     "Proved in Lean: the bound for the scheme with the jump on a cell face. Argued: the move of the jump to the nearest "
-    "face (at most dx/2), and that PyClaw's accepted steps are the scheme's steps. Cited: the fan and the shock are the "
-    "entropy solutions")
-JUMP_GRIDS = ("The same bound holds on any other grid for a run that meets the same conditions, up to the time that run "
-              "reaches. Those runs were not checked")
+    "face (at most dx/2), and that PyClaw's accepted steps are the scheme's steps")
+# for a fan and a shock together: research/milestone-burgers/end_to_end.py
+JUMP_LABELS = f"{JUMP_PROOF}. Cited: the fan and the shock are the entropy solutions"
 
 
 def same_run_without_fix(config) -> bool:
@@ -1743,13 +1742,13 @@ def _jump_text(p, data, log, tau, reached, bound, gap, top) -> str:
                 f"and is the exact solution, so at every t <= {until} the scheme's L1 error on the window [{p['lower']}, {p['upper']}] "
                 "is 0. Argued, not proved in Lean"]
     else:
-        said = [f"{head} by {JUMP_BOUND}", f"At every t <= {until}, the scheme's L1 error on the window [{p['lower']}, {p['upper']}] is at most {rounded(bound)}, rounded "
-                 f"up; = |a-b| (sqrt(M t dx) + 1.5 dx{' + gap' if gap else ''}) at t = {until}, with a = {a}, b = {b}, M = max(|a|, |b|) = "
+        said = [f"{head} by {JUMP_BOUND}", f"At every t <= {until}, the scheme's L1 error on the window [{p['lower']}, {p['upper']}] is at most {rounded(bound)}. That "
+                 f"is |a-b| (sqrt(M t dx) + 1.5 dx{' + gap' if gap else ''}) at t = {until}, rounded up, with a = {a}, b = {b}, M = max(|a|, |b|) = "
                  f"{data['max_abs']}, dx = {float(Fraction(log['dx'])):.6g}" +
                  (f", gap = {rounded(gap)} (x0 is that far from a cell centre)" if gap else "")]
     said += ["This is a bound for the scheme in exact arithmetic with this run's accepted steps, not a measured error of the "
              "floating-point run", "The claim gives no accuracy to compare it with, so we print the number and do not judge it"]
-    said += [] if a == b else [JUMP_LABELS]
+    said += [] if a == b else [JUMP_PROOF, f"Cited: the {'shock' if a > b else 'fan'} is the entropy solution"]
     said += [] if p["efix"] else ["Also argued: efix=False gives the same run as efix=True, as a and b have one sign"]
     said += [f"Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all {len(log['steps'])} accepted steps (largest about {float(top):.6g})"]
     if not reached:
@@ -1760,7 +1759,9 @@ def _jump_text(p, data, log, tau, reached, bound, gap, top) -> str:
     if reached and log["missed_outputs"]:
         said += ["Earlier outputs were not reached on time: " + "; ".join(
             f"output {m['output']} (t = {m['target']!r}) returned at t = {m['returned']!r}" for m in log["missed_outputs"])]
-    return ". ".join([*said, JUMP_GRIDS])
+    said += [] if a == b else [f"The same formula, with that grid's dx{' and gap' if gap else ''}, holds for any other run of the same data that "
+                               "meets the same conditions, up to the time that run reaches. Those runs were not checked"]
+    return ". ".join(said)
 
 
 def check_config(config: dict, required: dict) -> list:

@@ -77,13 +77,14 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
     route, n = r["route"], r["route"]["numbers"]
     assert (r["verdict"], r["exit"], r["reached_T"], route["verdict"]) == ("COVERED", 0, True, "HOLDS")
     assert r["summary"].startswith("COVERED up to t = 1/2 by our bound for one jump (Statement N, research/milestone-burgers/")
-    for part in ("At every t <= 1/2, the scheme's L1 error on the window [-1, 1] is at most 0.1715, rounded up; = |a-b| (sqrt(M t dx) "
-                 "+ 1.5 dx) at t = 1/2, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
+    for part in ("At every t <= 1/2, the scheme's L1 error on the window [-1, 1] is at most 0.1715. That is |a-b| (sqrt(M t dx) "
+                 "+ 1.5 dx) at t = 1/2, rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
                  "not a measured error of the floating-point run", "we print the number and do not judge it",
                  "Proved in Lean: the bound for the scheme with the jump on a cell face", "Argued: the move of the jump",
-                 "Cited: the fan and the shock are the entropy solutions",
+                 "Cited: the fan is the entropy solution",
                  "Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all 60 accepted steps (largest about 0.9)",
-                 "by the rounding of PyClaw's clock", "Those runs were not checked"):
+                 "by the rounding of PyClaw's clock", "The same formula, with that grid's dx, holds for any other run of the same data "
+                 "that meets the same conditions, up to the time that run reaches. Those runs were not checked"):
         assert part in r["summary"], part
     assert "VERIFIED" not in r["summary"] and "Nothing is claimed after" not in r["summary"]
     # the fixed-step result stays beside it, and H7 stays a true statement about the fixed-step theorem
@@ -169,6 +170,8 @@ def test_max_steps_in_the_setup_is_refused(run):
     # the reader does not follow this attribute, so even dt_variable is undecided: the route is not entered
     r = run(solver_line("solver.max_steps = 10"))["run"]
     assert (r["verdict"], r["exit"]) == ("UNDETERMINED", 3) and "route" not in r
+    # the other exit 3, a covered run that stopped early, has both fields (test_a_run_stopped_by_max_steps_...)
+    assert "reached_T" not in r and "covered_to" not in r
 
 
 def test_more_steps_than_constant_cells(run):
@@ -201,6 +204,7 @@ def test_constant_data_are_covered_with_bound_0(run, c):
     assert (r["verdict"], r["exit"], r["route"]["numbers"]["bound"]) == ("COVERED", 0, "0")
     assert f"The data are the constant {int(float(c))}, which stays constant" in r["summary"]
     assert "error on the window [-1, 1] is 0. Argued" in r["summary"] and "Statement N" not in r["summary"]
+    assert "formula" not in r["summary"] and "Cited" not in r["summary"]       # no dx in the bound 0, no wave
 
 
 def test_two_jumps_are_refused(run):
@@ -323,6 +327,7 @@ def test_a_jump_at_a_cell_centre_adds_the_gap(config):
     r, face = K.jump_route(at, log(*steps)), K.jump_route(edited(config, 1, 2), log(*steps))
     assert r["verdict"] == face["verdict"] == "HOLDS" and Fr(r["numbers"]["gap"]) == gap
     assert Fr(r["numbers"]["bound"]) == Fr(face["numbers"]["bound"]) + gap and "+ 1.5 dx + gap) at t" in r["text"]
+    assert "with that grid's dx and gap, holds" in r["text"] and "with that grid's dx, holds" in face["text"]
 
 
 @pytest.mark.parametrize("row,status", [("H2", V.NOT_CERTIFIED), ("H3", V.NOT_CERTIFIED), ("H4", V.REFUTED)])
@@ -362,7 +367,8 @@ def test_the_notebook_runs_are_covered_with_a_bound(a, b, printed):
     route, text = r["route"], r["summary"]
     assert (code, r["verdict"], route["verdict"], route["reached_T"]) == (0, "COVERED", "HOLDS", True)
     assert h7["status"] == V.REFUTED and r["fixed_step"]["summary"].startswith(LINK) and "VERIFIED" not in text
-    assert route["numbers"]["bound_printed"] == printed and f"is at most {printed}, rounded up" in text
+    assert route["numbers"]["bound_printed"] == printed and f"is at most {printed}. That is |a-b| (sqrt(M t dx) + 1.5 dx) at t = 1/2, rounded up, with a = {a}, b = {b}" in text
+    assert text.count("Cited: ") == 1 and f"Cited: the {'shock' if float(a) > float(b) else 'fan'} is the entropy solution. " in text
     assert abs(float(Fr(route["numbers"]["max_c"])) - 0.9) < 1e-5
 
 

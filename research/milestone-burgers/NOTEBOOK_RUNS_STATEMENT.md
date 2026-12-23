@@ -417,8 +417,8 @@ arithmetic, with the same steps, meets λ_n s_n ≤ 1 as well belongs to this. W
 not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced output times. The 12 runs above follow the rules up to rounding
 (TESTED), which proves nothing about others.
 
-**Other grids.** The bound holds on any other grid for a run that meets the same conditions, up to the time that run reaches. The code checks
-one run. With PyClaw's default `max_steps` = 10000 per output interval, a run stops short of an output near N = 180,000 (ESTIMATE, not run; see
+**Other grids.** The same formula, with that grid's Δx, holds for any other run of the same data that meets the same conditions, up to the time
+that run reaches (plus the term above, if x0 is that near a cell centre there). The number printed belongs to this grid's Δx. The code checks one run. With PyClaw's default `max_steps` = 10000 per output interval, a run stops short of an output near N = 180,000 (ESTIMATE, not run; see
 "The step rule at an output time").
 
 **Told by the caller.** `setup` leaves q_l and q_r without values, so they must be passed. N and `efix` have defaults (500, False)

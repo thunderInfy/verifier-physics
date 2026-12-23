@@ -9,13 +9,26 @@ Spec level (written by `physverify.spec` into specs/generated/<system>/convergen
 the spec, H6-H11 "decided per run". Run mode fills H6-H11 (and the run's lines for H1, H2) from the solver link's
 own per-field verdicts (physverify/solvers/clawpack.py, `link`, called as is):
 
-    python -m physverify.spec.convergence SPEC [--scheme NAME] [--run SETUP.py [--function F]] [--json] [--fresh]
+    python -m physverify.spec.convergence SPEC [--scheme NAME] [--run SETUP.py [--function F] [--arg NAME=VALUE]...] [--json] [--fresh]
 
 Without --fresh the spec-level part comes from the committed convergence_report.json when its spec_sha256 is the
 spec's (otherwise, or with --fresh, it is recomputed: about a minute, the checker on every row). In run mode
 H6 and H7v recheck the selected scheme's H5 status and bound. H6 also rechecks H2 for the extension to every
 step. Run mode uses only H1-H5 from the cached hypotheses and rebuilds every run row. The H6 shock-study
 note belongs to the spec-only report.
+
+Exit codes. Without --run: 0 when the report is printed, whatever it says. With --run:
+
+    0  COVERED up to the requested time T
+    1  NOT COVERED: a hypothesis of the cited theorem fails, and the variable-step route does not cover the run either
+    2  bad usage or invalid input: an error message and no report
+    3  one of two things: UNDETERMINED (something needed is not decided), or COVERED by the variable-step route only up
+       to a time before T, because the run stopped early
+
+A script tells the two cases of 3 apart by the --json output, in schemes[0].run: `verdict` is "UNDETERMINED" in the
+first; in the second it is "COVERED", with `reached_T` false and `covered_to` the time reached, an exact fraction.
+`reached_T` and `covered_to` are there only when the variable-step route covers the run. An uncaught Python error, such as a
+SPEC file that does not exist, also exits 1; then there is a traceback and no report.
 
 Two functions here read files: `lean_evidence` (the measured Lean store, the schemes/*.json files it ran and, for the
 hand files the spec replaced, the generated rows with the same bytes: replaced.py) and `spec_theorem` (the record of
