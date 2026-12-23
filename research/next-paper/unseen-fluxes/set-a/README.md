@@ -34,12 +34,42 @@ Headline, as printed:
 | P2: largest refusal group is a name other than uL, uR | 31 of 33 | held |
 | P3: names only uL, uR, functions only abs, max, min: 50 to 80% answered | 17 of 18, 94% | **failed** (above the range) |
 | P4: at least 2 distinct functions with R = 0 | 3, from 6 strings | held |
-| P5: at least one string is not the flux its author named | | not judged yet |
+| P5: at least one string is not the flux its author named | 0 of 50; both blind readers said yes to all 50 | **failed** (none found) |
 | P8: R > 0, both halves by exact Python in 60 to 90% | 11 of 11, 100% | **failed** (above the range) |
 | P9: no timeout; median under 20 s | 0 of 50; median 3.5 s, largest 10.6 s | held |
 | P10: no crash of the tool or of exact Python | 0 in 50 strings | held |
 
-We counted each number again from the raw records with separate code. There was no difference from the summary.
+Three predictions failed: P3, P5 and P8.
+
+We counted each number again from the raw records with separate code, except P5, which is not in them. There was no difference
+from the summary.
+
+## Is each string the flux its author named? (P5)
+
+Two clean-room readers, one of each model family, got name, source, flux and note of each string. They did not get the author
+or the tool's answer. Both said "yes" to all 50. We had predicted at least one mismatch, so P5 failed.
+
+The result is "two readers found no mismatch". It is not "the names are verified":
+
+- The readers used what they know and calculation. No source was opened.
+- They are of the same two model families as the authors, so they may share the authors' errors.
+- We planted no wrong formula, so we do not know how well they would find one.
+- Both said yes to both strings named GFORCE, and these are different functions. Number 19 of `A.json` (counting from 1) takes
+  a prescribed Courant number, `cfl`. Number 43 takes the local one, `lam` times the larger of |uL| and |uR|. So "yes" means "a
+  flux that goes by this name", not "the one in the cited paper".
+- For four strings the yes of reader 1 depends on the version meant (ids of `naming/entries.json`):
+  - 5, Roe with a local Lax-Friedrichs fix: versions differ where uL*uR = 0. The author's note says which one is written.
+  - 12, MUSTA: papers count the stages differently. The note says one predictor stage.
+  - 30, GFORCE with the local Courant number: "an accepted version that fits the note".
+  - 42, Roe with the Harten-Hyman fix: other fixes carry this name too. The note says the first variant.
+
+Files: `naming-reader-claude.json` is reader 1, `naming-reader-codex.json` is reader 2. `naming/` holds the brief the readers got,
+their input `entries.json`, the key from its ids to the authors' files, and two scripts:
+
+    uv run python S/naming/make_entries.py S/author-claude.json S/author-codex.json S/naming/entries.json S/naming/key.json
+    uv run python S/naming/check_readings.py S/naming-reader-claude.json
+
+The first writes `entries.json` and `key.json` again, the same bytes. The second checks the form of a reading and counts its answers.
 
 ## Coverage
 
