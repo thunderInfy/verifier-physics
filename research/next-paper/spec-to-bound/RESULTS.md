@@ -147,7 +147,7 @@ and exact Python decided a claimed bound, and they agree in all 18.
 
 ### Seconds per file
 
-Three runs each, one process at a time, on this 2-CPU VM, which other jobs share.
+Three runs each, one process at a time, on this 4-CPU VM, which other jobs share.
 
 | file | answer | Lean process (s) | whole command (s) |
 |---|---|---|---|
