@@ -4,5 +4,11 @@
  {"name": "P2", "source": "written by hand for the plants", "author": "us", "kind": "M", "size": 1,
   "flux": "(uL^2 + uR^2)/4 + 0.5*(uL - uR)*max(abs(uL), abs(uR)) + 0.05*(uL - uR)*abs(uL - uR)"},
  {"name": "P3", "source": "written by hand for the plants", "author": "us", "kind": "M", "size": 1,
-  "flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2 + 0.05*(uL*abs(uL) - uR*abs(uR))"}
+  "flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2 + 0.05*(uL*abs(uL) - uR*abs(uR))"},
+ {"name": "P4", "source": "written by hand for the plants", "author": "us", "kind": "S", "size": 1,
+  "flux": "max(uL, 0)**2/2 + min(uR, 0)**2/2"},
+ {"name": "P5", "source": "written by hand for the plants", "author": "us", "kind": "M", "size": 1,
+  "flux": "(uL**2 + uR**2)/4 + (uL - uR)*max(abs(uL), abs(uR))/2"},
+ {"name": "P6", "source": "written by hand for the plants", "author": "us", "kind": "M", "size": 1,
+  "flux": "(uL**2 + uR**2)/4 + (uL - uR)*(abs(uL) + abs(uR))/2 + (uL - uR)*max(uL, uR, 0)/10"}
 ]

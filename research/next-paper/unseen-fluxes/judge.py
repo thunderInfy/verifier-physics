@@ -86,13 +86,14 @@ def run_tool(flux, pkgs: Path, work: Path, limit: int = LIMIT) -> dict:
 
 
 def classify(code: int, output: str) -> dict:
-    """The command's output as one outcome with a reason, and R if it is certified."""
-    if code == 3 and re.match(r"(MALFORMED|NOT CHECKED): ", output):
-        kind, _, reason = output.strip().split(": ", 2)
-        return {"outcome": kind.lower(), "reason": reason[:300]}
+    """The command's output as one outcome with a reason, and R if it is certified. What we do not recognise is a "crash"
+    or "no usable answer", never a refusal: the summary marks both."""
     try:
-        sharp = json.loads(output)["sharp_cfl_bound"]
-    except (ValueError, KeyError):
+        report = json.loads(output)
+        if code == 3 and report.get("refused") in ("MALFORMED", "NOT CHECKED"):
+            return {"outcome": report["refused"].lower(), "reason": report["reason"][:300]}
+        sharp = report["sharp_cfl_bound"]
+    except (ValueError, KeyError, AttributeError):
         return {"outcome": "crash", "reason": output.strip()[-300:]}
     if "error" in sharp:
         return {"outcome": "disagreement", "reason": sharp["error"]}

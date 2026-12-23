@@ -45,7 +45,9 @@ condition says lam m <= c, so the slope is nonnegative as soon as c <= 1/(2C).
 
 The spelling is random: exact decimals, `/2` or `0.5*`, `/(2*2)`, order of terms, factors and arguments, brackets,
 spaces, `x*x` or `x^2`. **Two forms are left out on purpose**, because the tool is known not to take them and set B does
-not test reading: a sign right after an operator (`a*-b`), and `x*x` inside a max or min of two squares.
+not test reading: a sign right after an operator (`a*-b`), and `x*x` inside a max or min of two squares. The tool does take
+`**` and a max or min of three arguments. The generator does not write them: it writes `^`, and nests max in max. So set
+B says nothing about them.
 
 Checks before a file is written, each from the final text with the third reader: the random spelling has the values of a
 plain one at 29 states; F(u, u) = u^2/2 at u = 1, -1, 2, -2 (or fails there, set I); kinds M and S are nondecreasing in uL
@@ -106,19 +108,65 @@ For each string:
    reason, the time and the peak memory. After a stop the peak may miss the Lean process.
 2. If Lean read the string: the values of Lean's reading, of `physverify/expr.py` and of the third reader at 55 rational
    states. A difference is a contradiction. "Third reader refuses" is counted apart, with its reason.
-3. Certified R > 0: exact Python must certify R and refute 101/100 R, else 11/10 R. R = 0: it must refute 1/100. If Python
-   refutes R, or certifies a number above it, that is a contradiction. Python has 300 s per question.
-4. "Inconsistent" must be confirmed by a rational u with F(u, u) != u^2/2. A certified bound must have none among nine u.
-5. R = 0 or "inconsistent" on the kinds M and S, and a certified bound on set I, are contradictions.
+3. Certified R > 0: exact Python is asked at R, at 101/100 R and, if it does not refute that, at 11/10 R. R = 0: it is asked at
+   1/100. If Python refutes R, or certifies a number above it, that is a contradiction. Python has 300 s per question.
+4. Consistency, by the rule below.
+5. R = 0 on the kinds M and S, "inconsistent" on the kinds M, S and F, and a certified bound on set I are contradictions by
+   construction. R = 0 is allowed on kind F.
 
 One contradiction makes the headline FAIL.
 
-**Where Python is undecided** the judge looks for a decreasing pair of states itself, in exact fractions with the third
-reader's values (`decreasing_pair`). A pair above R shows that the bound cannot be larger there. A pair at R is a
-contradiction. This is a separate column. It is never counted as Python's agreement: those answers stay "not decided by
-Python". If it finds nothing, that says nothing.
+**When the command or Python breaks.** A Python question that ends with an error is a "crash", not "undecided". The record
+keeps the last 300 characters of its error text, and the summary prints them with the string. An output of the command that
+we do not recognise is a "crash" or "no usable answer". The counts of all these are lines 2 and 3 of the summary, and
+start with `!!` if they are not 0. A crash is not a contradiction, so the headline does not show it.
+
+**The decreasing pair.** Where Python neither certifies nor refutes, the judge looks for a decreasing pair of states itself,
+in exact fractions with the third reader's values (`decreasing_pair`). A pair above R shows that the bound cannot be larger
+there. A pair at R is a contradiction. If it finds nothing, that says nothing.
+
+**The two halves of R > 0.** "R is the sharp bound" says two things. Besides Lean, each has its own column:
+
+- (a) the scheme is monotone at R. Shown by "exact Python" or by "nobody". A search for pairs can never show this.
+- (b) there is a decreasing pair just above R. Shown by "exact Python", by "pair search", by both or by "nobody", with the
+  smallest factor (101/100 or 11/10) at which it was shown. The summary puts Python first. If Python needs 11/10 and the
+  search has a pair at 101/100, both are printed.
+
+"Both halves by exact Python: N of M" counts only strings with R > 0. For R = 0 there is no half (a), and those strings
+have their own line.
+
+**Consistency.** "Inconsistent" must be confirmed by a rational u with F(u, u) != u^2/2 in exact arithmetic. The judge tries
+nine u, then 202 more of both signs, from 1e-8 to 5.7e8 in size. The record has the u that was found, and the summary prints
+it if only the wider list has it. If all 211 satisfy F(u, u) = u^2/2 the judge says "no failing u found among 211" and the
+headline is FAIL. A person then has to look, and only a printed u clears the case. A certified bound must have no failing u on
+the same list.
 
 Exact Python and the tool share `physverify/expr.py`. The third reader and the pair search share no code with it.
+
+### How a string without an answer is grouped
+
+Each such string is in exactly one group, the first that applies. Rules 1 to 4 look at the string only. It is cut into
+numbers (`1e-3` is one), words, `**` and single characters. Spaces do not count. A word right before `(` is a function, any other word is
+a name. `if`, `else`, `and`, `or` and `not` are always names.
+
+1. **Uses a name other than uL, uR.** Some name is not `uL` or `uR`.
+2. **Uses a function other than abs, max, min.** `sqrt` is one, so `x/sqrt(4)` is here and not in group 4.
+3. **Divides by an expression with uL or uR.** What follows a `/` is one number, name, bracket or call, with its power. It
+   contains `uL` or `uR`.
+4. **Constant our Lean reader does not take.** One of these, from "Refused by design" in `spec-to-bound/RESULTS.md`:
+   - a number with an exponent (`1e-3`);
+   - a sign right after an operator or another sign and before a number (`2*-3`), or a leading `+` before a number;
+   - a power that is not one plain numeral (`x^2.0`, `x^(2)`, `x^2^3`, `x^-1`);
+   - a divisor with a sign in front (`x/-2`), with abs, max or min, with a power above 32 (`x/2^33`), or equal to 0;
+   - a number to a power above 4 outside a divisor (`2^5*uL`).
+5. **Solver does not support this form.** The only rule that looks at the answer: the tool said so.
+6. **Other.** The summary prints each of these with its reason. `uL^6` and `uL*-uR` land here, since they are not about a
+   constant.
+
+A rule says what the string contains, not why the tool refused it. A string of group 1 may have a second problem.
+
+Coverage is printed three times: over all strings, over those with no name but `uL` and `uR`, and over those that also have
+no function but abs, max and min.
 
 ## The trial (its numbers are not results)
 

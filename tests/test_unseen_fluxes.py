@@ -218,14 +218,32 @@ def test_pair_search_on_known_radii():
 
 
 @pytest.mark.parametrize("code, output, outcome", [
-    (3, "MALFORMED: spec.json: a reason", "malformed"), (3, "NOT CHECKED: spec.json: a reason", "not checked"),
-    (1, "Traceback", "crash"), (0, "{}", "crash"),
+    (3, '{"file": "spec.json", "refused": "MALFORMED", "reason": "x"}', "malformed"),
+    (3, '{"file": "spec.json", "refused": "NOT CHECKED", "reason": "x"}', "not checked"),
+    (1, "Traceback", "crash"), (0, "{}", "crash"), (3, "[]", "crash"), (3, "not a scheme spec", "crash"),
+    (3, '{"refused": "SOMETHING NEW", "reason": "x"}', "crash"),
     (5, '{"sharp_cfl_bound": {"error": "THE TWO ROUTES DISAGREE"}}', "disagreement"),
     (0, '{"sharp_cfl_bound": {"decided_by": "the verified Lean program", "sharp_bound": "1/3", "lean": ""}}', "certified"),
     (0, '{"sharp_cfl_bound": {"lean": "Lean gave no usable answer (x)"}}', "no usable answer"),
     (0, '{"sharp_cfl_bound": {"lean": "the Lean program could not read the file: x"}}', "refused")])
 def test_outcomes(code, output, outcome):
     assert judge.classify(code, output)["outcome"] == outcome
+
+
+def test_outcomes_of_the_messages_the_tool_prints_now(tmp_path):
+    """Every text the tool can put under "lean", taken from the tool itself, and two files it refuses."""
+    explained = {"unsupported": "unsupported", "inconsistent": "inconsistent",
+                 **{f"{kind} {code} x": "refused" for kind in ("not-readable", "outside") for code in judge.tool.REASONS}}
+    for answer, outcome in explained.items():
+        output = json.dumps({"sharp_cfl_bound": {"decided_by": "nobody", "lean": judge.tool.explain(answer)}})
+        assert judge.classify(0, output)["outcome"] == outcome, answer
+    for flux, outcome in (("uL +* uR", "malformed"), ("(" * 2000 + "uL" + ")" * 2000, "not checked")):
+        spec = tmp_path / "spec.json"
+        spec.write_text(json.dumps({"name": "x", "pde": {"flux": "u^2/2"}, "scheme": {"numerical_flux": flux}, "claims": {}}))
+        p = subprocess.run([sys.executable, "-m", "physverify", str(spec), "--json"], capture_output=True, text=True,
+                           cwd=judge.ROOT)
+        answer = judge.classify(p.returncode, p.stdout)
+        assert answer["outcome"] == outcome and answer["reason"], (flux, p.stdout, p.stderr)
 
 
 def test_disagreement_of_the_two_routes_is_a_contradiction():

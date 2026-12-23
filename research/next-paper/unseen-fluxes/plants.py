@@ -49,9 +49,16 @@ def misread(r: dict) -> dict | None:
     return r | {"lean_tree": r["lean_tree"].replace("div 100 num", "div 10 num", 1)}
 
 
+def power_as_product(r: dict) -> dict | None:
+    """`x**2` read as `x*2`, in the first place where Lean's reading has a square."""
+    if r["answer"]["outcome"] != "certified" or "**" not in r["row"]["flux"] or "pow 2 " not in r["lean_tree"]:
+        return None
+    return r | {"lean_tree": r["lean_tree"].replace("pow 2 ", "mul num 2 ", 1)}
+
+
 PLANTS = {"R doubled": times(Q(2)), "R halved": times(Q(1, 2)), "R times 1.05": times(Q(21, 20)),
           "R times 1.01": times(Q(101, 100)), "R times 0.99": times(Q(99, 100)), "uL and uR swapped": swapped,
-          "decimal misread": misread, "called inconsistent": called_inconsistent,
+          "decimal misread": misread, "** read as *": power_as_product, "called inconsistent": called_inconsistent,
           "certified though inconsistent": called_certified, "R = 0 on kind M": zero}
 
 ALL = ("R times 1.05", "R times 1.01", "R times 0.99")              # on every string of kind M or S with a certified R > 0
