@@ -24,6 +24,7 @@ def load(name, path):
 
 tool = load("sharp_bound", ROOT / "tools/sharp_bound.py")
 parsers = load("sharp_bound_parsers", FOLDER / "parsers.py")
+slopes = load("sharp_bound_slopes", FOLDER / "slopes.py")
 real_check = tool.check
 
 RUNS = json.loads((FOLDER / "runs.json").read_text())
@@ -213,3 +214,26 @@ def test_the_comparison_sees_a_wrong_reading(text, wrong):
     assert parsers.compare("(x", "read var 0") == "ONLY LEAN READS"
     assert parsers.compare("x/(1-3)", "refused division-by-zero").isupper()
     assert parsers.compare("x/(1-1)", "refused division-by-zero") == "only Python reads"
+
+
+def test_the_general_theorem_column():
+    """Slopes on a small grid stay below the values by hand and grow; both columns of RESULTS.md are the computed ones."""
+    table = (FOLDER / "RESULTS.md").read_text().split("| general theorem | our exact limit |\n")[1].split("\n\n")[0]
+    cells = {r[1]: r[-3:-1] for r in ([c.strip() for c in line.split("|")] for line in table.splitlines()[1:])}
+    names = {"Rusanov, local speed": "Rusanov"}
+    for name, (file, *hand) in slopes.BY_HAND.items():
+        text = slopes.flux_text(file)
+        coarse, fine = slopes.slopes(text, 2), slopes.slopes(text, 4)
+        assert all(a < b < h for a, b, h in zip(coarse, fine, hand))
+        limit = slopes.exact_limit(text)
+        assert limit == 1 / slopes.Fraction(hand[2])
+        assert cells.pop(names.get(name, name)) == [str(1 / slopes.Fraction(hand[0] + hand[1])), str(limit)]
+    assert cells.pop("Roe without entropy fix (broken twin)") == ["-", "0"]
+    assert set(map(tuple, cells.values())) == {("-", "-")}
+
+
+def test_the_slopes_need_a_monotone_flux_and_exact_roots():
+    with pytest.raises(ValueError, match="not monotone"):
+        slopes.slopes("(uL^2 + uR^2)/4", 2)
+    with pytest.raises(ValueError, match="not rational"):
+        slopes.slopes("sqrt(uL^2 + 1)", 2)

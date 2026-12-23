@@ -26,6 +26,8 @@ cannot be counted as unseen inputs later.
 | `Controls.lean` | small inputs with the answer each must get, checked by Lean |
 | `check.py` | the recorded runs (`build`, `measure`, `mutants`, `coverage`), kept in `runs.json`, and `parser`, kept in `parsers.json` |
 | `parsers.py` | the formulas on which our parser is compared with `physverify/expr.py`, and the comparison |
+| `GENERAL_THEOREM.md` | a public library's general CFL theorem, quoted and checked in its source, and what it gives for our fluxes |
+| `slopes.py` | the grid check of the slopes used there, in exact fractions, without Lean |
 | `tools/sharp_bound.py` | the command: compiles the modules once, asks Lean about one file, compares with exact Python |
 
 `SpecReader.lean`, the solver and the files of `research/numspec-semantics` are used unchanged.
@@ -35,6 +37,7 @@ To run it (DIR is a `.lake/packages` with a built Mathlib; without the option, `
     uv run python tools/sharp_bound.py build --lean-packages=DIR
     uv run python -m physverify specs/generated/burgers/rusanov.json --lean-packages=DIR
     uv run python research/next-paper/spec-to-bound/check.py build measure mutants coverage parser --lean-packages=DIR
+    uv run python research/next-paper/spec-to-bound/slopes.py
 
 ## Part A: the theorem
 
@@ -163,20 +166,35 @@ After: the real bytes of the files, no rewriting script. The first Lean reader h
 certified, 2 unsupported, 11 not handled. With the rule for two squares: **5 certified, 1 proved inconsistent, 11 not
 handled**. Each answer in the first two groups is a theorem about the files' bytes, and each of the 11 has a stated reason.
 
-| numerical flux | script, 200-point tests | first Lean reader | with the rule for two squares |
-|---|---|---|---|
-| Rusanov | certified 1/3 | certified 1/3 | the same |
-| Engquist-Osher | certified 1 | certified 1 | the same |
-| Godunov, square form | certified 1 | certified 1 | the same |
-| Roe without entropy fix (broken twin) | certified 0 | certified 0 | the same |
-| Godunov, max form | unsupported | unsupported | **certified 1** |
-| Godunov, min form (broken twin) | unsupported | unsupported | **inconsistent** |
-| Lax-Friedrichs, `/(2*lam)` | not rewritten | outside: name `lam` | the same |
-| Lax-Friedrichs times 1.01 (broken twin) | not rewritten | outside: decimal number | the same; since decimals are read, outside: name `lam` |
-| Roe with Harten's fix, `/(2*delta)` | not rewritten | outside: name `delta` | the same |
-| HLL middle state (broken twin) | not rewritten | outside: division by a formula | the same |
-| HLL with one wave (broken twin) | not rewritten | outside: division by a formula | the same |
-| wave propagation, 6 rows | not rewritten | outside: name `lam` (all 6) | the same |
+| numerical flux | script, 200-point tests | first Lean reader | with the rule for two squares | general theorem | our exact limit |
+|---|---|---|---|---|---|
+| Rusanov | certified 1/3 | certified 1/3 | the same | 1/4 | 1/3 |
+| Engquist-Osher | certified 1 | certified 1 | the same | 1/2 | 1 |
+| Godunov, square form | certified 1 | certified 1 | the same | 1/2 | 1 |
+| Roe without entropy fix (broken twin) | certified 0 | certified 0 | the same | - | 0 |
+| Godunov, max form | unsupported | unsupported | **certified 1** | 1/2 | 1 |
+| Godunov, min form (broken twin) | unsupported | unsupported | **inconsistent** | - | - |
+| Lax-Friedrichs, `/(2*lam)` | not rewritten | outside: name `lam` | the same | - | - |
+| Lax-Friedrichs times 1.01 (broken twin) | not rewritten | outside: decimal number | the same; since decimals are read, outside: name `lam` | - | - |
+| Roe with Harten's fix, `/(2*delta)` | not rewritten | outside: name `delta` | the same | - | - |
+| HLL middle state (broken twin) | not rewritten | outside: division by a formula | the same | - | - |
+| HLL with one wave (broken twin) | not rewritten | outside: division by a formula | the same | - | - |
+| wave propagation, 6 rows | not rewritten | outside: name `lam` (all 6) | the same | - | - |
+
+**The last two columns** are CFL numbers `M dt/dx`, for states in `[-M, M]`. "General theorem" is `M/(L1 + L2)`, from the theorem
+`threePointStep_mono` of a public Lean library (google-deepmind/formal-papers). It holds for every monotone three-point flux with
+slopes at most L1 and L2. "Our exact limit" is Lean's answer in `runs.json`. The source, the quotes and the slopes are in
+`GENERAL_THEOREM.md`. "-" means that we have no such number. Roe's flux without entropy fix is not monotone, so the theorem
+does not apply to it.
+
+- The slopes behind the general column are derived by hand and checked on grids (`slopes.py`). They are not proved in Lean. Our
+  exact limits are proved in Lean.
+- Our Rusanov flux uses the local speed `max(abs uL, abs uR)`. The library's Rusanov instance uses a constant speed. That is a
+  different flux, and for it their theorem gives 1/2 on Burgers. Our 1/4 is their general theorem with our slopes, not a number they state.
+- The gap is no weakness of their theorem. It is sharp for the class: above the bound some flux with these slopes fails.
+- A pen-and-paper condition, with one supremum over the shared middle state, also gives 1/3, 1 and 1 for these monotone
+  fluxes. We do not claim that condition. What we add: the program computes the number from the file, with a Lean proof that it
+  is exact, and returns a failing pair of states for a broken flux.
 
 **The 6 wave-propagation rows: the language is the limit, not the old script.** All six fluxes contain `lam`, and four
 also use `minmod` and the outer states `uLL`, `uRR`. Our reader's formulas, the solver, and the statement itself know
