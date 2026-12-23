@@ -1,0 +1,352 @@
+[
+ {
+  "id": 1,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "HLL flux with SL=min(uL,uR), SR=max(uL,uR), compared with f(uL)+SL*(u*-uL), u* the HLL middle state. uL=uR falls in an upwind branch, so there is no 0/0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 2,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Godunov flux: min of u^2/2 over [uL,uR] if uL<=uR, max over [uR,uL] otherwise. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 3,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Roe/Murman flux without entropy fix: f(uL) or f(uR) by the sign of the speed (uL+uR)/2; both agree at speed 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 4,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Roe/Murman flux without entropy fix: f(uL) or f(uR) by the sign of the speed (uL+uR)/2; both agree at speed 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 5,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Shu-Osher Roe flux where f'(u)=u keeps its sign, local Lax-Friedrichs otherwise. At uL*uR=0 versions differ (strict sign test gives LLF as here; a test with >= gives Roe upwinding); I accept the strict version, which the note states. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 6,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Arithmetic mean of f(uL) and f(uR). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 7,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Lax-Friedrichs: mean flux minus dx/(2 dt)*(uR-uL), with 1/lam = dx/dt. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 8,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Engquist-Osher: mean flux minus half the exact integral of abs(u) from uL to uR, equal to f(max(uL,0))+f(min(uR,0)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 9,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Central-upwind flux with a+=max(uL,uR,0), a-=min(uL,uR,0) and piecewise constant states. 0/0 at uL=uR=0, the same gap as the usual form (limit 0). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 10,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Godunov flux: min of u^2/2 over [uL,uR] if uL<=uR, max over [uR,uL] otherwise. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 11,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Richtmyer: f evaluated at the half-step state 0.5*(uL+uR)-0.5*lam*(f(uR)-f(uL)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 12,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "One MUSTA stage: FORCE flux F, updated states uL-lam*(F-f(uL)) and uR-lam*(f(uR)-F), then FORCE on these. Stage counting varies between papers, but the note fixes one predictor stage. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 13,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Godunov flux: min of u^2/2 over [uL,uR] if uL<=uR, max over [uR,uL] otherwise. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 14,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Mean flux minus 0.5*max(abs(uL),abs(uR))*(uR-uL); for convex f the maximum of abs(f') lies at an endpoint. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 15,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "HLL flux with SL=min(uL,uR), SR=max(uL,uR), compared with f(uL)+SL*(u*-uL), u* the HLL middle state. uL=uR falls in an upwind branch, so there is no 0/0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 16,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Arithmetic mean of f(uL) and f(uR). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 17,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Central-upwind flux with a+=max(uL,uR,0), a-=min(uL,uR,0) and piecewise constant states. The gap at uL=uR=0 is filled with the right value 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 18,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Roe dissipation with abs(a) replaced by (a^2+delta^2)/(2*delta) for abs(a)<delta, a=(uL+uR)/2 (Harten's fix, delta as the threshold). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 19,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Lax-Friedrichs: mean flux minus dx/(2 dt)*(uR-uL), with 1/lam = dx/dt. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 20,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Godunov flux: min of u^2/2 over [uL,uR] if uL<=uR, max over [uR,uL] otherwise. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 21,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Lax-Wendroff: mean flux minus 0.5*lam*A*(f(uR)-f(uL)) with A=(uL+uR)/2. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 22,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "MacCormack with predictor u_i-lam*(f_i-f_(i-1)) and forward corrector: F=0.5*(f(uL)+f(predicted right state)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 23,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "GFORCE: w*Richtmyer+(1-w)*Lax-Friedrichs with w=1/(1+c). c is the prescribed Courant number. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 24,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Tadmor's flux for entropy u^2/2: (uR-uL)*F must equal the jump of the potential u^3/6, giving (uL^2+uL*uR+uR^2)/6. Minus 0.5*max(abs(uL),abs(uR)) times the jump in the entropy variable, which is u itself. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 25,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Mean flux minus 0.5*max(abs(uL),abs(uR))*(uR-uL); for convex f the maximum of abs(f') lies at an endpoint. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 26,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Clawpack Burgers solver: f(uL)+amdq, with amdq=min(s,0)*(uR-uL), s=(uL+uR)/2, replaced by -uL^2/2 if uL<0<uR, so the flux is then 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 27,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Roe/Murman flux without entropy fix: f(uL) or f(uR) by the sign of the speed (uL+uR)/2; both agree at speed 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 28,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Kurganov-Lin: central-upwind flux plus a+*a-*((uR-uL)/(a+-a-)-q), q=minmod(uR-w,w-uL)/(a+-a-), w=(a+*uR-a-*uL-(f(uR)-f(uL)))/(a+-a-). The gap at uL=uR=0 is filled with 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 29,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Tadmor's flux for entropy u^2/2: (uR-uL)*F must equal the jump of the potential u^3/6, giving (uL^2+uL*uR+uR^2)/6. Minus 0.5*max(abs(uL),abs(uR)) times the jump in the entropy variable, which is u itself. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 30,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "GFORCE: w*Richtmyer+(1-w)*Lax-Friedrichs with w=1/(1+c). c=lam*max(abs(uL),abs(uR)) is the local Courant number, an accepted version that fits the note. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 31,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Roe dissipation with abs(a) replaced by (a^2+delta^2)/(2*delta) for abs(a)<delta, a=(uL+uR)/2 (Harten's fix, delta as the threshold). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 32,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Semidiscrete Kurganov-Tadmor flux with piecewise constant states, a=max(abs(uL),abs(uR)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 33,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "FORCE: mean of the Lax-Friedrichs and Richtmyer fluxes. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 34,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "MacCormack with predictor u_i-lam*(f_(i+1)-f_i) and backward corrector: F=0.5*(f(uR)+f(predicted left state)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 35,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Tadmor's flux for entropy u^2/2: (uR-uL)*F must equal the jump of the potential u^3/6, giving (uL^2+uL*uR+uR^2)/6. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 36,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "FORCE: mean of the Lax-Friedrichs and Richtmyer fluxes. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 37,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "MacCormack with predictor u_i-lam*(f_(i+1)-f_i) and backward corrector: F=0.5*(f(uR)+f(predicted left state)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 38,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Flux splitting 0.5*(f(uL)+alpha*uL)+0.5*(f(uR)-alpha*uR), i.e. mean flux minus 0.5*alpha*(uR-uL) with global alpha. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 39,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Engquist-Osher: mean flux minus half the exact integral of abs(u) from uL to uR, equal to f(max(uL,0))+f(min(uR,0)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 40,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Engquist-Osher: mean flux minus half the exact integral of abs(u) from uL to uR, equal to f(max(uL,0))+f(min(uR,0)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 41,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Roe/Murman flux without entropy fix: f(uL) or f(uR) by the sign of the speed (uL+uR)/2; both agree at speed 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 42,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "First Harten-Hyman fix: abs(a) replaced by delta=max(0,a-uL,uR-a) where abs(a)<delta, a=(uL+uR)/2. Other fixes also carry this name (e.g. the one in LeVeque's book), but the note selects this one. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 43,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "HLL flux with Einfeldt speeds SL=min(uL,a), SR=max(uR,a), a=(uL+uR)/2. For uL>=uR, SL=SR=a, but an upwind branch is then always taken, so there is no 0/0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 44,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Godunov flux: min of u^2/2 over [uL,uR] if uL<=uR, max over [uR,uL] otherwise. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 45,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Lax-Wendroff: mean flux minus 0.5*lam*A*(f(uR)-f(uL)) with A=(uL+uR)/2. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 46,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Richtmyer: f evaluated at the half-step state 0.5*(uL+uR)-0.5*lam*(f(uR)-f(uL)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 47,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Clawpack Burgers solver: f(uL)+amdq, with amdq=min(s,0)*(uR-uL), s=(uL+uR)/2, replaced by -uL^2/2 if uL<0<uR, so the flux is then 0. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 48,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Tadmor's flux for entropy u^2/2: (uR-uL)*F must equal the jump of the potential u^3/6, giving (uL^2+uL*uR+uR^2)/6. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 49,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Dumbser-Osher-Toro: mean flux minus half of the 3-point Gauss-Legendre value (nodes 1/2, 1/2 +- sqrt(15)/10, weights 8/18, 5/18) of abs(u) on the straight path, times (uR-uL). The quadrature is part of the method, so it need not equal exact Osher. Equal to an independently coded reference to rounding on about 20000 random and special points."
+ },
+ {
+  "id": 50,
+  "answer": "yes",
+  "should_be": "",
+  "differs_at": "",
+  "reason": "Engquist-Osher: mean flux minus half the exact integral of abs(u) from uL to uR, equal to f(max(uL,0))+f(min(uR,0)). Equal to an independently coded reference to rounding on about 20000 random and special points."
+ }
+]
