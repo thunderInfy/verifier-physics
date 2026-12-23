@@ -1,0 +1,139 @@
+{
+ "sources": {
+  "research/milestone-burgers/SpecReader.lean": "e7c19eb23cb94f1427f1777c79e525bc61fc6e7e0231fbce4f0f2266e9a853c8",
+  "research/next-paper/roe-lean/Statement.lean": "7ba41ed6bd21e2321f51d35a1cc25790783ef685ca3d75fb188d4c1f9a2e98b8",
+  "research/next-paper/roe-run-lean/RunStatement.lean": "2372a7d676a442e5cfb40e849fc599948cb89f733cd50d8fb6c8431783e9fb13",
+  "research/next-paper/roe-run-lean/LongStatement.lean": "f814b1e7cffa0f6dd08143156aab1b47442fb212ad5379b73954adf0e5c68422",
+  "research/next-paper/hll-run-lean/HllProblem.lean": "b8fef577fb77197060fcb2e143641106056a3b004b93dd83144dd575a3bc93e3",
+  "research/next-paper/hll-run-lean/Flux.lean": "8efd1cc86a73d9b02c5e727736563153c93783c7ad22b9017542815d61a962cc",
+  "research/next-paper/hll-run-lean/Face.lean": "a23b64c6c300e3b71838540f3bcfba36fe5acbd8abdde215442e451ada5ea033",
+  "research/next-paper/hll-run-lean/Step.lean": "acb7a23bc419b72d924dd72d429f3ab22ec750cca7f4a20bff2face09bf5fc65",
+  "research/next-paper/hll-run-lean/HllRun.lean": "3d1d7a25e736ee3c320313e23ffb46fbf10ac245defb479f7885c9566d7c793e",
+  "research/next-paper/hll-run-lean/problem.json": "b37f50ab41254defa4b47a23d54f5c513ca690363e0b177be996d14f4c80f77a",
+  "research/next-paper/roe-run-lean/check.py": "c1e147d78a50464e58f0647d9796273415818d533bea6317a16ed5db8a7ce453"
+ },
+ "check_py_sha256": "3a81b084f66bbae48d11d7154b854513200b150ad5ee15178c311dd65e073a62",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "runs": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 20.36,
+   "peak_kb": 2531928
+  },
+  "Statement": {
+   "exit": 0,
+   "wall_s": 25.69,
+   "peak_kb": 2545120
+  },
+  "RunStatement": {
+   "exit": 0,
+   "wall_s": 3.27,
+   "peak_kb": 2353520
+  },
+  "LongStatement": {
+   "exit": 0,
+   "wall_s": 3.16,
+   "peak_kb": 2350976
+  },
+  "HllProblem": {
+   "exit": 0,
+   "wall_s": 7.09,
+   "peak_kb": 2640528
+  },
+  "Flux": {
+   "exit": 0,
+   "wall_s": 4.25,
+   "peak_kb": 2394580
+  },
+  "Face": {
+   "exit": 0,
+   "wall_s": 6.1,
+   "peak_kb": 2394956
+  },
+  "Step": {
+   "exit": 0,
+   "wall_s": 4.38,
+   "peak_kb": 2382080
+  },
+  "HllRun": {
+   "exit": 0,
+   "wall_s": 3.5,
+   "peak_kb": 2372056
+  }
+ },
+ "wall_s": 77.8,
+ "peak_kb": 2640528,
+ "axioms": {
+  "hll_reads": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "flux_fst": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "flux_snd": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "update_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rowStep_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hll_run_positive": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hll_run_from_the_roe_start": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hll_run_from_rowStart": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "mutants": {
+  "CFL number at most 2": {
+   "module": "HllRun",
+   "exit": 1,
+   "errors_in": [
+    "hll_run_positive",
+    "hll_run_from_the_roe_start",
+    "hll_run_from_rowStart"
+   ]
+  },
+  "uR + cR dropped from s2": {
+   "module": "Flux",
+   "exit": 1,
+   "errors_in": [
+    "flux_fst",
+    "flux_snd",
+    "defined_pair"
+   ]
+  },
+  "depths > 1/100": {
+   "module": "HllRun",
+   "exit": 1,
+   "errors_in": [
+    "hll_run_positive",
+    "hll_run_from_the_roe_start",
+    "hll_run_from_rowStart"
+   ]
+  }
+ }
+}
