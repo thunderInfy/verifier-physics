@@ -2395,5 +2395,11 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   From sha256 `f8f8ae34c0909bf7433ec3ca84fb0efa7a3e260beb64a3a3de6cddedd003275f` to
   `docs/systems.md` (sha256 `aade50d6d7a6c264161edccc98d30472da63bed16181241575115324992da2bb`). The writer brief,
   spec keys, historical readings and scores are unchanged.
+- 2026-12-23, after the line above, a change of bookkeeping only. **Roe limit for wet data.** `docs/systems.md`
+  says in two places that the refuted Roe depth claim assumes positive depths only, and links the separate
+  Lean proof of the exact one-step limit under the wet pair condition. No check and no verdict changes.
+  From sha256 `aade50d6d7a6c264161edccc98d30472da63bed16181241575115324992da2bb` to
+  `docs/systems.md` (sha256 `a08da34f695d996c234731071adbf153fd4c0962a27691f5a1bb27fb42427723`). The writer brief,
+  spec keys, historical readings and scores are unchanged.
 
 <!-- later-readings-followup:end -->
