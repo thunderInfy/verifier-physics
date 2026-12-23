@@ -1,0 +1,23 @@
+{
+ "state": [
+  "h",
+  "m"
+ ],
+ "parameters": {
+  "g": "positive"
+ },
+ "domain": {
+  "h": "positive"
+ },
+ "flux": [
+  "m",
+  "m^2/h + g*h^2/2"
+ ],
+ "numerical_flux": [
+  "(mL + mR)/2 - ((-min(min(-abs((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), mL/hL - sqrt(g*hL) - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2))), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2) - (mR/hR - sqrt(g*hR))))*((-(mR - mL) + ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2))) + (-min(min(-abs((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), mL/hL + sqrt(g*hL) - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2))), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2) - (mR/hR + sqrt(g*hR))))*((mR - mL - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2))))/2",
+  "(mL^2/hL + g*hL^2/2 + mR^2/hR + g*hR^2/2)/2 - ((-min(min(-abs((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)), mL/hL - sqrt(g*hL) - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2))), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2) - (mR/hR - sqrt(g*hR))))*((-(mR - mL) + ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2)))*((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)) + (-min(min(-abs((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), mL/hL + sqrt(g*hL) - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2))), (mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2) - (mR/hR + sqrt(g*hR))))*((mR - mL - ((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2))*(hR - hL))/(2*sqrt(g*(hL + hR)/2)))*((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)))/2"
+ ],
+ "speed": "abs(m/h) + sqrt(g*h)",
+ "pair_hypotheses": [],
+ "keep_positive": "h"
+}
