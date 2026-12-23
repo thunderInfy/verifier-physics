@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from physverify.schemes import poly as P  # noqa: E402
-from physverify.schemes import check, checks, claims, failed, limits, load, malformed, render  # noqa: E402
+from physverify.schemes import check, checks, claims, failed, malformed, read_spec, refusal, render  # noqa: E402
 
 LEAN = ROOT / "lean"
 OUT = LEAN / ".lake/build/spec-to-bound"
@@ -265,10 +265,10 @@ def main(argv: list[str]) -> int | None:
     pkgs, code = packages(argv), 0
     for path in paths:
         try:
-            raw, spec, sharp = Path(path).read_bytes(), load(path), None
+            raw, spec, sharp = Path(path).read_bytes(), read_spec(path), None
             report = check(spec)
         except ValueError as ex:
-            print(f"{'NOT CHECKED' if isinstance(ex, limits.OutsideBounds) else 'MALFORMED'}: {path}: {ex}")
+            print(refusal(path, ex, "--json" in argv, f"{path}: "))
             return 3
         inconsistent = any(v["verdict"] == claims.INCONSISTENT for v in report["claims"])
         now = 3 if inconsistent or malformed(report) else 1 if failed(report) else 0

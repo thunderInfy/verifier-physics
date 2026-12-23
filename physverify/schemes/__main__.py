@@ -8,13 +8,14 @@ Exit code 1 if any named claim is refuted (exactly or empirically), suspicious o
 (for a spec with no named claims: if any raw check is). Exit code 3 if any claim is INCONSISTENT,
 which is a checker, spec or claims-table bug, not a physics result, and if any claim is MALFORMED (ill-posed
 input: an empty range, a bound of the wrong sign, no entropy pair, an expression with a value at no state), as
-for a MALFORMED theory (README, Verdicts). A file that cannot be read (a damaged formula, an unknown claim name) gives
-the one line MALFORMED with the reason, and an input past the checker's bounds the line NOT CHECKED; both exit 3."""
+for a MALFORMED theory (README, Verdicts). A file that cannot be read (a damaged formula, a name or a function
+we do not know, a missing flux, an unknown claim name) gives the one line MALFORMED with the reason, and an input past the
+checker's bounds the line NOT CHECKED; both exit 3. With --json the line is an object: file, refused, reason."""
 
 import json
 import sys
 
-from . import check, claims, failed, limits, load, malformed, render
+from . import check, claims, failed, malformed, read_spec, refusal, render
 
 
 def main(argv: list[str]) -> int:
@@ -22,8 +23,10 @@ def main(argv: list[str]) -> int:
     if not paths:
         return print(__doc__) or 2
     bad = inconsistent = ill = False
-    try: runs = [(spec, check(spec)) for spec in map(load, paths)]
-    except ValueError as ex: return print(f"{'NOT CHECKED' if isinstance(ex, limits.OutsideBounds) else 'MALFORMED'}: {ex}") or 3
+    runs = []
+    for path in paths:
+        try: runs.append((spec := read_spec(path), check(spec)))
+        except ValueError as ex: return print(refusal(path, ex, "--json" in argv)) or 3
     if "--lean" in argv:
         from .lean_cert import certify
         certify(runs)

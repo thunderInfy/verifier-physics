@@ -39,7 +39,7 @@ from pathlib import Path
 from .. import limits
 from ..defined import (as_written, denominator_nodes, monomial_in, not_decided, vanishes_at, why_undefined,
                        zero_state)
-from ..expr import lit, parse, substitute
+from ..expr import FUNCS, PIECEWISE, lit, parse, substitute, variables
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
 from . import harten_class, scalar_riemann, ssp_class, sw_flux
 
@@ -58,6 +58,86 @@ CLASS_ONLY["max_principle_incremental_form"] = incremental_form.max_check
 
 def load(path) -> dict:
     return exact_numbers(json.loads(Path(path).read_text()))
+
+
+def read_spec(path) -> dict:
+    """`load` for the two commands: a spec none of whose formulas can stop a check with an exception, or a ValueError
+    that says why not. Everything here is about the form of the file, decided once, before any check runs.
+
+    Every spec: it is an object, no text in it nests past limits.MAX_NESTING, no formula is higher than
+    limits.MAX_TREE_DEPTH, and a function we do not have is named. A scalar scheme (`checks.FLUX_ARGS`,
+    `checks.STENCIL5`): the flux and the scheme are formulas, in the names they may use. The names in a system and in a
+    spec with claims about a whole class only are left to their own checks."""
+    spec = load(path)
+    if not isinstance(spec, dict):
+        raise ValueError(f"the file holds {_shown(spec)}, not a spec (a JSON object)")
+    for key in ("pde", "scheme", "claims", "params"):
+        if key in spec and not isinstance(spec[key], dict):
+            raise ValueError(f"{key} is {_shown(spec[key])}, not a JSON object")
+    names = spec.get("named_claims", [])
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        raise ValueError(f"named_claims is {_shown(names)}, not a list of names")
+    for where, text in _texts({k: spec.get(k) for k in ("pde", "scheme", "claims", "test")}):
+        for part in _RELATION.split(text):
+            limits.nesting_ok(part, where)
+            try:
+                tree = parse(part)
+            except limits.OutsideBounds:
+                raise
+            except ValueError:
+                unknown = [f for f in _CALL.findall(text) if f not in (*FUNCS, *PIECEWISE, "sqrt")]
+                if unknown and where.startswith(_FORMULAS):
+                    raise ValueError(f"unknown function {unknown[0]} in {where}") from None
+            else:
+                limits.tree_ok(tree, where)
+    if not (names and set(names) <= set(CLASS_ONLY)):
+        if "pde" not in spec or "scheme" not in spec:
+            raise ValueError(f"the spec has no {'scheme' if 'pde' in spec else 'pde'}")
+        if not isinstance(spec["pde"].get("flux"), list):
+            _scalar_formulas(spec)
+    if "name" not in spec:
+        raise ValueError("the spec has no name")
+    return spec
+
+
+_CALL = re.compile(r"([A-Za-z_][A-Za-z_0-9]*)\s*\(")
+_FORMULAS = ("pde.flux", "scheme.numerical_flux", "scheme.update")
+
+
+def _shown(x) -> str:
+    text = json.dumps(x)
+    return text if len(text) <= 60 else text[:60] + "..."
+
+
+def _texts(x, where=""):
+    """(where, text) for every string in x."""
+    if isinstance(x, str):
+        yield where, x
+    elif isinstance(x, (dict, list)):
+        for k, v in x.items() if isinstance(x, dict) else enumerate(x):
+            yield from _texts(v, f"{where}[{k}]" if isinstance(x, list) else f"{where}.{k}" if where else k)
+
+
+def _scalar_formulas(spec: dict) -> None:
+    """Refuse a scalar spec whose flux, numerical flux or update is no formula, or has a name with no meaning there."""
+    scheme, cells = spec["scheme"], (*checks.STENCIL5, "lam")
+    given = [k for k in ("numerical_flux", "update") if scheme.get(k) is not None]
+    if not given:
+        raise ValueError("the scheme gives no formula: scheme.numerical_flux and scheme.update are both missing or null")
+    for where, x, legal in [("pde.flux", spec["pde"].get("flux"), ("u",))] + [
+            (f"scheme.{k}", scheme[k], cells if k == "update" else (*checks.FLUX_ARGS, "lam")) for k in given]:
+        if not isinstance(x, str) or not x.strip():
+            raise ValueError(f"{where} is {_shown(x)}, not a formula")
+        unknown = sorted(variables(parse(x)) - {*legal, *spec.get("params", {})})
+        if unknown:
+            raise ValueError(f"unknown name {unknown[0]} in {where} (known there: "
+                             f"{', '.join([*legal, *spec.get('params', {})])})")
+
+
+def refusal(path, ex: ValueError, as_json: bool, before: str = "") -> str:
+    """What a command prints for a file it refuses: past a bound (NOT CHECKED), or not a spec we can read (MALFORMED)."""
+    kind = "NOT CHECKED" if isinstance(ex, limits.OutsideBounds) else "MALFORMED"
+    return json.dumps({"file": str(path), "refused": kind, "reason": str(ex)}, indent=1) if as_json else f"{kind}: {before}{ex}"
 
 
 # Keys under `claims` whose number is a float on purpose: the order p of a float study, compared within a

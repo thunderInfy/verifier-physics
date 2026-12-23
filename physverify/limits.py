@@ -31,6 +31,11 @@ MAX_PIECEWISE_DEPTH = 7           # nesting of abs, min, max, minmod, counted at
 # process ended with code -11") and answers in 4.1 s after; minmod 7 deep there took 6.81 s before, 2.7 s after.
 # The observation that set the bound to 7 at commit 45dc512e (no answer in 10 s at depth 8) was never saved as data.
 # Before the walks shared subtrees (nesting_bound.json) minmod had no answer from depth 4 and the bound was 8.
+MAX_NESTING = 64                  # brackets open at once, plus the signs in a row before one operand, in a formula of a
+# scheme spec. Counted in the text before anything parses it (schemes.read_spec): the parser is recursive, and a
+# text with 3,000 brackets ran out of the language's stack. The repository's specs reach 24.
+MAX_TREE_DEPTH = 200              # height of the parsed tree of such a formula: a sum of n terms has height n, and
+# the walks over a tree are recursive too. The repository's specs reach 104.
 MAX_LEAN_TERM_CHARS = 1_000_000   # characters of one expression written as a Lean `Expr` term (expr.to_lean). The
 # term is a tree: a subexpression written several times is written out each time (minmod nested d deep: about
 # 45,000 characters at d = 3, 370,000 at 4, 2.9 million at 5, 23 million at 6).
@@ -101,6 +106,30 @@ def coefficient_ok(c: Fraction, where: str) -> None:
 def depth_ok(depth: int, name: str) -> None:
     if depth > MAX_PIECEWISE_DEPTH:
         raise refuse(f"the nesting depth of abs, min, max and minmod (at {name})", depth, "MAX_PIECEWISE_DEPTH")
+
+
+def nesting_ok(text: str, where: str) -> None:
+    """Refuse a formula with more than MAX_NESTING brackets open at once (signs in a row count as brackets), from
+    its text."""
+    opened = signs = 0
+    for c in text:
+        opened += (c == "(") - (c == ")")
+        signs = signs + 1 if c in "+-" else signs if c.isspace() or c == "(" else 0
+        if opened + signs > MAX_NESTING:
+            raise refuse(f"the nesting of brackets and signs in {where}", f"more than {MAX_NESTING}", "MAX_NESTING")
+
+
+def tree_ok(tree, where: str) -> None:
+    """Refuse a parsed formula (nodes with `args`) higher than MAX_TREE_DEPTH, without recursion. A node met again at
+    no greater depth is not walked again."""
+    deepest, stack = {}, [(tree, 1)]
+    while stack:
+        node, depth = stack.pop()
+        if depth > MAX_TREE_DEPTH:
+            raise refuse(f"the height of the tree of {where}", f"more than {MAX_TREE_DEPTH}", "MAX_TREE_DEPTH")
+        if deepest.get(id(node), 0) < depth:
+            deepest[id(node)] = depth
+            stack.extend((a, depth + 1) for a in node.args)
 
 
 def lean_term_ok(n: int) -> None:

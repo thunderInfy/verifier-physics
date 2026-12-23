@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pytest
 
+from physverify import limits
 from physverify.expr import parse
+from physverify.schemes import check, expressions, read_spec
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "specs/generated/burgers/rusanov.json"
@@ -50,3 +52,138 @@ def test_a_formula_past_the_bounds_is_not_called_malformed(tmp_path):
     for module in ("physverify.schemes", "physverify"):
         run = subprocess.run([sys.executable, "-m", module, str(path)], cwd=ROOT, capture_output=True, text=True)
         assert run.returncode == 3 and run.stdout.startswith("NOT CHECKED: ") and "Traceback" not in run.stderr
+
+
+NESTED = "(" * 3000 + "uL" + ")" * 3000
+REFUSED = {                                       # numerical flux of a Burgers spec -> a part of the reason
+    "(uL^2+uR^2)/4 - alpha*(uR-uL)/2": "unknown name alpha in scheme.numerical_flux",
+    "": 'scheme.numerical_flux is "", not a formula',
+    "   ": "not a formula",
+    None: "the scheme gives no formula",
+    NESTED: "MAX_NESTING = 64",
+    "-" * 3000 + "uL": "MAX_NESTING = 64",
+    "abs(" * 3000 + "uL" + ")" * 3000: "MAX_NESTING = 64",
+    " + ".join(["uL"] * 3000): "MAX_TREE_DEPTH = 200",
+    "sign(uL)": "unknown function sign in scheme.numerical_flux",
+    "uL^2/2 + tanh(uR - uL)": "unknown function tanh in scheme.numerical_flux",
+    "if(uL + uR > 0, uL^2/2, uR^2/2)": "unknown function if in scheme.numerical_flux",
+    "if(uL >= uR, if(uL + uR >= 0, uL^2/2, uR^2/2), if(uL >= 0, uL^2/2, 0))": "unknown function if in scheme.numerical_flux",
+    "uL^2/2 if uL>0 else uR^2/2": "cannot parse '>0 else uR^2/2'",
+    "uL > uR": "cannot parse ' > uR'",
+    "u^2/2": "unknown name u in scheme.numerical_flux",
+    "F_L": "unknown name F_L in scheme.numerical_flux",
+    "max(uL)": "max takes",
+    "min()": "expected a name, a number or '('",
+    "uL^(uR)": "uR",
+    "uL^999999999": "MAX_POWER_EXPONENT = 32",
+    "-": "expected None, got None",
+    "uL^2/2;": "cannot parse ';'",
+    "the flux of Godunov": "trailing input",
+    "uL\u00b2/2": "cannot parse",
+    "\u00bd*uL": "cannot parse",
+    7: "scheme.numerical_flux is 7, not a formula",
+    ("uL", "uR"): 'scheme.numerical_flux is ["uL", "uR"], not a formula'}
+JUDGED = ["1/uL", "(uL^2/2)/(1-1)", "uL^0.5", "sqrt(uL)*uR/2", "uL^2/2 - lam*uR"]      # formulas: a report, not a refusal
+
+
+def write(tmp_path, flux, **more):
+    spec = json.loads(SPEC.read_text())
+    spec["scheme"]["numerical_flux"] = flux
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps({**spec, **more}))
+    return path
+
+
+def command(module, path, *flags):
+    run = subprocess.run([sys.executable, "-m", module, str(path), "--lean-packages=/nowhere", *flags], cwd=ROOT,
+                         capture_output=True, text=True)
+    assert "Traceback" not in run.stdout + run.stderr, run.stderr[-500:]
+    return run
+
+
+@pytest.mark.parametrize("flux", REFUSED, ids=lambda x: ascii(x)[:40])
+def test_a_flux_we_cannot_take_ends_in_its_reason(flux, tmp_path):
+    path, kind = write(tmp_path, flux), "NOT CHECKED" if "MAX_" in REFUSED[flux] else "MALFORMED"
+    for module in ("physverify.schemes", "physverify"):
+        run = command(module, path, "--json")
+        said = json.loads(run.stdout)
+        assert run.returncode == 3 and said["file"] == str(path) and said["refused"] == kind
+        assert REFUSED[flux] in said["reason"]
+
+
+@pytest.mark.parametrize("flux", JUDGED)
+def test_a_flux_we_can_read_gets_a_report(flux, tmp_path):
+    path = write(tmp_path, flux)
+    for module in ("physverify.schemes", "physverify"):
+        run = command(module, path, "--json")
+        report = json.loads(run.stdout)
+        assert run.returncode in (0, 1, 3) and report["claims"] and all(c["verdict"] for c in report["claims"])
+
+
+def test_without_json_the_refusal_is_one_line(tmp_path):
+    path = write(tmp_path, "sign(uL)")
+    for module, before in (("physverify.schemes", ""), ("physverify", f"{path}: ")):
+        run = command(module, path)
+        assert run.returncode == 3
+        assert run.stdout == f"MALFORMED: {before}unknown function sign in scheme.numerical_flux\n"
+
+
+@pytest.mark.parametrize("change, reason", [
+    ({"pde": {}}, "pde.flux is null, not a formula"), ({"pde": {"flux": 3}}, "pde.flux is 3, not a formula"),
+    ({"pde": {"flux": "a*u"}}, "unknown name a in pde.flux"), ({"pde": {"flux": "uL^2/2"}}, "unknown name uL in pde.flux"),
+    ({"pde": None}, "pde is null, not a JSON object"), ({"scheme": []}, "scheme is [], not a JSON object"),
+    ({"scheme": {}}, "the scheme gives no formula"), ({"scheme": {"update": "u0 - lam*(uR - uL)"}}, "unknown name uL in scheme.update"),
+    ({"params": [1]}, "params is [1], not a JSON object"), ({"named_claims": "conservative"}, "not a list of names"),
+    ({"named_claims": ["no_such_claim"]}, "no_such_claim")])
+def test_the_rest_of_the_spec_is_refused_the_same_way(change, reason, tmp_path):
+    path = write(tmp_path, "uL", **change)
+    for module in ("physverify.schemes", "physverify"):
+        run = command(module, path, "--json")
+        assert run.returncode == 3 and reason in json.loads(run.stdout)["reason"]
+
+
+@pytest.mark.parametrize("text", ["[1, 2]", "3", "{}", "{", '{"pde": {"flux": "u"}}', '{"scheme": {"update": "u0"}}'])
+def test_a_file_that_is_no_spec(text, tmp_path):
+    path = tmp_path / "spec.json"
+    path.write_text(text)
+    for module in ("physverify.schemes", "physverify"):
+        run = command(module, path, "--json")
+        assert run.returncode == 3 and json.loads(run.stdout)["reason"]
+
+
+def test_a_spec_without_a_name(tmp_path):
+    spec = json.loads(SPEC.read_text())
+    del spec["name"]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec))
+    for module in ("physverify.schemes", "physverify"):
+        run = command(module, path, "--json")
+        assert run.returncode == 3 and json.loads(run.stdout)["reason"] == "the spec has no name"
+
+
+def test_a_declared_parameter_and_lam_are_names(tmp_path):
+    spec = read_spec(write(tmp_path, "(uL^2+uR^2)/4 - alpha*(uR-uL)/(2*lam)", params={"alpha": "1/2"}))
+    assert spec["params"] == {"alpha": "1/2"}
+
+
+def test_formulas_at_the_bounds_still_run(tmp_path):
+    n = limits.MAX_NESTING
+    deep = "(" * n + "uL" + ")" * n
+    high = " + ".join(["uL/1000"] * (limits.MAX_TREE_DEPTH - 1))
+    for flux in (deep, high, "-" * n + "uL"):
+        path = write(tmp_path, flux, named_claims=["consistent", "conservative", "monotone_under_cfl"], claims={})
+        spec = json.loads(path.read_text())
+        del spec["test"]                                          # no grid study: minutes, and no recursion in it
+        path.write_text(json.dumps(spec))
+        assert check(read_spec(path))["claims"]
+        for module in ("physverify.schemes", "physverify"):
+            assert json.loads(command(module, path, "--json").stdout)["claims"]
+
+
+def test_no_spec_of_the_repository_is_near_the_bounds():
+    for path in sorted((ROOT / "specs/generated").rglob("*.json")):
+        if "pde" not in json.loads(path.read_text()):              # the manifest, reports
+            continue
+        spec = read_spec(path)
+        for where, tree in expressions(spec):
+            limits.tree_ok(tree, where)

@@ -12,6 +12,25 @@ monotone CFL bound (the largest one): a Lean program that reads the file itself 
 which only gives an interval, or nobody. It says why. If the two contradict each other it stops with exit code 5. What
 is proven, tested and not covered: [RESULTS.md](../research/next-paper/spec-to-bound/RESULTS.md).
 
+## What the commands refuse
+
+Both commands look at the form of the file once, before any check (`read_spec` in `physverify/schemes/__init__.py`). A
+file they cannot take ends with one line and exit code 3, without a verdict:
+
+- `MALFORMED: ...`: not JSON, not an object, no `pde`, `scheme` or `name`, a flux that is missing, empty or not a text, a
+  text that is no formula, `unknown name alpha in scheme.numerical_flux`, `unknown function sign in ...`.
+- `NOT CHECKED: ...`: the formula is past one of our size bounds (`physverify/limits.py`), which the reason names. A
+  formula may have at most 64 brackets open at once (signs in a row count too), and its tree at most height 200.
+
+(Without `name`, section 1 of spec-format.md still tells of an exception at the end: that was before 2026-12-23.)
+
+With `--json` the same is an object: `{"file": ..., "refused": "MALFORMED" or "NOT CHECKED", "reason": ...}`.
+
+The names of a scalar scheme are `u` in `pde.flux`; `uL`, `uR`, `lam` in `scheme.numerical_flux` (with a stencil: also the
+others in `checks.FLUX_ARGS`); the cells `checks.STENCIL5` and `lam` in `scheme.update`; and in all three the names under
+`params`. A name that is none of these is refused. We do not check names here in systems and in specs with claims about a
+whole class only.
+
 ## Checks and claims
 
 A check is evidence about a claim. The trusted table in `physverify/schemes/claims.py` fixes, for each claim,
