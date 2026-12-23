@@ -9,9 +9,15 @@ lam f' = −1 everywhere on I.** In the last two cases the scheme is an exact sh
 held fixed in I. The weight 0 is Lax-Friedrichs, 1/2 is FORCE, 1 is Richtmyer. Real arithmetic. Lean 4.30.0-rc1,
 2026-12-23.
 
-The linear case is known. A summary page of Toro, *Riemann Solvers*, 3rd ed. 2009, section 18.2.2, gives
-w ≤ 1/(1 + |nu|) for linear advection. We read the summary, not the book. We do not know whether the nonlinear "enough"
-half is in the literature.
+The general test for a monotone scheme with a two-point flux is standard: Lemma 4.8, page 50, of the
+[lecture notes by Mishra, Fjordholm and Abgrall](https://www.uio.no/studier/emner/matnat/math/MAT4301/h23/numcl_notes.pdf),
+where the proof is left to the reader. The theorem here works out what that test means for this family. The threshold is
+known too. Slides 20 and 21 of a
+[lecture by Toro on FORCE-type schemes](http://www.prague-sum.com/download/2012/Toro_1-FORCE.pdf) give w ≤ 1/(1 + |c|),
+with c the Courant number, as the line between monotone and non-monotone blends. They state no hypotheses on f and give
+no proof, and the properties listed just before are those of linear advection. A summary page of Toro, *Riemann
+Solvers*, 3rd ed. 2009, section 18.2.2, gives the same limit for linear advection. We read the summary, not the book. We
+have not found a source that states the exact condition for a general f, but that is one search.
 
 ## The scheme
 
