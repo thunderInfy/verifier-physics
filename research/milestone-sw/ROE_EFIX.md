@@ -97,7 +97,9 @@ pairs (depth ratio down to 1e-6, uR − uL from half the wet limit up to it) to 
 pair. The start stays of this form. With λ = C/(V + c) and 0 < C < 1, one step of either fix gives h⁺ = h(1 − λV) > 0.
 - hh1: V⁺ = V. The speed is constant, the depth stays positive and drains by a bounded factor per step.
 - hh2: V⁺ = V + λ(V² − c²)/(2(1 − λV)). So V⁺ − c⁺ ≥ (1 + C/2)(V − c): V grows geometrically, the steps λ ≤ C/V have a
-  finite sum, and the run never passes a finite time. This holds at every C, so no CFL limit helps.
+  finite sum, and the run never passes a finite time. C may also change from step to step: with d = V − c and x = λd,
+  c⁺ ≤ c gives d⁺ ≥ d(1 + x/2), and x < 1 because d < V + c, so λ ≤ 3(1/d − 1/d⁺). Summed over the steps, the total time
+  is at most 3/d₀, with d₀ the value of d at the start. This holds at every C, fixed or varying, so no CFL limit helps.
 
 The failing random pairs end near this pattern. In the run of `ROE_RUN.md` only one cell empties, and hh2 stops that.
 
