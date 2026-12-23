@@ -18,7 +18,7 @@ random attacks had all come out clean before that.
 > state CFL up to 0.8325, and an exact failing case exists at 0.885706. Computer-assisted: a machine-found
 > certificate, a corrected written argument and separate checks, not a Lean proof.
 
-The lower number is not claimed to be sharp. The argument is in `ROE_BOUND.md`.
+The lower number is not sharp: see the note on Lean below. The argument is in `ROE_BOUND.md`.
 
 - **Wet pair:** two neighbouring states with h_L > 0, h_R > 0 and v_R − v_L < 2(√(g·h_L) + √(g·h_R)). The exact
   solution between them then has no dry region.
@@ -26,9 +26,12 @@ The lower number is not claimed to be sharp. The argument is in `ROE_BOUND.md`.
   not the wave speeds of the Roe matrix.
 
 **Since then, both numbers have been proved in Lean**, about the flux read from the bytes of the problem file: the lower bound
-333/400 and the failing case at 442853/500000. The gap between them is open. The proof was built twice, the second
-time from a clean checkout on the same machine. This was done after the run and does not change its verdict. See
-`research/next-paper/roe-lean/RESULTS.md`.
+333/400 and the failing case at 442853/500000. The proof was built twice, the second
+time from a clean checkout on the same machine. See `research/next-paper/roe-lean/RESULTS.md`.
+
+The exact limit between the two numbers is about 0.885433, the real root of 864c³ − 1161c² + 738c − 343. It is a limit
+we proved by hand on 18 Dec, now in Lean: `research/next-paper/roe-limit-lean/RESULTS.md`. The program did not find it.
+Both Lean proofs were done after the run and do not change its result, 0.8325, or its verdict.
 
 ## 3. What was fixed before the run
 

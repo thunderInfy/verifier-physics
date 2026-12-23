@@ -15,6 +15,9 @@ The [sharp uniform limits](#sharp-limits) are the reciprocals of the maxima in t
 positivity at both sharp endpoints. The guaranteed decimals 0.426 and 0.885 are
 rational lower bounds strictly below the respective sharp limits.
 
+**The state half is now also proved in Lean**, for one step in real arithmetic: the limit 1/B, the safe 0.885 and the
+failing 0.886. See [roe-limit-lean](../next-paper/roe-limit-lean/RESULTS.md). The wave half is proved by hand only.
+
 Use the pinned Python order-1 step with [Roe](../../physverify/solvers/vendor/clawpack/riemann/shallow_1D_py.py)
 (lines 69–95), `efix = False`, periodic cells, no sources or capacity scaling, and λ = dt/dx ≥ 0.
 Let g > 0, h > 0, m = hu and c = √(gh) in each cell. Set S to the largest absolute Roe wave
@@ -255,5 +258,6 @@ CFL 1/2, R2, R3 and the two-cell failures above.
 
 These are finite implementation checks. The proof concerns the real formulas.
 Numerical exploration helped choose the rational bounds and supplies no proof.
-No floating-point guarantee, formal verification or multi-step invariance result
-is claimed here.
+No floating-point guarantee or multi-step invariance result is claimed here. The wave half
+is not formally verified; the state half is, in [Lean](../next-paper/roe-limit-lean/RESULTS.md),
+about the formulas of a problem file and not about the vendored code.

@@ -1,7 +1,9 @@
 # Proved in Lean about the flux read from the file's bytes: one step of the scheme in the problem file, from admissible data, keeps the depth positive whenever lambda*S <= 333/400
 
 Also in Lean: a **failing case at 442853/500000**. So the best constant lies between 333/400 = 0.8325 and 0.885706.
-**The gap is open.** No novelty is claimed. Lean 4.30.0-rc1, Mathlib f369f66e, 2026-12-22.
+The theorems here do not say where. The exact limit, about 0.885433, is a limit we proved by hand on 18 Dec, now in
+Lean in [roe-limit-lean](../roe-limit-lean/RESULTS.md), by another proof. No novelty is claimed.
+Lean 4.30.0-rc1, Mathlib f369f66e, 2026-12-22.
 
 ## The theorems, as compiled (`Lower.lean`; `p` is the problem read from the bytes of the file)
 ```lean
@@ -109,7 +111,8 @@ All rows were run after the first full build, and not again after the second. Th
 had been run before the first full build too, with the same outcomes.
 
 ## Not proved
-- The best constant. Nothing is said about lambda*S between 333/400 and 442853/500000.
+- The best constant. Nothing is said here about lambda*S between 333/400 and 442853/500000;
+  [roe-limit-lean](../roe-limit-lean/RESULTS.md) proves the exact limit, without this certificate.
 - **Real arithmetic only.** Nothing here is about floating-point rounding, or about a program that computes the step.
 - `speed` is declared in the problem file. Nobody proves here that abs(m/h) + sqrt(g*h) is the largest wave speed of the PDE flux.
 - One step from admissible data, for the depth. Nothing about many steps, accuracy or the momentum.

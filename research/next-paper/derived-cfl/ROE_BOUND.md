@@ -5,8 +5,10 @@
 > certificate, a corrected written argument and separate checks, not a Lean proof.
 
 **The original run failed our soundness criterion:** its checker accepted false certificates. We repaired the checker
-afterwards, and this certificate, unchanged, passes the repaired one. **The lower number is not claimed to be
-sharp.** The supremum of the safe CFL numbers lies somewhere from 0.8325 to 0.885706.
+afterwards, and this certificate, unchanged, passes the repaired one. **The lower number is not
+sharp.** This argument only puts the supremum of the safe CFL numbers between 0.8325 and 0.885706. The exact value,
+about 0.885433, is a limit we proved by hand on 18 Dec, now in Lean (`../roe-limit-lean/RESULTS.md`).
+The program did not find it.
 
 The repaired checker has a known fault as well: at exit codes 5 and 6 its upper number can be false. This result is not
 affected. Its exit code is 0, and all its formulas are defined (section 2). See `README.md`.
@@ -206,4 +208,5 @@ failing case. The script reads the program's cases but uses its own polynomial a
 - the remark in section 1 that a wet pair has no dry region in the exact solution. This is a known fact and is not used in the proof.
 
 **Not covered:** floating-point arithmetic, more than one step (a step can turn wet pairs into pairs that are not wet), boundaries,
-bed slope, two dimensions, Roe's scheme with an entropy fix, and sharpness.
+bed slope, two dimensions, and Roe's scheme with an entropy fix. The exact limit is not proved here either, but in
+`../roe-limit-lean/`.
