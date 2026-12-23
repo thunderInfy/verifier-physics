@@ -36,7 +36,7 @@ GOOD = "ANSWER SpecToBound.Run.checked0 certified 1/3 AXIOMS [Classical.choice, 
 
 @functools.cache
 def report(path):
-    return real_check(tool.load(path))
+    return real_check(tool.read_spec(path))
 
 
 @pytest.fixture
@@ -51,7 +51,7 @@ def run(monkeypatch, capsys):
             monkeypatch.setattr(tool, "ask", lambda pkgs, files: ([answer], {}))
         code = tool.main([path, *args])
         out = capsys.readouterr().out
-        head = tool.render(tool.load(path), report(path)) + "\n"
+        head = tool.render(tool.read_spec(path), report(path)) + "\n"
         return (code, out) if args else (code, out.startswith(head), out[len(head):])
     return go
 
@@ -68,7 +68,7 @@ def test_json(run):
     code, out = run(EO, "certified 1/1", "--json")
     got = json.loads(out)
     assert code == 0 and got.pop("sharp_cfl_bound")["sharp_bound"] == "1"
-    assert got == json.loads(json.dumps({"scheme": tool.load(EO)["name"], **report(EO)}))
+    assert got == json.loads(json.dumps({"scheme": tool.read_spec(EO)["name"], **report(EO)}))
 
 
 @pytest.mark.parametrize("answer, reason", [
@@ -107,7 +107,7 @@ def test_a_disagreement_stops_without_a_bound(run, path, answer):
 
 
 def test_a_claim_python_leaves_open_is_judged_by_the_sharp_bound():
-    spec = tool.load(RUSANOV)
+    spec = tool.read_spec(RUSANOV)
     rows = {"checks": [{"check": "monotonicity", "status": "UNKNOWN"}, {"check": "consistency", "status": "VERIFIED"}]}
     assert tool.decide(spec, rows, "certified 1/4", None)["claim_fails"]
     assert not tool.decide(spec, rows, "certified 1/3", None)["claim_fails"]
@@ -175,11 +175,11 @@ def test_the_recorded_answers():
     got = {s["numerical_flux"]: s["answers"] for s in RUNS["coverage"]["strings"]}
     for path, answer in ((EO, "certified 1/1"), (RUSANOV, "certified 1/3"), (MAX_FORM, "certified 1/1"),
                          (MIN_FORM, "inconsistent")):
-        assert answer in got[tool.load(path)["scheme"]["numerical_flux"]]
+        assert answer in got[tool.read_spec(path)["scheme"]["numerical_flux"]]
 
 
 def test_exact_python_agrees_with_the_changed_flux():
-    spec = tool.load(RUSANOV)
+    spec = tool.read_spec(RUSANOV)
     flux = spec["scheme"]["numerical_flux"].replace("/4*(uR - uL)", "/2*(uR - uL)")
     at = lambda c: tool.checks.monotonicity(spec | {"scheme": {"numerical_flux": flux},
                                                     "claims": {"monotone_cfl": c}})["status"]
