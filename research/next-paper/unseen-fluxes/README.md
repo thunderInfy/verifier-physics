@@ -12,6 +12,19 @@ Set A is written by others. Set B and set I come from `generate.py`.
 | `judge.py` | runs the tool on each string, tries to contradict the answer, writes the summary |
 | `plants.py` | hands the judge wrong answers and shows which ones it catches |
 | `trial/` | a trial with a throwaway seed. **Its numbers are not results.** |
+| `run-1/` | the run on set B and set I: input, records, report |
+| `set-a/` | the run on set A: the authors' files, input, records, report, the naming check |
+
+## The run
+
+Done once, on 23 December 2026, with the tool and judge of commit `92f44e8b02090fe0551cce28d4ca24882ab9cc3a`, as fixed in
+`benchmark/prereg/20261223T171921Z-burgers-unseen-fluxes.md`.
+
+- [Sets B and I](run-1/README.md): NO CONTRADICTION FOUND in 220 strings.
+- [Set A](set-a/README.md): NO CONTRADICTION FOUND in 50 strings. The tool answered 17 of the 50.
+- Three predictions failed, all on A: P3, P5 and P8. P8 held on B.
+- The 17 answers on A are 7 distinct functions, 6 of them known from development. So A shows that the tool reads other people's
+  spelling of textbook fluxes, and says little about new functions. B has new functions, but we wrote its generator.
 
 ## Commands
 
@@ -24,8 +37,8 @@ Set A is written by others. Set B and set I come from `generate.py`.
 PACKAGES is a `.lake/packages` directory with a built Mathlib. A second `run` with the same arguments does only what is
 missing. It stops if the input or the tool has changed since the first one.
 
-Seeds used so far, all throwaway: `trial-1` (the trial, and the tests) and `trial-2` (the tests only). The real seed will
-be a hash of the freeze commit. It must not be tried before the freeze.
+Throwaway seeds: `trial-1` (the trial, and the tests) and `trial-2` (the tests only). The real seed was the hash of the freeze
+commit, all 40 characters of `92f44e8b02090fe0551cce28d4ca24882ab9cc3a`. The generator ran once with it, after the freeze.
 
 ## The generator
 

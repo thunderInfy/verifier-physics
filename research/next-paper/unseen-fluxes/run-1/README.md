@@ -7,7 +7,8 @@ set I, 20. Set A is not in this file.
 - Seed: the same 40 characters. The generator ran once, with its default counts. `B.json` was committed before judging.
 - Date: 23 December 2026, 17:49 to 18:19 UTC. Restarts: none.
 - Load average (4 CPUs): 2.0 at the start, just after the build; 1.4 seven minutes in; 2.2 at the end. This includes the run
-  itself. We started nothing heavy beside it.
+  itself. We started nothing heavy beside it. Two short model sessions of ours, which name the fluxes of set A, ran beside the
+  judge's checking from about 18:15 to 18:17. The tool had answered all 220 strings by 18:15:41, so its times are not affected.
 
 Commands, with D for this folder and PACKAGES for a `.lake/packages` directory with a built Mathlib:
 
