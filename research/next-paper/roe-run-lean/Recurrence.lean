@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 # The recurrence for the emptying cell
 
 Real numbers only: no problem file and no scheme here. Cell 1 has depth `x = s ^ 2` and momentum `-p`. Cell 2 has
-depth 1 and momentum `1 / 10`, and its momentum flux is `51 / 100`. `Run.lean` shows that while `p ≥ P s` one step of
+depth 1 and momentum `1 / 10`, and its momentum flux is `51 / 100`. `Faces.lean` shows that while `p ≥ P s` one step of
 the scheme is
 
     x' = x - lam * (p + 1 / 10),    p' = p - lam * (p ^ 2 / x + x ^ 2 / 2 - 51 / 100).
@@ -39,7 +39,8 @@ theorem P_gt {s : ℝ} (hs : 0 < s) : 4 / 5 * s < P s := by
   rw [P, mul_comm]
   exact mul_lt_mul_of_pos_left this hs
 
-/-- **`P` is concave in `x`**, inequality (i), in the form used: the tangent at `x = s ^ 2` lies above `P` to the left. -/
+/-- **`P` is concave in `x`**, inequality (i), in the form used: to the left of `x = s ^ 2` the tangent there lies
+above `P`. -/
 theorem P_tangent {s t : ℝ} (ht : 0 < t) (hts : t ≤ s) (hs : s ≤ 1 / 2) :
     P t ≤ P s - slope s * (s ^ 2 - t ^ 2) := by
   have hs0 : 0 < s := ht.trans_le hts
@@ -173,7 +174,7 @@ theorem velocity_gt : 8 / 5 < p / x := by
   rw [lt_div_iff₀ h.1]
   linarith [h.p_gt, mul_le_mul_of_nonneg_left h2 h1.le]
 
-/-- The momentum falls (step 5). -/
+/-- The momentum flux of cell 1 is above that of cell 2, so `p` falls in a step (step 5). The proofs do not use it. -/
 theorem flux_gt : 51 / 100 < p ^ 2 / x := by
   have := h.p_gt
   obtain ⟨h1, h2, h3⟩ := h.root

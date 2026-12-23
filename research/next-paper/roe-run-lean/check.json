@@ -1,0 +1,116 @@
+{
+ "sources": {
+  "research/milestone-burgers/SpecReader.lean": "e7c19eb23cb94f1427f1777c79e525bc61fc6e7e0231fbce4f0f2266e9a853c8",
+  "research/next-paper/roe-lean/Statement.lean": "7ba41ed6bd21e2321f51d35a1cc25790783ef685ca3d75fb188d4c1f9a2e98b8",
+  "research/next-paper/roe-lean/RoeProblem.lean": "72602cac933992a902cbd72412a73a4ca4a5aeb62535004a24cf68283dbe2930",
+  "research/next-paper/roe-limit-lean/Loss.lean": "9442ee2dd5d94dd90b612db24f175e87582aaedccf63aa7c28294bfabe82482a",
+  "research/next-paper/roe-run-lean/RunStatement.lean": "2372a7d676a442e5cfb40e849fc599948cb89f733cd50d8fb6c8431783e9fb13",
+  "research/next-paper/roe-run-lean/Recurrence.lean": "86299a8568aabbb21eaf091eacd66df26c8b5c7dba75b0518db0c9862b423538",
+  "research/next-paper/roe-run-lean/Faces.lean": "d8b89cb48b21d72891dbb8c5555b1c5b0d4fc59eab0437b74fbf0f6f9a2627e8",
+  "research/next-paper/roe-run-lean/Run.lean": "773649d91054d5df0a7098a8a27c2d95d31741df6114c0dcb2976e47ca8cfe0b",
+  "research/next-paper/derived-cfl/fixtures/problem.json": "dba32aee00072c4d234993dd578f369385c503be74ba35612beb8541091c616c"
+ },
+ "check_py_sha256": "d2d82f23f35f18b4bd822cc498a34ed9186234c1379c2e9afb2c18715bf9b425",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "runs": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 30.48,
+   "peak_kb": 2549420
+  },
+  "Statement": {
+   "exit": 0,
+   "wall_s": 39.5,
+   "peak_kb": 2558692
+  },
+  "RoeProblem": {
+   "exit": 0,
+   "wall_s": 11.1,
+   "peak_kb": 2630044
+  },
+  "Loss": {
+   "exit": 0,
+   "wall_s": 22.59,
+   "peak_kb": 2460192
+  },
+  "RunStatement": {
+   "exit": 0,
+   "wall_s": 4.95,
+   "peak_kb": 2368604
+  },
+  "Recurrence": {
+   "exit": 0,
+   "wall_s": 30.28,
+   "peak_kb": 2622380
+  },
+  "Faces": {
+   "exit": 0,
+   "wall_s": 9.91,
+   "peak_kb": 2537400
+  },
+  "Run": {
+   "exit": 0,
+   "wall_s": 9.14,
+   "peak_kb": 2546860
+  }
+ },
+ "wall_s": 157.9,
+ "peak_kb": 2630044,
+ "axioms": {
+  "update_fst": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "gridStep_state": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "region_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "recurrence_ends": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "run_ends": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "no_cfl_limit_for_a_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "mutants": {
+  "start momentum -6/10": {
+   "module": "Run",
+   "exit": 1,
+   "errors_in": [
+    "no_cfl_limit_for_a_run"
+   ]
+  },
+  "last depth < -1": {
+   "module": "Run",
+   "exit": 1,
+   "errors_in": [
+    "no_cfl_limit_for_a_run"
+   ]
+  },
+  "f2 = 52/100 in the step": {
+   "module": "Faces",
+   "exit": 1,
+   "errors_in": [
+    "gridStep_state"
+   ]
+  }
+ }
+}

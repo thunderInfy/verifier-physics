@@ -3,8 +3,8 @@ import Faces
 /-!
 # No CFL limit protects a whole run
 
-Theorem 1 of research/milestone-sw/ROE_RUN.md, about the flux read from the bytes of the problem file. The definitions
-are in `RunStatement.lean` and in ../roe-lean/Statement.lean.
+Theorems 1 and 2 of research/milestone-sw/ROE_RUN.md, about the flux read from the bytes of the problem file. The
+definitions are in `RunStatement.lean` and in ../roe-lean/Statement.lean.
 -/
 
 namespace OneStep
@@ -54,8 +54,41 @@ theorem path_ends : ∃ k, (path c k).1 ≤ 0 := by
 
 end path
 
-/-- **No CFL limit protects a whole run.** The start `W` is chosen before `C`. Every step has a CFL number of at most `C`
-on its own input, every input is wet and defined, and the last step makes the depth of cell 1 negative. -/
+/-- **Theorem 2**: any run from our start empties cell 1, if every step has a CFL number in `(0, 1 / 2]` on its own
+input, and at least `c > 0` from step `N` on. This is asked only of steps before which no depth of cell 1 was `≤ 0`. -/
+theorem run_ends {lam : ℕ → ℝ} {c : ℝ} {N : ℕ} (hc : 0 < c)
+    (h : ∀ k, (∀ j ≤ k, 0 < (p.run 1 lam ((1 / 4, -7 / 10), (1, 1 / 10)) j).1.1) →
+      0 < lam k ∧ lam k * p.gridSpeed 1 (p.run 1 lam ((1 / 4, -7 / 10), (1, 1 / 10)) k) ≤ 1 / 2 ∧
+      (N ≤ k → c ≤ lam k * p.gridSpeed 1 (p.run 1 lam ((1 / 4, -7 / 10), (1, 1 / 10)) k))) :
+    ∃ k, (p.run 1 lam ((1 / 4, -7 / 10), (1, 1 / 10)) k).1.1 ≤ 0 := by
+  by_contra hn
+  simp only [not_exists, not_le] at hn
+  have H := fun k => h k fun j _ => hn j
+  have reg : ∀ k, ∃ x m, p.run 1 lam ((1 / 4, -7 / 10), (1, 1 / 10)) k = state x m ∧ Region x m := by
+    intro k
+    induction k with
+    | zero => exact ⟨1 / 4, 7 / 10, by simp only [Problem.run, state, neg_div], region_start⟩
+    | succ k ih =>
+      obtain ⟨x, m, e, r⟩ := ih
+      obtain ⟨h1, h2, -⟩ := H k
+      have h3 := hn (k + 1)
+      rw [e, gridSpeed_state r] at h2
+      rw [Problem.run, e, gridStep_state r] at h3
+      exact ⟨_, _, by rw [Problem.run, e, gridStep_state r], r.next h1 h2 h3⟩
+  choose x m e r using reg
+  have next : ∀ k, state (x (k + 1)) (m (k + 1)) = state (x k - lam k * (m k + 1 / 10))
+      (m k - lam k * (m k ^ 2 / x k + x k ^ 2 / 2 - 51 / 100)) := fun k => by
+    rw [← e (k + 1), Problem.run, e k, gridStep_state (r k)]
+  have speed : ∀ k, p.gridSpeed 1 (p.run 1 lam ((1 / 4, -7 / 10), (1, 1 / 10)) k) = m k / x k + √(x k) := fun k => by
+    rw [e k, gridSpeed_state (r k)]
+  simp only [speed] at H
+  obtain ⟨k, hk⟩ := recurrence_ends (r 0) (fun k => (H k).1) (fun k => congrArg (fun W : Grid => W.1.1) (next k))
+    (fun k _ => neg_injective (congrArg (fun W : Grid => W.1.2) (next k))) (fun k => (H k).2.1) hc
+    (fun k hk => (H k).2.2 hk)
+  exact absurd hk (not_le.2 (r k).1)
+
+/-- **No CFL limit protects a whole run.** The start `W` is chosen before `C`. Every step has a CFL number of at most
+`C` on its own input, every input is wet and defined, and the last step makes the depth of cell 1 negative. -/
 theorem no_cfl_limit_for_a_run : ∃ (p : Problem) (W : Grid), readProblem bytes = some p ∧
     W = ((1 / 4, -7 / 10), (1, 1 / 10)) ∧ p.PositiveGrid 1 W ∧ p.DefinedGrid 1 W ∧ p.PairGrid 1 W ∧
     ∀ C : ℝ, 0 < C → ∃ (n : ℕ) (lam : ℕ → ℝ),
@@ -116,5 +149,6 @@ theorem no_cfl_limit_for_a_run : ∃ (p : Problem) (W : Grid), readProblem bytes
     change (path c n).1 - 2 * pathStep c n * ((path c n).2 + 1 / 10) < 0
     linarith [mul_pos h1 (by linarith [h.p_pos] : 0 < (path c n).2 + 1 / 10)]
 
+#print axioms run_ends
 #print axioms no_cfl_limit_for_a_run
 end OneStep
