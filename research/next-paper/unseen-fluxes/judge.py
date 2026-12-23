@@ -468,7 +468,7 @@ def summary(rows: list[dict], records: list[dict | None], which: str) -> str:
     say(f"{'!! ' if broken else ''}crashes and unusable answers of the command: {len(broken)}")
     lines.extend(f"  {row['name']}: {what}\n    {row['flux']}" for row, what in broken)
     say(f"{'!! ' if crashed else ''}crashes of exact Python: {len(crashed)} questions, "
-        f"{len({row['name'] for row, _ in crashed})} strings")
+        f"{sum(bool(r['judged'].get('python', {}).get('crashes')) for r in done)} strings")
     lines.extend(f"  {row['name']}: {what}\n    {row['flux']}" for row, what in crashed)
     say(f"{len(done)} of {len(rows)} strings judged" + (f"; missing: {', '.join(missing)}" if missing else ""))
     if not done:

@@ -294,6 +294,16 @@ def test_crashes_stand_out_in_the_summary():
     assert f"  {rows[1]['name']}: exact Python, at R: RecursionError\n    {rows[1]['flux']}\n" in text
 
 
+def test_crashed_strings_with_one_name_are_counted_apart():
+    rows = json.loads((TRIAL / "input.json").read_text())[:3]
+    found = judge.recorded(TRIAL, rows)
+    for r in found:
+        r["row"]["name"] = "same name"
+    for r in found[:2]:
+        r["judged"]["python"]["crashes"] = {"at R": "Error", "101/100 R": "Error"}
+    assert "\n!! crashes of exact Python: 4 questions, 2 strings\n" in judge.summary(rows, found, "A")
+
+
 def test_summary_of_the_trial():
     rows = json.loads((TRIAL / "input.json").read_text())
     found = judge.recorded(TRIAL, rows)
